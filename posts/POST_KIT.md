@@ -1838,7 +1838,7 @@ A gold frequency ring pulses around the NDCH arch-and-Y emblem on black stone ve
 
 ## FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS
 
-Status: draft · YouTube: Mon, Dec 7, 7:00 AM CT · Instagram: Mon, Dec 7, 7:00 AM CT · TikTok: Mon, Dec 7, 7:00 AM CT · Facebook: Mon, Dec 7, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 7, 7:00 AM CT · Instagram: Mon, Dec 7, 7:00 AM CT · TikTok: Tue, Dec 8, 7:00 AM CT · Facebook: Mon, Dec 7, 7:00 AM CT
 
 Note: Not released. Song: I Trust My Judgment and My Instincts (3:21, bass-house and hip-hop, 130 BPM), Suno take 914ea1c7. Over 3:00: the vertical cut needs --cut3m-start so it still ends on the outro, as for 002. Covers saved. Calendar: freq/CALENDAR.md.
 
