@@ -1,5 +1,7 @@
 # REALMS 004 · GENESIS: orders for Duet, render v2
 
+> **Release slot 004.** Produced ahead of its turn. Do not post until 001, 002 and 003 are released. Every title card, file and caption says 004. See `realms/README.md` → Release order.
+
 **Label:** REALMS 004 · GENESIS · Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha)
 
 This review covers the first render, `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_vertical_2.mp4`, reviewed on 2026-11-29.

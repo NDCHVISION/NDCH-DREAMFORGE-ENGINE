@@ -1,5 +1,7 @@
 # REALMS 002 · SOVEREIGN ("I Am Sovereign")
 
+> **Release slot 002.** Produced ahead of its turn. Do not post until 001 is released. Every title card, file and caption says 002. See `realms/README.md` → Release order.
+
 > **Binaural:** Core Reboot · L 246.942 Hz / R 254.772 Hz · 7.83 Hz beat (theta) · bed 18 LU under the song · headphones only
 
 ## The take

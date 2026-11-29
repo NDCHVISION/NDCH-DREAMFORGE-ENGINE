@@ -2,6 +2,40 @@
 
 A 13-song affirmation series. Each track is one "realm" (a life area), sung in first person.
 
+## Release order: the number is the release slot
+
+**Each realm's number is its fixed release slot. Release goes strictly 001 → 002 → … → 012, then 013.** The owner set this order deliberately, and it is never rearranged.
+
+Production does not follow that order. Songs are made whenever their takes are ready, so a realm can be finished long before its slot comes up. A finished realm waits until every lower number has been released.
+
+### Rules for Duet and anyone else rendering or posting
+
+1. **Never post a realm before every lower-numbered realm has been posted.** For example, 004 Genesis is finished, but it waits for 001, 002 and 003.
+2. **The number always matches the realm.** Genesis is 004 in every title card, file name, caption, playlist position and post, whenever it is produced. Never renumber to match production order.
+3. **Title cards, file stems and copy all use this number.** Example: `NDCH REALMS · 004`, `REALMS_004_GENESIS_…`.
+4. **The full-series playlist runs in this order,** with the bonus (013) last.
+5. When a realm is posted, put its date in the **Released** column below.
+
+### Status (updated 2026-11-29)
+
+| Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
+| --- | --- | --- | --- | --- | --- |
+| **001** | Abundance | — | — | — | **Next to release.** Waiting for the owner's pick. |
+| 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
+| 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
+| 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
+| 005 | Mastery | — | — | — | Waiting for the owner's pick. |
+| 006 | Sanctuary | — | — | — | Waiting for the owner's pick. |
+| 007 | Magnetism | pick ready | — | — | |
+| 008 | Momentum | pick ready | — | — | |
+| 009 | Foresight | pick ready | — | — | |
+| 010 | Flourishing | pick ready | — | — | |
+| 011 | Legacy | owner's pick ready | — | — | |
+| 012 | Freedom | pick ready | — | — | Series finale. |
+| 013 | Bonus: Genesis "wrong style" (`36b47108`) | pick ready | — | — | Released after 012. Label it `REALMS 013 · BONUS`. |
+
+"Produced" means the master, the binaural bed and the render orders are in `tracks/NNN_REALM/`.
+
 ## Pipeline
 
 1. **Brief.** ChatGPT, in the project "NDCH UNIVERSAL PROMPT ARCHITECT", writes the realm brief.
@@ -50,7 +84,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | 001 | Abundance | — | | | | | waiting for the owner's favorites |
 | 002 | Sovereign | `e645755b` | 5:23 | 85.8 | 96% | 0.43 | owner's pick (PERP 1); binaural Core Reboot; see `tracks/002_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
-| 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | **first handoff**; binaural DreamForge; see `tracks/004_GENESIS` |
+| 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
 | 006 | Sanctuary | — | | | | | waiting for the owner's favorites |
 | 007 | Magnetism | `3a94d9c9` | 3:07 | 85.0 | 99% | 0.36 | hard stop at the end, needs a short fade |
@@ -59,7 +93,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | 010 | Flourishing | `29202578` | 2:58 | 83.0 | 89% | 0.34 | flattest realm; clean fade |
 | 011 | Legacy | `f5cf6e48` | 3:18 | 92.2 | 99% | 0.39 | owner's pick; widest dynamics in the set |
 | 012 | Freedom | `634c17ad` | 4:10 | 89.4 | 97% | 0.36 | over 3:00, so it needs a short cut for Reels |
-| 13 | Bonus | `36b47108` | 2:58 | 92.0 | 97% | 0.29 | Genesis with the wrong style; owner likes it |
+| 013 | Bonus | `36b47108` | 2:58 | 92.0 | 97% | 0.29 | Genesis with the wrong style; owner likes it |
 
 Alternates worth a listen:
 

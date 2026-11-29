@@ -1,8 +1,10 @@
 # REALMS 004 · GENESIS ("Begin Again")
 
+> **Release slot 004.** Produced ahead of its turn. Do not post until 001, 002 and 003 are released. Every title card, file and caption says 004. See `realms/README.md` → Release order.
+
 > **Binaural:** DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha, "Alpha Lift") · bed 18 LU under the song · headphones only
 
-This is the first REALMS song handed to Duet, and the suggested opener for the series. Its message is starting over without needing the whole plan first, which suits a launch.
+This is the first REALMS song handed to Duet, made early as a pilot. It releases in slot 004, after Abundance, Sovereign and Infinite Mind.
 
 ## The take
 
