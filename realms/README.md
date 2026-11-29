@@ -34,7 +34,7 @@ A 13-song affirmation series. Each track is one "realm" (a life area), sung in f
 | 001 | Abundance | — | | | | | waiting for the owner's favorites |
 | 002 | Sovereign | — | | | | | waiting for the owner's favorites |
 | 003 | Infinite Mind | — | | | | | not generated yet |
-| 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | **first handoff**, see `tracks/004_GENESIS` |
+| 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | **first handoff**; binaural DreamForge; see `tracks/004_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
 | 006 | Sanctuary | — | | | | | waiting for the owner's favorites |
 | 007 | Magnetism | `3a94d9c9` | 3:07 | 85.0 | 99% | 0.36 | hard stop at the end, needs a short fade |

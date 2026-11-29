@@ -1,0 +1,95 @@
+{
+  "song": "realms/tracks/004_GENESIS/songs/genesis_5ddb2136_3m27.flac",
+  "out": "(trial, not committed)",
+  "bed": "(trial, not committed)",
+  "spec": {
+    "beat_hz": 9,
+    "base_hz": 285,
+    "left_hz": 285,
+    "right_hz": 294,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": true,
+    "source": "protocol DreamForge"
+  },
+  "key": {
+    "detected": {
+      "tonic": 3,
+      "mode": "major",
+      "name": "D# major",
+      "score": 0.6653402485485466,
+      "runner_up": "A# major",
+      "margin": 0.009834684893320511
+    },
+    "protocol_base_hz": 285,
+    "kept_protocol_base_reason": "key unclear (D# major vs A# major)"
+  },
+  "duration_s": 206.8,
+  "song_lufs": -15.3,
+  "bed_target_lufs": -33.3,
+  "bed_lufs": -33.3,
+  "mix_lufs": -15.3,
+  "mix_true_peak_dbtp": -3.2,
+  "song_true_peak_dbtp": -3.1,
+  "measured": {
+    "bed_left_hz": 285,
+    "bed_right_hz": 294,
+    "null_left_hz": 285,
+    "null_right_hz": 294,
+    "null_beat_hz": 9,
+    "null_cross_db": -220.4238
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "285 Hz (spec 285)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "294 Hz (spec 294)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "285 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "294 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "9 Hz (spec 9)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -220.4 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed -0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-33.3 LUFS (target -33.3, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-15.3 \u2192 -15.3 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -3.2 dBTP (song -3.1)"
+    }
+  ],
+  "ok": true
+}

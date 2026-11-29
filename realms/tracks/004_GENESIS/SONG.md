@@ -20,6 +20,30 @@ The lyric sheet is in `lyrics.txt` and the Suno style text is in `style.txt`.
 
 The hook is "Begin again, begin again / I am allowed to start".
 
+## Binaural bed: DreamForge (chosen 2026-11-29)
+
+**Protocol: DreamForge.** Left 285 Hz, right 294 Hz, a 9 Hz beat, mixed 18 LU under the song. The owner approved it.
+
+- **Why this protocol.** The song's core lines ("I am allowed to start", "I can be a beginner and still be whole") are about worth and identity, which is what DreamForge covers. Its slow 9 Hz beat also settles under the relaxed 104 BPM groove. NeuroBlade (16 Hz) was tried as well and passed, but it sounds busier on this track, so it's better kept for a high-drive realm.
+- **Key lock.** The detector couldn't settle on a key (D# major vs A# major, margin 0.01), so the protocol base of 285 Hz was kept.
+- **Trial result (2026-11-29).** Every check passed:
+  - tones exact, beat 9 Hz
+  - right tone in the left ear at -220 dB, so the ears stay separate
+  - mix = song + bed
+  - bed at -33.3 LUFS
+  - song loudness unchanged at -15.3 LUFS
+  - true peak -3.2 dBTP
+
+  The full report is in `binaural_dreamforge.report.json`.
+
+Rebuild the mix for the release, since the bed is generated the same way every time:
+
+```sh
+npm run freq:binaural -- --protocol DreamForge realms/tracks/004_GENESIS/songs/genesis_5ddb2136_3m27.flac --out renders/realms
+```
+
+There is no `posts/` file for REALMS yet. When one is created, record the protocol there as `"binaural": { "protocol": "DreamForge" }`, and the copy must include a headphones line (for example "Best with headphones.").
+
 ## Notes for Duet
 
 - **Master audio.** This is the master: a FLAC of the Suno WAV, the owner's chosen take. The binaural tool reads FLAC directly.
