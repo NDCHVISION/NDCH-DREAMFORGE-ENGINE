@@ -1,6 +1,6 @@
 # Plan: using Remotion and Paint MV across NDCH
 
-Draft for review, 2026-11-29. To be stress-tested before anything is installed.
+Draft for review, 2026-11-29. Stress-tested with ChatGPT the same day; the agreed changes are folded in below.
 
 **Goal set by the user:** the cheapest route that still looks high quality, never cheap-looking, and makes the
 content more engaging. Minimal credits, least money in, biggest return.
@@ -26,6 +26,11 @@ built to monetize).
 5. **House rules travel with the tools:** never full black, chosen transitions of 0.5 to 0.8 s, the caption law,
    clean-loop endings, the casting rule, no hearts or emoji glyphs, positive tone, binaural QC for FREQ audio.
 6. **No cadence promises** in any public copy these tools produce.
+7. **Share the machinery, not the look.** One Remotion engine (audio analysis, lyric timing, type, camera, textures,
+   safe zones, exports, checks); each stream and each realm sets its own palette, environment, motion language,
+   typography and emotional arc. Thirteen realms that look like one animation recoloured would be a slideshow factory.
+8. **Count build time as cost.** Free rendering isn't free production. Keep the first infrastructure pass small,
+   and only build a reusable piece when the time it saves across future videos pays it back.
 
 ## What it costs
 
@@ -41,55 +46,89 @@ built to monetize).
 
 ## By stream
 
-### FREQ (best fit, first)
+### FREQ
 
 Today a FREQ video is the cover with a slow push-in, burnt-in `.ass` affirmation captions and the binaural master.
 
-- **Remotion, pilot 1: a FREQ lyric layer.** A vertical composition that reads a track's `captions_short.ass`
-  timings and animates each affirmation (words staggered in, the gold word given a soft glow, the cover breathing
-  behind). The `.ass` stays the source of truth, so `freq:qc` still checks words against `lyrics.txt`.
-  Render it silent; `freq-video` muxes the binaural master. Pilot on one 59 s short and compare it with the current cut.
-- **Painted look, later: one full FREQ music video**, the "full music videos for FREQ" idea. Horizontal for YouTube,
-  FREQ 001 I LOVE MYSELF first. Likely path: build our own watercolour look into DreamForge, using Paint MV's skills
-  as the method but not the unlicensed engine (check the licences of any open libraries we use). The alternative is
-  asking the PDoomVideo author for a licence. Not built yet; the user picks the path.
+- **Remotion: a "living cover".** Keep the black marble, gold, emblem and type as they are, and add restrained
+  light, depth, a soft metallic glint and affirmations revealed on the phrase. It reads the track's `captions_short.ass`
+  timings, so `freq:qc` still checks words against `lyrics.txt`. Render it silent; `freq-video` muxes the binaural master.
+  Reuse the lyric and motion modules built for REALMS Genesis rather than writing new ones.
+- **Test on FREQ 001 I LOVE MYSELF:** A, the current push-in; B, the living cover; C, an illustrated environment
+  only if B wins and there is reason to go further. B is the expected value pick.
+- **No separate watercolour engine.** A painted look comes from the same Remotion system (below), not a Paint MV build.
+  No claims about what specific frequencies do to the mind in any copy.
 
-### REALMS
+### REALMS (first creative pilot)
 
-- **Remotion: one reusable "realm card"** (title, realm line, slow visualizer) driven by props, so the 13 playlist
-  uploads share a look without hand work per song.
-- **Painted look: optional showcase** for the single strongest realm song, once our own watercolour look exists.
+- **One reusable Remotion template, rendered locally, tested on REALMS 004 Genesis.** Motion synced to the music,
+  synced lyrics and our own painted look.
+- **Painted look without a painting engine:** layered artwork, textured masks, pigment reveals, procedural particles,
+  parallax, light changes and slow, intentional camera moves. No frame-by-frame cartoon animation, and no code
+  or assets from the unlicensed engine.
+- **Beat sync used sparingly:** accents on chosen hits and big changes on section changes. Constant pulsing reads
+  as a generic visualizer. Genesis should feel like a world being born, not a painting reacting to music.
+- **Each realm is a config:** palette, environment, motion language, typography and emotional arc, so later realms
+  share the engine but not the look.
+- **One scene system, three edits:** the full 16:9 video (the whole journey), a 9:16 vertical (reframed, with its own
+  text placement and focal points, never a crop) and a Short that opens on the strongest moment.
+- **Prove it small first:** a 20 to 30 second section of Genesis before rendering the whole song.
 
 ### DreamForge reels (NVS)
 
 - The series is near its end and its look is cinematic, not storybook, so **no Paint MV here**.
-- Remotion only where it clearly beats what exists: possibly the end-title card (now ffmpeg `drawtext`),
-  or a series-closer piece and the reel-to-FREQ pairing graphics once 030 is out. Low priority.
+- Finish at 030 in its own cinematic look. **No retrofit** of past reels.
+- Remotion only if a piece already built for REALMS fits, such as a closing title or a series compilation. Lowest priority.
 
 ### Faceless Shorts channels (SIDEHUSTLE-ENGINE)
 
-- Remotion suits data-led Shorts: animated numbers, comparisons, countdowns, and props-driven covers that
-  automation can render in bulk. **Phase 3**, after DreamForge proves the workspace, and only after checking how
-  that repo renders today. Templates would be ported, not rebuilt.
+- **Biggest money upside, so its pilot moves up to second.** Use Remotion for graphics that carry information:
+  numbers revealed, side-by-side comparisons, growth over time, simple diagrams. Not decoration over stock footage.
+- **Insert, don't rebuild:** render Remotion clips and drop them into the existing pipeline as modules.
+- **Pilot on whichever channel currently leads** (the cross-channel topic test is still deciding where content lands).
+- **Monetization risk matters more than polish:** YouTube can refuse to monetize repetitive, mass-produced content.
+  Each video needs its own research and a real point; better visuals on thin scripts won't fix that.
+- Animation fixes packaging and retention, not a weak topic. Check which of those is the actual problem before building.
 
 ## Order
 
-1. Install Remotion in `remotion/` (user's yes), render `NdchTitleCard`, look at the frames.
-2. FREQ lyric-layer pilot on one track; A/B against the current cut; keep the better one.
-3. REALMS card template.
-4. Pick the Paint MV path (our own watercolour look, or the author's licence). Then one painted pilot.
-5. Port the winning Remotion templates to SIDEHUSTLE-ENGINE.
+1. **Baseline and rights check.** Note current retention and production time per stream, and confirm commercial
+   rights for the music, art, fonts and footage each pilot will use.
+2. **Install Remotion** in `remotion/` (user's yes). Build the small shared core: title card, synced text, one
+   audio-reactive element, horizontal and vertical layouts. Keep this pass small.
+3. **REALMS 004 Genesis pilot:** a 20 to 30 second proof, then (if approved) the full video, the vertical and the Short.
+4. **Shorts pilot:** one information-graphics Short on the leading channel, clips inserted into the existing pipeline.
+5. **FREQ 001 living cover:** A/B against the current cut, reusing Genesis's lyric and motion modules.
+6. **DreamForge:** finish at 030; reuse an existing module only if it clearly fits.
+7. **Repeat what worked** across several comparable uploads before calling it a win.
+8. **Scale the winners:** the rest of the REALMS playlist with its own configs, then FREQ and the Shorts channels.
+
+Paint MV: no separate build and no licence request for now. Revisit only if the Remotion painted look falls short.
 
 ## How we judge
 
-Per pilot, against the version it would replace: early swipe-away in the first 2 seconds, average view duration,
-saves and shares, and the user's own eye. Decide on results, not on how much was made.
+Per pilot, against the version it replaces:
+
+- **Shorts:** YouTube's "stayed to watch" share, average percentage viewed and average view duration.
+- **Full videos:** opening retention, average view duration and returning viewers.
+- **Both:** shares, saves where shown, subscribers gained, the user's own eye, and the production time and cost per video.
+
+One upload can't settle it; topic and timing swing results more than visuals at current view levels. Keep a change
+only when it wins again on comparable uploads and the extra work is worth it. Decide on results, not on how much was made.
 
 ## Risks
 
-- **Licence:** PDoomVideo has no licence. Monetized FREQ or REALMS videos made with it would be a real risk.
-- **Style drift:** Paint MV's cute cartoon look could clash with the stoic NDCH reels. Keep it to FREQ and REALMS.
+- **Licence:** PDoomVideo has no licence, so none of its code or assets go into anything we publish.
+- **Style drift:** a cute cartoon look doesn't fit NDCH. The painted look stays an option per realm, not a house style.
+- **Build-time creep:** effects that look impressive but don't move retention get cut.
 - **Audio:** any re-encode can collapse the binaural difference; `freq:qc` gates every FREQ render.
-- **Horizontal only:** Paint MV renders 1920x1080. Vertical needs centre staging and a crop, or an engine change.
 - **Cost creep:** cloud rendering or per-video AI generation would undo the cost goal. Neither is in this plan.
 - **Upkeep:** a second toolchain (Node + Chrome) beside ffmpeg. Keep it in `remotion/`, separate from CI.
+
+## Stress test, 2026-11-29
+
+ChatGPT's critique agreed with Remotion rendered locally and the Genesis pilot, and changed the plan in five ways:
+drop a separate watercolour engine, share code but not the look, count build time as cost, move the Shorts pilot up,
+and judge on YouTube's own retention metrics across several uploads. All five are folded in above.
+Not adopted: its channel view figures, effort percentages and numeric win thresholds, which were its own estimates
+and not checked against current analytics.
