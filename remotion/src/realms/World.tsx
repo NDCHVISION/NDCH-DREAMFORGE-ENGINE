@@ -329,7 +329,7 @@ const Birds: React.FC<{ live: Live; W: number; H: number; unit: number; color: s
 };
 
 // Paper fibre texture: fixed seed, so it doesn't crawl. Multiply keeps it inside the paint.
-const Paper: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H }) => {
+export const Paper: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H }) => {
   const url = useBaked(
     `paper${seed}`,
     noiseSvg(
@@ -344,7 +344,7 @@ const Paper: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H })
 };
 
 // Watercolour wash: large, slow blooms of warmer and cooler pigment across the whole picture (fixed, not animated).
-const Wash: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H }) => {
+export const Wash: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H }) => {
   const url = useBaked(
     `washL${seed}`,
     noiseSvg(

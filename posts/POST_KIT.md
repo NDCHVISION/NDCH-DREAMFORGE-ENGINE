@@ -2974,7 +2974,130 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
+
+## REALMS 002 · SOVEREIGN
+
+Status: draft
+
+Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full 5:23, 16:9); YouTube Shorts = _short (3:56-4:55); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+
+Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
+
+Covers: `assets/covers/REALMS_002_SOVEREIGN_vertical.jpg`, `assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg`
+
+Location tag: `Tower of Hercules` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Torre de Hércules` → `A Coruña, Spain`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A Roman lighthouse on its rock above the Atlantic at A Coruña, still lit after nearly two thousand years of weather: the sea moves and the tower stays.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 002 | SOVEREIGN · I Am Sovereign 🎧 #NDCHRealms #IAmSovereign
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
+
+—
+NDCH REALMS · 002 · SOVEREIGN · I Am Sovereign
+Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+#NDCH #NDCHRealms #IAmSovereign #Sovereign #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+Headphones on. Where are you placing your mind today? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+The sea moves. The tower stays. 💪
+
+—
+NDCH REALMS · 002 · SOVEREIGN
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCH #NDCHRealms #IAmSovereign #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Where are you placing your mind today? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 002| SOVEREIGN
+
+The sea moves. The tower stays. 🎧 #NDCHRealms #IAmSovereign #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on: Core Reboot binaural · 7.83 Hz theta. Where are you placing your mind today? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+I AM SOVEREIGN · NDCH REALMS 002 · SOVEREIGN
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I am sovereign, I am steady. I decide where my light will turn.
+
+A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
+
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCH #NDCHRealms #IAmSovereign
+```
+
+**First comment**
+
+```text
+Where are you placing your mind today? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.
+```
 
 ## REALMS 004 · GENESIS
 

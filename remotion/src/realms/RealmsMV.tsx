@@ -10,6 +10,7 @@ import { LogoMark } from './LogoMark';
 import { Transitions } from './Transitions';
 import type { RealmsProps, SongData } from './types';
 import { World, geometry, sunYAt } from './World';
+import { Lighthouse, lighthouseGeometry } from './Lighthouse';
 
 // REALMS music video: one composition, two outputs.
 //   format "full"  1920x1080, the whole song, title hero on the open, for YouTube.
@@ -48,6 +49,14 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   const t = window.start + local;
   const g = geometry(W, H, song.realm.look);
   const live = sceneAt(song, tl, t);
+  const lighthouse = song.realm.world === 'lighthouse';
+  const lg = lighthouseGeometry(W, H, song.realm.look);
+  // Where transitions bloom from: the sun, or the lamp.
+  const focus = (dawn: number) => (lighthouse ? { x: lg.lampX, y: lg.lampY, h: lg.horizon } : { x: g.sunX, y: sunYAt(g, dawn), h: g.horizon });
+  // A plain call, not a component defined here, so React keeps each world mounted across frames.
+  const scene = (l: typeof live) =>
+    lighthouse ? <Lighthouse live={l} realm={song.realm} W={W} H={H} /> : <World live={l} realm={song.realm} W={W} H={H} imageAt={imageAt} />;
+  const fNow = focus(live.dawn);
   const loopK = smooth((local - (total - LOOP)) / LOOP); // 0 until the last LOOP seconds, then 0 -> 1
   const imageAt = song.realm.images.length ? (tt: number) => platesAt(song, tt) : undefined;
 
@@ -59,23 +68,23 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }}>
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
-      <World live={live} realm={song.realm} W={W} H={H} imageAt={imageAt} />
-      <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, live.dawn)} horizon={g.horizon} />
-      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={brightness(live.dawn)} hide={local > total - LOOP - 0.3} />
+      {scene(live)}
+      <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={fNow.x} sunY={fNow.y} horizon={fNow.h} />
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={lighthouse ? 0 : brightness(live.dawn)} hide={local > total - LOOP - 0.3} />
       {hero ? (
-        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={firstVocal(song) - 9} />
+        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={titleExit(song)} />
       ) : (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode="tag" exitAt={0} songT={t} />
       )}
       {opening && (
         <AbsoluteFill style={{ opacity: loopK }}>
-          <World live={opening} realm={song.realm} W={W} H={H} imageAt={imageAt} />
-          <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, opening.dawn)} horizon={g.horizon} />
+          {scene(opening)}
+          <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={focus(opening.dawn).x} sunY={focus(opening.dawn).y} horizon={focus(opening.dawn).h} />
           {hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="hero" exitAt={99} />}
           {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="tag" exitAt={0} songT={window.start} />}
         </AbsoluteFill>
       )}
-      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={firstVocal(song) - 8} loopK={loopK} />
+      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={titleExit(song) + 1} loopK={loopK} />
       {!(process.env.REMOTION_OFF ?? '').includes('grain') && <Grain frame={frame} W={W} H={H} />}
     </AbsoluteFill>
   );
@@ -85,6 +94,9 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
 const brightness = (dawn: number) => smooth(clamp01((dawn - 0.3) / 0.3));
 
 const firstVocal = (song: SongData) => (song.lines.length ? song.lines[0].start : 12);
+// The title holds the open until 9 s before the first word, but always for at least 6 s (a song that starts
+// singing early still gets its title, clear before the first caption).
+const titleExit = (song: SongData) => Math.max(firstVocal(song) - 9, 6);
 
 // Image plates (optional): each shows over its window with a 0.8 s dissolve at either end.
 const platesAt = (song: SongData, t: number) =>

@@ -26,6 +26,24 @@ const BASE: Record<Kind, SceneState> = {
   outro: { dawn: 1.0, zoom: 1.02, pan: -0.15, rays: 0.45, motes: 0.5, path: 0.6, sat: 1.0, vignette: 0.42, birds: 1 },
 };
 
+// The lighthouse world reads the same fields differently (see Lighthouse.tsx): dawn is the lamp, rays the beam,
+// path its reflection, motes the spray, birds the stars. The lamp stays dark until the first chorus lights it;
+// LIT is the verse and pre-chorus once it has been lit.
+const LIGHTHOUSE: Record<Kind, SceneState> = {
+  intro: { dawn: 0.0, zoom: 1.0, pan: -0.15, rays: 0, motes: 0.3, path: 0, sat: 0.9, vignette: 0.55, birds: 1 },
+  verse: { dawn: 0.0, zoom: 1.03, pan: 0.0, rays: 0, motes: 0.45, path: 0, sat: 0.92, vignette: 0.5, birds: 0.9 },
+  pre: { dawn: 0.2, zoom: 1.07, pan: 0.05, rays: 0, motes: 0.55, path: 0.3, sat: 0.95, vignette: 0.46, birds: 0.8 },
+  chorus: { dawn: 1.0, zoom: 1.08, pan: 0.0, rays: 0.75, motes: 0.9, path: 1, sat: 1.05, vignette: 0.36, birds: 0.6 },
+  break: { dawn: 0.7, zoom: 1.03, pan: 0.3, rays: 0.3, motes: 0.6, path: 0.6, sat: 1.0, vignette: 0.45, birds: 0.8 },
+  bridge: { dawn: 0.85, zoom: 1.85, pan: 0.0, rays: 0.12, motes: 0.15, path: 0.6, sat: 0.82, vignette: 0.68, birds: 0.4 },
+  final: { dawn: 1.0, zoom: 1.06, pan: 0.0, rays: 1.0, motes: 1.2, path: 1, sat: 1.1, vignette: 0.3, birds: 0.5 },
+  outro: { dawn: 0.9, zoom: 1.0, pan: -0.1, rays: 0, motes: 0.35, path: 0.8, sat: 0.95, vignette: 0.5, birds: 1 },
+};
+const LIT: Partial<Record<Kind, SceneState>> = {
+  verse: { dawn: 0.55, zoom: 1.03, pan: 0.0, rays: 0.25, motes: 0.5, path: 0.55, sat: 0.95, vignette: 0.46, birds: 0.8 },
+  pre: { dawn: 0.75, zoom: 1.12, pan: 0.05, rays: 0.4, motes: 0.65, path: 0.7, sat: 1.0, vignette: 0.42, birds: 0.7 },
+};
+
 // Transitions chosen for each moment (0.5 to 0.8 s, per TRANSITIONS.md), keyed by the kind being entered.
 export type TransitionKind = 'dawn-breath' | 'road-light' | 'sunburst' | 'ink-wash' | 'drift' | 'breath-out' | 'impact' | 'settle';
 export const TRANSITION: Record<Kind, { kind: TransitionKind; dur: number }> = {
@@ -50,7 +68,10 @@ export const buildTimeline = (song: SongData): Timeline => {
   const bounds = boundaries(song);
   const kinds = song.sections.map(kindOf);
   const n = song.sections.length;
+  const lighthouse = song.realm.world === 'lighthouse';
+  const firstChorus = kinds.findIndex((k) => k === 'chorus' || k === 'final');
   const states = kinds.map((k, i) => {
+    if (lighthouse) return { ...((firstChorus >= 0 && i > firstChorus && LIT[k]) || LIGHTHOUSE[k]) };
     const s = { ...BASE[k] };
     // Later verses and breaks sit higher in the morning than earlier ones.
     if (k === 'verse' || k === 'pre' || k === 'break') s.dawn = Math.min(0.9, s.dawn + 0.3 * (i / n));

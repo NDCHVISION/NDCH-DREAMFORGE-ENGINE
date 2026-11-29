@@ -68,7 +68,7 @@ export type Kind = 'intro' | 'verse' | 'pre' | 'chorus' | 'break' | 'bridge' | '
 export const kindOf = (s: Section): Kind => {
   const n = s.name.toLowerCase();
   if (/final/.test(n) && /chorus/.test(n)) return 'final';
-  if (/pre/.test(n)) return 'pre';
+  if (/pre|build/.test(n)) return 'pre'; // a Build rises into the final chorus the way a pre-chorus does
   if (/chorus|hook/.test(n)) return 'chorus';
   if (/bridge/.test(n)) return 'bridge';
   if (/intro/.test(n)) return 'intro';

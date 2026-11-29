@@ -28,7 +28,7 @@ type Role = 'youtube' | 'vertical' | 'cut3m' | 'short';
 const SPEC: Record<Role, { w: number; h: number; from: number; to: number; gate: 'full' | 'short' }> = {
   youtube: { w: 1920, h: 1080, from: 0, to: song.duration, gate: 'full' },
   vertical: { w: 1080, h: 1920, from: 0, to: song.duration, gate: 'full' },
-  cut3m: { w: 1080, h: 1920, from: 0, to: release.cut3m?.end ?? 179, gate: 'short' },
+  cut3m: { w: 1080, h: 1920, from: release.cut3m?.start ?? 0, to: release.cut3m?.end ?? 179, gate: 'short' },
   short: { w: 1080, h: 1920, from: song.shortWindow.start, to: song.shortWindow.end, gate: 'short' },
 };
 const c = (area: string, n: string, level: Check['level'], detail: string): Check => ({ area, name: n, level, detail });
@@ -79,11 +79,22 @@ for (const role of ['youtube', 'vertical', 'cut3m', 'short'] as const) {
   checks.push(...checkVideo(resolve(v), SPEC[role].gate, post).map((x) => ({ ...x, area: `${role} video` })), ...checkRealmsVideo(resolve(v), role));
 }
 
+// The by-eye checks, worded from this realm's own data: its beat, its first hook line and its corner mark.
+const beatHz = /([\d.]+) Hz/.exec(song.realm.subtitle ?? '')?.[1];
+const hooks: string[] = (song.realm.hook ?? []).map((h: string) => h.toLowerCase());
+const hookLine = song.lines.find((l: { text: string }) => words(l.text).some((w) => hooks.includes(w)));
+const mark = song.realm.mark ?? {};
+const shade = (f?: string) => (f ?? '').match(/flat_(\w+)\.svg/)?.[1] ?? 'gold';
+const markLine = mark && mark.bright && mark.bright !== mark.dark && (mark.brightFrom ?? 0) < song.duration
+  ? `The corner mark stays visible all through, including after it turns ${shade(mark.bright)} at ${fmt(mark.brightFrom)}.`
+  : `The corner mark stays visible all through (${shade(mark.dark)} throughout).`;
 MANUAL.splice(0, MANUAL.length,
   'Watch the full vertical once on a phone, with headphones, start to finish.',
-  'One-earbud test: the 9 Hz beat disappears with one earbud out.',
-  'The hook captions ("Begin again", from 2:27) read at arm\'s length on the bright sky, and so do the dimmed words.',
-  'The corner mark is visible in the last minute (cream on the gold sky).',
+  `One-earbud test: the ${beatHz ? `${beatHz} Hz ` : ''}beat disappears with one earbud out.`,
+  hookLine
+    ? `The hook captions ("${hookLine.text}", from ${fmt(hookLine.start)}) read at arm's length, and so do the dimmed words.`
+    : 'The hook captions read at arm\'s length, and so do the dimmed words.',
+  markLine,
   'Look at the covers at thumbnail size (about 200 px wide).',
 );
 const report = renderReport(`${label(post)} ${post.title}`, checks);

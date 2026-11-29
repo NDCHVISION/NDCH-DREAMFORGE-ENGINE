@@ -33,7 +33,7 @@ test('REALMS: binaural line, hashtags everywhere, no hearts, no cadence promises
   const realms = loadPosts(REALMS_DIR);
   assert.ok(realms.length >= 1 && realms.every((p) => p.series === 'realms'));
   assert.equal(findPost([...loadPosts(), ...realms], 'realms 4')?.title, 'GENESIS');
-  const p = structuredClone(realms[0]);
+  const p = structuredClone(realms.find((r) => r.title === 'GENESIS')!); // the tamper below edits Genesis's own beat line
   assert.deepEqual(validatePost(p), []);
   p.platforms.instagram.caption = p.platforms.instagram.caption.replace('💪', '❤️').replace('DreamForge binaural · 9 Hz alpha', 'binaural');
   p.platforms.tiktok.caption = p.platforms.tiktok.caption.replace(/ #.*/, ' New realm every week.');

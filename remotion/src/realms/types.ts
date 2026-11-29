@@ -56,7 +56,10 @@ export type RealmConfig = {
   // before the sky turns gold. The full beveled emblem (logo) stays on the title card only.
   mark?: { dark?: string; bright?: string; brightFrom?: number; fade?: number; opacity?: number } | false;
   // Release audio: gain on the finished mix (song + bed) and the under-3:00 cut for Reels, TikTok and Facebook.
-  release?: { gainDb?: number; cut3m?: { end: number; fade: number } };
+  // cut3m runs from `start` (default 0) to `end`, with `fade` seconds out (0 = a hard end on the song's own ending).
+  release?: { gainDb?: number; cut3m?: { start?: number; end: number; fade: number }; shortFade?: number };
+  // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night).
+  world?: 'dawn' | 'lighthouse';
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
   look?: Look;
   // Which brand colours lead this realm (documentation for the palette above; the palette is what renders).

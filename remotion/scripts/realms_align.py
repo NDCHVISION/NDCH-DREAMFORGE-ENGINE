@@ -9,7 +9,10 @@ model, so nothing else is downloaded). Sung vocals over a band are hard for any 
 1. The whole song is aligned once.
 2. Any section listed in `mv/sections.json` ({"Verse 2": 90.7, ...}, seconds) is re-aligned inside its own window,
    from that start to the next section's start. Use this to fix a section the preview shows drifting.
-3. Words the dictionary lacks get times interpolated from their neighbours.
+3. A section the aligner can't place (a long sung chorus often fails) can be placed by hand instead:
+   {"Chorus 2": {"start": 165.8, "end": 193.0}} spreads its lines evenly over that span, and an optional
+   "lines": [165.8, 169.2, ...] gives each line's start. Words are spread over their line by length.
+4. Words the dictionary lacks get times interpolated from their neighbours.
 
 Needs: pip install pocketsphinx, and ffmpeg on PATH.
 """
@@ -27,8 +30,12 @@ from pathlib import Path
 from pocketsphinx import Decoder
 
 SR = 16000
+BEAM = (1e-80, 1e-60)
 SKIP = {"<sil>", "<s>", "</s>", "(NULL)", "[NOISE]"}
 INSTRUMENTAL = re.compile(r"intro|instrumental|break|interlude|solo|outro|end", re.I)
+# A bracket line names a new section only when it starts with a section word; anything else ("[Sea wind, low cello
+# drone]", "[Soft spoken]") is a production note on the section above, as Suno lyric sheets write them.
+SECTION = re.compile(r"^(intro|verse|pre|post|chorus|final|bridge|build|hook|refrain|outro|break|instrumental|interlude|solo|drop|end)\b", re.I)
 
 
 def norm(word: str) -> str:
@@ -43,6 +50,10 @@ def parse_sheet(text: str):
         if not line:
             continue
         tag = re.match(r"^\[(.+?)\]$", line)
+        if tag and sections and not SECTION.match(tag.group(1).strip()):
+            sec = sections[-1]
+            sec["note"] = f"{sec['note']}; {tag.group(1).strip()}" if sec["note"] else tag.group(1).strip()
+            continue
         if tag:
             name = tag.group(1)
             label = name.split(":")[0].strip()
@@ -67,12 +78,15 @@ def decode_wav(song: Path) -> bytes:
 def align(pcm: bytes, t0: float, t1: float, tokens: list[str], dec_words: set[str]):
     """Align tokens within [t0, t1). Returns a time pair per token (None when unaligned)."""
     known = [t for t in tokens if t in dec_words]
-    d = Decoder(samprate=SR, bestpath=False)
+    d = Decoder(samprate=SR, bestpath=False, beam=BEAM[0], wbeam=BEAM[1], pbeam=BEAM[0])
     d.set_align_text(" ".join(known))
     a, b = int(t0 * SR) * 2, int(t1 * SR) * 2
     d.start_utt()
     d.process_raw(pcm[a:b], full_utt=True)
     d.end_utt()
+    if d.hyp() is None:
+        # The grammar never reached its end inside this window (a word sung past it, or too unclear to place).
+        return [None] * len(tokens)
     segs = [(re.sub(r"\(\d+\)$", "", s.word), t0 + s.start_frame / 100, t0 + (s.end_frame + 1) / 100) for s in d.seg()]
     segs = [s for s in segs if s[0] not in SKIP]
     out: list = [None] * len(tokens)
@@ -85,6 +99,60 @@ def align(pcm: bytes, t0: float, t1: float, tokens: list[str], dec_words: set[st
         if j < len(segs):
             out[i] = (round(segs[j][1], 2), round(segs[j][2], 2))
             j += 1
+    return out
+
+
+def sequential(pcm: bytes, duration: float, sections, flat, dec_words):
+    """Place each section in turn. Forced alignment only completes once the window holds the section's last word,
+    so the shortest window that completes ends at the section's true end: grow it 2 s at a time from the cursor."""
+    times: list = [None] * len(flat)
+    cursor = 0.0
+    for si in range(len(sections)):
+        idx = [i for i, f in enumerate(flat) if f[0] == si]
+        if not idx:
+            continue
+        toks = [flat[i][4] for i in idx]
+        known = sum(t in dec_words for t in toks)
+        best = [None] * len(toks)
+        t1 = cursor + max(4.0, 0.3 * len(toks))
+        while True:
+            sub = align(pcm, max(0.0, cursor - 0.3), min(duration, t1), toks, dec_words)
+            if sum(t is not None for t in sub) >= 0.9 * known:
+                best = sub
+                break
+            if t1 >= duration or t1 - cursor > 150:
+                break
+            t1 += 2.0
+        for i, t in zip(idx, best):
+            times[i] = t
+        placed = [t for t in best if t is not None]
+        if placed:
+            cursor = placed[-1][1]
+        print(f"  {sections[si]['name']:<14} {len(placed)}/{len(toks)} words, {placed[0][0] if placed else 0:6.1f}-{cursor:6.1f} s", file=sys.stderr)
+    return times
+
+
+def place(start: float, end: float, lines: list[list[str]], line_starts=None):
+    """Times for a hand-placed section: each line from its start to the next, words weighted by length."""
+    n = len(lines)
+    if not line_starts:
+        weight = [sum(len(w) + 2 for w in l) for l in lines]
+        total = sum(weight)
+        line_starts, acc = [], start
+        for w in weight:
+            line_starts.append(acc)
+            acc += (end - start) * w / total
+    bounds = list(line_starts) + [end]
+    out = []
+    for i, words in enumerate(lines):
+        a, b = bounds[i], bounds[i + 1]
+        sung = a + (b - a) * 0.88  # a short breath before the next line
+        weight = [len(w) + 1 for w in words]
+        total, acc = sum(weight), a
+        for w in weight:
+            step = (sung - a) * w / total
+            out.append((round(acc, 2), round(acc + step * 0.92, 2)))
+            acc += step
     return out
 
 
@@ -133,25 +201,52 @@ def main(track_dir: str) -> None:
                     dec_words.add(tok)
                 flat.append((si, li, wi, raw, tok))
 
-    times = align(pcm, 0, duration, [f[4] for f in flat], dec_words)
+    # Section names, numbered from the second time a name repeats ("Chorus", "Chorus 2"), as sections.json uses them.
+    names, seen = [], {}
+    for sec in sections:
+        seen[sec["name"]] = seen.get(sec["name"], 0) + 1
+        names.append(sec["name"] if seen[sec["name"]] == 1 else f"{sec['name']} {seen[sec['name']]}")
+    def start_of(v):
+        return float(v["start"]) if isinstance(v, dict) else float(v)
+
+    for key in overrides:
+        if key not in names:
+            print(f"sections.json: no section named {key!r} (sections: {', '.join(names)})", file=sys.stderr)
+
+    sung = [si for si, sec in enumerate(sections) if sec["lines"]]
+    if all(names[si] in overrides for si in sung):
+        # Every sung section has a start: align each inside its own window (a little either side), never the whole song.
+        times = [None] * len(flat)
+    else:
+        times = align(pcm, 0, duration, [f[4] for f in flat], dec_words)
+        if sum(t is not None for t in times) < 0.5 * len(times):
+            # Whole-song alignment failed (long songs often do): place each section in turn.
+            times = sequential(pcm, duration, sections, flat, dec_words)
 
     # Re-align sections given a start in sections.json, each inside its own window.
-    names = [f"{s['name']}" for s in sections]
-    for key, start in overrides.items():
-        if key not in names:
-            print(f"sections.json: no section named {key!r}", file=sys.stderr)
+    for si, key in enumerate(names):
+        if key not in overrides:
             continue
-        si = names.index(key)
         idx = [i for i, f in enumerate(flat) if f[0] == si]
         if not idx:
             continue
-        nxt = next((overrides[n] for n in names[si + 1 :] if n in overrides), None)
+        if isinstance(overrides[key], dict):
+            o = overrides[key]
+            words = [[flat[i][3] for i in idx if flat[i][1] == li] for li in range(len(sections[si]["lines"]))]
+            for i, t in zip(idx, place(float(o["start"]), float(o["end"]), words, o.get("lines"))):
+                times[i] = t
+            print(f"  {key:<16} placed {o['start']:6.1f}-{o['end']:6.1f} s", file=sys.stderr)
+            continue
+        start = start_of(overrides[key])
+        nxt = next((start_of(overrides[n]) for n in names[si + 1 :] if n in overrides), None)
         if nxt is None:
             later = [times[i] for i, f in enumerate(flat) if f[0] > si and times[i] is not None]
             nxt = later[0][0] - 0.1 if later else duration
-        sub = align(pcm, float(start), float(nxt), [flat[i][4] for i in idx], dec_words)
+        sub = align(pcm, max(0.0, start - 1.5), min(duration, float(nxt) + 1.0), [flat[i][4] for i in idx], dec_words)
         for i, t in zip(idx, sub):
             times[i] = t
+        got = [t for t in sub if t is not None]
+        print(f"  {key:<16} {len(got)}/{len(idx)} words {got[0][0] if got else 0:6.1f}-{got[-1][1] if got else 0:6.1f} s", file=sys.stderr)
 
     times = fill_gaps(times, 0.0, duration)
 
