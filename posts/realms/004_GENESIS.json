@@ -1,0 +1,46 @@
+{
+  "posting": "004",
+  "title": "GENESIS",
+  "series": "realms",
+  "emoji": "🌅",
+  "status": "draft",
+  "cover": {
+    "vertical": "assets/covers/REALMS_004_GENESIS_vertical.jpg",
+    "horizontal": "assets/covers/REALMS_004_GENESIS_horizontal.jpg"
+  },
+  "note": "Not released; v2 waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:00-2:59, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "alt_text": "A painted landscape at dawn: a gold sun rises over layered hills while a winding path lights up one stone at a time. The lyrics appear word by word, and the hook reads Begin again, begin again. NDCH REALMS 004, GENESIS.",
+  "location": {
+    "name": "Newgrange",
+    "why": "Once a year the winter-solstice sunrise climbs the stone passage and lights the inner chamber: the year begins again with one beam of light.",
+    "search": [
+      "Brú na Bóinne",
+      "Newgrange Visitor Centre",
+      "County Meath, Ireland"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "REALMS 004 | GENESIS · Begin Again 🎧 #NDCHRealms #BeginAgain",
+      "description": "🎧 Best with headphones.\n\nBegin again, begin again.\nI am allowed to start.\n\nA gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.\n\n—\nNDCH REALMS · 004 · GENESIS · Begin Again\nDreamForge binaural · 9 Hz alpha · best with headphones. Left ear 285 Hz, right ear 294 Hz: each ear hears its own tone, so phone speakers blend them away.\n\n#NDCH #NDCHRealms #BeginAgain #Genesis #BinauralBeats",
+      "pinned_comment": "Headphones on. What are you beginning again? 💪"
+    },
+    "instagram": {
+      "caption": "🎧 Headphones on.\n\nBegin again, begin again.\nI am allowed to start.\n\nOne honest step, then the next. 💪\n\n—\nNDCH REALMS · 004 · GENESIS\nDreamForge binaural · 9 Hz alpha · best with headphones.\n\n#NDCH #NDCHRealms #BeginAgain #binauralbeats #newbeginnings",
+      "first_comment": "What are you beginning again? Say it here. 💪"
+    },
+    "tiktok": {
+      "caption": "REALMS 004| GENESIS\n\nOne honest step, then the next. 🎧 #NDCHRealms #BeginAgain #binauralbeats #newbeginnings",
+      "first_comment": "Headphones on: DreamForge binaural · 9 Hz alpha. What are you beginning again? 💪"
+    },
+    "facebook": {
+      "title": "BEGIN AGAIN · NDCH REALMS 004 · GENESIS",
+      "description": "🎧 Best with headphones.\n\nBegin again, begin again. I am allowed to start.\n\nA gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.\n\nDreamForge binaural · 9 Hz alpha · best with headphones.\n\n#NDCH #NDCHRealms #BeginAgain",
+      "first_comment": "What are you beginning again? Say it here. 💪"
+    }
+  },
+  "binaural": {
+    "protocol": "DreamForge",
+    "key_lock": false
+  }
+}

@@ -1,8 +1,10 @@
 # REALMS 004 · GENESIS ("Begin Again")
 
+> **Release slot 004.** Produced ahead of its turn. Do not post until 001, 002 and 003 are released. Every title card, file and caption says 004. See `realms/README.md` → Release order.
+
 > **Binaural:** DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha, "Alpha Lift") · bed 18 LU under the song · headphones only
 
-This is the first REALMS song handed to Duet, and the suggested opener for the series. Its message is starting over without needing the whole plan first, which suits a launch.
+This is the first REALMS song handed to Duet, made early as a pilot. It releases in slot 004, after Abundance, Sovereign and Infinite Mind.
 
 ## The take
 
@@ -26,7 +28,7 @@ The hook is "Begin again, begin again / I am allowed to start".
 
 **Protocol: DreamForge.** Left 285 Hz, right 294 Hz, a 9 Hz beat, mixed 18 LU under the song. The owner approved it.
 
-- **Why this protocol.** The song's core lines ("I am allowed to start", "I can be a beginner and still be whole") are about worth and identity, which is what DreamForge covers. Its slow 9 Hz beat also settles under the relaxed 104 BPM groove. NeuroBlade (16 Hz) was tried as well and passed, but it sounds busier on this track, so it's better kept for a high-drive realm.
+- **Why this protocol.** The song's core lines ("I am allowed to start", "I can be a beginner and still be whole") are about starting to make something new. DreamForge's listed effect is "creativity and emotional resonance" (see `lib/binaural.ts`), which fits. Its slow 9 Hz beat also settles under the relaxed 104 BPM groove. NeuroBlade (16 Hz) was tried as well and passed, but it sounds busier on this track, which suits NeuroBlade's listed effect, "persuasive power and verbal speed", better than this song.
 - **Key lock.** The detector couldn't settle on a key (D# major vs A# major, margin 0.01), so the protocol base of 285 Hz was kept.
 - **Trial result (2026-11-29).** Every check passed:
   - tones exact, beat 9 Hz
@@ -48,6 +50,8 @@ mv renders/realms/TEST_DreamForge_binaural.wav renders/realms/REALMS_004_GENESIS
 There is no `posts/` file for REALMS yet. When one is created, record the protocol there as `"binaural": { "protocol": "DreamForge" }`, and the copy must include a headphones line (for example "Best with headphones.").
 
 ## Notes for Duet
+
+- **Render v2 orders:** see `DUET_ORDERS.md` (review of render v1, 2026-11-29).
 
 - **Master audio.** This is the master: a FLAC of the Suno WAV, the owner's chosen take. The binaural tool reads FLAC directly.
 - **Length.** The song runs 3:27, so the Short, Reels and TikTok versions need an under-3:00 cut. The bridge (nearly a cappella) and the final chorus (where the missing beat lands) are the parts to keep.
