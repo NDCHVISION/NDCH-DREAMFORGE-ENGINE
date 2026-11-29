@@ -28,7 +28,7 @@ The hook is "Begin again, begin again / I am allowed to start".
 
 **Protocol: DreamForge.** Left 285 Hz, right 294 Hz, a 9 Hz beat, mixed 18 LU under the song. The owner approved it.
 
-- **Why this protocol.** The song's core lines ("I am allowed to start", "I can be a beginner and still be whole") are about worth and identity, which is what DreamForge covers. Its slow 9 Hz beat also settles under the relaxed 104 BPM groove. NeuroBlade (16 Hz) was tried as well and passed, but it sounds busier on this track, so it's better kept for a high-drive realm.
+- **Why this protocol.** The song's core lines ("I am allowed to start", "I can be a beginner and still be whole") are about starting to make something new. DreamForge's listed effect is "creativity and emotional resonance" (see `lib/binaural.ts`), which fits. Its slow 9 Hz beat also settles under the relaxed 104 BPM groove. NeuroBlade (16 Hz) was tried as well and passed, but it sounds busier on this track, which suits NeuroBlade's listed effect, "persuasive power and verbal speed", better than this song.
 - **Key lock.** The detector couldn't settle on a key (D# major vs A# major, margin 0.01), so the protocol base of 285 Hz was kept.
 - **Trial result (2026-11-29).** Every check passed:
   - tones exact, beat 9 Hz

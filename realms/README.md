@@ -20,7 +20,7 @@ Production does not follow that order. Songs are made whenever their takes are r
 
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **001** | Abundance | — | — | — | **Next to release.** Waiting for the owner's pick. |
+| **001** | Abundance | ✅ 2026-11-29 | — | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
 | 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
 | 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
@@ -59,7 +59,12 @@ Production does not follow that order. Songs are made whenever their takes are r
    - whether the song ends softly or is cut off
    - **flavor**: how much the timbre changes from one 8-second section to the next, so an arrangement that moves wins a close call
 5. **Pick.** The best take per realm, or the owner's pick when he has one.
-6. **Binaural bed.** Choose a protocol per realm (see `FREQ_AUDIO.md`) and run `npm run freq:binaural`. Every check must pass.
+6. **Binaural bed.** Choose a protocol per realm (see `FREQ_AUDIO.md`) and run `npm run freq:binaural`. Every check must pass. Match the song to each protocol's listed effect in `lib/binaural.ts`:
+   - **Lucid Commander** (14.5 Hz): verbal clarity
+   - **NeuroBlade** (16 Hz): persuasive power and verbal speed
+   - **DreamForge** (9 Hz): creativity and emotional resonance
+   - **Core Reboot** (7.83 Hz): calm responsiveness and listening
+   - **Phoenix Coil** (2 Hz): emotional release
 7. **Hand off.** Each pick gets a folder under `tracks/` holding the song, `lyrics.txt`, `style.txt` and `SONG.md`.
 
 ## Labeling
@@ -74,6 +79,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 
 | # | Realm | Binaural | Left / right | Beat |
 | --- | --- | --- | --- | --- |
+| 001 | Abundance | DreamForge | 293.665 / 302.665 Hz (key-locked to A# major) | 9 Hz (alpha) |
 | 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to A minor) | 7.83 Hz (theta) |
 | 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
 
@@ -81,7 +87,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 
 | # | Realm | Take | Length | Score | Lyrics heard | Flavor | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 001 | Abundance | — | | | | | waiting for the owner's favorites |
+| 001 | Abundance | `aade0467` | 4:58 | 90.4 | 99% | 0.43 | owner's favourite (PERP); binaural DreamForge; series opener; see `tracks/001_ABUNDANCE` |
 | 002 | Sovereign | `e645755b` | 5:23 | 85.8 | 96% | 0.43 | owner's pick (PERP 1); binaural Core Reboot; see `tracks/002_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |

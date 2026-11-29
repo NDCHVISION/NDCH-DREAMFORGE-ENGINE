@@ -1,0 +1,95 @@
+{
+  "song": "realms/tracks/001_ABUNDANCE/songs/abundance_aade0467_4m58.flac",
+  "out": "(trial, not committed)",
+  "bed": "(trial, not committed)",
+  "spec": {
+    "beat_hz": 9,
+    "base_hz": 293.665,
+    "left_hz": 293.665,
+    "right_hz": 302.665,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": true,
+    "source": "protocol DreamForge"
+  },
+  "key": {
+    "detected": {
+      "tonic": 10,
+      "mode": "major",
+      "name": "A# major",
+      "score": 0.6929079085829352,
+      "runner_up": "F major",
+      "margin": 0.03459863017073417
+    },
+    "protocol_base_hz": 285,
+    "locked_to": "D4 (293.665 Hz)"
+  },
+  "duration_s": 298.28,
+  "song_lufs": -15.7,
+  "bed_target_lufs": -33.7,
+  "bed_lufs": -33.7,
+  "mix_lufs": -15.7,
+  "mix_true_peak_dbtp": -2.8,
+  "song_true_peak_dbtp": -3,
+  "measured": {
+    "bed_left_hz": 293.665,
+    "bed_right_hz": 302.665,
+    "null_left_hz": 293.665,
+    "null_right_hz": 302.665,
+    "null_beat_hz": 9,
+    "null_cross_db": -169.0731
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "293.665 Hz (spec 293.665)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "302.665 Hz (spec 302.665)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "293.665 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "302.665 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "9 Hz (spec 9)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -169.1 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed 0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-33.7 LUFS (target -33.7, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-15.7 \u2192 -15.7 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -2.8 dBTP (song -3.0)"
+    }
+  ],
+  "ok": true
+}

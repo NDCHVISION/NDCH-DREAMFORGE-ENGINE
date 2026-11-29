@@ -27,7 +27,7 @@ Of the 12 takes (6 Perplexity, 6 ChatGPT), the ChatGPT ones ran 7:03–7:19, too
 
 **Protocol: Core Reboot.** Left 246.942 Hz, right 254.772 Hz, a 7.83 Hz beat, mixed 18 LU under the song. The owner approved it.
 
-- **Why this protocol.** The song is about steadiness and release ("I do not chase it", "breathe in, slow", "what is not, I let it go"), which is what Core Reboot covers. The slow theta beat sits under the 68 BPM heartbeat pulse. It also gives the series range, since Genesis uses DreamForge.
+- **Why this protocol.** The song is about steadiness and release ("I do not chase it", "breathe in, slow", "what is not, I let it go"), Core Reboot's listed effect is "calm responsiveness and listening" (see `lib/binaural.ts`), the steady, responsive state the song describes. The slow theta beat sits under the 68 BPM heartbeat pulse. It also gives the series range, since Genesis uses DreamForge.
 - **Key lock.** The song's key was detected as A minor, so the 250 Hz base was moved to B3 (246.942 Hz), a note in the scale. That is why the tones differ slightly from the protocol's nominal 250 / 257.83 Hz.
 - **DreamForge** (L 293.7 / R 302.7 Hz, 9 Hz) was also trialled and passed every check. It was not chosen.
 - **Trial result (2026-11-29).** Every check passed:

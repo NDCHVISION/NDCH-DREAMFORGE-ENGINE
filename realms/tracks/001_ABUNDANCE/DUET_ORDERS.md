@@ -1,0 +1,54 @@
+# REALMS 001 · ABUNDANCE: render orders for Duet
+
+> **Release slot 001.** This is the series opener and the first REALMS video to post.
+
+**Label:** REALMS 001 · ABUNDANCE · Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha)
+
+Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applies from the first render:
+
+1. **Captions.** Soft dark shadow or outline on every word. Dimmed upcoming words at 60% opacity or more. Readable on a phone in every frame, especially over the bright glass and sunlight.
+2. **Loudness.** Bring the final mix (song + bed together) to -14 ±1 LUFS, with a true peak of -1 dBTP or lower. The master is at -15.7 LUFS, so apply about +1.7 dB (there is about 2.8 dB of headroom), then re-run the binaural checks.
+3. **Colour.** Encode `yuv420p` in TV range.
+4. **Watermark.** Use the flat mark from `assets/brand/flat/` at 64–96 px and about 80% opacity. This is a bright, sunlit song, so start with **cream** and use gold only on darker shots.
+5. **Title card.** "NDCH REALMS · 001 / THIS IS ABUNDANCE / ABUNDANCE", with the full gold emblem. Underneath: `DreamForge · 9 Hz alpha · 🎧 best with headphones`. As the series opener, it may hold about 1 s longer than the others.
+
+## Visual direction (suggested)
+
+The lyrics set the whole video in a glass conservatory or greenhouse at dawn.
+
+- **Intro:** rain on the glass, then light breaking through ("Light on the glass…").
+- **Verse 1:** close shots of seed envelopes labelled by hand and an open ledger on a workbench.
+- **Choruses:** the room opens up wide, and the plants have grown a little more each time.
+- **Bridge:** one voice and the harp; a quiet afternoon chair by the window.
+- **Final chorus:** the key lifts a whole step. Full morning light, everything in bloom, and the door opens outward.
+- **Outro:** seeds in open hands, then light on the glass.
+
+Show warm growth and craft. Never show money, cash or luxury goods.
+
+## Cuts
+
+The full song runs 4:58. Timings are from a transcription of the master.
+
+- **Reels, TikTok, Facebook (`_cut3m`):** run from **1:54 to 4:52 (2:58)**. That is verse 2 ("Someone's asking for what I know how to make…"), chorus 2, the guitar and harp break, the bridge ("What would I do with a free afternoon?"), "Open the door", the key-change final chorus, and the outro to "Abundance". End with a 2 s fade.
+- **Short (`_short`, 59 s):** run from **3:31 to 4:30**: "Save a little for the winter…", then "Open the door" (3:36), the key-change final chorus (3:42), and "Seeds in my hands, light on the glass, today I plant and today I plan". End with a 1.5 s fade.
+- **YouTube:** use the full 4:58.
+
+The captions in each cut must match the audio exactly.
+
+## Naming
+
+```
+REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_youtube.mp4
+REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical.mp4
+REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4
+REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4
+```
+
+## Before it ships
+
+- **Post kit:** `posts/realms/001_ABUNDANCE.json` with `"binaural": { "protocol": "DreamForge" }`. As the series opener, the copy may introduce REALMS in one line (for example "REALMS · 001. A song for each realm of a life."). No promises of what is coming or when.
+- **QC:** run `freq:qc`, or its REALMS equivalent, and post only on READY.
+- **By hand:**
+  - one full watch on a phone with headphones
+  - the one-earbud test (the beat should disappear)
+- **Review:** send v1 back for review before posting.
