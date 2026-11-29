@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FREQ_DIR, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
+import { FREQ_DIR, REALMS_DIR, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
 
 const dir = join(process.cwd(), 'posts', 'reels');
 
 test('every post kit file is valid', () => {
-  for (const d of [dir, FREQ_DIR])
+  for (const d of [dir, FREQ_DIR, REALMS_DIR])
     for (const f of readdirSync(d).filter((x) => x.endsWith('.json'))) {
       const p = JSON.parse(readFileSync(join(d, f), 'utf8')) as ReelPost;
       assert.deepEqual(validatePost(p, f), [], f);
@@ -29,13 +29,27 @@ test('FREQ tracks: own numbering, FREQ titles, YouTube and Instagram required', 
   assert.ok(validatePost(p).some((e) => e.includes('missing instagram')));
 });
 
+test('REALMS: binaural line, hashtags everywhere, no hearts, no cadence promises', () => {
+  const realms = loadPosts(REALMS_DIR);
+  assert.ok(realms.length >= 1 && realms.every((p) => p.series === 'realms'));
+  assert.equal(findPost([...loadPosts(), ...realms], 'realms 4')?.title, 'GENESIS');
+  const p = structuredClone(realms[0]);
+  assert.deepEqual(validatePost(p), []);
+  p.platforms.instagram.caption = p.platforms.instagram.caption.replace('💪', '❤️').replace('DreamForge binaural · 9 Hz alpha', 'binaural');
+  p.platforms.tiktok.caption = p.platforms.tiktok.caption.replace(/ #.*/, ' New realm every week.');
+  p.platforms.facebook.description += ' It may ease anxiety.';
+  const errs = validatePost(p);
+  for (const want of ['heart emoji', 'name the protocol and the beat', 'tiktok has no hashtags', 'posting cadence', 'health claim'])
+    assert.ok(errs.some((e) => e.includes(want)), want);
+});
+
 test('posting numbers are unique', () => {
   const nums = loadPosts().map((p) => p.posting);
   assert.equal(new Set(nums).size, nums.length);
 });
 
 test('POST_KIT.md is up to date (run: npm run posts -- --write)', () => {
-  assert.equal(readFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), 'utf8'), renderKit(loadPosts(), loadPosts(FREQ_DIR)));
+  assert.equal(readFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), 'utf8'), renderKit(loadPosts(), loadPosts(FREQ_DIR), undefined, loadPosts(REALMS_DIR)));
 });
 
 test('findPost matches by number or title', () => {

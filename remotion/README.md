@@ -58,11 +58,16 @@ What it does:
 - **Clean loop**: the last 0.7 s crossfades back to frame one, with no caption across the loop point
   (LOOPING.md).
 
-- **NDCH Realms branding** on every realm: the series line reads as `series` in `realm.json` ("NDCH REALMS"),
-  and the NDCH mark (`public/brand/ndch-logo.png`, gold with the black keyed out) sits above the title on the
-  open, then stays small and quiet in a corner the lyrics never use: bottom-right in 16:9, top-left in 9:16 (the sun rises through the centre).
-  On the Short it sits inline before "NDCH REALMS · 004 · GENESIS". `"logo": false` turns it off, or
-  `"logo": "brand/other.png"` swaps it.
+- **NDCH Realms branding** on every realm: the series line reads as `series` in `realm.json` ("NDCH REALMS").
+  The full emblem (`public/brand/ndch-logo.png`) appears only on the title card. After that a flat mark
+  (`public/brand/flat/`) stays small and quiet in a corner the lyrics never use: bottom-right in 16:9, top-left
+  in 9:16 (the sun rises through the centre). It is gold while the sky is dark and cross-fades to cream before
+  the sky turns gold (`realm.json` `mark`: `dark`, `bright`, `brightFrom` seconds, `fade`, `opacity`).
+  On the Short it sits inline before "NDCH REALMS · 004 · GENESIS". `"mark": false` turns it off.
+- **Title line**: `realm.json` `subtitle` sits small under the realm name on the open, for example
+  "DreamForge · 9 Hz alpha · 🎧 best with headphones".
+- **Readable captions on a bright sky**: every caption has a soft dark pool and shadow behind it that grows with
+  the scene's brightness, and the words not yet sung stay at 60% opacity or more once the sky is bright.
 
 ### Brand palette per realm
 
@@ -86,25 +91,33 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 1. **Time the lyrics.** `python remotion/scripts/realms_align.py realms/tracks/NNN_NAME` writes `mv/timing.json`.
    Needs `pip install pocketsphinx` and ffmpeg. If a section drifts in the preview, put its start time in
    `mv/sections.json` (for example `{"Verse 2": 90.6}`) and run it again.
-2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, its `look`, and the Short window
-   (`"short": {"start": <seconds of the payoff line to open on>, "bars": 10}`). Copy `004_GENESIS/mv/realm.json`
-   and change the palette and look, so the new realm doesn't read as Genesis recoloured.
+2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, its `look`, the Short window
+   (`"short": {"start": <seconds to open on>, "bars": 10}`, or `"end": <seconds>` for an exact length such as
+   59 s; both snap to the beat), the `subtitle`, the `mark`, and `release` (`gainDb` for the final mix and the
+   `cut3m` end and fade). Copy `004_GENESIS/mv/realm.json` and change the palette and look, so the new realm
+   doesn't read as Genesis recoloured.
 3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
    sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
 4. **Check it.** `npm run studio`, or stills:
    `npx remotion still src/index.ts RealmsMV out/check.png --frame=1700 --props='{"trackId":"NNN_NAME"}'`.
 5. **Prove it small first.** Render the Short (about 23 s, opens on the payoff) and the same window in 16:9 with
    `--frames=<start*30>-<end*30>` on `RealmsMV`, judge those, and only then render the whole song.
-6. **Render the picture**, muted:
-   `npm run realms:render -- out/NNN_youtube.mp4 --props='{"trackId":"NNN_NAME"}'`,
-   `npm run realms:vertical -- out/NNN_vertical.mp4 --props='{"trackId":"NNN_NAME"}'` and
-   `npm run realms:short -- out/NNN_short.mp4 --props='{"trackId":"NNN_NAME"}'`.
-7. **Add the release audio.** Build the binaural mix and name it as `realms/README.md` (Labeling) says, then put it
-   under each render untouched (only the AAC encode an MP4 needs):
-   `node scripts/realms-mux.mjs NNN_NAME full out/NNN_youtube.mp4 <mix>.wav <stem>_youtube.mp4`,
-   `node scripts/realms-mux.mjs NNN_NAME vertical out/NNN_vertical.mp4 <mix>.wav <stem>_vertical.mp4` and
-   `node scripts/realms-mux.mjs NNN_NAME short out/NNN_short.mp4 <mix>.wav <stem>_short.mp4`, where `<stem>` is
-   the mix's file name without `.wav`. The label itself goes in titles, descriptions and post copy, not on screen.
+6. **Render the picture masters**, muted and near-lossless (`--crf=12`), because one finishing encode follows:
+   `npm run realms:render -- out/NNN_full_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`,
+   `npm run realms:vertical -- out/NNN_vertical_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'` and
+   `npm run realms:short -- out/NNN_short_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`.
+7. **Finish each file** with the release audio:
+   `node scripts/realms-mux.mjs NNN_NAME <full|vertical|cut3m|short> <master>.mp4 <mix>.wav <stem>_<youtube|vertical|cut3m|short>.mp4`,
+   where `<stem>` is the mix's file name without `.wav` (`realms/README.md`, Labeling). `cut3m` is cut from the
+   vertical master (0:00 to `release.cut3m.end`, with a picture and sound fade). This one encode does everything
+   a platform needs: H.264 in standard video colour (yuv420p, TV range, BT.709, so phones neither wash out nor
+   crush the gold), the mix raised by `release.gainDb` to -14 LUFS, AAC 320 kbps at 48 kHz, and faststart.
+   The label itself goes in titles, descriptions and post copy, not on screen.
+8. **Release check**, from the repo root, on the exact files you will upload:
+   `npm run realms:qc -- NNN --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --short <…_short.mp4>`.
+   It runs the FREQ gate (loudness, true peak, AAC, binaural tones and ears, post copy, covers) plus frame size,
+   colour range, each cut's length and the captions against `lyrics.txt`, and writes `renders/realms/QC_REALMS_NNN.md`.
+   Post only on READY, after the by-hand list at its end.
 
 Render speed on a 4-core cloud box with software graphics: about 0.35 s a frame. Measured on Genesis: the 23 s
 Short took about 4 minutes, so a 3.5-minute song takes roughly 30 to 35 minutes. A desktop is faster; raise `--concurrency` to the core count.

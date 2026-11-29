@@ -2967,3 +2967,133 @@ What's fully in your hands this week? Say it here. 🕹️
 ```text
 A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title ALWAYS IN CONTROL, NDCH FREQ 011. The picture pushes in slowly and the gold breathes brighter while one line repeats: Calm, calculating, and always in control.
 ```
+
+# NDCH REALMS
+
+A 13-song series, one realm per track, from `posts/realms/*.json`. Each track names its binaural bed (realms/README.md, Labeling).
+
+| # | Realm | Status | YouTube | Location |
+| --- | --- | --- | --- | --- |
+| REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
+
+## REALMS 004 · GENESIS
+
+Status: draft
+
+Note: Not released; v2 waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:00-2:59, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+
+Binaural bed: protocol DreamForge · left 285 Hz / right 294 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
+
+Covers: `assets/covers/REALMS_004_GENESIS_vertical.jpg`, `assets/covers/REALMS_004_GENESIS_horizontal.jpg`
+
+Location tag: `Newgrange` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Brú na Bóinne` → `Newgrange Visitor Centre` → `County Meath, Ireland`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Once a year the winter-solstice sunrise climbs the stone passage and lights the inner chamber: the year begins again with one beam of light.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 004 | GENESIS · Begin Again 🎧 #NDCHRealms #BeginAgain
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Begin again, begin again.
+I am allowed to start.
+
+A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
+
+—
+NDCH REALMS · 004 · GENESIS · Begin Again
+DreamForge binaural · 9 Hz alpha · best with headphones. Left ear 285 Hz, right ear 294 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+#NDCH #NDCHRealms #BeginAgain #Genesis #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+Headphones on. What are you beginning again? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+Begin again, begin again.
+I am allowed to start.
+
+One honest step, then the next. 💪
+
+—
+NDCH REALMS · 004 · GENESIS
+DreamForge binaural · 9 Hz alpha · best with headphones.
+
+#NDCH #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
+```
+
+**First comment (pin it)**
+
+```text
+What are you beginning again? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 004| GENESIS
+
+One honest step, then the next. 🎧 #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on: DreamForge binaural · 9 Hz alpha. What are you beginning again? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+BEGIN AGAIN · NDCH REALMS 004 · GENESIS
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Begin again, begin again. I am allowed to start.
+
+A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
+
+DreamForge binaural · 9 Hz alpha · best with headphones.
+
+#NDCH #NDCHRealms #BeginAgain
+```
+
+**First comment**
+
+```text
+What are you beginning again? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A painted landscape at dawn: a gold sun rises over layered hills while a winding path lights up one stone at a time. The lyrics appear word by word, and the hook reads Begin again, begin again. NDCH REALMS 004, GENESIS.
+```
