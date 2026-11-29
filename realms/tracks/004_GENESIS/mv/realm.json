@@ -9,22 +9,27 @@
     "again"
   ],
   "seed": 4,
+  "brand": {
+    "hero": "gold",
+    "support": "black",
+    "note": "Creation: the world starts in near-black, gold light dawns and spreads through the song, bone lyrics, one crimson pulse on the final-chorus payoff."
+  },
   "palette": {
-    "night": "#1A1D3A",
-    "dusk": "#3B2F5E",
-    "horizon": "#F0A25C",
-    "sun": "#FFD98A",
-    "far": "#545274",
-    "mid": "#363B5C",
-    "near": "#23263F",
-    "ground": "#1A1B2C",
-    "accent": "#E9C46A"
+    "night": "#1A1A1A",
+    "dusk": "#2A1F17",
+    "horizon": "#C6A94F",
+    "sun": "#F3E3B5",
+    "far": "#4E3F2D",
+    "mid": "#312820",
+    "near": "#221C17",
+    "ground": "#1A1A1A",
+    "accent": "#C6A94F",
+    "skyHigh": "#4D3B24",
+    "light": "#F5F2EB",
+    "type": "#F5F2EB",
+    "hook": "#E8D08A",
+    "pulse": "#DC143C"
   },
-  "short": {
-    "start": 147.39,
-    "bars": 10
-  },
-  "images": [],
   "look": {
     "accents": "downbeats",
     "accentStrength": 0.8,
@@ -35,6 +40,16 @@
       "horizon": 0.66,
       "sunX": 0.5,
       "captionBottom": 0.42
+    },
+    "landscape": {
+      "horizon": 0.64,
+      "sunX": 0.6,
+      "captionBottom": 0.5
     }
-  }
+  },
+  "short": {
+    "start": 147.39,
+    "bars": 10
+  },
+  "images": []
 }

@@ -14,7 +14,16 @@ export type Palette = {
   near: string;
   ground: string;
   accent: string; // light, steps, rays (gold by default)
+  // Optional, so a realm can push the whole picture toward its brand colours instead of a stock sunrise.
+  skyHigh?: string; // top of the sky at full dawn (default a soft blue)
+  light?: string; // the brightest light near the sun and in transitions (default warm white)
+  type?: string; // lyric body colour (default bone #F5F2EB)
+  hook?: string; // hook words and echo lines (default house gold)
+  pulse?: string; // a rare accent for the one payoff hit, e.g. NDCH crimson; falls back to accent
 };
+
+// The NDCH brand colours a realm can draw from. See remotion/README.md (Brand palette per realm).
+export const BRAND = { black: '#1A1A1A', gold: '#C6A94F', bone: '#F5F2EB', crimson: '#DC143C' } as const;
 
 // How a realm moves and reads, so realms share the engine but not the look. Every field is optional.
 export type Look = {
@@ -41,6 +50,8 @@ export type RealmConfig = {
   short: { start: number; bars: number }; // the Short: a bar-locked window that loops cleanly
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
   look?: Look;
+  // Which brand colours lead this realm (documentation for the palette above; the palette is what renders).
+  brand?: { hero: keyof typeof BRAND; support: keyof typeof BRAND; guest?: string; note?: string };
 };
 
 export type SongData = {

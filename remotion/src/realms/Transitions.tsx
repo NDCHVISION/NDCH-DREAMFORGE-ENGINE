@@ -36,7 +36,7 @@ export const Transitions: React.FC<Props> = ({ tl, t, W, H, p, sunX, sunY, horiz
               <AbsoluteFill
                 key={x.at}
                 style={{
-                  background: `radial-gradient(70% 45% at ${sx} ${hy}, ${rgba(mix(p.horizon, '#FFF1D2', 0.5), 0.42 * bell)}, transparent 75%)`,
+                  background: `radial-gradient(70% 45% at ${sx} ${hy}, ${rgba(mix(p.horizon, (p.light ?? '#FFF1D2'), 0.5), 0.42 * bell)}, transparent 75%)`,
                 }}
               />
             );
@@ -47,7 +47,7 @@ export const Transitions: React.FC<Props> = ({ tl, t, W, H, p, sunX, sunY, horiz
                 key={x.at}
                 style={{
                   mixBlendMode: 'screen',
-                  background: `radial-gradient(circle at ${sx} ${((sunY / H) * 100).toFixed(1)}%, ${rgba('#FFF1D2', 0.55 * bell)} 0%, ${rgba(p.accent, 0.35 * bell)} ${(r * 0.4).toFixed(1)}%, transparent ${r.toFixed(1)}%)`,
+                  background: `radial-gradient(circle at ${sx} ${((sunY / H) * 100).toFixed(1)}%, ${rgba((p.light ?? '#FFF1D2'), 0.55 * bell)} 0%, ${rgba(p.accent, 0.35 * bell)} ${(r * 0.4).toFixed(1)}%, transparent ${r.toFixed(1)}%)`,
                 }}
               />
             );
@@ -93,15 +93,15 @@ export const Transitions: React.FC<Props> = ({ tl, t, W, H, p, sunX, sunY, horiz
             const fade = Math.exp(-since / 0.28);
             return (
               <AbsoluteFill key={x.at} style={{ mixBlendMode: 'screen' }}>
-                <AbsoluteFill style={{ background: rgba(mix(p.accent, '#FFF1D2', 0.4), 0.3 * fade) }} />
+                <AbsoluteFill style={{ background: rgba(mix(p.accent, (p.light ?? '#FFF1D2'), 0.4), 0.3 * fade) }} />
                 <svg width={W} height={H} style={{ position: 'absolute' }}>
-                  <circle cx={sunX} cy={sunY} r={unit * (0.08 + 1.1 * ring)} fill="none" stroke={rgba(p.accent, 0.7 * (1 - ring))} strokeWidth={unit * 0.012 * (1 - ring) + 1} />
+                  <circle cx={sunX} cy={sunY} r={unit * (0.08 + 1.1 * ring)} fill="none" stroke={rgba(p.pulse ?? p.accent, 0.8 * (1 - ring))} strokeWidth={unit * 0.012 * (1 - ring) + 1} />
                 </svg>
               </AbsoluteFill>
             );
           }
           case 'settle':
-            return <AbsoluteFill key={x.at} style={{ background: rgba(mix(p.sun, '#FFF1D2', 0.5), 0.22 * bell), mixBlendMode: 'soft-light' }} />;
+            return <AbsoluteFill key={x.at} style={{ background: rgba(mix(p.sun, (p.light ?? '#FFF1D2'), 0.5), 0.22 * bell), mixBlendMode: 'soft-light' }} />;
           default:
             return null;
         }

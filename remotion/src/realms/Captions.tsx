@@ -1,7 +1,7 @@
 import type React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { clamp01, easeOut } from './lib';
-import type { Line, Look, Word } from './types';
+import type { Line, Look, Palette, Word } from './types';
 import { theme } from '../theme';
 
 // Sung-lyric captions under the caption law (CAPTIONS.md): bold serif, at most 5 words a cue and 2 lines,
@@ -52,13 +52,15 @@ export const buildCues = (lines: Line[]): Cue[] => {
 const clean = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '');
 const show = (w: string) => w.replace(/[()]/g, '');
 
-type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; look?: Look; hide?: boolean };
+type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; look?: Look; palette?: Palette; hide?: boolean };
 
-export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, hide }) => {
+export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palette, hide }) => {
+  const body = palette?.type ?? theme.colors.text;
+  const gold = palette?.hook ?? theme.colors.gold;
   if (hide) return null;
   const active = cues.filter((c) => t >= c.start - 0.15 && t < c.end + c.fade);
   if (!active.length) return null;
-  const size = vertical ? 108 : 78;
+  const size = vertical ? 108 : 88;
   // On the vertical the words sit in the open sky above the hills, clear of the road and the platform UI.
   const cb = (vertical ? look?.vertical?.captionBottom : look?.landscape?.captionBottom) ?? (vertical ? 0.4 : 0.15);
   const bottom = `${(cb * 100).toFixed(1)}%`;
@@ -97,7 +99,7 @@ export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, hide 
               const now = t >= w.start - 0.04 && t < w.end + 0.08;
               const pop = easeOut((t - (w.start - 0.04)) / 0.18);
               const isHook = hook.includes(clean(w.w));
-              const color = c.echo ? theme.colors.gold : sung && isHook ? theme.colors.gold : theme.colors.text;
+              const color = c.echo ? gold : sung && isHook ? gold : body;
               return (
                 <span
                   key={i}

@@ -57,6 +57,21 @@ What it does:
 - **Clean loop**: the last 0.7 s crossfades back to frame one, with no caption across the loop point
   (LOOPING.md).
 
+### Brand palette per realm
+
+The NDCH colours are black `#1A1A1A`, gold `#C6A94F`, bone `#F5F2EB` and crimson `#DC143C` (`BRAND` in
+`src/realms/types.ts`). Each realm plays with them instead of using all four evenly:
+
+- One **hero** brand colour and one **support** brand colour, set in `realm.json` `brand`, plus at most one
+  **guest** colour that belongs to that realm alone.
+- Bone carries the lyrics (`palette.type`), black is the ground (never pure `#000`), and crimson is rare: only
+  `palette.pulse`, the one payoff hit. The impact ring into the final chorus uses it.
+- `palette.skyHigh` and `palette.light` replace the stock blue-sky sunrise, so a realm can stay inside its own colours.
+  The watercolour wash is luminance only, so it never adds colours the palette didn't ask for.
+
+Genesis: gold hero, black support, no guest. The world starts in near-black, gold light dawns and spreads through
+the song, and crimson appears once, on the final-chorus payoff.
+
 ### Per song: audio, lyric timing, `realm.json`
 
 From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt`):

@@ -177,9 +177,9 @@ export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
 const skyColors = (p: Palette, dawn: number) => {
   const d = clamp01(dawn);
   return {
-    top: mix(p.night, mix(p.dusk, '#5B6FA8', 0.5), d * 0.8),
-    mid: mix(p.dusk, mix(p.horizon, '#F6C98E', 0.3), d),
-    low: mix(mix(p.horizon, p.dusk, 0.45), mix(p.sun, '#FFF1D2', 0.4), d),
+    top: mix(p.night, mix(p.dusk, p.skyHigh ?? '#5B6FA8', 0.5), d * 0.8),
+    mid: mix(p.dusk, mix(p.horizon, p.light ?? '#F6C98E', 0.3), d),
+    low: mix(mix(p.horizon, p.dusk, 0.45), mix(p.sun, p.light ?? '#FFF1D2', 0.4), d),
   };
 };
 
@@ -194,7 +194,7 @@ const layerColor = (p: Palette, depth: number, dawn: number) => {
   const base = depth < 0.5 ? mix(p.far, p.mid, depth / 0.5) : mix(p.mid, p.near, (depth - 0.5) / 0.5);
   return mix(base, p.horizon, (0.42 * (1 - depth) + 0.04) * clamp01(dawn * 1.2));
 };
-const mistColor = (p: Palette, dawn: number) => mix(mix(p.dusk, p.far, 0.5), mix(p.horizon, '#FFF1D2', 0.35), clamp01(dawn));
+const mistColor = (p: Palette, dawn: number) => mix(mix(p.dusk, p.far, 0.5), mix(p.horizon, p.light ?? '#FFF1D2', 0.35), clamp01(dawn));
 
 const Rays: React.FC<{ live: Live; cx: number; cy: number; unit: number; color: string }> = ({ live, cx, cy, unit, color }) => {
   const n = 14;
@@ -343,11 +343,11 @@ const Paper: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H })
 // Watercolour wash: large, slow blooms of warmer and cooler pigment across the whole picture (fixed, not animated).
 const Wash: React.FC<{ seed: number; W: number; H: number }> = ({ seed, W, H }) => {
   const url = useBaked(
-    `wash${seed}`,
+    `washL${seed}`,
     noiseSvg(
       W,
       H,
-      `<feTurbulence type="fractalNoise" baseFrequency="${(0.0032 * 1920) / W} ${(0.0045 * 1080) / H}" numOctaves="4" seed="${seed + 21}"/><feColorMatrix type="matrix" values="1.3 0 0 0 -0.12  0 1.1 0 0 -0.1  0 0 0.8 0 0  0 0 0 0 0.75"/>`,
+      `<feTurbulence type="fractalNoise" baseFrequency="${(0.0032 * 1920) / W} ${(0.0045 * 1080) / H}" numOctaves="4" seed="${seed + 21}"/><feColorMatrix type="matrix" values="1.3 0 0 0 -0.12  1.3 0 0 0 -0.12  1.3 0 0 0 -0.12  0 0 0 0 0.75"/>`,
     ),
     W,
     H,

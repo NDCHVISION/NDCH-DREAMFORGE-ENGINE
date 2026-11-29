@@ -59,7 +59,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
       <World live={live} realm={song.realm} W={W} H={H} imageAt={imageAt} />
       <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, live.dawn)} horizon={g.horizon} />
-      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} hide={local > total - LOOP - 0.3} />
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} hide={local > total - LOOP - 0.3} />
       {hero ? (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={firstVocal(song) - 9} />
       ) : (
