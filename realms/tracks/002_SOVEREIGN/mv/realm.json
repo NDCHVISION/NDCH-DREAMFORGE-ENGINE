@@ -37,7 +37,7 @@
     "vertical": { "horizon": 0.6, "sunX": 0.66, "captionBottom": 0.3 },
     "landscape": { "horizon": 0.66, "sunX": 0.72, "captionBottom": 0.14 }
   },
-  "short": { "start": 236.0, "bars": 17, "end": 295.7 },
+  "short": { "start": 236.0, "bars": 16, "end": 292.196 },
   "images": [],
   "subtitle": "Core Reboot · 7.83 Hz theta · 🎧 best with headphones",
   "mark": {
@@ -50,6 +50,6 @@
   "release": {
     "gainDb": 1.1,
     "cut3m": { "start": 151.0, "end": 323.2, "fade": 0 },
-    "shortFade": 1.5
+    "shortFade": 0.9
   }
 }
