@@ -1,5 +1,5 @@
 {
-  "song": "realms/tracks/002_SOVEREIGN/songs/sovereign_e645755b_5m23.flac",
+  "song": "realms/tracks/002_SOVEREIGN/songs/sovereign_159e6d2d_7m05.flac",
   "out": "(trial, not committed)",
   "bed": "(trial, not committed)",
   "spec": {
@@ -14,30 +14,30 @@
   },
   "key": {
     "detected": {
-      "tonic": 9,
-      "mode": "minor",
-      "name": "A minor",
-      "score": 0.748293768205184,
-      "runner_up": "D minor",
-      "margin": 0.10063429564630388
+      "tonic": 2,
+      "mode": "major",
+      "name": "D major",
+      "score": 0.5420169010905896,
+      "runner_up": "G major",
+      "margin": 0.12214971854526607
     },
     "protocol_base_hz": 250,
     "locked_to": "B3 (246.942 Hz)"
   },
-  "duration_s": 323.2,
-  "song_lufs": -15.1,
-  "bed_target_lufs": -33.1,
-  "bed_lufs": -33.1,
-  "mix_lufs": -15,
-  "mix_true_peak_dbtp": -2.6,
-  "song_true_peak_dbtp": -2.6,
+  "duration_s": 424.76,
+  "song_lufs": -15.7,
+  "bed_target_lufs": -33.7,
+  "bed_lufs": -33.7,
+  "mix_lufs": -15.7,
+  "mix_true_peak_dbtp": -2.8,
+  "song_true_peak_dbtp": -2.9,
   "measured": {
     "bed_left_hz": 246.942,
     "bed_right_hz": 254.772,
     "null_left_hz": 246.942,
     "null_right_hz": 254.772,
     "null_beat_hz": 7.83,
-    "null_cross_db": -163.2278
+    "null_cross_db": -161.2587
   },
   "checks": [
     {
@@ -68,7 +68,7 @@
     {
       "name": "ears separate",
       "ok": true,
-      "detail": "right tone in left ear -163.2 dB"
+      "detail": "right tone in left ear -161.3 dB"
     },
     {
       "name": "mix = song + bed",
@@ -78,17 +78,17 @@
     {
       "name": "bed level",
       "ok": true,
-      "detail": "-33.1 LUFS (target -33.1, 18 LU under the song)"
+      "detail": "-33.7 LUFS (target -33.7, 18 LU under the song)"
     },
     {
       "name": "song loudness kept",
       "ok": true,
-      "detail": "-15.1 \u2192 -15.0 LUFS"
+      "detail": "-15.7 \u2192 -15.7 LUFS"
     },
     {
       "name": "headroom",
       "ok": true,
-      "detail": "true peak -2.6 dBTP (song -2.6)"
+      "detail": "true peak -2.8 dBTP (song -2.9)"
     }
   ],
   "ok": true

@@ -21,7 +21,7 @@ Production does not follow that order. Songs are made whenever their takes are r
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **001** | Abundance | ✅ 2026-11-29 | — | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
-| 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
+| 002 | Sovereign | ✅ 2026-11-29 (take changed to `159e6d2d`) | — | — | Hold until 001 is released. |
 | 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
 | 005 | Mastery | — | — | — | Waiting for the owner's pick. |
@@ -80,7 +80,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | # | Realm | Binaural | Left / right | Beat |
 | --- | --- | --- | --- | --- |
 | 001 | Abundance | DreamForge | 293.665 / 302.665 Hz (key-locked to A# major) | 9 Hz (alpha) |
-| 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to A minor) | 7.83 Hz (theta) |
+| 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to D major) | 7.83 Hz (theta) |
 | 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
 
 ## Picks (2026-11-28)
@@ -88,7 +88,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | # | Realm | Take | Length | Score | Lyrics heard | Flavor | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Abundance | `aade0467` | 4:58 | 90.4 | 99% | 0.43 | owner's favourite (PERP); binaural DreamForge; series opener; see `tracks/001_ABUNDANCE` |
-| 002 | Sovereign | `e645755b` | 5:23 | 85.8 | 96% | 0.43 | owner's pick (PERP 1); binaural Core Reboot; see `tracks/002_SOVEREIGN` |
+| 002 | Sovereign | `159e6d2d` | 7:05 | 78.9 | 89% | 0.54 | owner's final choice (ChatGPT take; replaces `e645755b`); binaural Core Reboot; cut off at the end, so every version fades; see `tracks/002_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
