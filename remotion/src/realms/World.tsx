@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { clamp01, fbm, lerp, mix, noise1, rand, rgba } from './lib';
 import { noiseSvg, useBaked } from './bake';
@@ -37,6 +37,8 @@ const hillPath = (g: Geo, seed: number, base: number, amp: number, freq: number,
 type Props = { live: Live; realm: RealmConfig; W: number; H: number; imageAt?: (t: number) => { src: string; k: number }[] };
 
 export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
+  // SVG ids are document-wide: the loop overlay draws a second World, so every id is made unique per instance.
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const g = geometry(W, H, realm.look);
   const p = realm.palette;
   const seed = realm.seed;
@@ -76,56 +78,56 @@ export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
     <AbsoluteFill style={{ filter: satFilter }}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute' }}>
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}sky`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={sky.top} />
             <stop offset="0.55" stopColor={sky.mid} />
             <stop offset={(g.horizon / H).toFixed(3)} stopColor={sky.low} />
             <stop offset="1" stopColor={sky.low} />
           </linearGradient>
-          <radialGradient id="sunglow">
+          <radialGradient id={`${uid}sunglow`}>
             <stop offset="0" stopColor={rgba(p.sun, 0.75)} />
             <stop offset="0.25" stopColor={rgba(p.horizon, 0.35)} />
             <stop offset="1" stopColor={rgba(p.horizon, 0)} />
           </radialGradient>
-          <radialGradient id="mote">
+          <radialGradient id={`${uid}mote`}>
             <stop offset="0" stopColor={rgba('#FFF4D6', 1)} />
             <stop offset="0.4" stopColor={rgba(p.accent, 0.5)} />
             <stop offset="1" stopColor={rgba(p.accent, 0)} />
           </radialGradient>
-          <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}haze`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={rgba(p.horizon, 0)} />
             <stop offset="1" stopColor={rgba(mix(p.horizon, p.sun, dawn), 0.55 * (0.4 + 0.6 * dawn))} />
           </linearGradient>
           {hills.map((h) => {
             const c = layerColor(p, h.depth, dawn);
             return (
-              <linearGradient key={h.key} id={`fill-${h.key}`} x1="0" y1="0" x2="0" gradientUnits="userSpaceOnUse" y2={H}>
+              <linearGradient key={h.key} id={`${uid}fill-${h.key}`} x1="0" y1="0" x2="0" gradientUnits="userSpaceOnUse" y2={H}>
                 {/* Rim light on the ridges, pigment pooling darker toward the foot of each hill. */}
                 <stop offset={(g.horizon / H + h.base * (unit / H) - h.amp * (unit / H)).toFixed(3)} stopColor={mix(c, p.horizon, 0.3 * dawn * (1 - h.depth * 0.6))} />
                 <stop offset={Math.min(1, g.horizon / H + (h.base + 0.25) * (unit / H)).toFixed(3)} stopColor={mix(c, p.night, 0.5)} />
               </linearGradient>
             );
           })}
-          <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={`${uid}mist`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor={rgba(mistColor(p, dawn), 0)} />
             <stop offset="1" stopColor={rgba(mistColor(p, dawn), 0.42)} />
           </linearGradient>
-          <filter id="sunsoft" x="-50%" y="-50%" width="200%" height="200%">
+          <filter id={`${uid}sunsoft`} x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation={unit * 0.006} />
           </filter>
-          <filter id="soft">
+          <filter id={`${uid}soft`}>
             <feGaussianBlur stdDeviation={unit * 0.004} />
           </filter>
         </defs>
 
-        <rect width={W} height={H} fill="url(#sky)" />
+        <rect width={W} height={H} fill={`url(#${uid}sky)`} />
 
         {/* Sun, glow and rays */}
         <g transform={cam(0.1)}>
-          <circle cx={g.sunX} cy={sunY} r={unit * (0.55 + 0.25 * dawn) * (1 + 0.05 * live.low)} fill="url(#sunglow)" />
-          <Rays live={live} cx={g.sunX} cy={sunY} unit={unit} color={p.sun} />
-          <circle cx={g.sunX} cy={sunY} r={sunR * 1.25} fill={rgba(p.sun, 0.45)} filter="url(#sunsoft)" />
-          <circle cx={g.sunX} cy={sunY} r={sunR} fill={mix(p.sun, '#FFF6E0', 0.35 + 0.3 * dawn)} opacity={0.55 + 0.45 * clamp01(dawn * 2)} filter="url(#sunsoft)" />
+          <circle cx={g.sunX} cy={sunY} r={unit * (0.55 + 0.25 * dawn) * (1 + 0.05 * live.low)} fill={`url(#${uid}sunglow)`} />
+          <Rays uid={uid} live={live} cx={g.sunX} cy={sunY} unit={unit} color={p.sun} />
+          <circle cx={g.sunX} cy={sunY} r={sunR * 1.25} fill={rgba(p.sun, 0.45)} filter={`url(#${uid}sunsoft)`} />
+          <circle cx={g.sunX} cy={sunY} r={sunR} fill={mix(p.sun, '#FFF6E0', 0.35 + 0.3 * dawn)} opacity={0.55 + 0.45 * clamp01(dawn * 2)} filter={`url(#${uid}sunsoft)`} />
         </g>
 
         <Birds live={live} W={W} H={H} unit={unit} color={mix(p.near, p.night, 0.5)} />
@@ -135,7 +137,7 @@ export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
           <g>
           {hills.map((h, i) => (
             <g key={h.key} transform={cam(h.depth)}>
-              <path d={h.d} fill={`url(#fill-${h.key})`} />
+              <path d={h.d} fill={`url(#${uid}fill-${h.key})`} />
               {/* Darker pigment pooling along the ridge. */}
               <path d={h.d} fill="none" stroke={rgba(mix(layerColor(p, h.depth, dawn), p.night, 0.45), 0.6)} strokeWidth={unit * 0.005} />
               {/* Morning mist settling in the fold below each ridge, thinner toward the viewer. */}
@@ -145,17 +147,17 @@ export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
                   y={g.horizon + unit * (h.base - 0.1)}
                   width={W * 3}
                   height={unit * 0.16}
-                  fill="url(#mist)"
+                  fill={`url(#${uid}mist)`}
                   opacity={(1 - h.depth) * (0.6 + 0.4 * Math.sin(live.t * 0.2 + i))}
                 />
               )}
-              {i === hills.length - 1 && <Road live={live} g={g} unit={unit} p={p} />}
+              {i === hills.length - 1 && <Road uid={uid} live={live} g={g} unit={unit} p={p} />}
             </g>
           ))}
           </g>
         )}
 
-        <Motes live={live} W={W} H={H} unit={unit} sunX={g.sunX} sunY={sunY} seed={seed} />
+        <Motes uid={uid} live={live} W={W} H={H} unit={unit} sunX={g.sunX} sunY={sunY} seed={seed} />
       </svg>
 
       {plates.map((pl) => (
@@ -196,7 +198,7 @@ const layerColor = (p: Palette, depth: number, dawn: number) => {
 };
 const mistColor = (p: Palette, dawn: number) => mix(mix(p.dusk, p.far, 0.5), mix(p.horizon, p.light ?? '#FFF1D2', 0.35), clamp01(dawn));
 
-const Rays: React.FC<{ live: Live; cx: number; cy: number; unit: number; color: string }> = ({ live, cx, cy, unit, color }) => {
+const Rays: React.FC<{ uid: string; live: Live; cx: number; cy: number; unit: number; color: string }> = ({ uid, live, cx, cy, unit, color }) => {
   const n = 14;
   const strength = live.rays * (0.62 + 0.38 * live.acc);
   if (strength < 0.01) return null;
@@ -206,7 +208,7 @@ const Rays: React.FC<{ live: Live; cx: number; cy: number; unit: number; color: 
     // Soft-edged beams without a blur filter: each beam is three nested wedges, widest faintest.
     <g transform={`rotate(${rot} ${cx} ${cy})`} opacity={0.22 * strength}>
       <defs>
-        <radialGradient id="ray-fade" cx={cx} cy={cy} r={len} gradientUnits="userSpaceOnUse">
+        <radialGradient id={`${uid}ray-fade`} cx={cx} cy={cy} r={len} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={color} stopOpacity={1} />
           <stop offset="0.55" stopColor={color} stopOpacity={0.5} />
           <stop offset="1" stopColor={color} stopOpacity={0} />
@@ -222,14 +224,14 @@ const Rays: React.FC<{ live: Live; cx: number; cy: number; unit: number; color: 
           const y1 = cy + Math.sin(a - w) * len;
           const x2 = cx + Math.cos(a + w) * len;
           const y2 = cy + Math.sin(a + w) * len;
-          return <path key={`${i}-${k}`} d={`M ${cx} ${cy} L ${x1} ${y1} L ${x2} ${y2} Z`} fill="url(#ray-fade)" opacity={o * 0.4} />;
+          return <path key={`${i}-${k}`} d={`M ${cx} ${cy} L ${x1} ${y1} L ${x2} ${y2} Z`} fill={`url(#${uid}ray-fade)`} opacity={o * 0.4} />;
         });
       })}
     </g>
   );
 };
 
-const Road: React.FC<{ live: Live; g: Geo; unit: number; p: Palette }> = ({ live, g, unit, p }) => {
+const Road: React.FC<{ uid: string; live: Live; g: Geo; unit: number; p: Palette }> = ({ uid, live, g, unit, p }) => {
   if (live.path < 0.01) return null;
   const vx = g.sunX;
   const vy = g.horizon + unit * 0.1;
@@ -252,16 +254,16 @@ const Road: React.FC<{ live: Live; g: Geo; unit: number; p: Palette }> = ({ live
     <g opacity={live.path}>
       <defs>
         {/* The road catches the sunrise where it meets the hills and sinks into shadow at the viewer's feet. */}
-        <linearGradient id="road" x1="0" y1={vy} x2="0" y2={g.H} gradientUnits="userSpaceOnUse">
+        <linearGradient id={`${uid}road`} x1="0" y1={vy} x2="0" y2={g.H} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor={rgba(mix(p.horizon, p.sun, 0.4), 0)} />
           <stop offset="0.08" stopColor={rgba(mix(p.horizon, p.sun, 0.4), 0.75 * (0.4 + 0.6 * live.dawn))} />
           <stop offset="0.6" stopColor={rgba(mix(p.mid, p.horizon, 0.45 * live.dawn), 0.5)} />
           <stop offset="1" stopColor={rgba(mix(p.near, p.night, 0.3), 0.35)} />
         </linearGradient>
       </defs>
-      <polygon points={`${left} ${right}`} fill="url(#road)" />
-      <path d={centre} fill="none" stroke={rgba(p.sun, 0.18 + 0.2 * live.dawn)} strokeWidth={unit * 0.003} filter="url(#soft)" />
-      <g filter="url(#soft)">
+      <polygon points={`${left} ${right}`} fill={`url(#${uid}road)`} />
+      <path d={centre} fill="none" stroke={rgba(p.sun, 0.18 + 0.2 * live.dawn)} strokeWidth={unit * 0.003} filter={`url(#${uid}soft)`} />
+      <g filter={`url(#${uid}soft)`}>
       {Array.from({ length: steps }, (_, i) => {
         const u = (i + 0.5) / steps;
         const q = at(u);
@@ -277,7 +279,8 @@ const Road: React.FC<{ live: Live; g: Geo; unit: number; p: Palette }> = ({ live
   );
 };
 
-const Motes: React.FC<{ live: Live; W: number; H: number; unit: number; sunX: number; sunY: number; seed: number }> = ({
+const Motes: React.FC<{ uid: string; live: Live; W: number; H: number; unit: number; sunX: number; sunY: number; seed: number }> = ({
+  uid,
   live,
   W,
   H,
@@ -304,7 +307,7 @@ const Motes: React.FC<{ live: Live; W: number; H: number; unit: number; sunX: nu
         const size = unit * (0.003 + r2 * 0.007) * (1 + 0.6 * live.acc * (live.kind === 'chorus' || live.kind === 'final' ? 1 : 0));
         const a = Math.min(1, amount) * (0.25 + 0.75 * nearSun) * (0.5 + 0.5 * live.high) * (i < n * Math.min(1, amount) ? 1 : 0);
         if (a < 0.02) return null;
-        return <circle key={i} cx={px} cy={py} r={size * 3} fill="url(#mote)" opacity={a} />;
+        return <circle key={i} cx={px} cy={py} r={size * 3} fill={`url(#${uid}mote)`} opacity={a} />;
       })}
     </g>
   );

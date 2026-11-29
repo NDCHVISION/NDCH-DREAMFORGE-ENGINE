@@ -1,4 +1,5 @@
 import type React from 'react';
+import { useId } from 'react';
 import { AbsoluteFill } from 'remotion';
 import { clamp01, easeOut, mix, rgba, smooth } from './lib';
 import type { Timeline } from './scene';
@@ -112,16 +113,17 @@ export const Transitions: React.FC<Props> = ({ tl, t, W, H, p, sunX, sunY, horiz
 
 // A pigment band with a torn watercolour edge, swept left to right.
 const InkWash: React.FC<{ u: number; W: number; H: number; color: string; unit: number }> = ({ u, W, H, color, unit }) => {
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const x = -W * 0.6 + W * 2.0 * smooth(u);
   const bell = Math.sin(Math.PI * clamp01(u));
   return (
     <svg width={W} height={H} style={{ position: 'absolute' }}>
-      <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+      <filter id={`${uid}wash`} x="-20%" y="-20%" width="140%" height="140%">
         <feTurbulence type="fractalNoise" baseFrequency="0.008 0.03" numOctaves={4} seed={9} result="n" />
         <feDisplacementMap in="SourceGraphic" in2="n" scale={unit * 0.12} />
         <feGaussianBlur stdDeviation={unit * 0.01} />
       </filter>
-      <rect x={x} y={-H * 0.1} width={W * 0.55} height={H * 1.2} fill={color} opacity={0.62 * bell} filter="url(#wash)" />
+      <rect x={x} y={-H * 0.1} width={W * 0.55} height={H * 1.2} fill={color} opacity={0.62 * bell} filter={`url(#${uid}wash)`} />
     </svg>
   );
 };
