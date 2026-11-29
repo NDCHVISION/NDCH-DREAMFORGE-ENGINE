@@ -14,6 +14,18 @@ Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applie
 4. **Watermark.** Use the flat mark from `assets/brand/flat/` at 64–96 px and about 80% opacity. This is a night-sea song, so gold should hold throughout. Switch to cream only if a scene turns bright.
 5. **Title card.** "NDCH REALMS · 002 / I BELONG TO MYSELF / SOVEREIGN", with the full gold emblem. Underneath: `Core Reboot · 7.83 Hz theta · 🎧 best with headphones`.
 
+## Rebuild list: work made for the old take
+
+Main already holds Sovereign video work built on the old take (`e645755b`, 5:23, hook "I am sovereign, I am steady"). None of it fits the new take. Rebuild each item before rendering:
+
+| File | What is stale |
+| --- | --- |
+| `mv/timing.json` | Points at `sovereign_e645755b_5m23.flac` (removed) and holds the old song's line timings. Re-align to `sovereign_159e6d2d_7m05.flac` and the new `lyrics.txt`. |
+| `mv/sections.json` | Old song structure. The new song adds an intro verse, a breakdown and a post-chorus, and has long instrumental passages. |
+| `mv/realm.json` | `title` "I AM SOVEREIGN" → "I BELONG TO MYSELF"; `bpm` 68 → 78; `hook` words → "belong", "myself" (and "sovereign"). The lighthouse world and palette still fit. |
+| `posts/realms/002_SOVEREIGN.json` | Quotes the old hook, says "full 5:23", and lists the old cuts (3:56–4:52, 2:31–5:23). Use the new hook, 7:05, and the cuts below. |
+| Covers and any renders | Remake if they carry the old title line. |
+
 ## The ending: fade every version
 
 The take is cut off mid-phrase at 7:05 ("Sovereign… the ocean—"). To hide that:
