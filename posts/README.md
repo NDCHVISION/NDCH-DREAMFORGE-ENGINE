@@ -5,6 +5,8 @@ The published copy for every reel lives here: titles, descriptions, captions, ha
 - `reels/<posting>_<TITLE>.json`: one file per reel. This is the source of truth.
 - `freq/<posting>_<TITLE>.json`: NDCH FREQ, the affirmation tracks (`"series": "freq"`, own numbering from 001). Titles read `FREQ 001 | I LOVE MYSELF …`. YouTube and Instagram are required; the other platforms are added when FREQ starts posting there.
 - `POST_KIT.md`: every reel in one readable page, generated from the JSON. Don't edit it by hand.
+- `instagram/`: what is live on Instagram (`INSTAGRAM_LOG.md`), the baseline, and `REEL_STATS.md`, where each reel's 24h and 72h numbers and peer critiques are logged. The rules they feed are in `INSTAGRAM_PLAYBOOK.md` at the repo root.
+- `linkedin/LINKEDIN_LOG.md`: what is live on the LinkedIn page, what is left, and the upload prompt.
 
 ## Pull up copy
 
@@ -33,5 +35,7 @@ npm run posts -- freq 001        # an NDCH FREQ track
 - **LinkedIn:** four blocks separated by blank lines: `<posting> | <TITLE>` (e.g. `020 | SECOND MOVE`), the reel's line, one short paragraph that opens the idea up, then `#NDCH` followed by two broad topic hashtags people follow on LinkedIn (e.g. `#NDCH #Leadership #CriticalThinking`); three in total, never more. The video title is `<posting> | <TITLE>`. Vertical cover as the thumbnail.
 - **Location tag (rule, every post):** `location.name` is a real, monumental landmark whose story echoes the reel's idea (023 AXIOM: Leaning Tower of Pisa). Tag it on Instagram, TikTok, Facebook and YouTube (Studio: Video location); LinkedIn has no location field. `location.why` records the link for us and is never posted. Pick a different landmark each time and spread them across the world. The tests fail if a post has no location.
 - Pinned comments ask the viewer one question in the reel's own terms.
+- **No cadence promises (rule, everywhere):** captions, descriptions, blurbs and bios never promise when the next post comes (no "every Monday", "weekly", "every week", "new films every …"). Release dates stay in each post's `schedule` and in `freq/CALENDAR.md`, which are never posted.
+- **No heart emojis (rule, everywhere):** use 💪 where a heart would go, in titles, captions and comments.
 
 The test suite (`post-kit.test.ts`) checks every file against these limits and fails if `POST_KIT.md` is out of date.
