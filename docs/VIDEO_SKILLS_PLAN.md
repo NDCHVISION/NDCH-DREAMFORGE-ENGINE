@@ -2,6 +2,9 @@
 
 Draft for review, 2026-11-29. To be stress-tested before anything is installed.
 
+**Goal set by the user:** the cheapest route that still looks high quality, never cheap-looking, and makes the
+content more engaging. Minimal credits, least money in, biggest return.
+
 ## Direction it serves
 
 NDCH is a motivation and positive media brand: no supplements, no consulting, kept apart from the MD work.
@@ -13,12 +16,28 @@ built to monetize).
 ## Principles
 
 1. **Add, don't replace.** The ffmpeg pipelines stay the backbone. New tools make pieces those pipelines take in.
-2. **Near-zero spend per video.** Both tools render locally with no generation credits. That suits FREQ and REALMS.
-3. **One pilot, judged against what exists, before any template.** Keep the new version only if it is better.
+2. **Near-zero spend per video.** Render locally with Remotion and ffmpeg. No cloud render services and no paid
+   generation credits unless a step truly needs them. The cost moves into Claude's time writing reusable
+   templates once, not into each render.
+3. **Engagement is the test of quality.** Every template is built to hold the first 2 seconds (motion on frame one,
+   the line readable at a glance) and to loop cleanly. Polish that doesn't move retention isn't worth building.
+4. **One pilot, judged against what exists, before any template.** Keep the new version only if it is better.
    Every piece must beat the one before it.
-4. **House rules travel with the tools:** never full black, chosen transitions of 0.5 to 0.8 s, the caption law,
+5. **House rules travel with the tools:** never full black, chosen transitions of 0.5 to 0.8 s, the caption law,
    clean-loop endings, the casting rule, no hearts or emoji glyphs, positive tone, binaural QC for FREQ audio.
-5. **No cadence promises** in any public copy these tools produce.
+6. **No cadence promises** in any public copy these tools produce.
+
+## What it costs
+
+- **Remotion: $0 for NDCH today.** Its free licence covers an individual or a for-profit company of up to 3 people,
+  commercial use included, with all features. Paid plans apply only at 4+ people ($25 a seat a month for creators,
+  or $0.01 a render with a $100 monthly minimum for automators). Remotion 5.0 says the licence will "slightly change",
+  so re-check before upgrading. Source: remotion.dev licence and pricing pages, read 2026-11-29.
+- **Remotion itself has no credits.** The "Remotion costs a lot of credits" reputation most likely comes from two other things:
+  its optional cloud rendering on AWS (Lambda), which bills AWS usage, and AI tools that spend tokens writing the
+  code. Rendering on our own machine avoids the first; writing templates once and reusing them keeps the second small.
+- **Paint MV:** the skills and libraries are free; the risk is the unlicensed engine, not money.
+- **ffmpeg:** free, already the backbone.
 
 ## By stream
 
@@ -30,14 +49,16 @@ Today a FREQ video is the cover with a slow push-in, burnt-in `.ass` affirmation
   timings and animates each affirmation (words staggered in, the gold word given a soft glow, the cover breathing
   behind). The `.ass` stays the source of truth, so `freq:qc` still checks words against `lyrics.txt`.
   Render it silent; `freq-video` muxes the binaural master. Pilot on one 59 s short and compare it with the current cut.
-- **Paint MV, later: one full FREQ music video**, the "full music videos for FREQ" idea. Horizontal for YouTube.
-  FREQ 001 I LOVE MYSELF suits the cheerful watercolour look best. Only after the licence question is settled.
+- **Painted look, later: one full FREQ music video**, the "full music videos for FREQ" idea. Horizontal for YouTube,
+  FREQ 001 I LOVE MYSELF first. Likely path: build our own watercolour look into DreamForge, using Paint MV's skills
+  as the method but not the unlicensed engine (check the licences of any open libraries we use). The alternative is
+  asking the PDoomVideo author for a licence. Not built yet; the user picks the path.
 
 ### REALMS
 
 - **Remotion: one reusable "realm card"** (title, realm line, slow visualizer) driven by props, so the 13 playlist
   uploads share a look without hand work per song.
-- **Paint MV: optional showcase** for the single strongest realm song, under the same licence condition.
+- **Painted look: optional showcase** for the single strongest realm song, once our own watercolour look exists.
 
 ### DreamForge reels (NVS)
 
@@ -56,7 +77,7 @@ Today a FREQ video is the cover with a slow push-in, burnt-in `.ass` affirmation
 1. Install Remotion in `remotion/` (user's yes), render `NdchTitleCard`, look at the frames.
 2. FREQ lyric-layer pilot on one track; A/B against the current cut; keep the better one.
 3. REALMS card template.
-4. Settle PDoomVideo's licence (ask its author, or replace the engine). Then one Paint MV pilot.
+4. Pick the Paint MV path (our own watercolour look, or the author's licence). Then one painted pilot.
 5. Port the winning Remotion templates to SIDEHUSTLE-ENGINE.
 
 ## How we judge
@@ -70,4 +91,5 @@ saves and shares, and the user's own eye. Decide on results, not on how much was
 - **Style drift:** Paint MV's cute cartoon look could clash with the stoic NDCH reels. Keep it to FREQ and REALMS.
 - **Audio:** any re-encode can collapse the binaural difference; `freq:qc` gates every FREQ render.
 - **Horizontal only:** Paint MV renders 1920x1080. Vertical needs centre staging and a crop, or an engine change.
+- **Cost creep:** cloud rendering or per-video AI generation would undo the cost goal. Neither is in this plan.
 - **Upkeep:** a second toolchain (Node + Chrome) beside ffmpeg. Keep it in `remotion/`, separate from CI.
