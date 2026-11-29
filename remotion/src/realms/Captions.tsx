@@ -52,9 +52,13 @@ export const buildCues = (lines: Line[]): Cue[] => {
 const clean = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '');
 const show = (w: string) => w.replace(/[()]/g, '');
 
-type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; look?: Look; palette?: Palette; hide?: boolean };
+type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; look?: Look; palette?: Palette; hide?: boolean; bright?: number };
 
-export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palette, hide }) => {
+export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palette, hide, bright = 0 }) => {
+  // Contrast on a bright sky: a soft dark pool behind each cue, deeper as the sky brightens, and the
+  // upcoming (unsung) words lifted from 30% to 62% opacity so they never vanish into the gold.
+  const upcoming = 0.3 + 0.32 * bright;
+  const pool = 0.2 + 0.22 * bright;
   const body = palette?.type ?? theme.colors.text;
   const gold = palette?.hook ?? theme.colors.gold;
   if (hide) return null;
@@ -94,6 +98,16 @@ export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palet
               filter: k < 0.98 ? `blur(${((1 - k) * 6).toFixed(2)}px)` : undefined,
             }}
           >
+            <div
+              style={{
+                position: 'absolute',
+                inset: `${(-size * 0.32).toFixed(0)}px ${(-size * 0.55).toFixed(0)}px`,
+                zIndex: -1,
+                borderRadius: '50%',
+                background: `radial-gradient(closest-side, rgba(15,14,13,${pool.toFixed(3)}), rgba(15,14,13,${(pool * 0.55).toFixed(3)}) 60%, rgba(15,14,13,0) 100%)`,
+                filter: 'blur(14px)',
+              }}
+            />
             {c.words.map((w, i) => {
               const sung = t >= w.start - 0.04;
               const now = t >= w.start - 0.04 && t < w.end + 0.08;
@@ -105,13 +119,14 @@ export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palet
                   key={i}
                   style={{
                     color,
-                    opacity: sung ? 0.45 + 0.55 * pop : 0.3,
+                    opacity: sung ? 0.45 + 0.55 * pop : upcoming,
                     transform: `translateY(${sung ? (1 - pop) * 10 : 6}px) scale(${now ? 1.035 : 1})`,
                     display: 'inline-block',
                     textShadow: [
                       '0 0 2px rgba(15,14,13,0.95)',
                       '0 0 8px rgba(15,14,13,0.75)',
                       '0 3px 0 rgba(28,27,26,0.75)',
+                      '0 2px 7px rgba(0,0,0,0.42)',
                       now && isHook ? `0 0 28px ${theme.colors.glow}, 0 0 14px rgba(233,196,106,0.45)` : '',
                     ]
                       .filter(Boolean)

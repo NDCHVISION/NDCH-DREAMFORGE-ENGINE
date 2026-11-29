@@ -1,6 +1,6 @@
 import type React from 'react';
 import { AbsoluteFill, Img } from 'remotion';
-import { logoSrc } from './LogoMark';
+import { FlatMark, logoSrc } from './LogoMark';
 import { clamp01, easeOut } from './lib';
 import type { RealmConfig } from './types';
 import { theme } from '../theme';
@@ -15,6 +15,7 @@ type Props = {
   vertical: boolean;
   mode: 'hero' | 'tag';
   exitAt: number;
+  songT?: number; // song seconds, for the flat mark's gold-to-cream change in the tag
 };
 
 export const TitleCard: React.FC<Props> = ({
@@ -23,6 +24,7 @@ export const TitleCard: React.FC<Props> = ({
   vertical,
   mode,
   exitAt,
+  songT = 0,
 }) => {
   if (mode === 'tag') {
     return (
@@ -36,17 +38,7 @@ export const TitleCard: React.FC<Props> = ({
             gap: vertical ? 18 : 14,
           }}
         >
-          {logoSrc(realm) && (
-            <Img
-              src={logoSrc(realm)!}
-              style={{
-                height: vertical ? 46 : 36,
-                width: 'auto',
-                opacity: 0.9,
-                filter: 'drop-shadow(0 0 6px rgba(15,14,13,0.8))',
-              }}
-            />
-          )}
+          <FlatMark realm={realm} t={songT} height={vertical ? 62 : 48} opacity={0.9 / 0.8} />
           <div
             style={{
               fontFamily: theme.fonts.display,
@@ -165,6 +157,22 @@ export const TitleCard: React.FC<Props> = ({
       >
         {realm.realm}
       </div>
+      {realm.subtitle && (
+        <div
+          style={{
+            marginTop: vertical ? 30 : 24,
+            color: realm.palette.hook ?? theme.colors.gold,
+            fontWeight: 700,
+            fontSize: vertical ? 30 : 26,
+            letterSpacing: '0.12em',
+            opacity: 0.92 * ruleK,
+            textShadow: '0 0 8px rgba(15,14,13,0.8)',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {realm.subtitle}
+        </div>
+      )}
     </AbsoluteFill>
   );
 };

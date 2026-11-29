@@ -47,7 +47,16 @@ export type RealmConfig = {
   hook: string[]; // words shown gold when sung
   seed: number;
   palette: Palette;
-  short: { start: number; bars: number }; // the Short: a bar-locked window that loops cleanly
+  // The Short: starts on the beat at (or before) `start`; runs `bars` bars, or to `end` (seconds) when given.
+  short: { start: number; bars: number; end?: number };
+  // A small line under the realm name on the title card, e.g. the binaural label.
+  subtitle?: string;
+  // The corner watermark: the flat single-colour mark (assets/brand/flat, copied to public/brand/flat).
+  // `dark` shows while the sky is dark and cross-fades to `bright` around `brightFrom` (song seconds),
+  // before the sky turns gold. The full beveled emblem (logo) stays on the title card only.
+  mark?: { dark?: string; bright?: string; brightFrom?: number; fade?: number; opacity?: number } | false;
+  // Release audio: gain on the finished mix (song + bed) and the under-3:00 cut for Reels, TikTok and Facebook.
+  release?: { gainDb?: number; cut3m?: { end: number; fade: number } };
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
   look?: Look;
   // Which brand colours lead this realm (documentation for the palette above; the palette is what renders).

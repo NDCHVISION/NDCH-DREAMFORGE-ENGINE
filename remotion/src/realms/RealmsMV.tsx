@@ -61,25 +61,28 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
       <World live={live} realm={song.realm} W={W} H={H} imageAt={imageAt} />
       <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, live.dawn)} horizon={g.horizon} />
-      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} hide={local > total - LOOP - 0.3} />
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={brightness(live.dawn)} hide={local > total - LOOP - 0.3} />
       {hero ? (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={firstVocal(song) - 9} />
       ) : (
-        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="tag" exitAt={0} />
+        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="tag" exitAt={0} songT={t} />
       )}
       {opening && (
         <AbsoluteFill style={{ opacity: loopK }}>
           <World live={opening} realm={song.realm} W={W} H={H} imageAt={imageAt} />
           <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, opening.dawn)} horizon={g.horizon} />
           {hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="hero" exitAt={99} />}
-          {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="tag" exitAt={0} />}
+          {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="tag" exitAt={0} songT={window.start} />}
         </AbsoluteFill>
       )}
-      <LogoMark realm={song.realm} local={local} total={total} vertical={vertical} hero={hero} showFrom={firstVocal(song) - 8} loopK={loopK} />
+      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={firstVocal(song) - 8} loopK={loopK} />
       {!(process.env.REMOTION_OFF ?? '').includes('grain') && <Grain frame={frame} W={W} H={H} />}
     </AbsoluteFill>
   );
 };
+
+// How bright the sky is behind the lyrics (0 night .. 1 full gold), from the scene's dawn: the choruses are ~1.
+const brightness = (dawn: number) => smooth(clamp01((dawn - 0.3) / 0.3));
 
 const firstVocal = (song: SongData) => (song.lines.length ? song.lines[0].start : 12);
 

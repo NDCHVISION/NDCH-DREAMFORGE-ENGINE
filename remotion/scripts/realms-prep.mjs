@@ -145,7 +145,10 @@ const shortWindow = (() => {
   const s = realm.short?.start ?? 0;
   const startBeat = [...beats].reverse().find((b) => b <= s + 0.05) ?? s;
   const i = beats.indexOf(startBeat);
-  const end = beats[i + (realm.short?.bars ?? 8) * 4] ?? Math.min(duration, startBeat + 30);
+  // An explicit end (seconds) keeps the Short's length exact, e.g. 2:08-3:07 = 59 s; otherwise whole bars.
+  const end = realm.short?.end !== undefined
+    ? Math.min(duration, startBeat + (realm.short.end - s))
+    : beats[i + (realm.short?.bars ?? 8) * 4] ?? Math.min(duration, startBeat + 30);
   return { start: +startBeat.toFixed(3), end: +end.toFixed(3) };
 })();
 
