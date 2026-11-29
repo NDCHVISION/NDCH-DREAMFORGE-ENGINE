@@ -1,0 +1,55 @@
+{
+  "series": "NDCH REALMS",
+  "number": "002",
+  "realm": "SOVEREIGN",
+  "title": "I AM SOVEREIGN",
+  "bpm": 68,
+  "hook": ["sovereign", "steady"],
+  "seed": 2,
+  "world": "lighthouse",
+  "brand": {
+    "hero": "black",
+    "support": "gold",
+    "guest": "#2E2147",
+    "note": "A throne room in shadow, gold edges: a lighthouse on stone at night. Black sea and sky, royal violet in the air, gold only where the lamp lands. The lamp stays dark until the first chorus."
+  },
+  "palette": {
+    "night": "#0E0C12",
+    "dusk": "#2E2147",
+    "horizon": "#5A4A7A",
+    "sun": "#E8D08A",
+    "far": "#3A2D55",
+    "mid": "#2A2433",
+    "near": "#17141C",
+    "ground": "#0E0C12",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "type": "#F5F2EB",
+    "hook": "#E8D08A",
+    "pulse": "#E8D08A"
+  },
+  "look": {
+    "accents": "downbeats",
+    "accentStrength": 0.7,
+    "drift": 0.6,
+    "captionWeight": 700,
+    "captionCase": "as-sung",
+    "vertical": { "horizon": 0.6, "sunX": 0.66, "captionBottom": 0.3 },
+    "landscape": { "horizon": 0.66, "sunX": 0.72, "captionBottom": 0.14 }
+  },
+  "short": { "start": 236.0, "bars": 16, "end": 292.196 },
+  "images": [],
+  "subtitle": "Core Reboot · 7.83 Hz theta · 🎧 best with headphones",
+  "mark": {
+    "dark": "brand/flat/ndch_mark_flat_gold.svg",
+    "bright": "brand/flat/ndch_mark_flat_gold.svg",
+    "brightFrom": 9999,
+    "fade": 3,
+    "opacity": 0.8
+  },
+  "release": {
+    "gainDb": 1.1,
+    "cut3m": { "start": 151.0, "end": 323.2, "fade": 0 },
+    "shortFade": 0.9
+  }
+}

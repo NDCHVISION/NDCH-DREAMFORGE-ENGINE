@@ -1,0 +1,132 @@
+import type React from 'react';
+import { useMemo } from 'react';
+import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
+import { noiseSvg, useBaked } from './bake';
+import { Captions, buildCues } from './Captions';
+import { clamp01, smooth } from './lib';
+import { buildTimeline, sceneAt } from './scene';
+import { TitleCard } from './TitleCard';
+import { LogoMark } from './LogoMark';
+import { Transitions } from './Transitions';
+import type { RealmsProps, SongData } from './types';
+import { World, geometry, sunYAt } from './World';
+import { Lighthouse, lighthouseGeometry } from './Lighthouse';
+
+// REALMS music video: one composition, two outputs.
+//   format "full"  1920x1080, the whole song, title hero on the open, for YouTube.
+//   format "vertical" 1080x1920, the whole song, the same title hero, reframed (not cropped) for phones.
+//   format "short" 1080x1920, a bar-locked window from realm.json (a chorus), for Shorts, Reels and TikTok.
+// Per song, the only inputs are the audio, the lyric timing and realm.json (palette, seed, optional images).
+
+const LOOP = 0.7; // seconds: the last stretch crossfades back to frame one, so the replay is seamless
+
+export const calculateRealmsMetadata: CalculateMetadataFunction<RealmsProps> = async ({ props }) => {
+  const res = await fetch(staticFile(`realms/${props.trackId}/song.json`));
+  const song = (await res.json()) as SongData;
+  let window = { start: 0, end: song.duration };
+  // The Short's bar-locked window is worked out by realms-prep, so realms-mux.mjs trims the audio to the same seconds.
+  if (props.format === 'short') window = song.shortWindow;
+  const vertical = props.format !== 'full';
+  return {
+    durationInFrames: Math.round((window.end - window.start) * song.fps),
+    fps: song.fps,
+    width: vertical ? 1080 : 1920,
+    height: vertical ? 1920 : 1080,
+    props: { ...props, song, window },
+  };
+};
+
+export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
+  const frame = useCurrentFrame();
+  const { fps, width: W, height: H, durationInFrames } = useVideoConfig();
+  const tl = useMemo(() => (song ? buildTimeline(song) : null), [song]);
+  const cues = useMemo(() => (song ? buildCues(song.lines) : []), [song]);
+  if (!song || !window || !tl) return <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }} />;
+
+  const vertical = format !== 'full';
+  const local = frame / fps;
+  const total = durationInFrames / fps;
+  const t = window.start + local;
+  const g = geometry(W, H, song.realm.look);
+  const live = sceneAt(song, tl, t);
+  const lighthouse = song.realm.world === 'lighthouse';
+  const lg = lighthouseGeometry(W, H, song.realm.look);
+  // Where transitions bloom from: the sun, or the lamp.
+  const focus = (dawn: number) => (lighthouse ? { x: lg.lampX, y: lg.lampY, h: lg.horizon } : { x: g.sunX, y: sunYAt(g, dawn), h: g.horizon });
+  // A plain call, not a component defined here, so React keeps each world mounted across frames.
+  const scene = (l: typeof live) =>
+    lighthouse ? <Lighthouse live={l} realm={song.realm} W={W} H={H} /> : <World live={l} realm={song.realm} W={W} H={H} imageAt={imageAt} />;
+  const fNow = focus(live.dawn);
+  const loopK = smooth((local - (total - LOOP)) / LOOP); // 0 until the last LOOP seconds, then 0 -> 1
+  const imageAt = song.realm.images.length ? (tt: number) => platesAt(song, tt) : undefined;
+
+  // The opening as it looks on frame one, laid over the end so the last frame is the first frame.
+  const opening = loopK > 0 ? sceneAt(song, tl, window.start) : null;
+  const hero = format !== 'short';
+  // A Short opens clean on its own line: nothing carried over from before the window.
+  const shownCues = format === 'short' ? cues.filter((c) => c.start >= window.start - 0.05) : cues;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }}>
+      <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
+      {scene(live)}
+      <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={fNow.x} sunY={fNow.y} horizon={fNow.h} />
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={lighthouse ? 0 : brightness(live.dawn)} hide={local > total - LOOP - 0.3} />
+      {hero ? (
+        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={titleExit(song)} />
+      ) : (
+        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="tag" exitAt={0} songT={t} />
+      )}
+      {opening && (
+        <AbsoluteFill style={{ opacity: loopK }}>
+          {scene(opening)}
+          <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={focus(opening.dawn).x} sunY={focus(opening.dawn).y} horizon={focus(opening.dawn).h} />
+          {hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="hero" exitAt={99} />}
+          {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="tag" exitAt={0} songT={window.start} />}
+        </AbsoluteFill>
+      )}
+      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={titleExit(song) + 1} loopK={loopK} />
+      {!(process.env.REMOTION_OFF ?? '').includes('grain') && <Grain frame={frame} W={W} H={H} />}
+    </AbsoluteFill>
+  );
+};
+
+// How bright the sky is behind the lyrics (0 night .. 1 full gold), from the scene's dawn: the choruses are ~1.
+const brightness = (dawn: number) => smooth(clamp01((dawn - 0.3) / 0.3));
+
+const firstVocal = (song: SongData) => (song.lines.length ? song.lines[0].start : 12);
+// The title holds the open until 9 s before the first word, but always for at least 6 s (a song that starts
+// singing early still gets its title, clear before the first caption).
+const titleExit = (song: SongData) => Math.max(firstVocal(song) - 9, 6);
+
+// Image plates (optional): each shows over its window with a 0.8 s dissolve at either end.
+const platesAt = (song: SongData, t: number) =>
+  song.realm.images
+    .map((img, i, all) => {
+      const from = img.from ?? (i / all.length) * song.duration;
+      const to = img.to ?? ((i + 1) / all.length) * song.duration;
+      const k = Math.min(clamp01((t - from + 0.4) / 0.8), clamp01((to + 0.4 - t) / 0.8));
+      return { src: img.file, k };
+    })
+    .filter((p) => p.k > 0);
+
+// Film grain: six baked noise frames, cycled every other frame; light enough to read as texture, not noise.
+const GRAIN_FRAMES = 6;
+const GrainFrame: React.FC<{ i: number; W: number; H: number; on: boolean }> = ({ i, W, H, on }) => {
+  const url = useBaked(
+    `grain${i}`,
+    noiseSvg(W, H, `<feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${i * 7 + 1}"/>`),
+    W,
+    H,
+  );
+  return url ? <Img src={url} style={{ position: 'absolute', inset: 0, opacity: on ? 0.06 : 0, mixBlendMode: 'overlay' }} /> : null;
+};
+const Grain: React.FC<{ frame: number; W: number; H: number }> = ({ frame, W, H }) => {
+  const cur = Math.floor(frame / 2) % GRAIN_FRAMES;
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      {Array.from({ length: GRAIN_FRAMES }, (_, i) => (
+        <GrainFrame key={i} i={i} W={W} H={H} on={i === cur} />
+      ))}
+    </AbsoluteFill>
+  );
+};

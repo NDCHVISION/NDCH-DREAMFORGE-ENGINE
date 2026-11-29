@@ -1,0 +1,2660 @@
+{
+ "song": "sovereign_e645755b_5m23.flac",
+ "duration": 323.2,
+ "aligner": "pocketsphinx",
+ "overrides": {
+  "Intro": {
+   "start": 8.0,
+   "end": 20.5
+  },
+  "Verse 1": {
+   "start": 21.6,
+   "end": 58.3,
+   "lines": [
+    21.6,
+    26.4,
+    31.1,
+    35.9,
+    40.6,
+    46.1,
+    49.8,
+    54.5
+   ]
+  },
+  "Pre-Chorus": {
+   "start": 59.9,
+   "end": 71.8,
+   "lines": [
+    59.9,
+    67.0
+   ]
+  },
+  "Chorus": {
+   "start": 75.1,
+   "end": 103.1,
+   "lines": [
+    75.1,
+    78.6,
+    82.1,
+    85.6,
+    89.1,
+    92.6,
+    96.1,
+    99.6
+   ]
+  },
+  "Verse 2": {
+   "start": 109.8,
+   "end": 149.8,
+   "lines": [
+    109.8,
+    115.0,
+    120.2,
+    125.4,
+    130.5,
+    136.5,
+    140.5,
+    145.6
+   ]
+  },
+  "Pre-Chorus 2": {
+   "start": 151.3,
+   "end": 163.1,
+   "lines": [
+    151.3,
+    158.4
+   ]
+  },
+  "Chorus 2": {
+   "start": 165.8,
+   "end": 193.6,
+   "lines": [
+    165.8,
+    169.3,
+    172.8,
+    176.3,
+    179.8,
+    183.3,
+    186.8,
+    190.3
+   ]
+  },
+  "Bridge": {
+   "start": 194.0,
+   "end": 234.4,
+   "lines": [
+    194.0,
+    202.1,
+    207.6,
+    212.2,
+    216.6,
+    221.3,
+    225.5,
+    229.8
+   ]
+  },
+  "Build": {
+   "start": 236.4,
+   "end": 242.9,
+   "lines": [
+    236.4,
+    239.6
+   ]
+  },
+  "Final Chorus": {
+   "start": 243.4,
+   "end": 281.0,
+   "lines": [
+    243.4,
+    252.8,
+    257.1,
+    260.0,
+    262.7,
+    266.6,
+    270.5,
+    274.2
+   ]
+  },
+  "Outro": {
+   "start": 284.4,
+   "end": 304.4,
+   "lines": [
+    284.4,
+    292.0,
+    297.3,
+    302.4
+   ]
+  }
+ },
+ "sections": [
+  {
+   "name": "Intro",
+   "note": "Sea wind, low cello drone, single bell; Soft spoken, close-mic",
+   "instrumental": false,
+   "start": 8.0,
+   "end": 19.71
+  },
+  {
+   "name": "Verse 1",
+   "note": "Sparse felt piano, heartbeat frame drum enters; Low, steady, intimate",
+   "instrumental": false,
+   "start": 21.6,
+   "end": 57.8
+  },
+  {
+   "name": "Pre-Chorus",
+   "note": "Cello swells, drum steadies",
+   "instrumental": false,
+   "start": 59.9,
+   "end": 71.17
+  },
+  {
+   "name": "Chorus",
+   "note": "Bell motif, full warm sub, restrained and wide",
+   "instrumental": false,
+   "start": 75.1,
+   "end": 102.63
+  },
+  {
+   "name": "Verse 2",
+   "note": "Bowed bass joins, space opens; Low, firm, unhurried",
+   "instrumental": false,
+   "start": 109.8,
+   "end": 149.22
+  },
+  {
+   "name": "Pre-Chorus",
+   "note": "Tension builds, drum deepens",
+   "instrumental": false,
+   "start": 151.3,
+   "end": 162.48
+  },
+  {
+   "name": "Chorus",
+   "note": "Fuller, bell and piano doubled",
+   "instrumental": false,
+   "start": 165.8,
+   "end": 193.16
+  },
+  {
+   "name": "Bridge",
+   "note": "Drums drop out, cello and voice only, very intimate; Spoken-sung",
+   "instrumental": false,
+   "start": 194.0,
+   "end": 233.78
+  },
+  {
+   "name": "Build",
+   "note": "Frame drum returns, choir hums low, rising",
+   "instrumental": false,
+   "start": 236.4,
+   "end": 242.45
+  },
+  {
+   "name": "Final Chorus",
+   "note": "Low unison choir joins, full but controlled, no belting",
+   "instrumental": false,
+   "start": 243.4,
+   "end": 280.09
+  },
+  {
+   "name": "Outro",
+   "note": "Drums fade, bell, sea wind, cello alone; Soft spoken; Single bell, fade to silence",
+   "instrumental": false,
+   "start": 284.4,
+   "end": 304.02
+  }
+ ],
+ "lines": [
+  {
+   "section": 0,
+   "text": "The tide comes in. I do not chase it.",
+   "words": [
+    {
+     "w": "The",
+     "start": 8.0,
+     "end": 8.54
+    },
+    {
+     "w": "tide",
+     "start": 8.59,
+     "end": 9.26
+    },
+    {
+     "w": "comes",
+     "start": 9.32,
+     "end": 10.12
+    },
+    {
+     "w": "in.",
+     "start": 10.19,
+     "end": 10.73
+    },
+    {
+     "w": "I",
+     "start": 10.78,
+     "end": 11.05
+    },
+    {
+     "w": "do",
+     "start": 11.07,
+     "end": 11.48
+    },
+    {
+     "w": "not",
+     "start": 11.51,
+     "end": 12.05
+    },
+    {
+     "w": "chase",
+     "start": 12.1,
+     "end": 12.9
+    },
+    {
+     "w": "it.",
+     "start": 12.97,
+     "end": 13.51
+    }
+   ],
+   "start": 8.0,
+   "end": 13.51
+  },
+  {
+   "section": 0,
+   "text": "The tide goes out. I do not fear it.",
+   "words": [
+    {
+     "w": "The",
+     "start": 14.32,
+     "end": 14.86
+    },
+    {
+     "w": "tide",
+     "start": 14.91,
+     "end": 15.58
+    },
+    {
+     "w": "goes",
+     "start": 15.64,
+     "end": 16.32
+    },
+    {
+     "w": "out.",
+     "start": 16.38,
+     "end": 17.05
+    },
+    {
+     "w": "I",
+     "start": 17.11,
+     "end": 17.38
+    },
+    {
+     "w": "do",
+     "start": 17.41,
+     "end": 17.81
+    },
+    {
+     "w": "not",
+     "start": 17.85,
+     "end": 18.39
+    },
+    {
+     "w": "fear",
+     "start": 18.43,
+     "end": 19.11
+    },
+    {
+     "w": "it.",
+     "start": 19.17,
+     "end": 19.71
+    }
+   ],
+   "start": 14.32,
+   "end": 19.71
+  },
+  {
+   "section": 1,
+   "text": "Stone beneath me, lamp above,",
+   "words": [
+    {
+     "w": "Stone",
+     "start": 21.6,
+     "end": 22.38
+    },
+    {
+     "w": "beneath",
+     "start": 22.44,
+     "end": 23.48
+    },
+    {
+     "w": "me,",
+     "start": 23.57,
+     "end": 24.09
+    },
+    {
+     "w": "lamp",
+     "start": 24.13,
+     "end": 24.78
+    },
+    {
+     "w": "above,",
+     "start": 24.84,
+     "end": 25.75
+    }
+   ],
+   "start": 21.6,
+   "end": 25.75
+  },
+  {
+   "section": 1,
+   "text": "Weather moves and I stay level.",
+   "words": [
+    {
+     "w": "Weather",
+     "start": 26.4,
+     "end": 27.35
+    },
+    {
+     "w": "moves",
+     "start": 27.43,
+     "end": 28.15
+    },
+    {
+     "w": "and",
+     "start": 28.21,
+     "end": 28.69
+    },
+    {
+     "w": "I",
+     "start": 28.73,
+     "end": 28.96
+    },
+    {
+     "w": "stay",
+     "start": 28.98,
+     "end": 29.58
+    },
+    {
+     "w": "level.",
+     "start": 29.63,
+     "end": 30.46
+    }
+   ],
+   "start": 26.4,
+   "end": 30.46
+  },
+  {
+   "section": 1,
+   "text": "Every storm that crossed this shore",
+   "words": [
+    {
+     "w": "Every",
+     "start": 31.1,
+     "end": 31.75
+    },
+    {
+     "w": "storm",
+     "start": 31.8,
+     "end": 32.45
+    },
+    {
+     "w": "that",
+     "start": 32.51,
+     "end": 33.05
+    },
+    {
+     "w": "crossed",
+     "start": 33.09,
+     "end": 33.96
+    },
+    {
+     "w": "this",
+     "start": 34.03,
+     "end": 34.57
+    },
+    {
+     "w": "shore",
+     "start": 34.62,
+     "end": 35.27
+    }
+   ],
+   "start": 31.1,
+   "end": 35.27
+  },
+  {
+   "section": 1,
+   "text": "Left the tower standing, honest.",
+   "words": [
+    {
+     "w": "Left",
+     "start": 35.9,
+     "end": 36.48
+    },
+    {
+     "w": "the",
+     "start": 36.53,
+     "end": 36.99
+    },
+    {
+     "w": "tower",
+     "start": 37.03,
+     "end": 37.72
+    },
+    {
+     "w": "standing,",
+     "start": 37.78,
+     "end": 38.93
+    },
+    {
+     "w": "honest.",
+     "start": 39.03,
+     "end": 39.96
+    }
+   ],
+   "start": 35.9,
+   "end": 39.96
+  },
+  {
+   "section": 1,
+   "text": "I can feel the noise out there,",
+   "words": [
+    {
+     "w": "I",
+     "start": 40.6,
+     "end": 40.88
+    },
+    {
+     "w": "can",
+     "start": 40.9,
+     "end": 41.46
+    },
+    {
+     "w": "feel",
+     "start": 41.51,
+     "end": 42.2
+    },
+    {
+     "w": "the",
+     "start": 42.26,
+     "end": 42.82
+    },
+    {
+     "w": "noise",
+     "start": 42.87,
+     "end": 43.7
+    },
+    {
+     "w": "out",
+     "start": 43.78,
+     "end": 44.33
+    },
+    {
+     "w": "there,",
+     "start": 44.38,
+     "end": 45.36
+    }
+   ],
+   "start": 40.6,
+   "end": 45.36
+  },
+  {
+   "section": 1,
+   "text": "I can name it, let it pass.",
+   "words": [
+    {
+     "w": "I",
+     "start": 46.1,
+     "end": 46.31
+    },
+    {
+     "w": "can",
+     "start": 46.33,
+     "end": 46.76
+    },
+    {
+     "w": "name",
+     "start": 46.8,
+     "end": 47.33
+    },
+    {
+     "w": "it,",
+     "start": 47.38,
+     "end": 47.81
+    },
+    {
+     "w": "let",
+     "start": 47.84,
+     "end": 48.27
+    },
+    {
+     "w": "it",
+     "start": 48.31,
+     "end": 48.63
+    },
+    {
+     "w": "pass.",
+     "start": 48.66,
+     "end": 49.3
+    }
+   ],
+   "start": 46.1,
+   "end": 49.3
+  },
+  {
+   "section": 1,
+   "text": "What is mine, I hold with care.",
+   "words": [
+    {
+     "w": "What",
+     "start": 49.8,
+     "end": 50.39
+    },
+    {
+     "w": "is",
+     "start": 50.45,
+     "end": 50.8
+    },
+    {
+     "w": "mine,",
+     "start": 50.83,
+     "end": 51.55
+    },
+    {
+     "w": "I",
+     "start": 51.61,
+     "end": 51.85
+    },
+    {
+     "w": "hold",
+     "start": 51.87,
+     "end": 52.46
+    },
+    {
+     "w": "with",
+     "start": 52.51,
+     "end": 53.11
+    },
+    {
+     "w": "care.",
+     "start": 53.16,
+     "end": 53.87
+    }
+   ],
+   "start": 49.8,
+   "end": 53.87
+  },
+  {
+   "section": 1,
+   "text": "What is not, I let it go.",
+   "words": [
+    {
+     "w": "What",
+     "start": 54.5,
+     "end": 55.09
+    },
+    {
+     "w": "is",
+     "start": 55.14,
+     "end": 55.5
+    },
+    {
+     "w": "not,",
+     "start": 55.53,
+     "end": 56.12
+    },
+    {
+     "w": "I",
+     "start": 56.17,
+     "end": 56.41
+    },
+    {
+     "w": "let",
+     "start": 56.43,
+     "end": 56.9
+    },
+    {
+     "w": "it",
+     "start": 56.94,
+     "end": 57.3
+    },
+    {
+     "w": "go.",
+     "start": 57.33,
+     "end": 57.8
+    }
+   ],
+   "start": 54.5,
+   "end": 57.8
+  },
+  {
+   "section": 2,
+   "text": "Breathe in, slow. Feel the floor.",
+   "words": [
+    {
+     "w": "Breathe",
+     "start": 59.9,
+     "end": 61.25
+    },
+    {
+     "w": "in,",
+     "start": 61.37,
+     "end": 62.05
+    },
+    {
+     "w": "slow.",
+     "start": 62.11,
+     "end": 63.12
+    },
+    {
+     "w": "Feel",
+     "start": 63.21,
+     "end": 64.05
+    },
+    {
+     "w": "the",
+     "start": 64.13,
+     "end": 64.8
+    },
+    {
+     "w": "floor.",
+     "start": 64.86,
+     "end": 66.05
+    }
+   ],
+   "start": 59.9,
+   "end": 66.05
+  },
+  {
+   "section": 2,
+   "text": "Breathe out, long. Choose once more.",
+   "words": [
+    {
+     "w": "Breathe",
+     "start": 67.0,
+     "end": 67.84
+    },
+    {
+     "w": "out,",
+     "start": 67.91,
+     "end": 68.44
+    },
+    {
+     "w": "long.",
+     "start": 68.48,
+     "end": 69.11
+    },
+    {
+     "w": "Choose",
+     "start": 69.17,
+     "end": 69.9
+    },
+    {
+     "w": "once",
+     "start": 69.97,
+     "end": 70.49
+    },
+    {
+     "w": "more.",
+     "start": 70.54,
+     "end": 71.17
+    }
+   ],
+   "start": 67.0,
+   "end": 71.17
+  },
+  {
+   "section": 3,
+   "text": "I am sovereign in my own house.",
+   "words": [
+    {
+     "w": "I",
+     "start": 75.1,
+     "end": 75.28
+    },
+    {
+     "w": "am",
+     "start": 75.29,
+     "end": 75.56
+    },
+    {
+     "w": "sovereign",
+     "start": 75.58,
+     "end": 76.47
+    },
+    {
+     "w": "in",
+     "start": 76.54,
+     "end": 76.81
+    },
+    {
+     "w": "my",
+     "start": 76.83,
+     "end": 77.1
+    },
+    {
+     "w": "own",
+     "start": 77.12,
+     "end": 77.48
+    },
+    {
+     "w": "house.",
+     "start": 77.51,
+     "end": 78.13
+    }
+   ],
+   "start": 75.1,
+   "end": 78.13
+  },
+  {
+   "section": 3,
+   "text": "Quiet hands and a steady mind.",
+   "words": [
+    {
+     "w": "Quiet",
+     "start": 78.6,
+     "end": 79.15
+    },
+    {
+     "w": "hands",
+     "start": 79.2,
+     "end": 79.74
+    },
+    {
+     "w": "and",
+     "start": 79.79,
+     "end": 80.16
+    },
+    {
+     "w": "a",
+     "start": 80.19,
+     "end": 80.37
+    },
+    {
+     "w": "steady",
+     "start": 80.39,
+     "end": 81.03
+    },
+    {
+     "w": "mind.",
+     "start": 81.08,
+     "end": 81.63
+    }
+   ],
+   "start": 78.6,
+   "end": 81.63
+  },
+  {
+   "section": 3,
+   "text": "I don't need the crowd to tell me",
+   "words": [
+    {
+     "w": "I",
+     "start": 82.1,
+     "end": 82.27
+    },
+    {
+     "w": "don't",
+     "start": 82.28,
+     "end": 82.78
+    },
+    {
+     "w": "need",
+     "start": 82.82,
+     "end": 83.24
+    },
+    {
+     "w": "the",
+     "start": 83.28,
+     "end": 83.61
+    },
+    {
+     "w": "crowd",
+     "start": 83.64,
+     "end": 84.14
+    },
+    {
+     "w": "to",
+     "start": 84.18,
+     "end": 84.43
+    },
+    {
+     "w": "tell",
+     "start": 84.46,
+     "end": 84.87
+    },
+    {
+     "w": "me",
+     "start": 84.91,
+     "end": 85.16
+    }
+   ],
+   "start": 82.1,
+   "end": 85.16
+  },
+  {
+   "section": 3,
+   "text": "What is true or what is mine.",
+   "words": [
+    {
+     "w": "What",
+     "start": 85.6,
+     "end": 86.07
+    },
+    {
+     "w": "is",
+     "start": 86.11,
+     "end": 86.4
+    },
+    {
+     "w": "true",
+     "start": 86.42,
+     "end": 86.89
+    },
+    {
+     "w": "or",
+     "start": 86.93,
+     "end": 87.22
+    },
+    {
+     "w": "what",
+     "start": 87.24,
+     "end": 87.71
+    },
+    {
+     "w": "is",
+     "start": 87.76,
+     "end": 88.04
+    },
+    {
+     "w": "mine.",
+     "start": 88.06,
+     "end": 88.63
+    }
+   ],
+   "start": 85.6,
+   "end": 88.63
+  },
+  {
+   "section": 3,
+   "text": "I am sovereign, I am steady,",
+   "words": [
+    {
+     "w": "I",
+     "start": 89.1,
+     "end": 89.3
+    },
+    {
+     "w": "am",
+     "start": 89.31,
+     "end": 89.61
+    },
+    {
+     "w": "sovereign,",
+     "start": 89.63,
+     "end": 90.71
+    },
+    {
+     "w": "I",
+     "start": 90.8,
+     "end": 90.99
+    },
+    {
+     "w": "am",
+     "start": 91.01,
+     "end": 91.3
+    },
+    {
+     "w": "steady,",
+     "start": 91.33,
+     "end": 92.11
+    }
+   ],
+   "start": 89.1,
+   "end": 92.11
+  },
+  {
+   "section": 3,
+   "text": "I decide where my light will turn.",
+   "words": [
+    {
+     "w": "I",
+     "start": 92.6,
+     "end": 92.76
+    },
+    {
+     "w": "decide",
+     "start": 92.78,
+     "end": 93.34
+    },
+    {
+     "w": "where",
+     "start": 93.39,
+     "end": 93.88
+    },
+    {
+     "w": "my",
+     "start": 93.92,
+     "end": 94.16
+    },
+    {
+     "w": "light",
+     "start": 94.18,
+     "end": 94.67
+    },
+    {
+     "w": "will",
+     "start": 94.71,
+     "end": 95.12
+    },
+    {
+     "w": "turn.",
+     "start": 95.15,
+     "end": 95.64
+    }
+   ],
+   "start": 92.6,
+   "end": 95.64
+  },
+  {
+   "section": 3,
+   "text": "Feel the feeling, keep my footing,",
+   "words": [
+    {
+     "w": "Feel",
+     "start": 96.1,
+     "end": 96.5
+    },
+    {
+     "w": "the",
+     "start": 96.54,
+     "end": 96.86
+    },
+    {
+     "w": "feeling,",
+     "start": 96.89,
+     "end": 97.62
+    },
+    {
+     "w": "keep",
+     "start": 97.68,
+     "end": 98.09
+    },
+    {
+     "w": "my",
+     "start": 98.12,
+     "end": 98.37
+    },
+    {
+     "w": "footing,",
+     "start": 98.39,
+     "end": 99.12
+    }
+   ],
+   "start": 96.1,
+   "end": 99.12
+  },
+  {
+   "section": 3,
+   "text": "Hold the lamp and let it burn.",
+   "words": [
+    {
+     "w": "Hold",
+     "start": 99.6,
+     "end": 100.06
+    },
+    {
+     "w": "the",
+     "start": 100.1,
+     "end": 100.46
+    },
+    {
+     "w": "lamp",
+     "start": 100.49,
+     "end": 100.95
+    },
+    {
+     "w": "and",
+     "start": 100.99,
+     "end": 101.36
+    },
+    {
+     "w": "let",
+     "start": 101.39,
+     "end": 101.75
+    },
+    {
+     "w": "it",
+     "start": 101.79,
+     "end": 102.06
+    },
+    {
+     "w": "burn.",
+     "start": 102.08,
+     "end": 102.63
+    }
+   ],
+   "start": 99.6,
+   "end": 102.63
+  },
+  {
+   "section": 4,
+   "text": "Feeling rises, I let it speak,",
+   "words": [
+    {
+     "w": "Feeling",
+     "start": 109.8,
+     "end": 110.89
+    },
+    {
+     "w": "rises,",
+     "start": 110.98,
+     "end": 111.93
+    },
+    {
+     "w": "I",
+     "start": 112.01,
+     "end": 112.29
+    },
+    {
+     "w": "let",
+     "start": 112.31,
+     "end": 112.85
+    },
+    {
+     "w": "it",
+     "start": 112.9,
+     "end": 113.31
+    },
+    {
+     "w": "speak,",
+     "start": 113.34,
+     "end": 114.29
+    }
+   ],
+   "start": 109.8,
+   "end": 114.29
+  },
+  {
+   "section": 4,
+   "text": "Sadness, anger, fear and doubt.",
+   "words": [
+    {
+     "w": "Sadness,",
+     "start": 115.0,
+     "end": 116.18
+    },
+    {
+     "w": "anger,",
+     "start": 116.29,
+     "end": 117.21
+    },
+    {
+     "w": "fear",
+     "start": 117.29,
+     "end": 117.95
+    },
+    {
+     "w": "and",
+     "start": 118.0,
+     "end": 118.53
+    },
+    {
+     "w": "doubt.",
+     "start": 118.58,
+     "end": 119.5
+    }
+   ],
+   "start": 115.0,
+   "end": 119.5
+  },
+  {
+   "section": 4,
+   "text": "I can listen, I can stay,",
+   "words": [
+    {
+     "w": "I",
+     "start": 120.2,
+     "end": 120.52
+    },
+    {
+     "w": "can",
+     "start": 120.55,
+     "end": 121.2
+    },
+    {
+     "w": "listen,",
+     "start": 121.26,
+     "end": 122.55
+    },
+    {
+     "w": "I",
+     "start": 122.66,
+     "end": 122.99
+    },
+    {
+     "w": "can",
+     "start": 123.02,
+     "end": 123.66
+    },
+    {
+     "w": "stay,",
+     "start": 123.72,
+     "end": 124.69
+    }
+   ],
+   "start": 120.2,
+   "end": 124.69
+  },
+  {
+   "section": 4,
+   "text": "Then I choose what I do next.",
+   "words": [
+    {
+     "w": "Then",
+     "start": 125.4,
+     "end": 126.09
+    },
+    {
+     "w": "I",
+     "start": 126.15,
+     "end": 126.42
+    },
+    {
+     "w": "choose",
+     "start": 126.45,
+     "end": 127.41
+    },
+    {
+     "w": "what",
+     "start": 127.49,
+     "end": 128.18
+    },
+    {
+     "w": "I",
+     "start": 128.24,
+     "end": 128.52
+    },
+    {
+     "w": "do",
+     "start": 128.54,
+     "end": 128.95
+    },
+    {
+     "w": "next.",
+     "start": 128.99,
+     "end": 129.82
+    }
+   ],
+   "start": 125.4,
+   "end": 129.82
+  },
+  {
+   "section": 4,
+   "text": "Someone doubts me. I stay kind.",
+   "words": [
+    {
+     "w": "Someone",
+     "start": 130.5,
+     "end": 131.71
+    },
+    {
+     "w": "doubts",
+     "start": 131.82,
+     "end": 132.88
+    },
+    {
+     "w": "me.",
+     "start": 132.97,
+     "end": 133.58
+    },
+    {
+     "w": "I",
+     "start": 133.63,
+     "end": 133.94
+    },
+    {
+     "w": "stay",
+     "start": 133.97,
+     "end": 134.72
+    },
+    {
+     "w": "kind.",
+     "start": 134.79,
+     "end": 135.7
+    }
+   ],
+   "start": 130.5,
+   "end": 135.7
+  },
+  {
+   "section": 4,
+   "text": "Someone praises. I stay clear.",
+   "words": [
+    {
+     "w": "Someone",
+     "start": 136.5,
+     "end": 137.34
+    },
+    {
+     "w": "praises.",
+     "start": 137.41,
+     "end": 138.35
+    },
+    {
+     "w": "I",
+     "start": 138.43,
+     "end": 138.64
+    },
+    {
+     "w": "stay",
+     "start": 138.66,
+     "end": 139.18
+    },
+    {
+     "w": "clear.",
+     "start": 139.23,
+     "end": 139.96
+    }
+   ],
+   "start": 136.5,
+   "end": 139.96
+  },
+  {
+   "section": 4,
+   "text": "I have read my own map well,",
+   "words": [
+    {
+     "w": "I",
+     "start": 140.5,
+     "end": 140.78
+    },
+    {
+     "w": "have",
+     "start": 140.81,
+     "end": 141.52
+    },
+    {
+     "w": "read",
+     "start": 141.58,
+     "end": 142.3
+    },
+    {
+     "w": "my",
+     "start": 142.36,
+     "end": 142.78
+    },
+    {
+     "w": "own",
+     "start": 142.82,
+     "end": 143.39
+    },
+    {
+     "w": "map",
+     "start": 143.44,
+     "end": 144.01
+    },
+    {
+     "w": "well,",
+     "start": 144.06,
+     "end": 144.91
+    }
+   ],
+   "start": 140.5,
+   "end": 144.91
+  },
+  {
+   "section": 4,
+   "text": "I can trust the way I steer.",
+   "words": [
+    {
+     "w": "I",
+     "start": 145.6,
+     "end": 145.83
+    },
+    {
+     "w": "can",
+     "start": 145.85,
+     "end": 146.32
+    },
+    {
+     "w": "trust",
+     "start": 146.36,
+     "end": 147.07
+    },
+    {
+     "w": "the",
+     "start": 147.13,
+     "end": 147.6
+    },
+    {
+     "w": "way",
+     "start": 147.64,
+     "end": 148.11
+    },
+    {
+     "w": "I",
+     "start": 148.15,
+     "end": 148.38
+    },
+    {
+     "w": "steer.",
+     "start": 148.4,
+     "end": 149.22
+    }
+   ],
+   "start": 145.6,
+   "end": 149.22
+  },
+  {
+   "section": 5,
+   "text": "Breathe in, slow. Feel the floor.",
+   "words": [
+    {
+     "w": "Breathe",
+     "start": 151.3,
+     "end": 152.65
+    },
+    {
+     "w": "in,",
+     "start": 152.77,
+     "end": 153.45
+    },
+    {
+     "w": "slow.",
+     "start": 153.51,
+     "end": 154.52
+    },
+    {
+     "w": "Feel",
+     "start": 154.61,
+     "end": 155.45
+    },
+    {
+     "w": "the",
+     "start": 155.53,
+     "end": 156.2
+    },
+    {
+     "w": "floor.",
+     "start": 156.26,
+     "end": 157.45
+    }
+   ],
+   "start": 151.3,
+   "end": 157.45
+  },
+  {
+   "section": 5,
+   "text": "Breathe out, long. Choose once more.",
+   "words": [
+    {
+     "w": "Breathe",
+     "start": 158.4,
+     "end": 159.22
+    },
+    {
+     "w": "out,",
+     "start": 159.29,
+     "end": 159.81
+    },
+    {
+     "w": "long.",
+     "start": 159.85,
+     "end": 160.47
+    },
+    {
+     "w": "Choose",
+     "start": 160.52,
+     "end": 161.24
+    },
+    {
+     "w": "once",
+     "start": 161.31,
+     "end": 161.82
+    },
+    {
+     "w": "more.",
+     "start": 161.87,
+     "end": 162.48
+    }
+   ],
+   "start": 158.4,
+   "end": 162.48
+  },
+  {
+   "section": 6,
+   "text": "I am sovereign in my own house.",
+   "words": [
+    {
+     "w": "I",
+     "start": 165.8,
+     "end": 165.98
+    },
+    {
+     "w": "am",
+     "start": 165.99,
+     "end": 166.26
+    },
+    {
+     "w": "sovereign",
+     "start": 166.28,
+     "end": 167.17
+    },
+    {
+     "w": "in",
+     "start": 167.24,
+     "end": 167.51
+    },
+    {
+     "w": "my",
+     "start": 167.53,
+     "end": 167.8
+    },
+    {
+     "w": "own",
+     "start": 167.82,
+     "end": 168.18
+    },
+    {
+     "w": "house.",
+     "start": 168.21,
+     "end": 168.83
+    }
+   ],
+   "start": 165.8,
+   "end": 168.83
+  },
+  {
+   "section": 6,
+   "text": "Quiet hands and a steady mind.",
+   "words": [
+    {
+     "w": "Quiet",
+     "start": 169.3,
+     "end": 169.85
+    },
+    {
+     "w": "hands",
+     "start": 169.9,
+     "end": 170.44
+    },
+    {
+     "w": "and",
+     "start": 170.49,
+     "end": 170.86
+    },
+    {
+     "w": "a",
+     "start": 170.89,
+     "end": 171.07
+    },
+    {
+     "w": "steady",
+     "start": 171.09,
+     "end": 171.73
+    },
+    {
+     "w": "mind.",
+     "start": 171.78,
+     "end": 172.33
+    }
+   ],
+   "start": 169.3,
+   "end": 172.33
+  },
+  {
+   "section": 6,
+   "text": "I don't need the crowd to tell me",
+   "words": [
+    {
+     "w": "I",
+     "start": 172.8,
+     "end": 172.97
+    },
+    {
+     "w": "don't",
+     "start": 172.98,
+     "end": 173.48
+    },
+    {
+     "w": "need",
+     "start": 173.52,
+     "end": 173.94
+    },
+    {
+     "w": "the",
+     "start": 173.98,
+     "end": 174.31
+    },
+    {
+     "w": "crowd",
+     "start": 174.34,
+     "end": 174.84
+    },
+    {
+     "w": "to",
+     "start": 174.88,
+     "end": 175.13
+    },
+    {
+     "w": "tell",
+     "start": 175.16,
+     "end": 175.57
+    },
+    {
+     "w": "me",
+     "start": 175.61,
+     "end": 175.86
+    }
+   ],
+   "start": 172.8,
+   "end": 175.86
+  },
+  {
+   "section": 6,
+   "text": "What is true or what is mine.",
+   "words": [
+    {
+     "w": "What",
+     "start": 176.3,
+     "end": 176.77
+    },
+    {
+     "w": "is",
+     "start": 176.81,
+     "end": 177.1
+    },
+    {
+     "w": "true",
+     "start": 177.12,
+     "end": 177.59
+    },
+    {
+     "w": "or",
+     "start": 177.63,
+     "end": 177.92
+    },
+    {
+     "w": "what",
+     "start": 177.94,
+     "end": 178.41
+    },
+    {
+     "w": "is",
+     "start": 178.46,
+     "end": 178.74
+    },
+    {
+     "w": "mine.",
+     "start": 178.76,
+     "end": 179.33
+    }
+   ],
+   "start": 176.3,
+   "end": 179.33
+  },
+  {
+   "section": 6,
+   "text": "I am sovereign, I am steady,",
+   "words": [
+    {
+     "w": "I",
+     "start": 179.8,
+     "end": 180.0
+    },
+    {
+     "w": "am",
+     "start": 180.01,
+     "end": 180.31
+    },
+    {
+     "w": "sovereign,",
+     "start": 180.33,
+     "end": 181.41
+    },
+    {
+     "w": "I",
+     "start": 181.5,
+     "end": 181.69
+    },
+    {
+     "w": "am",
+     "start": 181.71,
+     "end": 182.0
+    },
+    {
+     "w": "steady,",
+     "start": 182.03,
+     "end": 182.81
+    }
+   ],
+   "start": 179.8,
+   "end": 182.81
+  },
+  {
+   "section": 6,
+   "text": "I decide where my light will turn.",
+   "words": [
+    {
+     "w": "I",
+     "start": 183.3,
+     "end": 183.46
+    },
+    {
+     "w": "decide",
+     "start": 183.48,
+     "end": 184.04
+    },
+    {
+     "w": "where",
+     "start": 184.09,
+     "end": 184.58
+    },
+    {
+     "w": "my",
+     "start": 184.62,
+     "end": 184.86
+    },
+    {
+     "w": "light",
+     "start": 184.88,
+     "end": 185.37
+    },
+    {
+     "w": "will",
+     "start": 185.41,
+     "end": 185.82
+    },
+    {
+     "w": "turn.",
+     "start": 185.85,
+     "end": 186.34
+    }
+   ],
+   "start": 183.3,
+   "end": 186.34
+  },
+  {
+   "section": 6,
+   "text": "Feel the feeling, keep my footing,",
+   "words": [
+    {
+     "w": "Feel",
+     "start": 186.8,
+     "end": 187.2
+    },
+    {
+     "w": "the",
+     "start": 187.24,
+     "end": 187.56
+    },
+    {
+     "w": "feeling,",
+     "start": 187.59,
+     "end": 188.32
+    },
+    {
+     "w": "keep",
+     "start": 188.38,
+     "end": 188.79
+    },
+    {
+     "w": "my",
+     "start": 188.82,
+     "end": 189.07
+    },
+    {
+     "w": "footing,",
+     "start": 189.09,
+     "end": 189.82
+    }
+   ],
+   "start": 186.8,
+   "end": 189.82
+  },
+  {
+   "section": 6,
+   "text": "Hold the lamp and let it burn.",
+   "words": [
+    {
+     "w": "Hold",
+     "start": 190.3,
+     "end": 190.73
+    },
+    {
+     "w": "the",
+     "start": 190.77,
+     "end": 191.11
+    },
+    {
+     "w": "lamp",
+     "start": 191.14,
+     "end": 191.57
+    },
+    {
+     "w": "and",
+     "start": 191.61,
+     "end": 191.96
+    },
+    {
+     "w": "let",
+     "start": 191.99,
+     "end": 192.33
+    },
+    {
+     "w": "it",
+     "start": 192.36,
+     "end": 192.62
+    },
+    {
+     "w": "burn.",
+     "start": 192.64,
+     "end": 193.16
+    }
+   ],
+   "start": 190.3,
+   "end": 193.16
+  },
+  {
+   "section": 7,
+   "text": "I have kept my word when no one watched.",
+   "words": [
+    {
+     "w": "I",
+     "start": 194.0,
+     "end": 194.32
+    },
+    {
+     "w": "have",
+     "start": 194.35,
+     "end": 195.15
+    },
+    {
+     "w": "kept",
+     "start": 195.22,
+     "end": 196.02
+    },
+    {
+     "w": "my",
+     "start": 196.09,
+     "end": 196.57
+    },
+    {
+     "w": "word",
+     "start": 196.61,
+     "end": 197.41
+    },
+    {
+     "w": "when",
+     "start": 197.48,
+     "end": 198.28
+    },
+    {
+     "w": "no",
+     "start": 198.35,
+     "end": 198.83
+    },
+    {
+     "w": "one",
+     "start": 198.87,
+     "end": 199.51
+    },
+    {
+     "w": "watched.",
+     "start": 199.56,
+     "end": 201.0
+    }
+   ],
+   "start": 194.0,
+   "end": 201.0
+  },
+  {
+   "section": 7,
+   "text": "I have started again when it was hard.",
+   "words": [
+    {
+     "w": "I",
+     "start": 202.1,
+     "end": 202.33
+    },
+    {
+     "w": "have",
+     "start": 202.35,
+     "end": 202.92
+    },
+    {
+     "w": "started",
+     "start": 202.97,
+     "end": 203.88
+    },
+    {
+     "w": "again",
+     "start": 203.96,
+     "end": 204.65
+    },
+    {
+     "w": "when",
+     "start": 204.71,
+     "end": 205.28
+    },
+    {
+     "w": "it",
+     "start": 205.33,
+     "end": 205.67
+    },
+    {
+     "w": "was",
+     "start": 205.7,
+     "end": 206.16
+    },
+    {
+     "w": "hard.",
+     "start": 206.2,
+     "end": 206.88
+    }
+   ],
+   "start": 202.1,
+   "end": 206.88
+  },
+  {
+   "section": 7,
+   "text": "I can say no without a war.",
+   "words": [
+    {
+     "w": "I",
+     "start": 207.6,
+     "end": 207.87
+    },
+    {
+     "w": "can",
+     "start": 207.89,
+     "end": 208.42
+    },
+    {
+     "w": "say",
+     "start": 208.47,
+     "end": 209.0
+    },
+    {
+     "w": "no",
+     "start": 209.05,
+     "end": 209.44
+    },
+    {
+     "w": "without",
+     "start": 209.48,
+     "end": 210.54
+    },
+    {
+     "w": "a",
+     "start": 210.64,
+     "end": 210.9
+    },
+    {
+     "w": "war.",
+     "start": 210.93,
+     "end": 211.59
+    }
+   ],
+   "start": 207.6,
+   "end": 211.59
+  },
+  {
+   "section": 7,
+   "text": "I can say yes and mean it.",
+   "words": [
+    {
+     "w": "I",
+     "start": 212.2,
+     "end": 212.46
+    },
+    {
+     "w": "can",
+     "start": 212.49,
+     "end": 213.01
+    },
+    {
+     "w": "say",
+     "start": 213.06,
+     "end": 213.59
+    },
+    {
+     "w": "yes",
+     "start": 213.63,
+     "end": 214.16
+    },
+    {
+     "w": "and",
+     "start": 214.21,
+     "end": 214.74
+    },
+    {
+     "w": "mean",
+     "start": 214.78,
+     "end": 215.44
+    },
+    {
+     "w": "it.",
+     "start": 215.5,
+     "end": 216.03
+    }
+   ],
+   "start": 212.2,
+   "end": 216.03
+  },
+  {
+   "section": 7,
+   "text": "I can be wrong and still be whole.",
+   "words": [
+    {
+     "w": "I",
+     "start": 216.6,
+     "end": 216.82
+    },
+    {
+     "w": "can",
+     "start": 216.84,
+     "end": 217.27
+    },
+    {
+     "w": "be",
+     "start": 217.31,
+     "end": 217.64
+    },
+    {
+     "w": "wrong",
+     "start": 217.66,
+     "end": 218.32
+    },
+    {
+     "w": "and",
+     "start": 218.37,
+     "end": 218.81
+    },
+    {
+     "w": "still",
+     "start": 218.85,
+     "end": 219.5
+    },
+    {
+     "w": "be",
+     "start": 219.55,
+     "end": 219.88
+    },
+    {
+     "w": "whole.",
+     "start": 219.91,
+     "end": 220.67
+    }
+   ],
+   "start": 216.6,
+   "end": 220.67
+  },
+  {
+   "section": 7,
+   "text": "I can learn and still be me.",
+   "words": [
+    {
+     "w": "I",
+     "start": 221.3,
+     "end": 221.53
+    },
+    {
+     "w": "can",
+     "start": 221.55,
+     "end": 222.02
+    },
+    {
+     "w": "learn",
+     "start": 222.06,
+     "end": 222.77
+    },
+    {
+     "w": "and",
+     "start": 222.83,
+     "end": 223.3
+    },
+    {
+     "w": "still",
+     "start": 223.34,
+     "end": 224.04
+    },
+    {
+     "w": "be",
+     "start": 224.1,
+     "end": 224.46
+    },
+    {
+     "w": "me.",
+     "start": 224.49,
+     "end": 224.96
+    }
+   ],
+   "start": 221.3,
+   "end": 224.96
+  },
+  {
+   "section": 7,
+   "text": "Tomorrow I will do one clear thing,",
+   "words": [
+    {
+     "w": "Tomorrow",
+     "start": 225.5,
+     "end": 226.37
+    },
+    {
+     "w": "I",
+     "start": 226.45,
+     "end": 226.64
+    },
+    {
+     "w": "will",
+     "start": 226.66,
+     "end": 227.14
+    },
+    {
+     "w": "do",
+     "start": 227.18,
+     "end": 227.47
+    },
+    {
+     "w": "one",
+     "start": 227.5,
+     "end": 227.88
+    },
+    {
+     "w": "clear",
+     "start": 227.92,
+     "end": 228.5
+    },
+    {
+     "w": "thing,",
+     "start": 228.55,
+     "end": 229.23
+    }
+   ],
+   "start": 225.5,
+   "end": 229.23
+  },
+  {
+   "section": 7,
+   "text": "And then I will do the next.",
+   "words": [
+    {
+     "w": "And",
+     "start": 229.8,
+     "end": 230.31
+    },
+    {
+     "w": "then",
+     "start": 230.36,
+     "end": 231.0
+    },
+    {
+     "w": "I",
+     "start": 231.06,
+     "end": 231.31
+    },
+    {
+     "w": "will",
+     "start": 231.34,
+     "end": 231.98
+    },
+    {
+     "w": "do",
+     "start": 232.03,
+     "end": 232.42
+    },
+    {
+     "w": "the",
+     "start": 232.45,
+     "end": 232.97
+    },
+    {
+     "w": "next.",
+     "start": 233.01,
+     "end": 233.78
+    }
+   ],
+   "start": 229.8,
+   "end": 233.78
+  },
+  {
+   "section": 8,
+   "text": "Where I place my mind, I lead.",
+   "words": [
+    {
+     "w": "Where",
+     "start": 236.4,
+     "end": 236.9
+    },
+    {
+     "w": "I",
+     "start": 236.95,
+     "end": 237.11
+    },
+    {
+     "w": "place",
+     "start": 237.13,
+     "end": 237.63
+    },
+    {
+     "w": "my",
+     "start": 237.67,
+     "end": 237.92
+    },
+    {
+     "w": "mind,",
+     "start": 237.94,
+     "end": 238.45
+    },
+    {
+     "w": "I",
+     "start": 238.49,
+     "end": 238.66
+    },
+    {
+     "w": "lead.",
+     "start": 238.67,
+     "end": 239.17
+    }
+   ],
+   "start": 236.4,
+   "end": 239.17
+  },
+  {
+   "section": 8,
+   "text": "Where I place my hands, I build.",
+   "words": [
+    {
+     "w": "Where",
+     "start": 239.6,
+     "end": 240.09
+    },
+    {
+     "w": "I",
+     "start": 240.13,
+     "end": 240.29
+    },
+    {
+     "w": "place",
+     "start": 240.3,
+     "end": 240.79
+    },
+    {
+     "w": "my",
+     "start": 240.83,
+     "end": 241.07
+    },
+    {
+     "w": "hands,",
+     "start": 241.1,
+     "end": 241.66
+    },
+    {
+     "w": "I",
+     "start": 241.71,
+     "end": 241.87
+    },
+    {
+     "w": "build.",
+     "start": 241.89,
+     "end": 242.45
+    }
+   ],
+   "start": 239.6,
+   "end": 242.45
+  },
+  {
+   "section": 9,
+   "text": "I am sovereign in my own house.",
+   "words": [
+    {
+     "w": "I",
+     "start": 243.4,
+     "end": 243.88
+    },
+    {
+     "w": "am",
+     "start": 243.92,
+     "end": 244.63
+    },
+    {
+     "w": "sovereign",
+     "start": 244.69,
+     "end": 247.07
+    },
+    {
+     "w": "in",
+     "start": 247.28,
+     "end": 247.99
+    },
+    {
+     "w": "my",
+     "start": 248.05,
+     "end": 248.77
+    },
+    {
+     "w": "own",
+     "start": 248.83,
+     "end": 249.78
+    },
+    {
+     "w": "house.",
+     "start": 249.86,
+     "end": 251.53
+    }
+   ],
+   "start": 243.4,
+   "end": 251.53
+  },
+  {
+   "section": 9,
+   "text": "Quiet hands and a steady mind.",
+   "words": [
+    {
+     "w": "Quiet",
+     "start": 252.8,
+     "end": 253.47
+    },
+    {
+     "w": "hands",
+     "start": 253.53,
+     "end": 254.21
+    },
+    {
+     "w": "and",
+     "start": 254.26,
+     "end": 254.71
+    },
+    {
+     "w": "a",
+     "start": 254.75,
+     "end": 254.98
+    },
+    {
+     "w": "steady",
+     "start": 255.0,
+     "end": 255.78
+    },
+    {
+     "w": "mind.",
+     "start": 255.85,
+     "end": 256.53
+    }
+   ],
+   "start": 252.8,
+   "end": 256.53
+  },
+  {
+   "section": 9,
+   "text": "I don't need the crowd to tell me",
+   "words": [
+    {
+     "w": "I",
+     "start": 257.1,
+     "end": 257.24
+    },
+    {
+     "w": "don't",
+     "start": 257.25,
+     "end": 257.66
+    },
+    {
+     "w": "need",
+     "start": 257.7,
+     "end": 258.05
+    },
+    {
+     "w": "the",
+     "start": 258.08,
+     "end": 258.35
+    },
+    {
+     "w": "crowd",
+     "start": 258.38,
+     "end": 258.79
+    },
+    {
+     "w": "to",
+     "start": 258.83,
+     "end": 259.03
+    },
+    {
+     "w": "tell",
+     "start": 259.05,
+     "end": 259.4
+    },
+    {
+     "w": "me",
+     "start": 259.43,
+     "end": 259.63
+    }
+   ],
+   "start": 257.1,
+   "end": 259.63
+  },
+  {
+   "section": 9,
+   "text": "What is true or what is mine.",
+   "words": [
+    {
+     "w": "What",
+     "start": 260.0,
+     "end": 260.36
+    },
+    {
+     "w": "is",
+     "start": 260.4,
+     "end": 260.61
+    },
+    {
+     "w": "true",
+     "start": 260.63,
+     "end": 261.0
+    },
+    {
+     "w": "or",
+     "start": 261.03,
+     "end": 261.25
+    },
+    {
+     "w": "what",
+     "start": 261.27,
+     "end": 261.63
+    },
+    {
+     "w": "is",
+     "start": 261.66,
+     "end": 261.88
+    },
+    {
+     "w": "mine.",
+     "start": 261.9,
+     "end": 262.34
+    }
+   ],
+   "start": 260.0,
+   "end": 262.34
+  },
+  {
+   "section": 9,
+   "text": "I am sovereign, I am steady,",
+   "words": [
+    {
+     "w": "I",
+     "start": 262.7,
+     "end": 262.92
+    },
+    {
+     "w": "am",
+     "start": 262.94,
+     "end": 263.26
+    },
+    {
+     "w": "sovereign,",
+     "start": 263.29,
+     "end": 264.49
+    },
+    {
+     "w": "I",
+     "start": 264.59,
+     "end": 264.81
+    },
+    {
+     "w": "am",
+     "start": 264.83,
+     "end": 265.16
+    },
+    {
+     "w": "steady,",
+     "start": 265.19,
+     "end": 266.06
+    }
+   ],
+   "start": 262.7,
+   "end": 266.06
+  },
+  {
+   "section": 9,
+   "text": "I decide where my light will turn.",
+   "words": [
+    {
+     "w": "I",
+     "start": 266.6,
+     "end": 266.78
+    },
+    {
+     "w": "decide",
+     "start": 266.8,
+     "end": 267.43
+    },
+    {
+     "w": "where",
+     "start": 267.48,
+     "end": 268.02
+    },
+    {
+     "w": "my",
+     "start": 268.07,
+     "end": 268.34
+    },
+    {
+     "w": "light",
+     "start": 268.37,
+     "end": 268.91
+    },
+    {
+     "w": "will",
+     "start": 268.95,
+     "end": 269.4
+    },
+    {
+     "w": "turn.",
+     "start": 269.44,
+     "end": 269.98
+    }
+   ],
+   "start": 266.6,
+   "end": 269.98
+  },
+  {
+   "section": 9,
+   "text": "Feel the feeling, keep my footing,",
+   "words": [
+    {
+     "w": "Feel",
+     "start": 270.5,
+     "end": 270.93
+    },
+    {
+     "w": "the",
+     "start": 270.97,
+     "end": 271.31
+    },
+    {
+     "w": "feeling,",
+     "start": 271.34,
+     "end": 272.11
+    },
+    {
+     "w": "keep",
+     "start": 272.17,
+     "end": 272.6
+    },
+    {
+     "w": "my",
+     "start": 272.64,
+     "end": 272.9
+    },
+    {
+     "w": "footing,",
+     "start": 272.92,
+     "end": 273.69
+    }
+   ],
+   "start": 270.5,
+   "end": 273.69
+  },
+  {
+   "section": 9,
+   "text": "Hold the lamp and let it burn.",
+   "words": [
+    {
+     "w": "Hold",
+     "start": 274.2,
+     "end": 275.09
+    },
+    {
+     "w": "the",
+     "start": 275.17,
+     "end": 275.88
+    },
+    {
+     "w": "lamp",
+     "start": 275.94,
+     "end": 276.83
+    },
+    {
+     "w": "and",
+     "start": 276.9,
+     "end": 277.61
+    },
+    {
+     "w": "let",
+     "start": 277.67,
+     "end": 278.38
+    },
+    {
+     "w": "it",
+     "start": 278.45,
+     "end": 278.98
+    },
+    {
+     "w": "burn.",
+     "start": 279.03,
+     "end": 280.09
+    }
+   ],
+   "start": 274.2,
+   "end": 280.09
+  },
+  {
+   "section": 10,
+   "text": "Breathe in. Feel the floor.",
+   "words": [
+    {
+     "w": "Breathe",
+     "start": 284.4,
+     "end": 286.16
+    },
+    {
+     "w": "in.",
+     "start": 286.31,
+     "end": 287.19
+    },
+    {
+     "w": "Feel",
+     "start": 287.27,
+     "end": 288.37
+    },
+    {
+     "w": "the",
+     "start": 288.46,
+     "end": 289.34
+    },
+    {
+     "w": "floor.",
+     "start": 289.42,
+     "end": 290.95
+    }
+   ],
+   "start": 284.4,
+   "end": 290.95
+  },
+  {
+   "section": 10,
+   "text": "I choose. I am steady.",
+   "words": [
+    {
+     "w": "I",
+     "start": 292.0,
+     "end": 292.37
+    },
+    {
+     "w": "choose.",
+     "start": 292.41,
+     "end": 293.9
+    },
+    {
+     "w": "I",
+     "start": 294.03,
+     "end": 294.4
+    },
+    {
+     "w": "am",
+     "start": 294.43,
+     "end": 294.99
+    },
+    {
+     "w": "steady.",
+     "start": 295.04,
+     "end": 296.53
+    }
+   ],
+   "start": 292.0,
+   "end": 296.53
+  },
+  {
+   "section": 10,
+   "text": "Mine to guide. Mine to hold.",
+   "words": [
+    {
+     "w": "Mine",
+     "start": 297.3,
+     "end": 298.01
+    },
+    {
+     "w": "to",
+     "start": 298.07,
+     "end": 298.5
+    },
+    {
+     "w": "guide.",
+     "start": 298.54,
+     "end": 299.53
+    },
+    {
+     "w": "Mine",
+     "start": 299.62,
+     "end": 300.33
+    },
+    {
+     "w": "to",
+     "start": 300.4,
+     "end": 300.82
+    },
+    {
+     "w": "hold.",
+     "start": 300.86,
+     "end": 301.71
+    }
+   ],
+   "start": 297.3,
+   "end": 301.71
+  },
+  {
+   "section": 10,
+   "text": "Sovereign.",
+   "words": [
+    {
+     "w": "Sovereign.",
+     "start": 302.4,
+     "end": 304.02
+    }
+   ],
+   "start": 302.4,
+   "end": 304.02
+  }
+ ]
+}

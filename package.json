@@ -18,6 +18,7 @@
     "freq:binaural": "tsx scripts/freq-binaural.ts",
     "freq:video": "tsx scripts/freq-video.ts",
     "freq:qc": "tsx scripts/freq-qc.ts",
+    "realms:qc": "tsx scripts/realms-qc.ts",
     "posts:page": "tsx scripts/post-kit-page.ts"
   },
   "devDependencies": {

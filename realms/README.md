@@ -73,7 +73,8 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 
 - **Label:** `REALMS 004 · GENESIS · Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha)`
 - **Mixed audio file:** `REALMS_<NNN>_<REALM>_<Protocol>_L<left>-R<right>Hz_<beat>Hz-<band>_binaural.wav`, for example `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav`
-- **Videos:** the same stem with `_youtube`, `_vertical` or `_short` added.
+- **Videos:** the same stem with `_youtube` (16:9, full song), `_vertical` (9:16, full song), `_cut3m` (9:16, under 3:00, for Reels and TikTok) or `_short` (9:16, 59 s) added.
+- **Post copy:** `posts/realms/<NNN>_<REALM>.json`, in the shared post kit (`posts/POST_KIT.md`): captions and hashtags on every post, 💪 not heart emojis, no promises about when the next one comes.
 - **Copy:** name the protocol and the beat, e.g. "DreamForge binaural · 9 Hz alpha · best with headphones." Describe how the track feels, never an effect on health.
 - **Bands:** delta under 4 Hz, theta 4–8, alpha 8–13, beta 13–30.
 
