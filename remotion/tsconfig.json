@@ -10,5 +10,5 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/index.ts", "src/Root.tsx", "src/theme.ts", "src/compositions/**/*.tsx"]
+  "include": ["src/index.ts", "src/Root.tsx", "src/theme.ts", "src/fonts.ts", "src/compositions/**/*.tsx", "src/realms/**/*.ts", "src/realms/**/*.tsx"]
 }

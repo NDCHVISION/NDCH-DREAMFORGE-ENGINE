@@ -1,0 +1,22 @@
+{
+  "series": "NDCH REALMS",
+  "number": "004",
+  "realm": "GENESIS",
+  "title": "BEGIN AGAIN",
+  "bpm": 104,
+  "hook": ["begin", "again"],
+  "seed": 4,
+  "palette": {
+    "night": "#1A1D3A",
+    "dusk": "#3B2F5E",
+    "horizon": "#F0A25C",
+    "sun": "#FFD98A",
+    "far": "#545274",
+    "mid": "#363B5C",
+    "near": "#23263F",
+    "ground": "#1A1B2C",
+    "accent": "#E9C46A"
+  },
+  "short": { "start": 147.39, "bars": 10 },
+  "images": []
+}

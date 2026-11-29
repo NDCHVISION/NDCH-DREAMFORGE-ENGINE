@@ -56,9 +56,13 @@ Today a FREQ video is the cover with a slow push-in, burnt-in `.ass` affirmation
 
 ### REALMS
 
-- **Remotion: one reusable "realm card"** (title, realm line, slow visualizer) driven by props, so the 13 playlist
-  uploads share a look without hand work per song.
-- **Painted look: optional showcase** for the single strongest realm song, once our own watercolour look exists.
+- **Built: the REALMS music-video template** (`remotion/src/realms/`, see `remotion/README.md`). A full 16:9 video
+  and a 9:16 Short from one composition, in our own painted dawn look (SVG, no Paint MV code, no images needed),
+  beat-synced, with word-timed lyrics, a tailored transition at every section change and a clean loop. Per song:
+  the audio, the lyric timing (offline aligner) and a small `realm.json`. Rendered locally for $0.
+  Tested on 004 GENESIS. It replaces the DreamForge clip pipeline for REALMS uploads unless a song earns a showcase.
+- **Next:** try it on a second realm with a different palette, then judge both against the old uploads.
+  Optional image plates (one or two stills a song) only after the user approves the exact prompts.
 
 ### DreamForge reels (NVS)
 
@@ -76,7 +80,7 @@ Today a FREQ video is the cover with a slow push-in, burnt-in `.ass` affirmation
 
 1. Install Remotion in `remotion/` (user's yes), render `NdchTitleCard`, look at the frames.
 2. FREQ lyric-layer pilot on one track; A/B against the current cut; keep the better one.
-3. REALMS card template.
+3. REALMS template: built and tested on 004 GENESIS; next, a second realm and the A/B.
 4. Pick the Paint MV path (our own watercolour look, or the author's licence). Then one painted pilot.
 5. Port the winning Remotion templates to SIDEHUSTLE-ENGINE.
 

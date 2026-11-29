@@ -1,23 +1,75 @@
-# remotion/ : NDCH motion-graphics cards
+# remotion/ : NDCH motion graphics and the REALMS music-video template
 
 Remotion (React) compositions for pieces the ffmpeg pipelines can take in: hook cards, end-title cards,
-kinetic type, FREQ lyric or visualizer cards, Shorts graphics. It does not replace `express-build` or `freq-video`.
+kinetic type, FREQ lyric or visualizer cards, Shorts graphics, and now a full REALMS music video. It does not
+replace `express-build` or `freq-video`.
 
 - Skill: `.claude/skills/remotion-motion-graphics/` (read its `NDCH_RULES.md` first).
-- Theme: `src/theme.ts`. Starter composition: `NdchTitleCard` (1080x1920, 30 fps, 5 s).
+- Theme: `src/theme.ts`. Fonts load from `public/fonts/` (Cormorant Garamond, OFL), so renders work offline.
+- `NdchTitleCard`: starter card, 1080x1920, 30 fps, 5 s.
+- `RealmsMV` and `RealmsShort`: the REALMS template below.
 - `src/SFM_HUD_Overlay.tsx` is an old Sankofa overlay with a broken import. It is not registered; leave it out.
 
-## Status
+This folder has its own `package.json`; the root `npm ci` and CI don't touch it. `out/` and `public/realms/` are
+git-ignored.
 
-Not installed and not yet rendered. This folder has its own `package.json`; the root `npm ci` and CI don't touch it.
-
-## First run (needs the user's yes: it downloads packages and Chrome Headless Shell)
+## First run
 
 ```bash
 cd remotion
 npm install
-npm run still     # out/title-card.png, look at it
-npm run render    # out/title-card.mp4
+npm run still     # out/title-card.png
 ```
 
-`out/` is git-ignored.
+Remotion downloads Chrome Headless Shell on the first render. Where that download is blocked, install it with
+`npx @puppeteer/browsers install chrome-headless-shell@134.0.6998.35` and add
+`--browser-executable=<path to chrome-headless-shell>` to every `remotion` command.
+
+## REALMS music video template
+
+One composition, two outputs, rendered locally for $0:
+
+- `RealmsMV`: 1920x1080, the whole song, for YouTube.
+- `RealmsShort`: 1080x1920, a bar-locked window (usually the final chorus), for Shorts, Reels and TikTok.
+
+What it does:
+
+- **Painted dawn world**, drawn in SVG from the realm's palette and seed: five ridgelines with watercolour edges
+  and mist, a sun that rises across the song, light rays, a winding road toward the sun, motes, birds, paper,
+  pigment wash and film grain. No images needed. Optional image plates can replace the hills (`realm.json`
+  `images`), with slow push-ins and parallax.
+- **Follows the song.** Each section has its own state (how high the sun is, camera push and pan, rays, motes,
+  how lit the road is). Rays pulse on the beat, the road lights one step per beat through a pre-chorus and
+  runs with light in a chorus, and the low end breathes the sun.
+- **Tailored transitions** at every section change (0.5 to 0.8 s, never black): dawn-breath into the first verse,
+  ink-wash into later verses, road-light into a pre-chorus, sunburst into a chorus, drift into a break,
+  breath-out into the bridge, impact on the final chorus, settle into the outro.
+- **Lyric captions** synced word by word, house caption law (CAPTIONS.md): at most 5 words a cue, 2 lines,
+  cream with gold hook words, dark halo. Echo lines in brackets render as italic gold.
+- **Hook in the first 2 s**: the full video opens with the title already moving on frame one; the Short opens
+  on the final-chorus impact with the hook line.
+- **Clean loop**: the last 0.7 s crossfades back to frame one, with no caption across the loop point
+  (LOOPING.md).
+
+### Per song: audio, lyric timing, `realm.json`
+
+From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt`):
+
+1. **Time the lyrics.** `python remotion/scripts/realms_align.py realms/tracks/NNN_NAME` writes `mv/timing.json`.
+   Needs `pip install pocketsphinx` and ffmpeg. If a section drifts in the preview, put its start time in
+   `mv/sections.json` (for example `{"Verse 2": 90.6}`) and run it again.
+2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, and the Short window
+   (`"short": {"start": <seconds of the line to open on>, "bars": 10}`). Copy `004_GENESIS/mv/realm.json` and
+   change it.
+3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
+   sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
+4. **Check it.** `npm run studio`, or stills:
+   `npx remotion still src/index.ts RealmsMV out/check.png --frame=1700 --props='{"trackId":"NNN_NAME"}'`.
+5. **Render.**
+   `npm run realms:render -- out/NNN_full.mp4 --props='{"trackId":"NNN_NAME"}'` and
+   `npm run realms:short -- out/NNN_short.mp4 --props='{"trackId":"NNN_NAME"}'`.
+
+Render speed on a 4-core cloud box with software graphics: about 0.3 s a frame, so roughly 30 minutes for a
+3.5-minute song and 4 minutes for a Short. A desktop is faster; raise `--concurrency` to the core count.
+
+`realms-prep` uses a WAV or FLAC master in `songs/` before an MP3.

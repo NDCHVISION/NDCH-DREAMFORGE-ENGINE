@@ -1,0 +1,54 @@
+// Data shapes for the REALMS music-video template. song.json is written by scripts/realms-prep.mjs.
+
+export type Word = { w: string; start: number; end: number };
+export type Line = { section: number; text: string; start: number; end: number; words: Word[] };
+export type Section = { name: string; note: string; instrumental: boolean; start: number; end: number };
+
+export type Palette = {
+  night: string; // sky top before dawn
+  dusk: string; // sky middle
+  horizon: string; // band at the horizon
+  sun: string;
+  far: string; // far hills
+  mid: string;
+  near: string;
+  ground: string;
+  accent: string; // light, steps, rays (gold by default)
+};
+
+export type RealmConfig = {
+  series: string;
+  number: string;
+  realm: string;
+  title: string;
+  bpm?: number;
+  hook: string[]; // words shown gold when sung
+  seed: number;
+  palette: Palette;
+  short: { start: number; bars: number }; // the Short: a bar-locked window that loops cleanly
+  images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
+};
+
+export type SongData = {
+  id: string;
+  fps: number;
+  duration: number;
+  audio: string;
+  bpm: number;
+  beats: number[];
+  downbeats: number[];
+  env: { full: number[]; low: number[]; high: number[] };
+  sections: Section[];
+  lines: Line[];
+  realm: RealmConfig;
+};
+
+export type Format = 'full' | 'short';
+
+export type RealmsProps = {
+  trackId: string;
+  format: Format;
+  // Filled by calculateMetadata from public/realms/<trackId>/song.json.
+  song?: SongData;
+  window?: { start: number; end: number };
+};

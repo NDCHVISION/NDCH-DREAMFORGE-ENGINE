@@ -1,9 +1,8 @@
 import type React from 'react';
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { loadFont } from '@remotion/google-fonts/CormorantGaramond';
+import { fontFamily } from '../fonts';
 import { theme } from '../theme';
 
-const { fontFamily } = loadFont('normal', { weights: ['400', '700'], subsets: ['latin'] });
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
 export type NdchTitleCardProps = { kicker: string; title: string };

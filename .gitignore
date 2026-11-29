@@ -25,5 +25,6 @@ renders/
 .claude/skills/paint-mv-animate/examples/c0*.js
 .claude/skills/paint-mv-storyboard/pdoom-storyboard.md
 
-# Remotion renders
+# Remotion renders, and per-song copies made by realms-prep
 remotion/out/
+remotion/public/realms/

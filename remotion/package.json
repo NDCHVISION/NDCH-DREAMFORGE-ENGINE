@@ -1,19 +1,22 @@
 {
   "name": "ndch-remotion",
   "private": true,
-  "description": "NDCH motion-graphics cards (Remotion). Separate from the root package; not installed by CI.",
+  "description": "NDCH motion graphics and the REALMS music-video template (Remotion). Separate from the root package; not installed by CI.",
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts NdchTitleCard out/title-card.png --frame=60",
     "render": "remotion render src/index.ts NdchTitleCard out/title-card.mp4 --overwrite",
+    "realms:prep": "node scripts/realms-prep.mjs",
+    "realms:render": "remotion render src/index.ts RealmsMV --crf=18 --overwrite",
+    "realms:short": "remotion render src/index.ts RealmsShort --crf=18 --overwrite",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "@remotion/google-fonts": "^4.0.0",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "4.0.547",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "remotion": "^4.0.0"
+    "remotion": "4.0.547"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
