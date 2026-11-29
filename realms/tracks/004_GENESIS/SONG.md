@@ -49,6 +49,8 @@ There is no `posts/` file for REALMS yet. When one is created, record the protoc
 
 ## Notes for Duet
 
+- **Render v2 orders:** see `DUET_ORDERS.md` (review of render v1, 2026-11-29).
+
 - **Master audio.** This is the master: a FLAC of the Suno WAV, the owner's chosen take. The binaural tool reads FLAC directly.
 - **Length.** The song runs 3:27, so the Short, Reels and TikTok versions need an under-3:00 cut. The bridge (nearly a cappella) and the final chorus (where the missing beat lands) are the parts to keep.
 - **Captions.** `lyrics.txt` is the sheet as written, including the section tags. The sung text drops the tags.
