@@ -5,6 +5,8 @@ The published copy for every reel lives here: titles, descriptions, captions, ha
 - `reels/<posting>_<TITLE>.json`: one file per reel. This is the source of truth.
 - `freq/<posting>_<TITLE>.json`: NDCH FREQ, the affirmation tracks (`"series": "freq"`, own numbering from 001). Titles read `FREQ 001 | I LOVE MYSELF …`. YouTube and Instagram are required; the other platforms are added when FREQ starts posting there.
 - `POST_KIT.md`: every reel in one readable page, generated from the JSON. Don't edit it by hand.
+- `instagram/`: what is live on Instagram (`INSTAGRAM_LOG.md`), the baseline, and `REEL_STATS.md`, where each reel's 24h and 72h numbers and peer critiques are logged. The rules they feed are in `INSTAGRAM_PLAYBOOK.md` at the repo root.
+- `linkedin/LINKEDIN_LOG.md`: what is live on the LinkedIn page, what is left, and the upload prompt.
 
 ## Pull up copy
 

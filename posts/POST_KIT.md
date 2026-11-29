@@ -731,7 +731,7 @@ A dark stone chamber. A tall stone post hides the far wall's only opening. The c
 
 ## 026 · INVENTORY
 
-Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT
+Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT · LinkedIn: Tue, Dec 1, 8:00 AM CT
 
 On Instagram: symbol 2026-11-14 (https://www.instagram.com/ndchvision/p/Dfv54mVpZLv/) · reel 2026-11-13 (https://www.instagram.com/ndchvision/reel/DfrsEwZtgYn/)
 
@@ -1171,7 +1171,7 @@ A small brass-and-iron engine runs in a dark stone workshop, its black flywheel 
 
 ## 029 · PRESENCE
 
-Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT
+Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT · LinkedIn: Tue, Dec 8, 8:00 AM CT
 
 Covers: `assets/covers/029_PRESENCE_vertical.png`
 
@@ -1331,7 +1331,7 @@ A young woman with dark curly hair and a charcoal sweater looks toward the camer
 
 ## 030 · RECEPTION
 
-Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT
+Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT · LinkedIn: Tue, Dec 15, 8:00 AM CT
 
 Covers: `assets/covers/030_RECEPTION_vertical.png`
 

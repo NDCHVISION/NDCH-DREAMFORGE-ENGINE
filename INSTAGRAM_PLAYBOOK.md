@@ -28,23 +28,55 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 
 ## Profile (convert viewers)
 
-- **Bio:** say what NDCH is and when new work comes out. For example:
+- **Bio:** say what NDCH is, without promising when new work comes out (no cadence promises). For example:
   `NDCH™ · visual philosophy`
-  `Short stoic films, Tue & Fri`
+  `Short stoic films`
   `FREQ: affirmations set to sound 🎧`
   `↓ start here`
 - **Highlights:** keep ARTIFACTS and ORIGINS. Add **FREQ** and **START HERE** (three best reels, plus one line on what NDCH is).
 - **Link:** go straight to the newest film or FREQ track, not only the shop.
 
-## Measure weekly
+## Measure every reel
 
-For each reel, record:
-- views and the share coming from non-followers
-- average watch time and 3-second hold
+Record each reel in `posts/instagram/REEL_STATS.md` at **24 hours** and **72 hours** after it posts (Professional dashboard > the reel > View insights):
+- views and reach, and the share of reach from non-followers
+- average watch time and the skip rate (or 3-second hold)
 - shares, saves and comments
-- profile visits and follows
+- profile visits, follows from the reel and link taps
+
+**What counts as working:** profile visits and non-follower reach, not raw views. A reel with fewer views that sends people to the profile beats a breakout nobody follows.
 
 Targets for the next 30 days:
 - At least 3 reels past 100 views.
 - Profile visits at 5% of viewers.
 - Comments on every post.
+
+## Learn from peers
+
+**Who to watch:** the two large stoic accounts, @pathsofstoicism (about 1M followers) and @dailystoic (about 3.4M), plus 3 to 5 small accounts under 50K followers that post the same kind of short philosophy reels. Small accounts show what works without a big audience behind it. Add them all under Meta Business Suite > Insights > Benchmarking > Businesses to watch (free).
+
+**Mine their critiques, monthly:**
+1. Open each peer's 5 best reels from the last month and read the comments.
+2. Log every complaint or wish ("too fast", "can't read the text", "music too loud", "what's the song", "wanted it longer") in `REEL_STATS.md` under Critiques, with the account and reel.
+3. Tally them. The 3 most common become rules here, under Lessons from critiques, phrased as what NDCH does instead.
+4. Check the next reels against those rules before they post.
+
+Take the lesson, never the material: no reuse of their footage, lines or music.
+
+## Lessons from critiques
+
+None yet. The first three land after the first round of mining (planned for Sat Dec 5).
+
+## Meta Verified trial (Nov 28 to Dec 4)
+
+The badge is on @ndchvision for a 7-day free trial. Unless it's cancelled, it renews at $14.99 a month in the app (about $11.99 on the web). What it adds: the badge, impersonation protection, search placement, a featured profile, images on profile links, stickers, content strategy advice and 24/7 support. Links inside Reels look to be on higher tiers only (third-party guides say Plus and above), so check the reel editor rather than count on it.
+
+| Day | What to do |
+| --- | --- |
+| Sun Nov 29 | Set a reminder for Fri Dec 4: keep or cancel |
+| Mon Nov 30 | Add images to the bio links. Set up Businesses to watch |
+| Tue Dec 1 | FREQ 002 goes out at 7 AM. Add a Reel link if the option shows. Ask the strategy advice one question about the profile-visit gap |
+| Wed Dec 2 | First round of critique mining |
+| Thu Dec 3 | Compare 030 RECEPTION and FREQ 002 at 72 hours against the 30-day baseline |
+| Fri Dec 4 | Decide: keep it only if profile visits or non-follower reach moved |
+| Sat Dec 5 | Write the three critique lessons into this playbook |
