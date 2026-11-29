@@ -40,6 +40,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 
 | # | Realm | Binaural | Left / right | Beat |
 | --- | --- | --- | --- | --- |
+| 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to A minor) | 7.83 Hz (theta) |
 | 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
 
 ## Picks (2026-11-28)
@@ -47,7 +48,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | # | Realm | Take | Length | Score | Lyrics heard | Flavor | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Abundance | — | | | | | waiting for the owner's favorites |
-| 002 | Sovereign | — | | | | | waiting for the owner's favorites |
+| 002 | Sovereign | `e645755b` | 5:23 | 85.8 | 96% | 0.43 | owner's pick (PERP 1); binaural Core Reboot; see `tracks/002_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | **first handoff**; binaural DreamForge; see `tracks/004_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
