@@ -1,11 +1,11 @@
 import type React from 'react';
 import { AbsoluteFill } from 'remotion';
 import { clamp01, easeOut } from './lib';
-import type { Line, Word } from './types';
+import type { Line, Look, Word } from './types';
 import { theme } from '../theme';
 
 // Sung-lyric captions under the caption law (CAPTIONS.md): bold serif, at most 5 words a cue and 2 lines,
-// cream body (#F5F2EB) and gold highlight (#E9C46A) with a dark halo, 28% up from the bottom on vertical.
+// cream body (#F5F2EB) and gold highlight (#E9C46A) with a dark halo, in the sky above the hills on vertical (realm.json look can move it).
 // The whole cue shows faintly so it reads at a glance; each word lights as it is sung; hook words turn gold.
 // An echo line in brackets answers from below in italic gold, like the group call-and-response.
 
@@ -52,14 +52,17 @@ export const buildCues = (lines: Line[]): Cue[] => {
 const clean = (w: string) => w.toLowerCase().replace(/[^a-z']/g, '');
 const show = (w: string) => w.replace(/[()]/g, '');
 
-type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; hide?: boolean };
+type Props = { cues: Cue[]; t: number; vertical: boolean; hook: string[]; look?: Look; hide?: boolean };
 
-export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, hide }) => {
+export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, hide }) => {
   if (hide) return null;
   const active = cues.filter((c) => t >= c.start - 0.15 && t < c.end + c.fade);
   if (!active.length) return null;
   const size = vertical ? 108 : 78;
-  const bottom = vertical ? '28%' : '15%';
+  // On the vertical the words sit in the open sky above the hills, clear of the road and the platform UI.
+  const cb = (vertical ? look?.vertical?.captionBottom : look?.landscape?.captionBottom) ?? (vertical ? 0.4 : 0.15);
+  const bottom = `${(cb * 100).toFixed(1)}%`;
+  const upper = look?.captionCase === 'upper';
   return (
     <AbsoluteFill style={{ justifyContent: 'flex-end', alignItems: 'center', paddingBottom: bottom }}>
       {active.map((c) => {
@@ -78,7 +81,9 @@ export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, hide }) => 
               justifyContent: 'center',
               gap: `0 ${(size * 0.26).toFixed(0)}px`,
               fontFamily: theme.fonts.display,
-              fontWeight: 700,
+              fontWeight: look?.captionWeight ?? 700,
+              textTransform: upper ? 'uppercase' : undefined,
+              letterSpacing: upper ? '0.04em' : undefined,
               fontStyle: c.echo ? 'italic' : 'normal',
               fontSize: c.echo ? size * 0.82 : size,
               lineHeight: 1.08,

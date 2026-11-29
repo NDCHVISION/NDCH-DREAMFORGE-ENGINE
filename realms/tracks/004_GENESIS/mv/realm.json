@@ -4,7 +4,10 @@
   "realm": "GENESIS",
   "title": "BEGIN AGAIN",
   "bpm": 104,
-  "hook": ["begin", "again"],
+  "hook": [
+    "begin",
+    "again"
+  ],
   "seed": 4,
   "palette": {
     "night": "#1A1D3A",
@@ -17,6 +20,21 @@
     "ground": "#1A1B2C",
     "accent": "#E9C46A"
   },
-  "short": { "start": 147.39, "bars": 10 },
-  "images": []
+  "short": {
+    "start": 147.39,
+    "bars": 10
+  },
+  "images": [],
+  "look": {
+    "accents": "downbeats",
+    "accentStrength": 0.8,
+    "drift": 1,
+    "captionWeight": 700,
+    "captionCase": "as-sung",
+    "vertical": {
+      "horizon": 0.66,
+      "sunX": 0.5,
+      "captionBottom": 0.42
+    }
+  }
 }

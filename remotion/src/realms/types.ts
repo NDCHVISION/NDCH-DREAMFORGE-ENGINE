@@ -16,6 +16,19 @@ export type Palette = {
   accent: string; // light, steps, rays (gold by default)
 };
 
+// How a realm moves and reads, so realms share the engine but not the look. Every field is optional.
+export type Look = {
+  // Which hits the light answers: every beat, only bar downbeats (default), or only section changes.
+  accents?: 'beats' | 'downbeats' | 'sections';
+  accentStrength?: number; // 0..1.5, default 1
+  drift?: number; // camera breathing inside a section, default 1 (0 = locked off)
+  captionWeight?: 400 | 700; // default 700
+  captionCase?: 'as-sung' | 'upper'; // default as-sung
+  // The 9:16 frame is staged on its own, never cropped from 16:9. Fractions of the frame height/width.
+  vertical?: { horizon?: number; sunX?: number; captionBottom?: number };
+  landscape?: { horizon?: number; sunX?: number; captionBottom?: number };
+};
+
 export type RealmConfig = {
   series: string;
   number: string;
@@ -27,6 +40,7 @@ export type RealmConfig = {
   palette: Palette;
   short: { start: number; bars: number }; // the Short: a bar-locked window that loops cleanly
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
+  look?: Look;
 };
 
 export type SongData = {

@@ -82,6 +82,8 @@ export type Live = SceneState & {
   full: number;
   punch: number; // extra zoom from an impact
   beatsIn: number; // beats since this section's change
+  stepsIn: number; // accents since this section's change (road steps lit in a pre-chorus)
+  acc: number; // 0..1 accent pulse on the hits this realm answers (see Look.accents)
 };
 
 // The world's state at song time t.
@@ -100,8 +102,15 @@ export const sceneAt = (song: SongData, tl: Timeline, t: number): Live => {
   }
   // Slow drift inside a section so long held shots keep breathing.
   const inSec = t - tl.bounds[i];
-  const drift = { ...state, zoom: state.zoom + 0.012 * Math.sin(inSec * 0.11), pan: state.pan + 0.08 * Math.sin(t * 0.05) };
+  const look = song.realm.look ?? {};
+  const dr = look.drift ?? 1;
+  const drift = { ...state, zoom: state.zoom + 0.012 * dr * Math.sin(inSec * 0.11), pan: state.pan + 0.08 * dr * Math.sin(t * 0.05) };
   const beat = beatAt(song, t);
+  // Beat sync used sparingly: by default the light answers bar downbeats, and big changes land on section changes.
+  const mode = look.accents ?? 'downbeats';
+  const acc = (mode === 'beats' || (mode === 'downbeats' && beat.down) ? beat.pulse : 0) * (look.accentStrength ?? 1);
+  const beatsIn = song.beats.filter((b) => b >= tl.bounds[i] - 0.05 && b <= t).length;
+  const barsIn = song.downbeats.filter((b) => b >= tl.bounds[i] - 0.05 && b <= t).length;
   const impact = cur && cur.kind === 'impact' && t >= cur.at ? Math.exp(-(t - cur.at) / 0.35) : 0;
   return {
     ...drift,
@@ -114,6 +123,8 @@ export const sceneAt = (song: SongData, tl: Timeline, t: number): Live => {
     high: envAt(song, 'high', t),
     full: envAt(song, 'full', t),
     punch: 0.06 * impact,
-    beatsIn: song.beats.filter((b) => b >= tl.bounds[i] - 0.05 && b <= t).length,
+    beatsIn,
+    stepsIn: mode === 'beats' ? beatsIn : mode === 'downbeats' ? barsIn : 99,
+    acc,
   };
 };

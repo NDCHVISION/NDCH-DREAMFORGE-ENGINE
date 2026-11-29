@@ -38,9 +38,15 @@ What it does:
   and mist, a sun that rises across the song, light rays, a winding road toward the sun, motes, birds, paper,
   pigment wash and film grain. No images needed. Optional image plates can replace the hills (`realm.json`
   `images`), with slow push-ins and parallax.
-- **Follows the song.** Each section has its own state (how high the sun is, camera push and pan, rays, motes,
-  how lit the road is). Rays pulse on the beat, the road lights one step per beat through a pre-chorus and
-  runs with light in a chorus, and the low end breathes the sun.
+- **Follows the song, sparingly.** Each section has its own state (how high the sun is, camera push and pan, rays,
+  motes, how lit the road is), and the big changes land on section changes. Within a section the light answers only
+  the hits the realm chooses (bar downbeats by default): rays swell, the road lights one step per bar through a
+  pre-chorus and runs with light in a chorus. It should feel like a world being born, not a visualizer.
+- **Shares the engine, not the look.** Each realm's `mv/realm.json` sets its palette and seed, and a `look` block
+  sets which hits it answers and how hard (`accents`, `accentStrength`), how much the camera breathes (`drift`),
+  caption weight and case, and how each frame is staged (`vertical`/`landscape`: horizon, sun position, caption
+  height). The 9:16 is staged for its own frame, never cropped: a lower horizon and the words in the open sky
+  above the hills, clear of the road and the platform buttons.
 - **Tailored transitions** at every section change (0.5 to 0.8 s, never black): dawn-breath into the first verse,
   ink-wash into later verses, road-light into a pre-chorus, sunburst into a chorus, drift into a break,
   breath-out into the bridge, impact on the final chorus, settle into the outro.
@@ -58,23 +64,25 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 1. **Time the lyrics.** `python remotion/scripts/realms_align.py realms/tracks/NNN_NAME` writes `mv/timing.json`.
    Needs `pip install pocketsphinx` and ffmpeg. If a section drifts in the preview, put its start time in
    `mv/sections.json` (for example `{"Verse 2": 90.6}`) and run it again.
-2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, and the Short window
-   (`"short": {"start": <seconds of the line to open on>, "bars": 10}`). Copy `004_GENESIS/mv/realm.json` and
-   change it.
+2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, its `look`, and the Short window
+   (`"short": {"start": <seconds of the payoff line to open on>, "bars": 10}`). Copy `004_GENESIS/mv/realm.json`
+   and change the palette and look, so the new realm doesn't read as Genesis recoloured.
 3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
    sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
 4. **Check it.** `npm run studio`, or stills:
    `npx remotion still src/index.ts RealmsMV out/check.png --frame=1700 --props='{"trackId":"NNN_NAME"}'`.
-5. **Render the picture**, muted:
+5. **Prove it small first.** Render the Short (about 23 s, opens on the payoff) and the same window in 16:9 with
+   `--frames=<start*30>-<end*30>` on `RealmsMV`, judge those, and only then render the whole song.
+6. **Render the picture**, muted:
    `npm run realms:render -- out/NNN_youtube.mp4 --props='{"trackId":"NNN_NAME"}'` and
    `npm run realms:short -- out/NNN_short.mp4 --props='{"trackId":"NNN_NAME"}'`.
-6. **Add the release audio.** Build the binaural mix and name it as `realms/README.md` (Labeling) says, then put it
+7. **Add the release audio.** Build the binaural mix and name it as `realms/README.md` (Labeling) says, then put it
    under each render untouched (only the AAC encode an MP4 needs):
    `node scripts/realms-mux.mjs NNN_NAME full out/NNN_youtube.mp4 <mix>.wav <stem>_youtube.mp4` and
    `node scripts/realms-mux.mjs NNN_NAME short out/NNN_short.mp4 <mix>.wav <stem>_short.mp4`, where `<stem>` is
    the mix's file name without `.wav`. The label itself goes in titles, descriptions and post copy, not on screen.
 
-Render speed on a 4-core cloud box with software graphics: about 0.3 s a frame, so roughly 30 minutes for a
-3.5-minute song and 4 minutes for a Short. A desktop is faster; raise `--concurrency` to the core count.
+Render speed on a 4-core cloud box with software graphics: about 0.35 s a frame. Measured on Genesis: the 23 s
+Short took about 4 minutes, so a 3.5-minute song takes roughly 30 to 35 minutes. A desktop is faster; raise `--concurrency` to the core count.
 
 `realms-prep` analyses a WAV or FLAC master in `songs/` before an MP3, and the studio preview plays it.

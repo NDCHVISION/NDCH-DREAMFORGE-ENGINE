@@ -44,7 +44,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   const local = frame / fps;
   const total = durationInFrames / fps;
   const t = window.start + local;
-  const g = geometry(W, H);
+  const g = geometry(W, H, song.realm.look);
   const live = sceneAt(song, tl, t);
   const loopK = smooth((local - (total - LOOP)) / LOOP); // 0 until the last LOOP seconds, then 0 -> 1
   const imageAt = song.realm.images.length ? (tt: number) => platesAt(song, tt) : undefined;
@@ -59,7 +59,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
       <World live={live} realm={song.realm} W={W} H={H} imageAt={imageAt} />
       <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, live.dawn)} horizon={g.horizon} />
-      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} hide={local > total - LOOP - 0.3} />
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} hide={local > total - LOOP - 0.3} />
       {hero ? (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={firstVocal(song) - 9} />
       ) : (

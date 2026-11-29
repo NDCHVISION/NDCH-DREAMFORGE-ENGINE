@@ -4,16 +4,18 @@ import { AbsoluteFill, Img, staticFile } from 'remotion';
 import { clamp01, fbm, lerp, mix, noise1, rand, rgba } from './lib';
 import { noiseSvg, useBaked } from './bake';
 import type { Live } from './scene';
-import type { Palette, RealmConfig } from './types';
+import type { Look, Palette, RealmConfig } from './types';
 
 // The painted world: sky, sun, light rays, layered hills with watercolour edges, a road of light whose steps
-// light on the beat, motes in the light, birds, paper and grain. All drawn in SVG from the realm's palette and
+// light on chosen hits, motes in the light, birds, paper and grain. All drawn in SVG from the realm's palette and
 // seed, so a song needs no images. Images, when a realm has them, replace the hills as a slow-moving plate.
 
 type Geo = { W: number; H: number; horizon: number; sunX: number };
-export const geometry = (W: number, H: number): Geo => {
+export const geometry = (W: number, H: number, look?: Look): Geo => {
   const vertical = H > W;
-  return { W, H, horizon: H * (vertical ? 0.6 : 0.64), sunX: W * (vertical ? 0.5 : 0.6) };
+  // The vertical is staged for its own frame: a lower horizon leaves open sky for the words above the hills.
+  const f = (vertical ? look?.vertical : look?.landscape) ?? {};
+  return { W, H, horizon: H * (f.horizon ?? (vertical ? 0.66 : 0.64)), sunX: W * (f.sunX ?? (vertical ? 0.5 : 0.6)) };
 };
 
 const hillPath = (g: Geo, seed: number, base: number, amp: number, freq: number, over = 0.3, valley = 0) => {
@@ -35,7 +37,7 @@ const hillPath = (g: Geo, seed: number, base: number, amp: number, freq: number,
 type Props = { live: Live; realm: RealmConfig; W: number; H: number; imageAt?: (t: number) => { src: string; k: number }[] };
 
 export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
-  const g = geometry(W, H);
+  const g = geometry(W, H, realm.look);
   const p = realm.palette;
   const seed = realm.seed;
   const unit = Math.min(W, H);
@@ -60,7 +62,7 @@ export const World: React.FC<Props> = ({ live, realm, W, H, imageAt }) => {
   const dawn = live.dawn;
   const sky = skyColors(p, dawn);
   const sunY = sunYAt(g, dawn);
-  const sunR = unit * (0.06 + 0.012 * live.low) * (1 + 0.04 * live.beat.pulse * live.rays);
+  const sunR = unit * (0.06 + 0.012 * live.low) * (1 + 0.04 * live.acc * live.rays);
   const cam = (depth: number) => {
     const z = 1 + (live.zoom + live.punch - 1) * (0.4 + 0.6 * depth);
     const tx = -live.pan * W * 0.04 * depth;
@@ -196,7 +198,7 @@ const mistColor = (p: Palette, dawn: number) => mix(mix(p.dusk, p.far, 0.5), mix
 
 const Rays: React.FC<{ live: Live; cx: number; cy: number; unit: number; color: string }> = ({ live, cx, cy, unit, color }) => {
   const n = 14;
-  const strength = live.rays * (0.55 + 0.45 * live.beat.pulse * (live.beat.down ? 1 : 0.6));
+  const strength = live.rays * (0.62 + 0.38 * live.acc);
   if (strength < 0.01) return null;
   const rot = live.t * 1.6;
   const len = unit * 1.8;
@@ -244,7 +246,7 @@ const Road: React.FC<{ live: Live; g: Geo; unit: number; p: Palette }> = ({ live
   const right = pts.map((q) => `${(q.x + q.w / 2).toFixed(1)},${q.y.toFixed(1)}`).reverse().join(' ');
   const centre = pts.map((q, i) => `${i ? 'L' : 'M'}${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ');
   const lit =
-    live.kind === 'pre' ? Math.min(steps, Math.max(1, live.beatsIn)) : live.kind === 'chorus' || live.kind === 'final' ? steps : Math.round(steps * live.path * 0.4);
+    live.kind === 'pre' ? Math.min(steps, Math.max(1, live.stepsIn)) : live.kind === 'chorus' || live.kind === 'final' ? steps : Math.round(steps * live.path * 0.4);
   const run = (live.beat.since / 0.6) % 1;
   return (
     <g opacity={live.path}>
@@ -264,8 +266,8 @@ const Road: React.FC<{ live: Live; g: Geo; unit: number; p: Palette }> = ({ live
         const u = (i + 0.5) / steps;
         const q = at(u);
         const on = i < lit ? 1 : 0;
-        const pulse = live.kind === 'chorus' || live.kind === 'final' ? Math.exp(-Math.pow((u - run) * 6, 2)) * live.beat.pulse : 0;
-        const fresh = live.kind === 'pre' && i === lit - 1 ? live.beat.pulse : 0;
+        const pulse = live.kind === 'chorus' || live.kind === 'final' ? Math.exp(-Math.pow((u - run) * 6, 2)) * live.acc : 0;
+        const fresh = live.kind === 'pre' && i === lit - 1 ? live.acc : 0;
         const a = on * (0.45 + 0.4 * pulse + 0.5 * fresh);
         if (a <= 0) return null;
         return <ellipse key={i} cx={q.x} cy={q.y} rx={q.w * 0.32 * (1 + 0.4 * fresh)} ry={q.w * 0.08} fill={rgba(p.accent, a)} />;
@@ -299,7 +301,7 @@ const Motes: React.FC<{ live: Live; W: number; H: number; unit: number; sunX: nu
         const px = x * W;
         const py = y * H;
         const nearSun = Math.exp(-Math.hypot(px - sunX, py - sunY) / (unit * 0.9));
-        const size = unit * (0.003 + r2 * 0.007) * (1 + 0.6 * live.beat.pulse * (live.kind === 'chorus' || live.kind === 'final' ? 1 : 0));
+        const size = unit * (0.003 + r2 * 0.007) * (1 + 0.6 * live.acc * (live.kind === 'chorus' || live.kind === 'final' ? 1 : 0));
         const a = Math.min(1, amount) * (0.25 + 0.75 * nearSun) * (0.5 + 0.5 * live.high) * (i < n * Math.min(1, amount) ? 1 : 0);
         if (a < 0.02) return null;
         return <circle key={i} cx={px} cy={py} r={size * 3} fill="url(#mote)" opacity={a} />;
