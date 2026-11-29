@@ -25,7 +25,22 @@ A 13-song affirmation series. Each track is one "realm" (a life area), sung in f
    - whether the song ends softly or is cut off
    - **flavor**: how much the timbre changes from one 8-second section to the next, so an arrangement that moves wins a close call
 5. **Pick.** The best take per realm, or the owner's pick when he has one.
-6. **Hand off.** Each pick gets a folder under `tracks/` holding the song, `lyrics.txt`, `style.txt` and `SONG.md`.
+6. **Binaural bed.** Choose a protocol per realm (see `FREQ_AUDIO.md`) and run `npm run freq:binaural`. Every check must pass.
+7. **Hand off.** Each pick gets a folder under `tracks/` holding the song, `lyrics.txt`, `style.txt` and `SONG.md`.
+
+## Labeling
+
+Every REALMS track says which binaural bed it uses and at what frequencies. This applies wherever the track shows up: notes, files, video titles, descriptions and captions.
+
+- **Label:** `REALMS 004 · GENESIS · Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha)`
+- **Mixed audio file:** `REALMS_<NNN>_<REALM>_<Protocol>_L<left>-R<right>Hz_<beat>Hz-<band>_binaural.wav`, for example `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav`
+- **Videos:** the same stem with `_youtube`, `_vertical` or `_short` added.
+- **Copy:** name the protocol and the beat, e.g. "DreamForge binaural · 9 Hz alpha · best with headphones." Describe how the track feels, never an effect on health.
+- **Bands:** delta under 4 Hz, theta 4–8, alpha 8–13, beta 13–30.
+
+| # | Realm | Binaural | Left / right | Beat |
+| --- | --- | --- | --- | --- |
+| 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
 
 ## Picks (2026-11-28)
 

@@ -1,5 +1,7 @@
 # REALMS 004 · GENESIS ("Begin Again")
 
+> **Binaural:** DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha, "Alpha Lift") · bed 18 LU under the song · headphones only
+
 This is the first REALMS song handed to Duet, and the suggested opener for the series. Its message is starting over without needing the whole plan first, which suits a launch.
 
 ## The take
@@ -36,10 +38,11 @@ The hook is "Begin again, begin again / I am allowed to start".
 
   The full report is in `binaural_dreamforge.report.json`.
 
-Rebuild the mix for the release, since the bed is generated the same way every time:
+Rebuild the mix for the release, since the bed is generated the same way every time. Then rename the output so the protocol and the frequencies are in the file name:
 
 ```sh
 npm run freq:binaural -- --protocol DreamForge realms/tracks/004_GENESIS/songs/genesis_5ddb2136_3m27.flac --out renders/realms
+mv renders/realms/TEST_DreamForge_binaural.wav renders/realms/REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav
 ```
 
 There is no `posts/` file for REALMS yet. When one is created, record the protocol there as `"binaural": { "protocol": "DreamForge" }`, and the copy must include a headphones line (for example "Best with headphones.").
