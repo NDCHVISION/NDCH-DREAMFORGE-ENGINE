@@ -65,11 +65,16 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
    sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
 4. **Check it.** `npm run studio`, or stills:
    `npx remotion still src/index.ts RealmsMV out/check.png --frame=1700 --props='{"trackId":"NNN_NAME"}'`.
-5. **Render.**
-   `npm run realms:render -- out/NNN_full.mp4 --props='{"trackId":"NNN_NAME"}'` and
+5. **Render the picture**, muted:
+   `npm run realms:render -- out/NNN_youtube.mp4 --props='{"trackId":"NNN_NAME"}'` and
    `npm run realms:short -- out/NNN_short.mp4 --props='{"trackId":"NNN_NAME"}'`.
+6. **Add the release audio.** Build the binaural mix and name it as `realms/README.md` (Labeling) says, then put it
+   under each render untouched (only the AAC encode an MP4 needs):
+   `node scripts/realms-mux.mjs NNN_NAME full out/NNN_youtube.mp4 <mix>.wav <stem>_youtube.mp4` and
+   `node scripts/realms-mux.mjs NNN_NAME short out/NNN_short.mp4 <mix>.wav <stem>_short.mp4`, where `<stem>` is
+   the mix's file name without `.wav`. The label itself goes in titles, descriptions and post copy, not on screen.
 
 Render speed on a 4-core cloud box with software graphics: about 0.3 s a frame, so roughly 30 minutes for a
 3.5-minute song and 4 minutes for a Short. A desktop is faster; raise `--concurrency` to the core count.
 
-`realms-prep` uses a WAV or FLAC master in `songs/` before an MP3.
+`realms-prep` analyses a WAV or FLAC master in `songs/` before an MP3, and the studio preview plays it.

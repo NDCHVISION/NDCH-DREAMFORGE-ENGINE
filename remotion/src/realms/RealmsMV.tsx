@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useMemo } from 'react';
-import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
+import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
 import { noiseSvg, useBaked } from './bake';
 import { Captions, buildCues } from './Captions';
 import { clamp01, smooth } from './lib';
@@ -21,14 +21,8 @@ export const calculateRealmsMetadata: CalculateMetadataFunction<RealmsProps> = a
   const res = await fetch(staticFile(`realms/${props.trackId}/song.json`));
   const song = (await res.json()) as SongData;
   let window = { start: 0, end: song.duration };
-  if (props.format === 'short') {
-    // Start on the beat at (or just before) the chosen line and run whole bars, so the loop point is musical.
-    const s = song.realm.short.start;
-    const start = [...song.beats].reverse().find((b) => b <= s + 0.05) ?? s;
-    const i = song.beats.indexOf(start);
-    const end = song.beats[i + song.realm.short.bars * 4] ?? Math.min(song.duration, start + 30);
-    window = { start, end };
-  }
+  // The Short's bar-locked window is worked out by realms-prep, so realms-mux.mjs trims the audio to the same seconds.
+  if (props.format === 'short') window = song.shortWindow;
   const vertical = props.format === 'short';
   return {
     durationInFrames: Math.round((window.end - window.start) * song.fps),
@@ -60,15 +54,9 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   const hero = format === 'full';
   // A Short opens clean on its own line: nothing carried over from before the window.
   const shownCues = vertical ? cues.filter((c) => c.start >= window.start - 0.05) : cues;
-  const audioFade = (f: number) =>
-    interpolate(f, [0, 2, durationInFrames - 5, durationInFrames - 1], [vertical ? 0.6 : 1, 1, 1, vertical ? 0.6 : 1], {
-      extrapolateLeft: 'clamp',
-      extrapolateRight: 'clamp',
-    });
-
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }}>
-      <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} volume={audioFade} />
+      <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
       <World live={live} realm={song.realm} W={W} H={H} imageAt={imageAt} />
       <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={g.sunX} sunY={sunYAt(g, live.dawn)} horizon={g.horizon} />
       <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} hide={local > total - LOOP - 0.3} />

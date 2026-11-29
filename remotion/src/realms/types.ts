@@ -41,6 +41,7 @@ export type SongData = {
   sections: Section[];
   lines: Line[];
   realm: RealmConfig;
+  shortWindow: { start: number; end: number };
 };
 
 export type Format = 'full' | 'short';

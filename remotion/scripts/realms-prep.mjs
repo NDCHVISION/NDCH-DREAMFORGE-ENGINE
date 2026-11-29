@@ -139,6 +139,16 @@ const images = (realm.images ?? []).map((img) => {
   return { ...img, file: `realms/${id}/${name}` };
 });
 
+// The Short's window: from the beat at (or just before) the chosen line, whole bars, so the loop point is musical.
+// Stored here so the render and realms-mux.mjs use the same seconds.
+const shortWindow = (() => {
+  const s = realm.short?.start ?? 0;
+  const startBeat = [...beats].reverse().find((b) => b <= s + 0.05) ?? s;
+  const i = beats.indexOf(startBeat);
+  const end = beats[i + (realm.short?.bars ?? 8) * 4] ?? Math.min(duration, startBeat + 30);
+  return { start: +startBeat.toFixed(3), end: +end.toFixed(3) };
+})();
+
 const song = {
   id,
   fps: FPS,
@@ -151,6 +161,7 @@ const song = {
   sections: timing.sections,
   lines: timing.lines,
   realm: { ...realm, images },
+  shortWindow,
 };
 writeFileSync(join(outDir, 'song.json'), JSON.stringify(song));
 console.log(`${id}: ${duration.toFixed(1)} s, ${bpm} BPM, ${beats.length} beats, ${downbeats.length} bars -> ${outDir}`);
