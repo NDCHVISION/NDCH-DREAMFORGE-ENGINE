@@ -17,7 +17,7 @@ Short films about the stories we inherit, the frames we copy, and the line that 
 
 Each film is one idea, set at one landmark, told in light and silence. No lecture, no noise. Watch it once, then ask what it was asking you.
 
-New films every week from NDCH.
+From NDCH.
 ```
 
 **Cover image prompt**
@@ -731,7 +731,7 @@ A dark stone chamber. A tall stone post hides the far wall's only opening. The c
 
 ## 026 · INVENTORY
 
-Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT
+Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT · LinkedIn: Tue, Dec 1, 8:00 AM CT
 
 On Instagram: symbol 2026-11-14 (https://www.instagram.com/ndchvision/p/Dfv54mVpZLv/) · reel 2026-11-13 (https://www.instagram.com/ndchvision/reel/DfrsEwZtgYn/)
 
@@ -1171,11 +1171,13 @@ A small brass-and-iron engine runs in a dark stone workshop, its black flywheel 
 
 ## 029 · PRESENCE
 
-Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT
+Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT · LinkedIn: Tue, Dec 8, 8:00 AM CT
 
 Covers: `assets/covers/029_PRESENCE_vertical.png`
 
 Location tag: `Great Sphinx of Giza` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Giza Pyramid Complex` → `Giza Plateau` → `Giza, Egypt`. If none of these show, leave it blank; never tag a look-alike.
 
 Why: Seen by everyone for millennia, still not truly known. Familiarity hides distance.
 
@@ -1192,10 +1194,10 @@ Why: Seen by everyone for millennia, still not truly known. Familiarity hides di
 ```text
 You can see someone every day and mistake it for knowing them.
 
-You know their voice. Their laugh. The way they cross a room.
-Familiarity hides distance well.
+Their voice. Their laugh. The way they cross a room.
+That's only what they let you see.
 
-What someone lets you see, and who they are when no one is watching, are not always the same.
+Familiar isn't the same as close.
 
 Presence is not access.
 
@@ -1208,7 +1210,7 @@ PRESENCE · 029 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-Who do you see every day but have never really asked?
+Who do you see every day but don't really know?
 ```
 
 ### Instagram
@@ -1216,12 +1218,14 @@ Who do you see every day but have never really asked?
 **Caption**
 
 ```text
+029 | PRESENCE
+
 You can see someone every day and mistake it for knowing them.
 
-You know their voice. Their laugh. The way they cross a room.
-Familiarity hides distance well.
+Their voice. Their laugh. The way they cross a room.
+That's only what they let you see.
 
-What someone lets you see, and who they are when no one is watching, are not always the same.
+Familiar isn't the same as close.
 
 Presence is not access.
 
@@ -1234,7 +1238,7 @@ PRESENCE · 029 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-Who do you see every day but have never really asked?
+Who do you see every day but don't really know?
 ```
 
 ### TikTok
@@ -1244,13 +1248,13 @@ Who do you see every day but have never really asked?
 ```text
 029| PRESENCE
 
-Familiarity hides distance well. Presence is not access.
+Familiar isn't the same as close. Presence is not access.
 ```
 
 **First comment (pin it)**
 
 ```text
-Who do you see every day but have never really asked?
+Who do you see every day but don't really know?
 ```
 
 ### Facebook
@@ -1266,7 +1270,7 @@ PRESENCE · NDCH 029
 ```text
 You can see someone every day and mistake it for knowing them.
 
-You know their voice, their laugh, the way they cross a room. Familiarity hides distance well. What someone lets you see, and who they are when no one is watching, are not always the same.
+Their voice, their laugh, the way they cross a room: that's only what they let you see. Familiar isn't the same as close.
 
 Presence is not access.
 
@@ -1276,7 +1280,7 @@ Presence is not access.
 **First comment**
 
 ```text
-Who do you see every day but have never really asked?
+Who do you see every day but don't really know?
 ```
 
 ### LinkedIn
@@ -1294,7 +1298,7 @@ Who do you see every day but have never really asked?
 
 Presence is not access.
 
-You can see someone every day and mistake it for knowing them. What someone lets you see, and who they are when no one is watching, are not always the same.
+Seeing someone every day can pass for knowing them. Familiar isn't the same as close, on a team or at home. Ask the question you've been assuming the answer to.
 
 #NDCH #EmotionalIntelligence #Relationships
 ```
@@ -1327,7 +1331,7 @@ A young woman with dark curly hair and a charcoal sweater looks toward the camer
 
 ## 030 · RECEPTION
 
-Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT
+Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT · LinkedIn: Tue, Dec 15, 8:00 AM CT
 
 Covers: `assets/covers/030_RECEPTION_vertical.png`
 
@@ -1350,14 +1354,11 @@ Why: Gate after gate, room after room. Every answer opens another door, and you 
 ```text
 You asked again. They answered again. Somehow you know them less.
 
-Every answer opens another door. Past it, a tidy room. One chair. One empty cup. Nothing of them.
+Answers aren't access. Each one just opens another empty room.
 
-The person you came for is always one room away.
-Pressure can get you answers. Only trust gets you the person.
+Pressure gets you answers. Only trust gets you the person.
 
-So you stop forcing it. You become someone a closed door is safe around.
-
-One day, the door is wide open. Offered.
+Stop pushing on the door. Be someone it's safe to open for.
 
 —
 RECEPTION · 030 · NDCH Dreamforge
@@ -1376,16 +1377,15 @@ Who finally opened up to you, and what changed before they did?
 **Caption**
 
 ```text
+030 | RECEPTION
+
 You asked again. They answered again. Somehow you know them less.
 
-Every answer opens another door. Past it, a tidy room. One chair. One empty cup. Nothing of them.
+Answers aren't access. Each one just opens another empty room.
 
-The person you came for is always one room away.
-Pressure can get you answers. Only trust gets you the person.
+Pressure gets you answers. Only trust gets you the person.
 
-So you stop forcing it. You become someone a closed door is safe around.
-
-One day, the door is wide open. Offered.
+Stop pushing on the door. Be someone it's safe to open for.
 
 —
 RECEPTION · 030 · NDCH Dreamforge
@@ -1406,7 +1406,7 @@ Who finally opened up to you, and what changed before they did?
 ```text
 030| RECEPTION
 
-Pressure can get you answers. Only trust gets you the person.
+Pressure gets you answers. Only trust gets you the person.
 ```
 
 **First comment (pin it)**
@@ -1428,9 +1428,9 @@ RECEPTION · NDCH 030
 ```text
 You asked again. They answered again. Somehow you know them less.
 
-Every answer opens another door, and behind it, a tidy room with nothing of them in it. Pressure can get you answers. Only trust gets you the person. So you stop forcing it, and become someone a closed door is safe around.
+Answers aren't access; each one just opens another empty room. Pressure gets you answers. Only trust gets you the person.
 
-One day, the door is wide open. Offered.
+Stop pushing on the door. Be someone it's safe to open for.
 
 #NDCH #Trust #Relationships
 ```
@@ -1454,9 +1454,9 @@ Who finally opened up to you, and what changed before they did?
 ```text
 030 | RECEPTION
 
-Pressure can get you answers. Only trust gets you the person.
+Pressure gets you answers. Only trust gets you the person.
 
-Asking again rarely brings someone closer. Become someone a closed door is safe around, and in time the door opens on its own.
+Asking again rarely brings someone closer. Be someone a closed door is safe around, and in time it opens on its own.
 
 #NDCH #Trust #Leadership
 ```
@@ -1690,7 +1690,7 @@ A gold frequency ring pulses around the NDCH arch-and-Y emblem on black stone ve
 
 ## FREQ 002 · MASTER MY FOCUS
 
-Status: scheduled · YouTube: Tue, Dec 1, 7:00 AM CT · Instagram: Tue, Dec 1, 7:00 AM CT · TikTok: Mon, Dec 7, 7:05 AM CT · Facebook: Tue, Dec 1, 7:00 AM CT
+Status: scheduled · YouTube: Tue, Dec 1, 7:00 AM CT · Instagram: Tue, Dec 1, 7:00 AM CT · TikTok: Mon, Nov 30, 7:05 AM CT · Facebook: Tue, Dec 1, 7:00 AM CT
 
 Note: Not released. Song: Master My Focus (3:37, hypnotic electronic hip-hop, 108 BPM), Suno take 22ef6eba. Over 3:00: the vertical cut needs --cut3m-start so it still ends on the outro. Covers: make in ChatGPT from the FREQ 001 cover, lines MASTER MY|FOCUS. Calendar: freq/CALENDAR.md.
 
@@ -1838,7 +1838,7 @@ A gold frequency ring pulses around the NDCH arch-and-Y emblem on black stone ve
 
 ## FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS
 
-Status: draft · YouTube: Mon, Dec 7, 7:00 AM CT · Instagram: Mon, Dec 7, 7:00 AM CT · TikTok: Tue, Dec 8, 7:00 AM CT · Facebook: Mon, Dec 7, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 7, 7:00 AM CT · Instagram: Mon, Dec 7, 7:00 AM CT · TikTok: Mon, Dec 7, 7:00 AM CT · Facebook: Mon, Dec 7, 7:00 AM CT
 
 Note: Not released. Song: I Trust My Judgment and My Instincts (3:21, bass-house and hip-hop, 130 BPM), Suno take 914ea1c7. Over 3:00: the vertical cut needs --cut3m-start so it still ends on the outro, as for 002. Covers saved. Calendar: freq/CALENDAR.md.
 

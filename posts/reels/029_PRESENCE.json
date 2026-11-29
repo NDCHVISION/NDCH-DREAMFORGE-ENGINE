@@ -5,7 +5,8 @@
   "emoji": "🎭",
   "status": "scheduled",
   "schedule": {
-    "youtube": "2026-11-17T11:00:00-06:00"
+    "youtube": "2026-11-17T11:00:00-06:00",
+    "linkedin": "2026-12-08T08:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/029_PRESENCE_vertical.png"
@@ -13,30 +14,35 @@
   "alt_text": "A young woman with dark curly hair and a charcoal sweater looks toward the camera against a black background. A sculpted shell of her face stands on a post in a black marble hall veined with gold while she walks away behind it. The hall opens onto light, then into a warm library with a spiral stair and brass lamps, where she walks to a tall window over green trees. It ends on her face again.",
   "location": {
     "name": "Great Sphinx of Giza",
-    "why": "Seen by everyone for millennia, still not truly known. Familiarity hides distance."
+    "why": "Seen by everyone for millennia, still not truly known. Familiarity hides distance.",
+    "search": [
+      "Giza Pyramid Complex",
+      "Giza Plateau",
+      "Giza, Egypt"
+    ]
   },
   "platforms": {
     "youtube": {
       "title": "029 | PRESENCE 🎭 #philosophy #motivation",
-      "description": "You can see someone every day and mistake it for knowing them.\n\nYou know their voice. Their laugh. The way they cross a room.\nFamiliarity hides distance well.\n\nWhat someone lets you see, and who they are when no one is watching, are not always the same.\n\nPresence is not access.\n\n—\nPRESENCE · 029 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Presence #Perception #Connection #ClearThinking",
-      "pinned_comment": "Who do you see every day but have never really asked?"
+      "description": "You can see someone every day and mistake it for knowing them.\n\nTheir voice. Their laugh. The way they cross a room.\nThat's only what they let you see.\n\nFamiliar isn't the same as close.\n\nPresence is not access.\n\n—\nPRESENCE · 029 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Presence #Perception #Connection #ClearThinking",
+      "pinned_comment": "Who do you see every day but don't really know?"
     },
     "instagram": {
-      "caption": "You can see someone every day and mistake it for knowing them.\n\nYou know their voice. Their laugh. The way they cross a room.\nFamiliarity hides distance well.\n\nWhat someone lets you see, and who they are when no one is watching, are not always the same.\n\nPresence is not access.\n\n—\nPRESENCE · 029 · NDCH Dreamforge\n\n#NDCH #Presence #Perception #Connection #ClearThinking",
-      "first_comment": "Who do you see every day but have never really asked?"
+      "caption": "029 | PRESENCE\n\nYou can see someone every day and mistake it for knowing them.\n\nTheir voice. Their laugh. The way they cross a room.\nThat's only what they let you see.\n\nFamiliar isn't the same as close.\n\nPresence is not access.\n\n—\nPRESENCE · 029 · NDCH Dreamforge\n\n#NDCH #Presence #Perception #Connection #ClearThinking",
+      "first_comment": "Who do you see every day but don't really know?"
     },
     "tiktok": {
-      "caption": "029| PRESENCE\n\nFamiliarity hides distance well. Presence is not access.",
-      "first_comment": "Who do you see every day but have never really asked?"
+      "caption": "029| PRESENCE\n\nFamiliar isn't the same as close. Presence is not access.",
+      "first_comment": "Who do you see every day but don't really know?"
     },
     "facebook": {
       "title": "PRESENCE · NDCH 029",
-      "description": "You can see someone every day and mistake it for knowing them.\n\nYou know their voice, their laugh, the way they cross a room. Familiarity hides distance well. What someone lets you see, and who they are when no one is watching, are not always the same.\n\nPresence is not access.\n\n#NDCH #Presence #Connection",
-      "first_comment": "Who do you see every day but have never really asked?"
+      "description": "You can see someone every day and mistake it for knowing them.\n\nTheir voice, their laugh, the way they cross a room: that's only what they let you see. Familiar isn't the same as close.\n\nPresence is not access.\n\n#NDCH #Presence #Connection",
+      "first_comment": "Who do you see every day but don't really know?"
     },
     "linkedin": {
       "title": "029 | PRESENCE",
-      "post": "029 | PRESENCE\n\nPresence is not access.\n\nYou can see someone every day and mistake it for knowing them. What someone lets you see, and who they are when no one is watching, are not always the same.\n\n#NDCH #EmotionalIntelligence #Relationships"
+      "post": "029 | PRESENCE\n\nPresence is not access.\n\nSeeing someone every day can pass for knowing them. Familiar isn't the same as close, on a team or at home. Ask the question you've been assuming the answer to.\n\n#NDCH #EmotionalIntelligence #Relationships"
     }
   },
   "symbol": {
