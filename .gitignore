@@ -11,3 +11,19 @@ output/
 # Windows temp files
 ~$*
 renders/
+
+# Paint MV skill: PDoomVideo's own engine, fetched on demand by fetch_upstream.mjs.
+# PDoomVideo has no licence, so these are never committed (see .claude/skills/paint-mv/SOURCE.md).
+.claude/skills/paint-mv/upstream/
+.claude/skills/paint-mv/template/render.mjs
+.claude/skills/paint-mv/template/studio.html
+.claude/skills/paint-mv/template/src/core.js
+.claude/skills/paint-mv/template/src/timeline.js
+.claude/skills/paint-mv/template/src/props.js
+.claude/skills/paint-mv/template/src/clawd.js
+.claude/skills/paint-mv/template/src/cast.js
+.claude/skills/paint-mv-animate/examples/c0*.js
+.claude/skills/paint-mv-storyboard/pdoom-storyboard.md
+
+# Remotion renders
+remotion/out/
