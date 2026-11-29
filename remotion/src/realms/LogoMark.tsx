@@ -5,7 +5,8 @@ import type { RealmConfig } from './types';
 
 // The NDCH mark, small and quiet, in a corner the lyrics never use:
 //   16:9  bottom-right, clear of the centred captions.
-//   9:16  top centre, where the Short's series line sits, clear of the lyric band and the app buttons on the right.
+//   9:16  top-left, below the apps' top bar: clear of the sun (which rises through the centre), the lyric band
+//         and the app buttons on the right.
 // It waits until the title (which carries a larger mark) has gone, and gives way in the last LOOP seconds so the
 // end matches frame one. The Short has no corner mark: its series line carries the mark inline instead.
 
@@ -36,7 +37,7 @@ export const LogoMark: React.FC<Props> = ({
   if (k <= 0) return null;
   const h = vertical ? 76 : 58;
   const pos: React.CSSProperties = vertical
-    ? { top: 150, left: 0, right: 0, margin: '0 auto' }
+    ? { top: 190, left: 56 }
     : { bottom: 44, right: 52 };
   return (
     <AbsoluteFill style={{ pointerEvents: 'none' }}>

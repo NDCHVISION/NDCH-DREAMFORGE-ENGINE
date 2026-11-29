@@ -60,7 +60,7 @@ What it does:
 
 - **NDCH Realms branding** on every realm: the series line reads as `series` in `realm.json` ("NDCH REALMS"),
   and the NDCH mark (`public/brand/ndch-logo.png`, gold with the black keyed out) sits above the title on the
-  open, then stays small and quiet in a corner the lyrics never use: bottom-right in 16:9, top centre in 9:16.
+  open, then stays small and quiet in a corner the lyrics never use: bottom-right in 16:9, top-left in 9:16 (the sun rises through the centre).
   On the Short it sits inline before "NDCH REALMS · 004 · GENESIS". `"logo": false` turns it off, or
   `"logo": "brand/other.png"` swaps it.
 
