@@ -1,5 +1,7 @@
 # REALMS 002 · SOVEREIGN: render orders for Duet
 
+> **Release slot 002.** Produced ahead of its turn. Do not post until 001 is released. Every title card, file and caption says 002. See `realms/README.md` → Release order.
+
 **Label:** REALMS 002 · SOVEREIGN · Binaural: Core Reboot · L 246.942 Hz / R 254.772 Hz · 7.83 Hz beat (theta)
 
 Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applies here from the first render:
