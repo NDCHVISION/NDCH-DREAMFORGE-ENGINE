@@ -70,20 +70,25 @@ export interface ReelPost {
   note?: string;
   /** `search`: other names to try, in order, when an app's location search doesn't list `name` (TikTok's China data is thin). */
   location: { name: string; why: string; search?: string[] };
-  /** 'freq' for NDCH FREQ (posts/freq/); omitted for the DreamForge reels (posts/reels/). */
-  series?: 'freq';
-  /** FREQ only: the binaural bed under the song (lib/binaural.ts). Required from FREQ 002 on. */
+  /** 'freq' for NDCH FREQ (posts/freq/), 'realms' for NDCH REALMS (posts/realms/); omitted for the DreamForge reels (posts/reels/). */
+  series?: 'freq' | 'realms';
+  /** FREQ and REALMS: the binaural bed under the song (lib/binaural.ts). Required from FREQ 002 on and for every REALMS track. */
   binaural?: TrackBinaural;
   platforms: Record<Platform, Record<string, string>>;
 }
 
-/** Number as printed in titles: "026" for a reel, "FREQ 001" for a FREQ track. */
-export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.posting);
-/** FREQ posts to YouTube and Instagram for now; the other platforms are optional until it does. */
-const REQUIRED: Record<'reel' | 'freq', readonly Platform[]> = { reel: PLATFORMS, freq: ['youtube', 'instagram'] };
+/** Number as printed in titles: "026" for a reel, "FREQ 001" for a FREQ track, "REALMS 004" for a REALMS track. */
+export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.series === 'realms' ? `REALMS ${p.posting}` : p.posting);
+/** FREQ posts to YouTube and Instagram for now; REALMS also cuts for TikTok and Facebook; LinkedIn is optional for both. */
+const REQUIRED: Record<'reel' | 'freq' | 'realms', readonly Platform[]> = {
+  reel: PLATFORMS,
+  freq: ['youtube', 'instagram'],
+  realms: ['youtube', 'instagram', 'tiktok', 'facebook'],
+};
 
 export const POSTS_DIR = join(process.cwd(), 'posts', 'reels');
 export const FREQ_DIR = join(process.cwd(), 'posts', 'freq');
+export const REALMS_DIR = join(process.cwd(), 'posts', 'realms');
 
 export function loadPosts(dir = POSTS_DIR): ReelPost[] {
   return readdirSync(dir)
@@ -97,7 +102,9 @@ export function findPost(posts: ReelPost[], query: string): ReelPost | undefined
   const q = query.trim().toLowerCase();
   const fq = q.match(/^freq[\s_-]*(\d{1,3})$/);
   if (fq) return posts.find((p) => p.series === 'freq' && p.posting === fq[1].padStart(3, '0'));
-  return posts.find((p) => (p.series !== 'freq' && p.posting === q.padStart(3, '0')) || [p.title.toLowerCase(), p.title.toLowerCase().replace(/^the /, '')].includes(q));
+  const rq = q.match(/^realms?[\s_-]*(\d{1,3})$/);
+  if (rq) return posts.find((p) => p.series === 'realms' && p.posting === rq[1].padStart(3, '0'));
+  return posts.find((p) => (!p.series && p.posting === q.padStart(3, '0')) || [p.title.toLowerCase(), p.title.toLowerCase().replace(/^the /, '')].includes(q));
 }
 
 /** Distinct hashtags; platforms treat #Focus and #focus as one tag, so they count once. */
@@ -110,11 +117,20 @@ export function hashtags(text: string): string[] {
  * Medical-claim words FREQ copy may not use. Binaural beats have mixed evidence for mood and focus
  * and none for healing; the copy speaks to how a track feels, never to treating anything.
  */
+/**
+ * Listening note every FREQ track from 003 on carries in its YouTube and Facebook descriptions, word for word.
+ * It is the one place FREQ copy may say "medical treatment", because it says FREQ is not one.
+ */
+export const FREQ_LISTENING_NOTE =
+  'Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.';
+
+/** FREQ 001 and 002 were scheduled before the note existed; their live copy is left as it is. */
+export const FREQ_NOTE_FROM = 3;
+
 export const FREQ_CLAIM_WORDS = /\b(heal(s|ing)?|cure[sd]?|immun\w*|trauma|cells?|dna|therapy|therapeutic|treat(s|ment)?|anxiety|depression|insomnia|pain relief|detox)\b/i;
 
 /** FREQ 001 was released before binaural beds; every later track carries one and says to use headphones. */
 /** Heart emojis never go in NDCH copy (Dr. Nkrumah's rule, Nov 2026); FREQ uses 💪 instead. */
-export const HEART_EMOJI = /[\u2763\u2764\u2665\u{1F48C}\u{1F493}-\u{1F49F}\u{1F5A4}\u{1F90D}\u{1F90E}\u{1F9E1}\u{1FA75}-\u{1FA77}\u{1F60D}\u{1F63B}\u{1F970}]/u;
 
 /**
  * The FREQ signature, from FREQ 002 on: every track opens "Today's frequency:" with its
@@ -140,13 +156,51 @@ function validateFreq(p: ReelPost, where: string): string[] {
   // Drafts get the signature as a readiness warning; anything scheduled or posted must carry it.
   if (p.status !== 'draft') errs.push(...freqSignatureIssues(p, where));
   for (const [plat, copy] of Object.entries(p.platforms ?? {}))
-    for (const [k, v] of Object.entries(copy ?? {}))
+    for (const [k, raw] of Object.entries(copy ?? {})) {
+      const v = raw.split(FREQ_LISTENING_NOTE).join('');
       if (FREQ_CLAIM_WORDS.test(v)) errs.push(`${where}: ${plat}.${k} makes a health claim ("${FREQ_CLAIM_WORDS.exec(v)![0]}"); FREQ copy describes the feeling, not a treatment`);
+    }
+  if (p.series === 'freq' && Number(p.posting) >= FREQ_NOTE_FROM)
+    for (const [plat, key] of [['youtube', 'description'], ['facebook', 'description']] as const) {
+      const v = p.platforms?.[plat]?.[key];
+      if (v && !v.includes(FREQ_LISTENING_NOTE)) errs.push(`${where}: ${plat}.${key} must carry the FREQ listening note word for word (FREQ_LISTENING_NOTE)`);
+    }
   if (Number(p.posting) < 2 && !p.binaural) return errs;
   errs.push(...validateBinaural(p.binaural, `${where}: binaural`));
   for (const [plat, key] of [['youtube', 'description'], ['instagram', 'caption']] as const) {
     const v = p.platforms?.[plat]?.[key];
     if (v && !/headphones/i.test(v)) errs.push(`${where}: ${plat}.${key} must tell people to use headphones (binaural beats only work with one tone per ear)`);
+  }
+  return errs;
+}
+
+/**
+ * REALMS copy rules (realms/README.md, Labeling): it names the protocol and the beat, uses hashtags on every
+ * platform (TikTok included, up to 5), uses 💪 and never a heart emoji, and makes no posting-cadence promise.
+ * Health-claim words and the headphones line are checked as for FREQ.
+ */
+export const HEART_EMOJI = /[\u2665\u2764\u2763\u{1F493}-\u{1F49F}\u{1F5A4}\u{1F90D}\u{1F90E}\u{1F9E1}\u{1FA75}-\u{1FA77}\u{1F60D}\u{1F618}\u{1F63B}\u{1F970}]/u;
+export const CADENCE_PROMISE = /\b(every|each) (day|morning|night|week|weekday|month|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b|\b(weekly|daily) (drops?|uploads?|releases?|posts?)\b|\bnew \w+ (every|each)\b|\b(coming|dropping) (soon|weekly|daily)\b/i;
+export const REALMS_MAX_HASHTAGS: Partial<Record<Platform, number>> = { instagram: 5, tiktok: 5, facebook: 3, linkedin: 3 };
+function validateRealms(p: ReelPost, where: string): string[] {
+  const errs: string[] = [];
+  const b = p.binaural && !validateBinaural(p.binaural).length ? resolveBinaural(p.binaural) : undefined;
+  for (const [plat, copy] of Object.entries(p.platforms ?? {})) {
+    for (const [k, v] of Object.entries(copy ?? {})) {
+      if (HEART_EMOJI.test(v)) errs.push(`${where}: ${plat}.${k} has a heart emoji ("${HEART_EMOJI.exec(v)![0]}"); use 💪`);
+      if (CADENCE_PROMISE.test(v)) errs.push(`${where}: ${plat}.${k} promises a posting cadence ("${CADENCE_PROMISE.exec(v)![0]}")`);
+    }
+    const body = copy?.caption ?? copy?.description ?? copy?.post ?? '';
+    if (!hashtags(body).length) errs.push(`${where}: ${plat} has no hashtags (REALMS uses them on every platform)`);
+  }
+  const name = p.binaural?.protocol;
+  if (b && name) {
+    // e.g. "DreamForge binaural · 9 Hz alpha": the protocol, then the beat, on one line.
+    const line = new RegExp(`${name}[^\\n]*\\b${b.beat_hz}\\s?Hz`, 'i');
+    for (const [plat, key] of [['youtube', 'description'], ['instagram', 'caption']] as const) {
+      const v = p.platforms?.[plat]?.[key];
+      if (v && !line.test(v)) errs.push(`${where}: ${plat}.${key} must name the protocol and the beat ("${name} binaural · ${b.beat_hz} Hz …")`);
+    }
   }
   return errs;
 }
@@ -196,7 +250,7 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (!p.location?.why?.trim()) errs.push(`${where}: location.why is empty (say how the landmark echoes the reel)`);
   for (const [plat, when] of Object.entries(p.schedule ?? {}))
     if (Number.isNaN(Date.parse(when as string))) errs.push(`${where}: schedule.${plat} is not a date`);
-  const required = REQUIRED[p.series === 'freq' ? 'freq' : 'reel'];
+  const required = REQUIRED[p.series ?? 'reel'];
   for (const plat of PLATFORMS) {
     const copy = p.platforms?.[plat];
     if (!copy) { if (required.includes(plat)) errs.push(`${where}: missing ${plat}`); continue; }
@@ -207,14 +261,15 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
     }
     const known = new Set(FIELDS[plat].map((f) => f.key));
     for (const k of Object.keys(copy)) if (!known.has(k)) errs.push(`${where}: ${plat}.${k} is not a known field`);
-    const cap = MAX_HASHTAGS[plat];
+    const cap = (p.series === 'realms' ? REALMS_MAX_HASHTAGS : MAX_HASHTAGS)[plat];
     const body = copy.caption ?? copy.description ?? copy.post ?? '';
     if (cap !== undefined && hashtags(body).length > cap) errs.push(`${where}: ${plat} has ${hashtags(body).length} hashtags (max ${cap})`);
   }
   for (const [plat, copy] of Object.entries(p.platforms ?? {}))
     for (const [k, v] of Object.entries(copy ?? {}))
       if (typeof v === 'string' && HEART_EMOJI.test(v)) errs.push(`${where}: ${plat}.${k} has a heart emoji; NDCH copy never uses hearts (use 💪 on FREQ)`);
-  if (p.series === 'freq') errs.push(...validateFreq(p, where));
+  if (p.series === 'freq' || p.series === 'realms') errs.push(...validateFreq(p, where));
+  if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));
   const n = label(p);
   if (p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
@@ -325,7 +380,7 @@ export function renderSeries(s?: SeriesInfo): string[] {
   return out;
 }
 
-export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loadSeries()): string {
+export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loadSeries(), realms: ReelPost[] = []): string {
   const head = [
     '# NDCH post kit',
     '',
@@ -338,7 +393,28 @@ export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loa
     '',
   ];
   const reels = head.join('\n') + '\n' + posts.map((p) => renderPost(p)).join('\n');
-  if (!freq.length) return reels;
+  return reels + renderFreq(freq, series) + renderRealms(realms);
+}
+
+/** The NDCH REALMS section: a 13-song series, one file per realm in posts/realms/. */
+function renderRealms(realms: ReelPost[]): string {
+  if (!realms.length) return '';
+  const head = [
+    '',
+    '# NDCH REALMS',
+    '',
+    'A 13-song series, one realm per track, from `posts/realms/*.json`. Each track names its binaural bed (realms/README.md, Labeling).',
+    '',
+    '| # | Realm | Status | YouTube | Location |',
+    '| --- | --- | --- | --- | --- |',
+    ...realms.map((p) => `| ${label(p)} | [${p.title}](#${label(p).toLowerCase().replace(/ /g, '-')}--${p.title.toLowerCase().replace(/ /g, '-')}) | ${p.status} | ${p.schedule?.youtube ? fmtWhen(p.schedule.youtube) : ''} | ${p.location?.name ?? ''} |`),
+    '',
+  ];
+  return head.join('\n') + '\n' + realms.map((p) => renderPost(p)).join('\n');
+}
+
+function renderFreq(freq: ReelPost[], series: ReturnType<typeof loadSeries>): string {
+  if (!freq.length) return '';
   const fhead = [
     '',
     '# NDCH FREQ',
@@ -351,5 +427,5 @@ export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loa
     ...freq.map((p) => `| ${label(p)} | [${p.title}](#${label(p).toLowerCase().replace(/ /g, '-')}--${p.title.toLowerCase().replace(/ /g, '-')}) | ${p.status} | ${p.schedule?.youtube ? fmtWhen(p.schedule.youtube) : ''} | ${p.location?.name ?? ''} |`),
     '',
   ];
-  return reels + fhead.join('\n') + '\n' + freq.map((p) => renderPost(p)).join('\n');
+  return fhead.join('\n') + '\n' + freq.map((p) => renderPost(p)).join('\n');
 }
