@@ -5,7 +5,8 @@
   "emoji": "🕯️",
   "status": "scheduled",
   "schedule": {
-    "youtube": "2026-11-06T11:00:00-06:00"
+    "youtube": "2026-11-06T11:00:00-06:00",
+    "linkedin": "2026-12-01T08:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/026_INVENTORY_vertical.png",

@@ -17,7 +17,7 @@ Short films about the stories we inherit, the frames we copy, and the line that 
 
 Each film is one idea, set at one landmark, told in light and silence. No lecture, no noise. Watch it once, then ask what it was asking you.
 
-New films every week from NDCH.
+From NDCH.
 ```
 
 **Cover image prompt**
@@ -731,7 +731,7 @@ A dark stone chamber. A tall stone post hides the far wall's only opening. The c
 
 ## 026 · INVENTORY
 
-Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT
+Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT · LinkedIn: Tue, Dec 1, 8:00 AM CT
 
 On Instagram: symbol 2026-11-14 (https://www.instagram.com/ndchvision/p/Dfv54mVpZLv/) · reel 2026-11-13 (https://www.instagram.com/ndchvision/reel/DfrsEwZtgYn/)
 
@@ -1171,7 +1171,7 @@ A small brass-and-iron engine runs in a dark stone workshop, its black flywheel 
 
 ## 029 · PRESENCE
 
-Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT
+Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT · LinkedIn: Tue, Dec 8, 8:00 AM CT
 
 Covers: `assets/covers/029_PRESENCE_vertical.png`
 
@@ -1331,7 +1331,7 @@ A young woman with dark curly hair and a charcoal sweater looks toward the camer
 
 ## 030 · RECEPTION
 
-Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT
+Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT · LinkedIn: Tue, Dec 15, 8:00 AM CT
 
 Covers: `assets/covers/030_RECEPTION_vertical.png`
 
@@ -1562,7 +1562,7 @@ Why: Carved at the entrance: Know thyself. You can't love what you won't look at
 **Title**
 
 ```text
-FREQ 001 | I LOVE MYSELF 🤍 #affirmations #selflove
+FREQ 001 | I LOVE MYSELF 💪 #affirmations #selflove
 ```
 
 **Description**
@@ -1587,7 +1587,7 @@ Set over 285 Hz left / 294 Hz right, a 9 Hz binaural beat. Each ear hears its ow
 **Pinned comment**
 
 ```text
-Headphones on. Say it once for yourself today: what's one thing you love about you? 🤍
+Headphones on. Say it once for yourself today: what's one thing you love about you? 💪
 ```
 
 ### Instagram
@@ -1613,7 +1613,7 @@ Best with headphones: 285 Hz left / 294 Hz right, a 9 Hz binaural beat.
 **First comment (pin it)**
 
 ```text
-What's one thing you love about you? Say it here. 🤍
+What's one thing you love about you? Say it here. 💪
 ```
 
 ### TikTok
@@ -1629,7 +1629,7 @@ You do not have to become someone else to be worthy of your own love. 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on for this one. What's one thing you love about you? Say it here. 🤍
+Headphones on for this one. What's one thing you love about you? Say it here. 💪
 ```
 
 ### Facebook
@@ -1659,7 +1659,7 @@ Set over 285 Hz left / 294 Hz right, a 9 Hz binaural beat. Each ear hears its ow
 **First comment**
 
 ```text
-What's one thing you love about you? Say it here. 🤍
+What's one thing you love about you? Say it here. 💪
 ```
 
 ### LinkedIn
