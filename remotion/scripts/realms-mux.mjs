@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Put the release audio under a REALMS render, untouched apart from the AAC encode an MP4 needs.
 //
-//   node scripts/realms-mux.mjs <NNN_NAME> <full|short> <video.mp4> <audio.wav|flac> <out.mp4>
+//   node scripts/realms-mux.mjs <NNN_NAME> <full|vertical|short> <video.mp4> <audio.wav|flac> <out.mp4>
 //
 // Render the picture with --muted, then run this with the binaural mix from `npm run freq:binaural`
 // (see realms/README.md, Labeling). No filters, no loudness change: the mix is only trimmed to the
@@ -13,8 +13,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [id, format, video, audio, out] = process.argv.slice(2);
-if (!out || !['full', 'short'].includes(format) || !existsSync(video) || !existsSync(audio)) {
-  console.error('Usage: node scripts/realms-mux.mjs <NNN_NAME> <full|short> <video.mp4> <audio> <out.mp4>');
+if (!out || !['full', 'vertical', 'short'].includes(format) || !existsSync(video) || !existsSync(audio)) {
+  console.error('Usage: node scripts/realms-mux.mjs <NNN_NAME> <full|vertical|short> <video.mp4> <audio> <out.mp4>');
   process.exit(1);
 }
 const song = JSON.parse(readFileSync(join('public', 'realms', id, 'song.json'), 'utf8'));

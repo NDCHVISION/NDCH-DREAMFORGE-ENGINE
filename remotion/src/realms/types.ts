@@ -39,7 +39,7 @@ export type Look = {
 };
 
 export type RealmConfig = {
-  series: string;
+  series: string; // shown on screen as written, e.g. "NDCH REALMS"
   number: string;
   realm: string;
   title: string;
@@ -51,6 +51,9 @@ export type RealmConfig = {
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
   look?: Look;
   // Which brand colours lead this realm (documentation for the palette above; the palette is what renders).
+  // The NDCH mark: a small corner mark through the video and above the title on the open.
+  // Defaults to brand/ndch-logo.png in public/ (black keyed out); false turns it off.
+  logo?: string | false;
   brand?: { hero: keyof typeof BRAND; support: keyof typeof BRAND; guest?: string; note?: string };
 };
 
@@ -69,7 +72,8 @@ export type SongData = {
   shortWindow: { start: number; end: number };
 };
 
-export type Format = 'full' | 'short';
+// full: 16:9, whole song. vertical: 9:16, whole song. short: 9:16, the bar-locked window.
+export type Format = 'full' | 'vertical' | 'short';
 
 export type RealmsProps = {
   trackId: string;

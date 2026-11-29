@@ -8,6 +8,7 @@
     "render": "remotion render src/index.ts NdchTitleCard out/title-card.mp4 --overwrite",
     "realms:prep": "node scripts/realms-prep.mjs",
     "realms:render": "remotion render src/index.ts RealmsMV --crf=18 --muted --overwrite",
+    "realms:vertical": "remotion render src/index.ts RealmsVertical --crf=18 --muted --overwrite",
     "realms:short": "remotion render src/index.ts RealmsShort --crf=18 --muted --overwrite",
     "typecheck": "tsc --noEmit",
     "realms:mux": "node scripts/realms-mux.mjs"

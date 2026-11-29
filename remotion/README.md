@@ -27,9 +27,10 @@ Remotion downloads Chrome Headless Shell on the first render. Where that downloa
 
 ## REALMS music video template
 
-One composition, two outputs, rendered locally for $0:
+One composition, three outputs, rendered locally for $0:
 
 - `RealmsMV`: 1920x1080, the whole song, for YouTube.
+- `RealmsVertical`: 1080x1920, the whole song, staged for phones (Reels, TikTok, YouTube vertical).
 - `RealmsShort`: 1080x1920, a bar-locked window (usually the final chorus), for Shorts, Reels and TikTok.
 
 What it does:
@@ -56,6 +57,12 @@ What it does:
   on the final-chorus impact with the hook line.
 - **Clean loop**: the last 0.7 s crossfades back to frame one, with no caption across the loop point
   (LOOPING.md).
+
+- **NDCH Realms branding** on every realm: the series line reads as `series` in `realm.json` ("NDCH REALMS"),
+  and the NDCH mark (`public/brand/ndch-logo.png`, gold with the black keyed out) sits above the title on the
+  open, then stays small and quiet in a corner the lyrics never use: bottom-right in 16:9, top centre in 9:16.
+  On the Short it sits inline before "NDCH REALMS · 004 · GENESIS". `"logo": false` turns it off, or
+  `"logo": "brand/other.png"` swaps it.
 
 ### Brand palette per realm
 
@@ -89,11 +96,13 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 5. **Prove it small first.** Render the Short (about 23 s, opens on the payoff) and the same window in 16:9 with
    `--frames=<start*30>-<end*30>` on `RealmsMV`, judge those, and only then render the whole song.
 6. **Render the picture**, muted:
-   `npm run realms:render -- out/NNN_youtube.mp4 --props='{"trackId":"NNN_NAME"}'` and
+   `npm run realms:render -- out/NNN_youtube.mp4 --props='{"trackId":"NNN_NAME"}'`,
+   `npm run realms:vertical -- out/NNN_vertical.mp4 --props='{"trackId":"NNN_NAME"}'` and
    `npm run realms:short -- out/NNN_short.mp4 --props='{"trackId":"NNN_NAME"}'`.
 7. **Add the release audio.** Build the binaural mix and name it as `realms/README.md` (Labeling) says, then put it
    under each render untouched (only the AAC encode an MP4 needs):
-   `node scripts/realms-mux.mjs NNN_NAME full out/NNN_youtube.mp4 <mix>.wav <stem>_youtube.mp4` and
+   `node scripts/realms-mux.mjs NNN_NAME full out/NNN_youtube.mp4 <mix>.wav <stem>_youtube.mp4`,
+   `node scripts/realms-mux.mjs NNN_NAME vertical out/NNN_vertical.mp4 <mix>.wav <stem>_vertical.mp4` and
    `node scripts/realms-mux.mjs NNN_NAME short out/NNN_short.mp4 <mix>.wav <stem>_short.mp4`, where `<stem>` is
    the mix's file name without `.wav`. The label itself goes in titles, descriptions and post copy, not on screen.
 

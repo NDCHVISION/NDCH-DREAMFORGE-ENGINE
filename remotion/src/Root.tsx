@@ -33,6 +33,17 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ trackId: REALMS_TRACK, format: 'full' } satisfies RealmsProps}
       calculateMetadata={calculateRealmsMetadata}
     />
+    {/* REALMS vertical, 9:16, full song: the same video reframed for phones (Reels, TikTok, YouTube vertical). */}
+    <Composition
+      id="RealmsVertical"
+      component={RealmsMV}
+      durationInFrames={FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ trackId: REALMS_TRACK, format: 'vertical' } satisfies RealmsProps}
+      calculateMetadata={calculateRealmsMetadata}
+    />
     {/* REALMS Short, 9:16: the bar-locked chorus window from realm.json, looping cleanly. */}
     <Composition
       id="RealmsShort"

@@ -6,12 +6,14 @@ import { Captions, buildCues } from './Captions';
 import { clamp01, smooth } from './lib';
 import { buildTimeline, sceneAt } from './scene';
 import { TitleCard } from './TitleCard';
+import { LogoMark } from './LogoMark';
 import { Transitions } from './Transitions';
 import type { RealmsProps, SongData } from './types';
 import { World, geometry, sunYAt } from './World';
 
 // REALMS music video: one composition, two outputs.
 //   format "full"  1920x1080, the whole song, title hero on the open, for YouTube.
+//   format "vertical" 1080x1920, the whole song, the same title hero, reframed (not cropped) for phones.
 //   format "short" 1080x1920, a bar-locked window from realm.json (a chorus), for Shorts, Reels and TikTok.
 // Per song, the only inputs are the audio, the lyric timing and realm.json (palette, seed, optional images).
 
@@ -23,7 +25,7 @@ export const calculateRealmsMetadata: CalculateMetadataFunction<RealmsProps> = a
   let window = { start: 0, end: song.duration };
   // The Short's bar-locked window is worked out by realms-prep, so realms-mux.mjs trims the audio to the same seconds.
   if (props.format === 'short') window = song.shortWindow;
-  const vertical = props.format === 'short';
+  const vertical = props.format !== 'full';
   return {
     durationInFrames: Math.round((window.end - window.start) * song.fps),
     fps: song.fps,
@@ -40,7 +42,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   const cues = useMemo(() => (song ? buildCues(song.lines) : []), [song]);
   if (!song || !window || !tl) return <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }} />;
 
-  const vertical = format === 'short';
+  const vertical = format !== 'full';
   const local = frame / fps;
   const total = durationInFrames / fps;
   const t = window.start + local;
@@ -51,9 +53,9 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
 
   // The opening as it looks on frame one, laid over the end so the last frame is the first frame.
   const opening = loopK > 0 ? sceneAt(song, tl, window.start) : null;
-  const hero = format === 'full';
+  const hero = format !== 'short';
   // A Short opens clean on its own line: nothing carried over from before the window.
-  const shownCues = vertical ? cues.filter((c) => c.start >= window.start - 0.05) : cues;
+  const shownCues = format === 'short' ? cues.filter((c) => c.start >= window.start - 0.05) : cues;
   return (
     <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }}>
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
@@ -73,6 +75,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
           {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="tag" exitAt={0} />}
         </AbsoluteFill>
       )}
+      <LogoMark realm={song.realm} local={local} total={total} vertical={vertical} hero={hero} showFrom={firstVocal(song) - 8} loopK={loopK} />
       {!(process.env.REMOTION_OFF ?? '').includes('grain') && <Grain frame={frame} W={W} H={H} />}
     </AbsoluteFill>
   );
