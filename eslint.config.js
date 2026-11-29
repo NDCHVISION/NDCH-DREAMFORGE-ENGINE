@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', 'package-lock.json', 'index.js'],
+    ignores: ['node_modules/**', 'package-lock.json', 'index.js', '.claude/**', 'remotion/out/**'],
   },
   {
     files: ['eslint.config.js'],

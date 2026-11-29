@@ -2967,3 +2967,256 @@ What's fully in your hands this week? Say it here. 🕹️
 ```text
 A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title ALWAYS IN CONTROL, NDCH FREQ 011. The picture pushes in slowly and the gold breathes brighter while one line repeats: Calm, calculating, and always in control.
 ```
+
+# NDCH REALMS
+
+A 13-song series, one realm per track, from `posts/realms/*.json`. Each track names its binaural bed (realms/README.md, Labeling).
+
+| # | Realm | Status | YouTube | Location |
+| --- | --- | --- | --- | --- |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
+| REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
+
+## REALMS 002 · SOVEREIGN
+
+Status: draft
+
+Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full 5:23, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+
+Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
+
+Covers: `assets/covers/REALMS_002_SOVEREIGN_vertical.jpg`, `assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg`
+
+Location tag: `Tower of Hercules` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Torre de Hércules` → `A Coruña, Spain`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A Roman lighthouse on its rock above the Atlantic at A Coruña, still lit after nearly two thousand years of weather: the sea moves and the tower stays.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 002 | SOVEREIGN · I Am Sovereign 🎧 #NDCHRealms #IAmSovereign
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
+
+—
+NDCH REALMS · 002 · SOVEREIGN · I Am Sovereign
+Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+#NDCH #NDCHRealms #IAmSovereign #Sovereign #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+Headphones on. Where are you placing your mind today? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+The sea moves. The tower stays. 💪
+
+—
+NDCH REALMS · 002 · SOVEREIGN
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCH #NDCHRealms #IAmSovereign #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Where are you placing your mind today? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 002| SOVEREIGN
+
+The sea moves. The tower stays. 🎧 #NDCHRealms #IAmSovereign #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on: Core Reboot binaural · 7.83 Hz theta. Where are you placing your mind today? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+I AM SOVEREIGN · NDCH REALMS 002 · SOVEREIGN
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I am sovereign, I am steady. I decide where my light will turn.
+
+A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
+
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCH #NDCHRealms #IAmSovereign
+```
+
+**First comment**
+
+```text
+Where are you placing your mind today? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.
+```
+
+## REALMS 004 · GENESIS
+
+Status: draft
+
+Note: Not released; v2 waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:00-2:59, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+
+Binaural bed: protocol DreamForge · left 285 Hz / right 294 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
+
+Covers: `assets/covers/REALMS_004_GENESIS_vertical.jpg`, `assets/covers/REALMS_004_GENESIS_horizontal.jpg`
+
+Location tag: `Newgrange` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Brú na Bóinne` → `Newgrange Visitor Centre` → `County Meath, Ireland`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Once a year the winter-solstice sunrise climbs the stone passage and lights the inner chamber: the year begins again with one beam of light.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 004 | GENESIS · Begin Again 🎧 #NDCHRealms #BeginAgain
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Begin again, begin again.
+I am allowed to start.
+
+A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
+
+—
+NDCH REALMS · 004 · GENESIS · Begin Again
+DreamForge binaural · 9 Hz alpha · best with headphones. Left ear 285 Hz, right ear 294 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+#NDCH #NDCHRealms #BeginAgain #Genesis #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+Headphones on. What are you beginning again? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+Begin again, begin again.
+I am allowed to start.
+
+One honest step, then the next. 💪
+
+—
+NDCH REALMS · 004 · GENESIS
+DreamForge binaural · 9 Hz alpha · best with headphones.
+
+#NDCH #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
+```
+
+**First comment (pin it)**
+
+```text
+What are you beginning again? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 004| GENESIS
+
+One honest step, then the next. 🎧 #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on: DreamForge binaural · 9 Hz alpha. What are you beginning again? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+BEGIN AGAIN · NDCH REALMS 004 · GENESIS
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Begin again, begin again. I am allowed to start.
+
+A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
+
+DreamForge binaural · 9 Hz alpha · best with headphones.
+
+#NDCH #NDCHRealms #BeginAgain
+```
+
+**First comment**
+
+```text
+What are you beginning again? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A painted landscape at dawn: a gold sun rises over layered hills while a winding path lights up one stone at a time. The lyrics appear word by word, and the hook reads Begin again, begin again. NDCH REALMS 004, GENESIS.
+```
