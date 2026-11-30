@@ -170,12 +170,8 @@ function validateFreq(p: ReelPost, where: string): string[] {
       const v = raw.split(FREQ_LISTENING_NOTE).join('').split(REALMS_LISTENING_NOTE).join('');
       if (FREQ_CLAIM_WORDS.test(v)) errs.push(`${where}: ${plat}.${k} makes a health claim ("${FREQ_CLAIM_WORDS.exec(v)![0]}"); FREQ copy describes the feeling, not a treatment`);
     }
-<<<<<<< HEAD
   const note = listeningNote(p);
   if (note)
-=======
-  if (p.series === 'freq' && Number(p.posting) >= FREQ_NOTE_FROM)
->>>>>>> origin/main
     for (const [plat, key] of [['youtube', 'description'], ['facebook', 'description']] as const) {
       const v = p.platforms?.[plat]?.[key];
       const name = p.series === 'realms' ? 'REALMS' : 'FREQ';
