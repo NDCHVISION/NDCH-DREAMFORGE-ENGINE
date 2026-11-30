@@ -3053,6 +3053,8 @@ A stone lighthouse at night: the sea keeps moving and the tower stays. A song ab
 NDCH REALMS · 002 · SOVEREIGN · I Am Sovereign
 Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
 
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
 #NDCH #NDCHRealms #IAmSovereign #Sovereign #BinauralBeats
 ```
 
@@ -3122,6 +3124,8 @@ A stone lighthouse at night: the sea keeps moving and the tower stays. A song ab
 
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
 #NDCH #NDCHRealms #IAmSovereign
 ```
 
@@ -3174,6 +3178,8 @@ A gold sunrise and a path that lights one step at a time: a song about starting 
 —
 NDCH REALMS · 004 · GENESIS · Begin Again
 DreamForge binaural · 9 Hz alpha · best with headphones. Left ear 285 Hz, right ear 294 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
 
 #NDCH #NDCHRealms #BeginAgain #Genesis #BinauralBeats
 ```
@@ -3243,6 +3249,8 @@ Begin again, begin again. I am allowed to start.
 A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
 
 DreamForge binaural · 9 Hz alpha · best with headphones.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
 
 #NDCH #NDCHRealms #BeginAgain
 ```
