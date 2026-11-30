@@ -197,6 +197,10 @@ def main(track_dir: str) -> None:
                 tok = norm(raw)
                 if not tok:
                     continue
+                # The dictionary spells contractions with the apostrophe ("someone's", "i'm"); try that form first.
+                spelled = re.sub(r"[^a-z']", "", raw.lower().replace("\u2019", "'")).strip("'")
+                if spelled != tok and probe.lookup_word(spelled) is not None:
+                    tok = spelled
                 if probe.lookup_word(tok) is not None:
                     dec_words.add(tok)
                 flat.append((si, li, wi, raw, tok))

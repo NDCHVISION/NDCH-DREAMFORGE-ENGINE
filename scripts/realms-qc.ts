@@ -2,7 +2,7 @@
  * REALMS release gate: the FREQ checks (lib/freq-qc.ts) plus what a REALMS music video adds. Run it on the exact
  * files you will upload; post only on READY.
  *
- *   npm run realms:qc -- 004 --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --short <…_short.mp4>
+ *   npm run realms:qc -- 004 --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --hook <…_hook.mp4> --short <…_short.mp4>
  *
  * Reads posts/realms/<NNN>_<REALM>.json, realms/tracks/<NNN>_<REALM>/lyrics.txt and the template's
  * remotion/public/realms/<NNN>_<REALM>/song.json (the timing the captions are drawn from).
@@ -23,12 +23,13 @@ const songPath = join('remotion', 'public', 'realms', name, 'song.json');
 const song = JSON.parse(readFileSync(songPath, 'utf8'));
 const release = song.realm.release ?? {};
 
-type Role = 'youtube' | 'vertical' | 'cut3m' | 'short';
+type Role = 'youtube' | 'vertical' | 'cut3m' | 'hook' | 'short';
 // What each file should be: frame size and the song window it covers.
 const SPEC: Record<Role, { w: number; h: number; from: number; to: number; gate: 'full' | 'short' }> = {
-  youtube: { w: 1920, h: 1080, from: song.realm.head ?? 0, to: song.duration, gate: 'full' },
-  vertical: { w: 1080, h: 1920, from: song.realm.head ?? 0, to: song.duration, gate: 'full' },
-  cut3m: { w: 1080, h: 1920, from: release.cut3m?.start ?? 0, to: release.cut3m?.end ?? 179, gate: 'short' },
+  youtube: { w: 1920, h: 1080, from: 0, to: song.duration, gate: 'full' },
+  vertical: { w: 1080, h: 1920, from: 0, to: song.duration, gate: 'full' },
+  cut3m: { w: 1080, h: 1920, from: release.cut3m?.start ?? 0, to: Math.min(release.cut3m?.end ?? 179, song.duration), gate: 'short' },
+  hook: { w: 1080, h: 1920, from: release.hook?.start ?? 0, to: Math.min(release.hook?.end ?? 0, song.duration), gate: 'short' },
   short: { w: 1080, h: 1920, from: song.shortWindow.start, to: song.shortWindow.end, gate: 'short' },
 };
 const c = (area: string, n: string, level: Check['level'], detail: string): Check => ({ area, name: n, level, detail });
@@ -48,7 +49,27 @@ function checkRealmsVideo(path: string, role: Role): Check[] {
       ? c(area, 'cut', 'ok', `${fmt(s.from)}–${fmt(s.to)} (${dur.toFixed(1)} s)`)
       : c(area, 'cut', 'fail', `${dur.toFixed(1)} s: want ${fmt(s.from)}–${fmt(s.to)} (${want.toFixed(1)} s)`),
     ...checkCuesInWindow(role),
+    ...(role === 'cut3m' || role === 'hook' ? checkOpensOnHook(role) : []),
   ];
+}
+
+/**
+ * Reels, TikTok and Facebook cuts open on the hook (GROWTH_PLAYBOOK.md): frame one shows a sung hook line, not
+ * an intro or a title card. The hook clip runs 15 to 25 s.
+ */
+function checkOpensOnHook(role: 'cut3m' | 'hook'): Check[] {
+  const s = SPEC[role], area = `${role} video`;
+  const hooks: string[] = (song.realm.hook ?? []).map((h: string) => h.toLowerCase());
+  const first = song.lines.find((l: { end: number }) => l.end > s.from + 0.05);
+  const onHook = first && first.start - s.from <= 0.3 && first.start - s.from >= -0.2 && words(first.text).some((w) => hooks.includes(w));
+  const out = [onHook
+    ? c(area, 'opens on the hook', 'ok', `frame one shows "${first.text}" (sung from ${fmt(first.start)})`)
+    : c(area, 'opens on the hook', 'fail', `starts at ${fmt(s.from)}; set release.${role}.start to the start of a sung hook line (first line in the cut: "${first?.text ?? 'none'}" at ${first ? fmt(first.start) : '?'})`)];
+  if (role === 'hook') {
+    const len = s.to - s.from;
+    out.push(len >= 15 && len <= 25 ? c(area, 'hook length', 'ok', `${len.toFixed(1)} s`) : c(area, 'hook length', 'fail', `${len.toFixed(1)} s: keep the hook clip 15 to 25 s`));
+  }
+  return out;
 }
 const fmt = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 
@@ -73,7 +94,7 @@ function checkLyrics(): Check[] {
 }
 
 const checks: Check[] = [...checkPost(post), ...checkCovers(post), ...checkLyrics()];
-for (const role of ['youtube', 'vertical', 'cut3m', 'short'] as const) {
+for (const role of ['youtube', 'vertical', 'cut3m', 'hook', 'short'] as const) {
   const v = opt(`--${role}`);
   if (!v) { checks.push(c(`${role} video`, 'present', 'fail', `pass --${role} <file.mp4>`)); continue; }
   checks.push(...checkVideo(resolve(v), SPEC[role].gate, post).map((x) => ({ ...x, area: `${role} video` })), ...checkRealmsVideo(resolve(v), role));

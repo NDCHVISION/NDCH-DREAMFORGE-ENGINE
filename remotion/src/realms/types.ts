@@ -56,12 +56,17 @@ export type RealmConfig = {
   // `dark` shows while the sky is dark and cross-fades to `bright` around `brightFrom` (song seconds),
   // before the sky turns gold. The full beveled emblem (logo) stays on the title card only.
   mark?: { dark?: string; bright?: string; brightFrom?: number; fade?: number; opacity?: number } | false;
-  // Release audio: gain on the finished mix (song + bed) and the under-3:00 cut for Reels, TikTok and Facebook.
-  // cut3m runs from `start` (default 0) to `end`, with `fade` seconds out (0 = a hard end on the song's own ending).
-  release?: { gainDb?: number; cut3m?: { start?: number; end: number; fade: number }; shortFade?: number };
-  // Seconds of the song to skip at the start of the full and vertical videos, to shorten a long quiet open
-  // (default 0). The Short and the cut3m windows are in song seconds and are not affected.
-  head?: number;
+  // Release audio: gain on the finished mix (song + bed), and the two cuts for Reels, TikTok and Facebook.
+  // cut3m (under 3:00) and hook (15 to 25 s, the strongest hook) each run from `start` to `end` (song seconds).
+  // `start` is the first sung hook line, so frame one shows it; over the last `fade` seconds the picture fades
+  // back into its own first frame (never to black) and the sound fades out, for a clean loop.
+  release?: {
+    gainDb?: number;
+    // A reel's own gainDb is added to the song's, for a window that measures quieter than the whole song.
+    cut3m?: { start: number; end: number; fade: number; gainDb?: number };
+    hook?: { start: number; end: number; fade: number; gainDb?: number };
+    shortFade?: number;
+  };
   // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night).
   world?: 'dawn' | 'lighthouse';
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
@@ -89,7 +94,9 @@ export type SongData = {
 };
 
 // full: 16:9, whole song. vertical: 9:16, whole song. short: 9:16, the bar-locked window.
-export type Format = 'full' | 'vertical' | 'short';
+// cut3m and hook are the Reels, TikTok and Facebook cuts: each opens on a sung hook line (frame one shows it),
+// with the series tag small in the corner, and ends by fading back into its own first frame.
+export type Format = 'full' | 'vertical' | 'short' | 'cut3m' | 'hook';
 
 export type RealmsProps = {
   trackId: string;

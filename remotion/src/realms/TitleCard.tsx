@@ -13,7 +13,7 @@ type Props = {
   realm: RealmConfig;
   local: number;
   vertical: boolean;
-  mode: 'hero' | 'tag';
+  mode: 'hero' | 'tag' | 'corner'; // corner: the reels' small series tag, top-left where the vertical mark sits
   exitAt: number;
   songT?: number; // song seconds, for the flat mark's gold-to-cream change in the tag
 };
@@ -26,6 +26,28 @@ export const TitleCard: React.FC<Props> = ({
   exitAt,
   songT = 0,
 }) => {
+  if (mode === 'corner') {
+    return (
+      <AbsoluteFill>
+        <div style={{ position: 'absolute', top: vertical ? 180 : 34, left: vertical ? 44 : 42, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <FlatMark realm={realm} t={songT} height={vertical ? 46 : 38} opacity={1} />
+          <div
+            style={{
+              fontFamily: theme.fonts.display,
+              fontWeight: 700,
+              fontSize: vertical ? 24 : 20,
+              letterSpacing: '0.22em',
+              color: realm.palette.type ?? theme.colors.text,
+              opacity: 0.85,
+              textShadow: '0 0 6px rgba(15,14,13,0.9)',
+            }}
+          >
+            {`${realm.series} · ${realm.number}`}
+          </div>
+        </div>
+      </AbsoluteFill>
+    );
+  }
   if (mode === 'tag') {
     return (
       <AbsoluteFill

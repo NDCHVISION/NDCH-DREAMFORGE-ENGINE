@@ -93,8 +93,9 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
    `mv/sections.json` (for example `{"Verse 2": 90.6}`) and run it again.
 2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, its `look`, the Short window
    (`"short": {"start": <seconds to open on>, "bars": 10}`, or `"end": <seconds>` for an exact length such as
-   59 s; both snap to the beat), the `subtitle`, the `mark`, and `release` (`gainDb` for the final mix and the
-   `cut3m` end and fade). Copy `004_GENESIS/mv/realm.json` and change the palette and look, so the new realm
+   59 s; both snap to the beat), the `subtitle`, the `mark`, and `release` (`gainDb` for the final mix, and the
+   `cut3m` and `hook` windows as `{start, end, fade}` in seconds, plus an optional `gainDb` for a window that measures quieter than the whole song). Both reel windows start on the first sung hook
+   line, never on the intro or a title card (GROWTH_PLAYBOOK.md); `hook` runs 15 to 25 s. Copy `004_GENESIS/mv/realm.json` and change the palette and look, so the new realm
    doesn't read as Genesis recoloured.
 3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
    sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
@@ -105,18 +106,22 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 6. **Render the picture masters**, muted and near-lossless (`--crf=12`), because one finishing encode follows:
    `npm run realms:render -- out/NNN_full_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`,
    `npm run realms:vertical -- out/NNN_vertical_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'` and
-   `npm run realms:short -- out/NNN_short_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`.
+   `npm run realms:short -- out/NNN_short_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`, then the two
+   reels, which render their own window: `npm run realms:cut3m -- out/NNN_cut3m_master.mp4 --crf=12 --props=…`
+   and `npm run realms:hook -- out/NNN_hook_master.mp4 --crf=12 --props=…`. Frame one already shows the sung
+   hook line with motion; the series tag sits small in the top-left corner, and the last frames fade back into
+   frame one (never black). Everything renders at 30 fps (24 is the only other rate allowed).
 7. **Finish each file** with the release audio:
-   `node scripts/realms-mux.mjs NNN_NAME <full|vertical|cut3m|short> <master>.mp4 <mix>.wav <stem>_<youtube|vertical|cut3m|short>.mp4`,
-   where `<stem>` is the mix's file name without `.wav` (`realms/README.md`, Labeling). `cut3m` is cut from the
-   vertical master (0:00 to `release.cut3m.end`, with a picture and sound fade). This one encode does everything
+   `node scripts/realms-mux.mjs NNN_NAME <full|vertical|cut3m|hook|short> <master>.mp4 <mix>.wav <stem>_<youtube|vertical|cut3m|hook|short>.mp4`,
+   where `<stem>` is the mix's file name without `.wav` (`realms/README.md`, Labeling). For `cut3m` and `hook`
+   the audio starts at the window's start and fades out over its `fade`; the picture is used as rendered. This one encode does everything
    a platform needs: H.264 in standard video colour (yuv420p, TV range, BT.709, so phones neither wash out nor
    crush the gold), the mix raised by `release.gainDb` to -14 LUFS, AAC 320 kbps at 48 kHz, and faststart.
    The label itself goes in titles, descriptions and post copy, not on screen.
 8. **Release check**, from the repo root, on the exact files you will upload:
-   `npm run realms:qc -- NNN --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --short <…_short.mp4>`.
+   `npm run realms:qc -- NNN --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --hook <…_hook.mp4> --short <…_short.mp4>`.
    It runs the FREQ gate (loudness, true peak, AAC, binaural tones and ears, post copy, covers) plus frame size,
-   colour range, each cut's length and the captions against `lyrics.txt`, and writes `renders/realms/QC_REALMS_NNN.md`.
+   colour range, frame rate (24 or 30 only), each cut's length, that `cut3m` and `hook` open on the hook line, and the captions against `lyrics.txt`, and writes `renders/realms/QC_REALMS_NNN.md`.
    Post only on READY, after the by-hand list at its end.
 
 Render speed on a 4-core cloud box with software graphics: about 0.35 s a frame. Measured on Genesis: the 23 s
