@@ -74,6 +74,12 @@ export interface ReelPost {
   series?: 'freq' | 'realms';
   /** FREQ and REALMS: the binaural bed under the song (lib/binaural.ts). Required from FREQ 002 on and for every REALMS track. */
   binaural?: TrackBinaural;
+  /**
+   * The song's _hook clip (15 to 25 s, 9:16, captions on) posted as its own reel on Instagram, TikTok and
+   * Facebook. `caption` follows the series copy rules and says where the full video is; `points_to`
+   * names that full video for us (e.g. "YouTube: REALMS 004 | GENESIS"). Required for every REALMS track.
+   */
+  hook_reel?: { file: string; caption: string; points_to: string; first_comment?: string };
   platforms: Record<Platform, Record<string, string>>;
 }
 
@@ -214,6 +220,7 @@ function validateRealms(p: ReelPost, where: string): string[] {
     const body = copy?.caption ?? copy?.description ?? copy?.post ?? '';
     if (!hashtags(body).length) errs.push(`${where}: ${plat} has no hashtags (REALMS uses them on every platform)`);
   }
+  errs.push(...validateHookReel(p, where, b));
   const name = p.binaural?.protocol;
   if (b && name) {
     // e.g. "DreamForge binaural · 9 Hz alpha": the protocol, then the beat, on one line.
@@ -223,6 +230,32 @@ function validateRealms(p: ReelPost, where: string): string[] {
       if (v && !line.test(v)) errs.push(`${where}: ${plat}.${key} must name the protocol and the beat ("${name} binaural · ${b.beat_hz} Hz …")`);
     }
   }
+  return errs;
+}
+
+/** The _hook reel: its own caption, held to the same REALMS rules, and it must point to the full video. */
+export const HOOK_FILE = /_hook\.mp4$/;
+const HOOK_MISSING = 'hook_reel is missing (every REALMS song posts a 15 to 25 s _hook reel that points to the full video)';
+function validateHookReel(p: ReelPost, where: string, b?: ReturnType<typeof resolveBinaural>): string[] {
+  const h = p.hook_reel;
+  // A draft may still be waiting for its hook cut (a readiness warning); nothing goes out without one.
+  if (!h) return p.status === 'draft' ? [] : [`${where}: ${HOOK_MISSING}`];
+  const errs: string[] = [];
+  if (!HOOK_FILE.test(h.file ?? '')) errs.push(`${where}: hook_reel.file must be the song's _hook.mp4`);
+  if (!h.points_to?.trim()) errs.push(`${where}: hook_reel.points_to is empty (name the full video it points to)`);
+  if (!/\bfull\b/i.test(h.caption ?? '')) errs.push(`${where}: hook_reel.caption must say where the full video is`);
+  for (const [k, v] of [['caption', h.caption], ['first_comment', h.first_comment]] as const) {
+    if (!v) continue;
+    if (HEART_EMOJI.test(v)) errs.push(`${where}: hook_reel.${k} has a heart emoji ("${HEART_EMOJI.exec(v)![0]}"); use 💪`);
+    if (CADENCE_PROMISE.test(v)) errs.push(`${where}: hook_reel.${k} promises a posting cadence ("${CADENCE_PROMISE.exec(v)![0]}")`);
+    if (FREQ_CLAIM_WORDS.test(v)) errs.push(`${where}: hook_reel.${k} makes a health claim ("${FREQ_CLAIM_WORDS.exec(v)![0]}")`);
+  }
+  const tags = hashtags(h.caption ?? '').length;
+  if (!tags || tags > 5) errs.push(`${where}: hook_reel.caption needs 1 to 5 hashtags (has ${tags})`);
+  if (!/headphones/i.test(h.caption ?? '')) errs.push(`${where}: hook_reel.caption must tell people to use headphones`);
+  const name = p.binaural?.protocol;
+  if (b && name && !new RegExp(`${name}[^\\n]*\\b${b.beat_hz}\\s?Hz`, 'i').test(h.caption ?? ''))
+    errs.push(`${where}: hook_reel.caption must name the protocol and the beat ("${name} binaural · ${b.beat_hz} Hz …")`);
   return errs;
 }
 
@@ -326,6 +359,7 @@ export function readinessWarnings(p: ReelPost, root = process.cwd(), now = new D
   const where = `${label(p)} ${p.title}`;
   const live = p.status !== 'draft';
   if (!live) out.push(...freqSignatureIssues(p, where).map((w) => `${w} (draft)`));
+  if (!live && p.series === 'realms' && !p.hook_reel) out.push(`${where}: ${HOOK_MISSING} (draft)`);
   if (live && !p.cover?.vertical) out.push(`${where}: no vertical cover listed`);
   for (const [kind, rel] of Object.entries(p.cover ?? {}))
     if (rel && !existsSync(join(root, rel))) out.push(`${where}: ${kind} cover ${rel} is not in the repo`);
@@ -380,6 +414,9 @@ export function renderPost(p: ReelPost, only?: Platform): string {
       out.push(`**${f.label}**`, '', '```text', v, '```', '');
     }
   }
+  if (p.hook_reel && (!only || ['instagram', 'tiktok', 'facebook'].includes(only)))
+    out.push(`### Hook reel (Instagram, TikTok, Facebook)`, '', `File: \`${p.hook_reel.file}\` · its own reel · points to ${p.hook_reel.points_to} · same location tag`, '', '**Caption**', '', '```text', p.hook_reel.caption, '```', '',
+      ...(p.hook_reel.first_comment ? ['**First comment (pin it)**', '', '```text', p.hook_reel.first_comment, '```', ''] : []));
   if (p.symbol && (!only || only === 'instagram'))
     out.push(`### Symbol (Instagram grid)`, '', `Image: \`${p.symbol.image}\`${p.symbol.place ? ` · ${p.symbol.place}` : ''} · same location tag as the reel`, '', '**Caption**', '', '```text', p.symbol.caption, '```', '',
       ...(p.symbol.alt_text ? ['**Alt text**', '', '```text', p.symbol.alt_text, '```', ''] : []));

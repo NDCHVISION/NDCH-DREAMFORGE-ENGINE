@@ -35,7 +35,8 @@ This review covers the first render, `REALMS_004_GENESIS_DreamForge_L285-R294Hz_
 5. **Binaural label on screen.** Under "GENESIS" on the title card, add a small line: `DreamForge · 9 Hz alpha · 🎧 best with headphones`. Use the same type as "NDCH REALMS · 004", a little smaller.
 
 6. **Cuts.** The full song runs 3:27.
-   - **Reels, TikTok, Facebook (`_cut3m`):** run from **0:00 to 2:59**. That keeps verse 1, both choruses, the bridge (2:08) and the final chorus (2:27–2:46). End on the 2:55 "Begin again", with a 2 s fade.
+   - **Reels, TikTok, Facebook (`_cut3m`):** run from **0:54.9 to 3:07.6** (changed in review: reels open on the hook). Frame one is the first chorus, "Begin again, begin again", with the series tag small in a corner; it keeps the second verse, the bridge and the final chorus, and fades back into frame one over 2 s. Verse 1 and the intro are left to the YouTube version.
+   - **Hook reel (`_hook`):** **2:27.3 to 2:48.6** (21.3 s), the final chorus, captions on, 1.5 s fade, posted as its own reel pointing to the full video.
    - **Short (`_short`, 59 s):** run from **2:08 to 3:07**: the nearly a cappella bridge ("Where I was is not a verdict…"), then the final chorus, where the missing beat lands, then the outro "Begin again".
    - The captions in each cut must match the audio exactly.
 
@@ -47,6 +48,7 @@ Follow the stem in `realms/README.md`:
 REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_youtube.mp4
 REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_vertical.mp4
 REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_cut3m.mp4
+REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_hook.mp4
 REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_short.mp4
 ```
 

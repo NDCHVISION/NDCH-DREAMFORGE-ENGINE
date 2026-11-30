@@ -3149,7 +3149,7 @@ A stone lighthouse on a dark headland at night over a moving violet sea. The lam
 
 Status: draft
 
-Note: Not released; v2 waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:00-2:59, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9, keeps the title card); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:54.9-3:07.6, 9:16, opens on the sung hook with the series tag small in a corner); _hook (2:27.3-2:48.6, 9:16) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol DreamForge · left 285 Hz / right 294 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
 
@@ -3263,6 +3263,30 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 What are you beginning again? Say it here. 💪
+```
+
+### Hook reel (Instagram, TikTok, Facebook)
+
+File: `renders/realms/004_v3/REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_hook.mp4` · its own reel · points to YouTube: REALMS 004 | GENESIS (the _youtube full version) · same location tag
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+Begin again, begin again.
+
+The full song is on YouTube: REALMS 004 | GENESIS.
+
+Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.
+
+#NDCHRealms #BeginAgain #binauralbeats
+```
+
+**First comment (pin it)**
+
+```text
+Full song: REALMS 004 | GENESIS on YouTube. What are you beginning again? 💪
 ```
 
 ### Alt text

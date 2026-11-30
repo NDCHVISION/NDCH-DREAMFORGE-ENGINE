@@ -26,7 +26,7 @@ export const QC = {
 
 const c = (area: string, name: string, level: Level, detail: string): Check => ({ area, name, level, detail });
 
-interface Stream { codec_type: string; codec_name: string; width?: number; height?: number; pix_fmt?: string; sample_rate?: string; channels?: number; bit_rate?: string }
+interface Stream { codec_type: string; codec_name: string; width?: number; height?: number; pix_fmt?: string; sample_rate?: string; channels?: number; bit_rate?: string; r_frame_rate?: string }
 function probe(path: string): { streams: Stream[]; duration: number } {
   const j = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', path], { encoding: 'utf8' }));
   return { streams: j.streams, duration: Number(j.format.duration) };
@@ -40,6 +40,10 @@ export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost)
   const v = p.streams.find((s) => s.codec_type === 'video');
   const a = p.streams.find((s) => s.codec_type === 'audio');
   out.push(v?.codec_name === 'h264' && v.pix_fmt === 'yuv420p' ? c(area, 'video codec', 'ok', `h264 ${v.width}×${v.height}`) : c(area, 'video codec', 'fail', `${v?.codec_name} ${v?.pix_fmt}: upload needs h264 yuv420p`));
+  // Deliver 24 or 30 fps only (no 23.976, 46 or other odd rates); beats are timed in seconds, not frames per beat.
+  const [num, den] = String(v?.r_frame_rate ?? '0/1').split('/').map(Number);
+  const fps = den ? num / den : 0;
+  out.push(fps === 24 || fps === 30 ? c(area, 'frame rate', 'ok', `${fps} fps`) : c(area, 'frame rate', 'fail', `${fps.toFixed(3)} fps: deliver 24 or 30 fps only`));
   if (role === 'short') out.push(p.duration <= QC.shortMaxS ? c(area, 'length', 'ok', `${p.duration.toFixed(1)} s`) : c(area, 'length', 'fail', `${p.duration.toFixed(1)} s is over 3:00 (Shorts cap; Reels lose non-follower reach)`));
   else out.push(c(area, 'length', 'ok', `${p.duration.toFixed(1)} s`));
   if (!a) return [...out, c(area, 'audio', 'fail', 'no audio stream')];

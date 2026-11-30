@@ -47,6 +47,24 @@ test('REALMS: binaural line, hashtags everywhere, no hearts, no cadence promises
     assert.ok(errs.some((e) => e.includes(want)), want);
 });
 
+test('REALMS hook reel: its own reel that points to the full video, under the same copy rules', () => {
+  const realms = loadPosts(REALMS_DIR);
+  const g = structuredClone(realms.find((r) => r.title === 'GENESIS')!);
+  assert.ok(g.hook_reel && /_hook\.mp4$/.test(g.hook_reel.file));
+  assert.ok(renderKit([], [], undefined, [g]).includes('### Hook reel (Instagram, TikTok, Facebook)'));
+  g.hook_reel!.caption = g.hook_reel!.caption.replace('The full song is on YouTube', 'Out on YouTube').replace('Headphones on.', 'New realm every week ❤️').replace(' · best with headphones', '');
+  const errs = validatePost(g);
+  for (const want of ['must say where the full video is', 'hook_reel.caption has a heart emoji', 'hook_reel.caption promises a posting cadence', 'hook_reel.caption must tell people to use headphones'])
+    assert.ok(errs.some((e) => e.includes(want)), want);
+  // A draft without a hook is a readiness warning; a scheduled post without one is invalid.
+  const s = structuredClone(realms.find((r) => r.title === 'GENESIS')!);
+  delete s.hook_reel;
+  assert.ok(!validatePost(s).some((e) => e.includes('hook_reel is missing')));
+  assert.ok(readinessWarnings(s).some((w) => w.includes('hook_reel is missing')));
+  s.status = 'scheduled';
+  assert.ok(validatePost(s).some((e) => e.includes('hook_reel is missing')));
+});
+
 test('posting numbers are unique', () => {
   const nums = loadPosts().map((p) => p.posting);
   assert.equal(new Set(nums).size, nums.length);

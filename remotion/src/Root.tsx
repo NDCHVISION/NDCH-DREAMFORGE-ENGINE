@@ -55,5 +55,27 @@ export const RemotionRoot: React.FC = () => (
       defaultProps={{ trackId: REALMS_TRACK, format: 'short' } satisfies RealmsProps}
       calculateMetadata={calculateRealmsMetadata}
     />
+    {/* The Reels, TikTok and Facebook cuts, 9:16: release.cut3m (under 3:00) and release.hook (15 to 25 s) from
+        realm.json. Both open on the sung hook line with the series tag in the corner, and fade back to frame one. */}
+    <Composition
+      id="RealmsCut3m"
+      component={RealmsMV}
+      durationInFrames={FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ trackId: REALMS_TRACK, format: 'cut3m' } satisfies RealmsProps}
+      calculateMetadata={calculateRealmsMetadata}
+    />
+    <Composition
+      id="RealmsHook"
+      component={RealmsMV}
+      durationInFrames={FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ trackId: REALMS_TRACK, format: 'hook' } satisfies RealmsProps}
+      calculateMetadata={calculateRealmsMetadata}
+    />
   </>
 );
