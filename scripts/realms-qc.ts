@@ -26,8 +26,8 @@ const release = song.realm.release ?? {};
 type Role = 'youtube' | 'vertical' | 'cut3m' | 'short';
 // What each file should be: frame size and the song window it covers.
 const SPEC: Record<Role, { w: number; h: number; from: number; to: number; gate: 'full' | 'short' }> = {
-  youtube: { w: 1920, h: 1080, from: 0, to: song.duration, gate: 'full' },
-  vertical: { w: 1080, h: 1920, from: 0, to: song.duration, gate: 'full' },
+  youtube: { w: 1920, h: 1080, from: song.realm.head ?? 0, to: song.duration, gate: 'full' },
+  vertical: { w: 1080, h: 1920, from: song.realm.head ?? 0, to: song.duration, gate: 'full' },
   cut3m: { w: 1080, h: 1920, from: release.cut3m?.start ?? 0, to: release.cut3m?.end ?? 179, gate: 'short' },
   short: { w: 1080, h: 1920, from: song.shortWindow.start, to: song.shortWindow.end, gate: 'short' },
 };

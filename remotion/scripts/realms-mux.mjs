@@ -9,6 +9,8 @@
 //            phones show washed out or with crushed gold).
 //   Audio:   the finished mix (song + bed together) with realm.json release.gainDb applied, so the bed stays the same
 //            distance under the song and the binaural tones are untouched. AAC 320k, 48 kHz.
+//   head:    realm.head seconds of the song are skipped at the start of the full and vertical videos (their masters
+//            start there), so their audio starts there too.
 //   cut3m:   the under-3:00 cut for Reels, TikTok and Facebook, taken from the vertical master: release.cut3m.start
 //            (default 0) to release.cut3m.end, with picture and sound fading out over release.cut3m.fade seconds
 //            (0 = no fade, for a song that ends on its own).
@@ -28,9 +30,13 @@ if (!out || !FORMATS.includes(format) || !existsSync(video) || !existsSync(audio
 const song = JSON.parse(readFileSync(join('public', 'realms', id, 'song.json'), 'utf8'));
 const release = song.realm.release ?? {};
 const gain = release.gainDb ?? 0;
+const head = song.realm.head ?? 0;
 const cutStart = format === 'cut3m' ? release.cut3m?.start ?? 0 : 0;
-// Where the audio starts in the song. The short's master already starts at its window; cut3m seeks the vertical master.
-const start = format === 'short' ? song.shortWindow.start : cutStart;
+if (format === 'cut3m' && cutStart < head) { console.error(`release.cut3m.start ${cutStart} is before realm.head ${head}`); process.exit(1); }
+// Where the audio starts in the song. The short's master already starts at its window; the full and vertical masters
+// start at realm.head; cut3m seeks the vertical master (which starts at head) to its own start.
+const start = format === 'short' ? song.shortWindow.start : format === 'cut3m' ? cutStart : head;
+const videoSeek = format === 'cut3m' ? cutStart - head : 0;
 const probe = (file, entry) =>
   Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', entry, '-of', 'csv=p=0', file], { encoding: 'utf8' }).trim());
 let dur = probe(video, 'format=duration');
@@ -40,7 +46,7 @@ const af = [`volume=${gain.toFixed(2)}dB`, 'apad'];
 if (format === 'cut3m') {
   const cut = release.cut3m;
   if (!cut) { console.error('realm.json has no release.cut3m'); process.exit(1); }
-  dur = Math.min(dur, cut.end) - cutStart;
+  dur = Math.min(dur + head, cut.end) - cutStart;
   if (cut.fade > 0) {
     vf.unshift(`fade=t=out:st=${(dur - cut.fade).toFixed(3)}:d=${cut.fade}`);
     af.push(`afade=t=out:st=${(dur - cut.fade).toFixed(3)}:d=${cut.fade}`);
@@ -55,7 +61,7 @@ execFileSync(
   'ffmpeg',
   [
     '-v', 'error', '-y',
-    '-ss', cutStart.toFixed(6), '-i', video,
+    '-ss', videoSeek.toFixed(6), '-i', video,
     '-ss', start.toFixed(6), '-i', audio,
     '-map', '0:v:0', '-map', '1:a:0',
     '-t', dur.toFixed(6),

@@ -59,6 +59,9 @@ export type RealmConfig = {
   // Release audio: gain on the finished mix (song + bed) and the under-3:00 cut for Reels, TikTok and Facebook.
   // cut3m runs from `start` (default 0) to `end`, with `fade` seconds out (0 = a hard end on the song's own ending).
   release?: { gainDb?: number; cut3m?: { start?: number; end: number; fade: number }; shortFade?: number };
+  // Seconds of the song to skip at the start of the full and vertical videos, to shorten a long quiet open
+  // (default 0). The Short and the cut3m windows are in song seconds and are not affected.
+  head?: number;
   // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night).
   world?: 'dawn' | 'lighthouse';
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
