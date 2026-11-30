@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_004_GENESIS_vertical.jpg",
     "horizontal": "assets/covers/REALMS_004_GENESIS_horizontal.jpg"
   },
-  "note": "Not released; v2 waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:00-2:59, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "Not released; waits for the owner's review. Files: YouTube = _youtube (full 3:27, 16:9, keeps the title card); YouTube Shorts = _short (2:08-3:07); Instagram Reels, TikTok and Facebook = _cut3m (0:54.9-3:07.6, 9:16, opens on the sung hook with the series tag small in a corner); _hook (2:27.3-2:48.6, 9:16) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A painted landscape at dawn: a gold sun rises over layered hills while a winding path lights up one stone at a time. The lyrics appear word by word, and the hook reads Begin again, begin again. NDCH REALMS 004, GENESIS.",
   "location": {
     "name": "Newgrange",
@@ -18,6 +18,12 @@
       "Newgrange Visitor Centre",
       "County Meath, Ireland"
     ]
+  },
+  "hook_reel": {
+    "file": "renders/realms/004_v3/REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_hook.mp4",
+    "points_to": "YouTube: REALMS 004 | GENESIS (the _youtube full version)",
+    "caption": "🎧 Headphones on.\n\nBegin again, begin again.\n\nThe full song is on YouTube: REALMS 004 | GENESIS.\n\nBinaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.\n\n#NDCHRealms #BeginAgain #binauralbeats",
+    "first_comment": "Full song: REALMS 004 | GENESIS on YouTube. What are you beginning again? 💪"
   },
   "platforms": {
     "youtube": {

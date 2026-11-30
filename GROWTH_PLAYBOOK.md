@@ -40,8 +40,15 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - Frame one shows a moving subject and the hook line on screen. No fade from black, no establishing shot (already engine law from NDCH_033; holds for every post).
 - The hook line is a situation the viewer has lived, 8 words or fewer, readable with the sound off.
 - **Test hooks before posting to followers.** For each new reel, post 2 Trial Reels with different openings (line, image or cut). After 24 hours, share the one with the higher average watch time to followers.
+- **If the Trial toggle is missing.** Trial Reels usually needs 200 or more followers, and the account has 64. Until the toggle appears, post opening A as a normal reel, then opening B of a different song in the next slot, and compare average watch time as a share of each reel's length. This is a weaker test: the two songs, days and audiences differ, so treat one result as a hint and act only on a pattern that repeats.
 - **Target:** average watch time at least 40% of the reel's length (18 s on a 45 s reel), and a skip rate under 50%.
 - **Length is open for testing.** If 45 s keeps holding under 30%, trial a 20 to 25 s cut of the same reel. Variable length is a noted engine change in `docs/EXPRESS.md`.
+
+### Reels, TikTok and Facebook cuts (REALMS and FREQ)
+- **Open on the hook.** No Reels, TikTok or Facebook cut opens on an intro or a full-screen title card. Frame one has movement and the sung hook line on screen; the series tag sits small in a corner. YouTube full versions keep the title card.
+- REALMS: `release.cut3m.start` and `release.hook.start` in `realm.json` sit on the start of a sung hook line, and `npm run realms:qc` fails a cut that doesn't. FREQ: pass a hook line's start as `--start` / `--cut3m-start` to `npm run freq:video`.
+- **One hook clip per song.** A 15 to 25 s vertical clip of the strongest hook (`_hook`), captions on, ending on a clean fade back into its first frame. It goes out as its own reel that points to the full video.
+- **Frame rate:** 24 or 30 fps only, never 23.976 or 46. Time beats in seconds, not frames per beat.
 
 ### Made to be sent
 - Each reel is about one situation a viewer could forward to a named person ("the friend who always…"). A line that's only quotable isn't enough.
