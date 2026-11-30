@@ -1,0 +1,3530 @@
+{
+ "schema": 1,
+ "master": "abundance_aade0467_4m58.flac",
+ "master_sha256": "c03c865f604bff8716bae80817d04b5fdcdb139ce73542a4bfa0bcabe2ffb11d",
+ "duration": 298.28,
+ "made_with": {
+  "structure": "allin1 harmonix-all (Demucs htdemucs stems)",
+  "words": "WhisperX medium.en transcript for placement, wav2vec2 forced alignment of lyrics.txt"
+ },
+ "bpm": 90,
+ "beats": [
+  0.78,
+  1.42,
+  2.08,
+  2.71,
+  3.36,
+  4.03,
+  4.68,
+  5.31,
+  5.99,
+  6.63,
+  7.3,
+  7.92,
+  8.58,
+  9.24,
+  9.87,
+  10.5,
+  11.13,
+  11.81,
+  12.52,
+  13.3,
+  14.02,
+  14.81,
+  15.54,
+  16.3,
+  17.1,
+  17.75,
+  18.4,
+  19.05,
+  19.7,
+  20.35,
+  20.99,
+  21.65,
+  22.31,
+  22.95,
+  23.59,
+  24.25,
+  24.92,
+  25.56,
+  26.2,
+  26.85,
+  27.54,
+  28.17,
+  28.82,
+  29.48,
+  30.13,
+  30.79,
+  31.43,
+  32.1,
+  32.78,
+  33.42,
+  34.07,
+  34.72,
+  35.41,
+  36.05,
+  36.71,
+  37.37,
+  38.07,
+  38.71,
+  39.37,
+  40.02,
+  40.71,
+  41.36,
+  42.02,
+  42.68,
+  43.38,
+  44.01,
+  44.68,
+  45.34,
+  46.02,
+  46.67,
+  47.33,
+  47.98,
+  48.69,
+  49.32,
+  49.99,
+  50.64,
+  51.33,
+  51.98,
+  52.64,
+  53.31,
+  53.98,
+  54.63,
+  55.3,
+  55.95,
+  56.64,
+  57.29,
+  57.95,
+  58.62,
+  59.3,
+  59.95,
+  60.6,
+  61.26,
+  61.96,
+  62.6,
+  63.27,
+  63.94,
+  64.61,
+  65.27,
+  65.93,
+  66.59,
+  67.28,
+  67.93,
+  68.59,
+  69.25,
+  69.95,
+  70.6,
+  71.26,
+  71.91,
+  72.6,
+  73.27,
+  73.92,
+  74.59,
+  75.25,
+  75.91,
+  76.57,
+  77.24,
+  77.91,
+  78.56,
+  79.23,
+  79.89,
+  80.57,
+  81.23,
+  81.9,
+  82.56,
+  83.23,
+  83.89,
+  84.55,
+  85.22,
+  85.9,
+  86.55,
+  87.21,
+  87.88,
+  88.56,
+  89.21,
+  89.87,
+  90.54,
+  91.22,
+  91.87,
+  92.53,
+  93.2,
+  93.86,
+  94.53,
+  95.19,
+  95.86,
+  96.53,
+  97.18,
+  97.85,
+  98.51,
+  99.19,
+  99.84,
+  100.51,
+  101.17,
+  101.84,
+  102.5,
+  103.17,
+  103.84,
+  104.51,
+  105.19,
+  105.83,
+  106.51,
+  107.17,
+  107.84,
+  108.5,
+  109.17,
+  109.83,
+  110.49,
+  111.16,
+  111.83,
+  112.49,
+  113.15,
+  113.81,
+  114.48,
+  115.16,
+  115.8,
+  116.46,
+  117.14,
+  117.81,
+  118.47,
+  119.14,
+  119.8,
+  120.48,
+  121.14,
+  121.8,
+  122.47,
+  123.14,
+  123.8,
+  124.47,
+  125.14,
+  125.8,
+  126.47,
+  127.13,
+  127.81,
+  128.48,
+  129.14,
+  129.8,
+  130.47,
+  131.15,
+  131.81,
+  132.47,
+  133.14,
+  133.81,
+  134.48,
+  135.14,
+  135.81,
+  136.47,
+  137.14,
+  137.81,
+  138.48,
+  139.14,
+  139.81,
+  140.48,
+  141.15,
+  141.82,
+  142.48,
+  143.14,
+  143.82,
+  144.48,
+  145.15,
+  145.81,
+  146.48,
+  147.15,
+  147.82,
+  148.49,
+  149.16,
+  149.83,
+  150.5,
+  151.16,
+  151.83,
+  152.5,
+  153.17,
+  153.83,
+  154.5,
+  155.17,
+  155.84,
+  156.5,
+  157.17,
+  157.84,
+  158.51,
+  159.17,
+  159.84,
+  160.51,
+  161.18,
+  161.84,
+  162.51,
+  163.18,
+  163.85,
+  164.51,
+  165.18,
+  165.85,
+  166.52,
+  167.18,
+  167.85,
+  168.52,
+  169.19,
+  169.85,
+  170.52,
+  171.19,
+  171.86,
+  172.52,
+  173.19,
+  173.86,
+  174.53,
+  175.19,
+  175.86,
+  176.53,
+  177.2,
+  177.87,
+  178.54,
+  179.21,
+  179.88,
+  180.55,
+  181.23,
+  181.9,
+  182.57,
+  183.24,
+  183.91,
+  184.58,
+  185.25,
+  185.91,
+  186.59,
+  187.26,
+  187.93,
+  188.6,
+  189.27,
+  189.94,
+  190.61,
+  191.28,
+  191.95,
+  192.62,
+  193.29,
+  193.96,
+  194.63,
+  195.3,
+  195.97,
+  196.64,
+  197.32,
+  197.98,
+  198.66,
+  199.33,
+  200.0,
+  200.67,
+  201.34,
+  202.01,
+  202.69,
+  203.36,
+  204.03,
+  204.7,
+  205.37,
+  206.04,
+  206.71,
+  207.38,
+  208.06,
+  208.73,
+  209.4,
+  210.07,
+  210.76,
+  211.49,
+  212.19,
+  212.84,
+  213.52,
+  214.2,
+  214.87,
+  215.55,
+  216.22,
+  216.89,
+  217.57,
+  218.23,
+  218.9,
+  219.58,
+  220.25,
+  220.92,
+  221.6,
+  222.28,
+  222.94,
+  223.6,
+  224.26,
+  224.93,
+  225.59,
+  226.29,
+  226.95,
+  227.62,
+  228.28,
+  228.97,
+  229.63,
+  230.3,
+  230.97,
+  231.66,
+  232.33,
+  233.0,
+  233.69,
+  234.36,
+  235.01,
+  235.69,
+  236.35,
+  237.05,
+  237.71,
+  238.38,
+  239.06,
+  239.74,
+  240.4,
+  241.08,
+  241.75,
+  242.44,
+  243.11,
+  243.8,
+  244.47,
+  245.15,
+  245.82,
+  246.49,
+  247.17,
+  247.84,
+  248.51,
+  249.18,
+  249.86,
+  250.53,
+  251.21,
+  251.88,
+  252.55,
+  253.23,
+  253.9,
+  254.57,
+  255.27,
+  255.94,
+  256.62,
+  257.29,
+  257.97,
+  258.64,
+  259.32,
+  259.99,
+  260.67,
+  261.34,
+  262.02,
+  262.69,
+  263.37,
+  264.04,
+  264.71,
+  265.4,
+  266.13,
+  266.79,
+  267.47,
+  268.15,
+  268.83,
+  269.5,
+  270.18,
+  270.86,
+  271.53,
+  272.21,
+  272.9,
+  273.57,
+  274.24,
+  274.91,
+  275.56,
+  276.3,
+  276.97,
+  277.66,
+  278.34,
+  279.02,
+  279.7,
+  280.37,
+  281.05,
+  281.72,
+  282.41,
+  283.08,
+  283.76,
+  284.43,
+  285.11,
+  285.78,
+  286.46,
+  287.14
+ ],
+ "downbeats": [
+  2.08,
+  4.68,
+  7.3,
+  9.87,
+  12.52,
+  15.54,
+  18.4,
+  20.99,
+  23.59,
+  26.2,
+  28.82,
+  31.43,
+  34.07,
+  36.71,
+  39.37,
+  42.02,
+  44.68,
+  47.33,
+  49.99,
+  52.64,
+  55.3,
+  57.95,
+  60.6,
+  63.27,
+  65.93,
+  68.59,
+  71.26,
+  73.92,
+  76.57,
+  79.23,
+  81.9,
+  84.55,
+  87.21,
+  89.87,
+  92.53,
+  95.19,
+  97.85,
+  100.51,
+  103.17,
+  105.83,
+  108.5,
+  111.16,
+  113.81,
+  116.46,
+  119.14,
+  121.8,
+  124.47,
+  127.13,
+  129.8,
+  132.47,
+  135.14,
+  137.81,
+  140.48,
+  143.14,
+  145.81,
+  148.49,
+  151.16,
+  153.83,
+  156.5,
+  159.17,
+  161.84,
+  164.51,
+  167.18,
+  169.85,
+  172.52,
+  175.19,
+  177.87,
+  180.55,
+  183.24,
+  185.91,
+  188.6,
+  191.28,
+  193.96,
+  196.64,
+  199.33,
+  202.01,
+  204.7,
+  207.38,
+  210.07,
+  212.84,
+  215.55,
+  218.23,
+  220.92,
+  223.6,
+  226.29,
+  228.97,
+  231.66,
+  234.36,
+  237.05,
+  239.74,
+  242.44,
+  245.15,
+  247.84,
+  250.53,
+  253.23,
+  255.94,
+  258.64,
+  261.34,
+  264.04,
+  266.79,
+  269.5,
+  272.21,
+  274.91,
+  277.66,
+  280.37,
+  283.08,
+  285.78
+ ],
+ "beat_positions": [
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3
+ ],
+ "sections": [
+  {
+   "start": 0.14,
+   "end": 17.41,
+   "label": "intro"
+  },
+  {
+   "start": 17.41,
+   "end": 31.42,
+   "label": "intro"
+  },
+  {
+   "start": 31.42,
+   "end": 73.91,
+   "label": "verse"
+  },
+  {
+   "start": 73.91,
+   "end": 88.55,
+   "label": "chorus"
+  },
+  {
+   "start": 88.55,
+   "end": 115.15,
+   "label": "chorus"
+  },
+  {
+   "start": 115.15,
+   "end": 148.49,
+   "label": "verse"
+  },
+  {
+   "start": 148.49,
+   "end": 163.18,
+   "label": "chorus"
+  },
+  {
+   "start": 163.18,
+   "end": 180.56,
+   "label": "chorus"
+  },
+  {
+   "start": 180.56,
+   "end": 210.07,
+   "label": "bridge"
+  },
+  {
+   "start": 210.07,
+   "end": 222.26,
+   "label": "verse"
+  },
+  {
+   "start": 222.26,
+   "end": 253.23,
+   "label": "chorus"
+  },
+  {
+   "start": 253.23,
+   "end": 266.79,
+   "label": "chorus"
+  },
+  {
+   "start": 266.79,
+   "end": 298.27,
+   "label": "outro"
+  }
+ ],
+ "lines": [
+  {
+   "section": "Intro",
+   "text": "Light on the glass...",
+   "start": 8.65,
+   "end": 11.85,
+   "words": [
+    {
+     "text": "Light",
+     "start": 8.65,
+     "end": 9.45,
+     "interpolated": true
+    },
+    {
+     "text": "on",
+     "start": 9.45,
+     "end": 10.25,
+     "interpolated": true
+    },
+    {
+     "text": "the",
+     "start": 10.25,
+     "end": 11.05,
+     "interpolated": true
+    },
+    {
+     "text": "glass...",
+     "start": 11.05,
+     "end": 11.85,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "intro"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Morning finds the greenhouse door unlatched,",
+   "start": 32.095,
+   "end": 34.351,
+   "words": [
+    {
+     "text": "Morning",
+     "start": 32.095,
+     "end": 32.438
+    },
+    {
+     "text": "finds",
+     "start": 32.478,
+     "end": 32.76
+    },
+    {
+     "text": "the",
+     "start": 32.78,
+     "end": 32.881
+    },
+    {
+     "text": "greenhouse",
+     "start": 32.921,
+     "end": 33.505
+    },
+    {
+     "text": "door",
+     "start": 33.545,
+     "end": 33.807
+    },
+    {
+     "text": "unlatched,",
+     "start": 33.948,
+     "end": 34.351
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.83,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Seeds in paper envelopes, each one labeled by hand.",
+   "start": 35.993,
+   "end": 39.488,
+   "words": [
+    {
+     "text": "Seeds",
+     "start": 35.993,
+     "end": 36.254
+    },
+    {
+     "text": "in",
+     "start": 36.294,
+     "end": 36.394
+    },
+    {
+     "text": "paper",
+     "start": 36.415,
+     "end": 36.816
+    },
+    {
+     "text": "envelopes,",
+     "start": 36.897,
+     "end": 37.68
+    },
+    {
+     "text": "each",
+     "start": 37.801,
+     "end": 37.982
+    },
+    {
+     "text": "one",
+     "start": 38.102,
+     "end": 38.223
+    },
+    {
+     "text": "labeled",
+     "start": 38.263,
+     "end": 38.745
+    },
+    {
+     "text": "by",
+     "start": 38.805,
+     "end": 39.006
+    },
+    {
+     "text": "hand.",
+     "start": 39.086,
+     "end": 39.488
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.89,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Maps on the workbench, a ledger open wide,",
+   "start": 41.375,
+   "end": 44.69,
+   "words": [
+    {
+     "text": "Maps",
+     "start": 41.375,
+     "end": 41.696
+    },
+    {
+     "text": "on",
+     "start": 41.777,
+     "end": 41.877
+    },
+    {
+     "text": "the",
+     "start": 41.897,
+     "end": 41.998
+    },
+    {
+     "text": "workbench,",
+     "start": 42.038,
+     "end": 42.741
+    },
+    {
+     "text": "a",
+     "start": 43.284,
+     "end": 43.324
+    },
+    {
+     "text": "ledger",
+     "start": 43.404,
+     "end": 43.826
+    },
+    {
+     "text": "open",
+     "start": 44.007,
+     "end": 44.308
+    },
+    {
+     "text": "wide,",
+     "start": 44.369,
+     "end": 44.69
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Numbers in the margins, honest, nothing to hide.",
+   "start": 46.017,
+   "end": 50.075,
+   "words": [
+    {
+     "text": "Numbers",
+     "start": 46.017,
+     "end": 46.358
+    },
+    {
+     "text": "in",
+     "start": 46.418,
+     "end": 46.519
+    },
+    {
+     "text": "the",
+     "start": 46.539,
+     "end": 46.619
+    },
+    {
+     "text": "margins,",
+     "start": 46.72,
+     "end": 47.383
+    },
+    {
+     "text": "honest,",
+     "start": 47.684,
+     "end": 48.307
+    },
+    {
+     "text": "nothing",
+     "start": 48.709,
+     "end": 49.271
+    },
+    {
+     "text": "to",
+     "start": 49.331,
+     "end": 49.552
+    },
+    {
+     "text": "hide.",
+     "start": 49.673,
+     "end": 50.075
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.88,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I used to count what I lacked in the dark,",
+   "start": 50.879,
+   "end": 54.094,
+   "words": [
+    {
+     "text": "I",
+     "start": 50.879,
+     "end": 50.939
+    },
+    {
+     "text": "used",
+     "start": 51.019,
+     "end": 51.16
+    },
+    {
+     "text": "to",
+     "start": 51.2,
+     "end": 51.281
+    },
+    {
+     "text": "count",
+     "start": 51.361,
+     "end": 51.622
+    },
+    {
+     "text": "what",
+     "start": 51.662,
+     "end": 51.863
+    },
+    {
+     "text": "I",
+     "start": 51.924,
+     "end": 52.004
+    },
+    {
+     "text": "lacked",
+     "start": 52.064,
+     "end": 52.345
+    },
+    {
+     "text": "in",
+     "start": 52.406,
+     "end": 52.506
+    },
+    {
+     "text": "the",
+     "start": 52.526,
+     "end": 52.627
+    },
+    {
+     "text": "dark,",
+     "start": 52.667,
+     "end": 54.094
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Now I read the room by the light that it lets in.",
+   "start": 55.3,
+   "end": 57.915,
+   "words": [
+    {
+     "text": "Now",
+     "start": 55.3,
+     "end": 55.461
+    },
+    {
+     "text": "I",
+     "start": 55.542,
+     "end": 55.602
+    },
+    {
+     "text": "read",
+     "start": 55.642,
+     "end": 55.823
+    },
+    {
+     "text": "the",
+     "start": 55.864,
+     "end": 55.964
+    },
+    {
+     "text": "room",
+     "start": 56.004,
+     "end": 56.286
+    },
+    {
+     "text": "by",
+     "start": 56.306,
+     "end": 56.467
+    },
+    {
+     "text": "the",
+     "start": 56.507,
+     "end": 56.588
+    },
+    {
+     "text": "light",
+     "start": 56.648,
+     "end": 56.909
+    },
+    {
+     "text": "that",
+     "start": 56.97,
+     "end": 57.151
+    },
+    {
+     "text": "it",
+     "start": 57.211,
+     "end": 57.272
+    },
+    {
+     "text": "lets",
+     "start": 57.312,
+     "end": 57.613
+    },
+    {
+     "text": "in.",
+     "start": 57.774,
+     "end": 57.915
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Every window is a question,",
+   "start": 61.679,
+   "end": 63.11,
+   "words": [
+    {
+     "text": "Every",
+     "start": 61.679,
+     "end": 61.9
+    },
+    {
+     "text": "window",
+     "start": 61.961,
+     "end": 62.283
+    },
+    {
+     "text": "is",
+     "start": 62.364,
+     "end": 62.465
+    },
+    {
+     "text": "a",
+     "start": 62.525,
+     "end": 62.545
+    },
+    {
+     "text": "question,",
+     "start": 62.586,
+     "end": 63.11
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Every question has a door,",
+   "start": 64.361,
+   "end": 65.531,
+   "words": [
+    {
+     "text": "Every",
+     "start": 64.361,
+     "end": 64.543
+    },
+    {
+     "text": "question",
+     "start": 64.583,
+     "end": 64.946
+    },
+    {
+     "text": "has",
+     "start": 64.966,
+     "end": 65.168
+    },
+    {
+     "text": "a",
+     "start": 65.208,
+     "end": 65.249
+    },
+    {
+     "text": "door,",
+     "start": 65.289,
+     "end": 65.531
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I don't wait to be handed more,",
+   "start": 66.842,
+   "end": 69.016,
+   "words": [
+    {
+     "text": "I",
+     "start": 66.842,
+     "end": 66.902
+    },
+    {
+     "text": "don't",
+     "start": 66.943,
+     "end": 67.104
+    },
+    {
+     "text": "wait",
+     "start": 67.144,
+     "end": 67.405
+    },
+    {
+     "text": "to",
+     "start": 67.466,
+     "end": 67.607
+    },
+    {
+     "text": "be",
+     "start": 67.667,
+     "end": 67.868
+    },
+    {
+     "text": "handed",
+     "start": 67.889,
+     "end": 68.452
+    },
+    {
+     "text": "more,",
+     "start": 68.573,
+     "end": 69.016
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I learn to see what's here already.",
+   "start": 69.203,
+   "end": 71.796,
+   "words": [
+    {
+     "text": "I",
+     "start": 69.203,
+     "end": 69.283
+    },
+    {
+     "text": "learn",
+     "start": 69.324,
+     "end": 69.726
+    },
+    {
+     "text": "to",
+     "start": 69.766,
+     "end": 69.886
+    },
+    {
+     "text": "see",
+     "start": 70.027,
+     "end": 70.369
+    },
+    {
+     "text": "what's",
+     "start": 70.429,
+     "end": 70.671
+    },
+    {
+     "text": "here",
+     "start": 70.751,
+     "end": 71.113
+    },
+    {
+     "text": "already.",
+     "start": 71.233,
+     "end": 71.796
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Chorus",
+   "text": "This is abundance, an open room,",
+   "start": 72.586,
+   "end": 76.283,
+   "words": [
+    {
+     "text": "This",
+     "start": 72.586,
+     "end": 72.947
+    },
+    {
+     "text": "is",
+     "start": 73.048,
+     "end": 73.289
+    },
+    {
+     "text": "abundance,",
+     "start": 73.389,
+     "end": 74.414
+    },
+    {
+     "text": "an",
+     "start": 75.138,
+     "end": 75.258
+    },
+    {
+     "text": "open",
+     "start": 75.359,
+     "end": 75.861
+    },
+    {
+     "text": "room,",
+     "start": 75.921,
+     "end": 76.283
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Space to build and time to bloom.",
+   "start": 77.769,
+   "end": 82.928,
+   "words": [
+    {
+     "text": "Space",
+     "start": 77.769,
+     "end": 78.472
+    },
+    {
+     "text": "to",
+     "start": 78.572,
+     "end": 78.813
+    },
+    {
+     "text": "build",
+     "start": 78.913,
+     "end": 79.556
+    },
+    {
+     "text": "and",
+     "start": 79.696,
+     "end": 79.797
+    },
+    {
+     "text": "time",
+     "start": 80.218,
+     "end": 81.202
+    },
+    {
+     "text": "to",
+     "start": 81.242,
+     "end": 81.382
+    },
+    {
+     "text": "bloom.",
+     "start": 81.563,
+     "end": 82.928
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I make my value, I tend it well,",
+   "start": 83.375,
+   "end": 86.972,
+   "words": [
+    {
+     "text": "I",
+     "start": 83.375,
+     "end": 83.515
+    },
+    {
+     "text": "make",
+     "start": 83.556,
+     "end": 83.817
+    },
+    {
+     "text": "my",
+     "start": 83.917,
+     "end": 84.179
+    },
+    {
+     "text": "value,",
+     "start": 84.239,
+     "end": 84.822
+    },
+    {
+     "text": "I",
+     "start": 85.686,
+     "end": 85.826
+    },
+    {
+     "text": "tend",
+     "start": 85.846,
+     "end": 86.168
+    },
+    {
+     "text": "it",
+     "start": 86.329,
+     "end": 86.489
+    },
+    {
+     "text": "well,",
+     "start": 86.55,
+     "end": 86.972
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I keep the books and I ring the bell.",
+   "start": 88.682,
+   "end": 92.599,
+   "words": [
+    {
+     "text": "I",
+     "start": 88.682,
+     "end": 88.803
+    },
+    {
+     "text": "keep",
+     "start": 88.843,
+     "end": 89.164
+    },
+    {
+     "text": "the",
+     "start": 89.225,
+     "end": 89.466
+    },
+    {
+     "text": "books",
+     "start": 89.546,
+     "end": 89.908
+    },
+    {
+     "text": "and",
+     "start": 90.108,
+     "end": 90.41
+    },
+    {
+     "text": "I",
+     "start": 91.012,
+     "end": 91.133
+    },
+    {
+     "text": "ring",
+     "start": 91.233,
+     "end": 91.815
+    },
+    {
+     "text": "the",
+     "start": 91.896,
+     "end": 92.077
+    },
+    {
+     "text": "bell.",
+     "start": 92.177,
+     "end": 92.599
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Abundance, abundance,",
+   "start": 93.167,
+   "end": 95.14,
+   "words": [
+    {
+     "text": "Abundance,",
+     "start": 93.167,
+     "end": 94.013
+    },
+    {
+     "text": "abundance,",
+     "start": 94.476,
+     "end": 95.14
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Wide as the morning, steady as the ground,",
+   "start": 95.228,
+   "end": 97.783,
+   "words": [
+    {
+     "text": "Wide",
+     "start": 95.228,
+     "end": 95.549
+    },
+    {
+     "text": "as",
+     "start": 95.61,
+     "end": 95.69
+    },
+    {
+     "text": "the",
+     "start": 95.71,
+     "end": 95.811
+    },
+    {
+     "text": "morning,",
+     "start": 95.891,
+     "end": 96.394
+    },
+    {
+     "text": "steady",
+     "start": 96.435,
+     "end": 96.857
+    },
+    {
+     "text": "as",
+     "start": 96.917,
+     "end": 97.038
+    },
+    {
+     "text": "the",
+     "start": 97.058,
+     "end": 97.159
+    },
+    {
+     "text": "ground,",
+     "start": 97.219,
+     "end": 97.783
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I have enough to begin, and I'm building more.",
+   "start": 97.747,
+   "end": 105.989,
+   "words": [
+    {
+     "text": "I",
+     "start": 97.747,
+     "end": 97.768
+    },
+    {
+     "text": "have",
+     "start": 97.788,
+     "end": 99.051
+    },
+    {
+     "text": "enough",
+     "start": 99.131,
+     "end": 99.452
+    },
+    {
+     "text": "to",
+     "start": 99.532,
+     "end": 99.753
+    },
+    {
+     "text": "begin,",
+     "start": 99.853,
+     "end": 102.46
+    },
+    {
+     "text": "and",
+     "start": 103.603,
+     "end": 103.783
+    },
+    {
+     "text": "I'm",
+     "start": 104.084,
+     "end": 104.405
+    },
+    {
+     "text": "building",
+     "start": 104.525,
+     "end": 105.227
+    },
+    {
+     "text": "more.",
+     "start": 105.508,
+     "end": 105.989
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Someone's asking for what I know how to make,",
+   "start": 115.119,
+   "end": 118.035,
+   "words": [
+    {
+     "text": "Someone's",
+     "start": 115.119,
+     "end": 115.662
+    },
+    {
+     "text": "asking",
+     "start": 115.783,
+     "end": 116.105
+    },
+    {
+     "text": "for",
+     "start": 116.185,
+     "end": 116.446
+    },
+    {
+     "text": "what",
+     "start": 116.487,
+     "end": 116.708
+    },
+    {
+     "text": "I",
+     "start": 116.808,
+     "end": 116.909
+    },
+    {
+     "text": "know",
+     "start": 116.969,
+     "end": 117.19
+    },
+    {
+     "text": "how",
+     "start": 117.291,
+     "end": 117.633
+    },
+    {
+     "text": "to",
+     "start": 117.653,
+     "end": 117.753
+    },
+    {
+     "text": "make,",
+     "start": 117.814,
+     "end": 118.035
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "A problem on a table where my skill can be used.",
+   "start": 119.019,
+   "end": 121.973,
+   "words": [
+    {
+     "text": "A",
+     "start": 119.019,
+     "end": 119.059
+    },
+    {
+     "text": "problem",
+     "start": 119.119,
+     "end": 119.481
+    },
+    {
+     "text": "on",
+     "start": 119.582,
+     "end": 119.642
+    },
+    {
+     "text": "a",
+     "start": 119.702,
+     "end": 119.762
+    },
+    {
+     "text": "table",
+     "start": 119.803,
+     "end": 120.084
+    },
+    {
+     "text": "where",
+     "start": 120.144,
+     "end": 120.305
+    },
+    {
+     "text": "my",
+     "start": 120.345,
+     "end": 120.506
+    },
+    {
+     "text": "skill",
+     "start": 120.586,
+     "end": 120.888
+    },
+    {
+     "text": "can",
+     "start": 120.968,
+     "end": 121.229
+    },
+    {
+     "text": "be",
+     "start": 121.31,
+     "end": 121.531
+    },
+    {
+     "text": "used.",
+     "start": 121.732,
+     "end": 121.973
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I notice it early, I answer it clean,",
+   "start": 124.331,
+   "end": 126.946,
+   "words": [
+    {
+     "text": "I",
+     "start": 124.331,
+     "end": 124.392
+    },
+    {
+     "text": "notice",
+     "start": 124.472,
+     "end": 124.894
+    },
+    {
+     "text": "it",
+     "start": 124.955,
+     "end": 125.035
+    },
+    {
+     "text": "early,",
+     "start": 125.317,
+     "end": 125.659
+    },
+    {
+     "text": "I",
+     "start": 125.739,
+     "end": 125.819
+    },
+    {
+     "text": "answer",
+     "start": 125.94,
+     "end": 126.322
+    },
+    {
+     "text": "it",
+     "start": 126.403,
+     "end": 126.503
+    },
+    {
+     "text": "clean,",
+     "start": 126.604,
+     "end": 126.946
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I name a fair price and I keep my word.",
+   "start": 127.053,
+   "end": 129.407,
+   "words": [
+    {
+     "text": "I",
+     "start": 127.053,
+     "end": 127.113
+    },
+    {
+     "text": "name",
+     "start": 127.153,
+     "end": 127.334
+    },
+    {
+     "text": "a",
+     "start": 127.395,
+     "end": 127.435
+    },
+    {
+     "text": "fair",
+     "start": 127.495,
+     "end": 127.737
+    },
+    {
+     "text": "price",
+     "start": 127.797,
+     "end": 128.159
+    },
+    {
+     "text": "and",
+     "start": 128.22,
+     "end": 128.34
+    },
+    {
+     "text": "I",
+     "start": 128.401,
+     "end": 128.461
+    },
+    {
+     "text": "keep",
+     "start": 128.521,
+     "end": 128.763
+    },
+    {
+     "text": "my",
+     "start": 128.823,
+     "end": 129.065
+    },
+    {
+     "text": "word.",
+     "start": 129.085,
+     "end": 129.407
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Patience is a compound, quiet and slow,",
+   "start": 129.814,
+   "end": 132.208,
+   "words": [
+    {
+     "text": "Patience",
+     "start": 129.814,
+     "end": 130.196
+    },
+    {
+     "text": "is",
+     "start": 130.256,
+     "end": 130.357
+    },
+    {
+     "text": "a",
+     "start": 130.437,
+     "end": 130.457
+    },
+    {
+     "text": "compound,",
+     "start": 130.538,
+     "end": 131.081
+    },
+    {
+     "text": "quiet",
+     "start": 131.121,
+     "end": 131.524
+    },
+    {
+     "text": "and",
+     "start": 131.604,
+     "end": 131.705
+    },
+    {
+     "text": "slow,",
+     "start": 131.765,
+     "end": 132.208
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Small deposits turning into room to grow.",
+   "start": 132.395,
+   "end": 135.73,
+   "words": [
+    {
+     "text": "Small",
+     "start": 132.395,
+     "end": 132.636
+    },
+    {
+     "text": "deposits",
+     "start": 132.656,
+     "end": 133.259
+    },
+    {
+     "text": "turning",
+     "start": 133.319,
+     "end": 133.801
+    },
+    {
+     "text": "into",
+     "start": 133.902,
+     "end": 134.183
+    },
+    {
+     "text": "room",
+     "start": 134.263,
+     "end": 134.987
+    },
+    {
+     "text": "to",
+     "start": 135.067,
+     "end": 135.228
+    },
+    {
+     "text": "grow.",
+     "start": 135.308,
+     "end": 135.73
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Every window is a question,",
+   "start": 136.238,
+   "end": 137.709,
+   "words": [
+    {
+     "text": "Every",
+     "start": 136.238,
+     "end": 136.46
+    },
+    {
+     "text": "window",
+     "start": 136.5,
+     "end": 136.843
+    },
+    {
+     "text": "is",
+     "start": 136.903,
+     "end": 137.004
+    },
+    {
+     "text": "a",
+     "start": 137.064,
+     "end": 137.125
+    },
+    {
+     "text": "question,",
+     "start": 137.145,
+     "end": 137.709
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Every question has a door,",
+   "start": 138.859,
+   "end": 140.23,
+   "words": [
+    {
+     "text": "Every",
+     "start": 138.859,
+     "end": 139.101
+    },
+    {
+     "text": "question",
+     "start": 139.121,
+     "end": 139.504
+    },
+    {
+     "text": "has",
+     "start": 139.544,
+     "end": 139.665
+    },
+    {
+     "text": "a",
+     "start": 139.746,
+     "end": 139.786
+    },
+    {
+     "text": "door,",
+     "start": 139.826,
+     "end": 140.23
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I'm becoming more than capable,",
+   "start": 140.839,
+   "end": 142.932,
+   "words": [
+    {
+     "text": "I'm",
+     "start": 140.839,
+     "end": 140.98
+    },
+    {
+     "text": "becoming",
+     "start": 141.0,
+     "end": 141.443
+    },
+    {
+     "text": "more",
+     "start": 141.483,
+     "end": 141.624
+    },
+    {
+     "text": "than",
+     "start": 141.664,
+     "end": 141.805
+    },
+    {
+     "text": "capable,",
+     "start": 141.865,
+     "end": 142.932
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Practice made me ready.",
+   "start": 143.138,
+   "end": 146.854,
+   "words": [
+    {
+     "text": "Practice",
+     "start": 143.138,
+     "end": 144.103
+    },
+    {
+     "text": "made",
+     "start": 144.504,
+     "end": 145.027
+    },
+    {
+     "text": "me",
+     "start": 145.127,
+     "end": 145.368
+    },
+    {
+     "text": "ready.",
+     "start": 145.85,
+     "end": 146.854
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Chorus",
+   "text": "This is abundance, an open room,",
+   "start": 147.18,
+   "end": 150.894,
+   "words": [
+    {
+     "text": "This",
+     "start": 147.18,
+     "end": 147.441
+    },
+    {
+     "text": "is",
+     "start": 147.722,
+     "end": 147.843
+    },
+    {
+     "text": "abundance,",
+     "start": 148.023,
+     "end": 148.967
+    },
+    {
+     "text": "an",
+     "start": 149.73,
+     "end": 149.81
+    },
+    {
+     "text": "open",
+     "start": 149.931,
+     "end": 150.413
+    },
+    {
+     "text": "room,",
+     "start": 150.453,
+     "end": 150.894
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Space to build and time to bloom.",
+   "start": 152.404,
+   "end": 156.559,
+   "words": [
+    {
+     "text": "Space",
+     "start": 152.404,
+     "end": 153.087
+    },
+    {
+     "text": "to",
+     "start": 153.167,
+     "end": 153.448
+    },
+    {
+     "text": "build",
+     "start": 153.528,
+     "end": 154.13
+    },
+    {
+     "text": "and",
+     "start": 154.271,
+     "end": 154.371
+    },
+    {
+     "text": "time",
+     "start": 154.833,
+     "end": 155.716
+    },
+    {
+     "text": "to",
+     "start": 155.817,
+     "end": 156.118
+    },
+    {
+     "text": "bloom.",
+     "start": 156.198,
+     "end": 156.559
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I make my value, I tend it well,",
+   "start": 158.05,
+   "end": 161.747,
+   "words": [
+    {
+     "text": "I",
+     "start": 158.05,
+     "end": 158.17
+    },
+    {
+     "text": "make",
+     "start": 158.211,
+     "end": 158.452
+    },
+    {
+     "text": "my",
+     "start": 158.512,
+     "end": 158.813
+    },
+    {
+     "text": "value,",
+     "start": 158.874,
+     "end": 159.356
+    },
+    {
+     "text": "I",
+     "start": 160.3,
+     "end": 160.441
+    },
+    {
+     "text": "tend",
+     "start": 160.501,
+     "end": 160.943
+    },
+    {
+     "text": "it",
+     "start": 160.963,
+     "end": 161.104
+    },
+    {
+     "text": "well,",
+     "start": 161.184,
+     "end": 161.747
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I keep the books and I ring the bell.",
+   "start": 161.75,
+   "end": 167.294,
+   "words": [
+    {
+     "text": "I",
+     "start": 161.75,
+     "end": 161.77
+    },
+    {
+     "text": "keep",
+     "start": 161.79,
+     "end": 163.752
+    },
+    {
+     "text": "the",
+     "start": 163.832,
+     "end": 164.132
+    },
+    {
+     "text": "books",
+     "start": 164.192,
+     "end": 164.532
+    },
+    {
+     "text": "and",
+     "start": 164.753,
+     "end": 164.873
+    },
+    {
+     "text": "I",
+     "start": 165.013,
+     "end": 165.173
+    },
+    {
+     "text": "ring",
+     "start": 165.873,
+     "end": 166.474
+    },
+    {
+     "text": "the",
+     "start": 166.514,
+     "end": 166.774
+    },
+    {
+     "text": "bell.",
+     "start": 166.854,
+     "end": 167.294
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Abundance, abundance,",
+   "start": 167.779,
+   "end": 169.813,
+   "words": [
+    {
+     "text": "Abundance,",
+     "start": 167.779,
+     "end": 168.625
+    },
+    {
+     "text": "abundance,",
+     "start": 169.128,
+     "end": 169.813
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Wide as the morning, steady as the ground,",
+   "start": 169.86,
+   "end": 172.496,
+   "words": [
+    {
+     "text": "Wide",
+     "start": 169.86,
+     "end": 170.202
+    },
+    {
+     "text": "as",
+     "start": 170.283,
+     "end": 170.343
+    },
+    {
+     "text": "the",
+     "start": 170.363,
+     "end": 170.504
+    },
+    {
+     "text": "morning,",
+     "start": 170.544,
+     "end": 171.067
+    },
+    {
+     "text": "steady",
+     "start": 171.128,
+     "end": 171.53
+    },
+    {
+     "text": "as",
+     "start": 171.59,
+     "end": 171.691
+    },
+    {
+     "text": "the",
+     "start": 171.711,
+     "end": 171.812
+    },
+    {
+     "text": "ground,",
+     "start": 171.852,
+     "end": 172.496
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I have enough to begin, and I'm building more.",
+   "start": 172.42,
+   "end": 180.881,
+   "words": [
+    {
+     "text": "I",
+     "start": 172.42,
+     "end": 172.44
+    },
+    {
+     "text": "have",
+     "start": 173.563,
+     "end": 173.743
+    },
+    {
+     "text": "enough",
+     "start": 173.824,
+     "end": 174.164
+    },
+    {
+     "text": "to",
+     "start": 174.205,
+     "end": 174.385
+    },
+    {
+     "text": "begin,",
+     "start": 174.545,
+     "end": 175.267
+    },
+    {
+     "text": "and",
+     "start": 178.315,
+     "end": 178.435
+    },
+    {
+     "text": "I'm",
+     "start": 178.856,
+     "end": 179.137
+    },
+    {
+     "text": "building",
+     "start": 179.237,
+     "end": 180.039
+    },
+    {
+     "text": "more.",
+     "start": 180.239,
+     "end": 180.881
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Bridge",
+   "text": "Quiet now. What would I do with a free afternoon?",
+   "start": 191.267,
+   "end": 196.567,
+   "words": [
+    {
+     "text": "Quiet",
+     "start": 191.267,
+     "end": 191.95
+    },
+    {
+     "text": "now.",
+     "start": 192.01,
+     "end": 192.231
+    },
+    {
+     "text": "What",
+     "start": 193.274,
+     "end": 193.455
+    },
+    {
+     "text": "would",
+     "start": 193.495,
+     "end": 193.716
+    },
+    {
+     "text": "I",
+     "start": 193.857,
+     "end": 193.937
+    },
+    {
+     "text": "do",
+     "start": 193.997,
+     "end": 194.258
+    },
+    {
+     "text": "with",
+     "start": 194.82,
+     "end": 195.041
+    },
+    {
+     "text": "a",
+     "start": 195.101,
+     "end": 195.141
+    },
+    {
+     "text": "free",
+     "start": 195.322,
+     "end": 195.844
+    },
+    {
+     "text": "afternoon?",
+     "start": 195.984,
+     "end": 196.567
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "Who would I call, what would I learn,",
+   "start": 197.313,
+   "end": 199.365,
+   "words": [
+    {
+     "text": "Who",
+     "start": 197.313,
+     "end": 197.474
+    },
+    {
+     "text": "would",
+     "start": 197.514,
+     "end": 197.715
+    },
+    {
+     "text": "I",
+     "start": 197.816,
+     "end": 197.896
+    },
+    {
+     "text": "call,",
+     "start": 198.017,
+     "end": 198.339
+    },
+    {
+     "text": "what",
+     "start": 198.681,
+     "end": 198.842
+    },
+    {
+     "text": "would",
+     "start": 198.862,
+     "end": 199.063
+    },
+    {
+     "text": "I",
+     "start": 199.083,
+     "end": 199.103
+    },
+    {
+     "text": "learn,",
+     "start": 199.204,
+     "end": 199.365
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "What would I teach, what would I share?",
+   "start": 199.994,
+   "end": 202.508,
+   "words": [
+    {
+     "text": "What",
+     "start": 199.994,
+     "end": 200.175
+    },
+    {
+     "text": "would",
+     "start": 200.196,
+     "end": 200.397
+    },
+    {
+     "text": "I",
+     "start": 200.497,
+     "end": 200.578
+    },
+    {
+     "text": "teach,",
+     "start": 200.678,
+     "end": 201.101
+    },
+    {
+     "text": "what",
+     "start": 201.201,
+     "end": 201.443
+    },
+    {
+     "text": "would",
+     "start": 201.503,
+     "end": 201.704
+    },
+    {
+     "text": "I",
+     "start": 201.865,
+     "end": 201.945
+    },
+    {
+     "text": "share?",
+     "start": 202.106,
+     "end": 202.508
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "Freedom is a skill I'm practicing,",
+   "start": 202.677,
+   "end": 204.77,
+   "words": [
+    {
+     "text": "Freedom",
+     "start": 202.677,
+     "end": 203.039
+    },
+    {
+     "text": "is",
+     "start": 203.14,
+     "end": 203.261
+    },
+    {
+     "text": "a",
+     "start": 203.321,
+     "end": 203.361
+    },
+    {
+     "text": "skill",
+     "start": 203.482,
+     "end": 203.824
+    },
+    {
+     "text": "I'm",
+     "start": 203.905,
+     "end": 204.005
+    },
+    {
+     "text": "practicing,",
+     "start": 204.086,
+     "end": 204.77
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "Spend with care, give with grace,",
+   "start": 205.277,
+   "end": 207.852,
+   "words": [
+    {
+     "text": "Spend",
+     "start": 205.277,
+     "end": 205.64
+    },
+    {
+     "text": "with",
+     "start": 205.7,
+     "end": 205.901
+    },
+    {
+     "text": "care,",
+     "start": 206.042,
+     "end": 206.545
+    },
+    {
+     "text": "give",
+     "start": 206.706,
+     "end": 207.007
+    },
+    {
+     "text": "with",
+     "start": 207.068,
+     "end": 207.269
+    },
+    {
+     "text": "grace,",
+     "start": 207.39,
+     "end": 207.852
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "Save a little for the winter,",
+   "start": 208.02,
+   "end": 209.933,
+   "words": [
+    {
+     "text": "Save",
+     "start": 208.02,
+     "end": 208.624
+    },
+    {
+     "text": "a",
+     "start": 208.664,
+     "end": 208.704
+    },
+    {
+     "text": "little",
+     "start": 208.745,
+     "end": 209.006
+    },
+    {
+     "text": "for",
+     "start": 209.067,
+     "end": 209.248
+    },
+    {
+     "text": "the",
+     "start": 209.288,
+     "end": 209.369
+    },
+    {
+     "text": "winter,",
+     "start": 209.47,
+     "end": 209.933
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Bridge",
+   "text": "Plant a little for the ones who come after.",
+   "start": 210.402,
+   "end": 212.898,
+   "words": [
+    {
+     "text": "Plant",
+     "start": 210.402,
+     "end": 210.684
+    },
+    {
+     "text": "a",
+     "start": 210.704,
+     "end": 210.724
+    },
+    {
+     "text": "little",
+     "start": 210.784,
+     "end": 211.066
+    },
+    {
+     "text": "for",
+     "start": 211.127,
+     "end": 211.288
+    },
+    {
+     "text": "the",
+     "start": 211.328,
+     "end": 211.449
+    },
+    {
+     "text": "ones",
+     "start": 211.61,
+     "end": 211.771
+    },
+    {
+     "text": "who",
+     "start": 211.811,
+     "end": 211.972
+    },
+    {
+     "text": "come",
+     "start": 212.013,
+     "end": 212.274
+    },
+    {
+     "text": "after.",
+     "start": 212.677,
+     "end": 212.898
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Build",
+   "text": "Open the door.",
+   "start": 216.949,
+   "end": 217.912,
+   "words": [
+    {
+     "text": "Open",
+     "start": 216.949,
+     "end": 217.15
+    },
+    {
+     "text": "the",
+     "start": 217.21,
+     "end": 217.451
+    },
+    {
+     "text": "door.",
+     "start": 217.551,
+     "end": 217.912
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "This is abundance, an open room,",
+   "start": 222.272,
+   "end": 225.987,
+   "words": [
+    {
+     "text": "This",
+     "start": 222.272,
+     "end": 222.553
+    },
+    {
+     "text": "is",
+     "start": 222.774,
+     "end": 222.934
+    },
+    {
+     "text": "abundance,",
+     "start": 223.195,
+     "end": 224.059
+    },
+    {
+     "text": "an",
+     "start": 224.842,
+     "end": 224.983
+    },
+    {
+     "text": "open",
+     "start": 225.123,
+     "end": 225.525
+    },
+    {
+     "text": "room,",
+     "start": 225.646,
+     "end": 225.987
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Space to build and time to bloom.",
+   "start": 227.513,
+   "end": 232.111,
+   "words": [
+    {
+     "text": "Space",
+     "start": 227.513,
+     "end": 228.236
+    },
+    {
+     "text": "to",
+     "start": 228.296,
+     "end": 228.577
+    },
+    {
+     "text": "build",
+     "start": 228.638,
+     "end": 229.24
+    },
+    {
+     "text": "and",
+     "start": 229.38,
+     "end": 229.501
+    },
+    {
+     "text": "time",
+     "start": 229.963,
+     "end": 230.886
+    },
+    {
+     "text": "to",
+     "start": 230.986,
+     "end": 231.328
+    },
+    {
+     "text": "bloom.",
+     "start": 231.348,
+     "end": 232.111
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "I make my value, I tend it well,",
+   "start": 233.176,
+   "end": 236.913,
+   "words": [
+    {
+     "text": "I",
+     "start": 233.176,
+     "end": 233.316
+    },
+    {
+     "text": "make",
+     "start": 233.356,
+     "end": 233.618
+    },
+    {
+     "text": "my",
+     "start": 233.698,
+     "end": 233.979
+    },
+    {
+     "text": "value,",
+     "start": 234.04,
+     "end": 234.642
+    },
+    {
+     "text": "I",
+     "start": 235.607,
+     "end": 235.627
+    },
+    {
+     "text": "tend",
+     "start": 235.748,
+     "end": 236.049
+    },
+    {
+     "text": "it",
+     "start": 236.19,
+     "end": 236.29
+    },
+    {
+     "text": "well,",
+     "start": 236.411,
+     "end": 236.913
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "I keep the books and I ring the bell.",
+   "start": 238.539,
+   "end": 242.938,
+   "words": [
+    {
+     "text": "I",
+     "start": 238.539,
+     "end": 238.64
+    },
+    {
+     "text": "keep",
+     "start": 238.7,
+     "end": 239.001
+    },
+    {
+     "text": "the",
+     "start": 239.062,
+     "end": 239.343
+    },
+    {
+     "text": "books",
+     "start": 239.403,
+     "end": 239.785
+    },
+    {
+     "text": "and",
+     "start": 239.965,
+     "end": 240.086
+    },
+    {
+     "text": "I",
+     "start": 240.246,
+     "end": 240.387
+    },
+    {
+     "text": "ring",
+     "start": 241.13,
+     "end": 241.713
+    },
+    {
+     "text": "the",
+     "start": 241.793,
+     "end": 242.034
+    },
+    {
+     "text": "bell.",
+     "start": 242.094,
+     "end": 242.938
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Abundance, abundance,",
+   "start": 243.064,
+   "end": 245.137,
+   "words": [
+    {
+     "text": "Abundance,",
+     "start": 243.064,
+     "end": 244.352
+    },
+    {
+     "text": "abundance,",
+     "start": 244.433,
+     "end": 245.137
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Wide as the morning, steady as the ground,",
+   "start": 245.183,
+   "end": 247.799,
+   "words": [
+    {
+     "text": "Wide",
+     "start": 245.183,
+     "end": 245.505
+    },
+    {
+     "text": "as",
+     "start": 245.546,
+     "end": 245.686
+    },
+    {
+     "text": "the",
+     "start": 245.707,
+     "end": 245.767
+    },
+    {
+     "text": "morning,",
+     "start": 245.827,
+     "end": 246.391
+    },
+    {
+     "text": "steady",
+     "start": 246.431,
+     "end": 246.874
+    },
+    {
+     "text": "as",
+     "start": 246.914,
+     "end": 247.015
+    },
+    {
+     "text": "the",
+     "start": 247.055,
+     "end": 247.155
+    },
+    {
+     "text": "ground,",
+     "start": 247.196,
+     "end": 247.799
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.88,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "I have enough to begin, and I'm building more.",
+   "start": 248.744,
+   "end": 256.289,
+   "words": [
+    {
+     "text": "I",
+     "start": 248.744,
+     "end": 248.804
+    },
+    {
+     "text": "have",
+     "start": 248.864,
+     "end": 249.045
+    },
+    {
+     "text": "enough",
+     "start": 249.145,
+     "end": 249.445
+    },
+    {
+     "text": "to",
+     "start": 249.525,
+     "end": 249.765
+    },
+    {
+     "text": "begin,",
+     "start": 249.885,
+     "end": 252.226
+    },
+    {
+     "text": "and",
+     "start": 253.667,
+     "end": 253.787
+    },
+    {
+     "text": "I'm",
+     "start": 254.247,
+     "end": 254.488
+    },
+    {
+     "text": "building",
+     "start": 254.588,
+     "end": 255.268
+    },
+    {
+     "text": "more.",
+     "start": 255.608,
+     "end": 256.289
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Seeds in my hands, light on the glass,",
+   "start": 257.332,
+   "end": 261.59,
+   "words": [
+    {
+     "text": "Seeds",
+     "start": 257.332,
+     "end": 257.854
+    },
+    {
+     "text": "in",
+     "start": 257.955,
+     "end": 258.116
+    },
+    {
+     "text": "my",
+     "start": 258.176,
+     "end": 258.417
+    },
+    {
+     "text": "hands,",
+     "start": 258.497,
+     "end": 259.099
+    },
+    {
+     "text": "light",
+     "start": 260.023,
+     "end": 260.545
+    },
+    {
+     "text": "on",
+     "start": 260.666,
+     "end": 260.826
+    },
+    {
+     "text": "the",
+     "start": 260.847,
+     "end": 260.907
+    },
+    {
+     "text": "glass,",
+     "start": 261.007,
+     "end": 261.59
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Today I plant, and today I plan.",
+   "start": 262.856,
+   "end": 266.813,
+   "words": [
+    {
+     "text": "Today",
+     "start": 262.856,
+     "end": 263.519
+    },
+    {
+     "text": "I",
+     "start": 263.659,
+     "end": 263.78
+    },
+    {
+     "text": "plant,",
+     "start": 263.84,
+     "end": 264.402
+    },
+    {
+     "text": "and",
+     "start": 264.483,
+     "end": 264.623
+    },
+    {
+     "text": "today",
+     "start": 264.724,
+     "end": 266.291
+    },
+    {
+     "text": "I",
+     "start": 266.311,
+     "end": 266.331
+    },
+    {
+     "text": "plan.",
+     "start": 266.431,
+     "end": 266.813
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Open the door...",
+   "start": 270.998,
+   "end": 272.45,
+   "words": [
+    {
+     "text": "Open",
+     "start": 270.998,
+     "end": 271.482
+    },
+    {
+     "text": "the",
+     "start": 271.563,
+     "end": 271.724
+    },
+    {
+     "text": "door...",
+     "start": 271.865,
+     "end": 272.45
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "outro"
+  },
+  {
+   "section": "Outro",
+   "text": "Abundance.",
+   "start": 276.064,
+   "end": 277.074,
+   "words": [
+    {
+     "text": "Abundance.",
+     "start": 276.064,
+     "end": 277.074
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "outro"
+  }
+ ],
+ "stats": {
+  "aligned": 53,
+  "partial": 0,
+  "interpolated": 1,
+  "words_on_voice": 0.997,
+  "lines": 54,
+  "seconds": {
+   "structure": 3,
+   "words": 172
+  }
+ }
+}

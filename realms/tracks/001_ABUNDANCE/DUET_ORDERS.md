@@ -52,3 +52,11 @@ REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4
   - one full watch on a phone with headphones
   - the one-earbud test (the beat should disappear)
 - **Review:** send v1 back for review before posting.
+
+## Timing (added 2026-11-30)
+
+Build every cut, scene change and caption from `mv/songmap.json` (see `lib/songmap.ts`), not from the times above or the style prompt.
+
+- **Tempo:** measured 89.6 BPM (median beat interval), not the 92 BPM in `style.txt`.
+- **Sections (measured):** intro 0:00, verse 1 0:31, chorus 1:14, verse 2 1:55, chorus 2:28, bridge section 3:00 (sung bridge from 3:11), "Open the door" 3:37, key-change final chorus 3:42, outro 4:27.
+- **Captions:** 53 of 54 lines are force-aligned word by word. The one exception is the whispered intro line "Light on the glass...", placed at 0:08.6 on the first vocal activity; check it by ear before captions ship.
