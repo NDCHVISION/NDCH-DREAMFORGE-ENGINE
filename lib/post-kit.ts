@@ -127,6 +127,16 @@ export const FREQ_LISTENING_NOTE =
 /** FREQ 001 and 002 were scheduled before the note existed; their live copy is left as it is. */
 export const FREQ_NOTE_FROM = 3;
 
+/** The same listening note under the REALMS name. Every REALMS track carries it; none was posted before it existed. */
+export const REALMS_LISTENING_NOTE = FREQ_LISTENING_NOTE.replace('FREQ is music', 'REALMS is music');
+
+/** The listening note a post must carry, or undefined if its series or number is exempt. */
+export function listeningNote(p: Pick<ReelPost, 'series' | 'posting'>): string | undefined {
+  if (p.series === 'realms') return REALMS_LISTENING_NOTE;
+  if (p.series === 'freq' && Number(p.posting) >= FREQ_NOTE_FROM) return FREQ_LISTENING_NOTE;
+  return undefined;
+}
+
 export const FREQ_CLAIM_WORDS = /\b(heal(s|ing)?|cure[sd]?|immun\w*|trauma|cells?|dna|therapy|therapeutic|treat(s|ment)?|anxiety|depression|insomnia|pain relief|detox)\b/i;
 
 /** FREQ 001 was released before binaural beds; every later track carries one and says to use headphones. */
@@ -157,13 +167,14 @@ function validateFreq(p: ReelPost, where: string): string[] {
   if (p.status !== 'draft') errs.push(...freqSignatureIssues(p, where));
   for (const [plat, copy] of Object.entries(p.platforms ?? {}))
     for (const [k, raw] of Object.entries(copy ?? {})) {
-      const v = raw.split(FREQ_LISTENING_NOTE).join('');
+      const v = raw.split(FREQ_LISTENING_NOTE).join('').split(REALMS_LISTENING_NOTE).join('');
       if (FREQ_CLAIM_WORDS.test(v)) errs.push(`${where}: ${plat}.${k} makes a health claim ("${FREQ_CLAIM_WORDS.exec(v)![0]}"); FREQ copy describes the feeling, not a treatment`);
     }
   if (p.series === 'freq' && Number(p.posting) >= FREQ_NOTE_FROM)
     for (const [plat, key] of [['youtube', 'description'], ['facebook', 'description']] as const) {
       const v = p.platforms?.[plat]?.[key];
-      if (v && !v.includes(FREQ_LISTENING_NOTE)) errs.push(`${where}: ${plat}.${key} must carry the FREQ listening note word for word (FREQ_LISTENING_NOTE)`);
+      const name = p.series === 'realms' ? 'REALMS' : 'FREQ';
+      if (v && !v.includes(note)) errs.push(`${where}: ${plat}.${key} must carry the ${name} listening note word for word (${name}_LISTENING_NOTE)`);
     }
   if (Number(p.posting) < 2 && !p.binaural) return errs;
   errs.push(...validateBinaural(p.binaural, `${where}: binaural`));

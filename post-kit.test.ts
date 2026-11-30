@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FREQ_DIR, REALMS_DIR, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
+import { FREQ_DIR, REALMS_DIR, REALMS_LISTENING_NOTE, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
 
 const dir = join(process.cwd(), 'posts', 'reels');
 
@@ -32,6 +32,10 @@ test('FREQ tracks: own numbering, FREQ titles, YouTube and Instagram required', 
 test('REALMS: binaural line, hashtags everywhere, no hearts, no cadence promises', () => {
   const realms = loadPosts(REALMS_DIR);
   assert.ok(realms.length >= 1 && realms.every((p) => p.series === 'realms'));
+  for (const p of realms)
+    for (const plat of ['youtube', 'facebook'] as const)
+      assert.ok(p.platforms[plat]!.description!.includes(REALMS_LISTENING_NOTE), `${p.posting} ${plat} carries the REALMS listening note`);
+  assert.ok(!REALMS_LISTENING_NOTE.includes('FREQ'));
   assert.equal(findPost([...loadPosts(), ...realms], 'realms 4')?.title, 'GENESIS');
   const p = structuredClone(realms.find((r) => r.title === 'GENESIS')!); // the tamper below edits Genesis's own beat line
   assert.deepEqual(validatePost(p), []);

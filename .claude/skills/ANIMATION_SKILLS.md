@@ -1,0 +1,26 @@
+# Animation skills in DreamForge
+
+Which engine to reach for. Every one of them takes the song's binaural master as its only audio and follows the NDCH rules in its own folder.
+
+| Skill | Look | Best for | Cost |
+| --- | --- | --- | --- |
+| `remotion-motion-graphics` | Clean coded motion graphics: the current REALMS and FREQ videos | Lyric videos, title and end cards, kinetic type | Free |
+| `paint-mv` (+ storyboard, animate, render) | Storybook watercolour and ink, with characters and a moving camera | A full painted music video with a story | Free. Engine has no licence: do not publish until settled (see its `SOURCE.md`). |
+| `anidoodle` | 32 hand-made styles; pictures that draw themselves | Title cards and hooks that draw themselves, painted or inked worlds, moving covers | Free |
+| `animate` | Cut paper, crosshatch ink, riso, sketchbook, or a style matched from references | Storybook worlds with real scene changes, 45–60 s Shorts | Free |
+| `huashu-art-motion` | Ink wash, woodblock, paper cut and 30+ art styles | Contemplative realms, animating a cover illustration | Free |
+
+## How to choose
+
+1. **Start from the song.** What world do the lyrics describe, and does it want a story (characters, scenes) or a mood (one evolving place)?
+2. **Story → `animate` or `paint-mv`. Mood → `huashu-art-motion` or `anidoodle`. Words first → `remotion-motion-graphics`.**
+3. **Mix them.** A Remotion lyric video can open on an `anidoodle` title that draws itself, or cut to a painted scene for each chorus.
+4. **Prove the look on stills first.** Two to four frames, approved by the owner, before any full render.
+5. **One look per realm.** Lettered extras (002B) may share their realm's world from a new angle.
+
+## Not added, and why
+
+- **Handdraw / whiteboard explainers** and **Manim**: teaching formats, wrong for affirmation music. Worth adding if NDCH makes explainer content.
+- **Motion (Nano Banana + Kling)**: paid image and video generation. Hold for hook shots on songs that prove themselves; show the prompts to the owner before generating.
+
+Source for the shortlist: the "9 Claude Skills To Create Animations" carousel the owner shared on 2026-11-29.
