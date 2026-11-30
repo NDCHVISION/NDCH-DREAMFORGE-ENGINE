@@ -41,7 +41,8 @@
     "captionWeight": 700,
     "captionCase": "as-sung",
     "vertical": {
-      "captionBottom": 0.21
+      "captionBottom": 0.21,
+      "captionPool": 0.72
     },
     "landscape": {
       "captionBottom": 0.08
@@ -49,7 +50,7 @@
   },
   "short": {
     "start": 210.36,
-    "end": 269.36
+    "end": 263.55
   },
   "images": [],
   "subtitle": "Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz\n9 Hz beat (alpha) · 🎧 best with headphones",
@@ -64,13 +65,13 @@
     "gainDb": 1.3,
     "shortFade": 1.5,
     "cut3m": {
-      "start": 147.0,
+      "start": 147.03,
       "end": 298.28,
       "fade": 2.0
     },
     "hook": {
       "start": 222.1,
-      "end": 245.7,
+      "end": 238.3,
       "fade": 1.2
     }
   }

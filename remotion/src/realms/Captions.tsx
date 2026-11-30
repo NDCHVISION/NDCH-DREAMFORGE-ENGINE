@@ -58,7 +58,9 @@ export const Captions: React.FC<Props> = ({ cues, t, vertical, hook, look, palet
   // Contrast on a bright sky: a soft dark pool behind each cue, deeper as the sky brightens, and the
   // upcoming (unsung) words lifted from 30% to 62% opacity so they never vanish into the gold.
   const upcoming = 0.3 + 0.32 * bright;
-  const pool = 0.2 + 0.22 * bright;
+  // captionPool (realm look) sets a floor for the pool, for a plate whose bright patches sit under the words.
+  const floor = (vertical ? look?.vertical?.captionPool : look?.landscape?.captionPool) ?? 0;
+  const pool = Math.max(floor, 0.2 + 0.22 * bright);
   const body = palette?.type ?? theme.colors.text;
   const gold = palette?.hook ?? theme.colors.gold;
   if (hide) return null;
