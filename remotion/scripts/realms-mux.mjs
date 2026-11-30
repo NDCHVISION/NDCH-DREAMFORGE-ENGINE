@@ -42,7 +42,9 @@ if (want !== undefined && Math.abs(dur - want) > 0.1) {
 }
 
 const vf = ['scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int', 'format=yuv420p'];
-const af = [`volume=${gain.toFixed(2)}dB`, 'apad'];
+// A reel window can carry its own extra gainDb when it measures quieter than the whole song (a short window
+// has no loud verse to lift its average); the QC still holds it to -14 ±1 LUFS and -1 dBTP.
+const af = [`volume=${(gain + (reel?.gainDb ?? 0)).toFixed(2)}dB`, 'apad'];
 if (reel && reel.fade > 0) af.push(`afade=t=out:st=${(dur - reel.fade).toFixed(3)}:d=${reel.fade}`);
 if (format === 'short' && release.shortFade > 0) {
   // Fade to the realm's night colour, never to full black.
@@ -69,4 +71,5 @@ execFileSync(
   ],
   { stdio: 'inherit' },
 );
-console.log(`${out}: ${format}, ${dur.toFixed(2)} s, audio from ${start.toFixed(3)} s of ${audio}, ${gain >= 0 ? '+' : ''}${gain} dB`);
+const total = gain + (reel?.gainDb ?? 0);
+console.log(`${out}: ${format}, ${dur.toFixed(2)} s, audio from ${start.toFixed(3)} s of ${audio}, ${total >= 0 ? "+" : ""}${Number(total.toFixed(2))} dB`);

@@ -62,8 +62,9 @@ export type RealmConfig = {
   // back into its own first frame (never to black) and the sound fades out, for a clean loop.
   release?: {
     gainDb?: number;
-    cut3m?: { start: number; end: number; fade: number };
-    hook?: { start: number; end: number; fade: number };
+    // A reel's own gainDb is added to the song's, for a window that measures quieter than the whole song.
+    cut3m?: { start: number; end: number; fade: number; gainDb?: number };
+    hook?: { start: number; end: number; fade: number; gainDb?: number };
     shortFade?: number;
   };
   // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night).
