@@ -94,7 +94,7 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 2. **Write `mv/realm.json`**: number, realm, title, bpm, hook words, seed, palette, its `look`, the Short window
    (`"short": {"start": <seconds to open on>, "bars": 10}`, or `"end": <seconds>` for an exact length such as
    59 s; both snap to the beat), the `subtitle`, the `mark`, and `release` (`gainDb` for the final mix, and the
-   `cut3m` and `hook` windows as `{start, end, fade}` in seconds). Both reel windows start on the first sung hook
+   `cut3m` and `hook` windows as `{start, end, fade}` in seconds, plus an optional `gainDb` for a window that measures quieter than the whole song). Both reel windows start on the first sung hook
    line, never on the intro or a title card (GROWTH_PLAYBOOK.md); `hook` runs 15 to 25 s. Copy `004_GENESIS/mv/realm.json` and change the palette and look, so the new realm
    doesn't read as Genesis recoloured.
 3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
