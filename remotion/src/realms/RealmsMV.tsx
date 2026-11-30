@@ -1,6 +1,6 @@
 import type React from 'react';
 import { useMemo } from 'react';
-import { AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from 'remotion';
 import { noiseSvg, useBaked } from './bake';
 import { Captions, buildCues } from './Captions';
 import { clamp01, smooth } from './lib';
@@ -21,6 +21,8 @@ import { Lighthouse, lighthouseGeometry } from './Lighthouse';
 //   cut3m and hook open on the sung hook line (on screen from frame one, with movement), carry the series tag
 //   small in the corner instead of a title card, and fade back into their own first frame over release.*.fade.
 // Per song, the only inputs are the audio, the lyric timing and realm.json (palette, seed, optional images).
+// world "video": the picture is a plate drawn elsewhere (realm.plates, one per frame shape); the template adds the
+// captions, the flat mark and the title card, and the same loop and reel rules apply.
 
 const LOOP = 0.7; // seconds: the last stretch crossfades back to frame one, so the replay is seamless
 
@@ -59,12 +61,28 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
   const g = geometry(W, H, song.realm.look);
   const live = sceneAt(song, tl, t);
   const lighthouse = song.realm.world === 'lighthouse';
+  const plate = song.realm.world === 'video' && song.realm.plates ? (vertical ? song.realm.plates.vertical : song.realm.plates.full) : null;
+  const trim = Math.round(window.start * fps);
   const lg = lighthouseGeometry(W, H, song.realm.look);
   // Where transitions bloom from: the sun, or the lamp.
   const focus = (dawn: number) => (lighthouse ? { x: lg.lampX, y: lg.lampY, h: lg.horizon } : { x: g.sunX, y: sunYAt(g, dawn), h: g.horizon });
   // A plain call, not a component defined here, so React keeps each world mounted across frames.
-  const scene = (l: typeof live) =>
-    lighthouse ? <Lighthouse live={l} realm={song.realm} W={W} H={H} /> : <World live={l} realm={song.realm} W={W} H={H} imageAt={imageAt} />;
+  const scene = (l: typeof live, still = false) =>
+    plate ? (
+      still ? (
+        <Freeze frame={0}>
+          <OffthreadVideo src={staticFile(plate)} trimBefore={trim} muted style={{ width: W, height: H }} />
+        </Freeze>
+      ) : (
+        <OffthreadVideo src={staticFile(plate)} trimBefore={trim} muted style={{ width: W, height: H }} />
+      )
+    ) : lighthouse ? (
+      <Lighthouse live={l} realm={song.realm} W={W} H={H} />
+    ) : (
+      <World live={l} realm={song.realm} W={W} H={H} imageAt={imageAt} />
+    );
+  // How bright the picture is behind the words: the plate's own setting, the dark lighthouse sea, or the dawn sky.
+  const brightAt = (dawn: number) => (plate ? (song.realm.plateBright ?? 1) : lighthouse ? 0 : brightness(dawn));
   const fNow = focus(live.dawn);
   const reel = format === 'cut3m' || format === 'hook';
   // A reel fades back into its first frame over its own fade length; the others over LOOP.
@@ -86,8 +104,8 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
     <AbsoluteFill style={{ backgroundColor: '#0F0E0D' }}>
       <Audio src={staticFile(song.audio)} trimBefore={Math.round(window.start * fps)} durationInFrames={durationInFrames} />
       {scene(live)}
-      <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={fNow.x} sunY={fNow.y} horizon={fNow.h} />
-      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={lighthouse ? 0 : brightness(live.dawn)} hide={local > total - loopLen - 0.3} />
+      {!plate && <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={fNow.x} sunY={fNow.y} horizon={fNow.h} />}
+      <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={brightAt(live.dawn)} hide={local > total - loopLen - 0.3} />
       {hero ? (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={titleExit(song, window.start)} />
       ) : (
@@ -95,10 +113,10 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
       )}
       {opening && (
         <AbsoluteFill style={{ opacity: loopK }}>
-          {scene(opening)}
-          <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={focus(opening.dawn).x} sunY={focus(opening.dawn).y} horizon={focus(opening.dawn).h} />
+          {scene(opening, true)}
+          {!plate && <Transitions tl={tl} t={window.start} W={W} H={H} p={song.realm.palette} sunX={focus(opening.dawn).x} sunY={focus(opening.dawn).y} horizon={focus(opening.dawn).h} />}
           {hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode="hero" exitAt={99} />}
-          {firstCue && <Captions cues={[firstCue]} t={window.start} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={lighthouse ? 0 : brightness(opening.dawn)} />}
+          {firstCue && <Captions cues={[firstCue]} t={window.start} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={brightAt(opening.dawn)} />}
           {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode={tagMode} exitAt={0} songT={window.start} />}
         </AbsoluteFill>
       )}
@@ -114,8 +132,10 @@ const brightness = (dawn: number) => smooth(clamp01((dawn - 0.3) / 0.3));
 const firstVocal = (song: SongData) => (song.lines.length ? song.lines[0].start : 12);
 // The title holds the open until 9 s before the first word, and for at least 6 s, but always leaves 1.5 s before the
 // first caption (a song that starts singing early, or a video whose quiet open is trimmed by realm.head).
+// realm.titleExit (song seconds) overrides it, for an open whose first line is a spoken whisper under the title.
 // `start` is where the video starts in the song; the result is in video seconds.
 const titleExit = (song: SongData, start = 0) => {
+  if (song.realm.titleExit != null) return song.realm.titleExit - start;
   const first = firstVocal(song) - start;
   return Math.max(first - 9, Math.min(6, first - 1.5));
 };

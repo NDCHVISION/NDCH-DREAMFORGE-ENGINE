@@ -11,7 +11,6 @@ import { execFileSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 
-const FPS = 30;
 const SR = 11025;
 
 const trackDir = resolve(process.argv[2] ?? '');
@@ -22,6 +21,9 @@ if (!existsSync(join(trackDir, 'mv', 'timing.json'))) {
 const id = basename(trackDir);
 const timing = JSON.parse(readFileSync(join(trackDir, 'mv', 'timing.json'), 'utf8'));
 const realm = JSON.parse(readFileSync(join(trackDir, 'mv', 'realm.json'), 'utf8'));
+// 30 fps by default; a realm whose picture is drawn at 24 fps (an animate plate) renders at 24. Nothing else is allowed.
+const FPS = realm.fps === 24 ? 24 : 30;
+if (realm.fps !== undefined && realm.fps !== 24 && realm.fps !== 30) { console.error(`realm.json fps must be 24 or 30, not ${realm.fps}`); process.exit(1); }
 // Prefer the lossless master when there is one.
 const rank = (f) => ['.wav', '.flac', '.m4a', '.mp3'].indexOf(extname(f).toLowerCase());
 const songFile = readdirSync(join(trackDir, 'songs'))
@@ -138,6 +140,18 @@ const images = (realm.images ?? []).map((img) => {
   copyFileSync(join(trackDir, 'mv', img.file), join(outDir, name));
   return { ...img, file: `realms/${id}/${name}` };
 });
+// A drawn picture plate (world "video"): one per frame shape, paths relative to the repository root. Copied next to
+// the song so Remotion can read it; the plate is the whole picture, and the template lays the captions, the flat mark
+// and the title card over it.
+const repoRoot = resolve(trackDir, '..', '..', '..');
+const plates = realm.world === 'video'
+  ? Object.fromEntries(['full', 'vertical'].map((k) => {
+      const src = realm.plates?.[k];
+      if (!src || !existsSync(join(repoRoot, src))) { console.error(`realm.json world "video" needs plates.${k} (a rendered plate, repo-relative): ${src ?? 'missing'}`); process.exit(1); }
+      copyFileSync(join(repoRoot, src), join(outDir, `plate_${k}.mp4`));
+      return [k, `realms/${id}/plate_${k}.mp4`];
+    }))
+  : undefined;
 
 // The Short's window: from the beat at (or just before) the chosen line, whole bars, so the loop point is musical.
 // Stored here so the render and realms-mux.mjs use the same seconds.
@@ -163,7 +177,7 @@ const song = {
   env: { full: follow(full), low: follow(lowRaw, 0.7), high: follow(high, 0.6) },
   sections: timing.sections,
   lines: timing.lines,
-  realm: { ...realm, images },
+  realm: { ...realm, images, ...(plates ? { plates } : {}) },
   shortWindow,
 };
 writeFileSync(join(outDir, 'song.json'), JSON.stringify(song));

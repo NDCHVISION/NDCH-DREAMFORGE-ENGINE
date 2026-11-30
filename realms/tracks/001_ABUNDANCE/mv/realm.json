@@ -1,0 +1,77 @@
+{
+  "series": "NDCH REALMS",
+  "number": "001",
+  "realm": "ABUNDANCE",
+  "title": "THIS IS ABUNDANCE",
+  "bpm": 90,
+  "fps": 24,
+  "world": "video",
+  "plates": {
+    "full": "renders/animate/001_ABUNDANCE/plates/plate_16x9.mp4",
+    "vertical": "renders/animate/001_ABUNDANCE/plates/plate_9x16.mp4"
+  },
+  "plateBright": 0.8,
+  "titleExit": 7,
+  "titleScrim": 0.72,
+  "hook": [
+    "abundance"
+  ],
+  "seed": 1,
+  "brand": {
+    "hero": "cream",
+    "support": "gold",
+    "note": "A cut-paper greenhouse at dawn: a man builds his worth by hand, bench to seedlings to a full bloom of sunflowers. Cream mark on the bright paper, no money or luxury imagery. The picture is the animate plate (renders/animate/001_ABUNDANCE); captions, mark and title are laid over it here."
+  },
+  "palette": {
+    "night": "#3E281C",
+    "dusk": "#4A3022",
+    "horizon": "#C6A94F",
+    "sun": "#F3E3B5",
+    "far": "#6B5A3E",
+    "mid": "#4A3022",
+    "near": "#3E281C",
+    "ground": "#3E281C",
+    "accent": "#C6A94F",
+    "skyHigh": "#6B5A3E",
+    "light": "#F5F2EB",
+    "type": "#F5F2EB",
+    "hook": "#E8D08A"
+  },
+  "look": {
+    "captionWeight": 700,
+    "captionCase": "as-sung",
+    "vertical": {
+      "captionBottom": 0.21
+    },
+    "landscape": {
+      "captionBottom": 0.08
+    }
+  },
+  "short": {
+    "start": 210.36,
+    "end": 269.36
+  },
+  "images": [],
+  "subtitle": "Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz\n9 Hz beat (alpha) · 🎧 best with headphones",
+  "mark": {
+    "dark": "brand/flat/ndch_mark_flat_cream.svg",
+    "bright": "brand/flat/ndch_mark_flat_cream.svg",
+    "brightFrom": 0,
+    "fade": 3,
+    "opacity": 0.8
+  },
+  "release": {
+    "gainDb": 1.3,
+    "shortFade": 1.5,
+    "cut3m": {
+      "start": 147.0,
+      "end": 298.28,
+      "fade": 2.0
+    },
+    "hook": {
+      "start": 222.1,
+      "end": 245.7,
+      "fade": 1.2
+    }
+  }
+}

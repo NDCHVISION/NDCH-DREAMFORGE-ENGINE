@@ -1,0 +1,51 @@
+{
+  "posting": "001",
+  "title": "ABUNDANCE",
+  "series": "realms",
+  "emoji": "🌻",
+  "status": "draft",
+  "cover": {
+    "vertical": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+    "horizontal": "assets/covers/REALMS_001_ABUNDANCE_horizontal.jpg"
+  },
+  "note": "Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:29); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-4:05.7, 9:16, the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "alt_text": "A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, keeps an open ledger, helps a neighbour with a problem on the table and opens the greenhouse door as sunflowers rise into full bloom. The lyrics appear word by word, and the hook reads This is abundance, an open room. NDCH REALMS 001, ABUNDANCE.",
+  "location": {
+    "name": "Temperate House, Kew",
+    "why": "The largest surviving Victorian glasshouse, where plants are raised and tended under glass: patient, hands-on work that opens into room to grow.",
+    "search": [
+      "Temperate House",
+      "Royal Botanic Gardens, Kew",
+      "Richmond, London"
+    ]
+  },
+  "hook_reel": {
+    "file": "renders/realms/001_v1/REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4",
+    "points_to": "YouTube: REALMS 001 | ABUNDANCE (the _youtube full version)",
+    "caption": "🎧 Headphones on.\n\nThis is abundance, an open room.\nSpace to build and time to bloom.\n\nThe full song is on YouTube: REALMS 001 | ABUNDANCE.\n\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.\n\n#NDCHRealms #ThisIsAbundance #binauralbeats",
+    "first_comment": "Full song: REALMS 001 | ABUNDANCE on YouTube. What are you building with what you already have? 💪"
+  },
+  "platforms": {
+    "youtube": {
+      "title": "REALMS 001 | ABUNDANCE · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
+      "description": "🎧 Best with headphones.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nA cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neighbour's problem solved, and a door that opens onto sunflowers. A song about seeing what's already here and building on it.\n\nREALMS · 001. A song for each realm of a life.\n\n—\nNDCH REALMS · 001 · ABUNDANCE · This Is Abundance\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance #Abundance #BinauralBeats",
+      "pinned_comment": "Headphones on. What are you building with what you already have? 💪"
+    },
+    "instagram": {
+      "caption": "🎧 Headphones on.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nI have enough to begin, and I'm building more. 💪\n\nREALMS · 001. A song for each realm of a life.\n\n—\nNDCH REALMS · 001 · ABUNDANCE\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.\n\n#NDCH #NDCHRealms #ThisIsAbundance #binauralbeats #abundance",
+      "first_comment": "What are you building with what you already have? Say it here. 💪"
+    },
+    "tiktok": {
+      "caption": "REALMS 001| ABUNDANCE\n\nI have enough to begin, and I'm building more. 🎧 Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) #NDCHRealms #ThisIsAbundance #binauralbeats #abundance",
+      "first_comment": "Headphones on. Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha). What are you building with what you already have? 💪"
+    },
+    "facebook": {
+      "title": "THIS IS ABUNDANCE · NDCH REALMS 001 · ABUNDANCE",
+      "description": "🎧 Best with headphones.\n\nThis is abundance, an open room, space to build and time to bloom.\n\nA cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neighbour's problem solved, and a door that opens onto sunflowers. A song about seeing what's already here and building on it.\n\nREALMS · 001. A song for each realm of a life.\n\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance",
+      "first_comment": "What are you building with what you already have? Say it here. 💪"
+    }
+  },
+  "binaural": {
+    "protocol": "DreamForge"
+  }
+}

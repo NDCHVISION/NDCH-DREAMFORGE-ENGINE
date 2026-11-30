@@ -21,7 +21,7 @@ Production does not follow that order. Songs are made whenever their takes are r
 
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **001** | Abundance | ✅ 2026-11-29 | — | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
+| **001** | Abundance | ✅ 2026-11-29 | v1 for review (animate, cut paper) | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
 | 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
 | 002B | Sovereign, second song ("I Belong to Myself") | ✅ 2026-11-29 | — | — | Posts after 002, before 003. Take `159e6d2d`. |
 | 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
