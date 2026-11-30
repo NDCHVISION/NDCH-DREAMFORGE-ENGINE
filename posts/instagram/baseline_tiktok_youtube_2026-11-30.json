@@ -1,0 +1,37 @@
+{
+  "read_at": "2026-11-30",
+  "period": "2026-11-01 to 2026-11-28",
+  "source": "TikTok Studio and YouTube Studio, read in the owner's browser, no changes made",
+  "tiktok": {
+    "handle": "@ndchvision",
+    "display_name": "YNDCH",
+    "followers": 429,
+    "net_followers": -1,
+    "views": 575,
+    "views_change_pct": -82.6,
+    "likes_change_pct": -93.4,
+    "traffic": { "for_you_pct": 89.5, "search_pct": 0.7 },
+    "audience": { "female_pct": 61, "age_25_44_pct": 70, "us_pct": 61 },
+    "bio_link": false,
+    "pins": ["AXIOM", "FREQ 001", "Forged in the Dark"],
+    "posts": [
+      { "title": "Forged in the Dark", "views": 8400, "avg_watch_s": 1.66, "watched_full_pct": 0.2, "new_followers": 13, "search_share_pct": 9.3, "note": "lifetime" },
+      { "title": "AXIOM", "length_s": 40, "views": 2682, "avg_watch_s": 2.17, "watched_full_pct": 0.4, "new_followers": 12, "note": "lifetime" },
+      { "title": "recent post (sample)", "avg_watch_s": 4.44, "watched_full_pct": 1.0, "new_followers": 0 },
+      { "title": "recent post (sample)", "avg_watch_s": 6.27, "watched_full_pct": 2.8, "new_followers": 0 }
+    ],
+    "recent_posts_views_range": [30, 116],
+    "retention_drop": "most viewers stop at 0:01 on every post read",
+    "shares_unreliable": "91 shares in the period, 86 on PRESENCE from 30 views; likely own cross-posting"
+  },
+  "youtube": {
+    "handle": "@NDCH-v9b",
+    "subscribers": 9,
+    "subscribers_gained": 2,
+    "views": 132,
+    "watch_time_hours": 1.2,
+    "shorts": { "views": 127, "stayed_to_watch_pct": 35.0, "swiped_away_pct": 65.0, "likes": 11, "traffic": { "shorts_feed_pct": 51.2, "other_features_pct": 33.9, "search_pct": 7.1 } },
+    "long_form": { "title": "FREQ 001", "impressions": 9, "ctr_pct": 11.1, "views": 5, "avg_view_duration": "1:07" },
+    "channel_page": { "links": false, "featured_channels": ["Finance", "Luxury", "Tech"], "shorts_title_form": "### | WORD 🧭 #philosophy #motivation" }
+  }
+}
