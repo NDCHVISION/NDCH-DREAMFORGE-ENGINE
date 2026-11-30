@@ -27,7 +27,7 @@ const LOOP = 0.7; // seconds: the last stretch crossfades back to frame one, so 
 export const calculateRealmsMetadata: CalculateMetadataFunction<RealmsProps> = async ({ props }) => {
   const res = await fetch(staticFile(`realms/${props.trackId}/song.json`));
   const song = (await res.json()) as SongData;
-  let window = { start: 0, end: song.duration };
+  let window = { start: song.realm.head ?? 0, end: song.duration };
   // The Short's bar-locked window is worked out by realms-prep, so realms-mux.mjs trims the audio to the same seconds.
   if (props.format === 'short') window = song.shortWindow;
   if (props.format === 'cut3m' || props.format === 'hook') {
@@ -89,7 +89,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
       <Transitions tl={tl} t={t} W={W} H={H} p={song.realm.palette} sunX={fNow.x} sunY={fNow.y} horizon={fNow.h} />
       <Captions cues={shownCues} t={t} vertical={vertical} hook={song.realm.hook} look={song.realm.look} palette={song.realm.palette} bright={lighthouse ? 0 : brightness(live.dawn)} hide={local > total - loopLen - 0.3} />
       {hero ? (
-        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={titleExit(song)} />
+        <TitleCard realm={song.realm} local={local} vertical={vertical} mode="hero" exitAt={titleExit(song, window.start)} />
       ) : (
         <TitleCard realm={song.realm} local={local} vertical={vertical} mode={tagMode} exitAt={0} songT={t} />
       )}
@@ -102,7 +102,7 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
           {!hero && <TitleCard realm={song.realm} local={0} vertical={vertical} mode={tagMode} exitAt={0} songT={window.start} />}
         </AbsoluteFill>
       )}
-      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={titleExit(song) + 1} loopK={loopK} />
+      <LogoMark realm={song.realm} local={local} t={t} vertical={vertical} hero={hero} showFrom={titleExit(song, window.start) + 1} loopK={loopK} />
       {!(process.env.REMOTION_OFF ?? '').includes('grain') && <Grain frame={frame} W={W} H={H} />}
     </AbsoluteFill>
   );
@@ -112,9 +112,13 @@ export const RealmsMV: React.FC<RealmsProps> = ({ song, window, format }) => {
 const brightness = (dawn: number) => smooth(clamp01((dawn - 0.3) / 0.3));
 
 const firstVocal = (song: SongData) => (song.lines.length ? song.lines[0].start : 12);
-// The title holds the open until 9 s before the first word, but always for at least 6 s (a song that starts
-// singing early still gets its title, clear before the first caption).
-const titleExit = (song: SongData) => Math.max(firstVocal(song) - 9, 6);
+// The title holds the open until 9 s before the first word, and for at least 6 s, but always leaves 1.5 s before the
+// first caption (a song that starts singing early, or a video whose quiet open is trimmed by realm.head).
+// `start` is where the video starts in the song; the result is in video seconds.
+const titleExit = (song: SongData, start = 0) => {
+  const first = firstVocal(song) - start;
+  return Math.max(first - 9, Math.min(6, first - 1.5));
+};
 
 // Image plates (optional): each shows over its window with a 0.8 s dissolve at either end.
 const platesAt = (song: SongData, t: number) =>
