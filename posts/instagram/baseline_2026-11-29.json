@@ -1,0 +1,45 @@
+{
+  "captured": "2026-11-29",
+  "window": "last 28 days, Nov 1 to 28, 2026 (Meta Business Suite and Facebook professional dashboard)",
+  "instagram": {
+    "account": "@ndchvision",
+    "profile": { "followers": 64, "posts": 48, "following": 39, "name_field": "", "verified": "Meta Verified trial", "bio": ["NDCH™ · motivation set to sound", "FREQ affirmations to say out loud 🎧", "Short stoic films", "↓ start here"], "first_link": "tiktok.com/@ndchvision (and 2 more)", "highlights": ["FREQ", "ARTIFACTS", "ORIGINS"] },
+    "views": 633,
+    "views_split_shown": [144, 489],
+    "profile_visits": 3,
+    "link_clicks": 0,
+    "demographics": "locked until 100 followers"
+  },
+  "facebook": {
+    "page": "The Nkrumah Doctrine Cultural Holdings LLC",
+    "followers": 12,
+    "follows": 0,
+    "page_visits": 0,
+    "views": 534,
+    "viewers": 426,
+    "non_followers_pct": 97.2,
+    "three_second_views": 110,
+    "one_minute_views": 0,
+    "watch_time_total": "24m 24s",
+    "engagement": { "total": 16, "reactions": 7, "comments": 4, "shares": 0 },
+    "traffic_sources_pct": { "reels": 80.7, "page": 11.8, "other": 6, "feed": 1.5 },
+    "recommendation_status": "Recommendable"
+  },
+  "posts_business_suite_note": "Business Suite content table; rows can mix Instagram and Facebook versions of the same reel.",
+  "posts_business_suite": [
+    { "post": "023 AXIOM", "date": "2026-11-20", "views": 245, "avg_watch_s": 3, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "028 RUN", "date": "2026-11-25", "views": 211, "reach": 184, "avg_watch_s": 9, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "024 FRAMES", "date": "2026-11-23", "views": 198, "avg_watch_s": 1, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "027 BEARING", "date": "2026-11-17", "views": 121, "reach": 115, "avg_watch_s": 10, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "026 INVENTORY", "date": "2026-11-13", "views": 23, "reach": 14, "avg_watch_s": 7, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "029 PRESENCE", "date": "2026-11-27", "views": 19, "reach": 16, "avg_watch_s": 16, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "025 PARALLAX", "date": "2026-11-04", "views": 17, "reach": 9, "avg_watch_s": 11, "shares": 0, "saves": 0, "follows": 0 },
+    { "post": "FREQ 001 I LOVE MYSELF", "date": "2026-11-23", "views": 6, "reach": 4, "interactions": 10, "avg_watch_s": 66, "shares": 0, "saves": 1, "follows": 0 }
+  ],
+  "observed": [
+    "Reels run 45 s; average watch 1 to 16 s.",
+    "Zero shares and zero follows logged on any post in either app.",
+    "Second versions and symbol photos of the same idea, posted within hours, got 1 to 9 views; stories got 0 to 1.",
+    "Instagram Name field is empty; first bio link points to TikTok."
+  ]
+}
