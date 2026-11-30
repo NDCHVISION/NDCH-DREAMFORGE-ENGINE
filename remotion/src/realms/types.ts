@@ -34,8 +34,8 @@ export type Look = {
   captionWeight?: 400 | 700; // default 700
   captionCase?: 'as-sung' | 'upper'; // default as-sung
   // The 9:16 frame is staged on its own, never cropped from 16:9. Fractions of the frame height/width.
-  vertical?: { horizon?: number; sunX?: number; captionBottom?: number };
-  landscape?: { horizon?: number; sunX?: number; captionBottom?: number };
+  vertical?: { horizon?: number; sunX?: number; captionBottom?: number; captionPool?: number };
+  landscape?: { horizon?: number; sunX?: number; captionBottom?: number; captionPool?: number };
 };
 
 export type RealmConfig = {
