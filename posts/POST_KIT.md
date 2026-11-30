@@ -3181,7 +3181,7 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 Status: draft
 
-Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full 5:23, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full song from 0:04, 5:19, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 

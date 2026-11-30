@@ -4,8 +4,12 @@
  "aligner": "pocketsphinx",
  "overrides": {
   "Intro": {
-   "start": 8.0,
-   "end": 20.5
+   "start": 9.55,
+   "end": 20.5,
+   "lines": [
+    9.55,
+    15.85
+   ]
   },
   "Verse 1": {
    "start": 21.6,
@@ -89,23 +93,23 @@
     212.2,
     216.6,
     221.3,
-    225.5,
-    229.8
+    227.2,
+    232.9
    ]
   },
   "Build": {
-   "start": 236.4,
-   "end": 242.9,
+   "start": 235.75,
+   "end": 246.4,
    "lines": [
-    236.4,
-    239.6
+    235.75,
+    242.3
    ]
   },
   "Final Chorus": {
-   "start": 243.4,
+   "start": 246.4,
    "end": 281.0,
    "lines": [
-    243.4,
+    246.4,
     252.8,
     257.1,
     260.0,
@@ -116,13 +120,13 @@
    ]
   },
   "Outro": {
-   "start": 284.4,
-   "end": 304.4,
+   "start": 284.2,
+   "end": 306.2,
    "lines": [
-    284.4,
+    284.2,
     292.0,
-    297.3,
-    302.4
+    297.6,
+    305.2
    ]
   }
  },
@@ -131,8 +135,8 @@
    "name": "Intro",
    "note": "Sea wind, low cello drone, single bell; Soft spoken, close-mic",
    "instrumental": false,
-   "start": 8.0,
-   "end": 19.71
+   "start": 9.55,
+   "end": 19.91
   },
   {
    "name": "Verse 1",
@@ -181,28 +185,28 @@
    "note": "Drums drop out, cello and voice only, very intimate; Spoken-sung",
    "instrumental": false,
    "start": 194.0,
-   "end": 233.78
+   "end": 234.2
   },
   {
    "name": "Build",
    "note": "Frame drum returns, choir hums low, rising",
    "instrumental": false,
-   "start": 236.4,
-   "end": 242.45
+   "start": 235.75,
+   "end": 245.85
   },
   {
    "name": "Final Chorus",
    "note": "Low unison choir joins, full but controlled, no belting",
    "instrumental": false,
-   "start": 243.4,
+   "start": 246.4,
    "end": 280.09
   },
   {
    "name": "Outro",
    "note": "Drums fade, bell, sea wind, cello alone; Soft spoken; Single bell, fade to silence",
    "instrumental": false,
-   "start": 284.4,
-   "end": 304.02
+   "start": 284.2,
+   "end": 306.01
   }
  ],
  "lines": [
@@ -212,52 +216,52 @@
    "words": [
     {
      "w": "The",
-     "start": 8.0,
-     "end": 8.54
+     "start": 9.55,
+     "end": 10.09
     },
     {
      "w": "tide",
-     "start": 8.59,
-     "end": 9.26
+     "start": 10.13,
+     "end": 10.8
     },
     {
      "w": "comes",
-     "start": 9.32,
-     "end": 10.12
+     "start": 10.86,
+     "end": 11.67
     },
     {
      "w": "in.",
-     "start": 10.19,
-     "end": 10.73
+     "start": 11.74,
+     "end": 12.28
     },
     {
      "w": "I",
-     "start": 10.78,
-     "end": 11.05
+     "start": 12.32,
+     "end": 12.59
     },
     {
      "w": "do",
-     "start": 11.07,
-     "end": 11.48
+     "start": 12.61,
+     "end": 13.02
     },
     {
      "w": "not",
-     "start": 11.51,
-     "end": 12.05
+     "start": 13.05,
+     "end": 13.59
     },
     {
      "w": "chase",
-     "start": 12.1,
-     "end": 12.9
+     "start": 13.64,
+     "end": 14.44
     },
     {
      "w": "it.",
-     "start": 12.97,
-     "end": 13.51
+     "start": 14.51,
+     "end": 15.05
     }
    ],
-   "start": 8.0,
-   "end": 13.51
+   "start": 9.55,
+   "end": 15.05
   },
   {
    "section": 0,
@@ -265,52 +269,52 @@
    "words": [
     {
      "w": "The",
-     "start": 14.32,
-     "end": 14.86
+     "start": 15.85,
+     "end": 16.26
     },
     {
      "w": "tide",
-     "start": 14.91,
-     "end": 15.58
+     "start": 16.29,
+     "end": 16.8
     },
     {
      "w": "goes",
-     "start": 15.64,
-     "end": 16.32
+     "start": 16.85,
+     "end": 17.35
     },
     {
      "w": "out.",
-     "start": 16.38,
-     "end": 17.05
+     "start": 17.4,
+     "end": 17.91
     },
     {
      "w": "I",
-     "start": 17.11,
-     "end": 17.38
+     "start": 17.95,
+     "end": 18.15
     },
     {
      "w": "do",
-     "start": 17.41,
-     "end": 17.81
+     "start": 18.17,
+     "end": 18.48
     },
     {
      "w": "not",
-     "start": 17.85,
-     "end": 18.39
+     "start": 18.5,
+     "end": 18.91
     },
     {
      "w": "fear",
-     "start": 18.43,
-     "end": 19.11
+     "start": 18.95,
+     "end": 19.46
     },
     {
      "w": "it.",
-     "start": 19.17,
-     "end": 19.71
+     "start": 19.5,
+     "end": 19.91
     }
    ],
-   "start": 14.32,
-   "end": 19.71
+   "start": 15.85,
+   "end": 19.91
   },
   {
    "section": 1,
@@ -1997,41 +2001,41 @@
     {
      "w": "I",
      "start": 221.3,
-     "end": 221.53
+     "end": 221.63
     },
     {
      "w": "can",
-     "start": 221.55,
-     "end": 222.02
+     "start": 221.66,
+     "end": 222.32
     },
     {
      "w": "learn",
-     "start": 222.06,
-     "end": 222.77
+     "start": 222.37,
+     "end": 223.36
     },
     {
      "w": "and",
-     "start": 222.83,
-     "end": 223.3
+     "start": 223.45,
+     "end": 224.11
     },
     {
      "w": "still",
-     "start": 223.34,
-     "end": 224.04
+     "start": 224.16,
+     "end": 225.15
     },
     {
      "w": "be",
-     "start": 224.1,
-     "end": 224.46
+     "start": 225.24,
+     "end": 225.73
     },
     {
      "w": "me.",
-     "start": 224.49,
-     "end": 224.96
+     "start": 225.78,
+     "end": 226.43
     }
    ],
    "start": 221.3,
-   "end": 224.96
+   "end": 226.43
   },
   {
    "section": 7,
@@ -2039,42 +2043,42 @@
    "words": [
     {
      "w": "Tomorrow",
-     "start": 225.5,
-     "end": 226.37
+     "start": 227.2,
+     "end": 228.35
     },
     {
      "w": "I",
-     "start": 226.45,
-     "end": 226.64
+     "start": 228.45,
+     "end": 228.71
     },
     {
      "w": "will",
-     "start": 226.66,
-     "end": 227.14
+     "start": 228.73,
+     "end": 229.37
     },
     {
      "w": "do",
-     "start": 227.18,
-     "end": 227.47
+     "start": 229.43,
+     "end": 229.81
     },
     {
      "w": "one",
-     "start": 227.5,
-     "end": 227.88
+     "start": 229.85,
+     "end": 230.36
     },
     {
      "w": "clear",
-     "start": 227.92,
-     "end": 228.5
+     "start": 230.4,
+     "end": 231.17
     },
     {
      "w": "thing,",
-     "start": 228.55,
-     "end": 229.23
+     "start": 231.24,
+     "end": 232.14
     }
    ],
-   "start": 225.5,
-   "end": 229.23
+   "start": 227.2,
+   "end": 232.14
   },
   {
    "section": 7,
@@ -2082,42 +2086,42 @@
    "words": [
     {
      "w": "And",
-     "start": 229.8,
-     "end": 230.31
+     "start": 232.9,
+     "end": 233.07
     },
     {
      "w": "then",
-     "start": 230.36,
-     "end": 231.0
+     "start": 233.08,
+     "end": 233.29
     },
     {
      "w": "I",
-     "start": 231.06,
-     "end": 231.31
+     "start": 233.31,
+     "end": 233.39000000000001
     },
     {
      "w": "will",
-     "start": 231.34,
-     "end": 231.98
+     "start": 233.4,
+     "end": 233.61
     },
     {
      "w": "do",
-     "start": 232.03,
-     "end": 232.42
+     "start": 233.63,
+     "end": 233.75
     },
     {
      "w": "the",
-     "start": 232.45,
-     "end": 232.97
+     "start": 233.76,
+     "end": 233.93
     },
     {
      "w": "next.",
-     "start": 233.01,
-     "end": 233.78
+     "start": 233.95,
+     "end": 234.2
     }
    ],
-   "start": 229.8,
-   "end": 233.78
+   "start": 232.9,
+   "end": 234.2
   },
   {
    "section": 8,
@@ -2125,42 +2129,42 @@
    "words": [
     {
      "w": "Where",
-     "start": 236.4,
-     "end": 236.9
+     "start": 235.75,
+     "end": 236.78
     },
     {
      "w": "I",
-     "start": 236.95,
-     "end": 237.11
+     "start": 236.87,
+     "end": 237.21
     },
     {
      "w": "place",
-     "start": 237.13,
-     "end": 237.63
+     "start": 237.24,
+     "end": 238.26
     },
     {
      "w": "my",
-     "start": 237.67,
-     "end": 237.92
+     "start": 238.35,
+     "end": 238.87
     },
     {
      "w": "mind,",
-     "start": 237.94,
-     "end": 238.45
+     "start": 238.91,
+     "end": 239.94
     },
     {
      "w": "I",
-     "start": 238.49,
-     "end": 238.66
+     "start": 240.03,
+     "end": 240.37
     },
     {
      "w": "lead.",
-     "start": 238.67,
-     "end": 239.17
+     "start": 240.4,
+     "end": 241.42
     }
    ],
-   "start": 236.4,
-   "end": 239.17
+   "start": 235.75,
+   "end": 241.42
   },
   {
    "section": 8,
@@ -2168,42 +2172,42 @@
    "words": [
     {
      "w": "Where",
-     "start": 239.6,
-     "end": 240.09
+     "start": 242.3,
+     "end": 242.9
     },
     {
      "w": "I",
-     "start": 240.13,
-     "end": 240.29
+     "start": 242.96,
+     "end": 243.16
     },
     {
      "w": "place",
-     "start": 240.3,
-     "end": 240.79
+     "start": 243.17,
+     "end": 243.78
     },
     {
      "w": "my",
-     "start": 240.83,
-     "end": 241.07
+     "start": 243.83,
+     "end": 244.13
     },
     {
      "w": "hands,",
-     "start": 241.1,
-     "end": 241.66
+     "start": 244.16,
+     "end": 244.86
     },
     {
      "w": "I",
-     "start": 241.71,
-     "end": 241.87
+     "start": 244.92,
+     "end": 245.13
     },
     {
      "w": "build.",
-     "start": 241.89,
-     "end": 242.45
+     "start": 245.14,
+     "end": 245.85
     }
    ],
-   "start": 239.6,
-   "end": 242.45
+   "start": 242.3,
+   "end": 245.85
   },
   {
    "section": 9,
@@ -2211,42 +2215,42 @@
    "words": [
     {
      "w": "I",
-     "start": 243.4,
-     "end": 243.88
+     "start": 246.4,
+     "end": 246.72
     },
     {
      "w": "am",
-     "start": 243.92,
-     "end": 244.63
+     "start": 246.75,
+     "end": 247.24
     },
     {
      "w": "sovereign",
-     "start": 244.69,
-     "end": 247.07
+     "start": 247.28,
+     "end": 248.9
     },
     {
      "w": "in",
-     "start": 247.28,
-     "end": 247.99
+     "start": 249.04,
+     "end": 249.53
     },
     {
      "w": "my",
-     "start": 248.05,
-     "end": 248.77
+     "start": 249.57,
+     "end": 250.05
     },
     {
      "w": "own",
-     "start": 248.83,
-     "end": 249.78
+     "start": 250.1,
+     "end": 250.74
     },
     {
      "w": "house.",
-     "start": 249.86,
-     "end": 251.53
+     "start": 250.8,
+     "end": 251.93
     }
    ],
-   "start": 243.4,
-   "end": 251.53
+   "start": 246.4,
+   "end": 251.93
   },
   {
    "section": 9,
@@ -2545,32 +2549,32 @@
    "words": [
     {
      "w": "Breathe",
-     "start": 284.4,
-     "end": 286.16
+     "start": 284.2,
+     "end": 286.0
     },
     {
      "w": "in.",
-     "start": 286.31,
-     "end": 287.19
+     "start": 286.16,
+     "end": 287.06
     },
     {
      "w": "Feel",
-     "start": 287.27,
-     "end": 288.37
+     "start": 287.14,
+     "end": 288.27
     },
     {
      "w": "the",
-     "start": 288.46,
-     "end": 289.34
+     "start": 288.37,
+     "end": 289.27
     },
     {
      "w": "floor.",
-     "start": 289.42,
-     "end": 290.95
+     "start": 289.35,
+     "end": 290.93
     }
    ],
-   "start": 284.4,
-   "end": 290.95
+   "start": 284.2,
+   "end": 290.93
   },
   {
    "section": 10,
@@ -2579,31 +2583,31 @@
     {
      "w": "I",
      "start": 292.0,
-     "end": 292.37
+     "end": 292.39
     },
     {
      "w": "choose.",
-     "start": 292.41,
-     "end": 293.9
+     "start": 292.43,
+     "end": 294.01
     },
     {
      "w": "I",
-     "start": 294.03,
-     "end": 294.4
+     "start": 294.14,
+     "end": 294.54
     },
     {
      "w": "am",
-     "start": 294.43,
-     "end": 294.99
+     "start": 294.57,
+     "end": 295.16
     },
     {
      "w": "steady.",
-     "start": 295.04,
-     "end": 296.53
+     "start": 295.21,
+     "end": 296.79
     }
    ],
    "start": 292.0,
-   "end": 296.53
+   "end": 296.79
   },
   {
    "section": 10,
@@ -2611,37 +2615,37 @@
    "words": [
     {
      "w": "Mine",
-     "start": 297.3,
-     "end": 298.01
+     "start": 297.6,
+     "end": 298.66
     },
     {
      "w": "to",
-     "start": 298.07,
-     "end": 298.5
+     "start": 298.75,
+     "end": 299.39
     },
     {
      "w": "guide.",
-     "start": 298.54,
-     "end": 299.53
+     "start": 299.44,
+     "end": 300.93
     },
     {
      "w": "Mine",
-     "start": 299.62,
-     "end": 300.33
+     "start": 301.06,
+     "end": 302.12
     },
     {
      "w": "to",
-     "start": 300.4,
-     "end": 300.82
+     "start": 302.21,
+     "end": 302.85
     },
     {
      "w": "hold.",
-     "start": 300.86,
-     "end": 301.71
+     "start": 302.9,
+     "end": 304.18
     }
    ],
-   "start": 297.3,
-   "end": 301.71
+   "start": 297.6,
+   "end": 304.18
   },
   {
    "section": 10,
@@ -2649,12 +2653,12 @@
    "words": [
     {
      "w": "Sovereign.",
-     "start": 302.4,
-     "end": 304.02
+     "start": 305.2,
+     "end": 306.01
     }
    ],
-   "start": 302.4,
-   "end": 304.02
+   "start": 305.2,
+   "end": 306.01
   }
  ]
 }

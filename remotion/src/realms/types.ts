@@ -80,6 +80,8 @@ export type RealmConfig = {
   // When the hero title card on the full and vertical versions lifts away (song seconds). Default: 9 s before the
   // first sung line, and never under 6 s.
   titleExit?: number;
+  // Seconds of quiet open trimmed from the full and vertical versions (the video starts here in the song).
+  head?: number;
   // Opacity (0 to 1) of a soft pool of palette.night behind the hero title, for a busy picture plate.
   titleScrim?: number;
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape

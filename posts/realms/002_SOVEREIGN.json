@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
     "horizontal": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
   },
-  "note": "Not released; waits for the owner's review. Files: YouTube = _youtube (full 5:23, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "Not released; waits for the owner's review. Files: YouTube = _youtube (full song from 0:04, 5:19, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",

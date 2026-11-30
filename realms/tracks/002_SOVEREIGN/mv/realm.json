@@ -37,6 +37,7 @@
     "vertical": { "horizon": 0.6, "sunX": 0.66, "captionBottom": 0.3 },
     "landscape": { "horizon": 0.66, "sunX": 0.72, "captionBottom": 0.14 }
   },
+  "head": 4.0,
   "short": { "start": 236.0, "bars": 16, "end": 292.196 },
   "images": [],
   "subtitle": "Core Reboot · 7.83 Hz theta · 🎧 best with headphones",
