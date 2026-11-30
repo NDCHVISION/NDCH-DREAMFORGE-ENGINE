@@ -28,3 +28,8 @@ renders/
 # Remotion renders, and per-song copies made by realms-prep
 remotion/out/
 remotion/public/realms/
+
+# Animation skills fetched on demand at a pinned commit (see each skill's SOURCE.md)
+.claude/skills/anidoodle/upstream/
+.claude/skills/animate/upstream/
+.claude/skills/huashu-art-motion/upstream/
