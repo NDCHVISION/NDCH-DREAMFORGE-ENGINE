@@ -52,7 +52,8 @@ What it does:
   001 Abundance, which is cut paper from the animate skill. Set `plates: {full, vertical}` to the two picture-only
   MP4s (repo-relative; prep copies them into `public/realms/`), `fps` to the plates' rate (24 or 30), and
   optionally `plateBright` (0 to 1, how bright the plate reads, which deepens the soft pool behind the captions)
-  and `titleExit` (seconds the title card holds). Captions, the flat mark, the title card or corner tag and the
+  and `titleExit` (seconds the title card holds). On a busy plate, `titleScrim` (0 to 1) lays a soft pool of
+  `palette.night` behind the hero title so the protocol lines stay readable. Captions, the flat mark, the title card or corner tag and the
   loop crossfade are laid over the plate; the dawn world, its transitions and image plates are not drawn. The
   plate brings its own staging, so the 9:16 plate must be staged for 9:16 too, never a crop of the 16:9.
 - **Tailored transitions** at every section change (0.5 to 0.8 s, never black): dawn-breath into the first verse,

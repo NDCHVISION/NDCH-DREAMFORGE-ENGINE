@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
     "horizontal": "assets/covers/REALMS_001_ABUNDANCE_horizontal.jpg"
   },
-  "note": "Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:29); Instagram Reels, TikTok and Facebook = _cut3m (2:26.9-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-4:05.7, 9:16, the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:29); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-4:05.7, 9:16, the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, keeps an open ledger, helps a neighbour with a problem on the table and opens the greenhouse door as sunflowers rise into full bloom. The lyrics appear word by word, and the hook reads This is abundance, an open room. NDCH REALMS 001, ABUNDANCE.",
   "location": {
     "name": "Temperate House, Kew",

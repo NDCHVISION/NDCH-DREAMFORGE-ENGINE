@@ -3024,7 +3024,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 
 Status: draft
 
-Note: Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:29); Instagram Reels, TikTok and Facebook = _cut3m (2:26.9-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-4:05.7, 9:16, the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:29); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-4:05.7, 9:16, the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 001 <song>`, then `npm run freq:qc -- 001 --full … --short …`)
 

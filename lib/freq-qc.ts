@@ -33,7 +33,7 @@ function probe(path: string): { streams: Stream[]; duration: number } {
 }
 
 /** Technical, loudness, stereo and binaural checks on one finished video. */
-export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost): Check[] {
+export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost, mixedBaseHz?: number): Check[] {
   const area = `${role} video`;
   const out: Check[] = [];
   const p = probe(path);
@@ -68,6 +68,9 @@ export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost)
     if (spec.key_lock) {
       const k = detectKey(path);
       if (k.margin >= KEY_MIN_MARGIN) { spec = lockBase(spec, nearestScaleNote(spec.base_hz, k).hz); how = `locked to ${k.name}`; }
+      // A short cut can be too close to call between two keys; it is a trim of the same mix, so check it against the base
+      // the whole track was locked to (its binaural report) rather than the unlocked protocol base.
+      else if (mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `locked base of the full mix, ${mixedBaseHz} Hz`; }
     }
     const fl = peakHz(L, spec.left_hz, 0.3), fr = peakHz(R, spec.right_hz, 0.3);
     const good = Math.abs(fl - spec.left_hz) <= FREQ_TOLERANCE_HZ && Math.abs(fr - spec.right_hz) <= FREQ_TOLERANCE_HZ;

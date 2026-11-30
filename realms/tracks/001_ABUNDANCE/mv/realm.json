@@ -64,7 +64,7 @@
     "gainDb": 1.3,
     "shortFade": 1.5,
     "cut3m": {
-      "start": 146.9,
+      "start": 147.0,
       "end": 298.28,
       "fade": 2.0
     },
