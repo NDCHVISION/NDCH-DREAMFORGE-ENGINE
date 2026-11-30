@@ -49,7 +49,8 @@ export type RealmConfig = {
   palette: Palette;
   // The Short: starts on the beat at (or before) `start`; runs `bars` bars, or to `end` (seconds) when given.
   short: { start: number; bars: number; end?: number };
-  // A small line under the realm name on the title card, e.g. the binaural label.
+  // Small line(s) under the realm name on the title card: the binaural label as in realms/README.md (protocol,
+  // both tones, beat). "\n" starts a new line.
   subtitle?: string;
   // The corner watermark: the flat single-colour mark (assets/brand/flat, copied to public/brand/flat).
   // `dark` shows while the sky is dark and cross-fades to `bright` around `brightFrom` (song seconds),

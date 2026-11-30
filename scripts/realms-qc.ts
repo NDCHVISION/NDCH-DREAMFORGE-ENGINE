@@ -80,7 +80,8 @@ for (const role of ['youtube', 'vertical', 'cut3m', 'short'] as const) {
 }
 
 // The by-eye checks, worded from this realm's own data: its beat, its first hook line and its corner mark.
-const beatHz = /([\d.]+) Hz/.exec(song.realm.subtitle ?? '')?.[1];
+// The beat, not a carrier tone: "9 Hz beat (alpha)" or "9 Hz alpha".
+const beatHz = /([\d.]+) Hz (?:beat|delta|theta|alpha|beta)/.exec(song.realm.subtitle ?? '')?.[1];
 const hooks: string[] = (song.realm.hook ?? []).map((h: string) => h.toLowerCase());
 const hookLine = song.lines.find((l: { text: string }) => words(l.text).some((w) => hooks.includes(w)));
 const mark = song.realm.mark ?? {};

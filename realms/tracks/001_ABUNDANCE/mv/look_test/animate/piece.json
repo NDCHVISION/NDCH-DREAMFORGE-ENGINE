@@ -1,0 +1,1 @@
+{ "name": "realms-001-abundance-look", "title": "REALMS 001 Abundance look test", "format": { "width": 1920, "height": 1080, "fps": 24, "bpm": 92, "duration": 12.0, "frames": 288 }, "storyFormat": "look test", "style": "cut-paper", "review": { "safe": { "top": 60, "bottom": 60, "right": 60 }, "refs": {} } }

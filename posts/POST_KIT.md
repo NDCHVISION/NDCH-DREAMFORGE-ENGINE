@@ -3181,7 +3181,7 @@ A gold sunrise and a path that lights one step at a time: a song about starting 
 
 —
 NDCH REALMS · 004 · GENESIS · Begin Again
-DreamForge binaural · 9 Hz alpha · best with headphones. Left ear 285 Hz, right ear 294 Hz: each ear hears its own tone, so phone speakers blend them away.
+Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
 
@@ -3208,7 +3208,7 @@ One honest step, then the next. 💪
 
 —
 NDCH REALMS · 004 · GENESIS
-DreamForge binaural · 9 Hz alpha · best with headphones.
+Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.
 
 #NDCH #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
 ```
@@ -3226,13 +3226,13 @@ What are you beginning again? Say it here. 💪
 ```text
 REALMS 004| GENESIS
 
-One honest step, then the next. 🎧 #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
+One honest step, then the next. 🎧 Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) #NDCHRealms #BeginAgain #binauralbeats #newbeginnings
 ```
 
 **First comment (pin it)**
 
 ```text
-Headphones on: DreamForge binaural · 9 Hz alpha. What are you beginning again? 💪
+Headphones on. Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha). What are you beginning again? 💪
 ```
 
 ### Facebook
@@ -3252,7 +3252,7 @@ Begin again, begin again. I am allowed to start.
 
 A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
 
-DreamForge binaural · 9 Hz alpha · best with headphones.
+Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
 

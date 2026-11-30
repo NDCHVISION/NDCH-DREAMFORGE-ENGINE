@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REALMS 001 Abundance look test</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 9 / 16)); width: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// =====================================================================
+//  REALMS 001 ABUNDANCE: look-test stills in cut paper, 16:9 1920x1080. Three eras, one per look-test moment.
+//  Captions and the NDCH flat mark are composited afterwards by the shared NDCH overlay (same caption law as Remotion),
+//  so both engines are judged on the art alone. No synthesized score: the track's binaural master is the only audio.
+// =====================================================================
+const FPS = 24, W = 1920, H = 1080;
+const BPM = 92, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 12.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 60, bottom: 60, right: 60 };
+const HAND = '"Caladea", "DejaVu Serif", serif';
+const CX = 960;
+const ERA_LIST = [[0, 4, () => sceneDawn()], [4, 8, () => sceneChorus()], [8, 12, () => sceneBloom()]];
+const SHOTS = [
+  ['dawn',   0, 0.0, 4.0,  '0:05 intro: rain on the glass, light breaking through'],
+  ['chorus', 1, 4.0, 8.0,  'chorus 1: the room opens, the light turns gold'],
+  ['bloom',  2, 8.0, 12.0, 'final chorus: everything in bloom, the door opens outward'],
+];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'morph-chain',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [4.0, 8.0], morphs: [], cues: {},
+  acts: [{ name: '1 Dawn', role: 'build', t0: 0, t1: 4 }, { name: '2 Chorus', role: 'gift', t0: 4, t1: 8 }, { name: '3 Bloom', role: 'gift', t0: 8, t1: 12 }],
+  board: [{ t: 2, title: 'dawn', sound: 'harp, rain', next: 'chorus' }, { t: 6, title: 'chorus', sound: 'choir', next: 'bloom' }, { t: 10, title: 'bloom', sound: 'full ensemble', next: 'loops' }],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;
