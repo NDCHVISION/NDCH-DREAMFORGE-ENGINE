@@ -1,0 +1,14 @@
+# Analysis-only dependencies for songmap.py. Install in their own venv, never in the app:
+#   python3 -m venv ~/.venvs/songmap && . ~/.venvs/songmap/bin/activate
+#   pip install -r scripts/songmap/requirements.txt
+#   pip install --no-deps allin1==1.1.0          # its natten pin only applies on macOS; natten_legacy.py covers it
+#   pip install --no-build-isolation natten==0.21.7 git+https://github.com/CPJKU/madmom
+# Tested 2026-11-30: Python 3.13, CPU only. A 5-minute song takes about 6 min for structure, plus the word pass.
+whisperx==3.8.6
+demucs
+huggingface-hub
+hydra-core
+omegaconf
+librosa
+matplotlib
+cython

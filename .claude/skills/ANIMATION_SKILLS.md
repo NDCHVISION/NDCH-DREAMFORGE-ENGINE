@@ -10,6 +10,15 @@ Which engine to reach for. Every one of them takes the song's binaural master as
 | `animate` | Cut paper, crosshatch ink, riso, sketchbook, or a style matched from references | Storybook worlds with real scene changes, 45–60 s Shorts | Free |
 | `huashu-art-motion` | Ink wash, woodblock, paper cut and 30+ art styles | Contemplative realms, animating a cover illustration | Free |
 
+## Timing comes from the song map
+
+Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut on downbeats (`nearestDownbeat`), change scene at the measured section boundaries (`sectionAt`), caption from the aligned lines (`linesBetween`). Never time a shot or a caption by ear or from the style prompt's BPM: Suno does not always hit it (Abundance was prompted at 92 BPM and measures 89.6). Lines the map marks `interpolated` are checked by ear before captions ship.
+
+## Directing
+
+- `cinematic-director`: the plan. Beat sheet, director's book, blocking, shot list with coverage, sound plan, edit timeline, continuity bible. Use it for every storyboard, built on the song map. It also plans Runway shots for the NDCH reels (prompts go to the owner first).
+- `video-shotcraft`: the recipe book. 124 Remotion shot cards (camera moves, reveals, transitions, type). Borrow shots for Remotion videos, title cards and hooks; never its audio.
+
 ## How to choose
 
 1. **Start from the song.** What world do the lyrics describe, and does it want a story (characters, scenes) or a mood (one evolving place)?

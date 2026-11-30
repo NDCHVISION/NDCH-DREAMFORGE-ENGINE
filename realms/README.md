@@ -68,6 +68,7 @@ Production does not follow that order. Songs are made whenever their takes are r
    - **Core Reboot** (7.83 Hz): calm responsiveness and listening
    - **Phoenix Coil** (2 Hz): emotional release
 7. **Hand off.** Each pick gets a folder under `tracks/` holding the song, `lyrics.txt`, `style.txt` and `SONG.md`.
+8. **Song map.** Run `scripts/songmap/songmap.py` on the master (not the binaural mix) to write `tracks/<id>/mv/songmap.json`: measured tempo, beats, downbeats, labelled sections and every lyric word's sung time. Every engine reads it; nobody estimates a timestamp. Setup and caveats: `scripts/songmap/README.md`.
 
 ## Labeling
 
