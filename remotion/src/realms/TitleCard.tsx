@@ -99,6 +99,18 @@ export const TitleCard: React.FC<Props> = ({
         paddingBottom: vertical ? '22%' : '8%',
       }}
     >
+      {realm.titleScrim ? (
+        // A busy picture plate (cut paper, glass, light beams) needs a soft pool behind the title so the small
+        // protocol lines stay readable; it is the realm's night colour, never black, and leaves with the title.
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: `radial-gradient(ellipse ${vertical ? '95% 42%' : '62% 62%'} at 50% ${vertical ? '39%' : '46%'}, ${hexA(realm.palette.night, realm.titleScrim)} 0%, ${hexA(realm.palette.night, realm.titleScrim * 0.8)} 55%, ${hexA(realm.palette.night, 0)} 100%)`,
+            opacity: kickerK,
+          }}
+        />
+      ) : null}
       {logo && (
         <Img
           src={logo}
@@ -198,4 +210,9 @@ export const TitleCard: React.FC<Props> = ({
       ))}
     </AbsoluteFill>
   );
+};
+
+const hexA = (hex: string, a: number) => {
+  const n = parseInt(hex.replace('#', ''), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 };

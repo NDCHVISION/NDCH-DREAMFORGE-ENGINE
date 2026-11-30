@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>REALMS 001 Abundance look test</title>
+<title>REALMS 001 Abundance</title>
 <style>
   html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
   body { display: flex; align-items: center; justify-content: center; }
-  canvas { height: min(100vh, calc(100vw * 9 / 16)); width: auto; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
+  canvas { max-height: 100vh; max-width: 100vw; display: block; cursor: pointer; }
 </style>
 </head>
 <body>
 <canvas id="c" width="1920" height="1080"></canvas>
 <script>
 // =====================================================================
-//  REALMS 001 ABUNDANCE: look-test stills in cut paper, 16:9 1920x1080. Three eras, one per look-test moment.
+//  REALMS 001 ABUNDANCE: the full song in cut paper, 15 setups. src/post.js renders 16:9 (1920x1080) or 9:16 (1080x1920).
 //  Captions and the NDCH flat mark are composited afterwards by the shared NDCH overlay (same caption law as Remotion),
 //  so both engines are judged on the art alone. No synthesized score: the track's binaural master is the only audio.
 // =====================================================================
 const FPS = 24, W = 1920, H = 1080;
 const BPM = 92, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
-const DURATION = 298.0;
+const DURATION = 298.3;   // the master runs 298.28 s
 const NFRAMES = Math.round(DURATION * FPS);
 const LOOP_T = NFRAMES / FPS;
 const SAFE = { top: 60, bottom: 60, right: 60 };
@@ -42,7 +42,7 @@ const ERAS = [   // timed to the word-aligned lyrics (realms/tracks/001_ABUNDANC
   ['door',      216.85,222.24,() => sceneOpenDoor(),   'build: the door swings outward', 'strings and choir swell'],
   ['bloom',     222.24,263.67,() => sceneBloom(),      'final chorus: everything in bloom, the field beyond', 'key change, full ensemble'],
   ['seeds',     263.67,286.0, () => sceneSeeds(),      'outro: seeds in open hands (close-up)', 'harp and guitar fade'],
-  ['end',       286.0, 298.0, () => sceneEnd(),        'end: one sunflower, then back to the dawn glass', 'single voice'],
+  ['end',       286.0, 298.3, () => sceneEnd(),        'end: one sunflower, then back to the dawn glass', 'single voice'],
 ];
 const BOARD_T = [5, 37, 48, 62, 90, 118, 132, 140, 160, 184, 208, 219, 240, 270, 292];
 const ERA_LIST = ERAS.map(([k, t0, t1, f]) => [t0, t1, f]);
@@ -52,7 +52,7 @@ const TIMELINE = {
   format: 'morph-chain',
   shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
   cuts: ERAS.slice(1).map((e) => e[1]), morphs: [], cues: {},
-  acts: [{ name: '1 Dawn', role: 'build', t0: 0, t1: 72.56 }, { name: '2 Growing', role: 'gift', t0: 72.56, t1: 216.85 }, { name: '3 Bloom', role: 'gift', t0: 216.85, t1: 298 }],
+  acts: [{ name: '1 Dawn', role: 'build', t0: 0, t1: 72.56 }, { name: '2 Growing', role: 'gift', t0: 72.56, t1: 216.85 }, { name: '3 Bloom', role: 'gift', t0: 216.85, t1: 298.3 }],
   board: ERAS.map(([k, t0, t1, f, title, sound], i) => ({ t: BOARD_T[i], title, sound, next: i + 1 < ERAS.length ? ERAS[i + 1][0] : 'loops to the dawn' })),
   narration: [],
 };

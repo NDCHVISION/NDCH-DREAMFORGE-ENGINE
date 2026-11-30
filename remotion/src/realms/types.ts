@@ -67,8 +67,21 @@ export type RealmConfig = {
     hook?: { start: number; end: number; fade: number; gainDb?: number };
     shortFade?: number;
   };
-  // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night).
-  world?: 'dawn' | 'lighthouse';
+  // The painted world: 'dawn' (default, hills and a sunrise) or 'lighthouse' (a tower on a headland at night), or
+  // 'video': a picture plate drawn elsewhere (e.g. the animate cut-paper engine), one for 16:9 and one for 9:16,
+  // with its own setups and dissolves. The template then adds only the captions, the flat mark and the title card.
+  world?: 'dawn' | 'lighthouse' | 'video';
+  // world 'video': the plates, repo-relative in realm.json (realms-prep copies them to public/ and rewrites the paths).
+  plates?: { full: string; vertical: string };
+  // world 'video': how bright the picture is behind the captions, 0..1 (default 1: the deepest caption pool).
+  plateBright?: number;
+  // Frames per second: 30 (default) or 24, to match a plate drawn at 24. Delivery is 24 or 30 fps only.
+  fps?: 24 | 30;
+  // When the hero title card on the full and vertical versions lifts away (song seconds). Default: 9 s before the
+  // first sung line, and never under 6 s.
+  titleExit?: number;
+  // Opacity (0 to 1) of a soft pool of palette.night behind the hero title, for a busy picture plate.
+  titleScrim?: number;
   images: { file: string; from?: number; to?: number }[]; // optional plates; none = the painted landscape
   look?: Look;
   // Which brand colours lead this realm (documentation for the palette above; the palette is what renders).

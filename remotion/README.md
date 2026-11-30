@@ -48,6 +48,13 @@ What it does:
   caption weight and case, and how each frame is staged (`vertical`/`landscape`: horizon, sun position, caption
   height). The 9:16 is staged for its own frame, never cropped: a lower horizon and the words in the open sky
   above the hills, clear of the road and the platform buttons.
+- **Or a rendered picture plate** (`realm.json` `"world": "video"`), for a realm drawn somewhere else, such as
+  001 Abundance, which is cut paper from the animate skill. Set `plates: {full, vertical}` to the two picture-only
+  MP4s (repo-relative; prep copies them into `public/realms/`), `fps` to the plates' rate (24 or 30), and
+  optionally `plateBright` (0 to 1, how bright the plate reads, which deepens the soft pool behind the captions)
+  and `titleExit` (seconds the title card holds). Captions, the flat mark, the title card or corner tag and the
+  loop crossfade are laid over the plate; the dawn world, its transitions and image plates are not drawn. The
+  plate brings its own staging, so the 9:16 plate must be staged for 9:16 too, never a crop of the 16:9.
 - **Tailored transitions** at every section change (0.5 to 0.8 s, never black): dawn-breath into the first verse,
   ink-wash into later verses, road-light into a pre-chorus, sunburst into a chorus, drift into a break,
   breath-out into the bridge, impact on the final chorus, settle into the outro.
@@ -110,7 +117,7 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
    reels, which render their own window: `npm run realms:cut3m -- out/NNN_cut3m_master.mp4 --crf=12 --props=…`
    and `npm run realms:hook -- out/NNN_hook_master.mp4 --crf=12 --props=…`. Frame one already shows the sung
    hook line with motion; the series tag sits small in the top-left corner, and the last frames fade back into
-   frame one (never black). Everything renders at 30 fps (24 is the only other rate allowed).
+   frame one (never black). Everything renders at 30 fps unless `realm.json` sets `"fps": 24` (the only other rate allowed).
 7. **Finish each file** with the release audio:
    `node scripts/realms-mux.mjs NNN_NAME <full|vertical|cut3m|hook|short> <master>.mp4 <mix>.wav <stem>_<youtube|vertical|cut3m|hook|short>.mp4`,
    where `<stem>` is the mix's file name without `.wav` (`realms/README.md`, Labeling). For `cut3m` and `hook`
