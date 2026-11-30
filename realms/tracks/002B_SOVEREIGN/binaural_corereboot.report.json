@@ -1,0 +1,95 @@
+{
+  "song": "realms/tracks/002_SOVEREIGN/songs/sovereign_159e6d2d_7m05.flac",
+  "out": "(trial, not committed)",
+  "bed": "(trial, not committed)",
+  "spec": {
+    "beat_hz": 7.83,
+    "base_hz": 246.942,
+    "left_hz": 246.942,
+    "right_hz": 254.772,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": true,
+    "source": "protocol Core Reboot"
+  },
+  "key": {
+    "detected": {
+      "tonic": 2,
+      "mode": "major",
+      "name": "D major",
+      "score": 0.5420169010905896,
+      "runner_up": "G major",
+      "margin": 0.12214971854526607
+    },
+    "protocol_base_hz": 250,
+    "locked_to": "B3 (246.942 Hz)"
+  },
+  "duration_s": 424.76,
+  "song_lufs": -15.7,
+  "bed_target_lufs": -33.7,
+  "bed_lufs": -33.7,
+  "mix_lufs": -15.7,
+  "mix_true_peak_dbtp": -2.8,
+  "song_true_peak_dbtp": -2.9,
+  "measured": {
+    "bed_left_hz": 246.942,
+    "bed_right_hz": 254.772,
+    "null_left_hz": 246.942,
+    "null_right_hz": 254.772,
+    "null_beat_hz": 7.83,
+    "null_cross_db": -161.2587
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "246.942 Hz (spec 246.942)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "254.772 Hz (spec 254.772)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "246.942 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "254.772 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "7.83 Hz (spec 7.83)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -161.3 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed 0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-33.7 LUFS (target -33.7, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-15.7 \u2192 -15.7 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -2.8 dBTP (song -2.9)"
+    }
+  ],
+  "ok": true
+}

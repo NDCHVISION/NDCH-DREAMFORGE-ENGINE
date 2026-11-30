@@ -1,6 +1,6 @@
-# REALMS 002 · SOVEREIGN ("I Belong to Myself")
+# REALMS 002 · SOVEREIGN ("I Am Sovereign")
 
-> **Release slot 002.** Do not post until 001 is released. Every title card, file and caption says 002. See `realms/README.md` → Release order.
+> **Release slot 002.** Produced ahead of its turn. Do not post until 001 is released. Every title card, file and caption says 002. See `realms/README.md` → Release order.
 
 > **Binaural:** Core Reboot · L 246.942 Hz / R 254.772 Hz · 7.83 Hz beat (theta) · bed 18 LU under the song · headphones only
 
@@ -8,46 +8,42 @@
 
 | | |
 | --- | --- |
-| Suno take | [`159e6d2d-9004-4ecc-8bf9-7e45dd61ce65`](https://suno.com/song/159e6d2d-9004-4ecc-8bf9-7e45dd61ce65) |
-| Title in Suno | CHATGPT SOVEREIGN REALM. **The owner's final choice, 2026-11-29.** It replaces the earlier pick, PERP take `e645755b` (PR #248). |
-| File | `songs/sovereign_159e6d2d_7m05.flac`: lossless FLAC of the Suno WAV, 48 kHz, 16-bit stereo. Its decoded PCM matches the WAV exactly (md5 `20c8080a…`). |
-| Length | 7:04.8 |
-| Loudness | -15.7 LUFS, LRA 5.7, peak -2.9 dBFS |
-| Tempo / key | 78 BPM (style text); detected D major (the style asks for Dorian harmonies) |
-| Score | 78.9 / 100: 89% of the lyrics heard, hook lands, no dropouts. It loses points for length and for its ending. |
-| Flavor | 0.54, among the highest in the series |
+| Suno take | [`e645755b-eb1c-4e9e-a530-9f4b7e3f182a`](https://suno.com/song/e645755b-eb1c-4e9e-a530-9f4b7e3f182a) |
+| Title in Suno | PERP SOVEREIGN REALM. Owner's pick, 2026-11-29: "PERP 1", chosen over the scorer's suggestion of `6cd7c095`. |
+| File | `songs/sovereign_e645755b_5m23.flac`: lossless FLAC of the Suno WAV, 48 kHz, 16-bit stereo. Its decoded PCM matches the WAV exactly (md5 `57abbbf0…`). |
+| Length | 5:23.2 |
+| Loudness | -15.1 LUFS, LRA 8.7, peak -2.6 dBFS |
+| Tempo / key | 68 BPM; detected A minor (the style text asks for a D Dorian cello drone, which uses the same notes) |
+| Score | 85.8 / 100: 96% of the lyrics heard, hook lands, 0.4 s of total dropout, soft ending (-9.7 dB tail) |
+| Flavor | 0.43 |
 
-The lyric sheet is in `lyrics.txt` and the Suno style text is in `style.txt`. They are the ChatGPT package, which differs from the Perplexity one.
+The lyric sheet is in `lyrics.txt` and the Suno style text is in `style.txt`.
 
-The hook is "I belong to myself / … / My mind is my own, my time is my own".
+The hook is "I am sovereign in my own house / Quiet hands and a steady mind".
 
-## Known issue: the take is cut off at the end
-
-Suno stopped at 7:05, in the middle of the post-chorus. The last sung words are "Sovereign… the ocean—" (7:01). The rest of the post-chorus and the whole outro on the lyric sheet were never sung.
-
-- **Every version must end with a fade,** so the cut-off is not heard. See `DUET_ORDERS.md`.
-- **Captions stop at the final chorus.** Do not caption lyrics that are not in the audio.
+Of the 12 takes (6 Perplexity, 6 ChatGPT), the ChatGPT ones ran 7:03–7:19, too long for the series.
 
 ## Binaural bed: Core Reboot (chosen 2026-11-29)
 
-**Protocol: Core Reboot.** Left 246.942 Hz, right 254.772 Hz, a 7.83 Hz beat, mixed 18 LU under the song. The owner approved Core Reboot for Sovereign, and it was re-run on this take.
+**Protocol: Core Reboot.** Left 246.942 Hz, right 254.772 Hz, a 7.83 Hz beat, mixed 18 LU under the song. The owner approved it.
 
-- **Why this protocol.** Core Reboot's listed effect is "calm responsiveness and listening" (see `lib/binaural.ts`). This lyric says it directly: "I can listen before speaking", "I listen with care", "I choose my response".
-- **Key lock.** The song's key was detected as D major, so the 250 Hz base was moved to B3 (246.942 Hz), a note in the scale. These are the same tones as the earlier take.
+- **Why this protocol.** The song is about steadiness and release ("I do not chase it", "breathe in, slow", "what is not, I let it go"), Core Reboot's listed effect is "calm responsiveness and listening" (see `lib/binaural.ts`), the steady, responsive state the song describes. The slow theta beat sits under the 68 BPM heartbeat pulse. It also gives the series range, since Genesis uses DreamForge.
+- **Key lock.** The song's key was detected as A minor, so the 250 Hz base was moved to B3 (246.942 Hz), a note in the scale. That is why the tones differ slightly from the protocol's nominal 250 / 257.83 Hz.
+- **DreamForge** (L 293.7 / R 302.7 Hz, 9 Hz) was also trialled and passed every check. It was not chosen.
 - **Trial result (2026-11-29).** Every check passed:
   - tones exact
-  - right tone in the left ear at -161 dB, so the ears stay separate
+  - right tone in the left ear at -163 dB, so the ears stay separate
   - mix = song + bed
-  - bed at -33.7 LUFS
-  - song loudness kept (-15.7 LUFS)
-  - true peak -2.8 dBTP
+  - bed at -33.1 LUFS
+  - song loudness kept (-15.1 → -15.0 LUFS)
+  - true peak -2.6 dBTP
 
   The full report is in `binaural_corereboot.report.json`.
 
 Rebuild the mix and rename it with the label stem:
 
 ```sh
-npm run freq:binaural -- --protocol "Core Reboot" realms/tracks/002_SOVEREIGN/songs/sovereign_159e6d2d_7m05.flac --out renders/realms
+npm run freq:binaural -- --protocol "Core Reboot" realms/tracks/002_SOVEREIGN/songs/sovereign_e645755b_5m23.flac --out renders/realms
 mv renders/realms/TEST_Core_Reboot_binaural.wav renders/realms/REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural.wav
 ```
 

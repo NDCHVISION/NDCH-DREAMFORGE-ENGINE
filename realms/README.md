@@ -14,14 +14,16 @@ Production does not follow that order. Songs are made whenever their takes are r
 2. **The number always matches the realm.** Genesis is 004 in every title card, file name, caption, playlist position and post, whenever it is produced. Never renumber to match production order.
 3. **Title cards, file stems and copy all use this number.** Example: `NDCH REALMS · 004`, `REALMS_004_GENESIS_…`.
 4. **The full-series playlist runs in this order,** with the bonus (013) last.
-5. When a realm is posted, put its date in the **Released** column below.
+5. **A realm can have more than one song.** Extra songs take a letter (002B, 002C) and post right after their number, in letter order, before the next number. The first song keeps the plain number.
+6. When a realm is posted, put its date in the **Released** column below.
 
 ### Status (updated 2026-11-29)
 
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **001** | Abundance | ✅ 2026-11-29 | — | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
-| 002 | Sovereign | ✅ 2026-11-29 (take changed to `159e6d2d`) | — | — | Hold until 001 is released. |
+| 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
+| 002B | Sovereign, second song ("I Belong to Myself") | ✅ 2026-11-29 | — | — | Posts after 002, before 003. Take `159e6d2d`. |
 | 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
 | 005 | Mastery | — | — | — | Waiting for the owner's pick. |
@@ -81,7 +83,8 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | # | Realm | Binaural | Left / right | Beat |
 | --- | --- | --- | --- | --- |
 | 001 | Abundance | DreamForge | 293.665 / 302.665 Hz (key-locked to A# major) | 9 Hz (alpha) |
-| 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to D major) | 7.83 Hz (theta) |
+| 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to A minor) | 7.83 Hz (theta) |
+| 002B | Sovereign (second song) | Core Reboot | 246.942 / 254.772 Hz (key-locked to D major) | 7.83 Hz (theta) |
 | 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
 
 ## Picks (2026-11-28)
@@ -89,7 +92,8 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | # | Realm | Take | Length | Score | Lyrics heard | Flavor | Note |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 001 | Abundance | `aade0467` | 4:58 | 90.4 | 99% | 0.43 | owner's favourite (PERP); binaural DreamForge; series opener; see `tracks/001_ABUNDANCE` |
-| 002 | Sovereign | `159e6d2d` | 7:05 | 78.9 | 89% | 0.54 | owner's final choice (ChatGPT take; replaces `e645755b`); binaural Core Reboot; cut off at the end, so every version fades; see `tracks/002_SOVEREIGN` |
+| 002 | Sovereign | `e645755b` | 5:23 | 85.8 | 96% | 0.43 | owner's pick (PERP 1); binaural Core Reboot; see `tracks/002_SOVEREIGN` |
+| 002B | Sovereign | `159e6d2d` | 7:05 | 78.9 | 89% | 0.54 | owner's second Sovereign pick (ChatGPT take); binaural Core Reboot; cut off at the end, so every version fades; see `tracks/002B_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
