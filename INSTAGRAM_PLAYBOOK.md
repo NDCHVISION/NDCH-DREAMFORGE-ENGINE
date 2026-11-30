@@ -2,6 +2,8 @@
 
 These rules come from the account's own numbers (`posts/instagram/baseline_*.json`, first captured 2026-11-25). Re-capture monthly and update this file when the numbers say something new.
 
+> **Priorities first:** `GROWTH_PLAYBOOK.md` (Nov 29 audit of Instagram and Facebook) sets what to fix first: the first 3 seconds, sends, the profile, and one post per idea. Where the two differ, it wins.
+
 ## Where we are (30 days to Nov 24)
 
 - **Views:** 376 views from 252 viewers. 71% were non-followers, so Instagram is already showing the work to new people.
