@@ -1,6 +1,6 @@
-# Growth playbook: Instagram and Facebook
+# Growth playbook: Instagram, Facebook, TikTok and YouTube
 
-Why NDCH isn't growing yet, what to change, and how to measure it. Built from the account's own insights (read Nov 29, 2026), Meta's own guidance and a peer benchmark. `INSTAGRAM_PLAYBOOK.md` holds the per-post routine; this file sets the priorities above it. Where the two disagree, this file wins.
+Why NDCH isn't growing yet, what to change, and how to measure it. Built from each account's own insights (Instagram and Facebook read Nov 29, 2026; TikTok and YouTube read Nov 30, 2026), each platform's own guidance and a peer benchmark. `INSTAGRAM_PLAYBOOK.md` holds the per-post routine; this file sets the priorities above it. Where the two disagree, this file wins.
 
 ## Where we are (28 days, Nov 1 to 28, 2026)
 
@@ -14,7 +14,15 @@ Why NDCH isn't growing yet, what to change, and how to measure it. Built from th
 | Saves | 1 (FREQ 001) | n/a |
 | Link clicks | 0 | 0 |
 
-Raw numbers: `posts/instagram/baseline_2026-11-29.json`.
+| | TikTok @ndchvision | YouTube @NDCH-v9b |
+| --- | --- | --- |
+| Followers or subscribers | 429 (net −1) | 9 (+2) |
+| Views | 575 (down 83% on the 28 days before) | 132 (127 from Shorts) |
+| Holds attention | 1.7 to 6.3 s average watch; most viewers leave at 0:01 | 35% of Shorts views stayed to watch |
+| Where views come from | For You 89.5%, search 0.7% | Shorts feed 51%, search 7% |
+| Profile | Name "YNDCH", no keywords, no link | Auto handle, no links, features off-brand channels |
+
+Raw numbers: `posts/instagram/baseline_2026-11-29.json` (Instagram and Facebook) and `posts/instagram/baseline_tiktok_youtube_2026-11-30.json`.
 
 ## Diagnosis
 
@@ -68,6 +76,25 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - Post reels natively in Business Suite. Check that each cross-post plays as a video on the page.
 - Ask the page assistant (in the dashboard) one question a week: why did this reel's 3-second views drop?
 
+### TikTok
+TikTok is where reach already happened (AXIOM 2.7K views, Forged in the Dark 8.4K), and where it was lost: both held viewers about 2 seconds on a 40 s video, 0.2 to 0.4% watched to the end, and the next posts got 30 to 116 views. TikTok names finishing a video as a strong signal and says follower count and past hits are not direct factors, so each post starts from zero on its own hold.
+- **The Hook rules above apply first.** TikTok's retention chart drops at 0:01 on every post read; the first frame decides everything.
+- **Target:** average watch time at least 30% of length and "Watched full video" above 5%. Trial a 15 to 25 s cut of the next film before any other change.
+- **Name and bio:** display name `NDCH | Stoic Films` (searchable words, not "YNDCH"); bio line with the words people search ("stoic", "affirmations", "discipline"). Search is 0.7% of views today, yet "forged in the dark" already brings 9% of that video's views.
+- **Link:** a clickable website link needs 1,000 followers on a personal account (we have 429). A Business account may unlock it sooner but limits trending sounds; NDCH uses its own audio, so the cost is low. Until then, write ndchvision.com as plain text in the bio.
+- **Captions:** one or two sentences, the idea first, then at most 5 hashtags. NVS_011 and NVS_012 ran far longer.
+- **Pins:** keep AXIOM and Forged in the Dark (they earned the follows); swap the third for the newest post that beats them on average watch.
+- **Shares:** TikTok's 91 shares (86 on PRESENCE from 30 views) don't match its views and are likely our own cross-posting. Don't treat them as a signal.
+
+### YouTube
+Shorts are the channel: 127 of 132 views. Only 35% of them stayed past the first seconds; creator-reported norms put healthy at about 60 to 70% (no official YouTube benchmark exists). Long-form FREQ 001 got 9 impressions, so YouTube hasn't tested it yet.
+- **The Hook rules above apply first.** Target: stayed to watch 60% or more.
+- **Titles:** the hook line, in searchable words, before the number and hashtags. Today's "### | WORD 🧭 #philosophy" form gives search nothing to match.
+- **Handle:** replace the auto handle `@NDCH-v9b` with a clean one (e.g. `@ndchvision` if free), so it matches the other platforms.
+- **Channel page:** add ndchvision.com under Links, and remove the Finance, Luxury and Tech channels from "More from NDCH". They send viewers away from the brand.
+- **Long-form:** finish phone verification so custom thumbnails work; then each FREQ video gets a title and thumbnail that match what plays in its first 30 seconds (YouTube's own advice for keeping viewers past the intro).
+- **Link each Short to its full video** (FREQ Short to the FREQ track), so Shorts viewers have somewhere to go.
+
 ## Measure
 
 Log every reel in `posts/instagram/REEL_STATS.md` at 24 h and 72 h, as now. The four numbers that decide:
@@ -78,6 +105,13 @@ Log every reel in `posts/instagram/REEL_STATS.md` at 24 h and 72 h, as now. The 
 4. **Follows per week:** today it's about 0.
 
 Change one variable at a time (hook, length or caption), so each test says something.
+
+For TikTok and YouTube, log the same post at 72 h with:
+
+5. **TikTok average watch time as % of length:** target 30% or more, and "Watched full video" above 5%. AXIOM held about 5% and 0.4%.
+6. **TikTok new followers per post:** the last five posts earned 0.
+7. **YouTube Shorts stayed to watch:** target 60% or more; today it's 35%.
+8. **YouTube subscribers per 100 engaged views:** today about 3.
 
 ## Tools
 
@@ -104,7 +138,18 @@ Ranked by usefulness; none installed yet:
 - Emplifi, collabs (Sep 15, 2026): https://emplifi.io/resources/instagram-collaborations-boost-organic-engagement/
 - Meta Instagram API changelog: https://developers.facebook.com/docs/instagram-platform/changelog
 
+- TikTok, how it recommends videos (Jun 18, 2020): https://newsroom.tiktok.com/en-us/how-tiktok-recommends-videos-for-you/
+- TikTok recommendation system: https://www.tiktok.com/transparency/recommendation-system/?lang=hi
+- YouTube, content performance (stayed to watch, engaged views): https://support.google.com/youtube/answer/12220281?hl=en
+- YouTube, audience retention and key moments: https://support.google.com/youtube/answer/9314415
+- Buffer, TikTok bio link (Dec 9, 2025): https://buffer.com/library/how-to-put-a-link-in-tiktok-bio/
+- Stan, TikTok link requirements (Sep 16, 2026): https://stan.store/blog/tiktok-link-bio-requirements-2026-guide/
+- Vidpal, Shorts retention norms (Oct 23, 2026): https://www.vidpal.ai/blog/good-retention-rate-for-youtube-shorts-benchmarks-2026
+
 ### Low confidence
+- TikTok business-account link access: Buffer says it needs proof of business registration under 1,000 followers; Stan says it comes regardless of followers. Check in the app before switching.
+- The Shorts 60 to 70% norm is creator-reported, not YouTube's.
+- TikTok and YouTube peer numbers weren't measured first-hand; the Dec 2 critique round should add them.
 - Mosseri's 2026 order of metrics (sends per reach, then likes per reach, then watch time) comes from a secondary write-up.
 - Peer follower counts are third-party estimates.
 - Peer hooks and lengths are unverified; the critique round planned for Dec 2 checks them first-hand.
