@@ -39,7 +39,7 @@ test('REALMS: binaural line, hashtags everywhere, no hearts, no cadence promises
   assert.equal(findPost([...loadPosts(), ...realms], 'realms 4')?.title, 'GENESIS');
   const p = structuredClone(realms.find((r) => r.title === 'GENESIS')!); // the tamper below edits Genesis's own beat line
   assert.deepEqual(validatePost(p), []);
-  p.platforms.instagram.caption = p.platforms.instagram.caption.replace('💪', '❤️').replace('DreamForge binaural · 9 Hz alpha', 'binaural');
+  p.platforms.instagram.caption = p.platforms.instagram.caption.replace('💪', '❤️').replace('Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha)', 'binaural');
   p.platforms.tiktok.caption = p.platforms.tiktok.caption.replace(/ #.*/, ' New realm every week.');
   p.platforms.facebook.description += ' It may ease anxiety.';
   const errs = validatePost(p);
@@ -158,4 +158,15 @@ test('no heart emojis anywhere in post copy (use 💪)', () => {
     }
   }
   assert.deepEqual(offenders, []);
+});
+
+test('REALMS 002B: a lettered second take is a valid id and findPost finds it', () => {
+  const realms = loadPosts(REALMS_DIR);
+  const base = findPost(realms, 'realms 2')!;
+  const b = { ...base, posting: '002B' } as ReelPost;
+  assert.deepEqual(validatePost(b).filter((e) => /posting/.test(e)), []);
+  for (const q of ['realms 002B', 'REALMS 2b', 'realms002b', 'realms_002B']) assert.equal(findPost([...realms, b], q), b, q);
+  assert.equal(findPost([...realms, b], 'realms 2'), base);           // 002 stays its own track
+  assert.equal(validatePost({ ...b, posting: '002b' }).some((e) => /posting must be/.test(e)), true);
+  assert.equal(validatePost({ ...b, posting: '02B' }).some((e) => /posting must be/.test(e)), true);
 });

@@ -97,14 +97,23 @@ export function loadPosts(dir = POSTS_DIR): ReelPost[] {
     .map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')) as ReelPost);
 }
 
-/** Find a reel by posting number ("26", "026") or title ("inventory"); "freq 1" / "freq001" finds a FREQ track. */
+/** A posting id: three digits, optionally followed by one capital letter for a second take beside the first ("002B"). */
+export const POSTING_ID = /^\d{3}[A-Z]?$/;
+
+/** The number part of a posting id ("002B" → 2). */
+export const postingNumber = (posting: string | undefined) => parseInt(posting ?? '', 10);
+
+/** "2", "02", "002" → "002"; "2b", "002B" → "002B". */
+const normPosting = (n: string) => n.replace(/^(\d{1,3})([a-z]?)$/i, (_, d: string, l: string) => d.padStart(3, '0') + l.toUpperCase());
+
+/** Find a reel by posting number ("26", "026", "002B") or title ("inventory"); "freq 1" / "freq001" finds a FREQ track, "realms 2b" a REALMS one. */
 export function findPost(posts: ReelPost[], query: string): ReelPost | undefined {
   const q = query.trim().toLowerCase();
-  const fq = q.match(/^freq[\s_-]*(\d{1,3})$/);
-  if (fq) return posts.find((p) => p.series === 'freq' && p.posting === fq[1].padStart(3, '0'));
-  const rq = q.match(/^realms?[\s_-]*(\d{1,3})$/);
-  if (rq) return posts.find((p) => p.series === 'realms' && p.posting === rq[1].padStart(3, '0'));
-  return posts.find((p) => (!p.series && p.posting === q.padStart(3, '0')) || [p.title.toLowerCase(), p.title.toLowerCase().replace(/^the /, '')].includes(q));
+  const fq = q.match(/^freq[\s_-]*(\d{1,3}[a-z]?)$/);
+  if (fq) return posts.find((p) => p.series === 'freq' && p.posting === normPosting(fq[1]));
+  const rq = q.match(/^realms?[\s_-]*(\d{1,3}[a-z]?)$/);
+  if (rq) return posts.find((p) => p.series === 'realms' && p.posting === normPosting(rq[1]));
+  return posts.find((p) => (!p.series && p.posting === normPosting(q)) || [p.title.toLowerCase(), p.title.toLowerCase().replace(/^the /, '')].includes(q));
 }
 
 /** Distinct hashtags; platforms treat #Focus and #focus as one tag, so they count once. */
@@ -133,7 +142,7 @@ export const REALMS_LISTENING_NOTE = FREQ_LISTENING_NOTE.replace('FREQ is music'
 /** The listening note a post must carry, or undefined if its series or number is exempt. */
 export function listeningNote(p: Pick<ReelPost, 'series' | 'posting'>): string | undefined {
   if (p.series === 'realms') return REALMS_LISTENING_NOTE;
-  if (p.series === 'freq' && Number(p.posting) >= FREQ_NOTE_FROM) return FREQ_LISTENING_NOTE;
+  if (p.series === 'freq' && postingNumber(p.posting) >= FREQ_NOTE_FROM) return FREQ_LISTENING_NOTE;
   return undefined;
 }
 
@@ -150,7 +159,7 @@ export const FREQ_CLAIM_WORDS = /\b(heal(s|ing)?|cure[sd]?|immun\w*|trauma|cells
 export const FREQ_SIGNATURE = { open: "Today's frequency:", close: 'Headphones on. Say it back.' };
 export const FREQ_SERIES_INTRO = /the reels change how you see/i;
 function freqSignatureIssues(p: ReelPost, where: string): string[] {
-  if (p.series !== 'freq' || Number(p.posting) < 2) return [];
+  if (p.series !== 'freq' || postingNumber(p.posting) < 2) return [];
   const out: string[] = [];
   for (const [plat, key] of [['youtube', 'description'], ['instagram', 'caption'], ['facebook', 'description'], ['tiktok', 'caption']] as const) {
     const v = p.platforms?.[plat]?.[key];
@@ -177,7 +186,7 @@ function validateFreq(p: ReelPost, where: string): string[] {
       const name = p.series === 'realms' ? 'REALMS' : 'FREQ';
       if (v && !v.includes(note)) errs.push(`${where}: ${plat}.${key} must carry the ${name} listening note word for word (${name}_LISTENING_NOTE)`);
     }
-  if (Number(p.posting) < 2 && !p.binaural) return errs;
+  if (postingNumber(p.posting) < 2 && !p.binaural) return errs;
   errs.push(...validateBinaural(p.binaural, `${where}: binaural`));
   for (const [plat, key] of [['youtube', 'description'], ['instagram', 'caption']] as const) {
     const v = p.platforms?.[plat]?.[key];
@@ -253,7 +262,7 @@ function validateNotRepeated(p: ReelPost, where: string, log: PostedIG[]): strin
 export function validatePost(p: ReelPost, fileName?: string): string[] {
   const errs: string[] = [];
   const where = fileName ?? `${p.posting}_${p.title}`;
-  if (!/^\d{3}$/.test(p.posting ?? '')) errs.push(`${where}: posting must be three digits`);
+  if (!POSTING_ID.test(p.posting ?? '')) errs.push(`${where}: posting must be three digits, optionally with one capital letter (002B)`);
   if (!/^[A-Z][A-Z0-9 ']*$/.test(p.title ?? '')) errs.push(`${where}: title must be uppercase`);
   const expected = `${p.posting}_${p.title.replace(/'/g, '').replace(/ /g, '_')}.json`;
   if (fileName && fileName !== expected) errs.push(`${where}: file name should be ${expected}`);

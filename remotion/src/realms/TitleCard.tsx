@@ -157,10 +157,11 @@ export const TitleCard: React.FC<Props> = ({
       >
         {realm.realm}
       </div>
-      {realm.subtitle && (
+      {realm.subtitle?.split('\n').map((line, i) => (
         <div
+          key={i}
           style={{
-            marginTop: vertical ? 30 : 24,
+            marginTop: i ? (vertical ? 8 : 6) : vertical ? 30 : 24,
             color: realm.palette.hook ?? theme.colors.gold,
             fontWeight: 700,
             fontSize: vertical ? 30 : 26,
@@ -170,9 +171,9 @@ export const TitleCard: React.FC<Props> = ({
             whiteSpace: 'nowrap',
           }}
         >
-          {realm.subtitle}
+          {line}
         </div>
-      )}
+      ))}
     </AbsoluteFill>
   );
 };
