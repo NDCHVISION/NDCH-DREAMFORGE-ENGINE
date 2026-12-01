@@ -2,26 +2,27 @@
 
 Draft. Nothing here is scheduled or posted until you say yes for each date.
 
-**Cadence:** one track a week, Mondays at 7:00 AM CT, on YouTube (full 16:9 + Short), Instagram, TikTok and Facebook at the same time. Monday morning suits an affirmation you carry into the week, and one steady slot lets people expect it. LinkedIn stays occasional (002 only for now). Dates sit in each post's `schedule`, so `npm run posts` shows them.
+**Cadence (internal, never posted), from Dec 1, 2026:** three releases a week at 7:00 AM CT: **FREQ on Mondays and Fridays, REALMS on Wednesdays**, each on YouTube (full 16:9 + Short), Instagram, TikTok and Facebook at the same time. REALMS takes the Wednesday slot from 001 Abundance on Dec 9, in its fixed release order. Christmas Day and New Year's Day (both Fridays) are left empty. Dates sit in each post's `schedule`, and `posts/POST_KIT.md` opens with the full release calendar across every series.
 
-**Midweek clip:** each track comes back on Thursday at 11:00 AM CT as its 59-second cut on Instagram, TikTok and Facebook. Dates, copy and the checklist are in [MIDWEEK.md](MIDWEEK.md).
+**Trade-off of the faster pace:** FREQ runs through Jan 11 instead of Feb 8, so the themed dates of the old weekly plan are gone (008 MY VOICE MATTERS is no longer on Martin Luther King Jr. Day, and 010 I LOVE THE SKIN I'M IN no longer opens Black History Month). The copy never named those dates, so nothing posted changes.
 
-**Why this order:** strongest and shortest songs first, then dates that fit the theme: rest over the holidays (004, 005), a purposeful start to the year (006), follow-through in week two when resolutions stall (007), My Voice Matters on Martin Luther King Jr. Day (008), and I Love the Skin I'm In on the first day of Black History Month (010).
-
-My Own Time was checked and left out: it's a story song with verses, not a one-line affirmation.
+**Midweek clip: retired.** With three releases a week, a Thursday repost of the same week's song would only compete with them. Thursdays stay with the Dreamforge film backlog on Facebook at 11:00 AM.
 
 | FREQ | Date | Title | Song (Suno take) | Length | Protocol | Location |
 | --- | --- | --- | --- | --- | --- | --- |
 | 002 | Tue Dec 1, 2026 (TikTok Mon Nov 30) | [MASTER MY FOCUS](../posts/freq/002_MASTER_MY_FOCUS.json) | Master My Focus (`22ef6eba`) | 3:37 | Lucid Commander · 14.5 Hz | Shaolin Temple |
+| 002 VISUAL | Fri Dec 4, 2026: Instagram Trial Reel + YouTube only (PR #268) | MASTER MY FOCUS // VISUAL | same take | 3:37 | Lucid Commander · 14.5 Hz | Shaolin Temple |
 | 003 | Mon Dec 7, 2026 | [I TRUST MY JUDGMENT AND MY INSTINCTS](../posts/freq/003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS.json) | I Trust My Judgment and My Instincts (`914ea1c7`) | 3:21 | DreamForge · 9 Hz | Walden Pond State Reservation |
-| 004 | Mon Dec 21, 2026 | [I TAKE CARE OF MYSELF](../posts/freq/004_I_TAKE_CARE_OF_MYSELF.json) | I Take Care of Myself (`ce3b7230`) | 3:45 | Core Reboot · 7.83 Hz | Roman Baths, Bath |
-| 005 | Mon Dec 28, 2026 | [I PRIORITIZE MYSELF](../posts/freq/005_I_PRIORITIZE_MYSELF.json) | I Prioritize Myself (`ed6bb245`) | 3:13 | DreamForge · 9 Hz | Machu Picchu |
-| 006 | Mon Jan 4, 2027 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
-| 007 | Mon Jan 11, 2027 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](../posts/freq/007_I_FOLLOW_THROUGH_ON_WHAT_I_COMMIT_TO.json) | I Follow Through on What I Commit To (`13eb52cb`) | 3:30 | Lucid Commander · 14.5 Hz | Brooklyn Bridge |
-| 008 | Mon Jan 18, 2027 | [MY VOICE MATTERS](../posts/freq/008_MY_VOICE_MATTERS.json) | My Voice Matters, and I Use It with Confidence (`f5c14352`) | 3:32 | NeuroBlade · 16 Hz | Lincoln Memorial |
-| 009 | Mon Jan 25, 2027 | [CONNECT WITH EASE](../posts/freq/009_CONNECT_WITH_EASE.json) | Connect with Ease (`4fe4e2af`) | 3:34 | DreamForge · 9 Hz | Golden Gate Bridge |
-| 010 | Mon Feb 1, 2027 | [I LOVE THE SKIN I'M IN](../posts/freq/010_I_LOVE_THE_SKIN_IM_IN.json) | I Love the Skin I'm In (`22876c64`) | 3:31 | DreamForge · 9 Hz | Black Star Square |
-| 011 | Mon Feb 8, 2027 | [ALWAYS IN CONTROL](../posts/freq/011_ALWAYS_IN_CONTROL.json) | Always In Control (`e03746ff`) | 3:58 | Lucid Commander · 14.5 Hz | Johnson Space Center |
+| 004 | Fri Dec 11, 2026 | [I TAKE CARE OF MYSELF](../posts/freq/004_I_TAKE_CARE_OF_MYSELF.json) | I Take Care of Myself (`ce3b7230`) | 3:45 | Core Reboot · 7.83 Hz | Roman Baths, Bath |
+| 005 | Mon Dec 14, 2026 | [I PRIORITIZE MYSELF](../posts/freq/005_I_PRIORITIZE_MYSELF.json) | I Prioritize Myself (`ed6bb245`) | 3:13 | DreamForge · 9 Hz | Machu Picchu |
+| 006 | Fri Dec 18, 2026 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
+| 007 | Mon Dec 21, 2026 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](../posts/freq/007_I_FOLLOW_THROUGH_ON_WHAT_I_COMMIT_TO.json) | I Follow Through on What I Commit To (`13eb52cb`) | 3:30 | Lucid Commander · 14.5 Hz | Brooklyn Bridge |
+| 008 | Mon Dec 28, 2026 | [MY VOICE MATTERS](../posts/freq/008_MY_VOICE_MATTERS.json) | My Voice Matters, and I Use It with Confidence (`f5c14352`) | 3:32 | NeuroBlade · 16 Hz | Lincoln Memorial |
+| 009 | Mon Jan 4, 2027 | [CONNECT WITH EASE](../posts/freq/009_CONNECT_WITH_EASE.json) | Connect with Ease (`4fe4e2af`) | 3:34 | DreamForge · 9 Hz | Golden Gate Bridge |
+| 010 | Fri Jan 8, 2027 | [I LOVE THE SKIN I'M IN](../posts/freq/010_I_LOVE_THE_SKIN_IM_IN.json) | I Love the Skin I'm In (`22876c64`) | 3:31 | DreamForge · 9 Hz | Black Star Square |
+| 011 | Mon Jan 11, 2027 | [ALWAYS IN CONTROL](../posts/freq/011_ALWAYS_IN_CONTROL.json) | Always In Control (`e03746ff`) | 3:58 | Lucid Commander · 14.5 Hz | Johnson Space Center |
+
+**REALMS on Wednesdays** (release order is fixed, see `realms/README.md`): 001 Abundance Wed Dec 9; 002 Sovereign Wed Dec 16; 002B Sovereign ("I Belong to Myself") Wed Dec 23 once rendered and given a post kit; 003 Infinite Mind Wed Dec 30 only if it is produced in time (its Suno package doesn't exist yet), otherwise the Wednesday slot holds and nothing later jumps ahead. 004 Genesis waits for 003.
 
 ## Per track
 

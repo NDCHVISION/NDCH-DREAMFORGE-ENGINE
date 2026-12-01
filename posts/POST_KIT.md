@@ -8,7 +8,6 @@ Every upcoming date from the JSON `schedule` fields, all series and platforms, C
 
 | When | Platform | Post | Status |
 | --- | --- | --- | --- |
-| Mon, Nov 30, 7:05 AM CT | TikTok | FREQ 002 · MASTER MY FOCUS | scheduled |
 | Tue, Dec 1, 7:00 AM CT | YouTube | FREQ 002 · MASTER MY FOCUS | scheduled |
 | Tue, Dec 1, 7:00 AM CT | Instagram | FREQ 002 · MASTER MY FOCUS | scheduled |
 | Tue, Dec 1, 7:00 AM CT | Facebook | FREQ 002 · MASTER MY FOCUS | scheduled |
@@ -22,42 +21,50 @@ Every upcoming date from the JSON `schedule` fields, all series and platforms, C
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
+| Wed, Dec 9, 7:00 AM CT | YouTube | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | Instagram | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | TikTok | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | Facebook | REALMS 001 · ABUNDANCE | draft |
 | Thu, Dec 10, 11:00 AM CT | Facebook | 028 · RUN | scheduled |
+| Fri, Dec 11, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Fri, Dec 11, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Fri, Dec 11, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Fri, Dec 11, 7:00 AM CT | Facebook | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Mon, Dec 14, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 14, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 14, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 14, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
+| Wed, Dec 16, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 16, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 16, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 16, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
-| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
-| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
-| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
-| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Fri, Dec 18, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Dec 18, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Dec 18, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Dec 18, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
-| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Jan 18, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Jan 25, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 25, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 25, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 25, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Feb 1, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Mon, Feb 1, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Mon, Feb 1, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Mon, Feb 1, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Mon, Feb 8, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Feb 8, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Feb 8, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Feb 8, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
 
 ### Series copy
 
@@ -1589,14 +1596,14 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 001 | [I LOVE MYSELF](#freq-001--i-love-myself) | draft |  | Temple of Apollo, Delphi |
 | FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | scheduled | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
-| FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Mon, Dec 21, 7:00 AM CT | Roman Baths, Bath |
-| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 28, 7:00 AM CT | Machu Picchu |
-| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Mon, Jan 4, 7:00 AM CT | Panathenaic Stadium |
-| FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Jan 11, 7:00 AM CT | Brooklyn Bridge |
-| FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Jan 18, 7:00 AM CT | Lincoln Memorial |
-| FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 25, 7:00 AM CT | Golden Gate Bridge |
-| FREQ 010 | [I LOVE THE SKIN I'M IN](#freq-010--i-love-the-skin-i'm-in) | draft | Mon, Feb 1, 7:00 AM CT | Black Star Square |
-| FREQ 011 | [ALWAYS IN CONTROL](#freq-011--always-in-control) | draft | Mon, Feb 8, 7:00 AM CT | Johnson Space Center |
+| FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
+| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 14, 7:00 AM CT | Machu Picchu |
+| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Dec 18, 7:00 AM CT | Panathenaic Stadium |
+| FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Dec 21, 7:00 AM CT | Brooklyn Bridge |
+| FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Dec 28, 7:00 AM CT | Lincoln Memorial |
+| FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 4, 7:00 AM CT | Golden Gate Bridge |
+| FREQ 010 | [I LOVE THE SKIN I'M IN](#freq-010--i-love-the-skin-i'm-in) | draft | Fri, Jan 8, 7:00 AM CT | Black Star Square |
+| FREQ 011 | [ALWAYS IN CONTROL](#freq-011--always-in-control) | draft | Mon, Jan 11, 7:00 AM CT | Johnson Space Center |
 
 ## FREQ 001 · I LOVE MYSELF
 
@@ -2053,7 +2060,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 004 · I TAKE CARE OF MYSELF
 
-Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT
+Status: draft · YouTube: Fri, Dec 11, 7:00 AM CT · Instagram: Fri, Dec 11, 7:00 AM CT · TikTok: Fri, Dec 11, 7:00 AM CT · Facebook: Fri, Dec 11, 7:00 AM CT
 
 Note: Not released. Song: I Take Care of Myself (3:45, Afrobeats-techno, 124 BPM), Suno take ce3b7230. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I TAKE CARE|OF MYSELF. Calendar: freq/CALENDAR.md.
 
@@ -2084,7 +2091,7 @@ The reels change how you see.
 The frequencies change what you tell yourself.
 
 004 | I TAKE CARE OF MYSELF
-Looking after yourself is part of the work, not a break from it.
+Looking after yourself is part of the discipline, not a break from it.
 
 —
 NDCH FREQ · 004 · I Take Care of Myself
@@ -2112,7 +2119,7 @@ I look after myself.
 
 The reels change how you see. The frequencies change what you tell yourself.
 
-Looking after yourself is part of the work, not a break from it.
+Looking after yourself is part of the discipline, not a break from it.
 
 —
 NDCH FREQ · 004
@@ -2134,7 +2141,7 @@ What's one small way you'll look after yourself this week? Say it here. 🌿
 ```text
 FREQ 004| I TAKE CARE OF MYSELF
 
-Looking after yourself is part of the work, not a break from it. 🎧
+Looking after yourself is part of the discipline, not a break from it. 🎧
 ```
 
 **First comment (pin it)**
@@ -2160,7 +2167,7 @@ I look after myself.
 
 The reels change how you see. The frequencies change what you tell yourself.
 
-Looking after yourself is part of the work, not a break from it.
+Looking after yourself is part of the discipline, not a break from it.
 
 Set over a 7.83 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -2183,7 +2190,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:00 AM CT · TikTok: Mon, Dec 28, 7:00 AM CT · Facebook: Mon, Dec 28, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 14, 7:00 AM CT · Instagram: Mon, Dec 14, 7:00 AM CT · TikTok: Mon, Dec 14, 7:00 AM CT · Facebook: Mon, Dec 14, 7:00 AM CT
 
 Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md.
 
@@ -2313,7 +2320,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Status: draft · YouTube: Mon, Jan 4, 7:00 AM CT · Instagram: Mon, Jan 4, 7:00 AM CT · TikTok: Mon, Jan 4, 7:00 AM CT · Facebook: Mon, Jan 4, 7:00 AM CT
+Status: draft · YouTube: Fri, Dec 18, 7:00 AM CT · Instagram: Fri, Dec 18, 7:00 AM CT · TikTok: Fri, Dec 18, 7:00 AM CT · Facebook: Fri, Dec 18, 7:00 AM CT
 
 Note: Not released. Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, 119 BPM), Suno take 75396ca6. 3:14: a 14 s trim gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I WAKE UP|WITH PURPOSE. Calendar: freq/CALENDAR.md.
 
@@ -2443,7 +2450,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO
 
-Status: draft · YouTube: Mon, Jan 11, 7:00 AM CT · Instagram: Mon, Jan 11, 7:00 AM CT · TikTok: Mon, Jan 11, 7:00 AM CT · Facebook: Mon, Jan 11, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT
 
 Note: Not released. Song: I Follow Through on What I Commit To (3:30, Arabesque electronic, 124 BPM), Suno take 13eb52cb. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I FOLLOW|THROUGH. Calendar: freq/CALENDAR.md.
 
@@ -2573,7 +2580,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 008 · MY VOICE MATTERS
 
-Status: draft · YouTube: Mon, Jan 18, 7:00 AM CT · Instagram: Mon, Jan 18, 7:00 AM CT · TikTok: Mon, Jan 18, 7:00 AM CT · Facebook: Mon, Jan 18, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:00 AM CT · TikTok: Mon, Dec 28, 7:00 AM CT · Facebook: Mon, Dec 28, 7:00 AM CT
 
 Note: Not released. Song: My Voice Matters, and I Use It with Confidence (3:32, hip-hop with soft house shimmer, 127 BPM), Suno take f5c14352. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines MY VOICE|MATTERS. Calendar: freq/CALENDAR.md.
 
@@ -2585,7 +2592,7 @@ Location tag: `Lincoln Memorial` (Instagram, TikTok, Facebook, YouTube (Video lo
 
 If it isn't listed, search: `Lincoln Memorial Reflecting Pool` → `National Mall` → `Washington, D.C.`. If none of these show, leave it blank; never tag a look-alike.
 
-Why: Dr. King spoke from these steps in 1963 and the country heard him. Posting on Martin Luther King Jr. Day.
+Why: Dr. King spoke from these steps in 1963 and the country heard him.
 
 ### YouTube
 
@@ -2703,7 +2710,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 009 · CONNECT WITH EASE
 
-Status: draft · YouTube: Mon, Jan 25, 7:00 AM CT · Instagram: Mon, Jan 25, 7:00 AM CT · TikTok: Mon, Jan 25, 7:00 AM CT · Facebook: Mon, Jan 25, 7:00 AM CT
+Status: draft · YouTube: Mon, Jan 4, 7:00 AM CT · Instagram: Mon, Jan 4, 7:00 AM CT · TikTok: Mon, Jan 4, 7:00 AM CT · Facebook: Mon, Jan 4, 7:00 AM CT
 
 Note: Not released. Song: Connect with Ease (3:34, deep house and hip-hop, 112 BPM), Suno take 4fe4e2af. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines CONNECT|WITH EASE. Calendar: freq/CALENDAR.md.
 
@@ -2833,7 +2840,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 010 · I LOVE THE SKIN I'M IN
 
-Status: draft · YouTube: Mon, Feb 1, 7:00 AM CT · Instagram: Mon, Feb 1, 7:00 AM CT · TikTok: Mon, Feb 1, 7:00 AM CT · Facebook: Mon, Feb 1, 7:00 AM CT
+Status: draft · YouTube: Fri, Jan 8, 7:00 AM CT · Instagram: Fri, Jan 8, 7:00 AM CT · TikTok: Fri, Jan 8, 7:00 AM CT · Facebook: Fri, Jan 8, 7:00 AM CT
 
 Note: Not released. Song: I Love the Skin I'm In (3:31, Ghanaian highlife x warehouse techno), Suno take 22876c64. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I LOVE THE|SKIN I'M IN. Calendar: freq/CALENDAR.md.
 
@@ -2963,7 +2970,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 011 · ALWAYS IN CONTROL
 
-Status: draft · YouTube: Mon, Feb 8, 7:00 AM CT · Instagram: Mon, Feb 8, 7:00 AM CT · TikTok: Mon, Feb 8, 7:00 AM CT · Facebook: Mon, Feb 8, 7:00 AM CT
+Status: draft · YouTube: Mon, Jan 11, 7:00 AM CT · Instagram: Mon, Jan 11, 7:00 AM CT · TikTok: Mon, Jan 11, 7:00 AM CT · Facebook: Mon, Jan 11, 7:00 AM CT
 
 Note: Not released. Song: Always In Control (3:58, dark electronic hip-hop), Suno take e03746ff. Nearly 4:00: the vertical cut needs --cut3m-start, and the Short should start on a hook. Covers: make in ChatGPT from the FREQ 001 cover, lines ALWAYS IN|CONTROL. Calendar: freq/CALENDAR.md. The take opens on "I've always been a billionaire"; captions and the Short leave that line out.
 
@@ -3097,13 +3104,13 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
-| REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft |  | Temperate House, Kew |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
+| REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
 
-Status: draft
+Status: draft · YouTube: Wed, Dec 9, 7:00 AM CT · Instagram: Wed, Dec 9, 7:00 AM CT · TikTok: Wed, Dec 9, 7:00 AM CT · Facebook: Wed, Dec 9, 7:00 AM CT
 
 Note: Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:23); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-3:58.3, 9:16, the opening of the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
@@ -3260,7 +3267,7 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft
+Status: draft · YouTube: Wed, Dec 16, 7:00 AM CT · Instagram: Wed, Dec 16, 7:00 AM CT · TikTok: Wed, Dec 16, 7:00 AM CT · Facebook: Wed, Dec 16, 7:00 AM CT
 
 Note: Not released; waits for the owner's review. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
