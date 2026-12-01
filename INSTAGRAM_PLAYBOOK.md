@@ -14,7 +14,7 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 ## House style (keep)
 
 - Every reel has a matching symbol still on the grid: the same number, the same landmark location, and a short caption (`NNN | TITLE`, two lines, `#NDCH` plus up to 2 tags). The post kit enforces this format.
-- Covers are framed cards on velvet: blue for NVS, red for AXIOM, gold for FREQ.
+- Covers are framed cards on deep black velvet with a faint gold sheen (all series, since Dec 1, 2026; earlier covers used blue for NVS, red for AXIOM, gold for FREQ).
 - The location tag is always the reel's landmark.
 - Keep the "AI content" label on.
 

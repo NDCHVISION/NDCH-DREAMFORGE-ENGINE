@@ -71,9 +71,11 @@ or unauthorized architectural changes.
 
 # 5. Signature velvet environment
 
-Surround the plaque with continuous, richly textured royal midnight-blue
-velvet matching RUN 028. Preserve deep royal-blue and midnight-blue
-tones, photorealistic fibers, natural directional sheen, controlled
+Surround the plaque with continuous, richly textured deep black velvet
+with a faint gold sheen in the folds (locked Dec 1, 2026, replacing the
+earlier royal midnight-blue; plate:
+assets/covers/templates/dreamforge_velvet_plate_black.png). Preserve
+near-black tones, photorealistic fibers, natural directional sheen, controlled
 sculptural folds, believable shadows, restrained luminous highlights,
 consistent material density and lighting, and seamless continuity across
 all margins. The velvet must extend across the entire canvas as one

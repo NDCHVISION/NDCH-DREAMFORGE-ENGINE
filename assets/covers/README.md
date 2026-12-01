@@ -21,7 +21,8 @@ received (no resizing or recompression).
 House style, for any future automated covers: an "NDCH · DREAMFORGE" header,
 a thin gold frame with diamond corner ornaments, black stone with gold veining,
 the NDCH arch-and-Y emblem, the title in spaced gold capitals, the posting
-number between gold rules, and a deep-red velvet surround (recent covers; some earlier ones use blue).
+number between gold rules, and a deep black velvet surround with a faint gold sheen in the folds
+(locked Dec 1, 2026: `templates/dreamforge_velvet_plate_black.png`; earlier covers used blue or red).
 
 Not read by the engine. The style references for generation live in
 `../cover_references/`.
