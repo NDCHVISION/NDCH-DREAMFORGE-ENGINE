@@ -1,0 +1,4 @@
+SPEC_BB_TEMPLE_SMOKE
+1,2,3
+reels/express/stills/SPEC_BB_TEMPLE_SMOKE.json
+4

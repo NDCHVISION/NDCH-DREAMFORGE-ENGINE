@@ -1,0 +1,13 @@
+{
+  "spec_id": "SPEC_BB_TEMPLE_SMOKE",
+  "model": "gen4.5",
+  "ratio": "720:1280",
+  "clips": {
+    "1": { "image": "reels/express/stills/approved/SPEC_BB_TEMPLE_SMOKE_clip01.png", "duration": 5,
+      "prompt": "Already moving on frame one: the giant carved stone ball rolls fast down the corridor toward camera, dust and smoke bursting outward, camera dollying backward, gold light shafts flickering. The corridor keeps its shape." },
+    "2": { "image": "reels/express/stills/approved/SPEC_BB_TEMPLE_SMOKE_clip02.png", "duration": 5,
+      "prompt": "Slow push-in through the temple; thick incense smoke rises and curls toward camera through the gold light shafts; embers flicker in the censer. Pillars stay still. No people." },
+    "3": { "image": "reels/express/stills/approved/SPEC_BB_TEMPLE_SMOKE_clip03.png", "duration": 5,
+      "prompt": "Slow orbit around the bottle on the carved pedestal; smoke drifts softly around it; the light shaft brightens across the label. The bottle, cap and label text stay exactly unchanged and sharp." }
+  }
+}
