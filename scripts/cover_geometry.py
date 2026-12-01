@@ -51,7 +51,7 @@ def check(path):
     if list(native) != SPEC['canvas']:
         problems.append(f'canvas {native[0]}x{native[1]}, spec 1080x1920')
     if not m:
-        problems.append('no plaque found (not a blue-velvet cover?)')
+        problems.append('no plaque found (not a Dreamforge velvet cover?)')
     else:
         w, h = m['x1'] - m['x0'], m['y1'] - m['y0']
         out.update(plaque=m, size=f'{w}x{h}')

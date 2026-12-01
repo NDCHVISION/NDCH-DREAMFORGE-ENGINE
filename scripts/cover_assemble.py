@@ -8,7 +8,9 @@ construction, the artwork is never regenerated, and the velvet is identical on e
     python3 scripts/cover_assemble.py SOURCE.png --out assets/covers/030_RECEPTION_vertical.png
     python3 scripts/cover_assemble.py SOURCE.png --out out.png --plate assets/covers/templates/<plate>.png
 
-The plate defaults to the provisional plate (029 PRESENCE's velvet, already at V2.0 geometry).
+The plate defaults to the locked black velvet plate (deep black with a faint gold sheen in the folds,
+chosen Dec 1, 2026; it replaces the earlier blue and red velvets). The old 029 PRESENCE plate stays
+in templates/ as dreamforge_velvet_plate_provisional.png.
 Prints the measured source plaque and how much it had to be stretched; more than 2% difference
 between the horizontal and vertical scale is flagged, since the artwork would visibly distort.
 """
@@ -19,7 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = json.loads((ROOT / 'assets/covers/templates/dreamforge.json').read_text())
-DEFAULT_PLATE = ROOT / 'assets/covers/templates/dreamforge_velvet_plate_provisional.png'
+DEFAULT_PLATE = ROOT / 'assets/covers/templates/dreamforge_velvet_plate_black.png'
 
 
 def frame_box(img):

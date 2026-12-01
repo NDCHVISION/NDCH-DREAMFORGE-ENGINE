@@ -42,7 +42,7 @@ THOUGHTS. Grade this cover plaque 1–10 on exactly these categories, one line o
 1 Concept (the episode idea as a single visual metaphor, not a literal scene from the reel)
 2 Hierarchy (one clear focal point; the eye lands, then travels)
 3 Material realism (gold, stone, skin, fabric behave physically)
-4 Lighting (one motivated key light; warm artwork against the cool velvet)
+4 Lighting (one motivated key light; warm artwork against the dark velvet)
 5 Emblem integration (present inside the artwork as an object or inlay; a signature, not an advert)
 6 Typography (NDCH · DREAMFORGE header, TITLE, NNN spelled exactly, centered, legible at thumbnail size)
 7 Series fidelity (frame, corner ornaments, compartments match RUN 028)
@@ -81,6 +81,6 @@ two short lines that echo the theme without explaining it
 
 ## Locked assets
 
-- **Velvet plate:** `assets/covers/templates/dreamforge_velvet_plate_provisional.png` is 029 PRESENCE's velvet, already at V2.0 geometry. Replace it once with the approved RUN 028 V3 velvet (highlights about 15% lower, softer folds, contact shadow), and every cover after that inherits it.
+- **Velvet plate:** `assets/covers/templates/dreamforge_velvet_plate_black.png` is the locked plate (Dec 1, 2026): deep black velvet with a faint gold sheen in the folds, at V2.0 geometry. It replaces the earlier blue and red velvets; every cover inherits it. The old 029 PRESENCE plate is kept as `dreamforge_velvet_plate_provisional.png`.
 - **Emblem:** `assets/brand/ndch_emblem_gold_rgba.png` is the official emblem. Use it as ChatGPT's reference image whenever the emblem appears, so it copies the real geometry instead of approximating it.
 - **Geometry:** `assets/covers/templates/dreamforge.json`.
