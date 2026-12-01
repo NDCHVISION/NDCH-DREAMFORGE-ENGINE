@@ -13,14 +13,15 @@ The full five-brain pipeline stays available for flagship "director's cut" episo
    - `<REEL_ID>_caption.txt`: the YouTube title and the caption, ready to paste
 3. Post it yourself on Instagram and YouTube.
 
-Rendered seeds are logged in `reels/express/rendered.json`, so the next click takes the next seed.
+Rendered seeds are logged in `reels/express/rendered.json`, so the next click takes the next seed
+(seeds with `"posting_number": null` were never produced and are skipped; see `docs/NUMBERING.md`).
 To re-render one, pass its seed path in the `seed` box and anything in `cache_bust`.
 
 ## Music (Suno)
 
 **Every reel keeps its prompt and its chosen song (enforced, lib/suno.ts).**
 
-1. The seed carries `suno_prompt`, required from 037: the exact text for Suno's
+1. The seed carries `suno_prompt`, required from engine 037 (posts as 031): the exact text for Suno's
    "Style of Music" box, the "Exclude styles" text, a title and the model.
    It is always instrumental, because the narration carries the words.
    ```json
@@ -74,7 +75,7 @@ validator.
 `unlock / journey / transform / potential` · the last line ends open (`...`) so the loop flows back
 into the hook · each visual prompt ≤ 1000 characters.
 
-### Production rules (from 037, enforced; lib/production-rules.ts)
+### Production rules (from engine 037, which posts as 031; enforced; lib/production-rules.ts)
 
 Learned on 033 BEARING, which ran out of credits halfway and whose table and crack
 changed from shot to shot.
@@ -358,7 +359,7 @@ Every reel's captions share one size, place and halo, and their colours hold con
 Any person on screen, hands included, is cast with **brown skin or a racially ambiguous
 complexion**. Say it in every still prompt that shows a person or hands ("two bare hands with
 warm brown skin"); image models default otherwise, and the motion clip inherits whatever the
-still shows. The stills builder rejects a prompt that shows people without it, from 037 on
+still shows. The stills builder rejects a prompt that shows people without it, from engine 037 (posted 031) on
 (`CASTING_RULE_FROM` in `lib/stills-plan.ts`). Reels already in production (034-036) were
 made before the rule; 034 RUN was recast by hand.
 
@@ -404,7 +405,7 @@ only reads `reels/express/seeds/`.
 ### Seed prompt (paste into any AI chat)
 
 > Write a DreamForge EXPRESS seed as JSON, same keys and shape as this example:
-> `<paste reels/express/seeds/NDCH_023_TIDE.json>`
+> `<paste reels/express/seeds/NDCH_036_RECEPTION.json>`
 > Theme: `<one line>`. Physical metaphor: `<object or phenomenon>`. Music mood: cinematic | electronica.
 > Rules: narration 75–95 words across hook/build/pivot/resolution/mobius_close; second person; no
 > "unlock", "journey", "transform", "potential", no em-dashes; the mobius_close line ends with "..."

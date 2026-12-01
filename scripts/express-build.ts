@@ -43,7 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { validateCompiledReel } from '../reel-validation.ts';
 import { checkUniversalViewer } from '../lib/universal-viewer.ts';
 import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
-import { cameraProblems } from '../lib/production-rules.ts';
+import { cameraProblems, postingNumberProblems } from '../lib/production-rules.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
 
@@ -108,7 +108,7 @@ const WORD_RANGE = { min: 70, max: 105 };
 const LOOP_RULE_FROM = 35;
 /** Transition coherence rule applies from this reel number on (035 PRESENCE posts as 029). */
 const TRANSITION_RULE_FROM = 35;
-const OPENING_RULE_FROM = 33; // 033 BEARING posts first (027), then 034 RUN (028)
+const OPENING_RULE_FROM = 33; // 033 BEARING posts first (027), then 034 RUN (028). Engine numbers here; docs/NUMBERING.md maps them to posted ones
 const OPENING_MAX_WORDS = 8;
 const STATIC_OPENING = /\b(locked|static|near-static|establishing)\b/i;
 
@@ -354,6 +354,9 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
     SEGMENT_IDS.map((id) => ({ id: `segments.${id}.visual`, text: seed.segments[id].visual })),
   );
   if (camera.length) throw new Error(`${source}: camera: ${camera.join('; ')}`);
+  // Posted number (docs/NUMBERING.md), from 037 on: engine 037 posts as 031.
+  const posting = postingNumberProblems(seed.reel_id, (seed as { posting_number?: unknown }).posting_number);
+  if (posting.length) throw new Error(`${source}: ${posting.join('; ')}`);
   resolveOpeningAudio(seed.opening_audio, `${source}: opening_audio`);
   resolveLoopSeamWaiver(seed.loop_seam_waiver, `${source}: loop_seam_waiver`);
   resolveNarrationTiming(seed.narration_timing);
@@ -676,7 +679,12 @@ function main(): void {
   }
   if (args[0] === '--next') {
     const done = renderedIds();
-    const next = seedPaths().find((p) => !done.has(loadSeed(p).reel_id));
+    // Seeds marked posting_number: null were written but never produced (023-028,
+    // docs/NUMBERING.md); a blank click must not pick them up.
+    const next = seedPaths().find((p) => {
+      const s = loadSeed(p) as ExpressSeed & { posting_number?: string | null };
+      return s.posting_number !== null && !done.has(s.reel_id);
+    });
     if (!next) {
       console.error(
         'No unrendered express seeds left. Add more to reels/express/seeds/.',

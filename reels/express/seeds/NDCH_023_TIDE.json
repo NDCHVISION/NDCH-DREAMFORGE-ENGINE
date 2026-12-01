@@ -1,5 +1,7 @@
 {
   "reel_id": "NDCH_023_TIDE",
+  "posting_number": null,
+  "status": "not produced: written as a seed but never rendered or posted. Its engine number was used up, so from 029 AXIOM (posts as 023) engine numbers run 6 ahead of posted numbers; see docs/NUMBERING.md.",
   "episode_name": "TIDE",
   "title_hook": "Stone doesn't lose to force. It loses to return.",
   "concept": "The tide - stone yields not to the biggest wave but to the one that keeps returning",
