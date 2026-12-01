@@ -6,7 +6,8 @@
   "status": "scheduled",
   "schedule": {
     "youtube": "2026-11-17T11:00:00-06:00",
-    "linkedin": "2026-12-08T08:00:00-06:00"
+    "linkedin": "2026-12-08T08:00:00-06:00",
+    "facebook": "2026-12-17T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/029_PRESENCE_vertical.png"

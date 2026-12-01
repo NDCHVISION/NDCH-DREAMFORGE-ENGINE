@@ -1,5 +1,7 @@
 # NDCH FREQ midweek clip
 
+> **Retired Dec 1, 2026.** FREQ now releases Mondays and Fridays and REALMS on Wednesdays (see `CALENDAR.md`), so a Thursday repost would compete with three releases a week. Thursdays stay with the Dreamforge film backlog on Facebook at 11:00 AM. The dates below are the old plan and are not used; the 59-second `_short.mp4` still goes up on YouTube as each release's Short.
+
 Draft plan. Nothing here is scheduled or posted until you say yes.
 
 **What it is:** a second post of each week's FREQ track, on Thursday, so the Monday affirmation comes back once more before the weekend. It is the 59-second `_short.mp4` that `npm run freq:video` already renders for the Monday YouTube Short (opening on the main hook), so it costs no new render, no Suno take and no generation spend.

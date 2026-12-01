@@ -440,12 +440,34 @@ export function renderSeries(s?: SeriesInfo): string[] {
   return out;
 }
 
+/**
+ * One calendar across every series and platform: each dated `schedule` entry from now on, in order.
+ * Release dates live only here and in the JSON; they are never posted (no cadence promises).
+ */
+export function renderCalendar(all: ReelPost[], now = new Date()): string[] {
+  const rows = all.flatMap((p) =>
+    Object.entries(p.schedule ?? {}).map(([plat, when]) => ({ t: Date.parse(when as string), when: when as string, plat: plat as Platform, p })),
+  ).filter((r) => !Number.isNaN(r.t) && r.t >= now.getTime() - 86_400_000).sort((a, b) => a.t - b.t);
+  if (!rows.length) return [];
+  return [
+    '## Release calendar',
+    '',
+    'Every upcoming date from the JSON `schedule` fields, all series and platforms, Central time. Check it against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.',
+    '',
+    '| When | Platform | Post | Status |',
+    '| --- | --- | --- | --- |',
+    ...rows.map((r) => `| ${fmtWhen(r.when)} | ${LABEL[r.plat]} | ${label(r.p)} · ${r.p.title} | ${r.p.status} |`),
+    '',
+  ];
+}
+
 export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loadSeries(), realms: ReelPost[] = []): string {
   const head = [
     '# NDCH post kit',
     '',
     'Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts -- --write`. Edit the JSON, not this file.',
     '',
+    ...renderCalendar([...posts, ...freq, ...realms]),
     ...renderSeries(series?.nvs),
     '| # | Reel | Status | YouTube | Location |',
     '| --- | --- | --- | --- | --- |',
