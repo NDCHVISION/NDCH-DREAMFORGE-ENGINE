@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { continuityProblems, preflightBudget, rulesApply } from './lib/production-rules.ts';
+import { cameraProblems, continuityProblems, preflightBudget, rulesApply } from './lib/production-rules.ts';
 import { parseStillsPlan } from './lib/stills-plan.ts';
 
 test('production rules start at 037; earlier reels are untouched', () => {
@@ -38,4 +38,31 @@ test('rule 2 is enforced when a stills plan is parsed', () => {
   });
   assert.throws(() => parseStillsPlan(plan([])), /master plate/);
   assert.doesNotThrow(() => parseStillsPlan(plan([{ tag: 'master', path: 'reels/express/stills/refs/NDCH_037_master.jpg' }])));
+});
+
+test('rule 3: from 037 every clip names its camera and at most one clip holds it still', () => {
+  const v = (...texts: string[]) => texts.map((text, i) => ({ id: `clip ${i + 1}`, text }));
+  const moving = v(
+    'Slow dolly push-in, already moving on the first frame, toward his hands.',
+    'Slow arc to the left around her, revealing a doorway of gold light.',
+    'The camera trucks right past a stone column.',
+    'Slow crane up and pull back, revealing the colonnade.',
+    'Locked camera. The camera remains still as he walks into the light.',
+  );
+  assert.deepEqual(cameraProblems('NDCH_037_X', moving), []);
+
+  const unnamed = cameraProblems('NDCH_037_X', v('A boy knocks on a closed door, then waits.'));
+  assert.equal(unnamed.length, 1);
+  assert.match(unnamed[0], /doesn't say what the camera does/);
+
+  // 036 RECEPTION's shape: three held shots.
+  const held = cameraProblems(
+    'NDCH_037_X',
+    v('Locked camera. He knocks.', 'The camera follows slowly behind him.', 'Camera holds still, soft daylight.', 'Camera holds still. He walks through.'),
+  );
+  assert.equal(held.length, 1);
+  assert.match(held[0], /held still in 3 clips/);
+
+  // Earlier reels keep the plans they were made with.
+  assert.deepEqual(cameraProblems('NDCH_036_RECEPTION', v('Locked camera.', 'Camera holds still.', 'A door.')), []);
 });
