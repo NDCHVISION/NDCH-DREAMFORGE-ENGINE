@@ -28,9 +28,10 @@ Keep the motion slow throughout, at 68 BPM. Nothing frantic.
 
 The full song runs 5:23. Timings are from a transcription of the master.
 
-- **Reels, TikTok, Facebook (`_cut3m`):** run from **2:31 to 5:23 (2:52)**. It opens on the second "Breathe in, slow. Feel the floor", then chorus 2, the bridge ("I have kept my word when no one watched…"), the build, the final chorus with the choir, and the outro to the closing bell. No fade is needed; the song ends on its own hush.
-- **Short (`_short`, 59 s):** run from **3:56 to 4:55**: the build ("Where I place my mind, I lead"), the final chorus with the choir, then "Breathe in. Feel the floor. I choose. I am steady." End with a 1.5 s fade.
-- **YouTube:** use the full 5:23.
+- **Reels, TikTok, Facebook (`_cut3m`):** run from **2:45.8 to 5:23 (2:37)**. It opens on the sung hook, "I am sovereign in my own house" (chorus 2), with the series tag small in the corner, then the bridge ("I have kept my word when no one watched…"), the build, the final chorus with the choir, and the outro to the closing bell. No audio fade is needed; the song ends on its own hush, and the picture dissolves back into frame one. (Revised Dec 1, 2026: the first cut opened at 2:31 on "Breathe in, slow", which the hook-first rule in `GROWTH_PLAYBOOK.md` rules out.)
+- **Hook clip (`_hook`, 19.3 s):** run from **4:22.7 to 4:42.0**: "I am sovereign, I am steady" through "Hold the lamp and let it burn" in the final chorus with the choir, ending on a 1.5 s fade back into its first frame. It posts as its own reel that points to the full video.
+- **Short (`_short`, 56 s):** run from **3:56 to 4:52**: the build ("Where I place my mind, I lead"), the final chorus with the choir, then "Breathe in. Feel the floor." It fades out over 1.5 s just before "I choose."
+- **YouTube:** use the full 5:23, from 0:00 (the sea wind and bell before the first line included). The full versions keep the title card.
 
 The captions in each cut must match the audio exactly.
 
@@ -40,6 +41,7 @@ The captions in each cut must match the audio exactly.
 REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_youtube.mp4
 REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical.mp4
 REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4
+REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4
 REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4
 ```
 

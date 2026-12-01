@@ -51,5 +51,11 @@
   },
   "binaural": {
     "protocol": "Lucid Commander"
+  },
+  "hook_reel": {
+    "file": "renders/freq/FREQ_002_MASTER_MY_FOCUS_hook.mp4",
+    "points_to": "YouTube: FREQ 002 | MASTER MY FOCUS (the full video)",
+    "caption": "FREQ 002 | MASTER MY FOCUS 🎯 #focus\n\nI master my focus and actions.\n\nThe full track is on YouTube: FREQ 002 | MASTER MY FOCUS.\n\n🎧 Headphones on. Set over a 14.5 Hz binaural beat, so each ear hears its own tone.\n\n#NDCH #NDCHFREQ #Affirmations #MasterMyFocus",
+    "first_comment": "Full track: FREQ 002 | MASTER MY FOCUS on YouTube. What's getting your full attention today? 💪"
   }
 }

@@ -34,6 +34,10 @@ def main():
     ap.add_argument('--gain', type=float, default=0.0, help='flat gain in dB on both ears, for a cut that measures hot (as freq:video does)')
     ap.add_argument('--keep-visual', help='also save the uncaptioned lossless visual here, to slice cuts from later')
     ap.add_argument('--from-visual', help='a full-length visual saved with --keep-visual; cut from it instead of rendering')
+    ap.add_argument('--fade-in', type=float, default=0.5, help='audio fade-in on a cut, in s (0.05 for a reel that opens on the hook)')
+    ap.add_argument('--fade-out', type=float, default=2.0, help='audio fade-out on a cut, in s')
+    ap.add_argument('--loop-fade', type=float, default=0.0,
+                    help='dissolve the last N s of picture into the cut\'s own first frame, so the clip loops cleanly (hook clips)')
     args = ap.parse_args()
     size = SIZES[args.kind]
     w, h = size.split('x')
@@ -82,14 +86,25 @@ def main():
 def burn(args, src, pre, dur):
     """Burn the captions onto the visual and mux the master audio with the freq:video encode settings."""
     fonts = os.path.abspath('assets/fonts')
-    vf = f"subtitles='{os.path.abspath(args.captions)}':fontsdir='{fonts}',format=yuv420p"
+    sub = f"subtitles='{os.path.abspath(args.captions)}':fontsdir='{fonts}'"
+    if args.loop_fade > 0:
+        # The clip's own first frame, held for the dissolve: the last picture is the first, so the reel loops.
+        lf = args.loop_fade
+        vmap = ['-filter_complex',
+                f"[0:v]trim=duration={dur:.3f},setpts=PTS-STARTPTS,{sub},split[m][f];"
+                f"[f]trim=end_frame=1,loop=loop=-1:size=1,setpts=N/{FPS}/TB,trim=duration={lf:.3f}[h];"
+                f"[m][h]xfade=transition=fade:duration={lf:.3f}:offset={dur - lf:.3f},format=yuv420p[v]",
+                '-map', '[v]']
+    else:
+        vmap = ['-map', '0:v', '-vf', f'{sub},format=yuv420p']
     filt = [f'volume={args.gain}dB'] if args.gain else []
     if args.start > 0 or args.dur is not None:
-        filt += ['afade=t=in:st=0:d=0.5:curve=qsin', f'afade=t=out:st={dur - 2:.3f}:d=2:curve=qsin']
+        filt += [f'afade=t=in:st=0:d={args.fade_in}:curve=qsin',
+                 f'afade=t=out:st={dur - args.fade_out:.3f}:d={args.fade_out}:curve=qsin']
     af = ['-af', ','.join(filt)] if filt else []
     cmd = ['ffmpeg', '-v', 'error', '-y', *pre, '-i', src,
            '-ss', f'{args.start:.3f}', '-t', f'{dur:.3f}', '-i', args.master,
-           '-map', '0:v', '-map', '1:a', '-vf', vf, *af,
+           *vmap, '-map', '1:a', *af,
            '-c:v', 'libx264', '-preset', args.preset, '-crf', args.crf, '-profile:v', 'high', '-pix_fmt', 'yuv420p',
            '-r', str(FPS), '-g', str(FPS // 2), '-bf', '2', '-flags', '+cgop',
            '-c:a', 'aac', '-b:a', '320k', '-aac_ms', '0', '-ar', '48000', '-ac', '2',

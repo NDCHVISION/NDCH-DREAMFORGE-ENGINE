@@ -65,6 +65,18 @@ test('REALMS hook reel: its own reel that points to the full video, under the sa
   assert.ok(validatePost(s).some((e) => e.includes('hook_reel is missing')));
 });
 
+test('FREQ hook reel: optional, but held to the same rules when it is there', () => {
+  const f = structuredClone(loadPosts(FREQ_DIR).find((r) => r.posting === '002')!);
+  assert.ok(f.hook_reel && /_hook\.mp4$/.test(f.hook_reel.file));
+  assert.deepEqual(validatePost(f), []);
+  f.hook_reel!.caption = f.hook_reel!.caption.replace('The full track is on YouTube', 'Out on YouTube').replace('Headphones on.', 'New one every week ❤️');
+  const errs = validatePost(f);
+  for (const want of ['must say where the full video is', 'hook_reel.caption has a heart emoji', 'hook_reel.caption promises a posting cadence', 'hook_reel.caption must tell people to use headphones'])
+    assert.ok(errs.some((e) => e.includes(want)), want);
+  delete f.hook_reel;
+  assert.ok(!validatePost(f).some((e) => e.includes('hook_reel')));
+});
+
 test('posting numbers are unique', () => {
   const nums = loadPosts().map((p) => p.posting);
   assert.equal(new Set(nums).size, nums.length);

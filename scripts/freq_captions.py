@@ -8,6 +8,9 @@ Writes, in the track folder:
   captions_short.ass      vertical, the under-3:00 cut (named as FREQ 001's)
   captions_short59.ass    vertical, the 59 s Short
   captions_youtube.ass    16:9, whole track
+  captions_hook.ass       vertical, the 15 to 25 s hook clip (with --hook-clip), no end card so it loops
+The under-3:00 cut and the hook clip open on the hook: their start must sit on a sung line, which is on
+screen from frame one (GROWTH_PLAYBOOK.md, "Open on the hook").
 Style as FREQ 001: NDCH Freq Serif (Cormorant with lining numerals), every sung line, key word in gold,
 "Up" hits appearing one by one with the last "up!" in gold, "NDCH FREQ <n>" header throughout,
 an end card in the last 3 s. Captions are a little larger than 001's (124 vs 112 on vertical).
@@ -67,9 +70,12 @@ def up_text(eighth, two_lines):
     return ''.join(p + (sep[i] if i < 6 else '') for i, p in enumerate(parts))
 
 
-def build(timing, L, start, dur, args):
+def build(timing, L, start, dur, args, opener=False, card=True):
+    """opener: a reel cut that opens on the hook (GROWTH_PLAYBOOK.md), so its first line is on screen from frame one
+    with no fade-in. card: the end card in the last 3 s (the hook clip has none, so it loops back to its first frame)."""
     end_t = start + dur
-    card_at = end_t - 3.0
+    card_at = end_t - 3.0 if card else end_t + 0.1
+    first = True
     ev = sorted([(t, 'H') for t in timing['hooks']] + [(t, 'U') for t in timing['ups']])
     eighth = timing['eighth']
     lines = [header(L)]
@@ -92,7 +98,14 @@ def build(timing, L, start, dur, args):
             continue
         if a2 > a and kind == 'U':  # an up line cut at the start: shift its reveal times
             continue
+        if opener and first:
+            if a2 - start > 0.3:
+                raise SystemExit(f'cut at {start:.2f} s does not open on a sung line (first line at {a2:.2f} s)')
+            a2, text = start, text.replace('\\fad(160,200)', '\\fad(0,200)')
+        first = False
         lines.append(f"Dialogue: 1,{ts(a2 - start)},{ts(b2 - start)},Aff,,0,0,0,,{text}\n")
+    if not card:
+        return ''.join(lines)
     ex, ey = L['end_pos']
     title = args.title if not L['two_lines'] or len(args.title) <= 13 else args.title_lines
     lines.append(f"Dialogue: 1,{ts(card_at - start + 0.2)},{ts(end_t - start - 0.1)},End,,0,0,0,,"
@@ -111,15 +124,22 @@ def main():
     ap.add_argument('--length', type=float, required=True, help='track length in seconds')
     ap.add_argument('--cut3m', required=True, help='start:length')
     ap.add_argument('--short', required=True, help='start:length')
+    ap.add_argument('--hook-clip', help='start:length of the 15 to 25 s hook clip (captions_hook.ass)')
     args = ap.parse_args()
     timing = json.load(open(f'{args.track}/timing.json'))
     c3 = list(map(float, args.cut3m.split(':')))
     sh = list(map(float, args.short.split(':')))
-    for name, L, s, d in (('captions_full', LAYOUT['vertical'], 0.0, args.length),
-                          ('captions_short', LAYOUT['vertical'], c3[0], c3[1]),
-                          ('captions_short59', LAYOUT['vertical'], sh[0], sh[1]),
-                          ('captions_youtube', LAYOUT['youtube'], 0.0, args.length)):
-        open(f'{args.track}/{name}.ass', 'w').write(build(timing, L, s, d, args))
+    jobs = [('captions_full', LAYOUT['vertical'], 0.0, args.length, {}),
+            ('captions_short', LAYOUT['vertical'], c3[0], c3[1], {'opener': True}),
+            ('captions_short59', LAYOUT['vertical'], sh[0], sh[1], {}),
+            ('captions_youtube', LAYOUT['youtube'], 0.0, args.length, {})]
+    if args.hook_clip:
+        hk = list(map(float, args.hook_clip.split(':')))
+        if not 15 <= hk[1] <= 25:
+            raise SystemExit(f'hook clip is {hk[1]} s: keep it 15 to 25 s')
+        jobs.append(('captions_hook', LAYOUT['vertical'], hk[0], hk[1], {'opener': True, 'card': False}))
+    for name, L, s, d, kw in jobs:
+        open(f'{args.track}/{name}.ass', 'w').write(build(timing, L, s, d, args, **kw))
         print(f'{args.track}/{name}.ass')
 
 
