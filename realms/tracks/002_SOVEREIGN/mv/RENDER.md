@@ -31,8 +31,9 @@ node scripts/realms-mux.mjs 002_SOVEREIGN <full|vertical|cut3m|hook|short> out/0
   <…_binaural.wav> REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_<youtube|vertical|cut3m|hook|short>.mp4
 ```
 
-`run/caption_contrast_sov.py` is the caption-contrast check that session ran (cream at least 11.3:1, dimmed upcoming
-words at least 3.6:1).
+`run/caption_contrast_sov.py` is the caption-contrast check that session ran: it compares cream `#F5F2EB` (and the
+dimmed upcoming-word colour) against the 95th-percentile brightness of the caption band in the long lyric gaps of the
+YouTube and vertical files. Its caption bands are hard-coded for Sovereign.
 
 ## Check
 
