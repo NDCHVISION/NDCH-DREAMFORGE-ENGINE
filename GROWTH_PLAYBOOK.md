@@ -46,7 +46,7 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 
 ### Reels, TikTok and Facebook cuts (REALMS and FREQ)
 - **Open on the hook.** No Reels, TikTok or Facebook cut opens on an intro or a full-screen title card. Frame one has movement and the sung hook line on screen; the series tag sits small in a corner. YouTube full versions keep the title card.
-- REALMS: `release.cut3m.start` and `release.hook.start` in `realm.json` sit on the start of a sung hook line, and `npm run realms:qc` fails a cut that doesn't. FREQ: pass a hook line's start as `--start` / `--cut3m-start` to `npm run freq:video`.
+- REALMS: `release.cut3m.start` and `release.hook.start` in `realm.json` sit on the start of a sung hook line, and `npm run realms:qc` fails a cut that doesn't. FREQ: give `scripts/freq_captions.py` a `--cut3m` and `--hook-clip` window that starts on a hook line's caption (it refuses one that doesn't, and shows that line from frame one with no fade-in), render the cuts with `scripts/freq_visual_render.py --fade-in 0.05`, and pass them to `npm run freq:qc` as `--cut3m` / `--hook`, which fails a cut that doesn't open on the hook.
 - **One hook clip per song.** A 15 to 25 s vertical clip of the strongest hook (`_hook`), captions on, ending on a clean fade back into its first frame. It goes out as its own reel that points to the full video.
 - **Frame rate:** 24 or 30 fps only, never 23.976 or 46. Time beats in seconds, not frames per beat.
 

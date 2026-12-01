@@ -192,6 +192,8 @@ function validateFreq(p: ReelPost, where: string): string[] {
       const name = p.series === 'realms' ? 'REALMS' : 'FREQ';
       if (v && !v.includes(note)) errs.push(`${where}: ${plat}.${key} must carry the ${name} listening note word for word (${name}_LISTENING_NOTE)`);
     }
+  // A FREQ hook clip is optional, but when it's there it follows the same rules as a REALMS one.
+  if (p.series === 'freq' && p.hook_reel) errs.push(...validateHookReel(p, where));
   if (postingNumber(p.posting) < 2 && !p.binaural) return errs;
   errs.push(...validateBinaural(p.binaural, `${where}: binaural`));
   for (const [plat, key] of [['youtube', 'description'], ['instagram', 'caption']] as const) {
@@ -233,7 +235,7 @@ function validateRealms(p: ReelPost, where: string): string[] {
   return errs;
 }
 
-/** The _hook reel: its own caption, held to the same REALMS rules, and it must point to the full video. */
+/** The _hook reel (REALMS, and FREQ when it has one): its own caption, held to the REALMS rules, and it must point to the full video. */
 export const HOOK_FILE = /_hook\.mp4$/;
 const HOOK_MISSING = 'hook_reel is missing (every REALMS song posts a 15 to 25 s _hook reel that points to the full video)';
 function validateHookReel(p: ReelPost, where: string, b?: ReturnType<typeof resolveBinaural>): string[] {

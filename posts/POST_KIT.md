@@ -1832,6 +1832,30 @@ Most days don't need more effort, they need fewer things competing for it. FREQ 
 #NDCH #Leadership #Productivity
 ```
 
+### Hook reel (Instagram, TikTok, Facebook)
+
+File: `renders/freq/FREQ_002_MASTER_MY_FOCUS_hook.mp4` · its own reel · points to YouTube: FREQ 002 | MASTER MY FOCUS (the full video) · same location tag
+
+**Caption**
+
+```text
+FREQ 002 | MASTER MY FOCUS 🎯 #focus
+
+I master my focus and actions.
+
+The full track is on YouTube: FREQ 002 | MASTER MY FOCUS.
+
+🎧 Headphones on. Set over a 14.5 Hz binaural beat, so each ear hears its own tone.
+
+#NDCH #NDCHFREQ #Affirmations #MasterMyFocus
+```
+
+**First comment (pin it)**
+
+```text
+Full track: FREQ 002 | MASTER MY FOCUS on YouTube. What's getting your full attention today? 💪
+```
+
 ### Alt text
 
 ```text
@@ -3181,7 +3205,7 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 Status: draft
 
-Note: Not released; waits for the owner's review. Files: YouTube = _youtube (full song from 0:04, 5:19, 16:9); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:31-5:23, 9:16); _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Not released; waits for the owner's review. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -3295,6 +3319,31 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 Where are you placing your mind today? Say it here. 💪
+```
+
+### Hook reel (Instagram, TikTok, Facebook)
+
+File: `renders/realms/002_v2/REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4` · its own reel · points to YouTube: REALMS 002 | SOVEREIGN (the _youtube full version) · same location tag
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+I am sovereign, I am steady.
+Hold the lamp and let it burn.
+
+The full song is on YouTube: REALMS 002 | SOVEREIGN.
+
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCHRealms #IAmSovereign #binauralbeats
+```
+
+**First comment (pin it)**
+
+```text
+Full song: REALMS 002 | SOVEREIGN on YouTube. Where are you holding your ground this week? 💪
 ```
 
 ### Alt text

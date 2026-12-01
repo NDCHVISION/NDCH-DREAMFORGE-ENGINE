@@ -78,3 +78,20 @@ python3 scripts/freq_visual_render.py ... --kind youtube --captions $T/captions_
 - **End title** sits at y 1470 on vertical (001: 1440, one line) so the two-line MASTER MY / FOCUS clears the ring.
 - **QC:** READY after review on both the 16:9 + Short pair and the vertical + 3-minute pair. The only open item is the vertical cover image (941x1671, soft on large phones), which isn't in the videos.
 - The four MP4s and the QC reports are in the project files under `freq/002/` (the push-in renders were archived), not in git.
+
+## Hook-first re-cut, Dec 1, 2026
+
+The review on Nov 30 set a rule for every Reels, TikTok and Facebook cut: frame one moves and shows the sung hook line, the series tag stays small, no intro or title card (`GROWTH_PLAYBOOK.md`, "Open on the hook"). YouTube keeps the whole song and the title card.
+
+```sh
+python3 scripts/freq_captions.py freq/tracks/002_MASTER_MY_FOCUS --title "MASTER MY FOCUS" --title-lines "MASTER MY\NFOCUS" \
+  --number 002 --hook "I master my {focus}\Nand actions" --key focus --length 216.86 --cut3m 39.01:177.85 --short 107.1:58.8 --hook-clip 108.08:17.77
+python3 scripts/freq_visual_render.py ... --kind cut3m --captions $T/captions_short.ass --start 39.01 --dur 177.85 --fade-in 0.05 --from-visual $V
+python3 scripts/freq_visual_render.py ... --kind cut3m --captions $T/captions_hook.ass --start 108.08 --dur 17.77 --fade-in 0.05 --fade-out 0.6 \
+  --loop-fade 0.5 --gain -1.6 --from-visual $V --out renders/freq/FREQ_002_MASTER_MY_FOCUS_hook.mp4
+npm run freq:qc -- 002 --full <vertical> --short <short> --cut3m <cut3m> --hook <hook>
+```
+
+- **Under-3:00 cut** now starts at 0:39.01, on the first "I master my focus and actions", with that line on screen from frame one and no fade-in (0:36.6 opened on a beat with the line fading in). It runs to the song's end (2:57.9).
+- **Hook clip (`_hook`, 17.8 s):** 1:48.08 to 2:05.85, the first hook after the drop, one 8-bar phrase (six hooks and two "Up" lines). The picture dissolves back into its first frame over the last 0.5 s, so it loops clean. -1.6 dB to -14.0 LUFS. The 1:48.14 hook is placed by the song's pattern (`filled` in `timing.json`), so check the words on one listen.
+- **Unchanged:** the YouTube Short (1:47.1, 58.8 s) and the 16:9 YouTube version.
