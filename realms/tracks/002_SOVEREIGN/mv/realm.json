@@ -50,7 +50,7 @@
   "release": {
     "gainDb": 1.1,
     "cut3m": { "start": 165.8, "end": 323.2, "fade": 0 },
-    "hook": { "start": 262.7, "end": 282.0, "fade": 1.5 },
+    "hook": { "start": 262.7, "end": 282.0, "fade": 1.5, "gainDb": -1.6 },
     "shortFade": 0.9
   }
 }
