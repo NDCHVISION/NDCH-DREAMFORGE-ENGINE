@@ -89,3 +89,7 @@ How they were made: `mv/RENDER.md`.
 | `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav` (the mix) | v2 | 59476810 | `0cbb81652bd17a1ab8dfea682810008fc23f4a5fe60f1a1e73cbfb75732abbb6` |
 
 The v2 `_cut3m` (`d60bac2a…`) is superseded by the v3 one above (it opened on the intro, not the hook).
+
+These are the hashes of the files as stored in the project folder. That storage writes a content-credentials (C2PA)
+block into every media file it holds, so each hash differs from the one realms-mux first wrote. Upload the stored files
+as they are; a copy written back into the project folder gets a new block and a new hash.

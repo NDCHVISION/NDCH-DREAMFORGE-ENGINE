@@ -54,5 +54,5 @@ only their sound fades (2 s and 1.5 s). The Short fades picture and sound to the
 npm run realms:qc -- 004 <the five files>
 ```
 
-The released files are the copies kept in the project folder (that storage adds its own metadata box to each MP4, so
-their checksums differ from the files first written by realms-mux). The reports in `../qc/` were run on these exact files.
+The released files are the copies kept in the project folder (that storage writes a content-credentials (C2PA) block
+into each MP4 and WAV, so their checksums differ from the files first written by realms-mux). The reports in `../qc/` were run on these exact files.
