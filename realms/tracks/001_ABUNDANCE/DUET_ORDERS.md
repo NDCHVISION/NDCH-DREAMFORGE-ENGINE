@@ -60,3 +60,25 @@ Build every cut, scene change and caption from `mv/songmap.json` (see `lib/songm
 - **Tempo:** measured 89.6 BPM (median beat interval), not the 92 BPM in `style.txt`.
 - **Sections (measured):** intro 0:00, verse 1 0:31, chorus 1:14, verse 2 1:55, chorus 2:28, bridge section 3:00 (sung bridge from 3:11), "Open the door" 3:37, key-change final chorus 3:42, outro 4:27.
 - **Captions:** 53 of 54 lines are force-aligned word by word. The one exception is the whispered intro line "Light on the glass...", placed at 0:08.6 on the first vocal activity; check it by ear before captions ship.
+
+## Release files (2026-12-01)
+
+These go on the GitHub release **`realms-001`**, never into git. The release is **not created yet**: creating releases
+was refused for the session that made this list, so the owner (or a session allowed to) creates it and uploads these
+exact files. QC for each video: `qc/<file>.report.json` (all five READY). How they were made: `mv/RENDER.md`.
+
+| File | Where in the project folder | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_youtube.mp4` | `realms/_inputs/001_ABUNDANCE/release/` (tar parts) | 632978080 | `7b2b48763f14824266a193c86b02b49ba3820a5a37fdc925df9f14fd0972d05c` |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical.mp4` | `realms/_inputs/001_ABUNDANCE/release/` (tar parts) | 616694778 | `8454ea9ef35a5b0692d446b1221587d88b861d9b97cf3ece4069f041b27ab5ba` |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4` | `realms/001_abundance_v2/` | 309181922 | `a5dcd755680a0392f4151cd5c2bb8ccc0a430d011a2b90d61339a30540837d9b` |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4` | `realms/001_abundance_v2/` | 29392698 | `775f2667dd81e0ff2cbcdf99ea1943d44934acde38791c433d6961e2486e9abe` |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4` | `realms/001_abundance_v2/` | 111918778 | `8b00c2da3ca2764744ce6bbae90682dc7a4d34c71e17211621a609453f5660d8` |
+| `REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural.wav` (the mix) | `realms/_inputs/001_ABUNDANCE/audio/` | 85825354 | `b7db8ed03ca34af1e89f9315540c56b1c86c344dc0ee531447960e4078988aaa` |
+
+The full-quality `_youtube` and `_vertical` are each stored as an uncompressed tar split into parts, because the project
+folder drops single files over about 500 MB and rewrites MP4 headers. Rebuild each with
+`cat <name>.mp4.tar.part* | tar xf -`, check it with `sha256sum`, and upload the extracted file. Do not upload the
+`_youtube` and `_vertical` in `realms/001_abundance_v2/`: those are the 9 Mbps review copies.
+The project folder writes a content-credentials (C2PA) block into media files it stores; upload the files listed here as
+they are, since a copy written back into the folder gets a new block and a new hash.

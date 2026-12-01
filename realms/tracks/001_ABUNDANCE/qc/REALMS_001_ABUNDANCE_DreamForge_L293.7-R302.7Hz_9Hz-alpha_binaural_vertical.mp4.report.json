@@ -1,0 +1,132 @@
+{
+  "track": "001_ABUNDANCE",
+  "label": "REALMS 001 ABUNDANCE",
+  "role": "vertical",
+  "file": "REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical.mp4",
+  "bytes": 616694778,
+  "sha256": "8454ea9ef35a5b0692d446b1221587d88b861d9b97cf3ece4069f041b27ab5ba",
+  "verdict": "READY",
+  "checkedAt": "2026-12-01T19:59:24.524Z",
+  "commit": "f27498b0affcf2d2c78c4861e5b4e7035b4ae63d",
+  "songJson": {
+    "path": "remotion/public/realms/001_ABUNDANCE/song.json",
+    "sha256": "d0877845ad4fdb98fb6693fe26459ceadfeddba8caf827e11b57a7b31ab14e29"
+  },
+  "checks": [
+    {
+      "area": "post kit",
+      "name": "copy",
+      "level": "ok",
+      "detail": "all platforms valid (format, hashtags, headphones line, no health claims, location)"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail size",
+      "level": "ok",
+      "detail": "1920×1080"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail file",
+      "level": "ok",
+      "detail": "0.33 MB"
+    },
+    {
+      "area": "covers",
+      "name": "vertical cover",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "captions",
+      "name": "match lyric sheet",
+      "level": "ok",
+      "detail": "every lyric word is captioned, in order, with nothing extra"
+    },
+    {
+      "area": "vertical video",
+      "name": "video codec",
+      "level": "ok",
+      "detail": "h264 1080×1920"
+    },
+    {
+      "area": "vertical video",
+      "name": "frame rate",
+      "level": "ok",
+      "detail": "24 fps"
+    },
+    {
+      "area": "vertical video",
+      "name": "length",
+      "level": "ok",
+      "detail": "298.3 s"
+    },
+    {
+      "area": "vertical video",
+      "name": "audio format",
+      "level": "ok",
+      "detail": "AAC stereo 48 kHz 317 kbps"
+    },
+    {
+      "area": "vertical video",
+      "name": "loudness",
+      "level": "ok",
+      "detail": "-14.4 LUFS"
+    },
+    {
+      "area": "vertical video",
+      "name": "true peak",
+      "level": "ok",
+      "detail": "-1.4 dBTP"
+    },
+    {
+      "area": "vertical video",
+      "name": "true stereo",
+      "level": "ok",
+      "detail": "left and right differ"
+    },
+    {
+      "area": "vertical video",
+      "name": "binaural tones",
+      "level": "ok",
+      "detail": "L 293.665 / R 302.664 Hz (expected 293.665 / 302.665, locked to A# major); beat 9.000 Hz"
+    },
+    {
+      "area": "vertical video",
+      "name": "binaural ears",
+      "level": "ok",
+      "detail": "right tone 22 dB stronger in the right ear"
+    },
+    {
+      "area": "vertical video",
+      "name": "frame",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "vertical video",
+      "name": "colour range",
+      "level": "ok",
+      "detail": "TV range, BT.709"
+    },
+    {
+      "area": "vertical video",
+      "name": "cut",
+      "level": "ok",
+      "detail": "0:00.0–4:58.3 (298.3 s)"
+    },
+    {
+      "area": "vertical video",
+      "name": "captions in the cut",
+      "level": "ok",
+      "detail": "no sung line crosses the cut; captions come from the same timing as the audio"
+    }
+  ],
+  "byHand": [
+    "Watch the full vertical once on a phone, with headphones, start to finish.",
+    "One-earbud test: the 9 Hz beat disappears with one earbud out.",
+    "The hook captions (\"This is abundance, an open room,\", from 1:12.6) read at arm's length, and so do the dimmed words.",
+    "The corner mark stays visible all through (cream throughout).",
+    "Look at the covers at thumbnail size (about 200 px wide)."
+  ]
+}
