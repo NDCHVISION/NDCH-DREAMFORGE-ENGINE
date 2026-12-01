@@ -1,6 +1,6 @@
 # NDCH camera and house style
 
-Proposed 2026-11-30, binding from reel 037 once merged. Earlier reels keep the plans
+Proposed 2026-11-30, binding from the next reel, posted 031 (engine `NDCH_037`), once merged. Earlier reels keep the plans
 they were made with.
 
 ## Why
@@ -13,7 +13,7 @@ transitions something to carry (TRANSITIONS.md, "follow the motion").
 
 ## One house style: Gilded Cinematic
 
-Every NDCH reel from 037 on looks like one film series:
+Every NDCH reel from posted 031 (engine 037) on looks like one film series:
 
 - **Look:** photoreal live action, never cartoon, toy, pixel or storybook.
 - **World:** dark stone, black marble, bone plaster, monumental places. Never full black.
@@ -131,7 +131,7 @@ still goes to the owner before anything is generated.
    warm gold light. The figure stays small and still at the centre. Smooth, stable camera
    movement, long soft shadows, morning haze, fine film grain.
 
-## Enforced (from 037; `lib/production-rules.ts`, rule 3)
+## Enforced (from posted 031, engine 037; `lib/production-rules.ts`, rule 3)
 
 `scripts/express-build.ts` refuses a seed whose clip visuals break these:
 

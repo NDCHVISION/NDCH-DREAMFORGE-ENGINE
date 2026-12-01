@@ -16,6 +16,11 @@
  *    (reels/express/stills/refs/NDCH_<nnn>_*.png|jpg), and may reference only that
  *    reel's own refs and approved stills, never another reel's.
  *
+ * Numbers: every "037" here is the engine number in the seed's reel_id. Engine
+ * seeds 023-028 were written but never produced, so from 029 AXIOM the engine
+ * number runs 6 ahead of the posted one: engine 037 posts as 031, the first reel
+ * after 030 RECEPTION. docs/NUMBERING.md has the full table.
+ *
  * 3. The camera moves with intent (CAMERA.md, owner asked 2026-11-30). In 036
  *    RECEPTION three of five clips were held shots, so the frame only moved when
  *    the subject did. From 037, every clip visual names its camera (a move, or a
@@ -23,6 +28,20 @@
  */
 
 export const PRODUCTION_RULES_FROM = 37;
+
+/**
+ * The public number printed on a reel's cover and in its post (docs/NUMBERING.md).
+ * From 037 every seed states it, so the engine number and the posted number can't
+ * drift apart silently again.
+ */
+export function postingNumberProblems(reelId: string, postingNumber: unknown): string[] {
+  if (!rulesApply(reelId)) return [];
+  if (typeof postingNumber === 'string' && /^\d{3}$/.test(postingNumber)) return [];
+  return [
+    'posting_number is required from engine 037 on: the public number on the cover, as three digits ' +
+      '(engine 037 posts as "031"; see docs/NUMBERING.md)',
+  ];
+}
 
 export function reelNumberOf(reelId: string): number | undefined {
   const m = reelId.match(/^NDCH_(\d+)/);

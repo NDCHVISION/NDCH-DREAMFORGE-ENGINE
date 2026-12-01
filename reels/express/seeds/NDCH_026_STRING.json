@@ -1,5 +1,7 @@
 {
   "reel_id": "NDCH_026_STRING",
+  "posting_number": null,
+  "status": "not produced: written as a seed but never rendered or posted. Its engine number was used up, so from 029 AXIOM (posts as 023) engine numbers run 6 ahead of posted numbers; see docs/NUMBERING.md.",
   "episode_name": "STRING",
   "title_hook": "Without tension, you make no sound.",
   "concept": "The string - slack is free and silent, tension is what sings",

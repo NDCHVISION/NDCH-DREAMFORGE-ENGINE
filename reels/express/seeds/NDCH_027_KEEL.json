@@ -1,5 +1,7 @@
 {
   "reel_id": "NDCH_027_KEEL",
+  "posting_number": null,
+  "status": "not produced: written as a seed but never rendered or posted. Its engine number was used up, so from 029 AXIOM (posts as 023) engine numbers run 6 ahead of posted numbers; see docs/NUMBERING.md.",
   "episode_name": "KEEL",
   "title_hook": "Everyone admires the sail. The storm tests the keel.",
   "concept": "The keel - what is below the waterline keeps you upright",

@@ -1,5 +1,7 @@
 {
   "reel_id": "NDCH_025_DRIP",
+  "posting_number": null,
+  "status": "not produced: written as a seed but never rendered or posted. Its engine number was used up, so from 029 AXIOM (posts as 023) engine numbers run 6 ahead of posted numbers; see docs/NUMBERING.md.",
   "episode_name": "DRIP",
   "title_hook": "Nobody sees the stone grow. Keep dripping.",
   "concept": "The stalactite - pillars built one drop at a time in the dark",

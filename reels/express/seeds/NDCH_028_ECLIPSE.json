@@ -1,5 +1,7 @@
 {
   "reel_id": "NDCH_028_ECLIPSE",
+  "posting_number": null,
+  "status": "not produced: written as a seed but never rendered or posted. Its engine number was used up, so from 029 AXIOM (posts as 023) engine numbers run 6 ahead of posted numbers; see docs/NUMBERING.md.",
   "episode_name": "ECLIPSE",
   "title_hook": "Being overshadowed isn't disappearing.",
   "concept": "The eclipse - only in the dark can the corona be seen",

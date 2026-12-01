@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { cameraProblems, continuityProblems, preflightBudget, rulesApply } from './lib/production-rules.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+
+import { cameraProblems, continuityProblems, postingNumberProblems, preflightBudget, rulesApply } from './lib/production-rules.ts';
 import { parseStillsPlan } from './lib/stills-plan.ts';
 
 test('production rules start at 037; earlier reels are untouched', () => {
@@ -65,4 +67,27 @@ test('rule 3: from 037 every clip names its camera and at most one clip holds it
 
   // Earlier reels keep the plans they were made with.
   assert.deepEqual(cameraProblems('NDCH_036_RECEPTION', v('Locked camera.', 'Camera holds still.', 'A door.')), []);
+});
+
+test('numbering: every seed states its posted number, and 023-028 were never produced', () => {
+  // docs/NUMBERING.md. Engine 023-028 were written but never produced, so from
+  // 029 AXIOM the engine number runs 6 ahead of the posted one.
+  const dir = 'reels/express/seeds';
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+    const seed = JSON.parse(readFileSync(`${dir}/${file}`, 'utf8')) as { reel_id: string; posting_number?: string | null };
+    const n = Number(seed.reel_id.match(/^NDCH_(\d+)/)![1]);
+    if (n >= 23 && n <= 28) {
+      assert.equal(seed.posting_number, null, `${file}: never produced, so no posted number`);
+    } else {
+      const expected = String(n <= 22 ? n : n - 6).padStart(3, '0');
+      assert.equal(seed.posting_number, expected, `${file}: posts as ${expected}`);
+    }
+  }
+});
+
+test('numbering: from engine 037 a seed must carry its posted number', () => {
+  assert.deepEqual(postingNumberProblems('NDCH_036_RECEPTION', undefined), []);
+  assert.deepEqual(postingNumberProblems('NDCH_037_X', '031'), []);
+  assert.equal(postingNumberProblems('NDCH_037_X', undefined).length, 1);
+  assert.equal(postingNumberProblems('NDCH_037_X', '31').length, 1);
 });
