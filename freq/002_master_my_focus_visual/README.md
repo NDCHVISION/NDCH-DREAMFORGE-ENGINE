@@ -2,7 +2,7 @@
 
 A second FREQ 002 video in the cut-paper motion style, set against the gold-vein visualizer that went up on Tue Dec 1. Same song (take A, 3:37), same verified Lucid Commander audio (14.5 Hz beat). Only the picture changes, so the two posts can show which direction FREQ should take.
 
-Nothing here is scheduled or posted. [POST_KIT.json](POST_KIT.json) proposes Fri Dec 4, 7:00 AM CT, and goes up only on the owner's yes.
+Nothing here is scheduled or posted. [POST_KIT.json](POST_KIT.json) proposes Fri Dec 4, 7:00 AM CT, and goes up only on the owner's yes. It is an A/B test, not a replacement: the Dec 1 posts stay up untouched on every platform.
 
 ## The story
 
