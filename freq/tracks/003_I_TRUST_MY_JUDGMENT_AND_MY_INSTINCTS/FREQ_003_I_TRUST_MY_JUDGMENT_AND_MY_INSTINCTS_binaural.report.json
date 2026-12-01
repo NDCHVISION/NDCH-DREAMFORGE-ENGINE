@@ -1,0 +1,95 @@
+{
+  "song": "/home/claude/dfe/freq/tracks/003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS/songs/i_trust_my_judgment_take_914ea1c7_3m21.flac",
+  "out": "/tmp/freq003/FREQ_003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS_binaural.wav",
+  "bed": "/tmp/freq003/FREQ_003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS_bed.wav",
+  "spec": {
+    "beat_hz": 9,
+    "base_hz": 277.183,
+    "left_hz": 277.183,
+    "right_hz": 286.183,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": true,
+    "source": "protocol DreamForge"
+  },
+  "key": {
+    "detected": {
+      "tonic": 9,
+      "mode": "major",
+      "name": "A major",
+      "score": 0.4435384607334394,
+      "runner_up": "E major",
+      "margin": 0.030776298901923627
+    },
+    "protocol_base_hz": 285,
+    "locked_to": "C#4 (277.183 Hz)"
+  },
+  "duration_s": 201.2,
+  "song_lufs": -15.7,
+  "bed_target_lufs": -33.7,
+  "bed_lufs": -33.7,
+  "mix_lufs": -15.7,
+  "mix_true_peak_dbtp": -3,
+  "song_true_peak_dbtp": -3.3,
+  "measured": {
+    "bed_left_hz": 277.183,
+    "bed_right_hz": 286.183,
+    "null_left_hz": 277.183,
+    "null_right_hz": 286.183,
+    "null_beat_hz": 9,
+    "null_cross_db": -169.6987
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "277.183 Hz (spec 277.183)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "286.183 Hz (spec 286.183)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "277.183 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "286.183 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "9 Hz (spec 9)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -169.7 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed -0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-33.7 LUFS (target -33.7, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-15.7 → -15.7 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -3.0 dBTP (song -3.3)"
+    }
+  ],
+  "ok": true
+}
