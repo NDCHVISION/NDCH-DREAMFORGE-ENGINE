@@ -43,6 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { validateCompiledReel } from '../reel-validation.ts';
 import { checkUniversalViewer } from '../lib/universal-viewer.ts';
 import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
+import { cameraProblems } from '../lib/production-rules.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
 
@@ -347,6 +348,12 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
     }
   }
   assertOpening(seed, source);
+  // Camera rule (CAMERA.md), from 037 on: every clip names its camera; at most one held shot.
+  const camera = cameraProblems(
+    seed.reel_id,
+    SEGMENT_IDS.map((id) => ({ id: `segments.${id}.visual`, text: seed.segments[id].visual })),
+  );
+  if (camera.length) throw new Error(`${source}: camera: ${camera.join('; ')}`);
   resolveOpeningAudio(seed.opening_audio, `${source}: opening_audio`);
   resolveLoopSeamWaiver(seed.loop_seam_waiver, `${source}: loop_seam_waiver`);
   resolveNarrationTiming(seed.narration_timing);

@@ -92,6 +92,11 @@ changed from shot to shot.
    pictures: they bring their look and their cast with them. The stills plan is refused
    otherwise.
 
+3. **The camera moves with intent** (CAMERA.md). Every clip visual names its camera
+   (one move, or the reel's one locked shot), and at most one clip holds the camera
+   still. The house look is Gilded Cinematic, and each beat's move comes from what the
+   beat means (push-in to gather, arc to turn, crane or pull-back to release).
+
 ### Motion that survives Runway (lessons from 036 RECEPTION)
 
 RECEPTION took four renders (about 1,020 credits) because the doors kept breaking. What failed,
