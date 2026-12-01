@@ -2,6 +2,63 @@
 
 Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts -- --write`. Edit the JSON, not this file.
 
+## Release calendar
+
+Every upcoming date from the JSON `schedule` fields, all series and platforms, Central time. Check it against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.
+
+| When | Platform | Post | Status |
+| --- | --- | --- | --- |
+| Mon, Nov 30, 7:05 AM CT | TikTok | FREQ 002 · MASTER MY FOCUS | scheduled |
+| Tue, Dec 1, 7:00 AM CT | YouTube | FREQ 002 · MASTER MY FOCUS | scheduled |
+| Tue, Dec 1, 7:00 AM CT | Instagram | FREQ 002 · MASTER MY FOCUS | scheduled |
+| Tue, Dec 1, 7:00 AM CT | Facebook | FREQ 002 · MASTER MY FOCUS | scheduled |
+| Tue, Dec 1, 8:00 AM CT | LinkedIn | 026 · INVENTORY | scheduled |
+| Thu, Dec 3, 11:00 AM CT | Facebook | 027 · BEARING | scheduled |
+| Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
+| Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
+| Thu, Dec 3, 5:30 PM CT | TikTok | 030 · RECEPTION | scheduled |
+| Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
+| Thu, Dec 10, 11:00 AM CT | Facebook | 028 · RUN | scheduled |
+| Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
+| Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
+| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
+| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 18, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Jan 25, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 25, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 25, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 25, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Feb 1, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Mon, Feb 1, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Mon, Feb 1, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Mon, Feb 1, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Mon, Feb 8, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Feb 8, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Feb 8, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Feb 8, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+
 ### Series copy
 
 **Facebook series title**
@@ -47,7 +104,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 027 | [BEARING](#027--bearing) | scheduled | Tue, Nov 10, 11:00 AM CT | Royal Observatory Greenwich |
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
-| 030 | [RECEPTION](#030--reception) | draft | Fri, Nov 20, 11:00 AM CT | Forbidden City |
+| 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 
 ## 021 · FAITH
 
@@ -875,7 +932,7 @@ A dark marble chamber veined with gold, lit by one round opening in the dome. Th
 
 ## 027 · BEARING
 
-Status: scheduled · Engine: NDCH_033_BEARING · YouTube: Tue, Nov 10, 11:00 AM CT
+Status: scheduled · Engine: NDCH_033_BEARING · YouTube: Tue, Nov 10, 11:00 AM CT · Facebook: Thu, Dec 3, 11:00 AM CT
 
 On Instagram: reel 2026-11-17 (https://www.instagram.com/ndchvision/reel/Df2GI9Tt8vv/) · symbol 2026-11-16 (https://www.instagram.com/ndchvision/p/DfzhW_ipW1U/)
 
@@ -1011,7 +1068,7 @@ A fine gold chain drags through a crack in dark stone. In a vaulted stone chambe
 
 ## 028 · RUN
 
-Status: scheduled · Engine: NDCH_034_RUN · YouTube: Fri, Nov 13, 11:00 AM CT
+Status: scheduled · Engine: NDCH_034_RUN · YouTube: Fri, Nov 13, 11:00 AM CT · Facebook: Thu, Dec 10, 11:00 AM CT
 
 On Instagram: reel 2026-11-25 (https://www.instagram.com/ndchvision/reel/DgLqcGdM5di/) · symbol 2026-11-25 (https://www.instagram.com/ndchvision/p/DgLqEZ6JZST/)
 
@@ -1171,7 +1228,7 @@ A small brass-and-iron engine runs in a dark stone workshop, its black flywheel 
 
 ## 029 · PRESENCE
 
-Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT · LinkedIn: Tue, Dec 8, 8:00 AM CT
+Status: scheduled · Engine: NDCH_035_PRESENCE · YouTube: Tue, Nov 17, 11:00 AM CT · LinkedIn: Tue, Dec 8, 8:00 AM CT · Facebook: Thu, Dec 17, 11:00 AM CT
 
 Covers: `assets/covers/029_PRESENCE_vertical.png`
 
@@ -1331,7 +1388,7 @@ A young woman with dark curly hair and a charcoal sweater looks toward the camer
 
 ## 030 · RECEPTION
 
-Status: draft · Engine: NDCH_036_RECEPTION · YouTube: Fri, Nov 20, 11:00 AM CT · LinkedIn: Tue, Dec 15, 8:00 AM CT
+Status: scheduled · Engine: NDCH_036_RECEPTION · YouTube: Thu, Dec 3, 11:00 AM CT · LinkedIn: Tue, Dec 15, 8:00 AM CT · Instagram: Thu, Dec 3, 1:00 PM CT · TikTok: Thu, Dec 3, 5:30 PM CT · Facebook: Thu, Dec 24, 11:00 AM CT
 
 Covers: `assets/covers/030_RECEPTION_vertical.png`
 

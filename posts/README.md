@@ -39,3 +39,11 @@ npm run posts -- freq 001        # an NDCH FREQ track
 - **No heart emojis (rule, everywhere):** use 💪 where a heart would go, in titles, captions and comments.
 
 The test suite (`post-kit.test.ts`) checks every file against these limits and fails if `POST_KIT.md` is out of date.
+
+## Release calendar
+
+`POST_KIT.md` opens with a release calendar built from every post's `schedule`, across reels, FREQ and REALMS. Keep each `schedule` matching what is actually queued in the platform schedulers.
+
+- **Cadence (internal only, never posted):** one FREQ a week, plus REALMS once they start going out. The film reels (021–030) are finishing their run, and Facebook trails the other platforms by about three weeks.
+- **Last checked against the live schedulers:** 2026-12-01 (Meta planner for Instagram and Facebook, YouTube Studio, TikTok Studio). LinkedIn dates come from the kit and weren't checked against LinkedIn. YouTube Studio shows 030's date but not its time.
+- **Open slot:** FREQ has nothing on Dec 14 (003 is Dec 7, 004 is Dec 21). Fill it, or move 004 to Dec 14 and shift the rest up a week.
