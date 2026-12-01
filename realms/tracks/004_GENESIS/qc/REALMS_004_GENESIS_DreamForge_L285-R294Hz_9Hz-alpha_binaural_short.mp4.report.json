@@ -1,0 +1,132 @@
+{
+  "track": "004_GENESIS",
+  "label": "REALMS 004 GENESIS",
+  "role": "short",
+  "file": "REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_short.mp4",
+  "bytes": 24841742,
+  "sha256": "858d4fe8c3b5e68a488416c14d4850f5f5123ae4aaa1b45c8b96c38ba30d0f4a",
+  "verdict": "READY",
+  "checkedAt": "2026-12-01T19:38:09.296Z",
+  "commit": "3f2a66b26bff1ba96922c671038f81e1be7611a2",
+  "songJson": {
+    "path": "remotion/public/realms/004_GENESIS/song.json",
+    "sha256": "dd4d8859ae2346097647a602524fc92340f412bb0793704a38fed766ac8fcebe"
+  },
+  "checks": [
+    {
+      "area": "post kit",
+      "name": "copy",
+      "level": "ok",
+      "detail": "all platforms valid (format, hashtags, headphones line, no health claims, location)"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail size",
+      "level": "ok",
+      "detail": "1920×1080"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail file",
+      "level": "ok",
+      "detail": "0.10 MB"
+    },
+    {
+      "area": "covers",
+      "name": "vertical cover",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "captions",
+      "name": "match lyric sheet",
+      "level": "ok",
+      "detail": "every lyric word is captioned, in order, with nothing extra"
+    },
+    {
+      "area": "short video",
+      "name": "video codec",
+      "level": "ok",
+      "detail": "h264 1080×1920"
+    },
+    {
+      "area": "short video",
+      "name": "frame rate",
+      "level": "ok",
+      "detail": "30 fps"
+    },
+    {
+      "area": "short video",
+      "name": "length",
+      "level": "ok",
+      "detail": "59.0 s"
+    },
+    {
+      "area": "short video",
+      "name": "audio format",
+      "level": "ok",
+      "detail": "AAC stereo 48 kHz 321 kbps"
+    },
+    {
+      "area": "short video",
+      "name": "loudness",
+      "level": "ok",
+      "detail": "-14.1 LUFS"
+    },
+    {
+      "area": "short video",
+      "name": "true peak",
+      "level": "ok",
+      "detail": "-1.9 dBTP"
+    },
+    {
+      "area": "short video",
+      "name": "true stereo",
+      "level": "ok",
+      "detail": "left and right differ"
+    },
+    {
+      "area": "short video",
+      "name": "binaural tones",
+      "level": "ok",
+      "detail": "L 285.000 / R 294.001 Hz (expected 285 / 294, protocol base); beat 9.001 Hz"
+    },
+    {
+      "area": "short video",
+      "name": "binaural ears",
+      "level": "ok",
+      "detail": "right tone 39 dB stronger in the right ear"
+    },
+    {
+      "area": "short video",
+      "name": "frame",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "short video",
+      "name": "colour range",
+      "level": "ok",
+      "detail": "TV range, BT.709"
+    },
+    {
+      "area": "short video",
+      "name": "cut",
+      "level": "ok",
+      "detail": "2:07.5–3:06.5 (59.0 s)"
+    },
+    {
+      "area": "short video",
+      "name": "captions in the cut",
+      "level": "ok",
+      "detail": "no sung line crosses the cut; captions come from the same timing as the audio"
+    }
+  ],
+  "byHand": [
+    "Watch the full vertical once on a phone, with headphones, start to finish.",
+    "One-earbud test: the 9 Hz beat disappears with one earbud out.",
+    "The hook captions (\"Begin again, begin again\", from 0:55.0) read at arm's length, and so do the dimmed words.",
+    "The corner mark stays visible all through, including after it turns cream at 1:48.5.",
+    "Look at the covers at thumbnail size (about 200 px wide)."
+  ]
+}

@@ -70,3 +70,22 @@ Use `.mp4` only. The upload came through as `.bin`.
   - the watermark visible in the last minute
 
 Send the v2 vertical file back for review before posting.
+
+## Release files (2026-12-01)
+
+These go on the GitHub release **`realms-004`**, never into git. The release is **not created yet**: creating releases
+was refused for the session that made this list, so the owner (or a session allowed to) creates it and uploads these
+exact files from the project folder (`realms/004_genesis_v2/`, `realms/004_genesis_v3/`, `realms/_inputs/004_GENESIS/audio/`).
+Check them with `sha256sum -c` before and after upload. QC for each: `qc/<file>.report.json` (all five READY).
+How they were made: `mv/RENDER.md`.
+
+| File | From | Bytes | SHA-256 |
+| --- | --- | ---: | --- |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_youtube.mp4` | v2 | 77517224 | `f8a3702c6169a8dd75c1ca12c387e12943616917d6c99b9853f0f0c22b371e27` |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_vertical.mp4` | v2 | 81740278 | `837b94bc7f70a78f8fca989be7795a8ea10259057da366dbb4f6cd79971204ce` |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_cut3m.mp4` | v3 | 57472653 | `4b0f2094d1b57dff097efbee1564aaa8a54612af1633213ecb08ad111ee54109` |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_hook.mp4` | v3 | 9971020 | `70b2df3ffeef82e8fe968f61ab4cd67e10f457b96a0b7640f3a5b6792ffb5931` |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_short.mp4` | v2 | 24841742 | `858d4fe8c3b5e68a488416c14d4850f5f5123ae4aaa1b45c8b96c38ba30d0f4a` |
+| `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav` (the mix) | v2 | 59476810 | `0cbb81652bd17a1ab8dfea682810008fc23f4a5fe60f1a1e73cbfb75732abbb6` |
+
+The v2 `_cut3m` (`d60bac2a…`) is superseded by the v3 one above (it opened on the intro, not the hook).
