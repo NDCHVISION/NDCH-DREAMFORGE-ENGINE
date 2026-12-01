@@ -1,0 +1,144 @@
+{
+  "track": "002_SOVEREIGN",
+  "label": "REALMS 002 SOVEREIGN",
+  "role": "hook",
+  "file": "REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4",
+  "bytes": 9773516,
+  "sha256": "0e5c1c97fe8f5cae3dd1bd5f4fe8385bef3fd87a82eb4e09aa873448ad778c94",
+  "verdict": "READY",
+  "checkedAt": "2026-12-01T19:42:18.906Z",
+  "commit": "4b87034036d2be3dc4411f05a842cb338d8a7900",
+  "songJson": {
+    "path": "remotion/public/realms/002_SOVEREIGN/song.json",
+    "sha256": "08fd56f72d6b6ec65fdbdb6b66ea92b76508f0c74d22d7a253c1f422e49bdec9"
+  },
+  "checks": [
+    {
+      "area": "post kit",
+      "name": "copy",
+      "level": "ok",
+      "detail": "all platforms valid (format, hashtags, headphones line, no health claims, location)"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail size",
+      "level": "ok",
+      "detail": "1920×1080"
+    },
+    {
+      "area": "covers",
+      "name": "YouTube thumbnail file",
+      "level": "ok",
+      "detail": "0.13 MB"
+    },
+    {
+      "area": "covers",
+      "name": "vertical cover",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "captions",
+      "name": "match lyric sheet",
+      "level": "ok",
+      "detail": "every lyric word is captioned, in order, with nothing extra"
+    },
+    {
+      "area": "hook video",
+      "name": "video codec",
+      "level": "ok",
+      "detail": "h264 1080×1920"
+    },
+    {
+      "area": "hook video",
+      "name": "frame rate",
+      "level": "ok",
+      "detail": "30 fps"
+    },
+    {
+      "area": "hook video",
+      "name": "length",
+      "level": "ok",
+      "detail": "19.3 s"
+    },
+    {
+      "area": "hook video",
+      "name": "audio format",
+      "level": "ok",
+      "detail": "AAC stereo 48 kHz 298 kbps"
+    },
+    {
+      "area": "hook video",
+      "name": "loudness",
+      "level": "ok",
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "area": "hook video",
+      "name": "true peak",
+      "level": "ok",
+      "detail": "-3.0 dBTP"
+    },
+    {
+      "area": "hook video",
+      "name": "true stereo",
+      "level": "ok",
+      "detail": "left and right differ"
+    },
+    {
+      "area": "hook video",
+      "name": "binaural tones",
+      "level": "ok",
+      "detail": "L 246.942 / R 254.772 Hz (expected 246.942 / 254.772, locked to A minor); beat 7.830 Hz"
+    },
+    {
+      "area": "hook video",
+      "name": "binaural ears",
+      "level": "ok",
+      "detail": "right tone 31 dB stronger in the right ear"
+    },
+    {
+      "area": "hook video",
+      "name": "frame",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "hook video",
+      "name": "colour range",
+      "level": "ok",
+      "detail": "TV range, BT.709"
+    },
+    {
+      "area": "hook video",
+      "name": "cut",
+      "level": "ok",
+      "detail": "4:22.7–4:42.0 (19.3 s)"
+    },
+    {
+      "area": "hook video",
+      "name": "captions in the cut",
+      "level": "ok",
+      "detail": "no sung line crosses the cut; captions come from the same timing as the audio"
+    },
+    {
+      "area": "hook video",
+      "name": "opens on the hook",
+      "level": "ok",
+      "detail": "frame one shows \"I am sovereign, I am steady,\" (sung from 4:22.7)"
+    },
+    {
+      "area": "hook video",
+      "name": "hook length",
+      "level": "ok",
+      "detail": "19.3 s"
+    }
+  ],
+  "byHand": [
+    "Watch the full vertical once on a phone, with headphones, start to finish.",
+    "One-earbud test: the 7.83 Hz beat disappears with one earbud out.",
+    "The hook captions (\"I am sovereign in my own house.\", from 1:15.1) read at arm's length, and so do the dimmed words.",
+    "The corner mark stays visible all through (gold throughout).",
+    "Look at the covers at thumbnail size (about 200 px wide)."
+  ]
+}
