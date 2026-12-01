@@ -58,7 +58,7 @@ REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4
 
 These go on the GitHub release **`realms-002`**, never into git. The release is **not created yet**: creating releases
 was refused for the session that made this list, so the owner (or a session allowed to) creates it and uploads these
-exact files from the project folder (`realms/002_sovereign_v2/`). Check them with `sha256sum -c` before and after
+exact files from the project folder (`realms/002_sovereign_v2/`, and the WAV from `realms/_inputs/002_SOVEREIGN/release/`). Check them with `sha256sum -c` before and after
 upload. QC for each: `qc/<file>.report.json` (all five READY). How they were made: `mv/RENDER.md`.
 
 | File | Bytes | SHA-256 |
@@ -68,5 +68,8 @@ upload. QC for each: `qc/<file>.report.json` (all five READY). How they were mad
 | `REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4` | 59989376 | `c7492784afec99e21b425094fae91e6048e4198bb2f3635b23025ba7c2798df3` |
 | `REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4` | 9773516 | `0e5c1c97fe8f5cae3dd1bd5f4fe8385bef3fd87a82eb4e09aa873448ad778c94` |
 | `REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4` | 25483851 | `369d7f5fa8c99358e6167469d0d5932acf75b7b2dfc74c1ab410c00aa5387bf9` |
+| `REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural.wav` (the mix) | 92986186 | `da99aff5d42ed48ec49a31d8511346fa62f969ff09746dd481fd610f950c370f` |
 
-The mixed WAV is not listed: it is not in the project folder (see `mv/RENDER.md`).
+These are the hashes of the files as stored in the project folder. That storage writes a content-credentials (C2PA)
+block into every media file it holds, so each hash differs from the one the render session recorded (`mv/RENDER.md`).
+Upload the stored files as they are; a copy written back into the project folder gets a new block and a new hash.
