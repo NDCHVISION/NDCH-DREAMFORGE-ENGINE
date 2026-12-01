@@ -10,6 +10,7 @@ Read this before the upstream instructions. Where they differ, this file wins.
 
 - **Plan against the song map.** Every shot list is built on `<track>/mv/songmap.json`: shots change on downbeats (`nearestDownbeat`), scenes change at measured section boundaries, and lyric beats come from the aligned lines. Never estimate a timestamp that the map already measures.
 - **Runway and other generators: prompts go to the owner first.** Show the exact prompt for every clip and wait for a yes before anything is generated.
+- **Camera follows `CAMERA.md`.** NDCH reels use the Gilded Cinematic look; each beat gets one camera move from its grammar table, in its Runway wording, and a reel holds the camera still in one clip at most.
 - **Director style lenses:** use one only when the owner asks. Never copy a specific shot, scene or frame from a real film.
 - **Engines:** for REALMS and FREQ, the shot list feeds `animate`, `anidoodle`, `huashu-art-motion` or `remotion-motion-graphics` (see `../ANIMATION_SKILLS.md`), not a generator, unless the owner asks for generated shots.
 - **Show the owner the storyboard and look frames before building**, and the exact prompts before any generated clip.

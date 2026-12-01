@@ -17,6 +17,7 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 ## Directing
 
 - `cinematic-director`: the plan. Beat sheet, director's book, blocking, shot list with coverage, sound plan, edit timeline, continuity bible. Use it for every storyboard, built on the song map. It also plans Runway shots for the NDCH reels (prompts go to the owner first).
+- `CAMERA.md` (repo root): the camera grammar, one move per beat, for Runway prompts and Remotion alike.
 - `video-shotcraft`: the recipe book. 124 Remotion shot cards (camera moves, reveals, transitions, type). Borrow shots for Remotion videos, title cards and hooks; never its audio.
 
 ## How to choose

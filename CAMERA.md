@@ -30,9 +30,11 @@ The viral "Claude animation styles" reels (8-bit, chalk, toy bricks, soft 3D, Gh
 and so on) are mostly not AI video. Claude writes the animation as code (HTML canvas,
 SVG or Three.js, or React scenes rendered with Remotion), and a headless browser or
 Remotion renders it to MP4 on your own machine, so they cost no generation credits.
-That technique is worth having, and it is the one we already use for REALMS
-(`remotion/`). But the looks are playful and read as "AI demo", which works against
-Stoic films; VIDEO_SKILLS_PLAN.md already rules a cute cartoon look out for NDCH.
+That technique is worth having, and DreamForge already has it: `remotion/` for REALMS,
+and the coded style engines in `.claude/skills/` (`anidoodle` with 32 styles, `animate`,
+`huashu-art-motion`; see `.claude/skills/ANIMATION_SKILLS.md`). Those stay the tools for
+REALMS and FREQ. For the reels the looks are too playful and read as "AI demo", which
+works against Stoic films; VIDEO_SKILLS_PLAN.md already rules a cute cartoon look out.
 
 So: the reels stay Gilded Cinematic. When a piece is coded in Remotion instead of
 generated (a title card, a closing symbol, a FREQ or REALMS insert that sits beside a
@@ -99,11 +101,18 @@ The camera move sets the transition (TRANSITIONS.md):
 
 ## In Remotion (coded pieces)
 
-The same grammar, as transforms: a push-in is a slow scale from 1.00 to about 1.08 with
+For ready-made moves, borrow the camera-move cards in `video-shotcraft`
+(`.claude/skills/video-shotcraft/`). The same grammar, as transforms: a push-in is a slow scale from 1.00 to about 1.08 with
 ease-in-out; a truck is a translate with foreground layers moving faster than the
 background (three depth layers is enough for parallax); a crane is a vertical translate
 with the horizon line moving. Keep it slow. Constant drifting reads as a screensaver,
 so a coded piece moves on the beat changes, like a camera operator would.
+
+## Planning shots
+
+`cinematic-director` (`.claude/skills/cinematic-director/`) plans Runway shots for the
+reels. Its shot list takes each beat's move from the table above, and every prompt
+still goes to the owner before anything is generated.
 
 ## Sample prompts (Gilded Cinematic, for review, nothing generated)
 
