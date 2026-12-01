@@ -21,9 +21,11 @@ The five files on the release `realms-004` (SHA-256 in `../DUET_ORDERS.md`, QC i
 ## Audio
 
 Binaural DreamForge, L 285 Hz / R 294 Hz, 9 Hz beat (alpha), laid under the master with
-`npm run freq:binaural -- --protocol DreamForge realms/tracks/004_GENESIS/songs/genesis_5ddb2136_3m27.flac --out <dir>`.
+`npm run freq:binaural -- --protocol DreamForge realms/tracks/004_GENESIS/songs/genesis_5ddb2136_3m27.flac --out <dir>`,
+then `TEST_DreamForge_binaural.wav` renamed to `REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav`.
 The key detector could not call the key (D# vs A# major), so the bed kept the protocol base (285 Hz); the measurements are
-in `../binaural_dreamforge.report.json`. The mixed WAV itself was not kept; the command above is how it was made (not rerun for this record).
+in `../binaural_dreamforge.report.json`. That WAV (59 MB, too big for git) is on the release `realms-004` beside the videos,
+with its SHA-256 in `../DUET_ORDERS.md`.
 
 ## Picture and finish
 
@@ -37,6 +39,10 @@ node scripts/realms-mux.mjs 004_GENESIS <full|vertical|cut3m|hook|short> out/004
   <REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural.wav> \
   REALMS_004_GENESIS_DreamForge_L285-R294Hz_9Hz-alpha_binaural_<youtube|vertical|cut3m|hook|short>.mp4
 ```
+
+`run/genesis_render_v2.sh` is the script the v2 render actually ran (Short, vertical and 16:9 masters at `--concurrency=3`,
+then the muxes; its paths are that session's). Its cut3m line is the old v2 reel, cut from the vertical master; the
+released cut3m and hook are the v3 ones, rendered natively with `RealmsCut3m` and `RealmsHook` as in `realms-render.sh`.
 
 realms-mux encodes H.264 yuv420p, TV range, BT.709, CRF 18 preset slow, AAC 320 kbps 48 kHz, faststart, with
 `release.gainDb` (+1.3 dB) and the hook's own `gainDb` (+1.3 dB more). The cut3m and hook pictures fade back into frame one;
