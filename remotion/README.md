@@ -105,7 +105,7 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
    `cut3m` and `hook` windows as `{start, end, fade}` in seconds, plus an optional `gainDb` for a window that measures quieter than the whole song). Both reel windows start on the first sung hook
    line, never on the intro or a title card (GROWTH_PLAYBOOK.md); `hook` runs 15 to 25 s. Copy `004_GENESIS/mv/realm.json` and change the palette and look, so the new realm
    doesn't read as Genesis recoloured.
-3. **Prepare.** `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
+3. **Prepare.** `npm run realms:prep -- NNN` from the repo root, or `cd remotion && npm run realms:prep -- ../realms/tracks/NNN_NAME` (beats, loudness bands,
    sections and lyrics into `public/realms/NNN_NAME/song.json`). Run again after any change to `realm.json`.
 4. **Check it.** `npm run studio`, or stills:
    `npx remotion still src/index.ts RealmsMV out/check.png --frame=1700 --props='{"trackId":"NNN_NAME"}'`.
@@ -116,7 +116,8 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
    `npm run realms:vertical -- out/NNN_vertical_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'` and
    `npm run realms:short -- out/NNN_short_master.mp4 --crf=12 --props='{"trackId":"NNN_NAME"}'`, then the two
    reels, which render their own window: `npm run realms:cut3m -- out/NNN_cut3m_master.mp4 --crf=12 --props=…`
-   and `npm run realms:hook -- out/NNN_hook_master.mp4 --crf=12 --props=…`. Frame one already shows the sung
+   and `npm run realms:hook -- out/NNN_hook_master.mp4 --crf=12 --props=…`. `bash scripts/realms-render.sh NNN_NAME
+   [chrome-headless-shell]` renders all five that way, one after the other. Frame one already shows the sung
    hook line with motion; the series tag sits small in the top-left corner, and the last frames fade back into
    frame one (never black). Everything renders at 30 fps unless `realm.json` sets `"fps": 24` (the only other rate allowed).
 7. **Finish each file** with the release audio:
@@ -129,8 +130,11 @@ From the repo root, for `realms/tracks/NNN_NAME/` (with `songs/` and `lyrics.txt
 8. **Release check**, from the repo root, on the exact files you will upload:
    `npm run realms:qc -- NNN --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --hook <…_hook.mp4> --short <…_short.mp4>`.
    It runs the FREQ gate (loudness, true peak, AAC, binaural tones and ears, post copy, covers) plus frame size,
-   colour range, frame rate (24 or 30 only), each cut's length, that `cut3m` and `hook` open on the hook line, and the captions against `lyrics.txt`, and writes `renders/realms/QC_REALMS_NNN.md`.
-   Post only on READY, after the by-hand list at its end.
+   colour range, frame rate (24 or 30 only), each cut's length, that `cut3m` and `hook` open on the hook line, and the captions against `lyrics.txt`, and writes `renders/realms/QC_REALMS_NNN.md`
+   plus one `realms/tracks/NNN_NAME/qc/<file>.report.json` per file (its SHA-256, the commit, the song.json used, every check).
+   The files can also be given without flags when their names end in `_<role>.mp4`. Post only on READY, after the by-hand list at its end.
+9. **Record the run** (`realms/README.md`, Reproducing a render): commit `npm run realms:prep -- NNN --save`'s `mv/song.json`
+   and the `qc/` reports, and attach the five MP4s to the draft release `realms-NNN`, never to git.
 
 Render speed on a 4-core cloud box with software graphics: about 0.35 s a frame. Measured on Genesis: the 23 s
 Short took about 4 minutes, so a 3.5-minute song takes roughly 30 to 35 minutes. A desktop is faster; raise `--concurrency` to the core count.

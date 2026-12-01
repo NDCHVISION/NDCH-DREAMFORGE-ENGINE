@@ -3,14 +3,18 @@
  * files you will upload; post only on READY.
  *
  *   npm run realms:qc -- 004 --youtube <…_youtube.mp4> --vertical <…_vertical.mp4> --cut3m <…_cut3m.mp4> --hook <…_hook.mp4> --short <…_short.mp4>
+ *   npm run realms:qc -- 004 <…_youtube.mp4> <…_cut3m.mp4> …     the role comes from the name's _<role>.mp4 ending
  *
  * Reads posts/realms/<NNN>_<REALM>.json, realms/tracks/<NNN>_<REALM>/lyrics.txt and the template's
- * remotion/public/realms/<NNN>_<REALM>/song.json (the timing the captions are drawn from).
- * Writes renders/realms/QC_REALMS_<NNN>.md. Exit code: 0 READY (or READY after review), 1 NOT READY.
+ * remotion/public/realms/<NNN>_<REALM>/song.json (the timing the captions are drawn from; `npm run realms:prep -- 004`).
+ * Writes renders/realms/QC_REALMS_<NNN>.md, and for each file given realms/tracks/<NNN>_<REALM>/qc/<file>.report.json
+ * (the file's SHA-256, the commit, the song.json used and every check), to commit as the run's log.
+ * Exit code: 0 READY (or READY after review), 1 NOT READY.
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
 import { REALMS_DIR, findPost, label, loadPosts } from '../lib/post-kit.ts';
 import { MANUAL, checkCovers, checkPost, checkVideo, diffWords, renderReport, words, type Check } from '../lib/freq-qc.ts';
 
@@ -98,8 +102,14 @@ const binReport = join('realms', 'tracks', name, `binaural_${(post.binaural?.pro
 const mixedBaseHz = existsSync(binReport) ? Number(/\(([\d.]+) Hz\)/.exec(JSON.parse(readFileSync(binReport, 'utf8')).key?.locked_to ?? '')?.[1]) || undefined : undefined;
 
 const checks: Check[] = [...checkPost(post), ...checkCovers(post), ...checkLyrics()];
-for (const role of ['youtube', 'vertical', 'cut3m', 'hook', 'short'] as const) {
-  const v = opt(`--${role}`);
+const ROLES = ['youtube', 'vertical', 'cut3m', 'hook', 'short'] as const;
+// Files given without a flag take their role from the name: …_binaural_cut3m.mp4 is the cut3m.
+const positional = args.slice(1).filter((a, i, all) => !a.startsWith('--') && !(i > 0 && all[i - 1].startsWith('--')));
+const fileFor = (role: Role) => opt(`--${role}`) ?? positional.find((f) => new RegExp(`_${role}\\.mp4$`, 'i').test(basename(f)));
+const unknown = positional.filter((f) => !ROLES.some((r) => fileFor(r) === f));
+if (unknown.length) { console.error(`can't tell the role of ${unknown.join(', ')}: name it …_<${ROLES.join('|')}>.mp4 or pass --<role>`); process.exit(1); }
+for (const role of ROLES) {
+  const v = fileFor(role);
   if (!v) { checks.push(c(`${role} video`, 'present', 'fail', `pass --${role} <file.mp4>`)); continue; }
   checks.push(...checkVideo(resolve(v), SPEC[role].gate, post, mixedBaseHz).map((x) => ({ ...x, area: `${role} video` })), ...checkRealmsVideo(resolve(v), role));
 }
@@ -129,4 +139,33 @@ const out = join('renders/realms', `QC_REALMS_${post.posting}.md`);
 writeFileSync(out, report);
 console.log(report);
 console.log(`report: ${out}`);
+
+// One JSON per file, next to the track, so each render's QC is committed with the inputs it was checked against.
+const sha256 = (f: string) => createHash('sha256').update(readFileSync(f)).digest('hex');
+const gitHead = (() => { try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { return undefined; } })();
+const qcDir = join('realms', 'tracks', name, 'qc');
+const shared = checks.filter((x) => !x.area.endsWith(' video'));
+for (const role of ROLES) {
+  const v = fileFor(role);
+  if (!v) continue;
+  const own = [...shared, ...checks.filter((x) => x.area === `${role} video`)];
+  const fails = own.filter((x) => x.level === 'fail').length, warns = own.filter((x) => x.level === 'warn').length;
+  mkdirSync(qcDir, { recursive: true });
+  const json = join(qcDir, `${basename(v)}.report.json`);
+  writeFileSync(json, JSON.stringify({
+    track: name,
+    label: `${label(post)} ${post.title}`,
+    role,
+    file: basename(v),
+    bytes: statSync(v).size,
+    sha256: sha256(v),
+    verdict: fails ? 'NOT READY' : warns ? 'READY after review' : 'READY',
+    checkedAt: new Date().toISOString(),
+    commit: gitHead,
+    songJson: { path: songPath, sha256: sha256(songPath) },
+    checks: own,
+    byHand: [...MANUAL],
+  }, null, 2) + '\n');
+  console.log(`report: ${json}`);
+}
 process.exit(checks.some((x) => x.level === 'fail') ? 1 : 0);

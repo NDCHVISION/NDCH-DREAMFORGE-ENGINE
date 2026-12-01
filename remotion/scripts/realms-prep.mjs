@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Prepare one REALMS song for the RealmsMV template. Offline and free: ffmpeg only.
 //
-//   node scripts/realms-prep.mjs ../realms/tracks/004_GENESIS
+//   node scripts/realms-prep.mjs ../realms/tracks/004_GENESIS [--no-plates]
+//
+// From the repository root, `npm run realms:prep -- 004` does the same (scripts/realms-prep.ts).
 //
 // Reads the track's song (songs/*), mv/timing.json (from realms_align.py) and mv/realm.json (title, palette,
 // Short window, images). Writes public/realms/<ID>/song.json (beats, per-frame loudness bands, sections,
@@ -13,9 +15,13 @@ import { basename, extname, join, resolve } from 'node:path';
 
 const SR = 11025;
 
-const trackDir = resolve(process.argv[2] ?? '');
+const argv = process.argv.slice(2);
+// --no-plates: a "video" world's plates are rendered files (git-ignored). Without them, song.json is still complete for
+// timing and QC (realms:qc never reads the plates), but Remotion can't render the picture from it.
+const noPlates = argv.includes('--no-plates');
+const trackDir = resolve(argv.find((a) => !a.startsWith('--')) ?? '');
 if (!existsSync(join(trackDir, 'mv', 'timing.json'))) {
-  console.error('Usage: node scripts/realms-prep.mjs <realms/tracks/NNN_NAME>  (run realms_align.py first)');
+  console.error('Usage: node scripts/realms-prep.mjs <realms/tracks/NNN_NAME> [--no-plates]  (run realms_align.py first)');
   process.exit(1);
 }
 const id = basename(trackDir);
@@ -144,7 +150,8 @@ const images = (realm.images ?? []).map((img) => {
 // the song so Remotion can read it; the plate is the whole picture, and the template lays the captions, the flat mark
 // and the title card over it.
 const repoRoot = resolve(trackDir, '..', '..', '..');
-const plates = realm.world === 'video'
+if (realm.world === 'video' && noPlates) console.warn('--no-plates: plates left out; this song.json is for timing and QC, not for rendering.');
+const plates = realm.world === 'video' && !noPlates
   ? Object.fromEntries(['full', 'vertical'].map((k) => {
       const src = realm.plates?.[k];
       if (!src || !existsSync(join(repoRoot, src))) { console.error(`realm.json world "video" needs plates.${k} (a rendered plate, repo-relative): ${src ?? 'missing'}`); process.exit(1); }
