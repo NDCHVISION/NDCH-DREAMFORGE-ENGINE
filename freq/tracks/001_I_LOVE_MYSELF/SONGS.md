@@ -12,7 +12,7 @@ The original song WAV isn't in the repo yet. What's here came from the released 
 
 The uploaded video had no usable bed: no clean 285/294 Hz tones and no separation between the ears. The build was rerun with the post kit's protocol, **DreamForge** with `key_lock: false` (left 285 Hz / right 294 Hz, 9 Hz beat, 18 LU under the song). Every check passed: tones exact, ears separate, mix = song + bed, song loudness kept (−14.2 LUFS), headroom fine.
 
-The new audio was laid back on the original picture with the video stream copied, not re-encoded, as `FREQ_001_I_LOVE_MYSELF_cut3m_binaural.mp4` (sha256 `4cf595d0…`, 105 MB). It's too big for git, so it's attached to the GitHub release `freq-001`.
+The new audio was laid back on the original picture with the video stream copied, not re-encoded, as `FREQ_001_I_LOVE_MYSELF_cut3m_binaural.mp4` (sha256 `4cf595d0…`, 105 MB). It's too big for git and belongs on a GitHub release `freq-001`, which hasn't been created yet (this session can't create releases); until then the file is with Dr. Nkrumah.
 
 ## QC on the rebuilt video
 
