@@ -48,6 +48,10 @@
   "binaural": {
     "protocol": "DreamForge"
   },
+  "release": {
+    "tag": "realms-001",
+    "url": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001"
+  },
   "schedule": {
     "youtube": "2026-12-09T07:00:00-06:00",
     "instagram": "2026-12-09T07:00:00-06:00",

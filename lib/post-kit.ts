@@ -74,6 +74,8 @@ export interface ReelPost {
   series?: 'freq' | 'realms';
   /** FREQ and REALMS: the binaural bed under the song (lib/binaural.ts). Required from FREQ 002 on and for every REALMS track. */
   binaural?: TrackBinaural;
+  /** REALMS: the GitHub release that holds this track's upload files (they never go into git). */
+  release?: { tag: string; url: string };
   /**
    * The song's _hook clip (15 to 25 s, 9:16, captions on) posted as its own reel on Instagram, TikTok and
    * Facebook. `caption` follows the series copy rules and says where the full video is; `points_to`

@@ -63,6 +63,8 @@ Build every cut, scene change and caption from `mv/songmap.json` (see `lib/songm
 
 ## Release files (2026-12-01)
 
+**Release files:** [`realms-001`](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001) (draft created 2026-12-02; the owner attaches these files and publishes).
+
 These go on the GitHub release **`realms-001`**, never into git. The release is **not created yet**: creating releases
 was refused for the session that made this list, so the owner (or a session allowed to) creates it and uploads these
 exact files. QC for each video: `qc/<file>.report.json` (all five READY). How they were made: `mv/RENDER.md`.

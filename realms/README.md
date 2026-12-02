@@ -17,12 +17,12 @@ Production does not follow that order. Songs are made whenever their takes are r
 5. **A realm can have more than one song.** Extra songs take a letter (002B, 002C) and post right after their number, in letter order, before the next number. The first song keeps the plain number.
 6. When a realm is posted, put its date in the **Released** column below.
 
-### Status (updated 2026-11-29)
+### Status (updated 2026-12-02)
 
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **001** | Abundance | ✅ 2026-11-29 | v1 for review (animate, cut paper) | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
-| 002 | Sovereign | ✅ 2026-11-29 (#248) | — | — | Hold until 001 is released. |
+| **001** | Abundance | ✅ 2026-11-29 | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001) | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
+| 002 | Sovereign | ✅ 2026-11-29 (#248) | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002) | — | Hold until 001 is released. |
 | 002B | Sovereign, second song ("I Belong to Myself") | ✅ 2026-11-29 | — | — | Posts after 002, before 003. Take `159e6d2d`. |
 | 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
