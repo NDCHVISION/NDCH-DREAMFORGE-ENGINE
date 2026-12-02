@@ -444,15 +444,17 @@ export function renderSeries(s?: SeriesInfo): string[] {
  * One calendar across every series and platform: each dated `schedule` entry from now on, in order.
  * Release dates live only here and in the JSON; they are never posted (no cadence promises).
  */
-export function renderCalendar(all: ReelPost[], now = new Date()): string[] {
-  const rows = all.flatMap((p) =>
+export function renderCalendar(all: ReelPost[]): string[] {
+  // No clock here: the kit is a checked-in file that CI compares byte for byte, so the calendar
+  // may depend only on the JSON. A post leaves the calendar when its status is set to "posted".
+  const rows = all.filter((p) => p.status !== 'posted').flatMap((p) =>
     Object.entries(p.schedule ?? {}).map(([plat, when]) => ({ t: Date.parse(when as string), when: when as string, plat: plat as Platform, p })),
-  ).filter((r) => !Number.isNaN(r.t) && r.t >= now.getTime() - 86_400_000).sort((a, b) => a.t - b.t);
+  ).filter((r) => !Number.isNaN(r.t)).sort((a, b) => a.t - b.t);
   if (!rows.length) return [];
   return [
     '## Release calendar',
     '',
-    'Every upcoming date from the JSON `schedule` fields, all series and platforms, Central time. Check it against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.',
+    'Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.',
     '',
     '| When | Platform | Post | Status |',
     '| --- | --- | --- | --- |',
