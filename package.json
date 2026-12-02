@@ -20,6 +20,10 @@
     "freq:qc": "tsx scripts/freq-qc.ts",
     "realms:prep": "tsx scripts/realms-prep.ts",
     "realms:qc": "tsx scripts/realms-qc.ts",
+    "realms:render": "bash engine-v2/render.sh",
+    "v2:prep": "python3 engine-v2/realms/realms_v2.py prep",
+    "v2:finish": "python3 engine-v2/realms/realms_v2.py finish",
+    "v2:qc": "python3 engine-v2/realms/realms_v2.py qc",
     "posts:page": "tsx scripts/post-kit-page.ts",
     "realms:songmap": "python3 -I scripts/songmap/songmap.py"
   },
