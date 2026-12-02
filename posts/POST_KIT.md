@@ -8,10 +8,6 @@ Every upcoming date from the JSON `schedule` fields, all series and platforms, C
 
 | When | Platform | Post | Status |
 | --- | --- | --- | --- |
-| Tue, Dec 1, 7:00 AM CT | YouTube | FREQ 002 · MASTER MY FOCUS | scheduled |
-| Tue, Dec 1, 7:00 AM CT | Instagram | FREQ 002 · MASTER MY FOCUS | scheduled |
-| Tue, Dec 1, 7:00 AM CT | Facebook | FREQ 002 · MASTER MY FOCUS | scheduled |
-| Tue, Dec 1, 8:00 AM CT | LinkedIn | 026 · INVENTORY | scheduled |
 | Thu, Dec 3, 11:00 AM CT | Facebook | 027 · BEARING | scheduled |
 | Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
