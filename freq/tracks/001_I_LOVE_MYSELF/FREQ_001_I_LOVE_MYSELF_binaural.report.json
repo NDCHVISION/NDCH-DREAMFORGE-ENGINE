@@ -1,0 +1,83 @@
+{
+  "song": "/tmp/f1/short_audio.wav",
+  "out": "/tmp/f1/FREQ_001_I_LOVE_MYSELF_binaural.wav",
+  "bed": "/tmp/f1/FREQ_001_I_LOVE_MYSELF_bed.wav",
+  "spec": {
+    "beat_hz": 9,
+    "base_hz": 285,
+    "left_hz": 285,
+    "right_hz": 294,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": false,
+    "source": "protocol DreamForge"
+  },
+  "duration_s": 178.901333,
+  "song_lufs": -14.2,
+  "bed_target_lufs": -32.2,
+  "bed_lufs": -32.2,
+  "mix_lufs": -14.2,
+  "mix_true_peak_dbtp": -2.6,
+  "song_true_peak_dbtp": -2.6,
+  "measured": {
+    "bed_left_hz": 285,
+    "bed_right_hz": 294,
+    "null_left_hz": 285,
+    "null_right_hz": 294,
+    "null_beat_hz": 9,
+    "null_cross_db": -220.4231
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "285 Hz (spec 285)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "294 Hz (spec 294)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "285 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "294 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "9 Hz (spec 9)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -220.4 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed 0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-32.2 LUFS (target -32.2, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-14.2 → -14.2 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -2.6 dBTP (song -2.6)"
+    }
+  ],
+  "ok": true
+}
