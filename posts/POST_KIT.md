@@ -4,10 +4,13 @@ Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts --
 
 ## Release calendar
 
-Every upcoming date from the JSON `schedule` fields, all series and platforms, Central time. Check it against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.
+Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.
 
 | When | Platform | Post | Status |
 | --- | --- | --- | --- |
+| Tue, Nov 10, 11:00 AM CT | YouTube | 027 · BEARING | scheduled |
+| Fri, Nov 13, 11:00 AM CT | YouTube | 028 · RUN | scheduled |
+| Tue, Nov 17, 11:00 AM CT | YouTube | 029 · PRESENCE | scheduled |
 | Thu, Dec 3, 11:00 AM CT | Facebook | 027 · BEARING | scheduled |
 | Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
@@ -98,12 +101,12 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 
 | # | Reel | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
-| 021 | [FAITH](#021--faith) | scheduled |  | Eiffel Tower |
-| 022 | [THE STATUE](#022--the-statue) | scheduled |  | Galleria dell'Accademia, Florence |
-| 023 | [AXIOM](#023--axiom) | scheduled | Tue, Oct 27, 11:00 AM CT | Leaning Tower of Pisa |
-| 024 | [FRAMES](#024--frames) | scheduled | Fri, Oct 30, 11:00 AM CT | Sagrada Família |
-| 025 | [PARALLAX](#025--parallax) | scheduled | Tue, Nov 3, 11:00 AM CT | Petra |
-| 026 | [INVENTORY](#026--inventory) | scheduled | Fri, Nov 6, 11:00 AM CT | Pantheon, Rome |
+| 021 | [FAITH](#021--faith) | posted |  | Eiffel Tower |
+| 022 | [THE STATUE](#022--the-statue) | posted |  | Galleria dell'Accademia, Florence |
+| 023 | [AXIOM](#023--axiom) | posted | Tue, Oct 27, 11:00 AM CT | Leaning Tower of Pisa |
+| 024 | [FRAMES](#024--frames) | posted | Fri, Oct 30, 11:00 AM CT | Sagrada Família |
+| 025 | [PARALLAX](#025--parallax) | posted | Tue, Nov 3, 11:00 AM CT | Petra |
+| 026 | [INVENTORY](#026--inventory) | posted | Fri, Nov 6, 11:00 AM CT | Pantheon, Rome |
 | 027 | [BEARING](#027--bearing) | scheduled | Tue, Nov 10, 11:00 AM CT | Royal Observatory Greenwich |
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
@@ -111,7 +114,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 
 ## 021 · FAITH
 
-Status: scheduled · Instagram: Thu, Oct 29, 8:00 AM CT
+Status: posted · Instagram: Thu, Oct 29, 8:00 AM CT
 
 Note: Only Instagram is outstanding; every other platform is posted or scheduled.
 
@@ -241,7 +244,7 @@ The work comes before the reason. What is built for one future may become capaci
 
 ## 022 · THE STATUE
 
-Status: scheduled · Engine: NDCH_022_THE_STATUE · Instagram: Wed, Nov 4, 8:00 AM CT
+Status: posted · Engine: NDCH_022_THE_STATUE · Instagram: Wed, Nov 4, 8:00 AM CT
 
 Note: Only Instagram is outstanding; every other platform is posted or scheduled.
 
@@ -377,7 +380,7 @@ A rough stone figure stands under a spotlight in a dark gallery. Inside a block 
 
 ## 023 · AXIOM
 
-Status: scheduled · Engine: NDCH_029_AXIOM · YouTube: Tue, Oct 27, 11:00 AM CT
+Status: posted · Engine: NDCH_029_AXIOM · YouTube: Tue, Oct 27, 11:00 AM CT
 
 On Instagram: reel 2026-10-28 (https://www.instagram.com/ndchvision/reel/DfDb7I1spg6/) · symbol 2026-10-26 (https://www.instagram.com/ndchvision/p/De9uePXkbhl/)
 
@@ -515,7 +518,7 @@ A vast dark circular hall with curved stone galleries. A plumb bob hangs on a ta
 
 ## 024 · FRAMES
 
-Status: scheduled · Engine: NDCH_030_FRAMES · YouTube: Fri, Oct 30, 11:00 AM CT
+Status: posted · Engine: NDCH_030_FRAMES · YouTube: Fri, Oct 30, 11:00 AM CT
 
 On Instagram: reel 2026-10-30 (https://www.instagram.com/ndchvision/reel/DfI40ilt6Io/) · symbol 2026-10-29 (https://www.instagram.com/ndchvision/p/DfGbE71lCTz/)
 
@@ -651,7 +654,7 @@ They can copy the frames, the color, the exact angle. Watch them long enough and
 
 ## 025 · PARALLAX
 
-Status: scheduled · Engine: NDCH_031_PARALLAX · YouTube: Tue, Nov 3, 11:00 AM CT
+Status: posted · Engine: NDCH_031_PARALLAX · YouTube: Tue, Nov 3, 11:00 AM CT
 
 On Instagram: reel 2026-11-04 (https://www.instagram.com/ndchvision/reel/DfTVJ9rNWYm/) · symbol 2026-11-03 (https://www.instagram.com/ndchvision/p/DfTiYMJjQRr/)
 
@@ -791,7 +794,7 @@ A dark stone chamber. A tall stone post hides the far wall's only opening. The c
 
 ## 026 · INVENTORY
 
-Status: scheduled · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT · LinkedIn: Tue, Dec 1, 8:00 AM CT
+Status: posted · Engine: NDCH_032_INVENTORY · YouTube: Fri, Nov 6, 11:00 AM CT · LinkedIn: Tue, Dec 1, 8:00 AM CT
 
 On Instagram: symbol 2026-11-14 (https://www.instagram.com/ndchvision/p/Dfv54mVpZLv/) · reel 2026-11-13 (https://www.instagram.com/ndchvision/reel/DfrsEwZtgYn/)
 
@@ -1590,7 +1593,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | # | Track | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | FREQ 001 | [I LOVE MYSELF](#freq-001--i-love-myself) | draft |  | Temple of Apollo, Delphi |
-| FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | scheduled | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
+| FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | posted | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
 | FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 14, 7:00 AM CT | Machu Picchu |
@@ -1752,7 +1755,7 @@ A gold frequency ring pulses around the NDCH arch-and-Y emblem on black stone ve
 
 ## FREQ 002 · MASTER MY FOCUS
 
-Status: scheduled · YouTube: Tue, Dec 1, 7:00 AM CT · Instagram: Tue, Dec 1, 7:00 AM CT · TikTok: Mon, Nov 30, 7:05 AM CT · Facebook: Tue, Dec 1, 7:00 AM CT
+Status: posted · YouTube: Tue, Dec 1, 7:00 AM CT · Instagram: Tue, Dec 1, 7:00 AM CT · TikTok: Mon, Nov 30, 7:05 AM CT · Facebook: Tue, Dec 1, 7:00 AM CT
 
 Note: Not released. Song: Master My Focus (3:37, hypnotic electronic hip-hop, 108 BPM), Suno take 22ef6eba. Over 3:00: the vertical cut needs --cut3m-start so it still ends on the outro. Covers: make in ChatGPT from the FREQ 001 cover, lines MASTER MY|FOCUS. Calendar: freq/CALENDAR.md.
 
