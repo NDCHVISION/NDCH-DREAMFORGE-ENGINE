@@ -47,6 +47,10 @@
   "binaural": {
     "protocol": "Core Reboot"
   },
+  "release": {
+    "tag": "realms-002",
+    "url": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002"
+  },
   "schedule": {
     "youtube": "2026-12-16T07:00:00-06:00",
     "instagram": "2026-12-16T07:00:00-06:00",

@@ -56,6 +56,8 @@ REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4
 
 ## Release files (2026-12-01)
 
+**Release files:** [`realms-002`](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002) (draft created 2026-12-02; the owner attaches these files and publishes).
+
 These go on the GitHub release **`realms-002`**, never into git. The release is **not created yet**: creating releases
 was refused for the session that made this list, so the owner (or a session allowed to) creates it and uploads these
 exact files from the project folder (`realms/002_sovereign_v2/`, and the WAV from `realms/_inputs/002_SOVEREIGN/release/`). Check them with `sha256sum -c` before and after
