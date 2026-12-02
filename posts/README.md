@@ -46,4 +46,4 @@ The test suite (`post-kit.test.ts`) checks every file against these limits and f
 
 - **Cadence (internal only, never posted):** three releases a week at 7:00 AM CT: FREQ Mondays and Fridays, REALMS Wednesdays (see `freq/CALENDAR.md`). The Dreamforge films (021–030) finish their run, and Facebook runs about three weeks behind on Thursdays at 11:00 AM.
 - **Last checked against the live schedulers:** 2026-12-01 (Meta planner for Instagram and Facebook, YouTube Studio, TikTok Studio). LinkedIn dates come from the kit and weren't checked against LinkedIn. YouTube Studio shows 030's date but not its time.
-- **FREQ 002 VISUAL** (PR #268) is planned for Fri Dec 4 as an Instagram Trial Reel plus a YouTube upload only. Its post kit gets a `posts/` file when that PR is updated, so it shows in the calendar.
+- **FREQ 002 VISUAL** goes up Fri Dec 4 at 7:00 AM CT on YouTube, Instagram (as a Trial Reel), TikTok and Facebook, beside the Dec 1 FREQ 002 posts, which stay up untouched (A/B test). Its post kit is `freq/002_master_my_focus_visual/POST_KIT.json`.
