@@ -70,6 +70,30 @@ Production does not follow that order. Songs are made whenever their takes are r
 7. **Hand off.** Each pick gets a folder under `tracks/` holding the song, `lyrics.txt`, `style.txt` and `SONG.md`.
 8. **Song map.** Run `scripts/songmap/songmap.py` on the master (not the binaural mix) to write `tracks/<id>/mv/songmap.json`: measured tempo, beats, downbeats, labelled sections and every lyric word's sung time. Every engine reads it; nobody estimates a timestamp. Setup and caveats: `scripts/songmap/README.md`.
 
+## Reproducing a render
+
+Everything a render was made from is in git; the videos are not. For each rendered track:
+
+- **Inputs** in `tracks/<NNN>_<REALM>/`: the master in `songs/`, `lyrics.txt`, the binaural report, and in `mv/`
+  `timing.json` (the captions, word by word), `sections.json`, `realm.json` (palette, look, Short and reel windows, gain),
+  `song.json` (what `realms-prep` generated from those, as the renders read it), `songmap.json` where one was made, and
+  `RENDER.md` (the commits, commands and settings the files came from).
+- **QC** in `tracks/<NNN>_<REALM>/qc/`: one `<file>.report.json` per released file, written by `realms:qc`.
+- **Videos** on the GitHub release `realms-<NNN>` (a draft until the owner publishes it), with every file's SHA-256 in
+  that track's `DUET_ORDERS.md`. No MP4 or WAV over 50 MB goes into git. `remotion/public/realms/` stays ignored: it is
+  a generated copy.
+
+From a fresh clone (Node 20+, ffmpeg; `npm ci` for tsx):
+
+```
+npm run realms:prep -- 004                       # remotion/public/realms/004_GENESIS/song.json; says whether it matches mv/song.json
+# download the five MP4s from the release realms-004 into dl/ and check them against DUET_ORDERS.md's SHA-256 list
+npm run realms:qc -- 004 dl/*.mp4                # same checks, same verdict as qc/*.report.json
+```
+
+A track drawn on an animate plate (001) needs its plates to render, not to check: `realms:prep` falls back to
+`--no-plates` and compares everything else.
+
 ## Labeling
 
 Every REALMS track says which binaural bed it uses and at what frequencies. This applies wherever the track shows up: notes, files, video titles, descriptions and captions.
