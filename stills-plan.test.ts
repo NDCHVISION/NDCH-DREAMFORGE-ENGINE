@@ -53,3 +53,10 @@ test('casting rule: people and hands are cast brown-skinned or racially ambiguou
   parseStillsPlan(plan('NDCH_037_X', 'An empty stone hall.'));
   parseStillsPlan(plan('NDCH_036_X', 'Two bare hands hold a cup.')); // earlier reels unchanged
 });
+
+test('landscape still ratios cost like their vertical twins', async () => {
+  const { stillCostCredits, STILL_RATIOS } = await import('./lib/stills-plan.ts');
+  assert.ok((STILL_RATIOS as readonly string[]).includes('1920:1080'));
+  assert.equal(stillCostCredits('1920:1080'), 8);
+  assert.equal(stillCostCredits('1280:720'), 5);
+});

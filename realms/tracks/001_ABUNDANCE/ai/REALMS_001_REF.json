@@ -1,0 +1,27 @@
+{
+ "reel_id": "REALMS_001_REF",
+ "model": "gen4_image",
+ "ratio": "1080:1920",
+ "stills": [
+  {
+   "clip": 1,
+   "variants": 2,
+   "prompt": "Character reference portrait, waist up, front three-quarter view, standing still with relaxed shoulders and a calm neutral expression, looking just past the viewer: a Black woman about thirty with deep dark-brown skin and warm undertones, shoulder-length locs tied back with a cream cloth wrap and one small brass hair cuff, calm dark-brown eyes, defined cheekbones, full lips, short clean nails, cream linen work shirt with sleeves rolled to the elbow, rust canvas apron with a pencil in the bib pocket, olive linen trousers, worn brown leather work boots. Even soft daylight from a large window, plain warm cream wall behind her. Hand-painted anime film still, painted poster-color background, clean cel-shaded character with simple single-tone shadows and dark brown linework, warm specular sheen on her brown skin, warm red-brown shadows, soft dawn light through old glass, cream, gold and deep brown palette, fine film grain. No lettering."
+  },
+  {
+   "clip": 2,
+   "variants": 2,
+   "prompt": "Full-length character reference, head to boots, standing upright in a relaxed neutral pose, front three-quarter view, hands resting at her sides: a Black woman about thirty with deep dark-brown skin and warm undertones, shoulder-length locs tied back with a cream cloth wrap and one small brass hair cuff, calm dark-brown eyes, defined cheekbones, full lips, short clean nails, cream linen work shirt with sleeves rolled to the elbow, rust canvas apron with a pencil in the bib pocket, olive linen trousers, worn brown leather work boots. Even soft daylight, plain warm cream studio backdrop with a soft floor shadow. Hand-painted anime film still, painted poster-color background, clean cel-shaded character with simple single-tone shadows and dark brown linework, warm specular sheen on her brown skin, warm red-brown shadows, soft dawn light through old glass, cream, gold and deep brown palette, fine film grain. No lettering."
+  },
+  {
+   "clip": 3,
+   "variants": 2,
+   "prompt": "Empty establishing interior, no people: an old Victorian cast-iron and timber glasshouse with a peaked glass roof, some panes old and wavy, slatted wooden staging lined with terracotta pots of olive-green seedlings and herbs, a worn brick floor with moss in the joints, a long scarred dark-oak workbench, an iron-framed glass door with a brass thumb latch. Just after sunrise, low gold sun enters through the east glass wall from the left, the iron mullions cast long bar shadows across the brick floor and the workbench, sunlit leaves glow yellow-green at the veins, cool pale skylight from the roof glass. Deep perspective down the central aisle to the door at the far end. Hand-painted anime film still, painted poster-color background, clean cel-shaded character with simple single-tone shadows and dark brown linework, warm brown shadows, soft dawn light through old glass, cream, gold and deep brown palette, fine film grain. No lettering."
+  },
+  {
+   "clip": 4,
+   "variants": 2,
+   "prompt": "Wide exterior at pre-dawn in light rain and thin mist: a small old Victorian cast-iron and timber glasshouse with a peaked glass roof, some panes old and wavy, slatted wooden staging lined with terracotta pots of olive-green seedlings and herbs, a worn brick floor with moss in the joints, a long scarred dark-oak workbench, an iron-framed glass door with a brass thumb latch standing alone at the edge of a quiet field, a faint warm glow just above the horizon, wet grass, a small bird perched on the iron roof ridge. The glasshouse is small in the frame with open sky above it. Cool rain-blue and pre-dawn grey tones with the first thin line of gold on the horizon. Hand-painted anime film still, painted poster-color background in the manner of a hand-painted feature film, soft gradations, no glow haze, fine film grain. No people, no lettering."
+  }
+ ]
+}
