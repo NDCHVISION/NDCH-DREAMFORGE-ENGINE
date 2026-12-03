@@ -2,13 +2,24 @@
   "reel_id": "NDCH_037_SAME_IRON",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "Round A made the master plate; v2 chosen (one mold box, both channels readable), graded darker and warmer and saved as refs/NDCH_037_master.jpg. Round B: the clip 2 face still, 2 variants (~16 credits). Approve one and save it as refs/NDCH_037_face.jpg before the other clips.",
+  "note": "Master plate v2 (graded) and face v1 chosen. Round C: clips 1, 3, 4 and 5, 2 variants each (~64 credits).",
   "stills": [
     {
       "clip": 0,
       "variants": 2,
       "master": true,
       "prompt": "A vast, empty dark stone foundry hall at night: black stone (#1A1A1A) walls and floor, pale bone (#F5F2EB) ash on the floor, a stone furnace glowing warm gold (#C6A94F) at the far end as the one light source. In the foreground, a wooden mold box of dark grey casting sand sits on the floor with two open channels side by side, one shaped as a heavy shackle and one as a large old key, both clearly readable from above. An anvil to one side, haze hanging in the gold light. Photoreal, shallow depth of field, fine film grain, 9:16 vertical. No lettering."
+    },
+    {
+      "clip": 1,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_037_master.jpg"
+        }
+      ],
+      "prompt": "Close and low over the same mold box as @master: a bright stream of glowing molten iron pours from the spout of a clay crucible at the top edge of the frame into the sand mold and has begun to run into both channels, one shaped as a heavy shackle with a thick curved loop and a crossbar, one shaped as a large old key, filling them evenly. Sparks, heat haze, gold (#C6A94F) light from the iron is the only light, black stone around. One dominant subject that reads at phone size. Photoreal, fine film grain. No lettering."
     },
     {
       "clip": 2,
@@ -20,6 +31,51 @@
         }
       ],
       "prompt": "Low-angle close-up in the same foundry as @master: a woman blacksmith in her late thirties with deep brown skin, real skin texture with visible pores, dark box braids tied back under a charcoal head wrap, a worn brown leather apron over a charcoal work shirt. Her face is lit from below by the warm gold (#C6A94F) glow of molten iron out of frame, a sheen of sweat on her brow, calm and intent, eyes looking down. Face in the upper third. Near-black stone behind her, faint haze. One woman only. Photoreal, shallow depth of field, fine film grain. No lettering."
+    },
+    {
+      "clip": 3,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_037_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_037_face.jpg"
+        }
+      ],
+      "prompt": "Close over the same mold box as @master on the black stone floor: two fresh iron castings lie side by side in their channels, a heavy shackle with a thick curved loop and crossbar, and a large old key, both the same dark iron, still glowing dull orange at the edges. At the right edge, the bare hand of the woman from @face, deep brown skin, rests on the rim of the mold box. Thin smoke rises. Gold light from the castings, the one light. Photoreal, shallow depth of field, fine film grain. No lettering."
+    },
+    {
+      "clip": 4,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_037_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_037_face.jpg"
+        }
+      ],
+      "prompt": "The woman from @face in the same foundry as @master: her open palm with deep brown skin is held toward the camera in the sharp foreground, holding one rough lump of dark raw iron; behind it, softly out of focus, her face, looking down at the iron. Warm gold (#C6A94F) forge light from the side, the one light, black stone. One woman only. Photoreal, shallow depth of field, fine film grain. No lettering."
+    },
+    {
+      "clip": 5,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_037_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_037_face.jpg"
+        }
+      ],
+      "prompt": "The stone furnace of @master seen close: a clay crucible full of glowing molten iron sits in its mouth, bright gold-white (#C6A94F) light pouring out. In the left foreground, softly out of focus, the shoulder and wrapped head of the woman from @face, deep brown skin, seen from behind, facing the furnace. One woman only. Photoreal, fine film grain. No lettering."
     }
   ]
 }
