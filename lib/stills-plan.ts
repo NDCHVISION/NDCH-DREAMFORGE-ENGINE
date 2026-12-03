@@ -17,6 +17,13 @@ export interface StillSpec {
   variants: number;
   prompt: string;
   references?: StillReference[];
+  /**
+   * The reel's master plate (production rule 2): clip 0, no references, no people.
+   * It is made first and saved as reels/express/stills/refs/<NDCH_nnn>_master.jpg,
+   * so every clip still can reference it. Exempt from the continuity check, since
+   * it is the thing the others refer to.
+   */
+  master?: boolean;
 }
 
 export interface StillsPlan {
@@ -64,7 +71,14 @@ export function parseStillsPlan(raw: unknown): StillsPlan {
   if (!Array.isArray(p.stills) || p.stills.length === 0) throw new Error('stills plan: stills must be a non-empty array');
   const seen = new Set<number>();
   for (const s of p.stills) {
-    if (!Number.isInteger(s.clip) || s.clip < 1) throw new Error('stills plan: clip must be a positive integer');
+    if (s.master !== undefined && s.master !== true) throw new Error('stills plan: master must be true when set');
+    if (s.master) {
+      if (s.clip !== 0) throw new Error('stills plan: the master plate is clip 0');
+      if (s.references?.length) throw new Error('stills plan: the master plate references nothing; it is what the clips reference');
+      if (PEOPLE.test(s.prompt)) throw new Error('stills plan: the master plate shows the space only, no people or hands');
+    } else if (!Number.isInteger(s.clip) || s.clip < 1) {
+      throw new Error('stills plan: clip must be a positive integer (0 is the master plate, marked "master": true)');
+    }
     if (seen.has(s.clip)) throw new Error(`stills plan: clip ${s.clip} is listed twice`);
     seen.add(s.clip);
     if (!Number.isInteger(s.variants) || s.variants < 1 || s.variants > STILL_MAX_VARIANTS) {
@@ -81,7 +95,7 @@ export function parseStillsPlan(raw: unknown): StillsPlan {
       }
       if (!s.prompt.includes(`@${r.tag}`)) throw new Error(`stills plan: clip ${s.clip} prompt must mention @${r.tag}`);
     }
-    const continuity = continuityProblems(p.reel_id, s.clip, s.references ?? []);
+    const continuity = s.master ? [] : continuityProblems(p.reel_id, s.clip, s.references ?? []);
     if (continuity.length) throw new Error(`stills plan: ${continuity.join('; ')}`);
     if (castingViolation(p.reel_id, s.prompt)) {
       throw new Error(
