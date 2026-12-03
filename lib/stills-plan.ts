@@ -26,10 +26,10 @@ export interface StillsPlan {
   stills: StillSpec[];
 }
 
-export const STILL_RATIOS = ['1080:1920', '720:1280'] as const;
-/** gen4_image: 8 credits per 1080p image, 5 per 720p image. */
+export const STILL_RATIOS = ['1080:1920', '720:1280', '1920:1080', '1280:720'] as const;
+/** gen4_image: 8 credits per 1080p image, 5 per 720p image (vertical or landscape). */
 export function stillCostCredits(ratio: string): number {
-  return ratio === '1080:1920' ? 8 : 5;
+  return ratio === '1080:1920' || ratio === '1920:1080' ? 8 : 5;
 }
 export const STILL_PROMPT_MAX_CHARS = 1000;
 
