@@ -38,3 +38,4 @@ remotion/public/realms/
 
 # Engine V2 bytecode
 engine-v2/**/__pycache__/
+free-gen-out/

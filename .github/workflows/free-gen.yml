@@ -1,0 +1,45 @@
+# Free generation lane: music beds and stills from public Hugging Face Spaces, no Runway or Suno credits.
+# Trigger: push a branch named free-gen/<anything> that changes free-gen/request.json, or run it from Actions.
+# Output: a prerelease named free-<request id> holding every take plus results.json. Nothing is published.
+name: Free gen (Hugging Face Spaces)
+
+on:
+  push:
+    branches: ['free-gen/**']
+    paths: ['free-gen/request.json']
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'Request file'
+        required: false
+        default: 'free-gen/request.json'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install gradio_client
+      - name: Generate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 scripts/free_gen.py "${{ github.event.inputs.request || 'free-gen/request.json' }}" free-gen-out
+      - name: Upload to release
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          FILES=(free-gen-out/*)
+          [ ${#FILES[@]} -gt 0 ] || exit 0
+          ID=$(jq -r .id "${{ github.event.inputs.request || 'free-gen/request.json' }}")
+          gh release view "free-$ID" >/dev/null 2>&1 || gh release create "free-$ID" --target "$GITHUB_SHA" --prerelease \
+            --title "Free gen: $ID" --notes "Hugging Face Spaces output (ACE-Step / Stable Audio Open / FLUX.1-schnell). See results.json."
+          gh release upload "free-$ID" "${FILES[@]}" --clobber
