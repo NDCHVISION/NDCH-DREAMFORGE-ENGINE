@@ -60,6 +60,9 @@ QC writes `qc_v2.json`: size, SHA-256, video Mbps (>= 10), LUFS (-14 +-1), true 
 
 ## Other switches
 
+- `DFE_LOOK=v3` (default): smooth charcoal cloth, a gold edge light that keeps the figure's silhouette readable at phone size,
+  cool fill in the shadows, deeper teal-and-gold grade. `DFE_LOOK=v2` gives the look before the #279 quality review.
+
 - `DFE_ASPECT=16:9` renders 1920x1080 (same camera and fovY), default 9:16 at 1080x1920.
 - `DFE_ENV=<env.json>` picks the envelopes for a bare act render (`python engine2.py frames <dir> 2.0,9.0 1.0 3`).
 - `PORTRAIT=az,el,dist,fov` look-dev camera around the head.

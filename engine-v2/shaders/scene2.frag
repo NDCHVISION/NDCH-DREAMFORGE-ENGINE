@@ -476,14 +476,22 @@ void main(){
     bool fig = (mat == 2.0 || mat == 3.0 || mat == 5.0 || mat == 6.0 || mat == 7.0 || mat == 9.0 || mat >= 10.0);
     vec3 alb = vec3(0.105, 0.098, 0.090) * (0.65 + 0.7*fbm3(p*3.1));
     if (mat == 2.0){                                                                    // charcoal wool
+#ifdef LOOK3
+      alb = vec3(0.046, 0.046, 0.052)*(0.94 + 0.12*vnoise(p*90.0));
+#else
       alb = vec3(0.050, 0.046, 0.044)*(0.85 + 0.3*vnoise(p*90.0));
+#endif
       // twill weave: fine diagonal ribs in the normal
       float tw = sin((dot(p, bR) + dot(p, bU))*1900.0 + 3.0*vnoise(p*300.0));
       n = normalize(n + (bR - bU)*0.06*tw);
       // soft folds and creases at the bends
       vec3 fp = p*16.0; float f0 = vnoise(fp);
       vec3 fg = vec3(vnoise(fp + vec3(0.6,0,0)) - f0, vnoise(fp + vec3(0,0.6,0)) - f0, vnoise(fp + vec3(0,0,0.6)) - f0);
+#ifdef LOOK3
+      n = normalize(n - (fg - n*dot(fg, n))*0.28);          // v3: smooth cloth, no blotches
+#else
       n = normalize(n - (fg - n*dot(fg, n))*0.9);
+#endif
       // front placket seam and three horn buttons below the open collar
       vec3 cb0 = p - jNeck; vec3 cb = vec3(dot(cb0,bR), dot(cb0,bU), dot(cb0,bF));
       float front = step(0.0, cb.z)*smoothstep(-0.155, -0.175, cb.y)*smoothstep(-0.95, -0.85, cb.y);
@@ -617,6 +625,14 @@ void main(){
       float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);
       float rim = fr*(0.35 + 0.65*max(n.y, 0.0));
       col += BEAM*beamI*rim*(mat == 3.0 ? 0.55 : 0.45)*max(bm, 0.35)*mix(0.4, 1.0, sh);
+#ifdef LOOK3
+      // v3: crisp gold edge light so the silhouette reads at phone size, cool fill in the shadows
+      float fr4 = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+      float edge = smoothstep(0.18, 0.55, fr4);
+      float toLight = 0.25 + 0.75*max(dot(n, LDIR), 0.0);
+      col += GOLD*beamI*edge*toLight*(mat == 2.0 || mat == 6.0 || mat == 5.0 ? 1.1 : 0.45)*max(bm, 0.45);
+      col += alb*vec3(0.22, 0.36, 0.60)*0.30*(1.0 - max(ndl, 0.0));
+#endif
       // warm bounce off the lit floor onto the underside (face when looking up)
       float under = max(-n.y, 0.0)*0.8 + 0.08;
       col += alb*vec3(0.9, 0.62, 0.38)*beamI*under*(mat == 3.0 ? 0.40 : 0.22)*smoothstep(3.0, 0.5, p.y);
