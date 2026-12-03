@@ -1,0 +1,35 @@
+{
+  "reel_id": "NDCH_037_SAME_IRON",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/NDCH_037_clip01.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow dolly push-in, already moving on the first frame, toward the sand mold as the glowing molten iron keeps pouring in a steady stream; the bright iron runs through the key channel and spills over into the shackle channel, filling both. Sparks lift and fade, heat haze shimmers. Smooth, stable camera. The mold box and the two shapes keep their exact outlines. No people, no new objects.",
+      "duration": 10
+    },
+    "2": {
+      "image": "reels/express/stills/approved/NDCH_037_clip02.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow low-angle push-in toward her face. She breathes slowly and blinks once, eyes fixed down on the glow below; warm gold light flickers softly across her face and a few sparks drift up past her. Her face keeps its shape and features in every frame. Smooth, stable camera. No other people.",
+      "duration": 10
+    },
+    "3": {
+      "image": "reels/express/stills/approved/NDCH_037_clip03.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow arc to the left around the sand mold box at an even pace, the shackle and the key side by side, the same dark iron. Their orange glow fades slowly and evenly from both; thin smoke curls up. Her hand rests still at the edge of the mold. The castings and the mold box keep their exact shapes. No other people.",
+      "duration": 10
+    },
+    "4": {
+      "image": "reels/express/stills/approved/NDCH_037_clip04.jpg",
+      "model": "gen4.5",
+      "prompt": "Locked camera. The camera remains still. Focus shifts from the lump of raw iron in her open palm to her face. She slowly lifts her eyes from the iron to the lens, steady and calm. Her hand and the iron stay still. Warm gold light flickers softly. Her face keeps its shape and features in every frame. No other people.",
+      "duration": 10
+    },
+    "5": {
+      "image": "reels/express/stills/approved/NDCH_037_clip05.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow dolly push-in past her shoulder toward the crucible; the molten iron glows brighter and the rising heat haze catches more gold light until warm light fills most of the frame. She stays still, a dark silhouette, breathing. Smooth, stable camera. The crucible keeps its shape. No other people.",
+      "duration": 5
+    }
+  }
+}
