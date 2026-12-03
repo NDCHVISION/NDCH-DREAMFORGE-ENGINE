@@ -35,3 +35,6 @@ remotion/public/realms/
 .claude/skills/huashu-art-motion/upstream/
 .claude/skills/cinematic-director/upstream/
 .claude/skills/video-shotcraft/upstream/
+
+# Engine V2 bytecode
+engine-v2/**/__pycache__/

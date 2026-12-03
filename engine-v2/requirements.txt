@@ -1,0 +1,8 @@
+# Engine V2 lockfile (Python 3.13). Install: python3 -m pip install -r engine-v2/requirements.txt
+# System: ffmpeg 6.1+ (libx264, libass), xvfb (xvfb-run) and Mesa llvmpipe for a headless GL 4.5 context.
+moderngl==5.13.0
+glcontext==3.2.0
+numpy==2.5.3
+pillow==13.0.0.post1
+scipy==1.18.1
+pocketsphinx==5.1.1
