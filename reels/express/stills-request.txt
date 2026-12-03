@@ -1,3 +1,3 @@
 reels/express/stills/NDCH_037_SAME_IRON.json
-2
-SAME IRON round B: clip 2 face, 2 variants (~16 credits)
+1,3,4,5
+SAME IRON round C: clips 1 3 4 5, 2 variants each (~64 credits)
