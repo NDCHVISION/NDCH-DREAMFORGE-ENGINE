@@ -65,7 +65,8 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - **First link:** the newest film or FREQ track on ndchvision.com, not another platform.
 - **Pins:** the reel with the best average watch time, the newest FREQ, and the newest film.
 - **START HERE highlight:** three best reels and one line on what a follower gets.
-- **Facebook page:** the public name is the legal name, "The Nkrumah Doctrine Cultural Holdings LLC". A short brand name with a keyword is easier to find and remember. Name changes are reviewed by Meta.
+- **Facebook page:** name changed to "NDCH" (Dec 2026; Meta reviews name changes, and the name is then locked for 60 days).
+- **No "LLC" anywhere public.** The Washington LLC was dissolved in Nov 2026, so NDCH currently has no registered entity. Use "NDCH" on every platform, post, cover and caption, and never "The Nkrumah Doctrine Cultural Holdings LLC", until a new entity is formed.
 
 ### Hashtags and keywords
 - Every post carries hashtags, never more than 5. Instagram enforces 5 per post and reel (Dec 2025); Facebook's guidance is also at most 5. The Week of Dec 1 Facebook captions carry 11 and should drop to 5.
