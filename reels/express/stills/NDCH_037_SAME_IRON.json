@@ -2,7 +2,7 @@
   "reel_id": "NDCH_037_SAME_IRON",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "Master plate v2 (graded) and face v1 chosen. Round C: clips 1, 3, 4 and 5, 2 variants each (~64 credits).",
+  "note": "Approved: clip 1 v2, clip 2 v1, clip 3 v1, clip 4 v1 (in approved/). Clip 5 round C came out CG-looking with open flames instead of molten iron; round D re-rolls it, 2 variants (~16 credits).",
   "stills": [
     {
       "clip": 0,
@@ -75,7 +75,7 @@
           "path": "reels/express/stills/refs/NDCH_037_face.jpg"
         }
       ],
-      "prompt": "The stone furnace of @master seen close: a clay crucible full of glowing molten iron sits in its mouth, bright gold-white (#C6A94F) light pouring out. In the left foreground, softly out of focus, the shoulder and wrapped head of the woman from @face, deep brown skin, seen from behind, facing the furnace. One woman only. Photoreal, fine film grain. No lettering."
+      "prompt": "The stone furnace of @master seen close in the dark foundry: a clay crucible of molten iron sits in its mouth, the iron's liquid surface glowing orange-gold (#C6A94F) under a thin dark crust, heat haze rising, no flames. In the left foreground, very dark and softly out of focus, the woman from @face seen from behind, only the outline of her wrapped head and shoulder and the deep brown skin of her neck catching the glow. One woman only. Photoreal live action, 35mm film look, fine grain, never a 3D render. No lettering."
     }
   ]
 }
