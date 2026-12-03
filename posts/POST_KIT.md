@@ -111,6 +111,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
+| 031 | [SAME IRON](#031--same-iron) | draft |  | The Iron Bridge |
 
 ## 021 · FAITH
 
@@ -1548,6 +1549,144 @@ A single sealed, curving form of gold-veined black stone rises from still dark w
 
 ```text
 A young Black boy in a white shirt knocks on a closed beige door in a bright, quiet house, then stands at the edge of a tidy room with one chair and one empty cup. As a teenager he walks down a long white corridor lined with identical empty tables. As a man he stands calmly before the same closed door and smiles. The door is then wide open onto a warm, sunlit room, and he walks in as the light glows. It ends on the title RECEPTION.
+```
+
+## 031 · SAME IRON
+
+Status: draft · Engine: NDCH_037_SAME_IRON
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_037_SAME_IRON.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo). Set the alt text against the final cut.
+
+Location tag: `The Iron Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Iron Bridge` → `Ironbridge Gorge` → `Ironbridge, Shropshire` → `Telford, United Kingdom`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The first great bridge cast from iron, in the valley that learned to pour it. The same metal that made shackles carried people across.
+
+### YouTube
+
+**Title**
+
+```text
+031 | SAME IRON 🗝️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+You know exactly how to hurt them. You learned it from someone who did.
+
+The chain and the key come from the same iron. Iron has no loyalty. Neither does a voice.
+
+The metal was never guilty. The hand that chose the mold was.
+
+You are not the metal. You are the hand.
+
+—
+SAME IRON · 031 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership
+```
+
+**Pinned comment**
+
+```text
+What did someone use against you that you now use to build?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+031 | SAME IRON
+
+You know exactly how to hurt them. You learned it from someone who did.
+
+The chain and the key come from the same iron. The metal was never guilty. The hand that chose the mold was.
+
+You are not the metal. You are the hand.
+
+Send this to the one who swore they'd never talk to their kids the way they were talked to.
+
+—
+SAME IRON · 031 · NDCH Dreamforge
+
+#NDCH #Stoicism #Responsibility #Parenting #Leadership
+```
+
+**First comment (pin it)**
+
+```text
+What did someone use against you that you now use to build?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+031| SAME IRON
+
+You are not the metal. You are the hand.
+```
+
+**First comment (pin it)**
+
+```text
+What did someone use against you that you now use to build?
+```
+
+### Facebook
+
+**Title**
+
+```text
+SAME IRON · NDCH 031
+```
+
+**Description**
+
+```text
+You know exactly how to hurt them. You learned it from someone who did.
+
+The chain and the key come from the same iron. The metal was never guilty; the hand that chose the mold was.
+
+You are not the metal. You are the hand.
+
+#NDCH #Responsibility #Parenting
+```
+
+**First comment**
+
+```text
+What did someone use against you that you now use to build?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+031 | SAME IRON
+```
+
+**Post text**
+
+```text
+031 | SAME IRON
+
+You are not the metal. You are the hand.
+
+The authority that can flatten a team can also carry it. The power is the same; what you cast with it is the choice.
+
+#NDCH #Leadership #Responsibility
+```
+
+### Alt text
+
+```text
+Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.
 ```
 
 # NDCH FREQ
