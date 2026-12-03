@@ -114,8 +114,15 @@ void main(){
   vec3 m = aces(c);
   // split tone: teal lows, gold highs, keep it dark
   float l = dot(m, vec3(0.2126,0.7152,0.0722));
+#ifdef LOOK3
+  // v3: deep teal shadows against gold light, a touch more colour
+  m = mix(m, m*vec3(0.74,0.98,1.16), (1.0-smoothstep(0.0,0.30,l))*0.75);
+  m = mix(m, m*vec3(1.10,0.97,0.80), smoothstep(0.35,1.0,l)*0.6);
+  m = mix(vec3(l), m, 1.18);
+#else
   m = mix(m, m*vec3(0.86,1.0,1.08), (1.0-smoothstep(0.0,0.35,l))*0.55);
   m = mix(m, m*vec3(1.06,0.98,0.86), smoothstep(0.45,1.0,l)*0.5);
+#endif
   m = max(m, vec3(0.012,0.016,0.02));               // never crushed to full black
   // vignette
   float v = smoothstep(0.95, 0.25, length(cc*vec2(1.0, 0.82)));
@@ -127,6 +134,10 @@ void main(){
   float g = h21(uv*res + fract(time*13.7)*vec2(311.0,173.0)) - 0.5;
   m += g*0.035*(0.35 + 0.65*(1.0-l));
   m = pow(clamp(m,0.0,1.0), vec3(1.0/2.2));
-  m = mix(m, m*m*(3.0-2.0*m), punch);              // v2: S-curve, deeper blacks (0 = v1 look)
+#ifdef LOOK3
+  m = mix(m, m*m*(3.0-2.0*m), punch + 0.12);
+#else
+  m = mix(m, m*m*(3.0-2.0*m), punch);
+#endif              // v2: S-curve, deeper blacks (0 = v1 look)
   o = vec4(m*fadeIn, 1.0);
 }

@@ -172,8 +172,16 @@ def load_post():
     parts = {}
     for chunk in src.split('// ===== ')[1:]:
         name, body = chunk.split('\n', 1)
-        parts[name.split()[0]] = body
+        parts[name.split()[0]] = look(body)
     return parts
+
+
+def look(src):
+    """DFE_LOOK=v3 (default) turns on the v3 grade and figure shading; DFE_LOOK=v2 is the look before #279's review."""
+    if os.environ.get('DFE_LOOK', 'v3') != 'v3' or not src.lstrip().startswith('#version'):
+        return src
+    a, b = src.lstrip().split('\n', 1)
+    return a + '\n#define LOOK3 1\n' + b
 
 
 class Engine:

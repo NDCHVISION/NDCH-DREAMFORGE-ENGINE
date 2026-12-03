@@ -267,7 +267,7 @@ class Engine2(E.Engine):
     def __init__(self, scale=1.0, sub=3):
         super().__init__(scale, sub)
         P = E.load_post()
-        src = open(os.path.join(E.HERE, 'shaders', 'scene2.frag')).read()
+        src = E.look(open(os.path.join(E.HERE, 'shaders', 'scene2.frag')).read())
         self.scene = self.ctx.program(vertex_shader=P['quad.vert'], fragment_shader=src)
         quad = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4'))
         self.vaos['scene'] = self.ctx.vertex_array(self.scene, [(quad, '2f', 'p')])
