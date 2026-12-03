@@ -1,3 +1,3 @@
-reels/express/stills/NDCH_036_RECEPTION.json
+reels/express/stills/NDCH_037_SAME_IRON.json
 
-RECEPTION recast round D3: retry after top-up
+SAME IRON round A: master plate, 2 variants (~16 credits)

@@ -60,3 +60,22 @@ test('landscape still ratios cost like their vertical twins', async () => {
   assert.equal(stillCostCredits('1920:1080'), 8);
   assert.equal(stillCostCredits('1280:720'), 5);
 });
+
+test('master plate: clip 0, marked master, no references, no people; the clips then reference it', () => {
+  const masterStill = { clip: 0, variants: 2, master: true, prompt: 'An empty dark stone foundry hall.' };
+  parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [masterStill] });
+  assert.throws(() => parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [{ ...masterStill, master: undefined }] }), /positive integer/);
+  assert.throws(() => parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [{ ...masterStill, clip: 1 }] }), /master plate is clip 0/);
+  assert.throws(
+    () => parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [{ ...masterStill, prompt: 'A @x hall.', references: [{ tag: 'x', path: 'reels/express/stills/refs/NDCH_037_a.jpg' }] }] }),
+    /references nothing/,
+  );
+  assert.throws(() => parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [{ ...masterStill, prompt: 'A woman in a foundry.' }] }), /no people/);
+  // A clip still without the master is still refused.
+  assert.throws(() => parseStillsPlan({ ...base(), reel_id: 'NDCH_037_X', stills: [{ clip: 1, variants: 1, prompt: 'An empty hall.' }] }), /master plate/);
+});
+
+test('the SAME IRON stills plan is valid', () => {
+  const p = parseStillsPlan(JSON.parse(readFileSync('reels/express/stills/NDCH_037_SAME_IRON.json', 'utf8')));
+  assert.equal(p.reel_id, 'NDCH_037_SAME_IRON');
+});
