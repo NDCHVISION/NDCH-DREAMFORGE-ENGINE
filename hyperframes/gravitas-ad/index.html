@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Regular.ttf"); font-weight: 400; }
+      :root { --ground: #0d0b09; --gold: #c6a94f; --bone: #f5f2eb; --font-display: "Cormorant", serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      video.clip { object-fit: cover; }
+      #endcard { opacity: 0; padding-bottom: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 42%, #2a2010 0%, var(--ground) 62%); }
+      #logo { width: 210px; opacity: 0; }
+      #word { margin-top: 70px; color: var(--gold); font-size: 84px; font-weight: 700; letter-spacing: 0.18em; padding-left: 0.18em; opacity: 0; }
+      #rule { margin-top: 28px; width: 0; height: 2px; background: var(--gold); opacity: 0.8; }
+      #series { margin-top: 34px; color: var(--bone); font-size: 36px; font-weight: 400; letter-spacing: 0.3em; padding-left: 0.3em; opacity: 0; }
+      #follow { margin-top: 110px; color: var(--bone); font-size: 44px; font-weight: 400; letter-spacing: 0.08em; opacity: 0; }
+      #follow b { color: var(--gold); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19" data-width="1080" data-height="1920">
+      <!-- Hook through the gold reveal, continuous -->
+      <video id="a" class="clip" src="assets/gravitas.mp4" muted data-start="0" data-duration="12.5" data-media-start="0" data-track-index="0"></video>
+      <!-- Jump to the gold mandala climax -->
+      <video id="b" class="clip" src="assets/gravitas.mp4" muted data-start="12.5" data-duration="2.75" data-media-start="28.9" data-track-index="0"></video>
+      <!-- End card -->
+      <div id="endcard" class="clip" data-start="15.25" data-duration="3.75" data-track-index="1">
+        <img id="logo" src="assets/ndch-logo.png" />
+        <div id="word">GRAVITAS</div>
+        <div id="rule"></div>
+        <div id="series">THE NVS SERIES</div>
+        <div id="follow">Follow <b>@ndchvision</b></div>
+      </div>
+      <!-- Original score runs continuously under the cut, lifted toward -14 LUFS -->
+      <audio id="music" src="assets/gravitas_audio.m4a" data-start="0" data-duration="19" data-media-start="0" data-volume="2.6" data-fade-out="1.2" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b", { scale: 1.08 }, { scale: 1.0, duration: 2.75, ease: "power2.out" }, 12.5);
+      tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 15.25);
+      tl.fromTo("#logo", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 15.45);
+      tl.fromTo("#word", { opacity: 0, y: 24, scale: 1.04 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 15.6);
+      tl.to("#rule", { width: 420, duration: 0.7, ease: "power2.inOut" }, 15.9);
+      tl.fromTo("#series", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 16.1);
+      tl.fromTo("#follow", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 16.4);
+      tl.to("#endcard", { opacity: 0, duration: 0.35 }, 18.65);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
