@@ -1,7 +1,6 @@
-reels/express/seeds/NDCH_033_BEARING.json
+reels/express/seeds/NDCH_037_SAME_IRON.json
 auto
-bearing-suno-v1
 
-1
 
-BEARING (027): low sub-bass swell under the final push-in, faded before the loop (no Runway)
+
+1,2,3,4,5
