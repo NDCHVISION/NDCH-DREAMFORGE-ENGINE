@@ -43,7 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { validateCompiledReel } from '../reel-validation.ts';
 import { checkUniversalViewer } from '../lib/universal-viewer.ts';
 import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
-import { cameraProblems, postingNumberProblems } from '../lib/production-rules.ts';
+import { cameraProblems, directionProblems, postingNumberProblems } from '../lib/production-rules.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
 
@@ -354,6 +354,12 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
     SEGMENT_IDS.map((id) => ({ id: `segments.${id}.visual`, text: seed.segments[id].visual })),
   );
   if (camera.length) throw new Error(`${source}: camera: ${camera.join('; ')}`);
+  // Direction rule (DIRECTION.md), from 038 on: every clip names its light and shapes its movement.
+  const direction = directionProblems(
+    seed.reel_id,
+    SEGMENT_IDS.map((id) => ({ id: `segments.${id}.visual`, text: seed.segments[id].visual })),
+  );
+  if (direction.length) throw new Error(`${source}: direction: ${direction.join('; ')}`);
   // Posted number (docs/NUMBERING.md), from 037 on: engine 037 posts as 031.
   const posting = postingNumberProblems(seed.reel_id, (seed as { posting_number?: unknown }).posting_number);
   if (posting.length) throw new Error(`${source}: ${posting.join('; ')}`);

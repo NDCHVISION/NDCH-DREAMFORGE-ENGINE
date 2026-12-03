@@ -25,6 +25,14 @@
  *    RECEPTION three of five clips were held shots, so the frame only moved when
  *    the subject did. From 037, every clip visual names its camera (a move, or a
  *    lock), and a reel holds the camera still in at most one clip.
+ *
+ * 4. Directed before frame one (DIRECTION.md, owner asked 2026-12-03). A prompt that
+ *    leaves movement and light unsaid gets the model's safest guess: one steady speed,
+ *    flat default light, nothing that reads as weight. From engine 038 (posted 032),
+ *    every clip visual names its light (a source or quality) and the shape of its
+ *    movement: an ease, a pull-back before the action, or parts that keep moving after
+ *    the body stops (Thomas & Johnston, The Illusion of Life, 1981). 037 SAME IRON was
+ *    drafted before the rule and keeps its plan.
  */
 
 export const PRODUCTION_RULES_FROM = 37;
@@ -102,6 +110,44 @@ export function cameraProblems(reelId: string, visuals: { id: string; text: stri
   }
   if (held.length > 1) {
     problems.push(`the camera is held still in ${held.length} clips (${held.join(', ')}); keep at most one held shot and give the others a move (CAMERA.md)`);
+  }
+  return problems;
+}
+
+/** Rule 4 starts one reel later than rules 1-3, so the 037 SAME IRON draft keeps its plan. */
+export const DIRECTION_RULES_FROM = 38;
+
+export function directionApplies(reelId: string): boolean {
+  const n = reelNumberOf(reelId);
+  return n !== undefined && n >= DIRECTION_RULES_FROM;
+}
+
+/** Rule 4: words that name where the light comes from or what it does. */
+const LIGHT_NAMED =
+  /\b(light|lit|glow(?:s|ing)?|sun(?:light|rise|set)?|window|doorway light|lamp|lantern|candle|torch|fire(?:light)?|flame|ember|backlit|rim[- ]lit|rim light|silhouette[ds]?|shadow(?:s)?|god ?rays?|shaft of|haze|moonlight|dawn|dusk)\b/i;
+
+/**
+ * Rule 4: words that give movement a shape instead of one steady speed.
+ * Ease: starts slow or settles. Anticipation: draws back before the action.
+ * Follow-through / overlap: parts keep moving after the body stops.
+ */
+const MOTION_SHAPED =
+  /\b(eas(?:e|es|ing) (?:in|out|into|to)|settl(?:e|es|ing)|comes? to rest|slows? to (?:a )?(?:stop|rest|stillness)|gather(?:s|ing)? (?:speed|itself|herself|himself)|accelerat(?:e|es|ing)|decelerat(?:e|es|ing)|draws? back|pulls? back before|lean(?:s|ing)? back before|coil(?:s|ing)?|wind(?:s|ing)? up|winds? back|crouch(?:es|ing)? before|before (?:it|she|he|they) (?:lunges?|springs?|strikes?|jumps?|leaps?|swings?|rises?|turns?)|trail(?:s|ing)?|keeps? (?:swaying|moving|drifting|rippling|swinging|falling)|still (?:swaying|moving|drifting|rippling|swinging|settling|falling)|ripple(?:s|ing)? (?:out|outward|after)|follow[- ]through|overlapping|a beat later|lag(?:s|ging)? behind|sway(?:s|ing)? (?:on|after))\b/i;
+
+/** Rule 4: problems with light and movement across a reel's clip visuals (empty means it passes). */
+export function directionProblems(reelId: string, visuals: { id: string; text: string }[]): string[] {
+  if (!directionApplies(reelId)) return [];
+  const problems: string[] = [];
+  for (const v of visuals) {
+    if (!LIGHT_NAMED.test(v.text)) {
+      problems.push(`${v.id} doesn't say where the light comes from; name one motivated source or quality (a high window, low sun, the forge's glow, rim light) (DIRECTION.md)`);
+    }
+    if (!MOTION_SHAPED.test(v.text)) {
+      problems.push(
+        `${v.id} doesn't shape its movement, so the model will move it at one steady speed; ` +
+          'say how it eases in or settles, what it draws back from before it acts, or what keeps moving after it stops (DIRECTION.md)',
+      );
+    }
   }
   return problems;
 }
