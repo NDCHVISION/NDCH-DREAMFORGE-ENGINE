@@ -18,7 +18,7 @@ Run with the post kit's protocol, **Core Reboot** (250 Hz base, 7.83 Hz beat). K
 
 ## Still to do for the release (Fri Dec 11, 7:00 AM CT)
 
-- Add `lyrics.txt` from the original lyric sheet before captioning (see `../README.md`).
+- ~~Add `lyrics.txt`~~ Done: `lyrics.txt` holds the 200 sung lines; the full sheet with its section tags is `songs/lyrics_sheet_as_written.txt`. The sung line is "I look after myself." (the title stays I TAKE CARE OF MYSELF).
 - The song runs over 3:00, so the vertical cut needs `--cut3m-start` to still end on the outro.
 - Render at 10 Mbps or more (or CRF ≤18), then run `npm run freq:qc -- 004 …` on the exact upload files. Post only on READY.
 - Render and QC done by Tue Dec 8.
