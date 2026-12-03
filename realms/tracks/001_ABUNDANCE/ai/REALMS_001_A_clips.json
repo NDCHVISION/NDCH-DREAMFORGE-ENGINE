@@ -1,0 +1,19 @@
+{
+  "id": "REALMS_001_A",
+  "model": "gen4_turbo",
+  "ratio": "720:1280",
+  "clips": [
+    {
+      "clip": 7,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_clip07.jpg",
+      "duration": 5,
+      "prompt": "She pushes the tall glass door slowly open with one hand and it swings wide on its hinge. Gold sunrise light floods in through the doorway and spreads across the brick floor and the rows of terracotta pots. Dust and pollen drift and sparkle in the sunbeams, leaves stir gently in the moving air. The camera pulls back slowly down the aisle as the light grows. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 15,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_clip15.jpg",
+      "duration": 5,
+      "prompt": "She walks forward down the central aisle toward the camera at an easy pace, arms swinging loosely, face lifted toward the roof with a glad smile. The camera follows in front of her, pulling back slowly at her pace, then rises gently to reveal more of the glowing roof. Leaves sway softly on both sides, sun bars slide across the brick floor. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    }
+  ]
+}
