@@ -1,0 +1,27 @@
+{
+  "reel_id": "SPEC_BM_TOUGHKNIT",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 1,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic film still, low golden-hour angle across an American cotton field, open white cotton bolls in the foreground, wind moving through the rows, a weathered wooden fence in the distance, warm amber light, anamorphic lens, 35mm film grain. No people, no text."
+    },
+    {
+      "clip": 2,
+      "variants": 2,
+      "prompt": "Vertical 9:16 macro film still of a circular knitting machine spinning a seamless tube of heather-gray cotton jersey, rows of steel needles blurred with motion, warm workshop light, steel and cotton texture, shallow depth of field, 35mm film grain. No text, no logos."
+    },
+    {
+      "clip": 3,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic film still: a brown-skinned man in his thirties pulling on a plain heavyweight white crew-neck t-shirt in a sunlit Los Angeles bungalow, the fabric falling clean with no side seams, natural window light, quiet confidence, 35mm film grain. No text, no logos."
+    },
+    {
+      "clip": 4,
+      "variants": 2,
+      "prompt": "Vertical 9:16 still life: a folded plain white heavyweight crew-neck t-shirt on a raw oak workbench beside a coil of cotton yarn and an old brass tape measure, soft warm side light, minimal composition, 35mm film grain. No text, no logos."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "reel_id": "SPEC_PC_CUSTOM_FIT",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 1,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic close-up film still: a tailor's hands pulling a cloth tape measure taut across a man's shoulders, crisp white shirt, warm atelier light, shallow depth of field, 35mm film grain. No text, no logos."
+    },
+    {
+      "clip": 2,
+      "variants": 2,
+      "prompt": "Vertical 9:16 macro film still: tailor's chalk drawing a single precise line on fine light-blue shirting fabric on a wooden cutting table, tailor's shears beside it, warm overhead light. No text, no logos."
+    },
+    {
+      "clip": 3,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic film still: a brown-skinned man in his thirties buttoning the cuff of a perfectly fitted light-blue dress shirt in front of a tall mirror in an elegant menswear showroom, the fit clean through the shoulders and waist, soft window light, refined and confident, 35mm film grain. No text, no logos."
+    },
+    {
+      "clip": 4,
+      "variants": 2,
+      "prompt": "Vertical 9:16 still life: a crisp folded light-blue dress shirt on a walnut table with an open fabric swatch book and a rolled tape measure, refined minimal composition, warm side light, 35mm film grain. No text, no logos."
+    }
+  ]
+}
