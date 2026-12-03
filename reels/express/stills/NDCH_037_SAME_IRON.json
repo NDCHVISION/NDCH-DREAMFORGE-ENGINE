@@ -2,13 +2,24 @@
   "reel_id": "NDCH_037_SAME_IRON",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "Round A: the master plate only (2 variants, about 16 credits). Approve one, save it as reels/express/stills/refs/NDCH_037_master.jpg, then round B adds the clip 2 face still referencing it.",
+  "note": "Round A made the master plate; v2 chosen (one mold box, both channels readable), graded darker and warmer and saved as refs/NDCH_037_master.jpg. Round B: the clip 2 face still, 2 variants (~16 credits). Approve one and save it as refs/NDCH_037_face.jpg before the other clips.",
   "stills": [
     {
       "clip": 0,
       "variants": 2,
       "master": true,
       "prompt": "A vast, empty dark stone foundry hall at night: black stone (#1A1A1A) walls and floor, pale bone (#F5F2EB) ash on the floor, a stone furnace glowing warm gold (#C6A94F) at the far end as the one light source. In the foreground, a wooden mold box of dark grey casting sand sits on the floor with two open channels side by side, one shaped as a heavy shackle and one as a large old key, both clearly readable from above. An anvil to one side, haze hanging in the gold light. Photoreal, shallow depth of field, fine film grain, 9:16 vertical. No lettering."
+    },
+    {
+      "clip": 2,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_037_master.jpg"
+        }
+      ],
+      "prompt": "Low-angle close-up in the same foundry as @master: a woman blacksmith in her late thirties with deep brown skin, real skin texture with visible pores, dark box braids tied back under a charcoal head wrap, a worn brown leather apron over a charcoal work shirt. Her face is lit from below by the warm gold (#C6A94F) glow of molten iron out of frame, a sheen of sweat on her brow, calm and intent, eyes looking down. Face in the upper third. Near-black stone behind her, faint haze. One woman only. Photoreal, shallow depth of field, fine film grain. No lettering."
     }
   ]
 }
