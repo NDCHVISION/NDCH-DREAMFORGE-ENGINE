@@ -259,7 +259,7 @@
           "text": "The same words that wound a child can raise one. The metal was never guilty. The hand that chose the mold was.",
           "timestamp_start": "0:18",
           "timestamp_end": "0:30",
-          "visual_prompt": "Slow arc to the left around the sand mold, revealing two fresh castings side by side, a shackle and a key of the same dark iron, their orange glow fading evenly. Her bare hand with deep brown skin rests still on the rim of the mold box; thin smoke rises. Black stone, gold light. No other people, no lettering.",
+          "visual_prompt": "Slow dolly push-in, steady and straight, toward two fresh castings lying side by side in the sand mold, a shackle and a key of the same dark iron, their orange glow fading evenly. Her bare hand with deep brown skin rests still on the edge of the mold box; thin smoke rises. Black stone, gold light. No other people, no lettering.",
           "frame_geometry": {
             "subject_position": "upper-center",
             "negative_space": "compressed darkness behind subject",
@@ -437,7 +437,7 @@
       "after_clip": 2,
       "type": "slide_down",
       "seconds": 0.6,
-      "note": "follow the motion: her gaze is on the mold below, so the story slides down into the arc around the castings"
+      "note": "follow the motion: her gaze is on the mold below, so the story slides down onto the castings"
     },
     {
       "after_clip": 3,
@@ -454,7 +454,7 @@
   "clip_source_seconds": {
     "2": [
       0,
-      10
+      7.5
     ],
     "3": [
       0,
