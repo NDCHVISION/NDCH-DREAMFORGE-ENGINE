@@ -84,7 +84,7 @@ def main():
                 shutil.copy(src, dest)
                 entry.update(ok=True, file=os.path.basename(dest))
             except Exception as e:  # quota or Space errors: record and keep going
-                entry.update(ok=False, error=str(e)[:300])
+                entry.update(ok=False, error=(type(e).__name__ + ": " + str(e))[:400])
             entry["seconds_taken"] = round(time.time() - t0, 1)
             print(json.dumps(entry), flush=True)
             results.append(entry)

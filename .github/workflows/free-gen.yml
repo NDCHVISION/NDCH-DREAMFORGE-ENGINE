@@ -27,6 +27,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install "gradio_client==2.7.2"
+      - name: Check Hugging Face token
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ]; then echo "HF_TOKEN secret is empty or missing"; exit 0; fi
+          echo "token length ${#HF_TOKEN}, starts with ${HF_TOKEN:0:3}"
+          curl -s -o who.json -w "whoami HTTP %{http_code}\n" -H "Authorization: Bearer $HF_TOKEN" https://huggingface.co/api/whoami-v2
+          jq -r '"user: \(.name // "-")  token role: \(.auth.accessToken.role // "-")"' who.json 2>/dev/null || true
+          rm -f who.json
       - name: Generate
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
