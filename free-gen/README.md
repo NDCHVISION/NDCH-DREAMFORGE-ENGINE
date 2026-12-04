@@ -1,0 +1,27 @@
+# Free generation lane
+
+Music beds and stills made on public Hugging Face Spaces, so trials and spec ads don't spend Runway or Suno credits.
+
+| Engine | Space | Good for | License (commercial use) |
+|---|---|---|---|
+| `music-ace` | ACE-Music/ACE-Step | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
+| `music-sao` | artificialguybr/Stable-Audio-Open-Zero | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
+| `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
+
+Not used: Meta MusicGen (weights are non-commercial) and YuE (no working public Space at the time of writing).
+
+## Run it
+
+1. Edit `free-gen/request.json`: an `id` and a list of `jobs` (`name`, `engine`, `prompt`, optional `seconds`, `takes`, `seed`, `width`, `height`).
+2. Push it on a branch named `free-gen/<anything>`, or run **Actions → Free gen → Run workflow**.
+3. Takes land on the prerelease `free-<id>` with `results.json` (prompt, Space, time taken, any error).
+
+Locally: `pip install gradio_client && HF_TOKEN=... python3 scripts/free_gen.py`.
+
+## Quota
+
+The Spaces run on ZeroGPU. Anonymous calls share a tiny quota that runs out after a call or two. A free Hugging Face account gives a daily quota that covers a handful of 30-second beds; the repo secret `HF_TOKEN` (a read token from huggingface.co/settings/tokens) is what the workflow uses. A job that runs out is logged as failed and the others still run.
+
+## Quality bar
+
+Free output still goes through the same checks as everything else: −14 ±1 LUFS, true peak ≤ −1 dBTP, listened to before it's used. Suno stays the main source for FREQ and REALMS; this lane is for spec ads, trials and drafts.
