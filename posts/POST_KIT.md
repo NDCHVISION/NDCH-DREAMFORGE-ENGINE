@@ -1560,7 +1560,9 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
 
-Note: TikTok first (Dec 4) by choice; YouTube and Instagram Sat Dec 5; LinkedIn and Facebook in their weekly slots after 030. Video: the owner's chosen cut. Recommended: the end-card cut (50.4 s, 'YOU ARE THE HAND' card, hyperframes/same-iron-endcard), delivered in chat and not yet on the release; the release holds the 48.5 s cut. Instagram location can't be set in Business Suite: add The Iron Bridge in the Instagram app once the reel is live. Cover chosen by the owner at upload.
+Note: TikTok first (Dec 4) by choice; YouTube and Instagram Sat Dec 5; LinkedIn and Facebook in their weekly slots after 030. Video: the owner's chosen cut. Recommended: the end-card cut (50.4 s, 'YOU ARE THE HAND' card, hyperframes/same-iron-endcard), delivered in chat and not yet on the release; the release holds the 48.5 s cut. Instagram location can't be set in Business Suite: add The Iron Bridge in the Instagram app once the reel is live. Cover: the owner's ChatGPT cover (vertical); assets/covers/031_SAME_IRON_tiktok.png is the same card shrunk so it sits inside TikTok's 3:4 profile-grid crop.
+
+Covers: `assets/covers/031_SAME_IRON_vertical.png`
 
 Location tag: `The Iron Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
