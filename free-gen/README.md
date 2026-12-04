@@ -8,6 +8,8 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 | `music-sao` | artificialguybr/Stable-Audio-Open-Zero, falling back to ameerazam08/stableaudio-open-1.0 | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
 | `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
 
+Both Stable Audio Spaces errored inside the Space on 2026-12-03 (RuntimeError / TypeError); ACE-Step is the working music engine for now.
+
 Not used: Meta MusicGen (weights are non-commercial) and YuE (no working public Space at the time of writing).
 
 ## Run it

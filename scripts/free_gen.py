@@ -14,6 +14,7 @@ and the rest still run.
 
 Usage: python3 scripts/free_gen.py [request.json] [out_dir]
 """
+import base64
 import json
 import os
 import shutil
@@ -87,6 +88,13 @@ def main():
                     if eng not in clients:
                         clients[eng] = Client(SPACES[eng], token=token, verbose=False)
                     src = run_job(clients[eng], dict(job, engine=eng))
+                    if src.startswith("data:"):  # some Spaces return the audio inline as a data URI
+                        head, b64 = src.split(",", 1)
+                        ext = "." + head.split("/")[1].split(";")[0]
+                        dest = os.path.join(out_dir, label + ext)
+                        open(dest, "wb").write(base64.b64decode(b64))
+                        entry.update(ok=True, file=os.path.basename(dest), space=SPACES[eng])
+                        break
                     ext = os.path.splitext(src.split("?")[0])[1] or ".wav"
                     dest = os.path.join(out_dir, label + ext)
                     if src.startswith("http"):
