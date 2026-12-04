@@ -31,4 +31,4 @@ Long sections reuse a clip with a speed ramp, a mirrored second take, or the sec
 
 ## Stills in the repo
 
-`stills/REALMS_001_A_still_clipNN_v1.png` and `_v2.png` are the two still variants for each clip (1088×1920 PNG), the image-to-video sources and the "second still variant" used for long sections. Variants are in for clips 03–06 and 08–16; clips 07 and 15 use the `.jpg` stills already here. Clips 01 and 02 have no stills yet.
+`stills/REALMS_001_A_still_clipNN_v1.png` and `_v2.png` are the two still variants for each clip (1088×1920 PNG), the image-to-video sources and the "second still variant" used for long sections. Variants are in for clips 01–06 and 08–16; clips 07 and 15 use the `.jpg` stills already here.
