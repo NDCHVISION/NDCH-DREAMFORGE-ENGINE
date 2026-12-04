@@ -104,22 +104,30 @@
   {
    "clip": 9,
    "variants": 2,
-   "prompt": "Medium close-up: @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots sits at the workbench writing planting dates into a cloth-bound ledger with a pencil, a small smile, warm sun across the page and her hands, a brass hand bell beside the ledger. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
+   "prompt": "Medium close-up: @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots sits at the dark-oak workbench inside the @house glasshouse: cast-iron and timber frame, old wavy panes, slatted staging with terracotta pots, mossy brick floor, dark-oak workbench, sketching small leaf drawings and plain ruled lines into a cloth-bound ledger with a pencil, the pages holding drawings only and no writing, a small smile, warm sun across the page and her hands, a brass hand bell beside the ledger, rows of terracotta pots and wavy glass panes glowing behind her. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
    "references": [
     {
      "tag": "keeper",
      "path": "realms/tracks/001_ABUNDANCE/ai/refs/keeper.png"
+    },
+    {
+     "tag": "house",
+     "path": "realms/tracks/001_ABUNDANCE/ai/refs/house.png"
     }
    ]
   },
   {
    "clip": 10,
    "variants": 2,
-   "prompt": "Close-up: the fingertips of @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots press a seed into dark soil in a terracotta pot, soil on her short clean nails, a row of seedlings behind, warm side light. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
+   "prompt": "Close-up: the fingertips of @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots press a seed into dark soil in a terracotta pot on the slatted staging inside the @house glasshouse: cast-iron and timber frame, old wavy panes, slatted staging with terracotta pots, mossy brick floor, dark-oak workbench, soil on her short clean nails, a row of seedlings behind, warm side light through the wavy glass, the brick aisle softly blurred behind. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
    "references": [
     {
      "tag": "keeper",
      "path": "realms/tracks/001_ABUNDANCE/ai/refs/keeper.png"
+    },
+    {
+     "tag": "house",
+     "path": "realms/tracks/001_ABUNDANCE/ai/refs/house.png"
     }
    ]
   },
@@ -141,11 +149,15 @@
   {
    "clip": 12,
    "variants": 2,
-   "prompt": "Close shot: @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots waters a long row of seedlings with an old galvanized watering can, fine arcs of water catching gold light, droplets on leaves, plain seed envelopes on the staging. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
+   "prompt": "Close shot: @keeper, the same woman: deep dark-brown skin, locs tied back with a cream cloth wrap and a small brass cuff, cream linen shirt with rolled sleeves, rust canvas apron, olive trousers, brown work boots waters a long row of seedlings on the slatted staging inside the @house glasshouse: cast-iron and timber frame, old wavy panes, slatted staging with terracotta pots, mossy brick floor, dark-oak workbench, with an old galvanized watering can, fine arcs of water catching gold light, droplets on leaves, plain seed envelopes on the staging, sun bars across the brick floor and glass walls behind her. Hand-painted anime film still, painted poster-color background, clean cel-shading with single-tone shadows and dark brown linework, warm sheen on brown skin, warm red-brown shadows, cream, gold and deep brown palette with olive leaves, fine film grain. No lettering, no readable words, no money.",
    "references": [
     {
      "tag": "keeper",
      "path": "realms/tracks/001_ABUNDANCE/ai/refs/keeper.png"
+    },
+    {
+     "tag": "house",
+     "path": "realms/tracks/001_ABUNDANCE/ai/refs/house.png"
     }
    ]
   },

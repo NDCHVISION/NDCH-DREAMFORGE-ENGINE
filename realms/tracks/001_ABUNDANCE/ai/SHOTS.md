@@ -28,3 +28,15 @@ Long sections reuse a clip with a speed ramp, a mirrored second take, or the sec
 ## Generated clips in the repo
 
 `clips/` holds the Runway clips that are made, named `REALMS_001_A_clipNN.mp4` (720×1280, 24 fps, H.264). So far: clip 07 (east doors open, gold floods) and clip 15 (walks the aisle in full light), each 5 s from `REALMS_001_A_clips.json`. Upscale to 1080 in the edit.
+
+## Stills in the repo
+
+`stills/REALMS_001_A_still_clipNN_v1.png` and `_v2.png` are the two still variants for each clip (1088×1920 PNG), the image-to-video sources and the "second still variant" used for long sections. Variants are in for clips 03–06 and 08–16; clips 07 and 15 use the `.jpg` stills already here. Clips 01 and 02 have no stills yet.
+
+## Picks for the clips run (Dec 4)
+
+Stills used as clip first frames: 03 v2, 04 v1, 05 v2 (v1 has lettering in the ledger), 06 v1, 08 v1, 11 v2, 13 v1, 14 v1, 16 v1 (v2 crops her face). Clip 07 reuses `REALMS_001_A_clip07.jpg` with a new motion prompt (the door stays open and she stays inside facing us; the first take swung the door shut with her behind the glass). Clip 15 stays the 5 s take already in `clips/`.
+
+Clips 09, 10 and 12 are rerolled as stills first: both takes of each came back on a plain painted backdrop because their prompts had no glasshouse reference. Their prompts now place them inside `@house`, and clip 09's ledger holds drawings only. Clips 01 and 02 still need their stills added from run 47271498700.
+
+Clips 03 and 04 are 5 s (their song sections are 4.6 s and 5.4 s); the rest are 10 s.
