@@ -6,14 +6,14 @@
       "name": "BM_TOUGHKNIT_ace",
       "engine": "music-ace",
       "seconds": 30,
-      "takes": 3,
+      "takes": 1,
       "prompt": "americana, acoustic guitar, open tuning, brushed snare, upright bass, pedal steel swells, warm, sunlit, dusty, cinematic clothing commercial, instrumental, 84 BPM"
     },
     {
       "name": "PC_CUSTOMFIT_ace",
       "engine": "music-ace",
       "seconds": 30,
-      "takes": 3,
+      "takes": 1,
       "prompt": "minimal jazz, muted piano, upright bass, brushed jazz drums, warm cello, refined, confident, luxury menswear commercial, instrumental, 92 BPM"
     }
   ]

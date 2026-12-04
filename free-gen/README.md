@@ -22,7 +22,7 @@ Locally: `pip install gradio_client && HF_TOKEN=... python3 scripts/free_gen.py`
 
 ## Quota
 
-The Spaces run on ZeroGPU. Anonymous calls share a tiny quota that runs out after a call or two. A free Hugging Face account gives a daily quota that covers a handful of 30-second beds; the repo secret `HF_TOKEN` (a read token from huggingface.co/settings/tokens) is what the workflow uses. A job that runs out is logged as failed and the others still run.
+The Spaces run on ZeroGPU. Anonymous calls share a tiny quota that runs out after a call or two. A free Hugging Face account gets only a few minutes of ZeroGPU a day, and ace-step-jam reserves 180 s per call, so plan on about 1 to 2 takes a day (PRO: 40 min a day); the repo secret `HF_TOKEN` (a read token from huggingface.co/settings/tokens) is what the workflow uses. A job that runs out is logged as failed and the others still run.
 
 ## Quality bar
 
