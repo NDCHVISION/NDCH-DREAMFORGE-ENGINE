@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Regular.ttf"); font-weight: 400; }
+      :root { --ground: #0d0b09; --gold: #e9c46a; --bone: #f5f2eb; --font-display: "Cormorant", serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      video.clip, img.clip { object-fit: cover; }
+      /* Darkens the top half (hiding the faint burned-in title) and the edges, and leaves the furnace glow below. */
+      #scrim { opacity: 0;
+        background:
+          linear-gradient(to bottom, rgba(10,8,6,0.98) 0%, rgba(10,8,6,0.9) 22%, rgba(10,8,6,0.8) 34%, rgba(10,8,6,0.35) 52%, rgba(10,8,6,0) 66%),
+          radial-gradient(ellipse at 50% 70%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.55) 100%); }
+      #card { display: flex; flex-direction: column; align-items: center; padding-top: 470px; }
+      #no { color: var(--bone); font-size: 34px; font-weight: 400; letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0; }
+      #word { margin-top: 26px; color: var(--gold); font-size: 100px; font-weight: 700; letter-spacing: 0.09em; padding-left: 0.09em;
+        text-shadow: 0 0 28px rgba(233,196,106,0.35), 0 4px 18px rgba(0,0,0,0.9); opacity: 0; }
+      #rule { margin-top: 22px; width: 0; height: 2px; background: var(--gold); opacity: 0.85; }
+      #line { margin-top: 36px; color: var(--bone); font-size: 40px; font-weight: 400; letter-spacing: 0.22em; padding-left: 0.22em;
+        text-shadow: 0 2px 12px rgba(0,0,0,0.9); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.5" data-width="1080" data-height="1920">
+      <!-- The finished reel, untouched, to its last frame (48.5 s). Audio is assembled separately. -->
+      <video id="a" class="clip" src="assets/same_iron.mp4" muted data-start="0" data-duration="48.5" data-media-start="0" data-track-index="0"></video>
+      <!-- Its last frame held 2 s more, easing in, so the title has time to be read. -->
+      <img id="hold" class="clip" src="assets/last_frame.png" data-start="48.5" data-duration="2" data-track-index="0" />
+      <div id="scrim" class="clip" data-start="46.8" data-duration="3.7" data-track-index="1"></div>
+      <div id="card" class="clip" data-start="46.9" data-duration="3.6" data-track-index="2">
+        <div id="no">031</div>
+        <div id="word">SAME IRON</div>
+        <div id="rule"></div>
+        <div id="line">YOU ARE THE HAND</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hold", { scale: 1.0 }, { scale: 1.03, duration: 2, ease: "none" }, 48.5);
+      tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 46.8);
+      tl.fromTo("#no", { opacity: 0 }, { opacity: 0.85, duration: 0.5 }, 47.0);
+      tl.fromTo("#word", { opacity: 0, y: 22, scale: 1.05 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 47.05);
+      tl.to("#rule", { width: 360, duration: 0.7, ease: "power2.inOut" }, 47.45);
+      tl.fromTo("#line", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 47.6);
+      // Everything clears by 50.4 s, so the last frames are the furnace glow alone and the loop starts clean.
+      tl.to(["#no", "#word", "#rule", "#line"], { opacity: 0, duration: 0.55, ease: "power1.in" }, 49.75);
+      tl.to("#scrim", { opacity: 0, duration: 0.6, ease: "power1.in" }, 49.8);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
