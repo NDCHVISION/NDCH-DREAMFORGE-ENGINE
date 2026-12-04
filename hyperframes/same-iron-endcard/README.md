@@ -13,7 +13,8 @@ last frames are the furnace glow alone and the loop into the opening pour stays 
   (chosen.mp3) continued from 85.0 s with a 0.5 s crossfade, gain-matched (+0.13 dB), then
   `scripts/master-final.sh` and `scripts/loop-check.ts --strict`.
 - Result: 50.4 s, 1080x1920, 11.9 Mbps, -14.0 LUFS, true peak -3.8 dBTP, loop seam PASS.
-  Released as `NDCH_037_SAME_IRON_FINAL_endcard.mp4` on the `express-NDCH_037_SAME_IRON` release.
+  The finished file was delivered in chat (this session cannot upload release assets); add it to the
+  `express-NDCH_037_SAME_IRON` release as `NDCH_037_SAME_IRON_FINAL_endcard.mp4` when convenient.
 
 ## Assets not committed (large)
 Put these in `assets/` before rendering:
