@@ -51,6 +51,23 @@ export function ruleEndTitle(episodeName: string, closeStartSecs: number): Recor
   };
 }
 
+/** The title is fully faded in and holds at least this long before the reel ends. */
+export const END_TITLE_MIN_HOLD_SECS = 0.6;
+
+/**
+ * Keeps the title on screen. clearOfLastWord can push it past the reel's end when the
+ * narration runs to the last frame (031 SAME IRON: last word to 46.82 s in a 46.92 s reel,
+ * so the title was set for 47.22 s and never showed). Pulls it back so it fades in and holds
+ * before the end, over the closing line if it has to; the title sits in the upper frame,
+ * clear of the captions. Returns whether it moved, so the build can say so.
+ */
+export function keepOnScreen(title: EndTitle, reelSecs: number | undefined): { title: EndTitle; moved: boolean } {
+  if (reelSecs === undefined) return { title, moved: false };
+  const latest = Math.round((reelSecs - title.fadeInSecs - END_TITLE_MIN_HOLD_SECS) * 100) / 100;
+  if (title.startSecs <= latest) return { title, moved: false };
+  return { title: { ...title, startSecs: Math.max(0, latest) }, moved: true };
+}
+
 /** Moves a title that would land on the closing line to just after its last word. */
 export function clearOfLastWord(title: EndTitle, lastWordEndSecs: number | undefined): EndTitle {
   if (lastWordEndSecs === undefined) return title;

@@ -96,7 +96,7 @@ import { resolveClipGrade, clipGradeFilter } from './lib/clip-grade.ts';
 import { applyVoiceHolds } from './lib/voice-holds.ts';
 import { resolveTransitions, resolveTransitionKinds, clipLengthsWithTransitions, buildTransitionGraph } from './lib/transitions.ts';
 import { outputScaleFilter, parseLoudnormJson, loudnormApplyFilter, AMBIENCE_TRIM_FILTER, ambienceLoopFilter, SAFE_ZONE_MAX_WORDS_PER_CUE } from './lib/finish.ts';
-import { clearOfLastWord, endTitleAss } from './lib/end-title.ts';
+import { clearOfLastWord, endTitleAss, keepOnScreen } from './lib/end-title.ts';
 import { measureCueBands, withScrims } from './lib/caption-law.ts';
 import { reelEndSecs, trimLastWindow } from './lib/end-tail.ts';
 import type { TimedSoundEvent } from './lib/sound-events.ts';
@@ -1356,7 +1356,13 @@ function writeSubtitleArtifacts(
   const style = parseSubtitleStyle(plan.subtitles, plan.finish.subtitleLayout);
   const assPath = join(TMP, `reel-subtitles-${timestamp}.ass`);
   // The end title never lands on the closing line: it waits for the last word.
-  const endTitle = plan.endTitle ? clearOfLastWord(plan.endTitle, wordTimings[wordTimings.length - 1]?.endSeconds) : undefined;
+  const cleared = plan.endTitle ? clearOfLastWord(plan.endTitle, wordTimings[wordTimings.length - 1]?.endSeconds) : undefined;
+  // ...but never so late that it falls off the end of the reel.
+  const kept = cleared ? keepOnScreen(cleared, reelSecs) : undefined;
+  if (kept?.moved) {
+    console.warn(`  end title     : the last word runs to the end; title pulled back to ${kept.title.startSecs}s so it is seen`);
+  }
+  const endTitle = kept?.title;
   const title = endTitle ? endTitleAss(
     endTitle, style.fontName, style.playResX, style.playResY,
     // A fading-out title must end on the reel's last frame; a held one can run past it.

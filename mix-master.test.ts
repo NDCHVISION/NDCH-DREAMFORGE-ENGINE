@@ -5,11 +5,11 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { masterLoudnessInPlace } from './lib/audio/render-final-mix.ts';
+import { MASTER_TRUE_PEAK_MAX_DB, masterLoudnessInPlace, nextLimitDb } from './lib/audio/render-final-mix.ts';
 
 const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
 
-test('final mix mastering reaches the target loudness with peaks under -1 dBFS', { skip: !hasFfmpeg }, () => {
+test('final mix mastering reaches the target loudness with the encoded true peak at or under -1 dBTP', { skip: !hasFfmpeg }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'master-'));
   const v = join(dir, 'v.mp4');
   // Quiet speech-like signal with loud spikes: a linear loudnorm cannot raise it to -14.
@@ -24,5 +24,13 @@ test('final mix mastering reaches the target loudness with peaks under -1 dBFS',
   const i = Number([...m.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop()![1]);
   const p = Number([...m.stderr.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].pop()![1]);
   assert.ok(Math.abs(i + 14) <= 0.6, `integrated ${i} LUFS`);
-  assert.ok(p <= -0.5, `true peak ${p} dBFS`);
+  assert.ok(p <= -1.0, `true peak ${p} dBTP (031 SAME IRON shipped at -0.6)`);
+});
+
+test('mastering lowers the limiter by the AAC overshoot until the true peak holds', () => {
+  assert.equal(MASTER_TRUE_PEAK_MAX_DB, -1);
+  assert.equal(nextLimitDb(-1.8, -1.3), -1.8);
+  assert.equal(nextLimitDb(-1.8, -1.0), -1.8);
+  // 031 SAME IRON's numbers: -1.2 limit came out at -0.6 dBTP -> next limit -1.8 (0.4 over, 0.2 margin)
+  assert.equal(nextLimitDb(-1.2, -0.6), -1.8);
 });
