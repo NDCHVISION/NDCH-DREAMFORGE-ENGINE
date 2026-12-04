@@ -5,7 +5,7 @@
     "note": "Express seed (reels/express/seeds). Descriptive only.",
     "concept_seed": "Molten iron pours into one sand mold with two channels side by side, a shackle and a key, and both fill from the same stream. A woman blacksmith watches from above, lit by the pour. The castings cool into one shackle and one key of identical iron, her hand resting on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the lens. The reel closes on the furnace glowing again: the next pour is hers to choose, and the glow carries straight back into the opening pour.",
     "doctrine_theme": "The capacity to harm and the capacity to heal are the same capacity. What you learned from being hurt is raw material; you decide what it becomes.",
-    "target_duration_seconds": 47
+    "target_duration_seconds": 49
   },
   "concept": "Molten iron pours into one sand mold with two channels side by side, a shackle and a key, and both fill from the same stream. A woman blacksmith watches from above, lit by the pour. The castings cool into one shackle and one key of identical iron, her hand resting on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the lens. The reel closes on the furnace glowing again: the next pour is hers to choose, and the glow carries straight back into the opening pour.",
   "theme": "The capacity to harm and the capacity to heal are the same capacity. What you learned from being hurt is raw material; you decide what it becomes.",
@@ -14,7 +14,7 @@
   "quote": "You are not the metal. You are the hand.",
   "style_id": "style_1_fractal",
   "format": {
-    "target_duration_seconds": 47,
+    "target_duration_seconds": 49,
     "aspect_ratio": "9:16",
     "resolution": "1080x1920",
     "frame_rate": 30
@@ -226,7 +226,7 @@
       "full_text": "You know exactly how to hurt them. You learned it from someone who did. The chain and the key come from the same iron. Iron has no loyalty. Neither does a voice. The same words that wound a child can raise one. The metal was never guilty. The hand that chose the mold was. Look at what you're holding. Your anger. Your silence. Raw iron. You are not the metal. You are the hand. So cast the key. Because you know...",
       "mobius_note": "Final segment stays open: 'Because you know...' resolves at loop restart with 'You know exactly how to hurt them.'.",
       "word_count": 81,
-      "estimated_duration_seconds": 47,
+      "estimated_duration_seconds": 49,
       "segments": [
         {
           "id": "hook",
@@ -284,7 +284,7 @@
           "id": "mobius_close",
           "text": "So cast the key. Because you know...",
           "timestamp_start": "0:42",
-          "timestamp_end": "0:47",
+          "timestamp_end": "0:49",
           "visual_prompt": "Slow dolly push-in past her shoulder and braids toward the mouth of a stone furnace, where a clay crucible of molten iron glows brighter until warm gold (#C6A94F) light fills most of the frame. She stands still, breathing, seen from behind. No other people, no lettering.",
           "frame_geometry": {
             "subject_position": "lower-right-third",
@@ -359,8 +359,8 @@
   "music_config": {
     "description": "Dark cinematic ambient: low sustained drone, slow evolving pads, sparse heavy low-end hits. Present from the first frame with no swell or fade-in, no cinematic hit, rising through the build, one clear dynamic event at the 18s pivot, stable resolution, energy declining into the loop. No vocals, no melody-led hooks.",
     "fade_in_seconds": 0.2,
-    "fade_out_start_seconds": 45,
-    "fade_out_end_seconds": 47
+    "fade_out_start_seconds": 47,
+    "fade_out_end_seconds": 49
   },
   "remotion_compiler_directives": {
     "render_subtitles": true,
@@ -491,7 +491,7 @@
   },
   "end_title": {
     "text": "SAME IRON",
-    "start_seconds": 44.6,
+    "start_seconds": 46.9,
     "fade_in_seconds": 1,
     "position_pct": 12
   },
