@@ -78,7 +78,7 @@ def main():
             t0 = time.time()
             try:
                 if engine not in clients:
-                    clients[engine] = Client(SPACES[engine], hf_token=token, verbose=False)
+                    clients[engine] = Client(SPACES[engine], token=token, verbose=False)
                 src = run_job(clients[engine], job)
                 dest = os.path.join(out_dir, label + os.path.splitext(src)[1])
                 shutil.copy(src, dest)
