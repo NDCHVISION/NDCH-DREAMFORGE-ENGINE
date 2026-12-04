@@ -4,8 +4,8 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 
 | Engine | Space | Good for | License (commercial use) |
 |---|---|---|---|
-| `music-ace` | ACE-Music/ACE-Step | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
-| `music-sao` | artificialguybr/Stable-Audio-Open-Zero | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
+| `music-ace` | victor/ace-step-jam (ACE-Step v1) | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
+| `music-sao` | artificialguybr/Stable-Audio-Open-Zero, falling back to ameerazam08/stableaudio-open-1.0 | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
 | `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
 
 Not used: Meta MusicGen (weights are non-commercial) and YuE (no working public Space at the time of writing).
