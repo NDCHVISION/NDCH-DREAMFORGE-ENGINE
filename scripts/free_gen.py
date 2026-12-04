@@ -4,7 +4,7 @@ Reads a request JSON (default free-gen/request.json) and writes every result to 
 (default free-gen-out/), plus results.json recording what was asked for and what came back.
 
 Engines (all open weights, all allow commercial use; see free-gen/README.md):
-  music-ace    ACE-Music/ACE-Step                    (Apache-2.0)
+  music-ace    victor/ace-step-jam (ACE-Step v1)     (Apache-2.0)
   music-sao    artificialguybr/Stable-Audio-Open-Zero (Stability AI Community License: free under $1M revenue)
   image-flux   black-forest-labs/FLUX.1-schnell       (Apache-2.0)
 
@@ -14,19 +14,26 @@ and the rest still run.
 
 Usage: python3 scripts/free_gen.py [request.json] [out_dir]
 """
+import base64
 import json
 import os
 import shutil
 import sys
 import time
+import urllib.request
 
 from gradio_client import Client
 
 SPACES = {
-    "music-ace": "ACE-Music/ACE-Step",
+    # ACE-Music/ACE-Step fails inside the Space (RepositoryNotFoundError) since the model repo moved orgs;
+    # victor/ace-step-jam runs the same ACE-Step v1 model with a simpler API.
+    "music-ace": "victor/ace-step-jam",
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
+    "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
 }
+# If an engine's Space errors, try the next engine in this map before giving up.
+FALLBACK = {"music-sao": "music-sao2"}
 
 
 def first_path(result):
@@ -42,18 +49,17 @@ def run_job(client, job):
     seconds = float(job.get("seconds", 30))
     seed = job.get("seed")
     if engine == "music-ace":
-        res = client.predict(
-            audio_duration=seconds, prompt=job["prompt"], lyrics=job.get("lyrics", "[instrumental]"),
-            infer_step=job.get("steps", 60), guidance_scale=15, scheduler_type="euler", cfg_type="apg",
-            omega_scale=10, manual_seeds="" if seed is None else str(seed), guidance_interval=0.5,
-            guidance_interval_decay=0, min_guidance_scale=3, use_erg_tag=True, use_erg_lyric=False,
-            use_erg_diffusion=True, oss_steps="", guidance_scale_text=0, guidance_scale_lyric=0,
-            audio2audio_enable=False, ref_audio_strength=0.5, ref_audio_input=None, lora_name_or_path="none",
-            api_name="/__call__",
-        )
+        res = client.predict(prompt=job["prompt"], lyrics=job.get("lyrics", "[instrumental]"),
+                             audio_duration=seconds, infer_step=job.get("steps", 27), guidance_scale=7.0,
+                             seed=-1 if seed is None else int(seed), lora_name_or_path="", lora_weight=0.8,
+                             api_name="/generate")
     elif engine == "music-sao":
         res = client.predict(prompt=job["prompt"], seconds_total=seconds, steps=job.get("steps", 100),
                              cfg_scale=job.get("cfg", 7), api_name="/predict")
+    elif engine == "music-sao2":
+        res = client.predict(prompt=job["prompt"], sampler_type_dropdown="dpmpp-3m-sde", seconds_total=seconds,
+                             steps=job.get("steps", 100), cfg_scale=job.get("cfg", 7), sigma_min_slider=0.3,
+                             sigma_max_slider=500, api_name="/generate_audio")
     elif engine == "image-flux":
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),
@@ -76,15 +82,34 @@ def main():
             label = f"{name}_take{take}"
             entry = {"name": label, "engine": engine, "space": SPACES[engine], "prompt": job["prompt"]}
             t0 = time.time()
-            try:
-                if engine not in clients:
-                    clients[engine] = Client(SPACES[engine], hf_token=token, verbose=False)
-                src = run_job(clients[engine], job)
-                dest = os.path.join(out_dir, label + os.path.splitext(src)[1])
-                shutil.copy(src, dest)
-                entry.update(ok=True, file=os.path.basename(dest))
-            except Exception as e:  # quota or Space errors: record and keep going
-                entry.update(ok=False, error=str(e)[:300])
+            errors, eng = [], engine
+            while eng:
+                try:
+                    if eng not in clients:
+                        clients[eng] = Client(SPACES[eng], token=token, verbose=False)
+                    src = run_job(clients[eng], dict(job, engine=eng))
+                    if src.startswith("data:"):  # some Spaces return the audio inline as a data URI
+                        head, b64 = src.split(",", 1)
+                        ext = "." + head.split("/")[1].split(";")[0]
+                        dest = os.path.join(out_dir, label + ext)
+                        open(dest, "wb").write(base64.b64decode(b64))
+                        entry.update(ok=True, file=os.path.basename(dest), space=SPACES[eng])
+                        break
+                    ext = os.path.splitext(src.split("?")[0])[1] or ".wav"
+                    dest = os.path.join(out_dir, label + ext)
+                    if src.startswith("http"):
+                        urllib.request.urlretrieve(src, dest)
+                    else:
+                        shutil.copy(src, dest)
+                    entry.update(ok=True, file=os.path.basename(dest), space=SPACES[eng])
+                    break
+                except Exception as e:  # quota or Space errors: record, try the fallback, keep going
+                    errors.append(f"{SPACES[eng]}: {type(e).__name__}: {e}"[:400])
+                    eng = FALLBACK.get(eng)
+            if not entry.get("ok"):
+                entry.update(ok=False)
+            if errors:
+                entry["errors"] = errors
             entry["seconds_taken"] = round(time.time() - t0, 1)
             print(json.dumps(entry), flush=True)
             results.append(entry)

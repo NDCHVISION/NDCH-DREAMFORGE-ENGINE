@@ -4,9 +4,11 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 
 | Engine | Space | Good for | License (commercial use) |
 |---|---|---|---|
-| `music-ace` | ACE-Music/ACE-Step | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
-| `music-sao` | artificialguybr/Stable-Audio-Open-Zero | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
+| `music-ace` | victor/ace-step-jam (ACE-Step v1) | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
+| `music-sao` | artificialguybr/Stable-Audio-Open-Zero, falling back to ameerazam08/stableaudio-open-1.0 | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
 | `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
+
+Both Stable Audio Spaces errored inside the Space on 2026-12-03 (RuntimeError / TypeError); ACE-Step is the working music engine for now.
 
 Not used: Meta MusicGen (weights are non-commercial) and YuE (no working public Space at the time of writing).
 
@@ -20,7 +22,7 @@ Locally: `pip install gradio_client && HF_TOKEN=... python3 scripts/free_gen.py`
 
 ## Quota
 
-The Spaces run on ZeroGPU. Anonymous calls share a tiny quota that runs out after a call or two. A free Hugging Face account gives a daily quota that covers a handful of 30-second beds; the repo secret `HF_TOKEN` (a read token from huggingface.co/settings/tokens) is what the workflow uses. A job that runs out is logged as failed and the others still run.
+The Spaces run on ZeroGPU. Anonymous calls share a tiny quota that runs out after a call or two. A free Hugging Face account gets only a few minutes of ZeroGPU a day, and ace-step-jam reserves 180 s per call, so plan on about 1 to 2 takes a day (PRO: 40 min a day); the repo secret `HF_TOKEN` (a read token from huggingface.co/settings/tokens) is what the workflow uses. A job that runs out is logged as failed and the others still run.
 
 ## Quality bar
 
