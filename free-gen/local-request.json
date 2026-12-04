@@ -1,0 +1,15 @@
+{
+  "id": "same-iron-music-01",
+  "note": "031 SAME IRON (NDCH_037) music bed trial on the local CPU lane. Brief: dark, grave, duduk over bowed bass, C-sharp minor, ~66 BPM, resolves without triumph.",
+  "jobs": [
+    { "name": "SAME_IRON_duduk", "seconds": 47, "takes": 2, "seed": 3700, "steps": 100, "cfg": 7,
+      "prompt": "Solo duduk playing a slow, grave melody over a low bowed double bass drone and open fifths, dark cinematic instrumental, C# minor, 66 BPM, reverberant stone hall, sparse, intimate, no drums",
+      "negative": "vocals, choir, piano, guitar, synth, electronic beat, drums, bright, cheerful, low quality, distorted" },
+    { "name": "SAME_IRON_heartbeat", "seconds": 47, "takes": 1, "seed": 3710, "steps": 100, "cfg": 7,
+      "prompt": "Dark cinematic instrumental, lone duduk melody, low cello and double bass drone, soft frame drum pulse like a slow heartbeat, C# minor, 66 BPM, grave and restrained, warm reverb",
+      "negative": "vocals, choir, piano, guitar, synth, EDM, trap, bright, cheerful, low quality, distorted" },
+    { "name": "SAME_IRON_drone", "seconds": 47, "takes": 1, "seed": 3720, "steps": 100, "cfg": 7,
+      "prompt": "Deep bowed contrabass and cello drone in C# minor, slow mournful woodwind line above, cinematic, heavy and still, dark stone hall reverb, 66 BPM, minimal",
+      "negative": "vocals, choir, piano, guitar, synth, drums, bright, cheerful, low quality, distorted" }
+  ]
+}

@@ -1,0 +1,48 @@
+# Free generation, local lane: Stable Audio Open 1.0 on the runner's own CPU, so no ZeroGPU quota
+# and no Runway or Suno credits. Trigger: push a branch named free-gen-local/<anything> that changes
+# free-gen/local-request.json, or run it from Actions. Output: prerelease free-<request id>.
+name: Free gen local (Stable Audio Open on CPU)
+
+on:
+  push:
+    branches: ['free-gen-local/**']
+    paths: ['free-gen/local-request.json', 'scripts/free_gen_local.py', '.github/workflows/free-gen-local.yml']
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'Request file'
+        required: false
+        default: 'free-gen/local-request.json'
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install (CPU-only torch)
+        run: |
+          pip install torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install stable-audio-tools einops
+      - name: Generate
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 scripts/free_gen_local.py "${{ github.event.inputs.request || 'free-gen/local-request.json' }}" free-gen-out
+      - name: Upload to release
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          shopt -s nullglob
+          FILES=(free-gen-out/*)
+          [ ${#FILES[@]} -gt 0 ] || exit 0
+          ID=$(jq -r .id "${{ github.event.inputs.request || 'free-gen/local-request.json' }}")
+          gh release view "free-$ID" >/dev/null 2>&1 || gh release create "free-$ID" --target "$GITHUB_SHA" --prerelease \
+            --title "Free gen (local CPU): $ID" --notes "Stable Audio Open 1.0 run on the Actions runner CPU. See results.json."
+          gh release upload "free-$ID" "${FILES[@]}" --clobber
