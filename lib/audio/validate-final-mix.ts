@@ -18,6 +18,7 @@
  *   V9  Output file exists and is non-empty
  */
 
+import { measureLoudness } from './render-final-mix.ts';
 import { execSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
 import type { MixPlan, ValidationResult, ValidationCheck } from './types.ts';
@@ -151,20 +152,21 @@ export function validateFinalMix(
       : skip('V3', 'Audio present in narration window', 'Could not measure'),
   );
 
-  // V4: true peak
-  const maxVol = getMaxVolume(finalPath);
+  // V4: true peak, measured on the encoded file (ebur128 true peak, not sample peak).
+  // Hard ceiling: no tolerance band, because the house standard is "<= -1 dBTP" and a
+  // warning here once let 031 SAME IRON out at -0.6 dBTP.
   const tpCeiling = mixPlan.validation_expectations.max_true_peak_dbfs;
-  if (maxVol !== null) {
-    const detail = `max_volume=${maxVol.toFixed(1)}dBFS ceiling=${tpCeiling}dBFS`;
+  let truePeak: number | null = null;
+  try { truePeak = measureLoudness(finalPath).truePeakDb; } catch { truePeak = null; }
+  if (truePeak !== null) {
+    const detail = `true_peak=${truePeak.toFixed(1)}dBTP ceiling=${tpCeiling}dBTP`;
     checks.push(
-      maxVol <= tpCeiling
-        ? pass('V4', 'True peak within ceiling', detail, maxVol.toFixed(1), tpCeiling)
-        : maxVol <= tpCeiling + 1.0
-        ? withinTolerance('V4', 'True peak within ceiling', detail, maxVol.toFixed(1), tpCeiling)
-        : fail('V4', 'True peak within ceiling', detail + ' — CLIPPING RISK', maxVol.toFixed(1), tpCeiling),
+      truePeak <= tpCeiling
+        ? pass('V4', 'True peak within ceiling', detail, truePeak.toFixed(1), tpCeiling)
+        : fail('V4', 'True peak within ceiling', detail + ' — over the house ceiling', truePeak.toFixed(1), tpCeiling),
     );
   } else {
-    checks.push(skip('V4', 'True peak within ceiling', 'volumedetect failed'));
+    checks.push(skip('V4', 'True peak within ceiling', 'true-peak measurement failed'));
   }
 
   // V5: integrated loudness

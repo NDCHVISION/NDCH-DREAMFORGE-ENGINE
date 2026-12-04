@@ -5,7 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { clearOfLastWord, endTitleAss, resolveEndTitle, ruleEndTitle } from './lib/end-title.ts';
+import { clearOfLastWord, endTitleAss, keepOnScreen, resolveEndTitle, ruleEndTitle } from './lib/end-title.ts';
 import { resolveSoundEvents } from './lib/sound-events.ts';
 import { buildOpeningEventMixFilter } from './lib/opening-audio.ts';
 import { buildAssDocument, parseSubtitleStyle } from './lib/ass-subtitles.ts';
@@ -123,4 +123,17 @@ test('end title rule: fades out over 0.5 s by default so the replay starts clean
   assert.equal(resolveEndTitle({ text: 'PRESENCE', start_seconds: 40.4, fade_out_seconds: 0 })!.fadeOutSecs, 0);
   assert.match(endTitleAss(resolveEndTitle({ text: 'PRESENCE', start_seconds: 40.4 })!, 'F', 720, 1280, 42.5).event,
     /0:00:40\.40,0:00:42\.50,EndTitle.*\\fad\(1200,500\)\}PRESENCE$/);
+});
+
+test('end title stays on screen when the narration runs to the last frame (031 SAME IRON)', () => {
+  const t = resolveEndTitle({ text: 'SAME IRON', start_seconds: 44.6, fade_in_seconds: 1.0, position_pct: 12 })!;
+  // The last word ends at 46.82 s in a 46.92 s reel: clearing it would set the title after the end.
+  const cleared = clearOfLastWord(t, 46.82);
+  assert.ok(cleared.startSecs > 46.92);
+  const kept = keepOnScreen(cleared, 46.92);
+  assert.equal(kept.moved, true);
+  assert.equal(kept.title.startSecs, 45.32); // fades in over 1.0 s, holds 0.6 s before the end
+  // A title that already fits is left alone.
+  assert.deepEqual(keepOnScreen(t, 47.5), { title: t, moved: false });
+  assert.deepEqual(keepOnScreen(t, undefined), { title: t, moved: false });
 });

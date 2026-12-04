@@ -203,39 +203,64 @@ export function renderFinalMixedVideo(
   return outPath;
 }
 
-/** Integrated loudness (LUFS) of a file's audio. */
-function integratedLufs(path: string): number {
-  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' });
-  const m = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop();
-  if (!m) throw new Error(`loudness measurement failed: ${r.stderr.slice(-300)}`);
-  return Number(m[1]);
+/** Integrated loudness (LUFS) and true peak (dBTP) of a file's audio, as encoded. */
+export function measureLoudness(path: string): { lufs: number; truePeakDb: number } {
+  const r = spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', path, '-af', 'ebur128=peak=true', '-f', 'null', '-'], { encoding: 'utf8' });
+  const i = [...r.stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].pop();
+  const tp = [...r.stderr.matchAll(/True peak:\s+Peak:\s+(-?[\d.]+|-inf) dBFS/g)].pop();
+  if (!i || !tp) throw new Error(`loudness measurement failed: ${r.stderr.slice(-300)}`);
+  return { lufs: Number(i[1]), truePeakDb: tp[1] === '-inf' ? -Infinity : Number(tp[1]) };
+}
+
+/** The finished file's true peak must be at or under this (house standard, -1 dBTP). */
+export const MASTER_TRUE_PEAK_MAX_DB = -1;
+/** Where the limiter starts. AAC at 192k adds up to about 0.6 dB of overshoot (031 SAME IRON: -1.2 dBFS limit, -0.6 dBTP out). */
+export const MASTER_LIMIT_START_DB = -1.8;
+
+/**
+ * Next limiter ceiling after a pass: lowered by however far the encoded true peak went over
+ * the maximum, plus a 0.2 dB margin; unchanged when the peak held.
+ */
+export function nextLimitDb(limitDb: number, truePeakDb: number): number {
+  if (truePeakDb <= MASTER_TRUE_PEAK_MAX_DB) return limitDb;
+  return Math.round((limitDb - (truePeakDb - MASTER_TRUE_PEAK_MAX_DB) - 0.2) * 100) / 100;
 }
 
 /**
  * Masters a video's audio to targetLufs with a true peak at or under -1 dBTP (video copied).
  * The house chain from the hand-scored reels (FRAMES, PARALLAX): a gentle compressor
- * (-22 dB, 3:1), gain, then an oversampled limiter at -1.2 dBFS; later passes correct the
- * gain until the result is within 0.3 LU. A linear loudnorm cannot do this when the mix needs more gain than its
- * peaks allow (it then leaves the level short), which is the usual case for a ducked mix.
+ * (-22 dB, 3:1), gain, then an oversampled limiter. Each pass measures the ENCODED file:
+ * the gain is corrected until loudness is within 0.3 LU, and the limiter is lowered until
+ * the AAC encode's true peak is at or under -1 dBTP. Throws if it can't get both.
  */
 export function masterLoudnessInPlace(videoPath: string, targetLufs: number): void {
-  const before = integratedLufs(videoPath);
+  const before = measureLoudness(videoPath).lufs;
   const tmp = videoPath.replace(/\.mp4$/, '.master.mp4');
   // The compressor takes about 6 dB off this kind of mix; start there and correct.
   let gain = targetLufs - before + 6;
-  let after = before;
-  for (let pass = 0; pass < 4; pass++) {
+  let limitDb = MASTER_LIMIT_START_DB;
+  let after = { lufs: before, truePeakDb: 0 };
+  let ok = false;
+  for (let pass = 0; pass < 6; pass++) {
     execFileSync('ffmpeg', [
       '-v', 'error', '-y', '-i', videoPath, '-c:v', 'copy',
-      '-af', `acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=1,volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, -1.2 / 20).toFixed(4)}:attack=1:release=60:level=false,aresample=48000`,
+      '-af', `acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=1,volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, limitDb / 20).toFixed(4)}:attack=1:release=60:level=false,aresample=48000`,
       '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', tmp,
     ]);
-    after = integratedLufs(tmp);
-    if (Math.abs(after - targetLufs) <= 0.3) break;
-    gain += targetLufs - after;
+    after = measureLoudness(tmp);
+    const levelOk = Math.abs(after.lufs - targetLufs) <= 0.3;
+    const peakOk = after.truePeakDb <= MASTER_TRUE_PEAK_MAX_DB;
+    if (levelOk && peakOk) { ok = true; break; }
+    if (!levelOk) gain += targetLufs - after.lufs;
+    limitDb = nextLimitDb(limitDb, after.truePeakDb);
+  }
+  if (!ok) {
+    throw new Error(
+      `mastering failed: ${after.lufs.toFixed(1)} LUFS (target ${targetLufs} ±0.3), true peak ${after.truePeakDb.toFixed(1)} dBTP (max ${MASTER_TRUE_PEAK_MAX_DB})`,
+    );
   }
   renameSync(tmp, videoPath);
-  console.log(`    loudness: ${before.toFixed(1)} → ${after.toFixed(1)} LUFS (target ${targetLufs}; 3:1 compressor, limiter at -1.2 dBFS)`);
+  console.log(`    loudness: ${before.toFixed(1)} → ${after.lufs.toFixed(1)} LUFS, true peak ${after.truePeakDb.toFixed(1)} dBTP (limiter ${limitDb} dBFS)`);
 }
 
 export function renderAll(
