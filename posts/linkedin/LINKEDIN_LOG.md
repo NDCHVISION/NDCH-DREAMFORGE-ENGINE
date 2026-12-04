@@ -11,6 +11,7 @@ Checked on LinkedIn on 2026-11-28. The post copy for every reel is in the post k
 | 026 INVENTORY | Scheduled post failed with a video error, never published | Delete the failed post, upload again for Tue Dec 1, 8:00 AM CT |
 | 029 PRESENCE | Not uploaded | Tue Dec 8, 8:00 AM CT |
 | 030 RECEPTION | Not uploaded | Tue Dec 15, 8:00 AM CT |
+| 031 SAME IRON | Being scheduled (Dec 4) | Tue Dec 22, 8:00 AM CT |
 
 One reel a week finishes the series. The dates are also in each reel's `schedule.linkedin`.
 

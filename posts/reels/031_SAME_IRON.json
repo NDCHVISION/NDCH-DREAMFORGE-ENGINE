@@ -3,8 +3,15 @@
   "title": "SAME IRON",
   "engine_id": "NDCH_037_SAME_IRON",
   "emoji": "🗝️",
-  "status": "draft",
-  "note": "Draft copy for the seed in reels/express/drafts/NDCH_037_SAME_IRON.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo). Set the alt text against the final cut.",
+  "status": "scheduled",
+  "schedule": {
+    "youtube": "2026-12-05T11:00:00-06:00",
+    "linkedin": "2026-12-22T08:00:00-06:00",
+    "instagram": "2026-12-05T13:00:00-06:00",
+    "tiktok": "2026-12-04T15:30:00-06:00",
+    "facebook": "2026-12-31T11:00:00-06:00"
+  },
+  "note": "TikTok first (Dec 4) by choice; YouTube and Instagram Sat Dec 5; LinkedIn and Facebook in their weekly slots after 030. Video: the owner's chosen cut. Recommended: the end-card cut (50.4 s, 'YOU ARE THE HAND' card, hyperframes/same-iron-endcard), delivered in chat and not yet on the release; the release holds the 48.5 s cut. Instagram location can't be set in Business Suite: add The Iron Bridge in the Instagram app once the reel is live. Cover chosen by the owner at upload.",
   "alt_text": "Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.",
   "location": {
     "name": "The Iron Bridge",
