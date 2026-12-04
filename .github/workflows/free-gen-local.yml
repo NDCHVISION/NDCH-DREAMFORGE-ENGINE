@@ -1,7 +1,7 @@
 # Free generation, local lane: Stable Audio Open 1.0 on the runner's own CPU, so no ZeroGPU quota
 # and no Runway or Suno credits. Trigger: push a branch named free-gen-local/<anything> that changes
 # free-gen/local-request.json, or run it from Actions. Output: prerelease free-<request id>.
-name: Free gen local (Stable Audio Open on CPU)
+name: Free gen local (open music models on CPU)
 
 on:
   push:
@@ -30,6 +30,7 @@ jobs:
         run: |
           pip install torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
           pip install stable-audio-tools einops
+          pip install git+https://github.com/ace-step/ACE-Step.git || echo 'ACE-Step install failed'
       - name: Generate
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
