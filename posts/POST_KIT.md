@@ -15,6 +15,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 5:30 PM CT | TikTok | 030 · RECEPTION | scheduled |
+| Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
+| Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
+| Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -47,11 +50,13 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
@@ -111,7 +116,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
-| 031 | [SAME IRON](#031--same-iron) | draft |  | The Iron Bridge |
+| 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 
 ## 021 · FAITH
 
@@ -1553,9 +1558,11 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 ## 031 · SAME IRON
 
-Status: draft · Engine: NDCH_037_SAME_IRON
+Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_037_SAME_IRON.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo). Set the alt text against the final cut.
+Note: TikTok first (Dec 4) by choice; YouTube and Instagram Sat Dec 5; LinkedIn and Facebook in their weekly slots after 030. Video: the owner's chosen cut. Recommended: the end-card cut (50.4 s, 'YOU ARE THE HAND' card, hyperframes/same-iron-endcard), delivered in chat and not yet on the release; the release holds the 48.5 s cut. Instagram location can't be set in Business Suite: add The Iron Bridge in the Instagram app once the reel is live. Cover: the owner's ChatGPT cover (vertical); assets/covers/031_SAME_IRON_tiktok.png is the same card shrunk so it sits inside TikTok's 3:4 profile-grid crop.
+
+Covers: `assets/covers/031_SAME_IRON_vertical.png`
 
 Location tag: `The Iron Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
