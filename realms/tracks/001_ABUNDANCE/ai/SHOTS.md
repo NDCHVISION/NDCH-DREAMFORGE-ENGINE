@@ -24,3 +24,7 @@ Clips: gen4_turbo image-to-video, 720:1280, 10 s, one camera move per clip in CA
 | 16 | 253.2-298.3 | outro, "Seeds in my hands" 257.33 | seeds in palms, door open outward | slow push in, fade to loop on clip 1 |
 
 Long sections reuse a clip with a speed ramp, a mirrored second take, or the second still variant; cuts land on downbeats from `mv/songmap.json`. Captions and the NDCH mark are added in the edit, never generated.
+
+## Generated clips in the repo
+
+`clips/` holds the Runway clips that are made, named `REALMS_001_A_clipNN.mp4` (720×1280, 24 fps, H.264). So far: clip 07 (east doors open, gold floods) and clip 15 (walks the aisle in full light), each 5 s from `REALMS_001_A_clips.json`. Upscale to 1080 in the edit.
