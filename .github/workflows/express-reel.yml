@@ -295,6 +295,15 @@ jobs:
           fi
           cp "$SRC" "/tmp/${ID}_FINAL.mp4"
 
+      # Release standard (owner): H.264 1080x1920 at 10 Mbps+ or CRF <= 18, -14 +/- 1 LUFS, true peak <= -1 dBTP.
+      # Re-encodes the final in place and fails the run if the encoded file still misses.
+      - name: Master to the release standard
+        if: ${{ steps.in.outputs.only_clips == '' }}
+        run: |
+          ID="${{ steps.seed.outputs.reel_id }}"
+          bash scripts/master-final.sh "/tmp/${ID}_FINAL.mp4" | tee /tmp/master.txt
+          { echo "## Master"; echo '```'; cat /tmp/master.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       # Blocking (LOOPING.md): runs before the upload, so a reel whose loop doesn't join is never
       # released. To ship one anyway, the seed must say why in loop_seam_waiver; the summary shows it.
       # music "none" has no bed to carry across the loop, so only the picture seam is enforced then.

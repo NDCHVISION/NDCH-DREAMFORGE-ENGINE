@@ -63,7 +63,7 @@
     18,
     30,
     42,
-    47
+    49
   ],
   "transitions": [
     {
@@ -159,7 +159,7 @@
   "end_tail_secs": 1.5,
   "end_title": {
     "text": "SAME IRON",
-    "start_seconds": 44.6,
+    "start_seconds": 46.9,
     "fade_in_seconds": 1.0,
     "position_pct": 12
   },
