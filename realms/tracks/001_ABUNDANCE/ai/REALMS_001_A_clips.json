@@ -4,16 +4,70 @@
   "ratio": "720:1280",
   "clips": [
     {
+      "clip": 3,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip03_v2.png",
+      "duration": 5,
+      "prompt": "Her hand turns the brass latch and eases the iron-framed glass door open a few inches. Raindrops on the glass catch the first warm light and slide down slowly. Locked close-up, no camera movement. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 4,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip04_v1.png",
+      "duration": 5,
+      "prompt": "She walks slowly away from the camera down the brick aisle, through the bars of gold sunlight and iron shadow, which slide across her back. A faint breath of mist drifts beside her. The camera follows slowly behind her at her pace. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 5,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip05_v2.png",
+      "duration": 10,
+      "prompt": "Her hands slide the plain seed envelopes apart across the oak workbench, then rest flat on one of them. The bars of sunlight shift slowly across the wood. The camera trucks slowly to the right, looking straight down. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 6,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip06_v1.png",
+      "duration": 10,
+      "prompt": "She tips her head back and gazes up at the peaked glass roof, calm and curious, taking a slow breath. Light shimmers through the wavy panes onto her face. The camera tilts slowly upward from her face to the iron roof ribs and the sky beyond. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
       "clip": 7,
       "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_clip07.jpg",
-      "duration": 5,
-      "prompt": "She pushes the tall glass door slowly open with one hand and it swings wide on its hinge. Gold sunrise light floods in through the doorway and spreads across the brick floor and the rows of terracotta pots. Dust and pollen drift and sparkle in the sunbeams, leaves stir gently in the moving air. The camera pulls back slowly down the aisle as the light grows. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+      "duration": 10,
+      "prompt": "She stays where she stands, inside the glasshouse and facing the camera, one hand holding the already open door, and turns her face toward the sunrise. The door stays open; she does not walk through it. Gold sunrise light swells through the doorway behind her and pours down the brick aisle toward the camera, across the rows of terracotta pots. Dust and pollen drift and sparkle in the beams, leaves stir in the moving air. The camera pulls back slowly down the aisle as the light grows. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 8,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip08_v1.png",
+      "duration": 10,
+      "prompt": "The backlit young leaves in the foreground sway gently in warm air, glowing yellow-green. Pollen and dust drift and sparkle through the sunbeams. The camera orbits slowly around the foreground plant as the aisle and glass walls slide past behind it. Smooth, steady, hand-painted anime motion."
+    },
+    {
+      "clip": 11,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip11_v2.png",
+      "duration": 10,
+      "prompt": "She pulls the rope and rings the brass bell with a glad, open smile, and the bell swings back and forth. Beyond the glass and the open door, a flock of small birds lifts off into the bright sky. The camera arcs slowly around her from a low angle. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 13,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip13_v1.png",
+      "duration": 10,
+      "prompt": "She sits still with her eyes closed, holding the tea cup in both hands, and takes one slow, calm breath. Thin steam curls up from the cup, dust drifts in the soft light, leaves barely move. The camera pushes in very slowly toward her. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 14,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip14_v1.png",
+      "duration": 10,
+      "prompt": "She walks forward down the brick aisle with purpose and reaches her hand out toward the door at the side of the aisle. Leaves sway gently as she passes, sun bars slide over her. The camera follows slowly alongside her at her pace. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
     },
     {
       "clip": 15,
       "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_clip15.jpg",
       "duration": 5,
       "prompt": "She walks forward down the central aisle toward the camera at an easy pace, arms swinging loosely, face lifted toward the roof with a glad smile. The camera follows in front of her, pulling back slowly at her pace, then rises gently to reveal more of the glowing roof. Leaves sway softly on both sides, sun bars slide across the brick floor. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
+    },
+    {
+      "clip": 16,
+      "image": "realms/tracks/001_ABUNDANCE/ai/stills/REALMS_001_A_still_clip16_v1.png",
+      "duration": 10,
+      "prompt": "She looks down at the golden seeds cupped in her open palms, then slowly lifts her hands a little toward the camera. Behind her the open door shows the low sun, and warm light glows on her hands. The camera pushes in slowly toward her hands. Smooth, steady, hand-painted anime motion; her face and clothes stay the same."
     }
   ]
 }
