@@ -1,0 +1,14 @@
+{
+  "reel_id": "NDCH_037_SAME_IRON",
+  "about": "Every Suno take made for this reel, kept so prompts and results can be compared and unused takes reused.",
+  "takes": [
+    {
+      "title": "Stone-Hall Duduk",
+      "suno_file": "Stone-Hall_Duduk.wav",
+      "status": "chosen",
+      "rank": 1,
+      "note": "Chosen by the creator in Suno; 193.6 s, 48 kHz WAV converted to 320 kbps MP3 for candidates/. Duduk melody enters around 27 s over the drone.",
+      "duration_seconds": 193.6
+    }
+  ]
+}
