@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_037_SAME_IRON",
-  "recorded_at": "2026-12-04T04:49:40.615Z",
-  "run_id": "47268241822",
+  "recorded_at": "2026-12-04T05:08:32.169Z",
+  "run_id": "47270604233",
   "source": "suno",
   "suno_prompt": {
     "style": "dark cinematic instrumental, 66 BPM, C-sharp minor, a lone duduk carrying a slow, grave melody over a low bowed contrabass drone and open fifths, a soft frame drum like a slow heartbeat enters around 0:18, the duduk rises into its upper register on the turn around 0:30, then the harmony lifts to E major for the last bars, resolved but not triumphant, starts and ends on the same low C-sharp drone for a seamless loop",
@@ -14,7 +14,7 @@
     "file": "chosen.mp3",
     "source_name": "Stone-Hall_Duduk",
     "window_start_seconds": 37,
-    "window_end_seconds": 84,
+    "window_end_seconds": 86,
     "score": 0.863,
     "confidence": 1,
     "reasons": [
@@ -30,7 +30,7 @@
       "Pivot score: 1.00",
       "Möbius seam score: 0.94",
       "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
-      "Best extraction window: 37.0s – 84.0s"
+      "Best extraction window: 37.0s – 86.0s"
     ]
   },
   "candidates": []
