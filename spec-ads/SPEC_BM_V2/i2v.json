@@ -1,0 +1,22 @@
+{
+  "spec_id": "SPEC_BM_V2",
+  "model": "gen4.5",
+  "ratio": "720:1280",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/SPEC_BM_V2_clip01.png",
+      "duration": 5,
+      "prompt": "He laughs and glances once toward the passenger seat, then back to the road. Slow dolly push-in toward his face, already moving on the first frame. Wind moves his hair and the sun flickers through the window as the truck drives. Ends on him smiling at the road. Hands stay below the frame. No new people, no text."
+    },
+    "2": {
+      "image": "reels/express/stills/approved/SPEC_BM_V2_clip02.png",
+      "duration": 5,
+      "prompt": "He keeps looking out the window with an easy smile as the hills pass. The camera trucks slowly right past the door pillar in the foreground. Wind lifts his hair and ripples the sleeve and side of his t-shirt; sunlight strobes softly across his face. Ends on his calm profile. Arms stay out of frame. No new people, no text."
+    },
+    "3": {
+      "image": "reels/express/stills/approved/SPEC_BM_V2_clip03.png",
+      "duration": 5,
+      "prompt": "The pickup drives steadily away along the ridge road. Slow crane up and pull back, revealing more of the hills and the city haze. Dust trails lightly behind the truck; the low sun stays steady. Ends wide with the truck small on the road. No other vehicles appear, no text."
+    }
+  }
+}
