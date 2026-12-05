@@ -30,6 +30,7 @@ import { resolveClipGrade } from '../lib/clip-grade.ts';
 import { resolveVoiceHolds } from '../lib/voice-holds.ts';
 import { resolveSunoPrompt, sunoPromptProblem } from '../lib/suno.ts';
 import { END_TITLE_RULE_FROM, resolveEndTitle, ruleEndTitle } from '../lib/end-title.ts';
+import { resolveEndCard } from '../lib/end-card.ts';
 import { resolveSoundEvents } from '../lib/sound-events.ts';
 import {
   readFileSync,
@@ -377,6 +378,7 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
     if (problems.length) throw new Error(`${source}: caption contrast: ${problems.join('; ')}`);
   }
   if (seed.end_title !== false) resolveEndTitle(seed.end_title);
+  resolveEndCard(seed as unknown as Record<string, unknown>); // throws on a malformed end_card
   resolveSunoPrompt(seed.suno_prompt, `${source}: suno_prompt`);
   const sunoProblem = sunoPromptProblem(seed.reel_id, seed.suno_prompt);
   if (sunoProblem) throw new Error(`${source}: ${sunoProblem}`);
