@@ -1,4 +1,4 @@
-SPEC_BM_V2
-1,2,3
+SPEC_BM_TOUGHKNIT
 
-
+reels/express/stills/SPEC_BM_V2Q.json
+2
