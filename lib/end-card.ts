@@ -1,0 +1,87 @@
+/**
+ * End card (seed field `end_card`): a HyperFrames end scene added to every express reel after
+ * the final mix (first used on 031 SAME IRON). Over the closing moments a scrim darkens the upper
+ * frame (hiding the burned-in end title, which stays as the fallback if the card cannot render),
+ * then "<posting no.> / <TITLE> / gold rule / <LINE>" comes up in Cormorant, the reel's last frame
+ * holds 2 s so the line can be read, and everything clears before the end so the loop stays clean.
+ *
+ *   "end_card": { "line": "YOU ARE THE HAND" }   // optional; or `false` to go without
+ *
+ * line defaults to the last sentence of the seed's quote when that is 5 words or fewer
+ * ("You are not the metal. You are the hand." -> "YOU ARE THE HAND"); otherwise no line.
+ */
+
+export interface EndCard {
+  number: string;
+  title: string;
+  line: string;
+}
+
+export const END_CARD_HOLD_SECS = 2;
+/** The card starts this long before the reel's own end (inside its end tail). */
+export const END_CARD_LEAD_SECS = 1.6;
+
+const KEYS = new Set(['line', 'number', 'title']);
+
+export function lineFromQuote(quote: unknown): string {
+  if (typeof quote !== 'string') return '';
+  const sentences = quote.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  const last = (sentences[sentences.length - 1] ?? '').replace(/[.!?…]+$/, '').trim();
+  if (!last || last.split(/\s+/).length > 5) return '';
+  return last.toUpperCase();
+}
+
+function text(v: unknown, name: string, max: number): string {
+  if (typeof v !== 'string') throw new Error(`end_card.${name} must be a string`);
+  const t = v.trim();
+  if (t.length > max) throw new Error(`end_card.${name} must be at most ${max} characters`);
+  if (/[<>{}\\]/.test(t)) throw new Error(`end_card.${name} must not contain < > { } or \\`);
+  return t;
+}
+
+/** The end card for a seed, or null when the seed says `end_card: false` or has no title. */
+export function resolveEndCard(seed: Record<string, unknown>): EndCard | null {
+  const raw = seed.end_card;
+  if (raw === false) return null;
+  if (raw !== undefined && (typeof raw !== 'object' || raw === null || Array.isArray(raw))) throw new Error('end_card must be an object or false');
+  const r = (raw ?? {}) as Record<string, unknown>;
+  const unknown = Object.keys(r).filter((k) => !KEYS.has(k));
+  if (unknown.length) throw new Error(`end_card: unknown key(s): ${unknown.join(', ')}`);
+  const title = text(r.title ?? seed.episode_name ?? '', 'title', 24).toUpperCase();
+  if (!title) return null;
+  const number = text(r.number ?? seed.posting_number ?? '', 'number', 8);
+  const line = r.line !== undefined ? text(r.line, 'line', 32).toUpperCase() : lineFromQuote(seed.quote);
+  return { number, title, line };
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Fill the HyperFrames template for a reel of `reelSecs` seconds. */
+export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: number): string {
+  const r1 = (n: number) => (Math.round(n * 1000) / 1000).toString();
+  const start = Math.max(0, reelSecs - END_CARD_LEAD_SECS);
+  const total = reelSecs + END_CARD_HOLD_SECS;
+  const vals: Record<string, string> = {
+    NUMBER: esc(card.number),
+    TITLE: esc(card.title),
+    LINE: esc(card.line),
+    LINE_DISPLAY: card.line ? 'block' : 'none',
+    REEL: r1(reelSecs),
+    TOTAL: r1(total),
+    HOLD: r1(END_CARD_HOLD_SECS),
+    SCRIM_IN: r1(start),
+    SCRIM_DUR: r1(total - start),
+    CARD_IN: r1(start + 0.1),
+    CARD_DUR: r1(total - start - 0.1),
+    NO_IN: r1(start + 0.2),
+    WORD_IN: r1(start + 0.25),
+    RULE_IN: r1(start + 0.65),
+    LINE_IN: r1(start + 0.8),
+    OUT: r1(total - 0.75),
+    SCRIM_OUT: r1(total - 0.7),
+  };
+  return html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k: string) => {
+    if (!(k in vals)) throw new Error(`end card template: unknown placeholder ${m}`);
+    return vals[k];
+  });
+}

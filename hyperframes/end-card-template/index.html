@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- End card template (lib/end-card.ts fills the double-brace placeholders; scripts/end-card.ts renders it).
+     First built by hand for 031 SAME IRON (hyperframes/same-iron-endcard). -->
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Cormorant"; src: url("assets/CormorantGaramond-Regular.ttf"); font-weight: 400; }
+      :root { --ground: #0d0b09; --gold: #e9c46a; --bone: #f5f2eb; --font-display: "Cormorant", serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      video.clip, img.clip { object-fit: cover; }
+      /* Darkens the upper frame (hiding the burned-in end title wherever it sits, top or centre)
+         and the edges, and leaves the lower frame's light visible. */
+      #scrim { opacity: 0;
+        background:
+          linear-gradient(to bottom, rgba(10,8,6,0.97) 0%, rgba(10,8,6,0.9) 26%, rgba(10,8,6,0.82) 50%, rgba(10,8,6,0.4) 62%, rgba(10,8,6,0) 74%),
+          radial-gradient(ellipse at 50% 72%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.55) 100%); }
+      #card { display: flex; flex-direction: column; align-items: center; padding-top: 470px; }
+      #no { color: var(--bone); font-size: 34px; font-weight: 400; letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0; }
+      #word { margin-top: 26px; color: var(--gold); font-size: 100px; font-weight: 700; letter-spacing: 0.09em; padding-left: 0.09em;
+        text-align: center; max-width: 900px; line-height: 1.05;
+        text-shadow: 0 0 28px rgba(233,196,106,0.35), 0 4px 18px rgba(0,0,0,0.9); opacity: 0; }
+      #rule { margin-top: 22px; width: 0; height: 2px; background: var(--gold); opacity: 0.85; }
+      #line { margin-top: 36px; color: var(--bone); font-size: 40px; font-weight: 400; letter-spacing: 0.22em; padding-left: 0.22em;
+        text-align: center; max-width: 900px; text-shadow: 0 2px 12px rgba(0,0,0,0.9); opacity: 0; }
+      #line { display: {{LINE_DISPLAY}}; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
+      <video id="a" class="clip" src="assets/reel.mp4" muted data-start="0" data-duration="{{REEL}}" data-media-start="0" data-track-index="0"></video>
+      <img id="hold" class="clip" src="assets/last_frame.png" data-start="{{REEL}}" data-duration="{{HOLD}}" data-track-index="0" />
+      <div id="scrim" class="clip" data-start="{{SCRIM_IN}}" data-duration="{{SCRIM_DUR}}" data-track-index="1"></div>
+      <div id="card" class="clip" data-start="{{CARD_IN}}" data-duration="{{CARD_DUR}}" data-track-index="2">
+        <div id="no">{{NUMBER}}</div>
+        <div id="word">{{TITLE}}</div>
+        <div id="rule"></div>
+        <div id="line">{{LINE}}</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hold", { scale: 1.0 }, { scale: 1.03, duration: {{HOLD}}, ease: "none" }, {{REEL}});
+      tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, {{SCRIM_IN}});
+      tl.fromTo("#no", { opacity: 0 }, { opacity: 0.85, duration: 0.5 }, {{NO_IN}});
+      tl.fromTo("#word", { opacity: 0, y: 22, scale: 1.05 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, {{WORD_IN}});
+      tl.to("#rule", { width: 360, duration: 0.7, ease: "power2.inOut" }, {{RULE_IN}});
+      tl.fromTo("#line", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, {{LINE_IN}});
+      // Everything clears before the end, so the last frames are the reel's own last shot and the loop starts clean.
+      tl.to(["#no", "#word", "#rule", "#line"], { opacity: 0, duration: 0.55, ease: "power1.in" }, {{OUT}});
+      tl.to("#scrim", { opacity: 0, duration: 0.6, ease: "power1.in" }, {{SCRIM_OUT}});
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

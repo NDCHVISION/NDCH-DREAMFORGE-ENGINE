@@ -329,6 +329,18 @@ word ends later than the title's start, the title waits until 0.4 s after it. A 
 its own `end_title` (any field above) or `"end_title": false` to go without. Engine:
 `END_TITLE_RULE_FROM` and `ruleEndTitle` in `lib/end-title.ts`.
 
+**End card (from 031 SAME IRON on, standing).** After the final mix, every express reel gets a
+HyperFrames end scene (`scripts/end-card.ts`, template `hyperframes/end-card-template`): over the
+last 1.6 s a scrim darkens the upper frame (hiding the burned-in end title), then
+"posting no. / TITLE / gold rule / LINE" comes up in Cormorant; the reel's last frame holds 2 s
+so the line can be read, and everything clears before the end so the loop stays clean. The Suno
+bed continues under the hold (same track, from where the mix left off, gain-matched, 0.5 s
+crossfade); with no Suno track the reel's audio fades out. Mastering and the loop seam check run
+after it. The line is the last sentence of the seed's `quote` when that is 5 words or fewer;
+set `"end_card": { "line": "..." }` to choose it, or `"end_card": false` to go without. If the card
+fails to render, the reel ships without it (the burned-in end title stays) and the run summary
+says so. Engine: `lib/end-card.ts`. Adds about 5 minutes of CPU render to the run; no credits.
+
 ```json
 "end_title": { "text": "BEARING", "start_seconds": 41.2, "fade_in_seconds": 1.2 }
 ```

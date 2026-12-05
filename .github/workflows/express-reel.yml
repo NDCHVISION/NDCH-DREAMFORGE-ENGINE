@@ -295,6 +295,24 @@ jobs:
           fi
           cp "$SRC" "/tmp/${ID}_FINAL.mp4"
 
+      # End card (lib/end-card.ts): HyperFrames end scene with the reel's number, title and closing line,
+      # last frame held 2 s, the Suno bed continued under it. Every reel unless its seed says end_card: false.
+      # If it fails, the reel is released without it (the burned-in end title stays) and the summary says so.
+      - name: End card (HyperFrames)
+        if: ${{ steps.in.outputs.only_clips == '' }}
+        run: |
+          ID="${{ steps.seed.outputs.reel_id }}"
+          SEL="output/music_intelligence/$ID/selection_report.json"
+          if npx tsx scripts/end-card.ts --video "/tmp/${ID}_FINAL.mp4" --seed "${{ steps.in.outputs.seed }}" \
+               $( [ -f "$SEL" ] && echo --selection "$SEL" ) > /tmp/end-card.txt 2>&1; then
+            STATUS="added"
+          else
+            STATUS="FAILED: released without it (the burned-in end title stays)"
+            echo "::warning::End card failed; see the step log"
+          fi
+          grep -E "^end card" /tmp/end-card.txt || tail -20 /tmp/end-card.txt
+          { echo "## End card: $STATUS"; echo '```'; grep -E "^end card" /tmp/end-card.txt || tail -5 /tmp/end-card.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       # Release standard (owner): H.264 1080x1920 at 10 Mbps+ or CRF <= 18, -14 +/- 1 LUFS, true peak <= -1 dBTP.
       # Re-encodes the final in place and fails the run if the encoded file still misses.
       - name: Master to the release standard
