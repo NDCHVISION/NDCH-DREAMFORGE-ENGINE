@@ -30,9 +30,9 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0.00" data-duration="13.65" data-width="1080" data-height="1920">
-      <video id="v1" class="clip" src="assets/SPEC_PC_CUSTOM_FIT_clip01.mp4" muted data-start="0.00" data-duration="3.53" data-media-start="0" data-track-index="0"></video>
-      <video id="v2" class="clip" src="assets/c2slow.mp4" muted data-start="3.23" data-duration="3.45" data-media-start="0" data-track-index="0"></video>
-      <video id="v3" class="clip" src="assets/SPEC_PC_CUSTOM_FIT_clip03.mp4" muted data-start="6.22" data-duration="3.81" data-media-start="0" data-track-index="3"></video>
+      <div id="v1" class="clip" data-start="0.00" data-duration="3.53" data-track-index="0" style="overflow:hidden"><img id="v1img" src="assets/PC_tape_collar.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:55% 35%" /></div>
+      <div id="v2" class="clip" data-start="3.23" data-duration="3.45" data-track-index="0" style="overflow:hidden"><img id="v2img" src="assets/PC_chalk_table.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:92% 42%" /></div>
+      <div id="v3" class="clip" data-start="6.22" data-duration="3.81" data-track-index="3" style="overflow:hidden"><img id="v3img" src="assets/PC_dress_form.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:62% 30%" /></div>
       <div id="meas" class="clip" data-start="0.50" data-duration="2.73" data-track-index="4">
         <div class="hd">FITTING · NO. 0412</div>
         <div class="ln" id="m1">NECK     15½</div>
@@ -66,6 +66,9 @@
       tl.to("#meas", { opacity: 0, duration: 0.3 }, 2.93);
       tl.fromTo("#v3", { clipPath: "polygon(0px 2800px, 1080px 2407px, 1080px 2900px, 0px 2900px)" }, { clipPath: "polygon(0px -10px, 1080px -403px, 1080px 2900px, 0px 2900px)", duration: 0.55, ease: "power2.inOut" }, 6.22);
       tl.fromTo("#cband", { y: 0 }, { y: -2810, duration: 0.55, ease: "power2.inOut" }, 6.22);
+      tl.fromTo("#v1img", { scale: 1.0 }, { scale: 1.12, duration: 3.53, ease: "sine.inOut" }, 0);
+      tl.fromTo("#v2img", { scale: 1.40, x: 0, y: 10 }, { scale: 1.48, x: -12, y: -10, duration: 3.45, ease: "sine.inOut" }, 3.23);
+      tl.fromTo("#v3img", { scale: 1.02 }, { scale: 1.14, duration: 3.81, ease: "sine.inOut" }, 6.22);
       tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 10.03);
       tl.fromTo("#e1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 10.23);
       tl.fromTo("#e2", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 10.57);
