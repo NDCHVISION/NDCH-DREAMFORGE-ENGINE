@@ -1,0 +1,17 @@
+<!doctype html><html><head><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+window.convert = async (url, clipName) => {
+  const obj = await new FBXLoader().loadAsync(url);
+  const waits = []; obj.traverse((o) => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k of ['map','normalMap','specularMap','emissiveMap','bumpMap']) { const t = m[k]; if (!t) continue; const im = t.image;
+    if (!im || (im.complete === false) || (im.width === 0)) waits.push(new Promise((res) => { const iv = setInterval(() => { const i2 = t.image; if (i2 && i2.width > 0 && i2.complete !== false) { clearInterval(iv); res(); } }, 50); setTimeout(() => { clearInterval(iv); if (!t.image || !t.image.width) m[k] = null; res(); }, 8000); })); } });
+  await Promise.all(waits);
+  const clips = obj.animations.filter((c) => c.duration > 0.01).map((c) => { c.name = clipName; return c; });
+  let meshes = 0, bones = 0; obj.traverse((o) => { if (o.isSkinnedMesh) meshes++; if (o.isBone) bones++; });
+  const glb = await new GLTFExporter().parseAsync(obj, { binary: true, animations: clips, onlyVisible: false, maxTextureSize: 1024 });
+  const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return { meshes, bones, clips: clips.map((c) => c.name + ':' + c.duration.toFixed(2)), b64: btoa(s) };
+};
+window.READY = true;
+</script></body></html>

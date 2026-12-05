@@ -1,0 +1,288 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+const BEAT = 60 / 124, BAR = BEAT * 4;
+// shot timing (local clip seconds): A rain walk 0..CUT, B underwater drop CUT..END. Drop hits at CUT.
+const CUT = BAR * 4, END = BAR * 8;
+
+// deterministic random
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.45;
+document.body.appendChild(renderer.domElement);
+const outline = new OutlineEffect(renderer, { defaultThickness: 0.0042, defaultColor: [0.02, 0.02, 0.03], defaultAlpha: 1 });
+
+// 3-band toon ramp (anime cel shading)
+function ramp(stops) {
+  const d = new Uint8Array(stops.length * 4);
+  stops.forEach((v, i) => { d.set([v, v, v, 255], i * 4); });
+  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+}
+const RAMP = ramp([18, 70, 150, 255]);
+const toon = (c, extra = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: RAMP, ...extra });
+
+// ---------- character ----------
+const gltf = await new GLTFLoader().loadAsync('./Xbot.glb');
+// Ink-silhouette hero: near-black cel body with a gold fresnel rim (Afro Samurai-style), Soldier rig with its own clips
+const RIM = { value: 1.0 };
+function inkMat(col) {
+  const m = toon(col);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uRim = RIM;
+    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `float facing = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
+       float side = smoothstep(-.1, .7, dot(normalize(normal), normalize(vec3(-.55, .75, -.35))));
+       outgoingLight += vec3(1.0, .70, .28) * smoothstep(.72, .97, 1. - facing) * side * 1.25 * uRim;
+       #include <opaque_fragment>`);
+  };
+  return m;
+}
+const soldier = await new GLTFLoader().loadAsync('./Soldier.glb');
+function makeHero() {
+  const root = SkeletonUtils.clone(soldier.scene);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    o.material = inkMat(0x030304);
+    o.material.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0] };
+  });
+  // hood: soft cowl over the helmet line
+  const head = root.getObjectByName('mixamorigHead');
+  const hood = new THREE.Mesh(new THREE.SphereGeometry(17, 32, 20, Math.PI * 0.68, Math.PI * 1.64, 0, Math.PI * 0.78), inkMat(0x0b0b0d));
+  hood.material.side = THREE.DoubleSide; hood.position.set(0, 10, -3); hood.rotation.x = -0.2; hood.scale.set(1, 1.15, 1.1);
+  // (hood shell removed: the helmet line reads as a cowl in silhouette)
+  const mixer = new THREE.AnimationMixer(root);
+  const clips = Object.fromEntries(soldier.animations.map((c) => [c.name.toLowerCase(), c]));
+  return { root, mixer, clips };
+}
+
+// ---------- shot A: night rain street ----------
+const A = new THREE.Scene();
+A.background = new THREE.Color(0x05070d);
+A.fog = new THREE.FogExp2(0x101a30, 0.032);
+A.add(new THREE.HemisphereLight(0x5a6c9a, 0x141418, 1.3));
+const mirror = new Reflector(new THREE.PlaneGeometry(14, 140), { textureWidth: W / 2, textureHeight: H / 2, color: 0x9a9aa4 });
+mirror.rotation.x = -Math.PI / 2; mirror.position.z = -40; A.add(mirror);
+const wet = new THREE.Mesh(new THREE.PlaneGeometry(14, 140), new THREE.MeshBasicMaterial({ color: 0x080a10, transparent: true, opacity: 0.38 }));
+wet.rotation.x = -Math.PI / 2; wet.position.set(0, 0.004, -40); A.add(wet);
+// curbs
+for (const s of [-1, 1]) {
+  const curb = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 140), toon(0x2a2c33)); curb.position.set(s * 4.2, 0.09, -40); A.add(curb);
+  const walk = new THREE.Mesh(new THREE.BoxGeometry(3, 0.16, 140), toon(0x1a1c22)); walk.position.set(s * 5.9, 0.08, -40); A.add(walk);
+}
+// buildings with lit windows
+const winGeo = new THREE.PlaneGeometry(0.9, 1.3);
+const winWarm = new THREE.MeshBasicMaterial({ color: 0xffb35a }), winCool = new THREE.MeshBasicMaterial({ color: 0x6f8fd0 });
+for (const s of [-1, 1]) {
+  let z = 12;
+  while (z > -110) {
+    const w = 6 + rnd() * 8, h = 9 + rnd() * 22;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(5, h, w), toon(rnd() < 0.5 ? 0x141824 : 0x1a1a22));
+    b.position.set(s * 9.9, h / 2, z - w / 2); A.add(b);
+    for (let fy = 2.2; fy < h - 1; fy += 2.4) for (let fz = 0.8; fz < w - 0.8; fz += 1.6) {
+      if (rnd() < 0.62) continue;
+      const m = new THREE.Mesh(winGeo, rnd() < 0.7 ? winWarm : winCool);
+      m.position.set(s * 7.38, fy, z - fz); m.rotation.y = -s * Math.PI / 2; A.add(m);
+    }
+    z -= w + 0.4;
+  }
+}
+// sodium street lamps: pole, glowing head, real light
+const lampHeads = [];
+for (let i = 0; i < 9; i++) {
+  const s = i % 2 ? 1 : -1, z = 6 - i * 9;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 5.4, 8), toon(0x15161a)); pole.position.set(s * 4.6, 2.7, z); A.add(pole);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.08, 0.08), toon(0x15161a)); arm.position.set(s * 3.95, 5.35, z); A.add(arm);
+  const headM = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 8), new THREE.MeshBasicMaterial({ color: 0xffc46b, userData: { outlineParameters: { visible: false } } }));
+  headM.scale.set(1.6,0.7,1.6); headM.position.set(s * 3.3, 5.2, z); A.add(headM); lampHeads.push(headM);
+  if (i < 5) { const L = new THREE.PointLight(0xffa640, 420, 26, 1.5); L.position.copy(headM.position).y -= 0.3; A.add(L); }
+}
+// cold rim light from far behind him (separates the silhouette)
+const rim = new THREE.SpotLight(0xa8c4ff, 1400, 40, 0.42, 0.5, 1.2); rim.position.set(0, 4, -14); A.add(rim); A.add(rim.target);
+// rain: fast streaks
+const RAIN = 2200;
+const rainGeo = new THREE.BufferGeometry();
+const rainPos = new Float32Array(RAIN * 6), rainSeed = [];
+for (let i = 0; i < RAIN; i++) rainSeed.push([rnd() * 16 - 8, rnd() * 9, rnd() * 34 - 26, 0.55 + rnd() * 0.5]);
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rain = new THREE.LineSegments(rainGeo, new THREE.LineBasicMaterial({ color: 0xbfd2ff, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false }));
+rain.frustumCulled = false; A.add(rain);
+// splash rings on the street
+const splashMat = new THREE.MeshBasicMaterial({ userData: { outlineParameters: { visible: false } }, color: 0xcfdcff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+const splashes = []; for (let i = 0; i < 70; i++) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(0.9, 1, 24), splashMat.clone()); m.rotation.x = -Math.PI / 2; m.position.y = 0.01; A.add(m);
+  splashes.push([m, rnd() * 9 - 4.5, rnd() * 26 - 20, rnd()]);
+}
+const heroA = makeHero(); A.add(heroA.root);
+heroA.root.scale.setScalar(1.0);
+const walkA = heroA.mixer.clipAction(heroA.clips.walk); walkA.play();
+const camA = new THREE.PerspectiveCamera(38, W / H, 0.05, 200);
+
+// ---------- shot B: underwater, the drop ----------
+const B = new THREE.Scene();
+B.fog = new THREE.FogExp2(0x0a3a44, 0.03);
+const skyB = new THREE.Mesh(new THREE.SphereGeometry(60, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+  vertexShader: `varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec3 vP; void main(){ float y=vP.y; vec3 deep=vec3(.006,.03,.04), mid=vec3(.03,.16,.18), top=vec3(.6,.48,.24);
+    vec3 c = mix(deep, mid, smoothstep(-.6,.3,y)); c = mix(c, top, smoothstep(.45,.95,y)); gl_FragColor=vec4(c,1.); }` }));
+skyB.material.userData.outlineParameters = { visible: false };
+B.add(skyB);
+B.add(new THREE.HemisphereLight(0x4aa0b0, 0x04080a, 0.5));
+const sun = new THREE.DirectionalLight(0xffd27a, 2.2); sun.position.set(0.4, 10, 1); B.add(sun);
+const heroB = makeHero(); B.add(heroB.root);
+const idleB = heroB.mixer.clipAction(heroB.clips.idle); idleB.play();
+// god rays: additive gold cones from the surface
+const rayMat = new THREE.ShaderMaterial({ userData: { outlineParameters: { visible: false } },
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  uniforms: { uT: { value: 0 }, uGain: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uT; uniform float uGain;
+    void main(){ float edge = smoothstep(0.,.35,vUv.x)*smoothstep(1.,.65,vUv.x);
+      float fall = pow(vUv.y, 1.6); float flick = .75+.25*sin(uT*1.7+vUv.x*9.);
+      gl_FragColor = vec4(vec3(1.,.78,.38)*edge*fall*flick*.12*uGain, 1.); }`,
+});
+const rays = [];
+for (let i = 0; i < 9; i++) {
+  const g = new THREE.CylinderGeometry(0.25 + rnd() * 0.4, 1.2 + rnd() * 1.4, 16, 20, 1, true);
+  const m = new THREE.Mesh(g, rayMat); m.position.set(rnd() * 10 - 5, 3, -6 - rnd() * 5); m.rotation.z = (rnd() - 0.5) * 0.35; B.add(m); rays.push([m, rnd() * 6]);
+}
+// drifting particles and bubbles
+const PN = 1400, pGeo = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSeed = [];
+for (let i = 0; i < PN; i++) pSeed.push([rnd() * 14 - 7, rnd() * 12 - 6, rnd() * 12 - 9, rnd()]);
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const parts = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffdca0, size: 0.035, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+parts.frustumCulled = false; B.add(parts);
+// gold frequency rings, one launched per beat after the drop
+const ringMat = () => new THREE.MeshBasicMaterial({ userData: { outlineParameters: { visible: false } }, color: new THREE.Color(0xffc85a).multiplyScalar(1.3), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+const rings = []; for (let i = 0; i < 18; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 8, 200), ringMat()); B.add(r); rings.push(r); }
+const camB = new THREE.PerspectiveCamera(40, W / H, 0.05, 100);
+
+// ---------- post: bloom + anime grade, impact frame, speed lines, kaleidoscope ----------
+class OutlinedRender extends Pass {
+  constructor() { super(); this.needsSwap = false; this.scene = A; this.camera = camA; }
+  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); outline.render(this.scene, this.camera); }
+}
+const composer = new EffectComposer(renderer);
+const base = new OutlinedRender(); composer.addPass(base);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.55, 0.62); composer.addPass(bloom);
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uImpact: { value: 0 }, uSpeed: { value: 0 }, uKaleido: { value: 0 }, uAspect: { value: W / H }, uTint: { value: new THREE.Vector3(1, 1, 1) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uT, uImpact, uSpeed, uKaleido, uAspect; uniform vec3 uTint; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    vec2 kal(vec2 uv){ vec2 p = uv-.5; p.x*=uAspect; float a = atan(p.y,p.x), r = length(p);
+      float seg = 6.2831853/8.; a = mod(a + uT*.15, seg); a = abs(a - seg*.5);
+      vec2 q = vec2(cos(a),sin(a))*r; q.x/=uAspect; return q+.5; }
+    void main(){
+      vec2 uv = vUv;
+      vec2 p = uv-.5; p.x*=uAspect; float r = length(p);
+      // kaleidoscope folds the edges of frame; the centre (the man) stays whole
+      float km = uKaleido*smoothstep(.26,.5,r);
+      vec2 kuv = mix(uv, kal(uv), km);
+      vec3 c = texture2D(tDiffuse, kuv).rgb;
+      // chromatic split on impact
+      c.r = mix(c.r, texture2D(tDiffuse, kuv+vec2(.006,0)*uImpact).r, uImpact);
+      c.b = mix(c.b, texture2D(tDiffuse, kuv-vec2(.006,0)*uImpact).b, uImpact);
+      c *= uTint;
+      // anime grade: crush blacks, lift gold highlights
+      c = pow(c, vec3(1.08)); c = mix(c, c*vec3(1.06,1.0,.92), smoothstep(.45,1.,dot(c,vec3(.3,.59,.11))));
+      // radial speed lines (anime impact)
+      float ang = atan(p.y,p.x);
+      float lines = step(.86, h(vec2(floor(ang*90.), floor(uT*24.)))) * smoothstep(.22,.7,r);
+      // impact frame: two-tone ink/cream inversion
+      float L = dot(c, vec3(.3,.59,.11));
+      vec3 inked = mix(vec3(.96,.93,.84), vec3(.03,.025,.02), step(.32, L));
+      c = mix(c, inked, step(.5, uImpact));
+      c = mix(c, mix(c, vec3(1.,.9,.65), .85), lines*uSpeed);
+      c = mix(c, mix(c, vec3(.02), .9), lines*step(.5,uImpact));
+      // vignette + grain
+      c *= mix(1., smoothstep(1.05,.35,r), .65);
+      c += (h(uv*vec2(W_,H_)+uT)-.5)*.035;
+      gl_FragColor = vec4(c,1.);
+    }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)),
+});
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+
+// ---------- timeline ----------
+function shotA(t) {
+  base.scene = A; base.camera = camA; renderer.toneMappingExposure = 1.45;
+  bloom.strength = 0.85; bloom.threshold = 0.6; bloom.radius = 0.55; grade.uniforms.uKaleido.value = 0; grade.uniforms.uSpeed.value = 0;
+  grade.uniforms.uTint.value.set(0.92, 0.97, 1.08);
+  // he walks toward camera along +z; walk cycle locked to the beat (two steps per beat pair)
+  heroA.mixer.setTime(t * heroA.clips.walk.duration / (BEAT * 2));
+  const z = -14 + t * 1.45; heroA.root.position.set(0.15, 0, z); heroA.root.rotation.y = Math.PI;
+  // low dolly back ahead of him, easing from wide into a closer push
+  const dist = THREE.MathUtils.lerp(5.6, 2.9, ease(t / CUT));
+  const camH = THREE.MathUtils.lerp(0.55, 0.85, ease(t / CUT));
+  camA.position.set(-0.35 + Math.sin(t * 0.6) * 0.08, camH + Math.sin(t * 2 * Math.PI / BEAT) * 0.012, z + dist);
+  camA.lookAt(0.1, 1.15, z - 1.2);
+  rim.position.set(0.2, 4.5, z - 11); rim.target.position.set(0, 1.2, z);
+  // rain
+  for (let i = 0; i < RAIN; i++) {
+    const [x, y0, zz, sp] = rainSeed[i];
+    const y = ((y0 - t * 14 * sp) % 9 + 9) % 9; const zr = zz + z;
+    rainPos.set([x, y, zr, x - 0.02, y + 0.3 * sp, zr], i * 6);
+  }
+  rainGeo.attributes.position.needsUpdate = true;
+  for (const [m, x, zz, ph] of splashes) {
+    const k = (t * 2.3 + ph) % 1; m.position.set(x, 0.01, zz + z); m.scale.setScalar(0.03 + k * 0.22); m.material.opacity = (1 - k) * 0.55;
+  }
+  for (const L of lampHeads) L.scale.setScalar(1 + 0.08 * Math.sin(t * 9 + L.position.z));
+}
+function shotB(t) { // t local from the drop
+  base.scene = B; base.camera = camB; renderer.toneMappingExposure = 1.0;
+  bloom.strength = 0.55; bloom.threshold = 0.78; bloom.radius = 0.35;
+  grade.uniforms.uTint.value.set(1.0, 1.0, 1.0);
+  heroB.mixer.setTime(t * 0.35);
+  heroB.root.position.set(0, -0.9 + Math.sin(t * 0.9) * 0.05, 0);
+  heroB.root.rotation.set(0.12, 0.35 + t * 0.05, 0.04);
+  // slow orbit, easing in
+  const a = -0.5 + ease(t / (END - CUT)) * 1.1;
+  camB.position.set(Math.sin(a) * 5.2, -0.2 + Math.sin(t * 0.4) * 0.1, Math.cos(a) * 5.2);
+  camB.lookAt(0, 0.9, 0);
+  rayMat.uniforms.uT.value = t; rayMat.uniforms.uGain.value = 1.0 + 1.6 * Math.exp(-t * 2.2);
+  for (const [m, ph] of rays) m.rotation.z = Math.sin(t * 0.3 + ph) * 0.12;
+  for (let i = 0; i < PN; i++) { const [x, y, z, s] = pSeed[i]; pPos.set([x + Math.sin(t * 0.5 + s * 9) * 0.2, ((y + 6 + t * (0.15 + s * 0.3)) % 12) - 6, z], i * 3); }
+  pGeo.attributes.position.needsUpdate = true;
+  // a ring launches from his chest on every beat, expands and fades
+  rings.forEach((r, i) => {
+    const born = i * BEAT, k = (t - born) / (BEAT * 5);
+    if (k < 0 || k > 1) { r.visible = false; return; }
+    r.visible = true; r.position.set(0, 0.35, 0); r.rotation.set(Math.PI / 2 + 0.25, 0, 0.1);
+    r.scale.setScalar(0.4 + ease(k) * 3.6); r.material.opacity = (1 - k) * (1 - k) * 0.85;
+  });
+  // impact frame on the drop: 3 frames inked, then speed lines ease out; kaleidoscope ramps in
+  grade.uniforms.uImpact.value = t < 3 / 24 ? 1 : 0;
+  grade.uniforms.uSpeed.value = Math.exp(-t * 3.2);
+  grade.uniforms.uKaleido.value = ease((t - 1.5) / 3.5) * 0.55;
+}
+window.renderAt = (t) => {
+  grade.uniforms.uT.value = t;
+  if (t < CUT) { grade.uniforms.uImpact.value = 0; shotA(t); } else shotB(t - CUT);
+  composer.render();
+  return renderer.domElement.toDataURL('image/jpeg', 0.95);
+};
+window.META = { CUT, END };
+window.READY = true;
+</script></body></html>
