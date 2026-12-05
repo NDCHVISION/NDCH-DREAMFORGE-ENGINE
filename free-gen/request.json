@@ -1,14 +1,12 @@
 {
-  "id": "spec-bm-pc-music-01",
-  "note": "Free music beds for the Buck Mason Toughknit and Proper Cloth Custom Fit spec ads (spec/buckmason-propercloth).",
+  "id": "pc-stills-01",
+  "note": "Proper Cloth Custom Fit spec: replace the hands and the man with people-free stills animated in HyperFrames.",
   "jobs": [
-    { "name": "BM_TOUGHKNIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "americana, acoustic guitar, open tuning, brushed snare, upright bass, pedal steel swells, warm, sunlit, dusty, cinematic clothing commercial, instrumental, 84 BPM" },
-    { "name": "BM_TOUGHKNIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Warm modern Americana instrumental, open-tuned acoustic guitar strumming, brushed snare, upright bass, pedal steel swells, sunlit and dusty, 84 BPM" },
-    { "name": "PC_CUSTOMFIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "minimal jazz, muted piano, upright bass, brushed jazz drums, warm cello, refined, confident, luxury menswear commercial, instrumental, 92 BPM" },
-    { "name": "PC_CUSTOMFIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Refined minimal instrumental, muted piano, soft upright bass, light brushed jazz drums, warm cello line, tailored and confident, 92 BPM" }
+    { "name": "PC_tape_collar", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "A yellow tailor's measuring tape draped around the collar of a crisp white dress shirt laid on a dark walnut cutting table, soft directional window light, refined navy and cream palette, luxury bespoke tailoring atelier, editorial product photography, shallow depth of field, no people, no hands, no text, no logos" },
+    { "name": "PC_chalk_scissors", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "Overhead view of a tailor's cutting table: a piece of pale blue shirting fabric, a triangle of white tailor's chalk, heavy steel tailoring shears and a paper shirt pattern, soft daylight, refined navy palette, quiet luxury, editorial still life photography, no people, no hands, no text, no logos" },
+    { "name": "PC_shirt_dressform", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "A perfectly fitted white custom dress shirt on a tailor's dress form in an elegant menswear showroom, navy walls, warm brass lamp light, a tall mirror softly out of focus behind it, crisp collar and clean sleeves, luxury made-to-measure clothing, editorial photography, vertical composition, no people, no text, no logos" }
   ]
 }
