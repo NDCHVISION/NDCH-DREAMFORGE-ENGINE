@@ -17,6 +17,11 @@
       "image": "reels/express/stills/approved/SPEC_BM_V2_clip03.png",
       "duration": 5,
       "prompt": "The pickup drives steadily away along the ridge road. Slow crane up and pull back, revealing more of the hills and the city haze. Dust trails lightly behind the truck; the low sun stays steady. Ends wide with the truck small on the road. No other vehicles appear, no text."
+    },
+    "4": {
+      "image": "reels/express/stills/approved/SPEC_BM_V2_clip04.png",
+      "duration": 5,
+      "prompt": "He listens to the driver with an easy smile, nods once, then glances out the window at the passing hills. Slow push-in toward his face, already moving on the first frame. Sunlight strobes softly across the cab and wind moves his hair. Ends on him smiling toward the driver. His mouth stays relaxed, no talking; his hands stay still and low; no new people, no text."
     }
   }
 }
