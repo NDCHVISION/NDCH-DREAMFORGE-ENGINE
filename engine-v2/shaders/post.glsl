@@ -97,6 +97,7 @@ void main(){
 in vec2 uv; out vec4 o;
 uniform sampler2D img; uniform sampler2D bloom; uniform vec2 res; uniform float time;
 uniform float exposure; uniform float bloomK; uniform float fadeIn; uniform float punch;
+uniform float look;   // 0 = house grade (teal lows, gold highs); 1 = Sovereign (violet lows, gold only in the highs)
 vec3 aces(vec3 x){ const float a=2.51,b=0.03,c=2.43,d=0.59,e=0.14; return clamp((x*(a*x+b))/(x*(c*x+d)+e),0.0,1.0); }
 float h21(vec2 p){ vec3 q = fract(vec3(p.xyx)*0.1031); q += dot(q, q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 void main(){
@@ -114,16 +115,23 @@ void main(){
   vec3 m = aces(c);
   // split tone: teal lows, gold highs, keep it dark
   float l = dot(m, vec3(0.2126,0.7152,0.0722));
+  if (look > 0.5){
+    m = mix(m, m*vec3(0.90,0.84,1.16), (1.0-smoothstep(0.0,0.40,l))*0.70);
+    m = mix(m, m*vec3(0.94,0.88,1.10), smoothstep(0.05,0.25,l)*(1.0-smoothstep(0.35,0.65,l))*0.55);  // violet through the mids
+    m = mix(m, m*vec3(1.05,0.98,0.84), smoothstep(0.45,1.0,l)*0.45);
+    m = max(m, vec3(0.0045,0.0030,0.0085));         // violet floor: about 10-14 of 255 after the curve
+  } else {
 #ifdef LOOK3
-  // v3: deep teal shadows against gold light, a touch more colour
-  m = mix(m, m*vec3(0.74,0.98,1.16), (1.0-smoothstep(0.0,0.30,l))*0.75);
-  m = mix(m, m*vec3(1.10,0.97,0.80), smoothstep(0.35,1.0,l)*0.6);
-  m = mix(vec3(l), m, 1.18);
+    // v3: deep teal shadows against gold light, a touch more colour
+    m = mix(m, m*vec3(0.74,0.98,1.16), (1.0-smoothstep(0.0,0.30,l))*0.75);
+    m = mix(m, m*vec3(1.10,0.97,0.80), smoothstep(0.35,1.0,l)*0.6);
+    m = mix(vec3(l), m, 1.18);
 #else
-  m = mix(m, m*vec3(0.86,1.0,1.08), (1.0-smoothstep(0.0,0.35,l))*0.55);
-  m = mix(m, m*vec3(1.06,0.98,0.86), smoothstep(0.45,1.0,l)*0.5);
+    m = mix(m, m*vec3(0.86,1.0,1.08), (1.0-smoothstep(0.0,0.35,l))*0.55);
+    m = mix(m, m*vec3(1.06,0.98,0.86), smoothstep(0.45,1.0,l)*0.5);
 #endif
-  m = max(m, vec3(0.012,0.016,0.02));               // never crushed to full black
+    m = max(m, vec3(0.012,0.016,0.02));               // never crushed to full black
+  }
   // vignette
   float v = smoothstep(0.95, 0.25, length(cc*vec2(1.0, 0.82)));
   m *= mix(0.55, 1.0, v);

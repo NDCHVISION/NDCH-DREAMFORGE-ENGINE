@@ -18,6 +18,7 @@ import engine as E
 import rig
 
 W, H, FPS, DUR = E.W, E.H, E.FPS, E.DUR
+LOOK = os.environ.get("DFE_LOOK", "").strip().lower()   # "" = house look; "sovereign" = REALMS 002
 HOOKS_L, UPS_L = rig.HOOKS_L, rig.UPS_L
 LAST_UP = rig.LAST_UP
 env = E.env
@@ -139,6 +140,9 @@ def shot(i, t):
         return dict(az=82, el=1, dist=2.15, fov=50, tgt='mid', ap=0.005, roll=0)
     if i == 2:   # low front: they step into the light toward the lens (hook 3)
         return dict(az=168, el=-17, dist=2.6 - 0.25 * ramp(t, 4.5, 6.74), fov=46, tgt='mid', ap=0.004, roll=-2)
+    if LOOK == 'sovereign' and i == 3:   # worm's eye from behind: the hood against the lighthouse lamp crowning the shaft (hook 4)
+        return dict(az=-150 + 26 * ease_io(ramp(t, 6.5, 9.2)), el=-66 + 6 * ease_io(ramp(t, 6.5, 9.2)), dist=2.2,
+                    fov=62, tgt='head', ap=0.003, roll=-4)
     if i == 3:   # slow arc, 3/4 front: arrival, breath, the column around them (hook 4)
         return dict(az=150 - 28 * ease_io(ramp(t, 6.5, 9.2)), el=3, dist=3.2, fov=40, tgt='mid', ap=0.004, roll=0)
     if rig.HOODED and i == 4:   # face rule: wide from behind, the figure a silhouette against the column (hook 5)
@@ -268,6 +272,8 @@ class Engine2(E.Engine):
         super().__init__(scale, sub)
         P = E.load_post()
         src = E.look(open(os.path.join(E.HERE, 'shaders', 'scene2.frag')).read())
+        if LOOK == 'sovereign':   # DFE_LOOK=sovereign: REALMS 002 grade (violet night, gold only from the lamp)
+            src = src.replace('#version 330', '#version 330\n#define SOV 1' + ('\n#define NANDEBUG 1' if os.environ.get('DFE_NANDEBUG') else '') + ''.join('\n#define %s 1' % d for d in os.environ.get('DFE_DEFS', '').split(',') if d), 1)
         self.scene = self.ctx.program(vertex_shader=P['quad.vert'], fragment_shader=src)
         quad = self.ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4'))
         self.vaos['scene'] = self.ctx.vertex_array(self.scene, [(quad, '2f', 'p')])
@@ -328,7 +334,8 @@ class Engine2(E.Engine):
             self.vaos['up'].render(moderngl.TRIANGLE_STRIP)
             low = tt
         self.f_out.use(); self.t_dof.use(0); low.use(1)
-        self.set(self.final, img=0, bloom=1, res=(float(W), float(H)), time=t, exposure=0.85, bloomK=0.22, fadeIn=fade_in, punch=0.45)
+        self.set(self.final, img=0, bloom=1, res=(float(W), float(H)), time=t, exposure=0.85, bloomK=0.22, fadeIn=fade_in, punch=0.45,
+                 **({'look': 1.0} if LOOK == 'sovereign' else {}))
         self.vaos['final'].render(moderngl.TRIANGLE_STRIP)
         data = self.f_out.read(components=3)
         return np.frombuffer(data, np.uint8).reshape(H, W, 3)[::-1]
