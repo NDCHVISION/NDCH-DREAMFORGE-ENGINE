@@ -1,0 +1,168 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Aff,NDCH Freq Serif,124,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
+Style: Head,NDCH Freq Serif,44,&H006AC4E9,&H000000FF,&H60000000,&H00000000,0,0,0,0,100,100,22,0,1,1.5,0,8,60,60,190,1
+Style: End,NDCH Freq Serif,92,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,24,0,1,3,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:02:50.32,Head,,0,0,0,,{\blur1}NDCH FREQ 004
+Dialogue: 1,0:00:00.00,0:00:01.01,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:01.01,0:00:02.93,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:02.93,0:00:03.41,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:03.41,0:00:05.31,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:05.33,0:00:06.77,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:06.77,0:00:08.67,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:08.68,0:00:09.69,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:09.69,0:00:10.67,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:00:10.67,0:00:12.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:00:12.53,0:00:13.97,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:13.97,0:00:14.93,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:14.93,0:00:15.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:15.89,0:00:16.85,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:16.85,0:00:18.75,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:18.77,0:00:20.21,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:20.21,0:00:21.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:21.74,0:00:23.20,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:00:23.20,0:00:24.71,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:00:25.01,0:00:26.69,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:26.69,0:00:28.37,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:28.37,0:00:29.82,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:29.82,0:00:30.78,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:30.78,0:00:31.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:31.74,0:00:33.64,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:33.66,0:00:34.49,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:34.49,0:00:35.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:00:35.47,0:00:36.53,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:00:36.53,0:00:37.49,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:37.49,0:00:38.45,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:38.45,0:00:39.41,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:39.41,0:00:41.31,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:41.33,0:00:42.29,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:42.29,0:00:43.25,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:43.25,0:00:45.08,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:45.08,0:00:46.17,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:00:46.17,0:00:47.09,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:00:47.09,0:00:48.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:48.06,0:00:49.49,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:49.49,0:00:51.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:51.42,0:00:53.32,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:53.34,0:00:54.78,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:54.78,0:00:55.50,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:55.50,0:00:56.90,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:56.90,0:00:57.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:00:57.86,0:00:59.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:00:59.11,0:01:00.53,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:00.53,0:01:01.50,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:01.50,0:01:02.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:02.22,0:01:02.94,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:02.94,0:01:04.38,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:04.38,0:01:04.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:04.86,0:01:06.04,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:06.04,0:01:07.00,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:01:07.00,0:01:08.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:01:08.22,0:01:08.70,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:08.70,0:01:10.14,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:10.14,0:01:11.10,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:11.10,0:01:12.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:12.06,0:01:12.54,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:12.54,0:01:13.98,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:13.98,0:01:14.70,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:14.70,0:01:15.80,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:01:15.80,0:01:16.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:01:16.86,0:01:18.75,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:18.78,0:01:19.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:19.74,0:01:20.70,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:20.70,0:01:21.66,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:21.66,0:01:22.62,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:22.62,0:01:23.58,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:23.58,0:01:24.56,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:24.56,0:01:25.54,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:01:25.54,0:01:26.46,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:01:26.46,0:01:27.42,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:27.42,0:01:28.38,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:28.38,0:01:29.34,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:29.34,0:01:30.30,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:30.30,0:01:31.26,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:31.26,0:01:32.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:32.22,0:01:33.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:33.22,0:01:34.73,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:01:34.94,0:01:36.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:01:36.06,0:01:37.02,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:37.02,0:01:37.98,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:37.98,0:01:38.94,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:38.94,0:01:39.90,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:39.90,0:01:40.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:40.86,0:01:42.30,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:42.30,0:01:44.07,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:44.07,0:01:45.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:01:45.06,0:01:46.14,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:01:46.14,0:01:47.10,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:47.10,0:01:48.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:48.06,0:01:49.51,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:49.51,0:01:50.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:50.47,0:01:51.42,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:51.42,0:01:52.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:52.39,0:01:53.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:53.22,0:01:54.20,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:01:54.20,0:01:55.27,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:01:55.27,0:01:56.23,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:56.23,0:01:57.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:57.19,0:01:58.15,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:58.15,0:01:59.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:59.11,0:02:00.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:00.06,0:02:01.03,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:01.03,0:02:01.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:01.89,0:02:03.34,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:02:03.34,0:02:04.85,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:04.87,0:02:05.83,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:05.83,0:02:06.78,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:06.78,0:02:08.23,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:08.23,0:02:09.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:09.19,0:02:10.15,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:10.15,0:02:11.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:11.11,0:02:12.72,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:12.72,0:02:14.17,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:14.17,0:02:15.68,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:02:15.90,0:02:16.63,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:16.63,0:02:17.83,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:17.83,0:02:18.79,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:18.79,0:02:19.75,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:19.75,0:02:20.71,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:20.71,0:02:21.67,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:21.67,0:02:22.59,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:22.59,0:02:23.57,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Calm, whole
+Dialogue: 1,0:02:23.57,0:02:24.55,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:02:24.55,0:02:25.99,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:25.99,0:02:27.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:27.91,0:02:28.87,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:28.87,0:02:29.83,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:29.83,0:02:30.79,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:30.79,0:02:31.75,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:31.75,0:02:33.18,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:33.18,0:02:34.16,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Kind to me
+Dialogue: 1,0:02:34.16,0:02:35.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:02:35.11,0:02:36.55,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:36.55,0:02:37.51,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:37.51,0:02:38.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:38.47,0:02:39.43,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:39.43,0:02:40.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:40.39,0:02:41.35,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:41.35,0:02:42.33,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:42.33,0:02:43.31,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
+Dialogue: 1,0:02:43.31,0:02:44.23,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:44.23,0:02:45.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:45.19,0:02:46.16,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:46.16,0:02:47.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:47.11,0:02:48.07,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:48.07,0:02:49.03,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:49.03,0:02:49.99,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:49.99,0:02:50.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:50.52,0:02:53.22,End,,0,0,0,,{\pos(540,1470)\blur1.5\fad(500,500)}I TAKE CARE\NOF MYSELF\N{\fs44\1c&H6AC4E9&\fsp18}NDCH FREQ 004
