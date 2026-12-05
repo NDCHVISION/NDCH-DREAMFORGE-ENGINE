@@ -151,3 +151,38 @@ export function directionProblems(reelId: string, visuals: { id: string; text: s
   }
   return problems;
 }
+
+/** Rule 5 (DIRECTION.md): no dancing, no soft poses. Run on shot descriptions and prompts. */
+const PRESENCE_BANNED: [RegExp, string][] = [
+  [/\b(danc\w*|sway(s|ing)?|bounc(e|es|ing) to|groov(e|es|ing) to|shimm(y|ies|ying)|twirl\w*|vogu\w*)\b/i, 'dancing'],
+  [/\bmov(es|ing) (his|her|their) (body|hips) to the (beat|music)\b/i, 'moving the body to the beat'],
+  [/\bhands? (rest(ing)? )?on (his|her|their|the) (head|chest|heart|hips)\b/i, 'a soft pose (hands on head, chest or hips)'],
+  [/\b(hugs?|hugging|holds?|holding|embrac(e|es|ing)) (himself|herself|themselves)\b/i, 'holding himself'],
+  [/\bself[- ]?(hug|embrace)\w*/i, 'holding himself'],
+  [/\barms (flung |thrown |spread |open )?wide\b/i, 'arms flung wide'],
+  [/\bhead (thrown|tipped) back\b/i, 'head thrown back'],
+  [/\b(gaz(e|es|ing)|look(s|ing)?) up (in|with) (rapture|ecstasy|bliss)\b/i, 'gazing up in rapture'],
+];
+
+export function presenceProblems(shots: { id: string; text: string }[]): string[] {
+  const problems: string[] = [];
+  for (const s of shots) {
+    for (const [re, what] of PRESENCE_BANNED) {
+      if (re.test(s.text)) {
+        problems.push(`${s.id} has ${what}; people move with purpose, never dance or pose soft (DIRECTION.md rule 5)`);
+      }
+    }
+  }
+  return problems;
+}
+
+/** The rows of a treatment's "## Shots" table, for presenceProblems. */
+export function treatmentShots(markdown: string): { id: string; text: string }[] {
+  const start = markdown.search(/^## Shots\s*$/m);
+  if (start < 0) return [];
+  const rest = markdown.slice(start).split('\n').slice(1);
+  const end = rest.findIndex((l) => l.startsWith('## '));
+  return (end < 0 ? rest : rest.slice(0, end))
+    .filter((l) => l.startsWith('|') && !/^\|\s*-/.test(l) && !/^\|\s*#\s*\|/.test(l))
+    .map((l, i) => ({ id: `shot ${l.split('|')[1]?.trim() || i + 1}`, text: l }));
+}

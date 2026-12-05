@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { directionApplies, directionProblems } from './lib/production-rules.ts';
+import { directionApplies, directionProblems, presenceProblems, treatmentShots } from './lib/production-rules.ts';
 
 const v = (...texts: string[]) => texts.map((text, i) => ({ id: `clip ${i + 1}`, text }));
 
@@ -54,4 +54,39 @@ test('Remotion motion is eased: every interpolate() has an easing or a "linear-o
     });
   }
   assert.deepEqual(problems, [], `linear motion reads as cheap; add easing (theme.ease.*) or a "// linear-ok: <reason>" comment (DIRECTION.md)`);
+});
+
+test('rule 5: purposeful movement passes', () => {
+  assert.deepEqual(
+    presenceProblems(v(
+      'He walks hard through the rain and throws a combination into the heavy bag; he braces his hands on his knees, then stands.',
+      'Slow orbit around a man suspended underwater, gold rings pulsing outward.',
+    )),
+    [],
+  );
+});
+
+test('rule 5: dancing and soft poses fail', () => {
+  for (const bad of [
+    'He dances in the tunnel.',
+    'He sways with the beat.',
+    'Hands on his head as the drop hits.',
+    'He stands with hands on his hips.',
+    'He hugs himself.',
+    'Arms flung wide under the light.',
+    'Head thrown back in the gold.',
+  ]) {
+    assert.equal(presenceProblems(v(bad)).length, 1, bad);
+  }
+});
+
+test('rule 5: every FREQ treatment passes', () => {
+  const root = 'freq/tracks';
+  for (const dir of readdirSync(root)) {
+    const path = join(root, dir, 'TREATMENT.md');
+    try { statSync(path); } catch { continue; }
+    const shots = treatmentShots(readFileSync(path, 'utf8'));
+    assert.ok(shots.length > 0, `${path} has no Shots table`);
+    assert.deepEqual(presenceProblems(shots), [], path);
+  }
 });
