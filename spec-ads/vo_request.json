@@ -1,19 +1,12 @@
 {
-  "id": "SPEC_BM_V2E",
+  "id": "SPEC_BM_V2F",
   "lines": [
     {
-      "name": "N6_Eric_mohnton",
+      "name": "N1_Eric_every",
       "voice": "Eric",
-      "text": "From Mohnton... to Mulholland.",
+      "text": "Every Toughknit starts the same way.",
       "stability": 0.55,
       "style": 0.3
-    },
-    {
-      "name": "N6_Eric_mohnton_b",
-      "voice": "Eric",
-      "text": "From Mohnton to Mulholland.",
-      "stability": 0.5,
-      "style": 0.35
     }
   ]
 }
