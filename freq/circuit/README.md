@@ -15,6 +15,7 @@ on 2026-12-05 ("phenomenal compared to what was created earlier").
 | `scene.html` | The scenes and timeline. Shot A: night street in rain (sodium lamps, lit windows, wet-street reflection, rain streaks and splashes, dolly back with a push-in). Shot B: underwater drop (gold light shafts, particles, a gold frequency ring launched every beat, a 3-frame anime impact frame with radial speed lines, kaleidoscope fold that keeps the centre whole). Post: bloom, anime grade, vignette, grain. |
 | `render.mjs` | Renders `scene.html` deterministically: `node render.mjs <outDir> <w> <h> <fps> <from s> <to s or end> [step]` writes numbered JPEGs. |
 | `convert.mjs`, `convert.html` | Mixamo FBX to GLB (skin, rig, textures at 1K, one named clip) with three.js's FBXLoader and GLTFExporter, no extra tools: `node convert.mjs <outDir> file.fbx ...` |
+| `bind.mjs` | Puts a skin on each move: `node bind.mjs <outDir> <character_skinned.fbx> anim_<character>_<move>.fbx ...` writes `<character>_<move>.glb`. Export moves from Mixamo without skin (about 400 KB each) and the character once with skin. |
 | `setup.sh` | Installs three.js and fetches the stand-in rigs. |
 
 The page needs a local web server in this folder (`python3 -m http.server 8765`), and Chrome with SwiftShader
