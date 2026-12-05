@@ -1,0 +1,12 @@
+{
+  "reel_id": "SPEC_BM_V2P",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 2,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic film still, golden hour: a racially ambiguous Latino man in his early thirties with a short full beard and wavy shoulder-length dark hair, in the passenger seat of a vintage pickup, side profile, looking out the open window at dry hills rolling past, a faint easy smile, the short sleeve and side of his plain white heavyweight crewneck t-shirt rippling in the wind, the window frame and door pillar in soft focus in the foreground, low sun rim-lighting his face, arm resting below the window line out of frame, shallow depth of field, Kodak 35mm film grain. No text, no logos, no labels."
+    }
+  ]
+}
