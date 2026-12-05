@@ -1,17 +1,19 @@
 {
-  "id": "SPEC_BM_V2N",
+  "id": "SPEC_BM_V2E",
   "lines": [
-    {"name": "N1_Brian", "voice": "Brian", "text": "Some things are still made the old way.", "stability": 0.55, "style": 0.25},
-    {"name": "N2_Brian", "voice": "Brian", "text": "American-grown cotton.", "stability": 0.55, "style": 0.25},
-    {"name": "N3_Brian", "voice": "Brian", "text": "Knit in one piece, in Pennsylvania.", "stability": 0.55, "style": 0.25},
-    {"name": "N4_Brian", "voice": "Brian", "text": "No side seams.", "stability": 0.55, "style": 0.25},
-    {"name": "N5_Brian", "voice": "Brian", "text": "Sewn in L.A.", "stability": 0.55, "style": 0.25},
-    {"name": "N6_Brian", "voice": "Brian", "text": "The Toughknit Tubular. Buck Mason.", "stability": 0.55, "style": 0.25},
-    {"name": "N1_Eric", "voice": "Eric", "text": "Some things are still made the old way.", "stability": 0.55, "style": 0.25},
-    {"name": "N2_Eric", "voice": "Eric", "text": "American-grown cotton.", "stability": 0.55, "style": 0.25},
-    {"name": "N3_Eric", "voice": "Eric", "text": "Knit in one piece, in Pennsylvania.", "stability": 0.55, "style": 0.25},
-    {"name": "N4_Eric", "voice": "Eric", "text": "No side seams.", "stability": 0.55, "style": 0.25},
-    {"name": "N5_Eric", "voice": "Eric", "text": "Sewn in L.A.", "stability": 0.55, "style": 0.25},
-    {"name": "N6_Eric", "voice": "Eric", "text": "The Toughknit Tubular. Buck Mason.", "stability": 0.55, "style": 0.25}
+    {
+      "name": "N6_Eric_mohnton",
+      "voice": "Eric",
+      "text": "From Mohnton... to Mulholland.",
+      "stability": 0.55,
+      "style": 0.3
+    },
+    {
+      "name": "N6_Eric_mohnton_b",
+      "voice": "Eric",
+      "text": "From Mohnton to Mulholland.",
+      "stability": 0.5,
+      "style": 0.35
+    }
   ]
 }
