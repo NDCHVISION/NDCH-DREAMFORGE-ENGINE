@@ -12,7 +12,7 @@
     "reel": "FREQ_002_MASTER_MY_FOCUS_VISUAL_cut3m.mp4",
     "short": "FREQ_002_MASTER_MY_FOCUS_VISUAL_short.mp4",
     "hook": "FREQ_002_MASTER_MY_FOCUS_VISUAL_hook.mp4",
-    "where": "Claude Duet project files: freq/002_master_my_focus_visual/ (renders are not committed)"
+    "where": "short and hook: freq/002_master_my_focus_visual/cuts/ in this repo. youtube, vertical and cut3m (over 50 MB): GitHub release freq-002-visual; until it exists, Claude Duet project files freq/002_master_my_focus_visual/"
   },
   "cover": {
     "vertical": "freq/002_master_my_focus_visual/cover_vertical.jpg",
