@@ -1,0 +1,7242 @@
+{
+ "schema": 1,
+ "master": "master.flac",
+ "duration": 225.6,
+ "made_with": {
+  "structure": "songprep (numpy/scipy): spectral-flux onsets, fixed-tempo grid fit with a DP drift check, bar phase from kicks and chord changes, Foote novelty + energy steps",
+  "words": "lyralign: pocketsphinx forced alignment per eighth-note grid point on the harmonic 200-4000 Hz signal, sheet-order DP, repeated-line templates for fine timing; source heard/matched/chant"
+ },
+ "bpm": 124.62,
+ "beat": 0.4815,
+ "bar": 1.9258,
+ "grid_drift_s": 0.226,
+ "beats": [
+  0.421,
+  0.902,
+  1.384,
+  1.865,
+  2.347,
+  2.828,
+  3.31,
+  3.791,
+  4.273,
+  4.754,
+  5.235,
+  5.717,
+  6.198,
+  6.68,
+  7.161,
+  7.643,
+  8.124,
+  8.606,
+  9.087,
+  9.569,
+  10.05,
+  10.531,
+  11.013,
+  11.494,
+  11.976,
+  12.457,
+  12.939,
+  13.42,
+  13.902,
+  14.383,
+  14.865,
+  15.346,
+  15.827,
+  16.309,
+  16.79,
+  17.272,
+  17.753,
+  18.235,
+  18.716,
+  19.198,
+  19.679,
+  20.16,
+  20.642,
+  21.123,
+  21.605,
+  22.086,
+  22.568,
+  23.049,
+  23.531,
+  24.012,
+  24.494,
+  24.975,
+  25.456,
+  25.938,
+  26.419,
+  26.901,
+  27.382,
+  27.864,
+  28.345,
+  28.827,
+  29.308,
+  29.79,
+  30.271,
+  30.752,
+  31.234,
+  31.715,
+  32.197,
+  32.678,
+  33.16,
+  33.641,
+  34.123,
+  34.604,
+  35.086,
+  35.567,
+  36.048,
+  36.53,
+  37.011,
+  37.493,
+  37.974,
+  38.456,
+  38.937,
+  39.419,
+  39.9,
+  40.381,
+  40.863,
+  41.344,
+  41.826,
+  42.307,
+  42.789,
+  43.27,
+  43.752,
+  44.233,
+  44.715,
+  45.196,
+  45.677,
+  46.159,
+  46.64,
+  47.122,
+  47.603,
+  48.085,
+  48.566,
+  49.048,
+  49.529,
+  50.011,
+  50.492,
+  50.973,
+  51.455,
+  51.936,
+  52.418,
+  52.899,
+  53.381,
+  53.862,
+  54.344,
+  54.825,
+  55.307,
+  55.788,
+  56.269,
+  56.751,
+  57.232,
+  57.714,
+  58.195,
+  58.677,
+  59.158,
+  59.64,
+  60.121,
+  60.603,
+  61.084,
+  61.565,
+  62.047,
+  62.528,
+  63.01,
+  63.491,
+  63.973,
+  64.454,
+  64.936,
+  65.417,
+  65.898,
+  66.38,
+  66.861,
+  67.343,
+  67.824,
+  68.306,
+  68.787,
+  69.269,
+  69.75,
+  70.232,
+  70.713,
+  71.194,
+  71.676,
+  72.157,
+  72.639,
+  73.12,
+  73.602,
+  74.083,
+  74.565,
+  75.046,
+  75.528,
+  76.009,
+  76.49,
+  76.972,
+  77.453,
+  77.935,
+  78.416,
+  78.898,
+  79.379,
+  79.861,
+  80.342,
+  80.824,
+  81.305,
+  81.786,
+  82.268,
+  82.749,
+  83.231,
+  83.712,
+  84.194,
+  84.675,
+  85.157,
+  85.638,
+  86.119,
+  86.601,
+  87.082,
+  87.564,
+  88.045,
+  88.527,
+  89.008,
+  89.49,
+  89.971,
+  90.453,
+  90.934,
+  91.415,
+  91.897,
+  92.378,
+  92.86,
+  93.341,
+  93.823,
+  94.304,
+  94.786,
+  95.267,
+  95.749,
+  96.23,
+  96.711,
+  97.193,
+  97.674,
+  98.156,
+  98.637,
+  99.119,
+  99.6,
+  100.082,
+  100.563,
+  101.045,
+  101.526,
+  102.007,
+  102.489,
+  102.97,
+  103.452,
+  103.933,
+  104.415,
+  104.896,
+  105.378,
+  105.859,
+  106.341,
+  106.822,
+  107.303,
+  107.785,
+  108.266,
+  108.748,
+  109.229,
+  109.711,
+  110.192,
+  110.674,
+  111.155,
+  111.636,
+  112.118,
+  112.599,
+  113.081,
+  113.562,
+  114.044,
+  114.525,
+  115.007,
+  115.488,
+  115.97,
+  116.451,
+  116.932,
+  117.414,
+  117.895,
+  118.377,
+  118.858,
+  119.34,
+  119.821,
+  120.303,
+  120.784,
+  121.266,
+  121.747,
+  122.228,
+  122.71,
+  123.191,
+  123.673,
+  124.154,
+  124.636,
+  125.117,
+  125.599,
+  126.08,
+  126.562,
+  127.043,
+  127.524,
+  128.006,
+  128.487,
+  128.969,
+  129.45,
+  129.932,
+  130.413,
+  130.895,
+  131.376,
+  131.857,
+  132.339,
+  132.82,
+  133.302,
+  133.783,
+  134.265,
+  134.746,
+  135.228,
+  135.709,
+  136.191,
+  136.672,
+  137.153,
+  137.635,
+  138.116,
+  138.598,
+  139.079,
+  139.561,
+  140.042,
+  140.524,
+  141.005,
+  141.487,
+  141.968,
+  142.449,
+  142.931,
+  143.412,
+  143.894,
+  144.375,
+  144.857,
+  145.338,
+  145.82,
+  146.301,
+  146.783,
+  147.264,
+  147.745,
+  148.227,
+  148.708,
+  149.19,
+  149.671,
+  150.153,
+  150.634,
+  151.116,
+  151.597,
+  152.079,
+  152.56,
+  153.041,
+  153.523,
+  154.004,
+  154.486,
+  154.967,
+  155.449,
+  155.93,
+  156.412,
+  156.893,
+  157.374,
+  157.856,
+  158.337,
+  158.819,
+  159.3,
+  159.782,
+  160.263,
+  160.745,
+  161.226,
+  161.708,
+  162.189,
+  162.67,
+  163.152,
+  163.633,
+  164.115,
+  164.596,
+  165.078,
+  165.559,
+  166.041,
+  166.522,
+  167.004,
+  167.485,
+  167.966,
+  168.448,
+  168.929,
+  169.411,
+  169.892,
+  170.374,
+  170.855,
+  171.337,
+  171.818,
+  172.3,
+  172.781,
+  173.262,
+  173.744,
+  174.225,
+  174.707,
+  175.188,
+  175.67,
+  176.151,
+  176.633,
+  177.114,
+  177.595,
+  178.077,
+  178.558,
+  179.04,
+  179.521,
+  180.003,
+  180.484,
+  180.966,
+  181.447,
+  181.929,
+  182.41,
+  182.891,
+  183.373,
+  183.854,
+  184.336,
+  184.817,
+  185.299,
+  185.78,
+  186.262,
+  186.743,
+  187.225,
+  187.706,
+  188.187,
+  188.669,
+  189.15,
+  189.632,
+  190.113,
+  190.595,
+  191.076,
+  191.558,
+  192.039,
+  192.521,
+  193.002,
+  193.483,
+  193.965,
+  194.446,
+  194.928,
+  195.409,
+  195.891,
+  196.372,
+  196.854,
+  197.335,
+  197.817,
+  198.298,
+  198.779,
+  199.261,
+  199.742,
+  200.224,
+  200.705,
+  201.187,
+  201.668,
+  202.15,
+  202.631,
+  203.112,
+  203.594,
+  204.075,
+  204.557,
+  205.038,
+  205.52,
+  206.001,
+  206.483,
+  206.964,
+  207.446,
+  207.927,
+  208.408,
+  208.89,
+  209.371,
+  209.853,
+  210.334,
+  210.816,
+  211.297,
+  211.779,
+  212.26,
+  212.742,
+  213.223,
+  213.704,
+  214.186,
+  214.667,
+  215.149,
+  215.63,
+  216.112,
+  216.593,
+  217.075,
+  217.556,
+  218.038,
+  218.519,
+  219.0,
+  219.482,
+  219.963,
+  220.445,
+  220.926,
+  221.408,
+  221.889,
+  222.371,
+  222.852,
+  223.333,
+  223.815,
+  224.296,
+  224.778,
+  225.259
+ ],
+ "downbeats": [
+  1.384,
+  3.31,
+  5.235,
+  7.161,
+  9.087,
+  11.013,
+  12.939,
+  14.865,
+  16.79,
+  18.716,
+  20.642,
+  22.568,
+  24.494,
+  26.419,
+  28.345,
+  30.271,
+  32.197,
+  34.123,
+  36.048,
+  37.974,
+  39.9,
+  41.826,
+  43.752,
+  45.677,
+  47.603,
+  49.529,
+  51.455,
+  53.381,
+  55.307,
+  57.232,
+  59.158,
+  61.084,
+  63.01,
+  64.936,
+  66.861,
+  68.787,
+  70.713,
+  72.639,
+  74.565,
+  76.49,
+  78.416,
+  80.342,
+  82.268,
+  84.194,
+  86.119,
+  88.045,
+  89.971,
+  91.897,
+  93.823,
+  95.749,
+  97.674,
+  99.6,
+  101.526,
+  103.452,
+  105.378,
+  107.303,
+  109.229,
+  111.155,
+  113.081,
+  115.007,
+  116.932,
+  118.858,
+  120.784,
+  122.71,
+  124.636,
+  126.562,
+  128.487,
+  130.413,
+  132.339,
+  134.265,
+  136.191,
+  138.116,
+  140.042,
+  141.968,
+  143.894,
+  145.82,
+  147.745,
+  149.671,
+  151.597,
+  153.523,
+  155.449,
+  157.374,
+  159.3,
+  161.226,
+  163.152,
+  165.078,
+  167.004,
+  168.929,
+  170.855,
+  172.781,
+  174.707,
+  176.633,
+  178.558,
+  180.484,
+  182.41,
+  184.336,
+  186.262,
+  188.187,
+  190.113,
+  192.039,
+  193.965,
+  195.891,
+  197.817,
+  199.742,
+  201.668,
+  203.594,
+  205.52,
+  207.446,
+  209.371,
+  211.297,
+  213.223,
+  215.149,
+  217.075,
+  219.0,
+  220.926,
+  222.852,
+  224.778
+ ],
+ "beat_positions": [
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2
+ ],
+ "steady_tones_hz": [],
+ "silences": [
+  {
+   "start": 224.746,
+   "end": 225.628
+  }
+ ],
+ "bar_rms": [
+  0.271,
+  0.301,
+  0.344,
+  0.51,
+  0.525,
+  0.562,
+  0.512,
+  0.548,
+  0.577,
+  0.577,
+  0.482,
+  0.915,
+  0.962,
+  1.0,
+  0.988,
+  1.004,
+  0.977,
+  1.022,
+  1.053,
+  1.006,
+  1.037,
+  0.997,
+  1.027,
+  1.0,
+  1.053,
+  1.005,
+  1.04,
+  1.128,
+  1.126,
+  1.098,
+  1.098,
+  1.167,
+  1.273,
+  1.253,
+  1.275,
+  0.661,
+  0.503,
+  0.598,
+  0.639,
+  0.709,
+  0.74,
+  0.703,
+  0.609,
+  1.284,
+  1.278,
+  1.399,
+  1.35,
+  1.432,
+  1.359,
+  1.452,
+  1.444,
+  0.858,
+  0.552,
+  0.564,
+  0.574,
+  0.786,
+  0.811,
+  0.924,
+  0.935,
+  1.133,
+  0.588,
+  1.07,
+  0.604,
+  1.161,
+  0.664,
+  1.204,
+  0.83,
+  1.355,
+  1.339,
+  1.378,
+  1.345,
+  1.352,
+  1.315,
+  1.493,
+  1.583,
+  0.808,
+  0.657,
+  0.709,
+  0.71,
+  1.278,
+  0.924,
+  1.252,
+  0.968,
+  1.582,
+  1.569,
+  1.629,
+  1.561,
+  1.665,
+  1.678,
+  1.719,
+  1.663,
+  0.741,
+  0.551,
+  0.576,
+  0.601,
+  0.595,
+  0.619,
+  0.679,
+  0.189,
+  1.71,
+  1.707,
+  1.799,
+  1.817,
+  1.874,
+  1.893,
+  0.92,
+  0.633,
+  1.851,
+  1.811,
+  1.861,
+  1.827,
+  0.844,
+  0.524,
+  0.576,
+  0.686,
+  0.942,
+  0.006
+ ],
+ "sections": [
+  {
+   "start": 1.384,
+   "end": 7.161,
+   "bars": [
+    1,
+    3
+   ],
+   "label": "intro",
+   "energy": "low",
+   "rms": 0.31,
+   "name": "intro",
+   "part": "A"
+  },
+  {
+   "start": 7.161,
+   "end": 22.568,
+   "bars": [
+    4,
+    11
+   ],
+   "label": "chorus",
+   "energy": "low",
+   "rms": 0.54,
+   "name": "break",
+   "part": "B"
+  },
+  {
+   "start": 22.568,
+   "end": 68.787,
+   "bars": [
+    12,
+    35
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 1.06,
+   "name": "section",
+   "part": "C"
+  },
+  {
+   "start": 68.787,
+   "end": 84.194,
+   "bars": [
+    36,
+    43
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.65,
+   "name": "section",
+   "part": "D"
+  },
+  {
+   "start": 84.194,
+   "end": 99.6,
+   "bars": [
+    44,
+    51
+   ],
+   "label": "chorus",
+   "energy": "high",
+   "rms": 1.37,
+   "name": "drop",
+   "part": "C"
+  },
+  {
+   "start": 99.6,
+   "end": 107.303,
+   "bars": [
+    52,
+    55
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.64,
+   "name": "section",
+   "part": "E"
+  },
+  {
+   "start": 107.303,
+   "end": 120.784,
+   "bars": [
+    56,
+    62
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.89,
+   "name": "section",
+   "part": "F"
+  },
+  {
+   "start": 120.784,
+   "end": 130.413,
+   "bars": [
+    63,
+    67
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.89,
+   "name": "section",
+   "part": "G"
+  },
+  {
+   "start": 130.413,
+   "end": 145.82,
+   "bars": [
+    68,
+    75
+   ],
+   "label": "chorus",
+   "energy": "high",
+   "rms": 1.4,
+   "name": "drop",
+   "part": "H"
+  },
+  {
+   "start": 145.82,
+   "end": 153.523,
+   "bars": [
+    76,
+    79
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.72,
+   "name": "section",
+   "part": "I"
+  },
+  {
+   "start": 153.523,
+   "end": 161.226,
+   "bars": [
+    80,
+    83
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 1.11,
+   "name": "section",
+   "part": "J"
+  },
+  {
+   "start": 161.226,
+   "end": 176.633,
+   "bars": [
+    84,
+    91
+   ],
+   "label": "chorus",
+   "energy": "high",
+   "rms": 1.63,
+   "name": "drop",
+   "part": "H"
+  },
+  {
+   "start": 176.633,
+   "end": 190.113,
+   "bars": [
+    92,
+    98
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.62,
+   "name": "section",
+   "part": "K"
+  },
+  {
+   "start": 190.113,
+   "end": 207.446,
+   "bars": [
+    99,
+    107
+   ],
+   "label": "chorus",
+   "energy": "high",
+   "rms": 1.39,
+   "name": "drop",
+   "part": "C"
+  },
+  {
+   "start": 207.446,
+   "end": 215.149,
+   "bars": [
+    108,
+    111
+   ],
+   "label": "chorus",
+   "energy": "high",
+   "rms": 1.84,
+   "name": "section",
+   "part": "H"
+  },
+  {
+   "start": 215.149,
+   "end": 222.852,
+   "bars": [
+    112,
+    115
+   ],
+   "label": "chorus",
+   "energy": "mid",
+   "rms": 0.66,
+   "name": "section",
+   "part": "L"
+  },
+  {
+   "start": 222.852,
+   "end": 226.704,
+   "bars": [
+    116,
+    117
+   ],
+   "label": "outro",
+   "energy": "low",
+   "rms": 0.47,
+   "name": "outro",
+   "part": "M"
+  }
+ ],
+ "lines": [
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 0.321,
+   "end": 1.725,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 0.321,
+     "end": 0.654
+    },
+    {
+     "text": "look",
+     "start": 0.672,
+     "end": 1.006
+    },
+    {
+     "text": "after",
+     "start": 1.023,
+     "end": 1.357
+    },
+    {
+     "text": "myself.",
+     "start": 1.374,
+     "end": 1.708
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 1.745,
+   "end": 2.568,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 1.745,
+     "end": 1.941
+    },
+    {
+     "text": "look",
+     "start": 1.951,
+     "end": 2.146
+    },
+    {
+     "text": "after",
+     "start": 2.157,
+     "end": 2.352
+    },
+    {
+     "text": "myself.",
+     "start": 2.362,
+     "end": 2.558
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 2.588,
+   "end": 4.013,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 2.588,
+     "end": 2.926
+    },
+    {
+     "text": "look",
+     "start": 2.944,
+     "end": 3.283
+    },
+    {
+     "text": "after",
+     "start": 3.3,
+     "end": 3.639
+    },
+    {
+     "text": "myself.",
+     "start": 3.656,
+     "end": 3.995
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 4.033,
+   "end": 4.965,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 4.033,
+     "end": 4.254
+    },
+    {
+     "text": "look",
+     "start": 4.266,
+     "end": 4.487
+    },
+    {
+     "text": "after",
+     "start": 4.499,
+     "end": 4.721
+    },
+    {
+     "text": "myself.",
+     "start": 4.732,
+     "end": 4.954
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 4.985,
+   "end": 6.048,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 4.985,
+     "end": 5.238
+    },
+    {
+     "text": "look",
+     "start": 5.251,
+     "end": 5.504
+    },
+    {
+     "text": "after",
+     "start": 5.517,
+     "end": 5.769
+    },
+    {
+     "text": "myself.",
+     "start": 5.783,
+     "end": 6.035
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 6.068,
+   "end": 7.011,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 6.068,
+     "end": 6.292
+    },
+    {
+     "text": "look",
+     "start": 6.304,
+     "end": 6.528
+    },
+    {
+     "text": "after",
+     "start": 6.54,
+     "end": 6.764
+    },
+    {
+     "text": "myself.",
+     "start": 6.776,
+     "end": 6.999
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 7.031,
+   "end": 7.984,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 7.031,
+     "end": 7.258
+    },
+    {
+     "text": "look",
+     "start": 7.269,
+     "end": 7.496
+    },
+    {
+     "text": "after",
+     "start": 7.508,
+     "end": 7.734
+    },
+    {
+     "text": "myself.",
+     "start": 7.746,
+     "end": 7.972
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "All good.",
+   "start": 8.004,
+   "end": 8.604,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 8.004,
+     "end": 8.289
+    },
+    {
+     "text": "good.",
+     "start": 8.304,
+     "end": 8.589
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "Self first.",
+   "start": 8.867,
+   "end": 9.467,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 8.867,
+     "end": 9.152
+    },
+    {
+     "text": "first.",
+     "start": 9.167,
+     "end": 9.452
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 9.91,
+   "end": 10.853,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 9.91,
+     "end": 10.134
+    },
+    {
+     "text": "look",
+     "start": 10.146,
+     "end": 10.37
+    },
+    {
+     "text": "after",
+     "start": 10.381,
+     "end": 10.605
+    },
+    {
+     "text": "myself.",
+     "start": 10.617,
+     "end": 10.841
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 10.873,
+   "end": 11.796,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 10.873,
+     "end": 11.092
+    },
+    {
+     "text": "look",
+     "start": 11.104,
+     "end": 11.323
+    },
+    {
+     "text": "after",
+     "start": 11.334,
+     "end": 11.554
+    },
+    {
+     "text": "myself.",
+     "start": 11.565,
+     "end": 11.784
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 11.816,
+   "end": 13.25,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 11.816,
+     "end": 12.156
+    },
+    {
+     "text": "look",
+     "start": 12.174,
+     "end": 12.515
+    },
+    {
+     "text": "after",
+     "start": 12.533,
+     "end": 12.874
+    },
+    {
+     "text": "myself.",
+     "start": 12.892,
+     "end": 13.232
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 13.27,
+   "end": 14.695,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 13.27,
+     "end": 13.608
+    },
+    {
+     "text": "look",
+     "start": 13.626,
+     "end": 13.965
+    },
+    {
+     "text": "after",
+     "start": 13.982,
+     "end": 14.321
+    },
+    {
+     "text": "myself.",
+     "start": 14.338,
+     "end": 14.677
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 14.715,
+   "end": 15.647,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 14.715,
+     "end": 14.936
+    },
+    {
+     "text": "look",
+     "start": 14.948,
+     "end": 15.169
+    },
+    {
+     "text": "after",
+     "start": 15.181,
+     "end": 15.403
+    },
+    {
+     "text": "myself.",
+     "start": 15.414,
+     "end": 15.636
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 15.667,
+   "end": 17.092,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 15.667,
+     "end": 16.006
+    },
+    {
+     "text": "look",
+     "start": 16.024,
+     "end": 16.362
+    },
+    {
+     "text": "after",
+     "start": 16.38,
+     "end": 16.718
+    },
+    {
+     "text": "myself.",
+     "start": 16.736,
+     "end": 17.074
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 17.112,
+   "end": 18.566,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 17.112,
+     "end": 17.457
+    },
+    {
+     "text": "look",
+     "start": 17.475,
+     "end": 17.821
+    },
+    {
+     "text": "after",
+     "start": 17.839,
+     "end": 18.184
+    },
+    {
+     "text": "myself.",
+     "start": 18.203,
+     "end": 18.548
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "Self first.",
+   "start": 18.586,
+   "end": 19.186,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 18.586,
+     "end": 18.871
+    },
+    {
+     "text": "first.",
+     "start": 18.886,
+     "end": 19.171
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "Calm, whole.",
+   "start": 19.469,
+   "end": 20.263,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 19.469,
+     "end": 19.846
+    },
+    {
+     "text": "whole.",
+     "start": 19.866,
+     "end": 20.244
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 20.412,
+   "end": 21.415,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 20.412,
+     "end": 20.65
+    },
+    {
+     "text": "look",
+     "start": 20.663,
+     "end": 20.901
+    },
+    {
+     "text": "after",
+     "start": 20.913,
+     "end": 21.152
+    },
+    {
+     "text": "myself.",
+     "start": 21.164,
+     "end": 21.402
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 21.435,
+   "end": 22.368,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 21.435,
+     "end": 21.656
+    },
+    {
+     "text": "look",
+     "start": 21.668,
+     "end": 21.89
+    },
+    {
+     "text": "after",
+     "start": 21.901,
+     "end": 22.123
+    },
+    {
+     "text": "myself.",
+     "start": 22.135,
+     "end": 22.356
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 22.388,
+   "end": 23.331,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 22.388,
+     "end": 22.612
+    },
+    {
+     "text": "look",
+     "start": 22.623,
+     "end": 22.847
+    },
+    {
+     "text": "after",
+     "start": 22.859,
+     "end": 23.083
+    },
+    {
+     "text": "myself.",
+     "start": 23.095,
+     "end": 23.319
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 23.351,
+   "end": 24.294,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 23.351,
+     "end": 23.575
+    },
+    {
+     "text": "look",
+     "start": 23.586,
+     "end": 23.81
+    },
+    {
+     "text": "after",
+     "start": 23.822,
+     "end": 24.046
+    },
+    {
+     "text": "myself.",
+     "start": 24.058,
+     "end": 24.282
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 24.314,
+   "end": 25.246,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 24.314,
+     "end": 24.535
+    },
+    {
+     "text": "look",
+     "start": 24.547,
+     "end": 24.768
+    },
+    {
+     "text": "after",
+     "start": 24.78,
+     "end": 25.002
+    },
+    {
+     "text": "myself.",
+     "start": 25.013,
+     "end": 25.235
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 25.266,
+   "end": 26.691,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 25.266,
+     "end": 25.605
+    },
+    {
+     "text": "look",
+     "start": 25.623,
+     "end": 25.961
+    },
+    {
+     "text": "after",
+     "start": 25.979,
+     "end": 26.317
+    },
+    {
+     "text": "myself.",
+     "start": 26.335,
+     "end": 26.673
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 26.711,
+   "end": 27.614,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 26.711,
+     "end": 26.925
+    },
+    {
+     "text": "look",
+     "start": 26.937,
+     "end": 27.151
+    },
+    {
+     "text": "after",
+     "start": 27.162,
+     "end": 27.377
+    },
+    {
+     "text": "myself.",
+     "start": 27.388,
+     "end": 27.602
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "Calm, whole.",
+   "start": 27.634,
+   "end": 28.428,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 27.634,
+     "end": 28.011
+    },
+    {
+     "text": "whole.",
+     "start": 28.031,
+     "end": 28.408
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "Kind to me.",
+   "start": 28.607,
+   "end": 29.401,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 28.607,
+     "end": 28.858
+    },
+    {
+     "text": "to",
+     "start": 28.871,
+     "end": 29.123
+    },
+    {
+     "text": "me.",
+     "start": 29.136,
+     "end": 29.388
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 30.061,
+   "end": 31.004,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 30.061,
+     "end": 30.285
+    },
+    {
+     "text": "look",
+     "start": 30.297,
+     "end": 30.521
+    },
+    {
+     "text": "after",
+     "start": 30.532,
+     "end": 30.756
+    },
+    {
+     "text": "myself.",
+     "start": 30.768,
+     "end": 30.992
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 31.024,
+   "end": 32.438,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 31.024,
+     "end": 31.36
+    },
+    {
+     "text": "look",
+     "start": 31.377,
+     "end": 31.713
+    },
+    {
+     "text": "after",
+     "start": 31.731,
+     "end": 32.067
+    },
+    {
+     "text": "myself.",
+     "start": 32.085,
+     "end": 32.421
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 32.458,
+   "end": 33.401,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 32.458,
+     "end": 32.682
+    },
+    {
+     "text": "look",
+     "start": 32.694,
+     "end": 32.918
+    },
+    {
+     "text": "after",
+     "start": 32.93,
+     "end": 33.154
+    },
+    {
+     "text": "myself.",
+     "start": 33.165,
+     "end": 33.389
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 33.421,
+   "end": 34.364,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 33.421,
+     "end": 33.645
+    },
+    {
+     "text": "look",
+     "start": 33.657,
+     "end": 33.881
+    },
+    {
+     "text": "after",
+     "start": 33.893,
+     "end": 34.117
+    },
+    {
+     "text": "myself.",
+     "start": 34.128,
+     "end": 34.352
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 34.384,
+   "end": 35.327,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 34.384,
+     "end": 34.608
+    },
+    {
+     "text": "look",
+     "start": 34.62,
+     "end": 34.844
+    },
+    {
+     "text": "after",
+     "start": 34.856,
+     "end": 35.079
+    },
+    {
+     "text": "myself.",
+     "start": 35.091,
+     "end": 35.315
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 35.347,
+   "end": 36.29,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 35.347,
+     "end": 35.571
+    },
+    {
+     "text": "look",
+     "start": 35.583,
+     "end": 35.807
+    },
+    {
+     "text": "after",
+     "start": 35.818,
+     "end": 36.042
+    },
+    {
+     "text": "myself.",
+     "start": 36.054,
+     "end": 36.278
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 36.31,
+   "end": 37.724,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 36.31,
+     "end": 36.646
+    },
+    {
+     "text": "look",
+     "start": 36.663,
+     "end": 36.999
+    },
+    {
+     "text": "after",
+     "start": 37.017,
+     "end": 37.353
+    },
+    {
+     "text": "myself.",
+     "start": 37.371,
+     "end": 37.707
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "Kind to me.",
+   "start": 37.744,
+   "end": 38.539,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 37.744,
+     "end": 37.996
+    },
+    {
+     "text": "to",
+     "start": 38.009,
+     "end": 38.261
+    },
+    {
+     "text": "me.",
+     "start": 38.274,
+     "end": 38.525
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "All good.",
+   "start": 38.717,
+   "end": 39.317,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 38.717,
+     "end": 39.002
+    },
+    {
+     "text": "good.",
+     "start": 39.017,
+     "end": 39.302
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 39.67,
+   "end": 40.613,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 39.67,
+     "end": 39.894
+    },
+    {
+     "text": "look",
+     "start": 39.906,
+     "end": 40.13
+    },
+    {
+     "text": "after",
+     "start": 40.141,
+     "end": 40.365
+    },
+    {
+     "text": "myself.",
+     "start": 40.377,
+     "end": 40.601
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 40.633,
+   "end": 41.566,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 40.633,
+     "end": 40.855
+    },
+    {
+     "text": "look",
+     "start": 40.866,
+     "end": 41.088
+    },
+    {
+     "text": "after",
+     "start": 41.099,
+     "end": 41.321
+    },
+    {
+     "text": "myself.",
+     "start": 41.333,
+     "end": 41.554
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 41.586,
+   "end": 42.529,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 41.586,
+     "end": 41.81
+    },
+    {
+     "text": "look",
+     "start": 41.822,
+     "end": 42.046
+    },
+    {
+     "text": "after",
+     "start": 42.057,
+     "end": 42.281
+    },
+    {
+     "text": "myself.",
+     "start": 42.293,
+     "end": 42.517
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 42.549,
+   "end": 43.973,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 42.549,
+     "end": 42.887
+    },
+    {
+     "text": "look",
+     "start": 42.905,
+     "end": 43.243
+    },
+    {
+     "text": "after",
+     "start": 43.261,
+     "end": 43.599
+    },
+    {
+     "text": "myself.",
+     "start": 43.617,
+     "end": 43.955
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 43.993,
+   "end": 45.407,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 43.993,
+     "end": 44.329
+    },
+    {
+     "text": "look",
+     "start": 44.347,
+     "end": 44.683
+    },
+    {
+     "text": "after",
+     "start": 44.7,
+     "end": 45.036
+    },
+    {
+     "text": "myself.",
+     "start": 45.054,
+     "end": 45.39
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 45.427,
+   "end": 46.37,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 45.427,
+     "end": 45.651
+    },
+    {
+     "text": "look",
+     "start": 45.663,
+     "end": 45.887
+    },
+    {
+     "text": "after",
+     "start": 45.899,
+     "end": 46.123
+    },
+    {
+     "text": "myself.",
+     "start": 46.135,
+     "end": 46.359
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 46.39,
+   "end": 47.353,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 46.39,
+     "end": 46.619
+    },
+    {
+     "text": "look",
+     "start": 46.631,
+     "end": 46.86
+    },
+    {
+     "text": "after",
+     "start": 46.872,
+     "end": 47.101
+    },
+    {
+     "text": "myself.",
+     "start": 47.113,
+     "end": 47.341
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "All good.",
+   "start": 47.373,
+   "end": 47.973,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 47.373,
+     "end": 47.658
+    },
+    {
+     "text": "good.",
+     "start": 47.673,
+     "end": 47.958
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "Self first.",
+   "start": 49.008,
+   "end": 49.608,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 49.008,
+     "end": 49.293
+    },
+    {
+     "text": "first.",
+     "start": 49.308,
+     "end": 49.593
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 50.713,
+   "end": 51.646,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 50.713,
+     "end": 50.935
+    },
+    {
+     "text": "look",
+     "start": 50.947,
+     "end": 51.168
+    },
+    {
+     "text": "after",
+     "start": 51.18,
+     "end": 51.401
+    },
+    {
+     "text": "myself.",
+     "start": 51.413,
+     "end": 51.635
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 51.666,
+   "end": 53.255,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 51.666,
+     "end": 52.044
+    },
+    {
+     "text": "look",
+     "start": 52.064,
+     "end": 52.441
+    },
+    {
+     "text": "after",
+     "start": 52.461,
+     "end": 52.838
+    },
+    {
+     "text": "myself.",
+     "start": 52.858,
+     "end": 53.235
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 53.591,
+   "end": 54.054,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 53.591,
+     "end": 53.701
+    },
+    {
+     "text": "look",
+     "start": 53.707,
+     "end": 53.817
+    },
+    {
+     "text": "after",
+     "start": 53.823,
+     "end": 53.933
+    },
+    {
+     "text": "myself.",
+     "start": 53.939,
+     "end": 54.049
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 54.074,
+   "end": 55.663,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 54.074,
+     "end": 54.452
+    },
+    {
+     "text": "look",
+     "start": 54.472,
+     "end": 54.849
+    },
+    {
+     "text": "after",
+     "start": 54.869,
+     "end": 55.246
+    },
+    {
+     "text": "myself.",
+     "start": 55.266,
+     "end": 55.643
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 55.989,
+   "end": 57.414,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 55.989,
+     "end": 56.328
+    },
+    {
+     "text": "look",
+     "start": 56.346,
+     "end": 56.684
+    },
+    {
+     "text": "after",
+     "start": 56.702,
+     "end": 57.04
+    },
+    {
+     "text": "myself.",
+     "start": 57.058,
+     "end": 57.396
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 57.434,
+   "end": 59.023,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 57.434,
+     "end": 57.811
+    },
+    {
+     "text": "look",
+     "start": 57.831,
+     "end": 58.208
+    },
+    {
+     "text": "after",
+     "start": 58.228,
+     "end": 58.606
+    },
+    {
+     "text": "myself.",
+     "start": 58.625,
+     "end": 59.003
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 59.34,
+   "end": 60.333,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 59.34,
+     "end": 59.575
+    },
+    {
+     "text": "look",
+     "start": 59.588,
+     "end": 59.824
+    },
+    {
+     "text": "after",
+     "start": 59.836,
+     "end": 60.072
+    },
+    {
+     "text": "myself.",
+     "start": 60.084,
+     "end": 60.32
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "Self first.",
+   "start": 60.353,
+   "end": 60.953,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 60.353,
+     "end": 60.638
+    },
+    {
+     "text": "first.",
+     "start": 60.653,
+     "end": 60.938
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "Calm, whole.",
+   "start": 61.335,
+   "end": 62.13,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 61.335,
+     "end": 61.713
+    },
+    {
+     "text": "whole.",
+     "start": 61.733,
+     "end": 62.11
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 63.19,
+   "end": 64.606,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 63.19,
+     "end": 63.527
+    },
+    {
+     "text": "look",
+     "start": 63.544,
+     "end": 63.88
+    },
+    {
+     "text": "after",
+     "start": 63.898,
+     "end": 64.234
+    },
+    {
+     "text": "myself.",
+     "start": 64.252,
+     "end": 64.588
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 64.626,
+   "end": 65.568,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 64.626,
+     "end": 64.85
+    },
+    {
+     "text": "look",
+     "start": 64.861,
+     "end": 65.085
+    },
+    {
+     "text": "after",
+     "start": 65.097,
+     "end": 65.321
+    },
+    {
+     "text": "myself.",
+     "start": 65.333,
+     "end": 65.557
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 65.588,
+   "end": 66.531,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 65.588,
+     "end": 65.812
+    },
+    {
+     "text": "look",
+     "start": 65.824,
+     "end": 66.048
+    },
+    {
+     "text": "after",
+     "start": 66.06,
+     "end": 66.284
+    },
+    {
+     "text": "myself.",
+     "start": 66.296,
+     "end": 66.52
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 66.551,
+   "end": 67.494,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 66.551,
+     "end": 66.775
+    },
+    {
+     "text": "look",
+     "start": 66.787,
+     "end": 67.011
+    },
+    {
+     "text": "after",
+     "start": 67.023,
+     "end": 67.247
+    },
+    {
+     "text": "myself.",
+     "start": 67.259,
+     "end": 67.483
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 67.514,
+   "end": 69.103,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 67.514,
+     "end": 67.892
+    },
+    {
+     "text": "look",
+     "start": 67.911,
+     "end": 68.289
+    },
+    {
+     "text": "after",
+     "start": 68.309,
+     "end": 68.686
+    },
+    {
+     "text": "myself.",
+     "start": 68.706,
+     "end": 69.083
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 69.429,
+   "end": 70.854,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 69.429,
+     "end": 69.768
+    },
+    {
+     "text": "look",
+     "start": 69.785,
+     "end": 70.124
+    },
+    {
+     "text": "after",
+     "start": 70.142,
+     "end": 70.48
+    },
+    {
+     "text": "myself.",
+     "start": 70.498,
+     "end": 70.836
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 70.874,
+   "end": 72.379,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 70.874,
+     "end": 71.231
+    },
+    {
+     "text": "look",
+     "start": 71.25,
+     "end": 71.607
+    },
+    {
+     "text": "after",
+     "start": 71.626,
+     "end": 71.984
+    },
+    {
+     "text": "myself.",
+     "start": 72.003,
+     "end": 72.36
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "Calm, whole.",
+   "start": 72.399,
+   "end": 73.193,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 72.399,
+     "end": 72.776
+    },
+    {
+     "text": "whole.",
+     "start": 72.796,
+     "end": 73.173
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "Kind to me.",
+   "start": 73.863,
+   "end": 74.658,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 73.863,
+     "end": 74.115
+    },
+    {
+     "text": "to",
+     "start": 74.128,
+     "end": 74.38
+    },
+    {
+     "text": "me.",
+     "start": 74.393,
+     "end": 74.644
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 75.668,
+   "end": 77.257,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 75.668,
+     "end": 76.046
+    },
+    {
+     "text": "look",
+     "start": 76.065,
+     "end": 76.443
+    },
+    {
+     "text": "after",
+     "start": 76.463,
+     "end": 76.84
+    },
+    {
+     "text": "myself.",
+     "start": 76.86,
+     "end": 77.237
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 77.353,
+   "end": 78.942,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 77.353,
+     "end": 77.731
+    },
+    {
+     "text": "look",
+     "start": 77.751,
+     "end": 78.128
+    },
+    {
+     "text": "after",
+     "start": 78.148,
+     "end": 78.525
+    },
+    {
+     "text": "myself.",
+     "start": 78.545,
+     "end": 78.922
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 79.028,
+   "end": 80.464,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 79.028,
+     "end": 79.369
+    },
+    {
+     "text": "look",
+     "start": 79.387,
+     "end": 79.728
+    },
+    {
+     "text": "after",
+     "start": 79.746,
+     "end": 80.087
+    },
+    {
+     "text": "myself.",
+     "start": 80.105,
+     "end": 80.446
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 80.484,
+   "end": 81.416,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 80.484,
+     "end": 80.705
+    },
+    {
+     "text": "look",
+     "start": 80.717,
+     "end": 80.938
+    },
+    {
+     "text": "after",
+     "start": 80.95,
+     "end": 81.172
+    },
+    {
+     "text": "myself.",
+     "start": 81.183,
+     "end": 81.405
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 81.436,
+   "end": 82.379,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 81.436,
+     "end": 81.66
+    },
+    {
+     "text": "look",
+     "start": 81.672,
+     "end": 81.896
+    },
+    {
+     "text": "after",
+     "start": 81.908,
+     "end": 82.132
+    },
+    {
+     "text": "myself.",
+     "start": 82.144,
+     "end": 82.368
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 82.399,
+   "end": 83.988,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 82.399,
+     "end": 82.777
+    },
+    {
+     "text": "look",
+     "start": 82.797,
+     "end": 83.174
+    },
+    {
+     "text": "after",
+     "start": 83.194,
+     "end": 83.571
+    },
+    {
+     "text": "myself.",
+     "start": 83.591,
+     "end": 83.968
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 84.324,
+   "end": 85.127,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 84.324,
+     "end": 84.515
+    },
+    {
+     "text": "look",
+     "start": 84.525,
+     "end": 84.716
+    },
+    {
+     "text": "after",
+     "start": 84.726,
+     "end": 84.917
+    },
+    {
+     "text": "myself.",
+     "start": 84.927,
+     "end": 85.117
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "Kind to me.",
+   "start": 85.147,
+   "end": 85.942,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 85.147,
+     "end": 85.399
+    },
+    {
+     "text": "to",
+     "start": 85.412,
+     "end": 85.664
+    },
+    {
+     "text": "me.",
+     "start": 85.677,
+     "end": 85.928
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "All good.",
+   "start": 86.13,
+   "end": 86.73,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 86.13,
+     "end": 86.415
+    },
+    {
+     "text": "good.",
+     "start": 86.43,
+     "end": 86.715
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 87.193,
+   "end": 88.126,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 87.193,
+     "end": 87.415
+    },
+    {
+     "text": "look",
+     "start": 87.426,
+     "end": 87.648
+    },
+    {
+     "text": "after",
+     "start": 87.66,
+     "end": 87.881
+    },
+    {
+     "text": "myself.",
+     "start": 87.893,
+     "end": 88.114
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 88.146,
+   "end": 89.089,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 88.146,
+     "end": 88.37
+    },
+    {
+     "text": "look",
+     "start": 88.382,
+     "end": 88.606
+    },
+    {
+     "text": "after",
+     "start": 88.617,
+     "end": 88.841
+    },
+    {
+     "text": "myself.",
+     "start": 88.853,
+     "end": 89.077
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 89.109,
+   "end": 90.052,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 89.109,
+     "end": 89.333
+    },
+    {
+     "text": "look",
+     "start": 89.345,
+     "end": 89.569
+    },
+    {
+     "text": "after",
+     "start": 89.58,
+     "end": 89.804
+    },
+    {
+     "text": "myself.",
+     "start": 89.816,
+     "end": 90.04
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 90.072,
+   "end": 91.661,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 90.072,
+     "end": 90.449
+    },
+    {
+     "text": "look",
+     "start": 90.469,
+     "end": 90.846
+    },
+    {
+     "text": "after",
+     "start": 90.866,
+     "end": 91.244
+    },
+    {
+     "text": "myself.",
+     "start": 91.263,
+     "end": 91.641
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 91.988,
+   "end": 92.931,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 91.988,
+     "end": 92.212
+    },
+    {
+     "text": "look",
+     "start": 92.223,
+     "end": 92.447
+    },
+    {
+     "text": "after",
+     "start": 92.459,
+     "end": 92.683
+    },
+    {
+     "text": "myself.",
+     "start": 92.695,
+     "end": 92.919
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 92.951,
+   "end": 93.893,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 92.951,
+     "end": 93.174
+    },
+    {
+     "text": "look",
+     "start": 93.186,
+     "end": 93.41
+    },
+    {
+     "text": "after",
+     "start": 93.422,
+     "end": 93.646
+    },
+    {
+     "text": "myself.",
+     "start": 93.658,
+     "end": 93.882
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 93.913,
+   "end": 95.502,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 93.913,
+     "end": 94.291
+    },
+    {
+     "text": "look",
+     "start": 94.311,
+     "end": 94.688
+    },
+    {
+     "text": "after",
+     "start": 94.708,
+     "end": 95.085
+    },
+    {
+     "text": "myself.",
+     "start": 95.105,
+     "end": 95.482
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "All good.",
+   "start": 95.739,
+   "end": 96.339,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 95.739,
+     "end": 96.024
+    },
+    {
+     "text": "good.",
+     "start": 96.039,
+     "end": 96.324
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "Self first.",
+   "start": 96.832,
+   "end": 97.432,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 96.832,
+     "end": 97.117
+    },
+    {
+     "text": "first.",
+     "start": 97.132,
+     "end": 97.417
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 97.755,
+   "end": 98.698,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 97.755,
+     "end": 97.979
+    },
+    {
+     "text": "look",
+     "start": 97.991,
+     "end": 98.215
+    },
+    {
+     "text": "after",
+     "start": 98.227,
+     "end": 98.45
+    },
+    {
+     "text": "myself.",
+     "start": 98.462,
+     "end": 98.686
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 98.718,
+   "end": 100.133,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 98.718,
+     "end": 99.054
+    },
+    {
+     "text": "look",
+     "start": 99.072,
+     "end": 99.408
+    },
+    {
+     "text": "after",
+     "start": 99.426,
+     "end": 99.762
+    },
+    {
+     "text": "myself.",
+     "start": 99.779,
+     "end": 100.115
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 100.153,
+   "end": 101.742,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 100.153,
+     "end": 100.53
+    },
+    {
+     "text": "look",
+     "start": 100.55,
+     "end": 100.928
+    },
+    {
+     "text": "after",
+     "start": 100.947,
+     "end": 101.325
+    },
+    {
+     "text": "myself.",
+     "start": 101.345,
+     "end": 101.722
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 102.078,
+   "end": 103.667,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 102.078,
+     "end": 102.455
+    },
+    {
+     "text": "look",
+     "start": 102.475,
+     "end": 102.853
+    },
+    {
+     "text": "after",
+     "start": 102.873,
+     "end": 103.25
+    },
+    {
+     "text": "myself.",
+     "start": 103.27,
+     "end": 103.647
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 104.003,
+   "end": 105.418,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 104.003,
+     "end": 104.339
+    },
+    {
+     "text": "look",
+     "start": 104.357,
+     "end": 104.693
+    },
+    {
+     "text": "after",
+     "start": 104.71,
+     "end": 105.046
+    },
+    {
+     "text": "myself.",
+     "start": 105.064,
+     "end": 105.4
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 105.438,
+   "end": 106.141,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 105.438,
+     "end": 105.605
+    },
+    {
+     "text": "look",
+     "start": 105.613,
+     "end": 105.78
+    },
+    {
+     "text": "after",
+     "start": 105.789,
+     "end": 105.956
+    },
+    {
+     "text": "myself.",
+     "start": 105.965,
+     "end": 106.132
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "I look after myself.",
+   "start": 106.161,
+   "end": 107.535,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 106.161,
+     "end": 106.487
+    },
+    {
+     "text": "look",
+     "start": 106.504,
+     "end": 106.831
+    },
+    {
+     "text": "after",
+     "start": 106.848,
+     "end": 107.174
+    },
+    {
+     "text": "myself.",
+     "start": 107.191,
+     "end": 107.518
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "Self first.",
+   "start": 107.555,
+   "end": 108.155,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 107.555,
+     "end": 107.84
+    },
+    {
+     "text": "first.",
+     "start": 107.855,
+     "end": 108.14
+    }
+   ]
+  },
+  {
+   "section": "Half-time groove \u2014 filtered drums",
+   "text": "Calm, whole.",
+   "start": 108.518,
+   "end": 109.312,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 108.518,
+     "end": 108.895
+    },
+    {
+     "text": "whole.",
+     "start": 108.915,
+     "end": 109.292
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 109.772,
+   "end": 111.175,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 109.772,
+     "end": 110.105
+    },
+    {
+     "text": "look",
+     "start": 110.123,
+     "end": 110.456
+    },
+    {
+     "text": "after",
+     "start": 110.474,
+     "end": 110.807
+    },
+    {
+     "text": "myself.",
+     "start": 110.824,
+     "end": 111.157
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 111.195,
+   "end": 112.138,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 111.195,
+     "end": 111.419
+    },
+    {
+     "text": "look",
+     "start": 111.431,
+     "end": 111.655
+    },
+    {
+     "text": "after",
+     "start": 111.666,
+     "end": 111.89
+    },
+    {
+     "text": "myself.",
+     "start": 111.902,
+     "end": 112.126
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 112.158,
+   "end": 112.861,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 112.158,
+     "end": 112.325
+    },
+    {
+     "text": "look",
+     "start": 112.334,
+     "end": 112.501
+    },
+    {
+     "text": "after",
+     "start": 112.509,
+     "end": 112.676
+    },
+    {
+     "text": "myself.",
+     "start": 112.685,
+     "end": 112.852
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 112.881,
+   "end": 113.584,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 112.881,
+     "end": 113.048
+    },
+    {
+     "text": "look",
+     "start": 113.057,
+     "end": 113.224
+    },
+    {
+     "text": "after",
+     "start": 113.232,
+     "end": 113.399
+    },
+    {
+     "text": "myself.",
+     "start": 113.408,
+     "end": 113.575
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 113.604,
+   "end": 115.017,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 113.604,
+     "end": 113.939
+    },
+    {
+     "text": "look",
+     "start": 113.957,
+     "end": 114.293
+    },
+    {
+     "text": "after",
+     "start": 114.31,
+     "end": 114.646
+    },
+    {
+     "text": "myself.",
+     "start": 114.663,
+     "end": 114.999
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 115.037,
+   "end": 115.5,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 115.037,
+     "end": 115.147
+    },
+    {
+     "text": "look",
+     "start": 115.152,
+     "end": 115.262
+    },
+    {
+     "text": "after",
+     "start": 115.268,
+     "end": 115.378
+    },
+    {
+     "text": "myself.",
+     "start": 115.384,
+     "end": 115.494
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "I look after myself.",
+   "start": 115.52,
+   "end": 116.682,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 115.52,
+     "end": 115.796
+    },
+    {
+     "text": "look",
+     "start": 115.81,
+     "end": 116.086
+    },
+    {
+     "text": "after",
+     "start": 116.101,
+     "end": 116.377
+    },
+    {
+     "text": "myself.",
+     "start": 116.392,
+     "end": 116.668
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "Calm, whole.",
+   "start": 116.702,
+   "end": 117.497,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 116.702,
+     "end": 117.08
+    },
+    {
+     "text": "whole.",
+     "start": 117.1,
+     "end": 117.477
+    }
+   ]
+  },
+  {
+   "section": "Pulse only \u2014 bass and kick",
+   "text": "Kind to me.",
+   "start": 117.665,
+   "end": 118.46,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 117.665,
+     "end": 117.917
+    },
+    {
+     "text": "to",
+     "start": 117.93,
+     "end": 118.182
+    },
+    {
+     "text": "me.",
+     "start": 118.195,
+     "end": 118.447
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 118.878,
+   "end": 119.341,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 118.878,
+     "end": 118.988
+    },
+    {
+     "text": "look",
+     "start": 118.994,
+     "end": 119.104
+    },
+    {
+     "text": "after",
+     "start": 119.11,
+     "end": 119.22
+    },
+    {
+     "text": "myself.",
+     "start": 119.225,
+     "end": 119.335
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 119.361,
+   "end": 120.784,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 119.361,
+     "end": 119.699
+    },
+    {
+     "text": "look",
+     "start": 119.717,
+     "end": 120.055
+    },
+    {
+     "text": "after",
+     "start": 120.073,
+     "end": 120.411
+    },
+    {
+     "text": "myself.",
+     "start": 120.428,
+     "end": 120.766
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 120.804,
+   "end": 121.737,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 120.804,
+     "end": 121.026
+    },
+    {
+     "text": "look",
+     "start": 121.037,
+     "end": 121.259
+    },
+    {
+     "text": "after",
+     "start": 121.271,
+     "end": 121.492
+    },
+    {
+     "text": "myself.",
+     "start": 121.504,
+     "end": 121.725
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 121.757,
+   "end": 122.7,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 121.757,
+     "end": 121.981
+    },
+    {
+     "text": "look",
+     "start": 121.993,
+     "end": 122.217
+    },
+    {
+     "text": "after",
+     "start": 122.228,
+     "end": 122.452
+    },
+    {
+     "text": "myself.",
+     "start": 122.464,
+     "end": 122.688
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 122.72,
+   "end": 123.183,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 122.72,
+     "end": 122.83
+    },
+    {
+     "text": "look",
+     "start": 122.836,
+     "end": 122.946
+    },
+    {
+     "text": "after",
+     "start": 122.951,
+     "end": 123.061
+    },
+    {
+     "text": "myself.",
+     "start": 123.067,
+     "end": 123.177
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 123.203,
+   "end": 124.616,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 123.203,
+     "end": 123.538
+    },
+    {
+     "text": "look",
+     "start": 123.556,
+     "end": 123.892
+    },
+    {
+     "text": "after",
+     "start": 123.909,
+     "end": 124.245
+    },
+    {
+     "text": "myself.",
+     "start": 124.262,
+     "end": 124.598
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "I look after myself.",
+   "start": 124.636,
+   "end": 125.339,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 124.636,
+     "end": 124.803
+    },
+    {
+     "text": "look",
+     "start": 124.811,
+     "end": 124.978
+    },
+    {
+     "text": "after",
+     "start": 124.987,
+     "end": 125.154
+    },
+    {
+     "text": "myself.",
+     "start": 125.163,
+     "end": 125.33
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "Kind to me.",
+   "start": 125.359,
+   "end": 126.153,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 125.359,
+     "end": 125.61
+    },
+    {
+     "text": "to",
+     "start": 125.623,
+     "end": 125.875
+    },
+    {
+     "text": "me.",
+     "start": 125.888,
+     "end": 126.14
+    }
+   ]
+  },
+  {
+   "section": "Double-time hats \u2014 lead stays upfront",
+   "text": "All good.",
+   "start": 126.462,
+   "end": 127.062,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 126.462,
+     "end": 126.747
+    },
+    {
+     "text": "good.",
+     "start": 126.762,
+     "end": 127.047
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 127.516,
+   "end": 129.105,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 127.516,
+     "end": 127.893
+    },
+    {
+     "text": "look",
+     "start": 127.913,
+     "end": 128.29
+    },
+    {
+     "text": "after",
+     "start": 128.31,
+     "end": 128.688
+    },
+    {
+     "text": "myself.",
+     "start": 128.707,
+     "end": 129.085
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 129.441,
+   "end": 130.384,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 129.441,
+     "end": 129.665
+    },
+    {
+     "text": "look",
+     "start": 129.677,
+     "end": 129.901
+    },
+    {
+     "text": "after",
+     "start": 129.912,
+     "end": 130.136
+    },
+    {
+     "text": "myself.",
+     "start": 130.148,
+     "end": 130.372
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 130.404,
+   "end": 131.337,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 130.404,
+     "end": 130.625
+    },
+    {
+     "text": "look",
+     "start": 130.637,
+     "end": 130.859
+    },
+    {
+     "text": "after",
+     "start": 130.87,
+     "end": 131.092
+    },
+    {
+     "text": "myself.",
+     "start": 131.104,
+     "end": 131.325
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 131.357,
+   "end": 132.3,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 131.357,
+     "end": 131.581
+    },
+    {
+     "text": "look",
+     "start": 131.592,
+     "end": 131.816
+    },
+    {
+     "text": "after",
+     "start": 131.828,
+     "end": 132.052
+    },
+    {
+     "text": "myself.",
+     "start": 132.064,
+     "end": 132.288
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 132.32,
+   "end": 133.263,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 132.32,
+     "end": 132.544
+    },
+    {
+     "text": "look",
+     "start": 132.555,
+     "end": 132.779
+    },
+    {
+     "text": "after",
+     "start": 132.791,
+     "end": 133.015
+    },
+    {
+     "text": "myself.",
+     "start": 133.027,
+     "end": 133.251
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 133.283,
+   "end": 134.215,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 133.283,
+     "end": 133.504
+    },
+    {
+     "text": "look",
+     "start": 133.516,
+     "end": 133.737
+    },
+    {
+     "text": "after",
+     "start": 133.749,
+     "end": 133.971
+    },
+    {
+     "text": "myself.",
+     "start": 133.982,
+     "end": 134.204
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "I look after myself.",
+   "start": 134.235,
+   "end": 135.198,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 134.235,
+     "end": 134.464
+    },
+    {
+     "text": "look",
+     "start": 134.476,
+     "end": 134.705
+    },
+    {
+     "text": "after",
+     "start": 134.717,
+     "end": 134.946
+    },
+    {
+     "text": "myself.",
+     "start": 134.958,
+     "end": 135.186
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "All good.",
+   "start": 135.218,
+   "end": 135.818,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 135.218,
+     "end": 135.503
+    },
+    {
+     "text": "good.",
+     "start": 135.518,
+     "end": 135.803
+    }
+   ]
+  },
+  {
+   "section": "Immediate start \u2014 deep lead, heavy 808",
+   "text": "Self first.",
+   "start": 136.201,
+   "end": 136.801,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 136.201,
+     "end": 136.486
+    },
+    {
+     "text": "first.",
+     "start": 136.501,
+     "end": 136.786
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 137.124,
+   "end": 138.057,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 137.124,
+     "end": 137.346
+    },
+    {
+     "text": "look",
+     "start": 137.357,
+     "end": 137.579
+    },
+    {
+     "text": "after",
+     "start": 137.591,
+     "end": 137.812
+    },
+    {
+     "text": "myself.",
+     "start": 137.824,
+     "end": 138.045
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 138.077,
+   "end": 139.02,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 138.077,
+     "end": 138.301
+    },
+    {
+     "text": "look",
+     "start": 138.313,
+     "end": 138.537
+    },
+    {
+     "text": "after",
+     "start": 138.549,
+     "end": 138.773
+    },
+    {
+     "text": "myself.",
+     "start": 138.784,
+     "end": 139.008
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 139.04,
+   "end": 139.983,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 139.04,
+     "end": 139.264
+    },
+    {
+     "text": "look",
+     "start": 139.276,
+     "end": 139.5
+    },
+    {
+     "text": "after",
+     "start": 139.511,
+     "end": 139.735
+    },
+    {
+     "text": "myself.",
+     "start": 139.747,
+     "end": 139.971
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 140.003,
+   "end": 140.936,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 140.003,
+     "end": 140.224
+    },
+    {
+     "text": "look",
+     "start": 140.236,
+     "end": 140.458
+    },
+    {
+     "text": "after",
+     "start": 140.469,
+     "end": 140.691
+    },
+    {
+     "text": "myself.",
+     "start": 140.703,
+     "end": 140.924
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 140.956,
+   "end": 141.899,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 140.956,
+     "end": 141.18
+    },
+    {
+     "text": "look",
+     "start": 141.192,
+     "end": 141.415
+    },
+    {
+     "text": "after",
+     "start": 141.427,
+     "end": 141.651
+    },
+    {
+     "text": "myself.",
+     "start": 141.663,
+     "end": 141.887
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 141.919,
+   "end": 142.862,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 141.919,
+     "end": 142.143
+    },
+    {
+     "text": "look",
+     "start": 142.154,
+     "end": 142.378
+    },
+    {
+     "text": "after",
+     "start": 142.39,
+     "end": 142.614
+    },
+    {
+     "text": "myself.",
+     "start": 142.626,
+     "end": 142.85
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "I look after myself.",
+   "start": 142.882,
+   "end": 143.865,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 142.882,
+     "end": 143.115
+    },
+    {
+     "text": "look",
+     "start": 143.127,
+     "end": 143.361
+    },
+    {
+     "text": "after",
+     "start": 143.373,
+     "end": 143.607
+    },
+    {
+     "text": "myself.",
+     "start": 143.619,
+     "end": 143.852
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "Self first.",
+   "start": 143.885,
+   "end": 144.485,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 143.885,
+     "end": 144.17
+    },
+    {
+     "text": "first.",
+     "start": 144.185,
+     "end": 144.47
+    }
+   ]
+  },
+  {
+   "section": "Kick and claps enter \u2014 techno pulse",
+   "text": "Calm, whole.",
+   "start": 145.6,
+   "end": 146.394,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 145.6,
+     "end": 145.977
+    },
+    {
+     "text": "whole.",
+     "start": 145.997,
+     "end": 146.374
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 146.723,
+   "end": 147.655,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 146.723,
+     "end": 146.944
+    },
+    {
+     "text": "look",
+     "start": 146.956,
+     "end": 147.177
+    },
+    {
+     "text": "after",
+     "start": 147.189,
+     "end": 147.411
+    },
+    {
+     "text": "myself.",
+     "start": 147.422,
+     "end": 147.644
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 147.675,
+   "end": 148.618,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 147.675,
+     "end": 147.899
+    },
+    {
+     "text": "look",
+     "start": 147.911,
+     "end": 148.135
+    },
+    {
+     "text": "after",
+     "start": 148.147,
+     "end": 148.371
+    },
+    {
+     "text": "myself.",
+     "start": 148.383,
+     "end": 148.607
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 148.638,
+   "end": 149.581,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 148.638,
+     "end": 148.862
+    },
+    {
+     "text": "look",
+     "start": 148.874,
+     "end": 149.098
+    },
+    {
+     "text": "after",
+     "start": 149.11,
+     "end": 149.334
+    },
+    {
+     "text": "myself.",
+     "start": 149.346,
+     "end": 149.569
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 149.601,
+   "end": 150.544,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 149.601,
+     "end": 149.825
+    },
+    {
+     "text": "look",
+     "start": 149.837,
+     "end": 150.061
+    },
+    {
+     "text": "after",
+     "start": 150.073,
+     "end": 150.297
+    },
+    {
+     "text": "myself.",
+     "start": 150.308,
+     "end": 150.532
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 150.564,
+   "end": 151.497,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 150.564,
+     "end": 150.786
+    },
+    {
+     "text": "look",
+     "start": 150.797,
+     "end": 151.019
+    },
+    {
+     "text": "after",
+     "start": 151.031,
+     "end": 151.252
+    },
+    {
+     "text": "myself.",
+     "start": 151.264,
+     "end": 151.485
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 151.517,
+   "end": 152.942,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 151.517,
+     "end": 151.856
+    },
+    {
+     "text": "look",
+     "start": 151.873,
+     "end": 152.212
+    },
+    {
+     "text": "after",
+     "start": 152.23,
+     "end": 152.568
+    },
+    {
+     "text": "myself.",
+     "start": 152.586,
+     "end": 152.924
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "I look after myself.",
+   "start": 152.962,
+   "end": 154.551,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 152.962,
+     "end": 153.339
+    },
+    {
+     "text": "look",
+     "start": 153.359,
+     "end": 153.737
+    },
+    {
+     "text": "after",
+     "start": 153.757,
+     "end": 154.134
+    },
+    {
+     "text": "myself.",
+     "start": 154.154,
+     "end": 154.531
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "Calm, whole.",
+   "start": 154.727,
+   "end": 155.522,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 154.727,
+     "end": 155.105
+    },
+    {
+     "text": "whole.",
+     "start": 155.124,
+     "end": 155.502
+    }
+   ]
+  },
+  {
+   "section": "Main hook \u2014 dark synth stab",
+   "text": "Kind to me.",
+   "start": 155.72,
+   "end": 156.515,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 155.72,
+     "end": 155.972
+    },
+    {
+     "text": "to",
+     "start": 155.985,
+     "end": 156.236
+    },
+    {
+     "text": "me.",
+     "start": 156.25,
+     "end": 156.501
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 156.803,
+   "end": 157.736,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 156.803,
+     "end": 157.025
+    },
+    {
+     "text": "look",
+     "start": 157.036,
+     "end": 157.258
+    },
+    {
+     "text": "after",
+     "start": 157.269,
+     "end": 157.491
+    },
+    {
+     "text": "myself.",
+     "start": 157.503,
+     "end": 157.724
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 157.756,
+   "end": 158.699,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 157.756,
+     "end": 157.98
+    },
+    {
+     "text": "look",
+     "start": 157.992,
+     "end": 158.216
+    },
+    {
+     "text": "after",
+     "start": 158.227,
+     "end": 158.451
+    },
+    {
+     "text": "myself.",
+     "start": 158.463,
+     "end": 158.687
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 158.719,
+   "end": 160.153,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 158.719,
+     "end": 159.06
+    },
+    {
+     "text": "look",
+     "start": 159.077,
+     "end": 159.418
+    },
+    {
+     "text": "after",
+     "start": 159.436,
+     "end": 159.777
+    },
+    {
+     "text": "myself.",
+     "start": 159.795,
+     "end": 160.135
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 160.173,
+   "end": 161.106,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 160.173,
+     "end": 160.395
+    },
+    {
+     "text": "look",
+     "start": 160.406,
+     "end": 160.628
+    },
+    {
+     "text": "after",
+     "start": 160.64,
+     "end": 160.861
+    },
+    {
+     "text": "myself.",
+     "start": 160.873,
+     "end": 161.094
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 161.126,
+   "end": 162.059,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 161.126,
+     "end": 161.348
+    },
+    {
+     "text": "look",
+     "start": 161.359,
+     "end": 161.581
+    },
+    {
+     "text": "after",
+     "start": 161.593,
+     "end": 161.814
+    },
+    {
+     "text": "myself.",
+     "start": 161.826,
+     "end": 162.047
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 162.079,
+   "end": 163.032,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 162.079,
+     "end": 162.305
+    },
+    {
+     "text": "look",
+     "start": 162.317,
+     "end": 162.544
+    },
+    {
+     "text": "after",
+     "start": 162.555,
+     "end": 162.782
+    },
+    {
+     "text": "myself.",
+     "start": 162.794,
+     "end": 163.02
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "I look after myself.",
+   "start": 163.052,
+   "end": 163.865,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 163.052,
+     "end": 163.245
+    },
+    {
+     "text": "look",
+     "start": 163.255,
+     "end": 163.448
+    },
+    {
+     "text": "after",
+     "start": 163.458,
+     "end": 163.651
+    },
+    {
+     "text": "myself.",
+     "start": 163.662,
+     "end": 163.855
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "Kind to me.",
+   "start": 163.885,
+   "end": 164.679,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 163.885,
+     "end": 164.136
+    },
+    {
+     "text": "to",
+     "start": 164.15,
+     "end": 164.401
+    },
+    {
+     "text": "me.",
+     "start": 164.414,
+     "end": 164.666
+    }
+   ]
+  },
+  {
+   "section": "Low crowd answers \u2014 gang vocals",
+   "text": "All good.",
+   "start": 164.858,
+   "end": 165.458,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 164.858,
+     "end": 165.143
+    },
+    {
+     "text": "good.",
+     "start": 165.158,
+     "end": 165.443
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 165.931,
+   "end": 166.874,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 165.931,
+     "end": 166.155
+    },
+    {
+     "text": "look",
+     "start": 166.166,
+     "end": 166.39
+    },
+    {
+     "text": "after",
+     "start": 166.402,
+     "end": 166.626
+    },
+    {
+     "text": "myself.",
+     "start": 166.638,
+     "end": 166.862
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 166.894,
+   "end": 167.826,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 166.894,
+     "end": 167.115
+    },
+    {
+     "text": "look",
+     "start": 167.127,
+     "end": 167.348
+    },
+    {
+     "text": "after",
+     "start": 167.36,
+     "end": 167.582
+    },
+    {
+     "text": "myself.",
+     "start": 167.593,
+     "end": 167.815
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 167.846,
+   "end": 168.789,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 167.846,
+     "end": 168.07
+    },
+    {
+     "text": "look",
+     "start": 168.082,
+     "end": 168.306
+    },
+    {
+     "text": "after",
+     "start": 168.318,
+     "end": 168.542
+    },
+    {
+     "text": "myself.",
+     "start": 168.554,
+     "end": 168.778
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 168.809,
+   "end": 169.752,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 168.809,
+     "end": 169.033
+    },
+    {
+     "text": "look",
+     "start": 169.045,
+     "end": 169.269
+    },
+    {
+     "text": "after",
+     "start": 169.281,
+     "end": 169.505
+    },
+    {
+     "text": "myself.",
+     "start": 169.517,
+     "end": 169.74
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 169.772,
+   "end": 170.705,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 169.772,
+     "end": 169.994
+    },
+    {
+     "text": "look",
+     "start": 170.005,
+     "end": 170.227
+    },
+    {
+     "text": "after",
+     "start": 170.239,
+     "end": 170.46
+    },
+    {
+     "text": "myself.",
+     "start": 170.472,
+     "end": 170.693
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 170.725,
+   "end": 171.668,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 170.725,
+     "end": 170.949
+    },
+    {
+     "text": "look",
+     "start": 170.961,
+     "end": 171.185
+    },
+    {
+     "text": "after",
+     "start": 171.197,
+     "end": 171.421
+    },
+    {
+     "text": "myself.",
+     "start": 171.432,
+     "end": 171.656
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "I look after myself.",
+   "start": 171.688,
+   "end": 172.531,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 171.688,
+     "end": 171.888
+    },
+    {
+     "text": "look",
+     "start": 171.899,
+     "end": 172.099
+    },
+    {
+     "text": "after",
+     "start": 172.11,
+     "end": 172.31
+    },
+    {
+     "text": "myself.",
+     "start": 172.32,
+     "end": 172.52
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "All good.",
+   "start": 172.551,
+   "end": 173.151,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 172.551,
+     "end": 172.836
+    },
+    {
+     "text": "good.",
+     "start": 172.851,
+     "end": 173.136
+    }
+   ]
+  },
+  {
+   "section": "808 pocket \u2014 sliding bass, sparse hats",
+   "text": "Self first.",
+   "start": 174.005,
+   "end": 174.605,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 174.005,
+     "end": 174.29
+    },
+    {
+     "text": "first.",
+     "start": 174.305,
+     "end": 174.59
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 175.53,
+   "end": 176.473,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 175.53,
+     "end": 175.754
+    },
+    {
+     "text": "look",
+     "start": 175.765,
+     "end": 175.989
+    },
+    {
+     "text": "after",
+     "start": 176.001,
+     "end": 176.225
+    },
+    {
+     "text": "myself.",
+     "start": 176.237,
+     "end": 176.461
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 176.493,
+   "end": 177.425,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 176.493,
+     "end": 176.714
+    },
+    {
+     "text": "look",
+     "start": 176.726,
+     "end": 176.947
+    },
+    {
+     "text": "after",
+     "start": 176.959,
+     "end": 177.181
+    },
+    {
+     "text": "myself.",
+     "start": 177.192,
+     "end": 177.414
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 177.445,
+   "end": 178.87,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 177.445,
+     "end": 177.784
+    },
+    {
+     "text": "look",
+     "start": 177.802,
+     "end": 178.14
+    },
+    {
+     "text": "after",
+     "start": 178.158,
+     "end": 178.496
+    },
+    {
+     "text": "myself.",
+     "start": 178.514,
+     "end": 178.852
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 178.89,
+   "end": 179.833,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 178.89,
+     "end": 179.114
+    },
+    {
+     "text": "look",
+     "start": 179.126,
+     "end": 179.35
+    },
+    {
+     "text": "after",
+     "start": 179.361,
+     "end": 179.585
+    },
+    {
+     "text": "myself.",
+     "start": 179.597,
+     "end": 179.821
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 179.853,
+   "end": 180.786,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 179.853,
+     "end": 180.074
+    },
+    {
+     "text": "look",
+     "start": 180.086,
+     "end": 180.308
+    },
+    {
+     "text": "after",
+     "start": 180.319,
+     "end": 180.541
+    },
+    {
+     "text": "myself.",
+     "start": 180.552,
+     "end": 180.774
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 180.806,
+   "end": 181.749,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 180.806,
+     "end": 181.03
+    },
+    {
+     "text": "look",
+     "start": 181.041,
+     "end": 181.265
+    },
+    {
+     "text": "after",
+     "start": 181.277,
+     "end": 181.501
+    },
+    {
+     "text": "myself.",
+     "start": 181.513,
+     "end": 181.737
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "I look after myself.",
+   "start": 181.769,
+   "end": 183.357,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 181.769,
+     "end": 182.146
+    },
+    {
+     "text": "look",
+     "start": 182.166,
+     "end": 182.543
+    },
+    {
+     "text": "after",
+     "start": 182.563,
+     "end": 182.94
+    },
+    {
+     "text": "myself.",
+     "start": 182.96,
+     "end": 183.338
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "Self first.",
+   "start": 183.384,
+   "end": 183.984,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Self",
+     "start": 183.384,
+     "end": 183.669
+    },
+    {
+     "text": "first.",
+     "start": 183.684,
+     "end": 183.969
+    }
+   ]
+  },
+  {
+   "section": "Whisper break \u2014 audible words, bass alone",
+   "text": "Calm, whole.",
+   "start": 184.828,
+   "end": 185.622,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 184.828,
+     "end": 185.205
+    },
+    {
+     "text": "whole.",
+     "start": 185.225,
+     "end": 185.603
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 186.563,
+   "end": 187.266,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 186.563,
+     "end": 186.73
+    },
+    {
+     "text": "look",
+     "start": 186.739,
+     "end": 186.906
+    },
+    {
+     "text": "after",
+     "start": 186.915,
+     "end": 187.081
+    },
+    {
+     "text": "myself.",
+     "start": 187.09,
+     "end": 187.257
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 187.286,
+   "end": 188.469,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 187.286,
+     "end": 187.567
+    },
+    {
+     "text": "look",
+     "start": 187.582,
+     "end": 187.863
+    },
+    {
+     "text": "after",
+     "start": 187.877,
+     "end": 188.158
+    },
+    {
+     "text": "myself.",
+     "start": 188.173,
+     "end": 188.454
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 188.489,
+   "end": 189.432,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 188.489,
+     "end": 188.713
+    },
+    {
+     "text": "look",
+     "start": 188.725,
+     "end": 188.949
+    },
+    {
+     "text": "after",
+     "start": 188.96,
+     "end": 189.184
+    },
+    {
+     "text": "myself.",
+     "start": 189.196,
+     "end": 189.42
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 189.452,
+   "end": 190.395,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 189.452,
+     "end": 189.676
+    },
+    {
+     "text": "look",
+     "start": 189.688,
+     "end": 189.911
+    },
+    {
+     "text": "after",
+     "start": 189.923,
+     "end": 190.147
+    },
+    {
+     "text": "myself.",
+     "start": 190.159,
+     "end": 190.383
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 190.415,
+   "end": 191.348,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 190.415,
+     "end": 190.636
+    },
+    {
+     "text": "look",
+     "start": 190.648,
+     "end": 190.87
+    },
+    {
+     "text": "after",
+     "start": 190.881,
+     "end": 191.103
+    },
+    {
+     "text": "myself.",
+     "start": 191.114,
+     "end": 191.336
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 191.368,
+   "end": 192.311,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 191.368,
+     "end": 191.592
+    },
+    {
+     "text": "look",
+     "start": 191.603,
+     "end": 191.827
+    },
+    {
+     "text": "after",
+     "start": 191.839,
+     "end": 192.063
+    },
+    {
+     "text": "myself.",
+     "start": 192.075,
+     "end": 192.299
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "I look after myself.",
+   "start": 192.331,
+   "end": 193.233,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 192.331,
+     "end": 192.545
+    },
+    {
+     "text": "look",
+     "start": 192.556,
+     "end": 192.771
+    },
+    {
+     "text": "after",
+     "start": 192.782,
+     "end": 192.996
+    },
+    {
+     "text": "myself.",
+     "start": 193.008,
+     "end": 193.222
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "Calm, whole.",
+   "start": 193.253,
+   "end": 194.048,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Calm,",
+     "start": 193.253,
+     "end": 193.631
+    },
+    {
+     "text": "whole.",
+     "start": 193.651,
+     "end": 194.028
+    }
+   ]
+  },
+  {
+   "section": "Build \u2014 hats roll, percussion rises",
+   "text": "Kind to me.",
+   "start": 194.226,
+   "end": 195.021,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 194.226,
+     "end": 194.478
+    },
+    {
+     "text": "to",
+     "start": 194.491,
+     "end": 194.743
+    },
+    {
+     "text": "me.",
+     "start": 194.756,
+     "end": 195.007
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 195.209,
+   "end": 196.634,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 195.209,
+     "end": 195.548
+    },
+    {
+     "text": "look",
+     "start": 195.565,
+     "end": 195.904
+    },
+    {
+     "text": "after",
+     "start": 195.921,
+     "end": 196.26
+    },
+    {
+     "text": "myself.",
+     "start": 196.278,
+     "end": 196.616
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 196.654,
+   "end": 198.242,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 196.654,
+     "end": 197.031
+    },
+    {
+     "text": "look",
+     "start": 197.051,
+     "end": 197.428
+    },
+    {
+     "text": "after",
+     "start": 197.448,
+     "end": 197.825
+    },
+    {
+     "text": "myself.",
+     "start": 197.845,
+     "end": 198.223
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 198.569,
+   "end": 199.512,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 198.569,
+     "end": 198.793
+    },
+    {
+     "text": "look",
+     "start": 198.805,
+     "end": 199.029
+    },
+    {
+     "text": "after",
+     "start": 199.041,
+     "end": 199.265
+    },
+    {
+     "text": "myself.",
+     "start": 199.277,
+     "end": 199.501
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 199.532,
+   "end": 200.465,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 199.532,
+     "end": 199.754
+    },
+    {
+     "text": "look",
+     "start": 199.766,
+     "end": 199.987
+    },
+    {
+     "text": "after",
+     "start": 199.999,
+     "end": 200.22
+    },
+    {
+     "text": "myself.",
+     "start": 200.232,
+     "end": 200.454
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 200.485,
+   "end": 201.428,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 200.485,
+     "end": 200.709
+    },
+    {
+     "text": "look",
+     "start": 200.721,
+     "end": 200.945
+    },
+    {
+     "text": "after",
+     "start": 200.957,
+     "end": 201.181
+    },
+    {
+     "text": "myself.",
+     "start": 201.192,
+     "end": 201.416
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 201.448,
+   "end": 202.391,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 201.448,
+     "end": 201.672
+    },
+    {
+     "text": "look",
+     "start": 201.684,
+     "end": 201.908
+    },
+    {
+     "text": "after",
+     "start": 201.92,
+     "end": 202.144
+    },
+    {
+     "text": "myself.",
+     "start": 202.155,
+     "end": 202.379
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "I look after myself.",
+   "start": 202.411,
+   "end": 203.815,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 202.411,
+     "end": 202.745
+    },
+    {
+     "text": "look",
+     "start": 202.762,
+     "end": 203.096
+    },
+    {
+     "text": "after",
+     "start": 203.113,
+     "end": 203.447
+    },
+    {
+     "text": "myself.",
+     "start": 203.464,
+     "end": 203.798
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "Kind to me.",
+   "start": 203.835,
+   "end": 204.63,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "Kind",
+     "start": 203.835,
+     "end": 204.087
+    },
+    {
+     "text": "to",
+     "start": 204.1,
+     "end": 204.352
+    },
+    {
+     "text": "me.",
+     "start": 204.365,
+     "end": 204.617
+    }
+   ]
+  },
+  {
+   "section": "One-beat silence; giant 808 drop",
+   "text": "All good.",
+   "start": 204.818,
+   "end": 205.418,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "All",
+     "start": 204.818,
+     "end": 205.103
+    },
+    {
+     "text": "good.",
+     "start": 205.118,
+     "end": 205.403
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 205.771,
+   "end": 207.186,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 205.771,
+     "end": 206.107
+    },
+    {
+     "text": "look",
+     "start": 206.125,
+     "end": 206.461
+    },
+    {
+     "text": "after",
+     "start": 206.478,
+     "end": 206.814
+    },
+    {
+     "text": "myself.",
+     "start": 206.832,
+     "end": 207.168
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 207.206,
+   "end": 208.148,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 207.206,
+     "end": 207.43
+    },
+    {
+     "text": "look",
+     "start": 207.441,
+     "end": 207.665
+    },
+    {
+     "text": "after",
+     "start": 207.677,
+     "end": 207.901
+    },
+    {
+     "text": "myself.",
+     "start": 207.913,
+     "end": 208.137
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 208.168,
+   "end": 209.111,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 208.168,
+     "end": 208.392
+    },
+    {
+     "text": "look",
+     "start": 208.404,
+     "end": 208.628
+    },
+    {
+     "text": "after",
+     "start": 208.64,
+     "end": 208.864
+    },
+    {
+     "text": "myself.",
+     "start": 208.876,
+     "end": 209.1
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 209.131,
+   "end": 210.074,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 209.131,
+     "end": 209.355
+    },
+    {
+     "text": "look",
+     "start": 209.367,
+     "end": 209.591
+    },
+    {
+     "text": "after",
+     "start": 209.603,
+     "end": 209.827
+    },
+    {
+     "text": "myself.",
+     "start": 209.839,
+     "end": 210.062
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 210.094,
+   "end": 211.027,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 210.094,
+     "end": 210.316
+    },
+    {
+     "text": "look",
+     "start": 210.328,
+     "end": 210.549
+    },
+    {
+     "text": "after",
+     "start": 210.561,
+     "end": 210.782
+    },
+    {
+     "text": "myself.",
+     "start": 210.794,
+     "end": 211.016
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 211.047,
+   "end": 211.99,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 211.047,
+     "end": 211.271
+    },
+    {
+     "text": "look",
+     "start": 211.283,
+     "end": 211.507
+    },
+    {
+     "text": "after",
+     "start": 211.519,
+     "end": 211.743
+    },
+    {
+     "text": "myself.",
+     "start": 211.754,
+     "end": 211.978
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "I look after myself.",
+   "start": 212.01,
+   "end": 212.973,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "I",
+     "start": 212.01,
+     "end": 212.239
+    },
+    {
+     "text": "look",
+     "start": 212.251,
+     "end": 212.48
+    },
+    {
+     "text": "after",
+     "start": 212.492,
+     "end": 212.72
+    },
+    {
+     "text": "myself.",
+     "start": 212.732,
+     "end": 212.961
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "All good.",
+   "start": 212.993,
+   "end": 213.593,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 212.993,
+     "end": 213.278
+    },
+    {
+     "text": "good.",
+     "start": 213.293,
+     "end": 213.578
+    }
+   ]
+  },
+  {
+   "section": "Final hook \u2014 wide synths, octave doubles",
+   "text": "Self first.",
+   "start": 213.966,
+   "end": 214.566,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 213.966,
+     "end": 214.251
+    },
+    {
+     "text": "first.",
+     "start": 214.266,
+     "end": 214.551
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 214.889,
+   "end": 215.832,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 214.889,
+     "end": 215.113
+    },
+    {
+     "text": "look",
+     "start": 215.125,
+     "end": 215.348
+    },
+    {
+     "text": "after",
+     "start": 215.36,
+     "end": 215.584
+    },
+    {
+     "text": "myself.",
+     "start": 215.596,
+     "end": 215.82
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 215.852,
+   "end": 216.795,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 215.852,
+     "end": 216.076
+    },
+    {
+     "text": "look",
+     "start": 216.087,
+     "end": 216.311
+    },
+    {
+     "text": "after",
+     "start": 216.323,
+     "end": 216.547
+    },
+    {
+     "text": "myself.",
+     "start": 216.559,
+     "end": 216.783
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 216.815,
+   "end": 217.748,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 216.815,
+     "end": 217.036
+    },
+    {
+     "text": "look",
+     "start": 217.048,
+     "end": 217.269
+    },
+    {
+     "text": "after",
+     "start": 217.281,
+     "end": 217.503
+    },
+    {
+     "text": "myself.",
+     "start": 217.514,
+     "end": 217.736
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 217.768,
+   "end": 218.71,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 217.768,
+     "end": 217.991
+    },
+    {
+     "text": "look",
+     "start": 218.003,
+     "end": 218.227
+    },
+    {
+     "text": "after",
+     "start": 218.239,
+     "end": 218.463
+    },
+    {
+     "text": "myself.",
+     "start": 218.475,
+     "end": 218.699
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 218.73,
+   "end": 219.673,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 218.73,
+     "end": 218.954
+    },
+    {
+     "text": "look",
+     "start": 218.966,
+     "end": 219.19
+    },
+    {
+     "text": "after",
+     "start": 219.202,
+     "end": 219.426
+    },
+    {
+     "text": "myself.",
+     "start": 219.438,
+     "end": 219.662
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 219.693,
+   "end": 220.626,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 219.693,
+     "end": 219.915
+    },
+    {
+     "text": "look",
+     "start": 219.927,
+     "end": 220.148
+    },
+    {
+     "text": "after",
+     "start": 220.16,
+     "end": 220.381
+    },
+    {
+     "text": "myself.",
+     "start": 220.393,
+     "end": 220.615
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 220.646,
+   "end": 221.589,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 220.646,
+     "end": 220.87
+    },
+    {
+     "text": "look",
+     "start": 220.882,
+     "end": 221.106
+    },
+    {
+     "text": "after",
+     "start": 221.118,
+     "end": 221.342
+    },
+    {
+     "text": "myself.",
+     "start": 221.353,
+     "end": 221.577
+    }
+   ]
+  },
+  {
+   "section": "Echo",
+   "text": "I look after myself.",
+   "start": 221.609,
+   "end": 222.472,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 221.609,
+     "end": 221.814
+    },
+    {
+     "text": "look",
+     "start": 221.825,
+     "end": 222.03
+    },
+    {
+     "text": "after",
+     "start": 222.041,
+     "end": 222.246
+    },
+    {
+     "text": "myself.",
+     "start": 222.256,
+     "end": 222.461
+    }
+   ]
+  },
+  {
+   "section": "Tag",
+   "text": "Self first.",
+   "start": 222.492,
+   "end": 223.092,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "Self",
+     "start": 222.492,
+     "end": 222.777
+    },
+    {
+     "text": "first.",
+     "start": 222.792,
+     "end": 223.077
+    }
+   ]
+  },
+  {
+   "section": "Outro \u2014 dry lead, bass pickup",
+   "text": "All good.",
+   "start": 223.766,
+   "end": 224.366,
+   "source": "aligned",
+   "how": "heard",
+   "confidence": 0.9,
+   "words": [
+    {
+     "text": "All",
+     "start": 223.766,
+     "end": 224.051
+    },
+    {
+     "text": "good.",
+     "start": 224.066,
+     "end": 224.351
+    }
+   ]
+  },
+  {
+   "section": "Outro \u2014 dry lead, bass pickup",
+   "text": "I look after myself.",
+   "start": 225.029,
+   "end": 225.58,
+   "source": "partial",
+   "how": "matched",
+   "confidence": 0.7,
+   "words": [
+    {
+     "text": "I",
+     "start": 225.029,
+     "end": 225.16
+    },
+    {
+     "text": "look",
+     "start": 225.167,
+     "end": 225.298
+    },
+    {
+     "text": "after",
+     "start": 225.305,
+     "end": 225.435
+    },
+    {
+     "text": "myself.",
+     "start": 225.442,
+     "end": 225.573
+    }
+   ]
+  }
+ ],
+ "lyric_lead_s": 0.12,
+ "master_sha256": "6b9d90becd3094758ce76d3d4968d31682acd5ecfc4f78eb7053ecff97ba9086",
+ "stats": {
+  "aligned": 54,
+  "partial": 146,
+  "interpolated": 0,
+  "lines": 200,
+  "words_on_voice": 0.983
+ }
+}
