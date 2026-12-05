@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/Inter-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/Inter-Medium.otf"); font-weight: 500; }
+      :root { --ground: #0f0d0b; --cream: #f5f2eb; --tan: #c9a77a; --font-body: "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-body); }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      video.clip { object-fit: cover; }
+      .cap { position: absolute; inset: auto; left: 110px; right: 170px; top: 330px; height: auto; width: auto; text-align: center; color: var(--cream); font-weight: 700; font-size: 58px; letter-spacing: 0.03em; line-height: 1.15; -webkit-text-stroke: 5px rgba(0,0,0,0.95); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,0.7); opacity: 0; }
+      #end { opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 240px; background: radial-gradient(ellipse at 50% 40%, #2a2219 0%, var(--ground) 65%); }
+      #e1 { color: var(--cream); font-weight: 700; font-size: 70px; letter-spacing: 0.06em; text-align: center; line-height: 1.1; opacity: 0; }
+      #e2 { margin-top: 30px; color: var(--tan); font-weight: 500; font-size: 38px; letter-spacing: 0.12em; opacity: 0; }
+      #erule { margin-top: 44px; width: 0; height: 2px; background: var(--tan); }
+      #e3 { margin-top: 44px; color: var(--cream); font-weight: 700; font-size: 54px; letter-spacing: 0.02em; opacity: 0; }
+      #e4 { margin-top: 90px; color: var(--cream); font-weight: 500; font-size: 36px; opacity: 0; }
+      #stitch { opacity: 1; left: 200px; top: 432px; width: 620px; height: 20px; right: auto; bottom: auto; display: flex; justify-content: space-between; align-items: center; }
+      #stitch .d { width: 26px; height: 6px; border-radius: 3px; background: var(--tan); box-shadow: 0 0 0 2px rgba(0,0,0,0.85), 0 3px 10px rgba(0,0,0,0.6); opacity: 0; }
+      #e2 { border: 3px solid var(--tan); padding: 14px 24px 12px; transform: rotate(-3deg); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0.00" data-duration="17.50" data-width="1080" data-height="1920">
+      <video id="v0" class="clip" src="assets/SPEC_BM_V2_clip01.mp4" muted data-start="0.00" data-duration="3.04" data-media-start="2.0" data-track-index="0"></video>
+      <video id="v1" class="clip" src="assets/SPEC_BM_TOUGHKNIT_clip01.mp4" muted data-start="2.88" data-duration="3.29" data-media-start="0" data-track-index="0"></video>
+      <video id="v2" class="clip" src="assets/SPEC_BM_TOUGHKNIT_clip02.mp4" muted data-start="5.92" data-duration="3.13" data-media-start="0.3" data-track-index="0"></video>
+      <video id="v3" class="clip" src="assets/SPEC_BM_V2_clip02.mp4" muted data-start="8.80" data-duration="3.13" data-media-start="2.05" data-track-index="0"></video>
+      <video id="v4" class="clip" src="assets/SPEC_BM_V2_clip03.mp4" muted data-start="11.68" data-duration="2.40" data-media-start="0.2" data-track-index="0"></video>
+      <div id="c0" class="clip cap" data-start="0.30" data-duration="2.55" data-track-index="1">WHERE'D YOU GET<br/>THAT TEE?</div>
+      <div id="c1" class="clip cap" data-start="3.20" data-duration="2.60" data-track-index="1">GROWN HERE.</div>
+      <div id="c2" class="clip cap" data-start="6.12" data-duration="2.55" data-track-index="1">KNIT IN ONE PIECE.</div>
+      <div id="stitch" class="clip" data-start="6.30" data-duration="3.10" data-track-index="4"><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div><div class="d"></div></div>
+      <div id="c3" class="clip cap" data-start="9.05" data-duration="2.50" data-track-index="1">NO SIDE SEAMS.</div>
+      <div id="c4" class="clip cap" data-start="11.90" data-duration="1.85" data-track-index="1">SEWN IN<br/>LOS ANGELES.</div>
+      <div id="end" class="clip" data-start="13.84" data-duration="3.66" data-track-index="2">
+        <div id="e1">TOUGHKNIT<br/>TUBULAR TEE</div>
+        <div id="e2" data-layout-allow-safe-zone>GROWN &amp; SEWN IN THE USA</div>
+        <div id="erule"></div>
+        <div id="e3">Buck Mason</div>
+        <div id="e4">Shop at buckmason.com</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v0", { scale: 1.0 }, { scale: 1.05, duration: 3.1, ease: "none" }, 0.00);
+      tl.fromTo("#v1", { opacity: 0, xPercent: 6 }, { opacity: 1, xPercent: 0, duration: 0.18, ease: "power2.out" }, 2.86);
+      [["#v2",5.92],["#v4",11.68]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, t));
+      tl.fromTo("#v3", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1.0, duration: 0.3, ease: "power2.out" }, 8.80);
+      [["#c0",0.30],["#c1",3.20],["#c2",6.12],["#c3",9.05],["#c4",11.90]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
+      tl.fromTo("#stitch .d", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.12, stagger: 0.045, ease: "power2.out" }, 6.40);
+      tl.to("#stitch .d", { opacity: 0, y: (i) => 30 + (i % 3) * 18, rotation: (i) => (i % 2 ? 1 : -1) * (25 + (i % 4) * 15), duration: 0.4, stagger: { each: 0.025, from: "center" }, ease: "power2.in" }, 8.62);
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.84);
+      tl.fromTo("#e1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.04);
+      tl.fromTo("#e2", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 14.43);
+      tl.fromTo("#end", { x: 0 }, { keyframes: [{ x: -7, duration: 0.04 }, { x: 5, duration: 0.04 }, { x: -3, duration: 0.04 }, { x: 0, duration: 0.05 }] }, 14.63);
+      tl.to("#erule", { width: 300, duration: 0.6, ease: "power2.inOut" }, 14.63);
+      tl.fromTo("#e3", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 14.93);
+      tl.fromTo("#e4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 14.98);
+      tl.to("#end", { opacity: 0, duration: 0.25 }, 17.25);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

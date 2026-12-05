@@ -1,6 +1,6 @@
 # Buck Mason Toughknit Tubular: v2, people-led ("Mohnton to Mulholland")
 
-Status: prompts for review. Nothing generated yet.
+Status: rendered 2026-12-05 (BuckMason_Toughknit_spec_v2_PEOPLE.mp4). Passenger re-cast (Latino, beard, longer hair) so the two friends read as different people. Clip 1 used from 2.0 s (face drift at 1.5-1.8 s), clip 2 from 2.05 s (door pass). ~248 credits total.
 
 Built with the hub's tools:
 - cinematic-director: commercial playbook (claim + one visible proof), motion budget (one subject action + one camera move + one environmental motion per clip), face clips 3-5 s with no hand action, trim before any melt (failure codes F10 hands, F3 melt).
