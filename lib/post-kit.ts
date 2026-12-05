@@ -64,7 +64,7 @@ export interface ReelPost {
    * The reel's symbol: a still posted to the Instagram grid beside its reel (the grid pairs each reel
    * with its symbol). Caption format: "NNN | TITLE", blank line, two short lines, then #NDCH + up to 2.
    */
-  symbol?: { image: string; caption: string; place?: string; alt_text?: string };
+  symbol?: { image: string; caption: string; place?: string; alt_text?: string; /** Multi-slide symbol (Instagram carousel), in posting order; slide 1 is `image`. */ carousel?: string[] };
   alt_text?: string;
   /** Free-text posting note shown under the status line (e.g. which platforms are a backfill). */
   note?: string;
@@ -272,6 +272,8 @@ function validateSymbol(p: ReelPost, where: string): string[] {
   const tags = lines.at(-1)!.split(/\s+/);
   if (!tags.every((t) => t.startsWith('#')) || tags[0] !== '#NDCH' || tags.length > 3) errs.push(`${where}: symbol caption ends with one hashtag line: #NDCH plus up to 2`);
   if (lines.length - 3 > 3) errs.push(`${where}: symbol caption keeps to two or three short lines`);
+  const c = p.symbol!.carousel;
+  if (c && (c[0] !== p.symbol!.image || c.length < 2 || c.length > 20)) errs.push(`${where}: symbol carousel lists 2-20 slides and starts with symbol.image`);
   return errs;
 }
 
@@ -423,6 +425,7 @@ export function renderPost(p: ReelPost, only?: Platform): string {
       ...(p.hook_reel.first_comment ? ['**First comment (pin it)**', '', '```text', p.hook_reel.first_comment, '```', ''] : []));
   if (p.symbol && (!only || only === 'instagram'))
     out.push(`### Symbol (Instagram grid)`, '', `Image: \`${p.symbol.image}\`${p.symbol.place ? ` · ${p.symbol.place}` : ''} · same location tag as the reel`, '', '**Caption**', '', '```text', p.symbol.caption, '```', '',
+      ...(p.symbol.carousel?.length ? ['**Carousel (in order)**', '', ...p.symbol.carousel.map((f, i) => `${i + 1}. \`${f}\``), ''] : []),
       ...(p.symbol.alt_text ? ['**Alt text**', '', '```text', p.symbol.alt_text, '```', ''] : []));
   if (p.alt_text && !only) out.push('### Alt text', '', '```text', p.alt_text, '```', '');
   return out.join('\n');
