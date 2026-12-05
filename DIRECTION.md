@@ -42,3 +42,23 @@ as eased. `direction-rules.test.ts` checks this on every CI run.
 
 Source: the clipcat.app reel the owner shared 2026-12-03 ("If your Claude AI animation
 looks cheap…"), checked against *The Illusion of Life*.
+
+## Rule 5: presence (no dancing, no soft poses)
+
+Owner asked 2026-12-05 after rejecting the first FREQ 004 render. Binding for every NDCH reel, FREQ and REALMS
+from now on. Enforced in code: `presenceProblems` in `lib/production-rules.ts`, tested in `direction-rules.test.ts`,
+which also runs it on the Shots section of every `freq/tracks/*/TREATMENT.md`.
+
+The brand is grounded, strong and masculine. People on screen move with purpose: walking, running, training,
+working, washing, climbing, standing their ground. Movement can be fast, constant and even psychedelic around them.
+A figure standing still the whole time is not the answer either.
+
+- **Never dancing.** No dancing, swaying, bouncing, grooving, shimmying, twirling or moving the body to the beat for
+  its own sake. When a movement lands on the beat, it's because the work does (a footfall, a strike, a splash).
+  The music drives the light, the world, the particles and the camera.
+- **No soft poses:** hands on the head, hands on the chest or heart, hands on the hips, hugging or holding himself,
+  arms flung wide, head thrown back, gazing up in rapture.
+- **Faces:** a face shown has to hold up at full size. The procedural engine's heads don't, so engine-v2 keeps the
+  hood rule; a lit face goes in only from photoreal footage.
+
+The check flags those words in shot descriptions and prompts. It doesn't rewrite anything; it names the shot.
