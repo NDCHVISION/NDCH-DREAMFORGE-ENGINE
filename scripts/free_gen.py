@@ -31,9 +31,12 @@ SPACES = {
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
+    # Same model through Hugging Face Inference Providers: billed against the account's free monthly
+    # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
+    "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
-FALLBACK = {"music-sao": "music-sao2"}
+FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
 
 
 def first_path(result):
@@ -85,6 +88,16 @@ def main():
             errors, eng = [], engine
             while eng:
                 try:
+                    if eng == "image-flux-api":
+                        from huggingface_hub import InferenceClient
+                        img = InferenceClient(provider="auto", api_key=token).text_to_image(
+                            job["prompt"], model="black-forest-labs/FLUX.1-schnell",
+                            width=job.get("width", 768), height=job.get("height", 1344),
+                            num_inference_steps=job.get("steps", 4), seed=job.get("seed"))
+                        dest = os.path.join(out_dir, label + ".png")
+                        img.save(dest)
+                        entry.update(ok=True, file=os.path.basename(dest), space=SPACES[eng])
+                        break
                     if eng not in clients:
                         clients[eng] = Client(SPACES[eng], token=token, verbose=False)
                     src = run_job(clients[eng], dict(job, engine=eng))

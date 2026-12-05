@@ -1,14 +1,14 @@
 {
-  "id": "spec-bm-pc-music-01",
-  "note": "Free music beds for the Buck Mason Toughknit and Proper Cloth Custom Fit spec ads (spec/buckmason-propercloth).",
+  "id": "spec-bm-circular-01",
+  "note": "Replace the flat-bed knitting shot in the Buck Mason Toughknit spec ad (6.1-8.4 s) with a circular knitting cylinder, rotated in HyperFrames.",
   "jobs": [
-    { "name": "BM_TOUGHKNIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "americana, acoustic guitar, open tuning, brushed snare, upright bass, pedal steel swells, warm, sunlit, dusty, cinematic clothing commercial, instrumental, 84 BPM" },
-    { "name": "BM_TOUGHKNIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Warm modern Americana instrumental, open-tuned acoustic guitar strumming, brushed snare, upright bass, pedal steel swells, sunlit and dusty, 84 BPM" },
-    { "name": "PC_CUSTOMFIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "minimal jazz, muted piano, upright bass, brushed jazz drums, warm cello, refined, confident, luxury menswear commercial, instrumental, 92 BPM" },
-    { "name": "PC_CUSTOMFIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Refined minimal instrumental, muted piano, soft upright bass, light brushed jazz drums, warm cello line, tailored and confident, 92 BPM" }
+    {
+      "name": "BM_circular_knit",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Overhead macro photograph looking straight down into an industrial circular knitting machine cylinder, a ring of hundreds of fine steel latch needles arranged in a perfect circle, thin white cotton yarn feeding in from spools above, fine-gauge white jersey fabric forming a seamless tube descending through the center, warm golden side light, shallow depth of field, textile mill, photorealistic, 9:16"
+    }
   ]
 }
