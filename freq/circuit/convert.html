@@ -13,5 +13,24 @@ window.convert = async (url, clipName) => {
   const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
   return { meshes, bones, clips: clips.map((c) => c.name + ':' + c.duration.toFixed(2)), b64: btoa(s) };
 };
+const baseCache = {};
+async function loadBase(url) {
+  if (baseCache[url]) return baseCache[url];
+  const obj = await new FBXLoader().loadAsync(url);
+  const waits = []; obj.traverse((o) => { if (!o.isMesh) return; for (const m of [].concat(o.material)) for (const k of ['map','normalMap','specularMap','emissiveMap','bumpMap']) { const t = m[k]; if (!t) continue;
+    waits.push(new Promise((res) => { const iv = setInterval(() => { const i2 = t.image; if (i2 && i2.width > 0 && i2.complete !== false) { clearInterval(iv); res(); } }, 50); setTimeout(() => { clearInterval(iv); if (!t.image || !t.image.width) m[k] = null; res(); }, 8000); })); } });
+  await Promise.all(waits); obj.animations = []; return (baseCache[url] = obj);
+}
+// base = skinned character FBX, anim = animation-only FBX of the same character: one GLB with skin + that one clip
+window.convertBind = async (baseUrl, animUrl, clipName) => {
+  const base = await loadBase(baseUrl);
+  const anim = await new FBXLoader().loadAsync(animUrl);
+  const bones = new Set(); base.traverse((o) => { if (o.isBone) bones.add(o.name); });
+  const clip = anim.animations.filter((c) => c.duration > 0.01)[0];
+  clip.tracks = clip.tracks.filter((t) => bones.has(t.name.split('.')[0])); clip.name = clipName;
+  const glb = await new GLTFExporter().parseAsync(base, { binary: true, animations: [clip], onlyVisible: false, maxTextureSize: 1024 });
+  const b = new Uint8Array(glb); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return { tracks: clip.tracks.length, duration: clip.duration.toFixed(2), b64: btoa(s) };
+};
 window.READY = true;
 </script></body></html>
