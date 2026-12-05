@@ -1,14 +1,12 @@
 {
-  "id": "spec-bm-pc-music-01",
-  "note": "Free music beds for the Buck Mason Toughknit and Proper Cloth Custom Fit spec ads (spec/buckmason-propercloth).",
+  "id": "bm-stills-01",
+  "note": "Buck Mason Toughknit spec: replace the man/hands shot with people-free stills animated in HyperFrames (no AI motion, no glitching).",
   "jobs": [
-    { "name": "BM_TOUGHKNIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "americana, acoustic guitar, open tuning, brushed snare, upright bass, pedal steel swells, warm, sunlit, dusty, cinematic clothing commercial, instrumental, 84 BPM" },
-    { "name": "BM_TOUGHKNIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Warm modern Americana instrumental, open-tuned acoustic guitar strumming, brushed snare, upright bass, pedal steel swells, sunlit and dusty, 84 BPM" },
-    { "name": "PC_CUSTOMFIT_ace", "engine": "music-ace", "seconds": 30, "takes": 2,
-      "prompt": "minimal jazz, muted piano, upright bass, brushed jazz drums, warm cello, refined, confident, luxury menswear commercial, instrumental, 92 BPM" },
-    { "name": "PC_CUSTOMFIT_sao", "engine": "music-sao", "seconds": 30, "takes": 1,
-      "prompt": "Refined minimal instrumental, muted piano, soft upright bass, light brushed jazz drums, warm cello line, tailored and confident, 92 BPM" }
+    { "name": "BM_tee_bench_side", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "Close-up of a plain white heavyweight cotton t-shirt laid flat on a weathered oak workbench, the side of the shirt in focus showing one continuous tubular knit with no side seam, warm golden-hour window light raking across the fabric, shallow depth of field, rustic American workshop, editorial product photography, subtle 35mm film grain, no people, no hands, no text, no logos" },
+    { "name": "BM_tee_hanger_window", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "A plain white cotton t-shirt hanging on a simple wooden hanger in front of a tall sunlit window, warm late-afternoon light, dust motes in the air, soft shadows on a plaster wall, minimal American farmhouse interior, editorial menswear photography, vertical composition, no people, no hands, no text, no logos" },
+    { "name": "BM_knit_macro", "engine": "image-flux", "takes": 2, "width": 1088, "height": 1920, "steps": 4,
+      "prompt": "Extreme macro photograph of white cotton jersey knit fabric, interlocking knit loops in sharp detail, warm golden raking light, shallow depth of field, tactile and premium, no text, no people" }
   ]
 }
