@@ -1,4 +1,4 @@
-SPEC_PC_CUSTOM_FIT
+SPEC_BM_TOUGHKNIT
 
-reels/express/stills/SPEC_PC_NOPEOPLE.json
-1,2
+reels/express/stills/SPEC_BM_V2.json
+1,2,3
