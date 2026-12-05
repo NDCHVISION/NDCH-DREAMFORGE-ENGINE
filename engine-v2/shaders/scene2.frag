@@ -171,6 +171,62 @@ float sdHead(vec3 p, out float m){
   return d;
 }
 
+#ifdef SOV
+// Sovereign cowl: roomy, a brim pulled forward over the brow, and a peak at the top-back that breaks the
+// head's outline into a point (reads as a hooded man at thumbnail size, not an egg)
+float sdHood(vec3 p, out float trim){
+  vec3 q = vec3(dot(p-hoodO,hoodR), dot(p-hoodO,hoodU), dot(p-hoodO,hoodF));
+  float k = hoodK;
+  vec3 rad = vec3(0.120 + 0.02*k, 0.150*(1.0 - 0.45*k), 0.150*(1.0 - 0.45*k));
+  vec3 qq = q - vec3(0.0, 0.012 - 0.03*k, -0.020);
+  qq.z -= 0.045*smoothstep(0.0, 0.12, q.y)*smoothstep(-0.02, 0.10, q.z)*(1.0 - k);   // brim overhang
+  qq.x *= 1.0 - 0.32*smoothstep(0.02, -0.14, q.y);                                   // flares onto the shoulders
+  float e = sdEllipsoid(qq, rad);
+  vec3 tA = vec3(0.0, 0.06, -0.05), tB = vec3(0.0, 0.150 - 0.11*k, -0.215 + 0.07*k);
+  e = smin(e, sdRCone(q, tA, tB, 0.088, 0.012), 0.050);                               // soft crown point, leaning back
+  float shell = abs(e) - 0.012;
+  float cut = sdEllipsoid(q - vec3(0.0, -0.050, 0.165), vec3(0.078, 0.118, 0.100));
+  float d = max(shell, -cut);
+  float bottom = q.y + 0.12 + 0.13*smoothstep(0.0, -0.13, q.z);
+  d = max(d, -bottom);
+  d += 0.003*sin(atan(q.x, -q.z)*4.0 + q.y*10.0)*smoothstep(-0.02, -0.12, q.z);
+  trim = 0.0;
+  return d;
+}
+// Sovereign mantle: a heavy cloak from the shoulders to the hem, open at the front. It carries the shoulder
+// line out past the arms and falls in a few large folds that swing with the coat.
+float sdMantle(vec3 p){
+  // upper part: the cloak lies over the shoulders and upper arms, so it follows their real slope
+  vec3 yoke = jNeck - bU*0.035;                             // cloth rests on the trapezius, then slopes to the shoulder caps
+  float up = min(sdCapsule(p, yoke, jShL - bU*0.012, 0.072), sdCapsule(p, yoke, jShR - bU*0.012, 0.072));
+  up = smin(up, sdCapsule(p, jShL, mix(jShL, jElL, 0.75), 0.078), 0.05);
+  up = smin(up, sdCapsule(p, jShR, mix(jShR, jElR, 0.75), 0.078), 0.05);
+  vec3 cq = p - (jChest - bU*0.03);
+  up = smin(up, sdEllipsoid(vec3(dot(cq,bR), dot(cq,bU), dot(cq,bF)), vec3(0.175, 0.160, 0.130)), 0.06);
+  // lower part: the fall from the shoulder blades to the hem, a little wider at the hem, a few big folds
+  vec3 top = jNeck - bU*0.010;
+  vec3 ax = jHem - top; float L = length(ax); ax /= L;
+  vec3 rr = normalize(bR - ax*dot(bR, ax));
+  vec3 ff = normalize(bF - ax*dot(bF, ax));
+  vec3 d = p - top;
+  float y = dot(d, ax), x = dot(d, rr), z = dot(d, ff);
+  float Lm = L*0.98;
+  float h = clamp(y/Lm, 0.0, 1.0);
+  float ang = atan(x, z);                                   // 0 = straight ahead
+  float sw = (0.6 + 1.6*flutter)*time*0.35;
+  float rad = 0.080 + 0.125*smoothstep(0.0, 0.17, h) + 0.120*h;   // slopes off the neck like a cape, wider at the hem
+  rad += (0.030 + 0.014*flutter)*h*h*sin(ang*3.0 + 1.3 + sw) + 0.010*h*sin(ang*5.0 + 0.4 - sw*0.7);
+  rad += 0.008*h*vnoise(vec3(ang*2.0, h*3.0, time*0.5));
+  float lo = length(vec2(x, z/0.72)) - rad;
+  lo = max(lo, max(0.03 - y, y - Lm));
+  float body = smin(up, lo, 0.09);
+  float shell = abs(body) - 0.012;
+  float rq = length(vec2(x, z));
+  float gap = (0.40 + 0.32*h) - abs(ang);                   // > 0 inside the front opening
+  gap -= 0.25*(1.0 - smoothstep(0.03, 0.10, y));           // closed across the collarbone line (smooth, no step)
+  return max(shell, min(gap*rq, 0.25))*0.75;
+}
+#else
 float sdHood(vec3 p, out float trim){
   vec3 q = vec3(dot(p-hoodO,hoodR), dot(p-hoodO,hoodU), dot(p-hoodO,hoodF));
   // cowl that hugs the skull, overhangs the brow, falls wide onto the shoulders;
@@ -190,6 +246,7 @@ float sdHood(vec3 p, out float trim){
   trim = 0.0;
   return d;
 }
+#endif
 
 float sdSkirt(vec3 p){
   vec3 waist = jPel + bU*0.07;
@@ -253,11 +310,19 @@ float sdFigure(vec3 p, out float m){
   float boots = min(sdRCone(p, jAnkL, jToeL, 0.052, 0.042), sdRCone(p, jAnkR, jToeR, 0.052, 0.042));
   legs = smin(legs, boots, 0.03);
   // coat: torso, shoulders, collar, skirt, sleeves
+#ifdef SOV
+  float torso = sdRCone(p, jPel + bU*0.02, jChest - bU*0.04, 0.116, 0.150);          // narrow waist, broad chest
+  vec3 cq = p - (jChest - bU*0.03);
+  float chestE = sdEllipsoid(vec3(dot(cq,bR), dot(cq,bU), dot(cq,bF)), vec3(0.150, 0.140, 0.104));
+  torso = smin(torso, chestE, 0.04);
+  torso = smin(torso, sdCapsule(p, jShL, jShR, 0.050), 0.045);                         // a clean shoulder line
+#else
   float torso = sdRCone(p, jPel + bU*0.02, jChest - bU*0.04, 0.140, 0.150);
   vec3 cq = p - (jChest - bU*0.05);
   float chestE = sdEllipsoid(vec3(dot(cq,bR), dot(cq,bU), dot(cq,bF)), vec3(0.158, 0.165, 0.118));
   torso = smin(torso, chestE, 0.06);
   torso = smin(torso, sdCapsule(p, jShL, jShR, 0.058), 0.09);
+#endif
   torso = smin(torso, sdRCone(p, jChest, jNeck + bU*0.02, 0.12, 0.075), 0.05);
   float coat = smin(torso, sdSkirt(p), 0.05);
   // open V collar: the coat parts at the throat to show the chest and the chain
@@ -269,6 +334,9 @@ float sdFigure(vec3 p, out float m){
   vec3 wL = jHaL + normalize(jElL - jHaL)*0.06, wR = jHaR + normalize(jElR - jHaR)*0.06;
   sleeves = min(sleeves, min(sdRCone(p, jElL, wL, 0.056, 0.050), sdRCone(p, jElR, wR, 0.056, 0.050)));
   coat = smin(coat, sleeves, 0.035);
+#ifdef SOV
+  coat = min(coat, sdMantle(p));
+#endif
   // hands
   vec3 dL = normalize(jHaL - jElL), dR = normalize(jHaR - jElR);
   float hands = min(sdHand(p, wL - dL*0.006, dL), sdHand(p, wR - dR*0.006, dR));
@@ -349,6 +417,9 @@ float map(vec3 p, out float mat){
   float sh  = max(length(p.xz)-R, -p.y);
   float inner = smin(tun, sh, 0.35);
   float d = -inner;
+#ifdef SOV
+  d = max(d, p.y - 19.0);        // the tower wall ends under the lantern; above it is open night (no far noise islands)
+#endif
   float rr = length(p.xz);
   vec2 bq = (rr > R-0.6) ? vec2(atan(p.z,p.x)*R, p.y) : vec2(p.z + p.x, p.y);
   float g = bricks(bq, vec2(0.9,0.42));
@@ -363,6 +434,9 @@ float map(vec3 p, out float mat){
   float fm; float f = sdFigure(p, fm);
   if (f < d){ d = f; mat = fm; }
   float sg; float st = sdStairs(p, sg);
+#ifdef DBG_NOSTAIR
+  st = 1e5;
+#endif
   if (st < d){ d = st; mat = 8.0; }
   return d;
 }
@@ -429,9 +503,17 @@ float ringGlow(int k){
   return 2.6*exp(-dt*5.0) + 0.35;
 }
 
+#ifdef SOV
+// Sovereign (REALMS 002): gold only where the lamp lands, violet night everywhere else
+vec3 GOLD = vec3(1.0, 0.60, 0.20);
+vec3 BEAM = vec3(1.0, 0.76, 0.44);
+vec3 STAIRC = vec3(1.0, 0.70, 0.34);
+vec3 VIOLET = vec3(0.085, 0.050, 0.150);
+#else
 vec3 GOLD = vec3(1.0, 0.62, 0.22);
 vec3 BEAM = vec3(1.0, 0.80, 0.55);
 vec3 STAIRC = vec3(1.0, 0.74, 0.40);
+#endif
 
 vec3 stairLight(vec3 p, vec3 n){
   vec3 acc = vec3(0.0);
@@ -466,7 +548,11 @@ void main(){
   float tEnd = hit ? t : 140.0;
 
   vec3 col = vec3(0.0);
+#ifdef SOV
+  vec3 tealAmb = VIOLET*1.35;
+#else
   vec3 tealAmb = vec3(0.10, 0.16, 0.20);
+#endif
   if (hit){
     vec3 p = ro + rd*t;
     vec3 n = calcNormal(p);
@@ -485,12 +571,19 @@ void main(){
       float tw = sin((dot(p, bR) + dot(p, bU))*1900.0 + 3.0*vnoise(p*300.0));
       n = normalize(n + (bR - bU)*0.06*tw);
       // soft folds and creases at the bends
+#ifdef SOV
+      // long vertical drape folds (smooth gradient, no blocky cells)
+      vec3 fp = vec3(p.x*9.0, p.y*2.2, p.z*9.0); float f0 = fbm3(fp);
+      vec3 fg = vec3(fbm3(fp + vec3(0.12,0,0)) - f0, 0.0, fbm3(fp + vec3(0,0,0.12)) - f0)*4.0;
+      n = normalize(n - (fg - n*dot(fg, n))*0.55);
+#else
       vec3 fp = p*16.0; float f0 = vnoise(fp);
       vec3 fg = vec3(vnoise(fp + vec3(0.6,0,0)) - f0, vnoise(fp + vec3(0,0.6,0)) - f0, vnoise(fp + vec3(0,0,0.6)) - f0);
 #ifdef LOOK3
       n = normalize(n - (fg - n*dot(fg, n))*0.28);          // v3: smooth cloth, no blotches
 #else
       n = normalize(n - (fg - n*dot(fg, n))*0.9);
+#endif
 #endif
       // front placket seam and three horn buttons below the open collar
       vec3 cb0 = p - jNeck; vec3 cb = vec3(dot(cb0,bR), dot(cb0,bU), dot(cb0,bF));
@@ -522,8 +615,15 @@ void main(){
       alb *= 1.0 - 0.35*chip;
       vec3 gp = p*45.0; float g0 = vnoise(gp);
       vec3 gg = vec3(vnoise(gp + vec3(0.5,0,0)) - g0, vnoise(gp + vec3(0,0.5,0)) - g0, vnoise(gp + vec3(0,0,0.5)) - g0);
+#ifdef SOV
+      n = normalize(n - (gg - n*dot(gg, n))*0.5*smoothstep(30.0, 10.0, t));   // grain fades with distance: no aliasing squiggles far up the shaft
+#else
       n = normalize(n - (gg - n*dot(gg, n))*0.5);
+#endif
     }
+#ifdef SOV
+    if (mat == 0.0 || mat == 4.0) alb *= vec3(0.70, 0.68, 0.92);
+#endif
     if (mat == 6.0){ alb = vec3(0.028, 0.027, 0.028); }
     vec3 fq = vec3(dot(p-jHead,hR), dot(p-jHead,hU), dot(p-jHead,hF));   // head-local point
     float onFace = (mat == 3.0 || mat == 9.0) ? smoothstep(0.16, 0.12, length(fq)) : 0.0;
@@ -624,6 +724,13 @@ void main(){
       // rim from the column behind/above + velvet sheen on wool
       float fr = pow(1.0 - max(dot(n, v), 0.0), 3.0);
       float rim = fr*(0.35 + 0.65*max(n.y, 0.0));
+#ifdef SOV
+      // backlit edge only: a thin rim where the surface turns away and faces the lamp, not a glow all round
+      float fr5 = pow(1.0 - max(dot(n, v), 0.0), 5.0);
+      float back = smoothstep(-0.2, 0.6, dot(-v, LDIR) + 0.35*max(n.y, 0.0));
+      col += BEAM*beamI*fr5*back*(mat == 3.0 ? 0.6 : 2.2)*max(bm, 0.3)*mix(0.5, 1.0, sh)*ao*ao;   // ao: no glowing wire in creases
+      col += VIOLET*0.35*fr*(1.0 - back);                       // cool violet edge on the side away from the lamp
+#else
       col += BEAM*beamI*rim*(mat == 3.0 ? 0.55 : 0.45)*max(bm, 0.35)*mix(0.4, 1.0, sh);
 #ifdef LOOK3
       // v3: crisp gold edge light so the silhouette reads at phone size, cool fill in the shadows
@@ -633,10 +740,18 @@ void main(){
       col += GOLD*beamI*edge*toLight*(mat == 2.0 || mat == 6.0 || mat == 5.0 ? 1.1 : 0.45)*max(bm, 0.45);
       col += alb*vec3(0.22, 0.36, 0.60)*0.30*(1.0 - max(ndl, 0.0));
 #endif
+#endif
       // warm bounce off the lit floor onto the underside (face when looking up)
       float under = max(-n.y, 0.0)*0.8 + 0.08;
+#ifdef SOV
+      col += alb*vec3(0.9, 0.62, 0.38)*beamI*under*(mat == 3.0 ? 0.30 : 0.08)*smoothstep(3.0, 0.5, p.y);
+#else
       col += alb*vec3(0.9, 0.62, 0.38)*beamI*under*(mat == 3.0 ? 0.40 : 0.22)*smoothstep(3.0, 0.5, p.y);
+#endif
       if (mat == 3.0 || mat == 9.0 || mat == 10.0){   // soft frontal bounce, as a reflector card would give
+#ifdef SOV
+        col *= 0.18;   // face stays deep inside the hood (under 2%): the seeker is a silhouette, not a portrait
+#endif
         col += alb*vec3(0.95, 0.78, 0.62)*BEAM*beamI*pow(max(dot(n, v), 0.0), 1.5)*0.20;
       }
       if (mat == 7.0){                  // waves catch a sheen along each ridge
@@ -684,8 +799,17 @@ void main(){
     vec3 lp = vec3(0.0, 1.6, 0.0);
     vec3 lv = lp - p; float ld = length(lv); lv /= ld;
     float spill = max(dot(n, lv), 0.0) / (1.0 + 0.09*ld*ld);
+#ifdef SOV
+    // bounce off the old stone reads cool: the lamp's gold stays in the beam, the tower falls to violet night
+    col += alb * mix(BEAM, vec3(0.62, 0.48, 0.95), 0.55) * beamI * spill * (fig ? 0.5 : 0.65) * step(0.0, p.z - 0.5*R);
+#else
     col += alb * BEAM * beamI * spill * (fig ? 0.9 : 1.6) * step(0.0, p.z - 0.5*R);
+#endif
+#ifdef SOV
+    col += alb * tealAmb * (0.35 + 0.65*max(n.y*0.5+0.5, 0.0)) * ao * (fig ? 0.9 : 2.4);   // moonlit night fill
+#else
     col += alb * tealAmb * (0.25 + 0.75*max(n.y*0.5+0.5, 0.0)) * ao * (fig ? 0.55 : 0.35);
+#endif
     col *= mix(1.0, ao, 0.85) * cav;
 
     if (mat == 4.0){
@@ -698,7 +822,11 @@ void main(){
       float near = exp(-0.06*max(rr - 2.0, 0.0)) * exp(-0.025*max(p.z, 0.0));
       float drive = 0.06 + 0.55*vocal + 0.45*kick;
       float camFade = smoothstep(1.5, 5.0, length(p - camPos));
-      col += GOLD * vv * drive * near * camFade * 1.3;
+      float vfade = 1.0;
+#ifdef SOV
+      vfade = smoothstep(2.5, 0.4, p.y);   // gold veins stay on the floor: none up the shaft wall
+#endif
+      col += GOLD * vv * drive * near * camFade * 1.3 * vfade;
     }
     if (mat == 1.0){
       int k = ringIndex(p.y);
@@ -715,6 +843,9 @@ void main(){
       float sg; vec3 l = stairLocal(p, sg);
       float e = max(abs(l.x)/0.165, abs(l.z)/0.135);
       float rim = smoothstep(0.80, 0.98, e) + 0.6*smoothstep(0.004, 0.016, abs(l.y));
+#ifdef SOV
+      rim *= mix(0.15, 1.0, step(0.0, l.y));        // undersides seen from below stay dark: no gold scribbles up the shaft
+#endif
       float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);
       float inset = smoothstep(0.022, 0.0, abs(e - 0.70))*step(0.0, l.y);                 // engraved inner frame
       float ang8 = atan(l.z, l.x);
@@ -724,8 +855,42 @@ void main(){
     }
   } else {
     float upv = max(rd.y, 0.0);
+#ifdef SOV
+    // night sky over the open shaft: deep violet, a few cold stars
+    col = mix(VIOLET*0.10, VIOLET*0.35, upv);
+    vec2 suv = rd.xz/max(rd.y, 0.05)*90.0; vec2 sc = floor(suv);
+    float star = step(0.9965, h21(sc))*smoothstep(0.22, 0.0, length(fract(suv) - 0.5));
+    col += vec3(0.75, 0.70, 1.0)*star*0.6*smoothstep(0.5, 0.9, upv);
+#else
     col = mix(vec3(0.02), BEAM*3.0, smoothstep(0.80, 0.99, upv)) * beamI;
+#endif
   }
+#ifdef SOV
+  // the lighthouse lamp that crowns the shaft: a Fresnel lens seen from below, a dark gallery ring
+  // around it, a wide halo, and one slow sweep of the beam turning
+  vec3 lampG = vec3(0.0);
+  {
+    const vec3 LC = vec3(0.0, 21.0, 0.0);
+    const float RL = 0.55;
+    float lt = dot(LC - ro, rd);
+    if (lt > 0.0){
+      vec3 q = ro + rd*lt - LC;
+      float d = length(q);
+      float ang = atan(q.z, q.x);
+      float seen = (!hit || t > lt) ? 1.0 : 0.0;                    // the lamp itself only where nothing is in front
+      float core = smoothstep(RL, RL*0.94, d);
+      float lens = 0.55 + 0.45*pow(0.5 + 0.5*cos(d*58.0), 2.0);     // concentric Fresnel prism rings
+      float hot = exp(-d*d*28.0);                                    // the bulb behind the lens
+      float gallery = smoothstep(0.035, 0.0, abs(d - RL*1.18) - 0.035);  // iron walkway ring around the lantern
+      float halo = 0.9*exp(-d*2.2) + 0.18*exp(-d*0.38);
+      float sweep = pow(0.5 + 0.5*cos(ang - time*0.55), 16.0)*exp(-d*0.28)*smoothstep(RL, RL*1.8, d);
+      vec3 hotC = mix(BEAM, vec3(1.0, 0.95, 0.86), 0.6);
+      lampG  = seen*(hotC*(core*lens*2.6 + hot*14.0) + BEAM*(halo*(1.0 - 0.9*gallery)*1.6 + sweep*1.3)*(1.0 - core));
+      lampG += (1.0 - seen)*BEAM*(0.22*exp(-d*0.9) + sweep*0.25);  // glare and the sweep still read over the wall
+      lampG *= beamI*(1.0 + 0.25*kick);
+    }
+  }
+#endif
 
   // ---------- volumetric fog + light column ----------
   float maxT = min(tEnd, 90.0);
@@ -742,9 +907,15 @@ void main(){
     float bm = beamMask(p)*figFogShadow(p);
     float rr = length(p.xz);
     float inShaft = smoothstep(R+0.3, R-0.5, rr);
+#ifdef SOV
+    vec3 li = BEAM*beamI*(bm*1.7) + BEAM*beamI*0.006*inShaft;
+    li += BEAM*beamI*0.03*exp(-0.22*max(p.z, 0.0))*step(0.0, p.z);
+    li += VIOLET*0.30;
+#else
     vec3 li = BEAM*beamI*(bm*1.15) + BEAM*beamI*0.012*inShaft;
     li += BEAM*beamI*0.12*exp(-0.16*max(p.z, 0.0))*step(0.0, p.z);
     li += tealAmb*0.10;
+#endif
     // stair glow haze
     for (int k = 0; k < 14; k++){
       if (stairG[k] < 0.01) continue;
@@ -753,12 +924,26 @@ void main(){
     }
     // fine dust drifting through the beam
     float mote = pow(vnoise(p*55.0 + vec3(0.0, -time*0.35, time*0.2)), 18.0);
+#ifdef SOV
+    li += BEAM*beamI*bm*mote*9.0*exp(-s*0.15);   // dust only near the lens: far along the column it streaks into gold scribbles
+#else
     li += BEAM*beamI*bm*mote*9.0;
+#endif
     scat += trans*dens*li*dt;
     trans *= exp(-dens*dt*0.55);
   }
   col = col*trans + scat;
+#ifdef SOV
+  col += lampG*trans;
+#endif
 
   col += BEAM*flash*3.5*(0.6 + 0.4*max(rd.y, 0.0));
+#ifdef SOV
+#ifdef NANDEBUG
+  if (any(isnan(col)) || any(isinf(col))) col = vec3(50.0, 0.0, 50.0);
+#else
+  if (any(isnan(col)) || any(isinf(col))) col = vec3(0.0);   // never let one bad sample bloom into a block
+#endif
+#endif
   fragColor = vec4(col, hit ? dot(rd*t, camFwd) : 140.0);
 }

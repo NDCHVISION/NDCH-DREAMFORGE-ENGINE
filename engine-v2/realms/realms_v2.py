@@ -29,6 +29,19 @@ TRACKS = {
         short=(211.0, 270.0, 1.5),          # DUET_ORDERS.md: 3:31 to 4:30, 1.5 s fade
         hook_bars=(83, 89),                 # final chorus "This is abundance ... ring the bell", 6 bars, loops
     ),
+    '002_SOVEREIGN': dict(
+        number='002', title='SOVEREIGN', subtitle='I AM SOVEREIGN', key='sovereign',
+        stem='REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural',
+        cut3m=(165.8, 323.2, 0.0),          # DUET_ORDERS.md: 2:45.8 to the end, the song ends on its own hush
+        short=(236.0, 292.0, 1.5),          # DUET_ORDERS.md: 3:56 to 4:52, 1.5 s fade just before "I choose"
+        # final chorus "I am sovereign, I am steady ... Hold the lamp and let it burn": 5 bars that start one beat
+        # early so the pickup "I am" is in; both ends sit on beat 4, so it still loops on the same point of the bar
+        hook_at=(263.36, 281.20), hook_pickup_beats=1,
+        mark='gold',                        # DUET_ORDERS.md: dark night-sea song, gold holds throughout
+        bpm_hint=68,                        # the beat tracker reads 134 (double time) without it
+        grid='song',                        # its bar 1 sits one beat early on this song; use the checked grid in mv/song.json
+        scene_bars=4,                       # 4 bars at 67 BPM = 14.3 s, the act's own pace (8 bars would run it at x0.62)
+    ),
 }
 ROLES = ('youtube', 'vertical', 'cut3m', 'short', 'hook')
 
@@ -59,16 +72,20 @@ def prep(track):
     T = TRACKS[track]; nnn, tdir, work, master = paths(track)
     prepd = os.path.join(work, 'prep')
     if not os.path.exists(os.path.join(prepd, 'env.json')):
-        sh([sys.executable, os.path.join(V2, 'songprep', 'songprep.py'), master, prepd])
+        sh([sys.executable, os.path.join(V2, 'songprep', 'songprep.py'), master, prepd]
+           + (['--bpm-hint', str(T['bpm_hint'])] if 'bpm_hint' in T else []))
     sm = json.load(open(os.path.join(prepd, 'songmap.json')))
     song = json.load(open(os.path.join(tdir, 'mv', 'song.json')))
     # captions: the checked word timing V1 used (mv/song.json), in songmap form
     sm['lines'] = [dict(text=l['text'], start=l['start'], end=l['end'], how='sung',
                         words=[dict(w=w['w'], start=w['start'], end=w['end']) for w in l['words']]) for l in song['lines']]
+    if T.get('grid') == 'song':   # the checked beat grid V1 used (mv/song.json) in place of the tracker's
+        sm.update(bpm=song['bpm'], beats=song['beats'], downbeats=song['downbeats'])
     json.dump(sm, open(os.path.join(work, 'songmap.json'), 'w'))
-    # scenes: one ascent per 8 bars, cut on the downbeat; the first runs from frame 0 so the hook starts on frame one
+    # scenes: one ascent per 8 bars (scene_bars), cut on the downbeat; the first runs from frame 0 so the hook starts on frame one
     d = sm['downbeats']; dur = sm['duration']; lead = 0.07
-    starts = [0.0] + [d[i] - lead for i in range(8, len(d) - 4, 8)]
+    nb = T.get('scene_bars', 8)
+    starts = [0.0] + [d[i] - lead for i in range(nb, len(d) - nb // 2, nb)]
     ends = starts[1:] + [dur]
     scenes = [dict({'from': round(a, 3), 'to': round(b, 3), 'act': 'ascent'}, markers=[round(x, 4) for x in scene_markers(a, b)])
               for a, b in zip(starts, ends)]
@@ -77,7 +94,11 @@ def prep(track):
     import episode
     episode.Episode(os.path.join(work, 'episode.json')).report()
     # hook window: whole bars, so it loops on the bar line
-    hb = T['hook_bars']; hook = (d[hb[0]] - lead, d[hb[1]] - lead)
+    if 'hook_at' in T:   # bar lines nearest the given times, less the pickup beats
+        near = lambda t: min(d, key=lambda x: abs(x - t)); pick = T.get('hook_pickup_beats', 0) * 60.0 / sm['bpm']
+        hook = (near(T['hook_at'][0]) - pick - lead, near(T['hook_at'][1]) - pick - lead)
+    else:
+        hb = T['hook_bars']; hook = (d[hb[0]] - lead, d[hb[1]] - lead)
     json.dump(dict(hook=hook, cut3m=T['cut3m'], short=T['short']), open(os.path.join(work, 'windows.json'), 'w'))
     # captions (linecaptions.py, REALMS style)
     cap = os.path.join(work, 'captions')
@@ -86,9 +107,9 @@ def prep(track):
         '--title', T['title'], '--subtitle', T['subtitle'], '--key', T['key'], '--title-card', '4.2', '--no-opener',
         '--cut3m', f"{T['cut3m'][0]}:{T['cut3m'][1] - T['cut3m'][0]}", '--short', f"{T['short'][0]}:{T['short'][1] - T['short'][0]}",
         '--hook-clip', f'{hook[0]:.3f}:{hook[1] - hook[0]:.3f}'])
-    # watermarks: cream flat mark, 80 px, 80 % opacity, top right inside the safe area
+    # watermarks: flat mark (cream unless the track says gold), 80 px, 80 % opacity, top right inside the safe area
     from PIL import Image
-    mark = Image.open(os.path.join(ROOT, 'assets', 'brand', 'flat', 'ndch_mark_flat_cream_512.png')).convert('RGBA')
+    mark = Image.open(os.path.join(ROOT, 'assets', 'brand', 'flat', f"ndch_mark_flat_{T.get('mark', 'cream')}_512.png")).convert('RGBA')
     mark = mark.resize((80, round(80 * mark.height / mark.width)), Image.LANCZOS)
     a = mark.split()[3].point(lambda v: round(v * 0.8)); mark.putalpha(a)
     for name, (w, h), (x, y) in (('vertical', (1080, 1920), (1080 - 80 - 64, 150)), ('youtube', (1920, 1080), (1920 - 80 - 72, 60))):
@@ -108,6 +129,8 @@ def finish(track, role):
     T = TRACKS[track]; nnn, tdir, work, master = paths(track)
     realm = json.load(open(os.path.join(tdir, 'mv', 'realm.json')))
     gain = realm.get('release', {}).get('gainDb', 0.0)
+    if role == 'hook':   # realm.json release.hook.gainDb: extra trim on the hook (the loud final chorus), added to the release gain
+        gain += realm.get('release', {}).get('hook', {}).get('gainDb', 0.0)
     win = json.load(open(os.path.join(work, 'windows.json')))
     night = realm.get('palette', {}).get('night', '#1A1A1A').replace('#', '0x')
     wav = release_wav(track)
