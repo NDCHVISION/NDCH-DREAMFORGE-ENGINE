@@ -22,5 +22,5 @@ Sent, awaiting reply · Followed up · Replied · Call booked · Pilot won · Pa
 - Pitch as Meta test creative, not as an agency: product-only versions to test against the brand's current ads, flat fee (about $400-600 for 5 versions: 3 openings, a 6s cut, a 4:5 cut), their numbers decide.
 - Route to people, not support inboxes: growth/digital lead (owns Meta ads) plus a creative or founder-level contact.
 - Connect note first ("Want the link?"); send the Drive link only after they accept. Free LinkedIn allows about 3-5 personalized invites a month, so spend them on the warmest leads.
-- No people or hands on screen unless the AI renders them flawlessly; animated stills of the product never glitch.
+- People sell the ad: product-only reads flat. Keep people, and design around AI weak spots: frame chest-up or head-up, keep hands out of frame or in gloves/pockets, split face shots and hand inserts into separate 3-4 s clips, one action + one camera move + one environmental motion per clip (cinematic-director), trim before any melt. Animated product stills are the fallback for inserts, not the whole ad.
 - Verify every on-screen claim against the brand's own site before sending.
