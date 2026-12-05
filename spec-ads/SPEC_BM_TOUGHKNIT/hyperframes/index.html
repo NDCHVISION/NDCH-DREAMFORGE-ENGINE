@@ -29,8 +29,10 @@
     <div id="root" data-composition-id="main" data-start="0.00" data-duration="17.50" data-width="1080" data-height="1920">
       <video id="v1" class="clip" src="assets/SPEC_BM_TOUGHKNIT_clip01.mp4" muted data-start="0.00" data-duration="3.34" data-media-start="0" data-track-index="0"></video>
       <video id="v2" class="clip" src="assets/SPEC_BM_TOUGHKNIT_clip02.mp4" muted data-start="3.04" data-duration="3.90" data-media-start="0.3" data-track-index="0"></video>
-      <video id="v3" class="clip" src="assets/c3a.mp4" muted data-start="6.64" data-duration="1.44" data-media-start="0" data-track-index="0"></video>
-      <video id="v3b" class="clip" src="assets/c3b.mp4" muted data-start="8.08" data-duration="3.88" data-media-start="0" data-track-index="0"></video>
+      <div id="v3" class="clip" data-start="6.64" data-duration="5.34" data-track-index="0" style="overflow:hidden">
+        <img id="v3img" src="assets/BM_tee_hanger.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:52% 8%" />
+        <div id="v3sweep" style="position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 40%,rgba(255,226,170,0.22) 50%,transparent 60%);mix-blend-mode:screen"></div>
+      </div>
       <video id="v4" class="clip" src="assets/c4slow.mp4" muted data-start="11.68" data-duration="2.16" data-media-start="0" data-track-index="0"></video>
       <div id="c1" class="clip cap" data-start="0.27" data-duration="2.68" data-track-index="1">GROWN HERE.</div>
       <div id="c2" class="clip cap" data-start="3.25" data-duration="3.28" data-track-index="1">KNIT IN ONE PIECE.</div>
@@ -52,6 +54,8 @@
       [["#c1",0.27],["#c2",3.25],["#c3",7.09]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
       tl.fromTo("#stitch .d", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.12, stagger: 0.045, ease: "power2.out" }, 3.52);
       tl.to("#stitch .d", { opacity: 0, y: (i) => 30 + (i % 3) * 18, rotation: (i) => (i % 2 ? 1 : -1) * (25 + (i % 4) * 15), duration: 0.4, stagger: { each: 0.025, from: "center" }, ease: "power2.in" }, 6.27);
+      tl.fromTo("#v3img", { scale: 1.0, rotation: -0.5, y: 0 }, { scale: 1.13, rotation: 0.5, y: -18, duration: 5.34, ease: "sine.inOut" }, 6.64);
+      tl.fromTo("#v3sweep", { xPercent: -60 }, { xPercent: 60, duration: 5.0, ease: "power1.inOut" }, 6.64);
       tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.84);
       tl.fromTo("#e1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 14.04);
       tl.fromTo("#e2", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 14.43);
