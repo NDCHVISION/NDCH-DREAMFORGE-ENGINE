@@ -1,0 +1,13 @@
+{
+  "id": "SPEC_BM_V2",
+  "lines": [
+    {"name": "Q_passenger_Liam", "voice": "Liam", "text": "Yo... where'd you get that tee?", "stability": 0.4, "style": 0.45},
+    {"name": "Q_passenger_Will", "voice": "Will", "text": "Yo... where'd you get that tee?", "stability": 0.4, "style": 0.45},
+    {"name": "A1_driver_Chris", "voice": "Chris", "text": "Cotton grown right here. Knit in one piece, out in Pennsylvania.", "stability": 0.45, "style": 0.35},
+    {"name": "A1_driver_Eric", "voice": "Eric", "text": "Cotton grown right here. Knit in one piece, out in Pennsylvania.", "stability": 0.45, "style": 0.35},
+    {"name": "A2_driver_Chris", "voice": "Chris", "text": "No side seams.", "stability": 0.45, "style": 0.35},
+    {"name": "A2_driver_Eric", "voice": "Eric", "text": "No side seams.", "stability": 0.45, "style": 0.35},
+    {"name": "A3_driver_Chris", "voice": "Chris", "text": "Sewn in L.A.", "stability": 0.45, "style": 0.4},
+    {"name": "A3_driver_Eric", "voice": "Eric", "text": "Sewn in L.A.", "stability": 0.45, "style": 0.4}
+  ]
+}
