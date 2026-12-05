@@ -71,7 +71,7 @@ export interface ReelPost {
   /** `search`: other names to try, in order, when an app's location search doesn't list `name` (TikTok's China data is thin). */
   location: { name: string; why: string; search?: string[] };
   /** 'freq' for NDCH FREQ (posts/freq/), 'realms' for NDCH REALMS (posts/realms/); omitted for the DreamForge reels (posts/reels/). */
-  series?: 'freq' | 'realms';
+  series?: 'freq' | 'realms' | 'artifact';
   /** FREQ and REALMS: the binaural bed under the song (lib/binaural.ts). Required from FREQ 002 on and for every REALMS track. */
   binaural?: TrackBinaural;
   /** REALMS: the GitHub release that holds this track's upload files (they never go into git). */
@@ -86,17 +86,20 @@ export interface ReelPost {
 }
 
 /** Number as printed in titles: "026" for a reel, "FREQ 001" for a FREQ track, "REALMS 004" for a REALMS track. */
-export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.series === 'realms' ? `REALMS ${p.posting}` : p.posting);
+export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.series === 'realms' ? `REALMS ${p.posting}` : p.series === 'artifact' ? `ARTIFACT ${p.posting}` : p.posting);
 /** FREQ posts to YouTube and Instagram for now; REALMS also cuts for TikTok and Facebook; LinkedIn is optional for both. */
-const REQUIRED: Record<'reel' | 'freq' | 'realms', readonly Platform[]> = {
+const REQUIRED: Record<'reel' | 'freq' | 'realms' | 'artifact', readonly Platform[]> = {
   reel: PLATFORMS,
   freq: ['youtube', 'instagram'],
   realms: ['youtube', 'instagram', 'tiktok', 'facebook'],
+  /** Dreamforge artifacts: still images (single or carousel) on the Instagram grid; other platforms optional. */
+  artifact: ['instagram'],
 };
 
 export const POSTS_DIR = join(process.cwd(), 'posts', 'reels');
 export const FREQ_DIR = join(process.cwd(), 'posts', 'freq');
 export const REALMS_DIR = join(process.cwd(), 'posts', 'realms');
+export const ARTIFACTS_DIR = join(process.cwd(), 'posts', 'artifacts');
 
 export function loadPosts(dir = POSTS_DIR): ReelPost[] {
   return readdirSync(dir)
@@ -119,6 +122,8 @@ export function findPost(posts: ReelPost[], query: string): ReelPost | undefined
   const q = query.trim().toLowerCase();
   const fq = q.match(/^freq[\s_-]*(\d{1,3}[a-z]?)$/);
   if (fq) return posts.find((p) => p.series === 'freq' && p.posting === normPosting(fq[1]));
+  const aq = q.match(/^artifact[\s_-]*(\d{1,3}[a-z]?)$/);
+  if (aq) return posts.find((p) => p.series === 'artifact' && p.posting === normPosting(aq[1]));
   const rq = q.match(/^realms?[\s_-]*(\d{1,3}[a-z]?)$/);
   if (rq) return posts.find((p) => p.series === 'realms' && p.posting === normPosting(rq[1]));
   return posts.find((p) => (!p.series && p.posting === normPosting(q)) || [p.title.toLowerCase(), p.title.toLowerCase().replace(/^the /, '')].includes(q));
@@ -282,7 +287,7 @@ export function loadPostedIG(): PostedIG[] {
 }
 /** This post's live Instagram entries (reel and symbol), matched by series and number. */
 export function postedOn(p: ReelPost, log = loadPostedIG()): PostedIG[] {
-  const series = p.series === 'freq' ? 'FREQ' : 'Dreamforge';
+  const series = p.series === 'freq' ? 'FREQ' : p.series === 'artifact' ? 'Artifact' : 'Dreamforge';
   return log.filter((x) => x.series === series && x.number === p.posting);
 }
 const norm = (t: string) => t.toLowerCase().replace(/#\S+/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -465,13 +470,13 @@ export function renderCalendar(all: ReelPost[]): string[] {
   ];
 }
 
-export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loadSeries(), realms: ReelPost[] = []): string {
+export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loadSeries(), realms: ReelPost[] = [], artifacts: ReelPost[] = []): string {
   const head = [
     '# NDCH post kit',
     '',
     'Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts -- --write`. Edit the JSON, not this file.',
     '',
-    ...renderCalendar([...posts, ...freq, ...realms]),
+    ...renderCalendar([...posts, ...freq, ...realms, ...artifacts]),
     ...renderSeries(series?.nvs),
     '| # | Reel | Status | YouTube | Location |',
     '| --- | --- | --- | --- | --- |',
@@ -479,7 +484,24 @@ export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loa
     '',
   ];
   const reels = head.join('\n') + '\n' + posts.map((p) => renderPost(p)).join('\n');
-  return reels + renderFreq(freq, series) + renderRealms(realms);
+  return reels + renderFreq(freq, series) + renderRealms(realms) + renderArtifacts(artifacts);
+}
+
+/** Dreamforge artifacts: frequency-inspired stills for the Instagram grid, from posts/artifacts/*.json. */
+function renderArtifacts(artifacts: ReelPost[]): string {
+  if (!artifacts.length) return '';
+  const head = [
+    '',
+    '# Dreamforge artifacts',
+    '',
+    'Still images for the Instagram grid (single or carousel), from `posts/artifacts/*.json`. Images live in `assets/artifacts/`.',
+    '',
+    '| # | Artifact | Status | Instagram | Location |',
+    '| --- | --- | --- | --- | --- |',
+    ...artifacts.map((p) => `| ${label(p)} | [${p.title}](#${label(p).toLowerCase().replace(/ /g, '-')}--${p.title.toLowerCase().replace(/ /g, '-')}) | ${p.status} | ${p.schedule?.instagram ? fmtWhen(p.schedule.instagram) : ''} | ${p.location?.name ?? ''} |`),
+    '',
+  ];
+  return head.join('\n') + '\n' + artifacts.map((p) => renderPost(p)).join('\n');
 }
 
 /** The NDCH REALMS section: a 13-song series, one file per realm in posts/realms/. */

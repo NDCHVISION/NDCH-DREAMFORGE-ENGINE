@@ -1,0 +1,29 @@
+{
+  "posting": "003",
+  "title": "RESONANCE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2026-12-06T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/003_RESONANCE_artifact_1_tuning_fork_hall_of_arches.png"
+  },
+  "note": "Instagram carousel (5 stills, 1254x1254), set up Sat Dec 5 in the Instagram web composer for Sun Dec 6, 7:00 AM CT, AI label on; set status to scheduled once the owner confirms the Schedule click. Returns to the ARTIFACT 001 FREQUENCY tuning-fork style (the first artifacts drew the most engagement). Follows 031 SAME IRON on the grid. Images: assets/artifacts/003_RESONANCE_artifact_1..5_*.png. In the composer, the carousel showed the hall-of-arches still in slides 1 and 2 and no stone-cavern still; check the order in the Meta planner. First comment goes up within a minute of going live.",
+  "alt_text": "Five stills of one gilded tuning fork standing in a dark temple of black gold-veined marble and deep red velvet: under a hall of arches above sunken gold rings, on a stepped pedestal between columns, in a stone cavern on a velvet current, inside a frame of velvet waves, and above a dais rippling with gold. The NDCH emblem is set in the stone of each.",
+  "location": {
+    "name": "Ancient Theatre of Epidaurus",
+    "why": "The theatre famous for its acoustics: a coin dropped on the stage carries to the top row. A note held true reaches whoever is built to receive it, the way tuned forks answer each other.",
+    "search": [
+      "Ancient Theatre at the Asclepius of Epidaurus",
+      "Epidaurus Theater",
+      "Epidaurus, Greece"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "DREAMFORGE ARTIFACT 003: RESONANCE\n\nStrike one fork and every fork tuned to it starts to ring. The rest stay silent.\n\nYou don't chase what's meant for you. You hold your note.\nWhat matches it answers. What doesn't was never yours.\n\n#NDCH #Frequency #Stoicism #Discipline #VisualPhilosophy",
+      "first_comment": "1 to 5: which one rings for you? 💪"
+    }
+  }
+}
