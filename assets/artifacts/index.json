@@ -6,5 +6,19 @@
     "file": "024_FRAMES_artifact.png",
     "added": "2026-10-24",
     "notes": "Cobalt glasses, clear lenses, ringed dais; black stone and gold concentric strata; gold-lit passage between towers."
+  },
+  {
+    "posting": "ARTIFACT 003",
+    "title": "RESONANCE",
+    "engine_id": null,
+    "files": [
+      "003_RESONANCE_artifact_1_tuning_fork_hall_of_arches.png",
+      "003_RESONANCE_artifact_2_tuning_fork_pedestal_red_velvet.png",
+      "003_RESONANCE_artifact_3_tuning_fork_stone_cavern.png",
+      "003_RESONANCE_artifact_4_tuning_fork_velvet_waves_frame.png",
+      "003_RESONANCE_artifact_5_tuning_fork_ripple_dais.png"
+    ],
+    "added": "2026-12-05",
+    "notes": "Standalone Dreamforge artifact, a 5-slide Instagram carousel returning to the ARTIFACT 001 FREQUENCY tuning-fork style. Post kit: posts/artifacts/003_RESONANCE.json."
   }
 ]

@@ -42,6 +42,7 @@ jobs:
       - name: Generate
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python3 scripts/free_gen.py "${{ github.event.inputs.request || 'free-gen/request.json' }}" free-gen-out
       - name: Upload to release
         if: always()

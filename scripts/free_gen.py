@@ -34,6 +34,8 @@ SPACES = {
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
+    # Not free: OpenAI gpt-image-2 (same key as the FREQ covers), for realism FLUX can't reach. Cents per image.
+    "image-openai": "openai/gpt-image-2",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
@@ -88,6 +90,24 @@ def main():
             errors, eng = [], engine
             while eng:
                 try:
+                    if eng == "image-openai":
+                        import subprocess, tempfile
+                        key = os.environ["OPENAI_API_KEY"]
+                        hdr = tempfile.NamedTemporaryFile("w", delete=False, suffix=".hdr")
+                        hdr.write(f"Authorization: Bearer {key}\n"); hdr.close()
+                        body = json.dumps({"model": job.get("model", "gpt-image-2"), "prompt": job["prompt"],
+                                           "size": job.get("size", "1024x1536"), "quality": job.get("quality", "high"), "n": 1})
+                        out = subprocess.run(["curl", "-sS", "https://api.openai.com/v1/images/generations", "-H", f"@{hdr.name}",
+                                              "-H", "Content-Type: application/json", "--data-binary", "@-"],
+                                             input=body, capture_output=True, text=True, timeout=300)
+                        os.unlink(hdr.name)
+                        data = json.loads(out.stdout)
+                        if "data" not in data:
+                            raise RuntimeError(str(data.get("error", data))[:300])
+                        dest = os.path.join(out_dir, label + ".png")
+                        open(dest, "wb").write(base64.b64decode(data["data"][0]["b64_json"]))
+                        entry.update(ok=True, file=os.path.basename(dest), space=SPACES[eng])
+                        break
                     if eng == "image-flux-api":
                         from huggingface_hub import InferenceClient
                         img = InferenceClient(provider="auto", api_key=token).text_to_image(

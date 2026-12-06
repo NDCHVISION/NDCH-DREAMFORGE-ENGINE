@@ -1,6 +1,6 @@
 # QC · FREQ 004 I TAKE CARE OF MYSELF
 
-**NOT READY:** 1 failing, 1 to review.
+**READY after review:** 1 item(s) need a decision.
 
 | | Area | Check | Detail |
 | --- | --- | --- | --- |
@@ -9,8 +9,8 @@
 | ✅ | covers | YouTube thumbnail file | 0.34 MB |
 | ⚠️ | covers | vertical cover | 941×1670: below 1080×1920, will look soft on large phones |
 | ✅ | full video | video codec | h264 1080×1920 |
-| ✅ | full video | frame rate | 30 fps |
-| ✅ | full video | length | 225.2 s |
+| ✅ | full video | frame rate | 24 fps |
+| ✅ | full video | length | 225.4 s |
 | ✅ | full video | audio format | AAC stereo 48 kHz 331 kbps |
 | ✅ | full video | loudness | -14.0 LUFS |
 | ✅ | full video | true peak | -3.1 dBTP |
@@ -18,7 +18,7 @@
 | ✅ | full video | binaural tones | L 246.942 / R 254.772 Hz (expected 246.942 / 254.772, locked to E major); beat 7.830 Hz |
 | ✅ | full video | binaural ears | right tone 35 dB stronger in the right ear |
 | ✅ | short video | video codec | h264 1080×1920 |
-| ✅ | short video | frame rate | 30 fps |
+| ✅ | short video | frame rate | 24 fps |
 | ✅ | short video | length | 57.8 s |
 | ✅ | short video | audio format | AAC stereo 48 kHz 335 kbps |
 | ✅ | short video | loudness | -13.9 LUFS |
@@ -27,7 +27,7 @@
 | ✅ | short video | binaural tones | L 246.940 / R 254.772 Hz (expected 246.942 / 254.772, locked to E major); beat 7.832 Hz |
 | ✅ | short video | binaural ears | right tone 34 dB stronger in the right ear |
 | ✅ | cut3m video | video codec | h264 1080×1920 |
-| ✅ | cut3m video | frame rate | 30 fps |
+| ✅ | cut3m video | frame rate | 24 fps |
 | ✅ | cut3m video | length | 173.3 s |
 | ✅ | cut3m video | audio format | AAC stereo 48 kHz 333 kbps |
 | ✅ | cut3m video | loudness | -14.0 LUFS |
@@ -37,7 +37,7 @@
 | ✅ | cut3m video | binaural ears | right tone 32 dB stronger in the right ear |
 | ✅ | cut3m video | opens on the hook | the first sung line is on screen from frame one, no fade-in |
 | ✅ | hook video | video codec | h264 1080×1920 |
-| ✅ | hook video | frame rate | 30 fps |
+| ✅ | hook video | frame rate | 24 fps |
 | ✅ | hook video | length | 19.3 s |
 | ✅ | hook video | audio format | AAC stereo 48 kHz 333 kbps |
 | ✅ | hook video | loudness | -14.0 LUFS |
@@ -47,7 +47,7 @@
 | ✅ | hook video | binaural ears | right tone 49 dB stronger in the right ear |
 | ✅ | hook video | opens on the hook | the first sung line is on screen from frame one, no fade-in |
 | ✅ | hook video | hook length | 19.3 s |
-| ❌ | full captions | match lyric sheet | 8 missing, 0 extra; first missing: self (lyric word 715), first (lyric word 716), all (lyric word 717), good (lyric word 718), i (lyric word 719) |
+| ✅ | full captions | match lyric sheet | every lyric word appears, in order, with nothing extra |
 | ✅ | full captions | safe zone | all positioned cues inside y 160–1600 |
 | ✅ | short captions | safe zone | all positioned cues inside y 160–1600 |
 

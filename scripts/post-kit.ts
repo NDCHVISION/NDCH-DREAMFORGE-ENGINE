@@ -7,6 +7,7 @@
  *   npm run posts -- all               every reel, every platform
  *   npm run posts -- freq 001          an NDCH FREQ track (or: -- "i love myself")
  *   npm run posts -- realms 004        an NDCH REALMS track
+ *   npm run posts -- artifact 003      a Dreamforge artifact (Instagram still)
  *   npm run posts -- --json 026        raw JSON
  *   npm run posts -- --write           regenerate posts/POST_KIT.md
  *   npm run posts -- --check           validate every file (non-zero exit on problems),
@@ -14,13 +15,14 @@
  */
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { FREQ_DIR, REALMS_DIR, PLATFORMS, type Platform, findPost, label, loadPosts, readinessWarnings, renderKit, renderPost, validatePost } from '../lib/post-kit.ts';
+import { ARTIFACTS_DIR, FREQ_DIR, REALMS_DIR, PLATFORMS, type Platform, findPost, label, loadPosts, readinessWarnings, renderKit, renderPost, validatePost } from '../lib/post-kit.ts';
 
 const args = process.argv.slice(2);
 const reels = loadPosts();
 const freq = loadPosts(FREQ_DIR);
 const realms = loadPosts(REALMS_DIR);
-const posts = [...reels, ...freq, ...realms];
+const artifacts = loadPosts(ARTIFACTS_DIR);
+const posts = [...reels, ...freq, ...realms, ...artifacts];
 const flag = (f: string) => args.includes(f);
 const rest = args.filter((a) => !a.startsWith('--'));
 
@@ -28,7 +30,7 @@ if (flag('--check') || flag('--write')) {
   const errs = posts.flatMap((p) => validatePost(p, `${p.posting}_${p.title.replace(/'/g, '').replace(/ /g, '_')}.json`));
   if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
   if (flag('--write')) {
-    writeFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), renderKit(reels, freq, undefined, realms));
+    writeFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), renderKit(reels, freq, undefined, realms, artifacts));
     console.log(`wrote posts/POST_KIT.md (${reels.length} reels, ${freq.length} FREQ, ${realms.length} REALMS)`);
   } else {
     console.log(`ok: ${posts.length} reels`);

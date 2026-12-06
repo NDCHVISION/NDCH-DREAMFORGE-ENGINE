@@ -18,6 +18,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
+| Sun, Dec 6, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -117,6 +118,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
+| 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 
 ## 021 · FAITH
 
@@ -1690,10 +1692,176 @@ The authority that can flatten a team can also carry it. The power is the same; 
 #NDCH #Leadership #Responsibility
 ```
 
+### Symbol (Instagram grid)
+
+Image: `assets/symbols/031_SAME_IRON_symbol.png` · Instagram grid, beside 031 SAME IRON, as a 5-slide 1:1 carousel; owner posts it Sat Dec 5 evening (about 6:00 PM CT) · same location tag as the reel
+
+**Caption**
+
+```text
+031 | SAME IRON
+
+Every shackle was poured by someone.
+So was every key.
+#NDCH #Stoicism #Mindset
+```
+
+**Carousel (in order)**
+
+1. `assets/symbols/031_SAME_IRON_symbol.png`
+2. `assets/symbols/031_SAME_IRON_carousel_2_the_pour.png`
+3. `assets/symbols/031_SAME_IRON_carousel_3_one_ingot.png`
+4. `assets/symbols/031_SAME_IRON_carousel_4_the_split.png`
+5. `assets/symbols/031_SAME_IRON_carousel_5_the_key.png`
+
+**Alt text**
+
+```text
+A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off an anvil; the forge light throws its shadow on the stone wall behind, split into a shackle on one side and a key on the other. The NDCH emblem is stamped into the tongs' handle.
+```
+
 ### Alt text
 
 ```text
 Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.
+```
+
+## 032 · FREE FALL
+
+Status: draft · Engine: NDCH_038_FREE_FALL
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_038_FREE_FALL.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Angel Falls` → `Salto Ángel` → `Canaima National Park` → `Kerepakupai Merú`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The highest uninterrupted fall on earth: water dropping almost a kilometre without touching anything, and it never once fails to land.
+
+### YouTube
+
+**Title**
+
+```text
+032 | FREE FALL 🪂 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Faith feels exactly like falling. Nobody warns you.
+
+The old plan is gone. The ground is a rumor. Every instinct says grab something.
+
+But you packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+—
+FREE FALL · 032 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Discipline #Faith #Transition
+```
+
+**Pinned comment**
+
+```text
+What are you in free fall over right now?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+032 | FREE FALL
+
+Faith feels exactly like falling. Nobody warns you.
+
+You packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+Send this to the one who just jumped and keeps asking if it was a mistake.
+
+—
+FREE FALL · 032 · NDCH Dreamforge
+
+#NDCH #Stoicism #Discipline #Faith #Transition
+```
+
+**First comment (pin it)**
+
+```text
+What are you in free fall over right now?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+032| FREE FALL
+
+You packed it in the dark. Now pull.
+```
+
+**First comment (pin it)**
+
+```text
+What are you in free fall over right now?
+```
+
+### Facebook
+
+**Title**
+
+```text
+FREE FALL · NDCH 032
+```
+
+**Description**
+
+```text
+Faith feels exactly like falling. Nobody warns you.
+
+You packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+#NDCH #Discipline #Faith
+```
+
+**First comment**
+
+```text
+What are you in free fall over right now?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+032 | FREE FALL
+```
+
+**Post text**
+
+```text
+032 | FREE FALL
+
+You packed it in the dark. Now pull.
+
+Month one of anything new feels like falling. The preparation is already on your back; the last discipline is trusting it.
+
+#NDCH #Leadership #Discipline
+```
+
+### Alt text
+
+```text
+A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.
 ```
 
 # NDCH FREQ
@@ -2207,7 +2375,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: draft · YouTube: Fri, Dec 11, 7:00 AM CT · Instagram: Fri, Dec 11, 7:00 AM CT · TikTok: Fri, Dec 11, 7:00 AM CT · Facebook: Fri, Dec 11, 7:00 AM CT
 
-Note: ON HOLD (2026-12-05): first engine-v2 render rejected; rebuilding as live action per freq/tracks/004_I_TAKE_CARE_OF_MYSELF/TREATMENT.md. If it can't pass QC by Tue Dec 8, swap with 005. Not released. Song: I Take Care of Myself (3:45, Afrobeats-techno, 124 BPM), Suno take ce3b7230. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I TAKE CARE|OF MYSELF. Calendar: freq/CALENDAR.md.
+Note: ON HOLD (2026-12-05): engine-v2 render rejected and replaced by the anime rebuild (freq/circuit/freq004), which passed the freq:qc gate on Dec 5 (READY after review: vertical cover is 941x1670). Awaiting owner review before release; if not approved by Tue Dec 8, swap with 005. Not released.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
 
@@ -3709,4 +3877,53 @@ Full song: REALMS 004 | GENESIS on YouTube. What are you beginning again? 💪
 
 ```text
 A painted landscape at dawn: a gold sun rises over layered hills while a winding path lights up one stone at a time. The lyrics appear word by word, and the hook reads Begin again, begin again. NDCH REALMS 004, GENESIS.
+```
+
+# Dreamforge artifacts
+
+Still images for the Instagram grid (single or carousel), from `posts/artifacts/*.json`. Images live in `assets/artifacts/`.
+
+| # | Artifact | Status | Instagram | Location |
+| --- | --- | --- | --- | --- |
+| ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Sun, Dec 6, 7:00 AM CT | Ancient Theatre of Epidaurus |
+
+## ARTIFACT 003 · RESONANCE
+
+Status: draft · Instagram: Sun, Dec 6, 7:00 AM CT
+
+Note: Instagram carousel (5 stills, 1254x1254), set up Sat Dec 5 in the Instagram web composer for Sun Dec 6, 7:00 AM CT, AI label on; set status to scheduled once the owner confirms the Schedule click. Returns to the ARTIFACT 001 FREQUENCY tuning-fork style (the first artifacts drew the most engagement). Follows 031 SAME IRON on the grid. Images: assets/artifacts/003_RESONANCE_artifact_1..5_*.png. In the composer, the carousel showed the hall-of-arches still in slides 1 and 2 and no stone-cavern still; check the order in the Meta planner. First comment goes up within a minute of going live.
+
+Covers: `assets/artifacts/003_RESONANCE_artifact_1_tuning_fork_hall_of_arches.png`
+
+Location tag: `Ancient Theatre of Epidaurus` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Ancient Theatre at the Asclepius of Epidaurus` → `Epidaurus Theater` → `Epidaurus, Greece`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The theatre famous for its acoustics: a coin dropped on the stage carries to the top row. A note held true reaches whoever is built to receive it, the way tuned forks answer each other.
+
+### Instagram
+
+**Caption**
+
+```text
+DREAMFORGE ARTIFACT 003: RESONANCE
+
+Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
+
+You don't chase what's meant for you. You hold your note.
+What matches it answers. What doesn't was never yours.
+
+#NDCH #Frequency #Stoicism #Discipline #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+1 to 5: which one rings for you? 💪
+```
+
+### Alt text
+
+```text
+Five stills of one gilded tuning fork standing in a dark temple of black gold-veined marble and deep red velvet: under a hall of arches above sunken gold rings, on a stepped pedestal between columns, in a stone cavern on a velvet current, inside a frame of velvet waves, and above a dais rippling with gold. The NDCH emblem is set in the stone of each.
 ```
