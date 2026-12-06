@@ -1,0 +1,38 @@
+{
+  "posting": "032",
+  "title": "FREE FALL",
+  "engine_id": "NDCH_038_FREE_FALL",
+  "emoji": "🪂",
+  "status": "draft",
+  "note": "Draft copy for the seed in reels/express/drafts/NDCH_038_FREE_FALL.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.",
+  "alt_text": "A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.",
+  "location": {
+    "name": "Angel Falls",
+    "why": "The highest uninterrupted fall on earth: water dropping almost a kilometre without touching anything, and it never once fails to land.",
+    "search": ["Angel Falls", "Salto Ángel", "Canaima National Park", "Kerepakupai Merú"]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "032 | FREE FALL 🪂 #philosophy #motivation",
+      "description": "Faith feels exactly like falling. Nobody warns you.\n\nThe old plan is gone. The ground is a rumor. Every instinct says grab something.\n\nBut you packed this in the dark. Every early alarm. Every promise kept with no one counting.\n\nIt was enough. Now pull.\n\n—\nFREE FALL · 032 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Discipline #Faith #Transition",
+      "pinned_comment": "What are you in free fall over right now?"
+    },
+    "instagram": {
+      "caption": "032 | FREE FALL\n\nFaith feels exactly like falling. Nobody warns you.\n\nYou packed this in the dark. Every early alarm. Every promise kept with no one counting.\n\nIt was enough. Now pull.\n\nSend this to the one who just jumped and keeps asking if it was a mistake.\n\n—\nFREE FALL · 032 · NDCH Dreamforge\n\n#NDCH #Stoicism #Discipline #Faith #Transition",
+      "first_comment": "What are you in free fall over right now?"
+    },
+    "tiktok": {
+      "caption": "032| FREE FALL\n\nYou packed it in the dark. Now pull.",
+      "first_comment": "What are you in free fall over right now?"
+    },
+    "facebook": {
+      "title": "FREE FALL · NDCH 032",
+      "description": "Faith feels exactly like falling. Nobody warns you.\n\nYou packed this in the dark. Every early alarm. Every promise kept with no one counting.\n\nIt was enough. Now pull.\n\n#NDCH #Discipline #Faith",
+      "first_comment": "What are you in free fall over right now?"
+    },
+    "linkedin": {
+      "title": "032 | FREE FALL",
+      "post": "032 | FREE FALL\n\nYou packed it in the dark. Now pull.\n\nMonth one of anything new feels like falling. The preparation is already on your back; the last discipline is trusting it.\n\n#NDCH #Leadership #Discipline"
+    }
+  }
+}

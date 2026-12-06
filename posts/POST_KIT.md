@@ -118,6 +118,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
+| 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 
 ## 021 · FAITH
 
@@ -1723,6 +1724,144 @@ A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off a
 
 ```text
 Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.
+```
+
+## 032 · FREE FALL
+
+Status: draft · Engine: NDCH_038_FREE_FALL
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_038_FREE_FALL.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Angel Falls` → `Salto Ángel` → `Canaima National Park` → `Kerepakupai Merú`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The highest uninterrupted fall on earth: water dropping almost a kilometre without touching anything, and it never once fails to land.
+
+### YouTube
+
+**Title**
+
+```text
+032 | FREE FALL 🪂 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Faith feels exactly like falling. Nobody warns you.
+
+The old plan is gone. The ground is a rumor. Every instinct says grab something.
+
+But you packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+—
+FREE FALL · 032 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Discipline #Faith #Transition
+```
+
+**Pinned comment**
+
+```text
+What are you in free fall over right now?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+032 | FREE FALL
+
+Faith feels exactly like falling. Nobody warns you.
+
+You packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+Send this to the one who just jumped and keeps asking if it was a mistake.
+
+—
+FREE FALL · 032 · NDCH Dreamforge
+
+#NDCH #Stoicism #Discipline #Faith #Transition
+```
+
+**First comment (pin it)**
+
+```text
+What are you in free fall over right now?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+032| FREE FALL
+
+You packed it in the dark. Now pull.
+```
+
+**First comment (pin it)**
+
+```text
+What are you in free fall over right now?
+```
+
+### Facebook
+
+**Title**
+
+```text
+FREE FALL · NDCH 032
+```
+
+**Description**
+
+```text
+Faith feels exactly like falling. Nobody warns you.
+
+You packed this in the dark. Every early alarm. Every promise kept with no one counting.
+
+It was enough. Now pull.
+
+#NDCH #Discipline #Faith
+```
+
+**First comment**
+
+```text
+What are you in free fall over right now?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+032 | FREE FALL
+```
+
+**Post text**
+
+```text
+032 | FREE FALL
+
+You packed it in the dark. Now pull.
+
+Month one of anything new feels like falling. The preparation is already on your back; the last discipline is trusting it.
+
+#NDCH #Leadership #Discipline
+```
+
+### Alt text
+
+```text
+A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.
 ```
 
 # NDCH FREQ
