@@ -1,0 +1,234 @@
+{
+  "reel_id": "NDCH_038_FREE_FALL",
+  "posting_number": "032",
+  "episode_name": "FREE FALL",
+  "status": "DRAFT 2026-12-05, awaiting creator review of the words and every still and motion prompt. Nothing generated in Runway. Look frames made on the free lane (release free-free-fall-look-01). Rebuilt from the 'free fall / trust your parachute' concept (reel_002, Identity Series) into the Gilded Cinematic house style, with SAME IRON's lessons applied (short face clips, no arcs, softer loop light).",
+  "title_hook": "Faith feels exactly like falling.",
+  "concept": "A man in free fall at dusk, his face torn by the wind. Pull back: he is a speck in a canyon of gold-lit cloud. Cut to where this was decided: a packed parachute rig on a wooden bench under one lamp before dawn, packed by hand when nobody was counting. Back in the sky his face settles, eyes open into the lens. Above him the canopy blooms gold against the sun, and the light carries straight back into the next fall.",
+  "theme": "The fear of the drop is not evidence that you are failing. The preparation you already did is on your back; trusting it is the last act of discipline.",
+  "quote": "You packed it in the dark. Now pull.",
+  "core_metaphor": "Free fall is the stretch of sky between who you were and who you are becoming. The parachute is every unseen act of preparation, packed long before the jump.",
+  "emotional_arc": "vertigo -> panic and the urge to grab -> recognition: you packed this -> suspended stillness -> command: trust it and pull",
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "One man in his thirties, deep brown skin, real skin texture with visible pores, a short dense black beard, close-cropped hair, a dark charcoal jumpsuit with a matte-black parachute harness across his chest and shoulders, one brass chest buckle. Same face and outfit in every shot he appears in. Hands never in frame.",
+  "recurring_element": "the black parachute rig with its brass hardware: on his back in the sky, packed on the bench in the dark, and opened gold above him at the end",
+  "material": "Dusk sky: near-black above, towering cloud lit gold (#C6A94F) from within, a thin gold horizon far below, bone (#F5F2EB) cloud wisps streaking upward. The packing room: dark wood, one warm brass lamp, cold blue window. Never full black.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "Close-miked skydiving free-fall wind: a violent roar of air rushing past the microphone, fabric flapping hard, a low rumble underneath. Realistic, no music, no voice.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film at dusk. A man in his thirties with deep brown skin and a short dense beard falls through a sky of towering gold-lit cloud in a black parachute harness, filmed in intimate close-ups and vast wide shots; between them, the packed rig rests on a wooden bench under one lamp before dawn. Near-black sky, gold (#C6A94F) light, bone (#F5F2EB) cloud wisps, one warm light source per shot, wind and speed, fine film grain. Hands never in frame. No readable text, no other people.",
+  "segments": {
+    "hook": {
+      "text": "Faith feels exactly like falling. Nobody warns you.",
+      "visual": "Camera falls with him, tracking tight on an extreme close-up of his face, already moving on the first frame: a man in his thirties with deep brown skin and a short dense beard in free fall at dusk, low sun below the cloud deck lighting his face gold from beneath, wind tearing at his cheeks, eyes wide, black harness straps and a brass buckle at the bottom edge; his collar still rippling a beat later after each gust passes, cloud wisps rushing upward past him. Hands never in frame. No lettering."
+    },
+    "build": {
+      "text": "The old plan is gone. The ground is a rumor. Every instinct says grab something.",
+      "visual": "Slow crane pull-back revealing scale that eases out and settles wide: from his small falling figure outward to a vast canyon of towering storm clouds lit gold from within by the low sun, spiraling into a tunnel below him, cloud wisps still drifting after the camera comes to rest, a thin gold horizon far beneath, near-black sky above. No other people, no lettering."
+    },
+    "pivot": {
+      "text": "But you packed this in the dark. Every early alarm. Every promise kept with no one counting.",
+      "visual": "Slow dolly push-in that eases in and comes to rest on a packed black parachute rig on an old dark wooden bench before dawn, lit by one warm brass lamp from the side, a cold blue window behind, dust still drifting in the lamplight after the camera settles, worn straps and brass hardware. No people, no lettering."
+    },
+    "resolution": {
+      "text": "Free fall isn't failure. It's the sky between who you were and who you're becoming. Heart loud. Nothing to hold. Wondering if it was enough.",
+      "visual": "Locked camera. The camera remains still. Close-up of his face in profile, rim-lit gold by the low sun against the cloud, the wind easing; he closes his eyes and breathes, draws his chin down a fraction before he turns his head and opens his eyes straight into the lens, calm, a strap still fluttering a beat after he settles. Hands never in frame. No other people, no lettering."
+    },
+    "mobius_close": {
+      "text": "It was. Stop clawing at the air. You packed it. Now pull...",
+      "visual": "Slow tilt up from below that gathers speed as the canopy fills the frame: his small silhouette hanging beneath a dark parachute canopy that bursts open against the low gold sunset, backlit, the fabric still rippling after it swells full, light pouring through its edges until gold fills most of the frame. No other people, no lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    7,
+    15,
+    25,
+    38,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Follow the motion (iris open)",
+      "how": "The close-up opens outward into the wide, so his face becomes the speck in the cloud canyon: the fear is real, and so is the scale."
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Light match",
+      "how": "The gold glow in the cloud tunnel dissolves into the warm pool of the brass lamp on the bench: from the sky to where the jump was decided."
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'Free fall', from the still room back into the sky, to his face."
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Follow the motion (slide up)",
+      "how": "His eyes have found the lens; the frame slides up into the sky above him as 'It was' lands, onto the canopy opening."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Light match",
+      "how": "The gold of the opened canopy fills the frame; the reel reopens in that light on his face in the next fall, settling to its natural look over 0.8 s (loop_light at lower strength than SAME IRON, whose hook frame read hazy). Line seam: 'Now pull.' -> 'Faith feels exactly like falling.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "iris_open",
+      "seconds": 0.6,
+      "note": "follow the motion: the frame widens from his face out into the cloud canyon"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "light match: the gold glow of the cloud tunnel dissolves into the lamp's pool on the bench"
+    },
+    {
+      "after_clip": 3,
+      "type": "cut",
+      "note": "hard cut on 'Free fall', from the still room back to the sky"
+    },
+    {
+      "after_clip": 4,
+      "type": "slide_up",
+      "seconds": 0.6,
+      "note": "follow the motion: up from his eyes into the sky, onto the canopy"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      7
+    ],
+    "4": [
+      0,
+      8
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "But you packed",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "It was.",
+      "pause_seconds": 0.7,
+      "tempo": 0.92
+    },
+    {
+      "before": "Now pull",
+      "pause_seconds": 0.5,
+      "tempo": 0.95
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.35,
+    "head_seconds": 0.8,
+    "tail_seconds": 1.4
+  },
+  "loop_audio": "seamless",
+  "loop_music_lift_db": 5,
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "NOW PULL"
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "FREE FALL - Now Pull",
+    "style": "Dark cinematic score, instrumental, 60 BPM. Opens immediately on a deep sub-bass pulse like a heartbeat under a rushing wind texture, no intro build. Low sustained cello and contrabass in D minor, sparse, tense, suspended. Around 0:15 the pulse quickens slightly; around 0:25 the wind thins and a single low horn holds a long note. Around 0:38 warm strings swell and open into D major on the final bars, resolved, not triumphant. Ends back on the low heartbeat pulse so it loops seamlessly. Heavy, human, restrained.",
+    "exclude": "vocals, choir, humming, piano, guitar, duduk, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "distinct_from": {
+    "reel": "NDCH_037_SAME_IRON (031) and the older sky and stone reels",
+    "how": "SAME IRON was a foundry, a woman, molten gold and a duduk. FREE FALL is open sky, a man, wind and a heartbeat pulse in D minor; no stone room except one dawn bench. No reel in the express series has used sky, falling or a parachute."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "The person who just left something certain: a job, a city, a relationship.",
+      "The founder or new hire in month one who is sure they're not ready.",
+      "Anyone who trained for years for a moment that is finally here.",
+      "The person lying awake wondering if what they did was enough."
+    ],
+    "made_to_be_sent": "The friend who just jumped and keeps asking if they made a mistake.",
+    "changes_for_this_law": "The concept's 'Trust the man who packed it' became 'You packed it': every viewer is the packer, not only men. 'Wondering if the work was enough' became 'if it was enough' ('the work' reads as AI overuse). The cast still follows the casting rule; he varies from SAME IRON's woman blacksmith."
+  },
+  "highlight_words": [
+    "packed",
+    "pull",
+    "becoming"
+  ],
+  "peak_words": [
+    "pull"
+  ],
+  "caption": "032 | FREE FALL\n\nFaith feels exactly like falling. Nobody warns you.\n\nYou packed this in the dark. Every early alarm. Every promise kept with no one counting.\n\nIt was enough. Now pull.",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#Discipline",
+    "#Faith",
+    "#Transition",
+    "#Mindset"
+  ],
+  "stills_and_motion": {
+    "note": "PROPOSED for review, nothing generated in Runway. Look frames from the free lane are on release free-free-fall-look-01. Order: master plate (the dusk cloud sky, no people), then the clip 1 face, saved as refs/NDCH_038_face.jpg, then clips 2 to 5. Estimated cost: 6 stills x 2 variants x 8 = 96 credits; clips 1 and 4 at 10 s, 2, 3 and 5 at 5 s = 2x120 + 3x60 = 420 credits; about 516 in all before retries (SAME IRON spent about 764).",
+    "still_prompts": {
+      "master": "A vast sky at dusk seen from altitude: towering storm clouds lit gold (#C6A94F) from within, spiraling into a deep tunnel of cloud, a thin gold horizon line far below, near-black sky at the top of the frame, bone-white (#F5F2EB) cloud wisps. One warm light source, the sun below the cloud deck. Photoreal aerial cinematography, fine film grain, 9:16. No lettering.",
+      "1": "Extreme close-up in the sky of @master: a man in his thirties with deep brown skin, real skin texture with visible pores, a short dense black beard and close-cropped hair, in free fall, wind rippling the skin of his cheeks, eyes wide, the top of a matte-black parachute harness and one brass buckle at the bottom edge of the frame, a dark charcoal jumpsuit collar flapping. Gold light from below on his face, near-black sky behind, cloud wisps streaking upward past him. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "2": "The sky of @master from far away: the man from @face is a tiny falling silhouette in the centre of a vast canyon of towering cloud lit gold from within, spiraling into a tunnel below him, a thin gold horizon far beneath, near-black sky above. One man only, very small. Photoreal aerial cinematography, fine grain. No lettering.",
+      "3": "A packed black parachute rig with worn canvas straps and brass hardware resting on an old dark wooden bench in a dark room before dawn, lit by one warm brass desk lamp, a cold blue window behind, dust drifting in the lamplight. No people. Photoreal still life, 35mm film, deep shadows, fine grain. No lettering.",
+      "4": "The man from @face in the sky of @master: close-up of his face in profile against the gold-lit cloud, eyes closed, calm, the wind easing, harness strap and brass buckle at the bottom edge. Gold light along his profile, near-black sky. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "5": "Looking up from below in the sky of @master: a dark parachute canopy bursting open against a blazing gold sunset, backlit and glowing at its edges, the small dark silhouette of the man from @face hanging beneath it, light rays through cloud wisps. One man only, far away. Photoreal, fine grain. No lettering."
+    },
+    "motion_prompts": {
+      "1": "The camera falls with him, tracking tight on his face, already moving on the first frame: violent wind ripples his cheeks and flaps his collar, his eyes stay wide, cloud wisps streak upward past him, a slight shake from the wind. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "2": "Slow crane pull-back, steady, revealing the scale of the gold-lit cloud canyon around the tiny falling figure; cloud tunnels drift slowly, gold light pulses inside the clouds. The figure stays small and centred. No new people.",
+      "3": "Slow dolly push-in toward the packed rig on the bench, steady and straight; dust drifts through the lamplight, the blue window behind stays still. The rig and the bench keep their exact shapes; nothing moves on the bench. No people.",
+      "4": "Locked camera. The camera remains still. The wind eases across his face; he breathes slowly, then turns his head and opens his eyes straight into the lens, calm. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "5": "Slow tilt up toward the canopy as it opens fully and swells, gold sunlight pouring through its edges and filling most of the frame; the small silhouette beneath sways once. Smooth, stable camera. No new people."
+    },
+    "risks": [
+      "Clip 1: free-fall wind on a face is hard; the face may drift. Source trimmed to 7 s (SAME IRON's face drifted after about 8 s).",
+      "Clip 4: same face risk; source capped at 8 s.",
+      "Clip 5: canopy lines and rigging tend to come out mangled; the still frames it backlit and far away so detail stays in silhouette.",
+      "No arcs anywhere: SAME IRON's arc morphed the castings, so every move here is a push, pull, tilt or locked."
+    ]
+  }
+}
