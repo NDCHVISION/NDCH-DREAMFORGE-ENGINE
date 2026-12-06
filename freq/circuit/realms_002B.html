@@ -81,7 +81,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(950, 48, 24), new THREE.Shad
       c = mix(c, cc, cloud);
       // stars above the clouds, steady, a few
       vec2 sp = vec2(az*90., y*90.);
-      float s = step(.9965, h(floor(sp))) * smoothstep(.25,.5,y) * (1.-cloud);
+      float s = step(.9965, h(floor(sp))) * step(length(fract(sp)-.5), .16) * smoothstep(.25,.5,y) * (1.-cloud);
       c += vec3(.75,.72,.9)*s*.8;
       gl_FragColor = vec4(c,1.);
     }`,
@@ -124,7 +124,8 @@ const ocean = new THREE.Mesh(oceanGeo, new THREE.ShaderMaterial({
       float spark = step(.82, n2(vW.xz*.55 + vec2(uT*.7, -uT*.4))) * step(.96, ndl);
       c += vec3(.95,.70,.32) * gold * uLamp * (.35 + 1.6*spark);
       // thin cream foam lines on the crests, fading with distance (cel, no gradients)
-      float crest = smoothstep(.75, .95, vH) * step(.55, n2(vW.xz*.18 + uT*.05));
+      vec2 fq = vec2(dot(vW.xz, vec2(.94,.33)), dot(vW.xz, vec2(-.33,.94)));            // along / across the swell
+      float crest = step(.82, vH) * (1. - step(.97, vH)) * step(.58, n2(vec2(fq.x*.05, fq.y*.9) + uT*.05));
       float foam = step(.5, crest) * smoothstep(500., 80., dist);
       c = mix(c, vec3(.62,.58,.70), foam*.55);
       // violet haze to the horizon
@@ -165,7 +166,7 @@ const vent = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), iron); vent.
 // ---------------- Fresnel lens: brass frame, prism rings, 4 bull's-eye panels, the lamp ----------------
 const lens = new THREE.Group(); lens.position.y = 0.6; scene.add(lens);
 const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 0.6, 24), iron); pedestal.position.y = 0.3; scene.add(pedestal);
-const prismMat = new THREE.MeshBasicMaterial({ color: CREAM.clone().multiplyScalar(0.55), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, userData: NO_LINE });
+const prismMat = new THREE.MeshBasicMaterial({ color: CREAM.clone().multiplyScalar(0.62), transparent: true, opacity: 0.32, depthWrite: false, userData: NO_LINE });
 const prismMats = [];
 function prismRing(y, r) { const m = prismMat.clone(); prismMats.push(m); const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 6, 64), m); t.rotation.x = Math.PI / 2; t.position.y = y; lens.add(t); }
 for (let i = 0; i < 9; i++) { const k = i / 8; prismRing(1.35 + k * 0.75, lerp(0.74, 0.34, k * k)); }   // upper catadioptric rings
@@ -179,15 +180,15 @@ for (let k = 0; k < 4; k++) { // bull's-eye: concentric rings on a face of the d
   const g = new THREE.Group(); const a = k * Math.PI / 2; g.rotation.y = a; lens.add(g);
   const mats = [];
   for (let j = 0; j < 6; j++) {
-    const m = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
+    const m = new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(0.8), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
     const ring = new THREE.Mesh(new THREE.RingGeometry(0.06 + j * 0.065, 0.085 + j * 0.065, 48), m);
     ring.position.set(0, 0.95, 0.77); g.add(ring); mats.push(m);
   }
   panels.push({ a, mats });
 }
-const lampCore = new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 12), new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(3), userData: NO_LINE }));
+const lampCore = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 12), new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(1.6), userData: NO_LINE }));
 lampCore.position.y = 1.55; scene.add(lampCore);
-const lampLight = new THREE.PointLight(0xffc070, 60, 14, 1.6); lampLight.position.y = 1.55; scene.add(lampLight);
+const lampLight = new THREE.PointLight(0xffc070, 14, 9, 2.0); lampLight.position.y = 1.55; scene.add(lampLight);
 
 // beams: soft additive cones, one per panel, rotating with the lens
 const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, userData: NO_LINE,
@@ -198,7 +199,7 @@ const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     void main(){ float along = vUv.y;                       // 1 at the lens, 0 far out
       float edge = pow(abs(dot(vN, vV)), 1.6);              // soft cone edges
-      float fall = pow(along, 2.2) * .9 + .1 * along;
+      float fall = (pow(along, 2.2) * .9 + .1 * along) * smoothstep(2.4, 7.5, (1. - along) * 120.); // no beam inside the lantern room
       float drift = .8 + .2*sin(uT*.6 + vUv.x*30. + along*40.); // haze moving through the beam
       gl_FragColor = vec4(vec3(1.,.80,.45) * edge * fall * drift * .22 * uGain, 1.); }` });
 const beamGeo = new THREE.CylinderGeometry(0.32, 7.5, 120, 32, 1, true); beamGeo.translate(0, -60, 0); beamGeo.rotateX(-Math.PI / 2); // apex at origin, along +z
@@ -244,7 +245,7 @@ class OutlinedRender extends Pass {
 }
 const composer = new EffectComposer(renderer);
 composer.addPass(new OutlinedRender());
-const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.8, 0.6, 0.66); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.82); composer.addPass(bloom);
 const grade = new ShaderPass({
   uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFlare: { value: 0 }, uAspect: { value: W / H } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -273,13 +274,13 @@ function world(t) {
   const th = 2 * Math.PI * (t - beatT(0)) / LENS_PERIOD;
   lens.rotation.y = th; beams.rotation.y = th;
   const g = lampGain(t);
-  lampLight.intensity = 60 * g; lampCore.material.color.copy(GOLD).multiplyScalar(3 * g);
+  lampLight.intensity = 14 * g; lampCore.material.color.copy(GOLD).multiplyScalar(1.6 * Math.min(g, 1.3));
   beamMat.uniforms.uT.value = t; beamMat.uniforms.uGain.value = g;
-  for (const m of prismMats) m.opacity = 0.55 * Math.min(1.4, g);
+  for (const m of prismMats) m.opacity = 0.32 * Math.min(1.25, g);
   // a bull's-eye flashes as it faces the camera
   const camAz = Math.atan2(cam.position.x, cam.position.z);
   for (const p of panels) { const d = Math.abs(((camAz - (th + p.a)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
-    const f = Math.exp(-d * d * 6); p.mats.forEach((m, j) => { m.opacity = (0.25 + 0.75 * f) * Math.min(1.5, g); }); }
+    const f = Math.exp(-d * d * 6); p.mats.forEach((m, j) => { m.opacity = (0.15 + 0.55 * f) * Math.min(1.25, g); }); }
   sky.material.uniforms.uT.value = t; sky.material.uniforms.uLens.value = th; sky.material.uniforms.uLamp.value = g;
   ocean.material.uniforms.uT.value = t; ocean.material.uniforms.uLens.value = th; ocean.material.uniforms.uLamp.value = g;
   ocean.material.uniforms.uCam.value.copy(cam.position);
@@ -288,7 +289,8 @@ function world(t) {
   mGeo.attributes.position.needsUpdate = true;
   grade.uniforms.uT.value = t;
   grade.uniforms.uFlare.value = t >= T_CUT ? Math.exp(-(t - T_CUT) * 3) : 0;
-  bloom.strength = 0.7 + 0.25 * Math.min(1, g - 0.2);
+  const inside = Math.hypot(cam.position.x, cam.position.z) < 2.3 && cam.position.y < 4;
+  bloom.strength = (0.42 + 0.2 * Math.min(1, g - 0.2)) * (inside ? 0.6 : 1);
 }
 function pose(t, walkW) { // characters step on twos
   const tq = Math.floor(t / TWOS) * TWOS;
@@ -307,7 +309,7 @@ function rimToward(target) { // rim direction in view space: from the hero towar
 function shotA(t) {
   const u = t - T_A, WALK_END = BAR * 2;
   const k = Math.min(u, WALK_END) / WALK_END;
-  const a = lerp(-2.25, 1.15, k);
+  const a = lerp(Math.PI - 1.35, Math.PI - 0.32, k);
   const R = 1.58;
   hero.position.set(Math.sin(a) * R, 0, Math.cos(a) * R);
   // facing along the arc while walking (counter-clockwise seen from above = tangent), turning out to the sea once stopped
@@ -327,26 +329,27 @@ function shotB(t) {
   const ha = 0.35;
   hero.position.set(Math.sin(ha) * 2.85, 0, Math.cos(ha) * 2.85); hero.rotation.y = ha;
   pose(t, 0);
-  cam.fov = lerp(48, 40, k); cam.updateProjectionMatrix();
-  const p0 = new THREE.Vector3(Math.sin(ha - 0.45) * 2.45, 1.55, Math.cos(ha - 0.45) * 2.45);
-  const p1 = new THREE.Vector3(-9, 11, -5);
-  cam.position.lerpVectors(p0, p1, k);
-  const l0 = new THREE.Vector3(Math.sin(ha) * 30, -2, Math.cos(ha) * 30), l1 = new THREE.Vector3(Math.sin(ha) * 120, -32, Math.cos(ha) * 120);
-  cam.lookAt(l0.lerp(l1, k));
+  cam.fov = lerp(44, 40, k); cam.updateProjectionMatrix();
+  // polar crane outside the rail (r >= 4.6), behind his shoulder -> high and wide; never crosses glass, roof or mullions
+  const ca = lerp(ha - 0.28, ha - 0.62, k), cr = lerp(4.6, 24, k), cy = lerp(2.1, 15, k);
+  cam.position.set(Math.sin(ca) * cr, cy, Math.cos(ca) * cr);
+  const look0 = new THREE.Vector3(Math.sin(ha) * 14, 0.4, Math.cos(ha) * 14);   // past him, out to sea
+  const look1 = new THREE.Vector3(Math.sin(ha) * 6, -3, Math.cos(ha) * 6);      // tower top, him at the rail, beams and ocean
+  cam.lookAt(look0.lerp(look1, k));
 }
 // stills: named camera setups over the same world
 const STILLS = {
   s1_intro_tower: (t) => { hero.position.set(0, -50, 0); cam.fov = 38; cam.position.set(30, SEA_Y + 4, 70); cam.lookAt(0, -6, 0); },
   s2_lantern_keeper: (t) => { const a = 0.9; hero.position.set(Math.sin(a) * 1.55, 0, Math.cos(a) * 1.55); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 60; cam.position.set(-1.35, 1.2, -1.2); cam.lookAt(0.6, 1.25, 0.9); },
+    cam.fov = 50; cam.position.set(Math.sin(a + 0.75) * 2.05, 1.3, Math.cos(a + 0.75) * 2.05); cam.lookAt(Math.sin(a) * 1.55, 1.4, Math.cos(a) * 1.55); },
   s3_through_glass: (t) => { const a = 0; hero.position.set(Math.sin(a) * 1.75, 0, Math.cos(a) * 1.75); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 50; cam.position.set(0.35, 1.65, 0.2); cam.lookAt(0, -6, 30); },
+    cam.fov = 50; cam.position.set(0.42, 1.62, 1.08); cam.lookAt(0, -6, 30); },
   s4_beams_from_gallery: (t) => { const a = -0.4; hero.position.set(Math.sin(a) * 2.85, 0, Math.cos(a) * 2.85); hero.rotation.y = a; pose(t, 0);
     cam.fov = 55; cam.position.set(Math.sin(a + 0.7) * 2.7, 0.9, Math.cos(a + 0.7) * 2.7); cam.lookAt(Math.sin(a) * 40, 9, Math.cos(a) * 40); },
   s5_lens_close: (t) => { const a = 2.6; hero.position.set(Math.sin(a) * 1.5, 0, Math.cos(a) * 1.5); hero.rotation.y = a + Math.PI; pose(t, 0);
     cam.fov = 40; cam.position.set(Math.sin(a + 0.55) * 2.05, 1.35, Math.cos(a + 0.55) * 2.05); cam.lookAt(0, 1.45, 0); },
   s6_widest: (t) => { const a = 0.35; hero.position.set(Math.sin(a) * 2.85, 0, Math.cos(a) * 2.85); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 40; cam.position.set(-9, 11, -5); cam.lookAt(Math.sin(a) * 120, -32, Math.cos(a) * 120); },
+    shotB(T_END - 1 / 24); },
 };
 window.renderAt = (t, still) => {
   if (still) STILLS[still](t); else if (t < T_CUT) shotA(t); else shotB(t);
