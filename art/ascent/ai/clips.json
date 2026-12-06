@@ -1,14 +1,14 @@
 {
-  "id": "ART_ASCENT",
+  "id": "ART_ASCENT2",
   "model": "gen4_turbo",
   "ratio": "720:1280",
   "clips": [
     {
       "clip": 1,
-      "image": "art/ascent/ai/ascent_01_916.jpg",
+      "image": "art/ascent/ai/ascent_01_v2_916.jpg",
       "duration": 5,
       "prompt": "Static locked camera. A strong brown-skinned man climbs the stone stairs under the weight of the gold-veined black monolith on his back: he leans forward, plants one boot on the next step, his legs drive, the load settles on his shoulders a beat after each step (follow-through). Slow, heavy, deliberate, eases into each step. Warm light from the high arches on the right rakes across his shoulders. Nothing else in the frame moves. No camera movement.",
-      "seed": 4242
+      "seed": 7
     }
   ]
 }
