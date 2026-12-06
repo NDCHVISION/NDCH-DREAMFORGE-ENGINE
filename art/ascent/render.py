@@ -15,12 +15,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
 BEAT = 5.215 / 8                  # Iron Center: a hit every 8 beats from 10.54 s
-SL = 8 * BEAT                     # 5.215 s per slide
+SL = 6 * BEAT                     # v3: 6 beats (3.91 s) per slide; the bed is edited so each slide still opens on a hit
 END = 3 * BEAT                    # end card, lands on the hit at 36.62 s
 TOTAL = 5 * SL + END              # ~28.0 s
-TOP = 285                         # v2: each slide sits at native size in its 9:16 outpaint (rows 285-1635)
-K = 1.0                           # slide scale into the 9:16 plate
-PW = 1080                         # plate width: the full slide width, nothing cropped
+K = 1.0                           # slide scale into the plate (native)
+PW, PH = 1242, 2208               # v3: the 9:16 plate plus ~7.5% of extra world on every side, so the camera can travel
+LEFT = (PW - 1080) // 2           # where the 1080x1920 frame-sized plate sits inside the margin plate
+TOP = (PH - 1920) // 2 + 285      # the slide's top row inside the margin plate
 import os
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets')
 GOLD = np.array([79, 169, 214], np.float32)       # BGR
@@ -30,11 +31,12 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 # text boxes in slide pixels (x0, y0, x1, y1), kept rigid
 TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760, 330), (60, 85, 580, 280)]
 # camera per slide: (cx0, cy0, z0) -> (cx1, cy1, z1) in plate coords; parallax amplitude (x, y)
-CAM = [((540, 1010, 1.04), (540, 915, 1.02), (14, 16)),
-       ((540, 940, 1.02), (540, 990, 1.04), (0, 10)),
-       ((528, 1000, 1.04), (532, 930, 1.02), (14, 8)),
-       ((810, 700, 1.55), (536, 960, 1.02), (12, 12)),
-       ((528, 960, 1.04), (534, 930, 1.02), (16, 8))]
+C0X, C0Y = PW / 2, PH / 2
+CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (30, 24)),   # CARRY: climb with him
+       ((C0X - 20, C0Y + 40, 0.93), (C0X - 30, C0Y + 10, 1.07), (0, 16)),                  # PRESSURE: the press closes in on the core
+       ((C0X - 30, C0Y + 120, 1.00), (C0X - 10, C0Y - 70, 1.04), (28, 14)),      # FIRE: rise from the basin up the gold
+       ((C0X + 250, C0Y - 250, 1.60), (C0X - 20, C0Y + 20, 0.95), (26, 18)),     # SUMMIT: pull back from the climber to the whole range
+       ((C0X - 60, C0Y + 20, 1.04), (C0X + 20, C0Y - 30, 0.95), (32, 14))]       # CROWN: track him out into the open
 VO_AT = [0.30, 0.45, 0.45, 0.90, 0.45]   # VO start inside each slide
 VO_LEN = [2.74, 2.79, 1.95, 2.55, 2.65]
 
@@ -49,14 +51,14 @@ def plate(i):
     bl = cv2.GaussianBlur(E, (0, 0), 1.0); E = np.clip(E + 0.25 * (E - bl), 0, 255)
     D = np.load(f'pdepth0{i + 1}.npy')
     x0, y0, x1, y1 = TEXT[i]
-    m = np.zeros(D.shape, np.float32); m[TOP + y0:TOP + y1, x0:x1] = 1
+    m = np.zeros(D.shape, np.float32); m[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1] = 1
     m = cv2.GaussianBlur(m, (0, 0), 18)
-    D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, x0:x1]) * m      # the lettering stays rigid
+    D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1]) * m      # the lettering stays rigid
     D = cv2.GaussianBlur(D, (0, 0), 4)
     hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
     gold = cv2.GaussianBlur(gold, (0, 0), 1.5)
-    tm = np.zeros(D.shape, np.float32); tm[TOP + y0:TOP + y1, x0:x1] = 1
+    tm = np.zeros(D.shape, np.float32); tm[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1] = 1
     gold *= 1 - tm                                # never light the lettering
     return dict(E=E, D=D.astype(np.float32), gold=gold)
 
@@ -64,7 +66,7 @@ def plate(i):
 def to_plate(i, u, extra=(0.0, 0.0, 1.0)):
     (a, b, par) = CAM[i][0], CAM[i][1], CAM[i][2]
     if i == 3:                                    # SUMMIT: the pull-back lands fast, then drifts
-        e = ease(min(1, u / 0.14))
+        e = 0.92 * ease(min(1, u / 0.15)) + 0.08 * u
     else:
         e = ease(u)
     cx = a[0] + (b[0] - a[0]) * e + extra[0]
@@ -82,9 +84,9 @@ def frame(Ps, i, ts, extra=(0.0, 0.0, 1.0)):
     k = (u - 0.5) * 2
     mx = bx - par[0] * k * (Dm - 0.45)
     my = by - par[1] * k * (Dm - 0.45)
-    img = cv2.remap(P['E'], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    img = cv2.remap(P['E'], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     gold = cv2.remap(P['gold'], mx, my, cv2.INTER_LINEAR)
-    sx = lambda px: W / 2 + (px * K - cx) * z                     # slide px -> screen
+    sx = lambda px: W / 2 + (LEFT + px * K - cx) * z                     # slide px -> screen
     sy = lambda py: H / 2 + (TOP + py * K - cy) * z
     if i == 0:                                     # CARRY: every footfall lights the gold seams under him
         beat = (ts % BEAT) / BEAT
@@ -114,10 +116,10 @@ def frame(Ps, i, ts, extra=(0.0, 0.0, 1.0)):
         pulse = 0.12 + 0.06 * math.sin(ts * 5.1) + 0.04 * math.sin(ts * 11.3)
         img = img * (1 + pulse * np.exp(-(((XX - sx(540)) / 380) ** 2 + ((YY - sy(1300)) / 240) ** 2))[..., None])
     if i == 3:                                     # SUMMIT: cloud banks drift through, light sweeps up the strata
-        fog = cv2.remap(FOG, (XX * 0.6 + 140 * ts) % FOG.shape[1], (YY * 0.6) % FOG.shape[0], cv2.INTER_LINEAR)
-        band = np.exp(-((YY - sy(1000)) / 260) ** 2)
-        img = img * (1 - 0.35 * (fog * band)[..., None]) + (fog * band)[..., None] * 120
-        sweep = np.exp(-(((XX + YY * 0.55) - (2600 - 900 * ts)) / 240) ** 2)
+        fog = cv2.remap(FOG, (XX * 0.6 + 230 * ts) % FOG.shape[1], (YY * 0.6) % FOG.shape[0], cv2.INTER_LINEAR)
+        band = np.exp(-((YY - sy(1000)) / 300) ** 2) + 0.6 * np.exp(-((YY - sy(250)) / 260) ** 2)
+        img = img * (1 - 0.4 * (fog * band)[..., None]) + (fog * band)[..., None] * 130
+        sweep = np.exp(-(((XX + YY * 0.55) - (2400 - 1100 * ts)) / 240) ** 2)
         img = img * (1 + (gold * sweep * 1.1)[..., None])
     if i == 4:                                     # CROWN: the light breaks open from the upper right
         br = 0.5 + 0.5 * math.sin(ts * 0.9)
@@ -178,6 +180,15 @@ def vpush(a, b, p):
     return cv2.blur(out, (1, k))
 
 
+def cloud(a, b, p):
+    """a cloud bank rolls across the lens: it thickens to a full veil at the middle, so the two lines never overlap"""
+    fog = cv2.remap(FOG, (XX * 0.5 + 1800 * p) % FOG.shape[1], (YY * 0.5) % FOG.shape[0], cv2.INTER_LINEAR)
+    veil = np.clip(math.sin(math.pi * p) * 1.35 * (0.55 + 0.45 * fog), 0, 1)[..., None]
+    base = a if p < 0.5 else b
+    col = np.array([92, 96, 102], np.float32) * (0.7 + 0.5 * fog[..., None])
+    return base * (1 - veil) + col * veil
+
+
 def render(out, t_from, t_to):
     Ps = [plate(i) for i in range(5)]
     END_IMG, EMB_Y = end_card()
@@ -212,10 +223,7 @@ def render(out, t_from, t_to):
                 elif i == 2:                       # 03 -> 04 heat carries the eye up into the sky over the mountain
                     img = vpush(img, frame(Ps, 3, ts - SL), 0.5 * v)
                 elif i == 3:                       # 04 -> 05 a cloud bank passes across the lens
-                    nxt = frame(Ps, 4, ts - SL)
-                    fog = cv2.remap(FOG, (XX * 0.5 + 900 * v) % FOG.shape[1], (YY * 0.5) % FOG.shape[0], cv2.INTER_LINEAR)
-                    m = np.clip((fog * 0.8 + v * 1.6 - 0.8) * 1.6, 0, 1)[..., None]
-                    img = img * (1 - m) + nxt * m + 150 * math.sin(math.pi * v) * fog[..., None] * 0.5
+                    img = cloud(img, frame(Ps, 4, ts - SL), 0.5 * v)
             if i > 0 and ts < HW:                  # incoming half of the join
                 v = ts / HW
                 if i == 1:
@@ -225,10 +233,7 @@ def render(out, t_from, t_to):
                 elif i == 3:
                     img = vpush(frame(Ps, 2, ts + SL), img, 0.5 + 0.5 * v)
                 elif i == 4:
-                    prv = frame(Ps, 3, ts + SL)
-                    fog = cv2.remap(FOG, (XX * 0.5 + 900 * (1 + v)) % FOG.shape[1], (YY * 0.5) % FOG.shape[0], cv2.INTER_LINEAR)
-                    m = np.clip((fog * 0.8 + (1 + v) * 1.6 - 0.8) * 1.6, 0, 1)[..., None]
-                    img = prv * (1 - m) + img * m + 150 * math.sin(math.pi * (1 - v) * 0.5) * fog[..., None] * 0.5 * (1 - v)
+                    img = cloud(frame(Ps, 3, ts + SL), img, 0.5 + 0.5 * v)
             if i == 4 and SL - ts < 0.5:            # 05 -> end: the light floods in, the emblem rises out of it
                 v = 1 - (SL - ts) / 0.5
                 img = img + np.array([170, 215, 255], np.float32) * 0.9 * ease(v) * np.exp(-(((XX - W * 0.95) / (420 + 1400 * v)) ** 2 + ((YY - H * 0.16) / (380 + 1600 * v)) ** 2))[..., None]

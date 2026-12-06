@@ -17,7 +17,7 @@ MARGIN = 48
 
 def window(i, u):
     cx, cy, z, _ = R.to_plate(i, u)
-    sx = lambda X: (cx + (X - R.W / 2) / z) / R.K
+    sx = lambda X: (cx + (X - R.W / 2) / z - R.LEFT) / R.K
     sy = lambda Y: (cy + (Y - R.H / 2) / z - R.TOP) / R.K
     return sx(MARGIN), sy(MARGIN), sx(R.W - MARGIN), sy(R.H - MARGIN)
 
@@ -28,6 +28,13 @@ def frac_in(box, win):
 
 
 fails = []
+# the window (with parallax overscan) must stay inside the plate: no stretched edges
+for i in range(5):
+    for k in range(0, 101):
+        cx, cy, z, par = R.to_plate(i, k / 100)
+        hw, hh = R.W / 2 / z + par[0], R.H / 2 / z + par[1]
+        if cx - hw < 0 or cx + hw > R.PW or cy - hh < 0 or cy + hh > R.PH:
+            fails.append((i + 1, 'plate bounds', f'camera leaves the plate at {k / 100 * R.SL:.2f} s')); break
 for i, s in enumerate(SPEC['slides']):
     n = int(R.SL * R.FPS)
     us = [k / n for k in range(n)]
