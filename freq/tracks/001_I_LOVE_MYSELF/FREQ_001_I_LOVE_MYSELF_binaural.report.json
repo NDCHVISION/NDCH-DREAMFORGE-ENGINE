@@ -1,7 +1,7 @@
 {
-  "song": "/tmp/f1/short_audio.wav",
-  "out": "/tmp/f1/FREQ_001_I_LOVE_MYSELF_binaural.wav",
-  "bed": "/tmp/f1/FREQ_001_I_LOVE_MYSELF_bed.wav",
+  "song": "/home/claude/ndch-dreamforge-engine/freq/tracks/001_I_LOVE_MYSELF/songs/i_love_myself_take_0b7a0af2_3m32.flac",
+  "out": "/home/claude/ndch-dreamforge-engine/renders/freq/FREQ_001_I_LOVE_MYSELF_binaural.wav",
+  "bed": "/home/claude/ndch-dreamforge-engine/renders/freq/FREQ_001_I_LOVE_MYSELF_bed.wav",
   "spec": {
     "beat_hz": 9,
     "base_hz": 285,
@@ -12,12 +12,12 @@
     "key_lock": false,
     "source": "protocol DreamForge"
   },
-  "duration_s": 178.901333,
-  "song_lufs": -14.2,
-  "bed_target_lufs": -32.2,
-  "bed_lufs": -32.2,
-  "mix_lufs": -14.2,
-  "mix_true_peak_dbtp": -2.6,
+  "duration_s": 212.32,
+  "song_lufs": -13.8,
+  "bed_target_lufs": -31.8,
+  "bed_lufs": -31.8,
+  "mix_lufs": -13.8,
+  "mix_true_peak_dbtp": -2.4,
   "song_true_peak_dbtp": -2.6,
   "measured": {
     "bed_left_hz": 285,
@@ -25,7 +25,7 @@
     "null_left_hz": 285,
     "null_right_hz": 294,
     "null_beat_hz": 9,
-    "null_cross_db": -220.4231
+    "null_cross_db": -220.4224
   },
   "checks": [
     {
@@ -61,22 +61,22 @@
     {
       "name": "mix = song + bed",
       "ok": true,
-      "detail": "residual vs bed 0.000 dB"
+      "detail": "residual vs bed -0.000 dB"
     },
     {
       "name": "bed level",
       "ok": true,
-      "detail": "-32.2 LUFS (target -32.2, 18 LU under the song)"
+      "detail": "-31.8 LUFS (target -31.8, 18 LU under the song)"
     },
     {
       "name": "song loudness kept",
       "ok": true,
-      "detail": "-14.2 → -14.2 LUFS"
+      "detail": "-13.8 → -13.8 LUFS"
     },
     {
       "name": "headroom",
       "ok": true,
-      "detail": "true peak -2.6 dBTP (song -2.6)"
+      "detail": "true peak -2.4 dBTP (song -2.6)"
     }
   ],
   "ok": true
