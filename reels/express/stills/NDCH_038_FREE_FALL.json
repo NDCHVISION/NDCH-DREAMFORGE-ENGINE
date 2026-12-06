@@ -2,7 +2,7 @@
   "reel_id": "NDCH_038_FREE_FALL",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "032 FREE FALL. Round A: master sky plate only (clip 0). Then the clip 1 face, saved as refs/NDCH_038_face.jpg, then clips 2 to 5.",
+  "note": "032 FREE FALL. Master = clip 0 v1, graded darker (near-black upper sky, gold vortex), saved as refs/NDCH_038_master.jpg. Round B: clip 1 face, saved next as refs/NDCH_038_face.jpg, then clips 2 to 5.",
   "stills": [
     {
       "clip": 0,
