@@ -1,14 +1,14 @@
 {
-  "id": "ART_ASCENT2",
+  "id": "ART_ASCENT3",
   "model": "gen4_turbo",
   "ratio": "720:1280",
   "clips": [
     {
-      "clip": 1,
-      "image": "art/ascent/ai/ascent_01_v2_916.jpg",
+      "clip": 3,
+      "image": "art/ascent/ai/ascent_03_916.jpg",
       "duration": 5,
-      "prompt": "Static locked camera. A strong brown-skinned man climbs the stone stairs under the weight of the gold-veined black monolith on his back: he leans forward, plants one boot on the next step, his legs drive, the load settles on his shoulders a beat after each step (follow-through). Slow, heavy, deliberate, eases into each step. Warm light from the high arches on the right rakes across his shoulders. Nothing else in the frame moves. No camera movement.",
-      "seed": 7
+      "seed": 99,
+      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
     }
   ]
 }

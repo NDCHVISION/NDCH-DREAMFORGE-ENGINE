@@ -33,9 +33,9 @@ TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760
 C0X, C0Y = PW / 2, PH / 2
 CAM = [((C0X, C0Y + 10, 1.04), (C0X + 10, C0Y - 30, 1.11), (0, 0)),   # CARRY: a slow push-in on the real shot (the clip carries the motion)
        ((C0X - 20, C0Y + 40, 0.93), (C0X - 30, C0Y + 10, 1.07), (0, 16)),                  # PRESSURE: the press closes in on the core
-       ((C0X - 30, C0Y + 120, 1.00), (C0X - 10, C0Y - 70, 1.04), (28, 14)),      # FIRE: rise from the basin up the gold
+       ((C0X, C0Y, 1.0), (C0X, C0Y - 8, 1.008), (0, 0)),     # FIRE: the real shot carries it (the pull, the pour); the line sits at the left edge, so the camera stays put
        ((C0X + 250, C0Y - 250, 1.60), (C0X - 20, C0Y + 20, 0.95), (26, 18)),     # SUMMIT: pull back from the climber to the whole range
-       ((C0X - 60, C0Y + 20, 1.04), (C0X + 20, C0Y - 30, 0.95), (32, 14))]       # CROWN: track him out into the open
+       ((C0X, C0Y, 1.0), (C0X + 3, C0Y - 12, 1.01), (0, 0))]    # CROWN: the real shot carries it; the line and the arch sit at the left edge, so the camera stays put
 VO_AT = [0.30, 0.45, 0.45, 0.90, 0.45]   # VO start inside each slide
 VO_LEN = [2.74, 2.79, 1.95, 2.55, 2.65]
 
@@ -46,9 +46,9 @@ def ease(x):
 
 
 NOTEXT = set()
-LIFT = {}
-FULLVID = {0}    # CARRY (remade slide, no line): the whole frame is the clip, a real shot, not a still with a moving patch
-PLATE_SRC = {0: 'carry_v2_916.png'}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
+LIFT = {2: 0, 4: 0}     # CROWN: the line is cleaned out of the clip and set back on top, rigid, where it was
+FULLVID = {0, 2, 4}    # CARRY (remade slide, no line): the whole frame is the clip, a real shot, not a still with a moving patch
+PLATE_SRC = {0: 'carry_v2_916.png', 2: 'plate03_916.png', 4: 'plate05_916.png'}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
 
 
 def lift_line(E, i):
@@ -61,7 +61,7 @@ def lift_line(E, i):
     core = ((hsv[..., 2] > 120) & (hsv[..., 1] < 70)).astype(np.uint8)
     n, lab, stt, cen = cv2.connectedComponentsWithStats(core)
     for k in range(1, n):                                           # the stone's pale glints are not letters
-        if cen[k][0] > 415 and cen[k][1] > 150: core[lab == k] = 0
+        if i == 0 and cen[k][0] > 415 and cen[k][1] > 150: core[lab == k] = 0
     hole = cv2.dilate(core, np.ones((7, 7), np.uint8))
     full = np.zeros(E.shape[:2], np.uint8); full[ys, xs] = hole
     clean = cv2.inpaint(np.clip(E, 0, 255).astype(np.uint8), full, 5, cv2.INPAINT_TELEA).astype(np.float32)
@@ -69,7 +69,7 @@ def lift_line(E, i):
     col = np.median(R[(core > 0) & (hsv[..., 2] > 200)].reshape(-1, 3), 0).astype(np.float32)
     Lbg = cv2.cvtColor(np.clip(clean[ys, xs], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
     a = np.clip((hsv[..., 2].astype(np.float32) - Lbg) / np.maximum(Lt - Lbg, 30), 0, 1) * (hole > 0)
-    out = clean.copy(); d = LIFT[i]
+    out = clean.copy(); d = LIFT[i]; CLEAN[i] = clean
     if i in NOTEXT: a = a * 0                                       # no line on this slide: the action carries it
     ys2 = slice(ys.start - d, ys.stop - d)
     out[ys2, xs] = out[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
@@ -92,7 +92,9 @@ def plate(i):
     if i in FULLVID:
         F = cv2.imread(PLATE_SRC[i]).astype(np.float32)                 # 1080x1920 frame; the margin is never seen
         E = cv2.copyMakeBorder(F, TOP - 285, PH - (TOP - 285) - 1920, LEFT, PW - LEFT - 1080, cv2.BORDER_REFLECT)
-        E = emblem_onto(E, i)
+        if i in LIFT:
+            E, _oldtext, _layer = lift_line(E, i); LAYER[i] = (_oldtext, _layer)
+        if i == 0: E = emblem_onto(E, i)        # plates 03/05 already carry their emblem; the clip's is tracked          # plate05 already carries its emblem; the clip one is tracked
         hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
         gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
         return dict(E=E, D=np.full(E.shape[:2], 0.45, np.float32), gold=cv2.GaussianBlur(gold, (0, 0), 1.5))
@@ -124,13 +126,14 @@ def plate(i):
 
 # --- v3 + Runway: the figure in CARRY and CROWN moves (image-to-video clips, camera locked), blended in only
 # inside a soft figure region; the line, the emblem and the rest of the slide stay the approved pixels.
-FIG = {0: ('clip01.mp4', None), 2: ('clip03.mp4', (600, 300, 1080, 1132)), 3: ('clip04.mp4', (750, 120, 990, 536)), 4: ('clip05.mp4', None)}
-SPEED = {0: 1.0, 2: 1.0, 3: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
+FIG = {0: ('clip01.mp4', None), 2: ('clip03.mp4', None), 3: ('clip04.mp4', (750, 120, 990, 536)), 4: ('clip05.mp4', None)}
+SPEED = {0: 1.0, 2: 1.0, 3: 1.0, 4: 0.48}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
 FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 2: (0.18, 0.04, 0.98, 0.6), 3: (0.1, 0.45, 0.8, 0.9), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
 EMBLEM_PNG = 'ndch_emblem_gold_rgba.png'
 EMBLEM = [(838, 1150, 918, 1230), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
 _clips = {}
 LAYER = {}
+CLEAN = {}
 
 
 def figure_frame(i, ts, P):
@@ -197,7 +200,8 @@ def figure_frame(i, ts, P):
             hv = cv2.cvtColor(np.clip(f, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)   # unsaturated letter pixel near it
             lm = ((hv[..., 2] > 70) & (hv[..., 1] < 100)).astype(np.float32) * LAYER[i][0]   # becomes the clean plate
             lm = cv2.GaussianBlur(cv2.dilate(lm, np.ones((9, 9), np.uint8)), (0, 0), 3)[..., None]
-            f = f * (1 - lm) + st['ref'] * lm
+            cl = CLEAN[i][st['box'][0]:st['box'][1], st['box'][2]:st['box'][3]] if i in CLEAN else st['ref']
+            f = f * (1 - lm) + cl * lm
         if st['idx'] == 0:
             st['f0'] = f
         d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
