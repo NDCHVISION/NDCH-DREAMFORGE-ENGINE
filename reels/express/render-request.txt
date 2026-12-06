@@ -1,7 +1,6 @@
 reels/express/seeds/NDCH_038_FREE_FALL.json
 auto
 
+3,5
 
-1
-
-polish retry: Node 22 for the end card, loop light head 0.4 s
+3,5
