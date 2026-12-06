@@ -1,22 +1,15 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ascent-carry2-916",
+  "note": "THE ASCENT: remade CARRY slide (head visible, stone resting across his back) extended from 2:3 to 9:16, top and bottom only; the source pixels are kept.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "ascent_01_carry_v2_916",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
-    },
-    {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "image": "art/ascent/ai/ascent_01_carry_v2_src.png",
+      "width": 864,
+      "height": 1536,
+      "prompt": "dark cathedral stairwell of black stone, rough black rock wall with crimson veins above, warm golden light shafts from high arched windows on the right, dust in the light, worn black stone stairs with gold-lit edges below, cinematic 3D realism, no people, no text"
     }
   ]
 }
