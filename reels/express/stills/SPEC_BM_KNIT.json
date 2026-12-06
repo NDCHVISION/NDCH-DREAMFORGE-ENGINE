@@ -1,0 +1,17 @@
+{
+  "reel_id": "SPEC_BM_KNIT",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 1,
+      "variants": 1,
+      "prompt": "Vertical 9:16 photograph inside a historic 1870s brick textile mill in eastern Pennsylvania. A vintage industrial circular knitting machine painted faded mint green stands at the center, about chest height: a round steel needle cylinder ringed by small yarn feeders, and above it an umbrella-shaped creel holding a ring of white cotton yarn cones, with dozens of fine threads running down into the cylinder. Below the cylinder, inside the machine's open steel frame, a seamless tube of fine white cotton jersey fabric is drawn down by take-down rollers and wound onto a thick fabric roll. Late-afternoon sun through tall factory windows, faint dust in the air, worn wooden floor, oil-stained metal. Shot on 35mm film, 50mm lens, three-quarter low angle, shallow depth of field, photorealistic documentary photography. No people, no text, no logos."
+    },
+    {
+      "clip": 2,
+      "variants": 1,
+      "prompt": "Vertical 9:16 macro photograph of the knitting zone of a vintage industrial circular knitting machine: hundreds of fine steel latch needles standing side by side around a curved steel cylinder, white cotton yarn feeding through brass yarn guides, and fine white cotton jersey fabric forming just below the needles as one continuous curved seamless tube. Worn metal with a light oil sheen, warm golden side light from a mill window, shallow depth of field, photorealistic, 100mm macro lens. No people, no text, no logos."
+    }
+  ]
+}
