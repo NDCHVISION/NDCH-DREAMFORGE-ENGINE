@@ -1,14 +1,14 @@
 {
-  "id": "spec-bm-circular-01",
-  "note": "Replace the flat-bed knitting shot in the Buck Mason Toughknit spec ad (6.1-8.4 s) with a circular knitting cylinder, rotated in HyperFrames.",
+  "id": "free-fall-look-01",
+  "note": "Look frames for 032 FREE FALL (engine NDCH_038), free lane, before any Runway spend.",
   "jobs": [
-    {
-      "name": "BM_circular_knit",
-      "engine": "image-flux",
-      "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Overhead macro photograph looking straight down into an industrial circular knitting machine cylinder, a ring of hundreds of fine steel latch needles arranged in a perfect circle, thin white cotton yarn feeding in from spools above, fine-gauge white jersey fabric forming a seamless tube descending through the center, warm golden side light, shallow depth of field, textile mill, photorealistic, 9:16"
-    }
+    { "name": "FF_hook_face", "engine": "image-flux", "takes": 2, "width": 768, "height": 1344,
+      "prompt": "Extreme close-up photograph of a man in his thirties with deep brown skin and a short dense beard, in skydiving free fall at dusk, wind tearing at his cheeks and rippling his skin, eyes wide, black parachute harness straps across his shoulders with a brass buckle, gold sunset light raking across his face from below, streaks of cloud rushing upward past him, dark sky above, photorealistic 35mm film still, shallow depth of field, fine grain, 9:16, no hands visible" },
+    { "name": "FF_cloud_canyon", "engine": "image-flux", "takes": 2, "width": 768, "height": 1344,
+      "prompt": "Vast canyon of towering storm clouds at dusk lit gold from within, spiraling into a deep tunnel, a tiny lone human figure in free fall far below in the center, thin gold horizon line deep beneath, near-black sky at the top, epic scale, photorealistic aerial cinematography, film grain, 9:16" },
+    { "name": "FF_packed_rig", "engine": "image-flux", "takes": 2, "width": 768, "height": 1344,
+      "prompt": "A packed black parachute rig resting on an old dark wooden bench in a dark room before dawn, lit by one warm brass desk lamp, a cold blue window behind, dust in the lamp light, worn canvas straps and brass hardware, quiet and still, photorealistic still life, 35mm film, deep shadows, 9:16, no people" },
+    { "name": "FF_canopy_bloom", "engine": "image-flux", "takes": 2, "width": 768, "height": 1344,
+      "prompt": "Looking up from below at a dark parachute canopy bursting open against a blazing gold sunset sky, the canopy backlit and glowing at its edges, a small silhouetted figure hanging beneath it, rays of light through the canopy, cloud wisps, photorealistic, cinematic, film grain, 9:16" }
   ]
 }
