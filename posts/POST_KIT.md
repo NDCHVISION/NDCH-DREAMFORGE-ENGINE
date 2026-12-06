@@ -128,6 +128,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
+| 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
 
 ## 021 · FAITH
 
@@ -1871,6 +1872,144 @@ Month one of anything new feels like falling. The preparation is already on your
 
 ```text
 A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.
+```
+
+## 033 · HEARTWOOD
+
+Status: draft · Engine: NDCH_039_HEARTWOOD
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_039_HEARTWOOD.json, adapted from concept reel_002. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `General Sherman Tree` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `General Sherman Tree` → `Sequoia National Park` → `Giant Forest` → `Sequoia and Kings Canyon National Parks`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The largest living tree on earth by volume. Giant sequoias carry the scars of centuries of fire inside their rings and keep growing over them.
+
+### YouTube
+
+**Title**
+
+```text
+033 | HEARTWOOD 🌳 #philosophy #motivation
+```
+
+**Description**
+
+```text
+You've heard it for years. Same verdict, different voices.
+
+Repeat anything enough and it sounds like fact. It isn't proof. It's volume.
+
+You are not an echo. You are the rings in the tree.
+
+A tree doesn't argue with a fence. It grows around it.
+
+—
+HEARTWOOD · 033 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #SelfBelief #Identity #Resilience
+```
+
+**Pinned comment**
+
+```text
+What have you heard about yourself so often it started to sound true?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+033 | HEARTWOOD
+
+You've heard it for years. Same verdict, different voices.
+
+Repetition isn't proof. It's volume.
+
+A tree doesn't argue with a fence. It grows around it.
+
+Send this to someone who keeps being told who they are. 💪
+
+—
+HEARTWOOD · 033 · NDCH Dreamforge
+
+#NDCH #Stoicism #SelfBelief #Identity #Resilience
+```
+
+**First comment (pin it)**
+
+```text
+What have you heard about yourself so often it started to sound true?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+033| HEARTWOOD
+
+A tree doesn't argue with a fence. It grows around it.
+```
+
+**First comment (pin it)**
+
+```text
+What have you heard about yourself so often it started to sound true?
+```
+
+### Facebook
+
+**Title**
+
+```text
+HEARTWOOD · NDCH 033
+```
+
+**Description**
+
+```text
+You've heard it for years. Same verdict, different voices.
+
+Repetition isn't proof. It's volume.
+
+A tree doesn't argue with a fence. It grows around it.
+
+#NDCH #SelfBelief #Resilience
+```
+
+**First comment**
+
+```text
+What have you heard about yourself so often it started to sound true?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+033 | HEARTWOOD
+```
+
+**Post text**
+
+```text
+033 | HEARTWOOD
+
+Repetition isn't proof. It's volume.
+
+A label repeated in every review is still only a label. What you built over years, one ring at a time, carries more weight than anything said about it.
+
+#NDCH #Leadership #CareerGrowth
+```
+
+### Alt text
+
+```text
+Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
 # NDCH FREQ

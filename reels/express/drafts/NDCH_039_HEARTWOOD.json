@@ -1,0 +1,259 @@
+{
+  "reel_id": "NDCH_039_HEARTWOOD",
+  "posting_number": "033",
+  "episode_name": "HEARTWOOD",
+  "status": "draft",
+  "source_concept": "Adapted from the NDCH Vision concept generator output reel_002 (2026-12-06): echo versus tree ring, the tree that grows around the fence. Kept: the theme, the echo/ring metaphor, 'That isn't evidence. That's volume', 'grows around it', 'Stay rooted. Keep adding rings', the palette and the caption angle. Changed for the engine: see adaptation_notes.",
+  "title_hook": "Repetition isn't proof. It's volume.",
+  "concept": "Rain at dusk under a vast old tree. A young woman's face, close, rain falling past her, eyes steady: she has heard it before. One drop falls and the camera follows it down into a black puddle among the roots, where the rings it makes spread and vanish. The vanishing ripples dissolve into rings that stay: the wet cut face of a great limb the tree shed long ago, its growth rings gleaming gold. Then the trunk itself, tracked sideways: an old wrought-iron fence that once stood against it is now swallowed into the bark. The camera rises away from her, small at the foot of the tree, as the rain thins and gold breaks through.",
+  "theme": "A belief built slowly from within outweighs a verdict repeated from outside. Repetition makes a claim louder, not truer.",
+  "quote": "A tree doesn't argue with a fence. It grows around it.",
+  "core_metaphor": "Ripples repeat and vanish; growth rings accumulate and stay. When a fence is set against a tree, the tree grows around it until the fence is part of the wood.",
+  "emotional_arc": "the verdict heard again -> recognition that repetition is only volume -> rooted identity: you are what accumulated -> quiet inevitability: what was meant to contain you gets absorbed -> open close back into the next repetition",
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "One woman in her mid-twenties, mixed heritage, warm medium-brown skin, real skin texture with visible pores, dark hair pulled back in a low tight bun with a few wet strands loose at the temple, a dark charcoal wool overcoat with the collar turned up, no jewellery. Same face and outfit in every shot she appears in. Hands never in frame.",
+  "recurring_element": "rings: rain ripples that spread and vanish, growth rings that stay, and the ring of trunk that has closed over the iron fence",
+  "material": "One place: the foot of a vast ancient tree in steady rain at dusk. Dark wet bark with deep fissures, thick black roots, black standing water among them, an old wrought-iron fence half swallowed by the trunk with thin crimson-rust (#DC143C) stains running from the bars. Gold (#C6A94F) low sun breaking under the cloud, bone (#F5F2EB) rain streaks lit against the dark. No bright greens, no blue sky. Never full black.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "Close-miked steady rain under a large tree at dusk: heavy drops pattering on leaves overhead, single fat drops falling into a still puddle with clear hollow plinks, a low distant roll of thunder. Realistic, no music, no voice.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film at dusk in steady rain at the foot of one vast ancient tree. A woman in her mid-twenties with warm medium-brown skin stands under it in a charcoal overcoat; rain ripples spread across black water among the roots; the gold-lit growth rings of a great fallen limb; an old wrought-iron fence swallowed into the trunk, thin crimson rust running from the bars. Near-black shadows, gold (#C6A94F) low sun, bone (#F5F2EB) rain streaks, one warm light source per shot, fine film grain. Hands never in frame. No readable text, no other people.",
+  "segments": {
+    "hook": {
+      "text": "You've heard it for years. Same verdict, different voices.",
+      "visual": "Slow push-in that eases in and comes to rest tight on an extreme close-up of her face, already moving on the first frame: a woman in her mid-twenties with warm medium-brown skin, rain falling past the lens in gold-lit streaks, a drop still running down her cheek after the camera settles, eyes steady and unblinking, collar of a charcoal overcoat at the bottom edge, dark bark out of focus behind her. Face in the upper third. Hands never in frame. No lettering."
+    },
+    "build": {
+      "text": "Repeat anything enough and it sounds like fact. It isn't proof. It's volume. An echo is loud because it has no source.",
+      "visual": "Slow crane descent, top-down, onto a black puddle among thick wet roots: raindrops strike the surface and their rings spread, cross and vanish, again and again, gold dusk light catching each ring for a moment. The camera settles directly over the centre of the water. No people, no lettering."
+    },
+    "pivot": {
+      "text": "You are not an echo. You are the rings in the tree. Every year you kept growing is still in there.",
+      "visual": "Slow crane descent, top-down, that eases in and comes to rest over the wet cut face of a great fallen limb at the foot of the tree: hundreds of tight growth rings gleaming gold, rain beads still running along them after the camera settles, a slant of low gold light sliding slowly across the rings. Centre of the rings in the centre of the frame. No people, no lettering."
+    },
+    "resolution": {
+      "text": "To change that, they'd have to fence you in. A tree doesn't argue with a fence. It grows around it.",
+      "visual": "Slow lateral track left to right along the vast trunk that eases out and settles on the last bar: an old black wrought-iron fence runs straight into the tree and disappears, its bars swallowed deep in swollen bark, thin crimson rust stains running down from each bar, rain still streaming down the fissures after the camera stops, the low gold sun rising across the bark. No people, no lettering."
+    },
+    "mobius_close": {
+      "text": "Stay rooted. Keep adding rings. Let them keep saying it...",
+      "visual": "Slow crane pull-back and rise from behind her that eases out and settles wide: the woman stands small and still at the foot of the colossal tree, the swallowed fence beside her, the rain thinning to bright gold streaks that keep falling after the camera comes to rest as the low sun breaks under the cloud and lights the whole trunk. One woman only, far away, seen from behind. No lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    6,
+    16,
+    26,
+    38,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Follow the motion (slide down)",
+      "how": "A drop falls past her face and the frame drops with it, into the puddle below: from the person who hears it to what the repeating actually is."
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Shape match",
+      "how": "Both shots are top-down and centred. The rain rings that spread and vanish dissolve into growth rings that stay: the whole argument of the reel in one join, landing on 'You are not an echo.'"
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Shadow sweep",
+      "how": "The hard edge of a fence bar's shadow wipes left to right across the rings into the lateral track along the trunk, the same direction the camera then travels, on 'To change that'."
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'Stay rooted', from the bars in the bark to her standing at the foot of the tree."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Light match",
+      "how": "The gold that breaks under the cloud on the wide shot carries into the gold rain streaks on her face as the reel reopens. Line seam: 'Let them keep saying it...' -> 'You've heard it for years.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "slide_down",
+      "seconds": 0.6,
+      "note": "follow the motion: a raindrop falls past her face and the frame drops with it into the puddle"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "shape match: centred top-down rain rings dissolve into centred top-down growth rings"
+    },
+    {
+      "after_clip": 3,
+      "type": "wipe_right",
+      "seconds": 0.6,
+      "note": "shadow sweep: a fence bar's hard shadow crosses left to right into the lateral track along the trunk"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'Stay rooted', from the swallowed bars to her at the foot of the tree"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      5
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "You are not an echo",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "It grows around it",
+      "pause_seconds": 0.7,
+      "tempo": 0.92
+    },
+    {
+      "before": "Let them keep",
+      "pause_seconds": 0.4,
+      "tempo": 0.95
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.35,
+    "head_seconds": 0.5,
+    "tail_seconds": 1.4
+  },
+  "loop_audio": "seamless",
+  "loop_music_lift_db": 5,
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "IT GROWS AROUND IT"
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "HEARTWOOD - Grows Around It",
+    "style": "Dark cinematic instrumental, 58 BPM, B minor. Opens immediately on a breathy low bamboo flute phrase that echoes back three times in a stone cavern and thins away, over a low tanpura-like drone, no intro build. Around 0:15 the echoes stop and the flute plays dry and close. Around 0:20 a deep wooden slit drum enters like a slow heartbeat. Around 0:30 a single low bowed-wood resonance swells and holds. Ends back on the drone and one distant flute echo so it loops seamlessly. Rooted, patient, grave, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, contrabass, duduk, guitar, strings, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "distinct_from": {
+    "reel": "NDCH_037_SAME_IRON (031), NDCH_038_FREE_FALL (032), and the pre-express NDCH_007_WINTER_ROOTS",
+    "how": "SAME IRON was a foundry and molten metal; here iron appears only as old fence bars inside a living tree and is never named in the narration. FREE FALL was open sky, a man, wind and D minor; HEARTWOOD is rain on the ground at one tree, a woman, and B minor bamboo flute over a drone, an instrument set and key no express reel has used. WINTER ROOTS predates the express series and never used the swallowed fence or the ripple-to-ring idea."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "The person a family keeps calling the one who won't amount to much.",
+      "The career-changer or trainee whose self-belief is ahead of their proof.",
+      "Anyone mislabelled at work for years, the same review in different words.",
+      "The builder whose friends still describe who they were five years ago."
+    ],
+    "made_to_be_sent": "The friend who keeps repeating what other people say about them as if it were fact.",
+    "changes_for_this_law": "No villain is named: 'they' stays unspecified and the line is about repetition, not a person. 'Fence the tree' became 'fence you in' so the viewer is the tree without decoding it."
+  },
+  "highlight_words": [
+    "volume",
+    "rings",
+    "rooted"
+  ],
+  "peak_words": [
+    "grows"
+  ],
+  "caption": "033 | HEARTWOOD\n\nYou've heard it for years. Same verdict, different voices.\n\nRepetition isn't proof. It's volume.\n\nA tree doesn't argue with a fence. It grows around it.\n\nKeep adding rings.",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#SelfBelief",
+    "#Identity",
+    "#Resilience",
+    "#Mindset"
+  ],
+  "adaptation_notes": [
+    "Hook rewritten: 'What if a thousand voices... were only one echo?' is a metaphor posed as a question; the engine's first-frame contract needs a lived moment or plain claim of 8 words or fewer. Now: 'You've heard it for years.'",
+    "Visual style moved from the surreal fractal void to the house Gilded Cinematic photoreal look (one consistent style, camera moves named per clip). The impossible tree becomes a real one: trees do grow over fences left against them.",
+    "A person added (the concept said none), per the people rules: one woman, close in the hook, far away from behind at the end. Easy to drop: replace clips 1 and 5 with rain-on-bark shots.",
+    "'Built in the dark' dropped: it repeats 032 FREE FALL's 'packed in the dark' one reel later. 'Iron' kept out of the narration because 031 was SAME IRON.",
+    "Growth is never animated (Runway breaks it, and the lessons from RECEPTION say give motion to camera, light and water). The tree has already grown around the fence; the camera discovers it.",
+    "Mirror line 'That's not evidence. That's volume.' moved into the build as 'It isn't proof. It's volume.' so the argument lands before the tree, not after.",
+    "Concept runtime 42 s and its ElevenLabs settings are superseded by the engine's anchored timing, voice holds and the 045 grid."
+  ],
+  "stills_and_motion": {
+    "note": "DRAFT, nothing generated. Prompts for review before any credits are spent. Clips 2, 3, 4 at 10 s; 1 and 5 at 5 s (slowed 1.2x into 6 s and about 6 s slots) = 40 s of image-to-video, about 480 credits, plus master and five stills at 2 variants, about 96 credits. Total about 580.",
+    "still_prompts": {
+      "master": "The foot of one vast ancient tree at dusk in steady rain: a colossal dark trunk with deep wet fissures, thick black roots spreading into black standing water, an old black wrought-iron fence running straight into the trunk and swallowed deep in swollen bark, thin crimson rust (#DC143C) stains below each bar. Low gold (#C6A94F) sun breaking under the cloud from the left, bone-white (#F5F2EB) rain streaks lit against the dark. No bright greens, no blue sky. Photoreal cinematography, 35mm, fine film grain, 9:16. No people, no lettering.",
+      "1": "Extreme close-up under the tree of @master: a woman in her mid-twenties, mixed heritage, warm medium-brown skin, real skin texture with visible pores, dark hair in a low tight bun with a few wet strands at the temple, rain on her face and drops running down her cheek, eyes steady, the turned-up collar of a dark charcoal wool overcoat at the bottom edge. Rain streaks lit gold in the foreground, dark bark soft behind her. Face in the upper third. Hands never in frame. One woman only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "2": "Directly top-down onto a black puddle among the thick wet roots of @master: several raindrop rings spreading and overlapping on the dark water, gold dusk light catching the ring edges, the centre of the puddle in the centre of the frame. No people. Photoreal, fine grain. No lettering.",
+      "3": "Directly top-down onto the wet, smooth cut face of a great fallen limb lying among the roots of @master: hundreds of tight concentric growth rings in dark wood, lit gold where they catch the low sun, rain beads on the surface, the centre of the rings in the centre of the frame. No people. Photoreal macro still life, fine grain. No lettering.",
+      "4": "Side view along the trunk of @master: the old black wrought-iron fence runs into the tree from the left and disappears, its bars swallowed deep in swollen bark that has closed over them, crimson rust stains running down from each bar, rain streaming down the fissures, low gold light along the bark. No people. Photoreal, 35mm, fine grain. No lettering.",
+      "5": "Wide from behind and slightly above: the woman from @face, small and still at the foot of the colossal tree of @master, seen from behind in her dark charcoal overcoat, the swallowed fence beside her, the rain thinning to gold-lit streaks as the low sun breaks under the cloud and lights the trunk. One woman only, far away, from behind. Photoreal, fine grain. No lettering."
+    },
+    "motion_prompts": {
+      "1": "Slow push-in, already moving on the first frame, that eases in and comes to rest tight on her face: rain falls past the lens in gold-lit streaks, a drop runs down her cheek and keeps running after the camera settles, she breathes once and keeps her eyes steady on something beyond the frame, without blinking. The bark behind her stays soft and still. Her face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "2": "Slow crane descent straight down, steady, already moving on the first frame, onto the black puddle: raindrops keep striking the water and their rings spread, cross and fade, one after another, gold light catching each ring. The camera settles directly over the centre of the water. The roots keep their exact shapes. Smooth, stable camera. No people.",
+      "3": "Slow crane descent straight down that eases in and comes to rest over the cut face of the limb: rain beads keep running slowly along the growth rings after the camera settles, and a slant of low gold light slides across the rings from left to right. The rings, the wood and the bark edge keep their exact shapes and count; nothing on the surface moves except water and light. Smooth, stable camera. No people.",
+      "4": "Slow lateral track left to right along the trunk, steady, easing out and settling on the last swallowed bar: rain keeps streaming down the fissures and over the rust stains after the camera stops, the low gold sun brightens slowly across the bark. The bars, the bark and the fence keep their exact shapes and positions; nothing grows or moves except water and light. Smooth, stable camera. No people.",
+      "5": "Slow crane pull-back and rise, steady, easing out and settling wide, away from the woman at the foot of the tree: she stands still, seen from behind, while the rain thins and keeps falling in gold streaks after the camera comes to rest, the low sun spreading up the trunk. The tree and the fence keep their exact shapes. Her body keeps its shape; she does not turn or walk. Smooth, stable camera. One woman only, no new people."
+    },
+    "risks": [
+      "Clip 4: image models may draw the fence in front of the tree rather than inside it; the still must show bark closed over the bars before any motion is made.",
+      "Clip 3: ring count and geometry may wobble under moving light; source can be trimmed if it does.",
+      "Clip 1: rain on a face can smear features; source capped at 5 s.",
+      "Clips 2 and 3 must both be truly top-down and centred or the shape-match dissolve won't land; approve them as a pair.",
+      "No arcs and no growth animation anywhere."
+    ]
+  },
+  "sound_events": [
+    {
+      "at_seconds": 34.0,
+      "prompt": "A deep low creak of a huge old tree trunk under strain, slow and woody, with a soft resonant groan and rain around it. Realistic, close, no music, no voice.",
+      "duration_seconds": 2.5,
+      "gain_db": -8,
+      "fade_out_seconds": 1.0,
+      "note": "on 'It grows around it'; re-time to the word timings after the narration is generated"
+    }
+  ]
+}
