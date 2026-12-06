@@ -1,14 +1,14 @@
 {
-  "id": "spec-bm-circular-02",
+  "id": "spec-bm-circular-03",
   "note": "Replace the flat-bed knitting shot in the Buck Mason Toughknit spec ad (6.1-8.4 s) with a circular knitting cylinder, rotated in HyperFrames.",
   "jobs": [
     {
-      "name": "BM_circular_knit",
+      "name": "BM_circular_real",
       "engine": "image-flux",
       "takes": 4,
       "width": 768,
       "height": 1344,
-      "prompt": "Overhead macro photograph looking straight down into an industrial circular knitting machine cylinder, a ring of hundreds of fine steel latch needles arranged in a perfect circle, thin white cotton yarn feeding in from spools above, fine-gauge white jersey fabric forming a seamless tube descending through the center, warm golden side light, shallow depth of field, textile mill, photorealistic, 9:16"
+      "prompt": "Documentary photograph inside an American textile mill, close view of a real industrial circular knitting machine, a round steel needle cylinder with dense fine needles, dozens of white cotton yarn cones on a ring creel above feeding thin threads down into the cylinder, a seamless tube of fine white jersey T-shirt fabric emerging below the cylinder, worn metal, oil sheen, warm late afternoon window light, shallow depth of field, 35mm film look, photorealistic, no people, no text"
     }
   ]
 }
