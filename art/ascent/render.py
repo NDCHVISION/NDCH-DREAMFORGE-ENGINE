@@ -18,9 +18,9 @@ BEAT = 5.215 / 8                  # Iron Center: a hit every 8 beats from 10.54 
 SL = 8 * BEAT                     # 5.215 s per slide
 END = 3 * BEAT                    # end card, lands on the hit at 36.62 s
 TOTAL = 5 * SL + END              # ~28.0 s
-TOP = 170                         # extended headroom above each slide: keeps the set lines clear of app chrome
-K = (H - TOP) / 1350              # slide scale into the 9:16 plate
-PW = round(1080 * K)              # plate width (1400)
+TOP = 285                         # v2: each slide sits at native size in its 9:16 outpaint (rows 285-1635)
+K = 1.0                           # slide scale into the 9:16 plate
+PW = 1080                         # plate width: the full slide width, nothing cropped
 import os
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets')
 GOLD = np.array([79, 169, 214], np.float32)       # BGR
@@ -30,11 +30,11 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 # text boxes in slide pixels (x0, y0, x1, y1), kept rigid
 TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760, 330), (60, 85, 580, 280)]
 # camera per slide: (cx0, cy0, z0) -> (cx1, cy1, z1) in plate coords; parallax amplitude (x, y)
-CAM = [((500, 920, 1.12), (550, 880, 1.03), (26, 18)),
-       ((577, 960, 0.96), (577, 990, 0.99), (0, 10)),
-       ((520, 1000, 1.02), (800, 940, 1.04), (30, 8)),
-       ((980, 760, 1.55), (530, 960, 1.00), (22, 14)),
-       ((540, 960, 1.06), (555, 940, 1.00), (34, 8))]
+CAM = [((540, 1010, 1.04), (540, 915, 1.02), (14, 16)),
+       ((540, 940, 1.02), (540, 990, 1.04), (0, 10)),
+       ((528, 1000, 1.04), (532, 930, 1.02), (14, 8)),
+       ((810, 700, 1.55), (536, 960, 1.02), (12, 12)),
+       ((528, 960, 1.04), (534, 930, 1.02), (16, 8))]
 VO_AT = [0.30, 0.45, 0.45, 0.90, 0.45]   # VO start inside each slide
 VO_LEN = [2.74, 2.79, 1.95, 2.55, 2.65]
 
@@ -45,44 +45,31 @@ def ease(x):
 
 
 def plate(i):
-    im = cv2.imread(f's0{i + 1}.png').astype(np.float32)
-    d = np.load(f'depth0{i + 1}.npy')
+    E = cv2.imread(f'plate0{i + 1}.png').astype(np.float32)
+    bl = cv2.GaussianBlur(E, (0, 0), 1.0); E = np.clip(E + 0.25 * (E - bl), 0, 255)
+    D = np.load(f'pdepth0{i + 1}.npy')
     x0, y0, x1, y1 = TEXT[i]
-    m = np.zeros(d.shape, np.float32); m[y0:y1, x0:x1] = 1
+    m = np.zeros(D.shape, np.float32); m[TOP + y0:TOP + y1, x0:x1] = 1
     m = cv2.GaussianBlur(m, (0, 0), 18)
-    d = d * (1 - m) + np.median(d[y0:y1, x0:x1]) * m
-    up = cv2.resize(im, (PW, H - TOP), interpolation=cv2.INTER_LANCZOS4)
-    bl = cv2.GaussianBlur(up, (0, 0), 1.0); up = np.clip(up + 0.4 * (up - bl), 0, 255)
-    # headroom: the top rows stretched and blurred upward, falling to near black
-    top = cv2.resize(cv2.GaussianBlur(up[:40], (0, 0), 6), (PW, TOP), interpolation=cv2.INTER_LINEAR)
-    fade = np.linspace(0.12, 1.0, TOP)[:, None, None] ** 1.6
-    top = cv2.GaussianBlur(top, (0, 0), 10) * fade
-    E = np.vstack([top, up]).astype(np.float32)
-    blend = np.clip(np.arange(30) / 30, 0, 1)[:, None, None]
-    E[TOP:TOP + 30] = E[TOP:TOP + 30] * blend + top[-1:] * (1 - blend)
-    D = cv2.resize(d, (PW, H - TOP)); D = np.vstack([np.full((TOP, PW), D[:10].mean(), np.float32), D])
+    D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, x0:x1]) * m      # the lettering stays rigid
     D = cv2.GaussianBlur(D, (0, 0), 4)
     hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
     gold = cv2.GaussianBlur(gold, (0, 0), 1.5)
-    tm = np.zeros(D.shape, np.float32)
-    tm[TOP + int(y0 * K):TOP + int(y1 * K), int(x0 * K):int(x1 * K)] = 1
+    tm = np.zeros(D.shape, np.float32); tm[TOP + y0:TOP + y1, x0:x1] = 1
     gold *= 1 - tm                                # never light the lettering
-    return dict(E=E, D=D, gold=gold)
+    return dict(E=E, D=D.astype(np.float32), gold=gold)
 
 
 def to_plate(i, u, extra=(0.0, 0.0, 1.0)):
     (a, b, par) = CAM[i][0], CAM[i][1], CAM[i][2]
     if i == 3:                                    # SUMMIT: the pull-back lands fast, then drifts
-        e = ease(min(1, u / 0.18)) * 0.94 + 0.06 * u
+        e = ease(min(1, u / 0.14))
     else:
         e = ease(u)
     cx = a[0] + (b[0] - a[0]) * e + extra[0]
     cy = a[1] + (b[1] - a[1]) * e + extra[1]
     z = (a[2] + (b[2] - a[2]) * e) * extra[2]
-    if i == 2:                                    # FIRE: hold on the line, then pan to the operator
-        p = ease((u - 0.48) / 0.52)
-        cx = a[0] + (b[0] - a[0]) * p + extra[0]
     return cx, cy, z, par
 
 
