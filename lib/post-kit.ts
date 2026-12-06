@@ -337,7 +337,7 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));
   const n = label(p);
-  if (p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
+  if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
     errs.push(`${where}: youtube.title should start with "${n} | ${p.title}"`);
   const tt = p.platforms?.tiktok?.caption;
   // Artifacts carry no public number or title line: the caption is the blurb alone.
