@@ -130,10 +130,6 @@
     "4": [
       0.3,
       7
-    ],
-    "5": [
-      0,
-      3.5
     ]
   },
   "voice_holds": [
@@ -224,9 +220,9 @@
     "motion_prompts": {
       "1": "The camera falls with him, tracking tight on his face, already moving on the first frame: violent wind ripples his cheeks and flaps his jumpsuit collar, his eyes go wide, gold light from below flickers across his face, ember streaks and cloud wisps rush upward past him, a slight shake from the wind. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
       "2": "Slow crane pull-back, steady, already moving on the first frame, away from the falling man as he drops toward the camera; the gold-lit cloud vortex behind him turns slowly and the walls of cloud open wider around him, gold light pulsing inside the clouds. His arms and legs stay spread and still, his body keeps its shape. Only cloud and air, nothing solid. Smooth, stable camera. No new people.",
-      "3": "Slow dolly push-in toward the packed parachute container on the bench, steady and straight; dust drifts through the warm lamplight and the gold clouds in the window drift slowly. The container, its brass buckles, the lamp and the bench keep their exact shapes; nothing on the bench moves. Smooth, stable camera. No people.",
+      "3": "Very slow dolly push-in toward the packed parachute container on the bench, steady and straight across the whole shot, easing in and coming to rest close on the brass buckles; dust drifts slowly through the warm lamplight and the gold clouds in the window drift. The container, its brass buckles, the lamp and the bench keep their exact shapes; nothing on the bench moves. Smooth, stable camera. No people.",
       "4": "Locked camera. The camera remains still. The wind eases across his face in profile; he breathes slowly with his eyes closed, then turns his head and opens his eyes straight into the lens, calm and steady. The gold clouds behind him drift slowly. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
-      "5": "Slow tilt up from the man hanging in the harness toward the dark canopy as it swells fully open, gold sunset light pouring through its edges until warm light fills most of the frame; he sways once beneath it. The canopy keeps its shape. Smooth, stable camera. One man only, no new people."
+      "5": "Slow dolly push-in, steady, toward the man hanging in the harness beneath the fully open dark canopy, gold sunset light glowing through the canopy's edges and cloud wisps drifting past. He hangs steady with his legs straight down and sways gently once; he stays below the canopy at the same distance from it the whole shot, never rising toward it, and the canopy keeps its shape and size. Smooth, stable camera. One man only, no new people."
     },
     "risks": [
       "Clip 1: free-fall wind on a face is hard; the face may drift. Source trimmed to 7 s (SAME IRON's face drifted after about 8 s).",

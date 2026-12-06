@@ -16,8 +16,8 @@
     "3": {
       "image": "reels/express/stills/approved/NDCH_038_clip03.jpg",
       "model": "gen4.5",
-      "prompt": "Slow dolly push-in toward the packed parachute container on the bench, steady and straight; dust drifts through the warm lamplight and the gold clouds in the window drift slowly. The container, its brass buckles, the lamp and the bench keep their exact shapes; nothing on the bench moves. Smooth, stable camera. No people.",
-      "duration": 5
+      "prompt": "Very slow dolly push-in toward the packed parachute container on the bench, steady and straight across the whole shot, easing in and coming to rest close on the brass buckles; dust drifts slowly through the warm lamplight and the gold clouds in the window drift. The container, its brass buckles, the lamp and the bench keep their exact shapes; nothing on the bench moves. Smooth, stable camera. No people.",
+      "duration": 10
     },
     "4": {
       "image": "reels/express/stills/approved/NDCH_038_clip04.jpg",
@@ -28,8 +28,8 @@
     "5": {
       "image": "reels/express/stills/approved/NDCH_038_clip05.jpg",
       "model": "gen4.5",
-      "prompt": "Slow tilt up from the man hanging in the harness toward the dark canopy as it swells fully open, gold sunset light pouring through its edges until warm light fills most of the frame; he sways once beneath it. The canopy keeps its shape. Smooth, stable camera. One man only, no new people.",
-      "duration": 5
+      "prompt": "Slow dolly push-in, steady, toward the man hanging in the harness beneath the fully open dark canopy, gold sunset light glowing through the canopy's edges and cloud wisps drifting past. He hangs steady with his legs straight down and sways gently once; he stays below the canopy at the same distance from it the whole shot, never rising toward it, and the canopy keeps its shape and size. Smooth, stable camera. One man only, no new people.",
+      "duration": 10
     }
   }
 }
