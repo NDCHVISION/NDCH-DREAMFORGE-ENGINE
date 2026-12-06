@@ -1,10 +1,38 @@
 {
-  "id": "spec-bm-circular-04",
-  "note": "Buck Mason Toughknit v2.5 knitting shot: realistic circular knitting machine in the Mohnton mill. gpt-image-2 (not free: cents per image).",
+  "id": "spec-pc-people-01",
+  "note": "Proper Cloth people-led rebuild: stills (free FLUX on HF PRO).",
   "jobs": [
-    { "name": "BM_mill_wide", "engine": "image-openai", "takes": 2, "size": "1024x1536",
-      "prompt": "Vertical photograph inside a historic 1870s brick textile mill in eastern Pennsylvania. A vintage industrial circular knitting machine painted faded mint green stands at the center, about chest height: a round steel needle cylinder ringed by small yarn feeders, and above it an umbrella-shaped creel holding a ring of white cotton yarn cones, with dozens of fine threads running down into the cylinder. Below the cylinder, inside the machine's open steel frame, a seamless tube of fine white cotton jersey fabric is drawn down by take-down rollers and wound onto a thick fabric roll. Late-afternoon sun through tall factory windows, faint dust in the air, worn wooden floor, oil-stained metal. Shot on 35mm film, 50mm lens, three-quarter low angle, shallow depth of field, photorealistic documentary photography. No people, no text, no logos." },
-    { "name": "BM_needles_macro", "engine": "image-openai", "takes": 2, "size": "1024x1536",
-      "prompt": "Vertical macro photograph of the knitting zone of a vintage industrial circular knitting machine: hundreds of fine steel latch needles standing side by side around a curved steel cylinder, white cotton yarn feeding through brass yarn guides, and fine white cotton jersey fabric forming just below the needles as one continuous curved seamless tube. Worn metal with a light oil sheen, warm golden side light from a mill window, shallow depth of field, photorealistic, 100mm macro lens. No people, no text, no logos." }
+    {
+      "name": "PC_rack",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photograph, a long rack of identical white dress shirts on wooden hangers in a bright minimal menswear store, small blank white size tags hanging at each collar, rows receding into soft focus, soft window light, photorealistic, no people, no text, no logos"
+    },
+    {
+      "name": "PC_soho_walk",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical 9:16 editorial photograph, chest-up, a confident racially ambiguous brown-skinned man in his early thirties with short dark hair and a trimmed beard walks toward the camera on a SoHo New York cobblestone street at golden hour, wearing a crisp light blue dress shirt that fits him perfectly through the shoulders and chest, top button open, arms relaxed at his sides below the frame line, warm backlight, cast-iron buildings softly blurred behind, 85mm lens, shallow depth of field, photorealistic, no text, no logos"
+    },
+    {
+      "name": "PC_rooftop",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical 9:16 editorial photograph, waist-up, a South Asian man in his late twenties with wavy black hair stands on a Manhattan rooftop at dusk in three-quarter profile looking out at the skyline, wearing a tailored white dress shirt with a clean collar and a tapered waist tucked into navy trousers, both hands in his trouser pockets, city lights beginning to glow, warm rim light, 50mm lens, shallow depth of field, photorealistic, no text, no logos"
+    },
+    {
+      "name": "PC_box",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photograph, a plain kraft cardboard shirt box with the lid off on a wooden apartment doormat beside a dark green front door, a neatly folded crisp white dress shirt inside under white tissue paper, soft morning light, photorealistic, no people, no text, no logos"
+    }
   ]
 }
