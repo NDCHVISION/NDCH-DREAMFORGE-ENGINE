@@ -2030,7 +2030,7 @@ Why: The world's largest cave passage. In 1990 a local man sheltering from a sto
 **Title**
 
 ```text
-034 | SOUNDING 🔦 #philosophy #motivation
+034 | SOUNDING 🦇 #philosophy #motivation
 ```
 
 **Description**
