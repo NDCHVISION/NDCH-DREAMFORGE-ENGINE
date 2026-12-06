@@ -1,4 +1,7 @@
-{"id": "SPEC_BM_V2H", "lines": [
-  {"name": "N3_Eric_mohnton_made", "voice": "Eric", "text": "Knit, cut and sewn in Mohnton, Pennsylvania.", "stability": 0.55, "style": 0.25},
-  {"name": "N5_Eric_lived_in", "voice": "Eric", "text": "Made to be lived in.", "stability": 0.55, "style": 0.3}
+{"id": "SPEC_PC_PEOPLE", "lines": [
+  {"name": "P1_rack", "voice": "Eric", "text": "Off-the-rack shirts fit just a handful of people.", "stability": 0.55, "style": 0.25},
+  {"name": "P2_smart", "voice": "Eric", "text": "Answer ten questions. Smart Sizes adjusts sixteen fit points... to you.", "stability": 0.55, "style": 0.25},
+  {"name": "P3_made", "voice": "Eric", "text": "Made to order, in your size.", "stability": 0.55, "style": 0.25},
+  {"name": "P4_door", "voice": "Eric", "text": "At your door in about two weeks.", "stability": 0.55, "style": 0.25},
+  {"name": "P5_remake", "voice": "Eric", "text": "If your first shirt isn't perfect... we remake it. Free.", "stability": 0.55, "style": 0.3}
 ]}
