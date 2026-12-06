@@ -1,0 +1,10 @@
+{
+  "note": "Boxes in slide pixels (1080x1350). text = the set line, emblem = the official mark, keep = figures and objects that carry the slide.",
+  "slides": [
+    {"text": [70, 95, 690, 345], "emblem": [810, 1067, 890, 1147], "keep": {"figure": [162, 162, 756, 1269]}},
+    {"text": [70, 95, 820, 280], "emblem": [500, 1108, 580, 1188], "keep": {"core": [148, 500, 850, 783]}},
+    {"text": [60, 95, 580, 280], "emblem": [865, 770, 945, 850], "keep": {"operator": [810, 472, 1000, 729], "basin": [380, 1150, 700, 1300]}},
+    {"text": [60, 95, 760, 330], "emblem": [843, 1121, 923, 1201], "keep": {"climber": [780, 370, 840, 440], "peak": [500, 100, 580, 160]}},
+    {"text": [60, 85, 580, 280], "emblem": [163, 1094, 243, 1174], "keep": {"walker": [500, 390, 730, 1040], "arch": [54, 280, 432, 900]}}
+  ]
+}

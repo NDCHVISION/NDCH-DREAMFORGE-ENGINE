@@ -7,6 +7,7 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 | `music-ace` | victor/ace-step-jam (ACE-Step v1) | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
 | `music-sao` | artificialguybr/Stable-Audio-Open-Zero, falling back to ameerazam08/stableaudio-open-1.0 | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
 | `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
+| `image-outpaint` | fffiloni/diffusers-image-outpaint | Masked outpainting: extends approved art to a new aspect ratio (4:5 to 9:16) without redrawing it. Give `image` (a repo path); target size up to 1536 px a side, so 864x1536 for 9:16. Put the approved original back over the middle afterwards (`art/ascent/composite.py`) | RealVisXL V5 (CreativeML OpenRAIL++-M) + ControlNet Union SDXL (Apache-2.0): yes |
 
 Both Stable Audio Spaces errored inside the Space on 2026-12-03 (RuntimeError / TypeError); ACE-Step is the working music engine for now.
 

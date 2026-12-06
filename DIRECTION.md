@@ -62,3 +62,19 @@ A figure standing still the whole time is not the answer either.
   hood rule; a lit face goes in only from photoreal footage.
 
 The check flags those words in shot descriptions and prompts. It doesn't rewrite anything; it names the shot.
+
+## Rule 6: framing (nothing that carries the piece leaves the frame)
+
+Owner asked 2026-12-06, after THE ASCENT reel v1 cropped its 4:5 slides to 9:16 and lost the emblem on three
+slides and the operator on FIRE. Binding for every NDCH reel, art reel, FREQ and REALMS video.
+
+- **Make the master in the delivery format.** Art that will also be a reel is either made at 9:16 or extended to
+  9:16 by masked outpainting (free-gen engine `image-outpaint`), with the approved original put back over the
+  middle pixel-exact (`art/ascent/composite.py`). A 4:5 slide is never cropped to fill 9:16.
+- **Protected elements stay in.** Each shot or slide lists its protected boxes: the set line or caption, the
+  emblem, and every figure or object that carries the idea. The line is fully inside the frame (48 px margin)
+  from the moment it is spoken to the end of its shot; the emblem fully inside for at least 85% of the shot;
+  each figure at least 90% inside for at least 85% of the shot.
+- **Checked in code, before the render.** `framing.py` replays the render's own camera path frame by frame
+  against `framing.json` and stops the build with the slide, the element and the time it leaves. It doesn't move
+  the camera itself; it names what to fix.
