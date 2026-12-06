@@ -63,3 +63,13 @@ The pickup drives steadily away along the ridge road. Slow crane up and pull bac
 - Transitions: 1 to 2 a whip pan on his glance toward the passenger; 3 to 4 a match on the tube spinning to the sleeve rippling; 4 to 5 a cut on the beat; 5 to end card the stamp thud.
 - Keep the stitch-line unravel under "NO SIDE SEAMS." over shot 4.
 - QC: no extra fingers or hands in frame, no text or plates, same tee in both people, -14 LUFS, true peak -1 dBTP.
+
+## v2.5 joins (TRANSITIONS.md)
+| Join | Strategy | Detail |
+|---|---|---|
+| Driver -> cotton (2.62) | Light match | His window flare dissolves into the sun over the field, 0.5 s |
+| Cotton -> thread (5.60) | Push-dissolve | Push into the sun (origin 48% 23%) as the thread's first ring starts there |
+| Thread -> passenger (7.95) | Shape match | Tube slides onto his tee (x+110, y+650), fades as he fades in |
+| Passenger -> road (10.55) | Slide up (crane rise) | Cab drops away, aerial road comes down; ends before his face drifts (~11.2 s) |
+| Road -> title (13.25) | Flare through | Sun blooms warm, title settles in its glow |
+Passenger clip trimmed: identity drift from 11.2 s (turns to camera, beard changes).
