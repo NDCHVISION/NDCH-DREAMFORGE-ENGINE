@@ -1,9 +1,9 @@
 {
-  "reel_id": "NDCH_041_SOUNDING",
-  "posting_number": "034",
+  "reel_id": "NDCH_042_SOUNDING",
+  "posting_number": "036",
   "episode_name": "SOUNDING",
   "status": "draft",
-  "source_concept": "Claude's concept for the open 034 slot (owner: 'be creative and innovative'), placed between 033 HEARTWOOD and 035 BACKWASH so two one-against-many reels are not back to back. Built under rule 34 (AMEA).",
+  "source_concept": "Claude's concept, first drafted for 034 while 034 ANECHOIC was being made in another session; parked as 036 (engine 042, engine = posted + 6). Built under rule 34 (AMEA). Keep at least one reel between it and 034 ANECHOIC, which also works with sound in a dark room.",
   "title_hook": "Clarity doesn't come first. Movement does.",
   "concept": "A woman stands in a cave so dark nothing exists. She clicks her tongue, and a thin ring of gold light ripples out from her, tracing the rock for an instant before it fades: the sound is the only light she has. She takes a step, and each footfall sends rings rolling across the floor and up the walls, mapping columns, a ledge, a drop. From above, the path she has walked glows behind her like a map drawing itself, while ahead stays black. She walks on toward a far crack of dawn, each step lighting a little more of the dark.",
   "theme": "Waiting to be sure before you move keeps you in the dark. Clarity is not given first; it comes back to you from the steps you take.",
@@ -180,8 +180,8 @@
     "model": "v5"
   },
   "distinct_from": {
-    "reel": "NDCH_039_HEARTWOOD (033), NDCH_040_BACKWASH (035, draft), NDCH_038_FREE_FALL (032), the unproduced NDCH_025_DRIP",
-    "how": "HEARTWOOD and BACKWASH are both about the one against the many; SOUNDING has no crowd at all: it is about acting before you are sure. It never uses the word 'echo' (HEARTWOOD's 'You are not an echo') and shows sound as a tool for seeing. FREE FALL was trust in preparation already done; SOUNDING is about moving with none. The only cave in the series was DRIP's stalactite, never produced. New in the series: sound itself is the light source and the story, so the sound design and the picture are the same event. Handpan and cave reverb in C sharp minor: no reel has used either."
+    "reel": "NDCH_040_ANECHOIC (034), NDCH_039_HEARTWOOD (033), NDCH_041_BACKWASH (035), NDCH_038_FREE_FALL (032), the unproduced NDCH_025_DRIP",
+    "how": "Nearest neighbour is 034 ANECHOIC, a man in an anechoic chamber hearing his own heartbeat: isolation turned inward. SOUNDING is the opposite move, outward: she sends sound out and the world answers, and the point is acting before you are sure, not finding yourself. Post it with BACKWASH (035) between them. It never uses the word 'echo' (HEARTWOOD's 'You are not an echo') and shows sound as a tool for seeing. FREE FALL was trust in preparation already done; SOUNDING is about moving with none. The only cave in the series was DRIP's stalactite, never produced. New in the series: sound itself is the light source and the story, so the sound design and the picture are the same event. Handpan and cave reverb in C sharp minor: no reel has used either."
   },
   "universal_viewer_check": {
     "test": "Could someone who knows nothing about the creator say every line about their own life?",
@@ -201,7 +201,7 @@
   "peak_words": [
     "Movement"
   ],
-  "caption": "034 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.",
+  "caption": "036 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.",
   "hashtags": [
     "#NDCH",
     "#NVSSeries",
@@ -220,7 +220,7 @@
       "retention strategist",
       "brand keeper"
     ],
-    "brief": "Create the 034 reel, creative and innovative, on a theme other than the one against the many (033 and 035 surround it).",
+    "brief": "Originally: create the 034 reel, creative and innovative. Now parked as 036 because 034 is ANECHOIC.",
     "underlying_aim": "Someone stuck waiting for certainty stops on the first gold ring of light, understands the whole idea from the picture before the words finish, and sends it to the friend who keeps saying 'once I know more'.",
     "house_rules_checked": [
       "opening",
