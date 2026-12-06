@@ -1,0 +1,46 @@
+name: Art AI clips (Runway image-to-video for art reels, no publish)
+
+# Push a branch named art-ai/<anything> that changes art/<name>/ai/clips.json. Same tool and guards
+# as the REALMS AI picture workflow (scripts/realms-ai-clips.ts): one paid request per clip, never
+# resent, stops before spending if the Runway balance is below the estimate. The clips come back as
+# a workflow artifact kept 14 days. Nothing is published.
+on:
+  push:
+    branches: ['art-ai/**']
+    paths: ['art/*/ai/clips.json']
+
+concurrency:
+  group: art-ai
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Make clips for each changed plan
+        env:
+          RUNWAY_API_KEY: ${{ secrets.RUNWAY_API_KEY }}
+        run: |
+          set -euo pipefail
+          for plan in $(git diff --name-only HEAD~1 HEAD -- 'art/*/ai/clips.json'); do
+            [[ "$plan" =~ ^art/[a-z0-9_-]+/ai/clips\.json$ ]] || { echo "skip $plan"; continue; }
+            npx tsx scripts/realms-ai-clips.ts "$plan" "" /tmp/out
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: art-ai-${{ github.run_id }}
+          path: /tmp/out
+          retention-days: 14
+          if-no-files-found: warn

@@ -31,4 +31,10 @@ test('REALMS clip plan rejects bad entries', () => {
   assert.throws(() => parseAiClipPlan(plan({ clips: [{ clip: 1, image: img, prompt: 'x', duration: 7 }] })), /duration/);
   assert.throws(() => parseAiClipPlan(plan({ clips: [{ clip: 1, image: img, prompt: ' ', duration: 5 }] })), /empty/);
   assert.throws(() => selectAiClips(parseAiClipPlan(plan()), '3'), /no clip 3/);
+  assert.throws(() => parseAiClipPlan(plan({ id: 'ART_X', clips: [{ clip: 1, image: 'assets/x.jpg', prompt: 'x', duration: 5 }] })), /image/);
+});
+
+test('art reels use the same clip plan under art/<name>/ai/', () => {
+  const p = parseAiClipPlan(plan({ id: 'ART_ASCENT', clips: [{ clip: 1, image: 'art/ascent/ai/ascent_01_916.jpg', prompt: 'x', duration: 5 }] }));
+  assert.equal(aiClipFileName(p.id, 1), 'ART_ASCENT_clip01.mp4');
 });

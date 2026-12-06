@@ -7,8 +7,22 @@ import importlib.util
 spec = importlib.util.spec_from_file_location('r', 'render.py'); R = importlib.util.module_from_spec(spec)
 import sys; sys.argv = ['render.py']; spec.loader.exec_module(R)
 SR = 48000; T0 = 10.54; TOTAL = R.TOTAL; SL = R.SL; BEAT = R.BEAT
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(T0 - 0.02), '-t', str(TOTAL + 1), '-i', 'music.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
-bed = np.frombuffer(raw, np.float32).reshape(-1, 2).copy(); n = int(TOTAL * SR); bed = bed[:n]
+# v3 bed: each slide opens on one of Iron Center's hits (every 8 beats from 10.54 s) and keeps 6 beats of it;
+# the end card opens on the next hit. Joins are 20 ms crossfades placed just before each hit.
+def grab(t0, dur):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t0), '-t', str(dur), '-i', 'music.mp3', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+HIT = 5.215 / 8 * 8
+pre = 0.02; xf = int(0.02 * SR)
+segs = [grab(T0 + k * HIT - pre, (SL if k < 5 else R.END) + pre + 0.02) for k in range(6)]
+bed = segs[0][int(pre * SR):]
+for sg in segs[1:]:
+    cut = len(bed) - int(0.02 * SR)          # the segment's own pre-roll overlaps the previous tail
+    bed = bed[:cut + xf]
+    a = np.linspace(0, 1, xf)[:, None]
+    bed[cut:cut + xf] = bed[cut:cut + xf] * (1 - a) + sg[:xf] * a
+    bed = np.vstack([bed, sg[xf:]])
+n = int(TOTAL * SR); bed = np.vstack([bed, np.zeros((max(0, n - len(bed)), 2), np.float32)])[:n]
 bed = bed / np.sqrt(np.mean(bed ** 2)) * 0.13
 rng = np.random.default_rng(5)
 
@@ -26,9 +40,9 @@ def put(s, t, g=1.0):
     if i < n: fx[i:e] += s[:e - i, None] * g
 for k in range(6):                                # cuts and the end card
     put(thump(44 if k in (0, 5) else 50, 0.9), k * SL, 1.0 if k in (0, 5) else 0.8)
-for b in range(1, 8):                              # footfalls under CARRY
+for b in range(1, 6):                              # footfalls under CARRY
     put(thump(70, 0.25, 0.35), b * BEAT)
-for b in range(1, 8):                              # the press bears in under PRESSURE
+for b in range(1, 6):                              # the press bears in under PRESSURE
     put(thump(38, 0.5, 0.3), SL + b * BEAT)
 mix = bed + fx * 0.28
 
