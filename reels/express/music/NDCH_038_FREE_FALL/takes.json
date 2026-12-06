@@ -1,0 +1,23 @@
+{
+  "reel_id": "NDCH_038_FREE_FALL",
+  "about": "Every take considered for this reel, kept so prompts and results can be compared and unused takes reused.",
+  "takes": [
+    {
+      "title": "The Weight of Silence",
+      "suno_file": "The Weight of Silence.mp3",
+      "status": "chosen",
+      "rank": 1,
+      "suno_url": "https://suno.com/song/c7f5d69b-78c2-491c-aadf-95239e3796bf",
+      "archive": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/download/suno-archive/library__the-weight-of-silence.mp3",
+      "note": "Unused library track, picked over a new Suno run. Candidate is the 80.7-129.7 s excerpt (49 s, 1.5 s fade) so the render keeps the window whose hits land on the 7 s, 24 s and 38 s cuts. Measured D minor to D major, a third of its energy under 80 Hz.",
+      "duration_seconds": 189.5
+    },
+    {
+      "title": "Glass Threshold",
+      "suno_file": "Glass Threshold.mp3",
+      "status": "alternate",
+      "rank": 2,
+      "note": "Also D minor to D major with swells near the cuts, but near-silent for the first 7 s (fails the open-on-sound rule)."
+    }
+  ]
+}
