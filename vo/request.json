@@ -1,11 +1,11 @@
 {
-  "id": "resonance",
-  "note": "RESONANCE motion loop (art post). One line per slide, spoken just after each fork strike.",
+  "id": "ascent",
+  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
   "lines": [
-    { "name": "01_strike_one_fork", "text": "Strike one fork." },
-    { "name": "02_the_rest_stay_silent", "text": "The rest stay silent." },
-    { "name": "03_what_matches_it_answers", "text": "What matches it answers." },
-    { "name": "04_you_dont_chase_it", "text": "You don't chase it." },
-    { "name": "05_you_hold_your_note", "text": "You hold your note." }
+    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
+    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
+    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
+    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
+    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
   ]
 }
