@@ -2,12 +2,7 @@
  "note": "Boxes in slide pixels (1080x1350). text = the set line, emblem = the official mark, keep = figures and objects that carry the slide.",
  "slides": [
   {
-   "text": [
-    70,
-    -5,
-    690,
-    245
-   ],
+   "text": null,
    "emblem": [
     810,
     1067,

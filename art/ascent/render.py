@@ -31,7 +31,7 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760, 330), (60, 85, 580, 280)]
 # camera per slide: (cx0, cy0, z0) -> (cx1, cy1, z1) in plate coords; parallax amplitude (x, y)
 C0X, C0Y = PW / 2, PH / 2
-CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (30, 24)),   # CARRY: climb with him
+CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (22, 16)),   # CARRY: climb with him
        ((C0X - 20, C0Y + 40, 0.93), (C0X - 30, C0Y + 10, 1.07), (0, 16)),                  # PRESSURE: the press closes in on the core
        ((C0X - 30, C0Y + 120, 1.00), (C0X - 10, C0Y - 70, 1.04), (28, 14)),      # FIRE: rise from the basin up the gold
        ((C0X + 250, C0Y - 250, 1.60), (C0X - 20, C0Y + 20, 0.95), (26, 18)),     # SUMMIT: pull back from the climber to the whole range
@@ -45,7 +45,8 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
-LIFT = {0: 100}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
+NOTEXT = {0}      # CARRY: no set line at all (the VO still says it); the climb opens the reel clean
+LIFT = {0: 150}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
 
 
 def lift_line(E, i):
@@ -67,6 +68,7 @@ def lift_line(E, i):
     Lbg = cv2.cvtColor(np.clip(clean[ys, xs], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
     a = np.clip((hsv[..., 2].astype(np.float32) - Lbg) / np.maximum(Lt - Lbg, 30), 0, 1) * (hole > 0)
     out = clean.copy(); d = LIFT[i]
+    if i in NOTEXT: a = a * 0                                       # no line on this slide: the action carries it
     ys2 = slice(ys.start - d, ys.stop - d)
     out[ys2, xs] = out[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
     box = np.zeros(E.shape[:2], np.float32); box[TOP + y0 - 70:TOP + y1 + 90, LEFT + x0 - 40:LEFT + x1 + 120] = 1
@@ -86,6 +88,13 @@ def plate(i):
     m = cv2.GaussianBlur(m, (0, 0), 18)
     D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1]) * m      # the lettering stays rigid
     D = cv2.GaussianBlur(D, (0, 0), 4)
+    if i in FIG:      # the figure moves in the clip, but the depth map is the still slide's: inside the figure's zone the
+        cx0, cy0, cx1, cy1 = FIG[i][1] or (0, -285, 1080, 1635)        # depth is smoothed so the parallax moves him rigidly
+        zx0, zy0, zx1, zy1 = FIGZONE[i]; Wc, Hc = cx1 - cx0, cy1 - cy0  # instead of squeezing him through the old depth edges
+        zm = np.zeros(D.shape, np.float32)
+        zm[TOP + cy0 + int(Hc * zy0):TOP + cy0 + int(Hc * zy1), LEFT + cx0 + int(Wc * zx0):LEFT + cx0 + int(Wc * zx1)] = 1
+        zm = cv2.GaussianBlur(zm, (0, 0), 60)
+        D = D * (1 - zm) + cv2.GaussianBlur(D, (0, 0), 90) * zm
     hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
     gold = cv2.GaussianBlur(gold, (0, 0), 1.5)
@@ -96,9 +105,9 @@ def plate(i):
 
 # --- v3 + Runway: the figure in CARRY and CROWN moves (image-to-video clips, camera locked), blended in only
 # inside a soft figure region; the line, the emblem and the rest of the slide stay the approved pixels.
-FIG = {0: ('clip01.mp4', None), 4: ('clip05.mp4', None)}
-SPEED = {0: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
-FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
+FIG = {0: ('clip01.mp4', None), 2: ('clip03.mp4', (600, 300, 1080, 1132)), 3: ('clip04.mp4', (750, 120, 990, 536)), 4: ('clip05.mp4', None)}
+SPEED = {0: 1.0, 2: 1.0, 3: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
+FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 2: (0.18, 0.04, 0.98, 0.6), 3: (0.1, 0.45, 0.8, 0.9), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
 EMBLEM = [(810, 1067, 890, 1147), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
 _clips = {}
 LAYER = {}
@@ -112,18 +121,20 @@ def figure_frame(i, ts, P):
     st = _clips.get(i)
     if st is None:
         cap = cv2.VideoCapture(FIG[i][0])
-        fy0, fx0 = TOP - 285, LEFT
+        cx0, cy0, cx1, cy1 = FIG[i][1] or (0, -285, 1080, 1635)        # slide px; None = the whole 9:16 frame
+        W, H = cx1 - cx0, cy1 - cy0
+        fy0, fx0 = TOP + cy0, LEFT + cx0                                # plate px
         st = _clips[i] = dict(cap=cap, fps=cap.get(cv2.CAP_PROP_FPS) or 24, n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
-                              idx=-1, box=(fy0, fy0 + 1920, fx0, fx0 + 1080), ref=P['E'][fy0:fy0 + 1920, fx0:fx0 + 1080].copy(),
-                              union=np.zeros((1920, 1080), np.float32))
-        keep = np.ones((1920, 1080), np.float32)
+                              idx=-1, box=(fy0, fy0 + H, fx0, fx0 + W), ref=P['E'][fy0:fy0 + H, fx0:fx0 + W].copy(),
+                              union=np.zeros((H, W), np.float32), W=W, H=H)
+        keep = np.ones((H, W), np.float32)
         for bx in ((EMBLEM[i],) if i in LIFT else (TEXT[i], EMBLEM[i])):
-            x0, y0, x1, y1 = bx; keep[285 + y0 - 24:285 + y1 + 24, max(0, x0 - 24):x1 + 24] = 0
-        zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: Runway also relights the sky
-        zone = np.zeros((1920, 1080), np.float32); zone[int(1920 * zy0):int(1920 * zy1), int(1080 * zx0):int(1080 * zx1)] = 1
-        edge = np.ones((1920, 1080), np.float32)  # fade out before the slide's edge so no seam shows against the margin
-        r = np.minimum(np.arange(1080), np.arange(1080)[::-1]) / 90.0; c = np.minimum(np.arange(1920), np.arange(1920)[::-1]) / 90.0
-        edge = np.clip(np.minimum(c[:, None], r[None, :]), 0, 1)
+            x0, y0, x1, y1 = bx; x0 -= cx0; x1 -= cx0; y0 -= cy0; y1 -= cy0
+            keep[max(0, y0 - 24):max(0, y1 + 24), max(0, x0 - 24):max(0, x1 + 24)] = 0
+        zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: the models also relight the sky
+        zone = np.zeros((H, W), np.float32); zone[int(H * zy0):int(H * zy1), int(W * zx0):int(W * zx1)] = 1
+        r = np.minimum(np.arange(W), np.arange(W)[::-1]) / 90.0; c = np.minimum(np.arange(H), np.arange(H)[::-1]) / 90.0
+        edge = np.clip(np.minimum(c[:, None], r[None, :]), 0, 1)   # fade before the region's edge: no seam
         st['keep'] = cv2.GaussianBlur(keep, (0, 0), 8) * cv2.GaussianBlur(zone, (0, 0), 30) * edge
     ft = min(max(ts, 0) * st['fps'] * SPEED[i], st['n'] - 1.001); want = int(ft) + 1
     while st['idx'] < want:
@@ -142,7 +153,7 @@ def figure_frame(i, ts, P):
             A, _ = cv2.estimateAffinePartial2D(p2[ok2 == 1], st['pts'][ok2 == 1], method=cv2.RANSAC, ransacReprojThreshold=2.0)
             if A is not None:
                 raw = cv2.warpAffine(raw, A, (raw.shape[1], raw.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        f = cv2.resize(raw, (1080, 1920), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+        f = cv2.resize(raw, (st['W'], st['H']), interpolation=cv2.INTER_AREA if raw.shape[1] > st['W'] else cv2.INTER_CUBIC).astype(np.float32)
         if st['idx'] == 0:                       # colour match the clip to the slide (per channel, whole frame)
             st['gain'] = (st['ref'].reshape(-1, 3).std(0) + 1e-3) / (f.reshape(-1, 3).std(0) + 1e-3)
             st['off'] = st['ref'].reshape(-1, 3).mean(0) - f.reshape(-1, 3).mean(0) * st['gain']
@@ -156,9 +167,10 @@ def figure_frame(i, ts, P):
         if st['idx'] == 0:
             st['f0'] = f
         d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
-        st['union'] = np.maximum(st['union'], (d > 16).astype(np.float32))
+        dr = cv2.GaussianBlur(np.abs(f - st['ref']).max(2), (0, 0), 3)   # also where the slide still shows the old pose
+        st['union'] = np.maximum(st['union'], ((d > 16) | ((d > 4 if st['idx'] else True) & (dr > 12))).astype(np.float32))   # frame 0: wherever the clip's pose already differs from the slide, so the opening never jumps
         m = cv2.dilate(st['union'], np.ones((31, 31), np.uint8))
-        st['mask'] = (cv2.GaussianBlur(m, (0, 0), 14) * st['keep'])[..., None]
+        st['mask'] = np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.4, 0, 1)[..., None] * st['keep'][..., None]
         st['fprev'] = st.get('f', f); st['f'] = f
     if 'f' not in st:
         return P['E']

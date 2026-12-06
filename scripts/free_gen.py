@@ -89,7 +89,7 @@ def run_job(client, job):
                              negative_prompt=job.get("negative", "camera movement, zoom, pan, dancing, posing, warping, "
                                                      "morphing, extra limbs, text, watermark, blurry, low quality"),
                              duration_seconds=job.get("seconds", 5.0), guidance_scale=1, guidance_scale_2=1,
-                             seed=int(seed or 42), randomize_seed=False, api_name="/generate_video")
+                             seed=int(seed or 42) + 1000 * (int(job.get('_take', 1)) - 1), randomize_seed=False, api_name="/generate_video")
     else:
         raise ValueError(f"unknown engine {engine}")
     return first_path(res)
@@ -123,7 +123,7 @@ def main():
                         break
                     if eng not in clients:
                         clients[eng] = Client(SPACES[eng], token=token, verbose=False)
-                    src = run_job(clients[eng], dict(job, engine=eng))
+                    src = run_job(clients[eng], dict(job, engine=eng, _take=take))
                     if src.startswith("data:"):  # some Spaces return the audio inline as a data URI
                         head, b64 = src.split(",", 1)
                         ext = "." + head.split("/")[1].split(";")[0]
