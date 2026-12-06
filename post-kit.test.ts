@@ -2,12 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { FREQ_DIR, REALMS_DIR, REALMS_LISTENING_NOTE, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
+import { ARTIFACTS_DIR, FREQ_DIR, REALMS_DIR, REALMS_LISTENING_NOTE, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
 
 const dir = join(process.cwd(), 'posts', 'reels');
 
 test('every post kit file is valid', () => {
-  for (const d of [dir, FREQ_DIR, REALMS_DIR])
+  for (const d of [dir, FREQ_DIR, REALMS_DIR, ARTIFACTS_DIR])
     for (const f of readdirSync(d).filter((x) => x.endsWith('.json'))) {
       const p = JSON.parse(readFileSync(join(d, f), 'utf8')) as ReelPost;
       assert.deepEqual(validatePost(p, f), [], f);
@@ -83,7 +83,7 @@ test('posting numbers are unique', () => {
 });
 
 test('POST_KIT.md is up to date (run: npm run posts -- --write)', () => {
-  assert.equal(readFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), 'utf8'), renderKit(loadPosts(), loadPosts(FREQ_DIR), undefined, loadPosts(REALMS_DIR)));
+  assert.equal(readFileSync(join(process.cwd(), 'posts', 'POST_KIT.md'), 'utf8'), renderKit(loadPosts(), loadPosts(FREQ_DIR), undefined, loadPosts(REALMS_DIR), loadPosts(ARTIFACTS_DIR)));
 });
 
 test('findPost matches by number or title', () => {
