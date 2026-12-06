@@ -1,5 +1,5 @@
 {
-  "reel_id": "NDCH_040_BACKWASH",
+  "reel_id": "NDCH_041_BACKWASH",
   "posting_number": "035",
   "episode_name": "BACKWASH",
   "status": "draft",
@@ -180,8 +180,8 @@
     "model": "v5"
   },
   "distinct_from": {
-    "reel": "NDCH_039_HEARTWOOD (033, draft), NDCH_038_FREE_FALL (032), NDCH_037_SAME_IRON (031)",
-    "how": "HEARTWOOD says endure the crowd: stay rooted, keep growing, let them talk. BACKWASH says the crowd's force undoes itself on what holds, so it never uses roots, trees or 'rooted'. HEARTWOOD is rain on the ground at one tree, a woman, a bamboo flute in B minor; BACKWASH is a storm sea at a stone breakwater, a man in his forties, frame drums and a warped tape organ in E Phrygian, and the series' first psychedelic layer (prismatic, mirrored wave crests). FREE FALL was open sky and wind; SAME IRON a foundry. No express reel has used the sea."
+    "reel": "NDCH_040_ANECHOIC (034, draft), NDCH_039_HEARTWOOD (033, draft), NDCH_038_FREE_FALL (032), NDCH_037_SAME_IRON (031)",
+    "how": "HEARTWOOD says endure the crowd: stay rooted, keep growing, let them talk. BACKWASH says the crowd's force undoes itself on what holds, so it never uses roots, trees or 'rooted'. HEARTWOOD is rain on the ground at one tree, a woman, a bamboo flute in B minor; BACKWASH is a storm sea at a stone breakwater, a man in his forties, frame drums and a warped tape organ in E Phrygian, and a psychedelic layer on moving water (prismatic, mirrored wave crests). 034 ANECHOIC, posted just before it, is about solitude with no 'they' at all and keeps its psychedelic layer on the black wedges of a still room, with a heartbeat and glass harmonica in C sharp minor. FREE FALL was open sky and wind; SAME IRON a foundry. No express reel has used the sea."
   },
   "universal_viewer_check": {
     "test": "Could someone who knows nothing about the creator say every line about their own life?",
@@ -213,7 +213,7 @@
   ],
   "adaptation_notes": [
     "Style: the generator picked style_1_fractal and called it 'Priority 3: philosophical/truth concepts'. The engine has no such rule: 'mind' triggers style_3_hud at priority 3 and 'truth' style_6_obsidian at priority 6 (engine/viral-reel-engine.json). Neither applies: the express series runs one house look, Gilded Cinematic (CAMERA.md), and the psychedelic brief is met inside it with a prismatic, mirrored layer on the sea only.",
-    "Format: 24 fps from reel_002 replaced by the house 1080x1920 at 30 fps; the 1.0.0 scaffolding replaced by the express seed format; numbered engine 040, posted 035 (039/033 is HEARTWOOD; 034 is left for a reel on a different theme so the two one-against-many reels are not back to back).",
+    "Format: 24 fps from reel_002 replaced by the house 1080x1920 at 30 fps; the 1.0.0 scaffolding replaced by the express seed format; numbered engine 041, posted 035 (engine = posted + 6; 039/033 is HEARTWOOD and 040/034 is ANECHOIC, a different theme placed between the two one-against-many reels so they are not back to back).",
     "The standing stone became a man standing at the end of a stone breakwater: people resonate better on this account, and rule 5 allows standing his ground. The stone stays as the breakwater.",
     "Kept from reel_002: the theme, 'A crowd needs agreement to feel real. Truth needs no one.', 'Push hard against what is rooted, and the force comes home' (now 'what holds', since HEARTWOOD owns 'rooted'), the borrowed-certainty idea (alternate_a), the prismatic crowd / clean one split, and the tone guardrail (the one never attacks).",
     "Hook rewritten: the opening rule wants a lived moment or plain claim of 8 words or fewer, so the reel opens on 'The whole room turned. You didn't.'"
@@ -246,7 +246,7 @@
     ],
     "strongest_objection": "Two ways it fails: as a smug 'they'll get what's coming' revenge fantasy, or as a near-repeat of HEARTWOOD, posted one reel earlier with a rooted tree against repeated voices.",
     "fix": "The one never acts against the crowd ('Don't strike back'); the sea does it to itself, which is physics, not justice. No roots or trees, a different law (rebound, not endurance), a man in place of a woman, the sea in place of a tree, and a new sound world.",
-    "vs_previous_reel": "FREE FALL argued trust in your own preparation; BACKWASH has a visible mechanism the viewer can watch happen (one wave breaking the next), which is what makes a line worth sending, and it is the series' first psychedelic reel.",
+    "vs_previous_reel": "ANECHOIC, the reel before it, turns inward (what's left when the voices are gone); BACKWASH turns back outward to face the crowd, with a visible mechanism the viewer can watch happen (one wave breaking the next), which is what makes a line worth sending.",
     "unverified": "Whether Runway gen4.5 renders the head-on wave collision (clip 3) and the mirrored crests (clips 2, 3) cleanly; the build plan calls for review of clips 2 and 3 before the rest are paid for. Clapotis is real (waves reflected off a vertical wall interfere with incoming ones); 'breaks the wave behind it' is the image, not a lab claim."
   },
   "stills_and_motion": {

@@ -129,6 +129,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
+| 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
 
 ## 021 · FAITH
@@ -2013,11 +2014,143 @@ A label repeated in every review is still only a label. What you built over year
 Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
+## 034 · ANECHOIC
+
+Status: draft · Engine: NDCH_040_ANECHOIC
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+
+Location tag: `Meteora` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Meteora` → `Monastery of Great Meteoron` → `Meteora Monasteries` → `Kalambaka, Greece`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Monasteries built on sandstone pillars by monks who chose solitude; for centuries the only way up was by ladder or a net hauled on a rope.
+
+### YouTube
+
+**Title**
+
+```text
+034 | ANECHOIC 🔕 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Your phone stopped lighting up. The room went quiet.
+
+In the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.
+
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.
+
+—
+ANECHOIC · 034 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Solitude #SelfDiscovery #InnerWork
+```
+
+**Pinned comment**
+
+```text
+What did the silence tell you that nobody else would?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+034 | ANECHOIC
+
+Your phone stopped lighting up. The room went quiet.
+
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.
+
+Send this to someone in their quiet season. 💪
+
+—
+ANECHOIC · 034 · NDCH Dreamforge
+
+#NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork
+```
+
+**First comment (pin it)**
+
+```text
+What did the silence tell you that nobody else would?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+034| ANECHOIC
+
+Isolation isn't the absence of people. It's the presence of you.
+```
+
+**First comment (pin it)**
+
+```text
+What did the silence tell you that nobody else would?
+```
+
+### Facebook
+
+**Title**
+
+```text
+ANECHOIC · NDCH 034
+```
+
+**Description**
+
+```text
+Your phone stopped lighting up. The room went quiet.
+
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.
+
+#NDCH #Solitude #SelfDiscovery
+```
+
+**First comment**
+
+```text
+What did the silence tell you that nobody else would?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+034 | ANECHOIC
+```
+
+**Post text**
+
+```text
+034 | ANECHOIC
+
+In the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.
+
+A quiet season after a move, a role change or an exit can read as being forgotten. It is also the one stretch where nobody else's expectations are loud enough to drown out your own judgment.
+
+#NDCH #Leadership #CareerGrowth
+```
+
+### Alt text
+
+```text
+A man's face is lit from below by a phone screen as the light dies out. He walks along a narrow mesh walkway into an anechoic chamber, a room lined on every side with black sound-absorbing wedges and lit by one gold lamp. A gold point on the far wall pulses like a heartbeat, and the wedges repeat outward into a mirrored mandala. Seen from above, he stands still at the centre as the pattern blooms around him. He walks back out toward gold light. It ends on the title ANECHOIC.
+```
+
 ## 035 · BACKWASH
 
-Status: draft · Engine: NDCH_040_BACKWASH
+Status: draft · Engine: NDCH_041_BACKWASH
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_040_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+Note: Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
 
 Location tag: `Fastnet Rock Lighthouse` (Instagram, TikTok, Facebook, YouTube (Video location))
 

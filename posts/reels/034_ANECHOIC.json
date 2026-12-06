@@ -1,0 +1,38 @@
+{
+  "posting": "034",
+  "title": "ANECHOIC",
+  "engine_id": "NDCH_040_ANECHOIC",
+  "emoji": "🔕",
+  "status": "draft",
+  "note": "Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.",
+  "alt_text": "A man's face is lit from below by a phone screen as the light dies out. He walks along a narrow mesh walkway into an anechoic chamber, a room lined on every side with black sound-absorbing wedges and lit by one gold lamp. A gold point on the far wall pulses like a heartbeat, and the wedges repeat outward into a mirrored mandala. Seen from above, he stands still at the centre as the pattern blooms around him. He walks back out toward gold light. It ends on the title ANECHOIC.",
+  "location": {
+    "name": "Meteora",
+    "why": "Monasteries built on sandstone pillars by monks who chose solitude; for centuries the only way up was by ladder or a net hauled on a rope.",
+    "search": ["Meteora", "Monastery of Great Meteoron", "Meteora Monasteries", "Kalambaka, Greece"]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "034 | ANECHOIC 🔕 #philosophy #motivation",
+      "description": "Your phone stopped lighting up. The room went quiet.\n\nIn the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.\n\nIsolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.\n\n—\nANECHOIC · 034 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Solitude #SelfDiscovery #InnerWork",
+      "pinned_comment": "What did the silence tell you that nobody else would?"
+    },
+    "instagram": {
+      "caption": "034 | ANECHOIC\n\nYour phone stopped lighting up. The room went quiet.\n\nIsolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.\n\nSend this to someone in their quiet season. 💪\n\n—\nANECHOIC · 034 · NDCH Dreamforge\n\n#NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork",
+      "first_comment": "What did the silence tell you that nobody else would?"
+    },
+    "tiktok": {
+      "caption": "034| ANECHOIC\n\nIsolation isn't the absence of people. It's the presence of you.",
+      "first_comment": "What did the silence tell you that nobody else would?"
+    },
+    "facebook": {
+      "title": "ANECHOIC · NDCH 034",
+      "description": "Your phone stopped lighting up. The room went quiet.\n\nIsolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.\n\n#NDCH #Solitude #SelfDiscovery",
+      "first_comment": "What did the silence tell you that nobody else would?"
+    },
+    "linkedin": {
+      "title": "034 | ANECHOIC",
+      "post": "034 | ANECHOIC\n\nIn the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.\n\nA quiet season after a move, a role change or an exit can read as being forgotten. It is also the one stretch where nobody else's expectations are loud enough to drown out your own judgment.\n\n#NDCH #Leadership #CareerGrowth"
+    }
+  }
+}
