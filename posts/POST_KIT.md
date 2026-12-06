@@ -2009,7 +2009,7 @@ A label repeated in every review is still only a label. What you built over year
 ### Alt text
 
 ```text
-Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
+Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
 # NDCH FREQ
