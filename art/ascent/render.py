@@ -31,7 +31,7 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760, 330), (60, 85, 580, 280)]
 # camera per slide: (cx0, cy0, z0) -> (cx1, cy1, z1) in plate coords; parallax amplitude (x, y)
 C0X, C0Y = PW / 2, PH / 2
-CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (30, 24)),   # CARRY: climb with him
+CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (22, 16)),   # CARRY: climb with him
        ((C0X - 20, C0Y + 40, 0.93), (C0X - 30, C0Y + 10, 1.07), (0, 16)),                  # PRESSURE: the press closes in on the core
        ((C0X - 30, C0Y + 120, 1.00), (C0X - 10, C0Y - 70, 1.04), (28, 14)),      # FIRE: rise from the basin up the gold
        ((C0X + 250, C0Y - 250, 1.60), (C0X - 20, C0Y + 20, 0.95), (26, 18)),     # SUMMIT: pull back from the climber to the whole range
@@ -45,7 +45,7 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
-LIFT = {0: 100}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
+LIFT = {0: 150}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
 
 
 def lift_line(E, i):
@@ -86,6 +86,13 @@ def plate(i):
     m = cv2.GaussianBlur(m, (0, 0), 18)
     D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1]) * m      # the lettering stays rigid
     D = cv2.GaussianBlur(D, (0, 0), 4)
+    if i in FIG:      # the figure moves in the clip, but the depth map is the still slide's: inside the figure's zone the
+        cx0, cy0, cx1, cy1 = FIG[i][1] or (0, -285, 1080, 1635)        # depth is smoothed so the parallax moves him rigidly
+        zx0, zy0, zx1, zy1 = FIGZONE[i]; Wc, Hc = cx1 - cx0, cy1 - cy0  # instead of squeezing him through the old depth edges
+        zm = np.zeros(D.shape, np.float32)
+        zm[TOP + cy0 + int(Hc * zy0):TOP + cy0 + int(Hc * zy1), LEFT + cx0 + int(Wc * zx0):LEFT + cx0 + int(Wc * zx1)] = 1
+        zm = cv2.GaussianBlur(zm, (0, 0), 60)
+        D = D * (1 - zm) + cv2.GaussianBlur(D, (0, 0), 90) * zm
     hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
     gold = cv2.GaussianBlur(gold, (0, 0), 1.5)
@@ -159,7 +166,7 @@ def figure_frame(i, ts, P):
             st['f0'] = f
         d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
         dr = cv2.GaussianBlur(np.abs(f - st['ref']).max(2), (0, 0), 3)   # also where the slide still shows the old pose
-        st['union'] = np.maximum(st['union'], ((d > 16) | ((d > 4) & (dr > 12))).astype(np.float32))
+        st['union'] = np.maximum(st['union'], ((d > 16) | ((d > 4 if st['idx'] else True) & (dr > 12))).astype(np.float32))   # frame 0: wherever the clip's pose already differs from the slide, so the opening never jumps
         m = cv2.dilate(st['union'], np.ones((31, 31), np.uint8))
         st['mask'] = np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.4, 0, 1)[..., None] * st['keep'][..., None]
         st['fprev'] = st.get('f', f); st['f'] = f
