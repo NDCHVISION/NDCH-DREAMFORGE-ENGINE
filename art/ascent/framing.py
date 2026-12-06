@@ -45,8 +45,8 @@ for i, s in enumerate(SPEC['slides']):
     for name, box in [('emblem', s['emblem'])] + list(s.get('keep', {}).items()):
         need = 0.999 if name == 'emblem' else 0.90
         ok = sum(frac_in(box, window(i, u)) >= need for u in us) / len(us)
-        if ok < 0.85:
-            fails.append((i + 1, name, f'in frame {ok * 100:.0f}% of the slide (needs 85%)'))
+        if ok < s.get('min_frac', {}).get(name, 0.85):
+            fails.append((i + 1, name, f'in frame {ok * 100:.0f}% of the slide (needs {s.get("min_frac", {}).get(name, 0.85) * 100:.0f}%)'))
 for f in fails:
     print(f'slide {f[0]:02d}  {f[1]:10s} {f[2]}')
 print('framing:', 'FAIL' if fails else 'PASS')

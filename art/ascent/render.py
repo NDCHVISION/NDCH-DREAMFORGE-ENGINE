@@ -96,9 +96,9 @@ def plate(i):
 
 # --- v3 + Runway: the figure in CARRY and CROWN moves (image-to-video clips, camera locked), blended in only
 # inside a soft figure region; the line, the emblem and the rest of the slide stay the approved pixels.
-FIG = {0: ('clip01.mp4', None), 4: ('clip05.mp4', None)}
-SPEED = {0: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
-FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
+FIG = {0: ('clip01.mp4', None), 2: ('clip03.mp4', (600, 300, 1080, 1132)), 3: ('clip04.mp4', (750, 120, 990, 536)), 4: ('clip05.mp4', None)}
+SPEED = {0: 1.0, 2: 1.0, 3: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
+FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 2: (0.18, 0.04, 0.98, 0.6), 3: (0.1, 0.45, 0.8, 0.9), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
 EMBLEM = [(810, 1067, 890, 1147), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
 _clips = {}
 LAYER = {}
@@ -112,18 +112,20 @@ def figure_frame(i, ts, P):
     st = _clips.get(i)
     if st is None:
         cap = cv2.VideoCapture(FIG[i][0])
-        fy0, fx0 = TOP - 285, LEFT
+        cx0, cy0, cx1, cy1 = FIG[i][1] or (0, -285, 1080, 1635)        # slide px; None = the whole 9:16 frame
+        W, H = cx1 - cx0, cy1 - cy0
+        fy0, fx0 = TOP + cy0, LEFT + cx0                                # plate px
         st = _clips[i] = dict(cap=cap, fps=cap.get(cv2.CAP_PROP_FPS) or 24, n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
-                              idx=-1, box=(fy0, fy0 + 1920, fx0, fx0 + 1080), ref=P['E'][fy0:fy0 + 1920, fx0:fx0 + 1080].copy(),
-                              union=np.zeros((1920, 1080), np.float32))
-        keep = np.ones((1920, 1080), np.float32)
+                              idx=-1, box=(fy0, fy0 + H, fx0, fx0 + W), ref=P['E'][fy0:fy0 + H, fx0:fx0 + W].copy(),
+                              union=np.zeros((H, W), np.float32), W=W, H=H)
+        keep = np.ones((H, W), np.float32)
         for bx in ((EMBLEM[i],) if i in LIFT else (TEXT[i], EMBLEM[i])):
-            x0, y0, x1, y1 = bx; keep[285 + y0 - 24:285 + y1 + 24, max(0, x0 - 24):x1 + 24] = 0
-        zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: Runway also relights the sky
-        zone = np.zeros((1920, 1080), np.float32); zone[int(1920 * zy0):int(1920 * zy1), int(1080 * zx0):int(1080 * zx1)] = 1
-        edge = np.ones((1920, 1080), np.float32)  # fade out before the slide's edge so no seam shows against the margin
-        r = np.minimum(np.arange(1080), np.arange(1080)[::-1]) / 90.0; c = np.minimum(np.arange(1920), np.arange(1920)[::-1]) / 90.0
-        edge = np.clip(np.minimum(c[:, None], r[None, :]), 0, 1)
+            x0, y0, x1, y1 = bx; x0 -= cx0; x1 -= cx0; y0 -= cy0; y1 -= cy0
+            keep[max(0, y0 - 24):max(0, y1 + 24), max(0, x0 - 24):max(0, x1 + 24)] = 0
+        zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: the models also relight the sky
+        zone = np.zeros((H, W), np.float32); zone[int(H * zy0):int(H * zy1), int(W * zx0):int(W * zx1)] = 1
+        r = np.minimum(np.arange(W), np.arange(W)[::-1]) / 90.0; c = np.minimum(np.arange(H), np.arange(H)[::-1]) / 90.0
+        edge = np.clip(np.minimum(c[:, None], r[None, :]), 0, 1)   # fade before the region's edge: no seam
         st['keep'] = cv2.GaussianBlur(keep, (0, 0), 8) * cv2.GaussianBlur(zone, (0, 0), 30) * edge
     ft = min(max(ts, 0) * st['fps'] * SPEED[i], st['n'] - 1.001); want = int(ft) + 1
     while st['idx'] < want:
@@ -142,7 +144,7 @@ def figure_frame(i, ts, P):
             A, _ = cv2.estimateAffinePartial2D(p2[ok2 == 1], st['pts'][ok2 == 1], method=cv2.RANSAC, ransacReprojThreshold=2.0)
             if A is not None:
                 raw = cv2.warpAffine(raw, A, (raw.shape[1], raw.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-        f = cv2.resize(raw, (1080, 1920), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+        f = cv2.resize(raw, (st['W'], st['H']), interpolation=cv2.INTER_AREA if raw.shape[1] > st['W'] else cv2.INTER_CUBIC).astype(np.float32)
         if st['idx'] == 0:                       # colour match the clip to the slide (per channel, whole frame)
             st['gain'] = (st['ref'].reshape(-1, 3).std(0) + 1e-3) / (f.reshape(-1, 3).std(0) + 1e-3)
             st['off'] = st['ref'].reshape(-1, 3).mean(0) - f.reshape(-1, 3).mean(0) * st['gain']
@@ -156,9 +158,10 @@ def figure_frame(i, ts, P):
         if st['idx'] == 0:
             st['f0'] = f
         d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
-        st['union'] = np.maximum(st['union'], (d > 16).astype(np.float32))
+        dr = cv2.GaussianBlur(np.abs(f - st['ref']).max(2), (0, 0), 3)   # also where the slide still shows the old pose
+        st['union'] = np.maximum(st['union'], ((d > 16) | ((d > 4) & (dr > 12))).astype(np.float32))
         m = cv2.dilate(st['union'], np.ones((31, 31), np.uint8))
-        st['mask'] = (cv2.GaussianBlur(m, (0, 0), 14) * st['keep'])[..., None]
+        st['mask'] = np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.4, 0, 1)[..., None] * st['keep'][..., None]
         st['fprev'] = st.get('f', f); st['f'] = f
     if 'f' not in st:
         return P['E']
