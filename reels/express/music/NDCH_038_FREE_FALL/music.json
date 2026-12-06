@@ -1,0 +1,36 @@
+{
+  "reel_id": "NDCH_038_FREE_FALL",
+  "recorded_at": "2026-12-06T05:39:33.574Z",
+  "run_id": "47613430972",
+  "source": "suno",
+  "suno_prompt": {
+    "style": "Dark cinematic score, instrumental, 60 BPM. Opens immediately on a deep sub-bass pulse like a heartbeat under a rushing wind texture, no intro build. Low sustained cello and contrabass in D minor, sparse, tense, suspended. Around 0:15 the pulse quickens slightly; around 0:25 the wind thins and a single low horn holds a long note. Around 0:38 warm strings swell and open into D major on the final bars, resolved, not triumphant. Ends back on the low heartbeat pulse so it loops seamlessly. Heavy, human, restrained.",
+    "exclude": "vocals, choir, humming, piano, guitar, duduk, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "title": "FREE FALL - Now Pull",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "chosen": {
+    "file": "chosen.mp3",
+    "source_name": "The_Weight_of_Silence",
+    "window_start_seconds": 0,
+    "window_end_seconds": 45,
+    "score": 0.702,
+    "confidence": 1,
+    "reasons": [
+      "Highest overall score: 0.702 across 1 evaluated tracks",
+      "Strong hook section — low, stable, sparse",
+      "Good build arc — positive slope with variation",
+      "Pivot section has identifiable dynamic event",
+      "Clean Möbius seam — energy declining at end",
+      "Strong doctrine alignment — dark, mechanical, restrained",
+      "Hook score: 0.97",
+      "Build score: 0.96",
+      "Pivot score: 1.00",
+      "Möbius seam score: 0.76",
+      "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
+      "Best extraction window: 0.0s – 45.0s"
+    ]
+  },
+  "candidates": []
+}
