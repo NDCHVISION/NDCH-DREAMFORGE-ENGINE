@@ -129,7 +129,8 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
-| 034 | [SOUNDING](#034--sounding) | draft |  | Hang Son Doong |
+| 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
+| 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
 
 ## 021 · FAITH
 
@@ -2013,47 +2014,45 @@ A label repeated in every review is still only a label. What you built over year
 Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
-## 034 · SOUNDING
+## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_041_SOUNDING
+Status: draft · Engine: NDCH_040_ANECHOIC
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_041_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+Note: Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
-Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
+Location tag: `Meteora` (Instagram, TikTok, Facebook, YouTube (Video location))
 
-If it isn't listed, search: `Hang Son Doong` → `Son Doong Cave` → `Phong Nha-Ke Bang National Park` → `Phong Nha`. If none of these show, leave it blank; never tag a look-alike.
+If it isn't listed, search: `Meteora` → `Monastery of Great Meteoron` → `Meteora Monasteries` → `Kalambaka, Greece`. If none of these show, leave it blank; never tag a look-alike.
 
-Why: The world's largest cave passage. In 1990 a local man sheltering from a storm found its entrance by sound alone: wind and a river roaring somewhere below, in a dark he had no light to enter.
+Why: Monasteries built on sandstone pillars by monks who chose solitude; for centuries the only way up was by ladder or a net hauled on a rope.
 
 ### YouTube
 
 **Title**
 
 ```text
-034 | SOUNDING 🦇 #philosophy #motivation
+034 | ANECHOIC 🔕 #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-Clarity doesn't come first. Movement does.
+Your phone stopped lighting up. The room went quiet.
 
-You've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.
+In the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.
 
-Some people cross caves with no light at all. They make a sound, and the walls answer.
-
-The map draws itself behind the one who moves.
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.
 
 —
-SOUNDING · 034 · NDCH Dreamforge
+ANECHOIC · 034 · NDCH Dreamforge
 
-#NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy
+#NDCH #NVSSeries #Stoicism #Solitude #SelfDiscovery #InnerWork
 ```
 
 **Pinned comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What did the silence tell you that nobody else would?
 ```
 
 ### Instagram
@@ -2061,26 +2060,24 @@ What are you still waiting to be sure about before you move?
 **Caption**
 
 ```text
-034 | SOUNDING
+034 | ANECHOIC
 
-Clarity doesn't come first. Movement does.
+Your phone stopped lighting up. The room went quiet.
 
-Some people cross caves with no light at all. They make a sound, and the walls answer.
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.
 
-The map draws itself behind the one who moves.
-
-Send this to the one still waiting to be sure. 💪
+Send this to someone in their quiet season. 💪
 
 —
-SOUNDING · 034 · NDCH Dreamforge
+ANECHOIC · 034 · NDCH Dreamforge
 
-#NDCH #Stoicism #Courage #Action #Philosophy
+#NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork
 ```
 
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What did the silence tell you that nobody else would?
 ```
 
 ### TikTok
@@ -2088,15 +2085,15 @@ What are you still waiting to be sure about before you move?
 **Caption**
 
 ```text
-034| SOUNDING
+034| ANECHOIC
 
-The map draws itself behind the one who moves.
+Isolation isn't the absence of people. It's the presence of you.
 ```
 
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What did the silence tell you that nobody else would?
 ```
 
 ### Facebook
@@ -2104,25 +2101,23 @@ What are you still waiting to be sure about before you move?
 **Title**
 
 ```text
-SOUNDING · NDCH 034
+ANECHOIC · NDCH 034
 ```
 
 **Description**
 
 ```text
-Clarity doesn't come first. Movement does.
+Your phone stopped lighting up. The room went quiet.
 
-Some people cross caves with no light at all. They make a sound, and the walls answer.
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.
 
-The map draws itself behind the one who moves.
-
-#NDCH #Courage #Action
+#NDCH #Solitude #SelfDiscovery
 ```
 
 **First comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What did the silence tell you that nobody else would?
 ```
 
 ### LinkedIn
@@ -2130,25 +2125,163 @@ What are you still waiting to be sure about before you move?
 **Video title**
 
 ```text
-034 | SOUNDING
+034 | ANECHOIC
 ```
 
 **Post text**
 
 ```text
-034 | SOUNDING
+034 | ANECHOIC
 
-Clarity doesn't come first. Movement does.
+In the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.
 
-Most plans wait for certainty that only shows up after the first move. Each step sends something out and brings information back. The map draws itself behind the one who moves.
+A quiet season after a move, a role change or an exit can read as being forgotten. It is also the one stretch where nobody else's expectations are loud enough to drown out your own judgment.
 
-#NDCH #Leadership #DecisionMaking
+#NDCH #Leadership #CareerGrowth
 ```
 
 ### Alt text
 
 ```text
-In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.
+A man's face is lit from below by a phone screen as the light dies out. He walks along a narrow mesh walkway into an anechoic chamber, a room lined on every side with black sound-absorbing wedges and lit by one gold lamp. A gold point on the far wall pulses like a heartbeat, and the wedges repeat outward into a mirrored mandala. Seen from above, he stands still at the centre as the pattern blooms around him. He walks back out toward gold light. It ends on the title ANECHOIC.
+```
+
+## 035 · BACKWASH
+
+Status: draft · Engine: NDCH_041_BACKWASH
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `Fastnet Rock Lighthouse` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Fastnet Rock Lighthouse` → `Fastnet Lighthouse` → `Fastnet Rock` → `Cape Clear Island`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Ireland's Teardrop: one granite tower on a lone rock off the south-west coast, first lit in 1904, standing in the full force of the Atlantic, where every storm breaks on it and falls back into the sea.
+
+### YouTube
+
+**Title**
+
+```text
+035 | BACKWASH 🌊 #philosophy #motivation
+```
+
+**Description**
+
+```text
+The whole room turned. You didn't.
+
+Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.
+
+A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+—
+BACKWASH · 035 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy
+```
+
+**Pinned comment**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+035 | BACKWASH
+
+The whole room turned. You didn't.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+Push hard against what holds, and the force comes home.
+
+Send this to the one person in the room who didn't move. 💪
+
+—
+BACKWASH · 035 · NDCH Dreamforge
+
+#NDCH #Stoicism #Integrity #Courage #Philosophy
+```
+
+**First comment (pin it)**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+035| BACKWASH
+
+A crowd needs agreement to feel real. Truth needs no one.
+```
+
+**First comment (pin it)**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### Facebook
+
+**Title**
+
+```text
+BACKWASH · NDCH 035
+```
+
+**Description**
+
+```text
+The whole room turned. You didn't.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+Push hard against what holds, and the force comes home.
+
+#NDCH #Integrity #Courage
+```
+
+**First comment**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+035 | BACKWASH
+```
+
+**Post text**
+
+```text
+035 | BACKWASH
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+The person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.
+
+#NDCH #Leadership #Integrity
+```
+
+### Alt text
+
+```text
+Spray blasts past the face of a man in his forties with warm brown skin and a grey-flecked beard, his eyes steady, as a dark wave rises behind him. The camera rises to show him small at the end of a stone breakwater as wave after wave of a storm sea comes at him, their crests repeating into mirrored, shimmering copies. A wave hits the wall, rebounds and smashes into the next one, and both burst into a tower of gold spray. Gold spray falls around him as the sea goes flat. He stands alone on calm water while new waves gather on the horizon. It ends on the title BACKWASH.
 ```
 
 # NDCH FREQ
