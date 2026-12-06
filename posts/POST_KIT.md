@@ -2243,7 +2243,7 @@ A gold frequency ring pulses around the NDCH arch-and-Y emblem on black stone ve
 
 Status: draft · YouTube: Mon, Dec 7, 7:00 AM CT · Instagram: Mon, Dec 7, 7:00 AM CT · TikTok: Mon, Dec 7, 7:00 AM CT · Facebook: Mon, Dec 7, 7:00 AM CT
 
-Note: Song: I Trust My Judgment and My Instincts (3:21, bass-house and hip-hop, 130 BPM), Suno take 914ea1c7. Dec 5: rebuilt as an anime render (freq/circuit/freq003): a night circuit that breaks into dawn. Lyric sheet from the Suno page; captions on all five cuts; new covers from the V2.0 masters (vertical 9.65, YouTube 9.62). Release Mon Dec 7, 7:00 AM CT.
+Note: Song: I Trust My Judgment and My Instincts (3:21, bass-house and hip-hop, 130 BPM), Suno take 914ea1c7. Dec 6: rebuilt from scratch as THE TRACKER (freq/circuit/freq003), its own worlds, nothing shared with 004: a night forest trail he reads by the tracks, a canyon wall climb, a desert under falling stars, a storm on the mesa, a temple stair, glyph hall and sanctum, then dawn dunes and a run, looping back into the forest. The first Dec 5 build reused 004's worlds and was dropped. Lyric sheet from the Suno page; captions on all five cuts; covers from the V2.0 masters (vertical 9.65, YouTube 9.62). Release Mon Dec 7, 7:00 AM CT.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
 

@@ -10,7 +10,7 @@ const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args
 const pg = await b.newPage({ viewport: { width: +w, height: +h } });
 pg.on('console', m => { const s = m.text(); if (!/GPU stall|GL Driver/.test(s)) console.log('page:', s); }); pg.on('pageerror', e => console.log('ERR', e.message));
 const page = process.env.PAGE || 'index.html';
-await pg.goto(`http://127.0.0.1:8766/${page}${page.includes('?') ? '&' : '?'}w=${w}&h=${h}`);
+await pg.goto(`http://127.0.0.1:8768/${page}${page.includes('?') ? '&' : '?'}w=${w}&h=${h}`);
 await pg.waitForFunction(() => window.READY === true, null, { timeout: 180000 });
 const meta = await pg.evaluate(() => window.META); console.log(JSON.stringify(meta));
 const OFF = +(process.env.OFFSET || 0);

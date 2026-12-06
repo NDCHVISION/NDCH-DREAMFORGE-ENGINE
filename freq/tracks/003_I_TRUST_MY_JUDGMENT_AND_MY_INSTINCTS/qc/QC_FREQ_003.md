@@ -8,7 +8,7 @@
 | ✅ | covers | YouTube thumbnail size | 1920×1080 |
 | ✅ | covers | YouTube thumbnail file | 0.46 MB |
 | ✅ | covers | vertical cover | 1080×1920 |
-| ✅ | full video | video codec | h264 1080×1920 |
+| ✅ | full video | video codec | h264 1920×1080 |
 | ✅ | full video | frame rate | 24 fps |
 | ✅ | full video | length | 201.0 s |
 | ✅ | full video | audio format | AAC stereo 48 kHz 331 kbps |

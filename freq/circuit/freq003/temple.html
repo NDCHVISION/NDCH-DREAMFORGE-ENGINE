@@ -1,0 +1,314 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { setupFX } from './fx.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+const BEAT = 60 / +(P.get('bpm') || 124), BAR = BEAT * 4;
+// shot timing (local clip seconds): A rain walk 0..CUT, B underwater drop CUT..END. Drop hits at CUT.
+const CUT = BAR * 4, END = BAR * 8;
+
+// deterministic random
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.45;
+document.body.appendChild(renderer.domElement);
+const outline = new OutlineEffect(renderer, { defaultThickness: 0.0042, defaultColor: [0.02, 0.02, 0.03], defaultAlpha: 1 });
+
+// 3-band toon ramp (anime cel shading)
+function ramp(stops) {
+  const d = new Uint8Array(stops.length * 4);
+  stops.forEach((v, i) => { d.set([v, v, v, 255], i * 4); });
+  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+}
+const RAMP = ramp([18, 70, 150, 255]);
+const toon = (c, extra = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: RAMP, ...extra });
+
+// ---------- character ----------
+// Ink-silhouette hero: near-black cel body with a gold fresnel rim (Afro Samurai-style), Soldier rig with its own clips
+const RIM = { value: 1.0 };
+function inkMat(col) {
+  const m = toon(col);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uRim = RIM;
+    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `vec3 nn = normal; float nl = length(nn); nn = nl > 1e-5 ? nn / nl : vec3(0., 0., 1.);
+       float facing = clamp(dot(nn, normalize(vViewPosition + 1e-6)), 0., 1.);
+       float side = smoothstep(-.1, .7, dot(nn, normalize(vec3(-.55, .75, -.35))));
+       outgoingLight += vec3(1.0, .70, .28) * smoothstep(.72, .97, 1. - facing) * side * 1.25 * uRim;
+       if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.);
+       outgoingLight = min(outgoingLight, vec3(40.));
+       #include <opaque_fragment>`);
+  };
+  return m;
+}
+// Hero: David (Mixamo), one GLB per move, each carrying his skin. Ink silhouette + gold rim, scaled to 1.8 m.
+const HERO = P.get('hero') || 'david';
+const LD = (n) => new GLTFLoader().loadAsync(`./glb/${HERO}_${n}.glb`);
+function makeHero(g) {
+  const root = new THREE.Group();
+  const body = SkeletonUtils.clone(g.scene);
+  body.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    o.material = inkMat(0x030304);
+    o.material.userData.outlineParameters = { visible: false }; // ink silhouette needs no hull outline (it blew up on David's rig)
+  });
+  body.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(body); const h = box.max.y - box.min.y;
+  body.scale.multiplyScalar(1.8 / h); body.position.y = -box.min.y * (1.8 / h);
+  root.add(body);
+  const mixer = new THREE.AnimationMixer(body);
+  const clip = g.animations[0];
+  return { root, mixer, clips: { walk: clip, idle: clip, main: clip } };
+}
+
+
+// ================= THE TRACKER · 3: THE TEMPLE (stairs · hall · sanctum · exit) =================
+const MODE = P.get('mode') || 'stairs';
+const DAWN = MODE === 'exit';
+const MAP = await (await fetch(P.get('env') || './env_stairs.json')).json();
+const env = (t, k) => MAP[k][Math.min(MAP[k].length - 1, Math.max(0, Math.round(t * 24)))] || 0;
+const noOutline = (m) => { m.userData.outlineParameters = { visible: false }; return m; };
+const [gStairs, gWalk, gIdle, gInspect, gStand, gShadow, gGuard, gKneel] = await Promise.all(['stairs', 'walk', 'idle', 'kneel_inspect', 'kneel_stand', 'shadowbox', 'box_idle', 'kneel_down'].map(LD));
+const T = new THREE.Scene();
+const NOISE = `float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+  float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+  float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p*=2.03; a*=.5; } return s; }`;
+const SUN = new THREE.Vector3(0.1, DAWN ? 0.05 : 0.45, 1).normalize(); // behind the camera side: the stair face is lit
+const skyMat = noOutline(new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uT: { value: 0 }, uDawn: { value: DAWN ? 1 : 0 } },
+  vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: NOISE + `varying vec3 vD; uniform float uT, uDawn; void main(){ vec3 d = normalize(vD); float y = d.y; vec3 S = normalize(vec3(${SUN.x.toFixed(3)},${SUN.y.toFixed(3)},${SUN.z.toFixed(3)})); float sd = max(dot(d, S), 0.);
+    vec3 c = mix(vec3(.1,.07,.14), vec3(.01,.012,.04), smoothstep(0., .6, y));
+    vec2 sp = d.xz / max(y + .3, .05) * 70.; vec2 cell = floor(sp); vec2 fo = fract(sp) - .5 - (vec2(h2(cell), h2(cell + 7.)) - .5) * .6;
+    c += vec3(.9,.9,1.) * step(.93, h2(cell)) * smoothstep(.13, 0., length(fo)) * smoothstep(.0, .25, y) * (1. - uDawn);
+    vec3 dawn = mix(vec3(1.,.55,.28), vec3(.5,.42,.62), smoothstep(0., .2, y)); dawn = mix(dawn, vec3(.15,.2,.45), smoothstep(.2, .7, y));
+    dawn += vec3(1.,.6,.3) * pow(sd, 8.) * .5 + vec3(1.,.85,.6) * pow(sd, 120.) * .8; dawn = mix(dawn, vec3(1.,.95,.85) * 1.2, smoothstep(.9993, .9996, sd));
+    c = mix(c, dawn, uDawn); gl_FragColor = vec4(c, 1.); }` }));
+T.add(new THREE.Mesh(new THREE.SphereGeometry(500, 48, 24), skyMat));
+// carved stone: a canvas of blocks, cracks and glyph bands
+const stoneTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.fillStyle = '#7a6a58'; g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 64) for (let x = (y / 64) % 2 * 48; x < 512; x += 96) { g.strokeStyle = 'rgba(30,22,16,.6)'; g.lineWidth = 3; g.strokeRect(x, y, 96, 64); }
+  for (let i = 0; i < 5000; i++) { const v = 70 + Math.random() * 70; g.fillStyle = `rgba(${v + 20},${v + 8},${v - 10},.25)`; g.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 3, 1 + Math.random() * 3); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const glyphTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.drawImage(stoneTex.image, 0, 0); g.strokeStyle = 'rgba(25,18,12,.85)'; g.lineWidth = 4;
+  for (let i = 0; i < 70; i++) { const x = 20 + (i % 7) * 70, y = 20 + Math.floor(i / 7) * 50; g.beginPath(); const k = Math.floor(Math.random() * 4);
+    if (k === 0) { g.arc(x + 18, y + 18, 14, 0, 7); g.moveTo(x + 18, y + 4); g.lineTo(x + 18, y + 32); } else if (k === 1) { g.moveTo(x, y + 30); g.lineTo(x + 18, y); g.lineTo(x + 36, y + 30); g.closePath(); g.moveTo(x + 22, y + 22); g.arc(x + 18, y + 22, 4, 0, 7); }
+    else if (k === 2) { g.rect(x + 4, y + 4, 28, 26); g.moveTo(x + 30, y + 17); g.arc(x + 18, y + 17, 9, 0, 7); } else { g.moveTo(x, y); g.lineTo(x + 18, y + 16); g.lineTo(x + 36, y); g.moveTo(x + 18, y + 16); g.lineTo(x + 18, y + 32); } g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const stone = (rx, ry, col = 0xffffff) => { const t = stoneTex.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return toon(col, { map: t }); };
+// ---------- exterior: the great stair cut into a cliff, braziers, the doorway at the top ----------
+const SH = 0.22, SD = 0.24, NS = 76, STW = 5;  // step height/depth, count, width
+const EXT = new THREE.Group(); T.add(EXT);
+{ const step = new THREE.BoxGeometry(STW, SH, SD); const steps = new THREE.InstancedMesh(step, stone(1, 0.3), NS); const m4 = new THREE.Matrix4();
+  for (let i = 0; i < NS; i++) { m4.makeTranslation(0, SH * (i + 0.5), -SD * (i + 0.5)); steps.setMatrixAt(i, m4); } EXT.add(steps);
+  const fill = new THREE.Mesh(new THREE.BoxGeometry(STW, NS * SH, NS * SD), stone(2, 6, 0x6a5a4a)); fill.position.set(0, NS * SH / 2 - SH, -NS * SD / 2 - 0.12); fill.scale.y = 0.98; /* solid fill removed: it buried the stair */
+  for (const s of [-1, 1]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(0.7, NS * SH + 1.2, NS * SD + 1), stone(1, 8, 0x5a4a3c)); rail.position.set(s * (STW / 2 + 0.35), (NS * SH) / 2 - 0.3, -NS * SD / 2); rail.rotation.x = Math.atan2(NS * SH, NS * SD) * 0; EXT.add(rail); }
+  const cliff = new THREE.Mesh(new THREE.BoxGeometry(160, 60, 80), stone(8, 4, 0x5a4636)); cliff.position.set(0, NS * SH - 30, -NS * SD - 40); EXT.add(cliff);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(24, 1, 14), stone(6, 3)); top.position.set(0, NS * SH - 0.5, -NS * SD - 7); EXT.add(top);
+  for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12, 1.6), toon(0xffffff, { map: glyphTex })); p.position.set(s * 3.2, NS * SH + 6, -NS * SD - 3); EXT.add(p); }
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1.6, 1.8), stone(3, 1)); lintel.position.set(0, NS * SH + 12.6, -NS * SD - 3); EXT.add(lintel);
+  const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 11.2), noOutline(new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.62, 0.28).multiplyScalar(DAWN ? 0.9 : 1.6) }))); doorGlow.position.set(0, NS * SH + 5.6, -NS * SD - 3.6); EXT.add(doorGlow);
+  // desert floor far below the cliff stair
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(800, 800), toon(0x7a5a44)); floor.rotation.x = -Math.PI / 2; floor.position.y = -0.01; EXT.add(floor);
+  for (let i = 0; i < 20; i++) { const a = (rnd() - 0.5) * 3, r = 150 + rnd() * 200; const h = 20 + rnd() * 40, w = 12 + rnd() * 30; const b = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.8, w, h, 7), stone(3, 2, 0x6a4a36)); b.position.set(Math.sin(a) * r, h / 2 - 5, Math.cos(a) * r); EXT.add(b); }
+}
+// braziers up both sides of the stair, live fire
+const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const fires = []; const FPN = 40;
+function brazier(parent, x, y, z, light) { const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.2, 0.45, 10), toon(0x2a2018)); bowl.position.set(x, y + 0.9, z); parent.add(bowl);
+  const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.9, 6), toon(0x2a2018)); post.position.set(x, y + 0.45, z); parent.add(post);
+  const g = new THREE.BufferGeometry(), pos = new Float32Array(FPN * 3); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ map: soft, size: 0.5, color: 0xff9a40, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })); p.frustumCulled = false; parent.add(p);
+  const seeds = []; for (let i = 0; i < FPN; i++) seeds.push([rnd() - 0.5, rnd(), rnd() - 0.5]);
+  let L = null; if (light) { L = new THREE.PointLight(0xff8a3a, 14, 14, 1.4); L.position.set(x, y + 1.6, z); parent.add(L); }
+  fires.push({ g, pos, seeds, x, y: y + 1.1, z, L }); }
+for (let i = 6; i < NS; i += 14) for (const s of [-1, 1]) brazier(EXT, s * (STW / 2 + 0.35), SH * (i + 2.7), -SD * i, s < 0);
+// ---------- interior: the hall of pillars and the sanctum (far from the exterior) ----------
+const IX = 600, INT = new THREE.Group(); INT.position.x = IX; T.add(INT);
+{ const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 70), stone(4, 24, 0x8a7a68)); floor.rotation.x = -Math.PI / 2; floor.position.z = -30; INT.add(floor);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(10, 70), stone(4, 24, 0x3a3028)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 7, -30); INT.add(ceil);
+  for (const s of [-1, 1]) { const wall = new THREE.Mesh(new THREE.PlaneGeometry(70, 7), toon(0xffffff, { map: (() => { const t = glyphTex.clone(); t.needsUpdate = true; t.repeat.set(10, 1); return t; })() })); wall.rotation.y = -s * Math.PI / 2; wall.position.set(s * 4.6, 3.5, -30); INT.add(wall); }
+  for (let z = 2; z > -56; z -= 3.2) for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.9, 7, 0.9), toon(0xffffff, { map: glyphTex })); p.position.set(s * 3.2, 3.5, z); INT.add(p);
+    if (Math.round(z * 10) % 64 === 20) brazier(INT, s * 2.6, 0, z, true); }
+  for (let z = 2; z > -56; z -= 3.2) { const beam = new THREE.Mesh(new THREE.BoxGeometry(9, 0.5, 0.6), stone(3, 1, 0x4a3c30)); beam.position.set(0, 6.7, z); INT.add(beam); }
+  const endW = new THREE.Mesh(new THREE.PlaneGeometry(10, 7), toon(0xffffff, { map: glyphTex })); endW.position.set(0, 3.5, 4.2); endW.rotation.y = Math.PI; INT.add(endW);
+  const entry = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 5), noOutline(new THREE.MeshBasicMaterial({ color: new THREE.Color(0.35, 0.4, 0.7) }))); entry.position.set(0, 2.5, 4.15); entry.rotation.y = Math.PI; INT.add(entry);
+  const glyph = new THREE.Mesh(new THREE.CircleGeometry(0.7, 24), noOutline(new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.7, 0.3).multiplyScalar(0.9), transparent: true, opacity: 0.85 }))); glyph.rotation.x = -Math.PI / 2; glyph.position.set(0, 0.02, -24); INT.add(glyph); window.__glyph = glyph;
+  const sdoor = new THREE.Mesh(new THREE.PlaneGeometry(3, 6), noOutline(new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.78, 0.4).multiplyScalar(2) }))); sdoor.position.set(0, 3, -56); INT.add(sdoor); }
+// the sanctum: a round chamber, an oculus of light, stone rings that turn around him
+const SZ = -75, SAN = new THREE.Group(); SAN.position.set(IX, 0, SZ); T.add(SAN);
+const wallS = new THREE.Mesh(new THREE.CylinderGeometry(14, 14, 18, 48, 1, true), toon(0xffffff, { map: (() => { const t = glyphTex.clone(); t.needsUpdate = true; t.repeat.set(12, 2); return t; })(), side: THREE.BackSide })); wallS.position.y = 9; SAN.add(wallS);
+const floorS = new THREE.Mesh(new THREE.CircleGeometry(14, 48), stone(6, 6, 0x6a5a48)); floorS.rotation.x = -Math.PI / 2; SAN.add(floorS);
+const dais = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.5, 0.4, 32), stone(2, 1)); dais.position.y = 0.2; SAN.add(dais);
+const beamMat = noOutline(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uGain: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uT, uGain; void main(){ float e = pow(sin(3.14159 * fract(vUv.x * 2.)), 2.); float f = smoothstep(0., .4, vUv.y) * (.8 + .2 * sin(uT * 2. + vUv.y * 10.));
+    gl_FragColor = vec4(vec3(1., .82, .5) * clamp(e * f * .09 * uGain, 0., 3.), 1.); }` }));
+const oculus = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.4, 22, 32, 1, true), beamMat); oculus.position.y = 11; SAN.add(oculus);
+const ringMatS = toon(0xffffff, { map: glyphTex, emissive: 0x2a1a08 });
+const SR = [3.4, 5.0, 6.8, 8.8].map((r, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.18 + i * 0.05, 8, 96), ringMatS); m.position.y = 1.6 + i * 0.3; SAN.add(m); return m; });
+const glowRingMat = noOutline(new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.75, 0.35).multiplyScalar(1.5), transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+const GR = [3.4, 5.0, 6.8, 8.8].map((r) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 160), glowRingMat); m.position.y = 1.6; SAN.add(m); return m; });
+const geoMat = noOutline(new THREE.MeshBasicMaterial({ color: 0xffc860, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
+const shells = [2.2, 3.6].map((r, i) => { const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, i), geoMat); m.position.y = 1.2; SAN.add(m); return m; });
+const sanL = new THREE.PointLight(0xffb060, 30, 30, 1.2); sanL.position.set(0, 9, 0); SAN.add(sanL);
+// dust in the light
+const DN = 800, dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(DN * 3), dSeed = []; for (let i = 0; i < DN; i++) dSeed.push([(rnd() - 0.5) * 12, rnd() * 7, (rnd() - 0.5) * 12, rnd()]);
+dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ map: soft, size: 0.05, color: 0xffd8a0, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })); dust.frustumCulled = false; T.add(dust);
+// light
+const keyL = new THREE.DirectionalLight(DAWN ? 0xffb070 : 0x8890c8, DAWN ? 2.4 : 2.8); keyL.position.copy(SUN).multiplyScalar(100); T.add(keyL);
+T.add(new THREE.HemisphereLight(DAWN ? 0x8a90c0 : 0x3a3a68, 0x3a2414, 1.6));
+for (let z = 0; z > -56; z -= 6.4) { const L = new THREE.PointLight(0xff9a48, 16, 11, 1.3); L.position.set(IX + (Math.round(z / 6.4) % 2 ? 2.4 : -2.4), 4.2, z); T.add(L); }
+T.fog = new THREE.Fog(DAWN ? 0xc08a78 : 0x140f1a, 30, 400);
+// him
+const hero = makeHero(gWalk); T.add(hero.root);
+const strip = (c) => { c.tracks = c.tracks.filter((tr) => !/Hips\.position$/.test(tr.name)); return c; };
+const CL = { stairs: strip(gStairs.animations[0]), walk: strip(gWalk.animations[0]), idle: gIdle.animations[0], inspect: gInspect.animations[0], stand: gStand.animations[0], shadow: strip(gShadow.animations[0]), guard: strip(gGuard.animations[0]), kneel: gKneel.animations[0] };
+const ACT = Object.fromEntries(Object.entries(CL).map(([k, c]) => { const a = hero.mixer.clipAction(c); a.play(); a.setEffectiveWeight(0); return [k, a]; }));
+function pose(ws) { for (const [k, a] of Object.entries(ACT)) { const v = ws[k]; a.setEffectiveWeight(v ? v[0] : 0); if (v) { const d = a.getClip().duration; a.time = v[2] ? Math.min(d - 1e-3, Math.max(0, v[1])) : ((v[1] % d) + d) % d; } } hero.mixer.update(0); }
+const camT = new THREE.PerspectiveCamera(38, W / H, 0.05, 1200);
+const A = T, camA = camT, B = null;
+window.SC = { cam: camT, hero };
+
+// ---------- post: bloom + anime grade, impact frame, speed lines, kaleidoscope ----------
+class OutlinedRender extends Pass {
+  constructor() { super(); this.needsSwap = false; this.scene = A; this.camera = camA; }
+  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); if (this.scene === B) r.render(this.scene, this.camera); else outline.render(this.scene, this.camera); } // B: no outlines (OutlineEffect drew a black hull around a light shaft)
+}
+const composer = new EffectComposer(renderer);
+const base = new OutlinedRender(); composer.addPass(base);
+// scrub NaN/Inf before bloom: one bad pixel spreads into black blocks through the bloom mips
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.,0.,0.,1.); gl_FragColor = clamp(c, 0., 64.); }` }));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.55, 0.62); composer.addPass(bloom);
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uImpact: { value: 0 }, uSpeed: { value: 0 }, uKaleido: { value: 0 }, uWarp: { value: 0 }, uAspect: { value: W / H }, uTint: { value: new THREE.Vector3(1, 1, 1) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uT, uImpact, uSpeed, uKaleido, uWarp, uAspect; uniform vec3 uTint; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    vec2 kal(vec2 uv){ vec2 p = uv-.5; p.x*=uAspect; float a = atan(p.y,p.x), r = length(p);
+      float seg = 6.2831853/8.; a = mod(a + uT*.15, seg); a = abs(a - seg*.5);
+      vec2 q = vec2(cos(a),sin(a))*r; q.x/=uAspect; return q+.5; }
+    void main(){
+      vec2 uv = vUv;
+      // psychedelic warp: twirl that grows with distance from centre, plus a radial ripple pulsing on the beat
+      { vec2 q = uv - .5; q.x *= uAspect; float rr = length(q);
+        float wm = smoothstep(.1, .38, rr); // the centre (him) stays readable, the world bends
+        float ang = wm * (uWarp * 1.1 * rr * sin(uT * .7) + uWarp * .28 * sin(rr * 18. - uT * 5.));
+        q = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * q; q *= 1. + wm * uWarp * .04 * sin(rr * 30. - uT * 8.);
+        q.x /= uAspect; uv = mix(uv, q + .5, step(.001, uWarp)); }
+      vec2 p = uv-.5; p.x*=uAspect; float r = length(p);
+      // kaleidoscope folds the edges of frame; the centre (the man) stays whole
+      float km = uKaleido*smoothstep(.24,.48,r);
+      vec2 kuv = mix(uv, kal(uv), km);
+      vec3 c = texture2D(tDiffuse, kuv).rgb;
+      // chromatic split on impact
+      c.r = mix(c.r, texture2D(tDiffuse, kuv+vec2(.006,0)*uImpact).r, uImpact);
+      c.b = mix(c.b, texture2D(tDiffuse, kuv-vec2(.006,0)*uImpact).b, uImpact);
+      c *= uTint;
+      // anime grade: crush blacks, lift gold highlights
+      c = pow(c, vec3(1.08)); c = mix(c, c*vec3(1.06,1.0,.92), smoothstep(.45,1.,dot(c,vec3(.3,.59,.11))));
+      // radial speed lines (anime impact)
+      float ang = atan(p.y,p.x);
+      float lines = step(.86, h(vec2(floor(ang*90.), floor(uT*24.)))) * smoothstep(.22,.7,r);
+      // impact frame: two-tone ink/cream inversion
+      float L = dot(c, vec3(.3,.59,.11));
+      vec3 inked = mix(vec3(.96,.93,.84), vec3(.03,.025,.02), step(.32, L));
+      c = mix(c, inked, step(.5, uImpact));
+      c = mix(c, mix(c, vec3(1.,.9,.65), .85), lines*uSpeed);
+      c = mix(c, mix(c, vec3(.02), .9), lines*step(.5,uImpact));
+      // vignette + grain
+      c *= mix(1., smoothstep(1.05,.35,r), .65);
+      c += (h(uv*vec2(W_,H_)+uT)-.5)*.035;
+      gl_FragColor = vec4(c,1.);
+    }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)),
+});
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+
+
+// ================= timeline =================
+const D = MAP.down, DUR = MAP.dur, BT = MAP.beats;
+const lerp3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const lastOf = (arr, t) => { let v = -99; for (const b of arr) { if (b <= t + 1e-4) v = b; else break; } return v; };
+const cam = (p, l, f) => { camT.position.set(...p); camT.lookAt(...l); camT.fov = f; camT.updateProjectionMatrix(); };
+const HR = hero.root;
+function world(t, px, py, pz, inside) {
+  base.scene = T; base.camera = camT; renderer.toneMappingExposure = DAWN ? 0.8 : inside ? 1.6 : 1.9;
+  const low = env(t, 'low'); bloom.strength = 0.6 + 0.3 * low; bloom.threshold = 0.72; bloom.radius = 0.5;
+  grade.uniforms.uTint.value.set(1.04, 0.98, 0.94); grade.uniforms.uKaleido.value = 0; grade.uniforms.uWarp.value = 0; grade.uniforms.uSpeed.value = 0; grade.uniforms.uImpact.value = 0;
+  skyMat.uniforms.uT.value = t; beamMat.uniforms.uT.value = t;
+  for (const f of fires) { for (let i = 0; i < FPN; i++) { const [a, b, c] = f.seeds[i]; const k = (b + t * (1.2 + b)) % 1; f.pos.set([f.x + a * 0.35 * (1 - k), f.y + k * 1.1, f.z + c * 0.35 * (1 - k)], i * 3); } f.g.attributes.position.needsUpdate = true; if (f.L) f.L.intensity = 12 + 4 * Math.sin(t * 13 + f.x) + 3 * Math.sin(t * 7.3); }
+  for (let i = 0; i < DN; i++) { const [x, y, z, s] = dSeed[i]; dPos.set([px + x + Math.sin(t * 0.3 + s * 9) * 0.4, py + y + Math.sin(t * 0.2 + s * 5) * 0.3, pz + z], i * 3); } dGeo.attributes.position.needsUpdate = true;
+}
+function shotStairs(t) {
+  const n = Math.min(NS - 2, 2 * t / BEAT); const y = SH * n, z = -SD * n - 0.1; pose({ stairs: [1, t * CL.stairs.duration / BEAT] });
+  HR.position.set(0, y, z); HR.rotation.y = Math.PI; world(t, 0, y, z, false);
+  const bar = Math.floor(t / BAR), kb = t / BAR - bar, sh = ((bar % 4) + 4) % 4;
+  if (t < D[1]) { const k = ease(t / D[1]); cam(lerp3([1.5, 1.2, z + 9], [0.8, y + 1.2, z + 4.5], k), lerp3([0, 9, -15], [0, y + 3, z - 8], k), 50 - 6 * k); } // the stair rising to the glowing door
+  else if (sh === 0) cam([0.4, y + 0.4, z + 2.4], [0, y + 2.6, z - 6], 44);                 // at his heels
+  else if (sh === 1) cam([0.5, y + 5.2, z - 3.2], [0, y + 0.9, z + 0.6], 42);                // ahead and above: the lit stair falling away behind him
+  else if (sh === 2) cam([1.3, y - 0.2, z + 5.5], [0, y + 3.5, z - 10], 46);                 // low and behind: the whole climb to the door
+  else cam([1.9, y + 1.3, z + 0.2], [0, y + 1.3, z - 1.2], 32);                              // tight profile
+}
+function shotHall(t) {
+  const T1 = D[3] || 5.5, T2 = T1 + 1.0, T3 = D[5] || 9.2, T4 = T3 + 1.6; let z, w;
+  if (t < T1) { z = 2 - 1.4 * t; pose({ walk: [1, t * CL.walk.duration / (BEAT * 2)] }); }
+  else if (t < T2) { z = 2 - 1.4 * T1; const k = ease((t - T1) / (T2 - T1)); pose({ idle: [1 - k, 0.2], inspect: [k, 0.2] }); }
+  else if (t < T3) { z = 2 - 1.4 * T1; pose({ inspect: [1, (t - T2) * 0.8] }); }
+  else if (t < T4) { z = 2 - 1.4 * T1; pose({ stand: [1, (t - T3) * 1.7, 1] }); }
+  else { z = 2 - 1.4 * T1 - 1.4 * (t - T4); pose({ walk: [1, t * CL.walk.duration / (BEAT * 2)] }); }
+  HR.position.set(IX, 0, z); HR.rotation.y = Math.PI; world(t, IX, 0, z, true); window.__glyph.material.opacity = 0.5 + 0.5 * ease((t - T2) / 2);
+  if (t < T1) cam([IX + 0.5, 0.9, z - 3.6], [IX, 1.5, z + 3], 40);                                                              // ahead of him, pillars sliding past
+  else if (t < T3) cam([IX + 0.9, 0.35, z - 1.5], [IX, 0.1, z - 1.9], 42);                                                     // the glyph on the floor, his hand above it
+  else if (t < T4) cam([IX + 0.3, 0.3, z - 1.8], [IX, 2.2, z], 44);
+  else { const k = ease((t - T4) / (DUR - T4)); cam([IX + 0.3, 1.6, z + 2.6 + k], [IX, 2.2, -56], 34 - 4 * k); }               // behind: the golden door at the end of the hall
+}
+function shotSanctum(t) { // 25.7 s across two drops: rings turn, the oculus pours light, the geometry opens
+  const ld = lastOf(D, t), lb = lastOf(BT, t), pd = Math.exp(-(t - ld) / 0.22), pb = Math.exp(-(t - lb) / 0.12);
+  const P1 = 12.8, P2 = 14.66, P3 = 23.8; let fxk;
+  if (t < P1 || (t >= P2 && t < P3)) pose({ shadow: [1, t * CL.shadow.duration / (BEAT * (t < P1 ? 8 : 6))] }); else pose({ guard: [1, t * 0.5] });
+  HR.position.set(IX, 0.4, SZ); HR.rotation.y = Math.PI * 0.85; world(t, IX, 0.4, SZ, true);
+  const spin = t < P1 ? 0.25 : t < P2 ? 0.05 : 0.6; SR.forEach((m, i) => { m.rotation.set(Math.PI / 2 + Math.sin(t * 0.3 + i) * (t < P2 ? 0.3 : 0.9), t * spin * (i % 2 ? 1 : -1) * (1 + i * 0.3), Math.cos(t * 0.2 + i) * 0.4); m.scale.setScalar(1 + 0.05 * pd + (t > P2 ? 0.15 * Math.sin(t + i) : 0)); });
+  GR.forEach((m, i) => { m.rotation.copy(SR[i].rotation); m.scale.copy(SR[i].scale); });
+  geoMat.opacity = (t < P2 ? 0.15 : 0.45) * (0.4 + 0.6 * pb); shells.forEach((m, i) => { m.rotation.set(t * 0.3 * (i + 1), t * 0.4, 0); m.scale.setScalar(1 + 0.15 * pb); });
+  beamMat.uniforms.uGain.value = 1.2 + 1.2 * pd + (t > P3 ? 6 * ease((t - P3) / (DUR - P3)) : 0); sanL.intensity = 30 + 30 * pd;
+  const seg = Math.floor(t / (BAR * 2)) % 3, a = [0.4, 2.4, 4.2][seg] + (t % (BAR * 2)) * 0.22, r = [5.5, 3.4, 9][seg];
+  if (t > P3) { const k = ease((t - P3) / (DUR - P3)); cam([IX + Math.sin(a) * (4 - 2 * k), 1 + 6 * k, SZ + Math.cos(a) * (4 - 2 * k)], [IX, 1.4 + 6 * k, SZ], 44 + 20 * k); } // rise into the oculus light
+  else cam([IX + Math.sin(a) * r, [0.6, 1.5, 3.2][seg], SZ + Math.cos(a) * r], [IX, 1.3, SZ], 40 - 6 * pd);
+  grade.uniforms.uKaleido.value = t < P1 ? ease((t - 1) / 3) * 0.45 : t < P2 ? 0.1 : 0.85; grade.uniforms.uWarp.value = (t < P2 ? 0.2 : 0.5) * (0.6 + 0.4 * pb);
+  grade.uniforms.uImpact.value = (t - ld < 2 / 24 && Math.round(ld / BAR) % 2 === 0 && t > 0.1) ? 1 : 0.35 * pb; grade.uniforms.uSpeed.value = 0.5 * pd;
+  grade.uniforms.uTint.value.set(...[[1.12, 0.96, 0.76], [1.08, 0.82, 1.06], [0.86, 1.0, 1.12]][Math.floor(t / (BAR * 4)) % 3]);
+}
+function shotExit(t) { // dawn: he walks out of the doorway onto the stair head; the desert lit gold below
+  const z0 = -NS * SD - 3.4, z = z0 + 1.3 * t, y = NS * SH; pose({ walk: [1, t * CL.walk.duration / (BEAT * 2)] }); HR.position.set(0, y, Math.min(z, -NS * SD + 0.6)); HR.rotation.y = 0; world(t, 0, y, z, false);
+  const k = ease(t / DUR); cam(lerp3([0.5, y + 0.9, z0 + 7], [0.7, y + 0.6, z0 + 9], k), [0, y + 2.0, z0], 40 - 4 * k); bloom.strength = 0.35;
+}
+const SHOT = { stairs: shotStairs, hall: shotHall, sanctum: shotSanctum, exit: shotExit }[MODE];
+window.META = { CUT: 99, END: DUR };
+window.DBG = window.DBG || {};
+window.renderAt = (t) => { bloom.enabled = !window.DBG.nobloom; grade.uniforms.uT.value = t; SHOT(t); window.FX && window.FX.apply(t, grade.uniforms, bloom, renderer, base.camera); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.95); };
+window.FX = await setupFX(P);
+window.READY = true;
+</script></body></html>

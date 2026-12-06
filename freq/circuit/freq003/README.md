@@ -1,33 +1,24 @@
-# FREQ 003 "I Trust My Judgment and My Instincts": anime render
+# FREQ 003 — THE TRACKER
 
-This video is built with the same code-only engine as FREQ 004 (see `../freq004/README.md` for the method and the rebuild steps). This folder holds the pages as they rendered 003.
+Code-only three.js anime for *I Trust My Judgment and My Instincts* (130.95 BPM, 3:21).
+Its worlds are built for this song alone and share nothing with FREQ 004's gym, lake and city.
 
-- **Tempo:** the pages take `bpm=130.95`, so walk cycles and per-bar camera cuts follow this song.
-- **New night mode on the ridge:** `chunk3.html?night=1` gives a moonlit ridge with stars, a moon and cooler light.
-- **The arc:** a night circuit that breaks into dawn when he surfaces.
-
-| Song time | World |
-| --- | --- |
-| 0–17.4 | Rain street walk |
-| 17.4–32.1 | Rooftop at blue hour |
-| 32.1–44.9 | Street sprint (drop 1) |
-| 44.9–59.6 | Moonlit ridge run |
-| 59.6–76.1 | Night lake (breakdown) |
-| 76.1–88.9 | Underwater psychedelia (drop 2) |
-| 88.9–105.4 | Ember gym, on the stop-start bars |
-| 105.4–118.7 | Rooftop shadowboxing to the edge |
-| 118.7–133.4 | Street sprint (drop 3) |
-| 133.4–146.2 | Underwater drop, swimming up to the light |
-| 146.2–153.5 | He surfaces at sunrise |
-| 153.5–164.5 | Dawn ridge run |
-| 164.5–181.0 | Psychedelic dawn ridge (drop 4) |
-| 181.0–195.7 | A montage cut every half bar (peak) |
-| 195.7–201.2 | The walk that leads into frame 1, so it loops |
-
-The cuts start at:
-
-| Cut | Start | Length |
+| Song time | Page / mode | Beat |
 | --- | --- | --- |
-| cut3m | 18.53 | 177.8 s |
-| short | 120.58 | 58.6 s |
-| hook | 164.82 | 18.3 s |
+| 0:00–0:17 | forest intro | night trail; he kneels, reads the tracks, stands and looks |
+| 0:17–0:32 | forest move | walk into a run between the trunks; stops and listens |
+| 0:32–0:45 | forest sprint | first drop; breaks out of the trees |
+| 0:45–0:60 | mesa climb | runs to the canyon wall and climbs three ledges |
+| 1:00–1:16 | mesa desert | breakdown; kneels and reads the ground under a meteor shower |
+| 1:16–1:29 | mesa storm | drop; shadowboxing in rain with lightning on the downbeats |
+| 1:29–1:45 | temple stairs | climbs the great stair between braziers |
+| 1:45–1:59 | temple hall | glyph hall |
+| 1:59–2:24 | temple sanctum | drops; rings, oculus beam, rising into the light |
+| 2:24–2:30 | temple exit | dawn; walks out of the door |
+| 2:30–3:01 | mesa dunewalk / dunerun | sunrise dunes; walk into a full run |
+| 3:01–3:16 | montage | 16 half-bar shots from these worlds only |
+| 3:16–3:21 | forest intro (end) | loops into frame one |
+
+Build a page: `head.js + <world>_world.js + post.js + <world>_time.js` (see the one-line python in the session notes).
+Render: `./render_all.sh` and `./render_b.sh` (two workers), then `plates.sh`, `finish.py`, `fastcuts.py`, then `npm run freq:qc`.
+Hero GLBs come from the private yt-freq files (`freq/mixamo/`), never this repo.
