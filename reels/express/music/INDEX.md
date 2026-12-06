@@ -6,7 +6,7 @@ and `chosen.mp3` (the bed the reel went out with).
 
 | Reel | Source | Prompt | Chosen | Window | Score | Candidates |
 | --- | --- | --- | --- | --- | --- | --- |
-| [NDCH_038_FREE_FALL](NDCH_038_FREE_FALL/music.json) | suno | Dark cinematic score, instrumental, 60 BPM. Opens immediately on a deep sub-bass pulse ... | The_Weight_of_Silence | 0-45s | 0.699 | 0 |
+| [NDCH_038_FREE_FALL](NDCH_038_FREE_FALL/music.json) | suno | Dark cinematic score, instrumental, 60 BPM. Opens immediately on a deep sub-bass pulse ... | The_Weight_of_Silence | 0-45s | 0.698 | 0 |
 | [NDCH_037_SAME_IRON](NDCH_037_SAME_IRON/music.json) | suno | dark cinematic instrumental, 66 BPM, C-sharp minor, a lone duduk carrying a slow, grave... | Stone-Hall_Duduk | 37-86s | 0.863 | 0 |
 | [NDCH_036_RECEPTION](NDCH_036_RECEPTION/music.json) | suno | warm hopeful cinematic instrumental, 72 BPM, E major, gentle fingerpicked nylon-string ... | Sunlight_Entering_the_Doorway | 5-49.8s | 0.793 | 3 |
 | [NDCH_035_PRESENCE](NDCH_035_PRESENCE/music.json) | suno | intimate felt piano recorded inches from the hammers, soft key clicks and pedal creak, ... | Room_Behind_a_Wall__1__1 | 49-91.5s |  | 7 |
