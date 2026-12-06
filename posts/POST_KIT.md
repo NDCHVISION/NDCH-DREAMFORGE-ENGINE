@@ -1690,6 +1690,34 @@ The authority that can flatten a team can also carry it. The power is the same; 
 #NDCH #Leadership #Responsibility
 ```
 
+### Symbol (Instagram grid)
+
+Image: `assets/symbols/031_SAME_IRON_symbol.png` · Instagram grid, beside 031 SAME IRON, as a 5-slide 1:1 carousel; owner posts it Sat Dec 5 evening (about 6:00 PM CT) · same location tag as the reel
+
+**Caption**
+
+```text
+031 | SAME IRON
+
+Every shackle was poured by someone.
+So was every key.
+#NDCH #Stoicism #Mindset
+```
+
+**Carousel (in order)**
+
+1. `assets/symbols/031_SAME_IRON_symbol.png`
+2. `assets/symbols/031_SAME_IRON_carousel_2_the_pour.png`
+3. `assets/symbols/031_SAME_IRON_carousel_3_one_ingot.png`
+4. `assets/symbols/031_SAME_IRON_carousel_4_the_split.png`
+5. `assets/symbols/031_SAME_IRON_carousel_5_the_key.png`
+
+**Alt text**
+
+```text
+A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off an anvil; the forge light throws its shadow on the stone wall behind, split into a shackle on one side and a key on the other. The NDCH emblem is stamped into the tongs' handle.
+```
+
 ### Alt text
 
 ```text
