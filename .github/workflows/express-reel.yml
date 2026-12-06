@@ -99,7 +99,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'  # HyperFrames (end card) needs Node >= 22.19; 038 FREE FALL's card failed on 20
           cache: npm
 
       - name: Install dependencies and tools
@@ -303,9 +303,8 @@ jobs:
         run: |
           ID="${{ steps.seed.outputs.reel_id }}"
           SEL="output/music_intelligence/$ID/selection_report.json"
-          # HyperFrames needs a browser. Without one named it downloads its own; the first CI run
-          # (038 FREE FALL) failed after 7 s, most likely there. The runner image ships Google Chrome,
-          # and naming it is how the end card renders outside CI.
+          # HyperFrames needs a browser: name the runner's Google Chrome rather than let it download
+          # one. (038 FREE FALL's failures were Node 20, fixed in setup-node above, not the browser.)
           for c in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium-browser /usr/bin/chromium; do
             if [ -x "$c" ]; then export PUPPETEER_EXECUTABLE_PATH="$c"; break; fi
           done
