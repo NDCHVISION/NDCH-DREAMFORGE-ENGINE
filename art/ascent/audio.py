@@ -40,8 +40,9 @@ def put(s, t, g=1.0):
     if i < n: fx[i:e] += s[:e - i, None] * g
 for k in range(6):                                # cuts and the end card
     put(thump(44 if k in (0, 5) else 50, 0.9), k * SL, 1.0 if k in (0, 5) else 0.8)
-for b in range(1, 6):                              # footfalls under CARRY
-    put(thump(70, 0.25, 0.35), b * BEAT)
+for t_step in (1.70, 3.10):                         # CARRY's boots land (read off the Runway clip's leg motion):
+    put(thump(52, 0.5, 0.9), t_step, 0.75)          # a heavy plant on stone,
+    put(thump(36, 0.6, 0.5), t_step + 0.22, 0.35)   # and the load settling a beat after
 for b in range(1, 6):                              # the press bears in under PRESSURE
     put(thump(38, 0.5, 0.3), SL + b * BEAT)
 mix = bed + fx * 0.28
