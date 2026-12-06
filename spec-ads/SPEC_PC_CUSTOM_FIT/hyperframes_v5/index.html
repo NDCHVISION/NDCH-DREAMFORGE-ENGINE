@@ -30,13 +30,14 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0.00" data-duration="18.30" data-width="1080" data-height="1920">
+      <div id="cold" class="clip" style="z-index:8;background:radial-gradient(ellipse at 50% 48%,#1c2230 0%,#10131a 58%,#0a0c10 100%)" data-start="0.00" data-duration="1.05" data-track-index="9"><svg id="coldsvg" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;transform-origin:50% 48%"><g id="cshirt"></g><g id="cdots"></g></svg><div id="ccount" style="position:absolute;left:0;right:0;top:300px;text-align:center;color:#9fb7d6;font-family:Inter;font-weight:500;font-size:34px;letter-spacing:0.32em">16 FIT POINTS</div></div>
       <img id="s1" class="clip" style="transform-origin:38% 45%" src="assets/rack.png" alt="" data-start="0.00" data-duration="3.45" data-track-index="0" />
       <div id="s2" class="clip" style="background:radial-gradient(ellipse at 50% 48%,#1c2230 0%,#10131a 58%,#0a0c10 100%)" data-start="2.95" data-duration="5.15" data-track-index="0"><svg id="shirt" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;transform-origin:50% 48%"><defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs><g id="baggy"></g><g id="tail"></g><g id="dots"></g></svg><div id="count"></div></div>
-      <img id="s3" class="clip" style="transform-origin:52% 26%" src="assets/soho.png" alt="" data-start="7.60" data-duration="2.95" data-track-index="2" />
+      <video id="s3" class="clip" style="object-fit:cover;transform-origin:52% 26%" src="assets/soho_v.mp4" muted data-start="7.60" data-duration="2.95" data-media-start="0.6" data-track-index="2"></video>
       <img id="s4" class="clip" style="transform-origin:40% 62%" src="assets/box.png" alt="" data-start="10.05" data-duration="2.55" data-track-index="3" />
-      <img id="s5" class="clip" style="transform-origin:45% 40%" src="assets/roof.png" alt="" data-start="12.00" data-duration="4.45" data-track-index="4" />
+      <video id="s5" class="clip" style="object-fit:cover;transform-origin:45% 40%" src="assets/roof_v.mp4" muted data-start="12.00" data-duration="4.45" data-media-start="0.0" data-track-index="4"></video>
       <div id="scrim" class="clip" style="z-index:4;background:linear-gradient(to bottom,rgba(0,0,0,0) 52%,rgba(0,0,0,0.5) 72%,rgba(0,0,0,0.62) 86%,rgba(0,0,0,0.3) 100%)" data-start="0.00" data-duration="16.30" data-track-index="7"></div>
-      <div id="c1" class="clip cap" data-start="0.00" data-duration="2.95" data-track-index="1">Off-the-rack shirts fit<br/>just a handful of people.</div>
+      <div id="c1" class="clip cap" data-start="1.08" data-duration="2.22" data-track-index="1">Off-the-rack shirts fit<br/>just a handful of people.</div>
       <div id="c2" class="clip cap" data-start="3.35" data-duration="4.55" data-track-index="1">10 questions.<br/>16 fit points.</div>
       <div id="c3" class="clip cap" data-start="8.25" data-duration="1.85" data-track-index="1">Made to order, in your size.</div>
       <div id="c4" class="clip cap" data-start="10.50" data-duration="1.55" data-track-index="1">At your door in<br/>about two weeks.</div>
@@ -77,6 +78,18 @@
         });
         tl.to("#count", { opacity: 0, duration: 0.3 }, 7.20);
       })();
+      // cold open: the tailored outline with all 16 fit points snapping on, then a push-dissolve into the rack
+      (function () {
+        const NS = "http://www.w3.org/2000/svg";
+        const T = [[486,566],[540,602],[594,566],[768,600],[852,1012],[792,1024],[742,742],[690,1040],[712,1296],[368,1296],[390,1040],[338,742],[288,1024],[228,1012],[312,600]];
+        const d = "M" + T.map(p => p.join(" ")).join(" L") + " Z M540 605 L540 1300";
+        [[14,"#bcd2ee",0.5,true],[5,"#f4f1ea",1,false]].forEach(([w,c,o,f]) => { const e = document.createElementNS(NS,"path"); e.setAttribute("d",d); e.setAttribute("fill","none"); e.setAttribute("stroke",c); e.setAttribute("stroke-width",w); e.setAttribute("stroke-linejoin","round"); e.setAttribute("opacity",o); if (f) e.setAttribute("filter","url(#g)"); document.getElementById("cshirt").appendChild(e); });
+        const P = [[540,575],[312,600],[768,600],[352,820],[728,820],[390,1040],[690,1040],[368,1270],[712,1270],[258,1018],[822,1018],[290,790],[790,790],[540,1296],[338,700],[742,700]];
+        P.forEach((p,i) => { const c = document.createElementNS(NS,"circle"); c.setAttribute("cx",p[0]); c.setAttribute("cy",p[1]); c.setAttribute("r",12); c.setAttribute("fill","#9fb7d6"); c.setAttribute("stroke","#f4f1ea"); c.setAttribute("stroke-width",3); document.getElementById("cdots").appendChild(c);
+          if (i > 0) tl.fromTo(c, { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.1, ease: "back.out(2)" }, 0.03 * i); });
+        tl.fromTo("#coldsvg", { scale: 1.0 }, { scale: 1.06, duration: 1.05, ease: "none" }, 0);
+        tl.to("#cold", { opacity: 0, scale: 1.15, duration: 0.25, ease: "power2.in" }, 0.78);
+      })();
       tl.fromTo("#shirt", { scale: 0.96 }, { scale: 1.02, duration: 4.2, ease: "none" }, 2.95);
       // rack -> idea: push-dissolve into the white shirts, which become the white line drawing
       tl.fromTo("#s1", { scale: 1.0 }, { scale: 1.12, duration: 2.95, ease: "none" }, 0.0);
@@ -85,16 +98,16 @@
       // idea -> SoHo: shape match, the tailored outline settles onto his shirt as he fades in
       tl.to("#shirt", { x: 10, y: 410, scale: 1.35, duration: 0.5, ease: "power2.inOut" }, 7.20);
       tl.to("#shirt", { opacity: 0, duration: 0.45, ease: "power1.in" }, 7.65);
-      tl.fromTo("#s3", { opacity: 0, scale: 1.62 }, { opacity: 1, scale: 1.66, duration: 0.5, ease: "sine.out" }, 7.60);
-      tl.to("#s3", { scale: 1.76, duration: 2.45, ease: "none" }, 8.10);
+      tl.fromTo("#s3", { opacity: 0, scale: 1.62 }, { opacity: 1, scale: 1.63, duration: 0.5, ease: "sine.out" }, 7.60);
+      tl.to("#s3", { scale: 1.68, duration: 2.45, ease: "none" }, 8.10);
       // SoHo -> box: light match on the warm morning light, push-dissolve to the doorstep
       tl.fromTo("#s4", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.08, duration: 0.5, ease: "sine.inOut" }, 10.05);
       tl.to("#s4", { scale: 1.0, duration: 2.05, ease: "none" }, 10.55);
       // box -> rooftop: crane rise from the doorstep up to the roof
       tl.fromTo("#s4", { yPercent: 0 }, { yPercent: 100, duration: 0.6, ease: "power3.inOut" }, 12.00);
       tl.fromTo("#s5", { yPercent: -100, scale: 1.12 }, { yPercent: 0, scale: 1.12, duration: 0.6, ease: "power3.inOut" }, 12.00);
-      tl.to("#s5", { scale: 1.02, duration: 3.85, ease: "none" }, 12.60);
-      [["#c1",0.00],["#c2",3.35],["#c3",8.25],["#c4",10.50],["#c5",12.60]].forEach(([s,t]) => tl.fromTo(s, { opacity: t === 0 ? 1 : 0, y: t === 0 ? 0 : 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
+      tl.to("#s5", { scale: 1.06, duration: 3.85, ease: "none" }, 12.60);
+      [["#c1",1.08],["#c2",3.35],["#c3",8.25],["#c4",10.50],["#c5",12.60]].forEach(([s,t]) => tl.fromTo(s, { opacity: t === 0 ? 1 : 0, y: t === 0 ? 0 : 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
       tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 16.10);
       tl.fromTo("#e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 16.20);
       tl.fromTo("#e2", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 16.50);

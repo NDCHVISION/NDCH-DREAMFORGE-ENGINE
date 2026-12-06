@@ -21,3 +21,8 @@ answer 10 questions, Smart Sizes adjusts 16 fit points, made to order, delivered
 | 16.1-18.3 | End card: Proper Cloth / PERFECT FIT GUARANTEE / Create your size / propercloth.com | code | fade |
 
 Narration: Eric (spec-SPEC_PC_PEOPLE-vo). Mix: spec-ads/audio/build_mix_pc_people.py. Cost: $0 (FLUX on HF PRO, ElevenLabs plan).
+
+## v6 (2026-12-06)
+- Cold open 0-1.05 s: tailored outline with the 16 fit points snapping on (tick burst), punch-cut into the rack. First frame works as a thumbnail.
+- SoHo and rooftop stills animated with LTX-Video (Lightricks/ltx-video-distilled, free on HF PRO via free-gen `video-ltx`): SoHo take 1 (walks toward camera, face stable), rooftop take 2 (turns from skyline toward camera, neutral; take 1 rejected: grin + face shift). Wan 2.1 Space errors (RuntimeError) as of this date.
+- Motion prompts approved by the user before generation.

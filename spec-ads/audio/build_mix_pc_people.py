@@ -18,9 +18,11 @@ def city(d):
 def swish(d=0.6):
     n=int(d*SR); t=np.linspace(0,1,n); return norm(bp(rng.standard_normal(n),1500,6000)*np.sin(np.pi*t)**1.5)
 place(pc,whoosh(0.5),2.90,-22,-0.2)
+for i in range(1,16): place(pc,tick(),0.03*i,-26+(i%3),(-0.3 if i%2 else 0.3))
+place(pc,whoosh(0.35),0.72,-23,0.1)
 for i in range(16): place(pc,tick(),4.35+i*0.11,-24+(i%2)*1.5,(-0.3 if i%2 else 0.3))
 place(pc,swish(0.7),6.20,-22); place(pc,city(2.9),7.6,-30); place(pc,whoosh(0.6),11.95,-21,0.2); place(pc,thud_sfx(),16.68,-10)
-lines=[('PC_P1_rack',0.30),('PC_P2_smart',3.40),('PC_P3_made',8.25),('PC_P4_door',10.55),('PC_P5_remake',12.70)]
+lines=[('PC_P1_rack',1.08),('PC_P2_smart',3.45),('PC_P3_made',8.25),('PC_P4_door',10.55),('PC_P5_remake',12.70)]
 vo=np.zeros_like(pc); mask=np.zeros(len(pc)); mrms=np.sqrt(np.mean(pc**2))
 for n,t in lines:
     y,sr=sf.read(f'/tmp/mix/{n}.wav')
