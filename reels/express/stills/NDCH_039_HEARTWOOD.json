@@ -2,13 +2,13 @@
   "reel_id": "NDCH_039_HEARTWOOD",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "033 HEARTWOOD. Round A: master plate (clip 0), 2 variants. Then save the chosen master as refs/NDCH_039_master.jpg; round B clip 1 (face); round C clips 2-5.",
+  "note": "033 HEARTWOOD. Round A v1/v2 rejected (bright green field, blue sky, the railing became a path leading to the tree instead of being sealed in the trunk). Round A2: tighter, darker master. Then save the chosen master as refs/NDCH_039_master.jpg; round B clips 1-4; round C clip 5.",
   "stills": [
     {
       "clip": 0,
       "variants": 2,
       "master": true,
-      "prompt": "Low-angle 24mm wide shot at dusk in steady rain: the foot of one colossal ancient oak, its trunk broader than a doorway, bark in deep wet fissures, thick buttress roots spreading into still black pools of rainwater. An old black Victorian wrought-iron railing with spear-tip finials runs straight into the trunk and vanishes inside it: thick rolls of bark have flowed over the bars and closed around them, thin crimson rust (#DC143C) bleeding down the bark beneath each bar. The low sun breaks under the storm cloud behind the tree and backlights the rain into fine gold (#C6A94F) and bone-white (#F5F2EB) streaks; one warm key from camera left, the rest falling to near-black (#1A1A1A). Silhouetted leaves only, no bright green, no blue sky. Photoreal 35mm film still, soft haze, fine grain, 9:16. Nobody in frame. No lettering."
+      "prompt": "Tight 35mm shot of the base of one ancient oak trunk at dusk in heavy rain, the trunk filling most of the frame, no sky visible. A short section of old black wrought-iron railing with spear-tip finials emerges from the left of frame at knee height and ends inside the trunk: the bark has grown thick and swollen around the bars and closed over them, so three bars disappear into ridged lips of wood. Thin crimson rust (#DC143C) stains run down the bark below each bar. Deep wet fissures, thick dark roots, black puddles at the base. A low gold (#C6A94F) sun from behind the trunk backlights falling rain into bright gold and bone-white (#F5F2EB) streaks; everything else falls into near-black shadow (#1A1A1A). Dark, moody, low-key. No grass field, no path, no green, no blue sky, no daylight. Photoreal 35mm film still, soft haze, fine grain, 9:16. Nobody in frame. No lettering."
     },
     {
       "clip": 1,
