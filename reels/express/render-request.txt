@@ -1,7 +1,6 @@
 reels/express/seeds/NDCH_038_FREE_FALL.json
 auto
 
-
 1
 
-final: new 10 s clip 3, original canopy clip 5 restored as a preset
+1
