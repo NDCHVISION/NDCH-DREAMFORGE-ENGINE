@@ -18,10 +18,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
-| Sun, Dec 6, 11:00 AM CT | YouTube | ARTIFACT 004 · RESONANCE MOTION | draft |
-| Sun, Dec 6, 11:00 AM CT | Instagram | ARTIFACT 004 · RESONANCE MOTION | draft |
-| Sun, Dec 6, 11:00 AM CT | TikTok | ARTIFACT 004 · RESONANCE MOTION | draft |
-| Sun, Dec 6, 11:00 AM CT | Facebook | ARTIFACT 004 · RESONANCE MOTION | draft |
+| Sun, Dec 6, 5:20 PM CT | YouTube | ARTIFACT 004 · RESONANCE MOTION | scheduled |
+| Sun, Dec 6, 7:00 PM CT | Instagram | ARTIFACT 004 · RESONANCE MOTION | scheduled |
+| Sun, Dec 6, 7:00 PM CT | TikTok | ARTIFACT 004 · RESONANCE MOTION | scheduled |
+| Sun, Dec 6, 7:00 PM CT | Facebook | ARTIFACT 004 · RESONANCE MOTION | scheduled |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -4445,7 +4445,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | # | Artifact | Status | Instagram | Location |
 | --- | --- | --- | --- | --- |
 | ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Tue, Dec 8, 7:00 AM CT | Ancient Theatre of Epidaurus |
-| ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | draft | Sun, Dec 6, 11:00 AM CT | Ancient Theatre of Epidaurus |
+| ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | scheduled | Sun, Dec 6, 7:00 PM CT | Ancient Theatre of Epidaurus |
 | ARTIFACT 005 | [ASCENT MOTION](#artifact-005--ascent-motion) | draft | Sun, Dec 13, 11:00 AM CT | Mount Tai |
 
 ## ARTIFACT 003 · RESONANCE
@@ -4514,9 +4514,9 @@ Five scenes of a bronze tuning fork in a world of black stone and crimson velvet
 
 ## ARTIFACT 004 · RESONANCE MOTION
 
-Status: draft · YouTube: Sun, Dec 6, 11:00 AM CT · Instagram: Sun, Dec 6, 11:00 AM CT · TikTok: Sun, Dec 6, 11:00 AM CT · Facebook: Sun, Dec 6, 11:00 AM CT
+Status: scheduled · YouTube: Sun, Dec 6, 5:20 PM CT · Instagram: Sun, Dec 6, 7:00 PM CT · TikTok: Sun, Dec 6, 7:00 PM CT · Facebook: Sun, Dec 6, 7:00 PM CT
 
-Note: 19 s 9:16 motion loop from the RESONANCE slides (art/resonance/, v6): depth parallax, every fork rings at its own pitch (D minor pentatonic, the CC0 fork recording re-tuned), house narrator, hub-rule captions, the emblem's own strike to close the loop. Upload file: Resonance_Tuning_Fork_Loop_NDCH_9x16_v6.mp4 (1080x1920, ~17 Mbps, -14.3 LUFS, -1.5 dBTP). Slot: Sun Dec 6, 11:00 AM CT, the first day free on every channel. The still carousel stays on Instagram and Facebook Tue Dec 8. Cover: ChatGPT art plate + the official emblem and title composited in code (cover file pending).
+Note: 19 s 9:16 motion loop from the RESONANCE slides (art/resonance/, v6). Upload file: Resonance_Tuning_Fork_Loop_NDCH_9x16_v6.mp4 (1080x1920, ~17 Mbps, -14.3 LUFS, -1.5 dBTP). The planned Sun Dec 6 11:00 AM CT slot was missed. YouTube: POSTED Sun Dec 6 ~5:20 PM CT, https://youtube.com/shorts/GbiQl-gDZHI (location Epidaurus, Greece; playlist The NVS Series; first comment pinned). TikTok: scheduled in TikTok Studio for Sun Dec 6, 7:00 PM CT (location Epidaurus; TikTok can't move a scheduled post to now). Instagram + Facebook: Business Suite reel composer filled (caption, location Epidaurus Theater), waiting on the video upload; target Sun Dec 6 evening. Cover: Dr. Nkrumah's ChatGPT cover with the official emblem swapped in (assets/covers/RESONANCE_MOTION_cover_vertical.jpg). First comment on each platform within a minute of going live. The live TikTok caption also carries #NDCH #Frequency #Stoicism #Discipline #Motivation (added at posting; the kit's TikTok rule is no hashtags).
 
 Covers: `assets/covers/RESONANCE_MOTION_cover_vertical.jpg`
 
@@ -4577,7 +4577,7 @@ Which fork's note hit you? 💪
 **Caption**
 
 ```text
-Sound on. One strike, and only what matches it answers.
+Sound on. One strike, and only what matches it answers. Hold your note.
 ```
 
 **First comment (pin it)**
