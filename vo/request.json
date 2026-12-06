@@ -1,0 +1,11 @@
+{
+  "id": "resonance",
+  "note": "RESONANCE motion loop (art post). One line per slide, spoken just after each fork strike.",
+  "lines": [
+    { "name": "01_strike_one_fork", "text": "Strike one fork." },
+    { "name": "02_the_rest_stay_silent", "text": "The rest stay silent." },
+    { "name": "03_what_matches_it_answers", "text": "What matches it answers." },
+    { "name": "04_you_dont_chase_it", "text": "You don't chase it." },
+    { "name": "05_you_hold_your_note", "text": "You hold your note." }
+  ]
+}
