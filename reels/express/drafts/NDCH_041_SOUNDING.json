@@ -1,0 +1,287 @@
+{
+  "reel_id": "NDCH_041_SOUNDING",
+  "posting_number": "034",
+  "episode_name": "SOUNDING",
+  "status": "draft",
+  "source_concept": "Claude's concept for the open 034 slot (owner: 'be creative and innovative'), placed between 033 HEARTWOOD and 035 BACKWASH so two one-against-many reels are not back to back. Built under rule 34 (AMEA).",
+  "title_hook": "Clarity doesn't come first. Movement does.",
+  "concept": "A woman stands in a cave so dark nothing exists. She clicks her tongue, and a thin ring of gold light ripples out from her, tracing the rock for an instant before it fades: the sound is the only light she has. She takes a step, and each footfall sends rings rolling across the floor and up the walls, mapping columns, a ledge, a drop. From above, the path she has walked glows behind her like a map drawing itself, while ahead stays black. She walks on toward a far crack of dawn, each step lighting a little more of the dark.",
+  "theme": "Waiting to be sure before you move keeps you in the dark. Clarity is not given first; it comes back to you from the steps you take.",
+  "quote": "The map draws itself behind the one who moves.",
+  "core_metaphor": "Echolocation: in total darkness, a sound sent out returns off the walls and shows where they are. Every step is a question; the room answers only the one who asks.",
+  "emotional_arc": "paralysis in the dark -> the long wait to be sure -> discovery: some people see with sound -> momentum: the path appears behind her -> command: make the sound, take the step",
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "One woman in her thirties, racially ambiguous with light-brown skin, real skin texture with visible pores, close-cropped dark hair, a dark olive field jacket with the collar up, no lamp, no headlamp, nothing that gives light. Same face and jacket in every shot she appears in. Hands never in frame.",
+  "recurring_element": "the ring of gold light from a sound: one from her tongue click in the hook, rolling rings from each footstep in the pivot, the glowing trail of them in the resolution, the last ring reaching the camera at the end",
+  "material": "A vast limestone cave in near-total darkness: black wet rock, mineral columns, a still black pool, a ledge with a drop. The only light is the sound made visible: thin gold (#C6A94F) rings that trace edges and fade within a second, bone (#F5F2EB) where they catch wet stone, one cold blue-grey crack of dawn far ahead at the end. Crimson (#DC143C) only once, on the ring that finds the drop. Never full black: the rings always leave a faint afterglow.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "A single sharp tongue click in a vast dark limestone cave, its reflections coming back from near and far walls in a long natural reverb, a slow water drip somewhere, deep still air. Realistic, close, no music, no voice.",
+      "duration_seconds": 6,
+      "gain_db": -10,
+      "fade_out_seconds": 3
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film in a vast limestone cave in near-total darkness. A woman in her thirties with light-brown skin and close-cropped dark hair, in a dark olive field jacket, carries no light; every sound she makes sends a thin ring of gold (#C6A94F) light rippling out across the rock and fading, the only light in the cave. Black wet stone, mineral columns, bone (#F5F2EB) glints on wet rock, fine film grain. Hands never in frame. No readable text, no other people.",
+  "segments": {
+    "hook": {
+      "text": "Clarity doesn't come first. Movement does.",
+      "visual": "Slow dolly push-in, already moving on the first frame, on a close-up of her face in near-total darkness: a woman in her thirties with light-brown skin and close-cropped dark hair, a dark olive jacket collar at the bottom edge; she clicks her tongue and a thin ring of gold light ripples outward from her lips, lighting her cheekbones and the wet rock behind her for an instant, the light still rippling across the stone a beat after the sound, then fading to a faint glow. Her eyes stay open and steady. Face in the upper third. Hands never in frame. No lettering."
+    },
+    "build": {
+      "text": "You've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.",
+      "visual": "Slow crane pull-back and rise that eases out and settles wide: from her, small and motionless, out into an immense black cavern where nothing can be seen but the faint gold glow of her last sound still fading on the nearest rock, dust hanging in the dark, the dark slowly settling around her. One woman only, very small. No lettering."
+    },
+    "pivot": {
+      "text": "Some people cross caves with no light at all. They make a sound, and the walls answer.",
+      "visual": "Low tracking shot behind her at ankle height; she draws back her weight before she steps forward: each footfall sends rings of gold light rolling out across the wet cave floor and up the walls, tracing mineral columns, a still black pool and the edge of a ledge, one ring flashing crimson where it finds the drop; the rings keep drifting outward and fading after each foot lands. Hands never in frame. One woman only. No lettering."
+    },
+    "resolution": {
+      "text": "Every step is a question. The answer comes back off walls you couldn't see. The map draws itself behind the one who moves.",
+      "visual": "Slow crane descent to a top-down view that eases in and comes to rest high above her: she walks forward across the cave floor into darkness, and behind her the path she has walked glows as overlapping gold rings, a map drawing itself and still spreading outward after she has passed, while ahead of her stays black. One woman only, small. No lettering."
+    },
+    "mobius_close": {
+      "text": "So make a sound. Take the next step. You'll learn what everyone in the dark learns...",
+      "visual": "Locked camera, the reel's one held shot, wide and low from behind her: she walks away from the lens toward a thin cold crack of dawn light far ahead; each step sends a wider ring of gold light across the cave, revealing more of the vast chamber each time, and the last ring keeps drifting back toward the camera until it washes over the lens in gold. One woman only, seen from behind. No lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    5,
+    15,
+    25,
+    37,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Flare through (iris open)",
+      "how": "The ring of light from her click widens past the edge of the frame and opens into the wide: the sound shows how big the dark really is."
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Dip to near-black",
+      "how": "The afterglow fades to near-black on 'It doesn't come that way', and the first footstep's ring brings the picture back: the wait ends in the dark, the step starts it again."
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Follow the motion (crane up)",
+      "how": "The rings rolling up the walls carry the frame up with them into the top-down view, on 'Every step is a question'."
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'So make a sound', synced to a tongue click, from the glowing map to her walking toward the dawn."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Light match",
+      "how": "The last ring washes over the lens in gold and the reel reopens in that gold on her face as she clicks again. Line seam: 'what everyone in the dark learns...' -> 'Clarity doesn't come first. Movement does.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "iris_open",
+      "seconds": 0.6,
+      "note": "flare through: the click's ring of light widens into the wide shot"
+    },
+    {
+      "after_clip": 2,
+      "type": "dip",
+      "seconds": 0.5,
+      "note": "the afterglow fades to near-black; the first footstep's ring brings the picture back"
+    },
+    {
+      "after_clip": 3,
+      "type": "slide_up",
+      "seconds": 0.6,
+      "note": "follow the motion: the rings climbing the walls carry the frame up to top-down"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'So make a sound', on a tongue click"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      8
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "It doesn't come that way",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "and the walls answer",
+      "pause_seconds": 0.4,
+      "tempo": 0.94
+    },
+    {
+      "before": "So make a sound",
+      "pause_seconds": 0.6,
+      "tempo": 0.95
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.35,
+    "head_seconds": 0.4,
+    "tail_seconds": 1.2
+  },
+  "loop_audio": "seamless",
+  "loop_music_lift_db": 5,
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "THE WALLS ANSWER"
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "SOUNDING - The Walls Answer",
+    "style": "Dark cinematic instrumental, 66 BPM, C sharp minor. Opens immediately on one deep handpan note in a huge cave reverb that returns from the walls a moment later, over a low sub drone, no intro build. Around 0:05 sparse low handpan notes, each one answered by its own long cave reflection. Around 0:15 a slow stone-on-stone pulse enters, like careful footsteps, and the handpan notes come closer together. Around 0:25 everything thins to the drone and the reflections alone. Around 0:37 the pulse returns steady, a low bowed bass swells under it and the handpan climbs to the root, resolved, not triumphant. Ends on the drone and one distant reflected note so it loops seamlessly. Patient, deliberate, grounded, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, duduk, bamboo flute, glass harmonica, organ, frame drums, guitar, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "distinct_from": {
+    "reel": "NDCH_039_HEARTWOOD (033), NDCH_040_BACKWASH (035, draft), NDCH_038_FREE_FALL (032), the unproduced NDCH_025_DRIP",
+    "how": "HEARTWOOD and BACKWASH are both about the one against the many; SOUNDING has no crowd at all: it is about acting before you are sure. It never uses the word 'echo' (HEARTWOOD's 'You are not an echo') and shows sound as a tool for seeing. FREE FALL was trust in preparation already done; SOUNDING is about moving with none. The only cave in the series was DRIP's stalactite, never produced. New in the series: sound itself is the light source and the story, so the sound design and the picture are the same event. Handpan and cave reverb in C sharp minor: no reel has used either."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "The person who has been 'researching' a move for two years.",
+      "The new parent, new manager or first-year who will only learn the job by doing it.",
+      "Anyone stuck at a career or relationship crossroads, waiting for a sign.",
+      "The person who has to start something with no one to show them how."
+    ],
+    "made_to_be_sent": "The friend who keeps saying they'll start once they know more.",
+    "changes_for_this_law": "No one is blamed and no creator story appears. The real human practice (people who navigate by tongue clicks) is stated plainly and not attributed to anyone, so it stays a fact about people, not a person."
+  },
+  "highlight_words": [
+    "Movement",
+    "answer"
+  ],
+  "peak_words": [
+    "Movement"
+  ],
+  "caption": "034 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#Courage",
+    "#Action",
+    "#Philosophy",
+    "#Mindset"
+  ],
+  "amea_review": {
+    "disciplines": [
+      "philosopher",
+      "screenwriter",
+      "director and cinematographer",
+      "sound designer",
+      "retention strategist",
+      "brand keeper"
+    ],
+    "brief": "Create the 034 reel, creative and innovative, on a theme other than the one against the many (033 and 035 surround it).",
+    "underlying_aim": "Someone stuck waiting for certainty stops on the first gold ring of light, understands the whole idea from the picture before the words finish, and sends it to the friend who keeps saying 'once I know more'.",
+    "house_rules_checked": [
+      "opening",
+      "universal_viewer",
+      "casting",
+      "presence",
+      "camera",
+      "light_movement",
+      "framing",
+      "captions",
+      "transitions",
+      "loop",
+      "end",
+      "voice",
+      "no_promises"
+    ],
+    "strongest_objection": "'Just take the first step' is the most worn line in motivation content; dressed in a cave, it could still be a poster.",
+    "fix": "The reel never says 'take the first step' as its point. It turns on a real, surprising mechanism (people do navigate by sound) and a reversal the viewer feels: clarity is not the reason to move, it is what moving gives back. The picture makes it literal: the light only exists because she moves, and the map is behind her, not in front.",
+    "vs_previous_reel": "Every earlier reel lights its scene and then tells the idea; here the light source is the idea. Sound events, music and picture are one event, a new device for the series, and the hook frame is near-black with a single gold ring: the most distinctive first frame since FRAMES.",
+    "unverified": "Whether Runway gen4.5 can keep rings of light thin and fading instead of turning them into a glowing room (clips 1, 3 and 4); review clip 3 first. The claim in the narration is true in general terms: some blind people navigate by tongue clicks and the reflections they hear (human echolocation)."
+  },
+  "stills_and_motion": {
+    "note": "DRAFT, nothing generated. Prompts for review before any credits are spent. Clips 2, 3, 4 at 10 s; 1 at 5 s; 5 at 10 s trimmed to 8 s = 45 s of image-to-video, about 540 credits, plus master and five stills at 2 variants, about 96 credits. Total about 640. Suggested order: stills, then clip 3 only (only_clips) to prove the light rings before the rest.",
+    "still_prompts": {
+      "master": "The interior of a vast limestone cave in near-total darkness: black wet rock, tall mineral columns, a still black pool and a ledge dropping away, all visible only where a thin expanding ring of gold (#C6A94F) light traces their edges, the ring catching bone (#F5F2EB) glints on wet stone, everything beyond it black. No lamp, no torch, no other light source. Photoreal cinematography, fine film grain, 9:16. No people, no lettering.",
+      "1": "Close-up in the cave of @master: a woman in her thirties, racially ambiguous with light-brown skin, real skin texture with visible pores, close-cropped dark hair, the collar of a dark olive field jacket at the bottom edge of the frame, her face lit only by a thin ring of gold light expanding outward from her lips across her cheekbones and the wet rock behind her, the rest in darkness. Eyes open and steady. Face in the upper third. Hands never in frame. One woman only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "2": "Wide view of the cave of @master: the woman from @face, very small, standing motionless in the middle of an immense black cavern, only a faint gold afterglow on the nearest rock beside her, dust hanging in the dark, the vast space beyond barely suggested. One woman only, very small. Photoreal, fine grain. No lettering.",
+      "3": "Low view at ankle height behind the woman from @face walking across the wet floor of the cave of @master: rings of gold light rolling out from her footstep across the floor and up the walls, tracing mineral columns, a still black pool and the edge of a ledge, one ring glowing crimson (#DC143C) where it finds the drop. Her boots and lower legs only, from behind. One woman only. Photoreal 35mm film still, fine grain. No lettering.",
+      "4": "Top-down view high above the cave floor of @master: the woman from @face small near the top of the frame, walking into darkness; behind her, her path glows as a trail of overlapping gold rings across the floor like a map being drawn, ahead of her pure black. One woman only, small. Photoreal, fine grain. No lettering.",
+      "5": "Wide low view from behind in the cave of @master: the woman from @face walking away toward a thin cold blue-grey crack of dawn light far ahead, a wide ring of gold light spreading from her footstep across the vast chamber and revealing columns and a high vaulted ceiling. One woman only, seen from behind. Photoreal, fine grain. No lettering."
+    },
+    "motion_prompts": {
+      "1": "Slow dolly push-in toward her face, already moving on the first frame: she clicks her tongue once and a thin ring of gold light ripples outward from her lips across her face and the rock behind her, keeps rippling a beat after the sound, then fades to a faint glow; she stays still, eyes open and steady. The ring stays thin; it never lights the whole cave. Her face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "2": "Slow crane pull-back and rise, steady, already moving on the first frame, easing out and coming to rest wide: she stands completely still, small in the dark; the gold afterglow on the rock beside her slowly fades and dust drifts in the black. The cave stays dark. Smooth, stable camera. No new people.",
+      "3": "Low tracking shot following behind her at ankle height: she shifts her weight back, then steps forward, and each footfall sends a thin ring of gold light rolling out across the floor and up the walls, tracing the columns, the pool and the ledge, the rings still travelling and fading after each foot lands. Rings stay thin lines of light; the cave stays dark between them. One woman only, no new people.",
+      "4": "Slow crane descent, easing in and coming to rest top-down: she walks forward into the dark; behind her the trail of gold rings keeps glowing and spreading slowly outward across the floor while ahead of her stays black. Smooth, stable camera. One woman only, no new people.",
+      "5": "Locked camera. The camera remains still. She walks steadily away from the lens toward the thin crack of dawn far ahead; each step sends a wider ring of gold light across the cave, revealing more of the chamber each time, and the last ring rolls back toward the camera and washes over the lens in gold. One woman only, seen from behind, no new people."
+    },
+    "risks": [
+      "Clips 1, 3 and 4: the rings must stay thin and fading; the model may light the whole cave. The prompts lock that, and clip 3 goes first (only_clips: 3) before anything else is paid for.",
+      "Clip 1: face drift; source capped at 5 s.",
+      "Clip 3: boots and lower legs only, from behind, so walking stays believable.",
+      "No arcs: every move is a push, crane, track or the one locked shot."
+    ]
+  },
+  "sound_events": [
+    {
+      "at_seconds": 16.0,
+      "prompt": "Slow deliberate boot footsteps on wet stone in a vast cave, each step returning off near and far walls a moment later in long natural reverb. Realistic, close, no music, no voice.",
+      "duration_seconds": 5.0,
+      "gain_db": -9,
+      "fade_out_seconds": 1.5,
+      "note": "under 'Some people cross caves'; align each step to a ring of light in clip 3"
+    },
+    {
+      "at_seconds": 37.0,
+      "prompt": "A single sharp tongue click in a vast dark cave, returning from the far walls in long reverb. Realistic, close, no music, no voice.",
+      "duration_seconds": 2.5,
+      "gain_db": -8,
+      "fade_out_seconds": 1.0,
+      "note": "the hard cut on 'So make a sound'; re-time to the word timings after the narration is generated"
+    }
+  ]
+}

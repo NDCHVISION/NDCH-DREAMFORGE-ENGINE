@@ -129,6 +129,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
+| 034 | [SOUNDING](#034--sounding) | draft |  | Hang Son Doong |
 
 ## 021 · FAITH
 
@@ -2010,6 +2011,144 @@ A label repeated in every review is still only a label. What you built over year
 
 ```text
 Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
+```
+
+## 034 · SOUNDING
+
+Status: draft · Engine: NDCH_041_SOUNDING
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_041_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Hang Son Doong` → `Son Doong Cave` → `Phong Nha-Ke Bang National Park` → `Phong Nha`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The world's largest cave passage. In 1990 a local man sheltering from a storm found its entrance by sound alone: wind and a river roaring somewhere below, in a dark he had no light to enter.
+
+### YouTube
+
+**Title**
+
+```text
+034 | SOUNDING 🔦 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Clarity doesn't come first. Movement does.
+
+You've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.
+
+Some people cross caves with no light at all. They make a sound, and the walls answer.
+
+The map draws itself behind the one who moves.
+
+—
+SOUNDING · 034 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy
+```
+
+**Pinned comment**
+
+```text
+What are you still waiting to be sure about before you move?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+034 | SOUNDING
+
+Clarity doesn't come first. Movement does.
+
+Some people cross caves with no light at all. They make a sound, and the walls answer.
+
+The map draws itself behind the one who moves.
+
+Send this to the one still waiting to be sure. 💪
+
+—
+SOUNDING · 034 · NDCH Dreamforge
+
+#NDCH #Stoicism #Courage #Action #Philosophy
+```
+
+**First comment (pin it)**
+
+```text
+What are you still waiting to be sure about before you move?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+034| SOUNDING
+
+The map draws itself behind the one who moves.
+```
+
+**First comment (pin it)**
+
+```text
+What are you still waiting to be sure about before you move?
+```
+
+### Facebook
+
+**Title**
+
+```text
+SOUNDING · NDCH 034
+```
+
+**Description**
+
+```text
+Clarity doesn't come first. Movement does.
+
+Some people cross caves with no light at all. They make a sound, and the walls answer.
+
+The map draws itself behind the one who moves.
+
+#NDCH #Courage #Action
+```
+
+**First comment**
+
+```text
+What are you still waiting to be sure about before you move?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+034 | SOUNDING
+```
+
+**Post text**
+
+```text
+034 | SOUNDING
+
+Clarity doesn't come first. Movement does.
+
+Most plans wait for certainty that only shows up after the first move. Each step sends something out and brings information back. The map draws itself behind the one who moves.
+
+#NDCH #Leadership #DecisionMaking
+```
+
+### Alt text
+
+```text
+In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.
 ```
 
 # NDCH FREQ

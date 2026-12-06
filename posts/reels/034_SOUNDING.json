@@ -1,0 +1,43 @@
+{
+  "posting": "034",
+  "title": "SOUNDING",
+  "engine_id": "NDCH_041_SOUNDING",
+  "emoji": "🔦",
+  "status": "draft",
+  "note": "Draft copy for the seed in reels/express/drafts/NDCH_041_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.",
+  "alt_text": "In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.",
+  "location": {
+    "name": "Hang Son Doong",
+    "why": "The world's largest cave passage. In 1990 a local man sheltering from a storm found its entrance by sound alone: wind and a river roaring somewhere below, in a dark he had no light to enter.",
+    "search": [
+      "Hang Son Doong",
+      "Son Doong Cave",
+      "Phong Nha-Ke Bang National Park",
+      "Phong Nha"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "034 | SOUNDING 🔦 #philosophy #motivation",
+      "description": "Clarity doesn't come first. Movement does.\n\nYou've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\n—\nSOUNDING · 034 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy",
+      "pinned_comment": "What are you still waiting to be sure about before you move?"
+    },
+    "instagram": {
+      "caption": "034 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\nSend this to the one still waiting to be sure. 💪\n\n—\nSOUNDING · 034 · NDCH Dreamforge\n\n#NDCH #Stoicism #Courage #Action #Philosophy",
+      "first_comment": "What are you still waiting to be sure about before you move?"
+    },
+    "tiktok": {
+      "caption": "034| SOUNDING\n\nThe map draws itself behind the one who moves.",
+      "first_comment": "What are you still waiting to be sure about before you move?"
+    },
+    "facebook": {
+      "title": "SOUNDING · NDCH 034",
+      "description": "Clarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\n#NDCH #Courage #Action",
+      "first_comment": "What are you still waiting to be sure about before you move?"
+    },
+    "linkedin": {
+      "title": "034 | SOUNDING",
+      "post": "034 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nMost plans wait for certainty that only shows up after the first move. Each step sends something out and brings information back. The map draws itself behind the one who moves.\n\n#NDCH #Leadership #DecisionMaking"
+    }
+  }
+}
