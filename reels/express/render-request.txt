@@ -1,6 +1,7 @@
 reels/express/seeds/NDCH_038_FREE_FALL.json
 auto
 
-1
 
 1
+
+final: clip 1 wind take, window 4.5-10 s
