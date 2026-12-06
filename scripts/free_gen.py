@@ -74,9 +74,11 @@ def run_job(client, job):
         # job["image"]: repo path of the source; it is fitted at full width and kept, only the new area is generated
         res = client.predict(image=handle_file(job["image"]), width=job.get("width", 864), height=job.get("height", 1536),
                              overlap_percentage=job.get("overlap", 5), num_inference_steps=job.get("steps", 12),
-                             resize_option="Full", custom_resize_percentage=100, prompt_input=job["prompt"],
-                             alignment=job.get("alignment", "Middle"), overlap_left=False, overlap_right=False,
-                             overlap_top=True, overlap_bottom=True, api_name="/infer")
+                             resize_option="Custom" if job.get("resize") else "Full",
+                             custom_resize_percentage=job.get("resize", 100), prompt_input=job["prompt"],
+                             alignment=job.get("alignment", "Middle"), overlap_left=bool(job.get("sides", False)),
+                             overlap_right=bool(job.get("sides", False)), overlap_top=True, overlap_bottom=True,
+                             api_name="/infer")
         return first_path(res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res)
     else:
         raise ValueError(f"unknown engine {engine}")

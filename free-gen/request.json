@@ -1,61 +1,71 @@
 {
-  "id": "ascent-outpaint",
-  "note": "THE ASCENT slides extended 4:5 to 9:16 for the reel. Only the new bands are used; the approved slide is composited back pixel-exact (art/ascent/composite.py).",
+  "id": "ascent-margin",
+  "note": "THE ASCENT v3: each 9:16 plate extended about 15% on every side so the camera can travel; the plate is put back pixel-exact over the middle.",
   "jobs": [
     {
-      "name": "ascent_01_carry_9x16",
+      "name": "ascent_01_carry_margin",
       "engine": "image-outpaint",
-      "takes": 2,
-      "image": "assets/artifacts/005_ASCENT_slide_01_carry.png",
+      "takes": 1,
+      "image": "art/ascent/plates/plate01.png",
       "width": 864,
       "height": 1536,
-      "overlap": 5,
+      "resize": 87,
+      "sides": true,
+      "overlap": 3,
       "steps": 12,
-      "prompt": "above: towering dark obsidian hall walls rising into deep shadow, high carved arches with faint warm light; below: more worn obsidian stone stairs with thin gold seams falling into shadow, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+      "prompt": "dark obsidian hall, carved black stone walls and high arches with faint warm light, worn obsidian stairs with thin gold seams, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
     },
     {
-      "name": "ascent_02_pressure_9x16",
+      "name": "ascent_02_pressure_margin",
       "engine": "image-outpaint",
-      "takes": 2,
-      "image": "assets/artifacts/005_ASCENT_slide_02_pressure.png",
+      "takes": 1,
+      "image": "art/ascent/plates/plate02.png",
       "width": 864,
       "height": 1536,
-      "overlap": 5,
+      "resize": 87,
+      "sides": true,
+      "overlap": 3,
       "steps": 12,
-      "prompt": "above: vast dark stone compression chamber, carved columns, a narrow shaft of warm light from far above; below: massive dark stone foundation blocks and sills, faint gold edge light, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+      "prompt": "vast dark stone compression chamber, carved columns, massive black stone blocks, narrow shaft of warm light from above, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
     },
     {
-      "name": "ascent_03_fire_9x16",
+      "name": "ascent_03_fire_margin",
       "engine": "image-outpaint",
-      "takes": 2,
-      "image": "assets/artifacts/005_ASCENT_slide_03_fire.png",
+      "takes": 1,
+      "image": "art/ascent/plates/plate03.png",
       "width": 864,
       "height": 1536,
-      "overlap": 5,
+      "resize": 87,
+      "sides": true,
+      "overlap": 3,
       "steps": 12,
-      "prompt": "above: tall dark refinery chamber walls in shadow, the gold column rising into darkness; below: a deep crimson ember basin glow fading into black stone floor, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+      "prompt": "tall dark refinery chamber, black stone walls and channels, crimson ember glow below, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
     },
     {
-      "name": "ascent_04_summit_9x16",
+      "name": "ascent_04_summit_margin",
       "engine": "image-outpaint",
-      "takes": 2,
-      "image": "assets/artifacts/005_ASCENT_slide_04_summit.png",
+      "takes": 1,
+      "image": "art/ascent/plates/plate04.png",
       "width": 864,
       "height": 1536,
-      "overlap": 5,
+      "resize": 87,
+      "sides": true,
+      "overlap": 3,
       "steps": 12,
-      "prompt": "above: dark stormy sky, heavy drifting clouds, warm light breaking from the upper left; below: dark layered mountain ridges and mist, a weathered black stone retaining wall, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+      "prompt": "dark stormy sky with heavy clouds, warm light from the upper left, dark mountain ridges and mist, black rocks, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
     },
     {
-      "name": "ascent_05_crown_9x16",
+      "name": "ascent_05_crown_margin",
       "engine": "image-outpaint",
-      "takes": 2,
-      "image": "assets/artifacts/005_ASCENT_slide_05_crown.png",
+      "takes": 1,
+      "image": "art/ascent/plates/plate05.png",
       "width": 864,
       "height": 1536,
-      "overlap": 5,
+      "resize": 87,
+      "sides": true,
+      "overlap": 3,
       "steps": 12,
-      "prompt": "above: dark overcast sky, light breaking from the upper right; below: polished wet black stone plateau floor reflecting warm light, black stone threshold blocks, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+      "prompt": "dark overcast sky, light breaking from the upper right, polished wet black stone plateau, distant misty mountains, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
     }
   ]
 }
