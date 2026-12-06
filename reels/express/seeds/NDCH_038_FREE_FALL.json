@@ -2,7 +2,7 @@
   "reel_id": "NDCH_038_FREE_FALL",
   "posting_number": "032",
   "episode_name": "FREE FALL",
-  "status": "DRAFT 2026-12-05, awaiting creator review of the words and every still and motion prompt. Nothing generated in Runway. Look frames made on the free lane (release free-free-fall-look-01). Rebuilt from the 'free fall / trust your parachute' concept (reel_002, Identity Series) into the Gilded Cinematic house style, with SAME IRON's lessons applied (short face clips, no arcs, softer loop light).",
+  "status": "seed",
   "title_hook": "Faith feels exactly like falling.",
   "concept": "A man in free fall at dusk, his face torn by the wind. Pull back: he is a speck in a canyon of gold-lit cloud. Cut to where this was decided: a packed parachute rig on a wooden bench under one lamp before dawn, packed by hand when nobody was counting. Back in the sky his face settles, eyes open into the lens. Above him the canopy blooms gold against the sun, and the light carries straight back into the next fall.",
   "theme": "The fear of the drop is not evidence that you are failing. The preparation you already did is on your back; trusting it is the last act of discipline.",
@@ -208,7 +208,7 @@
     "#Mindset"
   ],
   "stills_and_motion": {
-    "note": "PROPOSED for review, nothing generated in Runway. Look frames from the free lane are on release free-free-fall-look-01. Order: master plate (the dusk cloud sky, no people), then the clip 1 face, saved as refs/NDCH_038_face.jpg, then clips 2 to 5. Estimated cost: 6 stills x 2 variants x 8 = 96 credits; clips 1 and 4 at 10 s, 2, 3 and 5 at 5 s = 2x120 + 3x60 = 420 credits; about 516 in all before retries (SAME IRON spent about 764).",
+    "note": "Stills done (master graded v1, clips 1-5 v1, about 96 credits). Motion prompts here match reels/express/i2v/NDCH_038_FREE_FALL.json. Clips: 1 and 4 at 10 s, 2, 3, 5 at 5 s = about 420 credits.",
     "still_prompts": {
       "master": "A vast sky at dusk seen from altitude: towering storm clouds lit gold (#C6A94F) from within, spiraling into a deep tunnel of cloud, a thin gold horizon line far below, near-black sky at the top of the frame, bone-white (#F5F2EB) cloud wisps. One warm light source, the sun below the cloud deck. Photoreal aerial cinematography, fine film grain, 9:16. No lettering.",
       "1": "Extreme close-up in the sky of @master: a man in his thirties with deep brown skin, real skin texture with visible pores, a short dense black beard and close-cropped hair, in free fall, wind rippling the skin of his cheeks, eyes wide, the top of a matte-black parachute harness and one brass buckle at the bottom edge of the frame, a dark charcoal jumpsuit collar flapping. Gold light from below on his face, near-black sky behind, cloud wisps streaking upward past him. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
@@ -218,11 +218,11 @@
       "5": "Looking up from below in the sky of @master: a dark parachute canopy bursting open against a blazing gold sunset, backlit and glowing at its edges, the small dark silhouette of the man from @face hanging beneath it, light rays through cloud wisps. One man only, far away. Photoreal, fine grain. No lettering."
     },
     "motion_prompts": {
-      "1": "The camera falls with him, tracking tight on his face, already moving on the first frame: violent wind ripples his cheeks and flaps his collar, his eyes stay wide, cloud wisps streak upward past him, a slight shake from the wind. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
-      "2": "Slow crane pull-back, steady, revealing the scale of the gold-lit cloud canyon around the tiny falling figure; cloud tunnels drift slowly, gold light pulses inside the clouds. The figure stays small and centred. No new people.",
-      "3": "Slow dolly push-in toward the packed rig on the bench, steady and straight; dust drifts through the lamplight, the blue window behind stays still. The rig and the bench keep their exact shapes; nothing moves on the bench. No people.",
-      "4": "Locked camera. The camera remains still. The wind eases across his face; he breathes slowly, then turns his head and opens his eyes straight into the lens, calm. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
-      "5": "Slow tilt up toward the canopy as it opens fully and swells, gold sunlight pouring through its edges and filling most of the frame; the small silhouette beneath sways once. Smooth, stable camera. No new people."
+      "1": "The camera falls with him, tracking tight on his face, already moving on the first frame: violent wind ripples his cheeks and flaps his jumpsuit collar, his eyes go wide, gold light from below flickers across his face, ember streaks and cloud wisps rush upward past him, a slight shake from the wind. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "2": "Slow crane pull-back, steady, already moving on the first frame, away from the falling man as he drops toward the camera; the gold-lit cloud vortex behind him turns slowly and the walls of cloud open wider around him, gold light pulsing inside the clouds. His arms and legs stay spread and still, his body keeps its shape. Only cloud and air, nothing solid. Smooth, stable camera. No new people.",
+      "3": "Slow dolly push-in toward the packed parachute container on the bench, steady and straight; dust drifts through the warm lamplight and the gold clouds in the window drift slowly. The container, its brass buckles, the lamp and the bench keep their exact shapes; nothing on the bench moves. Smooth, stable camera. No people.",
+      "4": "Locked camera. The camera remains still. The wind eases across his face in profile; he breathes slowly with his eyes closed, then turns his head and opens his eyes straight into the lens, calm and steady. The gold clouds behind him drift slowly. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "5": "Slow tilt up from the man hanging in the harness toward the dark canopy as it swells fully open, gold sunset light pouring through its edges until warm light fills most of the frame; he sways once beneath it. The canopy keeps its shape. Smooth, stable camera. One man only, no new people."
     },
     "risks": [
       "Clip 1: free-fall wind on a face is hard; the face may drift. Source trimmed to 7 s (SAME IRON's face drifted after about 8 s).",
