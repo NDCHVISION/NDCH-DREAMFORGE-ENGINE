@@ -2207,7 +2207,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: draft · YouTube: Fri, Dec 11, 7:00 AM CT · Instagram: Fri, Dec 11, 7:00 AM CT · TikTok: Fri, Dec 11, 7:00 AM CT · Facebook: Fri, Dec 11, 7:00 AM CT
 
-Note: ON HOLD (2026-12-05): first engine-v2 render rejected; rebuilding as live action per freq/tracks/004_I_TAKE_CARE_OF_MYSELF/TREATMENT.md. If it can't pass QC by Tue Dec 8, swap with 005. Not released. Song: I Take Care of Myself (3:45, Afrobeats-techno, 124 BPM), Suno take ce3b7230. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I TAKE CARE|OF MYSELF. Calendar: freq/CALENDAR.md.
+Note: ON HOLD (2026-12-05): engine-v2 render rejected and replaced by the anime rebuild (freq/circuit/freq004), which passed the freq:qc gate on Dec 5 (READY after review: vertical cover is 941x1670). Awaiting owner review before release; if not approved by Tue Dec 8, swap with 005. Not released.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
 
