@@ -4,4 +4,4 @@ auto
 
 1
 
-retry: FREE FALL final after the 256k mastering fix
+polish: clean hook frame, dip into the bench, canopy sound, end card line

@@ -106,9 +106,9 @@
     },
     {
       "after_clip": 2,
-      "type": "dissolve",
-      "seconds": 0.7,
-      "note": "light match: the gold glow of the cloud tunnel dissolves into the lamp's pool on the bench"
+      "type": "dip",
+      "seconds": 0.8,
+      "note": "dip through near-black: the sky and the bench share no geometry, so the fall goes dark and the room comes up out of it (the 0.7 s dissolve ghosted the falling man over the rig)"
     },
     {
       "after_clip": 3,
@@ -156,14 +156,14 @@
   "loop_light": {
     "color": "#FFD58A",
     "strength": 0.35,
-    "head_seconds": 0.8,
+    "head_seconds": 0,
     "tail_seconds": 1.4
   },
   "loop_audio": "seamless",
   "loop_music_lift_db": 5,
   "end_tail_secs": 1.5,
   "end_card": {
-    "line": "NOW PULL"
+    "line": "IT WAS ENOUGH"
   },
   "caption_backing": "contact_shadow",
   "finish": {
@@ -234,5 +234,15 @@
       "Clip 5: canopy lines and rigging tend to come out mangled; the still frames it backlit and far away so detail stays in silhouette.",
       "No arcs anywhere: SAME IRON's arc morphed the castings, so every move here is a push, pull, tilt or locked."
     ]
-  }
+  },
+  "sound_events": [
+    {
+      "at_seconds": 38.0,
+      "prompt": "A parachute canopy snapping open overhead: one sharp crack of nylon catching air, then a deep heavy whoomp as it fills, the roar of free-fall wind cut away to near silence. Realistic, close, no music, no voice.",
+      "duration_seconds": 2.5,
+      "gain_db": -6,
+      "fade_out_seconds": 1.0,
+      "note": "the canopy opens on the 38.2 s music hit, on 'It was.'"
+    }
+  ]
 }
