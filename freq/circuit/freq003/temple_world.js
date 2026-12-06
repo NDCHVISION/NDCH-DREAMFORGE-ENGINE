@@ -35,8 +35,19 @@ const stone = (rx, ry, col = 0xffffff) => { const t = stoneTex.clone(); t.needsU
 // ---------- exterior: the great stair cut into a cliff, braziers, the doorway at the top ----------
 const SH = 0.22, SD = 0.24, NS = 76, STW = 5;  // step height/depth, count, width
 const EXT = new THREE.Group(); T.add(EXT);
-{ const step = new THREE.BoxGeometry(STW, SH, SD); const steps = new THREE.InstancedMesh(step, stone(1, 0.3), NS); const m4 = new THREE.Matrix4();
-  for (let i = 0; i < NS; i++) { m4.makeTranslation(0, SH * (i + 0.5), -SD * (i + 0.5)); steps.setMatrixAt(i, m4); } EXT.add(steps);
+{ // each step laid as 3-5 hand-cut stones: varied widths, worn heights, tinted, with mossy joints and rubble
+  const unit = new THREE.BoxGeometry(1, 1, 1); const MAXS = NS * 5; const steps = new THREE.InstancedMesh(unit, stone(0.25, 0.25), MAXS); const m4 = new THREE.Matrix4(), col = new THREE.Color(); let n = 0;
+  const mossPts = [];
+  for (let i = 0; i < NS; i++) { let x = -STW / 2; const k = 3 + Math.floor(rnd() * 3); const ws = Array.from({ length: k }, () => 0.6 + rnd()); const tw = ws.reduce((a, b) => a + b, 0);
+    for (let j = 0; j < k; j++) { const w = (ws[j] / tw) * STW - 0.025; const wear = (rnd() - 0.5) * 0.035 - (Math.abs(x + w / 2) < 1.2 ? 0.02 : 0); // the centre is worn lower
+      m4.compose(new THREE.Vector3(x + w / 2 + 0.0125, SH * (i + 0.5) + wear / 2, -SD * (i + 0.5) + (rnd() - 0.5) * 0.02), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (rnd() - 0.5) * 0.02, 0)), new THREE.Vector3(w, SH + wear, SD - 0.01));
+      steps.setMatrixAt(n, m4); const v = 0.78 + rnd() * 0.3; col.setRGB(v * (1 + (rnd() - 0.5) * 0.08), v * 0.96, v * (0.9 + rnd() * 0.08)); steps.setColorAt(n, col); n++;
+      if (rnd() < 0.5) mossPts.push([x + w, SH * (i + 1), -SD * i - 0.02]); x += w + 0.025; } }
+  steps.count = n; steps.instanceColor.needsUpdate = true; EXT.add(steps);
+  const tuft = new THREE.ConeGeometry(0.018, 0.055, 4); tuft.translate(0, 0.022, 0); const moss = new THREE.InstancedMesh(tuft, toon(0x34502a), mossPts.length * 3); let mn = 0;
+  for (const [x, y, z] of mossPts) for (let r = 0; r < 3; r++) { m4.compose(new THREE.Vector3(x + (rnd() - 0.5) * 0.06, y, z - rnd() * 0.08), new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.8, rnd() * 6, (rnd() - 0.5) * 0.8)), new THREE.Vector3(1, 0.6 + rnd(), 1)); moss.setMatrixAt(mn++, m4); }
+  EXT.add(moss);
+  const rub = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), stone(0.3, 0.3), 160); for (let i = 0; i < 160; i++) { const st = Math.floor(rnd() * NS), sz = 0.04 + rnd() * 0.09; m4.compose(new THREE.Vector3((rnd() < 0.5 ? -1 : 1) * (STW / 2 - 0.15 - rnd() * 0.5), SH * (st + 1) + sz * 0.4, -SD * st - 0.05 - rnd() * 0.12), new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, 0)), new THREE.Vector3(sz, sz * 0.7, sz)); rub.setMatrixAt(i, m4); } EXT.add(rub);
   const fill = new THREE.Mesh(new THREE.BoxGeometry(STW, NS * SH, NS * SD), stone(2, 6, 0x6a5a4a)); fill.position.set(0, NS * SH / 2 - SH, -NS * SD / 2 - 0.12); fill.scale.y = 0.98; /* solid fill removed: it buried the stair */
   for (const s of [-1, 1]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(0.7, NS * SH + 1.2, NS * SD + 1), stone(1, 8, 0x5a4a3c)); rail.position.set(s * (STW / 2 + 0.35), (NS * SH) / 2 - 0.3, -NS * SD / 2); rail.rotation.x = Math.atan2(NS * SH, NS * SD) * 0; EXT.add(rail); }
   const cliff = new THREE.Mesh(new THREE.BoxGeometry(160, 60, 80), stone(8, 4, 0x5a4636)); cliff.position.set(0, NS * SH - 30, -NS * SD - 40); EXT.add(cliff);

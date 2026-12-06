@@ -7,7 +7,7 @@ function world(t, px, pz) {
   base.scene = F; base.camera = camF; renderer.toneMappingExposure = 1.6;
   const low = env(t, 'low'); bloom.strength = 0.6 + 0.3 * low; bloom.threshold = 0.7; bloom.radius = 0.5;
   grade.uniforms.uTint.value.set(0.9, 1.0, 1.04); grade.uniforms.uKaleido.value = 0; grade.uniforms.uWarp.value = 0; grade.uniforms.uSpeed.value = 0; grade.uniforms.uImpact.value = 0;
-  skyMat.uniforms.uT.value = t; shaftMat.uniforms.uT.value = t; shaftMat.uniforms.uGain.value = 1 + 0.5 * low;
+  skyMat.uniforms.uT.value = t; mistMat.uniforms.uT.value = t; glow.position.z = pz - 150; shaftMat.uniforms.uT.value = t; shaftMat.uniforms.uGain.value = 1 + 0.5 * low;
   for (let i = 0; i < FN; i++) { const [x, y, z, s] = ffSeed[i]; ffPos.set([px + x + Math.sin(t * 0.7 + s * 20) * 0.6, y + Math.sin(t * 1.1 + s * 9) * 0.3, pz + z + Math.cos(t * 0.5 + s * 13) * 0.6], i * 3); }
   ffGeo.attributes.position.needsUpdate = true; flies.material.opacity = 0.55 + 0.4 * Math.abs(Math.sin(t * 2.3));
 }
@@ -22,12 +22,12 @@ function shotIntro(t) {
   else if (t < T4) { pose({ stand: [1, (t - T3) * 1.5, 1] }); }
   else pose({ idle: [1, t - T4] });
   H.position.set(0, gy(0, z), z); H.rotation.y = Math.PI; world(t, 0, z);
-  if (t < D[1]) { const k = ease((t + 1) / (D[1] + 1)); cam(lerp3([1.2, 12, z - 6], [0.6, 1.0, z - 4.4], k), lerp3([0, 0, z], [0, 1.1, z], k), 46 - 8 * k); }
+  if (t < D[1]) { const k = ease((t + 1) / (D[1] + 1)); cam(lerp3([1.0, 5.5, z - 9], [0.6, 1.0, z - 4.4], k), lerp3([0, 1.6, z + 12], [0, 1.1, z], k), 44 - 6 * k); }
   else if (t < T1) { const k = (t - D[1]) / (T1 - D[1]); cam([0.5, 0.75, z - 3.6 + 0.4 * k], [0, 1.25, z + 2], 36); }
   else if (t < T2) { cam([1.6, 0.55, z - 1.6], [0, 0.6, z - 0.3], 38); }
   else if (t < (T2 + T3) / 2) { cam([0.5, 0.22, z - 1.25], [0.05, 0.05, z - 1.6], 40); } // ground level: his hand above the prints
   else if (t < T3) { const k = (t - (T2 + T3) / 2) / (T3 - (T2 + T3) / 2); const a = 2.2 + k * 0.8; cam([Math.sin(a) * 2.2, 0.9, z + Math.cos(a) * 2.2], [0, 0.8, z], 36); }
-  else if (t < T4) { cam([0.4, 0.25, z - 1.4], [0, 1.9, z + 0.5], 44); } // low, looking up as he rises against the canopy and the moon
+  else if (t < T4) { const k = ease((t - T3) / (T4 - T3)); cam([0.5, 0.3, z - 1.9], [0, 0.7 + 0.9 * k, z + 0.4], 50); } // low, looking up as he rises against the canopy and the moon
   else { const k = ease((t - T4) / (DUR - T4)); cam([0.35, 1.7, z + 1.4 - 0.4 * k], [0.1, 1.4, z - 30], 34 - 4 * k); }
 }
 function shotMove(t) {

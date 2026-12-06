@@ -8,7 +8,7 @@ function world(t, px, py, pz) {
   base.scene = M; base.camera = camM; renderer.toneMappingExposure = DAWN ? 0.95 : 1.8;
   const low = env(t, 'low'); bloom.strength = (DAWN ? 0.45 : 0.6) + 0.3 * low; bloom.threshold = 0.75; bloom.radius = 0.5;
   grade.uniforms.uTint.value.set(...(DAWN ? [1.05, 1.0, 0.94] : [0.95, 0.95, 1.08])); grade.uniforms.uKaleido.value = 0; grade.uniforms.uWarp.value = 0; grade.uniforms.uSpeed.value = 0; grade.uniforms.uImpact.value = 0;
-  skyMat.uniforms.uT.value = t; skyMat.uniforms.uMet.value = MODE === 'desert' || MODE === 'climb' ? 1 : 0; skyMat.uniforms.uFlash.value = 0; flashL.intensity = 0; bolts.forEach((b) => (b.visible = false));
+  skyMat.uniforms.uT.value = t; if (window.__shafts) window.__shafts.uniforms.uT.value = t; skyMat.uniforms.uMet.value = MODE === 'desert' || MODE === 'climb' ? 1 : 0; skyMat.uniforms.uFlash.value = 0; flashL.intensity = 0; bolts.forEach((b) => (b.visible = false));
   for (let i = 0; i < DN; i++) { const [x, y, z, s] = dSeed[i]; dPos.set([px + x + (DAWN ? t * 1.2 : 0) % 30 + Math.sin(t * 0.4 + s * 9) * 0.5, py + y + Math.sin(t * 0.3 + s * 5) * 0.3, pz + z], i * 3); }
   dGeo.attributes.position.needsUpdate = true;
   if (STORM) { for (let i = 0; i < RN; i++) { const [x, y0, z, sp] = rSeed[i]; const y = ((y0 - t * 18 * sp) % 14 + 14) % 14; rPos.set([px + x, py + y, pz + z, px + x - 0.05, py + y + 0.5, pz + z], i * 6); } rGeo.attributes.position.needsUpdate = true; }
@@ -25,7 +25,7 @@ function shotClimb(t) {
   if (t < T0) { const k = t / T0; cam([3.5 - 1.2 * k, 0.6, z + 4.5], [0, 2.5, WALL_Z - 4], 46); }
   else if (t < T0 + 3.83) { cam([1.6, 0.4, WALL_Z + 3.4], [0, hy + 1.8, WALL_Z - 0.4], 44); }        // from the canyon floor, looking up the wall
   else if (t < T0 + 7.66) { const k = (t - T0 - 3.83) / 3.83; cam([4.4, hy + 1.2 + k, WALL_Z - 0.6], [0, hy + 1.4, WALL_Z - 1.4], 36); } // side: the stepped face, the stars beyond
-  else if (t < T0 + 11.5) { cam([0.5, TOP + 2.6, WALL_Z - STEP_D * 3 - 2.4], [0, hy + 1.2, WALL_Z - STEP_D * 2], 42); } // from above: he pulls up toward us
+  else if (t < T0 + 11.5) { cam([0.6, TOP + 1.7, WALL_Z - STEP_D * 3 - 2.0], [0, hy + 0.2, WALL_Z + 12], 50); } // from above: he pulls up toward us
   else { const k = ease((t - T0 - 11.5) / Math.max(0.5, DUR - T0 - 11.5)); cam(lerp3([0.8, TOP + 0.5, z - 3], [0.6, TOP + 0.9, z - 4.2], k), [0, TOP + 1.6, z], 40 - 4 * k); } // he stands on the rim, the sky behind
 }
 function shotDesert(t) {

@@ -14,11 +14,11 @@ const MOON = new THREE.Vector3(-0.35, 0.55, -1).normalize();
 const skyMat = noOutline(new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uT: { value: 0 } },
   vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: NOISE + `varying vec3 vD; uniform float uT; void main(){ vec3 d = normalize(vD); float y = d.y; float sd = max(dot(d, normalize(vec3(${MOON.x.toFixed(3)},${MOON.y.toFixed(3)},${MOON.z.toFixed(3)}))), 0.);
-    vec3 c = mix(vec3(.03,.07,.08), vec3(.005,.012,.025), smoothstep(0., .7, y));
-    c += vec3(.55,.7,.8) * pow(sd, 30.) * .35 + vec3(.9,.95,1.) * smoothstep(.9993, .9996, sd);
+    vec3 c = mix(vec3(.20,.34,.38), vec3(.035,.07,.12), smoothstep(-.05, .75, y));
+    c += vec3(.45,.62,.72) * pow(sd, 6.) * .35 + vec3(.6,.75,.85) * pow(sd, 40.) * .6 + vec3(.9,.95,1.) * smoothstep(.9993, .9996, sd);
     vec2 sp = d.xz / max(y + .3, .05) * 60.; vec2 cell = floor(sp); vec2 fo = fract(sp) - .5 - (vec2(h2(cell), h2(cell + 7.)) - .5) * .6;
     c += vec3(.8,.9,1.) * step(.95, h2(cell)) * smoothstep(.12, 0., length(fo)) * smoothstep(.2, .6, y) * .7;
-    float cl = smoothstep(.55, .8, fbm(d.xz / max(y + .1, .05) * .8 + vec2(uT * .01, 0.))) * smoothstep(.1, .4, y); c = mix(c, vec3(.06,.1,.12) + vec3(.4,.5,.6) * pow(sd, 6.) * .5, cl * .6);
+    float cl = smoothstep(.55, .8, fbm(d.xz / max(y + .1, .05) * .8 + vec2(uT * .01, 0.))) * smoothstep(.1, .4, y); c = mix(c, vec3(.12,.2,.24) + vec3(.6,.72,.8) * pow(sd, 5.) * .7, cl * .55);
     gl_FragColor = vec4(c, 1.); }` }));
 F.add(new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), skyMat));
 // forest floor: mossy earth with leaf litter, a worn trail along z
@@ -30,7 +30,7 @@ const gy = (x, z) => 0.25 * Math.sin(x * 0.21 + z * 0.13) + 0.15 * Math.sin(z * 
 const FG = new THREE.PlaneGeometry(80, 300, 160, 600); FG.rotateX(-Math.PI / 2); { const p = FG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, gy(p.getX(i), p.getZ(i))); FG.computeVertexNormals(); }
 F.add(new THREE.Mesh(FG, toon(0x8a9a80, { map: floorTex })));
 // trees: tall dark trunks with root flare, canopy masses high up; a clear trail corridor |x|<2.2
-const trunkMat = toon(0x3a342e), canopyMat = toon(0x1e3226);
+const trunkMat = toon(0x4a4038), canopyMat = toon(0x13241a);
 const TN = 900; const trunkGeo = new THREE.CylinderGeometry(0.22, 0.42, 1, 7); trunkGeo.translate(0, 0.5, 0);
 const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, TN), crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), canopyMat, TN * 2);
 { const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); let n = 0, k = 0;
@@ -50,19 +50,31 @@ const KZ = -6; const prints = new THREE.Group(); for (let i = 0; i < 14; i++) { 
 const shaftMat = noOutline(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uGain: { value: 1 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `varying vec2 vUv; uniform float uT, uGain; void main(){ float e = pow(sin(3.14159 * fract(vUv.x * 2.)), 3.); float f = smoothstep(0., .5, vUv.y) * smoothstep(1., .85, vUv.y) * (.75 + .25 * sin(uT * .9 + vUv.x * 7.));
-    vec3 c = vec3(.55,.72,.85) * clamp(e * f * .035 * uGain, 0., 2.); gl_FragColor = vec4(c, 1.); }` }));
+    vec3 c = vec3(.55,.72,.85) * clamp(e * f * .06 * uGain, 0., 2.); gl_FragColor = vec4(c, 1.); }` }));
 const shafts = []; for (let i = 0; i < 26; i++) { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.4 + rnd() * 0.6, 1.6 + rnd() * 1.4, 30, 16, 1, true), shaftMat); const z = -130 + rnd() * 260;
   m.position.set((rnd() - 0.5) * 16, 13, z); m.rotation.set(0.32, 0, -0.18 + (rnd() - 0.5) * 0.1); F.add(m); shafts.push(m); }
-F.fog = new THREE.FogExp2(0x1e3a40, 0.038);
+F.fog = new THREE.FogExp2(0x3b6870, 0.05);
 // a pool of moonlight on the trail where the tracks are
-const pool = new THREE.SpotLight(0xb8d4ff, 60, 40, 0.3, 0.9, 1.2); pool.position.set(1.5, 16, KZ - 3); pool.target.position.set(0, 0, KZ - 1); F.add(pool); F.add(pool.target);
+const pool = new THREE.SpotLight(0xb8d4ff, 130, 40, 0.3, 0.9, 1.2); pool.position.set(1.5, 16, KZ - 3); pool.target.position.set(0, 0, KZ - 1); F.add(pool); F.add(pool.target);
 const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
 const FN = 600, ffGeo = new THREE.BufferGeometry(), ffPos = new Float32Array(FN * 3), ffSeed = []; for (let i = 0; i < FN; i++) ffSeed.push([(rnd() - 0.5) * 24, 0.3 + rnd() * 3.5, (rnd() - 0.5) * 60, rnd()]);
 ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
 const flies = new THREE.Points(ffGeo, new THREE.PointsMaterial({ map: soft, size: 0.09, color: 0xd4ff8a, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })); flies.frustumCulled = false; F.add(flies);
 // light: cold moon key from above-behind, faint green bounce
-const moonL = new THREE.DirectionalLight(0x9ab8d0, 2.4); moonL.position.copy(MOON).multiplyScalar(60); F.add(moonL);
-F.add(new THREE.HemisphereLight(0x4a7080, 0x101a10, 1.1));
+const moonL = new THREE.DirectionalLight(0xb0cce0, 3.2); moonL.position.copy(MOON).multiplyScalar(60); F.add(moonL);
+F.add(new THREE.HemisphereLight(0x6a98a8, 0x1c2a1c, 1.6));
+// ground mist: drifting noise sheets that catch the moon (additive)
+const mistMat = noOutline(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, uniforms: { uT: { value: 0 } },
+  vertexShader: `varying vec2 vUv; varying vec3 vW; void main(){ vUv=uv; vW=(modelMatrix*vec4(position,1.)).xyz; gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.); }`,
+  fragmentShader: NOISE + `varying vec2 vUv; varying vec3 vW; uniform float uT; void main(){ float n = fbm(vW.xz * .18 + vec2(uT * .05, uT * .02)); float m = smoothstep(.45, .85, n) * smoothstep(0., .25, vUv.x) * smoothstep(1., .75, vUv.x) * smoothstep(0., .1, vUv.y) * smoothstep(1., .9, vUv.y) * smoothstep(5., 12., length(vW - cameraPosition));
+    gl_FragColor = vec4(vec3(.42,.6,.66) * m * .13, 1.); }` }));
+for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(60, 280), mistMat); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.04 + i * 0.12, 0); F.add(m); }
+// far glow down the trail: the clearing he is heading for (fog catches it, backlights him)
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0x5f8a8e, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+glow.scale.set(110, 60, 1); glow.position.set(0, 4, -170); F.add(glow);
+// hanging moss strands from the crowns
+{ const g = new THREE.CylinderGeometry(0.015, 0.004, 1, 3); g.translate(0, -0.5, 0); const N = 2600; const ms = new THREE.InstancedMesh(g, toon(0x3a5a40), N); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i = 0; i < N; i++) { const x = (rnd() - 0.5) * 40, z = -140 + rnd() * 280; if (Math.abs(x) < 1.6) { i--; continue; } const L = 1.5 + rnd() * 5; m4.compose(new THREE.Vector3(x, 9 + rnd() * 9, z), q, new THREE.Vector3(1, L, 1)); ms.setMatrixAt(i, m4); } F.add(ms); }
 // him
 const hero = makeHero(gWalk); F.add(hero.root);
 const strip = (c) => { c.tracks = c.tracks.filter((tr) => !/Hips\.position$/.test(tr.name)); return c; };
