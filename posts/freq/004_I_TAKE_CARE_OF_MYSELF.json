@@ -14,7 +14,7 @@
     "tiktok": "2026-12-11T07:00:00-06:00",
     "facebook": "2026-12-11T07:00:00-06:00"
   },
-  "note": "ON HOLD (2026-12-05): engine-v2 render rejected and replaced by the anime rebuild (freq/circuit/freq004), which passed the freq:qc gate on Dec 5 (READY after review: vertical cover is 941x1670). Awaiting owner review before release; if not approved by Tue Dec 8, swap with 005. Not released.",
+  "note": "READY (2026-12-05): anime rebuild (freq/circuit/freq004) passed freq:qc with no open items; owner watched it and approved the look. New covers rated 9.64 (vertical) and 9.67 (YouTube) in the NDCH COVERS ChatGPT project. Release Fri Dec 11, 7:00 AM CT. Not posted yet.",
   "alt_text": "A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title I TAKE CARE OF MYSELF, NDCH FREQ 004. The picture pushes in slowly and the gold breathes brighter while one line repeats: I look after myself.",
   "location": {
     "name": "Roman Baths, Bath",

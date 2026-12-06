@@ -1,13 +1,13 @@
 # QC · FREQ 004 I TAKE CARE OF MYSELF
 
-**READY after review:** 1 item(s) need a decision.
+**READY.**
 
 | | Area | Check | Detail |
 | --- | --- | --- | --- |
 | ✅ | post kit | copy | all platforms valid (format, hashtags, headphones line, no health claims, location) |
-| ✅ | covers | YouTube thumbnail size | 1671×941 |
-| ✅ | covers | YouTube thumbnail file | 0.34 MB |
-| ⚠️ | covers | vertical cover | 941×1670: below 1080×1920, will look soft on large phones |
+| ✅ | covers | YouTube thumbnail size | 1920×1080 |
+| ✅ | covers | YouTube thumbnail file | 0.45 MB |
+| ✅ | covers | vertical cover | 1080×1920 |
 | ✅ | full video | video codec | h264 1080×1920 |
 | ✅ | full video | frame rate | 24 fps |
 | ✅ | full video | length | 225.4 s |

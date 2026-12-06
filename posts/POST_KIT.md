@@ -2207,7 +2207,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: draft · YouTube: Fri, Dec 11, 7:00 AM CT · Instagram: Fri, Dec 11, 7:00 AM CT · TikTok: Fri, Dec 11, 7:00 AM CT · Facebook: Fri, Dec 11, 7:00 AM CT
 
-Note: ON HOLD (2026-12-05): engine-v2 render rejected and replaced by the anime rebuild (freq/circuit/freq004), which passed the freq:qc gate on Dec 5 (READY after review: vertical cover is 941x1670). Awaiting owner review before release; if not approved by Tue Dec 8, swap with 005. Not released.
+Note: READY (2026-12-05): anime rebuild (freq/circuit/freq004) passed freq:qc with no open items; owner watched it and approved the look. New covers rated 9.64 (vertical) and 9.67 (YouTube) in the NDCH COVERS ChatGPT project. Release Fri Dec 11, 7:00 AM CT. Not posted yet.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 004 <song>`, then `npm run freq:qc -- 004 --full … --short …`)
 
