@@ -53,8 +53,8 @@
 
 ## By hand before posting
 
-- [ ] Watch the full cut start to finish once, with sound, without stopping.
+- [x] Watch the full cut start to finish once, with sound, without stopping. (owner, Dec 6)
 - [ ] Listen on four systems: studio or over-ear headphones, AirPods, a phone speaker, a car. The vocal should stay clear on all four; the hum only matters on headphones.
-- [ ] One-earbud test: the 🎧 pulse disappears with one earbud out.
+- [x] One-earbud test: the 🎧 pulse disappears with one earbud out. (owner, Dec 6)
 - [ ] Look at the cover at thumbnail size (about 200 px wide) next to the last three uploads.
 - [ ] Fresh eyes: someone who did not make it watches the Short and says what it is about in one sentence.
