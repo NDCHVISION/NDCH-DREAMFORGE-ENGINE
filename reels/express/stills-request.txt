@@ -1,3 +1,3 @@
-reels/express/stills/NDCH_038_FREE_FALL.json
-2,3,4,5
-FREE FALL round C: clips 2-5 on master + face, 2 variants each (~64 credits)
+reels/express/stills/NDCH_039_HEARTWOOD.json
+0
+HEARTWOOD round A: master plate only, 2 variants (~16 credits)
