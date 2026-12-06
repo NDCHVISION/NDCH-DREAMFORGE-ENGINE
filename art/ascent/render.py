@@ -9,7 +9,7 @@ rigid (flattened depth) and inside the frame for as long as its line is on scree
 
 usage: python3 render.py out.mp4 [from_s] [to_s]
 """
-import subprocess, sys, math
+import subprocess, sys, math, os
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -22,8 +22,7 @@ K = 1.0                           # slide scale into the plate (native)
 PW, PH = 1242, 2208               # v3: the 9:16 plate plus ~7.5% of extra world on every side, so the camera can travel
 LEFT = (PW - 1080) // 2           # where the 1080x1920 frame-sized plate sits inside the margin plate
 TOP = (PH - 1920) // 2 + 285      # the slide's top row inside the margin plate
-import os
-ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets')
+ASSETS = sys.argv[4] if len(sys.argv) > 4 else '/home/claude/ndch-dreamforge-engine/assets'
 GOLD = np.array([79, 169, 214], np.float32)       # BGR
 EMBER = np.array([40, 70, 220], np.float32)       # BGR, crimson-orange
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -63,6 +62,75 @@ def plate(i):
     return dict(E=E, D=D.astype(np.float32), gold=gold)
 
 
+# --- v3 + Runway: the figure in CARRY and CROWN moves (image-to-video clips, camera locked), blended in only
+# inside a soft figure region; the line, the emblem and the rest of the slide stay the approved pixels.
+FIG = {0: ('clip01.mp4', None), 4: ('clip05.mp4', None)}
+SPEED = {0: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
+FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
+EMBLEM = [(810, 1067, 890, 1147), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
+_clips = {}
+
+
+def figure_frame(i, ts, P):
+    """the slide with the clip's moving figure in it: only where the clip has changed since its first frame
+    (accumulated, so the ground he left is clean too), never over the line or the emblem"""
+    if i not in FIG or not os.path.exists(FIG[i][0]):
+        return P['E']
+    st = _clips.get(i)
+    if st is None:
+        cap = cv2.VideoCapture(FIG[i][0])
+        fy0, fx0 = TOP - 285, LEFT
+        st = _clips[i] = dict(cap=cap, fps=cap.get(cv2.CAP_PROP_FPS) or 24, n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT)),
+                              idx=-1, box=(fy0, fy0 + 1920, fx0, fx0 + 1080), ref=P['E'][fy0:fy0 + 1920, fx0:fx0 + 1080].copy(),
+                              union=np.zeros((1920, 1080), np.float32))
+        keep = np.ones((1920, 1080), np.float32)
+        for bx in (TEXT[i], EMBLEM[i]):
+            x0, y0, x1, y1 = bx; keep[285 + y0 - 24:285 + y1 + 24, max(0, x0 - 24):x1 + 24] = 0
+        zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: Runway also relights the sky
+        zone = np.zeros((1920, 1080), np.float32); zone[int(1920 * zy0):int(1920 * zy1), int(1080 * zx0):int(1080 * zx1)] = 1
+        edge = np.ones((1920, 1080), np.float32)  # fade out before the slide's edge so no seam shows against the margin
+        r = np.minimum(np.arange(1080), np.arange(1080)[::-1]) / 90.0; c = np.minimum(np.arange(1920), np.arange(1920)[::-1]) / 90.0
+        edge = np.clip(np.minimum(c[:, None], r[None, :]), 0, 1)
+        st['keep'] = cv2.GaussianBlur(keep, (0, 0), 8) * cv2.GaussianBlur(zone, (0, 0), 30) * edge
+    ft = min(max(ts, 0) * st['fps'] * SPEED[i], st['n'] - 1.001); want = int(ft) + 1
+    while st['idx'] < want:
+        ok, raw = st['cap'].read()
+        if not ok: break
+        st['idx'] += 1
+        # stabilise: Runway drifts the camera a little even when told to lock it. Track background points
+        # (away from the figure) from the first frame and warp each frame back onto it.
+        g = cv2.cvtColor(raw, cv2.COLOR_BGR2GRAY)
+        if st['idx'] == 0:
+            h, w = g.shape; m = np.full(g.shape, 255, np.uint8)
+            fx0, fy0, fx1, fy1 = FIGZONE[i]; m[int(h * fy0):int(h * fy1), int(w * fx0):int(w * fx1)] = 0
+            st['g0'] = g; st['pts'] = cv2.goodFeaturesToTrack(g, 800, 0.01, 8, mask=m)
+        else:
+            p2, ok2, _ = cv2.calcOpticalFlowPyrLK(st['g0'], g, st['pts'], None, winSize=(31, 31), maxLevel=4)
+            A, _ = cv2.estimateAffinePartial2D(p2[ok2 == 1], st['pts'][ok2 == 1], method=cv2.RANSAC, ransacReprojThreshold=2.0)
+            if A is not None:
+                raw = cv2.warpAffine(raw, A, (raw.shape[1], raw.shape[0]), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        f = cv2.resize(raw, (1080, 1920), interpolation=cv2.INTER_CUBIC).astype(np.float32)
+        if st['idx'] == 0:                       # colour match the clip to the slide (per channel, whole frame)
+            st['gain'] = (st['ref'].reshape(-1, 3).std(0) + 1e-3) / (f.reshape(-1, 3).std(0) + 1e-3)
+            st['off'] = st['ref'].reshape(-1, 3).mean(0) - f.reshape(-1, 3).mean(0) * st['gain']
+        f = f * st['gain'] + st['off']
+        bl = cv2.GaussianBlur(f, (0, 0), 1.2); f = np.clip(f + 0.6 * (f - bl), 0, 255)
+        if st['idx'] == 0:
+            st['f0'] = f
+        d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
+        st['union'] = np.maximum(st['union'], (d > 16).astype(np.float32))
+        m = cv2.dilate(st['union'], np.ones((31, 31), np.uint8))
+        st['mask'] = (cv2.GaussianBlur(m, (0, 0), 14) * st['keep'])[..., None]
+        st['fprev'] = st.get('f', f); st['f'] = f
+    if 'f' not in st:
+        return P['E']
+    E = P['E'].copy(); fy0, fy1, fx0, fx1 = st['box']
+    a = min(1.0, max(0.0, ft - (st['idx'] - 1)))
+    f = st['fprev'] * (1 - a) + st['f'] * a
+    E[fy0:fy1, fx0:fx1] = st['ref'] * (1 - st['mask']) + f * st['mask']
+    return E
+
+
 def to_plate(i, u, extra=(0.0, 0.0, 1.0)):
     (a, b, par) = CAM[i][0], CAM[i][1], CAM[i][2]
     if i == 3:                                    # SUMMIT: the pull-back lands fast, then drifts
@@ -84,7 +152,7 @@ def frame(Ps, i, ts, extra=(0.0, 0.0, 1.0)):
     k = (u - 0.5) * 2
     mx = bx - par[0] * k * (Dm - 0.45)
     my = by - par[1] * k * (Dm - 0.45)
-    img = cv2.remap(P['E'], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    img = cv2.remap(figure_frame(i, ts, P), mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     gold = cv2.remap(P['gold'], mx, my, cv2.INTER_LINEAR)
     sx = lambda px: W / 2 + (LEFT + px * K - cx) * z                     # slide px -> screen
     sy = lambda py: H / 2 + (TOP + py * K - cy) * z
