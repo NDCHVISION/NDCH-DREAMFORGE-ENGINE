@@ -7,7 +7,7 @@ SR=48000; BEAT=0.7059; SLIDE=5*BEAT; TOTAL=5*SLIDE+2*BEAT
 raw=subprocess.run(['ffmpeg','-v','error','-ss','30.98','-t',str(TOTAL+0.5),'-i','music.mp3','-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
 drone=np.frombuffer(raw,np.float32).reshape(-1,2)[:int(TOTAL*SR)].copy(); n=len(drone)
 rng=np.random.default_rng(3); f0=4*146.45
-REC, _rsr = sf.read('real/fork440.wav')          # CC0 recording: Tuning-fork-440Hz.ogg (jmuehlhans, Wikimedia Commons)
+REC, _rsr = sf.read('fork440.wav')  # from assets/sound/tuning_fork_A440_cc0.ogg: ffmpeg -i ... -ac 1 -ar 48000 fork440.wav          # CC0 recording: Tuning-fork-440Hz.ogg (jmuehlhans, Wikimedia Commons)
 REC = REC / np.abs(REC).max()
 REC_F = 440.33
 from scipy.signal import resample
