@@ -1,71 +1,22 @@
 {
-  "id": "ascent-margin",
-  "note": "THE ASCENT v3: each 9:16 plate extended about 15% on every side so the camera can travel; the plate is put back pixel-exact over the middle.",
+  "id": "ascent-figures",
+  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
   "jobs": [
     {
-      "name": "ascent_01_carry_margin",
-      "engine": "image-outpaint",
-      "takes": 1,
-      "image": "art/ascent/plates/plate01.png",
-      "width": 864,
-      "height": 1536,
-      "resize": 87,
-      "sides": true,
-      "overlap": 3,
-      "steps": 12,
-      "prompt": "dark obsidian hall, carved black stone walls and high arches with faint warm light, worn obsidian stairs with thin gold seams, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
+      "name": "ascent_03_lever",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
     },
     {
-      "name": "ascent_02_pressure_margin",
-      "engine": "image-outpaint",
-      "takes": 1,
-      "image": "art/ascent/plates/plate02.png",
-      "width": 864,
-      "height": 1536,
-      "resize": 87,
-      "sides": true,
-      "overlap": 3,
-      "steps": 12,
-      "prompt": "vast dark stone compression chamber, carved columns, massive black stone blocks, narrow shaft of warm light from above, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
-    },
-    {
-      "name": "ascent_03_fire_margin",
-      "engine": "image-outpaint",
-      "takes": 1,
-      "image": "art/ascent/plates/plate03.png",
-      "width": 864,
-      "height": 1536,
-      "resize": 87,
-      "sides": true,
-      "overlap": 3,
-      "steps": 12,
-      "prompt": "tall dark refinery chamber, black stone walls and channels, crimson ember glow below, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
-    },
-    {
-      "name": "ascent_04_summit_margin",
-      "engine": "image-outpaint",
-      "takes": 1,
-      "image": "art/ascent/plates/plate04.png",
-      "width": 864,
-      "height": 1536,
-      "resize": 87,
-      "sides": true,
-      "overlap": 3,
-      "steps": 12,
-      "prompt": "dark stormy sky with heavy clouds, warm light from the upper left, dark mountain ridges and mist, black rocks, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
-    },
-    {
-      "name": "ascent_05_crown_margin",
-      "engine": "image-outpaint",
-      "takes": 1,
-      "image": "art/ascent/plates/plate05.png",
-      "width": 864,
-      "height": 1536,
-      "resize": 87,
-      "sides": true,
-      "overlap": 3,
-      "steps": 12,
-      "prompt": "dark overcast sky, light breaking from the upper right, polished wet black stone plateau, distant misty mountains, photoreal cinematic, dark gritty, film grain, no text, no people, no logo"
+      "name": "ascent_04_climber",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
     }
   ]
 }

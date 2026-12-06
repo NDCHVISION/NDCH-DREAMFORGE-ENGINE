@@ -9,6 +9,8 @@ Engines (all open weights, all allow commercial use; see free-gen/README.md):
   image-flux   black-forest-labs/FLUX.1-schnell       (Apache-2.0)
   image-outpaint fffiloni/diffusers-image-outpaint     (RealVisXL V5 Lightning + ControlNet Union SDXL: masked outpainting,
                                                         the source pixels are kept; use it to extend 4:5 art to 9:16)
+  video-wan    zerogpu-aoti/wan2-2-fp8da-aoti-faster   (Wan 2.2 I2V A14B + Lightning LoRA, Apache-2.0: image-to-video,
+                                                        up to 832 px, 16 fps, 5 s; give `image` and `prompt`)
 
 Spaces run on ZeroGPU. Anonymous callers share a tiny quota, so set HF_TOKEN (a free Hugging Face
 account's read token) for a usable daily quota. A job that runs out of quota is recorded as failed
@@ -34,6 +36,7 @@ SPACES = {
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
     "image-outpaint": "fffiloni/diffusers-image-outpaint",
+    "video-wan": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
@@ -80,6 +83,13 @@ def run_job(client, job):
                              overlap_right=bool(job.get("sides", False)), overlap_top=True, overlap_bottom=True,
                              api_name="/infer")
         return first_path(res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res)
+    elif engine == "video-wan":
+        # job["image"]: repo path of the still to animate (480x832 is native for 9:16)
+        res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"], steps=job.get("steps", 6),
+                             negative_prompt=job.get("negative", "camera movement, zoom, pan, dancing, posing, warping, "
+                                                     "morphing, extra limbs, text, watermark, blurry, low quality"),
+                             duration_seconds=job.get("seconds", 5.0), guidance_scale=1, guidance_scale_2=1,
+                             seed=int(seed or 42), randomize_seed=False, api_name="/generate_video")
     else:
         raise ValueError(f"unknown engine {engine}")
     return first_path(res)

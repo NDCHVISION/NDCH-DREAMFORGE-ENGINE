@@ -45,11 +45,43 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
+LIFT = {0: 100}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
+
+
+def lift_line(E, i):
+    """move the set line up by LIFT[i] slide px: clean the old place (inpaint), set the same letters higher.
+    returns the new plate, the old letters' mask (frame coords, for cleaning the clip) and the letter layer"""
+    x0, y0, x1, y1 = TEXT[i]; pad = 10
+    ys, xs = slice(TOP + y0 - pad, TOP + y1 + pad), slice(LEFT + x0 - pad, LEFT + x1 + pad)
+    R = np.clip(E[ys, xs], 0, 255).astype(np.uint8)
+    hsv = cv2.cvtColor(R, cv2.COLOR_BGR2HSV)
+    core = ((hsv[..., 2] > 120) & (hsv[..., 1] < 70)).astype(np.uint8)
+    n, lab, stt, cen = cv2.connectedComponentsWithStats(core)
+    for k in range(1, n):                                           # the stone's pale glints are not letters
+        if cen[k][0] > 415 and cen[k][1] > 150: core[lab == k] = 0
+    hole = cv2.dilate(core, np.ones((7, 7), np.uint8))
+    full = np.zeros(E.shape[:2], np.uint8); full[ys, xs] = hole
+    clean = cv2.inpaint(np.clip(E, 0, 255).astype(np.uint8), full, 5, cv2.INPAINT_TELEA).astype(np.float32)
+    Lt = float(np.median(hsv[..., 2][core > 0 & (hsv[..., 2] > 200)])) if (hsv[..., 2] > 200).any() else 235.0
+    col = np.median(R[(core > 0) & (hsv[..., 2] > 200)].reshape(-1, 3), 0).astype(np.float32)
+    Lbg = cv2.cvtColor(np.clip(clean[ys, xs], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
+    a = np.clip((hsv[..., 2].astype(np.float32) - Lbg) / np.maximum(Lt - Lbg, 30), 0, 1) * (hole > 0)
+    out = clean.copy(); d = LIFT[i]
+    ys2 = slice(ys.start - d, ys.stop - d)
+    out[ys2, xs] = out[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
+    box = np.zeros(E.shape[:2], np.float32); box[TOP + y0 - 70:TOP + y1 + 90, LEFT + x0 - 40:LEFT + x1 + 120] = 1
+    fmask = box[TOP - 285:TOP - 285 + 1920, LEFT:LEFT + 1080]   # wide: the clip's letters wander
+    return out, fmask, (ys2, xs, a, col)
+
+
 def plate(i):
     E = cv2.imread(f'plate0{i + 1}.png').astype(np.float32)
+    if i in LIFT:
+        E, _oldtext, _layer = lift_line(E, i); LAYER[i] = (_oldtext, _layer)
     bl = cv2.GaussianBlur(E, (0, 0), 1.0); E = np.clip(E + 0.25 * (E - bl), 0, 255)
     D = np.load(f'pdepth0{i + 1}.npy')
     x0, y0, x1, y1 = TEXT[i]
+    if i in LIFT: y0 -= LIFT[i]; y1 -= LIFT[i]
     m = np.zeros(D.shape, np.float32); m[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1] = 1
     m = cv2.GaussianBlur(m, (0, 0), 18)
     D = D * (1 - m) + np.median(D[TOP + y0:TOP + y1, LEFT + x0:LEFT + x1]) * m      # the lettering stays rigid
@@ -69,6 +101,7 @@ SPEED = {0: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in f
 FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
 EMBLEM = [(810, 1067, 890, 1147), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
 _clips = {}
+LAYER = {}
 
 
 def figure_frame(i, ts, P):
@@ -84,7 +117,7 @@ def figure_frame(i, ts, P):
                               idx=-1, box=(fy0, fy0 + 1920, fx0, fx0 + 1080), ref=P['E'][fy0:fy0 + 1920, fx0:fx0 + 1080].copy(),
                               union=np.zeros((1920, 1080), np.float32))
         keep = np.ones((1920, 1080), np.float32)
-        for bx in (TEXT[i], EMBLEM[i]):
+        for bx in ((EMBLEM[i],) if i in LIFT else (TEXT[i], EMBLEM[i])):
             x0, y0, x1, y1 = bx; keep[285 + y0 - 24:285 + y1 + 24, max(0, x0 - 24):x1 + 24] = 0
         zx0, zy0, zx1, zy1 = FIGZONE[i]          # only where the figure moves: Runway also relights the sky
         zone = np.zeros((1920, 1080), np.float32); zone[int(1920 * zy0):int(1920 * zy1), int(1080 * zx0):int(1080 * zx1)] = 1
@@ -115,6 +148,11 @@ def figure_frame(i, ts, P):
             st['off'] = st['ref'].reshape(-1, 3).mean(0) - f.reshape(-1, 3).mean(0) * st['gain']
         f = f * st['gain'] + st['off']
         bl = cv2.GaussianBlur(f, (0, 0), 1.2); f = np.clip(f + 0.6 * (f - bl), 0, 255)
+        if i in LAYER:                           # the clip still carries the old line (and lets it wander): any pale,
+            hv = cv2.cvtColor(np.clip(f, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)   # unsaturated letter pixel near it
+            lm = ((hv[..., 2] > 70) & (hv[..., 1] < 100)).astype(np.float32) * LAYER[i][0]   # becomes the clean plate
+            lm = cv2.GaussianBlur(cv2.dilate(lm, np.ones((9, 9), np.uint8)), (0, 0), 3)[..., None]
+            f = f * (1 - lm) + st['ref'] * lm
         if st['idx'] == 0:
             st['f0'] = f
         d = cv2.GaussianBlur(np.abs(f - st['f0']).max(2), (0, 0), 3)
@@ -128,6 +166,8 @@ def figure_frame(i, ts, P):
     a = min(1.0, max(0.0, ft - (st['idx'] - 1)))
     f = st['fprev'] * (1 - a) + st['f'] * a
     E[fy0:fy1, fx0:fx1] = st['ref'] * (1 - st['mask']) + f * st['mask']
+    if i in LAYER:                               # the line always sits on top
+        ys2, xs, a, col = LAYER[i][1]; E[ys2, xs] = E[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
     return E
 
 
