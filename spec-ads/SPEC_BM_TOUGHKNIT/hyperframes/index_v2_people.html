@@ -29,9 +29,7 @@
     <div id="root" data-composition-id="main" data-start="0.00" data-duration="17.50" data-width="1080" data-height="1920">
       <video id="v0" class="clip" src="assets/SPEC_BM_V2_clip01.mp4" muted data-start="0.00" data-duration="3.04" data-media-start="2.0" data-track-index="0"></video>
       <video id="v1" class="clip" src="assets/SPEC_BM_TOUGHKNIT_clip01.mp4" muted data-start="2.88" data-duration="3.29" data-media-start="0" data-track-index="0"></video>
-      <img id="v2" class="clip" style="object-fit:cover;transform-origin:42% 45%" src="assets/BM_mill_wide.png" alt="" data-start="5.92" data-duration="1.50" data-track-index="0" />
-      <img id="v2b" class="clip" style="object-fit:cover;transform-origin:55% 55%" src="assets/BM_needles_macro.png" alt="" data-start="7.30" data-duration="1.75" data-track-index="3" />
-      <div id="v2sweep" class="clip" style="background:linear-gradient(100deg,transparent 35%,rgba(255,214,150,0.14) 50%,transparent 65%);mix-blend-mode:screen" data-start="7.30" data-duration="1.75" data-track-index="6"></div>
+      <div id="v2" class="clip" style="background:radial-gradient(ellipse at 50% 55%,#2b2117 0%,#120f0c 55%,#0a0807 100%)" data-start="5.92" data-duration="3.13" data-track-index="0"><svg id="helix" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;inset:0;transform-origin:50% 55%"><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f2eb"/><stop offset="1" stop-color="#e8c896"/></linearGradient></defs><g id="hglow" filter="url(#glow)" opacity="0.55"></g><g id="hback"></g><g id="hfront"></g></svg></div>
       <video id="v3" class="clip" src="assets/SPEC_BM_V2_clip04.mp4" muted data-start="8.80" data-duration="3.13" data-media-start="1.90" data-track-index="0"></video>
       <video id="v4" class="clip" src="assets/SPEC_BM_V2_clip03_rev.mp4" muted data-start="11.68" data-duration="2.40" data-media-start="1.2" data-track-index="0"></video>
       <div id="c0" class="clip cap" data-start="0.00" data-duration="2.85" data-track-index="1">EVERY TOUGHKNIT STARTS<br/>THE SAME WAY.</div>
@@ -52,10 +50,29 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#v2", { scale: 1.06 }, { scale: 1.14, duration: 1.50, ease: "none" }, 5.92);
-      tl.fromTo("#v2b", { opacity: 0, scale: 1.12, xPercent: 3 }, { opacity: 1, scale: 1.12, xPercent: 3, duration: 0.12, ease: "none" }, 7.30);
-      tl.to("#v2b", { scale: 1.20, xPercent: -3, duration: 1.63, ease: "none" }, 7.42);
-      tl.fromTo("#v2sweep", { xPercent: -70 }, { xPercent: 70, duration: 1.75, ease: "sine.inOut" }, 7.30);
+      // One continuous thread spiraling into a seamless tube (what circular knitting does), drawn as SVG so seeking is exact.
+      (function () {
+        const NS = "http://www.w3.org/2000/svg", cx = 540, R = 300, Ry = 74, top = 640, turns = 15, pitch = 58, loops = 26;
+        const pts = [];
+        const N = turns * 360;
+        for (let i = 0; i <= N; i++) {
+          const th = (i / 180) * Math.PI;
+          const r = R + 9 * Math.sin(loops * th);
+          pts.push([cx + r * Math.sin(th), top + pitch * th / (2 * Math.PI) + Ry * Math.cos(th) + 7 * Math.cos(loops * th), Math.cos(th) > 0]);
+        }
+        const segs = []; let cur = [pts[0]];
+        for (let i = 1; i < pts.length; i++) { if (pts[i][2] !== pts[i - 1][2]) { segs.push({ f: pts[i - 1][2], p: cur }); cur = [pts[i - 1]]; } cur.push(pts[i]); }
+        segs.push({ f: cur[cur.length - 1][2], p: cur });
+        const d0 = 6.05, d1 = 8.35, per = (d1 - d0) / segs.length;
+        segs.forEach((sg, k) => {
+          const d = "M" + sg.p.map(q => q[0].toFixed(1) + " " + q[1].toFixed(1)).join(" L");
+          const mk = (parent, w, col, op) => { const e = document.createElementNS(NS, "path"); e.setAttribute("d", d); e.setAttribute("fill", "none"); e.setAttribute("stroke", col); e.setAttribute("stroke-width", w); e.setAttribute("stroke-linecap", "round"); e.setAttribute("opacity", op); document.getElementById(parent).appendChild(e); return e; };
+          const els = sg.f ? [mk("hfront", 5, "url(#tg)", 0.95), mk("hglow", 14, "#ffcf8a", 1)] : [mk("hback", 3, "#c9a77a", 0.32)];
+          els.forEach(e => { const L = e.getTotalLength(); e.style.strokeDasharray = L + " " + (L + 40); tl.fromTo(e, { strokeDashoffset: L + 20 }, { strokeDashoffset: 0, duration: per, ease: "none" }, d0 + k * per); });
+        });
+      })();
+      tl.fromTo("#helix", { scale: 0.94, rotation: -2 }, { scale: 1.06, rotation: 2, duration: 3.13, ease: "none" }, 5.92);
+      tl.fromTo("#hglow", { opacity: 0.35 }, { opacity: 0.75, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 6.05);
       tl.fromTo("#v0", { scale: 1.0 }, { scale: 1.05, duration: 3.1, ease: "none" }, 0.00);
       tl.fromTo("#v1", { opacity: 0, xPercent: 6 }, { opacity: 1, xPercent: 0, duration: 0.18, ease: "power2.out" }, 2.86);
       [["#v2",5.92],["#v4",11.68]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, t));
