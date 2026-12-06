@@ -31,7 +31,7 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 TEXT = [(70, 95, 690, 345), (70, 95, 820, 280), (60, 95, 580, 280), (60, 95, 760, 330), (60, 85, 580, 280)]
 # camera per slide: (cx0, cy0, z0) -> (cx1, cy1, z1) in plate coords; parallax amplitude (x, y)
 C0X, C0Y = PW / 2, PH / 2
-CAM = [((C0X - 30, C0Y + 90, 1.00), (C0X - 50, C0Y - 110, 1.07), (22, 16)),   # CARRY: climb with him
+CAM = [((C0X, C0Y + 10, 1.04), (C0X + 10, C0Y - 30, 1.11), (0, 0)),   # CARRY: a slow push-in on the real shot (the clip carries the motion)
        ((C0X - 20, C0Y + 40, 0.93), (C0X - 30, C0Y + 10, 1.07), (0, 16)),                  # PRESSURE: the press closes in on the core
        ((C0X - 30, C0Y + 120, 1.00), (C0X - 10, C0Y - 70, 1.04), (28, 14)),      # FIRE: rise from the basin up the gold
        ((C0X + 250, C0Y - 250, 1.60), (C0X - 20, C0Y + 20, 0.95), (26, 18)),     # SUMMIT: pull back from the climber to the whole range
@@ -45,8 +45,10 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
-NOTEXT = {0}      # CARRY: no set line at all (the VO still says it); the climb opens the reel clean
-LIFT = {0: 150}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
+NOTEXT = set()
+LIFT = {}
+FULLVID = {0}    # CARRY (remade slide, no line): the whole frame is the clip, a real shot, not a still with a moving patch
+PLATE_SRC = {0: 'carry_v2_916.png'}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
 
 
 def lift_line(E, i):
@@ -76,7 +78,24 @@ def lift_line(E, i):
     return out, fmask, (ys2, xs, a, col)
 
 
+def emblem_onto(E, i, off=(0, 0)):
+    """the official emblem, set into the stone like the other slides (slide px box EMBLEM[i], moved by off px)"""
+    x0, y0, x1, y1 = EMBLEM[i]; dx, dy = int(round(off[0])), int(round(off[1])); x0 += dx; x1 += dx; y0 += dy; y1 += dy
+    em = cv2.imread(EMBLEM_PNG, cv2.IMREAD_UNCHANGED); em = cv2.resize(em, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA)
+    a = em[..., 3:4].astype(np.float32) / 255 * 0.92
+    ys, xs = slice(TOP + y0, TOP + y1), slice(LEFT + x0, LEFT + x1)
+    E[ys, xs] = E[ys, xs] * (1 - a) + em[..., :3].astype(np.float32) * a
+    return E
+
+
 def plate(i):
+    if i in FULLVID:
+        F = cv2.imread(PLATE_SRC[i]).astype(np.float32)                 # 1080x1920 frame; the margin is never seen
+        E = cv2.copyMakeBorder(F, TOP - 285, PH - (TOP - 285) - 1920, LEFT, PW - LEFT - 1080, cv2.BORDER_REFLECT)
+        E = emblem_onto(E, i)
+        hsv = cv2.cvtColor(np.clip(E, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+        gold = ((hsv[..., 0] > 8) & (hsv[..., 0] < 30) & (hsv[..., 1] > 70) & (hsv[..., 2] > 90)).astype(np.float32)
+        return dict(E=E, D=np.full(E.shape[:2], 0.45, np.float32), gold=cv2.GaussianBlur(gold, (0, 0), 1.5))
     E = cv2.imread(f'plate0{i + 1}.png').astype(np.float32)
     if i in LIFT:
         E, _oldtext, _layer = lift_line(E, i); LAYER[i] = (_oldtext, _layer)
@@ -108,7 +127,8 @@ def plate(i):
 FIG = {0: ('clip01.mp4', None), 2: ('clip03.mp4', (600, 300, 1080, 1132)), 3: ('clip04.mp4', (750, 120, 990, 536)), 4: ('clip05.mp4', None)}
 SPEED = {0: 1.0, 2: 1.0, 3: 1.0, 4: 0.62}   # CROWN slowed so he is still mid-stride, fully in frame, when the slide ends
 FIGZONE = {0: (0.0, 0.2, 0.6, 0.8), 2: (0.18, 0.04, 0.98, 0.6), 3: (0.1, 0.45, 0.8, 0.9), 4: (0.35, 0.15, 1.0, 0.72)}   # where the figure moves (x0, y0, x1, y1 as fractions): no tracking points there
-EMBLEM = [(810, 1067, 890, 1147), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
+EMBLEM_PNG = 'ndch_emblem_gold_rgba.png'
+EMBLEM = [(838, 1150, 918, 1230), (500, 1108, 580, 1188), (865, 770, 945, 850), (843, 1121, 923, 1201), (163, 1094, 243, 1174)]
 _clips = {}
 LAYER = {}
 
@@ -144,7 +164,21 @@ def figure_frame(i, ts, P):
         # stabilise: Runway drifts the camera a little even when told to lock it. Track background points
         # (away from the figure) from the first frame and warp each frame back onto it.
         g = cv2.cvtColor(raw, cv2.COLOR_BGR2GRAY)
-        if st['idx'] == 0:
+        if i in FULLVID:                         # a real tracking shot: keep its camera; the emblem rides the stone it is set in
+            k = g.shape[1] / 1080.0; x0, y0, x1, y1 = EMBLEM[i]
+            if st['idx'] == 0:
+                st['emb'] = np.zeros(2, np.float32)
+            else:
+                cx, cy = ((x0 + x1) / 2 + st['emb'][0]) * k, ((y0 + y1) / 2 + 285 + st['emb'][1]) * k
+                m = np.zeros(g.shape, np.uint8); r = int(110 * k)
+                m[max(0, int(cy) - r):int(cy) + r, max(0, int(cx) - r):int(cx) + r] = 255
+                pts = cv2.goodFeaturesToTrack(st['gprev'], 120, 0.005, 4, mask=m)
+                if pts is not None and len(pts) >= 6:
+                    p2, ok2, _ = cv2.calcOpticalFlowPyrLK(st['gprev'], g, pts, None, winSize=(21, 21), maxLevel=3)
+                    d = (p2[ok2 == 1] - pts[ok2 == 1]).reshape(-1, 2)
+                    if len(d) >= 4: st['emb'] += np.median(d, 0) / k
+            st['gprev'] = g
+        elif st['idx'] == 0:
             h, w = g.shape; m = np.full(g.shape, 255, np.uint8)
             fx0, fy0, fx1, fy1 = FIGZONE[i]; m[int(h * fy0):int(h * fy1), int(w * fx0):int(w * fx1)] = 0
             st['g0'] = g; st['pts'] = cv2.goodFeaturesToTrack(g, 800, 0.01, 8, mask=m)
@@ -170,7 +204,7 @@ def figure_frame(i, ts, P):
         dr = cv2.GaussianBlur(np.abs(f - st['ref']).max(2), (0, 0), 3)   # also where the slide still shows the old pose
         st['union'] = np.maximum(st['union'], ((d > 16) | ((d > 4 if st['idx'] else True) & (dr > 12))).astype(np.float32))   # frame 0: wherever the clip's pose already differs from the slide, so the opening never jumps
         m = cv2.dilate(st['union'], np.ones((31, 31), np.uint8))
-        st['mask'] = np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.4, 0, 1)[..., None] * st['keep'][..., None]
+        st['mask'] = np.ones((st['H'], st['W'], 1), np.float32) if i in FULLVID else np.clip(cv2.GaussianBlur(m, (0, 0), 10) * 1.4, 0, 1)[..., None] * st['keep'][..., None]
         st['fprev'] = st.get('f', f); st['f'] = f
     if 'f' not in st:
         return P['E']
@@ -178,6 +212,8 @@ def figure_frame(i, ts, P):
     a = min(1.0, max(0.0, ft - (st['idx'] - 1)))
     f = st['fprev'] * (1 - a) + st['f'] * a
     E[fy0:fy1, fx0:fx1] = st['ref'] * (1 - st['mask']) + f * st['mask']
+    if i in FULLVID:
+        E = emblem_onto(E, i, st.get('emb', (0, 0)))
     if i in LAYER:                               # the line always sits on top
         ys2, xs, a, col = LAYER[i][1]; E[ys2, xs] = E[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
     return E
