@@ -194,7 +194,7 @@ export function renderFinalMixedVideo(
     `[mixed]loudnorm=I=${mixPlan.loudness_target_lufs}:TP=${mixPlan.true_peak_target_dbfs}:LRA=11,` +
     `apad[audio]" ` +
     `-map 0:v:0 -map "[audio]" ` +
-    `-c:v copy -c:a aac -b:a 192k ` +
+    `-c:v copy -c:a aac -b:a 256k ` +
     `-shortest "${outPath}"`,
   );
   // The one-pass loudnorm above runs in dynamic mode over a short, ducked mix and lands
@@ -214,7 +214,15 @@ export function measureLoudness(path: string): { lufs: number; truePeakDb: numbe
 
 /** The finished file's true peak must be at or under this (house standard, -1 dBTP). */
 export const MASTER_TRUE_PEAK_MAX_DB = -1;
-/** Where the limiter starts. AAC at 192k adds up to about 0.6 dB of overshoot (031 SAME IRON: -1.2 dBFS limit, -0.6 dBTP out). */
+/**
+ * AAC bitrate for the mastering passes. At 192k the encoder's true-peak overshoot on hard
+ * transients is erratic (038 FREE FALL: +0.2, -2.5, +0.7 dBTP across passes; a lower limit
+ * once gave a higher peak), so the limiter kept ratcheting down and loudness never settled
+ * (-14.7 LUFS after 6 passes). At 256k the peak tracks the limiter within about 0.2 dB,
+ * matching the end card and master-final.sh, which already encode at 256k.
+ */
+export const MASTER_AAC_BITRATE = '256k';
+/** Where the limiter starts. AAC at 192k added up to about 0.6 dB of overshoot (031 SAME IRON: -1.2 dBFS limit, -0.6 dBTP out). */
 export const MASTER_LIMIT_START_DB = -1.8;
 
 /**
@@ -245,7 +253,7 @@ export function masterLoudnessInPlace(videoPath: string, targetLufs: number): vo
     execFileSync('ffmpeg', [
       '-v', 'error', '-y', '-i', videoPath, '-c:v', 'copy',
       '-af', `acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=1,volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, limitDb / 20).toFixed(4)}:attack=1:release=60:level=false,aresample=48000`,
-      '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', tmp,
+      '-ar', '48000', '-c:a', 'aac', '-b:a', MASTER_AAC_BITRATE, tmp,
     ]);
     after = measureLoudness(tmp);
     const levelOk = Math.abs(after.lufs - targetLufs) <= 0.3;
