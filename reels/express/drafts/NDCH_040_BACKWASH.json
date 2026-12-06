@@ -1,6 +1,6 @@
 {
   "reel_id": "NDCH_040_BACKWASH",
-  "posting_number": "034",
+  "posting_number": "035",
   "episode_name": "BACKWASH",
   "status": "draft",
   "source_concept": "Owner's brief (2026-12-06): the group against one; one person standing in truth can defeat many, and the harder the many push against one who stands in righteousness, the more disaster falls on the group or the group is invalidated. Philosophical and poignant, not on the nose, a little psychedelic. The generator's reel_002 JSON for this brief (standing stone in a prismatic fractal tide) was the starting point; see adaptation_notes.",
@@ -201,7 +201,7 @@
   "peak_words": [
     "home"
   ],
-  "caption": "034 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.",
+  "caption": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.",
   "hashtags": [
     "#NDCH",
     "#NVSSeries",
@@ -213,7 +213,7 @@
   ],
   "adaptation_notes": [
     "Style: the generator picked style_1_fractal and called it 'Priority 3: philosophical/truth concepts'. The engine has no such rule: 'mind' triggers style_3_hud at priority 3 and 'truth' style_6_obsidian at priority 6 (engine/viral-reel-engine.json). Neither applies: the express series runs one house look, Gilded Cinematic (CAMERA.md), and the psychedelic brief is met inside it with a prismatic, mirrored layer on the sea only.",
-    "Format: 24 fps from reel_002 replaced by the house 1080x1920 at 30 fps; the 1.0.0 scaffolding replaced by the express seed format; numbered engine 040, posted 034 (039/033 is HEARTWOOD).",
+    "Format: 24 fps from reel_002 replaced by the house 1080x1920 at 30 fps; the 1.0.0 scaffolding replaced by the express seed format; numbered engine 040, posted 035 (039/033 is HEARTWOOD; 034 is left for a reel on a different theme so the two one-against-many reels are not back to back).",
     "The standing stone became a man standing at the end of a stone breakwater: people resonate better on this account, and rule 5 allows standing his ground. The stone stays as the breakwater.",
     "Kept from reel_002: the theme, 'A crowd needs agreement to feel real. Truth needs no one.', 'Push hard against what is rooted, and the force comes home' (now 'what holds', since HEARTWOOD owns 'rooted'), the borrowed-certainty idea (alternate_a), the prismatic crowd / clean one split, and the tone guardrail (the one never attacks).",
     "Hook rewritten: the opening rule wants a lived moment or plain claim of 8 words or fewer, so the reel opens on 'The whole room turned. You didn't.'"
