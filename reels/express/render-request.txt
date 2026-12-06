@@ -4,4 +4,4 @@ auto
 
 1
 
-polish: clean hook frame, dip into the bench, canopy sound, end card line
+polish retry: Node 22 for the end card, loop light head 0.4 s
