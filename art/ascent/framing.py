@@ -40,7 +40,7 @@ for i, s in enumerate(SPEC['slides']):
     us = [k / n for k in range(n)]
     t_vo = R.VO_AT[i] / R.SL
     for k, u in enumerate(us):
-        if u >= t_vo and frac_in(s['text'], window(i, u)) < 0.999:
+        if s['text'] and u >= t_vo and frac_in(s['text'], window(i, u)) < 0.999:
             fails.append((i + 1, 'line', f'out of frame at {u * R.SL:.2f} s')); break
     for name, box in [('emblem', s['emblem'])] + list(s.get('keep', {}).items()):
         need = 0.999 if name == 'emblem' else 0.90

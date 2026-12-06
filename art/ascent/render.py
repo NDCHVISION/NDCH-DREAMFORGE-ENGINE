@@ -45,6 +45,7 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
+NOTEXT = {0}      # CARRY: no set line at all (the VO still says it); the climb opens the reel clean
 LIFT = {0: 150}   # CARRY: the line sat right on top of the stone, so the moving stone looked squeezed under it; lift it
 
 
@@ -67,6 +68,7 @@ def lift_line(E, i):
     Lbg = cv2.cvtColor(np.clip(clean[ys, xs], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)[..., 2].astype(np.float32)
     a = np.clip((hsv[..., 2].astype(np.float32) - Lbg) / np.maximum(Lt - Lbg, 30), 0, 1) * (hole > 0)
     out = clean.copy(); d = LIFT[i]
+    if i in NOTEXT: a = a * 0                                       # no line on this slide: the action carries it
     ys2 = slice(ys.start - d, ys.stop - d)
     out[ys2, xs] = out[ys2, xs] * (1 - a[..., None]) + col * a[..., None]
     box = np.zeros(E.shape[:2], np.float32); box[TOP + y0 - 70:TOP + y1 + 90, LEFT + x0 - 40:LEFT + x1 + 120] = 1
