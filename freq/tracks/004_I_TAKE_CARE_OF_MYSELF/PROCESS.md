@@ -1,5 +1,26 @@
 # FREQ 004 "I Take Care of Myself": how the video was made
 
+## Dec 5 rebuild: anime, code only (current)
+
+The owner rejected the engine-v2 raymarch render below, which had a dancing figure. FREQ 004 was rebuilt as three.js anime worlds and rendered in a headless browser.
+
+- **The figure:** a faceless ink silhouette with a gold rim light. He never dances; he walks, runs, trains, swims and stands.
+- **The edit:** it follows the song's measured energy, not the lyric blocks.
+  - Groove passages: street, gym, ridge and lake.
+  - Bass-out breakdowns: underwater, the night lake and the near-silence hold.
+  - The drops: the psychedelic underwater and ridge passages, the street sprint and a cross-world montage.
+  - It ends on a dawn rooftop, and the last 2.75 s walk into frame 1 so the video loops.
+- **Code and how to re-render:** `freq/circuit/freq004/README.md`.
+- **Audio:** the Core Reboot binaural mix from `npm run freq:binaural`, verified.
+- **Captions:** the `captions_*.ass` files in this folder.
+- **Mark:** the NDCH flat mark in the corner.
+- **Cuts:** the five cuts come from `finish.py` there, at 24 fps.
+- **Gate:** see `qc/` for the result.
+
+---
+
+## Earlier: engine-v2 (rejected Dec 5)
+
 Status (Dec 5, 2026): rendered and QC'd, not posted, nothing scheduled. Release is planned for Fri Dec 11, 7:00 AM CT.
 The user has said the video looks weak ("low key ass") and has not yet said what is off, so the look is open for critique.
 

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# FREQ 004 full render: every world page renders straight into final/ by song frame index (24 fps).
+cd /home/claude/anime
+R() { local page="$1" off="$2" a="$3" b="$4"; shift 4; echo "== $page $a-$b"; PAGE="$page" OFFSET="$off" SKIP=1 "$@" node render.mjs final 1080 1920 24 "$a" "$b" 1 2>&1 | grep -E "frames|ERR"; }
+E=225.6
+E=225.6
+R "chunk1.html?punch=0.2&fxoff=225.6" 225.6 222.852 $E
+R "home.html?mode=outro&env=env_outro.json&fxoff=215.149" 215.149 215.149 222.852
+M=( "chunk1.html?mode=sprint|4.0" "chunk2.html?|13.6" "chunk3.html?|6.4" "under.html?mode=drop4&env=env_drop4.json|3.0" "home.html?mode=home&env=env_home.json|19.4" "chunk1.html?mode=sprint|9.7" "chunk2.html?|15.0" "home.html?mode=home&env=env_home.json|20.4" )
+for i in "${!M[@]}"; do IFS='|' read -r pg loc <<< "${M[$i]}"; s=$(python3 -c "print(207.446 + $i*0.96290)"); e=$(python3 -c "print(207.446 + ($i+1)*0.96290)"); off=$(python3 -c "print($s - $loc)")
+  R "${pg}&fx=0.85&punch=1&fxoff=$off" "$off" "$s" "$e"; done
+R "under.html?mode=hold&env=env_hold.json&fxoff=203.593" 203.593 203.593 207.446
+R "under.html?mode=drop4&env=env_drop4.json&punch=0.7&fxoff=192.04" 192.04 192.04 203.593
+R "lake.html?mode=night&env=env_night.json&fxoff=176.633" 176.633 176.633 192.04
+R "chunk3.html?env=env_drop3.json&speed=3.6&fx=0.75&punch=0.8&fxoff=161.226" 161.226 161.226 176.633
+R "chunk2.html?tint=1.15,0.82,0.78&expo=0.92&fx=0.25&punch=0.8&fxoff=145.82" 145.82 145.82 161.226
+R "chunk1.html?mode=sprint&fx=0.7&punch=0.8&fxoff=130.413" 130.413 130.413 145.82
+echo BDONE

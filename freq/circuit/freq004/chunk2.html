@@ -1,0 +1,354 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { setupFX } from './fx.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+const BEAT = 60 / 124, BAR = BEAT * 4;
+// shot timing (local clip seconds): A rain walk 0..CUT, B underwater drop CUT..END. Drop hits at CUT.
+const CUT = BAR * 4, END = BAR * 8;
+
+// deterministic random
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.45;
+document.body.appendChild(renderer.domElement);
+const outline = new OutlineEffect(renderer, { defaultThickness: 0.0042, defaultColor: [0.02, 0.02, 0.03], defaultAlpha: 1 });
+
+// 3-band toon ramp (anime cel shading)
+function ramp(stops) {
+  const d = new Uint8Array(stops.length * 4);
+  stops.forEach((v, i) => { d.set([v, v, v, 255], i * 4); });
+  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+}
+const RAMP = ramp([18, 70, 150, 255]);
+const toon = (c, extra = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: RAMP, ...extra });
+
+// ---------- character ----------
+const gltf = await new GLTFLoader().loadAsync('./Xbot.glb');
+// Ink-silhouette hero: near-black cel body with a gold fresnel rim (Afro Samurai-style), Soldier rig with its own clips
+const RIM = { value: 1.0 };
+function inkMat(col) {
+  const m = toon(col);
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uRim = RIM;
+    sh.fragmentShader = 'uniform float uRim;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `vec3 nn = normal; float nl = length(nn); nn = nl > 1e-5 ? nn / nl : vec3(0., 0., 1.);
+       float facing = clamp(dot(nn, normalize(vViewPosition + 1e-6)), 0., 1.);
+       float side = smoothstep(-.1, .7, dot(nn, normalize(vec3(-.55, .75, -.35))));
+       outgoingLight += vec3(1.0, .70, .28) * smoothstep(.72, .97, 1. - facing) * side * 1.25 * uRim;
+       if (any(isnan(outgoingLight)) || any(isinf(outgoingLight))) outgoingLight = vec3(0.);
+       outgoingLight = min(outgoingLight, vec3(40.));
+       #include <opaque_fragment>`);
+  };
+  return m;
+}
+// Hero: David (Mixamo), one GLB per move, each carrying his skin. Ink silhouette + gold rim, scaled to 1.8 m.
+const HERO = P.get('hero') || 'david';
+const davidWalk = await new GLTFLoader().loadAsync(`./glb/${HERO}_walk.glb`);
+const gBox = await new GLTFLoader().loadAsync(`./glb/${HERO}_box_idle.glb`);
+const gPunch = await new GLTFLoader().loadAsync(`./glb/${HERO}_punch_bag.glb`);
+const gShadow = await new GLTFLoader().loadAsync(`./glb/${HERO}_shadowbox.glb`);
+function makeHero(g) {
+  const root = new THREE.Group();
+  const body = SkeletonUtils.clone(g.scene);
+  body.traverse((o) => {
+    if (!o.isMesh) return;
+    o.frustumCulled = false;
+    o.material = inkMat(0x030304);
+    o.material.userData.outlineParameters = { visible: false }; // ink silhouette needs no hull outline (it blew up on David's rig)
+  });
+  body.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(body); const h = box.max.y - box.min.y;
+  body.scale.multiplyScalar(1.8 / h); body.position.y = -box.min.y * (1.8 / h);
+  root.add(body);
+  const mixer = new THREE.AnimationMixer(body);
+  const clip = g.animations[0];
+  return { root, mixer, clips: { walk: clip, idle: clip, main: clip } };
+}
+
+
+// ================= CHUNK 2: THE GYM (song 22.57-39.67, bars 12-20) =================
+const MAP = await (await fetch(P.get('env') || './env2.json')).json();
+const env = (t, k) => MAP[k][Math.min(MAP[k].length - 1, Math.max(0, Math.round(t * 24)))];
+const NO = () => ({ outlineParameters: { visible: false } });
+const basic = (c, extra = {}) => { const m = new THREE.MeshBasicMaterial({ color: c, ...extra }); m.userData.outlineParameters = { visible: false }; return m; };
+const canvasTex = (w, h, draw, rep = [1, 1]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 4; return t; };
+// --- textures, all procedural ---
+const brickTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#1b1210'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 32) for (let x = -64; x < w; x += 64) { const ox = (y / 32) % 2 ? 32 : 0; const v = 40 + Math.random() * 30;
+    g.fillStyle = `rgb(${v + 30},${v * 0.55},${v * 0.42})`; g.fillRect(x + ox + 2, y + 2, 60, 28); }
+  g.fillStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 900; i++) g.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 6, 1 + Math.random() * 3);
+  const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(0.4, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); // grime at the base
+  for (let i = 0; i < 14; i++) { g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 2 + Math.random() * 5; g.beginPath(); const x = Math.random() * w; g.moveTo(x, 0); g.lineTo(x + Math.random() * 20 - 10, h * (0.3 + Math.random() * 0.6)); g.stroke(); } // water stains
+}, [6, 2]);
+const floorTex = canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = '#2a2826'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) { const v = 25 + Math.random() * 40; g.fillStyle = `rgba(${v},${v},${v * 0.95},.35)`; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 3, 1 + Math.random() * 3); }
+  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(10,10,10,${0.15 + Math.random() * 0.25})`; g.lineWidth = 1 + Math.random() * 3; g.beginPath(); let x = Math.random() * w, y = Math.random() * h; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += Math.random() * 60 - 30; y += Math.random() * 60 - 30; g.lineTo(x, y); } g.stroke(); } // cracks and scuffs
+  g.fillStyle = 'rgba(200,160,60,.55)'; g.fillRect(0, h * 0.72, w, 10); g.fillRect(w * 0.18, 0, 10, h); // worn floor tape
+  for (let i = 0; i < 30; i++) { g.fillStyle = `rgba(235,235,225,${0.04 + Math.random() * 0.08})`; g.beginPath(); g.arc(w * 0.5 + Math.random() * 300 - 150, h * 0.5 + Math.random() * 300 - 150, 10 + Math.random() * 40, 0, 7); g.fill(); } // chalk dust
+}, [2, 2]);
+const posterTex = (hue) => canvasTex(128, 192, (g, w, h) => { g.fillStyle = `hsl(${hue},35%,18%)`; g.fillRect(0, 0, w, h); g.fillStyle = `hsl(${hue},55%,45%)`; g.beginPath(); g.arc(w / 2, h * 0.42, 34, 0, 7); g.fill();
+  g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(14, h * 0.72, w - 28, 10); g.fillRect(24, h * 0.8, w - 48, 6); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, 0, w, h * 0.08); }); // a figure-less fight poster, no words
+// --- room ---
+const G = new THREE.Scene(); G.background = new THREE.Color(0x050405); G.fog = new THREE.FogExp2(0x0d0a09, 0.022);
+const RW = 18, RD = 22, RH = 8;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), toon(0x8a8580, { map: floorTex })); floor.rotation.x = -Math.PI / 2; G.add(floor);
+const wallMat = toon(0x6a5850, { map: brickTex });
+for (const [x, z, ry, w] of [[0, -RD / 2, 0, RW], [-RW / 2, 0, Math.PI / 2, RD], [RW / 2, 0, -Math.PI / 2, RD], [0, RD / 2, Math.PI, RW]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, RH), wallMat); m.position.set(x, RH / 2, z); m.rotation.y = ry; G.add(m); }
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(RW, RD), toon(0x0d0c0c)); ceil.rotation.x = Math.PI / 2; ceil.position.y = RH; G.add(ceil);
+// steel beams and pipes along the ceiling
+for (let z = -RD / 2 + 2; z < RD / 2; z += 4) { const b = new THREE.Mesh(new THREE.BoxGeometry(RW, 0.45, 0.3), toon(0x121212)); b.position.set(0, RH - 0.3, z); G.add(b); }
+for (const [x, r] of [[-6.5, 0.12], [-6.0, 0.08], [5.8, 0.15]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(r, r, RD, 10), toon(0x1c1a18)); p.rotation.x = Math.PI / 2; p.position.set(x, RH - 0.9, 0); G.add(p); }
+// high windows on the back wall: rain-streaked, cold light
+const winShader = new THREE.ShaderMaterial({ uniforms: { uT: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uT; float h(vec2 p){ return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5); }
+    void main(){ vec3 sky = mix(vec3(.10,.16,.26), vec3(.25,.33,.46), vUv.y);
+      vec2 g = vec2(floor(vUv.x*40.), 0.); float sp = .4 + h(g)*.8; float y = fract(vUv.y*1.5 + uT*sp + h(g+3.)); float streak = smoothstep(.0,.02, y)*smoothstep(.14,.02,y)*step(.55,h(g+7.));
+      float mull = step(.47, fract(vUv.x*3.)) * step(fract(vUv.x*3.), .53) + step(.46, fract(vUv.y*2.)) * step(fract(vUv.y*2.), .54);
+      vec3 c = sky + streak*.35; c = mix(c, vec3(.02), clamp(mull,0.,1.)); gl_FragColor = vec4(c, 1.); }` });
+winShader.userData.outlineParameters = { visible: false };
+const shaftMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uGain: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uGain; void main(){ float e = smoothstep(0.,.3,vUv.x)*smoothstep(1.,.7,vUv.x); float f = pow(vUv.y, 1.3); vec3 c = vec3(.35,.58,1.) * e * f * .11 * uGain; if (any(isnan(c))) c = vec3(0.); gl_FragColor = vec4(c, 1.); }` });
+shaftMat.userData.outlineParameters = { visible: false };
+for (const x of [-6, -2, 2, 6]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), winShader); w.position.set(x, RH - 1.6, -RD / 2 + 0.02); G.add(w);
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 9.5), shaftMat); sh.position.set(x, RH - 1.6 - 3.6, -RD / 2 + 3.6); sh.rotation.x = -0.75; G.add(sh); }
+const moon = new THREE.DirectionalLight(0x6f9ae0, 1.6); moon.position.set(-3, RH, RD / 2); G.add(moon); G.add(new THREE.HemisphereLight(0x34466a, 0x120d0a, 1.0));
+// boxing ring in the back right
+const ring = new THREE.Group(); const plat = new THREE.Mesh(new THREE.BoxGeometry(6, 0.9, 6), toon(0x1a1716)); plat.position.y = 0.45; ring.add(plat);
+const canvasTop = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 5.8), toon(0x3a3630)); canvasTop.rotation.x = -Math.PI / 2; canvasTop.position.y = 0.91; ring.add(canvasTop);
+for (const [x, z] of [[-2.9, -2.9], [2.9, -2.9], [2.9, 2.9], [-2.9, 2.9]]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.6, 8), toon(0x2a2a2a)); post.position.set(x, 1.7, z); ring.add(post);
+  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.1, 0.22), toon(x * z > 0 ? 0x5a1512 : 0x10203a)); pad.position.set(x, 1.75, z); ring.add(pad); }
+for (const hgt of [1.3, 1.75, 2.2]) for (const [a, b] of [[[-2.9, -2.9], [2.9, -2.9]], [[2.9, -2.9], [2.9, 2.9]], [[2.9, 2.9], [-2.9, 2.9]], [[-2.9, 2.9], [-2.9, -2.9]]]) {
+  const dx = b[0] - a[0], dz = b[1] - a[1], len = Math.hypot(dx, dz); const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, len, 6), toon(0x8a1e1a)); rope.rotation.z = Math.PI / 2; rope.rotation.y = -Math.atan2(dz, dx); rope.position.set((a[0] + b[0]) / 2, hgt, (a[1] + b[1]) / 2); ring.add(rope); }
+ring.position.set(4.8, 0, 5.6); G.add(ring);
+const ringLight = new THREE.SpotLight(0xfff0d8, 260, 12, 0.7, 0.6, 1.4); ringLight.position.set(4.8, RH - 0.6, 5.6); ringLight.target.position.set(4.8, 0, 5.6); G.add(ringLight); G.add(ringLight.target);
+const ringLamp = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.12, 0.5), basic(0xfff0d8)); ringLamp.position.set(4.8, RH - 0.5, 5.6); G.add(ringLamp);
+// other heavy bags hanging in the dark, chains to the beams
+const mkBag = (x, z, h = 1.2, col = 0x24130e) => { const g = new THREE.Group(); const bag = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.3, h, 16), toon(col)); bag.position.y = -h / 2; g.add(bag);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.08, 16), toon(0x111111)); g.add(top);
+  const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, RH - 0.6 - (1.0 + h), 4), toon(0x777777)); chain.position.y = (RH - 0.6 - (1.0 + h)) / 2; g.add(chain);
+  g.position.set(x, 1.0 + h, z); G.add(g); return g; };
+const spare = [mkBag(-5.5, -5), mkBag(-5.5, -1.5), mkBag(-5.5, 2), mkBag(-3, -8, 0.9, 0x1a1a22)];
+// lockers, benches, dumbbell rack, kettlebells, posters, a speed bag
+for (let i = 0; i < 9; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.1, 0.55), toon(i % 3 ? 0x2f3f3f : 0x334545)); l.position.set(-8.6, 1.05, 4 + i * 0.62); G.add(l);
+  const vent = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.25), basic(0x050606)); vent.position.set(-8.29, 1.75, 4 + i * 0.62); vent.rotation.y = Math.PI / 2; G.add(vent); }
+for (const [x, z, ry] of [[-6.5, 6.5, 0], [6.8, 4, Math.PI / 2]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.45), toon(0x2e1f16)); b.position.set(x, 0.48, z); b.rotation.y = ry; G.add(b);
+  for (const dx of [-0.9, 0.9]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.46, 0.4), toon(0x111111)); leg.position.set(x + Math.cos(ry) * dx, 0.23, z - Math.sin(ry) * dx); G.add(leg); } }
+const rack = new THREE.Group(); const rbase = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 0.6), toon(0x141414)); rbase.position.y = 0.45; rack.add(rbase);
+for (let i = 0; i < 10; i++) { const r = 0.09 + i * 0.012; const db = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.36, 12), toon(0x2b2b2b)); db.rotation.z = Math.PI / 2; db.position.set(-1.4 + i * 0.31, 0.95 + r, 0); rack.add(db); }
+rack.position.set(1.5, 0, -RD / 2 + 0.6); G.add(rack);
+for (let i = 0; i < 5; i++) { const kb = new THREE.Mesh(new THREE.SphereGeometry(0.16 + i * 0.02, 14, 10), toon(0x1a1a1a)); kb.position.set(-1 + i * 0.5, 0.17 + i * 0.02, -RD / 2 + 1.4); G.add(kb); }
+[[ -3.5, 2.6, 15 ], [ -1.6, 2.9, 200 ], [ 7.2, 2.7, 35 ], [ 3.0, 2.8, 350 ]].forEach(([x, y, hue], i) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.35), toon(0xffffff, { map: posterTex(hue) })); if (i < 2) p.position.set(x, y, -RD / 2 + 0.03); else { p.position.set(RW / 2 - 0.03, y, x - 3); p.rotation.y = -Math.PI / 2; } G.add(p); });
+const sbPlat = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.08, 18), toon(0x2a1c14)); sbPlat.position.set(RW / 2 - 0.6, 2.5, 6); G.add(sbPlat);
+const sbag = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), toon(0x5a1a12)); sbag.scale.y = 1.4; sbag.position.set(RW / 2 - 0.7, 2.2, 6); G.add(sbag);
+// caged wall lamps around the room so the gym reads in depth
+for (const [x, z, ry] of [[-RW / 2 + 0.15, -5, Math.PI / 2], [-RW / 2 + 0.15, 4, Math.PI / 2], [RW / 2 - 0.15, -3, -Math.PI / 2], [RW / 2 - 0.15, 8, -Math.PI / 2], [-4, RD / 2 - 0.15, Math.PI], [3, RD / 2 - 0.15, Math.PI], [-5, -RD / 2 + 0.15, 0], [5, -RD / 2 + 0.15, 0]]) {
+  const cage = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), basic(0xffc27a)); cage.position.set(x, 3.6, z); G.add(cage);
+  const pl = new THREE.PointLight(0xffa04a, 55, 7.5, 1.6); pl.position.set(x + Math.sin(ry) * 0.4, 3.4, z + Math.cos(ry) * 0.4); G.add(pl); }
+// windows on the far wall too, behind the bag
+for (const x of [-5, 0, 5]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), winShader); w.position.set(x, RH - 1.6, RD / 2 - 0.02); w.rotation.y = Math.PI; G.add(w);
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 10), shaftMat); sh.position.set(x, RH - 1.6 - 3.8, RD / 2 - 3.8); sh.rotation.x = 0.75; G.add(sh); }
+const exitBox = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.28, 0.08), basic(0x2bd67b)); exitBox.position.set(-2, 3.4, RD / 2 - 0.05); G.add(exitBox); // a green sign glow, no words
+// the door he enters through (front wall), warm corridor light behind it
+const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 2.4), basic(0xc98a4e)); doorGlow.position.set(-0.6, 1.2, -RD / 2 + 0.04); G.add(doorGlow);
+// --- the heavy bag he works, and the single swinging work lamp above it ---
+const BAG_Z = 0.78;
+const heavy = new THREE.Group(); const leatherTex = canvasTex(256, 512, (g, w, h) => { g.fillStyle = '#4a2c1c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2500; i++) { const v = Math.random(); g.fillStyle = v < 0.5 ? 'rgba(0,0,0,.12)' : 'rgba(255,220,180,.05)'; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 4, 1 + Math.random() * 2); }
+  g.strokeStyle = 'rgba(15,8,4,.8)'; g.lineWidth = 3; for (const x of [w * 0.25, w * 0.75]) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); g.setLineDash([4, 6]); g.strokeStyle = 'rgba(200,170,120,.35)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 4, 0); g.lineTo(x + 4, h); g.stroke(); g.setLineDash([]); g.strokeStyle = 'rgba(15,8,4,.8)'; g.lineWidth = 3; }
+  const gr = g.createRadialGradient(w * 0.5, h * 0.45, 5, w * 0.5, h * 0.45, 140); gr.addColorStop(0, 'rgba(0,0,0,.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, h); }); // worn dark where it's hit
+const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 1.35, 28), new THREE.MeshLambertMaterial({ map: leatherTex, color: 0xb8a090, emissive: 0x1a0d06 }));
+hb.material.userData.outlineParameters = { thickness: 0.003, color: [0, 0, 0] }; hb.position.y = -0.68 - 0.05; heavy.add(hb);
+const hbTape = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.335, 0.12, 20), toon(0x0c0c0c)); hbTape.position.y = -0.35; heavy.add(hbTape);
+const hbChain = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, RH - 2.4, 4), toon(0x1c1c1c)); // dark: it sits right under the lamp hbChain.position.y = (RH - 2.4) / 2; heavy.add(hbChain);
+heavy.position.set(0, 2.35, BAG_Z); G.add(heavy);
+const lampPivot = new THREE.Group(); lampPivot.position.set(0.2, RH - 0.5, BAG_Z - 0.4); G.add(lampPivot);
+const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 2.2, 4), toon(0x111111)); cord.position.y = -1.1; lampPivot.add(cord);
+const shade = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.34, 20, 1, true), toon(0x1a1a1a, { side: THREE.DoubleSide })); shade.position.y = -2.3; lampPivot.add(shade);
+const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 8), basic(0xffe2a8)); bulb.position.y = -2.42; lampPivot.add(bulb);
+const work = new THREE.SpotLight(0xffb867, 520, 14, 0.62, 0.45, 1.3); work.position.y = -2.4; lampPivot.add(work); const workTarget = new THREE.Object3D(); workTarget.position.y = -8; lampPivot.add(workTarget); work.target = workTarget;
+const lampCone = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 3.0, 5.2, 32, 1, true), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uGain: { value: 1 } },
+  vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+  fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; uniform float uGain; void main(){ float rim = pow(abs(dot(vN, vV)), 2.2); vec3 c = vec3(1.,.68,.32) * rim * pow(vUv.y, 1.2) * smoothstep(1.,.55,vUv.y) * .085 * uGain; if (any(isnan(c))) c = vec3(0.); gl_FragColor = vec4(c, 1.); }` }));
+lampCone.material.userData.outlineParameters = { visible: false }; lampCone.position.y = -2.4 - 2.6; lampPivot.add(lampCone);
+// --- dust: drifting motes everywhere, thicker in the lamp beam; chalk puffs off the bag ---
+const soft = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.3)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+const DN = 1100, dGeo = new THREE.BufferGeometry(), dPos = new Float32Array(DN * 3), dSeed = [];
+for (let i = 0; i < DN; i++) { const inBeam = i < 800; dSeed.push(inBeam ? [rnd() * 3.4 - 1.7, rnd() * 5.5, BAG_Z - 0.4 + rnd() * 3.4 - 1.7, rnd()] : [rnd() * RW - RW / 2, rnd() * RH, rnd() * RD - RD / 2, rnd()]); }
+dGeo.setAttribute('position', new THREE.BufferAttribute(dPos, 3));
+const dust = new THREE.Points(dGeo, new THREE.PointsMaterial({ map: soft, size: 0.016, color: 0xffe2b8, transparent: true, opacity: 0.38, depthWrite: false, blending: THREE.AdditiveBlending })); dust.frustumCulled = false; G.add(dust);
+const PN = 70, pGeo = new THREE.BufferGeometry(), pPos = new Float32Array(PN * 3), pSeed = []; for (let i = 0; i < PN; i++) pSeed.push([rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1, rnd()]);
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const puff = new THREE.Points(pGeo, new THREE.PointsMaterial({ map: soft, size: 0.3, color: 0x8a8070, transparent: true, opacity: 0.1, depthWrite: false, blending: THREE.AdditiveBlending })); puff.frustumCulled = false; G.add(puff);
+// gold impact rings off the bag, one per beat in the punching section
+const ringMats = []; const rings = []; for (let i = 0; i < 24; i++) { const m = basic(new THREE.Color(0xffc85a).multiplyScalar(1.1), { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }); const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 8, 120), m); r.visible = false; G.add(r); rings.push(r); }
+const SPN = 160, spGeo = new THREE.BufferGeometry(), spPos = new Float32Array(SPN * 3), spSeed = []; for (let i = 0; i < SPN; i++) { const th = rnd() * 6.283, ph = rnd() * 3.14; spSeed.push([Math.cos(th) * Math.sin(ph), Math.cos(ph) * 0.7 + 0.3, Math.sin(th) * Math.sin(ph), rnd()]); }
+spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+const spark = new THREE.Points(spGeo, new THREE.PointsMaterial({ map: soft, size: 0.045, color: 0xffcf6a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); spark.frustumCulled = false; G.add(spark);
+// --- signature: a low work light behind him throws his shadow huge across the far brick wall ---
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const shadowLight = new THREE.Object3D(); // retired: the swinging work lamp casts the shadows now
+work.castShadow = true; work.shadow.mapSize.set(1024, 1024); work.shadow.bias = -0.0006; work.shadow.camera.near = 0.3; work.shadow.camera.far = 12;
+
+
+G.traverse((o) => { if (o.isMesh && o.material === wallMat) o.receiveShadow = true; }); floor.receiveShadow = true; hb.castShadow = true;
+// --- the figure: one silhouette per move, swapped by section ---
+const mk = (g) => { const h = makeHero(g); G.add(h.root); h.mixer.clipAction(h.clips.main).play(); return h; };
+const hWalk = mk(davidWalk), hGuard = mk(gBox), hPunch = mk(gPunch), hShadow = mk(gShadow);
+for (const h of [hWalk, hGuard, hPunch, hShadow]) h.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+for (const h of [hPunch, hShadow, hGuard]) h.clips.main.tracks = h.clips.main.tracks.filter((tr) => !/Hips\.position$/.test(tr.name) || true);
+const camG = new THREE.PerspectiveCamera(36, W / H, 0.05, 100);
+const A = G, camA = camG, B = null; // names the shared post block expects
+// ---------- post: bloom + anime grade, impact frame, speed lines, kaleidoscope ----------
+class OutlinedRender extends Pass {
+  constructor() { super(); this.needsSwap = false; this.scene = A; this.camera = camA; }
+  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); if (this.scene === B) r.render(this.scene, this.camera); else outline.render(this.scene, this.camera); } // B: no outlines (OutlineEffect drew a black hull around a light shaft)
+}
+const composer = new EffectComposer(renderer);
+const base = new OutlinedRender(); composer.addPass(base);
+// scrub NaN/Inf before bloom: one bad pixel spreads into black blocks through the bloom mips
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.,0.,0.,1.); gl_FragColor = clamp(c, 0., 64.); }` }));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.9, 0.55, 0.62); composer.addPass(bloom);
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uImpact: { value: 0 }, uSpeed: { value: 0 }, uKaleido: { value: 0 }, uWarp: { value: 0 }, uAspect: { value: W / H }, uTint: { value: new THREE.Vector3(1, 1, 1) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform float uT, uImpact, uSpeed, uKaleido, uWarp, uAspect; uniform vec3 uTint; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    vec2 kal(vec2 uv){ vec2 p = uv-.5; p.x*=uAspect; float a = atan(p.y,p.x), r = length(p);
+      float seg = 6.2831853/8.; a = mod(a + uT*.15, seg); a = abs(a - seg*.5);
+      vec2 q = vec2(cos(a),sin(a))*r; q.x/=uAspect; return q+.5; }
+    void main(){
+      vec2 uv = vUv;
+      // psychedelic warp: twirl that grows with distance from centre, plus a radial ripple pulsing on the beat
+      { vec2 q = uv - .5; q.x *= uAspect; float rr = length(q);
+        float wm = smoothstep(.1, .38, rr); // the centre (him) stays readable, the world bends
+        float ang = wm * (uWarp * 1.1 * rr * sin(uT * .7) + uWarp * .28 * sin(rr * 18. - uT * 5.));
+        q = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * q; q *= 1. + wm * uWarp * .04 * sin(rr * 30. - uT * 8.);
+        q.x /= uAspect; uv = mix(uv, q + .5, step(.001, uWarp)); }
+      vec2 p = uv-.5; p.x*=uAspect; float r = length(p);
+      // kaleidoscope folds the edges of frame; the centre (the man) stays whole
+      float km = uKaleido*smoothstep(.24,.48,r);
+      vec2 kuv = mix(uv, kal(uv), km);
+      vec3 c = texture2D(tDiffuse, kuv).rgb;
+      // chromatic split on impact
+      c.r = mix(c.r, texture2D(tDiffuse, kuv+vec2(.006,0)*uImpact).r, uImpact);
+      c.b = mix(c.b, texture2D(tDiffuse, kuv-vec2(.006,0)*uImpact).b, uImpact);
+      c *= uTint;
+      // anime grade: crush blacks, lift gold highlights
+      c = pow(c, vec3(1.08)); c = mix(c, c*vec3(1.06,1.0,.92), smoothstep(.45,1.,dot(c,vec3(.3,.59,.11))));
+      // radial speed lines (anime impact)
+      float ang = atan(p.y,p.x);
+      float lines = step(.86, h(vec2(floor(ang*90.), floor(uT*24.)))) * smoothstep(.22,.7,r);
+      // impact frame: two-tone ink/cream inversion
+      float L = dot(c, vec3(.3,.59,.11));
+      vec3 inked = mix(vec3(.96,.93,.84), vec3(.03,.025,.02), step(.32, L));
+      c = mix(c, inked, step(.5, uImpact));
+      c = mix(c, mix(c, vec3(1.,.9,.65), .85), lines*uSpeed);
+      c = mix(c, mix(c, vec3(.02), .9), lines*step(.5,uImpact));
+      // vignette + grain
+      c *= mix(1., smoothstep(1.05,.35,r), .65);
+      c += (h(uv*vec2(W_,H_)+uT)-.5)*.035;
+      gl_FragColor = vec4(c,1.);
+    }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)),
+});
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+
+
+// ================= timeline =================
+const D = MAP.down; // measured downbeats, chunk time
+const S1 = D[0], S2 = D[2], S3 = D[4], S3b = D[6], S4 = D[8], DUR = MAP.dur;
+const lerp3 = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+function show(h) { for (const x of [hWalk, hGuard, hPunch, hShadow]) x.root.visible = x === h; }
+function shotG(t) {
+  base.scene = G; base.camera = camG; renderer.toneMappingExposure = 1.6;
+  const low = env(t, 'low'), hi = env(t, 'hi');
+  bloom.strength = 0.75 + 0.45 * low; bloom.threshold = 0.62; bloom.radius = 0.5;
+  grade.uniforms.uTint.value.set(1.0, 0.98, 1.0); grade.uniforms.uKaleido.value = 0; grade.uniforms.uImpact.value = 0;
+  // the street's warp unwinds as we come through the door; the lamp flares out at the end into the next world
+  grade.uniforms.uWarp.value = 0.9 * Math.exp(-t * 5) + ease((t - (DUR - 0.8)) / 0.8) * 0.5;
+  winShader.uniforms.uT.value = t; shaftMat.uniforms.uGain.value = 1 + 0.4 * hi;
+  // the lamp swings (pendulum), harder after every punch
+  const swing = 0.16 * Math.sin(t * 2.6) + (t > S3 ? 0.08 * Math.sin(t * 5.2) * low : 0);
+  lampPivot.rotation.z = swing; lampPivot.rotation.x = 0.06 * Math.sin(t * 1.7);
+  lampPivot.rotation.z = swing * 1.8; // a wider swing so the shadows sweep across the floor
+  lampCone.material.uniforms.uGain.value = 0.8 + 0.9 * low; work.intensity = 480 + 260 * low;
+  // which move: walk in, guard up, work the bag, last bar shadow steps
+  let h; const zEnd = 0.0;
+  if (t < S2) { h = hWalk; const z = THREE.MathUtils.lerp(-6.5, zEnd, ease(t / S2 * 1.05)); h.root.position.set(0, 0, z); h.mixer.setTime(t * h.clips.main.duration / (BEAT * 2)); }
+  else if (t < S3) { h = hGuard; h.root.position.set(0, 0, zEnd); h.mixer.setTime((t - S2) * 0.9); }
+  else if (t < S4) { h = hPunch; h.root.position.set(0, 0, zEnd - 0.05); h.mixer.setTime(((t - S3) * 0.84) % h.clips.main.duration); }
+  else { h = hShadow; h.root.position.set(0, 0, zEnd - 0.1); h.mixer.setTime((t - S4) * 0.9); }
+  show(h); h.root.rotation.y = 0;
+  // the bag answers every beat in the punching section
+  let hit = 0; for (const b of MAP.beats) if (b <= t && b >= S3 && b < S4) hit = Math.max(hit, Math.exp(-(t - b) * 6));
+  heavy.rotation.x = -0.3 * hit - 0.06 * Math.sin(t * 2.1) * (t > S3 ? 1 : 0.2); heavy.position.z = BAG_Z + 0.06 * hit; heavy.rotation.z = 0.04 * Math.sin(t * 1.3);
+  for (let i = 0; i < spare.length; i++) spare[i].rotation.x = 0.03 * Math.sin(t * 0.9 + i);
+  // rings: launched on each beat from the bag face, expanding toward camera
+  const hitBeats = MAP.beats.filter((b) => b >= S3 && b < S4);
+  const isDown = (b) => MAP.down.some((d) => Math.abs(d - b) < 0.05);
+  rings.forEach((r, i) => { const b = hitBeats[hitBeats.length - 1 - i]; if (b === undefined) { r.visible = false; return; } const k = (t - b) / 0.9;
+    if (k < 0 || k > 1) { r.visible = false; return; } r.visible = true; r.position.set(0, 1.45, heavy.position.z - 0.36); r.lookAt(camG.position); const big = isDown(b); if (!big) { r.visible = false; return; } r.scale.setScalar(0.25 + ease(k) * 1.6); r.material.opacity = 0.9 * (1 - k) * (1 - k); });
+  // small gold sparks on the off-beats
+  let lastAny = -9; for (const b of hitBeats) if (b <= t) lastAny = b; const sk = t - lastAny;
+  for (let i = 0; i < SPN; i++) { const [dx, dy, dz, sp] = spSeed[i]; const r = sk * (2.2 + sp * 2); spPos.set([dx * r, 1.45 + dy * r - 2 * sk * sk, heavy.position.z - 0.36 + dz * r * 0.4 - sk], i * 3); }
+  spGeo.attributes.position.needsUpdate = true; spark.material.opacity = (t >= S3 && t < S4) ? 0.9 * Math.exp(-sk * 4) : 0;
+  grade.uniforms.uImpact.value = (t >= D[7] && t < D[7] + 2 / 24) ? 1 : 0; // ink impact frame on the hardest hit
+  // dust drift; chalk puff from the bag on hits
+  for (let i = 0; i < DN; i++) { const [x, y, z, s] = dSeed[i]; dPos.set([x + Math.sin(t * 0.3 + s * 20) * 0.25, (y + t * (0.04 + s * 0.06)) % (i < 800 ? 5.5 : RH), z + Math.cos(t * 0.25 + s * 17) * 0.2], i * 3); }
+  dGeo.attributes.position.needsUpdate = true;
+  let lastHit = -9; for (const b of hitBeats) if (b <= t) lastHit = b;
+  const pk = t - lastHit;
+  for (let i = 0; i < PN; i++) { const [x, y, z, s] = pSeed[i]; const r = pk * (0.8 + s); pPos.set([x * r, 1.45 + y * r * 0.6 + pk * 0.2, BAG_Z - 0.3 + z * r * 0.5 - pk * 0.3], i * 3); }
+  pGeo.attributes.position.needsUpdate = true; puff.material.opacity = 0.07 * Math.exp(-pk * 1.6) * (t >= S3 && t < S4 ? 1 : 0);
+  // speed lines on the two cuts in the punching section
+  grade.uniforms.uSpeed.value = (t >= S3 ? 0.6 * Math.exp(-(t - S3) * 7) : 0) + (t >= S3b ? 0.6 * Math.exp(-(t - S3b) * 7) : 0);
+  // camera, per section; cuts land on downbeats
+  const ph = h.root.position;
+  if (t < S2) { // tracking alongside him as he walks in from the door, low
+    const k = t / S2; camG.position.set(2.8 - k * 0.4, 1.0, ph.z + 1.2); camG.lookAt(ph.x - 0.3, 1.25, ph.z - 0.6); camG.fov = 40 - 4 * k;
+  } else if (t < S3) { // low push on the guard, lamp cone above
+    const k = ease((t - S2) / (S3 - S2)); camG.position.set(...lerp3([-1.8, 0.5, ph.z - 2.6], [-0.9, 0.7, ph.z - 1.6], k)); camG.lookAt(0.1, 1.45 + 0.2 * k, BAG_Z); camG.fov = 40 - 6 * k;
+  } else if (t < S3b) { // cut: orbit from three-quarter back, bag and lamp in frame
+    const k = (t - S3) / (S3b - S3); const a = 4.0 - k * 1.5; camG.position.set(Math.sin(a) * 2.9, 1.2 + 0.2 * Math.sin(k * 3), 0.3 + Math.cos(a) * 2.9); camG.lookAt(0, 1.4, 0.35); camG.fov = 38;
+  } else if (t >= D[7] && t < S4) { // the hero angle: low, in front, looking up past the jolting bag at him mid-punch
+    const k = ease((t - D[7]) / (S4 - D[7])); camG.position.set(0.75 - 0.2 * k, 0.45, BAG_Z + 1.9 - 0.3 * k); camG.lookAt(-0.05, 1.75, 0.0); camG.fov = 44 - 5 * k;
+  } else if (t < S4) { // cut: low wide, symmetrical, the lamp cone over him like a spotlight
+    const k = ease((t - S3b) / (S4 - S3b)); camG.position.set(-4.2 + 0.9 * k, 0.4, 0.45); camG.lookAt(0, 1.9 - 0.2 * k, 0.45); camG.fov = 44 - 6 * k;
+  } else { // last bar: push up into the lamp; its light carries into the next world
+    const k = ease((t - S4) / (DUR - S4)); camG.position.set(...lerp3([-0.5, 0.9, -2.8], [0.6, RH - 2.6, -2.0], k)); camG.lookAt(...lerp3([0, 1.8, BAG_Z], [0.0, RH - 1.6, RD / 2], k)); camG.fov = 40 - 8 * k; // rise past the lamp to the high window: its sky becomes the ridge's dawn
+    bloom.strength += 0.35 * k; renderer.toneMappingExposure = 1.35 + 0.2 * k * k;
+    lampCone.material.uniforms.uGain.value *= (1 - 0.85 * k); // the camera passes through the beam: thin it so it never floods the frame // flare capped: never a flat white frame
+  }
+  camG.updateProjectionMatrix();
+}
+window.META = { CUT: 99, END: DUR };
+window.DBG = window.DBG || {};
+window.renderAt = (t) => { bloom.enabled = !window.DBG.nobloom; grade.uniforms.uT.value = t; shotG(t); window.FX && window.FX.apply(t, grade.uniforms, bloom, renderer, base.camera); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.95); };
+window.FX = await setupFX(P);
+window.READY = true;
+</script></body></html>

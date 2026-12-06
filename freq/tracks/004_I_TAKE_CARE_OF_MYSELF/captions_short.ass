@@ -165,4 +165,6 @@ Dialogue: 1,0:02:47.11,0:02:48.07,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,20
 Dialogue: 1,0:02:48.07,0:02:49.03,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
 Dialogue: 1,0:02:49.03,0:02:49.99,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,0)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
 Dialogue: 1,0:02:49.99,0:02:50.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I look after {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
-Dialogue: 1,0:02:50.52,0:02:53.22,End,,0,0,0,,{\pos(540,1470)\blur1.5\fad(500,500)}I TAKE CARE\NOF MYSELF\N{\fs44\1c&H6AC4E9&\fsp18}NDCH FREQ 004
+Dialogue: 1,0:02:50.52,0:02:53.22,End,,0,0,0,,{\pos(540,820)\blur1.5\fad(500,500)}I TAKE CARE\NOF MYSELF\N{\fs44\1c&H6AC4E9&\fsp18}NDCH FREQ 004
+Dialogue: 1,0:02:51.89,0:02:53.17,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:53.17,0:02:53.32,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}All good
