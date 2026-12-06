@@ -78,3 +78,58 @@ slides and the operator on FIRE. Binding for every NDCH reel, art reel, FREQ and
 - **Checked in code, before the render.** `framing.py` replays the render's own camera path frame by frame
   against `framing.json` and stops the build with the slide, the element and the time it leaves. It doesn't move
   the camera itself; it names what to fix.
+
+## Rule 34: AMEA, the reasoning standard for every reel
+
+Owner asked 2026-12-06. Binding for every NDCH reel from the next concept on, and for FREQ, REALMS and art reels;
+it applies to whoever does the work (a Claude session, Claude Duet, ChatGPT, Perplexity). The full prompt, sections
+1 to 17, is in `docs/AMEA_v2.md`: paste it whole in front of any outside model, with the reel brief after TASK.
+Inside the hub, this rule is how AMEA applies to a reel.
+
+**1. Bring in the disciplines the reel needs, and only those.** A reel usually needs a philosopher or essayist
+(the idea), a screenwriter (the line), a director and cinematographer (CAMERA.md, rules 3 to 6), a sound designer
+(Suno prompt, mix, opening audio), a retention strategist (GROWTH_PLAYBOOK.md: hook, sends, saves) and the brand's
+keeper (palette, casting, presence, voice). Where two of them pull apart, the brief and the evidence decide, and the
+choice is written down.
+
+**2. Name the brief and what's underneath it.** The brief is what the owner typed. Underneath, every reel has the
+same aim: a stranger stops within the first 2 seconds, watches to the end, sends it to someone, and it beats the reel
+before it. The concept says how this reel does that, and what could undermine it: too on the nose, preachy,
+derivative, reading as the creator's own story, a revenge fantasy.
+
+**3. The house rules are the success criteria, as hard constraints.** Opening rule (lived moment or plain claim,
+first frame in motion), universal viewer, casting, presence (rule 5), camera (rule 3), light and movement (rule 4),
+framing (rule 6), captions, transitions chosen for each join, seamless loop, a beat after the last word, end title,
+no promises, voice (dark, gritty, motivational; never "the noise" or "the work" as crutches), render standard
+(clause 17). A good idea that breaks one goes back for a fix; it doesn't ship as an exception.
+
+**4. Facts come from the files.** Style ids, selection rules, durations, frame rates, voices and numbering are read
+from the hub (`engine/viral-reel-engine.json`, `docs/NUMBERING.md`, `docs/EXPRESS.md`), never from memory or an old
+JSON. A concept that cites a selection rule quotes the one the engine actually has. No made-up numbers or quotes in
+lines, captions or post copy.
+
+**5. Attack it before showing it.** Before a concept, script or prompt is presented, write the strongest objection a
+sharp critic would make, from a stranger scrolling, a rival channel or a film editor, and fix it. Put it next to the
+previous reel and say where this one is stronger. The maker's own score is a first pass (clause 16); the PR review by
+another session and the owner's merge are the verdict.
+
+**6. Don't stall.** A reversible creative choice gets the best reading, stated in one line, not a question. Ask only
+when a wrong guess would spend credits or can't be undone (Runway, paid generations, posting).
+
+**7. Show the deliverable first, then the check.** Every new concept JSON carries an `amea_review` block after
+`concept`:
+
+```json
+"amea_review": {
+  "disciplines": ["philosopher", "screenwriter", "director", "sound designer", "retention strategist"],
+  "brief": "what the owner asked",
+  "underlying_aim": "what the reel has to do for a stranger",
+  "house_rules_checked": ["opening", "casting", "presence", "camera", "light_movement", "framing", "captions", "transitions", "loop", "end", "voice"],
+  "strongest_objection": "the critic's best shot",
+  "fix": "what changed because of it",
+  "vs_previous_reel": "where this one is stronger",
+  "unverified": "what could not be checked yet, and why"
+}
+```
+
+Not yet enforced in code: today the block is checked in PR review. A missing or empty block is a review failure.
