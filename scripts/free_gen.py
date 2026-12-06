@@ -7,6 +7,8 @@ Engines (all open weights, all allow commercial use; see free-gen/README.md):
   music-ace    victor/ace-step-jam (ACE-Step v1)     (Apache-2.0)
   music-sao    artificialguybr/Stable-Audio-Open-Zero (Stability AI Community License: free under $1M revenue)
   image-flux   black-forest-labs/FLUX.1-schnell       (Apache-2.0)
+  image-outpaint fffiloni/diffusers-image-outpaint     (RealVisXL V5 Lightning + ControlNet Union SDXL: masked outpainting,
+                                                        the source pixels are kept; use it to extend 4:5 art to 9:16)
 
 Spaces run on ZeroGPU. Anonymous callers share a tiny quota, so set HF_TOKEN (a free Hugging Face
 account's read token) for a usable daily quota. A job that runs out of quota is recorded as failed
@@ -22,7 +24,7 @@ import sys
 import time
 import urllib.request
 
-from gradio_client import Client
+from gradio_client import Client, handle_file
 
 SPACES = {
     # ACE-Music/ACE-Step fails inside the Space (RepositoryNotFoundError) since the model repo moved orgs;
@@ -31,6 +33,7 @@ SPACES = {
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
+    "image-outpaint": "fffiloni/diffusers-image-outpaint",
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
@@ -67,6 +70,14 @@ def run_job(client, job):
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),
                              num_inference_steps=job.get("steps", 4), api_name="/infer")
+    elif engine == "image-outpaint":
+        # job["image"]: repo path of the source; it is fitted at full width and kept, only the new area is generated
+        res = client.predict(image=handle_file(job["image"]), width=job.get("width", 864), height=job.get("height", 1536),
+                             overlap_percentage=job.get("overlap", 5), num_inference_steps=job.get("steps", 12),
+                             resize_option="Full", custom_resize_percentage=100, prompt_input=job["prompt"],
+                             alignment=job.get("alignment", "Middle"), overlap_left=False, overlap_right=False,
+                             overlap_top=True, overlap_bottom=True, api_name="/infer")
+        return first_path(res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res)
     else:
         raise ValueError(f"unknown engine {engine}")
     return first_path(res)

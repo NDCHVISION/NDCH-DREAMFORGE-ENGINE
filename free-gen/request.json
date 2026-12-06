@@ -1,14 +1,61 @@
 {
-  "id": "spec-bm-circular-01",
-  "note": "Replace the flat-bed knitting shot in the Buck Mason Toughknit spec ad (6.1-8.4 s) with a circular knitting cylinder, rotated in HyperFrames.",
+  "id": "ascent-outpaint",
+  "note": "THE ASCENT slides extended 4:5 to 9:16 for the reel. Only the new bands are used; the approved slide is composited back pixel-exact (art/ascent/composite.py).",
   "jobs": [
     {
-      "name": "BM_circular_knit",
-      "engine": "image-flux",
+      "name": "ascent_01_carry_9x16",
+      "engine": "image-outpaint",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Overhead macro photograph looking straight down into an industrial circular knitting machine cylinder, a ring of hundreds of fine steel latch needles arranged in a perfect circle, thin white cotton yarn feeding in from spools above, fine-gauge white jersey fabric forming a seamless tube descending through the center, warm golden side light, shallow depth of field, textile mill, photorealistic, 9:16"
+      "image": "assets/artifacts/005_ASCENT_slide_01_carry.png",
+      "width": 864,
+      "height": 1536,
+      "overlap": 5,
+      "steps": 12,
+      "prompt": "above: towering dark obsidian hall walls rising into deep shadow, high carved arches with faint warm light; below: more worn obsidian stone stairs with thin gold seams falling into shadow, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+    },
+    {
+      "name": "ascent_02_pressure_9x16",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/005_ASCENT_slide_02_pressure.png",
+      "width": 864,
+      "height": 1536,
+      "overlap": 5,
+      "steps": 12,
+      "prompt": "above: vast dark stone compression chamber, carved columns, a narrow shaft of warm light from far above; below: massive dark stone foundation blocks and sills, faint gold edge light, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+    },
+    {
+      "name": "ascent_03_fire_9x16",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/005_ASCENT_slide_03_fire.png",
+      "width": 864,
+      "height": 1536,
+      "overlap": 5,
+      "steps": 12,
+      "prompt": "above: tall dark refinery chamber walls in shadow, the gold column rising into darkness; below: a deep crimson ember basin glow fading into black stone floor, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+    },
+    {
+      "name": "ascent_04_summit_9x16",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/005_ASCENT_slide_04_summit.png",
+      "width": 864,
+      "height": 1536,
+      "overlap": 5,
+      "steps": 12,
+      "prompt": "above: dark stormy sky, heavy drifting clouds, warm light breaking from the upper left; below: dark layered mountain ridges and mist, a weathered black stone retaining wall, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
+    },
+    {
+      "name": "ascent_05_crown_9x16",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/005_ASCENT_slide_05_crown.png",
+      "width": 864,
+      "height": 1536,
+      "overlap": 5,
+      "steps": 12,
+      "prompt": "above: dark overcast sky, light breaking from the upper right; below: polished wet black stone plateau floor reflecting warm light, black stone threshold blocks, worn black obsidian stone, antique gold seams, cinematic photoreal, dark gritty, film grain, no text, no people, no logo"
     }
   ]
 }
