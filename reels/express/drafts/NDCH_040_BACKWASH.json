@@ -1,0 +1,286 @@
+{
+  "reel_id": "NDCH_040_BACKWASH",
+  "posting_number": "034",
+  "episode_name": "BACKWASH",
+  "status": "draft",
+  "source_concept": "Owner's brief (2026-12-06): the group against one; one person standing in truth can defeat many, and the harder the many push against one who stands in righteousness, the more disaster falls on the group or the group is invalidated. Philosophical and poignant, not on the nose, a little psychedelic. The generator's reel_002 JSON for this brief (standing stone in a prismatic fractal tide) was the starting point; see adaptation_notes.",
+  "title_hook": "The whole room turned. You didn't.",
+  "concept": "A man stands at the very end of a long black stone breakwater as a storm sea comes at him in ranks, every crest splitting into mirrored, prismatic copies of itself like a crowd shoulder to shoulder. He doesn't move. A wave slams into the wall below him, rebounds, and smashes head-on into the wave behind it; both burst into a tower of gold spray and fall into each other. Wave after wave does the same, until the sea around him lies flat as glass. Far out, a new line of waves gathers.",
+  "theme": "The one who holds does not have to win the fight. A crowd's force aimed at something that will not move comes back on the crowd, and the harder it pushes, the more of it comes apart.",
+  "quote": "Push hard against what holds, and the force comes home.",
+  "core_metaphor": "Backwash and clapotis: a wave that hits a wall that will not give is thrown back into the waves behind it. The sea breaks itself on what holds.",
+  "emotional_arc": "isolation: everyone turned -> pressure: the crowd multiplies -> recognition: watch what the force does when it hits -> stillness: the sea calms around him -> command: hold, don't strike back",
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "One man in his forties, warm medium-brown skin, real skin texture with visible pores, a shaved head, a short beard flecked with grey, a long black wool overcoat soaked dark by spray, collar up. Same face and coat in every shot he appears in. Hands never in frame.",
+  "recurring_element": "the breaking wave: rising behind him in the hook, multiplied into the crowd in the build, thrown back into itself in the pivot, falling as gold spray around him, gathering again on the horizon at the end",
+  "material": "Storm sea at dusk: near-black water and sky, the low sun under the cloud deck lighting spray and crests gold (#C6A94F), bone (#F5F2EB) foam, crimson (#DC143C) only at the burst of spray in the low sun. Psychedelic layer on the sea only: crests repeat into mirrored, kaleidoscopic copies with thin prismatic oil-slick fringes on their edges. The man and the black stone stay clean, gold and bone, never prismatic. Never full black.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "A storm sea at close range: a heavy wave crashing against a stone sea wall, the hiss of spray, and under it the low roar of a large crowd blending into the surf until you can't tell which is which. Realistic, no music, no words.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film at dusk on a storm coast. A man in his forties with warm medium-brown skin, a shaved head and a short grey-flecked beard, in a long black wool overcoat, stands at the end of a long black stone breakwater while a storm sea comes at him; on the water only, wave crests repeat into mirrored kaleidoscopic copies with thin prismatic fringes. Near-black sea and sky, the low sun under the cloud deck lighting spray gold (#C6A94F), bone (#F5F2EB) foam, one warm light source per shot, fine film grain. Hands never in frame. No readable text, no other people.",
+  "segments": {
+    "hook": {
+      "text": "The whole room turned. You didn't.",
+      "visual": "Slow dolly push-in, already moving on the first frame, on an extreme close-up of his face: a man in his forties with warm medium-brown skin, a shaved head and a short grey-flecked beard, rim-lit gold from the left by the low sun under the storm cloud, spray blasting past the lens, his coat collar still rippling a beat after each gust passes; behind him, out of focus, a dark wave rears up, its crest splitting into mirrored prismatic copies of itself. His eyes stay steady on the lens, no flinch. Face in the upper third. Hands never in frame. No lettering."
+    },
+    "build": {
+      "text": "Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.",
+      "visual": "Slow crane pull-back and rise that eases out and settles high and wide: from the man, small and still at the very end of a long black stone breakwater, out over a storm sea where rank after rank of waves marches in toward him; each crest repeats into mirrored, kaleidoscopic copies of itself like a crowd standing shoulder to shoulder, thin prismatic oil-slick fringes on every edge, lit gold from below by the low sun under the cloud deck, foam still trailing off the crests after the camera comes to rest. One man only, very small. No lettering."
+    },
+    "pivot": {
+      "text": "Watch the sea. A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.",
+      "visual": "Locked camera, low and side-on at water level along the face of the black stone breakwater, the reel's one held shot: a dark wave draws back before it strikes, slams into the vertical wall, rebounds straight back out and meets the next incoming wave head-on; the two crests burst upward into one tower of spray lit gold and crimson by the low sun behind them, fractured into prismatic mirrored shards at its peak, and both waves fall into each other, foam still settling after the spray comes down. No people, no lettering."
+    },
+    "resolution": {
+      "text": "A crowd needs agreement to feel real. Truth needs no one. Push hard against what holds, and the force comes home.",
+      "visual": "Slow tilt up that eases in and comes to rest on his face: from his black boots planted on wet black stone, up the soaked overcoat, to his face in three-quarter view, backlit gold by the low sun; gold spray still falling around him after the wave is gone, and behind him the sea flattening as the waves break each other apart, the last prismatic fragments of the crests drifting in the air and folding away into light. He breathes once and stays square to the sea. Hands never in frame. No other people, no lettering."
+    },
+    "mobius_close": {
+      "text": "So hold. Don't strike back. Let it break on itself, like it did the day...",
+      "visual": "Slow crane rise and pull-back that eases out and settles wide: the man small and still at the end of the breakwater, the sea around him gone flat as glass and mirroring the gold dusk sky, prismatic rings still spreading outward across the still water from the foot of the wall, while far out on the horizon a new line of dark waves gathers itself under the low sun. One man only, far away, seen from behind. No lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    5,
+    14,
+    25,
+    37,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Follow the motion (crane up)",
+      "how": "The push-in on his face carries into the crane rising away from him, so the one becomes the small figure facing the whole sea; the crowd appears on 'Ten voices'."
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Push-dissolve",
+      "how": "The wide accelerates toward the foot of the breakwater in its last half second and dissolves into the low side-on shot of the wall: from the size of the crowd to what its force actually does."
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Light match",
+      "how": "The gold of the spray tower falling dissolves into the gold spray falling around him, the same low sun in both, landing on 'A crowd needs agreement'."
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'So hold', from his face to the calm sea and him small at the end of the wall."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Follow the motion (descent)",
+      "how": "The new waves gathering on the horizon carry the reel back to the wave rearing behind his face. Line seam: 'like it did the day...' -> 'The whole room turned. You didn't.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "slide_up",
+      "seconds": 0.6,
+      "note": "follow the motion: the push-in on his face carries up into the crane rising away from him"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "push-dissolve: the wide accelerates toward the foot of the wall and dissolves into the low side-on shot"
+    },
+    {
+      "after_clip": 3,
+      "type": "dissolve",
+      "seconds": 0.6,
+      "note": "light match: falling gold spray into the gold spray around him"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'So hold'"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      5
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "Watch the sea",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "and the force comes home",
+      "pause_seconds": 0.5,
+      "tempo": 0.92
+    },
+    {
+      "before": "So hold",
+      "pause_seconds": 0.6,
+      "tempo": 0.94
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.3,
+    "head_seconds": 0.4,
+    "tail_seconds": 1.2
+  },
+  "loop_audio": "seamless",
+  "loop_music_lift_db": 5,
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "THE FORCE COMES HOME"
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "BACKWASH - The Force Comes Home",
+    "style": "Dark psychedelic cinematic instrumental, 62 BPM, E Phrygian. Opens immediately on huge low frame drums hit like waves against stone, a long hiss of reversed cymbal after each, over a deep bowed-bass drone, no intro build. Around 0:06 a warped tape organ enters, slowly detuning and re-tuning, doubled by a ring-modulated echo that multiplies each phrase into overlapping copies. Around 0:15 the drums answer each other in two layers that collide off the beat. Around 0:25 everything drops to the drone and one sustained low organ note. Around 0:37 the drums return as one steady pulse, the echoes fall away, and the organ resolves to the root. Ends on the drone and one distant drum hit so it loops seamlessly. Heavy, hypnotic, grounded, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, duduk, bamboo flute, guitar, strings swell, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "distinct_from": {
+    "reel": "NDCH_039_HEARTWOOD (033, draft), NDCH_038_FREE_FALL (032), NDCH_037_SAME_IRON (031)",
+    "how": "HEARTWOOD says endure the crowd: stay rooted, keep growing, let them talk. BACKWASH says the crowd's force undoes itself on what holds, so it never uses roots, trees or 'rooted'. HEARTWOOD is rain on the ground at one tree, a woman, a bamboo flute in B minor; BACKWASH is a storm sea at a stone breakwater, a man in his forties, frame drums and a warped tape organ in E Phrygian, and the series' first psychedelic layer (prismatic, mirrored wave crests). FREE FALL was open sky and wind; SAME IRON a foundry. No express reel has used the sea."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "The one person in the meeting who wouldn't sign off on something wrong.",
+      "The kid in the family who told the truth everyone else was avoiding.",
+      "The new hire or student who reported what they saw and watched the room go cold.",
+      "Anyone who held a position online while the comments piled in."
+    ],
+    "made_to_be_sent": "The friend who is the only one standing on something right and is starting to wonder if the crowd is right because it's bigger.",
+    "changes_for_this_law": "No villain is named: 'the room' and 'the crowd' stay unspecified, and the one never attacks ('Don't strike back'), so it can't read as a revenge fantasy or as the creator's own dispute. 'Righteousness' became 'what holds' and 'truth': the reel shows it rather than claims it."
+  },
+  "highlight_words": [
+    "borrowed",
+    "home"
+  ],
+  "peak_words": [
+    "home"
+  ],
+  "caption": "034 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#Integrity",
+    "#Courage",
+    "#Philosophy",
+    "#Mindset"
+  ],
+  "adaptation_notes": [
+    "Style: the generator picked style_1_fractal and called it 'Priority 3: philosophical/truth concepts'. The engine has no such rule: 'mind' triggers style_3_hud at priority 3 and 'truth' style_6_obsidian at priority 6 (engine/viral-reel-engine.json). Neither applies: the express series runs one house look, Gilded Cinematic (CAMERA.md), and the psychedelic brief is met inside it with a prismatic, mirrored layer on the sea only.",
+    "Format: 24 fps from reel_002 replaced by the house 1080x1920 at 30 fps; the 1.0.0 scaffolding replaced by the express seed format; numbered engine 040, posted 034 (039/033 is HEARTWOOD).",
+    "The standing stone became a man standing at the end of a stone breakwater: people resonate better on this account, and rule 5 allows standing his ground. The stone stays as the breakwater.",
+    "Kept from reel_002: the theme, 'A crowd needs agreement to feel real. Truth needs no one.', 'Push hard against what is rooted, and the force comes home' (now 'what holds', since HEARTWOOD owns 'rooted'), the borrowed-certainty idea (alternate_a), the prismatic crowd / clean one split, and the tone guardrail (the one never attacks).",
+    "Hook rewritten: the opening rule wants a lived moment or plain claim of 8 words or fewer, so the reel opens on 'The whole room turned. You didn't.'"
+  ],
+  "amea_review": {
+    "disciplines": [
+      "philosopher",
+      "screenwriter",
+      "director and cinematographer",
+      "sound designer",
+      "retention strategist",
+      "brand keeper"
+    ],
+    "brief": "Group against one: one standing in truth defeats many, and the harder they push, the more the group undoes itself. Philosophical, poignant, a little psychedelic, not on the nose.",
+    "underlying_aim": "Someone who stood alone recognizes their moment in the first line, stays for the image of the sea breaking itself, and sends it to the person who is standing alone right now.",
+    "house_rules_checked": [
+      "opening",
+      "universal_viewer",
+      "casting",
+      "presence",
+      "camera",
+      "light_movement",
+      "framing",
+      "captions",
+      "transitions",
+      "loop",
+      "end",
+      "voice",
+      "no_promises"
+    ],
+    "strongest_objection": "Two ways it fails: as a smug 'they'll get what's coming' revenge fantasy, or as a near-repeat of HEARTWOOD, posted one reel earlier with a rooted tree against repeated voices.",
+    "fix": "The one never acts against the crowd ('Don't strike back'); the sea does it to itself, which is physics, not justice. No roots or trees, a different law (rebound, not endurance), a man in place of a woman, the sea in place of a tree, and a new sound world.",
+    "vs_previous_reel": "FREE FALL argued trust in your own preparation; BACKWASH has a visible mechanism the viewer can watch happen (one wave breaking the next), which is what makes a line worth sending, and it is the series' first psychedelic reel.",
+    "unverified": "Whether Runway gen4.5 renders the head-on wave collision (clip 3) and the mirrored crests (clips 2, 3) cleanly; the build plan calls for review of clips 2 and 3 before the rest are paid for. Clapotis is real (waves reflected off a vertical wall interfere with incoming ones); 'breaks the wave behind it' is the image, not a lab claim."
+  },
+  "stills_and_motion": {
+    "note": "DRAFT, nothing generated. Prompts for review before any credits are spent. Clips 2, 3, 4 at 10 s; 1 and 5 at 5 s = 40 s of image-to-video, about 480 credits, plus master and five stills at 2 variants, about 96 credits. Total about 580. Suggested order: stills, then clips 2 and 3 only (only_clips) to prove the psychedelic sea before the rest.",
+    "still_prompts": {
+      "master": "A storm coast at dusk from a low angle: a long black stone breakwater running out into a heaving near-black sea, dark storm cloud above, the low sun under the cloud deck lighting spray and wave crests gold (#C6A94F), bone-white (#F5F2EB) foam; on the water only, the crests repeat into mirrored kaleidoscopic copies of themselves with thin prismatic oil-slick fringes on their edges. One warm light source. Photoreal cinematography, fine film grain, 9:16. No people, no lettering.",
+      "1": "Extreme close-up on the breakwater of @master: a man in his forties with warm medium-brown skin, real skin texture with visible pores, a shaved head and a short beard flecked with grey, the collar of a soaked long black wool overcoat turned up at the bottom edge of the frame, spray beading on his skin, rim-lit gold from the left by the low sun, eyes steady into the lens. Behind him, out of focus, a dark wave rearing with a prismatic mirrored crest. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "2": "High wide view of @master: the man from @face, very small, standing still at the very end of the long black stone breakwater, facing a storm sea where rank after rank of waves marches toward him, each crest repeating into mirrored kaleidoscopic copies like a crowd shoulder to shoulder, thin prismatic fringes on every edge, lit gold from below by the low sun. One man only, very small. Photoreal aerial cinematography, fine grain. No lettering.",
+      "3": "Low side-on view at water level along the vertical face of the black stone breakwater of @master: a wave rebounding off the wall meets the next incoming wave head-on, and the two crests burst upward into one tower of spray lit gold and crimson (#DC143C) by the low sun behind, its peak fractured into prismatic mirrored shards. No people. Photoreal, fast shutter, fine grain. No lettering.",
+      "4": "The man from @face on the breakwater of @master: three-quarter view of his face and shoulders, backlit gold by the low sun, gold spray falling around him, the sea behind him flattening, prismatic fragments drifting in the air. Calm, square to the sea. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
+      "5": "High wide view from behind of @master after the storm: the man from @face small and still at the end of the black stone breakwater, the sea around him flat as glass mirroring the gold dusk sky, prismatic rings spreading across the still water from the foot of the wall, a new line of dark waves gathering on the far horizon under the low sun. One man only, far away. Photoreal, fine grain. No lettering."
+    },
+    "motion_prompts": {
+      "1": "Slow dolly push-in toward his face, already moving on the first frame: spray blasts past the lens, wind ripples his coat collar and it keeps rippling a beat after each gust, gold light from the low sun flickers across his skin; behind him the out-of-focus wave rears and its crest splits into mirrored prismatic copies. He does not flinch or blink away; his eyes stay on the lens. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "2": "Slow crane pull-back and rise, steady, already moving on the first frame, easing out and coming to rest high and wide: the waves march toward the breakwater in ranks, their crests repeating into mirrored kaleidoscopic copies that multiply and shimmer with prismatic fringes, foam still trailing off them as the camera settles. The man stays small and completely still at the end of the wall. The breakwater keeps its exact shape. Smooth, stable camera. No new people.",
+      "3": "Locked camera. The camera remains still. A dark wave draws back, then slams into the vertical stone wall, rebounds straight back out and collides head-on with the next incoming wave; the two crests burst upward into one tower of gold spray, its peak breaking into prismatic mirrored shards, then both waves collapse into each other and the foam keeps settling. The wall keeps its exact shape and never moves. No people.",
+      "4": "Slow tilt up, easing in and coming to rest on his face: gold spray keeps falling around him, the sea behind him flattens as the waves break each other apart, prismatic fragments drift and fold away into light. He breathes once, steady, and stays square to the sea; he does not raise his arms or turn away. His face keeps its shape and features in every frame. Hands never in frame. No new people.",
+      "5": "Slow crane rise and pull-back, steady, easing out and settling wide: the sea lies flat as glass around the breakwater, prismatic rings keep spreading slowly outward from the foot of the wall, and far out on the horizon a new line of dark waves slowly gathers itself. The man stays small and still at the end of the wall. The breakwater keeps its exact shape. Smooth, stable camera. One man only, no new people."
+    },
+    "risks": [
+      "Clips 2 and 3: the mirrored, kaleidoscopic crests are the reel's whole look and the hardest thing to get from Runway; review those two first (only_clips: 2,3) before paying for 1, 4 and 5.",
+      "Clip 3: a head-on wave collision may come out as one generic crash; the still sets the moment of impact so the motion only has to finish it.",
+      "Clips 1 and 4: face drift; sources capped at 5 s and 10 s as on FREE FALL.",
+      "No arcs anywhere: arcs morphed the castings on SAME IRON; every move is a push, crane, tilt or the one locked shot."
+    ]
+  },
+  "sound_events": [
+    {
+      "at_seconds": 20.0,
+      "prompt": "Two heavy ocean waves colliding head-on beside a stone sea wall: a deep thunderous clap of water on water, a tall burst of spray hissing upward, then a long fall of spray and foam. Realistic, close, no music, no voice.",
+      "duration_seconds": 3.0,
+      "gain_db": -7,
+      "fade_out_seconds": 1.2,
+      "note": "on 'breaks the wave behind it'; re-time to the word timings after the narration is generated"
+    }
+  ]
+}

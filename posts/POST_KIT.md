@@ -129,6 +129,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
+| 034 | [BACKWASH](#034--backwash) | draft |  | Fastnet Rock Lighthouse |
 
 ## 021 · FAITH
 
@@ -2010,6 +2011,144 @@ A label repeated in every review is still only a label. What you built over year
 
 ```text
 Rain falls past the face of a young woman with warm brown skin, her eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. She stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
+```
+
+## 034 · BACKWASH
+
+Status: draft · Engine: NDCH_040_BACKWASH
+
+Note: Draft copy for the seed in reels/express/drafts/NDCH_040_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+
+Location tag: `Fastnet Rock Lighthouse` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Fastnet Rock Lighthouse` → `Fastnet Lighthouse` → `Fastnet Rock` → `Cape Clear Island`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Ireland's Teardrop: one granite tower on a lone rock off the south-west coast, first lit in 1904, standing in the full force of the Atlantic, where every storm breaks on it and falls back into the sea.
+
+### YouTube
+
+**Title**
+
+```text
+034 | BACKWASH 🌊 #philosophy #motivation
+```
+
+**Description**
+
+```text
+The whole room turned. You didn't.
+
+Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.
+
+A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+—
+BACKWASH · 034 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy
+```
+
+**Pinned comment**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+034 | BACKWASH
+
+The whole room turned. You didn't.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+Push hard against what holds, and the force comes home.
+
+Send this to the one person in the room who didn't move. 💪
+
+—
+BACKWASH · 034 · NDCH Dreamforge
+
+#NDCH #Stoicism #Integrity #Courage #Philosophy
+```
+
+**First comment (pin it)**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+034| BACKWASH
+
+A crowd needs agreement to feel real. Truth needs no one.
+```
+
+**First comment (pin it)**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### Facebook
+
+**Title**
+
+```text
+BACKWASH · NDCH 034
+```
+
+**Description**
+
+```text
+The whole room turned. You didn't.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+Push hard against what holds, and the force comes home.
+
+#NDCH #Integrity #Courage
+```
+
+**First comment**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+034 | BACKWASH
+```
+
+**Post text**
+
+```text
+034 | BACKWASH
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+The person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.
+
+#NDCH #Leadership #Integrity
+```
+
+### Alt text
+
+```text
+Spray blasts past the face of a man in his forties with warm brown skin and a grey-flecked beard, his eyes steady, as a dark wave rises behind him. The camera rises to show him small at the end of a stone breakwater as wave after wave of a storm sea comes at him, their crests repeating into mirrored, shimmering copies. A wave hits the wall, rebounds and smashes into the next one, and both burst into a tower of gold spray. Gold spray falls around him as the sea goes flat. He stands alone on calm water while new waves gather on the horizon. It ends on the title BACKWASH.
 ```
 
 # NDCH FREQ
