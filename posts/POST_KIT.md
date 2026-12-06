@@ -18,11 +18,13 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
-| Sun, Dec 6, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Tue, Dec 8, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
+| Tue, Dec 8, 7:00 AM CT | Facebook | ARTIFACT 003 · RESONANCE | draft |
+| Tue, Dec 8, 7:00 AM CT | TikTok | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
 | Wed, Dec 9, 7:00 AM CT | YouTube | REALMS 001 · ABUNDANCE | draft |
 | Wed, Dec 9, 7:00 AM CT | Instagram | REALMS 001 · ABUNDANCE | draft |
@@ -3885,15 +3887,15 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 
 | # | Artifact | Status | Instagram | Location |
 | --- | --- | --- | --- | --- |
-| ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Sun, Dec 6, 7:00 AM CT | Ancient Theatre of Epidaurus |
+| ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Tue, Dec 8, 7:00 AM CT | Ancient Theatre of Epidaurus |
 
 ## ARTIFACT 003 · RESONANCE
 
-Status: draft · Instagram: Sun, Dec 6, 7:00 AM CT
+Status: draft · Instagram: Tue, Dec 8, 7:00 AM CT · Facebook: Tue, Dec 8, 7:00 AM CT · TikTok: Tue, Dec 8, 7:00 AM CT
 
-Note: Instagram carousel (5 stills, 1254x1254), set up Sat Dec 5 in the Instagram web composer for Sun Dec 6, 7:00 AM CT, AI label on; set status to scheduled once the owner confirms the Schedule click. Returns to the ARTIFACT 001 FREQUENCY tuning-fork style (the first artifacts drew the most engagement). Follows 031 SAME IRON on the grid. Images: assets/artifacts/003_RESONANCE_artifact_1..5_*.png. In the composer, the carousel showed the hall-of-arches still in slides 1 and 2 and no stone-cavern still; check the order in the Meta planner. First comment goes up within a minute of going live.
+Note: No public number or series title (Dec 5 decision: artifact numbering dropped, captions are the blurb alone; 003 is an internal file id only). Final five-slide carousel (1122x1402, 4:5), made in ChatGPT (NDCH_SYMBOLS_REALITY) and scored by its strict art-director review: 01 The Sovereign Note 9.5, 02 The Imperturbable 9.6, 03 The Answer 9.6, 04 The Architecture of Sound 9.6, 05 The Law of Resonance 9.7. Replaces the first tuning-fork set, which was never posted. Slot: Tue Dec 8, 7:00 AM CT, the one day next week with nothing on Instagram, Facebook or TikTok (LinkedIn only). Instagram as a carousel (AI label on), Facebook as a photo album, TikTok as a photo carousel. Images: assets/artifacts/003_RESONANCE_slide_01..05_*.png, in slide order. Emblems are ChatGPT renderings of the NDCH mark, not the official file. First comment within a minute of going live.
 
-Covers: `assets/artifacts/003_RESONANCE_artifact_1_tuning_fork_hall_of_arches.png`
+Covers: `assets/artifacts/003_RESONANCE_slide_01_the_sovereign_note_bronze_tuning_fork_crimson_abyss.png`
 
 Location tag: `Ancient Theatre of Epidaurus` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -3906,8 +3908,6 @@ Why: The theatre famous for its acoustics: a coin dropped on the stage carries t
 **Caption**
 
 ```text
-DREAMFORGE ARTIFACT 003: RESONANCE
-
 Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
 
 You don't chase what's meant for you. You hold your note.
@@ -3922,8 +3922,50 @@ What matches it answers. What doesn't was never yours.
 1 to 5: which one rings for you? 💪
 ```
 
+### TikTok
+
+**Caption**
+
+```text
+Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
+
+You don't chase what's meant for you. You hold your note.
+What matches it answers. What doesn't was never yours.
+```
+
+**First comment (pin it)**
+
+```text
+1 to 5: which one rings for you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+RESONANCE
+```
+
+**Description**
+
+```text
+Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
+
+You don't chase what's meant for you. You hold your note.
+What matches it answers. What doesn't was never yours.
+
+#NDCH #Frequency #Stoicism
+```
+
+**First comment**
+
+```text
+1 to 5: which one rings for you? 💪
+```
+
 ### Alt text
 
 ```text
-Five stills of one gilded tuning fork standing in a dark temple of black gold-veined marble and deep red velvet: under a hall of arches above sunken gold rings, on a stepped pedestal between columns, in a stone cavern on a velvet current, inside a frame of velvet waves, and above a dais rippling with gold. The NDCH emblem is set in the stone of each.
+Five scenes of a bronze tuning fork in a world of black stone and crimson velvet: rising from a whirlpool, standing on a stepped pedestal in a chasm, answered by a second fork across a misted canyon, crowned in a vast carved cavern under a shaft of light, and surrounded by smaller forks ringing with it. The NDCH emblem is set into the stone of each.
 ```
