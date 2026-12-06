@@ -1,12 +1,4 @@
-{
-  "id": "SPEC_BM_V2F",
-  "lines": [
-    {
-      "name": "N1_Eric_every",
-      "voice": "Eric",
-      "text": "Every Toughknit starts the same way.",
-      "stability": 0.55,
-      "style": 0.3
-    }
-  ]
-}
+{"id": "SPEC_BM_V2G", "lines": [
+  {"name": "N5_Eric_mohnton_sewn", "voice": "Eric", "text": "Cut and sewn in Mohnton.", "stability": 0.55, "style": 0.25},
+  {"name": "N5_Eric_mohnton_sewn_b", "voice": "Eric", "text": "Cut and sewn... in Mohnton.", "stability": 0.5, "style": 0.3}
+]}
