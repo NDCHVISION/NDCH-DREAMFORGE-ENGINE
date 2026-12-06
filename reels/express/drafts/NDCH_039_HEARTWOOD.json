@@ -222,7 +222,7 @@
     "Concept runtime 42 s and its ElevenLabs settings are superseded by the engine's anchored timing, voice holds and the 045 grid."
   ],
   "stills_and_motion": {
-    "note": "DRAFT, nothing generated. Prompts upgraded 2026-12-06 for review. Clips 2, 3, 4 at 10 s; 1 and 5 at 5 s = 40 s of image-to-video, about 480 credits, plus master and five stills at 2 variants, about 96 credits. Total about 580.",
+    "note": "Master approved: round A2 v1 (dark, backlit rain, gold sun), saved as refs/NDCH_039_master.jpg. Round B: clips 1-3 (~48 credits). Clip 4 from ChatGPT. Round C: clip 5 after the face is approved (~16 credits).",
     "still_prompts": {
       "master": "Tight 35mm shot of the base of one ancient oak trunk at dusk in heavy rain, the trunk filling most of the frame, no sky visible. A short section of old black wrought-iron railing with spear-tip finials emerges from the left of frame at knee height and ends inside the trunk: the bark has grown thick and swollen around the bars and closed over them, so three bars disappear into ridged lips of wood. Thin crimson rust (#DC143C) stains run down the bark below each bar. Deep wet fissures, thick dark roots, black puddles at the base. A low gold (#C6A94F) sun from behind the trunk backlights falling rain into bright gold and bone-white (#F5F2EB) streaks; everything else falls into near-black shadow (#1A1A1A). Dark, moody, low-key. No grass field, no path, no green, no blue sky, no daylight. Photoreal 35mm film still, soft haze, fine grain, 9:16. Nobody in frame. No lettering.",
       "1": "85mm extreme close-up under the oak of @master: a man in his mid-twenties, mixed heritage, warm medium-brown skin with real texture and visible pores, a close-trimmed short black beard, short dark hair in tight twists beaded with rain, water running from his temple down his cheekbone, eyes steady and fixed past the lens, jaw set. The turned-up collar of a dark charcoal wool overcoat at the bottom edge. Low gold sun from camera left lights one side of his face and a catchlight in his eyes; backlit rain falls as gold streaks in the soft foreground; the dark wet bark behind him melts into bokeh. Face in the upper third of the frame. Hands out of frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
@@ -257,7 +257,13 @@
     ],
     "lessons": [
       "Round A (2026-12-06): a wide, low-angle prompt with 'runs straight into the trunk' gave a sunny green landscape with the railing as a path leading to the tree. Frame the master tight on the trunk base, state no sky, no field, no path, and describe the bark closed over the bars."
-    ]
+    ],
+    "clip4_source": {
+      "tool": "ChatGPT image (free route)",
+      "why": "Two Runway master rounds would not draw iron grown into the trunk; the fence always sat beside or in front of the tree. Clip 4 carries the reel's idea, so it is made in ChatGPT and saved as reels/express/stills/approved/NDCH_039_clip04.jpg (1080x1920). Runway only animates it.",
+      "chatgpt_prompt": "Photoreal 9:16 vertical image, shot on a 35mm cinema camera at eye level, side view along the trunk of one ancient oak at dusk in heavy rain. An old black Victorian wrought-iron railing with spear-tip finials enters from the left edge of the frame at waist height and runs INTO the tree: the living bark has grown over it for a hundred years, swelling into thick rounded lips of wood that wrap around the top rail and three vertical bars and swallow them, so the iron disappears inside the trunk. Only the left half of the railing is still visible; the right half is buried in the wood. Thin crimson rust stains bleed down the bark beneath each bar. Rain streams through the deep bark fissures. A low gold sun grazes the bark from the right; the background falls into near-black shadow, with backlit gold rain streaks. Palette: near-black #1A1A1A, burnished gold #C6A94F, bone-white #F5F2EB, a little crimson #DC143C on the rust only. No sky, no grass field, no path, no people, no text. Dark, moody, low-key, fine film grain, shallow depth of field.",
+      "approval_test": "The railing must visibly enter the bark and be swallowed by it, with no part of the bars showing on the far side of the trunk."
+    }
   },
   "sound_events": [
     {
