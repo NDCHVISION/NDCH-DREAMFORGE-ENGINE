@@ -38,6 +38,7 @@ SPACES = {
     "image-openai": "openai/gpt-image-2",
     # Image to video, free on ZeroGPU (HF PRO quota). Wan 2.1 I2V 14B, 4-step fast version.
     "video-wan": "multimodalart/wan2-1-fast",
+    "video-ltx": "Lightricks/ltx-video-distilled",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
@@ -74,6 +75,15 @@ def run_job(client, job):
                              negative_prompt=job.get("negative", "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry"),
                              duration_seconds=job.get("seconds", 4), guidance_scale=job.get("guidance", 1.0),
                              steps=job.get("steps", 6), seed=seed or 0, randomize_seed=seed is None, api_name="/generate_video")
+        if isinstance(res, (list, tuple)) and isinstance(res[0], dict) and "video" in res[0]:
+            return res[0]["video"]
+    elif engine == "video-ltx":
+        from gradio_client import handle_file
+        res = client.predict(prompt=job["prompt"], negative_prompt=job.get("negative", "worst quality, inconsistent motion, blurry, jittery, distorted"),
+                             input_image_filepath=handle_file(job["image"]), input_video_filepath=None,
+                             height_ui=job.get("height", 1216), width_ui=job.get("width", 704), mode="image-to-video",
+                             duration_ui=job.get("seconds", 4), ui_frames_to_use=9, seed_ui=seed or 42, randomize_seed=seed is None,
+                             ui_guidance_scale=job.get("guidance", 1.0), improve_texture_flag=True, api_name="/image_to_video")
         if isinstance(res, (list, tuple)) and isinstance(res[0], dict) and "video" in res[0]:
             return res[0]["video"]
     elif engine == "image-flux":

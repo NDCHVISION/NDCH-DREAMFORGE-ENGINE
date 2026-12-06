@@ -1,24 +1,42 @@
 {
-  "id": "spec-pc-i2v-01",
+  "id": "spec-pc-i2v-02",
   "note": "Proper Cloth v5 -> 9.5: Wan 2.1 image-to-video on the two people stills (prompts approved by the user 2026-12-06).",
   "jobs": [
     {
-      "name": "PC_soho_i2v",
-      "engine": "video-wan",
-      "image": "free-gen/inputs/pc_soho.png",
+      "name": "PC_soho_ltx",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/pc_soho_704.png",
       "takes": 2,
       "seconds": 4,
-      "steps": 6,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, talking, walking backwards",
+      "prompt": "He walks steadily toward the camera along the cobblestone street, a slight natural arm swing below the frame, eyes glancing off to the side of the lens, shirt moving naturally with his stride; camera slowly tracks backward at walking pace; warm backlight, background softly drifting. No talking, no hand close-ups."
+    },
+    {
+      "name": "PC_roof_ltx",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/pc_roof_704.png",
+      "takes": 2,
+      "seconds": 4,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, talking",
+      "prompt": "He stands still with hands in his pockets, then turns his head slowly from the skyline toward the camera with a faint, easy smile; a light breeze moves his hair and shirt collar; camera slowly pushes in; city lights flicker on in the distance. No talking."
+    },
+    {
+      "name": "PC_soho_wan",
+      "engine": "video-wan",
+      "image": "free-gen/inputs/pc_soho_512.png",
+      "takes": 1,
+      "seconds": 3,
+      "steps": 4,
       "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
       "prompt": "He walks steadily toward the camera along the cobblestone street, a slight natural arm swing below the frame, eyes glancing off to the side of the lens, shirt moving naturally with his stride; camera slowly tracks backward at walking pace; warm backlight, background softly drifting. No talking, no hand close-ups."
     },
     {
-      "name": "PC_roof_i2v",
+      "name": "PC_roof_wan",
       "engine": "video-wan",
-      "image": "free-gen/inputs/pc_roof.png",
-      "takes": 2,
-      "seconds": 4,
-      "steps": 6,
+      "image": "free-gen/inputs/pc_roof_512.png",
+      "takes": 1,
+      "seconds": 3,
+      "steps": 4,
       "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
       "prompt": "He stands still with hands in his pockets, then turns his head slowly from the skyline toward the camera with a faint, easy smile; a light breeze moves his hair and shirt collar; camera slowly pushes in; city lights flicker on in the distance. No talking."
     }
