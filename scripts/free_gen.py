@@ -36,6 +36,8 @@ SPACES = {
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
     # Not free: OpenAI gpt-image-2 (same key as the FREQ covers), for realism FLUX can't reach. Cents per image.
     "image-openai": "openai/gpt-image-2",
+    # Image to video, free on ZeroGPU (HF PRO quota). Wan 2.1 I2V 14B, 4-step fast version.
+    "video-wan": "multimodalart/wan2-1-fast",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
@@ -65,6 +67,15 @@ def run_job(client, job):
         res = client.predict(prompt=job["prompt"], sampler_type_dropdown="dpmpp-3m-sde", seconds_total=seconds,
                              steps=job.get("steps", 100), cfg_scale=job.get("cfg", 7), sigma_min_slider=0.3,
                              sigma_max_slider=500, api_name="/generate_audio")
+    elif engine == "video-wan":
+        from gradio_client import handle_file
+        res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"],
+                             height=job.get("height", 896), width=job.get("width", 512),
+                             negative_prompt=job.get("negative", "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry"),
+                             duration_seconds=job.get("seconds", 4), guidance_scale=job.get("guidance", 1.0),
+                             steps=job.get("steps", 6), seed=seed or 0, randomize_seed=seed is None, api_name="/generate_video")
+        if isinstance(res, (list, tuple)) and isinstance(res[0], dict) and "video" in res[0]:
+            return res[0]["video"]
     elif engine == "image-flux":
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),

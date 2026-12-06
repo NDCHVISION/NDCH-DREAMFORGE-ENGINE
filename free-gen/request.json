@@ -1,38 +1,26 @@
 {
-  "id": "spec-pc-people-01",
-  "note": "Proper Cloth people-led rebuild: stills (free FLUX on HF PRO).",
+  "id": "spec-pc-i2v-01",
+  "note": "Proper Cloth v5 -> 9.5: Wan 2.1 image-to-video on the two people stills (prompts approved by the user 2026-12-06).",
   "jobs": [
     {
-      "name": "PC_rack",
-      "engine": "image-flux",
+      "name": "PC_soho_i2v",
+      "engine": "video-wan",
+      "image": "free-gen/inputs/pc_soho.png",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photograph, a long rack of identical white dress shirts on wooden hangers in a bright minimal menswear store, small blank white size tags hanging at each collar, rows receding into soft focus, soft window light, photorealistic, no people, no text, no logos"
+      "seconds": 4,
+      "steps": 6,
+      "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
+      "prompt": "He walks steadily toward the camera along the cobblestone street, a slight natural arm swing below the frame, eyes glancing off to the side of the lens, shirt moving naturally with his stride; camera slowly tracks backward at walking pace; warm backlight, background softly drifting. No talking, no hand close-ups."
     },
     {
-      "name": "PC_soho_walk",
-      "engine": "image-flux",
+      "name": "PC_roof_i2v",
+      "engine": "video-wan",
+      "image": "free-gen/inputs/pc_roof.png",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical 9:16 editorial photograph, chest-up, a confident racially ambiguous brown-skinned man in his early thirties with short dark hair and a trimmed beard walks toward the camera on a SoHo New York cobblestone street at golden hour, wearing a crisp light blue dress shirt that fits him perfectly through the shoulders and chest, top button open, arms relaxed at his sides below the frame line, warm backlight, cast-iron buildings softly blurred behind, 85mm lens, shallow depth of field, photorealistic, no text, no logos"
-    },
-    {
-      "name": "PC_rooftop",
-      "engine": "image-flux",
-      "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical 9:16 editorial photograph, waist-up, a South Asian man in his late twenties with wavy black hair stands on a Manhattan rooftop at dusk in three-quarter profile looking out at the skyline, wearing a tailored white dress shirt with a clean collar and a tapered waist tucked into navy trousers, both hands in his trouser pockets, city lights beginning to glow, warm rim light, 50mm lens, shallow depth of field, photorealistic, no text, no logos"
-    },
-    {
-      "name": "PC_box",
-      "engine": "image-flux",
-      "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photograph, a plain kraft cardboard shirt box with the lid off on a wooden apartment doormat beside a dark green front door, a neatly folded crisp white dress shirt inside under white tissue paper, soft morning light, photorealistic, no people, no text, no logos"
+      "seconds": 4,
+      "steps": 6,
+      "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
+      "prompt": "He stands still with hands in his pockets, then turns his head slowly from the skyline toward the camera with a faint, easy smile; a light breeze moves his hair and shirt collar; camera slowly pushes in; city lights flicker on in the distance. No talking."
     }
   ]
 }
