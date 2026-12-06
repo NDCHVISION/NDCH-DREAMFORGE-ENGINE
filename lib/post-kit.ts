@@ -92,7 +92,7 @@ const REQUIRED: Record<'reel' | 'freq' | 'realms' | 'artifact', readonly Platfor
   reel: PLATFORMS,
   freq: ['youtube', 'instagram'],
   realms: ['youtube', 'instagram', 'tiktok', 'facebook'],
-  /** Dreamforge artifacts: still images (single or carousel) on the Instagram grid; other platforms optional. */
+  /** Art posts (internal series 'artifact'): stills or carousels; the posting number is an internal id, never posted. */
   artifact: ['instagram'],
 };
 
@@ -340,7 +340,8 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
     errs.push(`${where}: youtube.title should start with "${n} | ${p.title}"`);
   const tt = p.platforms?.tiktok?.caption;
-  if (tt) {
+  // Artifacts carry no public number or title line: the caption is the blurb alone.
+  if (tt && p.series !== 'artifact') {
     const [head, blank, line, ...rest] = tt.split('\n');
     // FREQ (from 002) may add its signature close as a second line under the affirmation.
     const signed = p.series === 'freq' && rest.length === 1 && rest[0].includes(FREQ_SIGNATURE.close);
