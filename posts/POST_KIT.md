@@ -2015,9 +2015,9 @@ Rain falls past the face of a young woman with warm brown skin, her eyes steady.
 
 ## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_041_ANECHOIC
+Status: draft · Engine: NDCH_040_ANECHOIC
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_041_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Location tag: `Meteora` (Instagram, TikTok, Facebook, YouTube (Video location))
 

@@ -1,5 +1,5 @@
 {
-  "reel_id": "NDCH_041_ANECHOIC",
+  "reel_id": "NDCH_040_ANECHOIC",
   "posting_number": "034",
   "episode_name": "ANECHOIC",
   "status": "draft",
@@ -180,8 +180,8 @@
     "model": "v5"
   },
   "distinct_from": {
-    "reel": "NDCH_039_HEARTWOOD (033, draft), NDCH_040_BACKWASH (035, draft), NDCH_038_FREE_FALL (032)",
-    "how": "HEARTWOOD and BACKWASH are both about other people's voices pressing in; ANECHOIC has no 'they' at all: the others are simply gone, and the reel is about what you find when they are. It rhymes with HEARTWOOD on purpose (HEARTWOOD: 'An echo is loud because it has no source'; ANECHOIC: a room with no echo, where only the source is left) without repeating a line. Interior, man-made, one room, a man in his early thirties and a clean-shaven face, against HEARTWOOD's rain and tree and BACKWASH's storm sea and a man in his forties. Sound: a sub-bass heartbeat and mirrored glass harmonica in C sharp minor, against bamboo flute in B minor and frame drums with tape organ in E Phrygian. Posting before BACKWASH, ANECHOIC becomes the series' first psychedelic reel; BACKWASH's distinct_from says it is the first and needs one word changed."
+    "reel": "NDCH_039_HEARTWOOD (033, draft), NDCH_041_BACKWASH (035, draft), NDCH_038_FREE_FALL (032)",
+    "how": "HEARTWOOD and BACKWASH are both about other people's voices pressing in; ANECHOIC has no 'they' at all: the others are simply gone, and the reel is about what you find when they are. It rhymes with HEARTWOOD on purpose (HEARTWOOD: 'An echo is loud because it has no source'; ANECHOIC: a room with no echo, where only the source is left) without repeating a line. Interior, man-made, one room, a man in his early thirties and a clean-shaven face, against HEARTWOOD's rain and tree and BACKWASH's storm sea and a man in his forties. Sound: a sub-bass heartbeat and mirrored glass harmonica in C sharp minor, against bamboo flute in B minor and frame drums with tape organ in E Phrygian. Posting before BACKWASH, ANECHOIC is the series' first psychedelic reel."
   },
   "universal_viewer_check": {
     "test": "Could someone who knows nothing about the creator say every line about their own life?",
@@ -218,7 +218,7 @@
     "Style: the generator picked style_1_fractal by 'Priority 3 — inner-world / consciousness'. The express series has one house look (CAMERA.md), so the fractal is met as a psychedelic layer on the wedges only, as BACKWASH does on its sea; the man stays clean.",
     "The tiny silhouette became a man people can see: the people rules, and presence rule 5 (he walks in and walks out with purpose, and stands square at the centre). No dancing, no hands on the chest; the heartbeat lives in the room's light, never in a gesture.",
     "Cut for the voice rule: 'the noise you mistook for a self' ('noise' is on the banned-crutch list). Cut for distinctness: 'Stay in the dark' (HEARTWOOD and FREE FALL both lean on dark). Kept nearly whole: 'Unedited. Unapplauded. Finally audible.' and 'walk out as the one who stayed'.",
-    "Numbering: posted 034 takes engine NDCH_041, the next free engine number (NUMBERING.md: engine numbers are never reused and new seeds take the next one). BACKWASH holds engine 040 and posts 035, so engine and posted order cross here once. If you would rather keep them in step, swap the two engine numbers before either renders.",
+    "Numbering: posted 034 is engine NDCH_040 (engine = posted + 6 from 029 AXIOM on, NUMBERING.md; checked by production-rules.test.ts). BACKWASH, drafted first, moved to engine NDCH_041 to post as 035.",
     "Concept format (24 fps, 42 s, ElevenLabs Antoni at 0.88, Bebas Neue at 52 pt) is superseded by the house 1080x1920 at 30 fps, anchored narration on the 045 grid, voice holds and the caption law."
   ],
   "amea_review": {
