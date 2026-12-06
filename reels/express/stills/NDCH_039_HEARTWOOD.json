@@ -1,0 +1,73 @@
+{
+  "reel_id": "NDCH_039_HEARTWOOD",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "note": "033 HEARTWOOD. Round A: master plate (clip 0), 2 variants. Then save the chosen master as refs/NDCH_039_master.jpg; round B clip 1 (face); round C clips 2-5.",
+  "stills": [
+    {
+      "clip": 0,
+      "variants": 2,
+      "master": true,
+      "prompt": "Low-angle 24mm wide shot at dusk in steady rain: the foot of one colossal ancient oak, its trunk broader than a doorway, bark in deep wet fissures, thick buttress roots spreading into still black pools of rainwater. An old black Victorian wrought-iron railing with spear-tip finials runs straight into the trunk and vanishes inside it: thick rolls of bark have flowed over the bars and closed around them, thin crimson rust (#DC143C) bleeding down the bark beneath each bar. The low sun breaks under the storm cloud behind the tree and backlights the rain into fine gold (#C6A94F) and bone-white (#F5F2EB) streaks; one warm key from camera left, the rest falling to near-black (#1A1A1A). Silhouetted leaves only, no bright green, no blue sky. Photoreal 35mm film still, soft haze, fine grain, 9:16. Nobody in frame. No lettering."
+    },
+    {
+      "clip": 1,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_039_master.jpg"
+        }
+      ],
+      "prompt": "85mm extreme close-up under the oak of @master: a man in his mid-twenties, mixed heritage, warm medium-brown skin with real texture and visible pores, a close-trimmed short black beard, short dark hair in tight twists beaded with rain, water running from his temple down his cheekbone, eyes steady and fixed past the lens, jaw set. The turned-up collar of a dark charcoal wool overcoat at the bottom edge. Low gold sun from camera left lights one side of his face and a catchlight in his eyes; backlit rain falls as gold streaks in the soft foreground; the dark wet bark behind him melts into bokeh. Face in the upper third of the frame. Hands out of frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
+    },
+    {
+      "clip": 2,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_039_master.jpg"
+        }
+      ],
+      "prompt": "Straight-down overhead 50mm shot of a still black pool of rainwater cradled between thick wet oak roots from @master. The water mirrors a bright gap of gold (#C6A94F) sky, so every raindrop ring reads as a thin gold circle on black: five or six rings spreading and overlapping, the newest one at the exact centre of the frame. Wet roots frame the pool's edges in near-black. Nobody in frame. Photoreal, crisp, fine grain. No lettering."
+    },
+    {
+      "clip": 3,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_039_master.jpg"
+        }
+      ],
+      "prompt": "Straight-down overhead macro shot of the smooth sawn end of a great fallen oak limb lying among the roots of @master: hundreds of fine concentric growth rings, a dark heartwood core at the exact centre of the frame paling to golden sapwood toward the rough bark edge. Rain beads sit on the wood; low gold side light rakes across the surface so each ring catches a thin line of light. Near-black around the edge of the limb. Nobody in frame. Photoreal macro still life, fine grain. No lettering."
+    },
+    {
+      "clip": 4,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_039_master.jpg"
+        }
+      ],
+      "prompt": "35mm side view along the trunk of @master at eye level: the black Victorian wrought-iron railing enters from the left of frame and disappears into the oak, three bars and a spear-tip finial half buried, the bark swollen into thick lips that have rolled over the iron and sealed it in. Thin crimson rust stains run down the bark below each bar; rain streams through the fissures. Low gold sun grazes the bark from the right, leaving deep shadow in the folds. Nobody in frame. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
+    },
+    {
+      "clip": 5,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_039_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_039_face.jpg"
+        }
+      ],
+      "prompt": "High wide 24mm shot from behind and above: the man from @face, warm medium-brown skin, stands small and planted at the foot of the colossal oak of @master, back to the camera, shoulders square in his dark charcoal overcoat, the swallowed railing beside him. The rain is thinning into backlit gold streaks as the low sun breaks under the cloud and floods the trunk and the wet ground with warm light. The figure sits in the lower third, the tree rising to fill the frame. One man only, far away, from behind. Photoreal, soft haze, fine grain. No lettering."
+    }
+  ]
+}
