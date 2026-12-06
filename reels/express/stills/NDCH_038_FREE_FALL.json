@@ -2,7 +2,7 @@
   "reel_id": "NDCH_038_FREE_FALL",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "032 FREE FALL. Master = clip 0 v1, graded darker (near-black upper sky, gold vortex), saved as refs/NDCH_038_master.jpg. Round B: clip 1 face, saved next as refs/NDCH_038_face.jpg, then clips 2 to 5.",
+  "note": "032 FREE FALL. Master = clip 0 v1 graded. Face = clip 1 v1 (v2 had a floating head), saved as refs/NDCH_038_face.jpg and approved/NDCH_038_clip01.jpg. Round C: clips 2 to 5.",
   "stills": [
     {
       "clip": 0,
@@ -60,7 +60,7 @@
           "path": "reels/express/stills/refs/NDCH_038_face.jpg"
         }
       ],
-      "prompt": "The man from @face, deep brown skin, dark complexion, in the sky of @master: close-up of his face in profile against the gold-lit cloud, eyes closed, calm, the wind easing, harness strap and brass buckle at the bottom edge. Gold light along his profile, near-black sky. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
+      "prompt": "The man from @face, deep brown skin, dark complexion, in the sky of @master: close-up of his face in profile against the gold-lit cloud, eyes closed, calm, the wind easing, his neck and shoulders in the charcoal jumpsuit visible, harness strap and brass buckle at the bottom edge, never a floating head. Gold light along his profile, near-black sky. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
     },
     {
       "clip": 5,

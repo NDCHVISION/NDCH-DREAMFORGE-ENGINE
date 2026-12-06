@@ -1,3 +1,3 @@
 reels/express/stills/NDCH_038_FREE_FALL.json
-1
-FREE FALL round B: clip 1 face on the graded master, 2 variants (~16 credits)
+2,3,4,5
+FREE FALL round C: clips 2-5 on master + face, 2 variants each (~64 credits)
