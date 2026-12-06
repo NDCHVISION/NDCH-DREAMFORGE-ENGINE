@@ -38,6 +38,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 11, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | Facebook | FREQ 004 · I TAKE CARE OF MYSELF | draft |
+| Sun, Dec 13, 11:00 AM CT | YouTube | ARTIFACT 005 · ASCENT MOTION | draft |
+| Sun, Dec 13, 11:00 AM CT | Instagram | ARTIFACT 005 · ASCENT MOTION | draft |
+| Sun, Dec 13, 11:00 AM CT | TikTok | ARTIFACT 005 · ASCENT MOTION | draft |
+| Sun, Dec 13, 11:00 AM CT | Facebook | ARTIFACT 005 · ASCENT MOTION | draft |
 | Mon, Dec 14, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 14, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 14, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
@@ -3892,6 +3896,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | --- | --- | --- | --- | --- |
 | ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Tue, Dec 8, 7:00 AM CT | Ancient Theatre of Epidaurus |
 | ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | draft | Sun, Dec 6, 11:00 AM CT | Ancient Theatre of Epidaurus |
+| ARTIFACT 005 | [ASCENT MOTION](#artifact-005--ascent-motion) | draft | Sun, Dec 13, 11:00 AM CT | Mount Tai |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -4061,4 +4066,110 @@ Which fork's note hit you? 💪
 
 ```text
 A bronze tuning fork is struck in a world of black stone and crimson velvet; gold rings of sound spread, a far fork on a cliff answers an octave higher, a field of small forks rings one by one, and the NDCH emblem is struck to close. Captions: Strike one fork. The rest stay silent. What matches it answers. You don't chase it. You hold your note.
+```
+
+## ARTIFACT 005 · ASCENT MOTION
+
+Status: draft · YouTube: Sun, Dec 13, 11:00 AM CT · Instagram: Sun, Dec 13, 11:00 AM CT · TikTok: Sun, Dec 13, 11:00 AM CT · Facebook: Sun, Dec 13, 11:00 AM CT
+
+Note: 28 s 9:16 reel from the five ASCENT slides (art/ascent/, v1): depth parallax, a hit on every cut (Iron Center, 8 beats a slide), house narrator reading the line set in each slide, the official emblem and title on the end card, dissolving into the opening for the loop. Upload file: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_9x16_v1.mp4 (art/ascent/render/; 1080x1920, ~13.6 Mbps, -14.4 LUFS, -1.5 dBTP). Slot: Sun Dec 13, 11:00 AM CT, one week after RESONANCE MOTION in the same slot, the first day free on every channel. Reel only on every platform for now: the still carousel (assets/artifacts/005_ASCENT_slide_01..05) is held back to see how the reel does first. Slides scored 9.51 / 9.53 / 9.55 / 9.56 / 9.52 in ChatGPT (NDCH_SYMBOLS_REALITY) strict review; emblems are the official file composited in Python. First comment within a minute of going live.
+
+Covers: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`
+
+Location tag: `Mount Tai` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Mount Tai` → `Taishan, Tai'an, Shandong` → `Mount Tai Scenic Area`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The mountain climbed by 6,600 stone steps, cut and worn by everyone who carried themselves up it: the steps became the mountain's own path.
+
+### YouTube
+
+**Title**
+
+```text
+Make the Weight Part of Your Strength ⛰️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+Make the weight part of your strength. Hold your form. Change your limits. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
+
+Nothing up there is borrowed. You carried every piece of it.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+Which line are you carrying right now? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+Five scenes. One climb.
+
+Nothing up there is borrowed. You carried every piece of it.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Which line are you carrying right now? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. Nothing up there is borrowed. You carried every piece of it.
+```
+
+**First comment (pin it)**
+
+```text
+Which line are you carrying right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE ASCENT
+```
+
+**Description**
+
+```text
+Sound on.
+
+Five scenes. One climb.
+
+Nothing up there is borrowed. You carried every piece of it.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Which line are you carrying right now? 💪
+```
+
+### Alt text
+
+```text
+A man carries a gold-veined black monolith up a stone staircase; a gold core holds between two crushing stone masses; ore is refined to a gold column over an ember basin while a worker pulls a lever; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch into open space. Each scene carries its line: Make the weight part of your strength. Hold your form. Change your limits. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
 ```
