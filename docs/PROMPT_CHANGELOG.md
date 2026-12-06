@@ -2,6 +2,14 @@
 
 ---
 
+## 2026-12-06 — Rule 34: AMEA for every reel
+
+**Rule (creator directive):** the owner's AMEA prompt is the reasoning standard for every NDCH reel, FREQ, REALMS and art reel.
+
+- `docs/AMEA_v2.md`: now holds the full prompt, sections 1 to 12 verbatim plus the production clauses 13 to 17 and the TASK slot, ready to paste
+- `DIRECTION.md` rule 34: how AMEA applies to a reel, and the `amea_review` block every new concept JSON carries (checked in PR review, not yet in code)
+- `docs/SYSTEM_PROMPT_DREAMFORGE.md`: HOW YOU REASON points to rule 34
+
 ## 2026-10-28 — End title fades out by default
 
 **Rule (creator directive, from the 029 PRESENCE QC):** the end title fades out over the reel's last 0.5 s, so it doesn't pop off when the reel loops.
