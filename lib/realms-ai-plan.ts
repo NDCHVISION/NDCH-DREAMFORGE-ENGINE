@@ -18,7 +18,8 @@ export const AI_CLIP_RATIOS = ['720:1280', '1280:720'] as const;
 export const AI_CLIP_CREDITS_PER_SECOND: Record<AiClipModel, number> = { gen4_turbo: 5, 'gen4.5': 12 };
 export const AI_CLIP_PROMPT_MAX_CHARS = 1000;
 export const AI_CLIP_MAX_PER_PLAN = 24;
-const IMAGE_PATH = /^realms\/tracks\/[0-9]{3}_[A-Z0-9_]+\/ai\/[A-Za-z0-9_./-]+\.(png|jpe?g)$/;
+// REALMS tracks, and (since Dec 6, 2026) art reels: art/<name>/ai/ (e.g. THE ASCENT's figure clips)
+const IMAGE_PATH = /^(realms\/tracks\/[0-9]{3}_[A-Z0-9_]+|art\/[a-z0-9_-]+)\/ai\/[A-Za-z0-9_./-]+\.(png|jpe?g)$/;
 
 export interface AiClip {
   clip: number;
@@ -38,8 +39,8 @@ export interface AiClipPlan {
 export function parseAiClipPlan(raw: unknown): AiClipPlan {
   const p = raw as Partial<AiClipPlan>;
   if (!p || typeof p !== 'object') throw new Error('clip plan must be a JSON object');
-  if (typeof p.id !== 'string' || !/^REALMS_[0-9]{3}_[A-Za-z0-9_]+$/.test(p.id)) {
-    throw new Error('clip plan: id must look like REALMS_001_A');
+  if (typeof p.id !== 'string' || !/^(REALMS_[0-9]{3}|ART)_[A-Za-z0-9_]+$/.test(p.id)) {
+    throw new Error('clip plan: id must look like REALMS_001_A or ART_ASCENT');
   }
   if (!(AI_CLIP_MODELS as readonly string[]).includes(p.model as string)) {
     throw new Error(`clip plan: model must be one of ${AI_CLIP_MODELS.join(', ')}`);
@@ -55,7 +56,7 @@ export function parseAiClipPlan(raw: unknown): AiClipPlan {
     if (seen.has(c.clip)) throw new Error(`clip plan: clip ${c.clip} is listed twice`);
     seen.add(c.clip);
     if (typeof c.image !== 'string' || !IMAGE_PATH.test(c.image) || c.image.includes('..')) {
-      throw new Error(`clip plan: clip ${c.clip} image must be realms/tracks/<NNN_NAME>/ai/<file>.png|jpg`);
+      throw new Error(`clip plan: clip ${c.clip} image must be realms/tracks/<NNN_NAME>/ai/ or art/<name>/ai/<file>.png|jpg`);
     }
     if (typeof c.prompt !== 'string' || !c.prompt.trim()) throw new Error(`clip plan: clip ${c.clip} prompt is empty`);
     if (c.prompt.length > AI_CLIP_PROMPT_MAX_CHARS) {
