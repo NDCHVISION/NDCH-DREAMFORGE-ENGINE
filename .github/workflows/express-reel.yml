@@ -303,6 +303,13 @@ jobs:
         run: |
           ID="${{ steps.seed.outputs.reel_id }}"
           SEL="output/music_intelligence/$ID/selection_report.json"
+          # HyperFrames needs a browser. Without one named it downloads its own; the first CI run
+          # (038 FREE FALL) failed after 7 s, most likely there. The runner image ships Google Chrome,
+          # and naming it is how the end card renders outside CI.
+          for c in /usr/bin/google-chrome /usr/bin/google-chrome-stable /usr/bin/chromium-browser /usr/bin/chromium; do
+            if [ -x "$c" ]; then export PUPPETEER_EXECUTABLE_PATH="$c"; break; fi
+          done
+          echo "end-card browser: ${PUPPETEER_EXECUTABLE_PATH:-none found, HyperFrames will try to download one}"
           if npx tsx scripts/end-card.ts --video "/tmp/${ID}_FINAL.mp4" --seed "${{ steps.in.outputs.seed }}" \
                $( [ -f "$SEL" ] && echo --selection "$SEL" ) > /tmp/end-card.txt 2>&1; then
             STATUS="added"
@@ -310,8 +317,14 @@ jobs:
             STATUS="FAILED: released without it (the burned-in end title stays)"
             echo "::warning::End card failed; see the step log"
           fi
-          grep -E "^end card" /tmp/end-card.txt || tail -20 /tmp/end-card.txt
-          { echo "## End card: $STATUS"; echo '```'; grep -E "^end card" /tmp/end-card.txt || tail -5 /tmp/end-card.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$STATUS" = "added" ]; then
+            grep -E "^end card" /tmp/end-card.txt
+          else
+            # Show the real error: the first "end card:" line prints before the render, so grepping
+            # for it alone hid every failure (038 FREE FALL's log showed nothing).
+            grep -vE "hf-progress|Render:trace|█" /tmp/end-card.txt | tail -40
+          fi
+          { echo "## End card: $STATUS"; echo '```'; if [ "$STATUS" = "added" ]; then grep -E "^end card" /tmp/end-card.txt; else grep -vE "hf-progress|Render:trace|█" /tmp/end-card.txt | tail -12; fi; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       # Release standard (owner): H.264 1080x1920 at 10 Mbps+ or CRF <= 18, -14 +/- 1 LUFS, true peak <= -1 dBTP.
       # Re-encodes the final in place and fails the run if the encoded file still misses.
