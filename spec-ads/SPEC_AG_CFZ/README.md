@@ -23,3 +23,10 @@ Faces are never carried across shots (FLUX cannot keep identity), so each shot s
 
 ## Contacts (not yet contacted)
 Lauren Milroy Young (VP Marketing), Darcy Pollock (Sr Director Customer Acquisition & Retention), Daniel Replogle (Art Director); Press@american-giant.com (their published press address).
+
+## v2 (2026-12-06): 9.5 pass, all free
+- Cold open 0-0.62 s: flash of the porch laugh (a face on frame one), punch cut into the fleece on a synthesized metal-zipper sound.
+- LTX re-rolled at 736x1280 (Space max height 1280), 3 takes each; job site take 2 (faces camera, slow push-in, stable face), porch take 3 (the men turn to each other and laugh).
+- One grade across all shots in the post pass: colorbalance (navy shadows, warm highlights), contrast 1.04, saturation 0.94, then vignette + grain.
+- Porch ambience (birds), zipper hook; year ticks moved to 0.62 s; Eric line 1 at 0.75 s.
+- Music still the free ACE-Step bed: swap in a Suno Americana instrumental when the user drops one in (re-splice on the beat).

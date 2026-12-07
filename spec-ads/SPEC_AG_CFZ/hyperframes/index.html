@@ -35,13 +35,14 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0.00" data-duration="17.90" data-width="1080" data-height="1920">
+      <video id="s0" class="clip" style="z-index:8;transform-origin:42% 40%" src="assets/porch.mp4" muted data-start="0.00" data-duration="0.62" data-media-start="2.6" data-track-index="10"></video>
       <img id="s1" class="clip" style="transform-origin:45% 45%" src="assets/fleece.png" alt="" data-start="0.00" data-duration="4.15" data-track-index="0" />
-      <div id="years" class="clip" data-start="0.00" data-duration="3.75" data-track-index="9"><div id="ylabel">THE CLASSIC FULL ZIP</div><div id="ynum"></div></div>
+      <div id="years" class="clip" data-start="0.55" data-duration="3.20" data-track-index="9"><div id="ylabel">THE CLASSIC FULL ZIP</div><div id="ynum"></div></div>
       <img id="s2" class="clip" style="transform-origin:50% 35%" src="assets/cotton.png" alt="" data-start="3.60" data-duration="3.85" data-track-index="2" />
-      <video id="s3" class="clip" style="transform-origin:50% 30%" src="assets/jobsite.mp4" muted data-start="6.90" data-duration="3.70" data-media-start="0.0" data-track-index="3"></video>
+      <video id="s3" class="clip" style="transform-origin:50% 30%" src="assets/jobsite.mp4" muted data-start="6.90" data-duration="3.70" data-media-start="0.1" data-track-index="3"></video>
       <video id="s4" class="clip" style="transform-origin:42% 45%" src="assets/porch.mp4" muted data-start="10.25" data-duration="3.95" data-media-start="0.0" data-track-index="4"></video>
       <div id="scrim" class="clip" style="z-index:4;background:linear-gradient(to bottom,rgba(0,0,0,0) 52%,rgba(0,0,0,0.5) 72%,rgba(0,0,0,0.62) 86%,rgba(0,0,0,0.3) 100%)" data-start="0.00" data-duration="14.10" data-track-index="7"></div>
-      <div id="c1" class="clip cap" data-start="0.00" data-duration="3.65" data-track-index="1">Some things you buy once.</div>
+      <div id="c1" class="clip cap" data-start="0.62" data-duration="3.03" data-track-index="1">Some things you buy once.</div>
       <div id="c2" class="clip cap" data-start="4.05" data-duration="2.85" data-track-index="1">Grown in Carolina.<br/>Made in the USA.</div>
       <div id="c3" class="clip cap" data-start="7.45" data-duration="2.85" data-track-index="1">Made to be worn in,<br/>not out.</div>
       <div id="c4" class="clip cap" data-start="10.90" data-duration="2.95" data-track-index="1">Some get handed down.</div>
@@ -62,24 +63,25 @@
         const box = document.getElementById("ynum");
         for (let y = 2012; y <= 2026; y++) {
           const s = document.createElement("span"); s.textContent = y; box.appendChild(s);
-          const at = 0.15 + (y - 2012) * 0.17;
+          const at = 0.62 + (y - 2012) * 0.17;
           tl.set(s, { opacity: 1 }, at); if (y < 2026) tl.set(s, { opacity: 0 }, at + 0.17);
         }
       })();
       tl.fromTo("#years", { opacity: 1 }, { opacity: 0, duration: 0.35 }, 3.40);
-      tl.fromTo("#s1", { scale: 1.08 }, { scale: 1.0, duration: 3.6, ease: "none" }, 0.0);
+      tl.fromTo("#s0", { scale: 1.12 }, { scale: 1.16, duration: 0.62, ease: "none" }, 0.0);
+      tl.fromTo("#s1", { scale: 1.12 }, { scale: 1.0, duration: 3.0, ease: "power1.out" }, 0.6);
       // fleece -> cotton: texture match, the soft fleece dissolves into soft cotton
       tl.to("#s1", { scale: 0.96, duration: 0.55, ease: "power1.in" }, 3.60);
       tl.fromTo("#s2", { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1.1, duration: 0.55, ease: "sine.inOut" }, 3.60);
       tl.to("#s2", { scale: 1.0, duration: 3.30, ease: "none" }, 4.15);
       // cotton -> job site: light match on the sunrise
       tl.fromTo("#s3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.1, duration: 0.55, ease: "sine.inOut" }, 6.90);
-      tl.to("#s3", { scale: 1.16, duration: 3.15, ease: "none" }, 7.45);
+      tl.to("#s3", { scale: 1.12, duration: 3.15, ease: "none" }, 7.45);
       // job site -> porch: he looks across, the frame follows his look
       tl.fromTo("#s3", { xPercent: 0 }, { xPercent: -100, duration: 0.6, ease: "power3.inOut" }, 10.25);
       tl.fromTo("#s4", { xPercent: 100, scale: 1.03 }, { xPercent: 0, scale: 1.03, duration: 0.6, ease: "power3.inOut" }, 10.25);
       tl.to("#s4", { scale: 1.08, duration: 3.35, ease: "none" }, 10.85);
-      [["#c1",0.00],["#c2",4.05],["#c3",7.45],["#c4",10.90]].forEach(([s,t]) => tl.fromTo(s, { opacity: t === 0 ? 1 : 0, y: t === 0 ? 0 : 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
+      [["#c1",0.62],["#c2",4.05],["#c3",7.45],["#c4",10.90]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
       // porch -> title: warm dip
       tl.fromTo("#title", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 13.85);
       tl.fromTo("#t1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 14.15);
