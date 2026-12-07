@@ -235,6 +235,26 @@ export function nextLimitDb(limitDb: number, truePeakDb: number): number {
 }
 
 /**
+ * Next gain after a pass. The compressor and limiter give diminishing returns as the mix gets
+ * louder (039 HEARTWOOD: +3.8, +0.7, +0.3 dB of gain moved loudness 3.1, 0.4, 0.2 LU), so a
+ * one-to-one correction crawls and ran out of passes at -14.4 LUFS in CI. Once two passes exist,
+ * step by the measured slope (secant), clamped to 0.3..1 LU per dB; the first step assumes 1:1.
+ */
+export function nextGainDb(
+  gain: number,
+  lufs: number,
+  targetLufs: number,
+  prev?: { gain: number; lufs: number },
+): number {
+  let slope = 1;
+  if (prev && Math.abs(gain - prev.gain) > 0.05) {
+    slope = (lufs - prev.lufs) / (gain - prev.gain);
+    slope = Math.min(1, Math.max(0.3, slope));
+  }
+  return Math.round((gain + (targetLufs - lufs) / slope) * 100) / 100;
+}
+
+/**
  * Masters a video's audio to targetLufs with a true peak at or under -1 dBTP (video copied).
  * The house chain from the hand-scored reels (FRAMES, PARALLAX): a gentle compressor
  * (-22 dB, 3:1), gain, then an oversampled limiter. Each pass measures the ENCODED file:
@@ -249,7 +269,8 @@ export function masterLoudnessInPlace(videoPath: string, targetLufs: number): vo
   let limitDb = MASTER_LIMIT_START_DB;
   let after = { lufs: before, truePeakDb: 0 };
   let ok = false;
-  for (let pass = 0; pass < 6; pass++) {
+  let prev: { gain: number; lufs: number } | undefined;
+  for (let pass = 0; pass < 8; pass++) {
     execFileSync('ffmpeg', [
       '-v', 'error', '-y', '-i', videoPath, '-c:v', 'copy',
       '-af', `acompressor=threshold=-22dB:ratio=3:attack=5:release=90:makeup=1,volume=${gain.toFixed(2)}dB,aresample=192000,alimiter=limit=${Math.pow(10, limitDb / 20).toFixed(4)}:attack=1:release=60:level=false,aresample=48000`,
@@ -259,7 +280,11 @@ export function masterLoudnessInPlace(videoPath: string, targetLufs: number): vo
     const levelOk = Math.abs(after.lufs - targetLufs) <= 0.3;
     const peakOk = after.truePeakDb <= MASTER_TRUE_PEAK_MAX_DB;
     if (levelOk && peakOk) { ok = true; break; }
-    if (!levelOk) gain += targetLufs - after.lufs;
+    if (!levelOk) {
+      const next = nextGainDb(gain, after.lufs, targetLufs, prev);
+      prev = { gain, lufs: after.lufs };
+      gain = next;
+    }
     limitDb = nextLimitDb(limitDb, after.truePeakDb);
   }
   if (!ok) {
