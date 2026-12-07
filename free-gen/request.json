@@ -1,44 +1,46 @@
 {
-  "id": "spec-pc-i2v-02",
-  "note": "Proper Cloth v5 -> 9.5: Wan 2.1 image-to-video on the two people stills (prompts approved by the user 2026-12-06).",
+  "id": "spec-ag-01",
+  "note": "American Giant 'Worn in, not out.' stills (free FLUX, prompts approved 2026-12-06).",
   "jobs": [
     {
-      "name": "PC_soho_ltx",
-      "engine": "video-ltx",
-      "image": "free-gen/inputs/pc_soho_704.png",
+      "name": "AG_porch_father",
+      "engine": "image-flux",
       "takes": 2,
-      "seconds": 4,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, talking, walking backwards",
-      "prompt": "He walks steadily toward the camera along the cobblestone street, a slight natural arm swing below the frame, eyes glancing off to the side of the lens, shirt moving naturally with his stride; camera slowly tracks backward at walking pace; warm backlight, background softly drifting. No talking, no hand close-ups."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photo, chest-up, a brown-skinned man in his sixties with a short grey beard sits on a wooden porch at cold blue dawn, hood up on a faded navy heavyweight cotton full-zip hoodie with a metal zipper, both hands in the front pouch, breath visible in the cold air, warm porch light behind, 85mm, shallow depth of field, editorial photography, photorealistic, no text, no logos"
     },
     {
-      "name": "PC_roof_ltx",
-      "engine": "video-ltx",
-      "image": "free-gen/inputs/pc_roof_704.png",
+      "name": "AG_fleece_macro",
+      "engine": "image-flux",
       "takes": 2,
-      "seconds": 4,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, talking",
-      "prompt": "He stands still with hands in his pockets, then turns his head slowly from the skyline toward the camera with a faint, easy smile; a light breeze moves his hair and shirt collar; camera slowly pushes in; city lights flicker on in the distance. No talking."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical macro photo of thick navy cotton fleece, soft brushed loops and a metal zipper edge, warm side light, shallow depth of field, photorealistic, no text, no logos"
     },
     {
-      "name": "PC_soho_wan",
-      "engine": "video-wan",
-      "image": "free-gen/inputs/pc_soho_512.png",
-      "takes": 1,
-      "seconds": 3,
-      "steps": 4,
-      "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
-      "prompt": "He walks steadily toward the camera along the cobblestone street, a slight natural arm swing below the frame, eyes glancing off to the side of the lens, shirt moving naturally with his stride; camera slowly tracks backward at walking pace; warm backlight, background softly drifting. No talking, no hand close-ups."
+      "name": "AG_cotton_field",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photo of a North Carolina cotton field at sunrise, open white cotton bolls in the foreground, low mist over the rows, warm golden light, photorealistic, no people, no text"
     },
     {
-      "name": "PC_roof_wan",
-      "engine": "video-wan",
-      "image": "free-gen/inputs/pc_roof_512.png",
-      "takes": 1,
-      "seconds": 3,
-      "steps": 4,
-      "negative": "talking, mouth moving, extra fingers, deformed hands, distorted face, face changing, identity change, morphing, flicker, walking backwards, static, still picture, text, watermark, blurry",
-      "prompt": "He stands still with hands in his pockets, then turns his head slowly from the skyline toward the camera with a faint, easy smile; a light breeze moves his hair and shirt collar; camera slowly pushes in; city lights flicker on in the distance. No talking."
+      "name": "AG_jobsite_son",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photo, waist-up, a racially ambiguous man in his early thirties with short dark hair stands on a cold construction site at sunrise, hood up on a faded navy heavyweight full-zip hoodie with a metal zipper, both hands in the front pouch, steel beams softly blurred behind, breath visible, 50mm, shallow depth of field, editorial photography, photorealistic, no text, no logos"
+    },
+    {
+      "name": "AG_porch_both",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical photo, chest-up, an older grey-bearded brown-skinned man in his sixties and a racially ambiguous man in his thirties sit side by side on wooden porch steps at dawn, both wearing faded navy heavyweight full-zip hoodies, laughing at something off-camera, hands out of frame, warm porch light, 50mm, editorial photography, photorealistic, no text, no logos"
     }
   ]
 }
