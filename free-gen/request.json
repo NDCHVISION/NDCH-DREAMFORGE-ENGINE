@@ -1,46 +1,31 @@
 {
-  "id": "spec-ag-01",
-  "note": "American Giant 'Worn in, not out.' stills (free FLUX, prompts approved 2026-12-06).",
+  "id": "spec-ag-02",
+  "note": "American Giant: LTX motion for job site + porch (prompts approved 2026-12-06), ACE-Step bed.",
   "jobs": [
     {
-      "name": "AG_porch_father",
-      "engine": "image-flux",
+      "name": "AG_jobsite_ltx",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/ag_jobsite_son_704.png",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photo, chest-up, a brown-skinned man in his sixties with a short grey beard sits on a wooden porch at cold blue dawn, hood up on a faded navy heavyweight cotton full-zip hoodie with a metal zipper, both hands in the front pouch, breath visible in the cold air, warm porch light behind, 85mm, shallow depth of field, editorial photography, photorealistic, no text, no logos"
+      "seconds": 4,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands",
+      "prompt": "He stands in the cold morning with his hands in the hoodie pockets, breath steaming, then turns his head slowly to look across the site; a light wind moves the hood edge; camera slowly pushes in; steel beams and sunrise haze drift softly behind. No talking, no hands leaving the pockets."
     },
     {
-      "name": "AG_fleece_macro",
-      "engine": "image-flux",
+      "name": "AG_porch_ltx",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/ag_porch_both_704.png",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical macro photo of thick navy cotton fleece, soft brushed loops and a metal zipper edge, warm side light, shallow depth of field, photorealistic, no text, no logos"
+      "seconds": 4,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands",
+      "prompt": "The two men laugh together at something off-camera; the younger one leans back slightly and the older one shakes his head with a smile; warm porch light flickers gently; camera holds steady with a very slow push-in. No talking, mouths only laughing, hands stay still in their laps."
     },
     {
-      "name": "AG_cotton_field",
-      "engine": "image-flux",
+      "name": "AG_bed",
+      "engine": "music-ace",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photo of a North Carolina cotton field at sunrise, open white cotton bolls in the foreground, low mist over the rows, warm golden light, photorealistic, no people, no text"
-    },
-    {
-      "name": "AG_jobsite_son",
-      "engine": "image-flux",
-      "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photo, waist-up, a racially ambiguous man in his early thirties with short dark hair stands on a cold construction site at sunrise, hood up on a faded navy heavyweight full-zip hoodie with a metal zipper, both hands in the front pouch, steel beams softly blurred behind, breath visible, 50mm, shallow depth of field, editorial photography, photorealistic, no text, no logos"
-    },
-    {
-      "name": "AG_porch_both",
-      "engine": "image-flux",
-      "takes": 3,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photo, chest-up, an older grey-bearded brown-skinned man in his sixties and a racially ambiguous man in his thirties sit side by side on wooden porch steps at dawn, both wearing faded navy heavyweight full-zip hoodies, laughing at something off-camera, hands out of frame, warm porch light, 50mm, editorial photography, photorealistic, no text, no logos"
+      "seconds": 40,
+      "prompt": "warm americana instrumental, fingerpicked acoustic guitar, slow brushed drums, upright bass, subtle pedal steel, 78 bpm, hopeful, cinematic, clean ending"
     }
   ]
 }
