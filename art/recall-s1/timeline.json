@@ -1,0 +1,98 @@
+{
+ "beat": 0.4179728317659352,
+ "starts": [
+  0.0,
+  5.2057,
+  8.9674,
+  12.7292,
+  16.9089,
+  21.9246,
+  25.2684,
+  30.284,
+  36.1357,
+  41.1513
+ ],
+ "durs": [
+  5.2057,
+  3.7618,
+  3.7618,
+  4.1797,
+  5.0157,
+  3.3438,
+  5.0157,
+  5.8516,
+  5.0157,
+  3.3438
+ ],
+ "vo_at": [
+  0.088,
+  5.431,
+  9.1821,
+  12.9972,
+  17.2089,
+  22.1819,
+  25.4724,
+  30.584,
+  36.393,
+  41.43
+ ],
+ "vo": [
+  "vo/01_all_the_stories_belonged_to_the_sky_he_w.wav",
+  "vo/02_no_ladder_was_given_he_spun_one.wav",
+  "vo/03_the_sky_named_a_price_no_one_else_would_.wav",
+  "vo/04_some_stories_are_heavy_carry_them_anyway.wav",
+  "vo/05_the_clever_answer_cost_him_once_he_wove_.wav",
+  "vo/06_a_thread_hangs_true_when_nothing_pulls_i.wav",
+  "vo/07_panic_came_dressed_as_urgency_he_held_th.wav",
+  "vo/08_one_thread_then_the_next_then_the_whole_.wav",
+  "vo/09_remembering_was_never_looking_back_it_wa.wav",
+  "vo/10_what_story_are_you_carrying_forward.wav"
+ ],
+ "speech": [
+  [
+   0.032,
+   4.245
+  ],
+  [
+   0.075,
+   2.795
+  ],
+  [
+   0.085,
+   3.04
+  ],
+  [
+   0.032,
+   3.445
+  ],
+  [
+   0.0,
+   4.363
+  ],
+  [
+   0.043,
+   2.571
+  ],
+  [
+   0.096,
+   4.149
+  ],
+  [
+   0.0,
+   4.832
+  ],
+  [
+   0.043,
+   4.363
+  ],
+  [
+   0.021,
+   2.411
+  ]
+ ],
+ "end_card": 44.4951,
+ "join_at": 34.0458,
+ "join_to": 168.4407,
+ "chord": 178.89,
+ "total": 47.6951
+}

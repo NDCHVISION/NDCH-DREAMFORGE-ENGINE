@@ -1,0 +1,491 @@
+"""THE RECALL S1: 9:16 motion reel from the ten approved slides. Code only: no image or video generation in this
+file (the plates were extended by the free outpaint lane; any Wan figure clips are optional layers, see FIG).
+
+Each 9:16 plate (1242x2208: the slide pixel-exact in the middle, the outpainted world around it) is lifted into 2.5D
+with its Depth Anything V2 map and given its own camera and motion; the lines are set in the art, so the bands
+holding them (and the NDCH wordmark) are kept rigid and always fully inside the frame. Cuts land on the beat
+(timeline.json), and every join is made for its moment:
+
+  1>2 THRESHOLD>CLIMB    the camera whips up the thread: he went up anyway
+  2>3 CLIMB>PRICE        up the thread again, into the scale's chain
+  3>4 PRICE>CALABASH     the price is paid in gold: a flash off the scale
+  4>5 CALABASH>WRONG     the weight drops: a fall down the frame
+  5>6 WRONG>PLUMB        a held breath: the frame dips to black and comes back dead still
+  6>7 PLUMB>STORM        the stillness shatters into the storm's shards
+  7>8 STORM>WEB          the storm's spin winds down into the web
+  8>9 WEB>DAWN           match cut: the spider at the web's hub becomes the spider at the temple's hub
+  9>10 DAWN>TURN         the push through the doorway carries into the light
+  10>end                 dawn floods the frame, the emblem and the title land on the chord, and the end
+                         dissolves back into the opening frame for the loop
+
+usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of just that part)
+       python3 render.py --stills t1 t2 ...      (contact sheet stills.jpg)
+"""
+import json, math, subprocess, sys
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+W, H, FPS = 1080, 1920, 30
+PW, PH, SL, ST = 1242, 2208, 81, 429          # plate size; the slide's place in it
+FY0 = 144                                     # plate row of the frame's top when the camera is centred
+ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
+tl = json.load(open('timeline.json'))
+S, D, TOTAL, ENDC = tl['starts'], tl['durs'], tl['total'], tl['end_card']
+NS = 10
+YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
+
+# rigid bands (slide rows as fractions): the header and the line + wordmark
+BANDS = [(0.0, 0.065), (0.635, 0.83)]
+# the thread each slide hangs on (slide px polyline, drawn bottom to top so the light travels upward)
+THREAD = {0: [(661, 560), (675, 0)], 1: [(553, 900), (553, 0)], 2: [(540, 525), (540, 0)], 3: [(640, 900), (640, 0)],
+          4: [(470, 590), (1053, 498)], 5: [(540, 300), (540, 0)], 6: [(538, 300), (538, 0)], 8: [(535, 380), (535, 0)],
+          9: [(532, 410), (532, 0)]}
+SPIDER = [(405, 783), (513, 472), (540, 640), (486, 580), (405, 580), (540, 513), (535, 513), (532, 472), (535, 459), (532, 580)]
+# camera per slide: (y0 start, y0 end) frame-top offset into the plate's vertical room (0..288),
+# (z start, z end) push (window = frame / z; z <= 1.035 keeps the line and wordmark whole), parallax amp px
+CAM = [((280, 40), (1.0, 1.02), 12),      # THRESHOLD: from the floor up the thread
+       ((230, 20), (1.01, 1.025), 10),    # CLIMB: rising with him
+       ((150, 110), (1.0, 1.03), 9),      # PRICE: a slow push on the scale
+       ((40, 200), (1.025, 1.01), 9),     # CALABASH: the weight pulls the frame down
+       ((160, 175), (1.035, 1.0), 10),    # WRONG TURN: a slow pull back from the fork
+       ((144, 144), (1.0, 1.006), 0),     # PLUMB: dead still
+       ((144, 144), (1.02, 1.02), 7),     # STORM: shaken, then held
+       ((144, 150), (1.035, 1.0), 8),     # WEB: pull back as the web is laid
+       ((240, 270), (1.0, 1.035), 10),    # DAWN: push toward the door
+       ((150, 160), (1.0, 1.025), 8)]     # TURN: push in, into the light
+GOLD_LO = np.array([8, 70, 90]); GOLD_HI = np.array([32, 255, 255])
+
+
+def ease(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+def smooth_noise(seed, t, f=1.0):
+    r = np.random.default_rng(seed); ph = r.uniform(0, 6.28, 3); fr = f * np.array([1.0, 1.7, 2.9])
+    return float(sum(np.sin(2 * np.pi * fr[k] * t + ph[k]) / (k + 1) for k in range(3)) / 1.83)
+
+
+def band_mask(shape):
+    m = np.zeros(shape, np.float32)
+    for a, b in BANDS:
+        m[ST + int(a * 1350) - 10: ST + int(b * 1350) + 10, :] = 1
+    return m
+
+
+def polyline_fields(pts):
+    """distance to the thread and position along it (0 bottom .. 1 top), in plate px"""
+    P = [(x + SL, y + ST) for x, y in pts]
+    yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32)
+    best = np.full((PH, PW), 1e9, np.float32); u = np.zeros((PH, PW), np.float32)
+    seglen = [math.dist(P[k], P[k + 1]) for k in range(len(P) - 1)]; L = sum(seglen); acc = 0
+    for k in range(len(P) - 1):
+        (x0, y0), (x1, y1) = P[k], P[k + 1]; dx, dy = x1 - x0, y1 - y0; l2 = dx * dx + dy * dy
+        s = np.clip(((xx - x0) * dx + (yy - y0) * dy) / l2, 0, 1)
+        d = np.hypot(xx - (x0 + s * dx), yy - (y0 + s * dy))
+        upd = d < best; best[upd] = d[upd]; u[upd] = ((acc + s * seglen[k]) / L)[upd]; acc += seglen[k]
+    # extend past the slide top: the outpaint continues the thread upward
+    return best, u
+
+
+def load():
+    P = []
+    B = band_mask((PH, PW))
+    for i in range(NS):
+        E = cv2.imread(f'plates/plate{i + 1:02d}.png').astype(np.float32)
+        if i == 8:      # DAWN: the outpaint's open sky above the temple reads too bright at the frame's top: sink it
+            g = np.clip((np.arange(PH) - 230) / 260, 0, 1)[:, None, None] ** 1.5; E = E * (0.12 + 0.88 * g)
+        if i == 7:      # WEB: the outpaint's web arcs under the slide pull the eye down: quieter
+            g = np.clip((1820 - np.arange(PH)) / 160, 0, 1)[:, None, None]; E = E * (0.45 + 0.55 * g)
+        Dm = np.load(f'plates/pdepth{i + 1:02d}.npy')
+        Dm = cv2.GaussianBlur(Dm, (0, 0), 3)
+        Bs = cv2.GaussianBlur(B, (0, 0), 14)
+        Dm = Dm * (1 - Bs) + 0.5 * Bs                        # the lettering stays rigid
+        hsv = cv2.cvtColor(E.astype(np.uint8), cv2.COLOR_BGR2HSV)
+        gold = cv2.inRange(hsv, GOLD_LO, GOLD_HI).astype(np.float32) / 255
+        gold = cv2.GaussianBlur(gold, (0, 0), 1.2) * (1 - Bs)
+        d = dict(E=E, D=Dm.astype(np.float32), gold=gold)
+        if i in THREAD:
+            dist, u = polyline_fields(THREAD[i])
+            d['thr'] = np.clip(1 - dist / 9, 0, 1) * np.clip(gold * 2.5, 0, 1); d['thr_u'] = u
+        P.append(d)
+    # WEB: the web laid strand by strand: a copy with the web taken out, and each pixel's angle around the hub
+    E = P[7]['E']; hsv = cv2.cvtColor(E.astype(np.uint8), cv2.COLOR_BGR2HSV)
+    web = cv2.inRange(hsv, np.array([8, 40, 45]), np.array([34, 255, 255]))
+    cx, cy = SPIDER[7][0] + SL, SPIDER[7][1] + ST
+    yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32)
+    r = np.hypot(xx - cx, yy - cy)
+    keep = (r < 95).astype(np.uint8) * 255                   # the spider himself stays
+    bandm = (cv2.GaussianBlur(B, (0, 0), 6) > 0.02).astype(np.uint8) * 255
+    hole = cv2.dilate(cv2.bitwise_and(web, cv2.bitwise_not(cv2.bitwise_or(keep, bandm))), np.ones((5, 5), np.uint8))
+    P[7]['noweb'] = cv2.inpaint(E.astype(np.uint8), hole, 4, cv2.INPAINT_TELEA).astype(np.float32)
+    P[7]['ang'] = (np.arctan2(xx - cx, -(yy - cy)) % (2 * np.pi)) / (2 * np.pi)   # 0 straight up, clockwise
+    P[7]['r'] = r
+    return P
+
+
+# ------------------------------------------------------------------ camera
+def view(P, i, tau, extra=(0.0, 0.0, 1.0), par=None):
+    """render slide i at local time fraction tau. extra = (dx, dy, dz) for transitions (frame px, zoom mult)"""
+    (y0a, y0b), (za, zb), amp = CAM[i]
+    e = ease(tau) if i else (tau * (2 - tau) if tau < 1 else 1.0)   # the opening is already moving on frame one
+    z = (za + (zb - za) * e) * extra[2]
+    y0 = y0a + (y0b - y0a) * e
+    cx = PW / 2 + extra[0]
+    cy = y0 + H / 2 + extra[1]
+    if i == 6:                                             # STORM: shaken, then he holds and the frame steadies
+        sh = 9 * max(0.0, 1 - max(0.0, tau - 0.45) / 0.3)
+        t = tau * D[6]
+        cx += sh * smooth_noise(1, t, 2.3); cy += sh * smooth_noise(2, t, 2.1)
+    sx = XX / z + (cx - W / (2 * z)); sy = YY / z + (cy - H / (2 * z))
+    d = P[i]
+    if amp:
+        Dv = cv2.remap(d['D'], sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        ph = (e - 0.5) * 2 if par is None else par
+        sx = sx + amp * (Dv - 0.5) * ph * 1.0
+        sy = sy + amp * 0.7 * (Dv - 0.5) * ph
+    src = d['E']
+    if i == 7: src = web_layer(d, tau)
+    lay = effects(d, i, tau, src)
+    return cv2.remap(lay, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+# ------------------------------------------------------------------ per-slide life
+def web_layer(d, tau):
+    """THE WEB: 'One thread. Then the next. Then the whole sky.' Spokes are laid one at a time, clockwise from
+    straight up, over the line; then the whole web brightens."""
+    t = tau * D[7]
+    a0 = tl['vo_at'][7] + tl['speech'][7][0] - S[7]; a1 = tl['vo_at'][7] + tl['speech'][7][1] - S[7]
+    f = np.clip((t - a0 + 0.15) / (a1 - a0), 0, 1.0)
+    n = 12
+    k = d['ang'] * n
+    sector = np.floor(k)
+    reveal = np.clip((f * n - sector) / 0.6, 0, 1)                         # each sector takes ~0.6 of its slot
+    reveal = np.where(d['r'] < 120, 1.0, reveal).astype(np.float32)        # the hub is there from the start
+    out = d['noweb'] + (d['E'] - d['noweb']) * reveal[..., None]
+    edge = np.clip(1 - abs(f * n - k - 0.0) * 1.5, 0, 1) * (f < 1) * np.clip(d['r'] / 300, 0, 1)
+    glint = (d['E'] - d['noweb']).clip(0, 255).mean(2) / 255 * edge * reveal
+    out = out + glint[..., None] * np.array([120, 200, 255], np.float32) * 1.4
+    if f >= 1:                                                             # the whole sky: the web breathes once
+        b = math.sin(min(1.0, (t - a1 + 0.15) / 1.2) * math.pi) * 0.35
+        out = out + (d['E'] - d['noweb']).clip(0, 255) * b
+    return out
+
+
+def effects(d, i, tau, src):
+    t = tau * D[i]
+    out = src.copy() if src is d['E'] else src
+    # light running up the thread
+    if 'thr' in d:
+        speed = 0.75 if i in (0, 1, 3) else 0.45
+        ph = (t * speed) % 1.0 if i != 5 else 0.5 + 0.5 * math.sin(t * 1.1)
+        if i == 5:                                     # PLUMB: no travel, the thread simply holds its light
+            pulse = 0.35 + 0.15 * math.sin(t * 2.2)
+            out = out + (d['thr'] * pulse)[..., None] * np.array([90, 170, 230], np.float32)
+        else:
+            band = np.exp(-((d['thr_u'] - ph) / 0.06) ** 2)
+            out = out + (d['thr'] * band * 1.3)[..., None] * np.array([110, 190, 255], np.float32)
+    # the gold breathes with the counting figure (one swell per two beats), very lightly
+    swell = 0.5 + 0.5 * math.cos(2 * math.pi * (S[i] + t) / (2 * tl['beat']))
+    out = out + (d['gold'] * 0.10 * swell)[..., None] * out
+    if i == 8:                                         # DAWN: the light grows through the door
+        out = dawn(out, d, t / D[8], (589 + SL, 702 + ST), 0.15, 0.55)
+    if i == 9:
+        out = dawn(out, d, t / D[9], (532 + SL, 600 + ST), 0.35, 0.8)
+    return out
+
+
+_rays = {}
+
+
+def dawn(out, d, f, c, a, b):
+    key = c
+    if key not in _rays:
+        yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32)
+        ang = np.arctan2(yy - c[1], xx - c[0]); r = np.hypot(xx - c[0], yy - c[1])
+        rays = 0.6 + 0.4 * (np.sin(ang * 23) * 0.5 + np.sin(ang * 37 + 1) * 0.3 + np.sin(ang * 11 + 2) * 0.2)
+        _rays[key] = (rays, np.exp(-r / 520), ang)
+    rays, fall, ang = _rays[key]
+    warm = cv2.cvtColor(np.clip(d['E'], 0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+    k = (a + (b - a) * ease(f)) * fall * (0.35 + rays) * (0.25 + warm)
+    k = k * (1 - band_cache())
+    return out + k[..., None] * np.array([70, 150, 235], np.float32)
+
+
+_bc = []
+
+
+def band_cache():
+    if not _bc: _bc.append(cv2.GaussianBlur(band_mask((PH, PW)), (0, 0), 12))
+    return _bc[0]
+
+
+# ------------------------------------------------------------------ overlays in frame space
+_motes = np.random.default_rng(3).uniform(0, 1, (70, 5))
+
+
+def motes(img, t, k=1.0):
+    """gold dust drifting up through the dark, in three depths"""
+    for x, y, z, s, p in _motes:
+        depth = 0.3 + z
+        px = (x * W + 30 * math.sin(t * 0.4 + p * 6)) % W
+        py = (y * H - t * 40 * depth) % H
+        r = 1.0 + 2.2 * z
+        a = (0.25 + 0.5 * z) * (0.5 + 0.5 * math.sin(t * (1 + s) + p * 6)) * k
+        if a < 0.05: continue
+        x0, y0 = int(px) - 8, int(py) - 8
+        if x0 < 0 or y0 < 0 or x0 + 16 >= W or y0 + 16 >= H: continue
+        g = np.exp(-((np.arange(16)[None] - 8) ** 2 + (np.arange(16)[:, None] - 8) ** 2) / (2 * r * r))
+        img[y0:y0 + 16, x0:x0 + 16] += (g * a)[..., None] * np.array([90, 180, 245], np.float32)
+    return img
+
+
+_shards = None
+
+
+def shards(img, tau, spider_xy):
+    """THE STORM: obsidian shards whip past round him; they never cross the line, and thin out as he holds"""
+    global _shards
+    rng = np.random.default_rng(11)
+    if _shards is None:
+        _shards = []
+        for _ in range(34):
+            n = rng.integers(3, 6); rad = rng.uniform(34, 120)
+            pts = np.array([[math.cos(a) * rad * rng.uniform(0.5, 1.3), math.sin(a) * rad * rng.uniform(0.3, 1.0)]
+                            for a in np.sort(rng.uniform(0, 2 * np.pi, n))], np.float32)
+            _shards.append(dict(pts=pts, R=rng.uniform(280, 760), a0=rng.uniform(0, 2 * np.pi), w=rng.uniform(1.6, 3.2),
+                                rot=rng.uniform(-5, 5), z=rng.uniform(0.5, 1.3), dy=rng.uniform(-0.35, 0.35)))
+    t = tau * D[6]
+    calm = np.clip(1 - (tau - 0.5) / 0.35, 0.12, 1)
+    layer = np.zeros_like(img); alpha = np.zeros(img.shape[:2], np.float32)
+    cx, cy = spider_xy
+    for k, s in enumerate(_shards):
+        if k / len(_shards) > calm: continue
+        a = s['a0'] + s['w'] * t
+        x = cx + math.cos(a) * s['R']; y = cy + math.sin(a) * s['R'] * 0.55 + s['dy'] * s['R']
+        if math.hypot(x - cx, y - cy) < 170: continue
+        th = s['rot'] * t; c, si = math.cos(th), math.sin(th)
+        p = (s['pts'] @ np.array([[c, si], [-si, c]], np.float32)) * s['z'] + [x, y]
+        trail = np.array([-math.sin(a), math.cos(a) * 0.55]) * s['w'] * s['R'] / FPS * 2.2
+        for j, f in enumerate((0.2, 0.35, 0.55, 1.0)):     # a motion trail behind each shard, the shard itself last
+            q = (p - trail * (3 - j) * 0.7).astype(np.int32)
+            cv2.fillPoly(layer, [q], (12, 11, 13), cv2.LINE_AA)
+            cv2.fillPoly(alpha, [q], f * 0.95, cv2.LINE_AA)
+        # one lit edge, the side that faces the gold light at his centre
+        mid = p.mean(0); k = int(np.argmin(np.linalg.norm(p - [cx, cy], axis=1)))
+        e2 = np.array([p[k - 1], p[k], p[(k + 1) % len(p)]], np.int32)
+        cv2.polylines(layer, [e2], False, (70, 150, 215), 2, cv2.LINE_AA)
+    alpha = cv2.GaussianBlur(alpha, (0, 0), 1.6); layer = cv2.GaussianBlur(layer, (0, 0), 0.8)
+    fb = frame_band()
+    alpha *= (1 - fb)
+    return img * (1 - alpha[..., None]) + layer * alpha[..., None]
+
+
+_fb = []
+
+
+def frame_band():
+    """the rigid bands in frame space (STORM's camera barely moves, so a fixed mask is enough)"""
+    if not _fb:
+        m = np.zeros((H, W), np.float32)
+        for a, b in BANDS:
+            m[ST - FY0 + int(a * 1350) - 40: ST - FY0 + int(b * 1350) + 40] = 1
+        _fb.append(cv2.GaussianBlur(m, (0, 0), 10))
+    return _fb[0]
+
+
+# ------------------------------------------------------------------ end card
+FONT = f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf'
+EMB = cv2.imread(f'{ASSETS}/brand/ndch_emblem_gold_rgba.png', cv2.IMREAD_UNCHANGED)
+
+
+def text_layer(lines):
+    im = Image.new('L', (W, H), 0); dr = ImageDraw.Draw(im)
+    for txt, size, y, track in lines:
+        f = ImageFont.truetype(FONT, size)
+        ws = [dr.textlength(c, font=f) for c in txt]; tw = sum(ws) + track * (len(txt) - 1)
+        x = (W - tw) / 2
+        for c, w_ in zip(txt, ws):
+            dr.text((x, y), c, font=f, fill=255); x += w_ + track
+    return np.array(im, np.float32) / 255
+
+
+_card = {}
+
+
+def end_card(f):
+    """the emblem lands, then THE RECALL / SEASON 1, on the final chord; f 0..1 over the card"""
+    if not _card:
+        _card['t'] = text_layer([('THE RECALL', 92, 1010, 22)])
+        _card['s'] = text_layer([('SEASON 1', 40, 1135, 16), ('What story are you carrying forward?', 38, 1215, 1)])
+        e = cv2.resize(EMB, (210, int(210 * EMB.shape[0] / EMB.shape[1])), interpolation=cv2.INTER_AREA)
+        _card['e'] = e
+    img = np.zeros((H, W, 3), np.float32)
+    yy = YY - 980; xx = XX - 540
+    img += (np.exp(-(xx ** 2 / 9e4 + yy ** 2 / 2.2e5)) * 38)[..., None] * np.array([0.35, 0.7, 1.0], np.float32)
+    e = _card['e']; a_e = ease(f / 0.25)
+    s = 1.12 - 0.12 * a_e
+    ee = cv2.resize(e, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    h, w = ee.shape[:2]; x0, y0 = W // 2 - w // 2, 870 - h
+    al = ee[..., 3:4].astype(np.float32) / 255 * a_e
+    img[y0:y0 + h, x0:x0 + w] = img[y0:y0 + h, x0:x0 + w] * (1 - al) + ee[..., :3].astype(np.float32) * al
+    gold = np.array([120, 200, 238], np.float32)
+    img = img * (1 - _card['t'][..., None] * ease((f - 0.12) / 0.25)) + _card['t'][..., None] * gold * ease((f - 0.12) / 0.25)
+    sa = _card['s'] * ease((f - 0.3) / 0.25) * 0.85
+    img = img * (1 - sa[..., None]) + sa[..., None] * np.array([200, 222, 236], np.float32)
+    return img
+
+
+# ------------------------------------------------------------------ transitions
+TR = 0.42   # one beat
+
+
+def frame_at(P, t):
+    if t >= ENDC:
+        return end_frame(P, t)
+    i = max(k for k in range(NS) if S[k] <= t + 1e-6)
+    tau = (t - S[i]) / D[i]
+    img = slide_frame(P, i, tau)
+    # ---- the outgoing half of each join (last half-beat of slide i) and incoming half (first half-beat of i+1)
+    into = t - S[i]                      # time since this slide's cut
+    left = S[i] + D[i] - t               # time to the next cut
+    h = TR / 2
+    if i + 1 < NS and left < h:
+        img = join(P, i, img, 1 - left / h, out=True, t=t)
+    if i > 0 and into < h:
+        img = join(P, i - 1, img, into / h, out=False, t=t)
+    return img
+
+
+def slide_frame(P, i, tau, extra=(0.0, 0.0, 1.0)):
+    img = view(P, i, tau, extra)
+    t = S[i] + tau * D[i]
+    if i == 6:
+        sp = (SPIDER[6][0] + SL - PW / 2 + W / 2, SPIDER[6][1] + ST - FY0)
+        img = shards(img, tau, sp)
+    img = motes(img, t, 0.5 if i in (5,) else 1.0)
+    return img
+
+
+def vblur(img, px):
+    if px < 2: return img
+    k = np.zeros((int(px) | 1, 1), np.float32); k[:] = 1 / k.size
+    return cv2.filter2D(img, -1, k)
+
+
+def join(P, i, img, f, out, t):
+    """i is the join's left slide; f 0..1 through this half of the join"""
+    if i in (0, 1, 3):         # a whip along the thread: up the climb (0, 1), down with the weight (3).
+        up = i != 3            # the next slide is stacked above (up) or below (down) and the camera travels to it
+        g = 0.5 * ease(f) if out else 0.5 + 0.5 * ease(f)          # 0..1 across the whole join
+        a = img if out else slide_frame(P, i, 1.0)
+        b = slide_frame(P, i + 1, 0.0) if out else img
+        off = int(round(g * H)) * (1 if up else -1)
+        canvas = np.zeros((2 * H, W, 3), np.float32)
+        if up: canvas[:H] = b; canvas[H:] = a; y0 = H - off
+        else: canvas[:H] = a; canvas[H:] = b; y0 = -off
+        fr = canvas[y0:y0 + H]
+        return vblur(fr, 110 * math.sin(math.pi * g))
+    if i == 2:                 # a flash of gold off the scale
+        k = (f if out else 1 - f) ** 2
+        return img + k * 110 * np.array([0.45, 0.8, 1.0], np.float32)
+    if i == 4:                 # a held breath: dip to black
+        return img * (1 - ease(f) if out else ease(f))
+    if i == 5:                 # the stillness shatters (handled as a full cross-join on the incoming side)
+        if out: return img
+        return shatter(P, img, f)
+    if i == 6:                 # the storm's spin winds down into the web
+        ang = (8 * (f if out else -(1 - f)))
+        M = cv2.getRotationMatrix2D((W / 2, SPIDER[6][1] + ST - FY0), ang * ease(f if out else 1 - f) * 2.2, 1.0 + 0.04 * (f if out else 1 - f))
+        r = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        k = f if out else 1 - f
+        return r * (1 - 0.55 * k)
+    if i == 7:                 # match cut: hub to hub, through a push
+        z = 1 + (0.18 * ease(f) if out else 0.18 * (1 - ease(f)))
+        c = (SPIDER[7][0], SPIDER[7][1] + ST - FY0) if out else (SPIDER[8][0], SPIDER[8][1] + ST - FY0)
+        M = cv2.getRotationMatrix2D(c, 0, z)
+        img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        k = (f if out else 1 - f) ** 2
+        return img + k * 90 * np.array([0.4, 0.75, 1.0], np.float32)
+    if i == 8:                 # through the door into the light
+        k = (f if out else 1 - f)
+        z = 1 + 0.08 * (ease(f) if out else 0)
+        if out:
+            M = cv2.getRotationMatrix2D((589, 702 + ST - FY0), 0, z); img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+        return img + (k ** 2) * 150 * np.array([0.45, 0.8, 1.0], np.float32)
+    return img
+
+
+_cells = None
+
+
+def shatter(P, img_b, f):
+    """6>7: the still frame of THE PLUMB breaks into shards that fly outward, revealing THE STORM"""
+    global _cells
+    a = slide_frame(P, 5, 1.0)
+    if _cells is None:
+        rng = np.random.default_rng(5)
+        sub = cv2.Subdiv2D((0, 0, W, H))
+        cx, cy = SPIDER[5][0], SPIDER[5][1] + ST - FY0
+        pts = [(float(np.clip(cx + rng.normal(0, 380), 1, W - 2)), float(np.clip(cy + rng.normal(0, 600), 1, H - 2))) for _ in range(38)]
+        for p in pts: sub.insert(p)
+        facets, centers = sub.getVoronoiFacetList([])
+        _cells = []
+        for fc, c in zip(facets, centers):
+            m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [fc.astype(np.int32)], 255)
+            v = np.array([c[0] - cx, c[1] - cy]); v = v / (np.linalg.norm(v) + 1e-6)
+            _cells.append((m, c, v * rng.uniform(500, 1100), rng.uniform(-40, 40)))
+    out = img_b.copy(); e = ease(f) ** 1.3
+    for m, c, v, rot in _cells:
+        M = cv2.getRotationMatrix2D((float(c[0]), float(c[1])), rot * e, 1 - 0.25 * e)
+        M[:, 2] += v * e
+        am = cv2.warpAffine(m, M, (W, H)).astype(np.float32) / 255 * (1 - e ** 2)
+        ai = cv2.warpAffine(a, M, (W, H))
+        out = out * (1 - am[..., None]) + ai * am[..., None]
+        edge = cv2.morphologyEx((am > 0.5).astype(np.uint8), cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)).astype(np.float32)
+        out += edge[..., None] * np.array([60, 150, 220], np.float32) * (1 - e)
+    return out
+
+
+def end_frame(P, t):
+    f = (t - ENDC) / (TOTAL - ENDC)
+    card = end_card(min(1.0, f / 0.62))
+    # dawn floods in over the last of THE TURN, then the card; the last 0.7 s dissolves into the opening frame
+    if f < 0.14:
+        last = slide_frame(P, 9, 1.0, (0, 0, 1 + 0.02 * f / 0.14))
+        k = ease(f / 0.14)
+        flood = last + k * 230 * np.array([0.5, 0.82, 1.0], np.float32)
+        return flood * (1 - k) + card * k + (1 - k) * 0
+    back = (t - (TOTAL - 0.7)) / 0.7
+    if back > 0:
+        first = slide_frame(P, 0, 0.0)
+        return card * (1 - ease(back)) + first * ease(back)
+    return card
+
+
+# ------------------------------------------------------------------ main
+def main():
+    P = load()
+    if sys.argv[1] == '--stills':
+        ts = [float(x) for x in sys.argv[2:]]
+        ims = [cv2.resize(np.clip(frame_at(P, t), 0, 255).astype(np.uint8), (360, 640)) for t in ts]
+        for im, t in zip(ims, ts): cv2.putText(im, f'{t:.2f}', (8, 630), 0, 0.8, (0, 255, 0), 2)
+        rows = [np.hstack(ims[k:k + 6] + [np.zeros_like(ims[0])] * (6 - len(ims[k:k + 6]))) for k in range(0, len(ims), 6)]
+        cv2.imwrite('stills.jpg', np.vstack(rows)); return
+    out = sys.argv[1]
+    a, b = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (0.0, TOTAL)
+    n0, n1 = int(round(a * FPS)), int(round(b * FPS))
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
+    if a == 0 and len(sys.argv) <= 3:
+        cmd += ['-i', 'audio_final.wav', '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '256k', '-shortest']
+    cmd += ['-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for n in range(n0, n1):
+        fr = frame_at(P, n / FPS)
+        p.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
+        if n % 150 == 0: print(f'{n / FPS:.1f}s', flush=True)
+    p.stdin.close(); p.wait()
+
+
+if __name__ == '__main__':
+    main()

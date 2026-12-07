@@ -1,0 +1,31 @@
+# THE RECALL, Season 1: motion reel (9:16)
+
+A 47.7 s reel from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_RECALL_S1_slide_01..10_*.png`). Built entirely free: no Runway or Suno credits. The approved art is never redrawn.
+
+| Layer | How |
+| --- | --- |
+| Plates | Each 4:5 slide extended to a 1242x2208 plate (the 9:16 frame plus ~7.5% extra on every side) in one outpaint pass on the free lane (`image-outpaint`, slide at 87% width, sides too; release `free-recall-s1-plates`, picks in `outpaint/picks.json`). `composite_recall.py` puts the slide back pixel-exact at plate cols 81-1161, rows 429-1779, feathers only its top and bottom edges, and inpaints the letters the outpaint smeared into the side margins. |
+| Depth | Depth Anything V2 Small (Apache-2.0, ONNX), `depth.py`. The header band and the line + wordmark band are flattened so the lettering stays rigid. |
+| Camera | One move per slide (`CAM` in `render.py`): THRESHOLD tilts up the thread off the floor, CLIMB rises with him, PRICE pushes on the scale, CALABASH sinks with the weight, WRONG TURN pulls back, PLUMB is dead still, STORM shakes then steadies when he holds, WEB pulls back as it is laid, DAWN and TURN push toward the light. Zoom never passes 1.035 so the line and the wordmark stay whole. |
+| Life | Light runs up the thread on every climbing slide (it holds still on PLUMB); the gold swells with the counting figure; gold dust drifts; THE STORM's obsidian shards whip round him and thin out as he holds the thread, never crossing the line; THE WEB is laid spoke by spoke, clockwise from straight up, over "One thread. Then the next. Then the whole sky.", then breathes once; dawn rays grow through the doors on 09-10. |
+| Transitions | 1>2 and 2>3 whip up the thread (the next slide stacked above); 3>4 a flash off the scale; 4>5 a whip down with the weight; 5>6 a held breath (dip to black); 6>7 the stillness shatters into the storm; 7>8 the storm's spin winds down into the web; 8>9 match cut hub to hub; 9>10 through the door into the light; 10>end dawn floods, the emblem and THE RECALL / SEASON 1 land on the final chord; the end dissolves into the opening frame (loop seam mean diff 1.4/255). |
+| Sound | Bed: Four Notes, Four Phases (library take of 026 INVENTORY, `reels/express/music/NDCH_032_INVENTORY/chosen.mp3`, instrumental), its opening joined on a beat (34.05 s) to its own ending (168.33 s) so the final chord blooms on the end card. Narrator: the ten slide lines (release `vo-recall-s1`), the bed ducked 7 dB under each. Synthesised design: sub thump on every cut, whooshes up/down on the whips, a shatter and storm wind that falls away when he holds, a glass tick in G major per web strand. |
+| Timing | `timeline.py`: each slide runs from its cut to its line's end plus a breath, rounded up to whole beats (143.55 bpm), so every cut lands on the beat. |
+
+## Run
+
+From a working folder holding `plates/` (this folder's), `vo/*.wav` (release `vo-recall-s1`) and `music.mp3` (the chosen.mp3 above):
+
+```
+python3 depth.py                                   # plates/pdepth01..10.npy
+python3 timeline.py                                # timeline.json
+python3 audio.py
+ffmpeg -i audio_raw.wav -af "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=180:makeup=2,alimiter=limit=0.82:attack=3:release=60,loudnorm=I=-14:TP=-2.5:LRA=11,alimiter=limit=0.69:attack=1:release=40:level=false" -ar 48000 -c:a pcm_s16le audio_final.wav
+python3 render.py --stills 0 5 9 13 17 22 26 31 37 42 45.5   # contact sheet first
+python3 render.py out.mp4                          # about 2.5 min on 2 cores
+```
+
+v2: 1080x1920, 30 fps, 47.7 s, H.264 CRF 17, -14.4 LUFS, -2.8 dBTP (measured on the AAC). Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v2.mp4`.
+v1 showed the outpaint's bright sky at the top of DAWN and loud web arcs under WEB; both are graded down in v2.
+
+Open: Anansi himself does not move yet. Wan 2.2 image-to-video (free lane) prompts for 02 CLIMB, 04 CALABASH and 10 TURN are waiting on the creator's review; any take where a leg melts, splits or vanishes is dropped.
