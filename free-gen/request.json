@@ -1,22 +1,30 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "anechoic-mandala",
+  "note": "034 ANECHOIC: free FLUX.1-schnell test of the make-or-break wedge-mandala shots (clips 3 and 4) and the room, before Runway credits go into them. Concept stills only; Runway/ChatGPT make the finals.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "anechoic_00_room",
+      "engine": "image-flux",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Photoreal 35mm cinematic still, vertical: inside a vast anechoic chamber whose every surface is deep matte black sound-absorbing wedges in a strict repeating grid, lit by one warm gold work lamp raking across the wedge tips in bone-white lines, a narrow suspended wire-mesh walkway running over a deep drop of wedges to a small square mesh platform at the exact centre, faint haze in the light, deep shadow between the wedges, perfect symmetry, fine film grain. The walkway is empty. No text."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "anechoic_03_mandala_wall",
+      "engine": "image-flux",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Photoreal cinematic still, vertical, perfectly symmetrical straight-on view of a wall of deep matte black sound-absorbing foam wedges in an anechoic chamber: at its exact centre a single point of warm gold light with a crimson core, and around it the wedge grid repeats outward into a mirrored kaleidoscopic mandala, ring after ring of real black wedges, gold light catching their edges with hair-thin prismatic fringes, deep black between. Sacred geometry made of real acoustic foam, not illustration. Fine film grain. No text."
+    },
+    {
+      "name": "anechoic_04_overhead_bloom",
+      "engine": "image-flux",
+      "takes": 2,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Photoreal cinematic still, vertical, directly overhead and high above: inside a vast anechoic chamber whose every surface is deep matte black sound-absorbing wedges in a strict repeating grid, lit by one warm gold work lamp from below; a man with warm light-brown skin in a black crewneck stands small and square on a small mesh platform at the exact centre, and the black wedges on every side open outward around him into one vast radial mandala, mirrored ring after ring, gold edges with hair-thin prismatic fringes, perfect symmetry, fine film grain. One man only. No text."
     }
   ]
 }
