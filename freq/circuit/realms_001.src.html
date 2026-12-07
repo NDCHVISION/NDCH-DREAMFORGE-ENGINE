@@ -110,16 +110,24 @@ scene.add(sky);
 const vnoise = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi; const u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
   const hh = (a, b) => hash(a * 57.3 + b * 131.7); return lerp(lerp(hh(xi, zi), hh(xi + 1, zi), u), lerp(hh(xi, zi + 1), hh(xi + 1, zi + 1), u), v); };
 const fbm2 = (x, z) => { let a = 0.5, s = 0; for (let i = 0; i < 4; i++) { s += a * vnoise(x, z); x *= 2.03; z *= 2.03; a *= 0.5; } return s; };
-const TRACK = [[-130, -78], [-104, -60], [-80, -38], [-58, -20], [-40, -7], [-26, -1.2], [-19.6, 0]];
+const TRACK = [[-130, -78], [-104, -60], [-80, -38], [-58, -20], [-40, -7], [-26, -1.2], [-18.62, 0.12]];
 const FPATH = [[18.6, 0], [26, -1.5], [33, -4.2], [46, -6], [70, -2], [110, 6]];
 function polyline(pts) { const P2 = pts.map(([x, z]) => new THREE.Vector2(x, z)); const L = [0]; for (let i = 1; i < P2.length; i++) L.push(L[i - 1] + P2[i].distanceTo(P2[i - 1]));
-  return { P2, L, len: L[L.length - 1],
+  const raw = { P2, L, len: L[L.length - 1],
     at(s) { s = Math.min(Math.max(s, 0), this.len); let i = 1; while (i < this.L.length - 1 && this.L[i] < s) i++; const k = (s - this.L[i - 1]) / (this.L[i] - this.L[i - 1]);
       const a = this.P2[i - 1], b = this.P2[i], p0 = this.P2[Math.max(0, i - 2)], p3 = this.P2[Math.min(this.P2.length - 1, i + 1)];
       const cr = (q0, q1, q2, q3, u) => 0.5 * ((2 * q1) + (-q0 + q2) * u + (2 * q0 - 5 * q1 + 4 * q2 - q3) * u * u + (-q0 + 3 * q1 - 3 * q2 + q3) * u * u * u);
       const x = cr(p0.x, a.x, b.x, p3.x, k), z = cr(p0.y, a.y, b.y, p3.y, k); return { x, z, heading: Math.atan2(b.x - a.x, b.y - a.y) }; },
     dist(x, z) { let best = 1e9; const p = new THREE.Vector2(x, z); for (let i = 1; i < this.P2.length; i++) { const a = this.P2[i - 1], b = this.P2[i]; const ab = b.clone().sub(a), ap = p.clone().sub(a);
-        const k = clamp01(ap.dot(ab) / ab.lengthSq()); best = Math.min(best, a.clone().add(ab.multiplyScalar(k)).distanceTo(p)); } return best; } }; }
+        const k = clamp01(ap.dot(ab) / ab.lengthSq()); best = Math.min(best, a.clone().add(ab.multiplyScalar(k)).distanceTo(p)); } return best; } };
+  // re-walk the spline by arc length so a steady pace is a steady pace (Catmull-Rom alone speeds up on short spans)
+  const DN = Math.max(64, Math.ceil(raw.len * 4)), DP = [], DL = [0];
+  for (let i = 0; i <= DN; i++) { const q = raw.at(raw.len * i / DN); DP.push(new THREE.Vector2(q.x, q.z)); if (i) DL.push(DL[i - 1] + DP[i].distanceTo(DP[i - 1])); }
+  const len = DL[DN];
+  return { P2, L, len, dist: raw.dist,
+    at(s) { s = Math.min(Math.max(s, 0), len); let lo = 0, hi = DN; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (DL[m] < s) lo = m; else hi = m; }
+      const k = (s - DL[lo]) / Math.max(1e-6, DL[hi] - DL[lo]); const a = DP[lo], b = DP[hi];
+      return { x: a.x + (b.x - a.x) * k, z: a.y + (b.y - a.y) * k, heading: Math.atan2(b.x - a.x, b.y - a.y) }; } }; }
 const track = polyline(TRACK), fpath = polyline(FPATH);
 function landH(x, z) {
   const r = Math.hypot(x, z * 1.3);
@@ -251,7 +259,7 @@ const SDOOR_X = -10;
 { const fl = new THREE.Mesh(new THREE.PlaneGeometry(HALL_X * 2, HW * 2), tile); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.02; glasshouse.add(fl);
   const fd = new THREE.Mesh(new THREE.CircleGeometry(DOME_R, 48), tile); fd.rotation.x = -Math.PI / 2; fd.position.y = 0.021; glasshouse.add(fd); }
 const BED_Z = 3.4, BED_W = 2.1, BED_H = 0.55;
-const BEDS = []; for (const s of [-1, 1]) for (const [x0, x1] of [[-14.2, -3.0], [3.0, 16.4]]) BEDS.push({ x0, x1, z: s * BED_Z });
+const BEDS = []; for (const s of [-1, 1]) for (const [x0, x1] of (s > 0 ? [[-14.2, -11.2], [-8.8, -3.0], [3.0, 15.6]] : [[-14.2, -3.0], [3.0, 15.6]])) BEDS.push({ x0, x1, z: s * BED_Z });
 for (const b of BEDS) { const m = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0, BED_H, BED_W), wood); m.position.set((b.x0 + b.x1) / 2, BED_H / 2, b.z); glasshouse.add(m);
   const s = new THREE.Mesh(new THREE.BoxGeometry(b.x1 - b.x0 - 0.12, 0.05, BED_W - 0.12), soil); s.position.set((b.x0 + b.x1) / 2, BED_H + 0.01, b.z); glasshouse.add(s); }
 const BENCH = V3(-16.3, 0, -4.4);
@@ -275,7 +283,7 @@ for (const x of LAMP_X) { const m = lampMat.clone(); lampMats.push(m); const b =
 const hallLights = [new THREE.PointLight(0xffb868, 0, 18, 1.6), new THREE.PointLight(0xffb868, 0, 18, 1.6)];
 hallLights[0].position.set(-11, 3.8, 0); hallLights[1].position.set(11, 3.8, 0); hallLights.forEach((l) => scene.add(l));
 // the spiral stair and the gallery round the dome
-const STAIR_N = 34, STAIR_Y1 = 5.4, STAIR_TURNS = 1.6, STAIR_R = 1.25, STAIR_A0 = -Math.PI / 2;
+const STAIR_N = 26, STAIR_Y1 = 5.4, STAIR_TURNS = 1.6, STAIR_R = 1.25, STAIR_A0 = -Math.PI / 2;
 const stairA = (k) => STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
 const stairY = (k) => (k + 1) / STAIR_N * STAIR_Y1;
 { const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, STAIR_Y1 + 0.9, 10), iron); col.position.y = (STAIR_Y1 + 0.9) / 2; glasshouse.add(col);
@@ -287,7 +295,8 @@ const stairY = (k) => (k + 1) / STAIR_N * STAIR_Y1;
 const TOP_A = stairA(STAIR_N - 1) + 0.35;   // the landing runs out from the stair head to the gallery
 const GAL_R0 = domeR(STAIR_Y1) - 1.1, GAL_R1 = domeR(STAIR_Y1) - 0.12;
 { const ring = new THREE.Mesh(new THREE.RingGeometry(GAL_R0, GAL_R1, 64), toon(0x2a2420, { side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = STAIR_Y1; glasshouse.add(ring);
-  const rail = []; for (let k = 0; k <= 96; k++) { const a = k / 96 * Math.PI * 2; rail.push(V3(Math.sin(a) * GAL_R0, STAIR_Y1 + 1.0, Math.cos(a) * GAL_R0)); } glasshouse.add(new THREE.Mesh(ribGeoFrom(rail, 0.03), iron));
+  const rail = []; for (let k = 0; k <= 96; k++) { const a = TOP_A + 0.16 + k / 96 * (Math.PI * 2 - 0.32); rail.push(V3(Math.sin(a) * GAL_R0, STAIR_Y1 + 1.0, Math.cos(a) * GAL_R0)); } glasshouse.add(new THREE.Mesh(ribGeoFrom(rail, 0.03), iron));
+  for (const da of [0.16, -0.16]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.0, 6), iron); post.position.set(Math.sin(TOP_A + da) * GAL_R0, STAIR_Y1 + 0.5, Math.cos(TOP_A + da) * GAL_R0); glasshouse.add(post); }
   const deck = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.06, GAL_R0 - 1.35), toon(0x2a2420)); deck.position.copy(V3(Math.sin(TOP_A) * (GAL_R0 + 1.35) / 2, STAIR_Y1, Math.cos(TOP_A) * (GAL_R0 + 1.35) / 2)); deck.rotation.y = TOP_A; glasshouse.add(deck); }
 
 // ---------------- the new wing (north, off the side door), built in verse 2 ----------------
@@ -300,12 +309,15 @@ for (let k = 0; k <= 8; k++) { const z = lerp(WING.z0 + 0.4, WING.z1, k / 8);
 for (let k = 0; k < 8; k++) { const za = lerp(WING.z0 + 0.4, WING.z1, k / 8), zb = lerp(WING.z0 + 0.4, WING.z1, (k + 1) / 8);
   const g = sweepGeo(WP, za, zb, 2); g.rotateY(Math.PI / 2); g.scale(1, 1, -1); g.translate(WING.x, 0, 0); // swept along z
   const m = new THREE.Mesh(g, glassMat); scene.add(m); WING_PANES.push(m); }
-{ const ps = []; for (const s of [-1, 1]) { const b = new THREE.BoxGeometry(0.45, PLINTH, WING.z1 - WING.z0); b.translate(WING.x + s * WING.hw, PLINTH / 2, (WING.z0 + WING.z1) / 2); ps.push(b); }
-  scene.add(new THREE.Mesh(mergeGeometries(ps.map((p) => p.toNonIndexed())), stone));
+const WING_BAY = lerp(WING.z0 + 0.4, WING.z1, 1 / 8);   // the open entrance bay on the east side
+const wingPlinth = (() => { const ps = []; { const b = new THREE.BoxGeometry(0.45, PLINTH, WING.z1 - WING.z0); b.translate(WING.x - WING.hw, PLINTH / 2, (WING.z0 + WING.z1) / 2); ps.push(b); }
+  { const b = new THREE.BoxGeometry(0.45, PLINTH, WING.z1 - WING_BAY); b.translate(WING.x + WING.hw, PLINTH / 2, (WING_BAY + WING.z1) / 2); ps.push(b); }
+  const m = new THREE.Mesh(mergeGeometries(ps.map((p) => p.toNonIndexed())), stone); scene.add(m); return m; })();
+{
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(WING.hw * 2, WING.z1 - WING.z0), tile); fl.rotation.x = -Math.PI / 2; fl.position.set(WING.x, 0.03, (WING.z0 + WING.z1) / 2); scene.add(fl); }
 const wingGable = (() => { const s = new THREE.Shape(); WP.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), glassMat); m.position.set(WING.x, 0, WING.z1); scene.add(m); return m; })();
 // the stack of panes and timber he carries from
-const STACK = V3(-4.2, 0, 11.5);
+const STACK = V3(-4.2, 0, 12.3);
 { for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.03, 0.9), toon(0x9fb4b0, { transparent: true, opacity: 0.7 })); p.position.set(STACK.x, 0.15 + i * 0.05, STACK.z); p.rotation.y = 0.1; scene.add(p); }
   for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 0.14), wood); b.position.set(STACK.x + 1.4, 0.08 + i * 0.13, STACK.z + 1.0 + (i % 2) * 0.16); scene.add(b); } }
 const carried = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.85, 1.15), toon(0xa9c0bc, { transparent: true, opacity: 0.55 })); scene.add(carried);
@@ -358,6 +370,20 @@ const fieldBell = new THREE.Group(); const FBELL = V3(34, 0, -5.4); fieldBell.po
   const beam = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.22, 0.26), wood); beam.position.y = 3.35; fieldBell.add(beam); }
 const fBellPivot = new THREE.Group(); fBellPivot.position.y = 3.2; fieldBell.add(fBellPivot); { const b = new THREE.Mesh(bellGeo, brass); b.scale.setScalar(0.9); b.position.y = -0.45; fBellPivot.add(b); }
 const fRope = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1, 6), toon(0xb89a6a)); scene.add(fRope);
+const POT = V3(16.9, 0, -3.3);
+{ const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.46, 0.7, 16), toon(0x8a4a2a)); pot.position.set(POT.x, 0.35, POT.z); scene.add(pot);
+  const so = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.04, 16), soil); so.position.set(POT.x, 0.66, POT.z); scene.add(so); }
+const sapling = new THREE.Group(); sapling.position.set(POT.x, 0.66, POT.z); scene.add(sapling);
+{ const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 1.3, 6), wood); tr.position.y = 0.65; sapling.add(tr);
+  for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32 - i * 0.05, 0), toon(0x5d8a2e)); c.position.set((hash(i) - 0.5) * 0.3, 1.2 + i * 0.22, (hash(i * 3) - 0.5) * 0.3); sapling.add(c); } }
+const barrow = new THREE.Group(); scene.add(barrow);
+{ const tray = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.32, 0.95), wood); tray.position.set(0, 0.55, 0); barrow.add(tray);
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.08, 14), iron); wheel.rotation.z = Math.PI / 2; wheel.position.set(0, 0.22, 0.62); barrow.add(wheel);
+  for (const sx of [-0.28, 0.28]) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 1.5), wood); h.position.set(sx, 0.55, -0.55); h.rotation.x = -0.12; barrow.add(h);
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.4, 0.05), wood); leg.position.set(sx, 0.2, -0.25); barrow.add(leg); }
+  for (let i = 0; i < 9; i++) { const hd = new THREE.Mesh(headGeo, headMat); hd.scale.setScalar(0.8); hd.position.set((i % 3 - 1) * 0.22, 0.75 + (i % 2) * 0.04, (Math.floor(i / 3) - 1) * 0.28); hd.rotation.set(-1.2 + hash(i) * 0.5, hash(i * 2) * 3, 0); barrow.add(hd); } }
+const BARROW_PARK = V3(FBELL.x + 2.4, 0, FBELL.z + 1.6), BARROW_END = V3(53.6, 0, -2.4);
+let barrowHeld = false;
 // fence posts along the track
 { const posts = []; for (let s = 2; s < track.len; s += 3.2) { const p = track.at(s); const x = p.x + Math.cos(p.heading) * 2.1, z = p.z - Math.sin(p.heading) * 2.1; posts.push([x, z]); }
   const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.1, 0.12), wood, posts.length); posts.forEach(([x, z], i) => { _m.makeTranslation(x, landH(x, z) + 0.5, z); pm.setMatrixAt(i, _m); }); scene.add(pm); }
@@ -430,12 +456,19 @@ const heroSrc = await loader.loadAsync(HERO_GLB);
 const hero = SkeletonUtils.clone(heroSrc.scene);
 hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.material = inkMat(0x060405); o.material.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0] }; });
 scene.add(hero);
+// Mixamo rigs come through in centimetres: Alex (the REALMS keeper, as in 002B) is brought to 1.80 m
+{ const h = new THREE.Box3().setFromObject(hero).getSize(new THREE.Vector3()).y; if (h > 3) hero.scale.setScalar(1.8 / h); }
 const mixer = new THREE.AnimationMixer(hero);
 const CLIPS = {}; for (const c of heroSrc.animations) CLIPS[c.name.toLowerCase()] = c;
-const MOVES = ['idle', 'walk', 'run', 'climb', 'push', 'carry', 'pull', 'sow', 'look'];
-for (const mv of MOVES) { const g = await tryLoad(`./keeper_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
-const FALLBACK = { climb: 'walk', push: 'idle', carry: 'walk', pull: 'idle', sow: 'idle', look: 'idle' };
-const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.values(CLIPS)[0];
+// keeper_<move>.glb from bind.mjs (Mixamo, kept out of git); see realms/tracks/001_ABUNDANCE/mv/SHOTS.md → Hero
+const MOVES = ['idle', 'walk', 'climb', 'descend', 'push', 'brace', 'carry', 'pull', 'sow', 'plant', 'look', 'work', 'barrow', 'hold'];
+const DETREND = new Set(['push', 'brace', 'climb', 'descend', 'pull', 'sow', 'plant', 'work']);   // remove the hips' first-to-last drift: code places him
+function detrend(clip) { for (const tr of clip.tracks) { if (!/hips\.position$/i.test(tr.name)) continue; const v = tr.values, n = tr.times.length; if (n < 2) continue;
+    const d0 = [v[0], v[1], v[2]], d1 = [v[(n - 1) * 3], v[(n - 1) * 3 + 1], v[(n - 1) * 3 + 2]], T0 = tr.times[0], T1 = tr.times[n - 1];
+    for (let i = 0; i < n; i++) { const k = (tr.times[i] - T0) / (T1 - T0 || 1); for (let j = 0; j < 3; j++) v[i * 3 + j] -= (d1[j] - d0[j]) * k; } } return clip; }
+for (const mv of MOVES) { const g = await tryLoad(`./keeper_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = DETREND.has(mv) ? detrend(g.animations[0]) : g.animations[0]; }
+const FALLBACK = { climb: 'walk', descend: 'climb', push: 'idle', brace: 'push', carry: 'walk', pull: 'idle', sow: 'idle', plant: 'sow', look: 'idle', work: 'look', barrow: 'carry', hold: 'idle' };
+const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS[FALLBACK[FALLBACK[n]]] || CLIPS.idle || Object.values(CLIPS)[0];
 const ACTIONS = {}; for (const n of MOVES) { const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero, THREE.NormalAnimationBlendMode); a.play(); ACTIONS[n] = a; }
 function act(t, a, ta, b = null, tb = 0, wb = 0) { const q = (x) => Math.floor(x / TWOS) * TWOS;
   for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
@@ -443,13 +476,16 @@ function act(t, a, ta, b = null, tb = 0, wb = 0) { const q = (x) => Math.floor(x
   if (Bn && Bn !== A) { A.setEffectiveWeight(1 - wb); Bn.setEffectiveWeight(wb); Bn.time = q(tb) % Bn.getClip().duration; } else A.setEffectiveWeight(1);
   A.time = q(Math.max(0, ta)) % A.getClip().duration; mixer.update(0); }
 const handBone = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /RightHand$/.test(o.name)) b = o; }); return b; })();
+const handBoneL = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /LeftHand$/.test(o.name)) b = o; }); return b; })();
+const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
 const handLantern = new THREE.Group(); scene.add(handLantern);
 { const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 8, 1, true), new THREE.MeshToonMaterial({ color: 0x0a0a0a, wireframe: true, userData: NO_LINE })); handLantern.add(cage);
   const flame = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc070).multiplyScalar(3.0), userData: NO_LINE })); handLantern.add(flame); }
 const handLight = new THREE.PointLight(0xffb060, 5, 9, 1.6); handLantern.add(handLight);
 
 // ---------------- where he is and what he does at song time t ----------------
-const faceY = (dir) => dir + Math.PI;   // the model faces -z at rotation 0
+const YAW0 = /keeper/.test(HERO_GLB) ? 0 : Math.PI;   // Mixamo's Alex faces +z at rotation 0; the three.js Soldier faces -z
+const faceY = (dir) => dir + YAW0;
 function place(x, y, z, dir) { hero.position.set(x, y, z); hero.rotation.y = faceY(dir); }
 function route(t, t0, t1, pts, mv = 'walk') { // a walk through [x, z] (y on the floor or land), eased start and stop, facing the way he goes
   const P3 = pts.map((p) => V3(p[0], p[2] ?? 0, p[1])); const L = [0]; for (let i = 1; i < P3.length; i++) L.push(L[i - 1] + P3[i].distanceTo(P3[i - 1]));
@@ -459,68 +495,93 @@ function route(t, t0, t1, pts, mv = 'walk') { // a walk through [x, z] (y on the
   const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); const p = P3[i - 1].clone().lerp(P3[i], u); const dir = P3[i].clone().sub(P3[i - 1]);
   const inside = Math.abs(p.x) < HALL_X && Math.abs(p.z) < HW + 0.1;
   const y = pts[0].length > 2 ? p.y : (inside || (p.z > HW && Math.abs(p.x - WING.x) < WING.hw) ? 0.03 : landH(p.x, p.z));
-  place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0); }
+  place(p.x, y, p.z, Math.atan2(dir.x, dir.z));
+  // the clip runs on distance, not time: at any pace each cycle covers one stride, so the feet stay planted
+  const dur = ACTIONS[mv] ? ACTIONS[mv].getClip().duration : 1; act(t, mv, d / (STRIDE[mv] || 1.6) * dur, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0); }
+const STRIDE = { walk: 1.72, carry: 1.45, barrow: 1.15 };   // metres per clip cycle (Mixamo In Place walks at their own natural pace)
 const stairPos = (k) => [Math.sin(stairA(k)) * STAIR_R, Math.cos(stairA(k)) * STAIR_R, stairY(k) + 0.03];
 const GAL = (a, r = GAL_R0 + 0.45) => [Math.sin(a) * r, Math.cos(a) * r, STAIR_Y1 + 0.03];
 const TOP = [Math.sin(TOP_A) * 0.95, Math.cos(TOP_A) * 0.95, STAIR_Y1 + 0.03];
 const ROPE_AT = V3(Math.sin(TOP_A + 0.9) * 0.62, 0, Math.cos(TOP_A + 0.9) * 0.62);
-function climb(t, t0, t1, up = true) { const k = seg(t, t0, t1) * (STAIR_N - 1); const kk = up ? k : STAIR_N - 1 - k; const [x, z, y] = stairPos(kk); const a = stairA(kk);
-  place(x, y, z, a + (up ? Math.PI / 2 : -Math.PI / 2)); act(t, 'climb', t - t0); }
+// round the ring the short way, never across it
+const GALARC = (a0, a1, r = GAL_R0 + 0.45) => { let d = ((a1 - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; const n = Math.max(2, Math.ceil(Math.abs(d) / 0.2)); const o = []; for (let i = 0; i <= n; i++) o.push(GAL(a0 + d * i / n, r)); return o; };
+const OFFDECK = () => [stairPos(STAIR_N - 1), TOP, GAL(TOP_A, GAL_R0 - 0.2)];
+// on the stair his feet are locked to the treads: one tread per half clip cycle
+function stairs(t, t0, t1, k0, k1, mv) { const kk = lerp(k0, k1, seg(t, t0, t1)); const [x, z, y] = stairPos(kk); const a = stairA(kk);
+  place(x, y, z, a + (k1 > k0 ? Math.PI / 2 : -Math.PI / 2)); const c = ACTIONS[mv] ? ACTIONS[mv].getClip().duration : 1; act(t, mv, Math.abs(kk - k0) * c / 2); }
+const climb = (t, t0, t1, k0 = 0) => stairs(t, t0, t1, k0, STAIR_N - 1, 'climb');
 const T_DOOR = 31.43, WALK = 1.35;
 const T_TRACK0 = T_DOOR - track.len / WALK;   // he has been walking a while when the film starts
-const SIDE_IN = [SDOOR_X, HW - 0.6], SIDE_OUT = [SDOOR_X, HW + 0.8];
+const BENCH_AT = [BENCH.x + 0.3, BENCH.z + 1.05];
+const STAIR0 = [stairPos(0)[0], stairPos(0)[1]];
+const GAP = [[-7.0, 0.8], [-10.0, 0.8], [-10.0, 3.4], [-10.0, 5.4]];          // aisle → the gap in the north bed → the side door
+const WING_OUT = [[-10.0, 6.9], [-8.6, 7.3], [-6.6, 7.3]];       // through the new wing's open entrance bay
 let carrying = false, lanternHeld = true, sowing = 0;
-const CARRY = [[115.15, 117.9, 'stack'], [117.9, 121.8, 'to', 9.0], [121.8, 124.6, 'back'], [124.6, 128.5, 'to', 13.0], [128.5, 131.5, 'back'], [131.5, 135.6, 'to', 17.5]];
-const DAY = [[-999, 'track'], [T_DOOR, 'door'], [33.6, 'enter'], [37.0, 'bench'], [50.0, 'aisle'], [61.6, 'up1'], [72.6, 'landing1'], [74.4, 'gallery1'],
-  [86.1, 'rope1'], [93.2, 'galwalk'], [105.83, 'down1'], [113.2, 'out'], [115.15, 'work'], [135.6, 'in2'], [140.0, 'up2'], [146.5, 'landing2'], [148.2, 'gallery2'],
-  [158.6, 'rope2'], [164.5, 'galwatch'], [170.0, 'down2'], [175.5, 'aisle_e'], [188.6, 'vigil'], [216.3, 'open'], [218.0, 'out_e'], [231.66, 'field'],
-  [236.6, 'bell3'], [242.44, 'walk_f'], [263.67, 'sow'], [269.5, 'return'], [282.0, 'doorway']];
+const STACK_AT = [STACK.x - 0.8, STACK.z - 0.9];
+const FRAME_AT = (z) => [WING.x + WING.hw + 0.95, z];
+const CARRY = [[115.15, 118.2, 'stack'], [118.2, 121.8, 'to', 9.2], [121.8, 124.6, 'back'], [124.6, 128.5, 'to', 13.2], [128.5, 131.5, 'back'], [131.5, 135.6, 'to', 17.4]];
+const ROPE_STAND = [Math.sin(TOP_A + 0.9) * 1.08, Math.cos(TOP_A + 0.9) * 1.08, STAIR_Y1 + 0.03], ROPE_FACE = TOP_A + 0.9 + Math.PI;
+const G1 = TOP_A - 0.4, G1B = TOP_A + 0.25, G2 = TOP_A + 0.4, GW = TOP_A + 0.3;   // gallery stations, all a few paces off the landing deck
+const DESC1 = 10, CLIMB2 = 7;                                                  // treads seen after the dips (time is cut at a dip, never in plain view)
+const DAY = [[-999, 'track'], [T_DOOR, 'door'], [33.6, 'enter'], [37.0, 'bench'], [50.0, 'aisle'], [61.6, 'up1'], [72.6, 'landing1'], [78.4, 'gallery1'],
+  [79.3, 'rope1'], [93.2, 'galwalk'], [101.5, 'down1'], [105.83, 'descend1'], [110.0, 'out'], [113.81, 'wingin'], [115.15, 'work'], [135.6, 'in2'], [137.81, 'up2'],
+  [146.5, 'landing2'], [151.3, 'gallery2'], [154.4, 'rope2'], [164.5, 'galwatch'], [172.52, 'aisle_e'], [185.0, 'watch'], [198.0, 'to_pot'], [200.0, 'plant'], [210.4, 'to_door'],
+  [213.0, 'vigil'], [215.8, 'open'], [218.0, 'out_e'], [231.66, 'field'], [236.6, 'bell3'], [240.5, 'to_barrow'], [242.44, 'barrow'], [260.6, 'to_sow'],
+  [263.67, 'sow'], [269.5, 'return'], [282.0, 'doorway']];
 function phaseAt(t) { let p = DAY[0]; for (const d of DAY) if (t >= d[0]) p = d; return p; }
+const barrowAtHandles = () => hero.position.clone().add(heroFwd().multiplyScalar(1.3));
 function heroDay(t) {
-  const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
-  if (ph === 'track') { const s = (t - T_TRACK0) * WALK; const p = track.at(s); place(p.x, landH(p.x, p.z), p.z, p.heading); act(t, 'walk', t - T_TRACK0); return; }
-  if (ph === 'door') { place(-HALL_X - 0.75, 0.03, 0, Math.PI / 2); act(t, 'push', u); return; }
-  if (ph === 'enter') { route(t, 33.6, 37.0, [[-HALL_X - 0.75, 0], [-HALL_X + 0.9, 0], [BENCH.x + 0.3, BENCH.z + 1.05]]); return; }
-  if (ph === 'bench') { place(BENCH.x + 0.3, 0.03, BENCH.z + 1.05, Math.PI); act(t, 'look', u); return; }
-  if (ph === 'aisle') { route(t, 50.0, 61.6, [[BENCH.x + 0.3, BENCH.z + 1.05], [-14.6, 0], [-6.5, 0], [-2.6, -1.2], [stairPos(0)[0], stairPos(0)[1]]]); return; }
+  const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; barrowHeld = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
+  if (ph === 'track') { const s = (t - T_TRACK0) * WALK; const p = track.at(s); place(p.x, landH(p.x, p.z), p.z, p.heading); act(t, 'walk', s / STRIDE.walk * (ACTIONS.walk ? ACTIONS.walk.getClip().duration : 1)); return; }
+  if (ph === 'door') { place(-HALL_X - 0.62, 0.03, 0.12, Math.PI / 2); act(t, 'push', u + 0.4); return; }
+  if (ph === 'enter') { route(t, 33.6, 37.0, [[-HALL_X - 0.62, 0.12], [-HALL_X + 0.9, 0], [-16.6, -1.6], BENCH_AT]); return; }
+  if (ph === 'bench') { place(BENCH_AT[0], 0.03, BENCH_AT[1], Math.PI); act(t, 'hold', u); return; }
+  if (ph === 'aisle') { route(t, 50.0, 61.6, [BENCH_AT, [-15.4, -1.2], [-14.4, 0], [-6.5, 0], [-2.8, -0.6], STAIR0]); return; }
   if (ph === 'up1') { climb(t, 61.6, 72.6); return; }
-  if (ph === 'landing1') { route(t, 72.6, 74.4, [TOP, GAL(TOP_A, GAL_R0 + 0.3), GAL(Math.PI / 2, GAL_R0 + 0.45)]); return; }
-  if (ph === 'gallery1') { const [x, z, y] = GAL(Math.PI / 2); place(x, y, z, Math.PI / 2); act(t, 'look', u); return; }
-  if (ph === 'rope1') { if (t < 87.6) route(t, 86.1, 87.6, [GAL(Math.PI / 2), GAL(TOP_A, GAL_R0 + 0.2), [ROPE_AT.x + 0.35, ROPE_AT.z + 0.35, STAIR_Y1 + 0.03]]);
-    else { place(ROPE_AT.x + 0.35, STAIR_Y1 + 0.03, ROPE_AT.z + 0.35, Math.atan2(-0.35, -0.35)); act(t, 'pull', u); } return; }
-  if (ph === 'galwalk') { const a0 = TOP_A, a1 = TOP_A + 2.6; if (t < 95.0) route(t, 93.2, 95.0, [[ROPE_AT.x + 0.35, ROPE_AT.z + 0.35, STAIR_Y1 + 0.03], GAL(a0, GAL_R0 + 0.3)]);
-    else { const k = seg(t, 95.0, 105.83); const a = lerp(a0, a1, k); const [x, z, y] = GAL(a); place(x, y, z, a + Math.PI / 2); act(t, 'walk', t - 95); } return; }
-  if (ph === 'down1') { if (t < 107.4) route(t, 105.83, 107.4, [GAL(TOP_A + 2.6), GAL(TOP_A, GAL_R0 + 0.3), TOP]); else climb(t, 107.4, 113.2, false); return; }
-  if (ph === 'out') { route(t, 113.2, 115.15, [[stairPos(0)[0], stairPos(0)[1]], [-6, 1.2], SIDE_IN, SIDE_OUT]); return; }
-  if (ph === 'work') { const c = CARRY.find((c) => t >= c[0] && t < c[1]) || CARRY[CARRY.length - 1];
-    const fz = (c[3] ?? 9); const stackP = [STACK.x - 0.9, STACK.z - 0.4], frameP = [WING.x + WING.hw + 0.9, fz];
-    if (c[2] === 'stack') route(t, c[0], c[1], [SIDE_OUT, [-7.0, 8.4], stackP]);
-    else if (c[2] === 'to') { carrying = true; route(t, c[0], c[1], [stackP, [-6.0, (stackP[1] + fz) / 2], frameP], 'carry'); }
-    else { route(t, c[0], c[1], [frameP, [-6.0, (fz + stackP[1]) / 2], stackP]); }
-    if (t >= 135.6 - 0.01) { place(frameP[0], 0.03, frameP[1], 0); act(t, 'look', u); } return; }
-  if (ph === 'in2') { route(t, 135.6, 140.0, [[WING.x + WING.hw + 0.9, 17.5], [-6.0, 9.0], SIDE_OUT, SIDE_IN, [-4.0, 1.4], [stairPos(0)[0], stairPos(0)[1]]]); return; }
-  if (ph === 'up2') { climb(t, 140.0, 146.5); return; }
-  if (ph === 'landing2') { route(t, 146.5, 148.2, [TOP, GAL(TOP_A, GAL_R0 + 0.3), GAL(-Math.PI / 2 + 0.3)]); return; }
-  if (ph === 'gallery2') { const [x, z, y] = GAL(-Math.PI / 2 + 0.3); place(x, y, z, -Math.PI / 2 + 0.3 + Math.PI); act(t, 'look', u); return; }
-  if (ph === 'rope2') { if (t < 160.4) route(t, 158.6, 160.4, [GAL(-Math.PI / 2 + 0.3), GAL(TOP_A, GAL_R0 + 0.2), [ROPE_AT.x + 0.35, ROPE_AT.z + 0.35, STAIR_Y1 + 0.03]]);
-    else { place(ROPE_AT.x + 0.35, STAIR_Y1 + 0.03, ROPE_AT.z + 0.35, Math.atan2(-0.35, -0.35)); act(t, 'pull', u); } return; }
-  if (ph === 'galwatch') { if (t < 166.2) route(t, 164.5, 166.2, [[ROPE_AT.x + 0.35, ROPE_AT.z + 0.35, STAIR_Y1 + 0.03], GAL(TOP_A, GAL_R0 + 0.3), GAL(TOP_A + 0.8)]);
-    else { const [x, z, y] = GAL(TOP_A + 0.8); place(x, y, z, TOP_A + 0.8); act(t, 'look', u); } return; }
-  if (ph === 'down2') { if (t < 171.0) route(t, 170.0, 171.0, [GAL(TOP_A + 0.8), GAL(TOP_A, GAL_R0 + 0.3), TOP]); else climb(t, 171.0, 175.5, false); return; }
-  if (ph === 'aisle_e') { route(t, 175.5, 188.6, [[stairPos(0)[0], stairPos(0)[1]], [3.2, 1.0], [10, 0], [HALL_X - 1.4, 0]]); return; }
-  if (ph === 'vigil') { place(HALL_X - 1.4, 0.03, 0, Math.PI / 2); act(t, t > 214.8 ? 'walk' : 'look', u); if (t > 214.8) { const k = seg(t, 214.8, 216.3); hero.position.x = lerp(HALL_X - 1.4, HALL_X - 0.75, k); } return; }
-  if (ph === 'open') { place(HALL_X - 0.75, 0.03, 0, Math.PI / 2); act(t, 'push', u); return; }
-  if (ph === 'out_e') { const s = (t - 218.0) * 0.95; const p = fpath.at(Math.min(s, 9.5)); route(t, 218.0, 231.66, [[HALL_X - 0.75, 0], [HALL_X + 1.2, 0], [26, -1.5], [30.4, -3.2]]); return; }
-  if (ph === 'field') { route(t, 231.66, 236.6, [[30.4, -3.2], [32.6, -4.0], [FBELL.x - 0.2, FBELL.z + 1.15]]); return; }
-  if (ph === 'bell3') { place(FBELL.x - 0.2, landH(FBELL.x, FBELL.z), FBELL.z + 1.15, Math.PI); act(t, 'pull', u); return; }
-  if (ph === 'walk_f') { route(t, 242.44, 263.67, [[FBELL.x - 0.2, FBELL.z + 1.15], [40, -5.8], [46, -6.0], [52, -4.6], [55.5, -3.6]]); return; }
-  if (ph === 'sow') { const y = landH(55.5, -3.6); place(55.5, y, -3.6, -Math.PI / 2 + 0.4); act(t, 'sow', u); sowing = seg(t, 263.67, 269.5); return; }
-  if (ph === 'return') { route(t, 269.5, 282.0, [[55.5, -3.6], [46, -6.0], [33, -4.2], [26, -1.5], [HALL_X + 1.6, 0], [HALL_X + 0.4, 0]]); return; }
+  if (ph === 'landing1') { route(t, 72.6, 78.4, [...OFFDECK(), ...GALARC(TOP_A, G1)]); return; }
+  if (ph === 'gallery1') { const [x, z, y] = GAL(G1); place(x, y, z, G1); act(t, 'look', u); return; }
+  if (ph === 'rope1') { if (t < 85.0) route(t, 79.3, 85.0, [...GALARC(G1, TOP_A), ...[...OFFDECK()].reverse(), ROPE_STAND]);
+    else { place(ROPE_STAND[0], ROPE_STAND[2], ROPE_STAND[1], ROPE_FACE); if (t < 87.6) act(t, 'hold', t - 85.0); else act(t, 'pull', t - 87.6 + 0.6); } return; }
+  if (ph === 'galwalk') { if (t < 98.2) route(t, 93.2, 98.2, [ROPE_STAND, ...OFFDECK(), ...GALARC(TOP_A, G1B)]);
+    else { const [x, z, y] = GAL(G1B); place(x, y, z, G1B); act(t, 'look', t - 98.2); } return; }
+  if (ph === 'down1') { route(t, 101.5, 105.83, [...GALARC(G1B, TOP_A), ...[...OFFDECK()].reverse()]); return; }
+  if (ph === 'descend1') { stairs(t, 105.83, 110.0, DESC1, 0, 'descend'); return; }
+  if (ph === 'out') { route(t, 110.0, 113.81, [STAIR0, GAP[0]]); return; }
+  if (ph === 'wingin') { route(t, 113.81, 115.15, WING_OUT.slice(1)); return; }
+  if (ph === 'work') { const c = CARRY.find((c) => t >= c[0] && t < c[1]) || CARRY[CARRY.length - 1]; const fp = FRAME_AT(c[3] ?? 9.2);
+    if (c[2] === 'stack') route(t, c[0], c[1], [WING_OUT[2], [-5.8, 10.4], STACK_AT]);
+    else if (c[2] === 'to') { carrying = true; route(t, c[0], c[1], [STACK_AT, [-5.6, (STACK_AT[1] + fp[1]) / 2], fp], 'carry'); }
+    else route(t, c[0], c[1], [FRAME_AT(CARRY.find((x) => x[1] === c[0])?.[3] ?? 9.2), [-5.6, (STACK_AT[1] + (CARRY.find((x) => x[1] === c[0])?.[3] ?? 9.2)) / 2], STACK_AT]);
+    return; }
+  if (ph === 'in2') { route(t, 135.6, 137.81, [FRAME_AT(17.4), [-6.4, 15.0]]); return; }
+  if (ph === 'up2') { climb(t, 137.81, 146.5, CLIMB2); return; }
+  if (ph === 'landing2') { route(t, 146.5, 151.3, [...OFFDECK(), ...GALARC(TOP_A, G2)]); return; }
+  if (ph === 'gallery2') { const [x, z, y] = GAL(G2); place(x, y, z, G2); act(t, 'look', u); return; }
+  if (ph === 'rope2') { if (t < 159.8) route(t, 154.4, 159.8, [...GALARC(G2, TOP_A), ...[...OFFDECK()].reverse(), ROPE_STAND]);
+    else { place(ROPE_STAND[0], ROPE_STAND[2], ROPE_STAND[1], ROPE_FACE); if (t < 160.4) act(t, 'hold', t - 159.8); else act(t, 'pull', t - 160.4 + 0.6); } return; }
+  if (ph === 'galwatch') { if (t < 169.6) route(t, 164.5, 169.6, [ROPE_STAND, ...OFFDECK(), ...GALARC(TOP_A, GW)]);
+    else { const [x, z, y] = GAL(GW); place(x, y, z, GW); act(t, 'look', t - 169.6); } return; }
+  if (ph === 'aisle_e') { route(t, 172.52, 185.0, [[-0.6, 1.75], [1.6, 1.4], [3.2, 0], [10, 0], [HALL_X - 1.4, 0]]); return; }
+  if (ph === 'watch') { place(HALL_X - 1.4, 0.03, 0, Math.PI / 2); act(t, 'look', u); return; }
+  if (ph === 'to_pot') { route(t, 198.0, 200.0, [[HALL_X - 1.4, 0], [POT.x, -1.95]]); return; }
+  if (ph === 'plant') { place(POT.x, 0.03, -1.95, Math.PI); act(t, 'plant', u); return; }
+  if (ph === 'to_door') { route(t, 210.4, 213.0, [[POT.x, -1.95], [HALL_X - 0.75, 0]]); return; }
+  if (ph === 'vigil') { place(HALL_X - 0.75, 0.03, 0, Math.PI / 2); act(t, 'look', u); return; }
+  if (ph === 'open') { place(HALL_X - 0.7 + 0.5 * ease(seg(t, 216.85, 218.0)), 0.03, 0, Math.PI / 2); act(t, 'brace', u); return; }
+  if (ph === 'out_e') { route(t, 218.0, 231.66, [[HALL_X - 0.2, 0], [HALL_X + 1.2, 0], [26, -1.5], [30.4, -3.0]]); return; }
+  if (ph === 'field') { route(t, 231.66, 236.6, [[30.4, -3.0], [32.8, -3.6], [FBELL.x + 0.25, FBELL.z + 1.15]]); return; }
+  if (ph === 'bell3') { place(FBELL.x + 0.25, landH(FBELL.x, FBELL.z), FBELL.z + 1.15, Math.PI); act(t, 'pull', u + 0.6); return; }
+  if (ph === 'to_barrow') { route(t, 240.5, 242.44, [[FBELL.x + 0.25, FBELL.z + 1.15], [BARROW_PARK.x - 1.3, BARROW_PARK.z]]); return; }
+  if (ph === 'barrow') { barrowHeld = true; route(t, 242.44, 260.6, [[BARROW_PARK.x - 1.3, BARROW_PARK.z], [40, -5.4], [46, -5.6], [BARROW_END.x - 1.3, BARROW_END.z]], 'barrow'); return; }
+  if (ph === 'to_sow') { route(t, 260.6, 263.67, [[BARROW_END.x - 1.3, BARROW_END.z], [52.6, -3.7], [55.5, -3.6]]); return; }
+  if (ph === 'sow') { const y = landH(55.5, -3.6); place(55.5, y, -3.6, -Math.PI / 2 + 0.4); act(t, 'sow', u); sowing = seg(t, 265.0, 269.5); return; }
+  if (ph === 'return') { route(t, 269.5, 282.0, [[33, -3.2], [26, -1.5], [HALL_X + 1.6, 0], [HALL_X + 0.4, 0]]); return; }
   if (ph === 'doorway') { place(HALL_X + 0.4, 0.03, 0, Math.PI / 2); act(t, 'look', u); return; }
 }
-const heroHead = () => hero.position.clone().add(V3(0, 1.62, 0));
-const heroFwd = () => { const h = hero.rotation.y - Math.PI; return V3(Math.sin(h), 0, Math.cos(h)); };
-const heroRight = () => { const h = hero.rotation.y - Math.PI; return V3(Math.cos(h), 0, -Math.sin(h)); };
+const heroHead = () => { if (!HIPS) return hero.position.clone().add(V3(0, 1.62, 0)); hero.updateMatrixWorld(true); return HIPS.getWorldPosition(V3()).add(V3(0, 0.62, 0)); };
+const heroBody = () => { if (!HIPS) return hero.position.clone(); hero.updateMatrixWorld(true); const p = HIPS.getWorldPosition(V3()); p.y = hero.position.y; return p; };
+const heroFwd = () => { const h = hero.rotation.y - YAW0; return V3(Math.sin(h), 0, Math.cos(h)); };
+const heroRight = () => { const h = hero.rotation.y - YAW0; return V3(Math.cos(h), 0, -Math.sin(h)); };
 const at = (base, f, r, u) => base.clone().add(heroFwd().multiplyScalar(f)).add(heroRight().multiplyScalar(r)).add(V3(0, u, 0));
 const aboveLand = (p, m = 0.5) => { const inside = Math.abs(p.x) < HALL_X && Math.abs(p.z) < HW; if (!inside) { const h = landH(p.x, p.z); if (p.y < h + m) p.y = h + m; } return p; };
 
@@ -578,8 +639,8 @@ function world(t) {
   lampMats.forEach((m, i) => { const passed = phaseAt(t)[1] === 'aisle' ? clamp01((hero.position.x - LAMP_X[i] + 1) / 1.0) : 1; const on = t < 61.6 && t > 50 ? passed : 1; m.color.setRGB(1, 0.76, 0.48).multiplyScalar(0.12 + 2.2 * lamps * on); });
   hallLights.forEach((l) => { l.intensity = 28 * lamps; });
   // doors
-  wDoor.rotation.y = -1.45 * ease(seg(t, 32.05, 33.2)) * (1 - ease(seg(t, 37.0, 38.4)));
-  const eOpen = ease(seg(t, 216.85, 218.6)); eDoorL.rotation.y = -1.5 * eOpen; eDoorR.rotation.y = 1.5 * eOpen;
+  wDoor.rotation.y = 1.45 * ease(seg(t, 32.05, 33.4)) * (1 - ease(seg(t, 37.0, 38.6)));
+  const eOpen = ease(seg(t, 216.85, 218.6)); eDoorL.rotation.y = 1.5 * eOpen; eDoorR.rotation.y = -1.5 * eOpen;
   // ledger
   ledgerCover.rotation.z = -Math.PI * 0.97 * ease(seg(t, 41.37, 42.3));
   // bells and ropes
@@ -590,7 +651,7 @@ function world(t) {
     fRope.position.copy(top).lerp(bot, 0.5); fRope.scale.y = top.distanceTo(bot); fRope.lookAt(bot); fRope.rotateX(Math.PI / 2); }
   // the new wing: one rib per bar, then the glass pane by pane
   WING_RIBS.forEach((r, k) => { const tk = k === 0 ? 110 : (RIB_T[k - 1] ?? 133); const s = ease((t - tk) / 0.5); r.visible = s > 0.01; r.scale.set(1, Math.max(0.01, s), 1); });
-  WING_PANES.forEach((p, k) => { p.visible = t >= (PANE_T[k] ?? 137); }); wingGable.visible = t >= 137.81;
+  WING_PANES.forEach((p, k) => { p.visible = k > 0 && t >= (PANE_T[k] ?? 137); }); wingPlinth.visible = t >= 112; wingGable.visible = t >= 137.81;
   // growth
   const grow = keys(FIELD_GROW, t); FIELDU.uGreen.value = keys(GREEN, t); FIELDU.uGold.value = clamp01((grow - 0.4) / 0.6);
   BED_PLANTS.forEach((p) => setPlant(bedStems, bedLeaves, bedHeads, p.i, p.x, p.y, p.z, bedGrowth(p, t), p.tall, Math.sin(t * 0.8 + p.i) * (1 - rainV) * 0.3, sd));
@@ -613,7 +674,12 @@ function world(t) {
   hero.updateMatrixWorld(true); const hand = V3(); if (handBone) handBone.getWorldPosition(hand); else hand.copy(heroHead()).add(V3(0, -0.8, 0));
   if (lanternHeld) { handLantern.position.copy(hand).add(V3(0, -0.22, 0)); } else if (t < 269.5) handLantern.position.set(BENCH.x - 0.6, 1.08, BENCH.z + 0.1);
   handLight.intensity = 5 * (1 - 0.8 * day) + 0.4;
-  carried.visible = carrying; if (carrying) { carried.position.copy(hero.position).add(heroFwd().multiplyScalar(0.42)).add(V3(0, 1.1, 0)); carried.rotation.y = hero.rotation.y + Math.PI / 2; }
+  const handL = V3(); if (handBoneL) handBoneL.getWorldPosition(handL); else handL.copy(hand);
+  carried.visible = carrying; if (carrying) { carried.position.copy(hand).add(handL).multiplyScalar(0.5).add(heroFwd().multiplyScalar(0.12)); carried.rotation.y = hero.rotation.y - YAW0 + Math.PI / 2; }
+  // the sapling goes into the pot while he plants it; the barrow waits by the field bell, rolls with him, then stays at the furrow
+  { const g = t < 200.0 ? 0 : 0.15 + 0.85 * ease(seg(t, 202.0, 208.5)); sapling.visible = g > 0; sapling.scale.setScalar(Math.max(0.001, g)); }
+  { let bp, by; if (barrowHeld) { bp = barrowAtHandles(); by = hero.rotation.y - YAW0; } else if (t < 242.44) { bp = BARROW_PARK.clone(); by = Math.PI / 2; } else { bp = BARROW_END.clone(); by = Math.PI / 2; }
+    barrow.position.set(bp.x, landH(bp.x, bp.z), bp.z); barrow.rotation.y = by; barrow.visible = t > 200; }
   seedsPts.visible = sowing > 0 && sowing < 1; if (seedsPts.visible) { const gy = landH(hand.x, hand.z); for (let i = 0; i < SN; i++) { const st = (i / SN) * 0.8, u = clamp01((sowing - st) * 6);
       seedPos.set([hand.x + (hash(i) - 0.5) * 0.12 + u * 0.1, lerp(hand.y, gy + 0.02, u * u), hand.z + (hash(i * 3) - 0.5) * 0.12], i * 3); } seedGeo.attributes.position.needsUpdate = true; }
   // grade
@@ -640,7 +706,7 @@ const SHOTS = [
     return { p: aboveLand(at(hero.position, lerp(1.2, 2.4, k), 3.6, 1.0)), l: heroHead().lerp(V3(-HALL_X, 3, 0), 0.25), fov: 46 }; }, 2),
   S('door', D(11), D(13), 'wipe', (t) => ({ p: V3(-HALL_X - 3.6, 1.45, 2.2), l: V3(-HALL_X, 1.4, 0), fov: 48 })),
   S('bench', D(13), D(16), 'cont', (t) => { const k = K(t, D(13), D(16));
-    return { p: V3(BENCH.x + lerp(1.4, 1.0, k), lerp(2.15, 1.85, k), BENCH.z + 2.2), l: V3(BENCH.x + 0.2, 0.95, BENCH.z), fov: 44 }; }, 2),
+    return { p: V3(BENCH.x + lerp(3.0, 2.5, k), lerp(2.0, 1.8, k), BENCH.z + lerp(2.9, 2.5, k)), l: V3(BENCH.x + 0.15, 1.15, BENCH.z + 0.75), fov: 46 }; }, 2),   // from the side: him, the ledger, the candles
   S('ledger', D(16), D(18), 'flash', (t) => { const k = K(t, D(16), D(18));
     return { p: V3(BENCH.x + 0.58, lerp(1.75, 1.55, k), BENCH.z + 0.06), l: V3(BENCH.x + 0.57, 0.9, BENCH.z + 0.04), fov: 40 }; }),
   S('aisle_dark', D(18), D(20), 'dip', (t) => ({ p: V3(-HALL_X + 1.1, 1.4, -0.3), l: V3(8, 1.2, 0), fov: 30 })),
@@ -650,7 +716,8 @@ const SHOTS = [
   S('stair', D(25), D(27), 'cont', (t) => { const k = seg(t, 61.6, 72.6) * (STAIR_N - 1); const a = stairA(k) - 0.8;
     return { p: V3(Math.sin(a) * 4.0, stairY(k) + 1.2, Math.cos(a) * 4.0), l: heroHead(), fov: 54 }; }, 2),
   S('sunrise', D(27), D(29), 'flare', (t) => { const k = K(t, D(27), D(29));
-    return { p: at(hero.position, -2.4, 0.7, 1.75), l: V3(HALL_X + 40, lerp(3, 7, k), 0), fov: 52 }; }),
+    const h = heroHead(), sd = V3(HALL_X + 60, lerp(3, 9, k), 0).sub(h).setY(0).normalize();   // behind him, the sun beyond him
+    return { p: h.clone().sub(sd.clone().multiplyScalar(2.7)).add(V3(-sd.z * 0.7, 0.35, sd.x * 0.7)), l: h.clone().add(sd.multiplyScalar(12)).add(V3(0, lerp(0.2, 1.6, k), 0)), fov: 52 }; }),
   S('sprout', D(29), D(31), 'flash', (t) => { const k = K(t, D(29), D(31));
     return { p: V3(lerp(-13, -9, k), BED_H + 0.32, BED_Z - 1.3), l: V3(lerp(-7, -3, k), BED_H + 0.2, BED_Z), fov: 42 }; }),
   S('bell', D(31), D(34) - 1.3, 'cont', (t) => { const k = K(t, D(31), D(34));
@@ -659,14 +726,13 @@ const SHOTS = [
     return { p: V3(lerp(42, 36, k), lerp(4, 6, k), lerp(26, 22, k)), l: V3(0, lerp(6, 9, k), 0), fov: 50 }; }),
   S('morning_crane', D(36), D(39), 'cont', (t) => { const k = K(t, D(36), D(39));
     return { p: V3(lerp(36, 52, k), lerp(6, 34, k), lerp(22, 46, k)), l: V3(0, lerp(9, 3, k), 0), fov: lerp(50, 44, k) }; }, 2),
-  S('descend', D(39), D(42), 'dip', (t) => { const out = phaseAt(t)[1] === 'out';
+  S('descend', D(39), D(42), 'dip', (t) => { const out = phaseAt(t)[1] !== 'descend1';
     return out ? { p: V3(-3.5, 1.6, -3.2), l: heroHead(), fov: 48 } : { p: V3(Math.sin(TOP_A + 1.2) * 3.2, Math.max(1.4, hero.position.y + 0.8), Math.cos(TOP_A + 1.2) * 3.2), l: heroHead(), fov: 54 }; }),
   S('carry', D(42), D(44) + 1.6, 'wipe', (t) => ({ p: aboveLand(at(hero.position, 3.0, -2.2, 0.9)), l: heroHead().add(V3(0, -0.3, 0)), fov: 46 })),
   S('frame_rise', D(44) + 1.6, D(48) + 0.8, 'cont', (t) => { const k = K(t, D(44) + 1.6, D(48) + 0.8);
     return { p: V3(WING.x + lerp(7, 6, k), 0.45, lerp(4.5, 10, k)), l: V3(WING.x, 3.0, lerp(12, 18, k)), fov: 52 }; }, 1.5),
   S('compound', D(48) + 0.8, D(51), 'flash', (t) => ({ p: V3(14, 9, 34), l: V3(-6, 2.6, 8), fov: 44 })),
-  S('climb2', D(51), 147.03, 'dip', (t) => { if (t < 140) return { p: V3(-4.5, 1.5, 3.8), l: heroHead(), fov: 50 };
-    const k = seg(t, 140, 146.5) * (STAIR_N - 1); const a = stairA(k) + 2.2; return { p: V3(Math.sin(a) * 4.4, Math.min(stairY(k) + 2.0, STAIR_Y1 - 0.4), Math.cos(a) * 4.4), l: heroHead(), fov: 54 }; }),
+  S('climb2', D(51), 147.03, 'dip', (t) => { const k = lerp(CLIMB2, STAIR_N - 1, seg(t, 137.81, 146.5)); const a = stairA(k) + 2.2; return { p: V3(Math.sin(a) * 4.4, Math.min(stairY(k) + 2.0, STAIR_Y1 - 0.4), Math.cos(a) * 4.4), l: heroHead(), fov: 54 }; }),
   S('noon', 147.03, D(57), 'wipe', (t) => { const k = K(t, 147.03, D(57));
     return { p: at(hero.position, -1.4, 0.6, 1.75), l: V3(lerp(-6, -10, k), 1.4, lerp(-3.4, 3.4, k)), fov: 52 }; }),
   S('flowers_low', D(57), D(59), 'cont', (t) => { const k = K(t, D(57), D(59));
@@ -686,7 +752,7 @@ const SHOTS = [
     return { p: V3(HALL_X + lerp(9, 7, k), lerp(1.0, 1.3, k), lerp(-1.2, -0.6, k)), l: V3(HALL_X, lerp(2.0, 1.8, k), 0), fov: 46 }; }, 1.5),
   S('reveal', 222.24, D(85), 'flare', (t) => { const k = K(t, 222.24, D(85));
     return { p: at(hero.position, lerp(-2.2, -3.4, k), 0.6, lerp(1.8, 6.5, k)), l: hero.position.clone().add(V3(lerp(16, 60, k), lerp(0.5, -2, k), lerp(-1, -8, k))), fov: lerp(50, 56, k) }; }),
-  S('field_walk', D(85), D(87), 'cont', (t) => ({ p: aboveLand(at(hero.position, 0.6, -3.4, 0.9), 0.6), l: heroHead(), fov: 48 }), 2),
+  S('field_walk', D(85), D(87), 'cont', (t) => ({ p: aboveLand(at(hero.position, 2.0, -4.2, 3.3), 0.6), l: heroHead().add(V3(0, -0.7, 0)), fov: 48 }), 2),   // above the flower heads, never through them
   S('field_bell', D(87), D(89), 'flash', (t) => { const k = K(t, D(87), D(89));
     return { p: V3(FBELL.x - 3.4, landH(FBELL.x, FBELL.z) + 1.1, FBELL.z + 4.2), l: V3(FBELL.x, landH(FBELL.x, FBELL.z) + lerp(2.2, 3.1, k), FBELL.z), fov: 50 }; }),
   S('crane_high', D(89), D(93), 'cont', (t) => { const k = K(t, D(89), D(93));
@@ -694,8 +760,8 @@ const SHOTS = [
   S('through_flowers', D(93), 263.67, 'wipe', (t) => { const k = K(t, D(93), 263.67);
     return { p: aboveLand(at(hero.position, 3.2, 1.2, 0.95), 0.5), l: heroHead().add(V3(0, -0.2, 0)), fov: 44 }; }),
   S('sow', 263.67, D(100), 'dip', (t) => { const hy = landH(55.5, -3.6); return { p: V3(55.5 + 2.2, hy + 1.25, -3.6 + 2.6), l: V3(55.3, hy + 0.7, -3.75), fov: 44 }; }),
-  S('dusk_return', D(100), D(105), 'cont', (t) => { const k = K(t, D(101), D(105));
-    return { p: V3(lerp(70, 64, k), lerp(9, 12, k), lerp(26, 30, k)), l: V3(lerp(36, 12, k), 2.2, -2), fov: 44 }; }, 2),
+  S('dusk_return', D(100), D(105), 'dip', (t) => { const k = K(t, D(101), D(105));
+    return { p: V3(lerp(70, 64, k), lerp(9, 12, k), lerp(26, 30, k)), l: V3(lerp(36, 12, k), 2.2, -2), fov: 44 }; }),
   S('doorway', D(105), 291.0, 'flash', (t) => { const k = K(t, D(105), 291.0);
     return { p: V3(HALL_X + lerp(9, 7.2, k), 1.4, lerp(-2.0, -1.2, k)), l: V3(HALL_X, 1.7, 0), fov: 46 }; }),
   S('glass_end', 291.0, SONG_END + 1, 'cont', (t) => { const k = K(t, 291.0, SONG_END);
@@ -724,5 +790,33 @@ window.renderAt = (t, still) => {
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS),
   FLOWERS: FIELD_PTS.length, PLANTS: BED_PLANTS.length, TREES: TREES.length };
+// clipping probe: sample his hips through the day against the set's solid parts (review only; not used by the render)
+window.PROBE = (t0 = 0, t1 = SONG_END, dt = 0.1) => { const out = []; const R = 0.26; let prev = null;
+  const hit = (t, what) => { const ph = phaseAt(t)[1]; const last = out[out.length - 1]; if (last && last.what === what && last.ph === ph && t - last.t1 < dt * 1.5) last.t1 = t; else out.push({ t0: +t.toFixed(2), t1: t, ph, what }); };
+  for (let t = t0; t < t1; t += dt) { heroDay(t); const p = heroBody(), y = hero.position.y, r = Math.hypot(p.x, p.z);
+    const inHall = Math.abs(p.x) < HALL_X && Math.abs(p.z) < HW, inWing = Math.abs(p.x - WING.x) < WING.hw && p.z > HW && p.z < WING.z1;
+    if (y < 0.2 && inHall) {
+      for (const b of BEDS) if (p.x > b.x0 - R && p.x < b.x1 + R && Math.abs(p.z - b.z) < BED_W / 2 + R) hit(t, 'bed');
+      if (Math.abs(p.x - BENCH.x) < 1.1 + R && Math.abs(p.z - BENCH.z) < 0.45 + R) hit(t, 'bench');
+      if (r < 1.42 && Math.hypot(p.x - STAIR0[0], p.z - STAIR0[1]) > 0.55) hit(t, 'under stair');
+      if (Math.abs(p.z) > HW - R - 0.05 && !(Math.abs(p.x - SDOOR_X) < 0.7 && p.z > 0)) hit(t, 'side glass');
+      if (Math.abs(p.x) > HALL_X - R && !(p.x < 0 ? Math.abs(p.z) < WDOOR_W / 2 - 0.1 : Math.abs(p.z) < EDOOR_W / 2 - 0.1)) hit(t, 'gable glass'); }
+    if (y > 0.2 && y < STAIR_Y1 + 0.9 && r < 0.16 + 0.2 + R * 0.6) hit(t, 'stair column');
+    if (Math.abs(y - (STAIR_Y1 + 0.03)) < 0.05 && r > 1.45) { const da = Math.abs(((Math.atan2(p.x, p.z) - TOP_A + Math.PI * 3) % (Math.PI * 2)) - Math.PI);
+      const onDeck = r < GAL_R0 + 0.25 && da * r < 0.45; const onRing = r > GAL_R0 + 0.18 && r < GAL_R1 - 0.22; if (!onDeck && !onRing) hit(t, 'off gallery'); }
+    if (inWing && y < 0.2) { if (Math.abs(p.x - WING.x) > WING.hw - R && !(p.x > WING.x && p.z < WING_BAY)) hit(t, 'wing glass'); }
+    if (prev && y < 0.2 && prev.y < 0.2 && Math.hypot(p.x - prev.x, p.z - prev.z) < 1) { const wasIn = prev.inHall, isIn = inHall; if (wasIn !== isIn) { const door = Math.abs(p.z) < 1.9 || (Math.abs(p.x - SDOOR_X) < 0.9 && p.z > 0); if (!door) hit(t, 'through wall'); } }
+    if (Math.hypot(p.x - POT.x, p.z - POT.z) < 0.62 + R) hit(t, 'pot');
+    if (Math.hypot(p.x - FBELL.x, p.z - FBELL.z) < 0.9 && Math.abs(p.z - FBELL.z) < 0.4) hit(t, 'field bell frame');
+    if (!barrowHeld && (t > 200) && [t < 242.44 ? BARROW_PARK : BARROW_END].some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 0.8)) hit(t, 'parked barrow');
+    for (const [tx, tz] of TREES) if (Math.hypot(p.x - tx, p.z - tz) < 0.7) hit(t, 'tree');
+    if (p.distanceTo(V3(COTTAGE.x, p.y, COTTAGE.z)) < 4) hit(t, 'cottage');
+    prev = { y, inHall, x: p.x, z: p.z }; }
+  return out.map((o) => ({ ...o, t1: +o.t1.toFixed(2) })); };
+window.SPEEDS = (lim = 1.9) => { const o = []; let prev = null; for (let t = 0; t < SONG_END; t += 0.1) { heroDay(t); const p = hero.position.clone();
+  if (prev) { const v = Math.hypot(p.x - prev.x, p.z - prev.z) / 0.1; const ph = phaseAt(t)[1]; const l = o[o.length - 1];
+    if (v > lim && v < 40) { if (l && l.ph === ph && t - l.t1 < 0.15) { l.t1 = +t.toFixed(1); l.v = Math.max(l.v, +v.toFixed(2)); } else o.push({ t0: +t.toFixed(1), t1: +t.toFixed(1), ph, v: +v.toFixed(2) }); } }
+  prev = p; } return o; };
+window.DIMS = { GAL_R0, GAL_R1, TOP_A, STAIR_LEN: Math.hypot(STAIR_TURNS * 2 * Math.PI * STAIR_R, STAIR_Y1) };
 window.READY = true;
 </script></body></html>
