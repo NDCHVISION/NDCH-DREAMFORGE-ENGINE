@@ -484,9 +484,9 @@
   ],
   "loop_light": {
     "color": "#FFD58A",
-    "strength": 0.35,
-    "head_seconds": 0.5,
-    "tail_seconds": 1.4
+    "strength": 0.6,
+    "head_seconds": 0.8,
+    "tail_seconds": 1.6
   },
   "loop_music_lift_db": 5,
   "finish": {

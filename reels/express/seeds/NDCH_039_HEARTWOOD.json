@@ -156,9 +156,9 @@
   ],
   "loop_light": {
     "color": "#FFD58A",
-    "strength": 0.35,
-    "head_seconds": 0.5,
-    "tail_seconds": 1.4
+    "strength": 0.6,
+    "head_seconds": 0.8,
+    "tail_seconds": 1.6
   },
   "loop_audio": "seamless",
   "loop_music_lift_db": 5,
@@ -232,7 +232,7 @@
       "5": "High wide 24mm shot from behind and above: the man from @face, warm medium-brown skin, stands small and planted at the foot of the colossal oak of @master, back to the camera, shoulders square in his dark charcoal overcoat, the swallowed railing beside him. The rain is thinning into backlit gold streaks as the low sun breaks under the cloud and floods the trunk and the wet ground with warm light. The figure sits in the lower third, the tree rising to fill the frame. One man only, far away, from behind. Photoreal, soft haze, fine grain. No lettering."
     },
     "motion_prompts": {
-      "1": "Slow dolly push-in, already moving on the first frame, easing to rest tight on his eyes over the whole shot. Backlit rain keeps falling past the lens in gold streaks; a drop runs down his cheek and keeps running after the camera settles. He breathes once, slow, jaw set, eyes steady past the lens. The bark behind him stays soft and still. His face keeps its shape and features in every frame. Smooth, stable camera. No new people.",
+      "1": "Slow dolly push-in, already moving on the first frame, easing to rest tight on his eyes over the whole shot. Backlit gold rain keeps falling in the background behind him and a drop runs down his cheekbone. He stays completely still: lips closed the whole time, jaw set, eyes steady past the lens, no blinking, no talking. His face keeps its exact shape and features in every frame. Smooth, stable camera. No new people.",
       "2": "Slow crane descent straight down toward the centre of the pool, steady, already moving on the first frame, easing to rest directly overhead. Raindrops keep landing and each ring spreads in gold across the black water, crosses the others and fades, a new one always beginning at the centre. The roots around the edge keep their exact shapes. Smooth, stable camera. No people.",
       "3": "Slow crane descent straight down toward the dark heartwood at the centre of the rings, easing to rest directly overhead. A slant of low gold light slides slowly across the rings from left to right, and rain beads trickle along them and keep trickling after the camera settles. The rings keep their exact shapes, spacing and count; only water and light move. Smooth, stable camera. No people.",
       "4": "Slow lateral truck from left to right, steady, already moving on the first frame, gliding past the spear-tip finials and easing to rest on the point where the rail disappears into the swollen bark. Backlit rain keeps falling in gold streaks and water runs down the bark fissures and over the iron; the low gold light on the wood around the rail brightens slowly. The rail, the finials and the bark keep their exact shapes and positions; nothing grows or moves except water and light. Smooth, stable camera. No people.",
@@ -258,7 +258,8 @@
     "lessons": [
       "Round A (2026-12-06): a wide, low-angle prompt with 'runs straight into the trunk' gave a sunny green landscape with the railing as a path leading to the tree. Frame the master tight on the trunk base, state no sky, no field, no path, and describe the bark closed over the bars.",
       "Round B (2026-12-06): Runway drew the ring slab pale and daylit with green leaves despite the palette; ChatGPT matched the dark gold look in two passes. For detail-critical or palette-critical stills, the ChatGPT route (free) beat Runway text-to-image on this reel.",
-      "Round C (2026-12-06): Runway again drew a sunny green field and a miniature-looking figure. For this reel the reliable split was: Runway for the face and the water, ChatGPT for anything with the tree, the iron or wide scale. Write 'a real adult at true human scale, not a miniature' into wide shots of a person."
+      "Round C (2026-12-06): Runway again drew a sunny green field and a miniature-looking figure. For this reel the reliable split was: Runway for the face and the water, ChatGPT for anything with the tree, the iron or wide scale. Write 'a real adult at true human scale, not a miniature' into wide shots of a person.",
+      "First render (2026-12-07): Runway made the face close-up talk (mouth opening) and reshaped the jaw by 4.5 s, and turned a thin rain streak in the still into a solid rod. For face shots: say 'lips closed the whole time, no talking, no blinking', and reject any still with a line crossing the face or chin."
     ],
     "clip4_source": {
       "tool": "ChatGPT image (free route)",
@@ -275,7 +276,7 @@
     },
     "approved": {
       "master": "round A2 v1 (Runway) -> refs/NDCH_039_master.jpg",
-      "1": "round B v1 (Runway) -> approved/NDCH_039_clip01.jpg; also refs/NDCH_039_face.jpg",
+      "1": "ChatGPT NDCH _IMAGE_AESTHETIC, pass 1, 9.4/10 (2026-12-07). Replaced the Runway still, whose thin rain streak under the chin became a bright rod in motion and whose clip opened his mouth and reshaped his face. -> approved/NDCH_039_clip01.jpg; also refs/NDCH_039_face.jpg",
       "2": "round B v1 (Runway) -> approved/NDCH_039_clip02.jpg",
       "3": "ChatGPT NDCH _IMAGE_AESTHETIC, pass 2, 9.4/10 (Runway round B came back pale and daylit) -> approved/NDCH_039_clip03.jpg",
       "4": "ChatGPT NDCH _IMAGE_AESTHETIC, pass 3, 9.4/10 -> approved/NDCH_039_clip04.jpg",
@@ -291,5 +292,9 @@
       "fade_out_seconds": 1.0,
       "note": "on 'It grows around it'; re-time to the word timings after the narration is generated"
     }
-  ]
+  ],
+  "music_source": {
+    "chosen": "music/NDCH_039_HEARTWOOD/candidates/Ostinato_de_Bois.mp3, an unused 034 RUN Suno take (never published), scored 0.984",
+    "why": "Owner asked Claude to choose the best of three: free ACE-Step take b2 (0.944, kept in unused/), RUN's Ostinato de Bois (0.984) and BEARING's subterranean-chain (0.995, rejected as a sibling of BEARING's released track)."
+  }
 }

@@ -1,7 +1,7 @@
 reels/express/seeds/NDCH_039_HEARTWOOD.json
 auto
 
+1
 
 
-
-HEARTWOOD 033 first full render: 5 i2v clips from approved stills (~480 credits)
+HEARTWOOD 033 re-render: new clip 1 from the ChatGPT still (~60 credits), music: unused RUN Suno take Ostinato de Bois, stronger loop light; other clips from cache
