@@ -46,6 +46,7 @@ bed *= 10 ** (-3 / 20)
 # --- narrator, and the duck under it
 vo = np.zeros((N, 2), np.float32); duck = np.zeros(N, np.float32)
 for f, at, (a, b) in zip(tl['vo'], tl['vo_at'], tl['speech']):
+    if at is None: continue
     y, _ = librosa.load(f, sr=SR, mono=True)
     place(vo, np.stack([y, y], 1), at)
     i0, i1 = int((at + a - 0.12) * SR), int((at + b + 0.25) * SR)

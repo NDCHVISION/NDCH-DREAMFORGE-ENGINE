@@ -1,6 +1,6 @@
 # THE RECALL, Season 1: motion reel (9:16)
 
-A 47.7 s reel from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_RECALL_S1_slide_01..10_*.png`). Built entirely free: no Runway or Suno credits. The approved art is never redrawn.
+A 41.4 s reel (v3) from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_RECALL_S1_slide_01..10_*.png`). Built entirely free: no Runway or Suno credits. The approved art is never redrawn.
 
 | Layer | How |
 | --- | --- |
@@ -10,7 +10,8 @@ A 47.7 s reel from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_
 | Life | Light runs up the thread on every climbing slide (it holds still on PLUMB); the gold swells with the counting figure; gold dust drifts; THE STORM's obsidian shards whip round him and thin out as he holds the thread, never crossing the line; THE WEB is laid spoke by spoke, clockwise from straight up, over "One thread. Then the next. Then the whole sky.", then breathes once; dawn rays grow through the doors on 09-10. |
 | Transitions | 1>2 and 2>3 whip up the thread (the next slide stacked above); 3>4 a flash off the scale; 4>5 a whip down with the weight; 5>6 a held breath (dip to black); 6>7 the stillness shatters into the storm; 7>8 the storm's spin winds down into the web; 8>9 match cut hub to hub; 9>10 through the door into the light; 10>end dawn floods, the emblem and THE RECALL / SEASON 1 land on the final chord; the end dissolves into the opening frame (loop seam mean diff 1.4/255). |
 | Sound | Bed: Four Notes, Four Phases (library take of 026 INVENTORY, `reels/express/music/NDCH_032_INVENTORY/chosen.mp3`, instrumental), its opening joined on a beat (34.05 s) to its own ending (168.33 s) so the final chord blooms on the end card. Narrator: the ten slide lines (release `vo-recall-s1`), the bed ducked 7 dB under each. Synthesised design: sub thump on every cut, whooshes up/down on the whips, a shatter and storm wind that falls away when he holds, a glass tick in G major per web strand. |
-| Timing | `timeline.py`: each slide runs from its cut to its line's end plus a breath, rounded up to whole beats (143.55 bpm), so every cut lands on the beat. |
+| Figures (v3) | Wan 2.2 image-to-video on the free lane (release \`free-recall-s1-figures\`, prompts approved by the creator Dec 7) from crops of the slides above the line (\`ai/crops.json\`). \`figure()\` in \`render.py\` colour-matches each clip and blends it in only where it differs from its own first frame, feathered to the crop edge, never over the header. Kept: CLIMB take 1 (he reaches up the thread, eight legs held in every frame checked; \`ai/clips/WAN_RECALL_02_the_climb_take1.mp4\`) and STORM take 1 (the shards whirl round him, he never moves, the storm calms as he holds; replaces the code shards; \`ai/clips/WAN_RECALL_07_the_storm_take1.mp4\`). Rejected: CALABASH (both takes: the calabash melts into his body from about 2 s) and TURN (both: he turns into an off-model face). |
+| Timing | `timeline.py`: each slide runs from its cut to its line's end plus a breath, rounded up to whole beats (143.55 bpm), so every cut lands on the beat. v3 voices six lines; PRICE, CALABASH, WRONG TURN and PLUMB play 6 beats (2.5 s) under music alone, their lines read in the art (PLUMB's silence is the held breath before the storm). |
 
 ## Run
 
@@ -25,7 +26,6 @@ python3 render.py --stills 0 5 9 13 17 22 26 31 37 42 45.5   # contact sheet fir
 python3 render.py out.mp4                          # about 2.5 min on 2 cores
 ```
 
-v2: 1080x1920, 30 fps, 47.7 s, H.264 CRF 17, -14.4 LUFS, -2.8 dBTP (measured on the AAC). Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v2.mp4`.
+v3: 1080x1920, 30 fps, 41.4 s, H.264 CRF 17, -14.3 LUFS, -3.1 dBTP (measured on the AAC), loop seam 1.4/255. Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v3.mp4`. v2 (47.7 s, all ten lines, Anansi still) replaced.
 v1 showed the outpaint's bright sky at the top of DAWN and loud web arcs under WEB; both are graded down in v2.
 
-Open: Anansi himself does not move yet. Wan 2.2 image-to-video (free lane) prompts for 02 CLIMB, 04 CALABASH and 10 TURN are waiting on the creator's review; any take where a leg melts, splits or vanishes is dropped.

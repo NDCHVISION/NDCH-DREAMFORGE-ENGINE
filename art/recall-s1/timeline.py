@@ -15,6 +15,8 @@ LEAD, TAIL = 0.30, 0.35       # the line starts this long after the cut; this mu
 LEAD1 = 0.12                  # the opening line starts almost at once (the first frame is already in motion)
 CHORD = 178.89                # the final chord's onset in the take
 JOIN_TO = 168.34              # where the head joins the ending (an onset on the beat, same G-major colour)
+SILENT = {2, 3, 4, 5}           # v3: PRICE, CALABASH, WRONG TURN and PLUMB play under music alone (lines in the art); PLUMB's silence makes the stillness before the storm
+SILENT_BEATS = 6               # 2.5 s: long enough to read the line
 END_CARD = 3.2                # the chord's bloom and decay, over the end card and the dissolve back to the opening
 
 vo = sorted(glob.glob('vo/*.wav'))
@@ -27,6 +29,9 @@ for f in vo:
 starts, durs, vo_at = [], [], []
 t = 0.0
 for i, (a, b) in enumerate(speech):
+    if i in SILENT:
+        d = SILENT_BEATS * BEAT
+        starts.append(round(t, 4)); durs.append(round(d, 4)); vo_at.append(None); t += d; continue
     lead = LEAD1 if i == 0 else LEAD
     need = lead + (b - a) + TAIL
     if i == len(speech) - 1:

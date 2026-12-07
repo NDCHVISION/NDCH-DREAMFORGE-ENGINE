@@ -21,7 +21,7 @@ holding them (and the NDCH wordmark) are kept rigid and always fully inside the 
 usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of just that part)
        python3 render.py --stills t1 t2 ...      (contact sheet stills.jpg)
 """
-import json, math, subprocess, sys
+import json, math, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -172,9 +172,58 @@ def web_layer(d, tau):
     return out
 
 
+# ------------------------------------------------------------------ v3: Anansi moves (Wan 2.2 clips, free lane)
+# Each clip was made from a crop of the approved slide above its line (ai/crops.json). It is colour-matched to the
+# slide and blended in only where it differs from its own first frame (both where he was and where he is now),
+# feathered to the crop's edges, so the approved pixels stay everywhere he is not moving.
+import os
+FIGC = {1: '02_the_climb', 6: '07_the_storm'}   # v3 takes: CLIMB take1, STORM take1. CALABASH (the calabash melted into his
+# body from ~2 s) and TURN (turned into an off-model face) were rejected on the leg-and-form check.
+FIG_OFF = {}                       # seconds into the clip at the slide's cut
+_clipc = {}
+
+
+def clip_frames(i):
+    if i in _clipc: return _clipc[i]
+    name = FIGC[i]; f = f'ai/{name}.mp4'
+    if not os.path.exists(f): _clipc[i] = None; return None
+    x0, y0, x1, y1 = json.load(open('ai/crops.json'))[name]
+    ref = cv2.imread(f'ai/{name}_crop.png').astype(np.float32)
+    cap = cv2.VideoCapture(f); fps = cap.get(cv2.CAP_PROP_FPS) or 16; fr = []
+    while True:
+        ok, im = cap.read()
+        if not ok: break
+        fr.append(cv2.resize(im, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC).astype(np.float32))
+    f0 = fr[0]
+    a = ref.reshape(-1, 3).std(0) / (f0.reshape(-1, 3).std(0) + 1e-3); b = ref.reshape(-1, 3).mean(0) - f0.reshape(-1, 3).mean(0) * a
+    fr = [np.clip(x * a + b, 0, 255) for x in fr]
+    h, w = fr[0].shape[:2]
+    r = np.minimum.reduce([np.arange(w)[None].repeat(h, 0), np.arange(w)[::-1][None].repeat(h, 0),
+                           np.arange(h)[:, None].repeat(w, 1), np.arange(h)[::-1][:, None].repeat(w, 1)]).astype(np.float32)
+    edge = np.clip(r / 40, 0, 1)
+    _clipc[i] = dict(fr=fr, fps=fps, box=(x0 + SL, y0 + ST, x1 + SL, y1 + ST), edge=edge, ref=ref)
+    return _clipc[i]
+
+
+def figure(out, i, t):
+    c = clip_frames(i)
+    if c is None: return out
+    k = min(len(c['fr']) - 1, int((t + FIG_OFF.get(i, 0)) * c['fps']))
+    F = c['fr'][k]; F0 = c['fr'][0]
+    dmap = np.abs(F - F0).mean(2)
+    m = cv2.GaussianBlur(cv2.dilate((dmap > 10).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(np.float32), (0, 0), 6)
+    m = np.clip(m, 0, 1) * c['edge']
+    m[:110] *= np.clip((np.arange(110)[:, None] - 70) / 40, 0, 1) if c['box'][1] - ST < 60 else 1   # never the header (Wan rewrites letters)
+    x0, y0, x1, y1 = c['box']
+    out = out.copy() if out is not None else out
+    out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - m[..., None]) + F * m[..., None]
+    return out
+
+
 def effects(d, i, tau, src):
     t = tau * D[i]
     out = src.copy() if src is d['E'] else src
+    if i in FIGC: out = figure(out, i, t)
     # light running up the thread
     if 'thr' in d:
         speed = 0.75 if i in (0, 1, 3) else 0.45
@@ -360,7 +409,7 @@ def frame_at(P, t):
 def slide_frame(P, i, tau, extra=(0.0, 0.0, 1.0)):
     img = view(P, i, tau, extra)
     t = S[i] + tau * D[i]
-    if i == 6:
+    if i == 6 and clip_frames(6) is None:          # code shards only if the Wan storm is not there
         sp = (SPIDER[6][0] + SL - PW / 2 + W / 2, SPIDER[6][1] + ST - FY0)
         img = shards(img, tau, sp)
     img = motes(img, t, 0.5 if i in (5,) else 1.0)
@@ -385,7 +434,7 @@ def join(P, i, img, f, out, t):
         if up: canvas[:H] = b; canvas[H:] = a; y0 = H - off
         else: canvas[:H] = a; canvas[H:] = b; y0 = -off
         fr = canvas[y0:y0 + H]
-        return vblur(fr, 110 * math.sin(math.pi * g))
+        return vblur(fr, 70 * math.sin(math.pi * g))
     if i == 2:                 # a flash of gold off the scale
         k = (f if out else 1 - f) ** 2
         return img + k * 110 * np.array([0.45, 0.8, 1.0], np.float32)
