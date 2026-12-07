@@ -1,11 +1,46 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "recall-s1",
+  "note": "THE RECALL S1 motion reel: the line set in each slide, house narrator.",
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    {
+      "name": "01_all_the_stories_belonged_to_the_sky_he_w",
+      "text": "All the stories belonged to the sky. He went up anyway."
+    },
+    {
+      "name": "02_no_ladder_was_given_he_spun_one",
+      "text": "No ladder was given. He spun one."
+    },
+    {
+      "name": "03_the_sky_named_a_price_no_one_else_would_",
+      "text": "The sky named a price no one else would pay."
+    },
+    {
+      "name": "04_some_stories_are_heavy_carry_them_anyway",
+      "text": "Some stories are heavy. Carry them anyway."
+    },
+    {
+      "name": "05_the_clever_answer_cost_him_once_he_wove_",
+      "text": "The clever answer cost him once. He wove that in too."
+    },
+    {
+      "name": "06_a_thread_hangs_true_when_nothing_pulls_i",
+      "text": "A thread hangs true when nothing pulls it."
+    },
+    {
+      "name": "07_panic_came_dressed_as_urgency_he_held_th",
+      "text": "Panic came dressed as urgency. He held the thread."
+    },
+    {
+      "name": "08_one_thread_then_the_next_then_the_whole_",
+      "text": "One thread. Then the next. Then the whole sky."
+    },
+    {
+      "name": "09_remembering_was_never_looking_back_it_wa",
+      "text": "Remembering was never looking back. It was weaving forward."
+    },
+    {
+      "name": "10_what_story_are_you_carrying_forward",
+      "text": "What story are you carrying forward?"
+    }
   ]
 }
