@@ -294,11 +294,7 @@
     }
   ],
   "music_source": {
-    "engine": "ACE-Step v1 on the free lane (free-gen, Hugging Face PRO), release free-heartwood-music",
-    "why": "The shared Suno library was empty; four free takes from the seed's suno_prompt, scored by analyze-reel-music (B2 best, 0.944).",
-    "alternates_in_hub": [
-      "NDCH_034_RUN candidates/Ostinato_de_Bois.mp3 (0.984)",
-      "NDCH_033_BEARING candidates/subterranean-chain.mp3 (0.995, but a sibling of BEARING's chosen track)"
-    ]
+    "chosen": "music/NDCH_039_HEARTWOOD/candidates/Ostinato_de_Bois.mp3, an unused 034 RUN Suno take (never published), scored 0.984",
+    "why": "Owner asked Claude to choose the best of three: free ACE-Step take b2 (0.944, kept in unused/), RUN's Ostinato de Bois (0.984) and BEARING's subterranean-chain (0.995, rejected as a sibling of BEARING's released track)."
   }
 }
