@@ -41,3 +41,9 @@ Lauren Milroy Young (VP Marketing), Darcy Pollock (Sr Director Customer Acquisit
 - Music bed swapped to the user's Suno track "SPEC AG Classic Full Zip" (`spec-ads/audio/AG_suno_ClassicFullZip.mp3`), splice 6.548 → 176.657 s on the beat, so the spot ends on the song's real outro.
 - Picture, captions, narration and SFX are the same as v3. Grade + vignette + grain post pass.
 - QC: 17.90 s, −14.0 LUFS, −1.5 dBFS peak, clean fade to silence at the end.
+
+## v5 FINAL, 2026-12-06
+- Porch flash cold open removed (read as confusing); opens on the zipper macro with the zip sound, year counter from 0.30 s.
+- Suno bed now starts on its first full-strength beat (offset 1.416 s, splice 9.311 -> 177.842 s), so the music hits on frame one.
+- Porch LTX clip has a doubled drawstring tip; user chose to leave it.
+- Drive (link-only): folder 1dJlcsxkN_88gOBmxtKu5I01MxSv8N2XS.

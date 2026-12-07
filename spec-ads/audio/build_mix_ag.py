@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf
 src=open('/tmp/mix/build_bm2.py').read().split('import sys')[0]; exec(src)
 from scipy.ndimage import uniform_filter1d
 T=17.90
-bed=music_edit('/tmp/mix/AG_suno.wav',6.548,176.657,T,0.5)  # Suno 'SPEC AG Classic Full Zip', beat-aligned into its own outro
+bed=music_edit('/tmp/mix/AG_suno_o.wav',9.311-1.416,177.842-1.416,T,0.5)  # Suno 'SPEC AG Classic Full Zip', beat-aligned into its own outro
 def whoosh(d=0.35):
     n=int(d*SR); x=rng.standard_normal(n); t=np.linspace(0,1,n); return norm(bp(x,400,2500)*np.sin(np.pi*t)**2)
 def tick():
@@ -29,8 +29,8 @@ def birds(d):
         ch=np.sin(2*np.pi*(f0*tt+rng.uniform(-6000,6000)*tt**2))*np.sin(np.pi*tt/0.12)**2
         i=int(c*SR); out[i:i+m]+=ch[:n-i]
     return norm(fadeio(out+0.15*lp(rng.standard_normal(n),300),0.3,0.4))
-place(bed,birds(0.62),0.0,-30); place(bed,zipper(),0.50,-14,0.1); place(bed,birds(3.9),10.25,-32)
-for i in range(15): place(bed,tick(),0.62+i*0.17,-26+(i%2),(0.2 if i%2 else -0.2))
+place(bed,zipper(),0.08,-13,0.1); place(bed,birds(3.9),10.25,-32)
+for i in range(15): place(bed,tick(),0.30+i*0.17,-26+(i%2),(0.2 if i%2 else -0.2))
 place(bed,whoosh(0.5),3.55,-23); place(bed,wind(3.6),6.9,-31); place(bed,whoosh(0.6),10.2,-21,0.2); place(bed,thud_sfx(),16.38,-10)
 lines=[('AG_A1_once',0.75),('AG_A2_cotton',4.15),('AG_A3_worn',7.55),('AG_A4_down',11.0),('AG_A5_greatest',14.3)]
 vo=np.zeros_like(bed); mask=np.zeros(len(bed)); mrms=np.sqrt(np.mean(bed**2))
