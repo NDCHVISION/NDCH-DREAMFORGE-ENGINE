@@ -1,26 +1,28 @@
 {
-  "id": "spec-ag-06",
-  "note": "American Giant: realistic-skin re-roll of the two people stills with FLUX.1-dev.",
+  "id": "spec-ag-07",
+  "note": "AG realistic-skin stills (FLUX.1-dev) -> LTX 736x1280, approved prompts.",
   "jobs": [
     {
-      "name": "AG_jobsite_dev",
-      "engine": "image-flux-dev",
+      "name": "AG_jobsite_real",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/ag_jobsite_real_736.png",
       "takes": 3,
-      "width": 768,
-      "height": 1344,
-      "guidance": 3.0,
-      "steps": 28,
-      "prompt": "Vertical photo, waist-up, a Latino man in his early thirties with warm brown skin, short dark hair and a light moustache stands on a cold construction site at sunrise, the hood pulled up over his head on a faded navy heavyweight cotton full-zip hoodie with a metal zipper over a grey t-shirt, both hands in the front pouch, breath visible, steel beams softly blurred behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
+      "seconds": 4,
+      "height": 1280,
+      "width": 736,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera, plastic skin, smooth skin",
+      "prompt": "He stays facing the camera the whole time, only his head turns slightly to look across the site, then back; hands stay in the hoodie pockets, breath steaming in the cold morning; a light wind moves the hood edge; camera slowly pushes in; steel beams and sunrise haze drift softly behind. No talking."
     },
     {
-      "name": "AG_porch_dev",
-      "engine": "image-flux-dev",
+      "name": "AG_porch_real",
+      "engine": "video-ltx",
+      "image": "free-gen/inputs/ag_porch_real_736.png",
       "takes": 3,
-      "width": 768,
-      "height": 1344,
-      "guidance": 3.0,
-      "steps": 28,
-      "prompt": "Vertical photo, chest-up, a Black father in his sixties with dark brown skin, glasses and a short white beard sits beside his adult son, a Black man in his thirties with dark brown skin and a short beard, on wooden porch steps at dawn, both wearing faded navy heavyweight cotton full-zip hoodies, laughing together, hands resting in their laps, warm porch light, wooden house siding behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
+      "seconds": 4,
+      "height": 1280,
+      "width": 736,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera, plastic skin, smooth skin",
+      "prompt": "The two men laugh together at something off-camera; the younger one leans back slightly and the older one shakes his head with a smile; warm porch light flickers gently; camera holds steady with a very slow push-in. No talking, mouths only laughing, hands stay still in their laps."
     }
   ]
 }
