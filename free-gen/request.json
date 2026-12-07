@@ -1,22 +1,126 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s1-plates",
+  "note": "THE RECALL S1 motion reel: each approved 4:5 slide extended to a 9:16 plate with camera room on every side (slide at 87% width, sides outpainted too), in one pass. The approved slide is put back pixel-exact afterwards.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "recall_01_the_threshold",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the black obsidian shaft continues far up into darkness, the single gold thread keeps rising straight up out of frame; below, the cold stone floor of the shaft. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "recall_02_the_climb",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_02_the_climb.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the gold thread continues straight up and down through the black obsidian shaft, faint gold veins in the rock walls. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_03_the_price",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_03_the_price.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark obsidian vault continues, the chains of the gold scale rise into shadow above; polished black stone floor below. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_04_the_calabash",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_04_the_calabash.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the gold thread continues straight up into darkness and down into the deep black shaft, faint gold veins in the obsidian. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_05_the_wrong_turn",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_05_the_wrong_turn.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the black obsidian cavern continues, the gold threads continue up and down into shadow. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_06_the_plumb",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the single gold thread continues straight up out of frame; below, deep black empty space and faint obsidian rock. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_07_the_storm",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_07_the_storm.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the storm of black obsidian shards continues above and below in dark swirling air, small gold sparks, the thread continues vertically. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_08_the_web",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_08_the_web.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the great gold web continues outward into the dark, more radial gold strands and spirals fading into black. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_09_the_dawn",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_09_the_dawn.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the temple at dawn continues: warm sky above with soft gold light, stone steps and threshold below. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall_10_the_turn",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "assets/artifacts/007_THE_RECALL_S1_slide_10_the_turn.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the temple doorway continues: dark carved stone above, warm dawn light, stone floor and steps below. Same dark cinematic lighting, black obsidian and polished gold, sculptural, high detail. No text, no letters, no logo, no extra spider, no people."
     }
   ]
 }
