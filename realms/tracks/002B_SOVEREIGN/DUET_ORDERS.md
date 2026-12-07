@@ -17,6 +17,25 @@ Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applie
 ## Hero: changing to the keeper (owner's call, 2026-12-06)
 
 > **Update 2026-12-06:** Dr. Nkrumah asked to replace the Soldier ("the hoodie is probably redundant") with a figure without a hood. The storm cut uses a coat-wearing Mixamo keeper (`keeper.glb` and `keeper_<move>.glb`, from `bind.mjs`, kept out of git); see `mv/SHOTS.md` → The keeper. Until those files exist, the scene falls back to the Soldier stand-in. The section below is the earlier lock, kept for the record.
+>
+> **Keeper locked 2026-12-07: Alex (Mixamo `Ch18_nonPBR`): black jacket, peaked cap, no hood.** The owner picked him. To rebuild his files (never commit them):
+> export Alex once **with skin** (T-pose) and each move **without skin**, 30 fps, In Place where Mixamo offers it, then
+> `node bind.mjs <out> Alex.fbx anim_keeper_<move>.fbx ...`, copy `keeper_*.glb` into `freq/circuit/` and copy `keeper_idle.glb` to `keeper.glb`.
+>
+> | Scene move | Mixamo animation |
+> |---|---|
+> | walk (and walk_wind) | Walking (Male Standard Walk), In Place |
+> | climb | Ascending Stairs, In Place |
+> | push | Opening Door Inwards |
+> | pushout | Open Door Outwards (keeps its own steps through the gallery door) |
+> | crank | Working On Device |
+> | brace | Pushing (Pushing A Heavy Object), In Place |
+> | grip | Holding Idle |
+> | look | Unarmed Idle Looking Ver. 1 |
+> | idle | Breathing Idle |
+>
+> The scene scales any rig to 1.80 m (Mixamo comes in centimetres). It removes the hips' first-to-last drift from push, brace, climb and crank,
+> and its shots aim at his hips, not his root.
 
 ### Earlier: the Soldier (locked in round 3)
 
