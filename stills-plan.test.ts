@@ -79,3 +79,18 @@ test('the SAME IRON stills plan is valid', () => {
   const p = parseStillsPlan(JSON.parse(readFileSync('reels/express/stills/NDCH_037_SAME_IRON.json', 'utf8')));
   assert.equal(p.reel_id, 'NDCH_037_SAME_IRON');
 });
+
+// Every committed stills plan must pass the same check the Express Stills workflow runs,
+// so a plan that would stop the workflow (e.g. "No people" in a master prompt) fails in CI first.
+test('every committed stills plan parses', async () => {
+  const { readdirSync } = await import('node:fs');
+  const dir = 'reels/express/stills';
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json'));
+  assert.ok(files.length > 0);
+  const failures: string[] = [];
+  for (const f of files) {
+    try { parseStillsPlan(JSON.parse(readFileSync(`${dir}/${f}`, 'utf8'))); }
+    catch (e) { failures.push(`${f}: ${(e as Error).message}`); }
+  }
+  assert.deepEqual(failures, []);
+});

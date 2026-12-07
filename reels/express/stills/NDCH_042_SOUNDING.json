@@ -8,7 +8,7 @@
       "clip": 0,
       "variants": 2,
       "master": true,
-      "prompt": "The interior of a vast limestone cave in near-total darkness: black wet rock, tall mineral columns, a still black pool and a ledge dropping away, all visible only where a thin expanding ring of gold (#C6A94F) light traces their edges, the ring catching bone (#F5F2EB) glints on wet stone, everything beyond it black. No lamp, no torch, no other light source. Photoreal cinematography, fine film grain, 9:16. No people, no lettering."
+      "prompt": "The interior of a vast limestone cave in near-total darkness: black wet rock, tall mineral columns, a still black pool and a ledge dropping away, all visible only where a thin expanding ring of gold (#C6A94F) light traces their edges, the ring catching bone (#F5F2EB) glints on wet stone, everything beyond it black. No lamp, no torch, no other light source. Photoreal cinematography, fine film grain, 9:16. The cave is empty. No lettering."
     },
     {
       "clip": 1,
@@ -34,7 +34,7 @@
           "path": "reels/express/stills/refs/NDCH_042_face.jpg"
         }
       ],
-      "prompt": "Wide view of the cave of @master: the woman from @face, very small, standing motionless in the middle of an immense black cavern, only a faint gold afterglow on the nearest rock beside her, dust hanging in the dark, the vast space beyond barely suggested. One woman only, very small. Photoreal, fine grain. No lettering."
+      "prompt": "Wide view of the cave of @master: the woman from @face, light-brown skin,, very small, standing motionless in the middle of an immense black cavern, only a faint gold afterglow on the nearest rock beside her, dust hanging in the dark, the vast space beyond barely suggested. One woman only, very small. Photoreal, fine grain. No lettering."
     },
     {
       "clip": 3,
@@ -49,7 +49,7 @@
           "path": "reels/express/stills/refs/NDCH_042_face.jpg"
         }
       ],
-      "prompt": "Low view at ankle height behind the woman from @face walking across the wet floor of the cave of @master: rings of gold light rolling out from her footstep across the floor and up the walls, tracing mineral columns, a still black pool and the edge of a ledge, one ring glowing crimson (#DC143C) where it finds the drop. Her boots and lower legs only, from behind. One woman only. Photoreal 35mm film still, fine grain. No lettering."
+      "prompt": "Low view at ankle height behind the woman from @face, light-brown skin, walking across the wet floor of the cave of @master: rings of gold light rolling out from her footstep across the floor and up the walls, tracing mineral columns, a still black pool and the edge of a ledge, one ring glowing crimson (#DC143C) where it finds the drop. Her boots and lower legs only, from behind. One woman only. Photoreal 35mm film still, fine grain. No lettering."
     },
     {
       "clip": 4,
@@ -64,7 +64,7 @@
           "path": "reels/express/stills/refs/NDCH_042_face.jpg"
         }
       ],
-      "prompt": "Top-down view high above the cave floor of @master: the woman from @face small near the top of the frame, walking into darkness; behind her, her path glows as a trail of overlapping gold rings across the floor like a map being drawn, ahead of her pure black. One woman only, small. Photoreal, fine grain. No lettering."
+      "prompt": "Top-down view high above the cave floor of @master: the woman from @face, light-brown skin, small near the top of the frame, walking into darkness; behind her, her path glows as a trail of overlapping gold rings across the floor like a map being drawn, ahead of her pure black. One woman only, small. Photoreal, fine grain. No lettering."
     },
     {
       "clip": 5,
@@ -79,7 +79,7 @@
           "path": "reels/express/stills/refs/NDCH_042_face.jpg"
         }
       ],
-      "prompt": "Wide low view from behind in the cave of @master: the woman from @face walking away toward a thin cold blue-grey crack of dawn light far ahead, a wide ring of gold light spreading from her footstep across the vast chamber and revealing columns and a high vaulted ceiling. One woman only, seen from behind. Photoreal, fine grain. No lettering."
+      "prompt": "Wide low view from behind in the cave of @master: the woman from @face, light-brown skin, walking away toward a thin cold blue-grey crack of dawn light far ahead, a wide ring of gold light spreading from her footstep across the vast chamber and revealing columns and a high vaulted ceiling. One woman only, seen from behind. Photoreal, fine grain. No lettering."
     }
   ]
 }
