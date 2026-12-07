@@ -14,7 +14,11 @@ Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applie
 4. **Watermark.** Use the flat mark from `assets/brand/flat/` at 64–96 px and about 80% opacity. This is a night-sea song, so gold should hold throughout. Switch to cream only if a scene turns bright.
 5. **Title card.** "NDCH REALMS · 002B / I BELONG TO MYSELF / SOVEREIGN", with the full gold emblem. Underneath: `Core Reboot · 7.83 Hz theta · 🎧 best with headphones`.
 
-## Hero: the Soldier (locked)
+## Hero: changing to the keeper (owner's call, 2026-12-06)
+
+> **Update 2026-12-06:** Dr. Nkrumah asked to replace the Soldier ("the hoodie is probably redundant") with a figure without a hood. The storm cut uses a coat-wearing Mixamo keeper (`keeper.glb` and `keeper_<move>.glb`, from `bind.mjs`, kept out of git); see `mv/SHOTS.md` → The keeper. Until those files exist, the scene falls back to the Soldier stand-in. The section below is the earlier lock, kept for the record.
+
+### Earlier: the Soldier (locked in round 3)
 
 **002B's hero is the Soldier, as approved in review round 3. Do not swap him for David or any other character.**
 
@@ -30,7 +34,7 @@ Make these new for 002B. The 002 files are the model:
 - ~~`mv/timing.json`, `mv/sections.json` and `mv/realm.json`~~ **Done 2026-12-06** (with `mv/songmap.json` and `mv/run/master_audio.sh`); see `mv/RENDER.md`. `bpm` is 77, as measured (the style text says 78).
 - ~~`posts/realms/002B_SOVEREIGN.json`~~ **Done 2026-12-06** (draft, passes `npm run posts -- --check`; location Fastnet Lighthouse; no schedule set).
 - **Covers: still to make** (ChatGPT, Master Cover Architecture, NDCH logo on every cover).
-- **The full-song picture: scene built 2026-12-06, waiting for review** (see `mv/SHOTS.md`; a whole-song 9:16 preview and both contact sheets are on branch `claude/realms-002b-full-song-review`). The plates are rendered after the review passes. Earlier status: **still to build.** `freq/circuit/realms_002B.html` covers only the pilot window, 6:25–6:50. It needs the whole song (0:00–7:04.76) in both frame shapes, rendered as the plates `realm.json` names (`renders/circuit/002B_SOVEREIGN/plates/plate_16x9.mp4` and `plate_9x16.mp4`, 24 fps, picture only). RealmsMV (world `video`) then lays the captions, the gold mark and the title card over them, as for 001. Follow the visual direction below and the song map's measured sections.
+- **The full-song picture: rebuilt as the storm cut (2026-12-06), waiting for review** (see `mv/SHOTS.md`; preview on branch `claude/realms-002b-storm-review`). The first full-song cut (#387) was judged static. **Hero: changing from the Soldier to a coat-wearing Mixamo keeper, at the owner's request (2026-12-06);** the preview still uses the Soldier stand-in until the keeper files are in.
 
 ~~**Tooling:**~~ **Checked 2026-12-06: nothing to change.** `lib/post-kit.ts` (`POSTING_ID`, `findPost` "realms 2b"), `realms:prep -- 002B` and `realms:qc` (which finds the track through `findPost`) all accept "002B".
 
