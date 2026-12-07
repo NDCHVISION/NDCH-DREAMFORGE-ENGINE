@@ -1,22 +1,20 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "heartwood-music",
+  "note": "033 HEARTWOOD music bed (Suno library empty). ACE-Step v1 on the free lane. Prompt adapted from the seed's suno_prompt.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "heartwood_bed_a",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "seconds": 52,
+      "prompt": "dark cinematic ambient, instrumental, 58 bpm, B minor, breathy low bamboo flute (shakuhachi) with long stone-cavern echo, low tanpura-like drone, deep wooden slit drum like a slow heartbeat, bowed wood resonance, sparse, patient, grave, restrained, rooted, rain atmosphere, no vocals, no drum kit, no piano, no strings, no synth pads"
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "heartwood_bed_b",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "seconds": 52,
+      "prompt": "dark cinematic ambient, instrumental, 58 bpm, B minor, breathy low bamboo flute (shakuhachi) with long stone-cavern echo, low tanpura-like drone, deep wooden slit drum like a slow heartbeat, bowed wood resonance, sparse, patient, grave, restrained, rooted, slow build, the flute echoes stop halfway and it plays dry and close, low resonance swells near the end, no vocals, no drum kit, no piano, no strings, no synth pads"
     }
   ]
 }
