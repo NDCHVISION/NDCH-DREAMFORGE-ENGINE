@@ -5,7 +5,7 @@
     "note": "Express seed (reels/express/seeds). Descriptive only.",
     "concept_seed": "Rain at dusk under a vast old tree. A young man's face, close, rain falling past him, eyes steady: he has heard it before. One drop falls and the camera follows it down into a black puddle among the roots, where the rings it makes spread and vanish. The vanishing ripples dissolve into rings that stay: the wet cut face of a great limb the tree shed long ago, its growth rings gleaming gold. Then the trunk itself, tracked sideways: an old wrought-iron fence that once stood against it is now swallowed into the bark. The camera rises away from him, small at the foot of the tree, as the rain thins and gold breaks through.",
     "doctrine_theme": "A belief built slowly from within outweighs a verdict repeated from outside. Repetition makes a claim louder, not truer.",
-    "target_duration_seconds": 45
+    "target_duration_seconds": 43
   },
   "concept": "Rain at dusk under a vast old tree. A young man's face, close, rain falling past him, eyes steady: he has heard it before. One drop falls and the camera follows it down into a black puddle among the roots, where the rings it makes spread and vanish. The vanishing ripples dissolve into rings that stay: the wet cut face of a great limb the tree shed long ago, its growth rings gleaming gold. Then the trunk itself, tracked sideways: an old wrought-iron fence that once stood against it is now swallowed into the bark. The camera rises away from him, small at the foot of the tree, as the rain thins and gold breaks through.",
   "theme": "A belief built slowly from within outweighs a verdict repeated from outside. Repetition makes a claim louder, not truer.",
@@ -14,7 +14,7 @@
   "quote": "A tree doesn't argue with a fence. It grows around it.",
   "style_id": "style_1_fractal",
   "format": {
-    "target_duration_seconds": 45,
+    "target_duration_seconds": 43,
     "aspect_ratio": "9:16",
     "resolution": "1080x1920",
     "frame_rate": 30
@@ -226,13 +226,13 @@
       "full_text": "You've heard it for years. Same verdict, different voices. Repeat anything enough and it sounds like fact. It isn't proof. It's volume. An echo is loud because it has no source. You are not an echo. You are the rings in the tree. Every year you kept growing is still in there. To change that, they'd have to fence you in. A tree doesn't argue with a fence. It grows around it. Stay rooted. Keep adding rings. Let them keep saying it...",
       "mobius_note": "Final segment stays open: 'keep saying it...' resolves at loop restart with 'You've heard it for years.'.",
       "word_count": 82,
-      "estimated_duration_seconds": 45,
+      "estimated_duration_seconds": 43,
       "segments": [
         {
           "id": "hook",
           "text": "You've heard it for years. Same verdict, different voices.",
           "timestamp_start": "0:00",
-          "timestamp_end": "0:06",
+          "timestamp_end": "0:05",
           "visual_prompt": "Slow push-in that eases in and comes to rest tight on an extreme close-up of his face, already moving on the first frame: a man in his mid-twenties with warm medium-brown skin and a close-trimmed short beard, rain falling past the lens in gold-lit streaks, a drop still running down his cheek after the camera settles, eyes steady and unblinking, jaw set, collar of a charcoal overcoat at the bottom edge, dark bark out of focus behind him. Face in the upper third. Hands never in frame. No lettering.",
           "frame_geometry": {
             "subject_position": "center-frame",
@@ -244,7 +244,7 @@
         {
           "id": "build",
           "text": "Repeat anything enough and it sounds like fact. It isn't proof. It's volume. An echo is loud because it has no source.",
-          "timestamp_start": "0:06",
+          "timestamp_start": "0:05",
           "timestamp_end": "0:16",
           "visual_prompt": "Slow crane descent, top-down, onto a black puddle among thick wet roots: raindrops strike the surface and their rings spread, cross and vanish, again and again, gold dusk light catching each ring for a moment. The camera settles directly over the centre of the water. No people, no lettering.",
           "frame_geometry": {
@@ -271,7 +271,7 @@
           "id": "resolution",
           "text": "To change that, they'd have to fence you in. A tree doesn't argue with a fence. It grows around it.",
           "timestamp_start": "0:26",
-          "timestamp_end": "0:38",
+          "timestamp_end": "0:36",
           "visual_prompt": "Slow lateral track left to right along the vast trunk that eases out and settles on the last bar: an old black wrought-iron fence runs straight into the tree and disappears, its bars swallowed deep in swollen bark, thin crimson rust stains running down from each bar, rain still streaming down the fissures after the camera stops, the low gold sun rising across the bark. No people, no lettering.",
           "frame_geometry": {
             "subject_position": "lower-left-third",
@@ -283,8 +283,8 @@
         {
           "id": "mobius_close",
           "text": "Stay rooted. Keep adding rings. Let them keep saying it...",
-          "timestamp_start": "0:38",
-          "timestamp_end": "0:45",
+          "timestamp_start": "0:36",
+          "timestamp_end": "0:43",
           "visual_prompt": "Slow crane pull-back and rise from behind him that eases out and settles wide: the man stands small and planted at the foot of the colossal tree, shoulders square, the swallowed fence beside him, the rain thinning to bright gold streaks that keep falling after the camera comes to rest as the low sun breaks under the cloud and lights the whole trunk. One man only, far away, seen from behind. No lettering.",
           "frame_geometry": {
             "subject_position": "lower-right-third",
@@ -359,8 +359,8 @@
   "music_config": {
     "description": "Dark cinematic ambient: low sustained drone, slow evolving pads, sparse heavy low-end hits. Present from the first frame with no swell or fade-in, no cinematic hit, rising through the build, one clear dynamic event at the 16s pivot, stable resolution, energy declining into the loop. No vocals, no melody-led hooks.",
     "fade_in_seconds": 0.2,
-    "fade_out_start_seconds": 43,
-    "fade_out_end_seconds": 45
+    "fade_out_start_seconds": 41,
+    "fade_out_end_seconds": 43
   },
   "remotion_compiler_directives": {
     "render_subtitles": true,
@@ -485,7 +485,7 @@
   "loop_light": {
     "color": "#FFD58A",
     "strength": 0.6,
-    "head_seconds": 0.8,
+    "head_seconds": 0.4,
     "tail_seconds": 1.6
   },
   "loop_music_lift_db": 5,
@@ -496,7 +496,7 @@
   },
   "end_title": {
     "text": "HEARTWOOD",
-    "start_seconds": 40.2,
+    "start_seconds": 38.2,
     "fade_in_seconds": 1.2,
     "position_pct": 12
   },

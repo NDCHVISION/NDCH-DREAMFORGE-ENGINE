@@ -60,11 +60,11 @@
   "narration_timing": "anchored",
   "section_boundaries": [
     0,
-    6,
+    5,
     16,
     26,
-    38,
-    45
+    36,
+    43
   ],
   "transitions": [
     {
@@ -157,7 +157,7 @@
   "loop_light": {
     "color": "#FFD58A",
     "strength": 0.6,
-    "head_seconds": 0.8,
+    "head_seconds": 0.4,
     "tail_seconds": 1.6
   },
   "loop_audio": "seamless",
