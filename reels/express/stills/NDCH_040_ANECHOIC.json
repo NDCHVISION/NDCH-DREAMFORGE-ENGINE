@@ -1,0 +1,81 @@
+{
+  "reel_id": "NDCH_040_ANECHOIC",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "note": "034 ANECHOIC. Round A: master (clip 0) on Runway; the clip 3 and 4 wedge-mandala looks are tested in parallel on the free FLUX lane (free-gen/anechoic-mandala). Round B: clip 1 on the chosen master = face ref. Round C: clips 2-5 on master + face, or ChatGPT/FLUX per docs/OUT_OF_CREDITS.md.",
+  "stills": [
+    {
+      "clip": 0,
+      "variants": 2,
+      "master": true,
+      "prompt": "Inside a vast anechoic chamber in near-darkness: every surface, walls, ceiling and the floor far below, covered in deep matte black sound-absorbing wedges in a strict repeating grid, a narrow suspended wire-mesh walkway running to a small square mesh platform at the exact centre. One warm gold (#C6A94F) work lamp raking across the wedge tips in bone-white (#F5F2EB) lines, deep shadow between the wedges, faint haze in the light. Perfect symmetry. Photoreal cinematography, 35mm, fine film grain, 9:16. The walkway and platform are empty. No lettering."
+    },
+    {
+      "clip": 1,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_040_master.jpg"
+        }
+      ],
+      "prompt": "85mm extreme close-up in a dark room, in the same near-black and gold light as @master: a man in his early thirties, racially ambiguous with warm light-brown skin, real skin texture with visible pores, close-cropped black hair with a low fade, clean-shaven, the neckline of a black merino crewneck at the bottom edge of the frame, his face lit cold bone-white from below by a phone screen just out of frame, a thin warm gold rim light behind his head, eyes looking down toward the light. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering, no phone visible."
+    },
+    {
+      "clip": 2,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_040_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_040_face.jpg"
+        }
+      ],
+      "prompt": "Low angle from behind on the walkway of @master: the man from @face, warm light-brown skin, seen from behind in his black crewneck, trousers and boots, mid-stride along the narrow wire-mesh walkway into the chamber, the wedge grid on every side and the floor of wedges far below him, the single gold work lamp ahead lighting the wedge tips in bone-white lines. One man only. Photoreal, 35mm, fine grain. No lettering."
+    },
+    {
+      "clip": 3,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_040_master.jpg"
+        }
+      ],
+      "prompt": "Straight-on, perfectly symmetrical view of the far wall of black wedges in @master: at its exact centre a single point of warm gold light glowing crimson (#DC143C) at its core, and around it the wedge grid repeating outward into a mirrored kaleidoscopic mandala, ring after ring of wedges, hair-thin prismatic fringes only on the gold-lit edges, deep black between. The wall alone, empty. Photoreal, fine grain. No lettering."
+    },
+    {
+      "clip": 4,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_040_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_040_face.jpg"
+        }
+      ],
+      "prompt": "Directly overhead, high above the centre of @master: the man from @face, warm light-brown skin, standing square on the small mesh platform at the exact centre, small, lit gold from below, and the black wedges on every side opening outward around him into one vast radial mandala, mirrored ring after ring, gold edges with hair-thin prismatic fringes. One man only, small at the centre. Photoreal, fine grain, perfect symmetry. No lettering."
+    },
+    {
+      "clip": 5,
+      "variants": 2,
+      "references": [
+        {
+          "tag": "master",
+          "path": "reels/express/stills/refs/NDCH_040_master.jpg"
+        },
+        {
+          "tag": "face",
+          "path": "reels/express/stills/refs/NDCH_040_face.jpg"
+        }
+      ],
+      "prompt": "Eye level on the walkway of @master, facing the man from @face, warm light-brown skin, as he walks toward the camera out of the chamber, shoulders square, chin level, his face lit warm gold from a doorway of light beside the camera, the wedge grid and a single gold point behind him. One man only. Hands never in frame. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
+    }
+  ]
+}
