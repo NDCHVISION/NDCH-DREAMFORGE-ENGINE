@@ -26,6 +26,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
+| Mon, Dec 7, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
+| Mon, Dec 7, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
+| Mon, Dec 7, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
 | Tue, Dec 8, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 7:00 AM CT | Facebook | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
@@ -66,11 +69,13 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | draft |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -127,7 +132,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
-| 032 | [FREE FALL](#032--free-fall) | draft |  | Angel Falls |
+| 032 | [FREE FALL](#032--free-fall) | draft | Mon, Dec 7, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
@@ -1741,9 +1746,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: draft · Engine: NDCH_038_FREE_FALL
+Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Mon, Dec 7, 11:00 AM CT · Instagram: Mon, Dec 7, 1:00 PM CT · TikTok: Mon, Dec 7, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_038_FREE_FALL.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Slots set Dec 6 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Mon Dec 7 (after FREQ 003 at 7:00), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
 
 Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
 

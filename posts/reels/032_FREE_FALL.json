@@ -4,12 +4,17 @@
   "engine_id": "NDCH_038_FREE_FALL",
   "emoji": "🪂",
   "status": "draft",
-  "note": "Draft copy for the seed in reels/express/drafts/NDCH_038_FREE_FALL.json. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.",
+  "note": "Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Slots set Dec 6 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Mon Dec 7 (after FREQ 003 at 7:00), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.",
   "alt_text": "A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.",
   "location": {
     "name": "Angel Falls",
     "why": "The highest uninterrupted fall on earth: water dropping almost a kilometre without touching anything, and it never once fails to land.",
-    "search": ["Angel Falls", "Salto Ángel", "Canaima National Park", "Kerepakupai Merú"]
+    "search": [
+      "Angel Falls",
+      "Salto Ángel",
+      "Canaima National Park",
+      "Kerepakupai Merú"
+    ]
   },
   "platforms": {
     "youtube": {
@@ -34,5 +39,12 @@
       "title": "032 | FREE FALL",
       "post": "032 | FREE FALL\n\nYou packed it in the dark. Now pull.\n\nMonth one of anything new feels like falling. The preparation is already on your back; the last discipline is trusting it.\n\n#NDCH #Leadership #Discipline"
     }
+  },
+  "schedule": {
+    "youtube": "2026-12-07T11:00:00-06:00",
+    "instagram": "2026-12-07T13:00:00-06:00",
+    "tiktok": "2026-12-07T15:30:00-06:00",
+    "linkedin": "2026-12-29T08:00:00-06:00",
+    "facebook": "2027-01-07T11:00:00-06:00"
   }
 }
