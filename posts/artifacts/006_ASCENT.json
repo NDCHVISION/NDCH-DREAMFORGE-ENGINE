@@ -1,0 +1,66 @@
+{
+  "posting": "006",
+  "title": "ASCENT",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2026-12-15T07:00:00-06:00",
+    "facebook": "2026-12-15T07:00:00-06:00",
+    "tiktok": "2026-12-15T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/005_ASCENT_slide_01_carry.png"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/005_ASCENT_slide_01_carry.png",
+      "assets/artifacts/005_ASCENT_slide_02_pressure.png",
+      "assets/artifacts/005_ASCENT_slide_03_fire.png",
+      "assets/artifacts/005_ASCENT_slide_04_summit.png",
+      "assets/artifacts/005_ASCENT_slide_05_crown.png"
+    ],
+    "tiktok": [
+      "assets/artifacts/005_ASCENT_slide_01_carry_tiktok_916.jpg",
+      "assets/artifacts/005_ASCENT_slide_02_pressure_tiktok_916.jpg",
+      "assets/artifacts/005_ASCENT_slide_03_fire_tiktok_916.jpg",
+      "assets/artifacts/005_ASCENT_slide_04_summit_tiktok_916.jpg",
+      "assets/artifacts/005_ASCENT_slide_05_crown_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "Iron Center (the ASCENT reel's sound)",
+    "from_post": "005 ASCENT MOTION (TikTok and Instagram, Sun Dec 13, 11:00 AM CT; YNDCH's original sound)",
+    "why": "The carousel's own reel: the same hits, and the house narrator reads the slides' lines in the same order, so the stills and the reel are heard as one piece.",
+    "how": {
+      "tiktok": "Photo mode. After the ASCENT reel is live, open it on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; in photo mode choose Sounds > Favorites > that sound, start at 0:00. If the reel isn't live yet, hold this post rather than use another sound.",
+      "instagram": "Optional. If the carousel's music picker offers YNDCH's original audio from the ASCENT reel, add it from the start; otherwise post without music. Never a library track.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "The ASCENT still carousel, held back on Dec 6 until its reel (005 ASCENT MOTION, Sun Dec 13) had run. Five slides, 1080x1350 (4:5), Instagram carousel and Facebook album; TikTok photo post from the reel's 9:16 plates (assets/artifacts/005_ASCENT_slide_0N_*_tiktok_916.jpg). Slide 01 CARRY was remade on Dec 6 to match the reel's v8 fix: the corrected still (art/ascent/plates/carry_v2_916.png, head down below the stone, monolith strapped across his back) cropped to 4:5, the original slide's lettering lifted pixel for pixel at 95% scale, the official emblem on the step; its 9:16 version is the full plate with the same lettering and emblem. Slides 02-05 are the approved 9.5+ set. Slot: Tue Dec 15, 7:00 AM CT, two days after the reel, the same gap as RESONANCE (reel Sun Dec 6, carousel Tue Dec 8). Order test: reel first. The caption is new, not the reel's. Instagram: AI label on. First comment within a minute of going live.",
+  "alt_text": "Five scenes in black stone and gold: a man carries a gold-veined monolith strapped across his back up a stone staircase; a gold core holds between two crushing stone masses; ore is refined to a gold column over an ember basin while a worker pulls a lever; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch into open space. Lines: Make the weight part of your strength. Hold your form. Change your limits. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.",
+  "location": {
+    "name": "Mount Tai",
+    "why": "The mountain climbed by 6,600 stone steps, cut and worn by everyone who carried themselves up it: the steps became the mountain's own path.",
+    "search": [
+      "Mount Tai",
+      "Taishan, Tai'an, Shandong",
+      "Mount Tai Scenic Area"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "The mountain isn't waiting at the top. It's made of every step you already carried.\n\nFive frames. Read them in order.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "Which frame is where you are right now? 💪"
+    },
+    "facebook": {
+      "title": "THE ASCENT",
+      "description": "The mountain isn't waiting at the top. It's made of every step you already carried.\n\nFive frames. Read them in order.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "Which frame is where you are right now? 💪"
+    },
+    "tiktok": {
+      "caption": "The mountain isn't waiting at the top. It's made of every step you already carried.",
+      "first_comment": "Which frame is where you are right now? 💪"
+    }
+  }
+}

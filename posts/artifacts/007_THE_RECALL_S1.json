@@ -1,0 +1,76 @@
+{
+  "posting": "007",
+  "title": "THE RECALL S1",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2026-12-10T07:00:00-06:00",
+    "facebook": "2026-12-10T07:00:00-06:00",
+    "tiktok": "2026-12-10T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold.png"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_02_the_climb.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_03_the_price.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_04_the_calabash.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_05_the_wrong_turn.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_07_the_storm.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_08_the_web.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_09_the_dawn.png",
+      "assets/artifacts/007_THE_RECALL_S1_slide_10_the_turn.png"
+    ],
+    "tiktok": [
+      "assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_02_the_climb_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_03_the_price_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_04_the_calabash_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_05_the_wrong_turn_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_07_the_storm_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_08_the_web_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_09_the_dawn_tiktok_916.jpg",
+      "assets/artifacts/007_THE_RECALL_S1_slide_10_the_turn_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "Four Notes, Four Phases",
+    "from_post": "026 INVENTORY (live on TikTok and Instagram as YNDCH's original sound)",
+    "why": "Plucked upright bass and a muted kalimba (the African thumb piano) counting a patient four-note figure, warm metal over dark stone, ending on a sunlit major chord: the season's arc from a cold climb to the dawn temple, in an instrument from the story's home.",
+    "how": {
+      "tiktok": "Photo mode. Open the 026 INVENTORY post on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; then in photo mode choose Sounds > Favorites > that sound and start it at 0:00. Play it once first: if it carries a voice, post with no sound rather than a trending track.",
+      "instagram": "Optional. If the carousel's music picker offers YNDCH's original audio from 026 INVENTORY, add it from the start; otherwise post the carousel without music. Never a library track.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "THE RECALL, Season 1: ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920 versions: each slide set inside TikTok's safe area over a blurred, darkened copy of itself, so the right-hand buttons and the caption never cover the line or the emblem). Images made in the ChatGPT project NDCH_IMAGE_AESTHETIC; every slide scored 9.5+ (01 9.56, 02 9.5, 03 9.55, 04 9.57, 05 9.56, 06 9.62, 07 9.64, 08 9.58, 09 9.61, 10 9.64); leg counts checked at full resolution and fixed in code (02, 04, 05, 06, 07), slides 08-10 composite the locked slide-06 Anansi; the official NDCH emblem is composited beside the wordmark on every slide. Slot: Thu Dec 10, 7:00 AM CT, the free Instagram morning that week. Order test: carousel first, the motion reel follows Sun Dec 20 (008). Judge on 7-day saves, shares and non-follower reach against RESONANCE (003) and ASCENT (006), which run reel first. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.",
+  "alt_text": "Ten scenes of a sculpted gold spider, Kwaku Anansi, in a world of black obsidian: at the foot of a vast shaft with one gold thread rising; climbing the thread; beneath a gold balance scale holding a calabash; hauling the calabash up the thread; at a fork where a knotted thread marks the wrong turn; hanging perfectly still; holding still inside a storm of shards; at the centre of a great gold web; at the hub of a web strung across a temple at dawn, a calabash on its threshold; hanging in the doorway with dawn behind him. Each slide carries one line, ending: What story are you carrying forward?",
+  "location": {
+    "name": "Manhyia Palace",
+    "why": "The seat of the Asantehene in Kumasi, where Asante history is kept and retold: Anansi's stories come from the Akan, and this season is about carrying stories forward.",
+    "search": [
+      "Manhyia Palace Museum",
+      "Manhyia Palace, Kumasi",
+      "Kumasi, Ghana"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "THE RECALL · Season 1\n\nEvery story ever told belonged to the sky. One spider climbed up and paid the price for all of them.\n\nTen chapters. Swipe slow.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline",
+      "first_comment": "What story are you carrying forward? 💪"
+    },
+    "facebook": {
+      "title": "THE RECALL · Season 1",
+      "description": "Every story ever told belonged to the sky. One spider climbed up and paid the price for all of them.\n\nTen chapters. Read them in order.\n\n#NDCH #TheRecallNDCH #Anansi",
+      "first_comment": "What story are you carrying forward? 💪"
+    },
+    "tiktok": {
+      "caption": "THE RECALL · Season 1\n\nAll the stories belonged to the sky. He went up anyway.",
+      "first_comment": "What story are you carrying forward? 💪"
+    }
+  }
+}
