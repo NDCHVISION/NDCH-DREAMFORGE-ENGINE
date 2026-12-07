@@ -30,3 +30,9 @@ Lauren Milroy Young (VP Marketing), Darcy Pollock (Sr Director Customer Acquisit
 - One grade across all shots in the post pass: colorbalance (navy shadows, warm highlights), contrast 1.04, saturation 0.94, then vignette + grain.
 - Porch ambience (birds), zipper hook; year ticks moved to 0.62 s; Eric line 1 at 0.75 s.
 - Music still the free ACE-Step bed: swap in a Suno Americana instrumental when the user drops one in (re-splice on the beat).
+
+## v3 (2026-12-06): real skin
+- Plastic skin came from FLUX.1-schnell. New free engine `image-flux-dev` (FLUX.1-dev on HF PRO, 28 steps, guidance 3) with a realism suffix (pores, fine lines, no retouching, 35mm Portra 400, film grain).
+- First dev round drifted to white casting; re-rolled with explicit casting (Latino man on the job site; Black father and son on the porch). Picks: jobsite take 2, porch take 1 -> LTX 736x1280: jobsite take 1, porch take 2.
+- Suno instrumental "SPEC AG Classic Full Zip" (Americana, 3:10 version) generated and downloaded as WAV to the user's Downloads (Premier, 3 downloads this cycle); swap in when uploaded.
+- PLAYBOOK lesson: use FLUX.1-dev for people (schnell reads plastic); always state ethnicity explicitly in people prompts.

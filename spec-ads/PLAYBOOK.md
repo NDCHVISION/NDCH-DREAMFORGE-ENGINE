@@ -26,7 +26,7 @@ Read this before starting a new brand. The outreach rules are in `PITCH_LOG.md`.
 - Narration about 10 dB over a -11 dB music duck. Rebuildable script: `spec-ads/audio/build_mix_bm_v25.py`.
 
 ## 5. Free generation lane
-- Stills: `free-gen/request.json` (FLUX on Hugging Face, PRO plan: plenty of daily quota). Falls back to HF inference credits when ZeroGPU runs out. A gpt-image-2 engine is ready on the `free-gen/bm-circular` branch once `OPENAI_API_KEY` is set.
+- Stills: `free-gen/request.json`. People: `image-flux-dev` (FLUX.1-dev, real skin texture, state casting explicitly); schnell (`image-flux`) reads plastic on faces, fine for objects and places. Motion: `video-ltx` (LTX-Video, max 736x1280). Falls back to HF inference credits when ZeroGPU runs out. A gpt-image-2 engine is ready on the `free-gen/bm-circular` branch once `OPENAI_API_KEY` is set.
 - Runway (`spec-ad.yml`): gen4_image stills 8 credits, i2v about 64 per 5 s clip. **Show the exact video prompts to the user before generating any clip.**
 
 ## 6. QC before release (all must pass)
