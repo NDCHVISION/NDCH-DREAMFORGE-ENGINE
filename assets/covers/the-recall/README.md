@@ -1,0 +1,27 @@
+# THE RECALL covers
+
+THE RECALL is its own series (the gold Kwaku Anansi, one season per arc), not MOTICLIPS.
+
+## Where RECALL covers are made (fixed home)
+
+Every RECALL cover is made in this one place, so the series stays consistent:
+
+- ChatGPT project: NDCH _IMAGE_AESTHETIC, https://chatgpt.com/g/g-p-6a868e9e43888191b583af840fcebb58/project (the same project the RECALL slides and Anansi's character lock were made in)
+- Cover chat: "Design Recall Cover System", https://chatgpt.com/g/g-p-6a868e9e43888191b583af840fcebb58-ndch-image-aesthetic/c/6b165b45-3a3c-83ea-9dd4-f749af05cbe3
+
+For the next season, go back into that same chat, attach the locked Anansi reference (`assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb.png`) and ask for "THE RECALL · SEASON N" in the Season 1 system below: same layout, type, palette and grading loop, a new metaphor and the season's opening line. Only start a new chat in the same project if that one gets too heavy to load, and add its link here.
+
+## Cover system (from Season 1)
+
+- 9:16 vertical. Black obsidian and polished gold only, one warm key light from above.
+- Top: small tracked gold caps header `THE RECALL · SEASON N`.
+- Image: a metaphor for the season, not a frame from the reel. Anansi from the locked reference: exactly eight legs, four clean bilateral pairs, every leg separate with black space between, nothing wrapped round the thread.
+- Lower third: large engraved antique-gold serif title `THE RECALL`; under it, between two thin gold rules, the season's opening line in small tracked bone-white caps.
+- Bottom: an empty dark band for the official NDCH logo, composited in code from `assets/brand/ndch_emblem_gold_rgba.png` (ChatGPT never draws it): 132 px wide on the 1080x1920 cover, centred at y 1645, soft drop shadow. All text inside the central 80%.
+- Grading loop: generate, ask ChatGPT for a strict score out of 10 with its biggest flaw, fix only that, regenerate, until 9.5 or higher. Count the legs yourself at full size before accepting.
+
+## Season 1
+
+Metaphor: "All the stories belonged to the sky. He went up anyway." He climbs a single gold thread out of the dark toward a sky of woven gold knots (the stories), a calabash hanging below him; the thread runs on down through the title.
+Grades: V1 8.6 (legs coiled round the thread like a vine), V2 8.9, V3 9.1 (overlapping attachments, stray comma), V4 9.4 (symmetry read as hanging, not climbing), V5 9.5 (mid-stride climb; eight legs checked).
+Raw: `RECALL_S1_cover_chatgpt_v5_raw.png` (941x1672). Final: `assets/covers/RECALL_S1_cover_vertical.jpg` (1080x1920, Lanczos upscale, official emblem composited).
