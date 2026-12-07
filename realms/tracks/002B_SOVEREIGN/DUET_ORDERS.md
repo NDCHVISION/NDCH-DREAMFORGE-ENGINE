@@ -14,6 +14,15 @@ Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applie
 4. **Watermark.** Use the flat mark from `assets/brand/flat/` at 64–96 px and about 80% opacity. This is a night-sea song, so gold should hold throughout. Switch to cream only if a scene turns bright.
 5. **Title card.** "NDCH REALMS · 002B / I BELONG TO MYSELF / SOVEREIGN", with the full gold emblem. Underneath: `Core Reboot · 7.83 Hz theta · 🎧 best with headphones`.
 
+## Hero: the Soldier (locked)
+
+**002B's hero is the Soldier, as approved in review round 3. Do not swap him for David or any other character.**
+
+- **Model:** `freq/circuit/Soldier.glb`, which `freq/circuit/setup.sh` downloads from the three.js r170 examples. It is a Mixamo character, so the same rules as David apply: fine to use in the video, never commit the raw file (`.gitignore` already blocks `*.glb`).
+- **Look:** keep it exactly as in round 3, an ink-black silhouette with the gold rim light from the lamp. No face is shown.
+- **Rendering:** `realms_002B.html` uses the Soldier by default. Do not pass `?hero=` on any 002B render, whether it's a test or a final.
+- **Changing it** takes Dr. Nkrumah's say-so. A different hero means a new test render and review before any full render.
+
 ## What 002B needs that 002 has
 
 Make these new for 002B. The 002 files are the model:

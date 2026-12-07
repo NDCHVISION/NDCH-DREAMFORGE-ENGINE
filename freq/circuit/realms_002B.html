@@ -17,6 +17,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+// 002B hero is LOCKED to the Soldier (approved in review round 3). Don't pass ?hero= on 002B renders; see realms/tracks/002B_SOVEREIGN/DUET_ORDERS.md → Hero.
 const HERO_GLB = P.get('hero') || './Soldier.glb';
 // 78 BPM grid measured on the master: beat 0 at 0.70 s, downbeats where beat index % 4 == 0 (final chorus re-entry = beat 516)
 const BPM = 78, BEAT = 60 / BPM, BAR = BEAT * 4, B0 = 0.70;
