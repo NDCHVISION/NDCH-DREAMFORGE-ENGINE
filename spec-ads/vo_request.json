@@ -1,7 +1,7 @@
-{"id": "SPEC_PC_PEOPLE", "lines": [
-  {"name": "P1_rack", "voice": "Eric", "text": "Off-the-rack shirts fit just a handful of people.", "stability": 0.55, "style": 0.25},
-  {"name": "P2_smart", "voice": "Eric", "text": "Answer ten questions. Smart Sizes adjusts sixteen fit points... to you.", "stability": 0.55, "style": 0.25},
-  {"name": "P3_made", "voice": "Eric", "text": "Made to order, in your size.", "stability": 0.55, "style": 0.25},
-  {"name": "P4_door", "voice": "Eric", "text": "At your door in about two weeks.", "stability": 0.55, "style": 0.25},
-  {"name": "P5_remake", "voice": "Eric", "text": "If your first shirt isn't perfect... we remake it. Free.", "stability": 0.55, "style": 0.3}
+{"id": "SPEC_AG_CFZ", "lines": [
+  {"name": "A1_once", "voice": "Eric", "text": "Some things you buy once. They only get better with every wash.", "stability": 0.55, "style": 0.25},
+  {"name": "A2_cotton", "voice": "Eric", "text": "Grown in Carolina. Made in the USA.", "stability": 0.55, "style": 0.25},
+  {"name": "A3_worn", "voice": "Eric", "text": "Made to be worn in... not out.", "stability": 0.55, "style": 0.3},
+  {"name": "A4_down", "voice": "Eric", "text": "Some get handed down.", "stability": 0.5, "style": 0.35},
+  {"name": "A5_greatest", "voice": "Eric", "text": "The greatest hoodie ever made.", "stability": 0.55, "style": 0.3}
 ]}
