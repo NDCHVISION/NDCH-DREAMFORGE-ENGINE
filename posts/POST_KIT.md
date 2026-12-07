@@ -18,10 +18,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
 | Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
-| Sun, Dec 6, 5:20 PM CT | YouTube | ARTIFACT 004 · RESONANCE MOTION | scheduled |
-| Sun, Dec 6, 7:00 PM CT | Instagram | ARTIFACT 004 · RESONANCE MOTION | scheduled |
-| Sun, Dec 6, 7:00 PM CT | TikTok | ARTIFACT 004 · RESONANCE MOTION | scheduled |
-| Sun, Dec 6, 7:00 PM CT | Facebook | ARTIFACT 004 · RESONANCE MOTION | scheduled |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -4445,7 +4441,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | # | Artifact | Status | Instagram | Location |
 | --- | --- | --- | --- | --- |
 | ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Tue, Dec 8, 7:00 AM CT | Ancient Theatre of Epidaurus |
-| ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | scheduled | Sun, Dec 6, 7:00 PM CT | Ancient Theatre of Epidaurus |
+| ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | posted | Sun, Dec 6, 6:00 PM CT | Ancient Theatre of Epidaurus |
 | ARTIFACT 005 | [ASCENT MOTION](#artifact-005--ascent-motion) | draft | Sun, Dec 13, 11:00 AM CT | Mount Tai |
 
 ## ARTIFACT 003 · RESONANCE
@@ -4514,9 +4510,9 @@ Five scenes of a bronze tuning fork in a world of black stone and crimson velvet
 
 ## ARTIFACT 004 · RESONANCE MOTION
 
-Status: scheduled · YouTube: Sun, Dec 6, 5:20 PM CT · Instagram: Sun, Dec 6, 7:00 PM CT · TikTok: Sun, Dec 6, 7:00 PM CT · Facebook: Sun, Dec 6, 7:00 PM CT
+Status: posted · YouTube: Sun, Dec 6, 5:20 PM CT · Facebook: Sun, Dec 6, 5:51 PM CT · Instagram: Sun, Dec 6, 6:00 PM CT · TikTok: Sun, Dec 6, 6:07 PM CT
 
-Note: 19 s 9:16 motion loop from the RESONANCE slides (art/resonance/, v6). Upload file: Resonance_Tuning_Fork_Loop_NDCH_9x16_v6.mp4 (1080x1920, ~17 Mbps, -14.3 LUFS, -1.5 dBTP). The planned Sun Dec 6 11:00 AM CT slot was missed. YouTube: POSTED Sun Dec 6 ~5:20 PM CT, https://youtube.com/shorts/GbiQl-gDZHI (location Epidaurus, Greece; playlist The NVS Series; first comment pinned). TikTok: scheduled in TikTok Studio for Sun Dec 6, 7:00 PM CT (location Epidaurus; TikTok can't move a scheduled post to now). Instagram + Facebook: Business Suite reel composer filled (caption, location Epidaurus Theater), waiting on the video upload; target Sun Dec 6 evening. Cover: Dr. Nkrumah's ChatGPT cover with the official emblem swapped in (assets/covers/RESONANCE_MOTION_cover_vertical.jpg). First comment on each platform within a minute of going live. The live TikTok caption also carries #NDCH #Frequency #Stoicism #Discipline #Motivation (added at posting; the kit's TikTok rule is no hashtags).
+Note: 19 s 9:16 motion loop from the RESONANCE slides (art/resonance/, v6). Upload file: Resonance_Tuning_Fork_Loop_NDCH_9x16_v6.mp4. The planned Sun Dec 6 11:00 AM CT slot was missed; posted that evening instead: YouTube 5:20 PM CT https://youtube.com/shorts/GbiQl-gDZHI (location Epidaurus, Greece; playlist The NVS Series; comment pinned); Facebook 5:51 PM CT and Instagram 6:00 PM CT via Business Suite (location Ancient Theater of Epidaurus; the earlier 6:14 PM Instagram schedule was moved to Drafts); TikTok 6:07 PM CT (location Epidaurus; the 7:00 PM scheduled copy was deleted by the owner). First comment on all four, changed by the owner from 'Which fork's note hit you?' to 'How are you changing your frequency? 💪'. TikTok comment not pinned (web Studio has no pin; pin it in the app). The live TikTok caption carries #NDCH #Frequency #Stoicism #Discipline #Motivation (the kit's TikTok rule is no hashtags). Cover: Dr. Nkrumah's ChatGPT cover with the official emblem swapped in (assets/covers/RESONANCE_MOTION_cover_vertical.jpg).
 
 Covers: `assets/covers/RESONANCE_MOTION_cover_vertical.jpg`
 
@@ -4549,7 +4545,7 @@ Stop auditioning for rooms that will never ring back.
 **Pinned comment**
 
 ```text
-Which fork's note hit you? 💪
+How are you changing your frequency? 💪
 ```
 
 ### Instagram
@@ -4569,7 +4565,7 @@ Stop auditioning for rooms that will never ring back. Hold your note.
 **First comment (pin it)**
 
 ```text
-Which fork's note hit you? 💪
+How are you changing your frequency? 💪
 ```
 
 ### TikTok
@@ -4583,7 +4579,7 @@ Sound on. One strike, and only what matches it answers. Hold your note.
 **First comment (pin it)**
 
 ```text
-Which fork's note hit you? 💪
+How are you changing your frequency? 💪
 ```
 
 ### Facebook
@@ -4609,7 +4605,7 @@ Stop auditioning for rooms that will never ring back. Hold your note.
 **First comment**
 
 ```text
-Which fork's note hit you? 💪
+How are you changing your frequency? 💪
 ```
 
 ### Alt text
