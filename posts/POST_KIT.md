@@ -60,6 +60,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
+| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
@@ -3978,7 +3982,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
-| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft |  | Fastnet Lighthouse |
+| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
@@ -3986,7 +3990,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 
 Status: draft · YouTube: Wed, Dec 9, 7:00 AM CT · Instagram: Wed, Dec 9, 7:00 AM CT · TikTok: Wed, Dec 9, 7:00 AM CT · Facebook: Wed, Dec 9, 7:00 AM CT
 
-Note: Not released; waits for the owner's review. The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:23); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-3:58.3, 9:16, the opening of the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Approved by the owner 2026-12-06 (the v2 render as it stands; a CIRCUIT rebuild may follow as a separate release). YouTube audience: "No, it's not made for kids" (made for kids would turn off comments, the pinned comment, end screens and save to playlist). The series opener. Files: YouTube = _youtube (full 4:58, 16:9, keeps the title card); YouTube Shorts = _short (3:30-4:23); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (3:42.1-3:58.3, 9:16, the opening of the key-change final chorus) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 001 <song>`, then `npm run freq:qc -- 001 --full … --short …`)
 
@@ -4141,9 +4145,9 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 ## REALMS 002B · SOVEREIGN
 
-Status: draft
+Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
 
-Note: Not rendered yet; waits for the full CIRCUIT render and the owner's review. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Planned for Wed Dec 23, 7:00 AM CT, the REALMS slot one week after 002 (one realm a week). Not rendered yet; waits for the full CIRCUIT render and the owner's review. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002B <song>`, then `npm run freq:qc -- 002B --full … --short …`)
 
