@@ -1,3 +1,3 @@
-reels/express/stills/NDCH_040_ANECHOIC.json
-0
-ANECHOIC round A: master plate, 2 variants (~16 credits)
+reels/express/stills/NDCH_041_BACKWASH.json
+1,3
+BACKWASH round B: clip 1 (face) and clip 3 (wave collision) on master v2, 2 variants each (~32 credits)
