@@ -1,0 +1,35 @@
+{
+  "reel_id": "NDCH_039_HEARTWOOD",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/NDCH_039_clip01.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow dolly push-in, already moving on the first frame, easing to rest tight on his eyes over the whole shot. Backlit rain keeps falling past the lens in gold streaks; a drop runs down his cheek and keeps running after the camera settles. He breathes once, slow, jaw set, eyes steady past the lens. The bark behind him stays soft and still. His face keeps its shape and features in every frame. Smooth, stable camera. No new people.",
+      "duration": 5
+    },
+    "2": {
+      "image": "reels/express/stills/approved/NDCH_039_clip02.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow crane descent straight down toward the centre of the pool, steady, already moving on the first frame, easing to rest directly overhead. Raindrops keep landing and each ring spreads in gold across the black water, crosses the others and fades, a new one always beginning at the centre. The roots around the edge keep their exact shapes. Smooth, stable camera. No people.",
+      "duration": 10
+    },
+    "3": {
+      "image": "reels/express/stills/approved/NDCH_039_clip03.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow crane descent straight down toward the dark heartwood at the centre of the rings, easing to rest directly overhead. A slant of low gold light slides slowly across the rings from left to right, and rain beads trickle along them and keep trickling after the camera settles. The rings keep their exact shapes, spacing and count; only water and light move. Smooth, stable camera. No people.",
+      "duration": 10
+    },
+    "4": {
+      "image": "reels/express/stills/approved/NDCH_039_clip04.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow lateral truck from left to right, steady, already moving on the first frame, gliding past the spear-tip finials and easing to rest on the point where the rail disappears into the swollen bark. Backlit rain keeps falling in gold streaks and water runs down the bark fissures and over the iron; the low gold light on the wood around the rail brightens slowly. The rail, the finials and the bark keep their exact shapes and positions; nothing grows or moves except water and light. Smooth, stable camera. No people.",
+      "duration": 10
+    },
+    "5": {
+      "image": "reels/express/stills/approved/NDCH_039_clip05.jpg",
+      "model": "gen4.5",
+      "prompt": "Slow crane up and pull back from behind him, steady, easing out and settling wide, revealing more of the towering oak above him. He stands planted, shoulders square, seen from behind, and stays where he is. Backlit gold rain keeps falling after the camera comes to rest, and the low gold light spreads slowly up the bark. The tree and the railing keep their exact shapes; his body keeps its shape. Smooth, stable camera. One man only, no new people.",
+      "duration": 5
+    }
+  }
+}

@@ -1,7 +1,7 @@
-reels/express/seeds/NDCH_038_FREE_FALL.json
+reels/express/seeds/NDCH_039_HEARTWOOD.json
 auto
 
 
-1
 
-final: clip 1 wind take, window 4.5-10 s
+
+HEARTWOOD 033 first full render: 5 i2v clips from approved stills (~480 credits)
