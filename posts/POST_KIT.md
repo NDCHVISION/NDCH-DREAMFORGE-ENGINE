@@ -56,6 +56,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Dec 16, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 16, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 16, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
+| Thu, Dec 17, 7:00 AM CT | TikTok | ARTIFACT 003 · RESONANCE | draft |
 | Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
 | Fri, Dec 18, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Dec 18, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -4618,9 +4619,9 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 
 ## ARTIFACT 003 · RESONANCE
 
-Status: draft · Instagram: Tue, Dec 8, 7:00 AM CT · Facebook: Tue, Dec 8, 7:00 AM CT
+Status: draft · Instagram: Tue, Dec 8, 7:00 AM CT · Facebook: Tue, Dec 8, 7:00 AM CT · TikTok: Thu, Dec 17, 7:00 AM CT
 
-Note: No public number or series title (Dec 5 decision: artifact numbering dropped, captions are the blurb alone; 003 is an internal file id only). Final five-slide carousel (1122x1402, 4:5), made in ChatGPT (NDCH_SYMBOLS_REALITY) and scored by its strict art-director review: 01 The Sovereign Note 9.5, 02 The Imperturbable 9.6, 03 The Answer 9.6, 04 The Architecture of Sound 9.6, 05 The Law of Resonance 9.7. Replaces the first tuning-fork set, which was never posted. Slot: Tue Dec 8, 7:00 AM CT, the one day next week with nothing on Instagram, Facebook or TikTok (LinkedIn only). Instagram as a carousel (AI label on), Facebook as a photo album. TikTok gets the motion loop instead (004 RESONANCE MOTION, Sun Dec 6). Images: assets/artifacts/003_RESONANCE_slide_01..05_*.png, in slide order. Emblems are ChatGPT renderings of the NDCH mark, not the official file. First comment within a minute of going live.
+Note: No public number or series title (Dec 5 decision: artifact numbering dropped, captions are the blurb alone; 003 is an internal file id only). Final five-slide carousel (1122x1402, 4:5), made in ChatGPT (NDCH_SYMBOLS_REALITY) and scored by its strict art-director review: 01 The Sovereign Note 9.5, 02 The Imperturbable 9.6, 03 The Answer 9.6, 04 The Architecture of Sound 9.6, 05 The Law of Resonance 9.7. Replaces the first tuning-fork set, which was never posted. Slot: Tue Dec 8, 7:00 AM CT, the one day next week with nothing on Instagram, Facebook or TikTok (LinkedIn only). Instagram as a carousel (AI label on), Facebook as a photo album. TikTok gets the motion loop instead (004 RESONANCE MOTION, Sun Dec 6). Images: assets/artifacts/003_RESONANCE_slide_01..05_*.png, in slide order. Emblems are ChatGPT renderings of the NDCH mark, not the official file. First comment within a minute of going live. Dec 7: the owner added a TikTok photo post of the same five slides, spaced out to Thu Dec 17, 7:00 AM CT (eleven days after the TikTok reel), with a sound added on TikTok; 9:16 versions assets/artifacts/003_RESONANCE_slide_0N_*_tiktok_916.jpg, set in TikTok's safe area over a blurred copy, like THE RECALL S1.
 
 Covers: `assets/artifacts/003_RESONANCE_slide_01_the_sovereign_note_bronze_tuning_fork_crimson_abyss.png`
 
@@ -4641,6 +4642,22 @@ You don't chase what's meant for you. You hold your note.
 What matches it answers. What doesn't was never yours.
 
 #NDCH #Frequency #Stoicism #Discipline #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+1 to 5: which one rings for you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
+
+You don't chase what's meant for you. You hold your note.
 ```
 
 **First comment (pin it)**
