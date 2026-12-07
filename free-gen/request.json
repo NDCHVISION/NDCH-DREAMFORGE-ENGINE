@@ -1,5 +1,5 @@
 {
-  "id": "spec-ag-05",
+  "id": "spec-ag-06",
   "note": "American Giant: realistic-skin re-roll of the two people stills with FLUX.1-dev.",
   "jobs": [
     {
@@ -10,7 +10,7 @@
       "height": 1344,
       "guidance": 3.0,
       "steps": 28,
-      "prompt": "Vertical photo, waist-up, a racially ambiguous man in his early thirties with short dark hair and a light moustache stands on a cold construction site at sunrise, hood up on a faded navy heavyweight cotton full-zip hoodie with a metal zipper over a grey t-shirt, both hands in the front pouch, breath visible, steel beams softly blurred behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
+      "prompt": "Vertical photo, waist-up, a Latino man in his early thirties with warm brown skin, short dark hair and a light moustache stands on a cold construction site at sunrise, the hood pulled up over his head on a faded navy heavyweight cotton full-zip hoodie with a metal zipper over a grey t-shirt, both hands in the front pouch, breath visible, steel beams softly blurred behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
     },
     {
       "name": "AG_porch_dev",
@@ -20,7 +20,7 @@
       "height": 1344,
       "guidance": 3.0,
       "steps": 28,
-      "prompt": "Vertical photo, chest-up, an older brown-skinned man in his sixties with glasses and a short white beard and a younger brown-skinned man in his thirties sit side by side on wooden porch steps at dawn, both wearing faded navy heavyweight cotton full-zip hoodies, laughing together, hands resting in their laps, warm porch light, wooden house siding behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
+      "prompt": "Vertical photo, chest-up, a Black father in his sixties with dark brown skin, glasses and a short white beard sits beside his adult son, a Black man in his thirties with dark brown skin and a short beard, on wooden porch steps at dawn, both wearing faded navy heavyweight cotton full-zip hoodies, laughing together, hands resting in their laps, warm porch light, wooden house siding behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
     }
   ]
 }
