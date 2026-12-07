@@ -1,22 +1,15 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "heartwood-walk",
+  "note": "033 HEARTWOOD: mid-reel shot of him walking along the iron railing toward the oak (Wan 2.2 I2V on ZeroGPU, no Runway credits). Spliced into clip 4 under 'To change that, they'd have to fence you in.' Still: ChatGPT NDCH _IMAGE_AESTHETIC, rated 9.4.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "heartwood_walk",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "reels/express/stills/approved/NDCH_039_insert_walk_480x832.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
-    },
-    {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Camera tracks slowly alongside him at walking pace, steady and smooth, already moving on the first frame. He walks forward with steady, purposeful strides along the iron railing toward the oak: heavy wool coat swinging with each step, arms moving naturally at his sides, eyes fixed ahead, mouth closed, jaw set. Heavy rain keeps falling through the low gold light, and drops bead and run along the railing. His face, cornrows and beard keep their exact shape in every frame. No other people. No text.",
+      "negative": "zoom, shaky camera, dancing, posing, talking, smiling, open mouth, face morphing, warping, extra limbs, extra people, text, watermark, blurry, low quality"
     }
   ]
 }
