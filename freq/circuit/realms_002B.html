@@ -561,15 +561,30 @@ const heroSrc = await loader.loadAsync(HERO_GLB);
 const hero = SkeletonUtils.clone(heroSrc.scene);
 hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.material = inkMat(0x050407); o.material.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0] }; });
 scene.add(hero);
+// Mixamo FBX rigs come through in centimetres; bring any hero to a 1.80 m keeper (the Soldier is already in metres)
+{ const h = new THREE.Box3().setFromObject(hero).getSize(new THREE.Vector3()).y; if (h > 3) hero.scale.setScalar(1.8 / h); }
 const mixer = new THREE.AnimationMixer(hero);
 const CLIPS = {};
 for (const c of heroSrc.animations) CLIPS[c.name.toLowerCase()] = c;
 // the keeper's moves, if present (keeper_<move>.glb from bind.mjs; kept out of git). Missing moves fall back.
-for (const mv of ['walk', 'walk_wind', 'climb', 'push', 'brace', 'crank', 'grip', 'look', 'idle', 'run']) {
-  const g = await tryLoad(`./keeper_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
-const FALLBACK = { walk_wind: 'walk', climb: 'walk', push: 'idle', brace: 'idle', crank: 'idle', grip: 'idle', look: 'idle' };
+// Moves that carry root travel (door pushes, the heavy push) are detrended: the hips' first-to-last drift is removed
+// along the track's own axes, so he stays where the code puts him without the per-axis zeroing that sank him before.
+const DETREND = new Set(['push', 'brace', 'climb', 'crank']);
+function detrend(clip) {
+  for (const tr of clip.tracks) {
+    if (!/hips\.position$/i.test(tr.name)) continue;
+    const v = tr.values, n = tr.times.length; if (n < 2) continue;
+    const d0 = [v[0], v[1], v[2]], d1 = [v[(n - 1) * 3], v[(n - 1) * 3 + 1], v[(n - 1) * 3 + 2]];
+    const T0 = tr.times[0], T1 = tr.times[n - 1];
+    for (let i = 0; i < n; i++) { const k = (tr.times[i] - T0) / (T1 - T0 || 1);
+      for (let j = 0; j < 3; j++) v[i * 3 + j] -= (d1[j] - d0[j]) * k; }
+  }
+  return clip; }
+for (const mv of ['walk', 'walk_wind', 'climb', 'push', 'pushout', 'brace', 'crank', 'grip', 'look', 'idle', 'run']) {
+  const g = await tryLoad(`./keeper_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = DETREND.has(mv) ? detrend(g.animations[0]) : g.animations[0]; }
+const FALLBACK = { walk_wind: 'walk', climb: 'walk', push: 'idle', pushout: 'push', brace: 'idle', crank: 'idle', grip: 'idle', look: 'idle' };
 const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.values(CLIPS)[0];
-const ACTIONS = {}; for (const n of ['idle', 'walk', 'walk_wind', 'climb', 'push', 'brace', 'crank', 'grip', 'look', 'run']) {
+const ACTIONS = {}; for (const n of ['idle', 'walk', 'walk_wind', 'climb', 'push', 'pushout', 'brace', 'crank', 'grip', 'look', 'run']) {
   const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero, THREE.NormalAnimationBlendMode); if (!ACTIONS[c.uuid]) a.play(); ACTIONS[n] = a; }
 // moves are exported from Mixamo "In Place", so code drives position (the rigs' armatures are rotated, so hips tracks must not be edited by axis here)
 function act(t, a, ta, b = null, tb = 0, wb = 0) { // pose on twos: a at local time ta, optionally blended toward b
@@ -609,6 +624,10 @@ function route(t, t0, t1, pts, y = 0.02, mv = 'walk') {
   const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); const p = P[i - 1].clone().lerp(P[i], u); const dir = P[i].clone().sub(P[i - 1]);
   place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0);
 }
+const PUSH2_R = 1.55;
+let _p2e = null;   // [az, r] of his hips at the end of the push2 phase (255.5)
+function push2End() { if (_p2e) return _p2e; placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(255.5, 'pushout', 255.5 - 252.0); hero.updateMatrixWorld(true);
+  const p = HIPS.getWorldPosition(V3(0, 0, 0)); _p2e = [Math.atan2(p.x, p.z), Math.hypot(p.x, p.z)]; return _p2e; }   // where he starts the outward push, so his hand meets the door as it swings
 const DOOR_IN = [GDOOR_AZ, 1.85], DOOR_OUT = [GDOOR_AZ, 2.7];
 const toGallery = (a, r = 2.85) => [DOOR_IN, DOOR_OUT, ...arcPts(GDOOR_AZ, na(GDOOR_AZ, a), 2.75).slice(1), [na(GDOOR_AZ, a), r]];
 const fromGallery = (a, r = 2.85) => toGallery(a, r).reverse();
@@ -639,8 +658,8 @@ function heroDay(t) {
   if (ph === 'crank') { placeP(CLOCK_AZ, 1.48, 0.02, CLOCK_AZ + Math.PI); act(t, 'crank', u); return; }
   if (ph === 'window') { const sa = Math.atan2(shipPos(t).x, shipPos(t).z); placeP(sa, 2.0, 0.02, sa); act(t, 'look', u); return; }
   if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(247.74).x, shipPos(247.74).z); arcWalk(t, 247.74, 252.0, sa, GDOOR_AZ + 0.05, 2.0, 1.95, 0.02); return; }
-  if (ph === 'push2') { placeP(GDOOR_AZ, 1.95, 0.02, GDOOR_AZ); act(t, 'push', u); return; }
-  if (ph === 'rail2') { if (t < 259.6) route(t, 255.5, 259.6, toGallery(HG2), 0.02, 'walk_wind'); else { const k = ease(seg(t, 259.6, 260.3)); placeP(HG2, 2.85, 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.25, k)); act(t, 'brace', u); } return; }
+  if (ph === 'push2') { placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(t, 'pushout', u); return; }   // the outward push carries its own steps through the door (about 1.4 m by 255.5)
+  if (ph === 'rail2') { if (t < 259.6) route(t, 255.5, 259.6, [push2End(), ...toGallery(HG2).slice(2)], 0.02, 'walk_wind'); else { const k = ease(seg(t, 259.6, 260.3)); placeP(HG2, 2.85, 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.25, k)); act(t, 'brace', u); } return; }
   if (ph === 'back_in2') { if (t < 311.4) route(t, 306.0, 311.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), 1.2]]); else { placeP(HB, 1.2, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
   if (ph === 'lens') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
   if (ph === 'keeper') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
@@ -651,7 +670,9 @@ function heroDay(t) {
   if (ph === 'surge') { route(t, T_CUT, T_CUT + 3.2, [[CLOCK_AZ, 1.5], ...arcPts(CLOCK_AZ, na(CLOCK_AZ, GDOOR_AZ), 1.6).slice(1), ...toGallery(0.35)]); return; }
   if (ph === 'rail3') { placeP(0.35, 2.85, 0.02, 0.35); act(t, 'look', u); return; }
 }
-const heroHead = () => hero.position.clone().add(V3(0, 1.6, 0));
+const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
+const heroBody = () => { hero.updateMatrixWorld(true); const p = HIPS ? HIPS.getWorldPosition(V3(0, 0, 0)) : hero.position.clone(); p.y = hero.position.y; return p; };
+const heroHead = () => heroBody().add(V3(0, 1.6, 0));
 
 // ---------------- post ----------------
 const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
@@ -807,14 +828,14 @@ const SHOTS = [
     return { p: polar(HG + 0.28 - 0.8 * k, lerp(4.1, 95, k), lerp(1.75, 48, k)), l: heroHead().lerp(V3(0, -10, 0), ease(k * 1.4)), fov: lerp(40, 40, k) }; }),
   S('ship_far', 180.0, 198.58, 'strike', (t) => { const k = K(t, 180.0, 198.58); const sp = shipPos(t);   // long lens out to the ship in the swell
     return { p: polar(Math.atan2(sp.x, sp.z) - 0.05, 6, 2.5), l: V3(sp.x, SEA_Y + 5, sp.z), fov: lerp(7, 9, k) }; }),
-  S('crank', 198.58, 211.1, 'dip', (t) => ({ p: polar(CLOCK_AZ - 0.55, 1.95, 1.0), l: polar(CLOCK_AZ, 1.3, 1.3), fov: 58 })),
+  S('crank', 198.58, 211.1, 'dip', (t) => ({ p: polar(CLOCK_AZ - 1.05, 2.12, 1.5), l: polar(CLOCK_AZ, 1.3, 0.7).lerp(heroBody().setY(0.75), 0.5), fov: 64 })),   // he kneels to the clockwork
   S('reflection', 211.1, 223.3, 'flash', (t) => { const k = K(t, 211.1, 223.3);   // from the gallery, in through the rain-lashed glass
     return { p: polar(CLOCK_AZ + lerp(0.2, 0.08, k), 3.0, 1.45), l: polar(CLOCK_AZ, 1.3, 1.1), fov: 44 }; }),
   S('window_watch', 223.3, 235.7, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().setY(0).normalize();   // over his shoulder: the ship out there in it
     const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.1)).add(side.multiplyScalar(0.12)).add(V3(0, 1.55, 0)), l: V3(sp.x, SEA_Y + 2, sp.z), fov: 50 }; }, 2.5),
   S('lens_close', 235.7, 247.74, 'flash', (t) => { const k = K(t, 235.7, 247.74); const sa = Math.atan2(shipPos(t).x, shipPos(t).z);
     return { p: polar(sa + Math.PI + lerp(0.1, 0.45, k), 1.95, 1.5), l: V3(0, 1.4, 0), fov: 42 }; }),
-  S('to_door', 247.74, 260.31, 'cont', (t) => ({ p: polar(GDOOR_AZ - 0.8, 3.15, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25), fov: 58 }), 2),
+  S('to_door', 247.74, 260.31, 'cont', (t) => ({ p: polar(GDOOR_AZ - 0.95, 3.2, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25).lerp(heroBody().setY(1.25), 0.85), fov: 62 }), 2),
   S('gallery_brace', 260.31, 272.7, 'wipe', (t) => { const k = K(t, 260.31, 272.7), ca = lerp(0.2, 0.1, k);   // (the _cut3m opens here)
     return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; }),
   S('wave_hit', 272.7, 285.1, 'strike', (t) => { const k = K(t, 272.7, 285.1);   // low under the gallery: the sea comes up the cliff behind him
@@ -842,7 +863,7 @@ const SHOTS = [
   S('walk_round', T_A, T_SIL, 'cont', (t) => { const u = t - T_A;   // shot A (approved path): from the gallery, him walking round the lens
     return { p: polar(Math.PI + 0.12 - 0.08 * ease(u / 12), lerp(4.1, 3.6, ease(u / 12)), 1.55), l: V3(0, 1.25, 0), fov: lerp(52, 46, ease(u / (T_CUT - T_A))) }; }),
   S('falter', T_SIL, T_CUT, 'strike', (t) => { const k = K(t, T_SIL, T_CUT);   // the storm's peak: the lamp falters, he winds it back
-    return { p: polar(CLOCK_AZ - lerp(0.55, 0.42, k), lerp(1.95, 1.85, k), 1.05), l: polar(CLOCK_AZ, 1.3, 1.3), fov: 56 }; }),
+    return { p: polar(CLOCK_AZ - lerp(1.1, 0.92, k), lerp(2.14, 2.05, k), lerp(1.55, 1.3, k)), l: polar(CLOCK_AZ, 1.3, 0.7).lerp(heroBody().setY(0.75), 0.5), fov: lerp(64, 58, k) }; }),   // wide enough to hold him kneeling at the clockwork
   S('surge', T_CUT, T_END, 'flare', (t) => { const k = K(t, T_CUT, T_END), ha = 0.35;   // shot B: the storm breaks, crane up and out, the ship rounds the point
     const ma = Math.atan2(MOON_DIR.x, MOON_DIR.z);
     return { p: polar(lerp(ha - 0.2, ha - 0.62, k), lerp(2.4, 24, k), lerp(1.9, 15, k)), l: polar(lerp(ma, ha, k), lerp(30, 6, k), lerp(4, -3, k)), fov: lerp(48, 40, k) }; }),

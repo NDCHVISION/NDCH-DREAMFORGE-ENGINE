@@ -104,10 +104,17 @@ across cuts:
 
 He carries the hand lantern from the woods to the lamp room.
 
-**Character.** A new keeper in a long coat, no hood, from Mixamo. The scene loads `keeper.glb`, plus
-`keeper_<move>.glb` for each of walk, walk_wind, climb, push, brace, crank, grip and look, when they're present. These
-are converted with `bind.mjs` and kept out of git, like every Mixamo file. Any missing move falls back to walk or idle.
-Until those files are in, the preview uses the three.js Soldier stand-in, which only has idle, walk and run.
+**Character.** Alex (Mixamo), in a black jacket and peaked cap, no hood, chosen by the owner on 2026-12-07. The scene loads
+`keeper.glb`, plus `keeper_<move>.glb` for walk, walk_wind, climb, push, pushout, brace, crank, grip and look. These are
+converted with `bind.mjs` and kept out of git, like every Mixamo file. `DUET_ORDERS.md` lists the Mixamo animation
+behind each move. A missing move falls back to walk or idle; with no keeper files at all, the Soldier stand-in loads.
+
+- **Scale:** Mixamo rigs come in centimetres, so any hero is scaled to 1.80 m.
+- **Root travel:** push, brace, climb and crank have their hips' first-to-last drift removed, so he stays where
+  `heroDay` puts him. The outward push (`pushout`, chorus 2) keeps its own steps: he starts it at r 1.55, meets the
+  door as it swings, walks through, and the rail walk starts where the clip leaves him (`push2End`).
+- **Framing:** shots aim at his hips (`heroBody`, `heroHead`), not his root. The clockwork shots (`crank`, `falter`)
+  are wide enough to hold him kneeling.
 
 ## Render
 
