@@ -5,7 +5,7 @@ import { copyFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { MASTER_AAC_BITRATE, MASTER_TRUE_PEAK_MAX_DB, masterLoudnessInPlace, nextLimitDb } from './lib/audio/render-final-mix.ts';
+import { MASTER_AAC_BITRATE, MASTER_TRUE_PEAK_MAX_DB, masterLoudnessInPlace, nextGainDb, nextLimitDb } from './lib/audio/render-final-mix.ts';
 
 const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
 
@@ -49,4 +49,15 @@ test('mastering settles on a real dynamic bed with hard hits (038 FREE FALL fail
   const p = Number([...m.stderr.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].pop()![1]);
   assert.ok(Math.abs(i + 14) <= 0.3, `integrated ${i} LUFS`);
   assert.ok(p <= -1.0, `true peak ${p} dBTP`);
+});
+
+test('mastering steps gain by the measured slope so a limited mix still converges (039 HEARTWOOD)', () => {
+  // First pass: no history, 1:1.
+  assert.equal(nextGainDb(6.6, -17.8, -14), 10.4);
+  // HEARTWOOD's second pass: +3.8 dB moved 3.1 LU, so the slope is 0.816 and 0.7 LU short needs ~0.86 dB.
+  assert.equal(nextGainDb(10.4, -14.7, -14, { gain: 6.6, lufs: -17.8 }), 11.26);
+  // A flat response is clamped at 0.3 LU per dB rather than dividing by ~0.
+  assert.equal(nextGainDb(11.4, -14.4, -14, { gain: 11.1, lufs: -14.4 }), 12.73);
+  // Rounding never wanders past the slope clamp the other way (slope above 1 is treated as 1).
+  assert.equal(nextGainDb(10, -14.5, -14, { gain: 9, lufs: -16 }), 10.5);
 });
