@@ -1,31 +1,28 @@
 {
-  "id": "spec-ag-02",
-  "note": "American Giant: LTX motion for job site + porch (prompts approved 2026-12-06), ACE-Step bed.",
+  "id": "spec-ag-03",
+  "note": "American Giant 9.5 pass: LTX at 768x1344, 3 takes (prompts approved 2026-12-06).",
   "jobs": [
     {
-      "name": "AG_jobsite_ltx",
+      "name": "AG_jobsite_hd",
       "engine": "video-ltx",
-      "image": "free-gen/inputs/ag_jobsite_son_704.png",
-      "takes": 2,
+      "image": "free-gen/inputs/ag_jobsite_son_768.png",
+      "takes": 3,
       "seconds": 4,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands",
-      "prompt": "He stands in the cold morning with his hands in the hoodie pockets, breath steaming, then turns his head slowly to look across the site; a light wind moves the hood edge; camera slowly pushes in; steel beams and sunrise haze drift softly behind. No talking, no hands leaving the pockets."
+      "height": 1344,
+      "width": 768,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera",
+      "prompt": "He stays facing the camera the whole time, only his head turns slightly to look across the site, then back; hands stay in the hoodie pockets, breath steaming in the cold morning; a light wind moves the hood edge; camera slowly pushes in; steel beams and sunrise haze drift softly behind. No talking."
     },
     {
-      "name": "AG_porch_ltx",
+      "name": "AG_porch_hd",
       "engine": "video-ltx",
-      "image": "free-gen/inputs/ag_porch_both_704.png",
-      "takes": 2,
+      "image": "free-gen/inputs/ag_porch_both_768.png",
+      "takes": 3,
       "seconds": 4,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands",
+      "height": 1344,
+      "width": 768,
+      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera",
       "prompt": "The two men laugh together at something off-camera; the younger one leans back slightly and the older one shakes his head with a smile; warm porch light flickers gently; camera holds steady with a very slow push-in. No talking, mouths only laughing, hands stay still in their laps."
-    },
-    {
-      "name": "AG_bed",
-      "engine": "music-ace",
-      "takes": 2,
-      "seconds": 40,
-      "prompt": "warm americana instrumental, fingerpicked acoustic guitar, slow brushed drums, upright bass, subtle pedal steel, 78 bpm, hopeful, cinematic, clean ending"
     }
   ]
 }
