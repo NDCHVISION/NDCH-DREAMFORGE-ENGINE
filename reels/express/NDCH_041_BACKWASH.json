@@ -1,0 +1,520 @@
+{
+  "reel_id": "NDCH_041_BACKWASH",
+  "engine_version": "2.1.0",
+  "reel_input": {
+    "note": "Express seed (reels/express/seeds). Descriptive only.",
+    "concept_seed": "A man stands at the very end of a long black stone breakwater as a storm sea comes at him in ranks, every crest splitting into mirrored, prismatic copies of itself like a crowd shoulder to shoulder. He doesn't move. A wave slams into the wall below him, rebounds, and smashes head-on into the wave behind it; both burst into a tower of gold spray and fall into each other. Wave after wave does the same, until the sea around him lies flat as glass. Far out, a new line of waves gathers.",
+    "doctrine_theme": "The one who holds does not have to win the fight. A crowd's force aimed at something that will not move comes back on the crowd, and the harder it pushes, the more of it comes apart.",
+    "target_duration_seconds": 45
+  },
+  "concept": "A man stands at the very end of a long black stone breakwater as a storm sea comes at him in ranks, every crest splitting into mirrored, prismatic copies of itself like a crowd shoulder to shoulder. He doesn't move. A wave slams into the wall below him, rebounds, and smashes head-on into the wave behind it; both burst into a tower of gold spray and fall into each other. Wave after wave does the same, until the sea around him lies flat as glass. Far out, a new line of waves gathers.",
+  "theme": "The one who holds does not have to win the fight. A crowd's force aimed at something that will not move comes back on the crowd, and the harder it pushes, the more of it comes apart.",
+  "core_metaphor": "Backwash and clapotis: a wave that hits a wall that will not give is thrown back into the waves behind it. The sea breaks itself on what holds.",
+  "emotional_arc": "isolation: everyone turned -> pressure: the crowd multiplies -> recognition: watch what the force does when it hits -> stillness: the sea calms around him -> command: hold, don't strike back",
+  "quote": "Push hard against what holds, and the force comes home.",
+  "style_id": "style_1_fractal",
+  "format": {
+    "target_duration_seconds": 45,
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "frame_rate": 30
+  },
+  "frame_geometry": {
+    "note": "Locked geometry (TELEMETRY 014 law). validate-reel.ts enforces these for engine_version 2.1.0.",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "runway_ratio": "768:1280",
+    "total_duration_seconds": 45,
+    "segment_count": 5,
+    "segment_id_order": [
+      "hook",
+      "build",
+      "pivot",
+      "resolution",
+      "mobius_close"
+    ],
+    "runway_prompt_char_budget": 1000,
+    "runway_prompt_char_budget_note": "lib/scene-planning.ts MAX_RUNWAY_PROMPT_CHARS truncates promptText to 1000 chars before sending to Runway gen4.5. Keep each segment visual_prompt and compiled runway string <= 1000."
+  },
+  "visual_thread": {
+    "dominant_palette_lock": [
+      "#1A1A1A",
+      "#C6A94F",
+      "#F5F2EB",
+      "#DC143C"
+    ],
+    "lighting_direction": "upper-left",
+    "lighting_quality": "harsh rim",
+    "camera_distance_arc": "wide -> medium -> extreme-close -> wide -> medium",
+    "recurring_element": "the breaking wave: rising behind him in the hook, multiplied into the crowd in the build, thrown back into itself in the pivot, falling as gold spray around him, gathering again on the horizon at the end",
+    "color_temperature": "cold (below 4000K)"
+  },
+  "seed_frame_strategy": {
+    "pipeline_mode": "iterative_image_to_video_continuation",
+    "initial_scene_generation": "text-to-video",
+    "downstream_scenes_generation": "image-to-video",
+    "buffer_bridge": {
+      "extraction_command": "ffmpeg -sseof -1 -i scene_[N-1].mp4 -update 1 -q:v 1 seed_scene_[N].png",
+      "runway_api_parameter": "init_image = seed_scene_[N].png",
+      "motion_weight_ratio": 0.75
+    }
+  },
+  "mobius_loop": {
+    "enabled": true,
+    "description": "The final clause stays open and resolves when the reel loops back to the hook.",
+    "loop_seam": "'did the day...' -> 'The whole room turned.'"
+  },
+  "loop_seam_validation": {
+    "note": "Contract the validator checks for engine_version 2.1.0.",
+    "text_seam_must_match": true,
+    "expected_text_seam": "...did the day... [LOOP] The whole room turned.",
+    "full_text_must_start_with": "The whole room turned.",
+    "full_text_must_end_with": "did the day..."
+  },
+  "timing_normalization": {
+    "note": "Display timeline runs continuously 0:00->0:45 (validator checks this). Per-segment pacing_lock.total_scene_seconds are delivery budgets, not the timeline; their sum (~37.7s) leaves intentional breathing room. ElevenLabs output is reconciled to each segment window via audio_sync_validation; sub-second remainder is absorbed into the mobius_close trailing silence.",
+    "timeline_total_seconds": 45,
+    "tolerance_seconds": 0.5
+  },
+  "audio_sync_validation": {
+    "note": "Descriptive contract. Segment windows the compiled voiceover must align to.",
+    "boundary_tolerance_seconds": 0.5,
+    "expected_segment_boundaries_seconds": [
+      0,
+      6,
+      20,
+      29,
+      38,
+      45
+    ]
+  },
+  "voice_direction": {
+    "_status": "ADVISORY -- for future assemble-audio.ts Stage 9 integration. Current pipeline uses per-segment elevenlabs_payload overrides.",
+    "_law": "Orator Law: silence is a first-class structural element. Narration conducts the visuals; it does not compete with them.",
+    "global_rate": 0.82,
+    "character": "Documentary narrator. Not trailer narrator. Intimate, calm, observational. The doctrine is delivered as observation, not instruction.",
+    "breathing_points": [
+      {
+        "after": "You are building a cage out of certainty.",
+        "silence_ms": 600,
+        "visual_state": "Hook lands. The viewer is inside the cage before they know it. Give the line room."
+      },
+      {
+        "after": "That is the trap.",
+        "silence_ms": 850,
+        "visual_state": "Pivot diagnosis complete. The trap has been named. Viewer needs a beat before the doctrine arrives."
+      },
+      {
+        "after": "It rewards the capacity to bleed against the terrain.",
+        "silence_ms": 700,
+        "visual_state": "Central claim delivered. Terrain vs map. Let it sit before the directive begins."
+      },
+      {
+        "after": "Move.",
+        "silence_ms": 400,
+        "visual_state": "Single-word directive. The shortest sentence in the script. It must not be rushed past."
+      }
+    ],
+    "final_decay_ms": 2000,
+    "fragmentation_directive": "Resolution segment: 'Close the map. Enter the arena.' These are separate directives, not a flowing list. Each lands as a command. Hard stop between each."
+  },
+  "sound_direction": {
+    "_status": "v0.1-provisional -- 017-derived defaults. Override if this doctrine's emotional temperature requires it.",
+    "music_role": "tension",
+    "emotional_temperature": {
+      "primary": "cold",
+      "secondary": "mechanical",
+      "tertiary": "inevitable",
+      "anti_descriptors": [
+        "triumphant",
+        "inspirational",
+        "warm",
+        "melodic"
+      ]
+    },
+    "cinematic_layers": {
+      "layer_1_philosophy": "Voice. Documentary narrator. The doctrine is the intellectual foreground. Always forward.",
+      "layer_2_atmosphere": "Music. Sub-bass industrial drone. Answers: what emotional temperature does this doctrine exist in? Answer: cold machinery. Not pressure. Not urgency. The machine that doesn't care.",
+      "layer_3_space": "Silence. Between 'That is the trap.' and the pivot line, that silence is doing work. It is not empty."
+    },
+    "dynamic_profile": [
+      {
+        "section": "hook",
+        "music_directive": "restrained. Reference level, drone only.",
+        "voice_directive": "forward. Declarative, no warmth.",
+        "relationship": "Voice makes the accusation. Music confirms the cold."
+      },
+      {
+        "section": "build",
+        "music_directive": "slow mechanical rise. Sub-bass tightens incrementally.",
+        "voice_directive": "integrated. Accumulating rhythm mirrors the dopamine trap.",
+        "relationship": "Music and voice accelerate together toward the trap's reveal."
+      },
+      {
+        "section": "pivot",
+        "music_directive": "distortion surge at pivot onset, then duck to maximum clarity.",
+        "voice_directive": "unchanged. Maximum clarity. This is the terrain line.",
+        "relationship": "The surge marks the pivot. Then music recedes completely. Nothing competes with 'bleed against the terrain.'"
+      },
+      {
+        "section": "resolution",
+        "music_directive": "recover to reference level. Mechanical pulse returns.",
+        "voice_directive": "directive mode. Each sentence a separate command.",
+        "relationship": "Music confirms the directive is real. Not emotional. Operational."
+      },
+      {
+        "section": "mobius",
+        "music_directive": "BPM-locked cut at loop seam. No fade, no decay.",
+        "voice_directive": "decay. 'you are...' trails into silence.",
+        "relationship": "Voice exits. Music cuts at seam. Silence holds for the loop."
+      }
+    ],
+    "silence_function": {
+      "post_hook": "Cage is built. Viewer hasn't yet realized they're inside it.",
+      "post_trap": "Trap named. Nothing more is said. The diagnosis is complete.",
+      "post_directive": "'Move.' is a full stop. Not a transition.",
+      "loop_seam": "Grammatical and musical void. The loop resolves into 'You are not preparing.' which is not a resolution. It is a restart."
+    },
+    "mastering_preset_id": "NDCH_017_MASTERING_PRESET"
+  },
+  "visual_prompt": {
+    "primary_prompt": "A photoreal 9:16 film at dusk on a storm coast. A man in his forties with warm medium-brown skin, a shaved head and a short grey-flecked beard, in a long black wool overcoat, stands at the end of a long breakwater of black basalt blocks while a storm sea comes at him. The low sun sits behind the waves, so every crest glows translucent gold and every plume of spray is backlit. On the water only, the crests are doubled by fainter mirrored copies like an in-camera multiple exposure, with thin red-and-blue chromatic fringes on their brightest edges. Near-black sea and sky, bone (#F5F2EB) foam, gold (#C6A94F) light, one light source, fine film grain. Hands never in frame. No readable text, no other people.",
+    "runway_prompt_modifier": "Hard-geometry CAD aesthetic. No organic morphing. Rigid wireframe transitions only.",
+    "global_visual_matrix": {
+      "rendering_engine": "Runway gen4.5. Hard-geometry CAD aesthetic, no organic drift.",
+      "chromatic_boundaries": {
+        "base": "#1A1A1A",
+        "accent": "#C6A94F",
+        "light": "#F5F2EB",
+        "peak": "#DC143C"
+      },
+      "anti_drift_rules": [
+        "NO liquid, fluid, or organic morphing. Geometry must remain rigid.",
+        "NO floating particles or ambient debris unless specified.",
+        "NO lens flares unless tied to crimson interference event.",
+        "ALL transitions must be cut-hard or precision wipe. No dissolves.",
+        "Maintain 9:16 vertical framing at all times. No reframe."
+      ]
+    },
+    "color_palette": {
+      "base": "#1A1A1A",
+      "accent": "#C6A94F",
+      "light": "#F5F2EB",
+      "peak": "#DC143C"
+    },
+    "post_processing": {
+      "chromatic_aberration": {
+        "enabled": true,
+        "intensity": "4-5px RGB split on all crimson interference events; 1px baseline during gold telemetry sequences"
+      },
+      "motion_blur": {
+        "enabled": true,
+        "intensity": "moderate. 3-4px directional blur aligned to camera movement axis."
+      },
+      "film_grain": {
+        "isolation_scenes_intensity": 0.12,
+        "clarity_scenes_intensity": 0.03,
+        "grain_type": "fine digital noise, HUD-matched"
+      }
+    },
+    "character": "One man in his forties, warm medium-brown skin, real skin texture with visible pores, a shaved head, a short beard flecked with grey, a long black wool overcoat soaked dark by spray, collar up. Same face and coat in every shot he appears in. Hands never in frame.",
+    "material": "Storm sea at dusk: near-black water and sky, the low sun under the cloud deck lighting spray and crests gold (#C6A94F), bone (#F5F2EB) foam, crimson (#DC143C) only at the burst of spray in the low sun. Psychedelic layer on the sea only: crests repeat into mirrored, kaleidoscopic copies with thin prismatic oil-slick fringes on their edges. The man and the black stone stay clean, gold and bone, never prismatic. Never full black."
+  },
+  "voiceover": {
+    "script": {
+      "full_text": "The whole room turned. You didn't. Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed. Watch the sea. A wave that hits what holds doesn't win. It turns around and breaks the wave behind it. A crowd needs agreement to feel real. Truth needs no one. Push hard against what holds, and the force comes home. So hold. Don't strike back. Let it break on itself, like it did the day...",
+      "mobius_note": "Final segment stays open: 'did the day...' resolves at loop restart with 'The whole room turned.'.",
+      "word_count": 78,
+      "estimated_duration_seconds": 45,
+      "segments": [
+        {
+          "id": "hook",
+          "text": "The whole room turned. You didn't.",
+          "timestamp_start": "0:00",
+          "timestamp_end": "0:05",
+          "visual_prompt": "Slow dolly push-in, already moving on the first frame, on an extreme close-up of his face: a man in his forties with warm medium-brown skin, a shaved head and a short grey-flecked beard, rim-lit gold from the left by the low sun under the storm cloud, spray blasting past the lens, his coat collar still rippling a beat after each gust passes; behind him, out of focus, a dark wave rears up, its crest splitting into mirrored prismatic copies of itself. His eyes stay steady on the lens, no flinch. Face in the upper third. Hands never in frame. No lettering.",
+          "frame_geometry": {
+            "subject_position": "center-frame",
+            "negative_space": "vast void occupying upper two-thirds",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "vertical drift downward"
+          }
+        },
+        {
+          "id": "build",
+          "text": "Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.",
+          "timestamp_start": "0:05",
+          "timestamp_end": "0:14",
+          "visual_prompt": "Slow crane pull-back and rise that eases out and settles high and wide: from the man, small and still at the very end of a long black stone breakwater, out over a storm sea where rank after rank of waves marches in toward him; each crest repeats into mirrored, kaleidoscopic copies of itself like a crowd standing shoulder to shoulder, thin prismatic oil-slick fringes on every edge, lit gold from below by the low sun under the cloud deck, foam still trailing off the crests after the camera comes to rest. One man only, very small. No lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-center",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "shallow foreground/background split",
+            "camera_movement": "slow push-in"
+          }
+        },
+        {
+          "id": "pivot",
+          "text": "Watch the sea. A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.",
+          "timestamp_start": "0:14",
+          "timestamp_end": "0:25",
+          "visual_prompt": "Locked camera, low and side-on at water level along the face of the black stone breakwater, the reel's one held shot: a dark wave draws back before it strikes, slams into the vertical wall, rebounds straight back out and meets the next incoming wave head-on; the two crests burst upward into one tower of spray lit gold and crimson by the low sun behind them, fractured into prismatic mirrored shards at its peak, and both waves fall into each other, foam still settling after the spray comes down. No people, no lettering.",
+          "frame_geometry": {
+            "subject_position": "upper-center",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "flat 2D plane",
+            "camera_movement": "static locked"
+          }
+        },
+        {
+          "id": "resolution",
+          "text": "A crowd needs agreement to feel real. Truth needs no one. Push hard against what holds, and the force comes home.",
+          "timestamp_start": "0:25",
+          "timestamp_end": "0:37",
+          "visual_prompt": "Slow tilt up that eases in and comes to rest on his face: from his black boots planted on wet black stone, up the soaked overcoat, to his face in three-quarter view, backlit gold by the low sun; gold spray still falling around him after the wave is gone, and behind him the sea flattening as the waves break each other apart, the last prismatic fragments of the crests drifting in the air and folding away into light. He breathes once and stays square to the sea. Hands never in frame. No other people, no lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-left-third",
+            "negative_space": "vast void occupying upper two-thirds",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "slow pull-back"
+          }
+        },
+        {
+          "id": "mobius_close",
+          "text": "So hold. Don't strike back. Let it break on itself, like it did the day...",
+          "timestamp_start": "0:37",
+          "timestamp_end": "0:45",
+          "visual_prompt": "Slow crane rise and pull-back that eases out and settles wide: the man small and still at the end of the breakwater, the sea around him gone flat as glass and mirroring the gold dusk sky, prismatic rings still spreading outward across the still water from the foot of the wall, while far out on the horizon a new line of dark waves gathers itself under the low sun. One man only, far away, seen from behind. No lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-right-third",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "vertical drift downward"
+          }
+        }
+      ]
+    },
+    "elevenLabs_config": {
+      "voice_id": "C9Uh5MFptuXa176UlaXE",
+      "voice_settings": {
+        "stability": 0.58,
+        "similarity_boost": 0.85,
+        "style": 0.05,
+        "use_speaker_boost": true,
+        "speed": 0.82
+      },
+      "final_segment_override": {
+        "segment_id": "mobius_close",
+        "stability": 0.65,
+        "style": 0,
+        "note": "Final word trails into silence. Grammatically unresolved, inviting loop restart. Ellipsis drives the TTS decay."
+      }
+    }
+  },
+  "subtitle_config": {
+    "color": "#F5F2EB",
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A",
+    "highlight_words": [
+      "borrowed",
+      "home"
+    ],
+    "peak_words": [
+      "home"
+    ],
+    "subtitle_position": {
+      "font_family": "Cormorant Garamond",
+      "font_weight_primary": "500",
+      "font_weight_highlight": "700",
+      "font_weight_peak": "700",
+      "font_size_primary_vw": 4.5,
+      "font_size_highlight_vw": 5.4,
+      "letter_spacing": "0.06em",
+      "vertical_anchor": "28% from bottom of frame",
+      "horizontal_align": "center",
+      "safe_zone_compliance": "Instagram Reels UI safe zone. No subtitle content below 18% from bottom.",
+      "line_break_rule": "Max 5 words per line. Semantic breaks only. Never break mid-phrase.",
+      "animation": "word-by-word-appear",
+      "em_dash_rendering": "No em-dashes in source text. Narration uses periods and ellipsis only. Caption renderer passes text through without substitution."
+    },
+    "backing": "contact_shadow"
+  },
+  "sound_brief": {
+    "bpm_range": "80-88",
+    "bpm_lock_point": 85,
+    "emotional_register": "tense anticipation",
+    "emotional_temperature": "cold, mechanical, inevitable. Not triumphant, not inspirational.",
+    "instrumentation_direction": "Sub-bass industrial drone pulse, zero melody, mechanical ticking tracking timeline steps, sparse heavy low-end thud hitting on beat 1.",
+    "energy_arc": "Constant low mechanical tension through hook and build. Sub-bass distortion surge at 20s pivot mark. Immediate return to reference level under directive. BPM-locked hard cut at loop seam 'you are...' with no decay or fade.",
+    "suno_search_string": "dark cinematic ambient instrumental drone low-end hits 80bpm no vocals",
+    "explicit_exclusions": [
+      "no melody",
+      "no vocals",
+      "no orchestral strings",
+      "no emotional piano"
+    ]
+  },
+  "music_config": {
+    "description": "Dark cinematic ambient: low sustained drone, slow evolving pads, sparse heavy low-end hits. Present from the first frame with no swell or fade-in, no cinematic hit, rising through the build, one clear dynamic event at the 14s pivot, stable resolution, energy declining into the loop. No vocals, no melody-led hooks.",
+    "fade_in_seconds": 0.2,
+    "fade_out_start_seconds": 43,
+    "fade_out_end_seconds": 45
+  },
+  "remotion_compiler_directives": {
+    "render_subtitles": true,
+    "render_cover_asset": true,
+    "render_brand_overlay": true,
+    "composition_ids": {
+      "video_overlay": "NDCH_HUD_Overlay",
+      "cover_render": "CoverFrameOverlay"
+    },
+    "expected_input_props": {
+      "subtitleConfig": "subtitle_config",
+      "visualThread": "visual_thread",
+      "pacingLock": "voiceover.script.segments.pacing_lock"
+    },
+    "cover_export_directive": "remotion render src/Root.tsx CoverFrameOverlay public/cover.png --frame=600",
+    "subtitle_safe_zone_padding": {
+      "bottom_px": 345,
+      "left_right_px": 108
+    },
+    "font_asset_requirements": [
+      {
+        "family": "Cormorant Garamond",
+        "weights": [
+          "300",
+          "500",
+          "700"
+        ],
+        "source": "local-assets"
+      }
+    ]
+  },
+  "instagram_config": {
+    "caption": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.\n\n#NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy #Mindset",
+    "hashtags": [
+      "#NDCH",
+      "#NVSSeries",
+      "#Stoicism",
+      "#Integrity",
+      "#Courage",
+      "#Philosophy",
+      "#Mindset"
+    ],
+    "alt_text": "A photoreal 9:16 film at dusk on a storm coast. A man in his forties with warm medium-brown skin, a shaved head and a short grey-flecked beard, in a long black wool overcoat, stands at the end of a lo"
+  },
+  "cover_frame_timestamp": "0:20",
+  "express": {
+    "built_by": "scripts/express-build.ts",
+    "template": "NDCH_016_ILLUSION_OF_MOTION.json",
+    "episode_name": "BACKWASH",
+    "title": "The whole room turned. You didn't. | BACKWASH",
+    "music_mood": "cinematic",
+    "note": "Express reel: content from the seed; geometry, subtitle law and voice config inherited from 016."
+  },
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "A storm sea at close range: a heavy wave crashing against a stone sea wall, the hiss of spray, and under it the low roar of a large crowd blending into the surf until you can't tell which is which. Realistic, no music, no words.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "loop_audio": "seamless",
+  "narration_timing": "anchored",
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "slide_up",
+      "seconds": 0.6,
+      "note": "follow the motion: the push-in on his face carries up into the crane rising away from him"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "push-dissolve: the wide accelerates toward the foot of the wall and dissolves into the low side-on shot"
+    },
+    {
+      "after_clip": 3,
+      "type": "dissolve",
+      "seconds": 0.6,
+      "note": "light match: falling gold spray into the gold spray around him"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'So hold'"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      5
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "Watch the sea",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "and the force comes home",
+      "pause_seconds": 0.5,
+      "tempo": 0.92
+    },
+    {
+      "before": "So hold",
+      "pause_seconds": 0.6,
+      "tempo": 0.94
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.3,
+    "head_seconds": 0.4,
+    "tail_seconds": 1.2
+  },
+  "loop_music_lift_db": 5,
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "end_title": {
+    "text": "BACKWASH",
+    "start_seconds": 39.2,
+    "fade_in_seconds": 1.2,
+    "position_pct": 12
+  },
+  "suno_prompt": {
+    "style": "Dark psychedelic cinematic instrumental, 62 BPM, E Phrygian. Opens immediately on huge low frame drums hit like waves against stone, a long hiss of reversed cymbal after each, over a deep bowed-bass drone, no intro build. Around 0:06 a warped tape organ enters, slowly detuning and re-tuning, doubled by a ring-modulated echo that multiplies each phrase into overlapping copies. Around 0:15 the drums answer each other in two layers that collide off the beat. Around 0:25 everything drops to the drone and one sustained low organ note. Around 0:37 the drums return as one steady pulse, the echoes fall away, and the organ resolves to the root. Ends on the drone and one distant drum hit so it loops seamlessly. Heavy, hypnotic, grounded, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, duduk, bamboo flute, guitar, strings swell, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "title": "BACKWASH - The Force Comes Home",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "end_tail_secs": 1.5,
+  "sound_events": [
+    {
+      "at_seconds": 20,
+      "prompt": "Two heavy ocean waves colliding head-on beside a stone sea wall: a deep thunderous clap of water on water, a tall burst of spray hissing upward, then a long fall of spray and foam. Realistic, close, no music, no voice.",
+      "duration_seconds": 3,
+      "gain_db": -7,
+      "fade_out_seconds": 1.2,
+      "note": "on 'breaks the wave behind it'; re-time to the word timings after the narration is generated"
+    }
+  ]
+}
