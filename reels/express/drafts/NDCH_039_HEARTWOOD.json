@@ -222,7 +222,7 @@
     "Concept runtime 42 s and its ElevenLabs settings are superseded by the engine's anchored timing, voice holds and the 045 grid."
   ],
   "stills_and_motion": {
-    "note": "DRAFT, nothing generated. Prompts upgraded 2026-12-06 for review. Clips 2, 3, 4 at 10 s; 1 and 5 at 5 s = 40 s of image-to-video, about 480 credits, plus master and five stills at 2 variants, about 96 credits. Total about 580.",
+    "note": "Master approved: round A2 v1 (dark, backlit rain, gold sun), saved as refs/NDCH_039_master.jpg. Round B: clips 1-3 (~48 credits). Clip 4 from ChatGPT. Round C: clip 5 after the face is approved (~16 credits).",
     "still_prompts": {
       "master": "Tight 35mm shot of the base of one ancient oak trunk at dusk in heavy rain, the trunk filling most of the frame, no sky visible. A short section of old black wrought-iron railing with spear-tip finials emerges from the left of frame at knee height and ends inside the trunk: the bark has grown thick and swollen around the bars and closed over them, so three bars disappear into ridged lips of wood. Thin crimson rust (#DC143C) stains run down the bark below each bar. Deep wet fissures, thick dark roots, black puddles at the base. A low gold (#C6A94F) sun from behind the trunk backlights falling rain into bright gold and bone-white (#F5F2EB) streaks; everything else falls into near-black shadow (#1A1A1A). Dark, moody, low-key. No grass field, no path, no green, no blue sky, no daylight. Photoreal 35mm film still, soft haze, fine grain, 9:16. Nobody in frame. No lettering.",
       "1": "85mm extreme close-up under the oak of @master: a man in his mid-twenties, mixed heritage, warm medium-brown skin with real texture and visible pores, a close-trimmed short black beard, short dark hair in tight twists beaded with rain, water running from his temple down his cheekbone, eyes steady and fixed past the lens, jaw set. The turned-up collar of a dark charcoal wool overcoat at the bottom edge. Low gold sun from camera left lights one side of his face and a catchlight in his eyes; backlit rain falls as gold streaks in the soft foreground; the dark wet bark behind him melts into bokeh. Face in the upper third of the frame. Hands out of frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering.",
@@ -235,7 +235,7 @@
       "1": "Slow dolly push-in, already moving on the first frame, easing to rest tight on his eyes over the whole shot. Backlit rain keeps falling past the lens in gold streaks; a drop runs down his cheek and keeps running after the camera settles. He breathes once, slow, jaw set, eyes steady past the lens. The bark behind him stays soft and still. His face keeps its shape and features in every frame. Smooth, stable camera. No new people.",
       "2": "Slow crane descent straight down toward the centre of the pool, steady, already moving on the first frame, easing to rest directly overhead. Raindrops keep landing and each ring spreads in gold across the black water, crosses the others and fades, a new one always beginning at the centre. The roots around the edge keep their exact shapes. Smooth, stable camera. No people.",
       "3": "Slow crane descent straight down toward the dark heartwood at the centre of the rings, easing to rest directly overhead. A slant of low gold light slides slowly across the rings from left to right, and rain beads trickle along them and keep trickling after the camera settles. The rings keep their exact shapes, spacing and count; only water and light move. Smooth, stable camera. No people.",
-      "4": "Slow lateral truck from left to right along the trunk at a steady walking pace, passing the iron bars sealed in the bark and easing to rest on the last spear-tip finial. Rain streams down the fissures and over the rust stains, and the low gold sun brightens slowly across the bark as the camera passes. The bars, the bark folds and the railing keep their exact shapes and positions. Smooth, stable camera. No people.",
+      "4": "Slow lateral truck from left to right, steady, already moving on the first frame, gliding past the spear-tip finials and easing to rest on the point where the rail disappears into the swollen bark. Backlit rain keeps falling in gold streaks and water runs down the bark fissures and over the iron; the low gold light on the wood around the rail brightens slowly. The rail, the finials and the bark keep their exact shapes and positions; nothing grows or moves except water and light. Smooth, stable camera. No people.",
       "5": "Slow crane up and pull back from behind him, steady, easing out and settling wide, revealing the full height of the oak. He stands planted, shoulders square, seen from behind, and stays where he is. The rain thins into gold streaks that keep falling after the camera comes to rest, and the low sun spreads up the trunk. The tree and the railing keep their exact shapes; his body keeps its shape. Smooth, stable camera. One man only, no new people."
     },
     "risks": [
@@ -257,7 +257,20 @@
     ],
     "lessons": [
       "Round A (2026-12-06): a wide, low-angle prompt with 'runs straight into the trunk' gave a sunny green landscape with the railing as a path leading to the tree. Frame the master tight on the trunk base, state no sky, no field, no path, and describe the bark closed over the bars."
-    ]
+    ],
+    "clip4_source": {
+      "tool": "ChatGPT image (free route)",
+      "why": "Two Runway master rounds would not draw iron grown into the trunk; the fence always sat beside or in front of the tree. Clip 4 carries the reel's idea, so it is made in ChatGPT and saved as reels/express/stills/approved/NDCH_039_clip04.jpg (1080x1920). Runway only animates it.",
+      "chatgpt_prompt": "Photoreal 9:16 vertical image, shot on a 35mm cinema camera at eye level, side view along the trunk of one ancient oak at dusk in heavy rain. An old black Victorian wrought-iron railing with spear-tip finials enters from the left edge of the frame at waist height and runs INTO the tree: the living bark has grown over it for a hundred years, swelling into thick rounded lips of wood that wrap around the top rail and three vertical bars and swallow them, so the iron disappears inside the trunk. Only the left half of the railing is still visible; the right half is buried in the wood. Thin crimson rust stains bleed down the bark beneath each bar. Rain streams through the deep bark fissures. A low gold sun grazes the bark from the right; the background falls into near-black shadow, with backlit gold rain streaks. Palette: near-black #1A1A1A, burnished gold #C6A94F, bone-white #F5F2EB, a little crimson #DC143C on the rust only. No sky, no grass field, no path, no people, no text. Dark, moody, low-key, fine film grain, shallow depth of field.",
+      "approval_test": "The railing must visibly enter the bark and be swallowed by it, with no part of the bars showing on the far side of the trunk.",
+      "result": "Made 2026-12-06 in ChatGPT project NDCH _IMAGE_AESTHETIC, third pass, rated 9.4/10 by ChatGPT (passes 1-2: 8.8, 9.1). Saved as reels/express/stills/approved/NDCH_039_clip04.jpg, upscaled from 940x1672 to 1080x1920.",
+      "refinement_steps": [
+        "Natural callus wood, not sculpted folds",
+        "Iron ends inside the wood; no bar reappears below",
+        "Gold light only at the engulfment point; the rest near-black",
+        "Thin, dark rust; matte wet surfaces"
+      ]
+    }
   },
   "sound_events": [
     {

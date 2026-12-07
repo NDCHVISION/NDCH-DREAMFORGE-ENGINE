@@ -2,7 +2,7 @@
   "reel_id": "NDCH_039_HEARTWOOD",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "033 HEARTWOOD. Round A v1/v2 rejected (bright green field, blue sky, the railing became a path leading to the tree instead of being sealed in the trunk). Round A2: tighter, darker master. Then save the chosen master as refs/NDCH_039_master.jpg; round B clips 1-4; round C clip 5.",
+  "note": "033 HEARTWOOD. Round A rejected (sunny field, railing as a path). Round A2 v1 approved as master (refs/NDCH_039_master.jpg). Round B: clips 1-3. Clip 4 is made in ChatGPT (see the seed's stills_and_motion.clip4_source), not here. Round C: clip 5 after the face.",
   "stills": [
     {
       "clip": 0,
