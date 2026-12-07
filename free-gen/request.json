@@ -1,22 +1,30 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-041-backwash-wan-2-3-5",
+  "note": "035 BACKWASH clips 2, 3, 5 on Wan 2.2 I2V (free lane, ZeroGPU). Owner approved these prompts 2026-12-07. 5 s takes; upscale to 1080x1920 and interpolate to 30 fps before the build.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "NDCH_041_BACKWASH_clip02_wan",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "reels/express/stills/approved/NDCH_041_clip02.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Slow steady camera rise and pull-back over the stormy sea. Rows of waves roll toward the long stone breakwater and break against the rounded black boulders, spray trailing off their crests in the low gold sun. The small man stands completely still at the end of the pier. The breakwater keeps its shape. Smooth, stable camera."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "NDCH_041_BACKWASH_clip03_wan",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "reels/express/stills/approved/NDCH_041_clip03.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Locked camera, no camera movement. A tall column of white water and gold spray bursts straight up beside the breakwater, hangs, then collapses back into the sea; the foam spreads and keeps settling. The stone pier and boulders stay completely still."
+    },
+    {
+      "name": "NDCH_041_BACKWASH_clip05_wan",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "reels/express/stills/approved/NDCH_041_clip05.jpg",
+      "seconds": 5.0,
+      "prompt": "Slow steady crane rise and pull-back. The sea around the breakwater lies calm and glassy, reflecting the gold sky; faint rings spread slowly outward from the boulders. Far out on the horizon, a line of dark waves slowly gathers. The man stands still at the end of the pier, seen from behind. Smooth, stable camera."
     }
   ]
 }
