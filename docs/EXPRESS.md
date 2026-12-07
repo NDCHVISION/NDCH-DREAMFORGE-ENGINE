@@ -85,6 +85,7 @@ changed from shot to shot.
    of them (`only_clips`). A run that can't be finished stops before spending anything.
    Price the reel (stills about 8 credits each, image-to-video 12 credits a second) and top
    up first. A render request line `partial_budget=1` overrides this for one run.
+   Out of credits: the free routes are in `docs/OUT_OF_CREDITS.md`, and the preflight error lists them.
 2. **One room, one master.** Make one master plate of the reel's space first
    (`reels/express/stills/refs/NDCH_<nnn>_master.jpg`) and have every still reference it,
    so the table, the light and the props carry through every shot. A still may also

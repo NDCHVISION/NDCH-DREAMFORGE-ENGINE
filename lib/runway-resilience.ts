@@ -1,3 +1,4 @@
+import { FREE_FALLBACK_HINT } from './credit-fallback.ts';
 const DEFAULT_RUNWAY_POLL_DELAY_MS = 10_000;
 const THROTTLED_RUNWAY_POLL_DELAY_MS = 45_000; // back off harder when server is throttling
 const MAX_RUNWAY_RETRY_DELAY_MS = 60_000;
@@ -47,7 +48,7 @@ export function assertSufficientRunwayCredits(balance: number | null, estimatedC
   if (balance < estimatedCost) {
     throw new Error(
       `Insufficient Runway credits: balance is ${balance} but this run will need ~${estimatedCost} credits. ` +
-      `Top up at https://dev.runwayml.com/billing before retrying.`
+      `Top up at https://dev.runwayml.com/billing before retrying.\n` + FREE_FALLBACK_HINT
     );
   }
   console.log(`Runway credit preflight OK: balance ${balance} >= estimated ${estimatedCost} credits.`);
