@@ -3978,6 +3978,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
+| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft |  | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
@@ -4136,6 +4137,155 @@ Full song: REALMS 001 | ABUNDANCE on YouTube. What are you building with what yo
 
 ```text
 A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, keeps an open ledger, helps a neighbour with a problem on the table and opens the greenhouse door as sunflowers rise into full bloom. The lyrics appear word by word, and the hook reads This is abundance, an open room. NDCH REALMS 001, ABUNDANCE.
+```
+
+## REALMS 002B · SOVEREIGN
+
+Status: draft
+
+Note: Not rendered yet; waits for the full CIRCUIT render and the owner's review. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
+
+Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002B <song>`, then `npm run freq:qc -- 002B --full … --short …`)
+
+Location tag: `Fastnet Lighthouse` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Fastnet Rock Lighthouse` → `Fastnet Rock, County Cork, Ireland`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A granite tower on a lone rock in the open Atlantic off the coast of Cork: nothing around it but water, and the light still turns.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 002B | SOVEREIGN · I Belong to Myself 🎧 #NDCHRealms #IBelongToMyself
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I belong to myself.
+My mind is my own. My time is my own.
+
+Inside the lamp room, looking out. The tide pulls at everything and the light keeps turning. The second Sovereign song: for the hours when everyone wants a piece of you, and you decide what they get.
+
+—
+NDCH REALMS · 002B · SOVEREIGN · I Belong to Myself
+Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #IBelongToMyself #Sovereign #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+Headphones on. What are you taking back today? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+I belong to myself.
+My mind is my own. My time is my own.
+
+The tide pulls at everything. The lamp keeps turning. 💪
+
+—
+NDCH REALMS · 002B · SOVEREIGN
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCH #NDCHRealms #IBelongToMyself #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Who's been spending your time for you? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 002B| SOVEREIGN
+
+The tide pulls at everything. The lamp keeps turning. 🎧 #NDCHRealms #IBelongToMyself #binauralbeats #lighthouse
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on: Core Reboot binaural · 7.83 Hz theta. Who's been spending your time for you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+I BELONG TO MYSELF · NDCH REALMS 002B · SOVEREIGN
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+I belong to myself. My mind is my own. My time is my own.
+
+Inside the lamp room, looking out. The tide pulls at everything and the light keeps turning. The second Sovereign song: for the hours when everyone wants a piece of you, and you decide what they get.
+
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #IBelongToMyself
+```
+
+**First comment**
+
+```text
+Who's been spending your time for you? Say it here. 💪
+```
+
+### Hook reel (Instagram, TikTok, Facebook)
+
+File: `renders/realms/002B_v1/REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4` · its own reel · points to YouTube: REALMS 002B | SOVEREIGN (the _youtube full version) · same location tag
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+I belong to myself.
+My mind is my own. My time is my own.
+
+The full song is on YouTube: REALMS 002B | SOVEREIGN.
+
+Core Reboot binaural · 7.83 Hz theta · best with headphones.
+
+#NDCHRealms #IBelongToMyself #binauralbeats
+```
+
+**First comment (pin it)**
+
+```text
+Full song: REALMS 002B | SOVEREIGN on YouTube. Who's been spending your time for you? Take it back. 💪
+```
+
+### Alt text
+
+```text
+Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the glass, rim-lit in gold, looking out over a violet sea while the beam sweeps the water. The lyrics appear word by word, and the hook reads I belong to myself. NDCH REALMS 002B, SOVEREIGN.
 ```
 
 ## REALMS 002 · SOVEREIGN
