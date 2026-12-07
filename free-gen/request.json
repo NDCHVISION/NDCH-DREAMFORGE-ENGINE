@@ -1,28 +1,26 @@
 {
-  "id": "spec-ag-04",
-  "note": "American Giant 9.5 pass: LTX at 768x1344, 3 takes (prompts approved 2026-12-06).",
+  "id": "spec-ag-05",
+  "note": "American Giant: realistic-skin re-roll of the two people stills with FLUX.1-dev.",
   "jobs": [
     {
-      "name": "AG_jobsite_hd",
-      "engine": "video-ltx",
-      "image": "free-gen/inputs/ag_jobsite_son_736.png",
+      "name": "AG_jobsite_dev",
+      "engine": "image-flux-dev",
       "takes": 3,
-      "seconds": 4,
-      "height": 1280,
-      "width": 736,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera",
-      "prompt": "He stays facing the camera the whole time, only his head turns slightly to look across the site, then back; hands stay in the hoodie pockets, breath steaming in the cold morning; a light wind moves the hood edge; camera slowly pushes in; steel beams and sunrise haze drift softly behind. No talking."
+      "width": 768,
+      "height": 1344,
+      "guidance": 3.0,
+      "steps": 28,
+      "prompt": "Vertical photo, waist-up, a racially ambiguous man in his early thirties with short dark hair and a light moustache stands on a cold construction site at sunrise, hood up on a faded navy heavyweight cotton full-zip hoodie with a metal zipper over a grey t-shirt, both hands in the front pouch, breath visible, steel beams softly blurred behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
     },
     {
-      "name": "AG_porch_hd",
-      "engine": "video-ltx",
-      "image": "free-gen/inputs/ag_porch_both_736.png",
+      "name": "AG_porch_dev",
+      "engine": "image-flux-dev",
       "takes": 3,
-      "seconds": 4,
-      "height": 1280,
-      "width": 736,
-      "negative": "worst quality, inconsistent motion, blurry, jittery, distorted, face changing, identity change, talking, extra fingers, deformed hands, turning away, walking away, back to camera",
-      "prompt": "The two men laugh together at something off-camera; the younger one leans back slightly and the older one shakes his head with a smile; warm porch light flickers gently; camera holds steady with a very slow push-in. No talking, mouths only laughing, hands stay still in their laps."
+      "width": 768,
+      "height": 1344,
+      "guidance": 3.0,
+      "steps": 28,
+      "prompt": "Vertical photo, chest-up, an older brown-skinned man in his sixties with glasses and a short white beard and a younger brown-skinned man in his thirties sit side by side on wooden porch steps at dawn, both wearing faded navy heavyweight cotton full-zip hoodies, laughing together, hands resting in their laps, warm porch light, wooden house siding behind, 50mm, natural skin texture with visible pores, fine lines and small imperfections, no retouching, no airbrushing, shot on 35mm Kodak Portra 400 film, subtle film grain, soft natural light, documentary photography, no text, no logos"
     }
   ]
 }

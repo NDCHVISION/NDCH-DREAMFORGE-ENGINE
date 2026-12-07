@@ -31,6 +31,8 @@ SPACES = {
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
+    # Slower, far more realistic skin and texture than schnell; free on ZeroGPU (HF PRO).
+    "image-flux-dev": "black-forest-labs/FLUX.1-dev",
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
@@ -90,6 +92,10 @@ def run_job(client, job):
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),
                              num_inference_steps=job.get("steps", 4), api_name="/infer")
+    elif engine == "image-flux-dev":
+        res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
+                             width=job.get("width", 768), height=job.get("height", 1344),
+                             guidance_scale=job.get("guidance", 3.0), num_inference_steps=job.get("steps", 28), api_name="/infer")
     else:
         raise ValueError(f"unknown engine {engine}")
     return first_path(res)
