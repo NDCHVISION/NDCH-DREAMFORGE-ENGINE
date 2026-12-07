@@ -1,22 +1,42 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s1-figures",
+  "note": "THE RECALL S1 v3: Anansi moves (Wan 2.2 I2V on ZeroGPU, free). Crops of the approved slides above the line; blended back only where he moves. Prompts approved by the creator Dec 7.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "recall_02_the_climb",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/recall-s1/ai/02_the_climb_crop.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The sculpted gold spider climbs straight up the single gold thread with slow, deliberate, alternating steps of his eight legs, body steady, never stopping. The thread trembles slightly with each step. Nothing else moves. No camera movement.",
+      "negative": "camera movement, zoom, pan, dancing, posing, warping, morphing, melting, extra legs, missing legs, merged legs, extra limbs, text, letters, watermark, blurry, low quality"
     },
     {
-      "name": "ascent_04_climber",
+      "name": "recall_04_the_calabash",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/recall-s1/ai/04_the_calabash_crop.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The sculpted gold spider hauls the heavy calabash up the gold thread, pulling hand over hand with his front legs while his rear legs grip the thread; the calabash sways a little on its line and settles. Strong, slow, controlled. Nothing else moves. No camera movement.",
+      "negative": "camera movement, zoom, pan, dancing, posing, warping, morphing, melting, extra legs, missing legs, merged legs, extra limbs, text, letters, watermark, blurry, low quality"
+    },
+    {
+      "name": "recall_07_the_storm",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-s1/ai/07_the_storm_crop.png",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Black obsidian shards whirl in a storm around the sculpted gold spider, who hangs perfectly still on his gold thread, not moving at all. The shards fly fast past him, catching gold light. Nothing else moves. No camera movement.",
+      "negative": "camera movement, zoom, pan, dancing, posing, warping, morphing, melting, extra legs, missing legs, merged legs, extra limbs, text, letters, watermark, blurry, low quality"
+    },
+    {
+      "name": "recall_10_the_turn",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-s1/ai/10_the_turn_crop.png",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The sculpted gold spider hanging in the temple doorway slowly turns his body to face the viewer, legs settling into place, as warm dawn light grows behind him. Calm, grounded, deliberate. Nothing else moves. No camera movement.",
+      "negative": "camera movement, zoom, pan, dancing, posing, warping, morphing, melting, extra legs, missing legs, merged legs, extra limbs, text, letters, watermark, blurry, low quality"
     }
   ]
 }
