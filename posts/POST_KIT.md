@@ -32,6 +32,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Dec 9, 7:00 AM CT | Instagram | REALMS 001 · ABUNDANCE | draft |
 | Wed, Dec 9, 7:00 AM CT | TikTok | REALMS 001 · ABUNDANCE | draft |
 | Wed, Dec 9, 7:00 AM CT | Facebook | REALMS 001 · ABUNDANCE | draft |
+| Thu, Dec 10, 7:00 AM CT | Instagram | ARTIFACT 007 · THE RECALL S1 | draft |
+| Thu, Dec 10, 7:00 AM CT | Facebook | ARTIFACT 007 · THE RECALL S1 | draft |
+| Thu, Dec 10, 7:00 AM CT | TikTok | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 11:00 AM CT | Facebook | 028 · RUN | scheduled |
 | Fri, Dec 11, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
@@ -45,6 +48,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 14, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 14, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 14, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Tue, Dec 15, 7:00 AM CT | Instagram | ARTIFACT 006 · ASCENT | draft |
+| Tue, Dec 15, 7:00 AM CT | Facebook | ARTIFACT 006 · ASCENT | draft |
+| Tue, Dec 15, 7:00 AM CT | TikTok | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
 | Wed, Dec 16, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 16, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
@@ -55,6 +61,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Dec 18, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Dec 18, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Dec 18, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Sun, Dec 20, 11:00 AM CT | YouTube | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
+| Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
+| Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
+| Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
@@ -4602,6 +4612,9 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 003 | [RESONANCE](#artifact-003--resonance) | draft | Tue, Dec 8, 7:00 AM CT | Ancient Theatre of Epidaurus |
 | ARTIFACT 004 | [RESONANCE MOTION](#artifact-004--resonance-motion) | posted | Sun, Dec 6, 6:00 PM CT | Ancient Theatre of Epidaurus |
 | ARTIFACT 005 | [ASCENT MOTION](#artifact-005--ascent-motion) | draft | Sun, Dec 13, 11:00 AM CT | Mount Tai |
+| ARTIFACT 006 | [ASCENT](#artifact-006--ascent) | draft | Tue, Dec 15, 7:00 AM CT | Mount Tai |
+| ARTIFACT 007 | [THE RECALL S1](#artifact-007--the-recall-s1) | draft | Thu, Dec 10, 7:00 AM CT | Manhyia Palace |
+| ARTIFACT 008 | [THE RECALL S1 MOTION](#artifact-008--the-recall-s1-motion) | draft | Sun, Dec 20, 11:00 AM CT | Manhyia Palace |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -4777,7 +4790,7 @@ A bronze tuning fork is struck in a world of black stone and crimson velvet; gol
 
 Status: draft · YouTube: Sun, Dec 13, 11:00 AM CT · Instagram: Sun, Dec 13, 11:00 AM CT · TikTok: Sun, Dec 13, 11:00 AM CT · Facebook: Sun, Dec 13, 11:00 AM CT
 
-Note: 21.5 s 9:16 reel from the five ASCENT slides (art/ascent/, v9): every slide shown at full width (extended 4:5 to 9:16 by masked outpainting, the approved slide put back pixel-exact; framing check passed), depth parallax, a hit on every cut (Iron Center edited to 6 beats a slide), real camera travel into 7.5% of extra outpainted world on every side, house narrator reading the line set in each slide, the official emblem and title on the end card, dissolving into the opening for the loop. Upload file: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_9x16_v9.mp4 (art/ascent/render/; 1080x1920, ~16.8 Mbps, CRF 18, -14.4 LUFS, -1.5 dBTP). Slot: Sun Dec 13, 11:00 AM CT, one week after RESONANCE MOTION in the same slot, the first day free on every channel. Reel only on every platform for now: the still carousel (assets/artifacts/005_ASCENT_slide_01..05) is held back to see how the reel does first. Slides scored 9.51 / 9.53 / 9.55 / 9.56 / 9.52 in ChatGPT (NDCH_SYMBOLS_REALITY) strict review; emblems are the official file composited in Python. First comment within a minute of going live.
+Note: 21.5 s 9:16 reel from the five ASCENT slides (art/ascent/, v9): every slide shown at full width (extended 4:5 to 9:16 by masked outpainting, the approved slide put back pixel-exact; framing check passed), depth parallax, a hit on every cut (Iron Center edited to 6 beats a slide), real camera travel into 7.5% of extra outpainted world on every side, house narrator reading the line set in each slide, the official emblem and title on the end card, dissolving into the opening for the loop. Upload file: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_9x16_v9.mp4 (art/ascent/render/; 1080x1920, ~16.8 Mbps, CRF 18, -14.4 LUFS, -1.5 dBTP). Slot: Sun Dec 13, 11:00 AM CT, one week after RESONANCE MOTION in the same slot, the first day free on every channel. The still carousel follows two days later as its own post (006 ASCENT, Tue Dec 15, 7:00 AM CT), with slide 01 remade to match this reel's v8 CARRY. Slides scored 9.51 / 9.53 / 9.55 / 9.56 / 9.52 in ChatGPT (NDCH_SYMBOLS_REALITY) strict review; emblems are the official file composited in Python. First comment within a minute of going live.
 
 Covers: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`
 
@@ -4877,4 +4890,324 @@ Which line are you carrying right now? 💪
 
 ```text
 A man carries a gold-veined black monolith up a stone staircase; a gold core holds between two crushing stone masses; ore is refined to a gold column over an ember basin while a worker pulls a lever; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch into open space. Each scene carries its line: Make the weight part of your strength. Hold your form. Change your limits. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
+```
+
+## ARTIFACT 006 · ASCENT
+
+Status: draft · Instagram: Tue, Dec 15, 7:00 AM CT · Facebook: Tue, Dec 15, 7:00 AM CT · TikTok: Tue, Dec 15, 7:00 AM CT
+
+Note: The ASCENT still carousel, held back on Dec 6 until its reel (005 ASCENT MOTION, Sun Dec 13) had run. Five slides, 1080x1350 (4:5), Instagram carousel and Facebook album; TikTok photo post from the reel's 9:16 plates (assets/artifacts/005_ASCENT_slide_0N_*_tiktok_916.jpg). Slide 01 CARRY was remade on Dec 6 to match the reel's v8 fix: the corrected still (art/ascent/plates/carry_v2_916.png, head down below the stone, monolith strapped across his back) cropped to 4:5, the original slide's lettering lifted pixel for pixel at 95% scale, the official emblem on the step; its 9:16 version is the full plate with the same lettering and emblem. Slides 02-05 are the approved 9.5+ set. Slot: Tue Dec 15, 7:00 AM CT, two days after the reel, the same gap as RESONANCE (reel Sun Dec 6, carousel Tue Dec 8). Order test: reel first. The caption is new, not the reel's. Instagram: AI label on. First comment within a minute of going live.
+
+Covers: `assets/artifacts/005_ASCENT_slide_01_carry.png`
+
+Location tag: `Mount Tai` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Mount Tai` → `Taishan, Tai'an, Shandong` → `Mount Tai Scenic Area`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The mountain climbed by 6,600 stone steps, cut and worn by everyone who carried themselves up it: the steps became the mountain's own path.
+
+### Instagram
+
+**Caption**
+
+```text
+The mountain isn't waiting at the top. It's made of every step you already carried.
+
+Five frames. Read them in order.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+Which frame is where you are right now? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The mountain isn't waiting at the top. It's made of every step you already carried.
+```
+
+**First comment (pin it)**
+
+```text
+Which frame is where you are right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE ASCENT
+```
+
+**Description**
+
+```text
+The mountain isn't waiting at the top. It's made of every step you already carried.
+
+Five frames. Read them in order.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Which frame is where you are right now? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/005_ASCENT_slide_01_carry.png`
+2. `assets/artifacts/005_ASCENT_slide_02_pressure.png`
+3. `assets/artifacts/005_ASCENT_slide_03_fire.png`
+4. `assets/artifacts/005_ASCENT_slide_04_summit.png`
+5. `assets/artifacts/005_ASCENT_slide_05_crown.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/005_ASCENT_slide_01_carry_tiktok_916.jpg`
+2. `assets/artifacts/005_ASCENT_slide_02_pressure_tiktok_916.jpg`
+3. `assets/artifacts/005_ASCENT_slide_03_fire_tiktok_916.jpg`
+4. `assets/artifacts/005_ASCENT_slide_04_summit_tiktok_916.jpg`
+5. `assets/artifacts/005_ASCENT_slide_05_crown_tiktok_916.jpg`
+
+### Sound: Iron Center (the ASCENT reel's sound)
+
+From: 005 ASCENT MOTION (TikTok and Instagram, Sun Dec 13, 11:00 AM CT; YNDCH's original sound) · The carousel's own reel: the same hits, and the house narrator reads the slides' lines in the same order, so the stills and the reel are heard as one piece.
+
+- **TikTok:** Photo mode. After the ASCENT reel is live, open it on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; in photo mode choose Sounds > Favorites > that sound, start at 0:00. If the reel isn't live yet, hold this post rather than use another sound.
+- **Instagram:** Optional. If the carousel's music picker offers YNDCH's original audio from the ASCENT reel, add it from the start; otherwise post without music. Never a library track.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+Five scenes in black stone and gold: a man carries a gold-veined monolith strapped across his back up a stone staircase; a gold core holds between two crushing stone masses; ore is refined to a gold column over an ember basin while a worker pulls a lever; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch into open space. Lines: Make the weight part of your strength. Hold your form. Change your limits. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
+```
+
+## ARTIFACT 007 · THE RECALL S1
+
+Status: draft · Instagram: Thu, Dec 10, 7:00 AM CT · Facebook: Thu, Dec 10, 7:00 AM CT · TikTok: Thu, Dec 10, 7:00 AM CT
+
+Note: THE RECALL, Season 1: ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920 versions: each slide set inside TikTok's safe area over a blurred, darkened copy of itself, so the right-hand buttons and the caption never cover the line or the emblem). Images made in the ChatGPT project NDCH_IMAGE_AESTHETIC; every slide scored 9.5+ (01 9.56, 02 9.5, 03 9.55, 04 9.57, 05 9.56, 06 9.62, 07 9.64, 08 9.58, 09 9.61, 10 9.64); leg counts checked at full resolution and fixed in code (02, 04, 05, 06, 07), slides 08-10 composite the locked slide-06 Anansi; the official NDCH emblem is composited beside the wordmark on every slide. Slot: Thu Dec 10, 7:00 AM CT, the free Instagram morning that week. Order test: carousel first, the motion reel follows Sun Dec 20 (008). Judge on 7-day saves, shares and non-follower reach against RESONANCE (003) and ASCENT (006), which run reel first. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
+
+Covers: `assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold.png`
+
+Location tag: `Manhyia Palace` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Manhyia Palace Museum` → `Manhyia Palace, Kumasi` → `Kumasi, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The seat of the Asantehene in Kumasi, where Asante history is kept and retold: Anansi's stories come from the Akan, and this season is about carrying stories forward.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 1
+
+Every story ever told belonged to the sky. One spider climbed up and paid the price for all of them.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline
+```
+
+**First comment (pin it)**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 1
+
+All the stories belonged to the sky. He went up anyway.
+```
+
+**First comment (pin it)**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 1
+```
+
+**Description**
+
+```text
+Every story ever told belonged to the sky. One spider climbed up and paid the price for all of them.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold.png`
+2. `assets/artifacts/007_THE_RECALL_S1_slide_02_the_climb.png`
+3. `assets/artifacts/007_THE_RECALL_S1_slide_03_the_price.png`
+4. `assets/artifacts/007_THE_RECALL_S1_slide_04_the_calabash.png`
+5. `assets/artifacts/007_THE_RECALL_S1_slide_05_the_wrong_turn.png`
+6. `assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb.png`
+7. `assets/artifacts/007_THE_RECALL_S1_slide_07_the_storm.png`
+8. `assets/artifacts/007_THE_RECALL_S1_slide_08_the_web.png`
+9. `assets/artifacts/007_THE_RECALL_S1_slide_09_the_dawn.png`
+10. `assets/artifacts/007_THE_RECALL_S1_slide_10_the_turn.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/007_THE_RECALL_S1_slide_01_the_threshold_tiktok_916.jpg`
+2. `assets/artifacts/007_THE_RECALL_S1_slide_02_the_climb_tiktok_916.jpg`
+3. `assets/artifacts/007_THE_RECALL_S1_slide_03_the_price_tiktok_916.jpg`
+4. `assets/artifacts/007_THE_RECALL_S1_slide_04_the_calabash_tiktok_916.jpg`
+5. `assets/artifacts/007_THE_RECALL_S1_slide_05_the_wrong_turn_tiktok_916.jpg`
+6. `assets/artifacts/007_THE_RECALL_S1_slide_06_the_plumb_tiktok_916.jpg`
+7. `assets/artifacts/007_THE_RECALL_S1_slide_07_the_storm_tiktok_916.jpg`
+8. `assets/artifacts/007_THE_RECALL_S1_slide_08_the_web_tiktok_916.jpg`
+9. `assets/artifacts/007_THE_RECALL_S1_slide_09_the_dawn_tiktok_916.jpg`
+10. `assets/artifacts/007_THE_RECALL_S1_slide_10_the_turn_tiktok_916.jpg`
+
+### Sound: Four Notes, Four Phases
+
+From: 026 INVENTORY (live on TikTok and Instagram as YNDCH's original sound) · Plucked upright bass and a muted kalimba (the African thumb piano) counting a patient four-note figure, warm metal over dark stone, ending on a sunlit major chord: the season's arc from a cold climb to the dawn temple, in an instrument from the story's home.
+
+- **TikTok:** Photo mode. Open the 026 INVENTORY post on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; then in photo mode choose Sounds > Favorites > that sound and start it at 0:00. Play it once first: if it carries a voice, post with no sound rather than a trending track.
+- **Instagram:** Optional. If the carousel's music picker offers YNDCH's original audio from 026 INVENTORY, add it from the start; otherwise post the carousel without music. Never a library track.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+Ten scenes of a sculpted gold spider, Kwaku Anansi, in a world of black obsidian: at the foot of a vast shaft with one gold thread rising; climbing the thread; beneath a gold balance scale holding a calabash; hauling the calabash up the thread; at a fork where a knotted thread marks the wrong turn; hanging perfectly still; holding still inside a storm of shards; at the centre of a great gold web; at the hub of a web strung across a temple at dawn, a calabash on its threshold; hanging in the doorway with dawn behind him. Each slide carries one line, ending: What story are you carrying forward?
+```
+
+## ARTIFACT 008 · THE RECALL S1 MOTION
+
+Status: draft · YouTube: Sun, Dec 20, 11:00 AM CT · Instagram: Sun, Dec 20, 11:00 AM CT · TikTok: Sun, Dec 20, 11:00 AM CT · Facebook: Sun, Dec 20, 11:00 AM CT
+
+Note: NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+
+Location tag: `Manhyia Palace` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Manhyia Palace Museum` → `Manhyia Palace, Kumasi` → `Kumasi, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The seat of the Asantehene in Kumasi, where Asante history is kept and retold: Anansi's stories come from the Akan, and this season is about carrying stories forward.
+
+### YouTube
+
+**Title**
+
+```text
+All the Stories Belonged to the Sky 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+All the stories belonged to the sky. He went up anyway. No ladder was given. He spun one. The sky named a price no one else would pay. Some stories are heavy. Carry them anyway.
+
+THE RECALL · Season 1
+
+#NDCH #Stoicism #Discipline #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 1, in motion.
+
+He went up anyway.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline
+```
+
+**First comment (pin it)**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. All the stories belonged to the sky. He went up anyway.
+```
+
+**First comment (pin it)**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 1
+```
+
+**Description**
+
+```text
+Sound on.
+
+All the stories belonged to the sky. He went up anyway.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+What story are you carrying forward? 💪
+```
+
+### Alt text
+
+```text
+A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes of black obsidian and gold, ending in a temple doorway at dawn with the line: What story are you carrying forward?
 ```

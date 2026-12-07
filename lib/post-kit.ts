@@ -82,6 +82,16 @@ export interface ReelPost {
    * names that full video for us (e.g. "YouTube: REALMS 004 | GENESIS"). Required for every REALMS track.
    */
   hook_reel?: { file: string; caption: string; points_to: string; first_comment?: string };
+  /**
+   * A still carousel, in posting order: `slides` (4:5) for Instagram and Facebook; `tiktok` (9:16, the
+   * same slides in the same order) for TikTok photo mode. Paths are relative to the repo root.
+   */
+  carousel?: { slides: string[]; tiktok?: string[] };
+  /**
+   * The sound to add where the platform lets a post carry one (TikTok photo mode, Instagram carousel
+   * music). It must already be live on that platform, so name the post whose original sound it is.
+   */
+  sound?: { title: string; from_post: string; why: string; how: Partial<Record<Platform, string>> };
   platforms: Record<Platform, Record<string, string>>;
 }
 
@@ -302,6 +312,17 @@ function validateNotRepeated(p: ReelPost, where: string, log: PostedIG[]): strin
   return clash ? [`${where}: symbol caption repeats a live Instagram post (${clash.posted_ct.slice(0, 10)}, ${clash.url})`] : [];
 }
 
+/** Carousels: 2-20 slides on Instagram, the same count in 9:16 for TikTok, and every file present. */
+export function validateCarousel(p: ReelPost, where: string): string[] {
+  const errs: string[] = [];
+  const c = p.carousel!;
+  if (!c.slides?.length || c.slides.length < 2 || c.slides.length > 20) errs.push(`${where}: carousel.slides lists 2-20 images (Instagram's limit)`);
+  if (c.tiktok && c.tiktok.length !== c.slides.length) errs.push(`${where}: carousel.tiktok must list the same slides, in the same order (${c.tiktok.length} vs ${c.slides.length})`);
+  for (const f of [...(c.slides ?? []), ...(c.tiktok ?? [])]) if (!existsSync(join(process.cwd(), f))) errs.push(`${where}: carousel file missing: ${f}`);
+  if (c.tiktok && p.platforms?.tiktok && !p.sound?.how?.tiktok) errs.push(`${where}: a TikTok photo post needs sound.how.tiktok (photo mode carries a sound)`);
+  return errs;
+}
+
 /** Returns a list of problems; empty means the file is valid. */
 export function validatePost(p: ReelPost, fileName?: string): string[] {
   const errs: string[] = [];
@@ -336,6 +357,7 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (p.series === 'freq' || p.series === 'realms') errs.push(...validateFreq(p, where));
   if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));
+  if (p.carousel) errs.push(...validateCarousel(p, where));
   const n = label(p);
   if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
     errs.push(`${where}: youtube.title should start with "${n} | ${p.title}"`);
@@ -433,6 +455,15 @@ export function renderPost(p: ReelPost, only?: Platform): string {
     out.push(`### Symbol (Instagram grid)`, '', `Image: \`${p.symbol.image}\`${p.symbol.place ? ` · ${p.symbol.place}` : ''} · same location tag as the reel`, '', '**Caption**', '', '```text', p.symbol.caption, '```', '',
       ...(p.symbol.carousel?.length ? ['**Carousel (in order)**', '', ...p.symbol.carousel.map((f, i) => `${i + 1}. \`${f}\``), ''] : []),
       ...(p.symbol.alt_text ? ['**Alt text**', '', '```text', p.symbol.alt_text, '```', ''] : []));
+  if (p.carousel && (!only || ['instagram', 'facebook', 'tiktok'].includes(only))) {
+    out.push('### Carousel (in order)', '', 'Instagram carousel and Facebook album (4:5):', '', ...p.carousel.slides.map((f, i) => `${i + 1}. \`${f}\``), '');
+    if (p.carousel.tiktok?.length) out.push('TikTok photo mode (9:16, same order):', '', ...p.carousel.tiktok.map((f, i) => `${i + 1}. \`${f}\``), '');
+  }
+  if (p.sound && (!only || p.sound.how[only])) {
+    out.push(`### Sound: ${p.sound.title}`, '', `From: ${p.sound.from_post} · ${p.sound.why}`, '');
+    for (const [plat, how] of Object.entries(p.sound.how)) if (!only || plat === only) out.push(`- **${LABEL[plat as Platform]}:** ${how}`);
+    out.push('');
+  }
   if (p.alt_text && !only) out.push('### Alt text', '', '```text', p.alt_text, '```', '');
   return out.join('\n');
 }

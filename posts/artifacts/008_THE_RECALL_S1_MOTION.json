@@ -1,0 +1,43 @@
+{
+  "posting": "008",
+  "title": "THE RECALL S1 MOTION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2026-12-20T11:00:00-06:00",
+    "instagram": "2026-12-20T11:00:00-06:00",
+    "tiktok": "2026-12-20T11:00:00-06:00",
+    "facebook": "2026-12-20T11:00:00-06:00"
+  },
+  "note": "NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.",
+  "alt_text": "A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes of black obsidian and gold, ending in a temple doorway at dawn with the line: What story are you carrying forward?",
+  "location": {
+    "name": "Manhyia Palace",
+    "why": "The seat of the Asantehene in Kumasi, where Asante history is kept and retold: Anansi's stories come from the Akan, and this season is about carrying stories forward.",
+    "search": [
+      "Manhyia Palace Museum",
+      "Manhyia Palace, Kumasi",
+      "Kumasi, Ghana"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "All the Stories Belonged to the Sky 🕸️ #philosophy #motivation",
+      "description": "Sound on.\n\nAll the stories belonged to the sky. He went up anyway. No ladder was given. He spun one. The sky named a price no one else would pay. Some stories are heavy. Carry them anyway.\n\nTHE RECALL · Season 1\n\n#NDCH #Stoicism #Discipline #Anansi #VisualPhilosophy #Motivation",
+      "pinned_comment": "What story are you carrying forward? 💪"
+    },
+    "instagram": {
+      "caption": "Sound on.\n\nTHE RECALL · Season 1, in motion.\n\nHe went up anyway.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline",
+      "first_comment": "What story are you carrying forward? 💪"
+    },
+    "tiktok": {
+      "caption": "Sound on. All the stories belonged to the sky. He went up anyway.",
+      "first_comment": "What story are you carrying forward? 💪"
+    },
+    "facebook": {
+      "title": "THE RECALL · Season 1",
+      "description": "Sound on.\n\nAll the stories belonged to the sky. He went up anyway.\n\n#NDCH #Anansi #Stoicism",
+      "first_comment": "What story are you carrying forward? 💪"
+    }
+  }
+}
