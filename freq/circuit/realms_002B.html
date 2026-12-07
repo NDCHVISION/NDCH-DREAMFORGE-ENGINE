@@ -19,11 +19,21 @@ const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
 // 002B hero is LOCKED to the Soldier (approved in review round 3). Don't pass ?hero= on 002B renders; see realms/tracks/002B_SOVEREIGN/DUET_ORDERS.md → Hero.
 const HERO_GLB = P.get('hero') || './Soldier.glb';
-// 78 BPM grid measured on the master: beat 0 at 0.70 s, downbeats where beat index % 4 == 0 (final chorus re-entry = beat 516)
+// Pilot grid (78 BPM from 0.70 s) kept only to pin the approved 6:25-6:50 window; everything else runs on the measured beats.
 const BPM = 78, BEAT = 60 / BPM, BAR = BEAT * 4, B0 = 0.70;
 const beatT = (k) => B0 + k * BEAT;
-const T_A = beatT(500), T_SIL = 392.6, T_CUT = beatT(516), T_END = beatT(532);
-const LENS_PERIOD = BAR * 4;           // one turn per 4 bars; 4 bull's-eye panels -> one beam passes per bar
+const T_A = beatT(500), T_SIL = 392.6, T_CUT = beatT(516), T_END = beatT(532);   // 385.315 / 392.6 / 397.623 / 409.931 (approved)
+// Measured beats from realms/tracks/002B_SOVEREIGN/mv/songmap.json (77 BPM, 546 beats; downbeat = index % 4 == 0).
+// A fixed 78 grid drifts ~3 beats off the bars by 5:00, so the lens turns on these instead.
+const BEATS = [0.11, 0.87, 1.66, 2.44, 3.19, 3.97, 4.75, 5.51, 6.29, 7.06, 7.84, 8.61, 9.38, 10.16, 10.93, 11.71, 12.49, 13.23, 14.02, 14.76, 15.54, 16.34, 17.15, 17.94, 18.71, 19.52, 20.28, 21.01, 21.78, 22.56, 23.34, 24.12, 24.9, 25.67, 26.46, 27.23, 28.01, 28.78, 29.57, 30.33, 31.11, 31.89, 32.67, 33.44, 34.22, 34.99, 35.78, 36.55, 37.33, 38.1, 38.89, 39.66, 40.44, 41.21, 42.0, 42.77, 43.55, 44.32, 45.11, 45.88, 46.66, 47.43, 48.22, 48.99, 49.77, 50.54, 51.33, 52.1, 52.88, 53.66, 54.44, 55.21, 56.0, 56.77, 57.55, 58.33, 59.11, 59.89, 60.67, 61.44, 62.23, 63.0, 63.78, 64.56, 65.34, 66.11, 66.9, 67.67, 68.46, 69.23, 70.02, 70.79, 71.57, 72.35, 73.13, 73.91, 74.69, 75.46, 76.24, 77.02, 77.8, 78.58, 79.37, 80.13, 80.91, 81.69, 82.47, 83.25, 84.03, 84.81, 85.59, 86.36, 87.14, 87.92, 88.7, 89.48, 90.26, 91.04, 91.82, 92.6, 93.37, 94.15, 94.94, 95.71, 96.49, 97.27, 98.05, 98.83, 99.61, 100.38, 101.17, 101.94, 102.72, 103.5, 104.28, 105.06, 105.84, 106.62, 107.4, 108.17, 108.96, 109.73, 110.51, 111.29, 112.07, 112.85, 113.63, 114.4, 115.19, 115.96, 116.74, 117.52, 118.3, 119.08, 119.86, 120.64, 121.41, 122.19, 122.97, 123.75, 124.52, 125.31, 126.08, 126.86, 127.64, 128.42, 129.2, 129.97, 130.75, 131.53, 132.31, 133.09, 133.87, 134.65, 135.43, 136.2, 136.98, 137.76, 138.54, 139.32, 140.1, 140.88, 141.65, 142.43, 143.21, 143.99, 144.77, 145.55, 146.33, 147.11, 147.88, 148.66, 149.44, 150.22, 151.0, 151.78, 152.56, 153.33, 154.12, 154.89, 155.67, 156.45, 157.23, 158.01, 158.79, 159.56, 160.35, 161.12, 161.9, 162.68, 163.46, 164.24, 165.02, 165.8, 166.58, 167.35, 168.13, 168.9, 169.67, 170.46, 171.24, 172.01, 172.79, 173.56, 174.34, 175.11, 175.88, 176.66, 177.44, 178.22, 178.99, 179.76, 180.54, 181.32, 182.08, 182.86, 183.64, 184.42, 185.19, 185.96, 186.74, 187.52, 188.29, 189.07, 189.85, 190.61, 191.41, 192.17, 192.95, 193.73, 194.51, 195.28, 196.05, 196.83, 197.61, 198.39, 199.16, 199.94, 200.72, 201.49, 202.27, 203.05, 203.83, 204.6, 205.38, 206.16, 206.94, 207.71, 208.49, 209.27, 210.05, 210.82, 211.6, 212.38, 213.16, 213.94, 214.72, 215.49, 216.27, 217.05, 217.83, 218.6, 219.38, 220.16, 220.94, 221.71, 222.5, 223.27, 224.05, 224.82, 225.6, 226.38, 227.16, 227.93, 228.72, 229.49, 230.27, 231.05, 231.83, 232.6, 233.38, 234.16, 234.94, 235.71, 236.49, 237.27, 238.05, 238.83, 239.61, 240.38, 241.16, 241.94, 242.72, 243.49, 244.27, 245.05, 245.83, 246.6, 247.39, 248.16, 248.94, 249.73, 250.49, 251.27, 252.05, 252.83, 253.62, 254.39, 255.17, 255.94, 256.72, 257.5, 258.27, 259.06, 259.84, 260.62, 261.39, 262.17, 262.95, 263.72, 264.5, 265.28, 266.06, 266.83, 267.62, 268.39, 269.17, 269.95, 270.72, 271.5, 272.28, 273.06, 273.84, 274.61, 275.4, 276.17, 276.95, 277.73, 278.51, 279.28, 280.06, 280.84, 281.62, 282.4, 283.17, 283.95, 284.73, 285.5, 286.28, 287.06, 287.84, 288.62, 289.4, 290.17, 290.95, 291.73, 292.51, 293.28, 294.06, 294.84, 295.62, 296.39, 297.18, 297.95, 298.73, 299.5, 300.28, 301.06, 301.83, 302.61, 303.39, 304.16, 304.94, 305.72, 306.5, 307.27, 308.05, 308.82, 309.6, 310.37, 311.15, 311.93, 312.71, 313.48, 314.26, 315.03, 315.81, 316.59, 317.36, 318.14, 318.91, 319.69, 320.46, 321.24, 322.01, 322.79, 323.57, 324.34, 325.12, 325.89, 326.67, 327.44, 328.22, 329.0, 329.77, 330.55, 331.33, 332.1, 332.87, 333.65, 334.42, 335.19, 335.97, 336.75, 337.52, 338.3, 339.07, 339.85, 340.63, 341.39, 342.17, 342.94, 343.72, 344.49, 345.27, 346.04, 346.82, 347.59, 348.36, 349.14, 349.91, 350.68, 351.46, 352.23, 353.01, 353.78, 354.55, 355.32, 356.1, 356.87, 357.64, 358.42, 359.19, 359.96, 360.73, 361.51, 362.28, 363.05, 363.82, 364.59, 365.37, 366.14, 366.91, 367.68, 368.46, 369.22, 370.0, 370.77, 371.54, 372.31, 373.08, 373.85, 374.63, 375.4, 376.17, 376.94, 377.71, 378.48, 379.25, 380.02, 380.79, 381.56, 382.33, 383.1, 383.86, 384.64, 385.41, 386.16, 386.93, 387.71, 388.48, 389.24, 390.01, 390.82, 391.57, 392.31, 393.11, 393.84, 394.61, 395.43, 396.17, 396.99, 397.76, 398.53, 399.3, 400.08, 400.85, 401.62, 402.4, 403.16, 403.94, 404.71, 405.48, 406.26, 407.03, 407.8, 408.58, 409.35, 410.12, 410.89, 411.67, 412.44, 413.21, 413.99, 414.76, 415.53, 416.31, 417.08, 417.85, 418.63, 419.4, 420.17, 420.95, 421.72, 422.5, 423.29];
+function beatAt(t) { // fractional measured beat index at song time t
+  const n = BEATS.length; if (t <= BEATS[0]) return (t - BEATS[0]) / (BEATS[1] - BEATS[0]);
+  if (t >= BEATS[n - 1]) return n - 1 + (t - BEATS[n - 1]) / (BEATS[n - 1] - BEATS[n - 2]);
+  let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (BEATS[m] <= t) lo = m; else hi = m; }
+  return lo + (t - BEATS[lo]) / (BEATS[hi] - BEATS[lo]);
+}
+const SONG_END = 424.76, HOLD_FROM = 421.1;   // audio fades 7:01.1-7:03.4; picture holds to the song's own end
+const LENS_BEATS = 16;                 // one turn per 4 bars; 4 bull's-eye panels -> one beam passes per bar
 const TWOS = 1 / 12;                   // characters on twos, camera and light on ones
 
 let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -256,9 +266,9 @@ composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
     void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.,0.,0.,1.); gl_FragColor = vec4(min(c.rgb, vec3(64.)), c.a); }` }));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.82); composer.addPass(bloom);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFlare: { value: 0 }, uAspect: { value: W / H } },
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFlare: { value: 0 }, uWipe: { value: 0 }, uDip: { value: 0 }, uAspect: { value: W / H } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFlare, uAspect; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFlare, uWipe, uDip, uAspect; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
       float L = dot(c, vec3(.3,.59,.11));
@@ -267,20 +277,28 @@ const grade = new ShaderPass({
       c += c * vec3(1.,.9,.7) * uFlare * .35 + vec3(1.,.85,.6) * uFlare * .02; // re-entry flare lifts the light already there, not the blacks (a flat add veils the frame grey)
       vec2 p = vUv-.5; p.x *= uAspect; float r = length(p);
       c *= mix(1., smoothstep(1.1,.3,r), .55);
+      c = mix(c, c * 1.7 + vec3(1.,.82,.5) * .045, uWipe);       // beam wipe: a beam crosses the lens, lifting the light already there
       c += (h(vUv*vec2(W_,H_)+floor(uT*12.))-.5)*.022;          // fine grain, refreshed on twos
+      c *= 1. - uDip;                                             // dip through dark (and the fade up from black)
       gl_FragColor = vec4(c,1.); }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)),
 });
 composer.addPass(grade);
 composer.addPass(new OutputPass());
 
 // ---------------- shared animation ----------------
+// lamp level per section before the approved window (intro dim, verses low, choruses full, bridge low and rising to 1 at T_A)
+const GAIN_KEYS = [[0, 0.72], [47.62, 0.86], [74.69, 0.9], [110.32, 1.0], [122.93, 1.12], [161.9, 0.95], [198.58, 0.9],
+  [247.74, 1.0], [260.31, 1.12], [304.94, 0.95], [312.1, 0.85], [360.73, 0.9], [T_A, 1.0]];
+function lampBase(t) { let g = GAIN_KEYS[0][1];
+  for (let i = 1; i < GAIN_KEYS.length; i++) g = lerp(g, GAIN_KEYS[i][1], ease((t - GAIN_KEYS[i][0] + 1.2) / 2.4)); return g; }
 function lampGain(t) { // breathes down in the silence, flares on the re-entry
+  if (t < T_A) return lampBase(t);
   let g = 1 - 0.78 * ease((t - T_SIL) / 2.4) * (t < T_CUT ? 1 : 0);
   if (t >= T_CUT) g = 1.15 + 1.1 * Math.exp(-(t - T_CUT) * 2.2);
   return g;
 }
 function world(t) {
-  const th = 2 * Math.PI * (t - beatT(0)) / LENS_PERIOD;
+  const th = 2 * Math.PI * beatAt(t) / LENS_BEATS;
   lens.rotation.y = th; beams.rotation.y = th;
   const g = lampGain(t);
   lampLight.intensity = 14 * g; lampCore.material.color.copy(GOLD).multiplyScalar(1.6 * Math.min(g, 1.3));
@@ -298,6 +316,7 @@ function world(t) {
   mGeo.attributes.position.needsUpdate = true;
   grade.uniforms.uT.value = t;
   grade.uniforms.uFlare.value = t >= T_CUT ? Math.exp(-(t - T_CUT) * 3) : 0;
+  const tr = transitionAt(t); grade.uniforms.uWipe.value = tr.wipe; grade.uniforms.uDip.value = tr.dip;
   const inside = Math.hypot(cam.position.x, cam.position.z) < 2.3 && cam.position.y < 4;
   bloom.strength = (0.42 + 0.2 * Math.min(1, g - 0.2)) * (inside ? 0.6 : 1);
 }
@@ -324,7 +343,7 @@ function shotA(t) {
   // facing along the arc while walking (counter-clockwise seen from above = tangent), turning out to the sea once stopped
   const tang = a + Math.PI / 2, out = a;
   const turn = ease((u - WALK_END) / BEAT);
-  hero.rotation.y = lerp(tang, out, turn);
+  hero.rotation.y = faceY(lerp(tang, out, turn)); // faceY: the model faces -z; without it he walked backwards and turned to the lens, not the sea
   pose(t, 1 - ease((u - WALK_END + 0.2) / 0.6));
   cam.fov = lerp(52, 46, ease(u / (T_CUT - T_A))); cam.updateProjectionMatrix();
   const ca = Math.PI + 0.12 - 0.08 * ease(u / 12);
@@ -336,7 +355,7 @@ function shotA(t) {
 function shotB(t) {
   const v = t - T_CUT, k = ease(v / (T_END - T_CUT));
   const ha = 0.35;
-  hero.position.set(Math.sin(ha) * 2.85, 0, Math.cos(ha) * 2.85); hero.rotation.y = ha;
+  hero.position.set(Math.sin(ha) * 2.85, 0, Math.cos(ha) * 2.85); hero.rotation.y = faceY(ha); // facing the sea
   pose(t, 0);
   cam.fov = lerp(44, 40, k); cam.updateProjectionMatrix();
   // polar crane outside the rail (r >= 4.6), behind his shoulder -> high and wide; never crosses glass, roof or mullions
@@ -345,6 +364,113 @@ function shotB(t) {
   const look0 = new THREE.Vector3(Math.sin(ha) * 14, 0.4, Math.cos(ha) * 14);   // past him, out to sea
   const look1 = new THREE.Vector3(Math.sin(ha) * 6, -3, Math.cos(ha) * 6);      // tower top, him at the rail, beams and ocean
   cam.lookAt(look0.lerp(look1, k));
+}
+
+// ---------------- full song: shot list (times measured; plan in realms/tracks/002B_SOVEREIGN/mv/SHOTS.md) ----------------
+// The companion to 002: 002 looks at the tower from outside, 002B is the view from inside the lamp room, looking out.
+// Verses: the water moves, the tower does not. Choruses: out on the gallery under the sweeping beams.
+// Bridge: close on the lamp room. Final chorus: shots A and B above, unchanged. No default cuts: every change is a
+// continuous move, a beam wipe (a beam crosses the lens), a bull's-eye flash, or a dip through dark.
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const polar = (a, r, y) => V3(Math.sin(a) * r, y, Math.cos(a) * r);
+const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+const T = { SING: 47.62, V1: 74.69, PRE1: 110.32, CH1: 122.93, INST1: 161.9, V2: 198.58, PRE2: 247.74, CH2: 260.31,
+  INST2: 304.94, BR: 312.1, BR2: 335.97, BR3: 360.73 };
+const H1 = 0, HG = -0.9, H2 = 2.4, HG2 = H2 + 2.0, HB = 1.4;     // where he stands (azimuth) in each part; on the gallery he looks out at a three-quarter angle, never square to the lens (no face)
+const A_START = Math.PI - 1.35;                                   // shot A picks him up walking here
+// face = the direction he looks, as an azimuth (a = straight out to sea). The Soldier's toes point -z at rotation 0, hence + PI.
+const faceY = (dirAz) => dirAz + Math.PI;
+function place(a, R, face) { hero.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); hero.rotation.y = faceY(face); }
+// a walk round the lens: leaves a standing spot, turns to the direction of travel, keeps walking into the cut
+function arc(t, t0, t1, a0, a1, R0, R1) { const k = seg(t, t0, t1); return { a: lerp(a0, a1, k), R: lerp(R0, R1, ease(k * 5)) }; }
+function walkHero(t, t0, t1, a0, a1, R0, R1) {
+  const { a, R } = arc(t, t0, t1, a0, a1, R0, R1), dir = Math.sign(a1 - a0);
+  place(a, R, lerp(a0, a + dir * Math.PI / 2, ease((t - t0) / 0.6)));
+  pose(t, ease((t - t0) / 0.6));
+}
+const SHOTS = [
+  { name: 'approach', t0: 0, t1: T.SING, into: 'fade',        // instrumental intro: in over the night sea toward the tower
+    cam: (t) => { const k = ease(seg(t, 0, T.SING));
+      return { p: polar(lerp(2.5, 2.05, k), 560 * Math.pow(64 / 560, k), lerp(SEA_Y + 5, -12, k)), l: V3(0, lerp(-6, -3, k), 0), fov: lerp(38, 40, k) }; },
+    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
+  { name: 'to_the_window', t0: T.SING, t1: T.V1, into: 'cont',  // sung intro: orbit and climb to the lantern, end on him at the window
+    cam: (t) => { const k = ease(seg(t, T.SING, T.V1));
+      return { p: polar(lerp(2.05, H1, k), 64 * Math.pow(3.7 / 64, k), lerp(-12, 1.6, ease(k * 1.6))),
+        l: V3(0, -3, 0).lerp(polar(H1, 2.08, 1.45), ease(k * 1.3)), fov: lerp(40, 44, k) }; },
+    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
+  { name: 'verse1_looking_out', t0: T.V1, t1: T.PRE1, into: 'wipe', // reverse: behind his shoulder, the sea through the glass
+    cam: (t) => { const k = ease(seg(t, T.V1, T.PRE1));
+      return { p: polar(H1 + lerp(0.5, 0.4, k), 1.0, lerp(1.3, 1.36, k)), l: polar(H1 + lerp(-0.2, -0.3, k), 40, -7), fov: 58 }; }, // him in the right third, the sea on the left
+    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
+  { name: 'prechorus1_walk', t0: T.PRE1, t1: T.CH1, into: 'cont', blend: 2.5, // he leaves the window and walks round the lens
+    cam: (t) => { const { a } = arc(t, T.PRE1 + 0.4, T.CH1, H1, H1 + 2.0, 2.08, 1.58);
+      return { p: polar(a - 0.75, 1.95, 1.0), l: polar(a, 1.35, 1.2), fov: 50 }; },
+    hero: (t) => { if (t < T.PRE1 + 0.4) { place(H1, 2.08, H1); pose(t, 0); } else walkHero(t, T.PRE1 + 0.4, T.CH1, H1, H1 + 2.0, 2.08, 1.58); } },
+  { name: 'chorus1_gallery', t0: T.CH1, t1: T.INST1, into: 'wipe', // out on the gallery, the beams sweep over him
+    cam: (t) => { const k = ease(seg(t, T.CH1, T.INST1));
+      return { p: polar(HG + lerp(0.55, -0.45, k), lerp(5.4, 6.6, k), lerp(2.3, 3.3, k)), l: polar(HG, 2.85, lerp(1.4, 2.4, k)), fov: 46 }; },
+    hero: (t) => { place(HG, 2.85, HG + 0.8); pose(t, 0); } },
+  { name: 'interlude1_wide', t0: T.INST1, t1: T.V2, into: 'cont', // crane up and away: the tower small on the night sea
+    cam: (t) => { const k = ease(seg(t, T.INST1, T.V2));
+      return { p: polar(HG - 0.45 - 1.0 * k, lerp(6.6, 70, k), lerp(3.3, 34, k)), l: polar(HG, 2.85, 2.4).lerp(V3(0, -12, 0), ease(k * 1.6)), fov: lerp(46, 40, k) }; },
+    hero: (t) => { place(HG, 2.85, HG + 0.8); pose(t, 0); } },
+  { name: 'verse2_low', t0: T.V2, t1: T.PRE2, into: 'dip', // back inside, low by the lens, looking up past him at the lit cloud
+    cam: (t) => { const k = ease(seg(t, T.V2, T.PRE2));
+      return { p: polar(H2 + lerp(-0.6, -0.5, k), 0.95, lerp(1.1, 1.2, k)), l: polar(H2 + lerp(0.25, 0.15, k), 30, 5), fov: 56 }; }, // him in the left third, the lit cloud above
+    hero: (t) => { place(H2, 2.05, H2); pose(t, 0); } },
+  { name: 'prechorus2_walk', t0: T.PRE2, t1: T.CH2, into: 'cont', blend: 2.5, // from above: he walks round the lens
+    cam: (t) => { const { a } = arc(t, T.PRE2 + 0.4, T.CH2, H2, HG2, 2.05, 1.58);
+      return { p: polar(a + 0.9, 1.85, 2.85), l: polar(a, 1.3, 0.9), fov: 50 }; },
+    hero: (t) => { if (t < T.PRE2 + 0.4) { place(H2, 2.05, H2); pose(t, 0); } else walkHero(t, T.PRE2 + 0.4, T.CH2, H2, HG2, 2.05, 1.58); } },
+  { name: 'chorus2_facing', t0: T.CH2, t1: T.INST2, into: 'wipe', // (the _cut3m opens here) outside the rail: him facing the sea, the lit lantern turning behind him
+    cam: (t) => { const k = ease(seg(t, T.CH2, T.INST2)), ca = lerp(0.2, 0.1, k);
+      return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; },
+    hero: (t) => { place(HG2, 2.85, HG2 - 0.9); pose(t, 0); } },
+  { name: 'interlude2_rise', t0: T.INST2, t1: T.BR, into: 'cont', // short instrumental: rise and pull away
+    cam: (t) => { const k = ease(seg(t, T.INST2, T.BR));
+      return { p: polar(HG2 + 0.1 + 0.35 * k, lerp(4.8, 16, k), lerp(1.6, 9, k)), l: polar(HG2 + 0.04, 2.4, 2.0).lerp(V3(0, 0, 0), ease(k * 1.4)), fov: lerp(54, 46, k) }; },
+    hero: (t) => { place(HG2, 2.85, HG2 - 0.9); pose(t, 0); } },
+  { name: 'bridge_lens', t0: T.BR, t1: T.BR2, into: 'wipe', // close on the lens; he stands beyond it
+    cam: (t) => { const k = ease(seg(t, T.BR, T.BR2));
+      return { p: polar(lerp(0.1, 0.65, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; },
+    hero: (t) => { place(3.5, 1.6, 3.5 + Math.PI); pose(t, 0); } },
+  { name: 'bridge_keeper', t0: T.BR2, t1: T.BR3, into: 'flash', // low behind him: he faces the lit lens, his silhouette against it
+    cam: (t) => { const k = ease(seg(t, T.BR2, T.BR3));
+      return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0), fov: 64 }; },
+    hero: (t) => { place(HB, 1.2, HB + Math.PI); pose(t, 0); } },
+  { name: 'bridge_pullback', t0: T.BR3, t1: T_A, into: 'dip', // lens fills the frame, then the camera backs out through the glass into shot A
+    cam: (t) => { const k = seg(t, T.BR3, T_A), e = Math.pow(ease(k), 1.6);
+      return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; },
+    hero: (t) => { const tw = T_A - (A_START - HB) / 0.165; // walks into shot A at shot A's own pace
+      if (t < tw) { place(HB, 1.58, HB); pose(t, 0); } else walkHero(t, tw, T_A, HB, A_START, 1.58, 1.58); } },
+];
+// transitions INTO each shot, centred on its start
+function transitionAt(t) {
+  let wipe = 0, dip = t < 3.2 ? 1 - ease(t / 3.2) : 0;     // fade up from black on the opening ocean
+  for (const sh of SHOTS) { const d = t - sh.t0;
+    if (sh.into === 'wipe' || sh.into === 'flash') { const s = sh.into === 'wipe' ? 1 : 0.45;
+      wipe = Math.max(wipe, s * (d < 0 ? ease((d + 0.3) / 0.3) : Math.exp(-d * 5))); }
+    if (sh.into === 'dip') dip = Math.max(dip, 0.92 * (1 - ease(Math.abs(d) / 0.5)));
+  }
+  return { wipe, dip };
+}
+function applyCam(v) { cam.fov = v.fov; cam.position.copy(v.p); cam.lookAt(v.l); }
+function songShot(t) {
+  if (t >= T_A && t < T_CUT) return shotA(t);
+  if (t >= T_CUT && t < T_END) return shotB(t);
+  if (t >= T_END) { // ending: shot B's crane settles a little wider, then holds still through the silence
+    const ha = 0.35, k = ease(seg(t, T_END, HOLD_FROM));
+    place(ha, 2.85, ha); pose(Math.min(t, HOLD_FROM), 0);
+    cam.fov = 40; cam.position.copy(polar(ha - 0.62 - 0.1 * k, 24 + 6 * k, 15 + 3.5 * k)); cam.lookAt(polar(ha, 6, -3 - k)); return;
+  }
+  let i = SHOTS.findIndex((s) => t < s.t1); if (i < 0) i = SHOTS.length - 1;
+  const sh = SHOTS[i]; sh.hero(t);
+  let v = sh.cam(t);
+  if (sh.blend && i > 0) { const pv = SHOTS[i - 1].cam(sh.t0), b = ease((t - sh.t0) / sh.blend);
+    const p = pv.p.clone().lerp(v.p, b);
+    const d = pv.l.clone().sub(pv.p).normalize().lerp(v.l.clone().sub(v.p).normalize(), b).normalize();
+    v = { p, l: p.clone().add(d), fov: lerp(pv.fov, v.fov, b) }; }
+  applyCam(v);
 }
 // stills: named camera setups over the same world
 const STILLS = {
@@ -361,12 +487,14 @@ const STILLS = {
     shotB(T_END - 1 / 24); },
 };
 window.renderAt = (t, still) => {
-  if (still) STILLS[still](t); else if (t < T_CUT) shotA(t); else shotB(t);
-  cam.updateProjectionMatrix(); cam.updateMatrixWorld(); // stills set cam.fov too; without this they render at the previous lens rimToward(lampCore.position);
+  if (still) STILLS[still](t); else songShot(t);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld(); // stills set cam.fov too; without this they render at the previous lens
+  rimToward(lampCore.position);
   world(t);
   composer.render();
   return renderer.domElement.toDataURL('image/jpeg', 0.95);
 };
-window.META = { START: T_A, CUT: T_CUT, END: T_END, STILLS: Object.keys(STILLS) };
+// START/END = the whole song (render_realms 'start'/'end'); the approved pilot window is PILOT (6:25.3-6:49.9).
+window.META = { START: 0, END: SONG_END, PILOT: { START: T_A, CUT: T_CUT, END: T_END }, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS) };
 window.READY = true;
 </script></body></html>
