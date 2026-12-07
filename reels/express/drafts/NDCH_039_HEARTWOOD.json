@@ -256,7 +256,8 @@
       "Motion prompts follow the repo formula (CAMERA.md): one named move with speed, then what happens, then what stays fixed, positively phrased."
     ],
     "lessons": [
-      "Round A (2026-12-06): a wide, low-angle prompt with 'runs straight into the trunk' gave a sunny green landscape with the railing as a path leading to the tree. Frame the master tight on the trunk base, state no sky, no field, no path, and describe the bark closed over the bars."
+      "Round A (2026-12-06): a wide, low-angle prompt with 'runs straight into the trunk' gave a sunny green landscape with the railing as a path leading to the tree. Frame the master tight on the trunk base, state no sky, no field, no path, and describe the bark closed over the bars.",
+      "Round B (2026-12-06): Runway drew the ring slab pale and daylit with green leaves despite the palette; ChatGPT matched the dark gold look in two passes. For detail-critical or palette-critical stills, the ChatGPT route (free) beat Runway text-to-image on this reel."
     ],
     "clip4_source": {
       "tool": "ChatGPT image (free route)",
@@ -270,6 +271,14 @@
         "Gold light only at the engulfment point; the rest near-black",
         "Thin, dark rust; matte wet surfaces"
       ]
+    },
+    "approved": {
+      "master": "round A2 v1 (Runway) -> refs/NDCH_039_master.jpg",
+      "1": "round B v1 (Runway) -> approved/NDCH_039_clip01.jpg; also refs/NDCH_039_face.jpg",
+      "2": "round B v1 (Runway) -> approved/NDCH_039_clip02.jpg",
+      "3": "ChatGPT NDCH _IMAGE_AESTHETIC, pass 2, 9.4/10 (Runway round B came back pale and daylit) -> approved/NDCH_039_clip03.jpg",
+      "4": "ChatGPT NDCH _IMAGE_AESTHETIC, pass 3, 9.4/10 -> approved/NDCH_039_clip04.jpg",
+      "5": "pending: round C (Runway, master + face)"
     }
   },
   "sound_events": [
