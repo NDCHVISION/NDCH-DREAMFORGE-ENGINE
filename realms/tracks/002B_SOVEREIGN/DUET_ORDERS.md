@@ -27,30 +27,33 @@ Every lesson from the Genesis v1 review (`../004_GENESIS/DUET_ORDERS.md`) applie
 
 Make these new for 002B. The 002 files are the model:
 
-- `mv/timing.json`, `mv/sections.json` and `mv/realm.json`, aligned to `songs/sovereign_159e6d2d_7m05.flac` and this folder's `lyrics.txt`. In `realm.json`: `number` "002B", `title` "I BELONG TO MYSELF", `bpm` 78, hook words "belong", "myself" and "sovereign".
-- `posts/realms/002B_SOVEREIGN.json`, with this song's hook, the REALMS listening note, and the cuts below.
-- Covers.
+- ~~`mv/timing.json`, `mv/sections.json` and `mv/realm.json`~~ **Done 2026-12-06** (with `mv/songmap.json` and `mv/run/master_audio.sh`); see `mv/RENDER.md`. `bpm` is 77, as measured (the style text says 78).
+- ~~`posts/realms/002B_SOVEREIGN.json`~~ **Done 2026-12-06** (draft, passes `npm run posts -- --check`; location Fastnet Lighthouse; no schedule set).
+- **Covers: still to make** (ChatGPT, Master Cover Architecture, NDCH logo on every cover).
+- **The full-song picture: still to build.** `freq/circuit/realms_002B.html` covers only the pilot window, 6:25–6:50. It needs the whole song (0:00–7:04.76) in both frame shapes, rendered as the plates `realm.json` names (`renders/circuit/002B_SOVEREIGN/plates/plate_16x9.mp4` and `plate_9x16.mp4`, 24 fps, picture only). RealmsMV (world `video`) then lays the captions, the gold mark and the title card over them, as for 001. Follow the visual direction below and the song map's measured sections.
 
-**Tooling:** post numbers and folder names have been digits only until now. Check that `lib/post-kit.ts` (`posting`, `findPost`), the QC script and the renderer accept "002B", and extend them if they do not.
+~~**Tooling:**~~ **Checked 2026-12-06: nothing to change.** `lib/post-kit.ts` (`POSTING_ID`, `findPost` "realms 2b"), `realms:prep -- 002B` and `realms:qc` (which finds the track through `findPost`) all accept "002B".
 
 ## The ending: fade every version
 
 The take is cut off mid-phrase at 7:05 ("Sovereign… the ocean—"). To hide that:
 
-- **Start a fade at 6:59,** after "I am free to choose my way", and reach silence by **7:03.5**. The last clear word is "Sovereign".
-- **Let the picture outlast the audio.** Hold the final image (the steady lamp) for about 2 s of silence after the fade.
-- **Stop the captions at "I am free to choose my way" / "Sovereign".** Nothing after that is sung.
+> **Measured 2026-12-06, replacing the estimates first written here.** The song map and the separated vocal put "I am free to choose my way" at 6:57.4–7:01.09, one "Sovereign" at about 7:01.7 and the cut-off "The ocean—" at 7:03.56. A fade from 6:59 would have faded out "to choose my way".
+
+- **Fade from 7:01.1 to 7:03.4,** right after "I am free to choose my way", so it is silent before "The ocean—". It is built into the release WAV (`mv/run/master_audio.sh`); don't fade again at mux.
+- **Let the picture outlast the audio.** Hold the final image (the steady lamp) through the silence to the song's own end, 7:04.76, a 1.4 s hold. The full videos must match the song's length for `realms:qc`, so the hold is 1.4 s, not 2 s.
+- **Stop the captions at "I am free to choose my way".** The "Sovereign" after it sits under the fade and is not captioned. `mv/timing.json` already stops there.
 
 ## Visual direction (suggested)
 
 The style text describes a monumental lighthouse above a night ocean, "intimate yet immense". That is the same world as 002, so make this one read as its companion, not a repeat: **the view from inside the lamp room, looking out**, where 002 looks at the tower from outside. Keep the 002 palette.
 
-- **Intro (0:00–0:24):** instrumental. Ocean, the four-note piano motif, the tower in silhouette.
+- **Intro (0:00–0:47.6, measured):** instrumental; the first sung line, "There is a place within me", starts at 0:47.6. Ocean, the four-note piano motif, the tower in silhouette.
 - **Verses:** the water moves and the tower does not.
 - **Choruses:** the lamp turns and the beam sweeps.
-- **Instrumental passages (about 2:36–3:04 and 4:50–5:12):** slow wide shots. Leave them without captions.
-- **Bridge and breakdown (5:12–6:35):** move in close on the lamp room. One affirmation line at a time, in step with the rhythm.
-- **Final chorus (6:36):** widest shot, full beam.
+- **Instrumental passages (measured: 2:41–3:18.6 and 5:05–5:12):** slow wide shots. Leave them without captions.
+- **Bridge and breakdown (5:12.1–6:34.8):** move in close on the lamp room. One affirmation line at a time, in step with the rhythm.
+- **Final chorus (6:36.7, on the bar line at 6:37.76):** widest shot, full beam.
 
 Keep the motion slow throughout.
 
@@ -58,9 +61,9 @@ Keep the motion slow throughout.
 
 The full song runs 7:05. Timings are from a transcription of the master.
 
-- **YouTube:** the full song, faded as above, ending at about 7:05 with the picture held.
-- **Reels, TikTok, Facebook (`_cut3m`):** run from **4:08 to 7:03.5 (2:55)**. It opens on the second "Let the waters rise and fall", then chorus 2, the bridge, the breakdown ("I direct my attention…"), and the final chorus, with the fade above.
-- **Short (`_short`, 59 s):** run from **6:05 to 7:03.5**: "I protect what matters… I trust myself to choose, even when I do not know", then the final chorus, with the fade above.
+- **YouTube:** the full song, faded as above, 7:04.76 with the picture held.
+- **Reels, TikTok, Facebook (`_cut3m`):** run from **4:20.31 to 7:03.4 (2:43.1)**. It opens on chorus 2's "I belong to myself", then the bridge, the breakdown ("I direct my attention…"), and the final chorus, with the fade above. *Changed from 4:08:* opening on "Let the waters rise and fall" fails `realms:qc`'s "opens on the hook" check, the rule every REALMS reel cut follows since 002 was re-cut (PR #265).
+- **Short (`_short`, 57.8 s):** run from **6:05.23 to 7:03.03** (bar-locked by `realms:prep`), with a 0.5 s tail fade: "I protect what matters… I trust myself to choose, even when I do not know", then the final chorus, with the fade above.
 
 The captions in each cut must match the audio exactly.
 
@@ -71,7 +74,10 @@ REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_youtube.m
 REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical.mp4
 REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4
 REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4
+REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4
 ```
+
+The `_hook` (6:36.6–6:54.6, 18 s, the final chorus) is added because every REALMS song posts one (`realms/README.md` → Labeling, and the post kit requires `hook_reel`).
 
 ## Before it ships
 

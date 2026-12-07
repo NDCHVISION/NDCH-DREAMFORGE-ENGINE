@@ -1,0 +1,3742 @@
+{
+ "song": "sovereign_159e6d2d_7m05.flac",
+ "duration": 424.76,
+ "aligner": "songmap (WhisperX + wav2vec2, scripts/songmap)",
+ "overrides": {},
+ "sections": [
+  {
+   "name": "Instrumental Intro - Distant Ocean, Resonant Piano",
+   "note": "",
+   "instrumental": true,
+   "start": 0.0,
+   "end": 47.62
+  },
+  {
+   "name": "Intro - Intimate Baritone",
+   "note": "",
+   "instrumental": false,
+   "start": 47.618,
+   "end": 70.276
+  },
+  {
+   "name": "Verse 1",
+   "note": "",
+   "instrumental": false,
+   "start": 75.016,
+   "end": 110.39
+  },
+  {
+   "name": "Pre-Chorus",
+   "note": "",
+   "instrumental": false,
+   "start": 110.317,
+   "end": 122.928
+  },
+  {
+   "name": "Chorus - Deep Melodic Expansion",
+   "note": "",
+   "instrumental": false,
+   "start": 122.928,
+   "end": 161.019
+  },
+  {
+   "name": "Instrumental Interlude - Cello, Deep Bass, Ocean Ambience",
+   "note": "",
+   "instrumental": true,
+   "start": 161.42,
+   "end": 198.58
+  },
+  {
+   "name": "Verse 2",
+   "note": "",
+   "instrumental": false,
+   "start": 198.579,
+   "end": 246.032
+  },
+  {
+   "name": "Pre-Chorus",
+   "note": "",
+   "instrumental": false,
+   "start": 247.743,
+   "end": 260.312
+  },
+  {
+   "name": "Chorus - Expansive Harmonies",
+   "note": "",
+   "instrumental": false,
+   "start": 260.312,
+   "end": 304.833
+  },
+  {
+   "name": "Instrumental Break - Evolving Synths, Steady Rhythmic Pulse",
+   "note": "",
+   "instrumental": true,
+   "start": 305.23,
+   "end": 312.1
+  },
+  {
+   "name": "Bridge - Minimal Piano and Vocal",
+   "note": "Breakdown - Rhythmic Melodic Affirmations",
+   "instrumental": false,
+   "start": 312.103,
+   "end": 394.83
+  },
+  {
+   "name": "Instrumental Rise - Cello and Layered Wordless Harmonies",
+   "note": "",
+   "instrumental": true,
+   "start": 395.23,
+   "end": 396.66
+  },
+  {
+   "name": "Final Chorus - Luminous and Expansive",
+   "note": "",
+   "instrumental": false,
+   "start": 396.661,
+   "end": 421.088
+  },
+  {
+   "name": "Post-Chorus - Layered Vocal Harmonies",
+   "note": "",
+   "instrumental": false,
+   "start": 421.49,
+   "end": 424.76
+  },
+  {
+   "name": "Outro - Intimate Vocal, Sparse Piano",
+   "note": "",
+   "instrumental": true,
+   "start": 424.76,
+   "end": 424.76
+  },
+  {
+   "name": "Instrumental Outro - Opening Piano Motif, Receding Ocean",
+   "note": "",
+   "instrumental": true,
+   "start": 424.76,
+   "end": 424.76
+  }
+ ],
+ "lines": [
+  {
+   "section": 1,
+   "text": "There is a place within me",
+   "words": [
+    {
+     "w": "There",
+     "start": 47.618,
+     "end": 47.88
+    },
+    {
+     "w": "is",
+     "start": 47.94,
+     "end": 48.041
+    },
+    {
+     "w": "a",
+     "start": 48.101,
+     "end": 48.181
+    },
+    {
+     "w": "place",
+     "start": 48.182,
+     "end": 48.685
+    },
+    {
+     "w": "within",
+     "start": 48.846,
+     "end": 49.289
+    },
+    {
+     "w": "me",
+     "start": 49.41,
+     "end": 49.571
+    }
+   ],
+   "start": 47.618,
+   "end": 49.571
+  },
+  {
+   "section": 1,
+   "text": "Where the waters meet the stone",
+   "words": [
+    {
+     "w": "Where",
+     "start": 50.959,
+     "end": 51.161
+    },
+    {
+     "w": "the",
+     "start": 51.181,
+     "end": 51.281
+    },
+    {
+     "w": "waters",
+     "start": 51.342,
+     "end": 51.784
+    },
+    {
+     "w": "meet",
+     "start": 51.864,
+     "end": 52.126
+    },
+    {
+     "w": "the",
+     "start": 52.186,
+     "end": 52.327
+    },
+    {
+     "w": "stone",
+     "start": 52.387,
+     "end": 52.89
+    }
+   ],
+   "start": 50.959,
+   "end": 52.89
+  },
+  {
+   "section": 1,
+   "text": "Where the world can keep on turning",
+   "words": [
+    {
+     "w": "Where",
+     "start": 54.062,
+     "end": 54.263
+    },
+    {
+     "w": "the",
+     "start": 54.304,
+     "end": 54.384
+    },
+    {
+     "w": "world",
+     "start": 54.444,
+     "end": 54.947
+    },
+    {
+     "w": "can",
+     "start": 55.007,
+     "end": 55.188
+    },
+    {
+     "w": "keep",
+     "start": 55.249,
+     "end": 55.49
+    },
+    {
+     "w": "on",
+     "start": 55.792,
+     "end": 55.973
+    },
+    {
+     "w": "turning",
+     "start": 55.993,
+     "end": 56.596
+    }
+   ],
+   "start": 54.062,
+   "end": 56.596
+  },
+  {
+   "section": 1,
+   "text": "And I still feel at home",
+   "words": [
+    {
+     "w": "And",
+     "start": 57.405,
+     "end": 57.506
+    },
+    {
+     "w": "I",
+     "start": 57.667,
+     "end": 57.828
+    },
+    {
+     "w": "still",
+     "start": 57.868,
+     "end": 58.19
+    },
+    {
+     "w": "feel",
+     "start": 58.331,
+     "end": 58.774
+    },
+    {
+     "w": "at",
+     "start": 58.855,
+     "end": 58.936
+    },
+    {
+     "w": "home",
+     "start": 58.996,
+     "end": 59.278
+    }
+   ],
+   "start": 57.405,
+   "end": 59.278
+  },
+  {
+   "section": 1,
+   "text": "I return to my center",
+   "words": [
+    {
+     "w": "I",
+     "start": 60.367,
+     "end": 60.447
+    },
+    {
+     "w": "return",
+     "start": 60.508,
+     "end": 61.071
+    },
+    {
+     "w": "to",
+     "start": 61.091,
+     "end": 61.171
+    },
+    {
+     "w": "my",
+     "start": 61.172,
+     "end": 61.494
+    },
+    {
+     "w": "center",
+     "start": 61.836,
+     "end": 62.581
+    }
+   ],
+   "start": 60.367,
+   "end": 62.581
+  },
+  {
+   "section": 1,
+   "text": "I return to my breath",
+   "words": [
+    {
+     "w": "I",
+     "start": 63.469,
+     "end": 63.57
+    },
+    {
+     "w": "return",
+     "start": 63.63,
+     "end": 64.194
+    },
+    {
+     "w": "to",
+     "start": 64.215,
+     "end": 64.356
+    },
+    {
+     "w": "my",
+     "start": 64.416,
+     "end": 64.617
+    },
+    {
+     "w": "breath",
+     "start": 64.859,
+     "end": 65.202
+    }
+   ],
+   "start": 63.469,
+   "end": 65.202
+  },
+  {
+   "section": 1,
+   "text": "Here beneath the moving heavens",
+   "words": [
+    {
+     "w": "Here",
+     "start": 66.111,
+     "end": 66.332
+    },
+    {
+     "w": "beneath",
+     "start": 66.352,
+     "end": 66.694
+    },
+    {
+     "w": "the",
+     "start": 66.734,
+     "end": 66.875
+    },
+    {
+     "w": "moving",
+     "start": 66.936,
+     "end": 67.579
+    },
+    {
+     "w": "heavens",
+     "start": 67.66,
+     "end": 68.424
+    }
+   ],
+   "start": 66.111,
+   "end": 68.424
+  },
+  {
+   "section": 1,
+   "text": "I remember who I am",
+   "words": [
+    {
+     "w": "I",
+     "start": 68.811,
+     "end": 68.951
+    },
+    {
+     "w": "remember",
+     "start": 68.972,
+     "end": 69.714
+    },
+    {
+     "w": "who",
+     "start": 69.834,
+     "end": 70.055
+    },
+    {
+     "w": "I",
+     "start": 70.075,
+     "end": 70.155
+    },
+    {
+     "w": "am",
+     "start": 70.196,
+     "end": 70.276
+    }
+   ],
+   "start": 68.811,
+   "end": 70.276
+  },
+  {
+   "section": 2,
+   "text": "Silver water, midnight blue",
+   "words": [
+    {
+     "w": "Silver",
+     "start": 75.016,
+     "end": 75.418
+    },
+    {
+     "w": "water,",
+     "start": 75.458,
+     "end": 75.821
+    },
+    {
+     "w": "midnight",
+     "start": 76.002,
+     "end": 76.767
+    },
+    {
+     "w": "blue",
+     "start": 76.787,
+     "end": 77.169
+    }
+   ],
+   "start": 75.016,
+   "end": 77.169
+  },
+  {
+   "section": 2,
+   "text": "Every wave becomes something new",
+   "words": [
+    {
+     "w": "Every",
+     "start": 78.278,
+     "end": 78.54
+    },
+    {
+     "w": "wave",
+     "start": 78.56,
+     "end": 78.782
+    },
+    {
+     "w": "becomes",
+     "start": 78.802,
+     "end": 79.265
+    },
+    {
+     "w": "something",
+     "start": 79.345,
+     "end": 80.07
+    },
+    {
+     "w": "new",
+     "start": 80.09,
+     "end": 80.17
+    }
+   ],
+   "start": 78.278,
+   "end": 80.17
+  },
+  {
+   "section": 2,
+   "text": "Through the window, far and wide",
+   "words": [
+    {
+     "w": "Through",
+     "start": 81.199,
+     "end": 81.521
+    },
+    {
+     "w": "the",
+     "start": 81.561,
+     "end": 81.642
+    },
+    {
+     "w": "window,",
+     "start": 81.702,
+     "end": 82.125
+    },
+    {
+     "w": "far",
+     "start": 82.225,
+     "end": 82.729
+    },
+    {
+     "w": "and",
+     "start": 82.809,
+     "end": 82.91
+    },
+    {
+     "w": "wide",
+     "start": 83.051,
+     "end": 83.433
+    }
+   ],
+   "start": 81.199,
+   "end": 83.433
+  },
+  {
+   "section": 2,
+   "text": "I can watch the changing tide",
+   "words": [
+    {
+     "w": "I",
+     "start": 84.482,
+     "end": 84.562
+    },
+    {
+     "w": "can",
+     "start": 84.582,
+     "end": 84.783
+    },
+    {
+     "w": "watch",
+     "start": 84.824,
+     "end": 85.125
+    },
+    {
+     "w": "the",
+     "start": 85.206,
+     "end": 85.286
+    },
+    {
+     "w": "changing",
+     "start": 85.367,
+     "end": 86.111
+    },
+    {
+     "w": "tide",
+     "start": 86.172,
+     "end": 86.715
+    }
+   ],
+   "start": 84.482,
+   "end": 86.715
+  },
+  {
+   "section": 2,
+   "text": "I can feel without surrender",
+   "words": [
+    {
+     "w": "I",
+     "start": 86.843,
+     "end": 86.923
+    },
+    {
+     "w": "can",
+     "start": 86.963,
+     "end": 87.145
+    },
+    {
+     "w": "feel",
+     "start": 87.245,
+     "end": 87.547
+    },
+    {
+     "w": "without",
+     "start": 87.587,
+     "end": 87.99
+    },
+    {
+     "w": "surrender",
+     "start": 88.07,
+     "end": 88.976
+    }
+   ],
+   "start": 86.843,
+   "end": 88.976
+  },
+  {
+   "section": 2,
+   "text": "I can bend without defeat",
+   "words": [
+    {
+     "w": "I",
+     "start": 89.965,
+     "end": 90.045
+    },
+    {
+     "w": "can",
+     "start": 90.066,
+     "end": 90.268
+    },
+    {
+     "w": "bend",
+     "start": 90.328,
+     "end": 90.61
+    },
+    {
+     "w": "without",
+     "start": 90.691,
+     "end": 91.174
+    },
+    {
+     "w": "defeat",
+     "start": 91.235,
+     "end": 91.698
+    }
+   ],
+   "start": 89.965,
+   "end": 91.698
+  },
+  {
+   "section": 2,
+   "text": "Every feeling has its moment",
+   "words": [
+    {
+     "w": "Every",
+     "start": 93.078,
+     "end": 93.32
+    },
+    {
+     "w": "feeling",
+     "start": 93.4,
+     "end": 93.964
+    },
+    {
+     "w": "has",
+     "start": 94.004,
+     "end": 94.185
+    },
+    {
+     "w": "its",
+     "start": 94.286,
+     "end": 94.407
+    },
+    {
+     "w": "moment",
+     "start": 94.568,
+     "end": 95.313
+    }
+   ],
+   "start": 93.078,
+   "end": 95.313
+  },
+  {
+   "section": 2,
+   "text": "Every moment moves through me",
+   "words": [
+    {
+     "w": "Every",
+     "start": 95.959,
+     "end": 96.259
+    },
+    {
+     "w": "moment",
+     "start": 96.279,
+     "end": 96.94
+    },
+    {
+     "w": "moves",
+     "start": 96.98,
+     "end": 97.4
+    },
+    {
+     "w": "through",
+     "start": 97.461,
+     "end": 97.841
+    },
+    {
+     "w": "me",
+     "start": 97.901,
+     "end": 98.021
+    }
+   ],
+   "start": 95.959,
+   "end": 98.021
+  },
+  {
+   "section": 2,
+   "text": "My attention has a purpose",
+   "words": [
+    {
+     "w": "My",
+     "start": 99.007,
+     "end": 99.289
+    },
+    {
+     "w": "attention",
+     "start": 99.309,
+     "end": 100.014
+    },
+    {
+     "w": "has",
+     "start": 100.055,
+     "end": 100.236
+    },
+    {
+     "w": "a",
+     "start": 100.317,
+     "end": 100.39699999999999
+    },
+    {
+     "w": "purpose",
+     "start": 100.397,
+     "end": 100.961
+    }
+   ],
+   "start": 99.007,
+   "end": 100.961
+  },
+  {
+   "section": 2,
+   "text": "My intentions have a place",
+   "words": [
+    {
+     "w": "My",
+     "start": 102.131,
+     "end": 102.332
+    },
+    {
+     "w": "intentions",
+     "start": 102.393,
+     "end": 103.117
+    },
+    {
+     "w": "have",
+     "start": 103.158,
+     "end": 103.319
+    },
+    {
+     "w": "a",
+     "start": 103.379,
+     "end": 103.459
+    },
+    {
+     "w": "place",
+     "start": 103.48,
+     "end": 103.923
+    }
+   ],
+   "start": 102.131,
+   "end": 103.923
+  },
+  {
+   "section": 2,
+   "text": "I decide what I give time to",
+   "words": [
+    {
+     "w": "I",
+     "start": 104.755,
+     "end": 104.835
+    },
+    {
+     "w": "decide",
+     "start": 104.856,
+     "end": 105.259
+    },
+    {
+     "w": "what",
+     "start": 105.279,
+     "end": 105.501
+    },
+    {
+     "w": "I",
+     "start": 105.561,
+     "end": 105.682
+    },
+    {
+     "w": "give",
+     "start": 105.702,
+     "end": 105.924
+    },
+    {
+     "w": "time",
+     "start": 106.025,
+     "end": 106.569
+    },
+    {
+     "w": "to",
+     "start": 106.629,
+     "end": 106.71
+    }
+   ],
+   "start": 104.755,
+   "end": 106.71
+  },
+  {
+   "section": 2,
+   "text": "I determine my own pace",
+   "words": [
+    {
+     "w": "I",
+     "start": 108.479,
+     "end": 108.559
+    },
+    {
+     "w": "determine",
+     "start": 108.559,
+     "end": 109.425
+    },
+    {
+     "w": "my",
+     "start": 109.566,
+     "end": 109.968
+    },
+    {
+     "w": "own",
+     "start": 110.109,
+     "end": 110.25
+    },
+    {
+     "w": "pace",
+     "start": 110.31,
+     "end": 110.39
+    }
+   ],
+   "start": 108.479,
+   "end": 110.39
+  },
+  {
+   "section": 3,
+   "text": "Let the waters rise and fall",
+   "words": [
+    {
+     "w": "Let",
+     "start": 110.317,
+     "end": 111.102
+    },
+    {
+     "w": "the",
+     "start": 111.142,
+     "end": 111.243
+    },
+    {
+     "w": "waters",
+     "start": 111.303,
+     "end": 111.625
+    },
+    {
+     "w": "rise",
+     "start": 111.706,
+     "end": 112.531
+    },
+    {
+     "w": "and",
+     "start": 112.592,
+     "end": 112.732
+    },
+    {
+     "w": "fall",
+     "start": 112.813,
+     "end": 113.095
+    }
+   ],
+   "start": 110.317,
+   "end": 113.095
+  },
+  {
+   "section": 3,
+   "text": "I can stand and feel it all",
+   "words": [
+    {
+     "w": "I",
+     "start": 114.245,
+     "end": 114.325
+    },
+    {
+     "w": "can",
+     "start": 114.305,
+     "end": 114.385
+    },
+    {
+     "w": "stand",
+     "start": 114.386,
+     "end": 114.627
+    },
+    {
+     "w": "and",
+     "start": 114.687,
+     "end": 114.767
+    },
+    {
+     "w": "feel",
+     "start": 114.788,
+     "end": 115.613
+    },
+    {
+     "w": "it",
+     "start": 115.774,
+     "end": 116.016
+    },
+    {
+     "w": "all",
+     "start": 116.116,
+     "end": 116.197
+    }
+   ],
+   "start": 114.245,
+   "end": 116.197
+  },
+  {
+   "section": 3,
+   "text": "With an open heart and steady hands",
+   "words": [
+    {
+     "w": "With",
+     "start": 117.166,
+     "end": 117.347
+    },
+    {
+     "w": "an",
+     "start": 117.427,
+     "end": 117.507
+    },
+    {
+     "w": "open",
+     "start": 117.629,
+     "end": 117.87
+    },
+    {
+     "w": "heart",
+     "start": 117.931,
+     "end": 118.313
+    },
+    {
+     "w": "and",
+     "start": 118.434,
+     "end": 118.595
+    },
+    {
+     "w": "steady",
+     "start": 118.635,
+     "end": 119.037
+    },
+    {
+     "w": "hands",
+     "start": 119.138,
+     "end": 119.225
+    }
+   ],
+   "start": 117.166,
+   "end": 119.225
+  },
+  {
+   "section": 3,
+   "text": "I choose the ground on which I stand",
+   "words": [
+    {
+     "w": "I",
+     "start": 119.225,
+     "end": 119.446
+    },
+    {
+     "w": "choose",
+     "start": 120.009,
+     "end": 120.431
+    },
+    {
+     "w": "the",
+     "start": 120.451,
+     "end": 120.572
+    },
+    {
+     "w": "ground",
+     "start": 120.632,
+     "end": 121.074
+    },
+    {
+     "w": "on",
+     "start": 121.235,
+     "end": 121.416
+    },
+    {
+     "w": "which",
+     "start": 121.476,
+     "end": 121.717
+    },
+    {
+     "w": "I",
+     "start": 122.239,
+     "end": 122.501
+    },
+    {
+     "w": "stand",
+     "start": 122.521,
+     "end": 122.928
+    }
+   ],
+   "start": 119.225,
+   "end": 122.928
+  },
+  {
+   "section": 4,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 122.928,
+     "end": 123.533
+    },
+    {
+     "w": "belong",
+     "start": 123.573,
+     "end": 124.097
+    },
+    {
+     "w": "to",
+     "start": 124.158,
+     "end": 124.238
+    },
+    {
+     "w": "myself",
+     "start": 124.259,
+     "end": 124.843
+    }
+   ],
+   "start": 122.928,
+   "end": 124.843
+  },
+  {
+   "section": 4,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 126.574,
+     "end": 126.654
+    },
+    {
+     "w": "belong",
+     "start": 126.675,
+     "end": 127.038
+    },
+    {
+     "w": "to",
+     "start": 127.078,
+     "end": 127.24
+    },
+    {
+     "w": "myself",
+     "start": 127.28,
+     "end": 127.905
+    }
+   ],
+   "start": 126.574,
+   "end": 127.905
+  },
+  {
+   "section": 4,
+   "text": "Through the silence, through the sound",
+   "words": [
+    {
+     "w": "Through",
+     "start": 129.355,
+     "end": 129.576
+    },
+    {
+     "w": "the",
+     "start": 129.597,
+     "end": 129.67700000000002
+    },
+    {
+     "w": "silence,",
+     "start": 129.738,
+     "end": 130.322
+    },
+    {
+     "w": "through",
+     "start": 130.363,
+     "end": 130.564
+    },
+    {
+     "w": "the",
+     "start": 130.584,
+     "end": 130.665
+    },
+    {
+     "w": "sound",
+     "start": 130.726,
+     "end": 131.129
+    }
+   ],
+   "start": 129.355,
+   "end": 131.129
+  },
+  {
+   "section": 4,
+   "text": "I am here, I am grounded",
+   "words": [
+    {
+     "w": "I",
+     "start": 132.058,
+     "end": 132.139
+    },
+    {
+     "w": "am",
+     "start": 132.219,
+     "end": 132.3
+    },
+    {
+     "w": "here,",
+     "start": 132.34,
+     "end": 132.723
+    },
+    {
+     "w": "I",
+     "start": 132.844,
+     "end": 132.924
+    },
+    {
+     "w": "am",
+     "start": 132.964,
+     "end": 133.065
+    },
+    {
+     "w": "grounded",
+     "start": 133.166,
+     "end": 133.669
+    }
+   ],
+   "start": 132.058,
+   "end": 133.669
+  },
+  {
+   "section": 4,
+   "text": "My mind is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 134.859,
+     "end": 135.221
+    },
+    {
+     "w": "mind",
+     "start": 135.241,
+     "end": 135.804
+    },
+    {
+     "w": "is",
+     "start": 135.885,
+     "end": 136.005
+    },
+    {
+     "w": "my",
+     "start": 136.025,
+     "end": 136.247
+    },
+    {
+     "w": "own",
+     "start": 136.79,
+     "end": 136.89
+    }
+   ],
+   "start": 134.859,
+   "end": 136.89
+  },
+  {
+   "section": 4,
+   "text": "My time is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 137.98,
+     "end": 138.201
+    },
+    {
+     "w": "time",
+     "start": 138.302,
+     "end": 138.986
+    },
+    {
+     "w": "is",
+     "start": 139.006,
+     "end": 139.106
+    },
+    {
+     "w": "my",
+     "start": 139.127,
+     "end": 139.368
+    },
+    {
+     "w": "own",
+     "start": 139.83,
+     "end": 141.082
+    }
+   ],
+   "start": 137.98,
+   "end": 141.082
+  },
+  {
+   "section": 4,
+   "text": "My choices are mine to make",
+   "words": [
+    {
+     "w": "My",
+     "start": 141.082,
+     "end": 141.323
+    },
+    {
+     "w": "choices",
+     "start": 141.404,
+     "end": 142.088
+    },
+    {
+     "w": "are",
+     "start": 142.249,
+     "end": 142.369
+    },
+    {
+     "w": "mine",
+     "start": 142.45,
+     "end": 142.993
+    },
+    {
+     "w": "to",
+     "start": 143.013,
+     "end": 143.215
+    },
+    {
+     "w": "make",
+     "start": 143.235,
+     "end": 143.496
+    }
+   ],
+   "start": 141.082,
+   "end": 143.496
+  },
+  {
+   "section": 4,
+   "text": "I am steady",
+   "words": [
+    {
+     "w": "I",
+     "start": 148.208,
+     "end": 148.288
+    },
+    {
+     "w": "am",
+     "start": 148.41,
+     "end": 148.511
+    },
+    {
+     "w": "steady",
+     "start": 148.591,
+     "end": 148.967
+    }
+   ],
+   "start": 148.208,
+   "end": 148.967
+  },
+  {
+   "section": 4,
+   "text": "I am present",
+   "words": [
+    {
+     "w": "I",
+     "start": 148.967,
+     "end": 149.04700000000003
+    },
+    {
+     "w": "am",
+     "start": 149.209,
+     "end": 149.33
+    },
+    {
+     "w": "present",
+     "start": 149.411,
+     "end": 149.544
+    }
+   ],
+   "start": 148.967,
+   "end": 149.544
+  },
+  {
+   "section": 4,
+   "text": "I am free to choose my way",
+   "words": [
+    {
+     "w": "I",
+     "start": 149.544,
+     "end": 149.887
+    },
+    {
+     "w": "am",
+     "start": 149.967,
+     "end": 150.088
+    },
+    {
+     "w": "free",
+     "start": 150.209,
+     "end": 150.591
+    },
+    {
+     "w": "to",
+     "start": 150.632,
+     "end": 150.71200000000002
+    },
+    {
+     "w": "choose",
+     "start": 150.773,
+     "end": 151.115
+    },
+    {
+     "w": "my",
+     "start": 151.195,
+     "end": 151.518
+    },
+    {
+     "w": "way",
+     "start": 151.578,
+     "end": 151.719
+    }
+   ],
+   "start": 149.544,
+   "end": 151.719
+  },
+  {
+   "section": 4,
+   "text": "Sovereign",
+   "words": [
+    {
+     "w": "Sovereign",
+     "start": 152.13,
+     "end": 153.018
+    }
+   ],
+   "start": 152.13,
+   "end": 153.018
+  },
+  {
+   "section": 4,
+   "text": "Sovereign",
+   "words": [
+    {
+     "w": "Sovereign",
+     "start": 153.669,
+     "end": 155.442
+    }
+   ],
+   "start": 153.669,
+   "end": 155.442
+  },
+  {
+   "section": 4,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 159.808,
+     "end": 159.969
+    },
+    {
+     "w": "belong",
+     "start": 159.989,
+     "end": 160.151
+    },
+    {
+     "w": "to",
+     "start": 160.191,
+     "end": 160.736
+    },
+    {
+     "w": "myself",
+     "start": 160.777,
+     "end": 161.019
+    }
+   ],
+   "start": 159.808,
+   "end": 161.019
+  },
+  {
+   "section": 6,
+   "text": "There is strength in my reflection",
+   "words": [
+    {
+     "w": "There",
+     "start": 198.579,
+     "end": 198.78
+    },
+    {
+     "w": "is",
+     "start": 198.82,
+     "end": 198.901
+    },
+    {
+     "w": "strength",
+     "start": 198.941,
+     "end": 199.364
+    },
+    {
+     "w": "in",
+     "start": 199.444,
+     "end": 199.525
+    },
+    {
+     "w": "my",
+     "start": 199.585,
+     "end": 199.746
+    },
+    {
+     "w": "reflection",
+     "start": 199.787,
+     "end": 200.27
+    }
+   ],
+   "start": 198.579,
+   "end": 200.27
+  },
+  {
+   "section": 6,
+   "text": "There is wisdom in restraint",
+   "words": [
+    {
+     "w": "There",
+     "start": 201.68,
+     "end": 201.882
+    },
+    {
+     "w": "is",
+     "start": 201.962,
+     "end": 202.063
+    },
+    {
+     "w": "wisdom",
+     "start": 202.103,
+     "end": 202.627
+    },
+    {
+     "w": "in",
+     "start": 202.727,
+     "end": 202.808
+    },
+    {
+     "w": "restraint",
+     "start": 202.848,
+     "end": 203.312
+    }
+   ],
+   "start": 201.68,
+   "end": 203.312
+  },
+  {
+   "section": 6,
+   "text": "I can listen to another",
+   "words": [
+    {
+     "w": "I",
+     "start": 204.882,
+     "end": 204.96200000000002
+    },
+    {
+     "w": "can",
+     "start": 204.963,
+     "end": 205.144
+    },
+    {
+     "w": "listen",
+     "start": 205.204,
+     "end": 205.728
+    },
+    {
+     "w": "to",
+     "start": 205.768,
+     "end": 205.929
+    },
+    {
+     "w": "another",
+     "start": 206.03,
+     "end": 206.473
+    }
+   ],
+   "start": 204.882,
+   "end": 206.473
+  },
+  {
+   "section": 6,
+   "text": "Without giving myself away",
+   "words": [
+    {
+     "w": "Without",
+     "start": 207.523,
+     "end": 207.905
+    },
+    {
+     "w": "giving",
+     "start": 207.946,
+     "end": 208.288
+    },
+    {
+     "w": "myself",
+     "start": 208.348,
+     "end": 209.053
+    },
+    {
+     "w": "away",
+     "start": 209.274,
+     "end": 209.496
+    }
+   ],
+   "start": 207.523,
+   "end": 209.496
+  },
+  {
+   "section": 6,
+   "text": "I can question my conclusions",
+   "words": [
+    {
+     "w": "I",
+     "start": 211.116,
+     "end": 211.19600000000003
+    },
+    {
+     "w": "can",
+     "start": 211.196,
+     "end": 211.337
+    },
+    {
+     "w": "question",
+     "start": 211.397,
+     "end": 211.941
+    },
+    {
+     "w": "my",
+     "start": 212.001,
+     "end": 212.162
+    },
+    {
+     "w": "conclusions",
+     "start": 212.182,
+     "end": 213.208
+    }
+   ],
+   "start": 211.116,
+   "end": 213.208
+  },
+  {
+   "section": 6,
+   "text": "I can change what I believe",
+   "words": [
+    {
+     "w": "I",
+     "start": 214.217,
+     "end": 214.29700000000003
+    },
+    {
+     "w": "can",
+     "start": 214.317,
+     "end": 214.478
+    },
+    {
+     "w": "change",
+     "start": 214.518,
+     "end": 214.901
+    },
+    {
+     "w": "what",
+     "start": 214.921,
+     "end": 215.142
+    },
+    {
+     "w": "I",
+     "start": 215.202,
+     "end": 215.283
+    },
+    {
+     "w": "believe",
+     "start": 215.323,
+     "end": 216.295
+    }
+   ],
+   "start": 214.217,
+   "end": 216.295
+  },
+  {
+   "section": 6,
+   "text": "Every truth I come to recognize",
+   "words": [
+    {
+     "w": "Every",
+     "start": 216.295,
+     "end": 216.798
+    },
+    {
+     "w": "truth",
+     "start": 216.838,
+     "end": 217.24
+    },
+    {
+     "w": "I",
+     "start": 217.341,
+     "end": 217.441
+    },
+    {
+     "w": "come",
+     "start": 217.461,
+     "end": 217.642
+    },
+    {
+     "w": "to",
+     "start": 217.662,
+     "end": 217.803
+    },
+    {
+     "w": "recognize",
+     "start": 217.864,
+     "end": 218.648
+    }
+   ],
+   "start": 216.295,
+   "end": 218.648
+  },
+  {
+   "section": 6,
+   "text": "Is another chance to grow",
+   "words": [
+    {
+     "w": "Is",
+     "start": 219.077,
+     "end": 219.198
+    },
+    {
+     "w": "another",
+     "start": 219.278,
+     "end": 219.721
+    },
+    {
+     "w": "chance",
+     "start": 219.761,
+     "end": 220.325
+    },
+    {
+     "w": "to",
+     "start": 220.365,
+     "end": 220.506
+    },
+    {
+     "w": "grow",
+     "start": 220.566,
+     "end": 220.808
+    }
+   ],
+   "start": 219.077,
+   "end": 220.808
+  },
+  {
+   "section": 6,
+   "text": "I trust the mind that I am building",
+   "words": [
+    {
+     "w": "I",
+     "start": 221.917,
+     "end": 221.998
+    },
+    {
+     "w": "trust",
+     "start": 222.038,
+     "end": 222.259
+    },
+    {
+     "w": "the",
+     "start": 222.28,
+     "end": 222.4
+    },
+    {
+     "w": "mind",
+     "start": 222.481,
+     "end": 222.883
+    },
+    {
+     "w": "that",
+     "start": 222.923,
+     "end": 223.104
+    },
+    {
+     "w": "I",
+     "start": 223.386,
+     "end": 223.466
+    },
+    {
+     "w": "am",
+     "start": 223.547,
+     "end": 223.627
+    },
+    {
+     "w": "building",
+     "start": 223.688,
+     "end": 224.05
+    }
+   ],
+   "start": 221.917,
+   "end": 224.05
+  },
+  {
+   "section": 6,
+   "text": "I trust the work that I have done",
+   "words": [
+    {
+     "w": "I",
+     "start": 225.058,
+     "end": 225.139
+    },
+    {
+     "w": "trust",
+     "start": 225.179,
+     "end": 225.38
+    },
+    {
+     "w": "the",
+     "start": 225.441,
+     "end": 225.541
+    },
+    {
+     "w": "work",
+     "start": 225.602,
+     "end": 225.883
+    },
+    {
+     "w": "that",
+     "start": 225.984,
+     "end": 226.226
+    },
+    {
+     "w": "I",
+     "start": 226.246,
+     "end": 226.32600000000002
+    },
+    {
+     "w": "have",
+     "start": 226.608,
+     "end": 226.749
+    },
+    {
+     "w": "done",
+     "start": 226.789,
+     "end": 227.011
+    }
+   ],
+   "start": 225.058,
+   "end": 227.011
+  },
+  {
+   "section": 6,
+   "text": "I can navigate uncertainty",
+   "words": [
+    {
+     "w": "I",
+     "start": 228.178,
+     "end": 228.279
+    },
+    {
+     "w": "can",
+     "start": 228.299,
+     "end": 228.5
+    },
+    {
+     "w": "navigate",
+     "start": 228.561,
+     "end": 229.325
+    },
+    {
+     "w": "uncertainty",
+     "start": 229.386,
+     "end": 230.17
+    }
+   ],
+   "start": 228.178,
+   "end": 230.17
+  },
+  {
+   "section": 6,
+   "text": "Without needing every answer",
+   "words": [
+    {
+     "w": "Without",
+     "start": 231.239,
+     "end": 231.642
+    },
+    {
+     "w": "needing",
+     "start": 231.662,
+     "end": 232.225
+    },
+    {
+     "w": "every",
+     "start": 232.306,
+     "end": 232.668
+    },
+    {
+     "w": "answer",
+     "start": 232.809,
+     "end": 233.192
+    }
+   ],
+   "start": 231.239,
+   "end": 233.192
+  },
+  {
+   "section": 6,
+   "text": "I give myself permission",
+   "words": [
+    {
+     "w": "I",
+     "start": 234.498,
+     "end": 234.619
+    },
+    {
+     "w": "give",
+     "start": 234.719,
+     "end": 235.041
+    },
+    {
+     "w": "myself",
+     "start": 235.162,
+     "end": 235.765
+    },
+    {
+     "w": "permission",
+     "start": 235.886,
+     "end": 236.872
+    }
+   ],
+   "start": 234.498,
+   "end": 236.872
+  },
+  {
+   "section": 6,
+   "text": "To begin again today",
+   "words": [
+    {
+     "w": "To",
+     "start": 237.421,
+     "end": 237.642
+    },
+    {
+     "w": "begin",
+     "start": 237.683,
+     "end": 238.287
+    },
+    {
+     "w": "again",
+     "start": 238.367,
+     "end": 238.85
+    },
+    {
+     "w": "today",
+     "start": 238.87,
+     "end": 239.273
+    }
+   ],
+   "start": 237.421,
+   "end": 239.273
+  },
+  {
+   "section": 6,
+   "text": "I can carry what has shaped me",
+   "words": [
+    {
+     "w": "I",
+     "start": 240.661,
+     "end": 240.741
+    },
+    {
+     "w": "can",
+     "start": 240.762,
+     "end": 240.923
+    },
+    {
+     "w": "carry",
+     "start": 240.963,
+     "end": 241.506
+    },
+    {
+     "w": "what",
+     "start": 241.547,
+     "end": 241.748
+    },
+    {
+     "w": "has",
+     "start": 241.788,
+     "end": 241.869
+    },
+    {
+     "w": "shaped",
+     "start": 241.929,
+     "end": 242.312
+    },
+    {
+     "w": "me",
+     "start": 242.352,
+     "end": 242.479
+    }
+   ],
+   "start": 240.661,
+   "end": 242.479
+  },
+  {
+   "section": 6,
+   "text": "And still choose another way",
+   "words": [
+    {
+     "w": "And",
+     "start": 242.479,
+     "end": 243.161
+    },
+    {
+     "w": "still",
+     "start": 243.181,
+     "end": 243.723
+    },
+    {
+     "w": "choose",
+     "start": 243.824,
+     "end": 244.466
+    },
+    {
+     "w": "another",
+     "start": 244.807,
+     "end": 245.851
+    },
+    {
+     "w": "way",
+     "start": 245.891,
+     "end": 246.032
+    }
+   ],
+   "start": 242.479,
+   "end": 246.032
+  },
+  {
+   "section": 7,
+   "text": "Let the waters rise and fall",
+   "words": [
+    {
+     "w": "Let",
+     "start": 247.743,
+     "end": 247.884
+    },
+    {
+     "w": "the",
+     "start": 247.945,
+     "end": 248.106
+    },
+    {
+     "w": "waters",
+     "start": 248.146,
+     "end": 248.508
+    },
+    {
+     "w": "rise",
+     "start": 248.548,
+     "end": 248.729
+    },
+    {
+     "w": "and",
+     "start": 249.474,
+     "end": 249.655
+    },
+    {
+     "w": "fall",
+     "start": 249.716,
+     "end": 249.957
+    }
+   ],
+   "start": 247.743,
+   "end": 249.957
+  },
+  {
+   "section": 7,
+   "text": "I can stand and feel it all",
+   "words": [
+    {
+     "w": "I",
+     "start": 250.946,
+     "end": 251.026
+    },
+    {
+     "w": "can",
+     "start": 251.046,
+     "end": 251.187
+    },
+    {
+     "w": "stand",
+     "start": 251.228,
+     "end": 251.509
+    },
+    {
+     "w": "and",
+     "start": 251.55,
+     "end": 251.63000000000002
+    },
+    {
+     "w": "feel",
+     "start": 251.67,
+     "end": 252.435
+    },
+    {
+     "w": "it",
+     "start": 252.697,
+     "end": 252.77700000000002
+    },
+    {
+     "w": "all",
+     "start": 252.838,
+     "end": 252.958
+    }
+   ],
+   "start": 250.946,
+   "end": 252.958
+  },
+  {
+   "section": 7,
+   "text": "With an open heart and steady hands",
+   "words": [
+    {
+     "w": "With",
+     "start": 254.007,
+     "end": 254.228
+    },
+    {
+     "w": "an",
+     "start": 254.288,
+     "end": 254.369
+    },
+    {
+     "w": "open",
+     "start": 254.489,
+     "end": 254.731
+    },
+    {
+     "w": "heart",
+     "start": 254.791,
+     "end": 255.375
+    },
+    {
+     "w": "and",
+     "start": 255.435,
+     "end": 255.516
+    },
+    {
+     "w": "steady",
+     "start": 255.536,
+     "end": 255.918
+    },
+    {
+     "w": "hands",
+     "start": 255.978,
+     "end": 256.105
+    }
+   ],
+   "start": 254.007,
+   "end": 256.105
+  },
+  {
+   "section": 7,
+   "text": "I choose the ground on which I stand",
+   "words": [
+    {
+     "w": "I",
+     "start": 256.105,
+     "end": 256.327
+    },
+    {
+     "w": "choose",
+     "start": 256.347,
+     "end": 257.291
+    },
+    {
+     "w": "the",
+     "start": 257.331,
+     "end": 257.432
+    },
+    {
+     "w": "ground",
+     "start": 257.472,
+     "end": 257.914
+    },
+    {
+     "w": "on",
+     "start": 257.934,
+     "end": 258.014
+    },
+    {
+     "w": "which",
+     "start": 258.296,
+     "end": 258.537
+    },
+    {
+     "w": "I",
+     "start": 259.099,
+     "end": 259.28
+    },
+    {
+     "w": "stand",
+     "start": 259.341,
+     "end": 260.312
+    }
+   ],
+   "start": 256.105,
+   "end": 260.312
+  },
+  {
+   "section": 8,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 260.312,
+     "end": 260.413
+    },
+    {
+     "w": "belong",
+     "start": 260.454,
+     "end": 260.818
+    },
+    {
+     "w": "to",
+     "start": 260.838,
+     "end": 260.979
+    },
+    {
+     "w": "myself",
+     "start": 261.02,
+     "end": 261.404
+    }
+   ],
+   "start": 260.312,
+   "end": 261.404
+  },
+  {
+   "section": 8,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 263.273,
+     "end": 263.354
+    },
+    {
+     "w": "belong",
+     "start": 263.536,
+     "end": 263.94
+    },
+    {
+     "w": "to",
+     "start": 263.96,
+     "end": 264.102
+    },
+    {
+     "w": "myself",
+     "start": 264.142,
+     "end": 264.668
+    }
+   ],
+   "start": 263.273,
+   "end": 264.668
+  },
+  {
+   "section": 8,
+   "text": "Through the silence, through the sound",
+   "words": [
+    {
+     "w": "Through",
+     "start": 266.22,
+     "end": 266.442
+    },
+    {
+     "w": "the",
+     "start": 266.462,
+     "end": 266.542
+    },
+    {
+     "w": "silence,",
+     "start": 266.603,
+     "end": 267.188
+    },
+    {
+     "w": "through",
+     "start": 267.228,
+     "end": 267.409
+    },
+    {
+     "w": "the",
+     "start": 267.449,
+     "end": 267.55
+    },
+    {
+     "w": "sound",
+     "start": 267.59,
+     "end": 268.014
+    }
+   ],
+   "start": 266.22,
+   "end": 268.014
+  },
+  {
+   "section": 8,
+   "text": "I am here, I am grounded",
+   "words": [
+    {
+     "w": "I",
+     "start": 268.921,
+     "end": 269.001
+    },
+    {
+     "w": "am",
+     "start": 269.042,
+     "end": 269.142
+    },
+    {
+     "w": "here,",
+     "start": 269.182,
+     "end": 269.564
+    },
+    {
+     "w": "I",
+     "start": 269.705,
+     "end": 269.786
+    },
+    {
+     "w": "am",
+     "start": 269.826,
+     "end": 269.906
+    },
+    {
+     "w": "grounded",
+     "start": 269.967,
+     "end": 270.53
+    }
+   ],
+   "start": 268.921,
+   "end": 270.53
+  },
+  {
+   "section": 8,
+   "text": "My mind is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 271.881,
+     "end": 272.083
+    },
+    {
+     "w": "mind",
+     "start": 272.163,
+     "end": 272.546
+    },
+    {
+     "w": "is",
+     "start": 272.99,
+     "end": 273.413
+    },
+    {
+     "w": "my",
+     "start": 273.474,
+     "end": 273.897
+    },
+    {
+     "w": "own",
+     "start": 273.998,
+     "end": 274.078
+    }
+   ],
+   "start": 271.881,
+   "end": 274.078
+  },
+  {
+   "section": 8,
+   "text": "My time is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 274.426,
+     "end": 274.608
+    },
+    {
+     "w": "time",
+     "start": 274.648,
+     "end": 274.85
+    },
+    {
+     "w": "is",
+     "start": 274.911,
+     "end": 274.991
+    },
+    {
+     "w": "my",
+     "start": 275.012,
+     "end": 275.436
+    },
+    {
+     "w": "own",
+     "start": 275.557,
+     "end": 275.637
+    }
+   ],
+   "start": 274.426,
+   "end": 275.637
+  },
+  {
+   "section": 8,
+   "text": "My choices are mine to make",
+   "words": [
+    {
+     "w": "My",
+     "start": 275.285,
+     "end": 275.405
+    },
+    {
+     "w": "choices",
+     "start": 275.546,
+     "end": 276.593
+    },
+    {
+     "w": "are",
+     "start": 276.774,
+     "end": 276.915
+    },
+    {
+     "w": "mine",
+     "start": 276.995,
+     "end": 277.498
+    },
+    {
+     "w": "to",
+     "start": 277.519,
+     "end": 277.72
+    },
+    {
+     "w": "make",
+     "start": 277.74,
+     "end": 278.002
+    }
+   ],
+   "start": 275.285,
+   "end": 278.002
+  },
+  {
+   "section": 8,
+   "text": "I am steady",
+   "words": [
+    {
+     "w": "I",
+     "start": 278.833,
+     "end": 278.913
+    },
+    {
+     "w": "am",
+     "start": 279.014,
+     "end": 279.115
+    },
+    {
+     "w": "steady",
+     "start": 279.196,
+     "end": 279.621
+    }
+   ],
+   "start": 278.833,
+   "end": 279.621
+  },
+  {
+   "section": 8,
+   "text": "I am present",
+   "words": [
+    {
+     "w": "I",
+     "start": 279.835,
+     "end": 279.91499999999996
+    },
+    {
+     "w": "am",
+     "start": 279.936,
+     "end": 280.01599999999996
+    },
+    {
+     "w": "present",
+     "start": 280.057,
+     "end": 280.351
+    }
+   ],
+   "start": 279.835,
+   "end": 280.351
+  },
+  {
+   "section": 8,
+   "text": "I am free to choose my way",
+   "words": [
+    {
+     "w": "I",
+     "start": 280.351,
+     "end": 280.471
+    },
+    {
+     "w": "am",
+     "start": 280.592,
+     "end": 280.733
+    },
+    {
+     "w": "free",
+     "start": 280.834,
+     "end": 281.217
+    },
+    {
+     "w": "to",
+     "start": 281.237,
+     "end": 281.358
+    },
+    {
+     "w": "choose",
+     "start": 281.398,
+     "end": 281.761
+    },
+    {
+     "w": "my",
+     "start": 281.821,
+     "end": 282.083
+    },
+    {
+     "w": "way",
+     "start": 282.163,
+     "end": 282.365
+    }
+   ],
+   "start": 280.351,
+   "end": 282.365
+  },
+  {
+   "section": 8,
+   "text": "Sovereign",
+   "words": [
+    {
+     "w": "Sovereign",
+     "start": 282.365,
+     "end": 283.915
+    }
+   ],
+   "interpolated": true,
+   "start": 282.365,
+   "end": 283.915
+  },
+  {
+   "section": 8,
+   "text": "Sovereign",
+   "words": [
+    {
+     "w": "Sovereign",
+     "start": 293.048,
+     "end": 294.598
+    }
+   ],
+   "interpolated": true,
+   "start": 293.048,
+   "end": 294.598
+  },
+  {
+   "section": 8,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 303.732,
+     "end": 303.812
+    },
+    {
+     "w": "belong",
+     "start": 303.792,
+     "end": 303.912
+    },
+    {
+     "w": "to",
+     "start": 303.972,
+     "end": 304.213
+    },
+    {
+     "w": "myself",
+     "start": 304.273,
+     "end": 304.833
+    }
+   ],
+   "start": 303.732,
+   "end": 304.833
+  },
+  {
+   "section": 10,
+   "text": "When I feel the pressure rising",
+   "words": [
+    {
+     "w": "When",
+     "start": 312.103,
+     "end": 312.304
+    },
+    {
+     "w": "I",
+     "start": 312.385,
+     "end": 312.465
+    },
+    {
+     "w": "feel",
+     "start": 312.486,
+     "end": 312.808
+    },
+    {
+     "w": "the",
+     "start": 312.869,
+     "end": 313.03
+    },
+    {
+     "w": "pressure",
+     "start": 313.07,
+     "end": 313.494
+    },
+    {
+     "w": "rising",
+     "start": 313.514,
+     "end": 313.897
+    }
+   ],
+   "start": 312.103,
+   "end": 313.897
+  },
+  {
+   "section": 10,
+   "text": "I can give myself a moment",
+   "words": [
+    {
+     "w": "I",
+     "start": 315.308,
+     "end": 315.388
+    },
+    {
+     "w": "can",
+     "start": 315.389,
+     "end": 315.59
+    },
+    {
+     "w": "give",
+     "start": 315.611,
+     "end": 315.913
+    },
+    {
+     "w": "myself",
+     "start": 315.993,
+     "end": 316.416
+    },
+    {
+     "w": "a",
+     "start": 316.457,
+     "end": 316.537
+    },
+    {
+     "w": "moment",
+     "start": 316.598,
+     "end": 317.142
+    }
+   ],
+   "start": 315.308,
+   "end": 317.142
+  },
+  {
+   "section": 10,
+   "text": "When the noise demands an answer",
+   "words": [
+    {
+     "w": "When",
+     "start": 318.311,
+     "end": 318.513
+    },
+    {
+     "w": "the",
+     "start": 318.533,
+     "end": 318.613
+    },
+    {
+     "w": "noise",
+     "start": 318.714,
+     "end": 319.097
+    },
+    {
+     "w": "demands",
+     "start": 319.137,
+     "end": 319.54
+    },
+    {
+     "w": "an",
+     "start": 319.58,
+     "end": 319.701
+    },
+    {
+     "w": "answer",
+     "start": 319.903,
+     "end": 320.205
+    }
+   ],
+   "start": 318.311,
+   "end": 320.205
+  },
+  {
+   "section": 10,
+   "text": "I can listen before speaking",
+   "words": [
+    {
+     "w": "I",
+     "start": 321.489,
+     "end": 321.569
+    },
+    {
+     "w": "can",
+     "start": 321.609,
+     "end": 321.77
+    },
+    {
+     "w": "listen",
+     "start": 321.831,
+     "end": 322.374
+    },
+    {
+     "w": "before",
+     "start": 322.414,
+     "end": 322.917
+    },
+    {
+     "w": "speaking",
+     "start": 322.938,
+     "end": 323.582
+    }
+   ],
+   "start": 321.489,
+   "end": 323.582
+  },
+  {
+   "section": 10,
+   "text": "I can offer love with boundaries",
+   "words": [
+    {
+     "w": "I",
+     "start": 324.611,
+     "end": 324.691
+    },
+    {
+     "w": "can",
+     "start": 324.691,
+     "end": 324.953
+    },
+    {
+     "w": "offer",
+     "start": 325.054,
+     "end": 325.436
+    },
+    {
+     "w": "love",
+     "start": 325.497,
+     "end": 325.698
+    },
+    {
+     "w": "with",
+     "start": 325.738,
+     "end": 325.839
+    },
+    {
+     "w": "boundaries",
+     "start": 325.919,
+     "end": 326.584
+    }
+   ],
+   "start": 324.611,
+   "end": 326.584
+  },
+  {
+   "section": 10,
+   "text": "I can hear the word no",
+   "words": [
+    {
+     "w": "I",
+     "start": 327.732,
+     "end": 327.812
+    },
+    {
+     "w": "can",
+     "start": 327.813,
+     "end": 327.974
+    },
+    {
+     "w": "hear",
+     "start": 328.034,
+     "end": 328.376
+    },
+    {
+     "w": "the",
+     "start": 328.417,
+     "end": 328.537
+    },
+    {
+     "w": "word",
+     "start": 328.598,
+     "end": 328.92
+    },
+    {
+     "w": "no",
+     "start": 328.94,
+     "end": 329.02
+    }
+   ],
+   "start": 327.732,
+   "end": 329.02
+  },
+  {
+   "section": 10,
+   "text": "I can honor my commitments",
+   "words": [
+    {
+     "w": "I",
+     "start": 330.834,
+     "end": 330.914
+    },
+    {
+     "w": "can",
+     "start": 330.935,
+     "end": 331.096
+    },
+    {
+     "w": "honor",
+     "start": 331.177,
+     "end": 331.68
+    },
+    {
+     "w": "my",
+     "start": 331.72,
+     "end": 331.882
+    },
+    {
+     "w": "commitments",
+     "start": 331.902,
+     "end": 332.172
+    }
+   ],
+   "start": 330.834,
+   "end": 332.172
+  },
+  {
+   "section": 10,
+   "text": "I can recognize when to let go",
+   "words": [
+    {
+     "w": "I",
+     "start": 332.172,
+     "end": 332.252
+    },
+    {
+     "w": "can",
+     "start": 332.453,
+     "end": 332.835
+    },
+    {
+     "w": "recognize",
+     "start": 332.896,
+     "end": 333.941
+    },
+    {
+     "w": "when",
+     "start": 334.021,
+     "end": 334.383
+    },
+    {
+     "w": "to",
+     "start": 334.443,
+     "end": 334.765
+    },
+    {
+     "w": "let",
+     "start": 334.825,
+     "end": 335.086
+    },
+    {
+     "w": "go",
+     "start": 335.187,
+     "end": 335.433
+    }
+   ],
+   "start": 332.172,
+   "end": 335.433
+  },
+  {
+   "section": 10,
+   "text": "I need no audience to become",
+   "words": [
+    {
+     "w": "I",
+     "start": 335.433,
+     "end": 335.574
+    },
+    {
+     "w": "need",
+     "start": 335.916,
+     "end": 336.278
+    },
+    {
+     "w": "no",
+     "start": 336.358,
+     "end": 336.74
+    },
+    {
+     "w": "audience",
+     "start": 336.881,
+     "end": 337.404
+    },
+    {
+     "w": "to",
+     "start": 337.504,
+     "end": 337.886
+    },
+    {
+     "w": "become",
+     "start": 337.927,
+     "end": 338.61
+    }
+   ],
+   "start": 335.433,
+   "end": 338.61
+  },
+  {
+   "section": 10,
+   "text": "The person I intend to be",
+   "words": [
+    {
+     "w": "The",
+     "start": 338.718,
+     "end": 338.839
+    },
+    {
+     "w": "person",
+     "start": 338.879,
+     "end": 339.483
+    },
+    {
+     "w": "I",
+     "start": 339.624,
+     "end": 339.704
+    },
+    {
+     "w": "intend",
+     "start": 339.745,
+     "end": 340.208
+    },
+    {
+     "w": "to",
+     "start": 340.228,
+     "end": 340.429
+    },
+    {
+     "w": "be",
+     "start": 340.449,
+     "end": 340.55
+    }
+   ],
+   "start": 338.718,
+   "end": 340.55
+  },
+  {
+   "section": 10,
+   "text": "Every quiet act of discipline",
+   "words": [
+    {
+     "w": "Every",
+     "start": 341.538,
+     "end": 341.82
+    },
+    {
+     "w": "quiet",
+     "start": 341.921,
+     "end": 342.584
+    },
+    {
+     "w": "act",
+     "start": 342.685,
+     "end": 342.846
+    },
+    {
+     "w": "of",
+     "start": 342.926,
+     "end": 343.067
+    },
+    {
+     "w": "discipline",
+     "start": 343.168,
+     "end": 343.972
+    }
+   ],
+   "start": 341.538,
+   "end": 343.972
+  },
+  {
+   "section": 10,
+   "text": "Builds a deeper trust in me",
+   "words": [
+    {
+     "w": "Builds",
+     "start": 344.48,
+     "end": 344.882
+    },
+    {
+     "w": "a",
+     "start": 344.983,
+     "end": 345.063
+    },
+    {
+     "w": "deeper",
+     "start": 345.083,
+     "end": 345.707
+    },
+    {
+     "w": "trust",
+     "start": 345.788,
+     "end": 346.17
+    },
+    {
+     "w": "in",
+     "start": 346.391,
+     "end": 346.532
+    },
+    {
+     "w": "me",
+     "start": 346.613,
+     "end": 346.774
+    }
+   ],
+   "start": 344.48,
+   "end": 346.774
+  },
+  {
+   "section": 10,
+   "text": "I direct my attention",
+   "words": [
+    {
+     "w": "I",
+     "start": 347.302,
+     "end": 347.383
+    },
+    {
+     "w": "direct",
+     "start": 347.403,
+     "end": 347.846
+    },
+    {
+     "w": "my",
+     "start": 347.967,
+     "end": 348.209
+    },
+    {
+     "w": "attention",
+     "start": 348.269,
+     "end": 348.934
+    }
+   ],
+   "start": 347.302,
+   "end": 348.934
+  },
+  {
+   "section": 10,
+   "text": "I return when it wanders",
+   "words": [
+    {
+     "w": "I",
+     "start": 350.183,
+     "end": 350.263
+    },
+    {
+     "w": "return",
+     "start": 350.264,
+     "end": 351.009
+    },
+    {
+     "w": "when",
+     "start": 351.049,
+     "end": 351.25
+    },
+    {
+     "w": "it",
+     "start": 351.351,
+     "end": 351.431
+    },
+    {
+     "w": "wanders",
+     "start": 351.452,
+     "end": 352.177
+    }
+   ],
+   "start": 350.183,
+   "end": 352.177
+  },
+  {
+   "section": 10,
+   "text": "I choose my response",
+   "words": [
+    {
+     "w": "I",
+     "start": 353.286,
+     "end": 353.467
+    },
+    {
+     "w": "choose",
+     "start": 353.548,
+     "end": 353.93
+    },
+    {
+     "w": "my",
+     "start": 353.991,
+     "end": 354.172
+    },
+    {
+     "w": "response",
+     "start": 354.313,
+     "end": 355.199
+    }
+   ],
+   "start": 353.286,
+   "end": 355.199
+  },
+  {
+   "section": 10,
+   "text": "I act with intention",
+   "words": [
+    {
+     "w": "I",
+     "start": 356.568,
+     "end": 356.669
+    },
+    {
+     "w": "act",
+     "start": 356.81,
+     "end": 356.971
+    },
+    {
+     "w": "with",
+     "start": 357.051,
+     "end": 357.374
+    },
+    {
+     "w": "intention",
+     "start": 357.414,
+     "end": 357.877
+    }
+   ],
+   "start": 356.568,
+   "end": 357.877
+  },
+  {
+   "section": 10,
+   "text": "I respect my emotions",
+   "words": [
+    {
+     "w": "I",
+     "start": 359.49,
+     "end": 359.611
+    },
+    {
+     "w": "respect",
+     "start": 359.631,
+     "end": 359.994
+    },
+    {
+     "w": "my",
+     "start": 360.094,
+     "end": 360.537
+    },
+    {
+     "w": "emotions",
+     "start": 360.638,
+     "end": 361.424
+    }
+   ],
+   "start": 359.49,
+   "end": 361.424
+  },
+  {
+   "section": 10,
+   "text": "I examine my thoughts",
+   "words": [
+    {
+     "w": "I",
+     "start": 362.592,
+     "end": 362.673
+    },
+    {
+     "w": "examine",
+     "start": 362.733,
+     "end": 363.398
+    },
+    {
+     "w": "my",
+     "start": 363.458,
+     "end": 363.66
+    },
+    {
+     "w": "thoughts",
+     "start": 363.801,
+     "end": 364.466
+    }
+   ],
+   "start": 362.592,
+   "end": 364.466
+  },
+  {
+   "section": 10,
+   "text": "I protect what matters",
+   "words": [
+    {
+     "w": "I",
+     "start": 365.595,
+     "end": 365.695
+    },
+    {
+     "w": "protect",
+     "start": 365.736,
+     "end": 365.937
+    },
+    {
+     "w": "what",
+     "start": 365.977,
+     "end": 366.179
+    },
+    {
+     "w": "matters",
+     "start": 366.239,
+     "end": 367.488
+    }
+   ],
+   "start": 365.595,
+   "end": 367.488
+  },
+  {
+   "section": 10,
+   "text": "I learn from my faults",
+   "words": [
+    {
+     "w": "I",
+     "start": 368.898,
+     "end": 369.018
+    },
+    {
+     "w": "learn",
+     "start": 369.039,
+     "end": 369.26
+    },
+    {
+     "w": "from",
+     "start": 369.401,
+     "end": 369.582
+    },
+    {
+     "w": "my",
+     "start": 369.663,
+     "end": 369.884
+    },
+    {
+     "w": "faults",
+     "start": 369.985,
+     "end": 370.75
+    }
+   ],
+   "start": 368.898,
+   "end": 370.75
+  },
+  {
+   "section": 10,
+   "text": "I speak with clarity",
+   "words": [
+    {
+     "w": "I",
+     "start": 371.178,
+     "end": 371.299
+    },
+    {
+     "w": "speak",
+     "start": 371.319,
+     "end": 371.863
+    },
+    {
+     "w": "with",
+     "start": 371.943,
+     "end": 372.124
+    },
+    {
+     "w": "clarity",
+     "start": 372.265,
+     "end": 373.09
+    }
+   ],
+   "start": 371.178,
+   "end": 373.09
+  },
+  {
+   "section": 10,
+   "text": "I listen with care",
+   "words": [
+    {
+     "w": "I",
+     "start": 374.502,
+     "end": 374.582
+    },
+    {
+     "w": "listen",
+     "start": 374.623,
+     "end": 375.006
+    },
+    {
+     "w": "with",
+     "start": 375.026,
+     "end": 375.288
+    },
+    {
+     "w": "care",
+     "start": 375.348,
+     "end": 375.872
+    }
+   ],
+   "start": 374.502,
+   "end": 375.872
+  },
+  {
+   "section": 10,
+   "text": "I make room for rest",
+   "words": [
+    {
+     "w": "I",
+     "start": 377.203,
+     "end": 377.304
+    },
+    {
+     "w": "make",
+     "start": 377.344,
+     "end": 377.526
+    },
+    {
+     "w": "room",
+     "start": 377.687,
+     "end": 378.19
+    },
+    {
+     "w": "for",
+     "start": 378.271,
+     "end": 378.875
+    },
+    {
+     "w": "rest",
+     "start": 378.895,
+     "end": 379.157
+    }
+   ],
+   "start": 377.203,
+   "end": 379.157
+  },
+  {
+   "section": 10,
+   "text": "I remain aware",
+   "words": [
+    {
+     "w": "I",
+     "start": 380.386,
+     "end": 380.507
+    },
+    {
+     "w": "remain",
+     "start": 380.708,
+     "end": 381.192
+    },
+    {
+     "w": "aware",
+     "start": 381.413,
+     "end": 382.078
+    }
+   ],
+   "start": 380.386,
+   "end": 382.078
+  },
+  {
+   "section": 10,
+   "text": "I trust myself to learn",
+   "words": [
+    {
+     "w": "I",
+     "start": 383.409,
+     "end": 383.53
+    },
+    {
+     "w": "trust",
+     "start": 383.57,
+     "end": 384.033
+    },
+    {
+     "w": "myself",
+     "start": 384.074,
+     "end": 384.718
+    },
+    {
+     "w": "to",
+     "start": 384.779,
+     "end": 384.94
+    },
+    {
+     "w": "learn",
+     "start": 385.02,
+     "end": 385.363
+    }
+   ],
+   "start": 383.409,
+   "end": 385.363
+  },
+  {
+   "section": 10,
+   "text": "I trust myself to grow",
+   "words": [
+    {
+     "w": "I",
+     "start": 386.472,
+     "end": 386.613
+    },
+    {
+     "w": "trust",
+     "start": 386.673,
+     "end": 387.076
+    },
+    {
+     "w": "myself",
+     "start": 387.157,
+     "end": 387.801
+    },
+    {
+     "w": "to",
+     "start": 387.861,
+     "end": 388.063
+    },
+    {
+     "w": "grow",
+     "start": 388.103,
+     "end": 388.405
+    }
+   ],
+   "start": 386.472,
+   "end": 388.405
+  },
+  {
+   "section": 10,
+   "text": "I trust myself to choose",
+   "words": [
+    {
+     "w": "I",
+     "start": 389.534,
+     "end": 389.695
+    },
+    {
+     "w": "trust",
+     "start": 389.755,
+     "end": 390.137
+    },
+    {
+     "w": "myself",
+     "start": 390.218,
+     "end": 390.881
+    },
+    {
+     "w": "to",
+     "start": 390.941,
+     "end": 391.082
+    },
+    {
+     "w": "choose",
+     "start": 391.142,
+     "end": 392.691
+    }
+   ],
+   "start": 389.534,
+   "end": 392.691
+  },
+  {
+   "section": 10,
+   "text": "Even when I do not know",
+   "words": [
+    {
+     "w": "Even",
+     "start": 392.838,
+     "end": 393.059
+    },
+    {
+     "w": "when",
+     "start": 393.14,
+     "end": 393.361
+    },
+    {
+     "w": "I",
+     "start": 393.562,
+     "end": 393.663
+    },
+    {
+     "w": "do",
+     "start": 393.703,
+     "end": 394.025
+    },
+    {
+     "w": "not",
+     "start": 394.086,
+     "end": 394.529
+    },
+    {
+     "w": "know",
+     "start": 394.629,
+     "end": 394.83
+    }
+   ],
+   "start": 392.838,
+   "end": 394.83
+  },
+  {
+   "section": 12,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 396.661,
+     "end": 396.742
+    },
+    {
+     "w": "belong",
+     "start": 396.803,
+     "end": 397.226
+    },
+    {
+     "w": "to",
+     "start": 397.246,
+     "end": 397.347
+    },
+    {
+     "w": "myself",
+     "start": 397.407,
+     "end": 397.919
+    }
+   ],
+   "start": 396.661,
+   "end": 397.919
+  },
+  {
+   "section": 12,
+   "text": "I belong to myself",
+   "words": [
+    {
+     "w": "I",
+     "start": 397.919,
+     "end": 398.161
+    },
+    {
+     "w": "belong",
+     "start": 398.181,
+     "end": 398.543
+    },
+    {
+     "w": "to",
+     "start": 398.603,
+     "end": 399.83
+    },
+    {
+     "w": "myself",
+     "start": 399.891,
+     "end": 401.299
+    }
+   ],
+   "start": 397.919,
+   "end": 401.299
+  },
+  {
+   "section": 12,
+   "text": "Through the silence, through the sound",
+   "words": [
+    {
+     "w": "Through",
+     "start": 401.299,
+     "end": 401.903
+    },
+    {
+     "w": "the",
+     "start": 401.903,
+     "end": 402.507
+    },
+    {
+     "w": "silence,",
+     "start": 402.507,
+     "end": 403.112
+    },
+    {
+     "w": "through",
+     "start": 403.112,
+     "end": 403.716
+    },
+    {
+     "w": "the",
+     "start": 403.716,
+     "end": 404.32
+    },
+    {
+     "w": "sound",
+     "start": 404.32,
+     "end": 404.924
+    }
+   ],
+   "interpolated": true,
+   "start": 401.299,
+   "end": 404.924
+  },
+  {
+   "section": 12,
+   "text": "I am here, I am grounded",
+   "words": [
+    {
+     "w": "I",
+     "start": 404.924,
+     "end": 405.085
+    },
+    {
+     "w": "am",
+     "start": 405.106,
+     "end": 405.327
+    },
+    {
+     "w": "here,",
+     "start": 405.529,
+     "end": 405.891
+    },
+    {
+     "w": "I",
+     "start": 406.033,
+     "end": 406.113
+    },
+    {
+     "w": "am",
+     "start": 406.153,
+     "end": 406.254
+    },
+    {
+     "w": "grounded",
+     "start": 406.335,
+     "end": 407.201
+    }
+   ],
+   "start": 404.924,
+   "end": 407.201
+  },
+  {
+   "section": 12,
+   "text": "My mind is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 408.788,
+     "end": 409.028
+    },
+    {
+     "w": "mind",
+     "start": 409.168,
+     "end": 409.548
+    },
+    {
+     "w": "is",
+     "start": 409.608,
+     "end": 409.688
+    },
+    {
+     "w": "my",
+     "start": 409.749,
+     "end": 410.149
+    },
+    {
+     "w": "own",
+     "start": 410.269,
+     "end": 410.349
+    }
+   ],
+   "start": 408.788,
+   "end": 410.349
+  },
+  {
+   "section": 12,
+   "text": "My time is my own",
+   "words": [
+    {
+     "w": "My",
+     "start": 410.032,
+     "end": 410.153
+    },
+    {
+     "w": "time",
+     "start": 410.637,
+     "end": 410.92
+    },
+    {
+     "w": "is",
+     "start": 411.162,
+     "end": 411.24199999999996
+    },
+    {
+     "w": "my",
+     "start": 411.323,
+     "end": 411.666
+    },
+    {
+     "w": "own",
+     "start": 411.807,
+     "end": 412.057
+    }
+   ],
+   "start": 410.032,
+   "end": 412.057
+  },
+  {
+   "section": 12,
+   "text": "My choices are mine to make",
+   "words": [
+    {
+     "w": "My",
+     "start": 412.057,
+     "end": 412.198
+    },
+    {
+     "w": "choices",
+     "start": 412.259,
+     "end": 412.863
+    },
+    {
+     "w": "are",
+     "start": 413.024,
+     "end": 413.165
+    },
+    {
+     "w": "mine",
+     "start": 413.266,
+     "end": 413.81
+    },
+    {
+     "w": "to",
+     "start": 413.83,
+     "end": 413.971
+    },
+    {
+     "w": "make",
+     "start": 414.011,
+     "end": 414.253
+    }
+   ],
+   "start": 412.057,
+   "end": 414.253
+  },
+  {
+   "section": 12,
+   "text": "I am steady",
+   "words": [
+    {
+     "w": "I",
+     "start": 414.253,
+     "end": 414.778
+    },
+    {
+     "w": "am",
+     "start": 414.778,
+     "end": 415.303
+    },
+    {
+     "w": "steady",
+     "start": 415.303,
+     "end": 415.828
+    }
+   ],
+   "interpolated": true,
+   "start": 414.253,
+   "end": 415.828
+  },
+  {
+   "section": 12,
+   "text": "I am present",
+   "words": [
+    {
+     "w": "I",
+     "start": 415.828,
+     "end": 416.353
+    },
+    {
+     "w": "am",
+     "start": 416.353,
+     "end": 416.878
+    },
+    {
+     "w": "present",
+     "start": 416.878,
+     "end": 417.403
+    }
+   ],
+   "interpolated": true,
+   "start": 415.828,
+   "end": 417.403
+  },
+  {
+   "section": 12,
+   "text": "I am free to choose my way",
+   "words": [
+    {
+     "w": "I",
+     "start": 417.403,
+     "end": 417.483
+    },
+    {
+     "w": "am",
+     "start": 417.563,
+     "end": 417.723
+    },
+    {
+     "w": "free",
+     "start": 417.823,
+     "end": 419.025
+    },
+    {
+     "w": "to",
+     "start": 419.065,
+     "end": 419.246
+    },
+    {
+     "w": "choose",
+     "start": 419.346,
+     "end": 420.107
+    },
+    {
+     "w": "my",
+     "start": 420.227,
+     "end": 420.828
+    },
+    {
+     "w": "way",
+     "start": 420.928,
+     "end": 421.088
+    }
+   ],
+   "start": 417.403,
+   "end": 421.088
+  }
+ ],
+ "captionUntil": 421.05
+}

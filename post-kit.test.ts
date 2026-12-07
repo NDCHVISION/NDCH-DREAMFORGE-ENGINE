@@ -191,7 +191,11 @@ test('no heart emojis anywhere in post copy (use 💪)', () => {
 });
 
 test('REALMS 002B: a lettered second take is a valid id and findPost finds it', () => {
-  const realms = loadPosts(REALMS_DIR);
+  const all = loadPosts(REALMS_DIR);
+  // The real posts/realms/002B_SOVEREIGN.json is found by every spelling too.
+  for (const q of ['realms 002B', 'REALMS 2b']) assert.equal(findPost(all, q)?.posting, '002B', q);
+  // The synthetic case below stands in for it, so leave the real one out.
+  const realms = all.filter((p) => p.posting !== '002B');
   const base = findPost(realms, 'realms 2')!;
   const b = { ...base, posting: '002B' } as ReelPost;
   assert.deepEqual(validatePost(b).filter((e) => /posting/.test(e)), []);

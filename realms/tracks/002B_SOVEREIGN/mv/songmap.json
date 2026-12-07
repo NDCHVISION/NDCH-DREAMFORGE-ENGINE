@@ -1,0 +1,6015 @@
+{
+ "schema": 1,
+ "master": "sovereign_159e6d2d_7m05.flac",
+ "master_sha256": "2ae364b0d74d612d537a2082e252b1823b9500f36afc6f0b2a564d998ba4fed2",
+ "duration": 424.76,
+ "made_with": {
+  "structure": "allin1 harmonix-all (Demucs htdemucs stems)",
+  "words": "WhisperX medium.en transcript for placement, wav2vec2 forced alignment of lyrics.txt"
+ },
+ "bpm": 77,
+ "beats": [
+  0.11,
+  0.87,
+  1.66,
+  2.44,
+  3.19,
+  3.97,
+  4.75,
+  5.51,
+  6.29,
+  7.06,
+  7.84,
+  8.61,
+  9.38,
+  10.16,
+  10.93,
+  11.71,
+  12.49,
+  13.23,
+  14.02,
+  14.76,
+  15.54,
+  16.34,
+  17.15,
+  17.94,
+  18.71,
+  19.52,
+  20.28,
+  21.01,
+  21.78,
+  22.56,
+  23.34,
+  24.12,
+  24.9,
+  25.67,
+  26.46,
+  27.23,
+  28.01,
+  28.78,
+  29.57,
+  30.33,
+  31.11,
+  31.89,
+  32.67,
+  33.44,
+  34.22,
+  34.99,
+  35.78,
+  36.55,
+  37.33,
+  38.1,
+  38.89,
+  39.66,
+  40.44,
+  41.21,
+  42.0,
+  42.77,
+  43.55,
+  44.32,
+  45.11,
+  45.88,
+  46.66,
+  47.43,
+  48.22,
+  48.99,
+  49.77,
+  50.54,
+  51.33,
+  52.1,
+  52.88,
+  53.66,
+  54.44,
+  55.21,
+  56.0,
+  56.77,
+  57.55,
+  58.33,
+  59.11,
+  59.89,
+  60.67,
+  61.44,
+  62.23,
+  63.0,
+  63.78,
+  64.56,
+  65.34,
+  66.11,
+  66.9,
+  67.67,
+  68.46,
+  69.23,
+  70.02,
+  70.79,
+  71.57,
+  72.35,
+  73.13,
+  73.91,
+  74.69,
+  75.46,
+  76.24,
+  77.02,
+  77.8,
+  78.58,
+  79.37,
+  80.13,
+  80.91,
+  81.69,
+  82.47,
+  83.25,
+  84.03,
+  84.81,
+  85.59,
+  86.36,
+  87.14,
+  87.92,
+  88.7,
+  89.48,
+  90.26,
+  91.04,
+  91.82,
+  92.6,
+  93.37,
+  94.15,
+  94.94,
+  95.71,
+  96.49,
+  97.27,
+  98.05,
+  98.83,
+  99.61,
+  100.38,
+  101.17,
+  101.94,
+  102.72,
+  103.5,
+  104.28,
+  105.06,
+  105.84,
+  106.62,
+  107.4,
+  108.17,
+  108.96,
+  109.73,
+  110.51,
+  111.29,
+  112.07,
+  112.85,
+  113.63,
+  114.4,
+  115.19,
+  115.96,
+  116.74,
+  117.52,
+  118.3,
+  119.08,
+  119.86,
+  120.64,
+  121.41,
+  122.19,
+  122.97,
+  123.75,
+  124.52,
+  125.31,
+  126.08,
+  126.86,
+  127.64,
+  128.42,
+  129.2,
+  129.97,
+  130.75,
+  131.53,
+  132.31,
+  133.09,
+  133.87,
+  134.65,
+  135.43,
+  136.2,
+  136.98,
+  137.76,
+  138.54,
+  139.32,
+  140.1,
+  140.88,
+  141.65,
+  142.43,
+  143.21,
+  143.99,
+  144.77,
+  145.55,
+  146.33,
+  147.11,
+  147.88,
+  148.66,
+  149.44,
+  150.22,
+  151.0,
+  151.78,
+  152.56,
+  153.33,
+  154.12,
+  154.89,
+  155.67,
+  156.45,
+  157.23,
+  158.01,
+  158.79,
+  159.56,
+  160.35,
+  161.12,
+  161.9,
+  162.68,
+  163.46,
+  164.24,
+  165.02,
+  165.8,
+  166.58,
+  167.35,
+  168.13,
+  168.9,
+  169.67,
+  170.46,
+  171.24,
+  172.01,
+  172.79,
+  173.56,
+  174.34,
+  175.11,
+  175.88,
+  176.66,
+  177.44,
+  178.22,
+  178.99,
+  179.76,
+  180.54,
+  181.32,
+  182.08,
+  182.86,
+  183.64,
+  184.42,
+  185.19,
+  185.96,
+  186.74,
+  187.52,
+  188.29,
+  189.07,
+  189.85,
+  190.61,
+  191.41,
+  192.17,
+  192.95,
+  193.73,
+  194.51,
+  195.28,
+  196.05,
+  196.83,
+  197.61,
+  198.39,
+  199.16,
+  199.94,
+  200.72,
+  201.49,
+  202.27,
+  203.05,
+  203.83,
+  204.6,
+  205.38,
+  206.16,
+  206.94,
+  207.71,
+  208.49,
+  209.27,
+  210.05,
+  210.82,
+  211.6,
+  212.38,
+  213.16,
+  213.94,
+  214.72,
+  215.49,
+  216.27,
+  217.05,
+  217.83,
+  218.6,
+  219.38,
+  220.16,
+  220.94,
+  221.71,
+  222.5,
+  223.27,
+  224.05,
+  224.82,
+  225.6,
+  226.38,
+  227.16,
+  227.93,
+  228.72,
+  229.49,
+  230.27,
+  231.05,
+  231.83,
+  232.6,
+  233.38,
+  234.16,
+  234.94,
+  235.71,
+  236.49,
+  237.27,
+  238.05,
+  238.83,
+  239.61,
+  240.38,
+  241.16,
+  241.94,
+  242.72,
+  243.49,
+  244.27,
+  245.05,
+  245.83,
+  246.6,
+  247.39,
+  248.16,
+  248.94,
+  249.73,
+  250.49,
+  251.27,
+  252.05,
+  252.83,
+  253.62,
+  254.39,
+  255.17,
+  255.94,
+  256.72,
+  257.5,
+  258.27,
+  259.06,
+  259.84,
+  260.62,
+  261.39,
+  262.17,
+  262.95,
+  263.72,
+  264.5,
+  265.28,
+  266.06,
+  266.83,
+  267.62,
+  268.39,
+  269.17,
+  269.95,
+  270.72,
+  271.5,
+  272.28,
+  273.06,
+  273.84,
+  274.61,
+  275.4,
+  276.17,
+  276.95,
+  277.73,
+  278.51,
+  279.28,
+  280.06,
+  280.84,
+  281.62,
+  282.4,
+  283.17,
+  283.95,
+  284.73,
+  285.5,
+  286.28,
+  287.06,
+  287.84,
+  288.62,
+  289.4,
+  290.17,
+  290.95,
+  291.73,
+  292.51,
+  293.28,
+  294.06,
+  294.84,
+  295.62,
+  296.39,
+  297.18,
+  297.95,
+  298.73,
+  299.5,
+  300.28,
+  301.06,
+  301.83,
+  302.61,
+  303.39,
+  304.16,
+  304.94,
+  305.72,
+  306.5,
+  307.27,
+  308.05,
+  308.82,
+  309.6,
+  310.37,
+  311.15,
+  311.93,
+  312.71,
+  313.48,
+  314.26,
+  315.03,
+  315.81,
+  316.59,
+  317.36,
+  318.14,
+  318.91,
+  319.69,
+  320.46,
+  321.24,
+  322.01,
+  322.79,
+  323.57,
+  324.34,
+  325.12,
+  325.89,
+  326.67,
+  327.44,
+  328.22,
+  329.0,
+  329.77,
+  330.55,
+  331.33,
+  332.1,
+  332.87,
+  333.65,
+  334.42,
+  335.19,
+  335.97,
+  336.75,
+  337.52,
+  338.3,
+  339.07,
+  339.85,
+  340.63,
+  341.39,
+  342.17,
+  342.94,
+  343.72,
+  344.49,
+  345.27,
+  346.04,
+  346.82,
+  347.59,
+  348.36,
+  349.14,
+  349.91,
+  350.68,
+  351.46,
+  352.23,
+  353.01,
+  353.78,
+  354.55,
+  355.32,
+  356.1,
+  356.87,
+  357.64,
+  358.42,
+  359.19,
+  359.96,
+  360.73,
+  361.51,
+  362.28,
+  363.05,
+  363.82,
+  364.59,
+  365.37,
+  366.14,
+  366.91,
+  367.68,
+  368.46,
+  369.22,
+  370.0,
+  370.77,
+  371.54,
+  372.31,
+  373.08,
+  373.85,
+  374.63,
+  375.4,
+  376.17,
+  376.94,
+  377.71,
+  378.48,
+  379.25,
+  380.02,
+  380.79,
+  381.56,
+  382.33,
+  383.1,
+  383.86,
+  384.64,
+  385.41,
+  386.16,
+  386.93,
+  387.71,
+  388.48,
+  389.24,
+  390.01,
+  390.82,
+  391.57,
+  392.31,
+  393.11,
+  393.84,
+  394.61,
+  395.43,
+  396.17,
+  396.99,
+  397.76,
+  398.53,
+  399.3,
+  400.08,
+  400.85,
+  401.62,
+  402.4,
+  403.16,
+  403.94,
+  404.71,
+  405.48,
+  406.26,
+  407.03,
+  407.8,
+  408.58,
+  409.35,
+  410.12,
+  410.89,
+  411.67,
+  412.44,
+  413.21,
+  413.99,
+  414.76,
+  415.53,
+  416.31,
+  417.08,
+  417.85,
+  418.63,
+  419.4,
+  420.17,
+  420.95,
+  421.72,
+  422.5,
+  423.29
+ ],
+ "downbeats": [
+  0.11,
+  3.19,
+  6.29,
+  9.38,
+  12.49,
+  15.54,
+  18.71,
+  21.78,
+  24.9,
+  28.01,
+  31.11,
+  34.22,
+  37.33,
+  40.44,
+  43.55,
+  46.66,
+  49.77,
+  52.88,
+  56.0,
+  59.11,
+  62.23,
+  65.34,
+  68.46,
+  71.57,
+  74.69,
+  77.8,
+  80.91,
+  84.03,
+  87.14,
+  90.26,
+  93.37,
+  96.49,
+  99.61,
+  102.72,
+  105.84,
+  108.96,
+  112.07,
+  115.19,
+  118.3,
+  121.41,
+  124.52,
+  127.64,
+  130.75,
+  133.87,
+  136.98,
+  140.1,
+  143.21,
+  146.33,
+  149.44,
+  152.56,
+  155.67,
+  158.79,
+  161.9,
+  165.02,
+  168.13,
+  171.24,
+  174.34,
+  177.44,
+  180.54,
+  183.64,
+  186.74,
+  189.85,
+  192.95,
+  196.05,
+  199.16,
+  202.27,
+  205.38,
+  208.49,
+  211.6,
+  214.72,
+  217.83,
+  220.94,
+  224.05,
+  227.16,
+  230.27,
+  233.38,
+  236.49,
+  239.61,
+  242.72,
+  245.83,
+  248.94,
+  252.05,
+  255.17,
+  258.27,
+  261.39,
+  264.5,
+  267.62,
+  270.72,
+  273.84,
+  276.95,
+  280.06,
+  283.17,
+  286.28,
+  289.4,
+  292.51,
+  295.62,
+  298.73,
+  301.83,
+  304.94,
+  308.05,
+  311.15,
+  314.26,
+  317.36,
+  320.46,
+  323.57,
+  326.67,
+  329.77,
+  332.87,
+  335.97,
+  339.07,
+  342.17,
+  345.27,
+  348.36,
+  351.46,
+  354.55,
+  357.64,
+  360.73,
+  363.82,
+  366.91,
+  370.0,
+  373.08,
+  376.17,
+  379.25,
+  382.33,
+  385.41,
+  388.48,
+  391.57,
+  394.61,
+  397.76,
+  400.85,
+  403.94,
+  407.03,
+  410.12,
+  413.21,
+  416.31,
+  419.4,
+  422.5
+ ],
+ "beat_positions": [
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2,
+  3,
+  4,
+  1,
+  2
+ ],
+ "sections": [
+  {
+   "start": 0.11,
+   "end": 21.77,
+   "label": "intro"
+  },
+  {
+   "start": 21.77,
+   "end": 47.43,
+   "label": "intro"
+  },
+  {
+   "start": 47.43,
+   "end": 74.68,
+   "label": "verse"
+  },
+  {
+   "start": 74.68,
+   "end": 99.6,
+   "label": "verse"
+  },
+  {
+   "start": 99.6,
+   "end": 124.52,
+   "label": "chorus"
+  },
+  {
+   "start": 124.52,
+   "end": 149.43,
+   "label": "chorus"
+  },
+  {
+   "start": 149.43,
+   "end": 168.12,
+   "label": "chorus"
+  },
+  {
+   "start": 168.12,
+   "end": 198.38,
+   "label": "inst"
+  },
+  {
+   "start": 198.38,
+   "end": 224.05,
+   "label": "verse"
+  },
+  {
+   "start": 224.05,
+   "end": 248.94,
+   "label": "chorus"
+  },
+  {
+   "start": 248.94,
+   "end": 261.38,
+   "label": "chorus"
+  },
+  {
+   "start": 261.38,
+   "end": 286.28,
+   "label": "chorus"
+  },
+  {
+   "start": 286.28,
+   "end": 298.73,
+   "label": "chorus"
+  },
+  {
+   "start": 298.73,
+   "end": 311.15,
+   "label": "chorus"
+  },
+  {
+   "start": 311.15,
+   "end": 335.97,
+   "label": "verse"
+  },
+  {
+   "start": 335.97,
+   "end": 348.36,
+   "label": "verse"
+  },
+  {
+   "start": 348.36,
+   "end": 360.73,
+   "label": "chorus"
+  },
+  {
+   "start": 360.73,
+   "end": 373.08,
+   "label": "chorus"
+  },
+  {
+   "start": 373.08,
+   "end": 385.4,
+   "label": "chorus"
+  },
+  {
+   "start": 385.4,
+   "end": 397.75,
+   "label": "chorus"
+  },
+  {
+   "start": 397.75,
+   "end": 410.12,
+   "label": "chorus"
+  },
+  {
+   "start": 410.12,
+   "end": 424.73,
+   "label": "bridge"
+  }
+ ],
+ "lines": [
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "There is a place within me",
+   "start": 47.618,
+   "end": 49.571,
+   "words": [
+    {
+     "text": "There",
+     "start": 47.618,
+     "end": 47.88
+    },
+    {
+     "text": "is",
+     "start": 47.94,
+     "end": 48.041
+    },
+    {
+     "text": "a",
+     "start": 48.101,
+     "end": 48.121
+    },
+    {
+     "text": "place",
+     "start": 48.182,
+     "end": 48.685
+    },
+    {
+     "text": "within",
+     "start": 48.846,
+     "end": 49.289
+    },
+    {
+     "text": "me",
+     "start": 49.41,
+     "end": 49.571
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "Where the waters meet the stone",
+   "start": 50.959,
+   "end": 52.89,
+   "words": [
+    {
+     "text": "Where",
+     "start": 50.959,
+     "end": 51.161
+    },
+    {
+     "text": "the",
+     "start": 51.181,
+     "end": 51.281
+    },
+    {
+     "text": "waters",
+     "start": 51.342,
+     "end": 51.784
+    },
+    {
+     "text": "meet",
+     "start": 51.864,
+     "end": 52.126
+    },
+    {
+     "text": "the",
+     "start": 52.186,
+     "end": 52.327
+    },
+    {
+     "text": "stone",
+     "start": 52.387,
+     "end": 52.89
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "Where the world can keep on turning",
+   "start": 54.062,
+   "end": 56.596,
+   "words": [
+    {
+     "text": "Where",
+     "start": 54.062,
+     "end": 54.263
+    },
+    {
+     "text": "the",
+     "start": 54.304,
+     "end": 54.384
+    },
+    {
+     "text": "world",
+     "start": 54.444,
+     "end": 54.947
+    },
+    {
+     "text": "can",
+     "start": 55.007,
+     "end": 55.188
+    },
+    {
+     "text": "keep",
+     "start": 55.249,
+     "end": 55.49
+    },
+    {
+     "text": "on",
+     "start": 55.792,
+     "end": 55.973
+    },
+    {
+     "text": "turning",
+     "start": 55.993,
+     "end": 56.596
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "And I still feel at home",
+   "start": 57.405,
+   "end": 59.278,
+   "words": [
+    {
+     "text": "And",
+     "start": 57.405,
+     "end": 57.506
+    },
+    {
+     "text": "I",
+     "start": 57.667,
+     "end": 57.828
+    },
+    {
+     "text": "still",
+     "start": 57.868,
+     "end": 58.19
+    },
+    {
+     "text": "feel",
+     "start": 58.331,
+     "end": 58.774
+    },
+    {
+     "text": "at",
+     "start": 58.855,
+     "end": 58.936
+    },
+    {
+     "text": "home",
+     "start": 58.996,
+     "end": 59.278
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "I return to my center",
+   "start": 60.367,
+   "end": 62.581,
+   "words": [
+    {
+     "text": "I",
+     "start": 60.367,
+     "end": 60.447
+    },
+    {
+     "text": "return",
+     "start": 60.508,
+     "end": 61.071
+    },
+    {
+     "text": "to",
+     "start": 61.091,
+     "end": 61.132
+    },
+    {
+     "text": "my",
+     "start": 61.172,
+     "end": 61.494
+    },
+    {
+     "text": "center",
+     "start": 61.836,
+     "end": 62.581
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "I return to my breath",
+   "start": 63.469,
+   "end": 65.202,
+   "words": [
+    {
+     "text": "I",
+     "start": 63.469,
+     "end": 63.57
+    },
+    {
+     "text": "return",
+     "start": 63.63,
+     "end": 64.194
+    },
+    {
+     "text": "to",
+     "start": 64.215,
+     "end": 64.356
+    },
+    {
+     "text": "my",
+     "start": 64.416,
+     "end": 64.617
+    },
+    {
+     "text": "breath",
+     "start": 64.859,
+     "end": 65.202
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "Here beneath the moving heavens",
+   "start": 66.111,
+   "end": 68.424,
+   "words": [
+    {
+     "text": "Here",
+     "start": 66.111,
+     "end": 66.332
+    },
+    {
+     "text": "beneath",
+     "start": 66.352,
+     "end": 66.694
+    },
+    {
+     "text": "the",
+     "start": 66.734,
+     "end": 66.875
+    },
+    {
+     "text": "moving",
+     "start": 66.936,
+     "end": 67.579
+    },
+    {
+     "text": "heavens",
+     "start": 67.66,
+     "end": 68.424
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Intro - Intimate Baritone",
+   "text": "I remember who I am",
+   "start": 68.811,
+   "end": 70.236,
+   "words": [
+    {
+     "text": "I",
+     "start": 68.811,
+     "end": 68.951
+    },
+    {
+     "text": "remember",
+     "start": 68.972,
+     "end": 69.714
+    },
+    {
+     "text": "who",
+     "start": 69.834,
+     "end": 70.055
+    },
+    {
+     "text": "I",
+     "start": 70.075,
+     "end": 70.095
+    },
+    {
+     "text": "am",
+     "start": 70.196,
+     "end": 70.236
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Silver water, midnight blue",
+   "start": 75.016,
+   "end": 77.169,
+   "words": [
+    {
+     "text": "Silver",
+     "start": 75.016,
+     "end": 75.418
+    },
+    {
+     "text": "water,",
+     "start": 75.458,
+     "end": 75.821
+    },
+    {
+     "text": "midnight",
+     "start": 76.002,
+     "end": 76.767
+    },
+    {
+     "text": "blue",
+     "start": 76.787,
+     "end": 77.169
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Every wave becomes something new",
+   "start": 78.278,
+   "end": 80.151,
+   "words": [
+    {
+     "text": "Every",
+     "start": 78.278,
+     "end": 78.54
+    },
+    {
+     "text": "wave",
+     "start": 78.56,
+     "end": 78.782
+    },
+    {
+     "text": "becomes",
+     "start": 78.802,
+     "end": 79.265
+    },
+    {
+     "text": "something",
+     "start": 79.345,
+     "end": 80.07
+    },
+    {
+     "text": "new",
+     "start": 80.09,
+     "end": 80.151
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.8,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Through the window, far and wide",
+   "start": 81.199,
+   "end": 83.433,
+   "words": [
+    {
+     "text": "Through",
+     "start": 81.199,
+     "end": 81.521
+    },
+    {
+     "text": "the",
+     "start": 81.561,
+     "end": 81.642
+    },
+    {
+     "text": "window,",
+     "start": 81.702,
+     "end": 82.125
+    },
+    {
+     "text": "far",
+     "start": 82.225,
+     "end": 82.729
+    },
+    {
+     "text": "and",
+     "start": 82.809,
+     "end": 82.91
+    },
+    {
+     "text": "wide",
+     "start": 83.051,
+     "end": 83.433
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I can watch the changing tide",
+   "start": 84.482,
+   "end": 86.715,
+   "words": [
+    {
+     "text": "I",
+     "start": 84.482,
+     "end": 84.562
+    },
+    {
+     "text": "can",
+     "start": 84.582,
+     "end": 84.783
+    },
+    {
+     "text": "watch",
+     "start": 84.824,
+     "end": 85.125
+    },
+    {
+     "text": "the",
+     "start": 85.206,
+     "end": 85.286
+    },
+    {
+     "text": "changing",
+     "start": 85.367,
+     "end": 86.111
+    },
+    {
+     "text": "tide",
+     "start": 86.172,
+     "end": 86.715
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I can feel without surrender",
+   "start": 86.843,
+   "end": 88.976,
+   "words": [
+    {
+     "text": "I",
+     "start": 86.843,
+     "end": 86.923
+    },
+    {
+     "text": "can",
+     "start": 86.963,
+     "end": 87.145
+    },
+    {
+     "text": "feel",
+     "start": 87.245,
+     "end": 87.547
+    },
+    {
+     "text": "without",
+     "start": 87.587,
+     "end": 87.99
+    },
+    {
+     "text": "surrender",
+     "start": 88.07,
+     "end": 88.976
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I can bend without defeat",
+   "start": 89.965,
+   "end": 91.698,
+   "words": [
+    {
+     "text": "I",
+     "start": 89.965,
+     "end": 90.026
+    },
+    {
+     "text": "can",
+     "start": 90.066,
+     "end": 90.268
+    },
+    {
+     "text": "bend",
+     "start": 90.328,
+     "end": 90.61
+    },
+    {
+     "text": "without",
+     "start": 90.691,
+     "end": 91.174
+    },
+    {
+     "text": "defeat",
+     "start": 91.235,
+     "end": 91.698
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Every feeling has its moment",
+   "start": 93.078,
+   "end": 95.313,
+   "words": [
+    {
+     "text": "Every",
+     "start": 93.078,
+     "end": 93.32
+    },
+    {
+     "text": "feeling",
+     "start": 93.4,
+     "end": 93.964
+    },
+    {
+     "text": "has",
+     "start": 94.004,
+     "end": 94.185
+    },
+    {
+     "text": "its",
+     "start": 94.286,
+     "end": 94.407
+    },
+    {
+     "text": "moment",
+     "start": 94.568,
+     "end": 95.313
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Every moment moves through me",
+   "start": 95.959,
+   "end": 98.021,
+   "words": [
+    {
+     "text": "Every",
+     "start": 95.959,
+     "end": 96.259
+    },
+    {
+     "text": "moment",
+     "start": 96.279,
+     "end": 96.94
+    },
+    {
+     "text": "moves",
+     "start": 96.98,
+     "end": 97.4
+    },
+    {
+     "text": "through",
+     "start": 97.461,
+     "end": 97.841
+    },
+    {
+     "text": "me",
+     "start": 97.901,
+     "end": 98.021
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "My attention has a purpose",
+   "start": 99.007,
+   "end": 100.961,
+   "words": [
+    {
+     "text": "My",
+     "start": 99.007,
+     "end": 99.289
+    },
+    {
+     "text": "attention",
+     "start": 99.309,
+     "end": 100.014
+    },
+    {
+     "text": "has",
+     "start": 100.055,
+     "end": 100.236
+    },
+    {
+     "text": "a",
+     "start": 100.317,
+     "end": 100.337
+    },
+    {
+     "text": "purpose",
+     "start": 100.397,
+     "end": 100.961
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 1",
+   "text": "My intentions have a place",
+   "start": 102.131,
+   "end": 103.923,
+   "words": [
+    {
+     "text": "My",
+     "start": 102.131,
+     "end": 102.332
+    },
+    {
+     "text": "intentions",
+     "start": 102.393,
+     "end": 103.117
+    },
+    {
+     "text": "have",
+     "start": 103.158,
+     "end": 103.319
+    },
+    {
+     "text": "a",
+     "start": 103.379,
+     "end": 103.439
+    },
+    {
+     "text": "place",
+     "start": 103.48,
+     "end": 103.923
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I decide what I give time to",
+   "start": 104.755,
+   "end": 106.71,
+   "words": [
+    {
+     "text": "I",
+     "start": 104.755,
+     "end": 104.816
+    },
+    {
+     "text": "decide",
+     "start": 104.856,
+     "end": 105.259
+    },
+    {
+     "text": "what",
+     "start": 105.279,
+     "end": 105.501
+    },
+    {
+     "text": "I",
+     "start": 105.561,
+     "end": 105.682
+    },
+    {
+     "text": "give",
+     "start": 105.702,
+     "end": 105.924
+    },
+    {
+     "text": "time",
+     "start": 106.025,
+     "end": 106.569
+    },
+    {
+     "text": "to",
+     "start": 106.629,
+     "end": 106.71
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I determine my own pace",
+   "start": 108.479,
+   "end": 110.773,
+   "words": [
+    {
+     "text": "I",
+     "start": 108.479,
+     "end": 108.499
+    },
+    {
+     "text": "determine",
+     "start": 108.559,
+     "end": 109.425
+    },
+    {
+     "text": "my",
+     "start": 109.566,
+     "end": 109.968
+    },
+    {
+     "text": "own",
+     "start": 110.109,
+     "end": 110.25
+    },
+    {
+     "text": "pace",
+     "start": 110.31,
+     "end": 110.773
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Let the waters rise and fall",
+   "start": 110.317,
+   "end": 113.095,
+   "words": [
+    {
+     "text": "Let",
+     "start": 110.317,
+     "end": 111.102
+    },
+    {
+     "text": "the",
+     "start": 111.142,
+     "end": 111.243
+    },
+    {
+     "text": "waters",
+     "start": 111.303,
+     "end": 111.625
+    },
+    {
+     "text": "rise",
+     "start": 111.706,
+     "end": 112.531
+    },
+    {
+     "text": "and",
+     "start": 112.592,
+     "end": 112.732
+    },
+    {
+     "text": "fall",
+     "start": 112.813,
+     "end": 113.095
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I can stand and feel it all",
+   "start": 114.245,
+   "end": 116.197,
+   "words": [
+    {
+     "text": "I",
+     "start": 114.245,
+     "end": 114.285
+    },
+    {
+     "text": "can",
+     "start": 114.305,
+     "end": 114.365
+    },
+    {
+     "text": "stand",
+     "start": 114.386,
+     "end": 114.627
+    },
+    {
+     "text": "and",
+     "start": 114.687,
+     "end": 114.748
+    },
+    {
+     "text": "feel",
+     "start": 114.788,
+     "end": 115.613
+    },
+    {
+     "text": "it",
+     "start": 115.774,
+     "end": 116.016
+    },
+    {
+     "text": "all",
+     "start": 116.116,
+     "end": 116.197
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "With an open heart and steady hands",
+   "start": 117.166,
+   "end": 119.48,
+   "words": [
+    {
+     "text": "With",
+     "start": 117.166,
+     "end": 117.347
+    },
+    {
+     "text": "an",
+     "start": 117.427,
+     "end": 117.488
+    },
+    {
+     "text": "open",
+     "start": 117.629,
+     "end": 117.87
+    },
+    {
+     "text": "heart",
+     "start": 117.931,
+     "end": 118.313
+    },
+    {
+     "text": "and",
+     "start": 118.434,
+     "end": 118.595
+    },
+    {
+     "text": "steady",
+     "start": 118.635,
+     "end": 119.037
+    },
+    {
+     "text": "hands",
+     "start": 119.138,
+     "end": 119.48
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I choose the ground on which I stand",
+   "start": 119.225,
+   "end": 123.264,
+   "words": [
+    {
+     "text": "I",
+     "start": 119.225,
+     "end": 119.446
+    },
+    {
+     "text": "choose",
+     "start": 120.009,
+     "end": 120.431
+    },
+    {
+     "text": "the",
+     "start": 120.451,
+     "end": 120.572
+    },
+    {
+     "text": "ground",
+     "start": 120.632,
+     "end": 121.074
+    },
+    {
+     "text": "on",
+     "start": 121.235,
+     "end": 121.416
+    },
+    {
+     "text": "which",
+     "start": 121.476,
+     "end": 121.717
+    },
+    {
+     "text": "I",
+     "start": 122.239,
+     "end": 122.501
+    },
+    {
+     "text": "stand",
+     "start": 122.521,
+     "end": 123.264
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I belong to myself",
+   "start": 122.928,
+   "end": 124.843,
+   "words": [
+    {
+     "text": "I",
+     "start": 122.928,
+     "end": 123.533
+    },
+    {
+     "text": "belong",
+     "start": 123.573,
+     "end": 124.097
+    },
+    {
+     "text": "to",
+     "start": 124.158,
+     "end": 124.238
+    },
+    {
+     "text": "myself",
+     "start": 124.259,
+     "end": 124.843
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I belong to myself",
+   "start": 126.574,
+   "end": 127.905,
+   "words": [
+    {
+     "text": "I",
+     "start": 126.574,
+     "end": 126.635
+    },
+    {
+     "text": "belong",
+     "start": 126.675,
+     "end": 127.038
+    },
+    {
+     "text": "to",
+     "start": 127.078,
+     "end": 127.24
+    },
+    {
+     "text": "myself",
+     "start": 127.28,
+     "end": 127.905
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "Through the silence, through the sound",
+   "start": 129.355,
+   "end": 131.129,
+   "words": [
+    {
+     "text": "Through",
+     "start": 129.355,
+     "end": 129.576
+    },
+    {
+     "text": "the",
+     "start": 129.597,
+     "end": 129.657
+    },
+    {
+     "text": "silence,",
+     "start": 129.738,
+     "end": 130.322
+    },
+    {
+     "text": "through",
+     "start": 130.363,
+     "end": 130.564
+    },
+    {
+     "text": "the",
+     "start": 130.584,
+     "end": 130.665
+    },
+    {
+     "text": "sound",
+     "start": 130.726,
+     "end": 131.129
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.5,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I am here, I am grounded",
+   "start": 132.058,
+   "end": 133.669,
+   "words": [
+    {
+     "text": "I",
+     "start": 132.058,
+     "end": 132.139
+    },
+    {
+     "text": "am",
+     "start": 132.219,
+     "end": 132.3
+    },
+    {
+     "text": "here,",
+     "start": 132.34,
+     "end": 132.723
+    },
+    {
+     "text": "I",
+     "start": 132.844,
+     "end": 132.904
+    },
+    {
+     "text": "am",
+     "start": 132.964,
+     "end": 133.065
+    },
+    {
+     "text": "grounded",
+     "start": 133.166,
+     "end": 133.669
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "My mind is my own",
+   "start": 134.859,
+   "end": 136.89,
+   "words": [
+    {
+     "text": "My",
+     "start": 134.859,
+     "end": 135.221
+    },
+    {
+     "text": "mind",
+     "start": 135.241,
+     "end": 135.804
+    },
+    {
+     "text": "is",
+     "start": 135.885,
+     "end": 136.005
+    },
+    {
+     "text": "my",
+     "start": 136.025,
+     "end": 136.247
+    },
+    {
+     "text": "own",
+     "start": 136.79,
+     "end": 136.89
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "My time is my own",
+   "start": 137.98,
+   "end": 141.137,
+   "words": [
+    {
+     "text": "My",
+     "start": 137.98,
+     "end": 138.201
+    },
+    {
+     "text": "time",
+     "start": 138.302,
+     "end": 138.986
+    },
+    {
+     "text": "is",
+     "start": 139.006,
+     "end": 139.106
+    },
+    {
+     "text": "my",
+     "start": 139.127,
+     "end": 139.368
+    },
+    {
+     "text": "own",
+     "start": 139.83,
+     "end": 141.137
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "My choices are mine to make",
+   "start": 141.082,
+   "end": 143.496,
+   "words": [
+    {
+     "text": "My",
+     "start": 141.082,
+     "end": 141.323
+    },
+    {
+     "text": "choices",
+     "start": 141.404,
+     "end": 142.088
+    },
+    {
+     "text": "are",
+     "start": 142.249,
+     "end": 142.369
+    },
+    {
+     "text": "mine",
+     "start": 142.45,
+     "end": 142.993
+    },
+    {
+     "text": "to",
+     "start": 143.013,
+     "end": 143.215
+    },
+    {
+     "text": "make",
+     "start": 143.235,
+     "end": 143.496
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I am steady",
+   "start": 148.208,
+   "end": 148.975,
+   "words": [
+    {
+     "text": "I",
+     "start": 148.208,
+     "end": 148.288
+    },
+    {
+     "text": "am",
+     "start": 148.41,
+     "end": 148.511
+    },
+    {
+     "text": "steady",
+     "start": 148.591,
+     "end": 148.975
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I am present",
+   "start": 148.967,
+   "end": 149.836,
+   "words": [
+    {
+     "text": "I",
+     "start": 148.967,
+     "end": 149.027
+    },
+    {
+     "text": "am",
+     "start": 149.209,
+     "end": 149.33
+    },
+    {
+     "text": "present",
+     "start": 149.411,
+     "end": 149.836
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I am free to choose my way",
+   "start": 149.544,
+   "end": 151.719,
+   "words": [
+    {
+     "text": "I",
+     "start": 149.544,
+     "end": 149.887
+    },
+    {
+     "text": "am",
+     "start": 149.967,
+     "end": 150.088
+    },
+    {
+     "text": "free",
+     "start": 150.209,
+     "end": 150.591
+    },
+    {
+     "text": "to",
+     "start": 150.632,
+     "end": 150.712
+    },
+    {
+     "text": "choose",
+     "start": 150.773,
+     "end": 151.115
+    },
+    {
+     "text": "my",
+     "start": 151.195,
+     "end": 151.518
+    },
+    {
+     "text": "way",
+     "start": 151.578,
+     "end": 151.719
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "Sovereign",
+   "start": 152.13,
+   "end": 153.018,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 152.13,
+     "end": 153.018
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "Sovereign",
+   "start": 153.669,
+   "end": 155.442,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 153.669,
+     "end": 155.442
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Deep Melodic Expansion",
+   "text": "I belong to myself",
+   "start": 159.808,
+   "end": 161.019,
+   "words": [
+    {
+     "text": "I",
+     "start": 159.808,
+     "end": 159.969
+    },
+    {
+     "text": "belong",
+     "start": 159.989,
+     "end": 160.151
+    },
+    {
+     "text": "to",
+     "start": 160.191,
+     "end": 160.736
+    },
+    {
+     "text": "myself",
+     "start": 160.777,
+     "end": 161.019
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "There is strength in my reflection",
+   "start": 198.579,
+   "end": 200.27,
+   "words": [
+    {
+     "text": "There",
+     "start": 198.579,
+     "end": 198.78
+    },
+    {
+     "text": "is",
+     "start": 198.82,
+     "end": 198.901
+    },
+    {
+     "text": "strength",
+     "start": 198.941,
+     "end": 199.364
+    },
+    {
+     "text": "in",
+     "start": 199.444,
+     "end": 199.525
+    },
+    {
+     "text": "my",
+     "start": 199.585,
+     "end": 199.746
+    },
+    {
+     "text": "reflection",
+     "start": 199.787,
+     "end": 200.27
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "There is wisdom in restraint",
+   "start": 201.68,
+   "end": 203.312,
+   "words": [
+    {
+     "text": "There",
+     "start": 201.68,
+     "end": 201.882
+    },
+    {
+     "text": "is",
+     "start": 201.962,
+     "end": 202.063
+    },
+    {
+     "text": "wisdom",
+     "start": 202.103,
+     "end": 202.627
+    },
+    {
+     "text": "in",
+     "start": 202.727,
+     "end": 202.808
+    },
+    {
+     "text": "restraint",
+     "start": 202.848,
+     "end": 203.312
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I can listen to another",
+   "start": 204.882,
+   "end": 206.473,
+   "words": [
+    {
+     "text": "I",
+     "start": 204.882,
+     "end": 204.942
+    },
+    {
+     "text": "can",
+     "start": 204.963,
+     "end": 205.144
+    },
+    {
+     "text": "listen",
+     "start": 205.204,
+     "end": 205.728
+    },
+    {
+     "text": "to",
+     "start": 205.768,
+     "end": 205.929
+    },
+    {
+     "text": "another",
+     "start": 206.03,
+     "end": 206.473
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Without giving myself away",
+   "start": 207.523,
+   "end": 209.496,
+   "words": [
+    {
+     "text": "Without",
+     "start": 207.523,
+     "end": 207.905
+    },
+    {
+     "text": "giving",
+     "start": 207.946,
+     "end": 208.288
+    },
+    {
+     "text": "myself",
+     "start": 208.348,
+     "end": 209.053
+    },
+    {
+     "text": "away",
+     "start": 209.274,
+     "end": 209.496
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I can question my conclusions",
+   "start": 211.116,
+   "end": 213.208,
+   "words": [
+    {
+     "text": "I",
+     "start": 211.116,
+     "end": 211.176
+    },
+    {
+     "text": "can",
+     "start": 211.196,
+     "end": 211.337
+    },
+    {
+     "text": "question",
+     "start": 211.397,
+     "end": 211.941
+    },
+    {
+     "text": "my",
+     "start": 212.001,
+     "end": 212.162
+    },
+    {
+     "text": "conclusions",
+     "start": 212.182,
+     "end": 213.208
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I can change what I believe",
+   "start": 214.217,
+   "end": 216.611,
+   "words": [
+    {
+     "text": "I",
+     "start": 214.217,
+     "end": 214.257
+    },
+    {
+     "text": "can",
+     "start": 214.317,
+     "end": 214.478
+    },
+    {
+     "text": "change",
+     "start": 214.518,
+     "end": 214.901
+    },
+    {
+     "text": "what",
+     "start": 214.921,
+     "end": 215.142
+    },
+    {
+     "text": "I",
+     "start": 215.202,
+     "end": 215.283
+    },
+    {
+     "text": "believe",
+     "start": 215.323,
+     "end": 216.611
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Every truth I come to recognize",
+   "start": 216.295,
+   "end": 218.648,
+   "words": [
+    {
+     "text": "Every",
+     "start": 216.295,
+     "end": 216.798
+    },
+    {
+     "text": "truth",
+     "start": 216.838,
+     "end": 217.24
+    },
+    {
+     "text": "I",
+     "start": 217.341,
+     "end": 217.441
+    },
+    {
+     "text": "come",
+     "start": 217.461,
+     "end": 217.642
+    },
+    {
+     "text": "to",
+     "start": 217.662,
+     "end": 217.803
+    },
+    {
+     "text": "recognize",
+     "start": 217.864,
+     "end": 218.648
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Is another chance to grow",
+   "start": 219.077,
+   "end": 220.808,
+   "words": [
+    {
+     "text": "Is",
+     "start": 219.077,
+     "end": 219.198
+    },
+    {
+     "text": "another",
+     "start": 219.278,
+     "end": 219.721
+    },
+    {
+     "text": "chance",
+     "start": 219.761,
+     "end": 220.325
+    },
+    {
+     "text": "to",
+     "start": 220.365,
+     "end": 220.506
+    },
+    {
+     "text": "grow",
+     "start": 220.566,
+     "end": 220.808
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I trust the mind that I am building",
+   "start": 221.917,
+   "end": 224.05,
+   "words": [
+    {
+     "text": "I",
+     "start": 221.917,
+     "end": 221.998
+    },
+    {
+     "text": "trust",
+     "start": 222.038,
+     "end": 222.259
+    },
+    {
+     "text": "the",
+     "start": 222.28,
+     "end": 222.4
+    },
+    {
+     "text": "mind",
+     "start": 222.481,
+     "end": 222.883
+    },
+    {
+     "text": "that",
+     "start": 222.923,
+     "end": 223.104
+    },
+    {
+     "text": "I",
+     "start": 223.386,
+     "end": 223.466
+    },
+    {
+     "text": "am",
+     "start": 223.547,
+     "end": 223.627
+    },
+    {
+     "text": "building",
+     "start": 223.688,
+     "end": 224.05
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I trust the work that I have done",
+   "start": 225.058,
+   "end": 227.011,
+   "words": [
+    {
+     "text": "I",
+     "start": 225.058,
+     "end": 225.139
+    },
+    {
+     "text": "trust",
+     "start": 225.179,
+     "end": 225.38
+    },
+    {
+     "text": "the",
+     "start": 225.441,
+     "end": 225.541
+    },
+    {
+     "text": "work",
+     "start": 225.602,
+     "end": 225.883
+    },
+    {
+     "text": "that",
+     "start": 225.984,
+     "end": 226.226
+    },
+    {
+     "text": "I",
+     "start": 226.246,
+     "end": 226.266
+    },
+    {
+     "text": "have",
+     "start": 226.608,
+     "end": 226.749
+    },
+    {
+     "text": "done",
+     "start": 226.789,
+     "end": 227.011
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I can navigate uncertainty",
+   "start": 228.178,
+   "end": 230.17,
+   "words": [
+    {
+     "text": "I",
+     "start": 228.178,
+     "end": 228.279
+    },
+    {
+     "text": "can",
+     "start": 228.299,
+     "end": 228.5
+    },
+    {
+     "text": "navigate",
+     "start": 228.561,
+     "end": 229.325
+    },
+    {
+     "text": "uncertainty",
+     "start": 229.386,
+     "end": 230.17
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Without needing every answer",
+   "start": 231.239,
+   "end": 233.192,
+   "words": [
+    {
+     "text": "Without",
+     "start": 231.239,
+     "end": 231.642
+    },
+    {
+     "text": "needing",
+     "start": 231.662,
+     "end": 232.225
+    },
+    {
+     "text": "every",
+     "start": 232.306,
+     "end": 232.668
+    },
+    {
+     "text": "answer",
+     "start": 232.809,
+     "end": 233.192
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I give myself permission",
+   "start": 234.498,
+   "end": 236.872,
+   "words": [
+    {
+     "text": "I",
+     "start": 234.498,
+     "end": 234.619
+    },
+    {
+     "text": "give",
+     "start": 234.719,
+     "end": 235.041
+    },
+    {
+     "text": "myself",
+     "start": 235.162,
+     "end": 235.765
+    },
+    {
+     "text": "permission",
+     "start": 235.886,
+     "end": 236.872
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.75,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "To begin again today",
+   "start": 237.421,
+   "end": 239.273,
+   "words": [
+    {
+     "text": "To",
+     "start": 237.421,
+     "end": 237.642
+    },
+    {
+     "text": "begin",
+     "start": 237.683,
+     "end": 238.287
+    },
+    {
+     "text": "again",
+     "start": 238.367,
+     "end": 238.85
+    },
+    {
+     "text": "today",
+     "start": 238.87,
+     "end": 239.273
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I can carry what has shaped me",
+   "start": 240.661,
+   "end": 242.493,
+   "words": [
+    {
+     "text": "I",
+     "start": 240.661,
+     "end": 240.721
+    },
+    {
+     "text": "can",
+     "start": 240.762,
+     "end": 240.923
+    },
+    {
+     "text": "carry",
+     "start": 240.963,
+     "end": 241.506
+    },
+    {
+     "text": "what",
+     "start": 241.547,
+     "end": 241.748
+    },
+    {
+     "text": "has",
+     "start": 241.788,
+     "end": 241.869
+    },
+    {
+     "text": "shaped",
+     "start": 241.929,
+     "end": 242.312
+    },
+    {
+     "text": "me",
+     "start": 242.352,
+     "end": 242.493
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "And still choose another way",
+   "start": 242.479,
+   "end": 246.032,
+   "words": [
+    {
+     "text": "And",
+     "start": 242.479,
+     "end": 243.161
+    },
+    {
+     "text": "still",
+     "start": 243.181,
+     "end": 243.723
+    },
+    {
+     "text": "choose",
+     "start": 243.824,
+     "end": 244.466
+    },
+    {
+     "text": "another",
+     "start": 244.807,
+     "end": 245.851
+    },
+    {
+     "text": "way",
+     "start": 245.891,
+     "end": 246.032
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Let the waters rise and fall",
+   "start": 247.743,
+   "end": 249.957,
+   "words": [
+    {
+     "text": "Let",
+     "start": 247.743,
+     "end": 247.884
+    },
+    {
+     "text": "the",
+     "start": 247.945,
+     "end": 248.106
+    },
+    {
+     "text": "waters",
+     "start": 248.146,
+     "end": 248.508
+    },
+    {
+     "text": "rise",
+     "start": 248.548,
+     "end": 248.729
+    },
+    {
+     "text": "and",
+     "start": 249.474,
+     "end": 249.655
+    },
+    {
+     "text": "fall",
+     "start": 249.716,
+     "end": 249.957
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I can stand and feel it all",
+   "start": 250.946,
+   "end": 252.958,
+   "words": [
+    {
+     "text": "I",
+     "start": 250.946,
+     "end": 251.026
+    },
+    {
+     "text": "can",
+     "start": 251.046,
+     "end": 251.187
+    },
+    {
+     "text": "stand",
+     "start": 251.228,
+     "end": 251.509
+    },
+    {
+     "text": "and",
+     "start": 251.55,
+     "end": 251.61
+    },
+    {
+     "text": "feel",
+     "start": 251.67,
+     "end": 252.435
+    },
+    {
+     "text": "it",
+     "start": 252.697,
+     "end": 252.757
+    },
+    {
+     "text": "all",
+     "start": 252.838,
+     "end": 252.958
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "With an open heart and steady hands",
+   "start": 254.007,
+   "end": 256.32,
+   "words": [
+    {
+     "text": "With",
+     "start": 254.007,
+     "end": 254.228
+    },
+    {
+     "text": "an",
+     "start": 254.288,
+     "end": 254.369
+    },
+    {
+     "text": "open",
+     "start": 254.489,
+     "end": 254.731
+    },
+    {
+     "text": "heart",
+     "start": 254.791,
+     "end": 255.375
+    },
+    {
+     "text": "and",
+     "start": 255.435,
+     "end": 255.516
+    },
+    {
+     "text": "steady",
+     "start": 255.536,
+     "end": 255.918
+    },
+    {
+     "text": "hands",
+     "start": 255.978,
+     "end": 256.32
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "I choose the ground on which I stand",
+   "start": 256.105,
+   "end": 260.406,
+   "words": [
+    {
+     "text": "I",
+     "start": 256.105,
+     "end": 256.327
+    },
+    {
+     "text": "choose",
+     "start": 256.347,
+     "end": 257.291
+    },
+    {
+     "text": "the",
+     "start": 257.331,
+     "end": 257.432
+    },
+    {
+     "text": "ground",
+     "start": 257.472,
+     "end": 257.914
+    },
+    {
+     "text": "on",
+     "start": 257.934,
+     "end": 257.974
+    },
+    {
+     "text": "which",
+     "start": 258.296,
+     "end": 258.537
+    },
+    {
+     "text": "I",
+     "start": 259.099,
+     "end": 259.28
+    },
+    {
+     "text": "stand",
+     "start": 259.341,
+     "end": 260.406
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I belong to myself",
+   "start": 260.312,
+   "end": 261.404,
+   "words": [
+    {
+     "text": "I",
+     "start": 260.312,
+     "end": 260.413
+    },
+    {
+     "text": "belong",
+     "start": 260.454,
+     "end": 260.818
+    },
+    {
+     "text": "to",
+     "start": 260.838,
+     "end": 260.979
+    },
+    {
+     "text": "myself",
+     "start": 261.02,
+     "end": 261.404
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.75,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I belong to myself",
+   "start": 263.273,
+   "end": 264.668,
+   "words": [
+    {
+     "text": "I",
+     "start": 263.273,
+     "end": 263.354
+    },
+    {
+     "text": "belong",
+     "start": 263.536,
+     "end": 263.94
+    },
+    {
+     "text": "to",
+     "start": 263.96,
+     "end": 264.102
+    },
+    {
+     "text": "myself",
+     "start": 264.142,
+     "end": 264.668
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.75,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "Through the silence, through the sound",
+   "start": 266.22,
+   "end": 268.014,
+   "words": [
+    {
+     "text": "Through",
+     "start": 266.22,
+     "end": 266.442
+    },
+    {
+     "text": "the",
+     "start": 266.462,
+     "end": 266.523
+    },
+    {
+     "text": "silence,",
+     "start": 266.603,
+     "end": 267.188
+    },
+    {
+     "text": "through",
+     "start": 267.228,
+     "end": 267.409
+    },
+    {
+     "text": "the",
+     "start": 267.449,
+     "end": 267.55
+    },
+    {
+     "text": "sound",
+     "start": 267.59,
+     "end": 268.014
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I am here, I am grounded",
+   "start": 268.921,
+   "end": 270.53,
+   "words": [
+    {
+     "text": "I",
+     "start": 268.921,
+     "end": 268.981
+    },
+    {
+     "text": "am",
+     "start": 269.042,
+     "end": 269.142
+    },
+    {
+     "text": "here,",
+     "start": 269.182,
+     "end": 269.564
+    },
+    {
+     "text": "I",
+     "start": 269.705,
+     "end": 269.786
+    },
+    {
+     "text": "am",
+     "start": 269.826,
+     "end": 269.906
+    },
+    {
+     "text": "grounded",
+     "start": 269.967,
+     "end": 270.53
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "My mind is my own",
+   "start": 271.881,
+   "end": 274.058,
+   "words": [
+    {
+     "text": "My",
+     "start": 271.881,
+     "end": 272.083
+    },
+    {
+     "text": "mind",
+     "start": 272.163,
+     "end": 272.546
+    },
+    {
+     "text": "is",
+     "start": 272.99,
+     "end": 273.413
+    },
+    {
+     "text": "my",
+     "start": 273.474,
+     "end": 273.897
+    },
+    {
+     "text": "own",
+     "start": 273.998,
+     "end": 274.058
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "My time is my own",
+   "start": 274.426,
+   "end": 275.658,
+   "words": [
+    {
+     "text": "My",
+     "start": 274.426,
+     "end": 274.608
+    },
+    {
+     "text": "time",
+     "start": 274.648,
+     "end": 274.85
+    },
+    {
+     "text": "is",
+     "start": 274.911,
+     "end": 274.972
+    },
+    {
+     "text": "my",
+     "start": 275.012,
+     "end": 275.436
+    },
+    {
+     "text": "own",
+     "start": 275.557,
+     "end": 275.658
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.8,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "My choices are mine to make",
+   "start": 275.285,
+   "end": 278.002,
+   "words": [
+    {
+     "text": "My",
+     "start": 275.285,
+     "end": 275.405
+    },
+    {
+     "text": "choices",
+     "start": 275.546,
+     "end": 276.593
+    },
+    {
+     "text": "are",
+     "start": 276.774,
+     "end": 276.915
+    },
+    {
+     "text": "mine",
+     "start": 276.995,
+     "end": 277.498
+    },
+    {
+     "text": "to",
+     "start": 277.519,
+     "end": 277.72
+    },
+    {
+     "text": "make",
+     "start": 277.74,
+     "end": 278.002
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I am steady",
+   "start": 278.833,
+   "end": 279.621,
+   "words": [
+    {
+     "text": "I",
+     "start": 278.833,
+     "end": 278.913
+    },
+    {
+     "text": "am",
+     "start": 279.014,
+     "end": 279.115
+    },
+    {
+     "text": "steady",
+     "start": 279.196,
+     "end": 279.621
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I am present",
+   "start": 279.835,
+   "end": 280.461,
+   "words": [
+    {
+     "text": "I",
+     "start": 279.835,
+     "end": 279.895
+    },
+    {
+     "text": "am",
+     "start": 279.936,
+     "end": 279.997
+    },
+    {
+     "text": "present",
+     "start": 280.057,
+     "end": 280.461
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I am free to choose my way",
+   "start": 280.351,
+   "end": 282.365,
+   "words": [
+    {
+     "text": "I",
+     "start": 280.351,
+     "end": 280.471
+    },
+    {
+     "text": "am",
+     "start": 280.592,
+     "end": 280.733
+    },
+    {
+     "text": "free",
+     "start": 280.834,
+     "end": 281.217
+    },
+    {
+     "text": "to",
+     "start": 281.237,
+     "end": 281.358
+    },
+    {
+     "text": "choose",
+     "start": 281.398,
+     "end": 281.761
+    },
+    {
+     "text": "my",
+     "start": 281.821,
+     "end": 282.083
+    },
+    {
+     "text": "way",
+     "start": 282.163,
+     "end": 282.365
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "Sovereign",
+   "start": 282.365,
+   "end": 283.915,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 282.365,
+     "end": 283.915,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "Sovereign",
+   "start": 293.048,
+   "end": 294.598,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 293.048,
+     "end": 294.598,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus - Expansive Harmonies",
+   "text": "I belong to myself",
+   "start": 303.732,
+   "end": 304.833,
+   "words": [
+    {
+     "text": "I",
+     "start": 303.732,
+     "end": 303.772
+    },
+    {
+     "text": "belong",
+     "start": 303.792,
+     "end": 303.912
+    },
+    {
+     "text": "to",
+     "start": 303.972,
+     "end": 304.213
+    },
+    {
+     "text": "myself",
+     "start": 304.273,
+     "end": 304.833
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "When I feel the pressure rising",
+   "start": 312.103,
+   "end": 313.897,
+   "words": [
+    {
+     "text": "When",
+     "start": 312.103,
+     "end": 312.304
+    },
+    {
+     "text": "I",
+     "start": 312.385,
+     "end": 312.445
+    },
+    {
+     "text": "feel",
+     "start": 312.486,
+     "end": 312.808
+    },
+    {
+     "text": "the",
+     "start": 312.869,
+     "end": 313.03
+    },
+    {
+     "text": "pressure",
+     "start": 313.07,
+     "end": 313.494
+    },
+    {
+     "text": "rising",
+     "start": 313.514,
+     "end": 313.897
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can give myself a moment",
+   "start": 315.308,
+   "end": 317.142,
+   "words": [
+    {
+     "text": "I",
+     "start": 315.308,
+     "end": 315.369
+    },
+    {
+     "text": "can",
+     "start": 315.389,
+     "end": 315.59
+    },
+    {
+     "text": "give",
+     "start": 315.611,
+     "end": 315.913
+    },
+    {
+     "text": "myself",
+     "start": 315.993,
+     "end": 316.416
+    },
+    {
+     "text": "a",
+     "start": 316.457,
+     "end": 316.517
+    },
+    {
+     "text": "moment",
+     "start": 316.598,
+     "end": 317.142
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "When the noise demands an answer",
+   "start": 318.311,
+   "end": 320.205,
+   "words": [
+    {
+     "text": "When",
+     "start": 318.311,
+     "end": 318.513
+    },
+    {
+     "text": "the",
+     "start": 318.533,
+     "end": 318.593
+    },
+    {
+     "text": "noise",
+     "start": 318.714,
+     "end": 319.097
+    },
+    {
+     "text": "demands",
+     "start": 319.137,
+     "end": 319.54
+    },
+    {
+     "text": "an",
+     "start": 319.58,
+     "end": 319.701
+    },
+    {
+     "text": "answer",
+     "start": 319.903,
+     "end": 320.205
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can listen before speaking",
+   "start": 321.489,
+   "end": 323.582,
+   "words": [
+    {
+     "text": "I",
+     "start": 321.489,
+     "end": 321.569
+    },
+    {
+     "text": "can",
+     "start": 321.609,
+     "end": 321.77
+    },
+    {
+     "text": "listen",
+     "start": 321.831,
+     "end": 322.374
+    },
+    {
+     "text": "before",
+     "start": 322.414,
+     "end": 322.917
+    },
+    {
+     "text": "speaking",
+     "start": 322.938,
+     "end": 323.582
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can offer love with boundaries",
+   "start": 324.611,
+   "end": 326.584,
+   "words": [
+    {
+     "text": "I",
+     "start": 324.611,
+     "end": 324.671
+    },
+    {
+     "text": "can",
+     "start": 324.691,
+     "end": 324.953
+    },
+    {
+     "text": "offer",
+     "start": 325.054,
+     "end": 325.436
+    },
+    {
+     "text": "love",
+     "start": 325.497,
+     "end": 325.698
+    },
+    {
+     "text": "with",
+     "start": 325.738,
+     "end": 325.839
+    },
+    {
+     "text": "boundaries",
+     "start": 325.919,
+     "end": 326.584
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can hear the word no",
+   "start": 327.732,
+   "end": 328.98,
+   "words": [
+    {
+     "text": "I",
+     "start": 327.732,
+     "end": 327.792
+    },
+    {
+     "text": "can",
+     "start": 327.813,
+     "end": 327.974
+    },
+    {
+     "text": "hear",
+     "start": 328.034,
+     "end": 328.376
+    },
+    {
+     "text": "the",
+     "start": 328.417,
+     "end": 328.537
+    },
+    {
+     "text": "word",
+     "start": 328.598,
+     "end": 328.92
+    },
+    {
+     "text": "no",
+     "start": 328.94,
+     "end": 328.98
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can honor my commitments",
+   "start": 330.834,
+   "end": 332.486,
+   "words": [
+    {
+     "text": "I",
+     "start": 330.834,
+     "end": 330.895
+    },
+    {
+     "text": "can",
+     "start": 330.935,
+     "end": 331.096
+    },
+    {
+     "text": "honor",
+     "start": 331.177,
+     "end": 331.68
+    },
+    {
+     "text": "my",
+     "start": 331.72,
+     "end": 331.882
+    },
+    {
+     "text": "commitments",
+     "start": 331.902,
+     "end": 332.486
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I can recognize when to let go",
+   "start": 332.172,
+   "end": 335.468,
+   "words": [
+    {
+     "text": "I",
+     "start": 332.172,
+     "end": 332.252
+    },
+    {
+     "text": "can",
+     "start": 332.453,
+     "end": 332.835
+    },
+    {
+     "text": "recognize",
+     "start": 332.896,
+     "end": 333.941
+    },
+    {
+     "text": "when",
+     "start": 334.021,
+     "end": 334.383
+    },
+    {
+     "text": "to",
+     "start": 334.443,
+     "end": 334.765
+    },
+    {
+     "text": "let",
+     "start": 334.825,
+     "end": 335.086
+    },
+    {
+     "text": "go",
+     "start": 335.187,
+     "end": 335.468
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "I need no audience to become",
+   "start": 335.433,
+   "end": 338.61,
+   "words": [
+    {
+     "text": "I",
+     "start": 335.433,
+     "end": 335.574
+    },
+    {
+     "text": "need",
+     "start": 335.916,
+     "end": 336.278
+    },
+    {
+     "text": "no",
+     "start": 336.358,
+     "end": 336.74
+    },
+    {
+     "text": "audience",
+     "start": 336.881,
+     "end": 337.404
+    },
+    {
+     "text": "to",
+     "start": 337.504,
+     "end": 337.886
+    },
+    {
+     "text": "become",
+     "start": 337.927,
+     "end": 338.61
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "The person I intend to be",
+   "start": 338.718,
+   "end": 340.55,
+   "words": [
+    {
+     "text": "The",
+     "start": 338.718,
+     "end": 338.839
+    },
+    {
+     "text": "person",
+     "start": 338.879,
+     "end": 339.483
+    },
+    {
+     "text": "I",
+     "start": 339.624,
+     "end": 339.684
+    },
+    {
+     "text": "intend",
+     "start": 339.745,
+     "end": 340.208
+    },
+    {
+     "text": "to",
+     "start": 340.228,
+     "end": 340.429
+    },
+    {
+     "text": "be",
+     "start": 340.449,
+     "end": 340.55
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "Every quiet act of discipline",
+   "start": 341.538,
+   "end": 343.972,
+   "words": [
+    {
+     "text": "Every",
+     "start": 341.538,
+     "end": 341.82
+    },
+    {
+     "text": "quiet",
+     "start": 341.921,
+     "end": 342.584
+    },
+    {
+     "text": "act",
+     "start": 342.685,
+     "end": 342.846
+    },
+    {
+     "text": "of",
+     "start": 342.926,
+     "end": 343.067
+    },
+    {
+     "text": "discipline",
+     "start": 343.168,
+     "end": 343.972
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge - Minimal Piano and Vocal",
+   "text": "Builds a deeper trust in me",
+   "start": 344.48,
+   "end": 346.774,
+   "words": [
+    {
+     "text": "Builds",
+     "start": 344.48,
+     "end": 344.882
+    },
+    {
+     "text": "a",
+     "start": 344.983,
+     "end": 345.023
+    },
+    {
+     "text": "deeper",
+     "start": 345.083,
+     "end": 345.707
+    },
+    {
+     "text": "trust",
+     "start": 345.788,
+     "end": 346.17
+    },
+    {
+     "text": "in",
+     "start": 346.391,
+     "end": 346.532
+    },
+    {
+     "text": "me",
+     "start": 346.613,
+     "end": 346.774
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I direct my attention",
+   "start": 347.302,
+   "end": 348.934,
+   "words": [
+    {
+     "text": "I",
+     "start": 347.302,
+     "end": 347.383
+    },
+    {
+     "text": "direct",
+     "start": 347.403,
+     "end": 347.846
+    },
+    {
+     "text": "my",
+     "start": 347.967,
+     "end": 348.209
+    },
+    {
+     "text": "attention",
+     "start": 348.269,
+     "end": 348.934
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I return when it wanders",
+   "start": 350.183,
+   "end": 352.177,
+   "words": [
+    {
+     "text": "I",
+     "start": 350.183,
+     "end": 350.223
+    },
+    {
+     "text": "return",
+     "start": 350.264,
+     "end": 351.009
+    },
+    {
+     "text": "when",
+     "start": 351.049,
+     "end": 351.25
+    },
+    {
+     "text": "it",
+     "start": 351.351,
+     "end": 351.412
+    },
+    {
+     "text": "wanders",
+     "start": 351.452,
+     "end": 352.177
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I choose my response",
+   "start": 353.286,
+   "end": 355.199,
+   "words": [
+    {
+     "text": "I",
+     "start": 353.286,
+     "end": 353.467
+    },
+    {
+     "text": "choose",
+     "start": 353.548,
+     "end": 353.93
+    },
+    {
+     "text": "my",
+     "start": 353.991,
+     "end": 354.172
+    },
+    {
+     "text": "response",
+     "start": 354.313,
+     "end": 355.199
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I act with intention",
+   "start": 356.568,
+   "end": 357.877,
+   "words": [
+    {
+     "text": "I",
+     "start": 356.568,
+     "end": 356.669
+    },
+    {
+     "text": "act",
+     "start": 356.81,
+     "end": 356.971
+    },
+    {
+     "text": "with",
+     "start": 357.051,
+     "end": 357.374
+    },
+    {
+     "text": "intention",
+     "start": 357.414,
+     "end": 357.877
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I respect my emotions",
+   "start": 359.49,
+   "end": 361.424,
+   "words": [
+    {
+     "text": "I",
+     "start": 359.49,
+     "end": 359.611
+    },
+    {
+     "text": "respect",
+     "start": 359.631,
+     "end": 359.994
+    },
+    {
+     "text": "my",
+     "start": 360.094,
+     "end": 360.537
+    },
+    {
+     "text": "emotions",
+     "start": 360.638,
+     "end": 361.424
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I examine my thoughts",
+   "start": 362.592,
+   "end": 364.466,
+   "words": [
+    {
+     "text": "I",
+     "start": 362.592,
+     "end": 362.673
+    },
+    {
+     "text": "examine",
+     "start": 362.733,
+     "end": 363.398
+    },
+    {
+     "text": "my",
+     "start": 363.458,
+     "end": 363.66
+    },
+    {
+     "text": "thoughts",
+     "start": 363.801,
+     "end": 364.466
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I protect what matters",
+   "start": 365.595,
+   "end": 367.488,
+   "words": [
+    {
+     "text": "I",
+     "start": 365.595,
+     "end": 365.695
+    },
+    {
+     "text": "protect",
+     "start": 365.736,
+     "end": 365.937
+    },
+    {
+     "text": "what",
+     "start": 365.977,
+     "end": 366.179
+    },
+    {
+     "text": "matters",
+     "start": 366.239,
+     "end": 367.488
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I learn from my faults",
+   "start": 368.898,
+   "end": 370.75,
+   "words": [
+    {
+     "text": "I",
+     "start": 368.898,
+     "end": 369.018
+    },
+    {
+     "text": "learn",
+     "start": 369.039,
+     "end": 369.26
+    },
+    {
+     "text": "from",
+     "start": 369.401,
+     "end": 369.582
+    },
+    {
+     "text": "my",
+     "start": 369.663,
+     "end": 369.884
+    },
+    {
+     "text": "faults",
+     "start": 369.985,
+     "end": 370.75
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I speak with clarity",
+   "start": 371.178,
+   "end": 373.09,
+   "words": [
+    {
+     "text": "I",
+     "start": 371.178,
+     "end": 371.299
+    },
+    {
+     "text": "speak",
+     "start": 371.319,
+     "end": 371.863
+    },
+    {
+     "text": "with",
+     "start": 371.943,
+     "end": 372.124
+    },
+    {
+     "text": "clarity",
+     "start": 372.265,
+     "end": 373.09
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I listen with care",
+   "start": 374.502,
+   "end": 375.872,
+   "words": [
+    {
+     "text": "I",
+     "start": 374.502,
+     "end": 374.582
+    },
+    {
+     "text": "listen",
+     "start": 374.623,
+     "end": 375.006
+    },
+    {
+     "text": "with",
+     "start": 375.026,
+     "end": 375.288
+    },
+    {
+     "text": "care",
+     "start": 375.348,
+     "end": 375.872
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I make room for rest",
+   "start": 377.203,
+   "end": 379.157,
+   "words": [
+    {
+     "text": "I",
+     "start": 377.203,
+     "end": 377.304
+    },
+    {
+     "text": "make",
+     "start": 377.344,
+     "end": 377.526
+    },
+    {
+     "text": "room",
+     "start": 377.687,
+     "end": 378.19
+    },
+    {
+     "text": "for",
+     "start": 378.271,
+     "end": 378.875
+    },
+    {
+     "text": "rest",
+     "start": 378.895,
+     "end": 379.157
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I remain aware",
+   "start": 380.386,
+   "end": 382.078,
+   "words": [
+    {
+     "text": "I",
+     "start": 380.386,
+     "end": 380.507
+    },
+    {
+     "text": "remain",
+     "start": 380.708,
+     "end": 381.192
+    },
+    {
+     "text": "aware",
+     "start": 381.413,
+     "end": 382.078
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I trust myself to learn",
+   "start": 383.409,
+   "end": 385.363,
+   "words": [
+    {
+     "text": "I",
+     "start": 383.409,
+     "end": 383.53
+    },
+    {
+     "text": "trust",
+     "start": 383.57,
+     "end": 384.033
+    },
+    {
+     "text": "myself",
+     "start": 384.074,
+     "end": 384.718
+    },
+    {
+     "text": "to",
+     "start": 384.779,
+     "end": 384.94
+    },
+    {
+     "text": "learn",
+     "start": 385.02,
+     "end": 385.363
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I trust myself to grow",
+   "start": 386.472,
+   "end": 388.405,
+   "words": [
+    {
+     "text": "I",
+     "start": 386.472,
+     "end": 386.613
+    },
+    {
+     "text": "trust",
+     "start": 386.673,
+     "end": 387.076
+    },
+    {
+     "text": "myself",
+     "start": 387.157,
+     "end": 387.801
+    },
+    {
+     "text": "to",
+     "start": 387.861,
+     "end": 388.063
+    },
+    {
+     "text": "grow",
+     "start": 388.103,
+     "end": 388.405
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "I trust myself to choose",
+   "start": 389.534,
+   "end": 392.691,
+   "words": [
+    {
+     "text": "I",
+     "start": 389.534,
+     "end": 389.695
+    },
+    {
+     "text": "trust",
+     "start": 389.755,
+     "end": 390.137
+    },
+    {
+     "text": "myself",
+     "start": 390.218,
+     "end": 390.881
+    },
+    {
+     "text": "to",
+     "start": 390.941,
+     "end": 391.082
+    },
+    {
+     "text": "choose",
+     "start": 391.142,
+     "end": 392.691
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Breakdown - Rhythmic Melodic Affirmations",
+   "text": "Even when I do not know",
+   "start": 392.838,
+   "end": 394.83,
+   "words": [
+    {
+     "text": "Even",
+     "start": 392.838,
+     "end": 393.059
+    },
+    {
+     "text": "when",
+     "start": 393.14,
+     "end": 393.361
+    },
+    {
+     "text": "I",
+     "start": 393.562,
+     "end": 393.663
+    },
+    {
+     "text": "do",
+     "start": 393.703,
+     "end": 394.025
+    },
+    {
+     "text": "not",
+     "start": 394.086,
+     "end": 394.529
+    },
+    {
+     "text": "know",
+     "start": 394.629,
+     "end": 394.83
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I belong to myself",
+   "start": 396.661,
+   "end": 398.052,
+   "words": [
+    {
+     "text": "I",
+     "start": 396.661,
+     "end": 396.742
+    },
+    {
+     "text": "belong",
+     "start": 396.803,
+     "end": 397.226
+    },
+    {
+     "text": "to",
+     "start": 397.246,
+     "end": 397.347
+    },
+    {
+     "text": "myself",
+     "start": 397.407,
+     "end": 398.052
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I belong to myself",
+   "start": 397.919,
+   "end": 401.299,
+   "words": [
+    {
+     "text": "I",
+     "start": 397.919,
+     "end": 398.161
+    },
+    {
+     "text": "belong",
+     "start": 398.181,
+     "end": 398.543
+    },
+    {
+     "text": "to",
+     "start": 398.603,
+     "end": 399.83
+    },
+    {
+     "text": "myself",
+     "start": 399.891,
+     "end": 401.299
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "Through the silence, through the sound",
+   "start": 401.299,
+   "end": 404.924,
+   "words": [
+    {
+     "text": "Through",
+     "start": 401.299,
+     "end": 401.903,
+     "interpolated": true
+    },
+    {
+     "text": "the",
+     "start": 401.903,
+     "end": 402.507,
+     "interpolated": true
+    },
+    {
+     "text": "silence,",
+     "start": 402.507,
+     "end": 403.112,
+     "interpolated": true
+    },
+    {
+     "text": "through",
+     "start": 403.112,
+     "end": 403.716,
+     "interpolated": true
+    },
+    {
+     "text": "the",
+     "start": 403.716,
+     "end": 404.32,
+     "interpolated": true
+    },
+    {
+     "text": "sound",
+     "start": 404.32,
+     "end": 404.924,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.33,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I am here, I am grounded",
+   "start": 404.924,
+   "end": 407.201,
+   "words": [
+    {
+     "text": "I",
+     "start": 404.924,
+     "end": 405.085
+    },
+    {
+     "text": "am",
+     "start": 405.106,
+     "end": 405.327
+    },
+    {
+     "text": "here,",
+     "start": 405.529,
+     "end": 405.891
+    },
+    {
+     "text": "I",
+     "start": 406.033,
+     "end": 406.093
+    },
+    {
+     "text": "am",
+     "start": 406.153,
+     "end": 406.254
+    },
+    {
+     "text": "grounded",
+     "start": 406.335,
+     "end": 407.201
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "My mind is my own",
+   "start": 408.788,
+   "end": 410.509,
+   "words": [
+    {
+     "text": "My",
+     "start": 408.788,
+     "end": 409.028
+    },
+    {
+     "text": "mind",
+     "start": 409.168,
+     "end": 409.548
+    },
+    {
+     "text": "is",
+     "start": 409.608,
+     "end": 409.669
+    },
+    {
+     "text": "my",
+     "start": 409.749,
+     "end": 410.149
+    },
+    {
+     "text": "own",
+     "start": 410.269,
+     "end": 410.509
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "My time is my own",
+   "start": 410.032,
+   "end": 412.17,
+   "words": [
+    {
+     "text": "My",
+     "start": 410.032,
+     "end": 410.153
+    },
+    {
+     "text": "time",
+     "start": 410.637,
+     "end": 410.92
+    },
+    {
+     "text": "is",
+     "start": 411.162,
+     "end": 411.222
+    },
+    {
+     "text": "my",
+     "start": 411.323,
+     "end": 411.666
+    },
+    {
+     "text": "own",
+     "start": 411.807,
+     "end": 412.17
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "My choices are mine to make",
+   "start": 412.057,
+   "end": 414.253,
+   "words": [
+    {
+     "text": "My",
+     "start": 412.057,
+     "end": 412.198
+    },
+    {
+     "text": "choices",
+     "start": 412.259,
+     "end": 412.863
+    },
+    {
+     "text": "are",
+     "start": 413.024,
+     "end": 413.165
+    },
+    {
+     "text": "mine",
+     "start": 413.266,
+     "end": 413.81
+    },
+    {
+     "text": "to",
+     "start": 413.83,
+     "end": 413.971
+    },
+    {
+     "text": "make",
+     "start": 414.011,
+     "end": 414.253
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I am steady",
+   "start": 414.253,
+   "end": 415.828,
+   "words": [
+    {
+     "text": "I",
+     "start": 414.253,
+     "end": 414.778,
+     "interpolated": true
+    },
+    {
+     "text": "am",
+     "start": 414.778,
+     "end": 415.303,
+     "interpolated": true
+    },
+    {
+     "text": "steady",
+     "start": 415.303,
+     "end": 415.828,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.33,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I am present",
+   "start": 415.828,
+   "end": 417.403,
+   "words": [
+    {
+     "text": "I",
+     "start": 415.828,
+     "end": 416.353,
+     "interpolated": true
+    },
+    {
+     "text": "am",
+     "start": 416.353,
+     "end": 416.878,
+     "interpolated": true
+    },
+    {
+     "text": "present",
+     "start": 416.878,
+     "end": 417.403,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I am free to choose my way",
+   "start": 417.403,
+   "end": 421.088,
+   "words": [
+    {
+     "text": "I",
+     "start": 417.403,
+     "end": 417.483
+    },
+    {
+     "text": "am",
+     "start": 417.563,
+     "end": 417.723
+    },
+    {
+     "text": "free",
+     "start": 417.823,
+     "end": 419.025
+    },
+    {
+     "text": "to",
+     "start": 419.065,
+     "end": 419.246
+    },
+    {
+     "text": "choose",
+     "start": 419.346,
+     "end": 420.107
+    },
+    {
+     "text": "my",
+     "start": 420.227,
+     "end": 420.828
+    },
+    {
+     "text": "way",
+     "start": 420.928,
+     "end": 421.088
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "Sovereign",
+   "start": 421.088,
+   "end": 421.91,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 421.088,
+     "end": 421.91,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "Sovereign",
+   "start": 421.91,
+   "end": 422.733,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 421.91,
+     "end": 422.733,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Final Chorus - Luminous and Expansive",
+   "text": "I belong to myself",
+   "start": 422.733,
+   "end": 423.555,
+   "words": [
+    {
+     "text": "I",
+     "start": 422.733,
+     "end": 422.938,
+     "interpolated": true
+    },
+    {
+     "text": "belong",
+     "start": 422.938,
+     "end": 423.144,
+     "interpolated": true
+    },
+    {
+     "text": "to",
+     "start": 423.144,
+     "end": 423.35,
+     "interpolated": true
+    },
+    {
+     "text": "myself",
+     "start": 423.35,
+     "end": 423.555,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "The ocean moves",
+   "start": 423.555,
+   "end": 424.579,
+   "words": [
+    {
+     "text": "The",
+     "start": 423.555,
+     "end": 423.656
+    },
+    {
+     "text": "ocean",
+     "start": 423.736,
+     "end": 424.379
+    },
+    {
+     "text": "moves",
+     "start": 424.459,
+     "end": 424.579
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "My foundation holds",
+   "start": 424.579,
+   "end": 424.589,
+   "words": [
+    {
+     "text": "My",
+     "start": 424.579,
+     "end": 424.582,
+     "interpolated": true
+    },
+    {
+     "text": "foundation",
+     "start": 424.582,
+     "end": 424.586,
+     "interpolated": true
+    },
+    {
+     "text": "holds",
+     "start": 424.586,
+     "end": 424.589,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "The seasons turn",
+   "start": 424.589,
+   "end": 424.599,
+   "words": [
+    {
+     "text": "The",
+     "start": 424.589,
+     "end": 424.592,
+     "interpolated": true
+    },
+    {
+     "text": "seasons",
+     "start": 424.592,
+     "end": 424.596,
+     "interpolated": true
+    },
+    {
+     "text": "turn",
+     "start": 424.596,
+     "end": 424.599,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "My attention returns",
+   "start": 424.599,
+   "end": 424.609,
+   "words": [
+    {
+     "text": "My",
+     "start": 424.599,
+     "end": 424.602,
+     "interpolated": true
+    },
+    {
+     "text": "attention",
+     "start": 424.602,
+     "end": 424.606,
+     "interpolated": true
+    },
+    {
+     "text": "returns",
+     "start": 424.606,
+     "end": 424.609,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "I welcome change",
+   "start": 424.609,
+   "end": 424.619,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.609,
+     "end": 424.612,
+     "interpolated": true
+    },
+    {
+     "text": "welcome",
+     "start": 424.612,
+     "end": 424.616,
+     "interpolated": true
+    },
+    {
+     "text": "change",
+     "start": 424.616,
+     "end": 424.619,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "I remain my own",
+   "start": 424.619,
+   "end": 424.629,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.619,
+     "end": 424.622,
+     "interpolated": true
+    },
+    {
+     "text": "remain",
+     "start": 424.622,
+     "end": 424.624,
+     "interpolated": true
+    },
+    {
+     "text": "my",
+     "start": 424.624,
+     "end": 424.626,
+     "interpolated": true
+    },
+    {
+     "text": "own",
+     "start": 424.626,
+     "end": 424.629,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "Sovereign",
+   "start": 424.629,
+   "end": 424.639,
+   "words": [
+    {
+     "text": "Sovereign",
+     "start": 424.629,
+     "end": 424.639,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Post-Chorus - Layered Vocal Harmonies",
+   "text": "I belong to myself",
+   "start": 424.639,
+   "end": 424.649,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.639,
+     "end": 424.642,
+     "interpolated": true
+    },
+    {
+     "text": "belong",
+     "start": 424.642,
+     "end": 424.644,
+     "interpolated": true
+    },
+    {
+     "text": "to",
+     "start": 424.644,
+     "end": 424.646,
+     "interpolated": true
+    },
+    {
+     "text": "myself",
+     "start": 424.646,
+     "end": 424.649,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "With every breath",
+   "start": 424.649,
+   "end": 424.659,
+   "words": [
+    {
+     "text": "With",
+     "start": 424.649,
+     "end": 424.652,
+     "interpolated": true
+    },
+    {
+     "text": "every",
+     "start": 424.652,
+     "end": 424.656,
+     "interpolated": true
+    },
+    {
+     "text": "breath",
+     "start": 424.656,
+     "end": 424.659,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "With every choice",
+   "start": 424.659,
+   "end": 424.67,
+   "words": [
+    {
+     "text": "With",
+     "start": 424.659,
+     "end": 424.663,
+     "interpolated": true
+    },
+    {
+     "text": "every",
+     "start": 424.663,
+     "end": 424.666,
+     "interpolated": true
+    },
+    {
+     "text": "choice",
+     "start": 424.666,
+     "end": 424.67,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "With every promise that I keep",
+   "start": 424.67,
+   "end": 424.68,
+   "words": [
+    {
+     "text": "With",
+     "start": 424.67,
+     "end": 424.672,
+     "interpolated": true
+    },
+    {
+     "text": "every",
+     "start": 424.672,
+     "end": 424.673,
+     "interpolated": true
+    },
+    {
+     "text": "promise",
+     "start": 424.673,
+     "end": 424.675,
+     "interpolated": true
+    },
+    {
+     "text": "that",
+     "start": 424.675,
+     "end": 424.677,
+     "interpolated": true
+    },
+    {
+     "text": "I",
+     "start": 424.677,
+     "end": 424.678,
+     "interpolated": true
+    },
+    {
+     "text": "keep",
+     "start": 424.678,
+     "end": 424.68,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "I build a home within myself",
+   "start": 424.68,
+   "end": 424.69,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.68,
+     "end": 424.682,
+     "interpolated": true
+    },
+    {
+     "text": "build",
+     "start": 424.682,
+     "end": 424.683,
+     "interpolated": true
+    },
+    {
+     "text": "a",
+     "start": 424.683,
+     "end": 424.685,
+     "interpolated": true
+    },
+    {
+     "text": "home",
+     "start": 424.685,
+     "end": 424.687,
+     "interpolated": true
+    },
+    {
+     "text": "within",
+     "start": 424.687,
+     "end": 424.688,
+     "interpolated": true
+    },
+    {
+     "text": "myself",
+     "start": 424.688,
+     "end": 424.69,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "A place of strength",
+   "start": 424.69,
+   "end": 424.7,
+   "words": [
+    {
+     "text": "A",
+     "start": 424.69,
+     "end": 424.692,
+     "interpolated": true
+    },
+    {
+     "text": "place",
+     "start": 424.692,
+     "end": 424.695,
+     "interpolated": true
+    },
+    {
+     "text": "of",
+     "start": 424.695,
+     "end": 424.698,
+     "interpolated": true
+    },
+    {
+     "text": "strength",
+     "start": 424.698,
+     "end": 424.7,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "A place of peace",
+   "start": 424.7,
+   "end": 424.71,
+   "words": [
+    {
+     "text": "A",
+     "start": 424.7,
+     "end": 424.702,
+     "interpolated": true
+    },
+    {
+     "text": "place",
+     "start": 424.702,
+     "end": 424.705,
+     "interpolated": true
+    },
+    {
+     "text": "of",
+     "start": 424.705,
+     "end": 424.708,
+     "interpolated": true
+    },
+    {
+     "text": "peace",
+     "start": 424.708,
+     "end": 424.71,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "My mind is my own",
+   "start": 424.71,
+   "end": 424.72,
+   "words": [
+    {
+     "text": "My",
+     "start": 424.71,
+     "end": 424.712,
+     "interpolated": true
+    },
+    {
+     "text": "mind",
+     "start": 424.712,
+     "end": 424.714,
+     "interpolated": true
+    },
+    {
+     "text": "is",
+     "start": 424.714,
+     "end": 424.716,
+     "interpolated": true
+    },
+    {
+     "text": "my",
+     "start": 424.716,
+     "end": 424.718,
+     "interpolated": true
+    },
+    {
+     "text": "own",
+     "start": 424.718,
+     "end": 424.72,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "My life is mine to lead",
+   "start": 424.72,
+   "end": 424.73,
+   "words": [
+    {
+     "text": "My",
+     "start": 424.72,
+     "end": 424.722,
+     "interpolated": true
+    },
+    {
+     "text": "life",
+     "start": 424.722,
+     "end": 424.723,
+     "interpolated": true
+    },
+    {
+     "text": "is",
+     "start": 424.723,
+     "end": 424.725,
+     "interpolated": true
+    },
+    {
+     "text": "mine",
+     "start": 424.725,
+     "end": 424.727,
+     "interpolated": true
+    },
+    {
+     "text": "to",
+     "start": 424.727,
+     "end": 424.728,
+     "interpolated": true
+    },
+    {
+     "text": "lead",
+     "start": 424.728,
+     "end": 424.73,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0,
+   "structure": "bridge"
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "I am here",
+   "start": 424.73,
+   "end": 424.74,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.73,
+     "end": 424.733,
+     "interpolated": true
+    },
+    {
+     "text": "am",
+     "start": 424.733,
+     "end": 424.737,
+     "interpolated": true
+    },
+    {
+     "text": "here",
+     "start": 424.737,
+     "end": 424.74,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "I am present",
+   "start": 424.74,
+   "end": 424.75,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.74,
+     "end": 424.743,
+     "interpolated": true
+    },
+    {
+     "text": "am",
+     "start": 424.743,
+     "end": 424.747,
+     "interpolated": true
+    },
+    {
+     "text": "present",
+     "start": 424.747,
+     "end": 424.75,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0
+  },
+  {
+   "section": "Outro - Intimate Vocal, Sparse Piano",
+   "text": "I am free",
+   "start": 424.75,
+   "end": 424.76,
+   "words": [
+    {
+     "text": "I",
+     "start": 424.75,
+     "end": 424.753,
+     "interpolated": true
+    },
+    {
+     "text": "am",
+     "start": 424.753,
+     "end": 424.757,
+     "interpolated": true
+    },
+    {
+     "text": "free",
+     "start": 424.757,
+     "end": 424.76,
+     "interpolated": true
+    }
+   ],
+   "source": "interpolated",
+   "confidence": 0.0
+  }
+ ],
+ "stats": {
+  "aligned": 104,
+  "partial": 0,
+  "interpolated": 26,
+  "words_on_voice": 1.0,
+  "lines": 130,
+  "seconds": {
+   "structure": 512,
+   "words": 275
+  }
+ }
+}

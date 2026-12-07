@@ -1,0 +1,59 @@
+{
+  "series": "NDCH REALMS",
+  "number": "002B",
+  "realm": "SOVEREIGN",
+  "title": "I BELONG TO MYSELF",
+  "bpm": 77,
+  "fps": 24,
+  "hook": ["belong", "myself", "sovereign"],
+  "seed": 22,
+  "world": "video",
+  "plates": {
+    "full": "renders/circuit/002B_SOVEREIGN/plates/plate_16x9.mp4",
+    "vertical": "renders/circuit/002B_SOVEREIGN/plates/plate_9x16.mp4"
+  },
+  "scene": "freq/circuit/realms_002B.html",
+  "brand": {
+    "hero": "black",
+    "support": "gold",
+    "guest": "#2E2147",
+    "note": "The companion to 002: the view from inside the lamp room, looking out. Same palette. The Soldier stands as an ink-black silhouette with a gold rim from the lamp (hero locked, DUET_ORDERS.md → Hero). Gold holds throughout; this is a night-sea song."
+  },
+  "palette": {
+    "night": "#0E0C12",
+    "dusk": "#2E2147",
+    "horizon": "#5A4A7A",
+    "sun": "#E8D08A",
+    "far": "#3A2D55",
+    "mid": "#2A2433",
+    "near": "#17141C",
+    "ground": "#0E0C12",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "type": "#F5F2EB",
+    "hook": "#E8D08A",
+    "pulse": "#E8D08A"
+  },
+  "look": {
+    "captionWeight": 700,
+    "captionCase": "as-sung",
+    "vertical": { "captionBottom": 0.21, "captionPool": 0.72 },
+    "landscape": { "captionBottom": 0.08 }
+  },
+  "short": { "start": 365.6, "end": 423.4 },
+  "images": [],
+  "subtitle": "Core Reboot · 7.83 Hz theta · 🎧 best with headphones",
+  "mark": {
+    "dark": "brand/flat/ndch_mark_flat_gold.svg",
+    "bright": "brand/flat/ndch_mark_flat_gold.svg",
+    "brightFrom": 9999,
+    "fade": 3,
+    "opacity": 0.8
+  },
+  "release": {
+    "gainDb": 0,
+    "shortFade": 0.5,
+    "cut3m": { "start": 260.31, "end": 423.4, "fade": 0, "gainDb": -0.9 },
+    "hook": { "start": 396.6, "end": 414.6, "fade": 1.2, "gainDb": -1.1 }
+  }
+}
