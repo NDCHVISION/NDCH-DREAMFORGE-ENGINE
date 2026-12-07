@@ -1,0 +1,521 @@
+{
+  "reel_id": "NDCH_039_HEARTWOOD",
+  "engine_version": "2.1.0",
+  "reel_input": {
+    "note": "Express seed (reels/express/seeds). Descriptive only.",
+    "concept_seed": "Rain at dusk under a vast old tree. A young man's face, close, rain falling past him, eyes steady: he has heard it before. One drop falls and the camera follows it down into a black puddle among the roots, where the rings it makes spread and vanish. The vanishing ripples dissolve into rings that stay: the wet cut face of a great limb the tree shed long ago, its growth rings gleaming gold. Then the trunk itself, tracked sideways: an old wrought-iron fence that once stood against it is now swallowed into the bark. The camera rises away from him, small at the foot of the tree, as the rain thins and gold breaks through.",
+    "doctrine_theme": "A belief built slowly from within outweighs a verdict repeated from outside. Repetition makes a claim louder, not truer.",
+    "target_duration_seconds": 45
+  },
+  "concept": "Rain at dusk under a vast old tree. A young man's face, close, rain falling past him, eyes steady: he has heard it before. One drop falls and the camera follows it down into a black puddle among the roots, where the rings it makes spread and vanish. The vanishing ripples dissolve into rings that stay: the wet cut face of a great limb the tree shed long ago, its growth rings gleaming gold. Then the trunk itself, tracked sideways: an old wrought-iron fence that once stood against it is now swallowed into the bark. The camera rises away from him, small at the foot of the tree, as the rain thins and gold breaks through.",
+  "theme": "A belief built slowly from within outweighs a verdict repeated from outside. Repetition makes a claim louder, not truer.",
+  "core_metaphor": "Ripples repeat and vanish; growth rings accumulate and stay. When a fence is set against a tree, the tree grows around it until the fence is part of the wood.",
+  "emotional_arc": "the verdict heard again -> recognition that repetition is only volume -> rooted identity: you are what accumulated -> quiet inevitability: what was meant to contain you gets absorbed -> open close back into the next repetition",
+  "quote": "A tree doesn't argue with a fence. It grows around it.",
+  "style_id": "style_1_fractal",
+  "format": {
+    "target_duration_seconds": 45,
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "frame_rate": 30
+  },
+  "frame_geometry": {
+    "note": "Locked geometry (TELEMETRY 014 law). validate-reel.ts enforces these for engine_version 2.1.0.",
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "runway_ratio": "768:1280",
+    "total_duration_seconds": 45,
+    "segment_count": 5,
+    "segment_id_order": [
+      "hook",
+      "build",
+      "pivot",
+      "resolution",
+      "mobius_close"
+    ],
+    "runway_prompt_char_budget": 1000,
+    "runway_prompt_char_budget_note": "lib/scene-planning.ts MAX_RUNWAY_PROMPT_CHARS truncates promptText to 1000 chars before sending to Runway gen4.5. Keep each segment visual_prompt and compiled runway string <= 1000."
+  },
+  "visual_thread": {
+    "dominant_palette_lock": [
+      "#1A1A1A",
+      "#C6A94F",
+      "#F5F2EB",
+      "#DC143C"
+    ],
+    "lighting_direction": "upper-left",
+    "lighting_quality": "harsh rim",
+    "camera_distance_arc": "wide -> medium -> extreme-close -> wide -> medium",
+    "recurring_element": "rings: rain ripples that spread and vanish, growth rings that stay, and the ring of trunk that has closed over the iron fence",
+    "color_temperature": "cold (below 4000K)"
+  },
+  "seed_frame_strategy": {
+    "pipeline_mode": "iterative_image_to_video_continuation",
+    "initial_scene_generation": "text-to-video",
+    "downstream_scenes_generation": "image-to-video",
+    "buffer_bridge": {
+      "extraction_command": "ffmpeg -sseof -1 -i scene_[N-1].mp4 -update 1 -q:v 1 seed_scene_[N].png",
+      "runway_api_parameter": "init_image = seed_scene_[N].png",
+      "motion_weight_ratio": 0.75
+    }
+  },
+  "mobius_loop": {
+    "enabled": true,
+    "description": "The final clause stays open and resolves when the reel loops back to the hook.",
+    "loop_seam": "'keep saying it...' -> 'You've heard it for years.'"
+  },
+  "loop_seam_validation": {
+    "note": "Contract the validator checks for engine_version 2.1.0.",
+    "text_seam_must_match": true,
+    "expected_text_seam": "...keep saying it... [LOOP] You've heard it for years.",
+    "full_text_must_start_with": "You've heard it for years.",
+    "full_text_must_end_with": "keep saying it..."
+  },
+  "timing_normalization": {
+    "note": "Display timeline runs continuously 0:00->0:45 (validator checks this). Per-segment pacing_lock.total_scene_seconds are delivery budgets, not the timeline; their sum (~37.7s) leaves intentional breathing room. ElevenLabs output is reconciled to each segment window via audio_sync_validation; sub-second remainder is absorbed into the mobius_close trailing silence.",
+    "timeline_total_seconds": 45,
+    "tolerance_seconds": 0.5
+  },
+  "audio_sync_validation": {
+    "note": "Descriptive contract. Segment windows the compiled voiceover must align to.",
+    "boundary_tolerance_seconds": 0.5,
+    "expected_segment_boundaries_seconds": [
+      0,
+      6,
+      20,
+      29,
+      38,
+      45
+    ]
+  },
+  "voice_direction": {
+    "_status": "ADVISORY -- for future assemble-audio.ts Stage 9 integration. Current pipeline uses per-segment elevenlabs_payload overrides.",
+    "_law": "Orator Law: silence is a first-class structural element. Narration conducts the visuals; it does not compete with them.",
+    "global_rate": 0.82,
+    "character": "Documentary narrator. Not trailer narrator. Intimate, calm, observational. The doctrine is delivered as observation, not instruction.",
+    "breathing_points": [
+      {
+        "after": "You are building a cage out of certainty.",
+        "silence_ms": 600,
+        "visual_state": "Hook lands. The viewer is inside the cage before they know it. Give the line room."
+      },
+      {
+        "after": "That is the trap.",
+        "silence_ms": 850,
+        "visual_state": "Pivot diagnosis complete. The trap has been named. Viewer needs a beat before the doctrine arrives."
+      },
+      {
+        "after": "It rewards the capacity to bleed against the terrain.",
+        "silence_ms": 700,
+        "visual_state": "Central claim delivered. Terrain vs map. Let it sit before the directive begins."
+      },
+      {
+        "after": "Move.",
+        "silence_ms": 400,
+        "visual_state": "Single-word directive. The shortest sentence in the script. It must not be rushed past."
+      }
+    ],
+    "final_decay_ms": 2000,
+    "fragmentation_directive": "Resolution segment: 'Close the map. Enter the arena.' These are separate directives, not a flowing list. Each lands as a command. Hard stop between each."
+  },
+  "sound_direction": {
+    "_status": "v0.1-provisional -- 017-derived defaults. Override if this doctrine's emotional temperature requires it.",
+    "music_role": "tension",
+    "emotional_temperature": {
+      "primary": "cold",
+      "secondary": "mechanical",
+      "tertiary": "inevitable",
+      "anti_descriptors": [
+        "triumphant",
+        "inspirational",
+        "warm",
+        "melodic"
+      ]
+    },
+    "cinematic_layers": {
+      "layer_1_philosophy": "Voice. Documentary narrator. The doctrine is the intellectual foreground. Always forward.",
+      "layer_2_atmosphere": "Music. Sub-bass industrial drone. Answers: what emotional temperature does this doctrine exist in? Answer: cold machinery. Not pressure. Not urgency. The machine that doesn't care.",
+      "layer_3_space": "Silence. Between 'That is the trap.' and the pivot line, that silence is doing work. It is not empty."
+    },
+    "dynamic_profile": [
+      {
+        "section": "hook",
+        "music_directive": "restrained. Reference level, drone only.",
+        "voice_directive": "forward. Declarative, no warmth.",
+        "relationship": "Voice makes the accusation. Music confirms the cold."
+      },
+      {
+        "section": "build",
+        "music_directive": "slow mechanical rise. Sub-bass tightens incrementally.",
+        "voice_directive": "integrated. Accumulating rhythm mirrors the dopamine trap.",
+        "relationship": "Music and voice accelerate together toward the trap's reveal."
+      },
+      {
+        "section": "pivot",
+        "music_directive": "distortion surge at pivot onset, then duck to maximum clarity.",
+        "voice_directive": "unchanged. Maximum clarity. This is the terrain line.",
+        "relationship": "The surge marks the pivot. Then music recedes completely. Nothing competes with 'bleed against the terrain.'"
+      },
+      {
+        "section": "resolution",
+        "music_directive": "recover to reference level. Mechanical pulse returns.",
+        "voice_directive": "directive mode. Each sentence a separate command.",
+        "relationship": "Music confirms the directive is real. Not emotional. Operational."
+      },
+      {
+        "section": "mobius",
+        "music_directive": "BPM-locked cut at loop seam. No fade, no decay.",
+        "voice_directive": "decay. 'you are...' trails into silence.",
+        "relationship": "Voice exits. Music cuts at seam. Silence holds for the loop."
+      }
+    ],
+    "silence_function": {
+      "post_hook": "Cage is built. Viewer hasn't yet realized they're inside it.",
+      "post_trap": "Trap named. Nothing more is said. The diagnosis is complete.",
+      "post_directive": "'Move.' is a full stop. Not a transition.",
+      "loop_seam": "Grammatical and musical void. The loop resolves into 'You are not preparing.' which is not a resolution. It is a restart."
+    },
+    "mastering_preset_id": "NDCH_017_MASTERING_PRESET"
+  },
+  "visual_prompt": {
+    "primary_prompt": "A photoreal 9:16 film at dusk in steady rain at the foot of one colossal ancient oak. A man in his mid-twenties with warm medium-brown skin and a close-trimmed beard stands under it in a charcoal overcoat; raindrop rings spread across black water among the roots; the gold-lit growth rings and dark heartwood of a great fallen limb; an old wrought-iron railing swallowed into the trunk, thin crimson rust running from the bars. Backlit gold (#C6A94F) rain, bone (#F5F2EB) highlights, near-black shadows, one warm low sun per shot, fine film grain. Hands out of frame. No readable text, no other people.",
+    "runway_prompt_modifier": "Hard-geometry CAD aesthetic. No organic morphing. Rigid wireframe transitions only.",
+    "global_visual_matrix": {
+      "rendering_engine": "Runway gen4.5. Hard-geometry CAD aesthetic, no organic drift.",
+      "chromatic_boundaries": {
+        "base": "#1A1A1A",
+        "accent": "#C6A94F",
+        "light": "#F5F2EB",
+        "peak": "#DC143C"
+      },
+      "anti_drift_rules": [
+        "NO liquid, fluid, or organic morphing. Geometry must remain rigid.",
+        "NO floating particles or ambient debris unless specified.",
+        "NO lens flares unless tied to crimson interference event.",
+        "ALL transitions must be cut-hard or precision wipe. No dissolves.",
+        "Maintain 9:16 vertical framing at all times. No reframe."
+      ]
+    },
+    "color_palette": {
+      "base": "#1A1A1A",
+      "accent": "#C6A94F",
+      "light": "#F5F2EB",
+      "peak": "#DC143C"
+    },
+    "post_processing": {
+      "chromatic_aberration": {
+        "enabled": true,
+        "intensity": "4-5px RGB split on all crimson interference events; 1px baseline during gold telemetry sequences"
+      },
+      "motion_blur": {
+        "enabled": true,
+        "intensity": "moderate. 3-4px directional blur aligned to camera movement axis."
+      },
+      "film_grain": {
+        "isolation_scenes_intensity": 0.12,
+        "clarity_scenes_intensity": 0.03,
+        "grain_type": "fine digital noise, HUD-matched"
+      }
+    },
+    "character": "One man in his mid-twenties, mixed heritage, warm medium-brown skin, real skin texture with visible pores, a close-trimmed short beard, short dark hair in tight twists, a dark charcoal wool overcoat with the collar turned up, no jewellery. Same face and outfit in every shot he appears in. Hands never in frame.",
+    "material": "One place: the foot of a vast ancient tree in steady rain at dusk. Dark wet bark with deep fissures, thick black roots, black standing water among them, an old wrought-iron fence half swallowed by the trunk with thin crimson-rust (#DC143C) stains running from the bars. Gold (#C6A94F) low sun breaking under the cloud, bone (#F5F2EB) rain streaks lit against the dark. No bright greens, no blue sky. Never full black."
+  },
+  "voiceover": {
+    "script": {
+      "full_text": "You've heard it for years. Same verdict, different voices. Repeat anything enough and it sounds like fact. It isn't proof. It's volume. An echo is loud because it has no source. You are not an echo. You are the rings in the tree. Every year you kept growing is still in there. To change that, they'd have to fence you in. A tree doesn't argue with a fence. It grows around it. Stay rooted. Keep adding rings. Let them keep saying it...",
+      "mobius_note": "Final segment stays open: 'keep saying it...' resolves at loop restart with 'You've heard it for years.'.",
+      "word_count": 82,
+      "estimated_duration_seconds": 45,
+      "segments": [
+        {
+          "id": "hook",
+          "text": "You've heard it for years. Same verdict, different voices.",
+          "timestamp_start": "0:00",
+          "timestamp_end": "0:06",
+          "visual_prompt": "Slow push-in that eases in and comes to rest tight on an extreme close-up of his face, already moving on the first frame: a man in his mid-twenties with warm medium-brown skin and a close-trimmed short beard, rain falling past the lens in gold-lit streaks, a drop still running down his cheek after the camera settles, eyes steady and unblinking, jaw set, collar of a charcoal overcoat at the bottom edge, dark bark out of focus behind him. Face in the upper third. Hands never in frame. No lettering.",
+          "frame_geometry": {
+            "subject_position": "center-frame",
+            "negative_space": "vast void occupying upper two-thirds",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "vertical drift downward"
+          }
+        },
+        {
+          "id": "build",
+          "text": "Repeat anything enough and it sounds like fact. It isn't proof. It's volume. An echo is loud because it has no source.",
+          "timestamp_start": "0:06",
+          "timestamp_end": "0:16",
+          "visual_prompt": "Slow crane descent, top-down, onto a black puddle among thick wet roots: raindrops strike the surface and their rings spread, cross and vanish, again and again, gold dusk light catching each ring for a moment. The camera settles directly over the centre of the water. No people, no lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-center",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "shallow foreground/background split",
+            "camera_movement": "slow push-in"
+          }
+        },
+        {
+          "id": "pivot",
+          "text": "You are not an echo. You are the rings in the tree. Every year you kept growing is still in there.",
+          "timestamp_start": "0:16",
+          "timestamp_end": "0:26",
+          "visual_prompt": "Slow crane descent, top-down, that eases in and comes to rest over the wet cut face of a great fallen limb at the foot of the tree: hundreds of tight growth rings gleaming gold, rain beads still running along them after the camera settles, a slant of low gold light sliding slowly across the rings. Centre of the rings in the centre of the frame. No people, no lettering.",
+          "frame_geometry": {
+            "subject_position": "upper-center",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "flat 2D plane",
+            "camera_movement": "static locked"
+          }
+        },
+        {
+          "id": "resolution",
+          "text": "To change that, they'd have to fence you in. A tree doesn't argue with a fence. It grows around it.",
+          "timestamp_start": "0:26",
+          "timestamp_end": "0:38",
+          "visual_prompt": "Slow lateral track left to right along the vast trunk that eases out and settles on the last bar: an old black wrought-iron fence runs straight into the tree and disappears, its bars swallowed deep in swollen bark, thin crimson rust stains running down from each bar, rain still streaming down the fissures after the camera stops, the low gold sun rising across the bark. No people, no lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-left-third",
+            "negative_space": "vast void occupying upper two-thirds",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "slow pull-back"
+          }
+        },
+        {
+          "id": "mobius_close",
+          "text": "Stay rooted. Keep adding rings. Let them keep saying it...",
+          "timestamp_start": "0:38",
+          "timestamp_end": "0:45",
+          "visual_prompt": "Slow crane pull-back and rise from behind him that eases out and settles wide: the man stands small and planted at the foot of the colossal tree, shoulders square, the swallowed fence beside him, the rain thinning to bright gold streaks that keep falling after the camera comes to rest as the low sun breaks under the cloud and lights the whole trunk. One man only, far away, seen from behind. No lettering.",
+          "frame_geometry": {
+            "subject_position": "lower-right-third",
+            "negative_space": "compressed darkness behind subject",
+            "depth_plane": "deep z-axis recession",
+            "camera_movement": "vertical drift downward"
+          }
+        }
+      ]
+    },
+    "elevenLabs_config": {
+      "voice_id": "C9Uh5MFptuXa176UlaXE",
+      "voice_settings": {
+        "stability": 0.58,
+        "similarity_boost": 0.85,
+        "style": 0.05,
+        "use_speaker_boost": true,
+        "speed": 0.82
+      },
+      "final_segment_override": {
+        "segment_id": "mobius_close",
+        "stability": 0.65,
+        "style": 0,
+        "note": "Final word trails into silence. Grammatically unresolved, inviting loop restart. Ellipsis drives the TTS decay."
+      }
+    }
+  },
+  "subtitle_config": {
+    "color": "#F5F2EB",
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A",
+    "highlight_words": [
+      "volume",
+      "rings",
+      "rooted"
+    ],
+    "peak_words": [
+      "grows"
+    ],
+    "subtitle_position": {
+      "font_family": "Cormorant Garamond",
+      "font_weight_primary": "500",
+      "font_weight_highlight": "700",
+      "font_weight_peak": "700",
+      "font_size_primary_vw": 4.5,
+      "font_size_highlight_vw": 5.4,
+      "letter_spacing": "0.06em",
+      "vertical_anchor": "28% from bottom of frame",
+      "horizontal_align": "center",
+      "safe_zone_compliance": "Instagram Reels UI safe zone. No subtitle content below 18% from bottom.",
+      "line_break_rule": "Max 5 words per line. Semantic breaks only. Never break mid-phrase.",
+      "animation": "word-by-word-appear",
+      "em_dash_rendering": "No em-dashes in source text. Narration uses periods and ellipsis only. Caption renderer passes text through without substitution."
+    },
+    "backing": "contact_shadow"
+  },
+  "sound_brief": {
+    "bpm_range": "80-88",
+    "bpm_lock_point": 85,
+    "emotional_register": "tense anticipation",
+    "emotional_temperature": "cold, mechanical, inevitable. Not triumphant, not inspirational.",
+    "instrumentation_direction": "Sub-bass industrial drone pulse, zero melody, mechanical ticking tracking timeline steps, sparse heavy low-end thud hitting on beat 1.",
+    "energy_arc": "Constant low mechanical tension through hook and build. Sub-bass distortion surge at 20s pivot mark. Immediate return to reference level under directive. BPM-locked hard cut at loop seam 'you are...' with no decay or fade.",
+    "suno_search_string": "dark cinematic ambient instrumental drone low-end hits 80bpm no vocals",
+    "explicit_exclusions": [
+      "no melody",
+      "no vocals",
+      "no orchestral strings",
+      "no emotional piano"
+    ]
+  },
+  "music_config": {
+    "description": "Dark cinematic ambient: low sustained drone, slow evolving pads, sparse heavy low-end hits. Present from the first frame with no swell or fade-in, no cinematic hit, rising through the build, one clear dynamic event at the 16s pivot, stable resolution, energy declining into the loop. No vocals, no melody-led hooks.",
+    "fade_in_seconds": 0.2,
+    "fade_out_start_seconds": 43,
+    "fade_out_end_seconds": 45
+  },
+  "remotion_compiler_directives": {
+    "render_subtitles": true,
+    "render_cover_asset": true,
+    "render_brand_overlay": true,
+    "composition_ids": {
+      "video_overlay": "NDCH_HUD_Overlay",
+      "cover_render": "CoverFrameOverlay"
+    },
+    "expected_input_props": {
+      "subtitleConfig": "subtitle_config",
+      "visualThread": "visual_thread",
+      "pacingLock": "voiceover.script.segments.pacing_lock"
+    },
+    "cover_export_directive": "remotion render src/Root.tsx CoverFrameOverlay public/cover.png --frame=600",
+    "subtitle_safe_zone_padding": {
+      "bottom_px": 345,
+      "left_right_px": 108
+    },
+    "font_asset_requirements": [
+      {
+        "family": "Cormorant Garamond",
+        "weights": [
+          "300",
+          "500",
+          "700"
+        ],
+        "source": "local-assets"
+      }
+    ]
+  },
+  "instagram_config": {
+    "caption": "033 | HEARTWOOD\n\nYou've heard it for years. Same verdict, different voices.\n\nRepetition isn't proof. It's volume.\n\nA tree doesn't argue with a fence. It grows around it.\n\nKeep adding rings.\n\n#NDCH #NVSSeries #Stoicism #SelfBelief #Identity #Resilience #Mindset",
+    "hashtags": [
+      "#NDCH",
+      "#NVSSeries",
+      "#Stoicism",
+      "#SelfBelief",
+      "#Identity",
+      "#Resilience",
+      "#Mindset"
+    ],
+    "alt_text": "A photoreal 9:16 film at dusk in steady rain at the foot of one colossal ancient oak. A man in his mid-twenties with warm medium-brown skin and a close-trimmed beard stands under it in a charcoal over"
+  },
+  "cover_frame_timestamp": "0:20",
+  "express": {
+    "built_by": "scripts/express-build.ts",
+    "template": "NDCH_016_ILLUSION_OF_MOTION.json",
+    "episode_name": "HEARTWOOD",
+    "title": "Repetition isn't proof. It's volume. | HEARTWOOD",
+    "music_mood": "cinematic",
+    "note": "Express reel: content from the seed; geometry, subtitle law and voice config inherited from 016."
+  },
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "Close-miked steady rain under a large tree at dusk: heavy drops pattering on leaves overhead, single fat drops falling into a still puddle with clear hollow plinks, a low distant roll of thunder. Realistic, no music, no voice.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "loop_audio": "seamless",
+  "narration_timing": "anchored",
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "slide_down",
+      "seconds": 0.6,
+      "note": "follow the motion: a raindrop falls past his face and the frame drops with it into the puddle"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "shape match: centred top-down rain rings dissolve into centred top-down growth rings"
+    },
+    {
+      "after_clip": 3,
+      "type": "wipe_right",
+      "seconds": 0.6,
+      "note": "shadow sweep: a fence bar's hard shadow crosses left to right into the lateral track along the trunk"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'Stay rooted', from the swallowed bars to him at the foot of the tree"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      5
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "You are not an echo",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "It grows around it",
+      "pause_seconds": 0.7,
+      "tempo": 0.92
+    },
+    {
+      "before": "Let them keep",
+      "pause_seconds": 0.4,
+      "tempo": 0.95
+    }
+  ],
+  "loop_light": {
+    "color": "#FFD58A",
+    "strength": 0.35,
+    "head_seconds": 0.5,
+    "tail_seconds": 1.4
+  },
+  "loop_music_lift_db": 5,
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "end_title": {
+    "text": "HEARTWOOD",
+    "start_seconds": 40.2,
+    "fade_in_seconds": 1.2,
+    "position_pct": 12
+  },
+  "suno_prompt": {
+    "style": "Dark cinematic instrumental, 58 BPM, B minor. Opens immediately on a breathy low bamboo flute phrase that echoes back three times in a stone cavern and thins away, over a low tanpura-like drone, no intro build. Around 0:15 the echoes stop and the flute plays dry and close. Around 0:20 a deep wooden slit drum enters like a slow heartbeat. Around 0:30 a single low bowed-wood resonance swells and holds. Ends back on the drone and one distant flute echo so it loops seamlessly. Rooted, patient, grave, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, contrabass, duduk, guitar, strings, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "title": "HEARTWOOD - Grows Around It",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "end_tail_secs": 1.5,
+  "sound_events": [
+    {
+      "at_seconds": 34,
+      "prompt": "A deep low creak of a huge old tree trunk under strain, slow and woody, with a soft resonant groan and rain around it. Realistic, close, no music, no voice.",
+      "duration_seconds": 2.5,
+      "gain_db": -8,
+      "fade_out_seconds": 1,
+      "note": "on 'It grows around it'; re-time to the word timings after the narration is generated"
+    }
+  ]
+}
