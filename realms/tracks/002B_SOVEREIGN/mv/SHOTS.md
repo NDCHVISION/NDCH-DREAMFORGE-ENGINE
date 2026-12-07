@@ -1,75 +1,115 @@
-# REALMS 002B · SOVEREIGN: full-song shot plan
+# REALMS 002B · SOVEREIGN: the storm cut (shot plan)
 
-The full-song picture lives in `freq/circuit/realms_002B.html` (`SHOTS`, `songShot`). Every time below is measured: the
-song map (`songmap.json`) for the beats, and `sections.json` for where each sung section starts. The lens turns once
-every 16 **measured** beats, so a beam passes on each bar for the whole song. The old fixed 78 BPM grid drifted about
-3 beats off the bars by 5:00.
+Scene: `freq/circuit/realms_002B.html`. All times are measured: the song map (`songmap.json`) for the beats and
+`sections.json` for where each sung section starts. The lens turns once every 16 measured beats, so a beam passes on
+every bar.
 
-**Idea:** 002 looks at the tower from outside. 002B is the companion, **the view from inside the lamp room, looking
-out** (DUET_ORDERS.md → Visual direction). Verses stay inside, where the water moves and the tower does not. Choruses go
-out to the gallery under the sweeping beams. The bridge stays close on the lamp room. The final chorus is the approved
-pilot, shots A and B.
+**Story: the keeper holds the light through a storm.** The lyrics carry it: "Let the waters rise and fall, I can stand
+and feel it all", "I am steady". He walks through the woods with a hand lantern, along the headland's cliff path, and up
+the spiral stair. He keeps the lamp through the storm while a ship fights its way in. At the storm's peak the lamp
+falters (6:32.6, the approved breath-down). It surges back on the final chorus (6:37.6) as the storm breaks, the moon
+comes out, and the ship rounds the point through the beam.
 
-| # | Shot | Starts | Into it | What we see |
+Replaces the first full-song cut (#387). The owner found it static and empty: long holds, a figure who only stood or
+walked, and a world where nothing happened.
+
+## The world (all code, no generation spend)
+
+- **The headland.** A land spine runs from the point inland. Cliffs drop to the sea, and a low compound at the tower has
+  a whitewashed wall, the keeper's cottage with warm windows, and chimney smoke bent by the wind. The geography follows
+  real headland lighthouses: Lynmouth Foreland (a path cut along the side of the headland, dropping to the tower on the
+  point), and Bull Point and St Anthony Head (a wooded climb, then stone steps).
+- **The path.** Woods, then the cliff path with fence posts on the drop side, then the compound gate, the steps and the
+  tower door.
+- **The woods.** About 1,400 instanced pines that sway harder as the wind rises.
+- **The tower.** Hollow, with a spiral stair (58 steps, two turns), slit windows that flash with the lightning, and a
+  hatch into the lamp room. The lantern has a gallery door and the clockwork that turns the lens.
+- **The storm arc.** Storm level runs from 0.04 (calm) through 0.5 (chorus 1) and 0.92 (chorus 2) to 1.0 (bridge), then
+  breaks to 0.28 within a second of 6:37.6. It drives:
+  - the swell height and foam;
+  - rain (camera-relative streaks slanted by the wind, kept out of the tower and the lantern, faded near the lens and
+    more on long lenses);
+  - spray bursting up the cliff foot on the beat;
+  - the cloud ceiling, fog density and tree sway.
+- **Lightning.** 39 strikes: on downbeats where the storm is up, plus scripted strikes that motivate cuts. Bolts are
+  midpoint-displaced and branched. Each strike lights the clouds near the bolt, the sea, the rain, the slit windows and
+  his silhouette.
+- **The beam.** Four spotlights ride the beams, so the light really sweeps the land, the woods and the ship. They start
+  outside the gallery, so the lamp room is never flooded.
+- **The ship.** A small steamer with navigation lights and lit portholes. It rides the same swell the sea draws, lights
+  up when the beam crosses it, closes in through the song, and rounds the point at the end.
+- **Gulls in the calm, and a moon** when the storm breaks.
+
+## The cut (38 shots)
+
+| # | Shot | Starts | Into it | What happens |
 | --- | --- | --- | --- | --- |
-| 1 | approach | 0:00 | fade up from black (3.2 s) | Instrumental intro: low over the night sea, in toward the tower, beams sweeping |
-| 2 | to_the_window | 0:47.6 (first line) | continuous | Sung intro: orbit and climb to the lantern, ending on him at the window |
-| 3 | verse1_looking_out | 1:14.7 | beam wipe | Reverse angle: behind his shoulder, the sea through the glass (him in the right third) |
-| 4 | prechorus1_walk | 1:50.3 | continuous (2.5 s blend) | He leaves the window and walks round the lens; the camera trails him |
-| 5 | chorus1_gallery | 2:02.9 | beam wipe | Out on the gallery in profile, the camera orbiting outside the rail, beams over him |
-| 6 | interlude1_wide | 2:41.9 | continuous | Instrumental: crane up and away, the tower small on the sea (no captions) |
-| 7 | verse2_low | 3:18.6 | dip through dark | Back inside, low by the lens, him in the left third against the lit cloud |
-| 8 | prechorus2_walk | 4:07.7 | continuous (2.5 s blend) | From above: he walks round the lens |
-| 9 | chorus2_facing | 4:20.3 | beam wipe | Outside the rail: him in profile, the lit lens turning behind him. **The `_cut3m` opens here.** |
-| 10 | interlude2_rise | 5:04.9 | continuous | Short instrumental: rise and pull away |
-| 11 | bridge_lens | 5:12.1 | beam wipe | Close on the lens; he stands beyond it |
-| 12 | bridge_keeper | 5:36.0 | bull's-eye flash | Low behind him: he faces the lit lens. **The `_short` opens here (6:05.2).** |
-| 13 | bridge_pullback | 6:00.7 | dip through dark | Lens fills the frame, then the camera backs out through the glass, and he walks into shot A |
-| A | shot A (approved) | 6:25.3 | continuous | From the gallery looking in; he walks round the lens and stops at the window |
-| B | shot B (approved) | 6:37.6 | re-entry flare | Final chorus: crane up and out to the widest view |
-| end | ending | 6:49.9 | continuous | B's crane settles a little wider, then holds still from 7:01.1 to the end (7:04.76) |
+| 1 | sea_approach | 0:00 | fade up | In over the calm night sea: the headland and its light |
+| 2 | woods_front | 0:21.8 | beam wipe | Him walking toward us through the pines, the lantern lighting the ground |
+| 3 | woods_side | 0:33.0 | flash | Tracking beside him, trunks passing in the foreground |
+| 4 | woods_rise | 0:40.3 | continuous | Crane up through the canopy: the lighthouse ahead |
+| 5 | emerge_wide | 0:47.6 (first line) | beam wipe | He comes out of the treeline onto the headland |
+| 6 | headland_follow | 0:59.9 | continuous | Over his shoulder along the path to the light |
+| 7 | cliff_low | 1:14.7 | beam wipe | From the cliff lip, up at him against the sky |
+| 8 | cliff_drone | 1:26.8 | continuous | Out over the sea alongside: him small on the path, surf below |
+| 9 | gate | 1:39.0 | flash | In the compound, looking back up the path as he arrives |
+| 10 | door | 1:44.0 | continuous | Up the steps; the door opens on warm light |
+| 11 | stair_up | 1:50.3 | dip | Straight up the spiral; his lantern climbs it |
+| 12 | stair_follow | 1:56.5 | lightning | Behind him on the stair; a slit window flashes |
+| 13 | hatch | 2:02.9 (chorus) | beam wipe | He rises through the hatch into the gold, on the downbeat |
+| 14 | gallery_out | 2:11.0 | continuous | Out on the gallery: rain starts, the beams sweep over him |
+| 15 | gallery_wide | 2:23.2 | beam wipe | High and wide over the gallery in the rain |
+| 16 | gallery_close | 2:32.0 | flash | Close, in profile at the rail |
+| 17 | storm_aerial | 2:41.9 | continuous | Instrumental: crane up and away; first big strike at 2:48.1 |
+| 18 | ship_far | 3:00.0 | lightning | Long lens: a ship out in the swell |
+| 19 | crank | 3:18.6 | dip | Inside: he winds the clockwork |
+| 20 | reflection | 3:31.1 | flash | From the gallery, in through the rain-lashed glass |
+| 21 | window_watch | 3:43.3 | continuous | Over his shoulder: the ship out there in it |
+| 22 | lens_close | 3:55.7 | flash | The lens turning, him beyond it |
+| 23 | to_door | 4:07.7 | continuous | He forces the gallery door open into the wind |
+| 24 | gallery_brace | 4:20.3 (chorus 2) | beam wipe | Outside the rail: him braced, the lit lens behind. **`_cut3m` opens here.** |
+| 25 | wave_hit | 4:32.7 | lightning | Low under the gallery: the sea climbs the cliff behind him |
+| 26 | ship_beam | 4:45.1 | continuous | Behind him: the beam finds the ship every bar |
+| 27 | gallery_top | 4:57.5 | flash | Straight down on him at the rail |
+| 28 | storm_peak | 5:04.9 | continuous | Wide in the worst of it |
+| 29 | lens_keeper | 5:12.1 (bridge) | beam wipe | Low behind him at the lens |
+| 30 | prism | 5:23.0 | flash | Through the lens rings, him beyond |
+| 31 | storm_inside | 5:36.0 | lightning | Past the lens: him against the storm in the glass |
+| 32 | ship_close | 5:48.4 | lightning | Down on the water with the ship, the light on the headland behind it |
+| 33 | keeper_low | 6:00.7 | dip | Low behind him at the lens. **`_short` opens in this shot (6:05.2).** |
+| 34 | pullback | 6:13.1 | continuous | Out through the glass into the approved shot A |
+| 35 | walk_round | 6:25.3 | continuous | Approved shot A: from the gallery, him walking round the lens to the window |
+| 36 | falter | 6:32.6 | lightning | The storm's peak: the lamp falters, and he winds it back |
+| 37 | surge | 6:37.6 (final chorus) | re-entry flare | The storm breaks, the moon comes out, the ship rounds the point; crane up and out |
+| end | end_hold | 6:49.9 | continuous | Settles wide on the whole headland, then holds still from 7:01.1 to the end (7:04.76) |
 
-## Transitions
+**Transitions** (none are default cuts):
+- **Continuous:** one camera move carries over. Rig changes blend the view direction over 2–2.5 s.
+- **Beam wipe:** a beam crosses the lens. The grade lifts the light already in the frame.
+- **Flash:** the same at 45%.
+- **Dip:** through dark.
+- **Lightning:** the frame goes white-violet for a frame or two on a scripted strike, and the world flashes with it.
+- **Re-entry flare:** the approved one, on the final chorus.
 
-There are no default cuts. Each change is one of four, chosen for the moment:
+## The keeper and his moves
 
-- **Continuous:** one camera move carries over, and the two shots meet at rest (eased in and out). Where the camera
-  has to change rigs, the view **direction** blends over 2.5 s. Blending the look-at point instead let a point far out
-  at sea outweigh the near one, and the camera swung off him for about a second.
-- **Beam wipe:** a beam crosses the lens. The grade lifts the light already in the frame (×1.7), never the blacks,
-  peaking on the cut and gone within about 0.3 s. Used where a chorus or the bridge arrives.
-- **Bull's-eye flash:** the same at 45%, inside the bridge.
-- **Dip through dark:** down to 8% for about half a second either side of the cut. Used where a section turns inward
-  (verse 2, the last bridge section).
+`heroDay(t)` sets where he is and what he does at every moment, independent of the camera, so he stays continuous
+across cuts:
+- walking the path at 1.5 m/s, arriving at the door at 1:44;
+- through the door and up the stair, rising through the hatch at 2:02.6;
+- out to the rail (chorus 1), back in to wind the clockwork (verse 2), watching the ship from the window;
+- forcing the door and bracing at the rail (chorus 2);
+- at the lens (bridge), then shot A's approved walk;
+- winding the lamp back at its falter, then out to the rail as the storm breaks.
 
-## Lamp level
+He carries the hand lantern from the woods to the lamp room.
 
-The lamp is dim in the intro (0.72), 0.9 in the verses, full in the choruses (1.12), 0.85 in the bridge, and 1.0 by
-6:25.3. Each step eases over 2.4 s. From 6:25.3 on, the approved pilot's own curve takes over unchanged (the breath
-down at 6:32.6 and the flare on the re-entry).
-
-## The hero
-
-The Soldier is locked (DUET_ORDERS.md → Hero) and always appears as the ink silhouette with the gold rim.
-
-- His toes point −z at rotation 0. The scene assumed +z, so in the approved shot A he walked **backwards** round the
-  lens and his "turn to the sea" turned him to face the lens. `faceY()` corrects this everywhere. Shot A's path and
-  timing are unchanged; he now faces the way he walks and ends looking out to sea.
-- On the gallery he looks out at a three-quarter angle. Face-on to the camera, the rim light picks out the helmet visor
-  as two glowing "eyes", and the orders say no face is shown.
-- He moves with purpose: he stands, or walks round the lens. No dancing and no soft poses.
+**Character.** A new keeper in a long coat, no hood, from Mixamo. The scene loads `keeper.glb`, plus
+`keeper_<move>.glb` for each of walk, walk_wind, climb, push, brace, crank, grip and look, when they're present. These
+are converted with `bind.mjs` and kept out of git, like every Mixamo file. Any missing move falls back to walk or idle.
+Until those files are in, the preview uses the three.js Soldier stand-in, which only has idle, walk and run.
 
 ## Render
 
-- Preview (review only): whole song, 540×960 at 8 fps, about 5 minutes on two cores (0.18 s a frame).
-- Plates (still to render, after review): 24 fps, picture only, both shapes, about 10,200 frames each, as
-  `realm.json` names them.
-
-  ```
-  cd freq/circuit && ./setup.sh && (python3 -m http.server 8765 >/dev/null 2>&1 &)
-  node render_realms.mjs realms_002B.html frames <dir> 1080 1920 24 start end    # 9:16
-  node render_realms.mjs realms_002B.html frames <dir> 1920 1080 24 start end    # 16:9
-  ```
-
-  `start`/`end` now mean the whole song (0 to 424.76 s). The approved pilot window is `META.PILOT`: use
-  `385.315 409.931` to render just that window.
+Preview (review only): 540×960 at 8 fps, 0.18 s a frame on two cores, about 7 minutes for the whole song. The plates
+come after review, as in `realm.json`.

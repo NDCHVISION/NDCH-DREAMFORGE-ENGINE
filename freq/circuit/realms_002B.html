@@ -1,6 +1,9 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- REALMS 002B · SOVEREIGN "I Belong to Myself" on THE CIRCUIT engine. Song time in seconds drives everything. -->
+<!-- REALMS 002B · SOVEREIGN "I Belong to Myself" on THE CIRCUIT engine. Song time in seconds drives everything.
+     Story (realms/tracks/002B_SOVEREIGN/mv/SHOTS.md): the keeper walks through the woods with a hand lantern, along the
+     headland's cliff path, up the spiral stair, and keeps the light through a storm while a ship fights in. The lamp
+     falters at the storm's peak (6:32.6) and surges back on the final chorus (6:37.6) as the storm breaks. -->
 <style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
 </head><body>
@@ -17,484 +20,871 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
-// 002B hero is LOCKED to the Soldier (approved in review round 3). Don't pass ?hero= on 002B renders; see realms/tracks/002B_SOVEREIGN/DUET_ORDERS.md → Hero.
-const HERO_GLB = P.get('hero') || './Soldier.glb';
-// Pilot grid (78 BPM from 0.70 s) kept only to pin the approved 6:25-6:50 window; everything else runs on the measured beats.
-const BPM = 78, BEAT = 60 / BPM, BAR = BEAT * 4, B0 = 0.70;
-const beatT = (k) => B0 + k * BEAT;
-const T_A = beatT(500), T_SIL = 392.6, T_CUT = beatT(516), T_END = beatT(532);   // 385.315 / 392.6 / 397.623 / 409.931 (approved)
-// Measured beats from realms/tracks/002B_SOVEREIGN/mv/songmap.json (77 BPM, 546 beats; downbeat = index % 4 == 0).
-// A fixed 78 grid drifts ~3 beats off the bars by 5:00, so the lens turns on these instead.
-const BEATS = [0.11, 0.87, 1.66, 2.44, 3.19, 3.97, 4.75, 5.51, 6.29, 7.06, 7.84, 8.61, 9.38, 10.16, 10.93, 11.71, 12.49, 13.23, 14.02, 14.76, 15.54, 16.34, 17.15, 17.94, 18.71, 19.52, 20.28, 21.01, 21.78, 22.56, 23.34, 24.12, 24.9, 25.67, 26.46, 27.23, 28.01, 28.78, 29.57, 30.33, 31.11, 31.89, 32.67, 33.44, 34.22, 34.99, 35.78, 36.55, 37.33, 38.1, 38.89, 39.66, 40.44, 41.21, 42.0, 42.77, 43.55, 44.32, 45.11, 45.88, 46.66, 47.43, 48.22, 48.99, 49.77, 50.54, 51.33, 52.1, 52.88, 53.66, 54.44, 55.21, 56.0, 56.77, 57.55, 58.33, 59.11, 59.89, 60.67, 61.44, 62.23, 63.0, 63.78, 64.56, 65.34, 66.11, 66.9, 67.67, 68.46, 69.23, 70.02, 70.79, 71.57, 72.35, 73.13, 73.91, 74.69, 75.46, 76.24, 77.02, 77.8, 78.58, 79.37, 80.13, 80.91, 81.69, 82.47, 83.25, 84.03, 84.81, 85.59, 86.36, 87.14, 87.92, 88.7, 89.48, 90.26, 91.04, 91.82, 92.6, 93.37, 94.15, 94.94, 95.71, 96.49, 97.27, 98.05, 98.83, 99.61, 100.38, 101.17, 101.94, 102.72, 103.5, 104.28, 105.06, 105.84, 106.62, 107.4, 108.17, 108.96, 109.73, 110.51, 111.29, 112.07, 112.85, 113.63, 114.4, 115.19, 115.96, 116.74, 117.52, 118.3, 119.08, 119.86, 120.64, 121.41, 122.19, 122.97, 123.75, 124.52, 125.31, 126.08, 126.86, 127.64, 128.42, 129.2, 129.97, 130.75, 131.53, 132.31, 133.09, 133.87, 134.65, 135.43, 136.2, 136.98, 137.76, 138.54, 139.32, 140.1, 140.88, 141.65, 142.43, 143.21, 143.99, 144.77, 145.55, 146.33, 147.11, 147.88, 148.66, 149.44, 150.22, 151.0, 151.78, 152.56, 153.33, 154.12, 154.89, 155.67, 156.45, 157.23, 158.01, 158.79, 159.56, 160.35, 161.12, 161.9, 162.68, 163.46, 164.24, 165.02, 165.8, 166.58, 167.35, 168.13, 168.9, 169.67, 170.46, 171.24, 172.01, 172.79, 173.56, 174.34, 175.11, 175.88, 176.66, 177.44, 178.22, 178.99, 179.76, 180.54, 181.32, 182.08, 182.86, 183.64, 184.42, 185.19, 185.96, 186.74, 187.52, 188.29, 189.07, 189.85, 190.61, 191.41, 192.17, 192.95, 193.73, 194.51, 195.28, 196.05, 196.83, 197.61, 198.39, 199.16, 199.94, 200.72, 201.49, 202.27, 203.05, 203.83, 204.6, 205.38, 206.16, 206.94, 207.71, 208.49, 209.27, 210.05, 210.82, 211.6, 212.38, 213.16, 213.94, 214.72, 215.49, 216.27, 217.05, 217.83, 218.6, 219.38, 220.16, 220.94, 221.71, 222.5, 223.27, 224.05, 224.82, 225.6, 226.38, 227.16, 227.93, 228.72, 229.49, 230.27, 231.05, 231.83, 232.6, 233.38, 234.16, 234.94, 235.71, 236.49, 237.27, 238.05, 238.83, 239.61, 240.38, 241.16, 241.94, 242.72, 243.49, 244.27, 245.05, 245.83, 246.6, 247.39, 248.16, 248.94, 249.73, 250.49, 251.27, 252.05, 252.83, 253.62, 254.39, 255.17, 255.94, 256.72, 257.5, 258.27, 259.06, 259.84, 260.62, 261.39, 262.17, 262.95, 263.72, 264.5, 265.28, 266.06, 266.83, 267.62, 268.39, 269.17, 269.95, 270.72, 271.5, 272.28, 273.06, 273.84, 274.61, 275.4, 276.17, 276.95, 277.73, 278.51, 279.28, 280.06, 280.84, 281.62, 282.4, 283.17, 283.95, 284.73, 285.5, 286.28, 287.06, 287.84, 288.62, 289.4, 290.17, 290.95, 291.73, 292.51, 293.28, 294.06, 294.84, 295.62, 296.39, 297.18, 297.95, 298.73, 299.5, 300.28, 301.06, 301.83, 302.61, 303.39, 304.16, 304.94, 305.72, 306.5, 307.27, 308.05, 308.82, 309.6, 310.37, 311.15, 311.93, 312.71, 313.48, 314.26, 315.03, 315.81, 316.59, 317.36, 318.14, 318.91, 319.69, 320.46, 321.24, 322.01, 322.79, 323.57, 324.34, 325.12, 325.89, 326.67, 327.44, 328.22, 329.0, 329.77, 330.55, 331.33, 332.1, 332.87, 333.65, 334.42, 335.19, 335.97, 336.75, 337.52, 338.3, 339.07, 339.85, 340.63, 341.39, 342.17, 342.94, 343.72, 344.49, 345.27, 346.04, 346.82, 347.59, 348.36, 349.14, 349.91, 350.68, 351.46, 352.23, 353.01, 353.78, 354.55, 355.32, 356.1, 356.87, 357.64, 358.42, 359.19, 359.96, 360.73, 361.51, 362.28, 363.05, 363.82, 364.59, 365.37, 366.14, 366.91, 367.68, 368.46, 369.22, 370.0, 370.77, 371.54, 372.31, 373.08, 373.85, 374.63, 375.4, 376.17, 376.94, 377.71, 378.48, 379.25, 380.02, 380.79, 381.56, 382.33, 383.1, 383.86, 384.64, 385.41, 386.16, 386.93, 387.71, 388.48, 389.24, 390.01, 390.82, 391.57, 392.31, 393.11, 393.84, 394.61, 395.43, 396.17, 396.99, 397.76, 398.53, 399.3, 400.08, 400.85, 401.62, 402.4, 403.16, 403.94, 404.71, 405.48, 406.26, 407.03, 407.8, 408.58, 409.35, 410.12, 410.89, 411.67, 412.44, 413.21, 413.99, 414.76, 415.53, 416.31, 417.08, 417.85, 418.63, 419.4, 420.17, 420.95, 421.72, 422.5, 423.29];
-function beatAt(t) { // fractional measured beat index at song time t
-  const n = BEATS.length; if (t <= BEATS[0]) return (t - BEATS[0]) / (BEATS[1] - BEATS[0]);
+
+// ---------------- time ----------------
+// Pilot grid kept only to pin the approved lamp breath (6:32.6) and the re-entry (6:37.6); the rest runs on measured beats.
+const BEAT78 = 60 / 78, beatT = (k) => 0.70 + k * BEAT78;
+const T_A = beatT(500), T_SIL = 392.6, T_CUT = beatT(516), T_END = beatT(532);   // 385.315 / 392.6 / 397.623 / 409.931
+const BEATS = [0.11, 0.87, 1.66, 2.44, 3.19, 3.97, 4.75, 5.51, 6.29, 7.06, 7.84, 8.61, 9.38, 10.16, 10.93, 11.71, 12.49, 13.23, 14.02, 14.76, 15.54, 16.34, 17.15, 17.94, 18.71, 19.52, 20.28, 21.01, 21.78, 22.56, 23.34, 24.12, 24.9, 25.67, 26.46, 27.23, 28.01, 28.78, 29.57, 30.33, 31.11, 31.89, 32.67, 33.44, 34.22, 34.99, 35.78, 36.55, 37.33, 38.1, 38.89, 39.66, 40.44, 41.21, 42.0, 42.77, 43.55, 44.32, 45.11, 45.88, 46.66, 47.43, 48.22, 48.99, 49.77, 50.54, 51.33, 52.1, 52.88, 53.66, 54.44, 55.21, 56.0, 56.77, 57.55, 58.33, 59.11, 59.89, 60.67, 61.44, 62.23, 63.0, 63.78, 64.56, 65.34, 66.11, 66.9, 67.67, 68.46, 69.23, 70.02, 70.79, 71.57, 72.35, 73.13, 73.91, 74.69, 75.46, 76.24, 77.02, 77.8, 78.58, 79.37, 80.13, 80.91, 81.69, 82.47, 83.25, 84.03, 84.81, 85.59, 86.36, 87.14, 87.92, 88.7, 89.48, 90.26, 91.04, 91.82, 92.6, 93.37, 94.15, 94.94, 95.71, 96.49, 97.27, 98.05, 98.83, 99.61, 100.38, 101.17, 101.94, 102.72, 103.5, 104.28, 105.06, 105.84, 106.62, 107.4, 108.17, 108.96, 109.73, 110.51, 111.29, 112.07, 112.85, 113.63, 114.4, 115.19, 115.96, 116.74, 117.52, 118.3, 119.08, 119.86, 120.64, 121.41, 122.19, 122.97, 123.75, 124.52, 125.31, 126.08, 126.86, 127.64, 128.42, 129.2, 129.97, 130.75, 131.53, 132.31, 133.09, 133.87, 134.65, 135.43, 136.2, 136.98, 137.76, 138.54, 139.32, 140.1, 140.88, 141.65, 142.43, 143.21, 143.99, 144.77, 145.55, 146.33, 147.11, 147.88, 148.66, 149.44, 150.22, 151.0, 151.78, 152.56, 153.33, 154.12, 154.89, 155.67, 156.45, 157.23, 158.01, 158.79, 159.56, 160.35, 161.12, 161.9, 162.68, 163.46, 164.24, 165.02, 165.8, 166.58, 167.35, 168.13, 168.9, 169.67, 170.46, 171.24, 172.01, 172.79, 173.56, 174.34, 175.11, 175.88, 176.66, 177.44, 178.22, 178.99, 179.76, 180.54, 181.32, 182.08, 182.86, 183.64, 184.42, 185.19, 185.96, 186.74, 187.52, 188.29, 189.07, 189.85, 190.61, 191.41, 192.17, 192.95, 193.73, 194.51, 195.28, 196.05, 196.83, 197.61, 198.39, 199.16, 199.94, 200.72, 201.49, 202.27, 203.05, 203.83, 204.6, 205.38, 206.16, 206.94, 207.71, 208.49, 209.27, 210.05, 210.82, 211.6, 212.38, 213.16, 213.94, 214.72, 215.49, 216.27, 217.05, 217.83, 218.6, 219.38, 220.16, 220.94, 221.71, 222.5, 223.27, 224.05, 224.82, 225.6, 226.38, 227.16, 227.93, 228.72, 229.49, 230.27, 231.05, 231.83, 232.6, 233.38, 234.16, 234.94, 235.71, 236.49, 237.27, 238.05, 238.83, 239.61, 240.38, 241.16, 241.94, 242.72, 243.49, 244.27, 245.05, 245.83, 246.6, 247.39, 248.16, 248.94, 249.73, 250.49, 251.27, 252.05, 252.83, 253.62, 254.39, 255.17, 255.94, 256.72, 257.5, 258.27, 259.06, 259.84, 260.62, 261.39, 262.17, 262.95, 263.72, 264.5, 265.28, 266.06, 266.83, 267.62, 268.39, 269.17, 269.95, 270.72, 271.5, 272.28, 273.06, 273.84, 274.61, 275.4, 276.17, 276.95, 277.73, 278.51, 279.28, 280.06, 280.84, 281.62, 282.4, 283.17, 283.95, 284.73, 285.5, 286.28, 287.06, 287.84, 288.62, 289.4, 290.17, 290.95, 291.73, 292.51, 293.28, 294.06, 294.84, 295.62, 296.39, 297.18, 297.95, 298.73, 299.5, 300.28, 301.06, 301.83, 302.61, 303.39, 304.16, 304.94, 305.72, 306.5, 307.27, 308.05, 308.82, 309.6, 310.37, 311.15, 311.93, 312.71, 313.48, 314.26, 315.03, 315.81, 316.59, 317.36, 318.14, 318.91, 319.69, 320.46, 321.24, 322.01, 322.79, 323.57, 324.34, 325.12, 325.89, 326.67, 327.44, 328.22, 329.0, 329.77, 330.55, 331.33, 332.1, 332.87, 333.65, 334.42, 335.19, 335.97, 336.75, 337.52, 338.3, 339.07, 339.85, 340.63, 341.39, 342.17, 342.94, 343.72, 344.49, 345.27, 346.04, 346.82, 347.59, 348.36, 349.14, 349.91, 350.68, 351.46, 352.23, 353.01, 353.78, 354.55, 355.32, 356.1, 356.87, 357.64, 358.42, 359.19, 359.96, 360.73, 361.51, 362.28, 363.05, 363.82, 364.59, 365.37, 366.14, 366.91, 367.68, 368.46, 369.22, 370.0, 370.77, 371.54, 372.31, 373.08, 373.85, 374.63, 375.4, 376.17, 376.94, 377.71, 378.48, 379.25, 380.02, 380.79, 381.56, 382.33, 383.1, 383.86, 384.64, 385.41, 386.16, 386.93, 387.71, 388.48, 389.24, 390.01, 390.82, 391.57, 392.31, 393.11, 393.84, 394.61, 395.43, 396.17, 396.99, 397.76, 398.53, 399.3, 400.08, 400.85, 401.62, 402.4, 403.16, 403.94, 404.71, 405.48, 406.26, 407.03, 407.8, 408.58, 409.35, 410.12, 410.89, 411.67, 412.44, 413.21, 413.99, 414.76, 415.53, 416.31, 417.08, 417.85, 418.63, 419.4, 420.17, 420.95, 421.72, 422.5, 423.29];   // measured, realms/tracks/002B_SOVEREIGN/mv/songmap.json (downbeat = index % 4 == 0)
+function beatAt(t) { const n = BEATS.length; if (t <= BEATS[0]) return (t - BEATS[0]) / (BEATS[1] - BEATS[0]);
   if (t >= BEATS[n - 1]) return n - 1 + (t - BEATS[n - 1]) / (BEATS[n - 1] - BEATS[n - 2]);
   let lo = 0, hi = n - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (BEATS[m] <= t) lo = m; else hi = m; }
-  return lo + (t - BEATS[lo]) / (BEATS[hi] - BEATS[lo]);
-}
-const SONG_END = 424.76, HOLD_FROM = 421.1;   // audio fades 7:01.1-7:03.4; picture holds to the song's own end
-const LENS_BEATS = 16;                 // one turn per 4 bars; 4 bull's-eye panels -> one beam passes per bar
-const TWOS = 1 / 12;                   // characters on twos, camera and light on ones
+  return lo + (t - BEATS[lo]) / (BEATS[hi] - BEATS[lo]); }
+const SONG_END = 424.76, HOLD_FROM = 421.1;
+const LENS_BEATS = 16;            // one turn per 4 bars -> a beam passes on each bar
+const TWOS = 1 / 12;              // figure on twos; camera, light and weather on ones
 
 let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
 const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
 const lerp = THREE.MathUtils.lerp;
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function keys(K, t) { let v = K[0][1]; for (let i = 1; i < K.length; i++) v = lerp(v, K[i][1], ease((t - K[i][0] + (K[i][2] ?? 1.5)) / (2 * (K[i][2] ?? 1.5)))); return v; }
 const NO_LINE = { outlineParameters: { visible: false } };
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const polar = (a, r, y) => V3(Math.sin(a) * r, y, Math.cos(a) * r);
 
+// ---------------- the storm arc ----------------
+// storm 0..1 by section: calm night -> wind -> rain -> full storm through the bridge -> breaks on the final chorus
+const STORM = [[0, 0.04], [47.6, 0.1], [74.7, 0.22], [110.3, 0.34], [122.9, 0.5, 2], [161.9, 0.62, 3], [198.6, 0.72], [247.7, 0.8],
+  [260.3, 0.92, 1], [312.1, 1.0, 3], [T_CUT + 0.6, 0.28, 0.9], [T_END, 0.14, 3], [SONG_END, 0.08, 4]];
+const stormAt = (t) => keys(STORM, t);
+// lightning: every 2-4 bars where the storm is up, plus scripted strikes that motivate cuts
+const SCRIPTED = [116.52, 168.13, 180.0, 272.7, 335.97, 348.4, 304.94, 392.6];
+const STRIKES = (() => { const s = []; let k = 0;
+  for (let i = 0; i < BEATS.length; i += 4) { const t = BEATS[i]; const st = stormAt(t);
+    if (st > 0.55 && t < T_CUT && hash(i) < (st - 0.45) * 0.9) s.push({ t, strong: hash(i + 7) * st }); }
+  for (const t of SCRIPTED) s.push({ t, strong: 1 });
+  s.sort((a, b) => a.t - b.t); return s.filter((x, i, a) => i === 0 || x.t - a[i - 1].t > 1.1).map((x) => ({ ...x, id: k++ })); })();
+function flashEnv(dt) { if (dt < 0) return 0; if (dt < 0.05) return 1; if (dt < 0.09) return 0.25; if (dt < 0.15) return 0.85; if (dt < 0.5) return 0.7 * Math.exp(-(dt - 0.15) * 12); return 0; }
+function lightningAt(t) { let f = 0, cur = null; for (const s of STRIKES) { const e = flashEnv(t - s.t) * (0.55 + 0.45 * s.strong); if (e > f) { f = e; cur = s; } } return { f, cur }; }
+
+// ---------------- renderer ----------------
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.25;
 document.body.appendChild(renderer.domElement);
 const outline = new OutlineEffect(renderer, { defaultThickness: 0.0038, defaultColor: [0.015, 0.01, 0.03], defaultAlpha: 1 });
-
-function ramp(stops) {
-  const d = new Uint8Array(stops.length * 4);
-  stops.forEach((v, i) => d.set([v, v, v, 255], i * 4));
-  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
-}
+function ramp(stops) { const d = new Uint8Array(stops.length * 4); stops.forEach((v, i) => d.set([v, v, v, 255], i * 4));
+  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }
 const RAMP = ramp([22, 80, 170, 255]);
 const toon = (c, extra = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: RAMP, ...extra });
 
-// ---------------- palette (002 Sovereign) ----------------
 const GOLD = new THREE.Color(0xe8c070), CREAM = new THREE.Color(0xf3e6c4);
-const NIGHT = 0x0a0816, HAZE = 0x1b1533;
-
+const HAZE = 0x1b1533;
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(HAZE, 0.0032);
-scene.add(new THREE.HemisphereLight(0x5b4b8a, 0x0b0912, 0.9));
+const hemi = new THREE.HemisphereLight(0x5b4b8a, 0x0b0912, 0.9); scene.add(hemi);
 const skyKey = new THREE.DirectionalLight(0x8f86c8, 0.35); skyKey.position.set(-30, 60, 40); scene.add(skyKey);
 
-// ---------------- sky: violet gradient, flat anime cloud bands, stars ----------------
+// ---------------- sky: violet gradient, cel cloud bands that close in with the storm, lightning-lit undersides, moon ----------------
+const MOON_DIR = V3(0.55, 0.32, 0.77).normalize();
 const sky = new THREE.Mesh(new THREE.SphereGeometry(950, 48, 24), new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false, userData: NO_LINE,
-  uniforms: { uT: { value: 0 }, uLens: { value: 0 }, uLamp: { value: 1 } },
+  uniforms: { uT: { value: 0 }, uLens: { value: 0 }, uLamp: { value: 1 }, uStorm: { value: 0 }, uFlash: { value: 0 }, uMoon: { value: 0 },
+    uMoonDir: { value: MOON_DIR }, uBolt: { value: V3(0, 0, 1) } },
   vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec3 vD; uniform float uT, uLens, uLamp;
+  fragmentShader: `varying vec3 vD; uniform float uT, uLens, uLamp, uStorm, uFlash, uMoon; uniform vec3 uMoonDir, uBolt;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
       return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
     float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*n2(p); p*=2.03; a*=.5; } return s; }
     void main(){
-      float y = vD.y;
+      float y = vD.y, az = atan(vD.x, vD.z);
       vec3 zen = vec3(.010,.008,.030), mid = vec3(.040,.030,.085), hor = vec3(.115,.085,.180);
       vec3 c = mix(hor, mid, smoothstep(.0,.18,y)); c = mix(c, zen, smoothstep(.18,.75,y));
-      // flat two-tone cloud bands low on the sky (anime background painting)
-      vec2 cp = vec2(atan(vD.x, vD.z)*3.2, y*9.) + vec2(uT*.004, 0.);
+      c = mix(c, c*vec3(.75,.78,.85), uStorm*.6);                          // storm: colder, heavier
+      // cloud field: thin low bands when calm, a full low ceiling in the storm, driven by the wind
+      vec2 cp = vec2(az*3.2, y*mix(9.,4.,uStorm)) + vec2(uT*(.004+.035*uStorm), uT*.004*uStorm);
       float cl = fbm(cp*vec2(1.,2.6));
-      float band = smoothstep(.05,.22,y)*smoothstep(.42,.24,y);
-      float cloud = step(.56, cl) * band;
-      float az = atan(vD.x, vD.z);
-      // beams graze the cloud undersides: gold edge where a beam points
+      float band = smoothstep(.04,.2,y) * mix(smoothstep(.42,.24,y), smoothstep(.98,.5,y), uStorm);
+      float thr = mix(.56, .38, uStorm);
+      float cloud = step(thr, cl) * band;
       float lit = 0.;
       for (int k=0;k<4;k++){ float a = uLens + float(k)*1.5707963; float d = abs(mod(az - a + 3.14159, 6.28318) - 3.14159); lit += exp(-d*d*60.); }
-      vec3 cc = mix(vec3(.055,.045,.105), vec3(.85,.62,.30)*.55, clamp(lit*uLamp,0.,1.)*step(.62,cl));
+      vec3 cbase = mix(vec3(.055,.045,.105), vec3(.032,.028,.062), uStorm);
+      vec3 cc = mix(cbase, vec3(.85,.62,.30)*.55, clamp(lit*uLamp*(1.-uStorm*.5),0.,1.)*step(thr+.06,cl));
+      // lightning lights the cloud interiors near the bolt, and the whole sky a little
+      float near = pow(max(dot(normalize(vD), normalize(uBolt)), 0.), 6.);
+      cc += vec3(.62,.6,.95) * uFlash * (.25 + 1.6*near) * (.5 + cl);
       c = mix(c, cc, cloud);
-      // stars above the clouds, steady, a few
+      c += vec3(.35,.34,.6) * uFlash * (.18 + .5*near) * (1.-cloud);
+      // stars: hidden by the storm, back when it clears
       vec2 sp = vec2(az*90., y*90.);
-      float s = step(.9965, h(floor(sp))) * step(length(fract(sp)-.5), .16) * smoothstep(.25,.5,y) * (1.-cloud);
+      float s = step(.9965, h(floor(sp))) * step(length(fract(sp)-.5), .16) * smoothstep(.25,.5,y) * (1.-cloud) * (1.-smoothstep(.2,.45,uStorm));
       c += vec3(.75,.72,.9)*s*.8;
+      // the moon, when the storm breaks: cel disc with a soft halo
+      float md = dot(normalize(vD), normalize(uMoonDir));
+      c += vec3(.95,.9,.78) * uMoon * (step(.99955, md)*1.4 + smoothstep(.985,.9995,md)*.18) * (1.-cloud*.85);
       gl_FragColor = vec4(c,1.);
     }`,
 }));
 scene.add(sky);
 
-// ---------------- ocean: cel-banded swell, cream foam lines, gold beam glints ----------------
+// ---------------- ocean: cel-banded swell that rises with the storm ----------------
 const SEA_Y = -40;
-const oceanGeo = new THREE.PlaneGeometry(1800, 1800, 260, 260); oceanGeo.rotateX(-Math.PI / 2);
+const WAVE = { A: [.9, .55, .35, .18], K: [.035, .06, .11, .23], S: [.45, .65, .9, 1.3], D: [[1, .35], [.6, 1], [-.4, 1], [1, -.7]].map(([x, z]) => { const l = Math.hypot(x, z); return [x / l, z / l]; }) };
+function waveH(x, z, t, st) { // the same swell the shader draws, for the ship
+  const amp = 1 + 2.6 * st, spd = 1 + 0.7 * st; let h = 0, gx = 0, gz = 0;
+  for (let i = 0; i < 4; i++) { const ph = (WAVE.D[i][0] * x + WAVE.D[i][1] * z) * WAVE.K[i] + t * WAVE.S[i] * spd; h += amp * WAVE.A[i] * Math.sin(ph);
+    gx += amp * WAVE.A[i] * WAVE.K[i] * Math.cos(ph) * WAVE.D[i][0]; gz += amp * WAVE.A[i] * WAVE.K[i] * Math.cos(ph) * WAVE.D[i][1]; }
+  return { h, gx, gz };
+}
+const oceanGeo = new THREE.PlaneGeometry(1800, 1800, 360, 360); oceanGeo.rotateX(-Math.PI / 2);
 const ocean = new THREE.Mesh(oceanGeo, new THREE.ShaderMaterial({
   fog: false, userData: NO_LINE,
-  uniforms: { uT: { value: 0 }, uLens: { value: 0 }, uLamp: { value: 1 }, uCam: { value: new THREE.Vector3() } },
-  vertexShader: `uniform float uT; varying vec3 vW; varying vec3 vN; varying float vH;
-    vec3 wave(vec2 p){ // sum of four directional swells: height + analytic slope
-      float hh=0.; vec2 g=vec2(0);
-      vec4 A=vec4(.9,.55,.35,.18), K=vec4(.035,.06,.11,.23), S=vec4(.45,.65,.9,1.3);
+  uniforms: { uT: { value: 0 }, uLens: { value: 0 }, uLamp: { value: 1 }, uCam: { value: new THREE.Vector3() }, uStorm: { value: 0 }, uFlash: { value: 0 }, uMoon: { value: 0 }, uMoonDir: { value: MOON_DIR },
+    uCoast: { value: null }, uCoastBox: { value: new THREE.Vector4() } },
+  vertexShader: `uniform float uT, uStorm; varying vec3 vW; varying vec3 vN; varying float vH;
+    vec3 wave(vec2 p){ float hh=0.; vec2 g=vec2(0); float amp = 1. + 2.6*uStorm, spd = 1. + .7*uStorm;
+      vec4 A=vec4(.9,.55,.35,.18)*amp, K=vec4(.035,.06,.11,.23), S=vec4(.45,.65,.9,1.3)*spd;
       vec2 D[4]; D[0]=normalize(vec2(1.,.35)); D[1]=normalize(vec2(.6,1.)); D[2]=normalize(vec2(-.4,1.)); D[3]=normalize(vec2(1.,-.7));
       for(int i=0;i<4;i++){ float ph = dot(D[i],p)*K[i] + uT*S[i]; hh += A[i]*sin(ph); g += A[i]*K[i]*cos(ph)*D[i]; }
       return vec3(hh, g); }
-    void main(){ vec4 w = modelMatrix*vec4(position,1.); vec3 wv = wave(w.xz); w.y += wv.x; vH = wv.x;
+    void main(){ vec4 w = modelMatrix*vec4(position,1.); vec3 wv = wave(w.xz); w.y += wv.x; vH = wv.x / (1. + 2.6*uStorm);
       vN = normalize(vec3(-wv.y, 1., -wv.z)); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
-  fragmentShader: `uniform float uT, uLens, uLamp; uniform vec3 uCam; varying vec3 vW; varying vec3 vN; varying float vH;
+  fragmentShader: `uniform float uT, uLens, uLamp, uStorm, uFlash, uMoon; uniform vec3 uCam, uMoonDir; uniform sampler2D uCoast; uniform vec4 uCoastBox; varying vec3 vW; varying vec3 vN; varying float vH;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
       return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
     void main(){
       vec3 V = normalize(uCam - vW); float dist = length(uCam - vW);
-      // three cel bands from a high violet sky light
-      float ndl = dot(vN, normalize(vec3(-.25,1.,.35)));
+      // fine chop: short waves add detail near the camera and fade with distance (no shimmer far out)
+      vec2 g = vec2(0.); float detail = smoothstep(260., 20., dist) * (.55 + .9*uStorm);
+      for (int i = 0; i < 8; i++) { float fi = float(i); float ang = fi*2.39996 + .4; vec2 d = vec2(cos(ang), sin(ang));
+        float k = .45 + fi*.32, w = sqrt(9.8*k) * (1. + .5*uStorm); float a = .06 / (1. + fi*.35);
+        g += d * a * k * cos(dot(d, vW.xz)*k + uT*w + fi*1.7); }
+      vec3 N = normalize(vN + vec3(-g.x, 0., -g.y) * detail * 3.5);
+      float ndl = dot(N, normalize(vec3(-.25,1.,.35)));
       float band = ndl > .985 ? 1. : ndl > .94 ? .6 : .25;
       vec3 c = mix(vec3(.020,.016,.045), vec3(.075,.060,.150), band);
-      // horizon fresnel toward the sky's horizon violet
-      float fr = pow(1. - clamp(dot(V, vN), 0., 1.), 5.);
-      c = mix(c, vec3(.115,.085,.180), fr*.9);
-      // gold under each beam: angular streak out from the tower, sparkle on the swell
+      c = mix(c, c*vec3(.7,.8,.85), uStorm*.5);
+      float fr = pow(1. - clamp(dot(V, N), 0., 1.), 5.);
+      c = mix(c, vec3(.115,.085,.180)*(1.-.35*uStorm), fr*.9);
       float az = atan(vW.x, vW.z), r = length(vW.xz);
       float gold = 0.;
       for (int k=0;k<4;k++){ float a = uLens + float(k)*1.5707963; float d = abs(mod(az - a + 3.14159, 6.28318) - 3.14159);
         gold += exp(-d*d*900.) * smoothstep(30., 140., r) * smoothstep(1400., 300., r); }
       float spark = step(.82, n2(vW.xz*.55 + vec2(uT*.7, -uT*.4))) * step(.96, ndl);
       c += vec3(.95,.70,.32) * gold * uLamp * (.35 + 1.6*spark);
-      // thin cream foam lines on the crests, fading with distance (cel, no gradients)
-      vec2 fq = vec2(dot(vW.xz, vec2(.94,.33)), dot(vW.xz, vec2(-.33,.94)));            // along / across the swell
-      float crest = step(.82, vH) * (1. - step(.97, vH)) * step(.58, n2(vec2(fq.x*.05, fq.y*.9) + uT*.05));
-      float foam = step(.5, crest) * smoothstep(500., 80., dist);
+      // foam: thin crest lines when calm, white-capped streaks across the swell in the storm
+      vec2 fq = vec2(dot(vW.xz, vec2(.94,.33)), dot(vW.xz, vec2(-.33,.94)));
+      float crestLo = mix(.82, .35, uStorm);
+      float crest = step(crestLo, vH) * step(mix(.58,.38,uStorm), n2(vec2(fq.x*.05, fq.y*.9) + uT*(.05+.2*uStorm)));
+      float streak = uStorm * step(.72, n2(vec2(fq.x*.012, fq.y*.35) + uT*.08)) * step(.0, vH);
+      float foam = max(step(.5, crest), streak*.8) * smoothstep(mix(500.,900.,uStorm), 80., dist);
       c = mix(c, vec3(.62,.58,.70), foam*.55);
-      // violet haze to the horizon
-      c = mix(c, vec3(.115,.085,.180), 1. - exp(-dist*.0021));
+      // the coast: surf lines rolling in to the rocks, a white wash where they break, a darker shelf of shallows
+      vec2 cuv = (vW.xz - uCoastBox.xy) / uCoastBox.zw + .5;
+      if (cuv.x > 0. && cuv.x < 1. && cuv.y > 0. && cuv.y < 1.) {
+        float cd = texture2D(uCoast, cuv).r * 120.;                       // metres to the nearest land
+        float swell = cd * .085 + uT * (.32 + .35*uStorm) + n2(vW.xz*.05)*1.6;
+        float line = step(.86 - .1*uStorm, fract(swell)) * smoothstep(55. + 60.*uStorm, 6., cd) * step(.3, n2(vW.xz*.09 + uT*.05));
+        float wash = smoothstep(5. + 9.*uStorm, 1.5, cd) * (.55 + .45*step(.45, n2(vW.xz*.35 + uT*(.6 + uStorm))));
+        c = mix(c, c*.72, smoothstep(30., 4., cd) * .5);
+        c = mix(c, vec3(.68,.64,.78), clamp(line*.7 + wash*.85, 0., 1.) * smoothstep(900., 60., dist));
+      }
+      // moon glitter when it clears
+      vec3 R = reflect(-V, N); float mg = pow(max(dot(R, normalize(uMoonDir)), 0.), 220.) * step(.7, n2(vW.xz*.4 + uT*.3));
+      c += vec3(.95,.9,.78) * uMoon * mg * 1.4;
+      c += vec3(.55,.54,.85) * uFlash * (.12 + .5*band);   // lightning catches the swell
+      c = mix(c, vec3(.115,.085,.180)*(1.-.4*uStorm), 1. - exp(-dist*(.0021 + .003*uStorm)));
       gl_FragColor = vec4(c, 1.);
     }`,
 }));
 ocean.position.y = SEA_Y; scene.add(ocean);
 
-// ---------------- tower, rocks, gallery, lantern ----------------
-const stone = toon(0x1e1a34), iron = toon(0x0d0c14), brass = toon(0x6e5422);
-const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 4.1, 40, 40, 1, true), stone); tower.position.y = -20; scene.add(tower);
-for (let i = 0; i < 7; i++) { // dark rocks at the foot
-  const r = new THREE.Mesh(new THREE.DodecahedronGeometry(3 + rnd() * 4, 0), toon(0x120f1e));
-  const a = rnd() * Math.PI * 2; r.position.set(Math.sin(a) * (4 + rnd() * 5), SEA_Y - 1 + rnd() * 1.5, Math.cos(a) * (4 + rnd() * 5));
-  r.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); r.scale.y = 0.6; scene.add(r);
+// ---------------- the headland: a land spine from the woods to the point, cliffs into the sea ----------------
+const G = -14;   // ground at the foot of the tower; the lantern gallery stays at y 0
+// the keeper's path, woods -> cliff path -> compound -> steps (xz). The land's spine runs 9 m inland of it (to -x).
+const PATH = [[-14, -128], [4, -104], [12, -80], [14, -56], [10, -34], [4, -18], [0, -6.3]];
+const pathPts = PATH.map(([x, z]) => new THREE.Vector2(x, z));
+const pathLen = []; { let s = 0; pathLen.push(0); for (let i = 1; i < pathPts.length; i++) { s += pathPts[i].distanceTo(pathPts[i - 1]); pathLen.push(s); } }
+const PATH_L = pathLen[pathLen.length - 1];
+function pathAt(s) { // point and heading at arc length s from the woods end
+  s = Math.max(0, Math.min(PATH_L, s)); let i = 1; while (i < pathLen.length - 1 && pathLen[i] < s) i++;
+  const k = (s - pathLen[i - 1]) / (pathLen[i] - pathLen[i - 1]); const a = pathPts[i - 1], b = pathPts[i];
+  // smooth the corners: Catmull-Rom through the neighbours
+  const p0 = pathPts[Math.max(0, i - 2)], p3 = pathPts[Math.min(pathPts.length - 1, i + 1)];
+  const cr = (q0, q1, q2, q3, u) => 0.5 * ((2 * q1) + (-q0 + q2) * u + (2 * q0 - 5 * q1 + 4 * q2 - q3) * u * u + (-q0 + 3 * q1 - 3 * q2 + q3) * u * u * u);
+  const x = cr(p0.x, a.x, b.x, p3.x, k), z = cr(p0.y, a.y, b.y, p3.y, k);
+  const x2 = cr(p0.x, a.x, b.x, p3.x, Math.min(1, k + 0.01)), z2 = cr(p0.y, a.y, b.y, p3.y, Math.min(1, k + 0.01));
+  return { x, z, heading: Math.atan2(x2 - x, z2 - z) };
 }
+const SPINE = [[0, 0], [0, -20], [-5, -40], [0, -62], [-3, -90], [-20, -118], [-45, -150], [-80, -200], [-130, -270], [-200, -360]].map(([x, z]) => new THREE.Vector2(x, z));
+const spineLen = []; { let s = 0; spineLen.push(0); for (let i = 1; i < SPINE.length; i++) { s += SPINE[i].distanceTo(SPINE[i - 1]); spineLen.push(s); } }
+function spineQuery(x, z) { // distance to the spine and arc length along it
+  let best = 1e9, bs = 0; const p = new THREE.Vector2(x, z), ab = new THREE.Vector2(), ap = new THREE.Vector2();
+  for (let i = 1; i < SPINE.length; i++) { const a = SPINE[i - 1], b = SPINE[i]; ab.subVectors(b, a); ap.subVectors(p, a);
+    const L2 = ab.lengthSq(); const u = Math.max(0, Math.min(1, ap.dot(ab) / L2)); const d = ap.sub(ab.multiplyScalar(u)).length();
+    if (d < best) { best = d; bs = spineLen[i - 1] + u * Math.sqrt(L2); } }
+  return { d: best, s: bs };
+}
+function vnoise(x, z) { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi; const u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+  const hh = (a, b) => hash(a * 57.3 + b * 131.7); return lerp(lerp(hh(xi, zi), hh(xi + 1, zi), u), lerp(hh(xi, zi + 1), hh(xi + 1, zi + 1), u), v); }
+const fbm2 = (x, z) => 0.5 * vnoise(x, z) + 0.25 * vnoise(x * 2.03, z * 2.03) + 0.125 * vnoise(x * 4.1, z * 4.1);
+const WIDTH = [[0, 13], [30, 19], [70, 26], [120, 42], [180, 75], [300, 160]];
+const RISE = [[0, 0], [25, 0.3], [70, 2.2], [120, 5.5], [200, 9.5], [320, 12]];
+const kfl = (K, s) => { for (let i = 1; i < K.length; i++) if (s <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (s - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return K[K.length - 1][1]; };
+function pathDist(x, z) { let best = 1e9; const p = new THREE.Vector2(x, z);
+  for (let s = 0; s <= PATH_L; s += 2) { const q = pathAt(s); const d = Math.hypot(q.x - x, q.z - z); if (d < best) best = d; } return best; }
+function landH(x, z) {
+  const { d, s } = spineQuery(x, z);
+  const w = kfl(WIDTH, s) * (1 + 0.22 * (fbm2(s * 0.035, 3.1) - 0.5) * 2);
+  const top = G + kfl(RISE, s) + (fbm2(x * 0.05, z * 0.05) - 0.5) * 2.4 * Math.min(1, s / 40);
+  const e = d - w;
+  let h = e < 0 ? top - 0.35 * Math.pow(Math.max(0, d / w), 6) * 3 : top - 1.05 - e * (5.5 + 3 * fbm2(x * 0.08, z * 0.08)) - fbm2(x * 0.2, z * 0.2) * 3;
+  const rt = Math.hypot(x, z); if (rt < 13) h = lerp(G, h, ease((rt - 10) / 3));   // the compound is level
+  return Math.max(h, -52);
+}
+const TERRAIN_C = { x: -70, z: -170 }, TERRAIN_S = 640, TERRAIN_N = 256;
+const terrainGeo = new THREE.PlaneGeometry(TERRAIN_S, TERRAIN_S, TERRAIN_N, TERRAIN_N); terrainGeo.rotateX(-Math.PI / 2);
+{ const pos = terrainGeo.attributes.position, col = new Float32Array(pos.count * 3);
+  const grass = new THREE.Color(0x2c3d48), grass2 = new THREE.Color(0x384a50), rock = new THREE.Color(0x2a2340), rock2 = new THREE.Color(0x40355a), gravel = new THREE.Color(0x6e6680);
+  const heights = new Float32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) + TERRAIN_C.x, z = pos.getZ(i) + TERRAIN_C.z; heights[i] = landH(x, z); pos.setXYZ(i, x, heights[i], z); }
+  terrainGeo.computeVertexNormals(); const nrm = terrainGeo.attributes.normal;
+  const pdCache = new Map();
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), ny = nrm.getY(i);
+    let c = grass.clone().lerp(grass2, fbm2(x * 0.07, z * 0.07));
+    if (ny < 0.82) c = rock.clone().lerp(rock2, step01(Math.sin(pos.getY(i) * 1.3 + fbm2(x * 0.1, z * 0.1) * 4)));
+    if (ny >= 0.82 && Math.abs(x) < 40 && z > -140 && z < 0) { const pd = pathDist(x, z); if (pd < 1.0) c = gravel.clone(); else if (pd < 1.6) c.lerp(gravel, 0.4); }
+    col.set([c.r, c.g, c.b], i * 3); }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+function step01(v) { return v > 0.35 ? 1 : 0; }
+const terrain = new THREE.Mesh(terrainGeo, toon(0xffffff, { vertexColors: true, userData: NO_LINE })); terrain.position.set(0, 0, 0); scene.add(terrain);
+const COAST_N = 256, COAST_S = 900, COAST_C = { x: -40, z: -120 };
+const coastTex = (() => { const N = COAST_N, land = new Uint8Array(N * N), dist = new Float32Array(N * N).fill(1e9), cell = COAST_S / N;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = COAST_C.x - COAST_S / 2 + (i + 0.5) * cell, z = COAST_C.z - COAST_S / 2 + (j + 0.5) * cell;
+    if (landH(x, z) > SEA_Y + 0.5) { land[j * N + i] = 1; dist[j * N + i] = 0; } }
+  // two-pass chamfer distance transform
+  const D1 = cell, D2 = cell * Math.SQRT2;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i; let d = dist[k];
+    if (i > 0) d = Math.min(d, dist[k - 1] + D1); if (j > 0) d = Math.min(d, dist[k - N] + D1); if (i > 0 && j > 0) d = Math.min(d, dist[k - N - 1] + D2); if (i < N - 1 && j > 0) d = Math.min(d, dist[k - N + 1] + D2); dist[k] = d; }
+  for (let j = N - 1; j >= 0; j--) for (let i = N - 1; i >= 0; i--) { const k = j * N + i; let d = dist[k];
+    if (i < N - 1) d = Math.min(d, dist[k + 1] + D1); if (j < N - 1) d = Math.min(d, dist[k + N] + D1); if (i < N - 1 && j < N - 1) d = Math.min(d, dist[k + N + 1] + D2); if (i > 0 && j < N - 1) d = Math.min(d, dist[k + N - 1] + D2); dist[k] = d; }
+  const px = new Uint8Array(N * N * 4); for (let k = 0; k < N * N; k++) { const v = Math.min(255, Math.round(dist[k] / 120 * 255)); px.set([v, v, v, 255], k * 4); }
+  const tx = new THREE.DataTexture(px, N, N); tx.magFilter = tx.minFilter = THREE.LinearFilter; tx.needsUpdate = true; return tx; })();
+ocean.material.uniforms.uCoast.value = coastTex; ocean.material.uniforms.uCoastBox.value.set(COAST_C.x, COAST_C.z, COAST_S, COAST_S);
+
+// ---------------- woods: instanced pines inland of the cliff path, swaying with the storm ----------------
+const WIND = { value: 0 }, WTIME = { value: 0 };
+function swayMat(col) { const m = toon(col, { userData: NO_LINE });
+  m.onBeforeCompile = (sh) => { sh.uniforms.uWind = WIND; sh.uniforms.uWT = WTIME;
+    sh.vertexShader = 'uniform float uWind, uWT;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      `#include <begin_vertex>
+       #ifdef USE_INSTANCING
+       float ph = instanceMatrix[3].x*.13 + instanceMatrix[3].z*.07;
+       #else
+       float ph = 0.;
+       #endif
+       float bend = pow(max(position.y, 0.) / 10., 1.6);
+       transformed.x += bend * uWind * (.55 + .45*sin(uWT*1.7 + ph)) ;
+       transformed.z += bend * uWind * .35 * sin(uWT*1.3 + ph*1.7);`); };
+  return m; }
+const pineGeo = (() => { const parts = [];
+  const trunk = new THREE.CylinderGeometry(0.12, 0.2, 2.2, 6); trunk.translate(0, 1.1, 0); parts.push(trunk);
+  [[2.6, 3.4, 2.4], [2.0, 3.0, 4.1], [1.35, 2.6, 5.7], [0.75, 2.0, 7.1]].forEach(([r, h, y]) => { const c = new THREE.ConeGeometry(r, h, 7); c.translate(0, y, 0); parts.push(c); });
+  const g = new THREE.BufferGeometry(); let n = 0; parts.forEach((p) => n += p.toNonIndexed().attributes.position.count);
+  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
+  parts.forEach((p) => { const q = p.toNonIndexed(); q.computeVertexNormals(); pos.set(q.attributes.position.array, o * 3); nor.set(q.attributes.normal.array, o * 3); o += q.attributes.position.count; });
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return g; })();
+const WOODS_FROM = 26;    // the woods end this far along the path from its woods end; inland of that, trees
+const woodsEdge = pathAt(WOODS_FROM);
+const treeSpots = [];
+{ seed = 4242; let tries = 0;
+  while (treeSpots.length < 1400 && tries < 60000) { tries++;
+    const x = -260 + rnd() * 300, z = -380 + rnd() * 300;
+    const { d, s } = spineQuery(x, z); const w = kfl(WIDTH, s);
+    if (d > w - 4) continue;
+    if (Math.hypot(x - woodsEdge.x, z - woodsEdge.z) < 0 ) continue;
+    // woods begin where the path leaves them: everything inland of the line through woodsEdge, perpendicular to the path
+    const along = (x - woodsEdge.x) * Math.sin(woodsEdge.heading) + (z - woodsEdge.z) * Math.cos(woodsEdge.heading);
+    if (along > -2 - rnd() * 6) continue;
+    if (pathDist(x, z) < 2.6 + rnd() * 1.5) continue;
+    treeSpots.push([x, landH(x, z) - 0.3, z, 0.75 + rnd() * 0.65, rnd() * 6.28]); } }
+const pines = new THREE.InstancedMesh(pineGeo, swayMat(0x1d2c33), treeSpots.length);
+{ const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  treeSpots.forEach(([x, y, z, sc, r], i) => { q.setFromAxisAngle(V3(0, 1, 0), r); s.set(sc, sc * (0.9 + hash(i) * 0.35), sc); m.compose(V3(x, y, z), q, s); pines.setMatrixAt(i, m); }); }
+pines.frustumCulled = false; scene.add(pines);
+// fence posts along the cliff stretch of the path (parallax, scale)
+const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.0, 0.12), toon(0x0c0a12, { userData: NO_LINE }), 40);
+{ const m = new THREE.Matrix4(); let k = 0;
+  for (let s = WOODS_FROM + 4; s < PATH_L - 14 && k < 40; s += 3.2, k++) { const p = pathAt(s); const nx = Math.cos(p.heading), nz = -Math.sin(p.heading);
+    const x = p.x + nx * 1.6, z = p.z + nz * 1.6; m.makeTranslation(x, landH(x, z) + 0.45, z); posts.setMatrixAt(k, m); }
+  posts.count = k; }
+scene.add(posts);
+
+// ---------------- the compound: tower, plinth, steps, door, wall, keeper's cottage ----------------
+const stone = toon(0x1e1a34), iron = toon(0x0d0c14), brass = toon(0x6e5422), whitewash = toon(0x3a3752), wood = toon(0x1a1210);
+const TOWER_H = -G;
+const DOOR_W = 0.36;   // doorway half-angle (rad) at the base
+const LOW_H = 3.6;     // the lower course carries the doorway
+const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.5 - (3.5 - 2.9) * LOW_H / TOWER_H, TOWER_H - LOW_H, 40, 1, true), whitewash); tower.position.y = G + LOW_H + (TOWER_H - LOW_H) / 2; scene.add(tower);
+const towerLow = new THREE.Mesh(new THREE.CylinderGeometry(3.5 - (3.5 - 2.9) * LOW_H / TOWER_H, 3.5, LOW_H - 1.2, 40, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), whitewash);
+towerLow.position.y = G + 1.2 + (LOW_H - 1.2) / 2; scene.add(towerLow);
+{ const lintel = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.45, LOW_H - 1.2 - 2.3, 12, 1, true, Math.PI - DOOR_W / 2, DOOR_W), whitewash); lintel.position.y = G + 1.2 + 2.3 + (LOW_H - 1.2 - 2.3) / 2; scene.add(lintel); }
+const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.4, 1.2, 40), stone); plinth.position.y = G + 0.6; scene.add(plinth);
+const DOOR_AZ = Math.PI;   // the door faces the path (-z)
+for (const sgn of [-1, 1]) { const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.45, 0.55), stone); jamb.position.copy(polar(DOOR_AZ + sgn * DOOR_W / 2, 3.45, G + 1.2 + 1.22)); jamb.rotation.y = DOOR_AZ; scene.add(jamb); }
+// the door: hinged at one jamb, closed across the doorway, swings INTO the tower
+const doorHinge = polar(DOOR_AZ + DOOR_W / 2 - 0.03, 3.42, G + 1.2);
+const doorPivot = new THREE.Group(); doorPivot.position.copy(doorHinge); scene.add(doorPivot);
+const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.08, 2.25, 0.08), wood); doorLeaf.position.set(0.54, 1.125, 0); doorPivot.add(doorLeaf);
+const DOOR_CLOSED = Math.atan2(-(polar(DOOR_AZ - DOOR_W / 2, 3.42, 0).z - doorHinge.z), polar(DOOR_AZ - DOOR_W / 2, 3.42, 0).x - doorHinge.x);
+const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 2.12), new THREE.MeshBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0, userData: NO_LINE }));
+doorGlow.position.copy(polar(DOOR_AZ, 2.9, G + 1.2 + 1.07)); doorGlow.rotation.y = DOOR_AZ; scene.add(doorGlow);
+for (let k = 0; k < 6; k++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.2, 0.42), stone); st.position.copy(polar(DOOR_AZ, 4.6 + (5 - k) * 0.4, G + 0.1 + k * 0.2)); st.rotation.y = DOOR_AZ; scene.add(st); }
+// low compound wall with a gap for the path
+const GATE_AZ = (() => { for (let q = 0; q <= PATH_L; q += 0.2) { const p = pathAt(q); if (Math.hypot(p.x, p.z) < 11.5) return Math.atan2(p.x, p.z); } return DOOR_AZ; })();
+for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2; if (Math.abs(((a - GATE_AZ + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) < 0.26) continue;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.0, 0.45), whitewash); b.position.copy(polar(a, 11.5, G + 0.5)); b.rotation.y = a; scene.add(b); }
+// keeper's cottage: whitewashed, slate roof, warm windows, chimney smoke bent by the wind
+const cottage = new THREE.Group(); cottage.position.set(8.2, G, -2.5); cottage.rotation.y = -0.35; scene.add(cottage);
+{ const body = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 4.2), whitewash); body.position.y = 1.6; cottage.add(body);
+  const roofGeo = new THREE.CylinderGeometry(0.01, 3.4, 2.0, 4, 1); roofGeo.rotateY(Math.PI / 4); roofGeo.scale(1.15, 1, 0.9);
+  const roof = new THREE.Mesh(roofGeo, toon(0x100e18)); roof.position.y = 4.2; cottage.add(roof);
+  const chim = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.6, 0.6), stone); chim.position.set(1.6, 4.7, 0.6); cottage.add(chim);
+  for (const [x, z, ry] of [[-1.3, 2.11, 0], [1.3, 2.11, 0], [2.76, 0, Math.PI / 2]]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.0), new THREE.MeshBasicMaterial({ color: 0xffa850, userData: NO_LINE }));
+    w.position.set(x, 1.8, z); w.rotation.y = ry; cottage.add(w); } }
+const SMOKE_N = 60, smokeGeo = new THREE.BufferGeometry(), smokePos = new Float32Array(SMOKE_N * 3), smokeA = new Float32Array(SMOKE_N);
+smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3)); smokeGeo.setAttribute('aA', new THREE.BufferAttribute(smokeA, 1));
+const puffMat = (col, base) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, userData: NO_LINE,
+  uniforms: { uSize: { value: base }, uCol: { value: new THREE.Color(col) }, uFlash: { value: 0 }, uScale: { value: H / 2 } },
+  vertexShader: `attribute float aA; varying float vA; uniform float uSize, uScale; void main(){ vA = aA; vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = uSize * uScale / max(.5, -mv.z) * (.6 + .8*(1.-aA)); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying float vA; uniform vec3 uCol; uniform float uFlash; void main(){ vec2 p = gl_PointCoord - .5; float r = length(p); if (r > .5) discard;
+    float a = vA * smoothstep(.5, .1, r); gl_FragColor = vec4(uCol * (1. + 2.5*uFlash), a); }` });
+const smoke = new THREE.Points(smokeGeo, puffMat(0x2a2638, 1.4)); smoke.frustumCulled = false; scene.add(smoke);
+
+// ---------------- interior: spiral stair, inner wall, slit windows, the hatch into the lamp room ----------------
+const IN_R = 2.75, STAIR_N = 58, STAIR_Y0 = G + 1.2, STAIR_Y1 = -0.28, STAIR_TURNS = 2;
+const STAIR_A0 = DOOR_AZ + 0.55;   // first step just inside the door, climbing counter-clockwise
+const stairA = (k) => STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+const stairY = (k) => STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0);
+const wrap = (a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+const na = (from, to) => { let d = wrap(to - from); if (d > Math.PI) d -= 2 * Math.PI; return from + d; };   // `to`, taken the short way round from `from`
+const HATCH_AZ = wrap(stairA(STAIR_N - 1)), HATCH_R = 1.55;
+const inner = new THREE.Mesh(new THREE.CylinderGeometry(IN_R, IN_R, TOWER_H - 1.2, 32, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), toon(0x4a4268, { side: THREE.BackSide }));
+inner.position.y = (STAIR_Y0 + 0) / 2; scene.add(inner);
+const column = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, TOWER_H - 1.2, 12), stone); column.position.y = (STAIR_Y0 + 0) / 2; scene.add(column);
+{ const stepGeo = new THREE.BoxGeometry(2.3, 0.08, 0.5); stepGeo.translate(1.45, 0, 0);
+  const steps = new THREE.InstancedMesh(stepGeo, toon(0x4c4566), STAIR_N); const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let k = 0; k < STAIR_N; k++) { q.setFromAxisAngle(V3(0, 1, 0), stairA(k) - Math.PI / 2); m.compose(V3(0, stairY(k), 0), q, V3(1, 1, 1)); steps.setMatrixAt(k, m); }
+  steps.frustumCulled = false; scene.add(steps);
+  const rail = []; for (let k = 0; k <= 200; k++) { const u = k / 200 * (STAIR_N - 1); const a = STAIR_A0 + u / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    rail.push(V3(Math.sin(a) * 2.45, STAIR_Y0 + (u + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.95, Math.cos(a) * 2.45)); }
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail), 400, 0.025, 5), iron)); }
+const slitIn = [], slitOut = [];
+for (let i = 0; i < 4; i++) { const k = 8 + i * 13, a = stairA(k) + 0.25, y = stairY(k) + 1.4;
+  const mi = new THREE.MeshBasicMaterial({ color: 0x3a3570, userData: NO_LINE }); const wi = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.9), mi);
+  wi.position.copy(polar(a, IN_R - 0.02, y)); wi.lookAt(0, y, 0); scene.add(wi); slitIn.push(mi);
+  const mo = new THREE.MeshBasicMaterial({ color: 0x3a2410, userData: NO_LINE }); const wo = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.9), mo);
+  const rr = lerp(3.5, 2.9, (y - G) / TOWER_H) + 0.03; wo.position.copy(polar(a, rr, y)); wo.lookAt(polar(a, 10, y)); scene.add(wo); slitOut.push(mo); }
+const stairLight = new THREE.PointLight(0xffb060, 0, 9, 1.3); stairLight.position.set(0, -1.0, 0); scene.add(stairLight);
+
+// ---------------- gallery and lantern (as approved), plus the gallery door and the clockwork ----------------
 const gallery = new THREE.Mesh(new THREE.CylinderGeometry(3.35, 3.0, 0.3, 48), iron); gallery.position.y = -0.15; scene.add(gallery);
-for (let i = 0; i < 32; i++) { // rail posts + two rails
-  const a = i / 32 * Math.PI * 2; const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), iron);
-  p.position.set(Math.sin(a) * 3.25, 0.55, Math.cos(a) * 3.25); scene.add(p);
-}
+for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), iron); p.position.set(Math.sin(a) * 3.25, 0.55, Math.cos(a) * 3.25); scene.add(p); }
 for (const y of [0.55, 1.1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.03, 6, 96), iron); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); }
-const LR = 2.25; // lantern radius
+const LR = 2.25;
 const parapet = new THREE.Mesh(new THREE.CylinderGeometry(LR, LR, 0.6, 48, 1, true), stone); parapet.position.y = 0.3; parapet.material.side = THREE.DoubleSide; scene.add(parapet);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(LR, 48), iron); floor.rotation.x = -Math.PI / 2; floor.position.y = 0.01; scene.add(floor);
-for (let i = 0; i < 12; i++) { // mullions with diagonal astragal feel: verticals plus rings
-  const a = (i + 0.5) / 12 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), iron);
-  m.position.set(Math.sin(a) * LR, 2.0, Math.cos(a) * LR); m.rotation.y = a; scene.add(m);
-}
+{ const shape = new THREE.Shape(); shape.absarc(0, 0, LR, 0, Math.PI * 2); const hole = new THREE.Path(); const hx = Math.sin(HATCH_AZ) * HATCH_R, hz = Math.cos(HATCH_AZ) * HATCH_R;
+  hole.absarc(hx, -hz, 0.5, 0, Math.PI * 2, true); shape.holes.push(hole);
+  const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape, 48), toon(0x0d0c14, { side: THREE.DoubleSide })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.01; scene.add(fl); }
+const GDOOR_AZ = 0;   // gallery door, between two mullions
+for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), iron); m.position.set(Math.sin(a) * LR, 2.0, Math.cos(a) * LR); m.rotation.y = a; scene.add(m); }
 for (const y of [0.6, 2.0, 3.4]) { const r = new THREE.Mesh(new THREE.TorusGeometry(LR, 0.035, 6, 96), iron); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); }
 const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 2.8, 48, 1, true),
   new THREE.MeshBasicMaterial({ color: 0x7c86c4, transparent: true, opacity: 0.05, side: THREE.DoubleSide, depthWrite: false, userData: NO_LINE }));
 glass.position.y = 2.0; scene.add(glass);
+const gdoorPivot = new THREE.Group(); gdoorPivot.position.copy(polar(GDOOR_AZ - 0.13, LR, 0.6)); scene.add(gdoorPivot);
+const gdoor = new THREE.Mesh(new THREE.BoxGeometry(0.58, 1.9, 0.04), iron); gdoor.position.set(0.29, 0.95, 0); gdoorPivot.add(gdoor);
+gdoorPivot.rotation.y = 0;
 const roof = new THREE.Mesh(new THREE.ConeGeometry(2.55, 1.25, 48, 1, true), iron); roof.position.y = 4.02; roof.material.side = THREE.DoubleSide; scene.add(roof);
 const vent = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), iron); vent.position.y = 4.85; scene.add(vent);
+// clockwork that turns the lens: an iron case with a crank he winds
+const CLOCK_AZ = wrap(HATCH_AZ + 1.4);
+const clock = new THREE.Group(); clock.position.copy(polar(CLOCK_AZ, 1.05, 0)); clock.rotation.y = CLOCK_AZ; scene.add(clock);
+{ const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.75, 0.4), iron); box.position.y = 0.375; clock.add(box); }
+const crank = new THREE.Group(); crank.position.set(0, 0.55, 0.22); clock.add(crank);
+{ const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.26, 0.04), brass); arm.position.y = 0.11; crank.add(arm);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8), brass); knob.rotation.x = Math.PI / 2; knob.position.set(0, 0.22, 0.07); crank.add(knob); }
 
-// ---------------- Fresnel lens: brass frame, prism rings, 4 bull's-eye panels, the lamp ----------------
+// Fresnel lens, lamp, beams (unchanged from the approved build)
 const lens = new THREE.Group(); lens.position.y = 0.6; scene.add(lens);
 const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.6, 0.6, 24), iron); pedestal.position.y = 0.3; scene.add(pedestal);
 const prismMat = new THREE.MeshBasicMaterial({ color: CREAM.clone().multiplyScalar(0.62), transparent: true, opacity: 0.32, depthWrite: false, userData: NO_LINE });
 const prismMats = [];
 function prismRing(y, r) { const m = prismMat.clone(); prismMats.push(m); const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 6, 64), m); t.rotation.x = Math.PI / 2; t.position.y = y; lens.add(t); }
-for (let i = 0; i < 9; i++) { const k = i / 8; prismRing(1.35 + k * 0.75, lerp(0.74, 0.34, k * k)); }   // upper catadioptric rings
-for (let i = 0; i < 6; i++) { const k = i / 5; prismRing(0.55 - k * 0.45, lerp(0.74, 0.42, k * k)); }   // lower rings
-for (let i = 0; i < 8; i++) { // vertical brass ribs
-  const a = i / 8 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.05, 0.035), brass);
-  rib.position.set(Math.sin(a) * 0.76, 1.05, Math.cos(a) * 0.76); lens.add(rib);
-}
+for (let i = 0; i < 9; i++) { const k = i / 8; prismRing(1.35 + k * 0.75, lerp(0.74, 0.34, k * k)); }
+for (let i = 0; i < 6; i++) { const k = i / 5; prismRing(0.55 - k * 0.45, lerp(0.74, 0.42, k * k)); }
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.05, 0.035), brass); rib.position.set(Math.sin(a) * 0.76, 1.05, Math.cos(a) * 0.76); lens.add(rib); }
 const panels = [];
-for (let k = 0; k < 4; k++) { // bull's-eye: concentric rings on a face of the drum
-  const g = new THREE.Group(); const a = k * Math.PI / 2; g.rotation.y = a; lens.add(g);
-  const mats = [];
-  for (let j = 0; j < 6; j++) {
-    const m = new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(0.8), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.06 + j * 0.065, 0.085 + j * 0.065, 48), m);
-    ring.position.set(0, 0.95, 0.77); g.add(ring); mats.push(m);
-  }
-  panels.push({ a, mats });
-}
+for (let k = 0; k < 4; k++) { const g = new THREE.Group(); const a = k * Math.PI / 2; g.rotation.y = a; lens.add(g); const mats = [];
+  for (let j = 0; j < 6; j++) { const m = new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(0.8), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.06 + j * 0.065, 0.085 + j * 0.065, 48), m); ring.position.set(0, 0.95, 0.77); g.add(ring); mats.push(m); }
+  panels.push({ a, mats }); }
 const lampCore = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 12), new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(1.6), userData: NO_LINE }));
 lampCore.position.y = 1.55; scene.add(lampCore);
 const lampLight = new THREE.PointLight(0xffc070, 14, 9, 2.0); lampLight.position.y = 1.55; scene.add(lampLight);
-
-// beams: soft additive cones, one per panel, rotating with the lens
 const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, userData: NO_LINE,
-  uniforms: { uT: { value: 0 }, uGain: { value: 1 } },
+  uniforms: { uT: { value: 0 }, uGain: { value: 1 }, uRain: { value: 0 } },
   vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vDist;
     void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); vDist = length(mv.xyz); gl_Position = projectionMatrix*mv; }`,
-  fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vDist; uniform float uT, uGain;
+  fragmentShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vDist; uniform float uT, uGain, uRain;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
-    void main(){ float along = clamp(vUv.y, 0., 1.);       // 1 at the lens, 0 far out (clamped: pow() of a tiny negative is NaN)
-      float edge = pow(clamp(abs(dot(vN, vV)), 0., 1.), 1.6); // soft cone edges (clamped into pow's domain)
-      float nearFade = smoothstep(0.8, 6.0, vDist);         // a beam the camera stands inside is haze, not a white wall
-      float fall = (pow(along, 2.2) * .9 + .1 * along) * smoothstep(2.4, 7.5, (1. - along) * 120.); // no beam inside the lantern room
-      float drift = .8 + .2*sin(uT*.6 + vUv.x*30. + along*40.); // haze moving through the beam
-      vec3 col = vec3(1.,.80,.45) * edge * fall * drift * nearFade * .22 * uGain;
+    void main(){ float along = clamp(vUv.y, 0., 1.);
+      float edge = pow(clamp(abs(dot(vN, vV)), 0., 1.), 1.6);
+      float nearFade = smoothstep(0.8, 6.0, vDist);
+      float fall = (pow(along, 2.2) * .9 + .1 * along) * smoothstep(2.4, 7.5, (1. - along) * 120.);
+      float drift = .8 + .2*sin(uT*.6 + vUv.x*30. + along*40.);
+      // rain in the beam: the light turns solid where it falls through the storm
+      float streaks = uRain * step(.86, h(vec2(floor(vUv.x*220.), floor(along*60. + uT*9.))));
+      vec3 col = vec3(1.,.80,.45) * edge * fall * (drift + streaks*1.6) * nearFade * (.22 + .12*uRain) * uGain;
       if (any(isnan(col)) || any(isinf(col))) col = vec3(0.);
       gl_FragColor = vec4(col, 1.); }` });
-const beamGeo = new THREE.CylinderGeometry(0.32, 7.5, 120, 32, 1, true); beamGeo.translate(0, -60, 0); beamGeo.rotateX(-Math.PI / 2); // apex at origin, along +z
+const beamGeo = new THREE.CylinderGeometry(0.32, 7.5, 120, 32, 1, true); beamGeo.translate(0, -60, 0); beamGeo.rotateX(-Math.PI / 2);
 const beams = new THREE.Group(); beams.position.y = 1.55; scene.add(beams);
 for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(beamGeo, beamMat); b.rotation.y = k * Math.PI / 2; beams.add(b); }
-
-// drifting mist motes in the lantern, lit only by the lamp
+const beamSpots = []; for (let k = 0; k < 4; k++) { const sl = new THREE.SpotLight(0xffd08a, 0, 420, 0.075, 0.6, 1.0); sl.position.set(0, 1.55, 0); scene.add(sl); scene.add(sl.target); beamSpots.push(sl); }
 const MN = 500, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) mSeed.push([rnd() * 2 * Math.PI, 0.3 + rnd() * 1.9, rnd() * 3.4, rnd()]);
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
 const motes = new THREE.Points(mGeo, new THREE.PointsMaterial({ color: 0xffd9a0, size: 0.012, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false }));
 motes.frustumCulled = false; scene.add(motes);
 
-// ---------------- the keeper: ink silhouette, gold rim from the lamp side only ----------------
+// ---------------- rain: camera-relative streaks, slanted by the wind, kept out of the tower and the lantern ----------------
+const RAIN_N = 9000, rainGeo = new THREE.BufferGeometry();
+{ const pos = new Float32Array(RAIN_N * 4 * 3), sd = new Float32Array(RAIN_N * 4 * 4), cr = new Float32Array(RAIN_N * 4 * 2), idx = [];
+  for (let i = 0; i < RAIN_N; i++) { const s = [rnd(), rnd(), rnd(), rnd()];
+    for (let v = 0; v < 4; v++) { sd.set(s, (i * 4 + v) * 4); cr.set([v & 1 ? 1 : -1, v & 2 ? 1 : 0], (i * 4 + v) * 2); }
+    idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 1, i * 4 + 3, i * 4 + 2); }
+  rainGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); rainGeo.setAttribute('aSeed', new THREE.BufferAttribute(sd, 4)); rainGeo.setAttribute('aCorner', new THREE.BufferAttribute(cr, 2)); rainGeo.setIndex(idx); }
+const rainMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, userData: NO_LINE, blending: THREE.AdditiveBlending,
+  uniforms: { uT: { value: 0 }, uRain: { value: 0 }, uWind: { value: V3(0, 0, 0) }, uFlash: { value: 0 }, uCamPos: { value: V3() }, uGTop: { value: G }, uNear: { value: 2.5 } },
+  vertexShader: `attribute vec4 aSeed; attribute vec2 aCorner; uniform float uT; uniform vec3 uWind, uCamPos; varying float vA; varying vec3 vW; varying float vX;
+    void main(){ vec3 B = vec3(34., 24., 34.);
+      float sp = 13. + aSeed.w * 6.;
+      vec3 vel = vec3(uWind.x, -sp, uWind.z);
+      vec3 p = aSeed.xyz * B + vel * uT;
+      p = mod(p - uCamPos + B*.5, B) - B*.5 + uCamPos;
+      vec3 dir = normalize(vel); vec3 toCam = normalize(cameraPosition - p);
+      vec3 side = normalize(cross(dir, toCam));
+      float L = .35 + aSeed.w * .45, wdt = .006 + aSeed.x * .006;
+      vec3 wp = p + side * aCorner.x * wdt + dir * aCorner.y * L;
+      vW = wp; vX = aCorner.x; vA = .45 + .55*aSeed.y;
+      gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.); }`,
+  fragmentShader: `uniform float uRain, uFlash, uGTop, uNear; uniform vec3 uCamPos; varying float vA; varying vec3 vW; varying float vX;
+    void main(){ float r = length(vW.xz);
+      if (r < 2.32 && vW.y > -0.3 && vW.y < 4.7) discard;          // inside the lantern
+      if (r < 3.6 && vW.y < 0. && vW.y > uGTop) discard;            // inside the tower
+      float a = uRain * vA * (1. - abs(vX)) * .2 * smoothstep(uNear, uNear * 2.2, distance(vW, cameraPosition));
+      gl_FragColor = vec4(vec3(.62,.6,.85) * (1. + 4.*uFlash), a); }` });
+const rain = new THREE.Mesh(rainGeo, rainMat); rain.frustumCulled = false; scene.add(rain);
+
+// ---------------- spray: waves bursting up the cliff foot on the beat ----------------
+const EMIT = []; for (let s = 6; s < 150; s += 7) for (const side of [-1, 1]) {
+  // find where the cliff meets the sea along this side of the spine
+  let i = 1; while (i < SPINE.length - 1 && spineLen[i] < s) i++; const a = SPINE[i - 1], b = SPINE[i]; const k = (s - spineLen[i - 1]) / (spineLen[i] - spineLen[i - 1]);
+  const px = lerp(a.x, b.x, k), pz = lerp(a.y, b.y, k); const dx = b.x - a.x, dz = b.y - a.y, l = Math.hypot(dx, dz); const nx = -dz / l * side, nz = dx / l * side;
+  let d = 5; while (d < 90 && landH(px + nx * d, pz + nz * d) > SEA_Y + 1) d += 1; EMIT.push([px + nx * d, pz + nz * d, nx, nz]); }
+// the point itself
+for (let a = 0; a < Math.PI * 2; a += 0.5) { let d = 12; while (d < 60 && landH(Math.sin(a) * d, Math.cos(a) * d) > SEA_Y + 1) d += 1; if (d < 60) EMIT.push([Math.sin(a) * d, Math.cos(a) * d, Math.sin(a), Math.cos(a)]); }
+const SPRAY_PER = 40, SPRAY_N = EMIT.length * SPRAY_PER, sprayGeo = new THREE.BufferGeometry(), sprayPos = new Float32Array(SPRAY_N * 3), sprayA = new Float32Array(SPRAY_N);
+sprayGeo.setAttribute('position', new THREE.BufferAttribute(sprayPos, 3)); sprayGeo.setAttribute('aA', new THREE.BufferAttribute(sprayA, 1));
+const sprayMat = puffMat(0x9a96b4, 1.3); const spray = new THREE.Points(sprayGeo, sprayMat); spray.frustumCulled = false; scene.add(spray);
+
+// ---------------- lightning bolts: midpoint-displaced, branched, drawn as camera-facing ribbons ----------------
+const boltMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.84, 1).multiplyScalar(5), transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, userData: NO_LINE });
+const boltMesh = new THREE.Mesh(new THREE.BufferGeometry(), boltMat); boltMesh.frustumCulled = false; scene.add(boltMesh);
+const boltCache = new Map();
+function boltPoints(s, dir) {
+  if (boltCache.has(s.id)) return boltCache.get(s.id);
+  let sd = 1000 + s.id * 77; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+  const az = Math.atan2(dir.x, dir.z) + (r() - 0.5) * 0.9, dist = 260 + r() * 260;
+  const top = polar(az, dist, 150 + r() * 40), bot = polar(az + (r() - 0.5) * 0.15, dist * (0.85 + r() * 0.2), SEA_Y);
+  const disp = (a, b, rough, depth) => { if (depth === 0) return [a, b]; const m = a.clone().lerp(b, 0.5); const L = a.distanceTo(b);
+    m.x += (r() - 0.5) * L * rough; m.z += (r() - 0.5) * L * rough; m.y += (r() - 0.5) * L * rough * 0.3;
+    const l = disp(a, m, rough, depth - 1); l.pop(); return l.concat(disp(m, b, rough, depth - 1)); };
+  const main = disp(top, bot, 0.55, 6); const branches = [];
+  for (let k = 0; k < 3; k++) { const i0 = 8 + Math.floor(r() * 30); const p0 = main[i0]; const end = p0.clone().add(V3((r() - 0.5) * 70, -40 - r() * 50, (r() - 0.5) * 70)); branches.push(disp(p0, end, 0.6, 4)); }
+  const out = { main, branches }; boltCache.set(s.id, out); return out;
+}
+function buildBolt(b, camPos, amp) {
+  const verts = []; const ribbon = (pts, w) => { for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], c = pts[i + 1];
+      const d = c.clone().sub(a).normalize(); const v = camPos.clone().sub(a).normalize(); const sd = d.clone().cross(v).normalize().multiplyScalar(w);
+      const p1 = a.clone().add(sd), p2 = a.clone().sub(sd), p3 = c.clone().add(sd), p4 = c.clone().sub(sd);
+      verts.push(...p1.toArray(), ...p2.toArray(), ...p3.toArray(), ...p2.toArray(), ...p4.toArray(), ...p3.toArray()); } };
+  const dist = camPos.distanceTo(b.main[0]); const w = Math.max(0.6, dist * 0.0035);
+  ribbon(b.main, w); b.branches.forEach((br) => ribbon(br, w * 0.55));
+  boltMesh.geometry.dispose(); boltMesh.geometry = new THREE.BufferGeometry(); boltMesh.geometry.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  boltMat.opacity = amp;
+}
+
+// ---------------- the ship: a small steamer fighting in, lit when the beam finds it ----------------
+const ship = new THREE.Group(); scene.add(ship);
+const shipLit = { value: 0 };
+{ const hullMat = toon(0x0b0a12); const hull = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 26), hullMat); hull.position.y = 0.6; ship.add(hull);
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(2.75, 6, 4), hullMat); bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.scale.set(1, 1, 0.6); bow.position.set(0, 0.6, 15.5); ship.add(bow);
+  const house = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.2, 6.5), toon(0x16131f)); house.position.set(0, 3.8, -3); ship.add(house);
+  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 4, 12), toon(0x120f18)); funnel.position.set(0, 6.6, -5.5); ship.add(funnel);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 12, 6), iron); mast.position.set(0, 7, 6); ship.add(mast);
+  const lamp = (c, x, y, z, s = 0.35) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), new THREE.MeshBasicMaterial({ color: c, userData: NO_LINE })); m.position.set(x, y, z); ship.add(m); return m; };
+  lamp(0xff3a2a, -2.3, 4.6, 0); lamp(0x3aff7a, 2.3, 4.6, 0); lamp(0xfff2d8, 0, 13.2, 6, 0.45);
+  for (let i = 0; i < 4; i++) lamp(0xffb060, 2.12, 3.9, -5.2 + i * 1.5, 0.22), lamp(0xffb060, -2.12, 3.9, -5.2 + i * 1.5, 0.22); }
+const shipGlow = new THREE.PointLight(0xffd29a, 0, 60, 1.2); scene.add(shipGlow);
+// course: far out in the storm, closing; on the final chorus it rounds the point through the beam into the lee of the headland
+const SHIP_KEYS = [[0, V3(560, 0, 470)], [161.9, V3(380, 0, 300)], [260.3, V3(260, 0, 250)], [348.4, V3(170, 0, 190)], [T_CUT, V3(120, 0, 150)], [T_END, V3(-10, 0, 120)], [SONG_END, V3(-75, 0, 85)]];
+function shipPos(t) { let a = SHIP_KEYS[0], b = SHIP_KEYS[SHIP_KEYS.length - 1];
+  for (let i = 1; i < SHIP_KEYS.length; i++) if (t <= SHIP_KEYS[i][0]) { a = SHIP_KEYS[i - 1]; b = SHIP_KEYS[i]; break; }
+  const k = clamp01((t - a[0]) / (b[0] - a[0])); return a[1].clone().lerp(b[1], k); }
+
+// ---------------- gulls: calm only ----------------
+const gulls = []; { const gm = toon(0x0a0910, { side: THREE.DoubleSide, userData: NO_LINE });
+  for (let i = 0; i < 9; i++) { const g = new THREE.Group(); const wl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), gm), wr = wl.clone();
+    wl.position.x = -0.45; wr.position.x = 0.45; const L = new THREE.Group(), R = new THREE.Group(); L.add(wl); R.add(wr); g.add(L, R); g.userData = { L, R, r: 14 + rnd() * 22, y: 3 + rnd() * 12, sp: 0.15 + rnd() * 0.15, ph: rnd() * 6.28 }; scene.add(g); gulls.push(g); } }
+
+// ---------------- the keeper ----------------
 const RIM = { value: 1.0 }, RIMDIR = { value: new THREE.Vector3(0, 1, 0) };
-function inkMat(col) {
-  const m = toon(col);
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uRim = RIM; sh.uniforms.uRimDir = RIMDIR;
+function inkMat(col) { const m = toon(col);
+  m.onBeforeCompile = (sh) => { sh.uniforms.uRim = RIM; sh.uniforms.uRimDir = RIMDIR;
     sh.fragmentShader = 'uniform float uRim; uniform vec3 uRimDir;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
       `float facing = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
        float side = smoothstep(-.05, .6, dot(normalize(normal), normalize(uRimDir)));
        outgoingLight += vec3(1.0, .72, .30) * smoothstep(.70, .96, 1. - facing) * side * 1.6 * uRim;
-       #include <opaque_fragment>`);
-  };
-  return m;
-}
-const heroSrc = await new GLTFLoader().loadAsync(HERO_GLB);
+       #include <opaque_fragment>`); };
+  return m; }
+const loader = new GLTFLoader();
+async function tryLoad(u) { try { return await loader.loadAsync(u); } catch (e) { return null; } }
+const HERO_GLB = P.get('hero') || ((await tryLoad('./keeper.glb')) ? './keeper.glb' : './Soldier.glb');
+const heroSrc = await loader.loadAsync(HERO_GLB);
 const hero = SkeletonUtils.clone(heroSrc.scene);
 hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.material = inkMat(0x050407); o.material.userData.outlineParameters = { thickness: 0.004, color: [0, 0, 0] }; });
 scene.add(hero);
 const mixer = new THREE.AnimationMixer(hero);
-const clips = Object.fromEntries(heroSrc.animations.map((c) => [c.name.toLowerCase(), c]));
-const walk = mixer.clipAction(clips.walk), idle = mixer.clipAction(clips.idle);
-walk.play(); idle.play();
-
-const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
-
-// ---------------- post: bloom + REALMS grade (no speed lines, no kaleidoscope, no inversion) ----------------
-class OutlinedRender extends Pass {
-  constructor() { super(); this.needsSwap = false; }
-  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); outline.render(scene, cam); }
+const CLIPS = {};
+for (const c of heroSrc.animations) CLIPS[c.name.toLowerCase()] = c;
+// the keeper's moves, if present (keeper_<move>.glb from bind.mjs; kept out of git). Missing moves fall back.
+for (const mv of ['walk', 'walk_wind', 'climb', 'push', 'brace', 'crank', 'grip', 'look', 'idle', 'run']) {
+  const g = await tryLoad(`./keeper_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
+const FALLBACK = { walk_wind: 'walk', climb: 'walk', push: 'idle', brace: 'idle', crank: 'idle', grip: 'idle', look: 'idle' };
+const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.values(CLIPS)[0];
+const ACTIONS = {}; for (const n of ['idle', 'walk', 'walk_wind', 'climb', 'push', 'brace', 'crank', 'grip', 'look', 'run']) {
+  const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero, THREE.NormalAnimationBlendMode); if (!ACTIONS[c.uuid]) a.play(); ACTIONS[n] = a; }
+// moves are exported from Mixamo "In Place", so code drives position (the rigs' armatures are rotated, so hips tracks must not be edited by axis here)
+function act(t, a, ta, b = null, tb = 0, wb = 0) { // pose on twos: a at local time ta, optionally blended toward b
+  const q = (x) => Math.floor(x / TWOS) * TWOS;
+  for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
+  const A = ACTIONS[a], Bn = b ? ACTIONS[b] : null;
+  if (Bn && Bn !== A) { A.setEffectiveWeight(1 - wb); Bn.setEffectiveWeight(wb); Bn.time = q(tb) % Bn.getClip().duration; }
+  else A.setEffectiveWeight(1);
+  A.time = q(ta) % A.getClip().duration;
+  mixer.update(0);
 }
+// hand lantern: he carries it through the woods and up the stair, sets it down in the lamp room
+const handBone = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /RightHand$/.test(o.name)) b = o; }); return b; })();
+const handLantern = new THREE.Group(); scene.add(handLantern);
+{ const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 8, 1, true), new THREE.MeshToonMaterial({ color: 0x0a0a0a, wireframe: true, userData: NO_LINE })); handLantern.add(cage);
+  const flame = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffc070).multiplyScalar(2.2), userData: NO_LINE })); handLantern.add(flame); }
+const handLight = new THREE.PointLight(0xffb060, 6, 8, 1.6); handLantern.add(handLight);
+
+// ---------------- the keeper's day: where he is and what he does at song time t (independent of the camera) ----------------
+const WALK_SPEED = 1.5, T_DOOR = 104.0, T_IN = 108.6, T_TOP = 122.6;
+const T_START = T_DOOR - PATH_L / WALK_SPEED;
+const HG = -0.9, HG2 = 1.0, H_IN = HATCH_AZ, A_START = Math.PI - 1.35, HB = 1.4;   // HG2: chorus 2 he braces on the side the ship is coming from
+const faceY = (dirAz) => dirAz + Math.PI;   // the model faces -z at rotation 0
+function place(x, y, z, dirAz) { hero.position.set(x, y, z); hero.rotation.y = faceY(dirAz); }
+function placeP(a, R, y, dirAz) { place(Math.sin(a) * R, y, Math.cos(a) * R, dirAz); }
+// stand at an azimuth, or walk an arc round the lens/gallery, turning to the direction of travel
+function arcWalk(t, t0, t1, a0, a1, R0, R1, y) { const k = seg(t, t0, t1), a = lerp(a0, a1, k), R = lerp(R0, R1, ease(k * 3)); const dir = Math.sign(a1 - a0);
+  placeP(a, R, y, a + dir * Math.PI / 2); act(t, 'walk', t - t0); return a; }
+const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+// a walk through polar waypoints [az, r], at a steady pace with an eased start and stop, facing the way he goes
+function arcPts(a0, a1, r, n = 8) { const o = []; for (let i = 0; i <= n; i++) o.push([lerp(a0, a1, i / n), r]); return o; }
+function route(t, t0, t1, pts, y = 0.02, mv = 'walk') {
+  const P = pts.map(([a, r]) => V3(Math.sin(a) * r, y, Math.cos(a) * r)); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1]));
+  const k = seg(t, t0, t1), D = L[L.length - 1], ramp = Math.min(0.18, 0.7 / Math.max(0.1, t1 - t0));
+  const e = k < ramp ? k * k / (2 * ramp * (1 - ramp)) : k > 1 - ramp ? 1 - (1 - k) * (1 - k) / (2 * ramp * (1 - ramp)) : (k - ramp / 2) / (1 - ramp);
+  const d = clamp01(e) * D; let i = 1; while (i < L.length - 1 && L[i] < d) i++;
+  const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); const p = P[i - 1].clone().lerp(P[i], u); const dir = P[i].clone().sub(P[i - 1]);
+  place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0);
+}
+const DOOR_IN = [GDOOR_AZ, 1.85], DOOR_OUT = [GDOOR_AZ, 2.7];
+const toGallery = (a, r = 2.85) => [DOOR_IN, DOOR_OUT, ...arcPts(GDOOR_AZ, na(GDOOR_AZ, a), 2.75).slice(1), [na(GDOOR_AZ, a), r]];
+const fromGallery = (a, r = 2.85) => toGallery(a, r).reverse();
+let lanternOn = true;
+const DAY = [
+  [T_START, 'path'], [T_DOOR, 'steps'], [T_DOOR + 2.4, 'push'], [T_DOOR + 3.6, 'enter'], [T_IN, 'stair'], [T_TOP, 'hatch'], [T_TOP + 1.6, 'to_gdoor'], [127.2, 'gallery_out'],
+  [131.5, 'rail1'], [195.0, 'back_in'], [199.2, 'crank'], [223.3, 'window'], [247.74, 'to_gdoor2'], [252.0, 'push2'], [255.5, 'rail2'],
+  [306.0, 'back_in2'], [312.1, 'lens'], [360.73, 'keeper'], [382.6, 'toA'], [T_A, 'walkA'], [T_A + 2 * 4 * BEAT78, 'windowA'], [392.6, 'falter'], [T_CUT, 'surge'], [T_CUT + 3.2, 'rail3'],
+];
+function phaseAt(t) { let p = DAY[0]; for (const d of DAY) if (t >= d[0]) p = d; return p; }
+function heroDay(t) {
+  const [t0, ph] = phaseAt(t); const u = t - t0; lanternOn = t < T_TOP + 1.6;
+  if (ph === 'path') { const s = (t - T_START) * WALK_SPEED; const p = pathAt(s); const y = landH(p.x, p.z);
+    place(p.x, y, p.z, p.heading); act(t, s > WOODS_FROM ? 'walk_wind' : 'walk', t - T_START); return; }
+  if (ph === 'steps') { const k = seg(t, T_DOOR, T_DOOR + 2.4); place(Math.sin(DOOR_AZ) * lerp(6.3, 3.9, k), G + lerp(0, 1.2, k), Math.cos(DOOR_AZ) * lerp(6.3, 3.9, k), DOOR_AZ + Math.PI); act(t, 'climb', u); return; }
+  if (ph === 'enter') { const s0 = polar(STAIR_A0, 1.55, STAIR_Y0); const pts = [polar(DOOR_AZ, 3.95, 0), polar(DOOR_AZ, 2.6, 0), V3(s0.x, 0, s0.z)];
+    const k = ease(seg(t, T_DOOR + 3.6, T_IN)); const p = k < 0.6 ? pts[0].clone().lerp(pts[1], k / 0.6) : pts[1].clone().lerp(pts[2], (k - 0.6) / 0.4);
+    const d = (k < 0.6 ? pts[1].clone().sub(pts[0]) : pts[2].clone().sub(pts[1])); place(p.x, G + 1.2, p.z, Math.atan2(d.x, d.z)); act(t, 'walk', u); return; }
+  if (ph === 'push') { place(Math.sin(DOOR_AZ) * 3.95, G + 1.2, Math.cos(DOOR_AZ) * 3.95, DOOR_AZ + Math.PI); act(t, 'push', u); return; }
+  if (ph === 'stair') { // up the spiral: k goes step by step, he faces along the helix
+    const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1); const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    const y = STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.04; placeP(a, 1.55, y, a + Math.PI / 2); act(t, 'climb', u); return; }
+  if (ph === 'hatch') { const k = ease(seg(t, T_TOP, T_TOP + 1.6)); placeP(HATCH_AZ, HATCH_R, lerp(STAIR_Y1, 0.02, k), HATCH_AZ + Math.PI / 2); act(t, 'climb', u, 'idle', u, k); return; }
+  if (ph === 'to_gdoor') { route(t, T_TOP + 1.6, 127.2, [[H_IN, HATCH_R], ...arcPts(H_IN, na(H_IN, GDOOR_AZ), 1.6).slice(1), DOOR_IN]); return; }
+  if (ph === 'gallery_out') { route(t, 127.2, 131.5, toGallery(HG), 0.02, 'walk_wind'); return; }
+  if (ph === 'rail1') { placeP(HG, 2.85, 0.02, HG + 0.8); act(t, u < 30 ? 'grip' : 'look', u); return; }
+  if (ph === 'back_in') { if (t < 198.6) route(t, 195.0, 198.6, [...fromGallery(HG), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, CLOCK_AZ), 1.5).slice(1)]); else { placeP(CLOCK_AZ, 1.5, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); } return; }
+  if (ph === 'crank') { placeP(CLOCK_AZ, 1.48, 0.02, CLOCK_AZ + Math.PI); act(t, 'crank', u); return; }
+  if (ph === 'window') { const sa = Math.atan2(shipPos(t).x, shipPos(t).z); placeP(sa, 2.0, 0.02, sa); act(t, 'look', u); return; }
+  if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(247.74).x, shipPos(247.74).z); arcWalk(t, 247.74, 252.0, sa, GDOOR_AZ + 0.05, 2.0, 1.95, 0.02); return; }
+  if (ph === 'push2') { placeP(GDOOR_AZ, 1.95, 0.02, GDOOR_AZ); act(t, 'push', u); return; }
+  if (ph === 'rail2') { if (t < 259.6) route(t, 255.5, 259.6, toGallery(HG2), 0.02, 'walk_wind'); else { const k = ease(seg(t, 259.6, 260.3)); placeP(HG2, 2.85, 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.25, k)); act(t, 'brace', u); } return; }
+  if (ph === 'back_in2') { if (t < 311.4) route(t, 306.0, 311.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), 1.2]]); else { placeP(HB, 1.2, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
+  if (ph === 'lens') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
+  if (ph === 'keeper') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
+  if (ph === 'toA') { arcWalk(t, 382.6, T_A, HB, A_START, 1.2, 1.58, 0.02); return; }
+  if (ph === 'walkA') { arcWalk(t, T_A, T_A + 2 * 4 * BEAT78, A_START, Math.PI - 0.32, 1.58, 1.58, 0.02); return; }
+  if (ph === 'windowA') { const k = ease((t - (T_A + 8 * BEAT78)) / BEAT78); placeP(Math.PI - 0.32, 1.58, 0.02, lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', u, 'look', u, k); return; }
+  if (ph === 'falter') { placeP(CLOCK_AZ, 1.48, 0.02, CLOCK_AZ + Math.PI); act(t, 'crank', u * 1.6); return; }
+  if (ph === 'surge') { route(t, T_CUT, T_CUT + 3.2, [[CLOCK_AZ, 1.5], ...arcPts(CLOCK_AZ, na(CLOCK_AZ, GDOOR_AZ), 1.6).slice(1), ...toGallery(0.35)]); return; }
+  if (ph === 'rail3') { placeP(0.35, 2.85, 0.02, 0.35); act(t, 'look', u); return; }
+}
+const heroHead = () => hero.position.clone().add(V3(0, 1.6, 0));
+
+// ---------------- post ----------------
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
+class OutlinedRender extends Pass { constructor() { super(); this.needsSwap = false; }
+  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); outline.render(scene, cam); } }
 const composer = new EffectComposer(renderer);
 composer.addPass(new OutlinedRender());
-// scrub any NaN/Inf before bloom: one bad pixel otherwise spreads through the bloom mips as a solid black block
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
     void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.,0.,0.,1.); gl_FragColor = vec4(min(c.rgb, vec3(64.)), c.a); }` }));
 const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.82); composer.addPass(bloom);
 const grade = new ShaderPass({
-  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFlare: { value: 0 }, uWipe: { value: 0 }, uDip: { value: 0 }, uAspect: { value: W / H } },
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uFlare: { value: 0 }, uWipe: { value: 0 }, uDip: { value: 0 }, uStrike: { value: 0 }, uAspect: { value: W / H } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFlare, uWipe, uDip, uAspect; varying vec2 vUv;
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uFlare, uWipe, uDip, uStrike, uAspect; varying vec2 vUv;
     float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
     void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
       float L = dot(c, vec3(.3,.59,.11));
-      // crush blacks toward violet, keep gold only in the highlights
       c = pow(c, vec3(1.12)); c = mix(c*vec3(.92,.9,1.12), c*vec3(1.08,1.0,.86), smoothstep(.35,.9,L));
-      c += c * vec3(1.,.9,.7) * uFlare * .35 + vec3(1.,.85,.6) * uFlare * .02; // re-entry flare lifts the light already there, not the blacks (a flat add veils the frame grey)
+      c += c * vec3(1.,.9,.7) * uFlare * .35 + vec3(1.,.85,.6) * uFlare * .02;
+      c = mix(c, c * 1.7 + vec3(1.,.82,.5) * .045, uWipe);
+      c = mix(c, vec3(.86,.86,1.) * (.7 + .6*L), uStrike);        // lightning cut: the frame goes white-violet for a frame or two
       vec2 p = vUv-.5; p.x *= uAspect; float r = length(p);
       c *= mix(1., smoothstep(1.1,.3,r), .55);
-      c = mix(c, c * 1.7 + vec3(1.,.82,.5) * .045, uWipe);       // beam wipe: a beam crosses the lens, lifting the light already there
-      c += (h(vUv*vec2(W_,H_)+floor(uT*12.))-.5)*.022;          // fine grain, refreshed on twos
-      c *= 1. - uDip;                                             // dip through dark (and the fade up from black)
+      c += (h(vUv*vec2(W_,H_)+floor(uT*12.))-.5)*.022;
+      c *= 1. - uDip;
       gl_FragColor = vec4(c,1.); }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)),
 });
 composer.addPass(grade);
 composer.addPass(new OutputPass());
 
-// ---------------- shared animation ----------------
-// lamp level per section before the approved window (intro dim, verses low, choruses full, bridge low and rising to 1 at T_A)
+// ---------------- the world at time t ----------------
 const GAIN_KEYS = [[0, 0.72], [47.62, 0.86], [74.69, 0.9], [110.32, 1.0], [122.93, 1.12], [161.9, 0.95], [198.58, 0.9],
   [247.74, 1.0], [260.31, 1.12], [304.94, 0.95], [312.1, 0.85], [360.73, 0.9], [T_A, 1.0]];
-function lampBase(t) { let g = GAIN_KEYS[0][1];
-  for (let i = 1; i < GAIN_KEYS.length; i++) g = lerp(g, GAIN_KEYS[i][1], ease((t - GAIN_KEYS[i][0] + 1.2) / 2.4)); return g; }
-function lampGain(t) { // breathes down in the silence, flares on the re-entry
-  if (t < T_A) return lampBase(t);
-  let g = 1 - 0.78 * ease((t - T_SIL) / 2.4) * (t < T_CUT ? 1 : 0);
-  if (t >= T_CUT) g = 1.15 + 1.1 * Math.exp(-(t - T_CUT) * 2.2);
-  return g;
-}
+function lampGain(t) { if (t < T_A) return keys(GAIN_KEYS.map(([a, b]) => [a, b, 1.2]), t);
+  let g = 1 - 0.78 * ease((t - T_SIL) / 2.4) * (t < T_CUT ? 1 : 0); if (t >= T_CUT) g = 1.15 + 1.1 * Math.exp(-(t - T_CUT) * 2.2); return g; }
 function world(t) {
-  const th = 2 * Math.PI * beatAt(t) / LENS_BEATS;
+  const st = stormAt(t), g = lampGain(t), th = 2 * Math.PI * beatAt(t) / LENS_BEATS;
   lens.rotation.y = th; beams.rotation.y = th;
-  const g = lampGain(t);
+  beamSpots.forEach((sl, k) => { const a = th + k * Math.PI / 2; sl.position.copy(polar(a, 3.6, 1.55)); sl.target.position.set(Math.sin(a) * 100, -9, Math.cos(a) * 100); sl.intensity = 60000 * g; });   // starts outside the gallery so it never floods the lamp room
+  // lightning
+  const { f: fl, cur } = lightningAt(t);
+  let boltDir = V3(0, 0.3, 1);
+  if (cur && fl > 0.02) { const b = boltPoints(cur, strikeDir(cur)); buildBolt(b, cam.position, Math.min(1, fl * 1.3)); boltMesh.visible = true; boltDir = b.main[Math.floor(b.main.length * 0.3)].clone().normalize(); }
+  else boltMesh.visible = false;
+  const flash = fl;
+  hemi.intensity = 0.9 * (1 - 0.25 * st) + 4.0 * flash; skyKey.intensity = 0.35 + 5.0 * flash;
+  scene.fog.density = 0.0032 + 0.006 * st;
   lampLight.intensity = 14 * g; lampCore.material.color.copy(GOLD).multiplyScalar(1.6 * Math.min(g, 1.3));
-  beamMat.uniforms.uT.value = t; beamMat.uniforms.uGain.value = g;
+  beamMat.uniforms.uT.value = t; beamMat.uniforms.uGain.value = g; beamMat.uniforms.uRain.value = clamp01((st - 0.35) / 0.4);
   for (const m of prismMats) m.opacity = 0.32 * Math.min(1.25, g);
-  // a bull's-eye flashes as it faces the camera
   const camAz = Math.atan2(cam.position.x, cam.position.z);
-  for (const p of panels) { const d = Math.abs(((camAz - (th + p.a)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
-    const f = Math.exp(-d * d * 6); p.mats.forEach((m, j) => { m.opacity = (0.15 + 0.55 * f) * Math.min(1.25, g); }); }
-  sky.material.uniforms.uT.value = t; sky.material.uniforms.uLens.value = th; sky.material.uniforms.uLamp.value = g;
-  ocean.material.uniforms.uT.value = t; ocean.material.uniforms.uLens.value = th; ocean.material.uniforms.uLamp.value = g;
+  for (const p of panels) { const d = Math.abs(((camAz - (th + p.a)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); const f = Math.exp(-d * d * 6); p.mats.forEach((m) => { m.opacity = (0.15 + 0.55 * f) * Math.min(1.25, g); }); }
+  const moon = clamp01((t - T_CUT - 0.5) / 3);
+  for (const m of [sky.material, ocean.material]) { const u = m.uniforms; u.uT.value = t; u.uLens.value = th; u.uLamp.value = g; u.uStorm.value = st; u.uFlash.value = flash; u.uMoon.value = moon; }
+  sky.material.uniforms.uBolt.value.copy(boltDir);
   ocean.material.uniforms.uCam.value.copy(cam.position);
-  for (let i = 0; i < MN; i++) { const [a, y, r0, s] = mSeed[i]; const a2 = a + t * 0.03 * (s - 0.5); const r = Math.min(2.1, 0.85 + r0 * 0.4);
-    mPos.set([Math.sin(a2) * r, y + Math.sin(t * 0.3 + s * 9) * 0.05, Math.cos(a2) * r], i * 3); }
+  for (let i = 0; i < MN; i++) { const [a, y, r0, s] = mSeed[i]; const a2 = a + t * 0.03 * (s - 0.5); const r = Math.min(2.1, 0.85 + r0 * 0.4); mPos.set([Math.sin(a2) * r, y + Math.sin(t * 0.3 + s * 9) * 0.05, Math.cos(a2) * r], i * 3); }
   mGeo.attributes.position.needsUpdate = true;
+  // wind, trees, rain
+  const windS = 1 + 15 * st; WIND.value = 0.15 + 0.9 * st; WTIME.value = t * (1 + st);
+  rainMat.uniforms.uT.value = t; rainMat.uniforms.uRain.value = clamp01((st - 0.3) / 0.35); rainMat.uniforms.uFlash.value = flash;
+  rainMat.uniforms.uWind.value.set(windS * 0.8, 0, windS * 0.45); rainMat.uniforms.uCamPos.value.copy(cam.position); rainMat.uniforms.uNear.value = 1.6 * Math.max(1, 46 / cam.fov);
+  // spray: bursts on the beat where the storm is up
+  const bt = beatAt(t), bi = Math.floor(bt);
+  for (let e = 0; e < EMIT.length; e++) { const [ex, ez, nx, nz] = EMIT[e];
+    for (let j = 0; j < SPRAY_PER; j++) { const pi = e * SPRAY_PER + j; let a = 0, x = ex, y = SEA_Y, z = ez;
+      for (let back = 0; back < 3; back++) { const k = bi - back; if (k < 0) continue; const tk = BEATS[Math.min(k, BEATS.length - 1)] ?? 0; const life = t - tk;
+        if (hash(k * 31.7 + e * 7.3) > st * 0.55 || life < 0 || life > 2.4) continue;
+        const r1 = hash(pi * 3.1 + k), r2 = hash(pi * 5.7 + k), r3 = hash(pi * 9.3 + k);
+        const vy = (8 + 16 * r1) * (0.5 + st), vh = 2 + 6 * r2;
+        x = ex + (nx * -0.3 + (r3 - 0.5)) * vh * life - nx * 2; z = ez + (nz * -0.3 + (r2 - 0.5)) * vh * life - nz * 2;
+        y = SEA_Y + vy * life - 4.9 * life * life; a = (1 - life / 2.4) * 0.45 * (y > SEA_Y - 1 ? 1 : 0); break; }
+      sprayPos.set([x, y, z], pi * 3); sprayA[pi] = a; } }
+  sprayGeo.attributes.position.needsUpdate = true; sprayGeo.attributes.aA.needsUpdate = true; sprayMat.uniforms.uFlash.value = flash;
+  // chimney smoke, bent flat by the wind
+  const chim = cottage.localToWorld(V3(1.6, 5.5, 0.6));
+  for (let i = 0; i < SMOKE_N; i++) { const life = ((t * 0.35 + i / SMOKE_N) % 1); const k = life;
+    smokePos.set([chim.x + k * (1.5 + windS * 0.5) * 3, chim.y + k * (4 - st * 3), chim.z + k * windS * 0.6 + Math.sin(i * 7.1 + t) * 0.3 * k], i * 3); smokeA[i] = (1 - k) * 0.5; }
+  smokeGeo.attributes.position.needsUpdate = true; smokeGeo.attributes.aA.needsUpdate = true;
+  // interior: slit windows flash; lamp light falls down the stair through the hatch
+  slitIn.forEach((m) => m.color.setRGB(0.23 + 1.6 * flash, 0.21 + 1.6 * flash, 0.44 + 1.8 * flash));
+  stairLight.intensity = 9 * g;
+  // doors
+  const dOpen = ease(seg(t, T_DOOR + 2.6, T_DOOR + 3.6)) * (1 - ease(seg(t, T_IN + 1.2, T_IN + 2.4)));
+  doorPivot.rotation.y = DOOR_CLOSED + dOpen * 1.55; doorGlow.material.opacity = dOpen * 0.9;
+  const dDoor = hero.position.distanceTo(polar(GDOOR_AZ, LR, hero.position.y));   // the gallery door opens as he reaches it
+  const forced = phaseAt(t)[1] === 'push2' ? ease(seg(t, 252.6, 253.6)) : 0;
+  const gOpen = Math.max(forced, hero.position.y > -0.5 ? 1 - ease((dDoor - 0.7) / 0.7) : 0);
+  gdoorPivot.rotation.y = -gOpen * 1.65;
+  crank.rotation.z = (phaseAt(t)[1] === 'crank' || phaseAt(t)[1] === 'falter') ? -t * 4.2 : crank.rotation.z;
+  // ship: rides the swell, rolls and pitches; the beam lights it as it passes
+  const sp = shipPos(t), sp2 = shipPos(t + 0.5); const wv = waveH(sp.x, sp.z, t, st);
+  ship.position.set(sp.x, SEA_Y + wv.h + 0.2, sp.z); ship.rotation.set(-wv.gz * 0.8 * 3, Math.atan2(sp2.x - sp.x, sp2.z - sp.z) || 0, wv.gx * 3);
+  const sAz = Math.atan2(sp.x, sp.z); let lit = 0; for (let k = 0; k < 4; k++) { const d = Math.abs(((sAz - (th + k * Math.PI / 2)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); lit = Math.max(lit, Math.exp(-d * d * 400)); }
+  shipGlow.position.copy(ship.position).add(V3(0, 8, 0)); shipGlow.intensity = 220 * lit * g + 40 * flash; ship.visible = t > 120;
+  // gulls in the calm
+  const calm = 1 - clamp01((st - 0.25) / 0.2);
+  gulls.forEach((gu, i) => { const d = gu.userData; const a = d.ph + t * d.sp; gu.visible = calm > 0.05; gu.position.copy(polar(a, d.r, d.y + Math.sin(t * 0.7 + i) * 0.8)); gu.rotation.y = a + Math.PI / 2; gu.rotation.z = Math.sin(t * 0.5 + i) * 0.3;
+    const fl2 = Math.sin(t * 9 + i * 2) * 0.6; d.L.rotation.z = fl2; d.R.rotation.z = -fl2; });
+  // hand lantern follows his right hand
+  handLantern.visible = lanternOn;
+  if (handBone && lanternOn) { hero.updateMatrixWorld(true); handBone.getWorldPosition(handLantern.position); handLantern.position.y -= 0.22; }
+  else if (!lanternOn) handLantern.position.copy(polar(HATCH_AZ + 0.5, 1.7, 0.12));
+  handLantern.visible = true; handLight.intensity = 6 * (t < T_TOP + 1.6 ? 1 : 0.4);
   grade.uniforms.uT.value = t;
   grade.uniforms.uFlare.value = t >= T_CUT ? Math.exp(-(t - T_CUT) * 3) : 0;
-  const tr = transitionAt(t); grade.uniforms.uWipe.value = tr.wipe; grade.uniforms.uDip.value = tr.dip;
+  const tr = transitionAt(t); grade.uniforms.uWipe.value = tr.wipe; grade.uniforms.uDip.value = tr.dip; grade.uniforms.uStrike.value = tr.strike;
   const inside = Math.hypot(cam.position.x, cam.position.z) < 2.3 && cam.position.y < 4;
-  bloom.strength = (0.42 + 0.2 * Math.min(1, g - 0.2)) * (inside ? 0.6 : 1);
+  bloom.strength = (0.42 + 0.2 * Math.min(1, g - 0.2)) * (inside ? 0.6 : 1) + 0.5 * flash;
 }
-function pose(t, walkW) { // characters step on twos
-  const tq = Math.floor(t / TWOS) * TWOS;
-  walk.setEffectiveWeight(walkW); idle.setEffectiveWeight(1 - walkW);
-  walk.time = ((tq - T_A) * clips.walk.duration / (BEAT * 2)) % clips.walk.duration; // one stride cycle per 2 beats
-  idle.time = (tq * 0.5) % clips.idle.duration;
-  mixer.update(0);
-}
-function rimToward(target) { // rim direction in view space: from the hero toward the lamp
-  const v = target.clone().sub(hero.position.clone().setY(1.2)).normalize();
-  RIMDIR.value.copy(v.transformDirection(cam.matrixWorldInverse));
-}
+function rimToward(target) { const v = target.clone().sub(hero.position.clone().setY(hero.position.y + 1.2)).normalize(); RIMDIR.value.copy(v.transformDirection(cam.matrixWorldInverse)); }
 
-// ---------------- shots ----------------
-// A (6:25.3-6:37.6): from the gallery looking in. He walks round the turning lens, passes behind it, stops at the window on bar 3.
-function shotA(t) {
-  const u = t - T_A, WALK_END = BAR * 2;
-  const k = Math.min(u, WALK_END) / WALK_END;
-  const a = lerp(Math.PI - 1.35, Math.PI - 0.32, k);
-  const R = 1.58;
-  hero.position.set(Math.sin(a) * R, 0, Math.cos(a) * R);
-  // facing along the arc while walking (counter-clockwise seen from above = tangent), turning out to the sea once stopped
-  const tang = a + Math.PI / 2, out = a;
-  const turn = ease((u - WALK_END) / BEAT);
-  hero.rotation.y = faceY(lerp(tang, out, turn)); // faceY: the model faces -z; without it he walked backwards and turned to the lens, not the sea
-  pose(t, 1 - ease((u - WALK_END + 0.2) / 0.6));
-  cam.fov = lerp(52, 46, ease(u / (T_CUT - T_A))); cam.updateProjectionMatrix();
-  const ca = Math.PI + 0.12 - 0.08 * ease(u / 12);
-  const cr = lerp(4.1, 3.6, ease(u / 12));
-  cam.position.set(Math.sin(ca) * cr, 1.55, Math.cos(ca) * cr);
-  cam.lookAt(0, 1.25, 0);
-}
-// B (6:37.6-6:50): he stands at the gallery rail; the camera cranes up and out to the widest view of the ocean.
-function shotB(t) {
-  const v = t - T_CUT, k = ease(v / (T_END - T_CUT));
-  const ha = 0.35;
-  hero.position.set(Math.sin(ha) * 2.85, 0, Math.cos(ha) * 2.85); hero.rotation.y = faceY(ha); // facing the sea
-  pose(t, 0);
-  cam.fov = lerp(44, 40, k); cam.updateProjectionMatrix();
-  // polar crane outside the rail (r >= 4.6), behind his shoulder -> high and wide; never crosses glass, roof or mullions
-  const ca = lerp(ha - 0.28, ha - 0.62, k), cr = lerp(4.6, 24, k), cy = lerp(2.1, 15, k);
-  cam.position.set(Math.sin(ca) * cr, cy, Math.cos(ca) * cr);
-  const look0 = new THREE.Vector3(Math.sin(ha) * 14, 0.4, Math.cos(ha) * 14);   // past him, out to sea
-  const look1 = new THREE.Vector3(Math.sin(ha) * 6, -3, Math.cos(ha) * 6);      // tower top, him at the rail, beams and ocean
-  cam.lookAt(look0.lerp(look1, k));
-}
-
-// ---------------- full song: shot list (times measured; plan in realms/tracks/002B_SOVEREIGN/mv/SHOTS.md) ----------------
-// The companion to 002: 002 looks at the tower from outside, 002B is the view from inside the lamp room, looking out.
-// Verses: the water moves, the tower does not. Choruses: out on the gallery under the sweeping beams.
-// Bridge: close on the lamp room. Final chorus: shots A and B above, unchanged. No default cuts: every change is a
-// continuous move, a beam wipe (a beam crosses the lens), a bull's-eye flash, or a dip through dark.
-const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
-const polar = (a, r, y) => V3(Math.sin(a) * r, y, Math.cos(a) * r);
-const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
-const T = { SING: 47.62, V1: 74.69, PRE1: 110.32, CH1: 122.93, INST1: 161.9, V2: 198.58, PRE2: 247.74, CH2: 260.31,
-  INST2: 304.94, BR: 312.1, BR2: 335.97, BR3: 360.73 };
-const H1 = 0, HG = -0.9, H2 = 2.4, HG2 = H2 + 2.0, HB = 1.4;     // where he stands (azimuth) in each part; on the gallery he looks out at a three-quarter angle, never square to the lens (no face)
-const A_START = Math.PI - 1.35;                                   // shot A picks him up walking here
-// face = the direction he looks, as an azimuth (a = straight out to sea). The Soldier's toes point -z at rotation 0, hence + PI.
-const faceY = (dirAz) => dirAz + Math.PI;
-function place(a, R, face) { hero.position.set(Math.sin(a) * R, 0, Math.cos(a) * R); hero.rotation.y = faceY(face); }
-// a walk round the lens: leaves a standing spot, turns to the direction of travel, keeps walking into the cut
-function arc(t, t0, t1, a0, a1, R0, R1) { const k = seg(t, t0, t1); return { a: lerp(a0, a1, k), R: lerp(R0, R1, ease(k * 5)) }; }
-function walkHero(t, t0, t1, a0, a1, R0, R1) {
-  const { a, R } = arc(t, t0, t1, a0, a1, R0, R1), dir = Math.sign(a1 - a0);
-  place(a, R, lerp(a0, a + dir * Math.PI / 2, ease((t - t0) / 0.6)));
-  pose(t, ease((t - t0) / 0.6));
-}
+// ---------------- the cut: 38 shots on the measured sections (plan: realms/tracks/002B_SOVEREIGN/mv/SHOTS.md) ----------------
+// Into each shot: 'fade' (from black), 'cont' (one camera move carries over; 'blend' s blends the view direction),
+// 'wipe' (a beam crosses the lens), 'flash' (bull's-eye flash), 'dip' (through dark), 'strike' (lightning cut), 'flare' (the re-entry).
+const heroFwd = () => { const h = hero.rotation.y - Math.PI; return V3(Math.sin(h), 0, Math.cos(h)); };
+const heroRight = () => { const h = hero.rotation.y - Math.PI; return V3(Math.cos(h), 0, -Math.sin(h)); };
+const at = (base, f, r, u) => base.clone().add(heroFwd().multiplyScalar(f)).add(heroRight().multiplyScalar(r)).add(V3(0, u, 0));
+const above = (p, m = 0.4) => { const h = landH(p.x, p.z); if (Math.hypot(p.x, p.z) > 4.5 && p.y < h + m) p.y = h + m; return p; };
+const S = (name, t0, t1, into, cam, blend = 0) => ({ name, t0, t1, into, cam, blend });
+const K = (t, t0, t1) => ease(seg(t, t0, t1));
 const SHOTS = [
-  { name: 'approach', t0: 0, t1: T.SING, into: 'fade',        // instrumental intro: in over the night sea toward the tower
-    cam: (t) => { const k = ease(seg(t, 0, T.SING));
-      return { p: polar(lerp(2.5, 2.05, k), 560 * Math.pow(64 / 560, k), lerp(SEA_Y + 5, -12, k)), l: V3(0, lerp(-6, -3, k), 0), fov: lerp(38, 40, k) }; },
-    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
-  { name: 'to_the_window', t0: T.SING, t1: T.V1, into: 'cont',  // sung intro: orbit and climb to the lantern, end on him at the window
-    cam: (t) => { const k = ease(seg(t, T.SING, T.V1));
-      return { p: polar(lerp(2.05, H1, k), 64 * Math.pow(3.7 / 64, k), lerp(-12, 1.6, ease(k * 1.6))),
-        l: V3(0, -3, 0).lerp(polar(H1, 2.08, 1.45), ease(k * 1.3)), fov: lerp(40, 44, k) }; },
-    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
-  { name: 'verse1_looking_out', t0: T.V1, t1: T.PRE1, into: 'wipe', // reverse: behind his shoulder, the sea through the glass
-    cam: (t) => { const k = ease(seg(t, T.V1, T.PRE1));
-      return { p: polar(H1 + lerp(0.5, 0.4, k), 1.0, lerp(1.3, 1.36, k)), l: polar(H1 + lerp(-0.2, -0.3, k), 40, -7), fov: 58 }; }, // him in the right third, the sea on the left
-    hero: (t) => { place(H1, 2.08, H1); pose(t, 0); } },
-  { name: 'prechorus1_walk', t0: T.PRE1, t1: T.CH1, into: 'cont', blend: 2.5, // he leaves the window and walks round the lens
-    cam: (t) => { const { a } = arc(t, T.PRE1 + 0.4, T.CH1, H1, H1 + 2.0, 2.08, 1.58);
-      return { p: polar(a - 0.75, 1.95, 1.0), l: polar(a, 1.35, 1.2), fov: 50 }; },
-    hero: (t) => { if (t < T.PRE1 + 0.4) { place(H1, 2.08, H1); pose(t, 0); } else walkHero(t, T.PRE1 + 0.4, T.CH1, H1, H1 + 2.0, 2.08, 1.58); } },
-  { name: 'chorus1_gallery', t0: T.CH1, t1: T.INST1, into: 'wipe', // out on the gallery, the beams sweep over him
-    cam: (t) => { const k = ease(seg(t, T.CH1, T.INST1));
-      return { p: polar(HG + lerp(0.55, -0.45, k), lerp(5.4, 6.6, k), lerp(2.3, 3.3, k)), l: polar(HG, 2.85, lerp(1.4, 2.4, k)), fov: 46 }; },
-    hero: (t) => { place(HG, 2.85, HG + 0.8); pose(t, 0); } },
-  { name: 'interlude1_wide', t0: T.INST1, t1: T.V2, into: 'cont', // crane up and away: the tower small on the night sea
-    cam: (t) => { const k = ease(seg(t, T.INST1, T.V2));
-      return { p: polar(HG - 0.45 - 1.0 * k, lerp(6.6, 70, k), lerp(3.3, 34, k)), l: polar(HG, 2.85, 2.4).lerp(V3(0, -12, 0), ease(k * 1.6)), fov: lerp(46, 40, k) }; },
-    hero: (t) => { place(HG, 2.85, HG + 0.8); pose(t, 0); } },
-  { name: 'verse2_low', t0: T.V2, t1: T.PRE2, into: 'dip', // back inside, low by the lens, looking up past him at the lit cloud
-    cam: (t) => { const k = ease(seg(t, T.V2, T.PRE2));
-      return { p: polar(H2 + lerp(-0.6, -0.5, k), 0.95, lerp(1.1, 1.2, k)), l: polar(H2 + lerp(0.25, 0.15, k), 30, 5), fov: 56 }; }, // him in the left third, the lit cloud above
-    hero: (t) => { place(H2, 2.05, H2); pose(t, 0); } },
-  { name: 'prechorus2_walk', t0: T.PRE2, t1: T.CH2, into: 'cont', blend: 2.5, // from above: he walks round the lens
-    cam: (t) => { const { a } = arc(t, T.PRE2 + 0.4, T.CH2, H2, HG2, 2.05, 1.58);
-      return { p: polar(a + 0.9, 1.85, 2.85), l: polar(a, 1.3, 0.9), fov: 50 }; },
-    hero: (t) => { if (t < T.PRE2 + 0.4) { place(H2, 2.05, H2); pose(t, 0); } else walkHero(t, T.PRE2 + 0.4, T.CH2, H2, HG2, 2.05, 1.58); } },
-  { name: 'chorus2_facing', t0: T.CH2, t1: T.INST2, into: 'wipe', // (the _cut3m opens here) outside the rail: him facing the sea, the lit lantern turning behind him
-    cam: (t) => { const k = ease(seg(t, T.CH2, T.INST2)), ca = lerp(0.2, 0.1, k);
-      return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; },
-    hero: (t) => { place(HG2, 2.85, HG2 - 0.9); pose(t, 0); } },
-  { name: 'interlude2_rise', t0: T.INST2, t1: T.BR, into: 'cont', // short instrumental: rise and pull away
-    cam: (t) => { const k = ease(seg(t, T.INST2, T.BR));
-      return { p: polar(HG2 + 0.1 + 0.35 * k, lerp(4.8, 16, k), lerp(1.6, 9, k)), l: polar(HG2 + 0.04, 2.4, 2.0).lerp(V3(0, 0, 0), ease(k * 1.4)), fov: lerp(54, 46, k) }; },
-    hero: (t) => { place(HG2, 2.85, HG2 - 0.9); pose(t, 0); } },
-  { name: 'bridge_lens', t0: T.BR, t1: T.BR2, into: 'wipe', // close on the lens; he stands beyond it
-    cam: (t) => { const k = ease(seg(t, T.BR, T.BR2));
-      return { p: polar(lerp(0.1, 0.65, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; },
-    hero: (t) => { place(3.5, 1.6, 3.5 + Math.PI); pose(t, 0); } },
-  { name: 'bridge_keeper', t0: T.BR2, t1: T.BR3, into: 'flash', // low behind him: he faces the lit lens, his silhouette against it
-    cam: (t) => { const k = ease(seg(t, T.BR2, T.BR3));
-      return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0), fov: 64 }; },
-    hero: (t) => { place(HB, 1.2, HB + Math.PI); pose(t, 0); } },
-  { name: 'bridge_pullback', t0: T.BR3, t1: T_A, into: 'dip', // lens fills the frame, then the camera backs out through the glass into shot A
-    cam: (t) => { const k = seg(t, T.BR3, T_A), e = Math.pow(ease(k), 1.6);
-      return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; },
-    hero: (t) => { const tw = T_A - (A_START - HB) / 0.165; // walks into shot A at shot A's own pace
-      if (t < tw) { place(HB, 1.58, HB); pose(t, 0); } else walkHero(t, tw, T_A, HB, A_START, 1.58, 1.58); } },
+  S('sea_approach', 0, 21.78, 'fade', (t) => { const k = K(t, 0, 21.78);
+    return { p: polar(lerp(0.35, 0.22, k), lerp(640, 170, k), lerp(SEA_Y + 6, -24, k)), l: V3(lerp(0, -6, k), lerp(-8, -12, k), lerp(0, -40, k)), fov: lerp(36, 40, k) }; }),
+  S('woods_front', 21.78, 33.0, 'wipe', (t) => { const k = K(t, 21.78, 33.0);   // he walks at us through the pines, lantern swinging
+    return { p: above(at(hero.position, lerp(5.6, 4.4, k), 0.4, 1.05)), l: heroHead().add(V3(0, -0.25, 0)), fov: 44 }; }),
+  S('woods_side', 33.0, 40.3, 'flash', (t) => ({ p: above(at(hero.position, 0.6, 4.4, 1.35)), l: heroHead().add(V3(0, -0.2, 0)), fov: 40 })),
+  S('woods_rise', 40.3, 47.62, 'cont', (t) => { const k = K(t, 40.3, 47.62);   // crane up through the canopy: the light ahead
+    return { p: above(at(hero.position, -3.2, 1.0, lerp(2.0, 15, k))), l: heroHead().lerp(V3(0, 1.5, 0), ease(k * 1.2)), fov: 50 }; }, 2),
+  S('emerge_wide', 47.62, 59.9, 'wipe', (t) => { const e = pathAt(WOODS_FROM + 22); const n = V3(Math.cos(e.heading), 0, -Math.sin(e.heading));
+    const p = above(V3(e.x, 0, e.z).add(n.multiplyScalar(9)), 2.2); return { p, l: heroHead().lerp(V3(0, -2, 0), 0.03), fov: 46 }; }),
+  S('headland_follow', 59.9, 74.69, 'cont', (t) => ({ p: above(at(hero.position, -3.6, 0.45, 2.0)), l: at(hero.position, 12, -0.4, 0.9), fov: 48 }), 2.5),
+  S('cliff_low', 74.69, 86.8, 'wipe', (t) => { const p = at(hero.position, -0.8, 3.4, -1.0); p.y = Math.max(p.y, landH(p.x, p.z) + 0.25);   // from the cliff lip, up at him against the sky
+    return { p, l: heroHead().add(V3(0, 0.9, 0)), fov: 54 }; }),
+  S('cliff_drone', 86.8, 99.0, 'cont', (t) => { const k = K(t, 86.8, 99.0);   // alongside, out over the sea: him small on the path, surf below
+    return { p: at(hero.position, lerp(-4, -8, k), 30, 15), l: at(hero.position, 3, 0, 0), fov: 40 }; }, 2.5),
+  S('gate', 99.0, 104.0, 'flash', (t) => ({ p: polar(DOOR_AZ + 0.5, 8.5, G + 1.7), l: heroHead(), fov: 48 })),
+  S('door', 104.0, 110.32, 'cont', (t) => ({ p: polar(DOOR_AZ - 0.5, 6.2, G + 0.7), l: polar(DOOR_AZ, 3.7, G + 2.1), fov: 54 }), 2),
+  S('stair_up', 110.32, 116.52, 'dip', (t) => { const k = K(t, 110.32, 116.52);   // straight up the spiral; his lantern climbs it
+    return { p: polar(DOOR_AZ + 0.2, 1.0, STAIR_Y0 + 0.5), l: polar(DOOR_AZ + 0.2, 0.75, STAIR_Y0 + 6), fov: lerp(74, 66, k) }; }),
+  S('stair_follow', 116.52, 122.93, 'strike', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    return { p: polar(a, 2.05, STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 1.0), l: heroHead(), fov: 62 }; }),
+  S('hatch', 122.93, 131.0, 'wipe', (t) => { const k = K(t, 122.93, 131.0);   // he rises through the hatch into the gold, on the downbeat
+    return { p: polar(HATCH_AZ + 1.1, 2.0, lerp(0.3, 0.9, k)), l: heroHead().add(V3(0, -0.15, 0)), fov: 66 }; }),
+  S('gallery_out', 131.0, 143.2, 'cont', (t) => { const k = K(t, 131.0, 143.2);
+    return { p: polar(HG + lerp(0.55, -0.15, k), lerp(5.4, 6.0, k), lerp(2.3, 2.9, k)), l: heroHead(), fov: 46 }; }, 2.5),
+  S('gallery_wide', 143.2, 152.0, 'wipe', (t) => { const k = K(t, 143.2, 152.0);
+    return { p: polar(HG + lerp(0.95, 0.75, k), 15, lerp(9, 10, k)), l: hero.position.clone().add(V3(0, 0.8, 0)), fov: 44 }; }),
+  S('gallery_close', 152.0, 161.9, 'flash', (t) => ({ p: polar(HG + 0.28, 4.1, 1.75), l: heroHead(), fov: 40 })),
+  S('storm_aerial', 161.9, 180.0, 'cont', (t) => { const k = K(t, 161.9, 180.0);
+    return { p: polar(HG + 0.28 - 0.8 * k, lerp(4.1, 95, k), lerp(1.75, 48, k)), l: heroHead().lerp(V3(0, -10, 0), ease(k * 1.4)), fov: lerp(40, 40, k) }; }),
+  S('ship_far', 180.0, 198.58, 'strike', (t) => { const k = K(t, 180.0, 198.58); const sp = shipPos(t);   // long lens out to the ship in the swell
+    return { p: polar(Math.atan2(sp.x, sp.z) - 0.05, 6, 2.5), l: V3(sp.x, SEA_Y + 5, sp.z), fov: lerp(7, 9, k) }; }),
+  S('crank', 198.58, 211.1, 'dip', (t) => ({ p: polar(CLOCK_AZ - 0.55, 1.95, 1.0), l: polar(CLOCK_AZ, 1.3, 1.3), fov: 58 })),
+  S('reflection', 211.1, 223.3, 'flash', (t) => { const k = K(t, 211.1, 223.3);   // from the gallery, in through the rain-lashed glass
+    return { p: polar(CLOCK_AZ + lerp(0.2, 0.08, k), 3.0, 1.45), l: polar(CLOCK_AZ, 1.3, 1.1), fov: 44 }; }),
+  S('window_watch', 223.3, 235.7, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().setY(0).normalize();   // over his shoulder: the ship out there in it
+    const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.1)).add(side.multiplyScalar(0.12)).add(V3(0, 1.55, 0)), l: V3(sp.x, SEA_Y + 2, sp.z), fov: 50 }; }, 2.5),
+  S('lens_close', 235.7, 247.74, 'flash', (t) => { const k = K(t, 235.7, 247.74); const sa = Math.atan2(shipPos(t).x, shipPos(t).z);
+    return { p: polar(sa + Math.PI + lerp(0.1, 0.45, k), 1.95, 1.5), l: V3(0, 1.4, 0), fov: 42 }; }),
+  S('to_door', 247.74, 260.31, 'cont', (t) => ({ p: polar(GDOOR_AZ - 0.8, 3.15, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25), fov: 58 }), 2),
+  S('gallery_brace', 260.31, 272.7, 'wipe', (t) => { const k = K(t, 260.31, 272.7), ca = lerp(0.2, 0.1, k);   // (the _cut3m opens here)
+    return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; }),
+  S('wave_hit', 272.7, 285.1, 'strike', (t) => { const k = K(t, 272.7, 285.1);   // low under the gallery: the sea comes up the cliff behind him
+    return { p: polar(HG2 - lerp(0.55, 0.45, k), 5.8, -1.6), l: polar(HG2, 2.85, 1.1), fov: 62 }; }),
+  S('ship_beam', 285.1, 297.5, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().sub(hero.position).setY(0).normalize();   // behind him: the beam finds the ship every bar
+    const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.7)).add(side.multiplyScalar(0.15)).add(V3(0, 1.62, 0)), l: V3(sp.x, SEA_Y + 6, sp.z), fov: 34 }; }, 2.5),
+  S('gallery_top', 297.5, 304.94, 'flash', (t) => { const k = K(t, 297.5, 304.94);
+    return { p: polar(HG2 + 0.3, 4.6, lerp(9, 10.5, k)), l: hero.position.clone(), fov: 50 }; }),
+  S('storm_peak', 304.94, 312.1, 'cont', (t) => { const k = K(t, 304.94, 312.1);
+    return { p: polar(HG2 + 0.3 + 0.9 * k, lerp(4.6, 70, k), lerp(10.5, 26, k)), l: hero.position.clone().lerp(V3(0, -8, 0), ease(k * 1.3)), fov: lerp(50, 40, k) }; }),
+  S('lens_keeper', 312.1, 323.0, 'wipe', (t) => { const k = K(t, 312.1, 323.0);
+    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.35), fov: 64 }; }),
+  S('prism', 323.0, 335.97, 'flash', (t) => { const k = K(t, 323.0, 335.97);
+    return { p: polar(HB + Math.PI + lerp(-0.25, 0.25, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; }),
+  S('storm_inside', 335.97, 348.4, 'strike', (t) => { const k = K(t, 335.97, 348.4);   // past the lens: him against the storm in the glass
+    return { p: polar(HB + Math.PI + 0.3, 2.0, lerp(0.95, 1.1, k)), l: polar(HB, 6, 2.4), fov: 50 }; }),
+  S('ship_close', 348.4, 360.73, 'strike', (t) => { const k = K(t, 348.4, 360.73); const sp = shipPos(t);   // down on the water with the ship; the tower far off
+    const away = sp.clone().setY(0).normalize(), side = V3(away.z, 0, -away.x);   // beyond the ship, looking back past it to the light
+    const p = sp.clone().add(away.multiplyScalar(lerp(48, 40, k))).add(side.multiplyScalar(14)); p.y = SEA_Y + 9 + waveH(p.x, p.z, t, stormAt(t)).h * 0.6;
+    return { p, l: sp.clone().setY(SEA_Y + 6).lerp(V3(0, 0, 0), 0.12), fov: 44 }; }),
+  S('keeper_low', 360.73, 373.1, 'dip', (t) => { const k = K(t, 360.73, 373.1);
+    return { p: polar(HB + lerp(0.5, 0.36, k), 2.1, lerp(0.5, 0.65, k)), l: V3(0, 1.7, 0).lerp(heroHead(), 0.45), fov: 64 }; }),
+  S('pullback', 373.1, T_A, 'cont', (t) => { const e = Math.pow(K(t, 373.1, T_A), 1.6);   // out through the glass into shot A
+    return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; }, 2.5),
+  S('walk_round', T_A, T_SIL, 'cont', (t) => { const u = t - T_A;   // shot A (approved path): from the gallery, him walking round the lens
+    return { p: polar(Math.PI + 0.12 - 0.08 * ease(u / 12), lerp(4.1, 3.6, ease(u / 12)), 1.55), l: V3(0, 1.25, 0), fov: lerp(52, 46, ease(u / (T_CUT - T_A))) }; }),
+  S('falter', T_SIL, T_CUT, 'strike', (t) => { const k = K(t, T_SIL, T_CUT);   // the storm's peak: the lamp falters, he winds it back
+    return { p: polar(CLOCK_AZ - lerp(0.55, 0.42, k), lerp(1.95, 1.85, k), 1.05), l: polar(CLOCK_AZ, 1.3, 1.3), fov: 56 }; }),
+  S('surge', T_CUT, T_END, 'flare', (t) => { const k = K(t, T_CUT, T_END), ha = 0.35;   // shot B: the storm breaks, crane up and out, the ship rounds the point
+    const ma = Math.atan2(MOON_DIR.x, MOON_DIR.z);
+    return { p: polar(lerp(ha - 0.2, ha - 0.62, k), lerp(2.4, 24, k), lerp(1.9, 15, k)), l: polar(lerp(ma, ha, k), lerp(30, 6, k), lerp(4, -3, k)), fov: lerp(48, 40, k) }; }),
+  S('end_hold', T_END, SONG_END + 1, 'cont', (t) => { const ha = 0.35, k = K(t, T_END, HOLD_FROM);
+    return { p: polar(ha - 0.62 - 0.25 * k, 24 + 40 * k, 15 + 18 * k), l: polar(ha, 6, -3).lerp(V3(-3, -9, -26), k), fov: lerp(40, 46, k) }; }),   // settles wide on the whole headland: tower, cottage, the woods he came through
 ];
-// transitions INTO each shot, centred on its start
 function transitionAt(t) {
-  let wipe = 0, dip = t < 3.2 ? 1 - ease(t / 3.2) : 0;     // fade up from black on the opening ocean
+  let wipe = 0, strike = 0, dip = t < 3.2 ? 1 - ease(t / 3.2) : 0;
   for (const sh of SHOTS) { const d = t - sh.t0;
-    if (sh.into === 'wipe' || sh.into === 'flash') { const s = sh.into === 'wipe' ? 1 : 0.45;
-      wipe = Math.max(wipe, s * (d < 0 ? ease((d + 0.3) / 0.3) : Math.exp(-d * 5))); }
+    if (sh.into === 'wipe' || sh.into === 'flash') { const s = sh.into === 'wipe' ? 1 : 0.45; wipe = Math.max(wipe, s * (d < 0 ? ease((d + 0.3) / 0.3) : Math.exp(-d * 5))); }
     if (sh.into === 'dip') dip = Math.max(dip, 0.92 * (1 - ease(Math.abs(d) / 0.5)));
-  }
-  return { wipe, dip };
+    if (sh.into === 'strike' && d >= 0) strike = Math.max(strike, d < 0.05 ? 0.8 : 0.8 * Math.exp(-(d - 0.05) * 22)); }
+  return { wipe, dip, strike };
 }
 function applyCam(v) { cam.fov = v.fov; cam.position.copy(v.p); cam.lookAt(v.l); }
 function songShot(t) {
-  if (t >= T_A && t < T_CUT) return shotA(t);
-  if (t >= T_CUT && t < T_END) return shotB(t);
-  if (t >= T_END) { // ending: shot B's crane settles a little wider, then holds still through the silence
-    const ha = 0.35, k = ease(seg(t, T_END, HOLD_FROM));
-    place(ha, 2.85, ha); pose(Math.min(t, HOLD_FROM), 0);
-    cam.fov = 40; cam.position.copy(polar(ha - 0.62 - 0.1 * k, 24 + 6 * k, 15 + 3.5 * k)); cam.lookAt(polar(ha, 6, -3 - k)); return;
-  }
   let i = SHOTS.findIndex((s) => t < s.t1); if (i < 0) i = SHOTS.length - 1;
-  const sh = SHOTS[i]; sh.hero(t);
-  let v = sh.cam(t);
-  if (sh.blend && i > 0) { const pv = SHOTS[i - 1].cam(sh.t0), b = ease((t - sh.t0) / sh.blend);
-    const p = pv.p.clone().lerp(v.p, b);
-    const d = pv.l.clone().sub(pv.p).normalize().lerp(v.l.clone().sub(v.p).normalize(), b).normalize();
-    v = { p, l: p.clone().add(d), fov: lerp(pv.fov, v.fov, b) }; }
+  const sh = SHOTS[i]; let v = sh.cam(t);
+  if (sh.blend && i > 0) { const pv = SHOTS[i - 1].cam(sh.t0), b = ease((t - sh.t0) / sh.blend); const p = pv.p.clone().lerp(v.p, b);
+    const d = pv.l.clone().sub(pv.p).normalize().lerp(v.l.clone().sub(v.p).normalize(), b).normalize(); v = { p, l: p.clone().add(d), fov: lerp(pv.fov, v.fov, b) }; }
   applyCam(v);
 }
-// stills: named camera setups over the same world
-const STILLS = {
-  s1_intro_tower: (t) => { hero.position.set(0, -50, 0); cam.fov = 38; cam.position.set(30, SEA_Y + 4, 70); cam.lookAt(0, -6, 0); },
-  s2_lantern_keeper: (t) => { const a = 0.9; hero.position.set(Math.sin(a) * 1.55, 0, Math.cos(a) * 1.55); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 50; cam.position.set(Math.sin(a + 0.75) * 2.05, 1.3, Math.cos(a + 0.75) * 2.05); cam.lookAt(Math.sin(a) * 1.55, 1.4, Math.cos(a) * 1.55); },
-  s3_through_glass: (t) => { const a = 0; hero.position.set(Math.sin(a) * 1.75, 0, Math.cos(a) * 1.75); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 50; cam.position.set(0.42, 1.62, 1.08); cam.lookAt(0, -6, 30); },
-  s4_beams_from_gallery: (t) => { const a = -0.4; hero.position.set(Math.sin(a) * 2.85, 0, Math.cos(a) * 2.85); hero.rotation.y = a; pose(t, 0);
-    cam.fov = 55; cam.position.set(Math.sin(a + 0.7) * 2.7, 0.9, Math.cos(a + 0.7) * 2.7); cam.lookAt(Math.sin(a) * 40, 9, Math.cos(a) * 40); },
-  s5_lens_close: (t) => { const a = 2.6; hero.position.set(Math.sin(a) * 1.5, 0, Math.cos(a) * 1.5); hero.rotation.y = a + Math.PI; pose(t, 0);
-    cam.fov = 40; cam.position.set(Math.sin(a + 0.55) * 2.05, 1.35, Math.cos(a + 0.55) * 2.05); cam.lookAt(0, 1.45, 0); },
-  s6_widest: (t) => { const a = 0.35; hero.position.set(Math.sin(a) * 2.85, 0, Math.cos(a) * 2.85); hero.rotation.y = a; pose(t, 0);
-    shotB(T_END - 1 / 24); },
-};
+const STILLS = { s01_sea: 10, s02_woods: 28, s03_emerge: 53, s04_cliff: 80, s05_stair: 114, s06_hatch: 124.5, s07_gallery: 150, s08_ship: 188,
+  s09_crank: 205, s10_brace: 265, s11_bridge: 330, s12_surge: 404 };
+
+// shots end
+const strikeDirs = new Map();
+function strikeDir(s) { return strikeDirs.get(s.id) || V3(0, 0, 1); }
+function prepStrike(t) { const { cur } = lightningAt(t); if (!cur || strikeDirs.has(cur.id)) return;
+  heroDay(cur.t); songShot(cur.t); cam.updateMatrixWorld(); strikeDirs.set(cur.id, cam.getWorldDirection(V3()).setY(0).normalize()); }
+
 window.renderAt = (t, still) => {
-  if (still) STILLS[still](t); else songShot(t);
-  cam.updateProjectionMatrix(); cam.updateMatrixWorld(); // stills set cam.fov too; without this they render at the previous lens
-  rimToward(lampCore.position);
+  if (still) t = STILLS[still];
+  prepStrike(t);
+  heroDay(t);
+  songShot(t);
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   world(t);
+  rimToward(lanternOn && t < T_TOP ? handLantern.position : lampCore.position);
   composer.render();
   return renderer.domElement.toDataURL('image/jpeg', 0.95);
 };
-// START/END = the whole song (render_realms 'start'/'end'); the approved pilot window is PILOT (6:25.3-6:49.9).
-window.META = { START: 0, END: SONG_END, PILOT: { START: T_A, CUT: T_CUT, END: T_END }, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS) };
+window.META = { START: 0, END: SONG_END, PILOT: { START: T_A, CUT: T_CUT, END: T_END }, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS), STRIKES: STRIKES.length };
 window.READY = true;
 </script></body></html>
