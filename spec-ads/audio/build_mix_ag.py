@@ -1,10 +1,10 @@
-"""American Giant 'Worn in, not out.' mix: free ACE-Step bed (take 1, beat-aligned splice 8.916 -> 28.909 s, 17.9 s),
+"""American Giant 'Worn in, not out.' mix: Suno bed "SPEC AG Classic Full Zip" (beat-aligned splice 6.548 -> 176.657 s, 17.9 s),
 year ticks, whoosh, stamp thud, cold wind; Eric narration about 10 dB over a -11 dB duck. Writes /tmp/mix/ag_raw.wav."""
 import numpy as np, soundfile as sf
 src=open('/tmp/mix/build_bm2.py').read().split('import sys')[0]; exec(src)
 from scipy.ndimage import uniform_filter1d
 T=17.90
-bed=music_edit('/tmp/ag2/AG_bed_take1.wav',8.916,28.909,T,0.7)
+bed=music_edit('/tmp/mix/AG_suno.wav',6.548,176.657,T,0.5)  # Suno 'SPEC AG Classic Full Zip', beat-aligned into its own outro
 def whoosh(d=0.35):
     n=int(d*SR); x=rng.standard_normal(n); t=np.linspace(0,1,n); return norm(bp(x,400,2500)*np.sin(np.pi*t)**2)
 def tick():
