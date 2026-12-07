@@ -7,3 +7,12 @@ Cover system (from 001): the RESONANCE art-reel cover layout. Small tracked gold
 Process: generated and graded in the ChatGPT project NDCH_SYMBOLS_REALITY until it rates 9.5 or higher (001: V1 8.2, V2 9.0, V3 9.24, V4 9.53). The logo ChatGPT draws is always replaced in code with the exact official file (`ndch_emblem_gold_rgba.png`), same size and place, with a soft shadow.
 
 - 001 THE ASCENT: idea "the burden becomes the foundation" (the stone on his back turns into the steps he climbs). Raw: `MOTICLIPS_001_THE_ASCENT_cover_chatgpt_v4_raw.png`; final: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`.
+
+## Where MOTICLIPS covers are made (fixed home)
+
+Every MOTICLIPS cover is made in this one place, so the series stays consistent:
+
+- ChatGPT project: NDCH_SYMBOLS_REALITY, https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46/project
+- Cover chat: "Create The Ascent Cover", https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46/c/6b15fa5b-bb2c-83ea-b867-75afcc4cc811
+
+For the next cover (002, 003, ...), go back into that same chat and ask for "MOTICLIPS NNN" in the 001 system: same layout, type, palette and grading loop, new metaphor and title. Only start a new chat in the same project if that chat gets too heavy to load, and add its link here when you do. Ask the user to upload the official logo whenever ChatGPT needs it; the final logo is always the exact file composited in code.
