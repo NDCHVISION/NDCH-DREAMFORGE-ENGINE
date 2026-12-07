@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_039_HEARTWOOD",
-  "recorded_at": "2026-12-07T20:27:33.332Z",
-  "run_id": "47908569248",
+  "recorded_at": "2026-12-07T22:46:50.095Z",
+  "run_id": "47934918430",
   "source": "suno",
   "suno_prompt": {
     "style": "Dark cinematic instrumental, 58 BPM, B minor. Opens immediately on a breathy low bamboo flute phrase that echoes back three times in a stone cavern and thins away, over a low tanpura-like drone, no intro build. Around 0:15 the echoes stop and the flute plays dry and close. Around 0:20 a deep wooden slit drum enters like a slow heartbeat. Around 0:30 a single low bowed-wood resonance swells and holds. Ends back on the drone and one distant flute echo so it loops seamlessly. Rooted, patient, grave, restrained.",
@@ -13,23 +13,23 @@
   "chosen": {
     "file": "chosen.mp3",
     "source_name": "Ostinato_de_Bois",
-    "window_start_seconds": 10,
-    "window_end_seconds": 52.1,
-    "score": 0.752,
+    "window_start_seconds": 14,
+    "window_end_seconds": 56.3,
+    "score": 0.751,
     "confidence": 1,
     "reasons": [
-      "Highest overall score: 0.752 across 1 evaluated tracks",
+      "Highest overall score: 0.751 across 1 evaluated tracks",
       "Strong hook section — low, stable, sparse",
       "Good build arc — positive slope with variation",
       "Pivot section has identifiable dynamic event",
       "Clean Möbius seam — energy declining at end",
       "Strong doctrine alignment — dark, mechanical, restrained",
-      "Hook score: 0.94",
-      "Build score: 0.97",
+      "Hook score: 0.93",
+      "Build score: 1.00",
       "Pivot score: 1.00",
-      "Möbius seam score: 0.92",
+      "Möbius seam score: 0.93",
       "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
-      "Best extraction window: 10.0s – 52.1s"
+      "Best extraction window: 14.0s – 56.3s"
     ]
   },
   "candidates": []
