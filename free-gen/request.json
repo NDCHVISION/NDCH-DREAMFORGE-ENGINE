@@ -1,22 +1,38 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-041-backwash-collision",
+  "note": "035 BACKWASH clip 3 rework: prove the head-on wave collision (the reel's argument) on FLUX before any Runway spend. 4 framings x 3 takes.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "NDCH_041_collide_side",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Side view at water level: two large dark ocean waves rushing toward each other from the left and the right of the frame meet head-on exactly in the center, and where their crests collide a single tall vertical sheet of white water erupts straight upward, many metres high, splitting the frame in two. A long stone breakwater lined with rounded black boulders runs along the bottom edge. Dark storm sky, the low sun on the horizon behind the water, so the spray glows gold and translucent; near-black water, bone-white foam. Photoreal cinematography, fast shutter, frozen droplets, fine film grain, 9:16 vertical. Nobody in frame. No lettering."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "NDCH_041_collide_rebound",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Low angle beside a stone breakwater lined with rounded black boulders on the left edge of frame: a wave that has just bounced off the boulders rolls back out to sea and slams head-on into the next incoming wave; the two crests meet in the center and burst upward into one towering column of white spray, the two waves clearly visible on either side of the burst. Dark storm sky, the low sun on the horizon behind the water, so the spray glows gold and translucent; near-black water, bone-white foam. Photoreal cinematography, fast shutter, frozen droplets, fine film grain, 9:16 vertical. Nobody in frame. No lettering."
+    },
+    {
+      "name": "NDCH_041_collide_aerial",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "prompt": "High aerial view looking straight along a long stone breakwater lined with rounded black boulders: on the open sea beside it, a reflected wave travelling away from the wall meets an incoming wave head-on, forming a straight line of exploding white spray where the two wave fronts collide, the two dark wave fronts clearly converging from opposite sides. Dark storm sky, the low sun on the horizon behind the water, so the spray glows gold and translucent; near-black water, bone-white foam. Photoreal cinematography, fast shutter, frozen droplets, fine film grain, 9:16 vertical. Nobody in frame. No lettering."
+    },
+    {
+      "name": "NDCH_041_collide_clapotis",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Clapotis at a sea wall: a standing wave, two opposing swells colliding so the water shoots vertically upward in a narrow white geyser between them, beside a stone breakwater with rounded black boulders; the two swells visibly meeting from opposite directions at the base of the plume. Dark storm sky, the low sun on the horizon behind the water, so the spray glows gold and translucent; near-black water, bone-white foam. Photoreal cinematography, fast shutter, frozen droplets, fine film grain, 9:16 vertical. Nobody in frame. No lettering."
     }
   ]
 }
