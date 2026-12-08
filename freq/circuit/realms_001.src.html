@@ -169,7 +169,7 @@ terrainMat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, FIELDU);
     vec3 fallow = mix(vec3(.25,.16,.11), vec3(.33,.22,.15), row);
     vec3 green = mix(vec3(.20,.30,.12), vec3(.32,.42,.17), row);
     vec3 under = mix(vec3(.16,.22,.08), vec3(.27,.30,.10), row);
-    float speck = step(.55, fract(sin(dot(floor(vWp.xz * 1.6), vec2(12.9898,78.233))) * 43758.5453));
+    float speck = step(.55, fract(sin(dot(floor(vWp.xz * 1.6), vec2(12.9898,78.233))) * 43758.5453)) * (1. - smoothstep(25., 70., distance(vWp, cameraPosition)));
     vec3 bloomC = mix(vec3(.80,.56,.10), vec3(.30,.18,.06), speck * .55) * mix(.85, 1., row);
     vec3 fc = mix(mix(fallow, green, uGreen), mix(under, bloomC, smoothstep(30., 60., length(vWp.xz - vec2(40., 0.)))), uGold);
     diffuseColor.rgb = mix(diffuseColor.rgb, fc, vField);`); };
@@ -205,6 +205,7 @@ const glassMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false
       gl_FragColor = vec4(c, clamp(a, 0., .92)); }` });
 
 // ---------------- the glasshouse (Kew Palm House lineage): hall, dome, cupola, ribs, gables ----------------
+const WDOOR_W = 1.3, WDOOR_H = 2.5, EDOOR_W = 3.8, EDOOR_H = 4.4;
 const HALL_X = 18, HW = 6.0, WALL = 2.6, RIDGE = 7.0, DOME_R = 7.0, DOME_W = 3.2, DOME_H = 11.0, PLINTH = 0.55;
 function hallProfile(n = 40, hw = HW, wall = WALL, ridge = RIDGE) { // (z, y) points from the south foot over the ridge to the north foot
   const pts = []; pts.push([-hw, PLINTH]); pts.push([-hw, wall]);
@@ -246,7 +247,8 @@ const ribGeoFrom = (pts3, r = 0.07) => new THREE.TubeGeometry(new THREE.CatmullR
   const gb = new THREE.Mesh(mergeGeometries(parts), toon(0x2a1d15, { userData: NO_LINE })); glasshouse.add(gb); }
 // plinth (granite footing)
 { const ps = []; for (const s of [-1, 1]) { const b = new THREE.BoxGeometry(HALL_X * 2 + 0.6, PLINTH, 0.5); b.translate(0, PLINTH / 2, s * HW); ps.push(b); }
-  for (const s of [-1, 1]) { const b = new THREE.BoxGeometry(0.5, PLINTH, HW * 2); b.translate(s * HALL_X, PLINTH / 2, 0); ps.push(b); }
+  for (const s of [-1, 1]) { const dw = (s < 0 ? WDOOR_W : EDOOR_W) / 2 + 0.1; for (const side of [-1, 1]) { const len = HW - dw; const b = new THREE.BoxGeometry(0.5, PLINTH, len); b.translate(s * HALL_X, PLINTH / 2, side * (dw + len / 2)); ps.push(b); }
+    const st = new THREE.BoxGeometry(0.9, 0.04, dw * 2); st.translate(s * HALL_X, 0.01, 0); ps.push(st); }   // a worn stone threshold, flush with the floor
   const ring = new THREE.CylinderGeometry(DOME_R + 0.25, DOME_R + 0.3, PLINTH, 48, 1, true); ring.translate(0, PLINTH / 2, 0); ps.push(ring);
   glasshouse.add(new THREE.Mesh(mergeGeometries(ps.map((p) => p.toNonIndexed())), stone)); }
 // cupola and the bell
@@ -260,19 +262,18 @@ const domeBell = new THREE.Group(); domeBell.position.y = CUP_Y + 1.2; glasshous
 const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 6), toon(0xb89a6a)); scene.add(rope);
 // gables: west with the door he comes in by; east with the great doors
 function gableShape(holeW, holeH) { const s = new THREE.Shape(); HP.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); s.lineTo(HP[0][0], HP[0][1]);
-  const h = new THREE.Path(); h.moveTo(-holeW / 2, PLINTH); h.lineTo(holeW / 2, PLINTH); h.lineTo(holeW / 2, holeH); h.lineTo(-holeW / 2, holeH); h.lineTo(-holeW / 2, PLINTH); s.holes.push(h); return s; }
-const WDOOR_W = 1.3, WDOOR_H = 2.5, EDOOR_W = 3.8, EDOOR_H = 4.4;
+  const h = new THREE.Path(); h.moveTo(-holeW / 2, 0.02); h.lineTo(holeW / 2, 0.02); h.lineTo(holeW / 2, holeH); h.lineTo(-holeW / 2, holeH); h.lineTo(-holeW / 2, 0.02); s.holes.push(h); return s; }
 { const gw = new THREE.Mesh(new THREE.ShapeGeometry(gableShape(WDOOR_W, WDOOR_H)), glassMat); gw.rotation.y = Math.PI / 2; gw.position.x = -HALL_X; glasshouse.add(gw);
   const ge = new THREE.Mesh(new THREE.ShapeGeometry(gableShape(EDOOR_W, EDOOR_H)), glassMat); ge.rotation.y = Math.PI / 2; ge.position.x = HALL_X; glasshouse.add(ge);
   for (const [x, w, hgt] of [[-HALL_X, WDOOR_W, WDOOR_H], [HALL_X, EDOOR_W, EDOOR_H]]) { const fr = []; // door frames
-    fr.push(ribGeoFrom([V3(x, PLINTH, -w / 2), V3(x, hgt, -w / 2), V3(x, hgt, w / 2), V3(x, PLINTH, w / 2)], 0.09)); glasshouse.add(new THREE.Mesh(fr[0], iron)); } }
+    fr.push(ribGeoFrom([V3(x, 0, -w / 2 - 0.05), V3(x, hgt, -w / 2 - 0.05), V3(x, hgt, w / 2 + 0.05), V3(x, 0, w / 2 + 0.05)], 0.09)); glasshouse.add(new THREE.Mesh(fr[0], iron)); } }
 const doorLeaf = (w, h) => { const g = new THREE.Group(); const bar = (bh, bw, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.07, bh, bw), iron); m.position.set(0, y, z); g.add(m); };
   bar(h, 0.09, 0, 0.045); bar(h, 0.09, 0, w - 0.045); bar(0.09, w, h / 2 - 0.045, w / 2); bar(0.09, w, -h / 2 + 0.045, w / 2); bar(0.06, w, -h * 0.12, w / 2); bar(h, 0.05, 0, w / 2);
   const gl = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.86, h * 0.9), glassMat); gl.rotation.y = Math.PI / 2; gl.position.set(0.04, 0, w / 2); g.add(gl); return g; };
-const wDoor = new THREE.Group(); wDoor.position.set(-HALL_X, PLINTH + WDOOR_H / 2 - 0.27, -WDOOR_W / 2); scene.add(wDoor); wDoor.add(doorLeaf(WDOOR_W, WDOOR_H - 0.6));
+const wDoor = new THREE.Group(); wDoor.position.set(-HALL_X, 0.03 + (WDOOR_H - 0.1) / 2, -WDOOR_W / 2); scene.add(wDoor); wDoor.add(doorLeaf(WDOOR_W, WDOOR_H - 0.1));
 const eDoorL = new THREE.Group(), eDoorR = new THREE.Group();
-eDoorL.position.set(HALL_X, PLINTH + (EDOOR_H - PLINTH) / 2, -EDOOR_W / 2); eDoorR.position.set(HALL_X, PLINTH + (EDOOR_H - PLINTH) / 2, EDOOR_W / 2); scene.add(eDoorL, eDoorR);
-eDoorL.add(doorLeaf(EDOOR_W / 2, EDOOR_H - PLINTH)); { const r = doorLeaf(EDOOR_W / 2, EDOOR_H - PLINTH); r.scale.z = -1; eDoorR.add(r); }
+eDoorL.position.set(HALL_X, 0.03 + (EDOOR_H - 0.05) / 2, -EDOOR_W / 2); eDoorR.position.set(HALL_X, 0.03 + (EDOOR_H - 0.05) / 2, EDOOR_W / 2); scene.add(eDoorL, eDoorR);
+eDoorL.add(doorLeaf(EDOOR_W / 2, EDOOR_H - 0.05)); { const r = doorLeaf(EDOOR_W / 2, EDOOR_H - 0.05); r.scale.z = -1; eDoorR.add(r); }
 // side door into the new wing (north wall, x = -10)
 const SDOOR_X = -10;
 
@@ -337,7 +338,7 @@ const stairY = (k) => (k + 1) / STAIR_N * STAIR_Y1;
   const steps = new THREE.InstancedMesh(stepGeo, iron, STAIR_N); const m = new THREE.Matrix4(), q = new THREE.Quaternion();
   for (let k = 0; k < STAIR_N; k++) { q.setFromAxisAngle(V3(0, 1, 0), stairA(k) - Math.PI / 2); m.compose(V3(0, stairY(k), 0), q, V3(1, 1, 1)); steps.setMatrixAt(k, m); } glasshouse.add(steps);
   const rail = []; for (let k = 0; k <= 120; k++) { const u = k / 120 * (STAIR_N - 1); rail.push(V3(Math.sin(stairA(u)) * 1.32, stairY(u) + 0.95, Math.cos(stairA(u)) * 1.32)); } glasshouse.add(new THREE.Mesh(ribGeoFrom(rail, 0.025), iron));
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.08, 32), iron); top.position.y = STAIR_Y1; glasshouse.add(top); }
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.08, 32, 1, false, stairA(STAIR_N - 1) - 0.25, 2.9), iron); top.position.y = STAIR_Y1; glasshouse.add(top); }
 const TOP_A = stairA(STAIR_N - 1) + 0.35;   // the landing runs out from the stair head to the gallery
 const GAL_R0 = domeR(STAIR_Y1) - 1.1, GAL_R1 = domeR(STAIR_Y1) - 0.12;
 { const ring = new THREE.Mesh(new THREE.RingGeometry(GAL_R0, GAL_R1, 64), toon(0x6a4a30, { side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.position.y = STAIR_Y1; glasshouse.add(ring);
@@ -373,8 +374,8 @@ const carried = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.85, 1.15), toon(0xa
 // a painted leaf: heart-to-lance shape, a bit of droop (ANIME_LOOK §5.7). Defined before the pots use it.
 const LEAF_SHAPE_GEO = (() => { const sp = new THREE.Shape(); sp.moveTo(0, 0); sp.bezierCurveTo(0.06, 0.05, 0.12, 0.12, 0.05, 0.3); sp.lineTo(0, 0.36); sp.lineTo(-0.05, 0.3); sp.bezierCurveTo(-0.12, 0.12, -0.06, 0.05, 0, 0);
   const g = new THREE.ShapeGeometry(sp, 4); const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i); pos.setZ(i, -0.25 * y * y); } g.computeVertexNormals(); return g; })();
-const stemGeo = new THREE.CylinderGeometry(0.022, 0.034, 1, 5); stemGeo.translate(0, 0.5, 0);
-const leafGeo = (() => { const parts = []; for (let k = 0; k < 6; k++) { const lf = LEAF_SHAPE_GEO.clone(); lf.scale(1.1, 1.1, 1.1); lf.rotateX(-1.0 - hash(k * 2) * 0.5); lf.rotateY(k * 2.4); lf.translate(0, (k - 2.5) * 0.12, 0); parts.push(lf); }
+const stemGeo = new THREE.CylinderGeometry(0.02, 0.03, 1, 8); stemGeo.translate(0, 0.5, 0);
+const leafGeo = (() => { const parts = []; for (let k = 0; k < 6; k++) { const lf = LEAF_SHAPE_GEO.clone(); lf.scale(1.1, 1.1, 1.1); lf.rotateX(-0.55 - hash(k * 2) * 0.35); lf.rotateY(k * 2.4); lf.translate(0, (k - 2.5) * 0.12, 0); parts.push(lf); }
   return mergeGeometries(parts); })();   // 4-6 drooping leaves up the stem
 const headGeo = (() => { // a dark seed disc with a ring of separate, overlapping petal cards (two rings, two golds)
   const col = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g.toNonIndexed(); };
@@ -420,7 +421,7 @@ const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Eule
 function setPlant(stems, leaves, heads, i, x, y, z, g, tall, sway, sun) {
   if (g <= 0.001) { stems.setMatrixAt(i, ZERO); leaves.setMatrixAt(i, ZERO); heads.setMatrixAt(i, ZERO); return; }
   const h = Math.max(0.12, g * tall); _e.set(sway * 0.06, 0, sway * 0.04); _q.setFromEuler(_e);
-  _m.compose(V3(x, y, z), _q, V3(1 + g, h, 1 + g)); stems.setMatrixAt(i, _m);
+  _m.compose(V3(x, y, z), _q, V3(0.8 + 0.5 * g, h, 0.8 + 0.5 * g)); stems.setMatrixAt(i, _m);
   _m.compose(V3(x, y + h * 0.45, z), _q, V3(0.4 + g, 0.4 + g, 0.4 + g)); leaves.setMatrixAt(i, _m);
   const hs = clamp01((g - 0.72) / 0.25); if (hs <= 0) { heads.setMatrixAt(i, ZERO); return; }
   _e.set(-0.25 + sway * 0.05, Math.atan2(sun.x, sun.z), 0); _q.setFromEuler(_e); _m.compose(V3(x, y + h, z), _q, V3(hs, hs, hs)); heads.setMatrixAt(i, _m); }
@@ -531,8 +532,12 @@ const heroSrc = await loader.loadAsync(HERO_GLB);
 const hero = SkeletonUtils.clone(heroSrc.scene);
 // the keeper in colour (ANIME_LOOK §3): keeper_look.png from keeper_look.py (brown skin, rust jacket, olive trousers);
 // without it, the ink silhouette with a gold rim as before
+// keeper_hide.json (also from keeper_look.py): the sunglasses and earphone cord, collapsed to nothing
+const HIDE_TRIS = /keeper/.test(HERO_GLB) ? await fetch('./keeper_hide.json').then((r) => (r.ok ? r.json() : [])).catch(() => []) : [];
 const LOOK_TEX = /keeper/.test(HERO_GLB) ? await new THREE.TextureLoader().loadAsync('./keeper_look.png').catch(() => null) : null;
 if (LOOK_TEX) { LOOK_TEX.flipY = false; LOOK_TEX.colorSpace = THREE.SRGBColorSpace; }
+if (HIDE_TRIS.length) hero.traverse((o) => { if (!o.isSkinnedMesh || o.geometry.index) return; const g = o.geometry = o.geometry.clone(), pos = g.attributes.position;
+  for (const tIdx of HIDE_TRIS) { const v0 = tIdx * 3; for (let k = 1; k < 3; k++) pos.setXYZ(v0 + k, pos.getX(v0), pos.getY(v0), pos.getZ(v0)); } pos.needsUpdate = true; });
 hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.material = inkMat(LOOK_TEX ? 0xffffff : 0x060405, LOOK_TEX);
   o.material.userData.outlineParameters = { thickness: 0.0035, color: INK }; });
 scene.add(hero);
@@ -579,7 +584,8 @@ function route(t, t0, t1, pts, mv = 'walk') { // a walk through [x, z] (y on the
   // the clip runs on distance, not time: at any pace each cycle covers one stride, so the feet stay planted
   const dur = ACTIONS[mv] ? ACTIONS[mv].getClip().duration : 1; act(t, mv, d / (STRIDE[mv] || 1.6) * dur, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0); }
 const STRIDE = { walk: 1.72, carry: 1.45, barrow: 1.15 };   // metres per clip cycle (Mixamo In Place walks at their own natural pace)
-const stairPos = (k) => [Math.sin(stairA(k)) * STAIR_R, Math.cos(stairA(k)) * STAIR_R, stairY(k) + 0.03];
+const STAIR_WALK = 0.78;   // the line he climbs: mid-tread, clear of the newel (0.2) and the handrail (1.32)
+const stairPos = (k) => [Math.sin(stairA(k)) * STAIR_WALK, Math.cos(stairA(k)) * STAIR_WALK, stairY(k) + 0.03];
 const GAL = (a, r = GAL_R0 + 0.45) => [Math.sin(a) * r, Math.cos(a) * r, STAIR_Y1 + 0.03];
 const TOP = [Math.sin(TOP_A) * 0.95, Math.cos(TOP_A) * 0.95, STAIR_Y1 + 0.03];
 const ROPE_AT = V3(Math.sin(TOP_A + 0.9) * 0.62, 0, Math.cos(TOP_A + 0.9) * 0.62);
@@ -614,7 +620,7 @@ function heroDay(t) {
   const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; barrowHeld = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
   if (ph === 'track') { const s = (t - T_TRACK0) * WALK; const p = track.at(s); place(p.x, landH(p.x, p.z), p.z, p.heading); act(t, 'walk', s / STRIDE.walk * (ACTIONS.walk ? ACTIONS.walk.getClip().duration : 1)); return; }
   if (ph === 'door') { place(-HALL_X - 0.62, 0.03, 0.12, Math.PI / 2); act(t, 'push', u + 0.4); return; }
-  if (ph === 'enter') { route(t, 33.6, 37.0, [[-HALL_X - 0.62, 0.12], [-HALL_X + 0.9, 0], [-16.6, -1.6], BENCH_AT]); return; }
+  if (ph === 'enter') { route(t, 33.6, 37.0, [[-HALL_X - 0.62, 0.12], [-HALL_X + 0.6, 0.2], [-16.15, 0.05], [-15.75, -1.5], BENCH_AT]); return; }
   if (ph === 'bench') { place(BENCH_AT[0], 0.03, BENCH_AT[1], Math.PI); act(t, 'hold', u); return; }
   if (ph === 'aisle') { route(t, 50.0, 61.6, [BENCH_AT, [-15.4, -1.2], [-14.4, 0], [-6.5, 0], [-2.8, -0.6], STAIR0]); return; }
   if (ph === 'up1') { climb(t, 61.6, 72.6); return; }
@@ -626,7 +632,7 @@ function heroDay(t) {
     else { const [x, z, y] = GAL(G1B); place(x, y, z, G1B); act(t, 'look', t - 98.2); } return; }
   if (ph === 'down1') { route(t, 101.5, 105.83, [...GALARC(G1B, TOP_A), ...[...OFFDECK()].reverse()]); return; }
   if (ph === 'descend1') { stairs(t, 105.83, 110.0, DESC1, 0, 'descend'); return; }
-  if (ph === 'out') { route(t, 110.0, 113.81, [STAIR0, GAP[0]]); return; }
+  if (ph === 'out') { route(t, 110.0, 113.81, [STAIR0, [-1.7, -0.7], GAP[0]]); return; }   // step off to the south, clear of the low treads
   if (ph === 'wingin') { route(t, 113.81, 115.15, WING_OUT.slice(1)); return; }
   if (ph === 'work') { const c = CARRY.find((c) => t >= c[0] && t < c[1]) || CARRY[CARRY.length - 1]; const fp = FRAME_AT(c[3] ?? 9.2);
     if (c[2] === 'stack') route(t, c[0], c[1], [WING_OUT[2], [-5.8, 10.4], STACK_AT]);
@@ -685,6 +691,9 @@ const grade = new ShaderPass({
       float shd = 1. - smoothstep(.04, .45, L);                                                          // warm brown shadow lift, never grey or teal
       c = mix(c, mix(c * vec3(.96, 1.0, 1.06) + vec3(.012, .016, .02), c * vec3(1.14, .96, .80) + vec3(.030, .018, .010), uDay), shd * .85);   // pre-dawn shadows rain blue
       c = mix(c, c * vec3(1.05, 1.0, .92), smoothstep(.45, .95, L));                                    // cream highlight roll-off
+      vec2 pp = vUv * vec2(uAspect, 1.) * 6.; float wash = h(floor(pp)) * .5 + h(floor(pp * 2.3 + 7.)) * .3 + h(floor(pp * 5.1 + 3.)) * .2;
+      vec2 fq = fract(pp); wash = mix(wash, h(floor(pp) + 1.), smoothstep(.0, 1., fq.x) * .5);
+      c *= 1. + (wash - .5) * .045;                                                                       // a faint paper and wash grain, fixed to the frame like a painted cel
       c = mix(c, c*vec3(1.12,1.0,.8), uGold*.5);
       c += c * vec3(1.,.9,.7) * uFlare * .28 + vec3(1.,.85,.6) * uFlare * .03;
       float band = exp(-pow((vUv.x + (vUv.y - .5) * .35 - uWipeX) * 5.5, 2.));                             // a glint sweeps across
@@ -696,6 +705,9 @@ const grade = new ShaderPass({
 composer.addPass(grade); composer.addPass(new OutputPass());
 
 // ---------------- the world at time t ----------------
+// the west door swings in (he pushes it), the east pair swing out (he braces them open)
+function doorsAt(t) { wDoor.rotation.y = 1.45 * ease(seg(t, 32.05, 33.4)) * (1 - ease(seg(t, 37.0, 38.6)));
+  const eOpen = ease(seg(t, 216.85, 218.6)); eDoorL.rotation.y = 1.5 * eOpen; eDoorR.rotation.y = -1.5 * eOpen; }
 function bellSwing(t, ringT) { const d = t - ringT; if (d < -0.25) return 0; if (d < 0) return -0.5 * ease((d + 0.25) / 0.25); return -0.5 * Math.cos(d * 5.2) * Math.exp(-d * 0.55); }
 function world(t) {
   const sd = sunDir(t), day = daylight(t), gold = clamp01(1 - Math.abs(sd.y - 0.05) / 0.22), rainV = keys(RAIN, t), cloud = keys(CLOUD, t);
@@ -727,8 +739,7 @@ function world(t) {
   lampMats.forEach((m, i) => { const passed = phaseAt(t)[1] === 'aisle' ? clamp01((hero.position.x - LAMP_X[i] + 1) / 1.0) : 1; const on = t < 61.6 && t > 50 ? passed : 1; m.color.setRGB(1, 0.76, 0.48).multiplyScalar(0.12 + 2.2 * lamps * on); });
   hallLights.forEach((l) => { l.intensity = 28 * lamps; });
   // doors
-  wDoor.rotation.y = 1.45 * ease(seg(t, 32.05, 33.4)) * (1 - ease(seg(t, 37.0, 38.6)));
-  const eOpen = ease(seg(t, 216.85, 218.6)); eDoorL.rotation.y = 1.5 * eOpen; eDoorR.rotation.y = -1.5 * eOpen;
+  doorsAt(t);
   // ledger
   ledgerCover.rotation.z = -Math.PI * 0.97 * ease(seg(t, 41.37, 42.3));
   // bells and ropes
@@ -791,7 +802,7 @@ const SHOTS = [
     return { p: V3(lerp(-62, -50, k), lerp(34, 28, k), lerp(52, 44, k)), l: V3(-14, 1, -4), fov: 48 }; }),
   S('track_follow', D(5), D(8), 'dip', (t) => ({ p: aboveLand(at(hero.position, -3.4, 0.5, 1.9)), l: at(hero.position, 9, -0.3, 1.1), fov: 50 })),
   S('track_side', D(8), D(11), 'cont', (t) => { const k = K(t, D(8), D(11));
-    return { p: aboveLand(at(hero.position, lerp(1.2, 2.4, k), 3.6, 1.0)), l: heroHead().lerp(V3(-HALL_X, 3, 0), 0.25), fov: 46 }; }, 2),
+    return { p: aboveLand(at(hero.position, lerp(1.2, 2.4, k), -3.6, 1.0)), l: heroHead().lerp(V3(-HALL_X, 3, 0), 0.25), fov: 46 }; }, 2),   // the open side of the track, away from the fence
   S('door', D(11), D(13), 'wipe', (t) => ({ p: V3(-HALL_X - 3.6, 1.45, 2.2), l: V3(-HALL_X, 1.4, 0), fov: 48 })),
   S('bench', D(13), D(16), 'cont', (t) => { const k = K(t, D(13), D(16));
     return { p: V3(BENCH.x + lerp(3.0, 2.5, k), lerp(2.0, 1.8, k), BENCH.z + lerp(2.9, 2.5, k)), l: V3(BENCH.x + 0.15, 1.15, BENCH.z + 0.75), fov: 46 }; }, 2),   // from the side: him, the ledger, the candles
@@ -873,7 +884,9 @@ const STILLS = { s01_glass: 4.5, s02_valley: 11, s03_door: 32.8, s04_ledger: 46,
   s10_noon: 150, s11_vigil: 196, s12_open: 218.5, s13_reveal: 226, s14_fieldbell: 239.2, s15_crane: 250, s16_dusk: 286 };
 window.renderAt = (t, still) => {
   if (still) t = STILLS[still];
-  heroDay(t); songShot(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  heroDay(t); songShot(t);
+  if (P.get('closeup')) { const h = heroHead(); cam.position.copy(h).add(heroFwd().multiplyScalar(1.1)).add(V3(0, 0.05, 0)); cam.lookAt(h.clone().add(V3(0, -0.15, 0))); cam.fov = 40; }   // review only: a portrait of him
+  cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   world(t); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS),
@@ -894,6 +907,9 @@ window.PROBE = (t0 = 0, t1 = SONG_END, dt = 0.1) => { const out = []; const R = 
       const onDeck = r < GAL_R0 + 0.25 && da * r < 0.45; const onRing = r > GAL_R0 + 0.18 && r < GAL_R1 - 0.22; if (!onDeck && !onRing) hit(t, 'off gallery'); }
     if (inWing && y < 0.2) { if (Math.abs(p.x - WING.x) > WING.hw - R && !(p.x > WING.x && p.z < WING_BAY)) hit(t, 'wing glass'); }
     if (prev && y < 0.2 && prev.y < 0.2 && Math.hypot(p.x - prev.x, p.z - prev.z) < 1) { const wasIn = prev.inHall, isIn = inHall; if (wasIn !== isIn) { const door = Math.abs(p.z) < 1.9 || (Math.abs(p.x - SDOOR_X) < 0.9 && p.z > 0); if (!door) hit(t, 'through wall'); } }
+    doorsAt(t); for (const [g, w, nm] of [[wDoor, WDOOR_W, 'west door leaf'], [eDoorL, EDOOR_W / 2, 'east door leaf'], [eDoorR, -EDOOR_W / 2, 'east door leaf']]) {
+      const a = V3(g.position.x, 0, g.position.z), d = V3(Math.sin(g.rotation.y), 0, Math.cos(g.rotation.y)).multiplyScalar(w), q = V3(p.x, 0, p.z).sub(a);
+      const k = clamp01(q.dot(d) / d.lengthSq()); if (a.clone().add(d.clone().multiplyScalar(k)).distanceTo(V3(p.x, 0, p.z)) < 0.22) hit(t, nm); }
     if (Math.hypot(p.x - POT.x, p.z - POT.z) < 0.62 + R) hit(t, 'pot');
     if (Math.hypot(p.x - FBELL.x, p.z - FBELL.z) < 0.9 && Math.abs(p.z - FBELL.z) < 0.4) hit(t, 'field bell frame');
     if (!barrowHeld && (t > 200) && [t < 242.44 ? BARROW_PARK : BARROW_END].some((q) => Math.hypot(p.x - q.x, p.z - q.z) < 0.8)) hit(t, 'parked barrow');
@@ -915,5 +931,21 @@ window.DIMS = { GAL_R0, GAL_R1, TOP_A, STAIR_LEN: Math.hypot(STAIR_TURNS * 2 * M
     o.receiveShadow = true;
     if (o === terrain || o === fStems || o === fLeaves || o === fHeads) return;
     o.castShadow = true; }); }
+// generic clipping probe: his hips (a 0.25 m column from knee to chest) against the world box of every solid prop and instance
+window.PROBE2 = (t0 = 0, t1 = SONG_END, dt = 0.1) => { const boxes = []; const bb = new THREE.Box3(), m4 = new THREE.Matrix4();
+  scene.updateMatrixWorld(true);
+  scene.traverse((o) => { if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || o === terrain || o === sky || !o.visible) return;
+    let h = o; while (h) { if (h === hero) return; h = h.parent; }
+    if (o.material === glassMat || (o.material && (o.material.transparent || o.material.isShaderMaterial || o.material.isPointsMaterial))) return;
+    if ([fStems, fLeaves, fHeads, bedStems, bedLeaves, bedHeads].includes(o)) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    const name = o.geometry.type + (o.isInstancedMesh ? '#inst' : '');
+    if (o.isInstancedMesh) { for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, m4); m4.premultiply(o.matrixWorld); bb.copy(o.geometry.boundingBox).applyMatrix4(m4); if (bb.isEmpty()) continue; boxes.push([bb.clone(), name + i]); } }
+    else { bb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); const sz = bb.getSize(V3()); if (sz.x > 6 && sz.z > 6) return; boxes.push([bb.clone(), name]); } });
+  const out = [];
+  for (let t = t0; t < t1; t += dt) { heroDay(t); const p = heroBody(), y = hero.position.y;
+    const col = new THREE.Box3(V3(p.x - 0.12, y + 0.45, p.z - 0.12), V3(p.x + 0.12, y + 1.4, p.z + 0.12));
+    for (const [b, n] of boxes) if (b.intersectsBox(col)) { const last = out.find((o) => o.n === n && t - o.t1 < 0.25); if (last) last.t1 = +t.toFixed(2); else out.push({ n, t0: +t.toFixed(2), t1: +t.toFixed(2), ph: phaseAt(t)[1], at: [+p.x.toFixed(2), +p.z.toFixed(2)], box: [b.min.toArray().map((v) => +v.toFixed(2)), b.max.toArray().map((v) => +v.toFixed(2))] }); } }
+  return { boxes: boxes.length, hits: out }; };
 window.READY = true;
 </script></body></html>

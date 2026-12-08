@@ -160,3 +160,23 @@ brown boots and a deep brown cap.
 
 Checks: the clipping probe has no hits. In daylight stills the shadow quartile is warm (red > green > blue in every
 daylight still). A 1080×1920 frame takes 0.82 s, so the full 7,159 frames take about 98 minutes on the 2-core render box.
+
+## 9. Look pass 2 (Dec 7)
+
+**Fixed: the block he walked through at the start.**
+- The granite plinth ran unbroken across both doorways, so in the opening he walked through a 0.55 m sill at the west door. The plinth is now cut at both doors and replaced by a flush stone threshold.
+- The door leaves and frames now run down to the floor.
+- The open west leaf lies in the hall, so his route in goes round its end.
+
+**Other clipping fixed with a new check.** `window.PROBE2()` tests his hips against the box of every solid prop and every instance. It found three more problems:
+- He now climbs mid-tread (0.78 m out), clear of the newel and the handrail.
+- The landing is cut back so his head never passes through it on the last turn.
+- He steps off the stair to the south, clear of the low treads.
+- `PROBE()` now also checks the door leaves at their angle at that moment.
+
+**Other changes:**
+- **Keeper.** His aviator sunglasses and earphone cord are removed: `keeper_look.py` writes `keeper_hide.json` (git-ignored) and the scene collapses those triangles. His eyes now read.
+- **Plants.** Rounder, thinner stems, and leaves that rise then droop.
+- **Far field.** Distant sunflower fields fade to painted bands instead of a speckle pattern.
+- **Grade.** A faint paper-and-wash grain, fixed to the frame like a painted cel.
+- **Camera.** The track-side shot moved to the open side of the track, away from the fence posts.

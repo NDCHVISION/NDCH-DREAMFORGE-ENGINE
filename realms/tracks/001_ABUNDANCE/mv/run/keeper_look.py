@@ -3,6 +3,9 @@
 Reads freq/circuit/keeper.glb (git-ignored, from bind.mjs) and writes freq/circuit/keeper_look.png (also git-ignored:
 it is derived from Mixamo's texture). The scene uses it when present.
 
+It also writes freq/circuit/keeper_hide.json: the triangles of Alex's aviator sunglasses and earphone cord, which the
+scene collapses (a keeper at work in a glasshouse at dawn wears neither; with them his face read as a black band).
+
 Each texel is labelled by the body part its triangles are skinned to, then recoloured to the palette while keeping
 the texture's own light and shade: deep brown skin with warm undertones, a rust work jacket (the one accent),
 olive trousers, brown boots, a deep brown cap. Usage: python3 -I keeper_look.py [repo_root]
@@ -15,6 +18,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parents[5]
 GLB = ROOT / 'freq/circuit/keeper.glb'
 OUT = ROOT / 'freq/circuit/keeper_look.png'
+HIDE = ROOT / 'freq/circuit/keeper_hide.json'
 
 PALETTE = {                     # lit colour of each part (sRGB); the texture's value pattern rides on top
     'skin': (104, 62, 40),      # deep brown, warm undertone (red-brown shade, never grey)
@@ -81,7 +85,32 @@ def main():
     paint(L['jacket'] & ~skinny & ~light, 'jacket'); paint(L['jacket'] & light & ~skinny, 'shirt', 0.4); paint(L['jacket'] & skinny, 'skin', 0.7)
     paint(L['trousers'], 'trousers'); paint(L['boots'], 'boots')
     Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(OUT)
+    HIDE.write_text(json.dumps(hidden_triangles(j, binb, joints)))
     print(OUT, {k: int(v.sum()) for k, v in L.items()}, 'skin texels', int(skinny.sum()))
+
+def hidden_triangles(j, binb, joints):
+    """Shells (welded connected components) skinned to the head that are the sunglasses or the earphone cord.
+    Bind pose, centimetres, +z forward: lenses, frame, bridge and pads sit in front of the eyes (z >= 10.1 within the
+    eye band), the arms run back along the temples (|x| >= 6.2), the cord hangs by the left ear."""
+    pr = j['meshes'][0]['primitives'][0]; at = pr['attributes']
+    P = acc(j, binb, at['POSITION']).astype(float); J = acc(j, binb, at['JOINTS_0']); Wt = acc(j, binb, at['WEIGHTS_0']).astype(float)
+    tri = acc(j, binb, pr['indices']).reshape(-1, 3) if 'indices' in pr else np.arange(len(P)).reshape(-1, 3)
+    key, wid = {}, np.zeros(len(P), int)
+    for i, p in enumerate(np.round(P, 3)): wid[i] = key.setdefault(tuple(p), len(key))
+    par = list(range(len(key)))
+    def f(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    for a, b, c in wid[tri]: ra = f(a); par[f(b)] = ra; par[f(c)] = ra
+    comp = np.array([f(wid[t[0]]) for t in tri]); hide = []
+    for c in np.unique(comp):
+        m = np.where(comp == c)[0]; pts = P[tri[m].reshape(-1)]; lo, hi = pts.min(0), pts.max(0)
+        if not all('Head' in joints[J[v][int(np.argmax(Wt[v]))]] for v in tri[m[:20]].reshape(-1)): continue
+        band = lo[1] >= 161 and hi[1] <= 166.5
+        glasses = band and (lo[2] >= 10.1 or min(abs(lo[0]), abs(hi[0])) >= 6.2)
+        cord = hi[0] <= -5.9 and hi[2] < 3 and lo[1] > 151 and hi[1] < 166
+        if glasses or cord: hide.extend(int(t) for t in m)
+    return sorted(hide)
 
 if __name__ == '__main__':
     main()
