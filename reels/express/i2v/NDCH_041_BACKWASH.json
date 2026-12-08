@@ -1,0 +1,17 @@
+{
+  "reel_id": "NDCH_041_BACKWASH",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/NDCH_041_clip01.jpg",
+      "model": "gen4.5",
+      "duration": 5,
+      "prompt": "Slow dolly push-in, already moving on the first frame, easing to rest tight on his eyes. Backlit spray keeps blowing past the lens in gold streaks; a line of salt water runs down his cheek and keeps running after the camera settles; behind him the out-of-focus wave rears and its mirrored copy shimmers. He breathes once, slow, jaw set, eyes steady past the lens. His face keeps its shape and features in every frame. Hands never in frame. No new people."
+    },
+    "4": {
+      "image": "reels/express/stills/approved/NDCH_041_clip04.jpg",
+      "model": "gen4.5",
+      "duration": 10,
+      "prompt": "Slow tilt up from his black boots planted on the wet stone to his face, easing in and coming to rest. Gold spray keeps drifting down around him; behind him the sea settles flat as the last mirrored fragments fade into the light. He breathes once and stays square to the sea, arms at his sides. His face and body keep their shape in every frame. Hands never in frame. No new people."
+    }
+  }
+}

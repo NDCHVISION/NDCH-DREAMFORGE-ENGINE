@@ -4,8 +4,8 @@
   "engine_id": "NDCH_039_HEARTWOOD",
   "emoji": "🌳",
   "status": "draft",
-  "note": "Draft copy for the seed in reels/express/drafts/NDCH_039_HEARTWOOD.json, adapted from concept reel_002. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.",
-  "alt_text": "Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.",
+  "note": "Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.",
+  "alt_text": "Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. He walks along an old iron fence toward a vast oak, then the camera finds where the trunk has grown over the iron. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.",
   "location": {
     "name": "General Sherman Tree",
     "why": "The largest living tree on earth by volume. Giant sequoias carry the scars of centuries of fire inside their rings and keep growing over them.",
@@ -14,11 +14,11 @@
   "platforms": {
     "youtube": {
       "title": "033 | HEARTWOOD 🌳 #philosophy #motivation",
-      "description": "You've heard it for years. Same verdict, different voices.\n\nRepeat anything enough and it sounds like fact. It isn't proof. It's volume.\n\nYou are not an echo. You are the rings in the tree.\n\nA tree doesn't argue with a fence. It grows around it.\n\n—\nHEARTWOOD · 033 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #SelfBelief #Identity #Resilience",
+      "description": "You've heard it for years. Same verdict, different voices.\n\nRepeat anything enough and it sounds like fact. It isn't proof. It's volume.\n\nYou are not an echo. You are the rings in the tree.\n\nA tree doesn't argue with a fence. It grows around it.\n\nHEARTWOOD · 033 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #SelfBelief #Identity #Resilience",
       "pinned_comment": "What have you heard about yourself so often it started to sound true?"
     },
     "instagram": {
-      "caption": "033 | HEARTWOOD\n\nYou've heard it for years. Same verdict, different voices.\n\nRepetition isn't proof. It's volume.\n\nA tree doesn't argue with a fence. It grows around it.\n\nSend this to someone who keeps being told who they are. 💪\n\n—\nHEARTWOOD · 033 · NDCH Dreamforge\n\n#NDCH #Stoicism #SelfBelief #Identity #Resilience",
+      "caption": "033 | HEARTWOOD\n\nYou've heard it for years. Same verdict, different voices.\n\nRepetition isn't proof. It's volume.\n\nA tree doesn't argue with a fence. It grows around it.\n\nSend this to someone who keeps being told who they are. 💪\n\nHEARTWOOD · 033 · NDCH Dreamforge\n\n#NDCH #Stoicism #SelfBelief #Identity #Resilience",
       "first_comment": "What have you heard about yourself so often it started to sound true?"
     },
     "tiktok": {
@@ -34,5 +34,15 @@
       "title": "033 | HEARTWOOD",
       "post": "033 | HEARTWOOD\n\nRepetition isn't proof. It's volume.\n\nA label repeated in every review is still only a label. What you built over years, one ring at a time, carries more weight than anything said about it.\n\n#NDCH #Leadership #CareerGrowth"
     }
+  },
+  "cover": {
+    "vertical": "assets/covers/033_HEARTWOOD_vertical.png"
+  },
+  "schedule": {
+    "youtube": "2026-12-10T11:00:00-06:00",
+    "instagram": "2026-12-10T13:00:00-06:00",
+    "tiktok": "2026-12-10T15:30:00-06:00",
+    "linkedin": "2027-01-05T08:00:00-06:00",
+    "facebook": "2027-01-14T11:00:00-06:00"
   }
 }

@@ -20,3 +20,23 @@ test('contact_shadow backing gives readable captions a charcoal shadow', () => {
   const shadow = buildAssDocument([], parseSubtitleStyle({ backing: 'contact_shadow' }, 'readable'));
   assert.match(shadow, /Style: Reel,.*,&H401A1B1C,-1,.*,1,4,2,2,/);
 });
+
+test('finishing options: look, echo, grain, sharpen, vignette', () => {
+  assert.throws(() => resolveClipGrade({ '1': { look: 'teal' } }, 5), /ndch_gold/);
+  assert.throws(() => resolveClipGrade({ '1': { echo: 2 } }, 5), /echo must be 0 to 1/);
+  assert.throws(() => resolveClipGrade({ '1': { echo_top: 0.5 } }, 5), /needs echo/);
+  assert.throws(() => resolveClipGrade({ '1': { echo: 1, echo_top: 0.1 } }, 5), /echo_top/);
+  assert.throws(() => resolveClipGrade({ '1': { vignette: 1 } }, 5), /vignette/);
+  const g = resolveClipGrade({ '1': { look: 'ndch_gold', grain: 0.7, sharpen: 0.3, vignette: true }, '2': { echo: 1, echo_top: 0.5 }, '3': { echo: 0.8 } }, 5);
+  const f1 = clipGradeFilter(g.get(1));
+  assert.ok(f1.startsWith('eq=contrast=1.14'));
+  assert.ok(f1.endsWith('unsharp=5:5:0.3,noise=alls=7:allf=t,vignette=angle=PI/5'));
+  const f2 = clipGradeFilter(g.get(2));
+  assert.match(f2, /^split=2\[ebase\]\[efx\];/);
+  assert.match(f2, /a='255\*clip\(\(0\.5\*H-Y\)/);
+  assert.match(f2, /overlay=0:0,format=yuv420p$/);
+  const f3 = clipGradeFilter(g.get(3));
+  assert.match(f3, /^split=3\[eo\]/);
+  assert.match(f3, /all_opacity=0\.4\[et\]/);
+  assert.match(f3, /lagfun=decay=0\.93$/);
+});

@@ -1,7 +1,6 @@
-reels/express/seeds/NDCH_039_HEARTWOOD.json
+reels/express/seeds/NDCH_041_BACKWASH.json
 auto
+r2
 
+1
 
-
-
-HEARTWOOD 033: clip 4 from the preset (free Wan walking shot + Runway bark), no Runway spend

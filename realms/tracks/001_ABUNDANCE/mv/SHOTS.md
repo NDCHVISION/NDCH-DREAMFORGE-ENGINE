@@ -94,5 +94,36 @@ in the bridge (3:30.36).
 
 ## Hero
 
-`keeper.glb` and `keeper_<move>.glb` load when present (from `bind.mjs`, kept out of git). Until then the Soldier stands
-in, which has only idle, walk and run, so the push, carry, pull and sow moves fall back to idle.
+The keeper is **Alex** (Mixamo Ch18, black jacket and peaked cap), the same man as 002B, so REALMS keeps one protagonist.
+`keeper.glb` (a copy of `keeper_idle.glb`) and `keeper_<move>.glb` are made with `bind.mjs` and kept out of git; Mixamo
+files may not be redistributed. Without them the three.js Soldier stands in and the missing moves fall back to idle.
+
+Export each move from Mixamo "Without Skin", 30 fps, In Place where offered, then
+`node bind.mjs <out> Alex.fbx anim_keeper_<move>.fbx ...`.
+
+| move | Mixamo clip | where he does it |
+|---|---|---|
+| walk | Walking (5) | the track, the aisles, the gallery, the field path |
+| push | Opening Door Inwards | the west door at first light |
+| hold | Holding Idle | at the bench over the ledger; waiting at the bell rope |
+| climb | Ascending Stairs | the spiral stair, twice |
+| descend | Descending Stairs (In Place) | down the stair after the first bell |
+| look | Unarmed Idle Looking Ver. 1 | the gallery, the east doors, the vigil, the doorway |
+| pull | Pulling Lever | the cupola bell rope (twice) and the field bell |
+| carry | Holding Walk (In Place) | panes from the stack to the new wing's frame |
+| plant | Plant Tree | the sapling into the pot by the east doors |
+| brace | Pushing | throwing the east doors open |
+| barrow | Wheelbarrow Walk (In Place) | the barrow of flower heads down the field path (barrow built in code) |
+| sow | Dig And Plant Seeds | kneeling at the furrow's end |
+| idle | Breathing Idle | rest pose and blends |
+| work | Working On Device | bound but unused (it crouches; the bench reads better standing) |
+
+How he moves, so he never slides or walks through the set:
+- Walk, carry and barrow cycles run on distance travelled (one stride per cycle), not on clock time.
+- On the stair one tread is half a climb or descend cycle; the treads (26, 0.21 m) match the clips' 0.22 m rise.
+- Push, brace, climb, descend, pull, sow, plant and work have the hips' drift removed; code places him.
+- Time is cut only at dips and wipes (gallery to stair foot, stair to wing, wing to stair, gallery to aisle, furrow to
+  the track home), never in plain view.
+- `window.PROBE()` traces his hips through the whole song against the beds, bench, stair, gallery ring and rail, glass,
+  doors, the wing, the pot, the bell frame, the barrow, trees and the cottage; `window.SPEEDS()` lists any stretch faster
+  than a walk. Both are clean in this cut (no hits; the only fast samples are the cuts themselves).

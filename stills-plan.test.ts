@@ -94,3 +94,18 @@ test('every committed stills plan parses', async () => {
   }
   assert.deepEqual(failures, []);
 });
+
+// Every image an i2v plan points at must be committed, or Express Reel stops at the
+// plan check (035 BACKWASH's first render did: clip 4's still was on another branch).
+test('every i2v plan image exists', async () => {
+  const { readdirSync, existsSync } = await import('node:fs');
+  const dir = 'reels/express/i2v';
+  const missing: string[] = [];
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+    const plan = JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as { clips?: Record<string, { image?: string }> };
+    for (const [n, c] of Object.entries(plan.clips ?? {})) {
+      if (c.image && !existsSync(c.image)) missing.push(`${f} clip ${n}: ${c.image}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});

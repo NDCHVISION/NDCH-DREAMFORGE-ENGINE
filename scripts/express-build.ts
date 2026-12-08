@@ -206,7 +206,7 @@ export interface ExpressSeed {
   /** Light match across the loop point: { color, strength, head_seconds, tail_seconds, head_zoom, zoom_center } (lib/loop-light.ts). */
   loop_light?: Record<string, unknown>;
   /** Per-clip colour temperature: { "1": { temperature: -0.5, saturation: 0.92 } } (lib/clip-grade.ts). Needs narration_timing "anchored". */
-  clip_grade?: Record<string, { temperature?: number; saturation?: number }>;
+  clip_grade?: Record<string, { temperature?: number; saturation?: number; look?: string; echo?: number; echo_top?: number; grain?: number; sharpen?: number; vignette?: boolean }>;
   /** Pause before a line and slow it slightly: [{ before, until?, pause_seconds, tempo }] (lib/voice-holds.ts). */
   voice_holds?: unknown[];
   /** Caption backing: 'scrim' (default, caption law) or 'contact_shadow' for bright films (CAPTIONS.md). */

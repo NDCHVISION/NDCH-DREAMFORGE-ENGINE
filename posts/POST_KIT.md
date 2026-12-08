@@ -22,16 +22,19 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
-| Mon, Dec 7, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
-| Mon, Dec 7, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
-| Mon, Dec 7, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
 | Tue, Dec 8, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 7:00 AM CT | Facebook | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
+| Tue, Dec 8, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
+| Tue, Dec 8, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
+| Tue, Dec 8, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
 | Thu, Dec 10, 7:00 AM CT | Instagram | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | Facebook | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | TikTok | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 11:00 AM CT | Facebook | 028 · RUN | scheduled |
+| Thu, Dec 10, 11:00 AM CT | YouTube | 033 · HEARTWOOD | draft |
+| Thu, Dec 10, 1:00 PM CT | Instagram | 033 · HEARTWOOD | draft |
+| Thu, Dec 10, 3:30 PM CT | TikTok | 033 · HEARTWOOD | draft |
 | Fri, Dec 11, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
@@ -82,6 +85,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | draft |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -91,6 +95,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | draft |
 
 ### Series copy
 
@@ -139,8 +144,8 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
-| 032 | [FREE FALL](#032--free-fall) | draft | Mon, Dec 7, 11:00 AM CT | Angel Falls |
-| 033 | [HEARTWOOD](#033--heartwood) | draft |  | General Sherman Tree |
+| 032 | [FREE FALL](#032--free-fall) | draft | Tue, Dec 8, 11:00 AM CT | Angel Falls |
+| 033 | [HEARTWOOD](#033--heartwood) | draft | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
 | 036 | [SOUNDING](#036--sounding) | draft |  | Hang Son Doong |
@@ -1753,9 +1758,11 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Mon, Dec 7, 11:00 AM CT · Instagram: Mon, Dec 7, 1:00 PM CT · TikTok: Mon, Dec 7, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
+Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Slots set Dec 6 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Mon Dec 7 (after FREQ 003 at 7:00), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS). Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+
+Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
 Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -1782,7 +1789,6 @@ But you packed this in the dark. Every early alarm. Every promise kept with no o
 
 It was enough. Now pull.
 
-—
 FREE FALL · 032 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Discipline #Faith #Transition
@@ -1809,7 +1815,6 @@ It was enough. Now pull.
 
 Send this to the one who just jumped and keeps asking if it was a mistake.
 
-—
 FREE FALL · 032 · NDCH Dreamforge
 
 #NDCH #Stoicism #Discipline #Faith #Transition
@@ -1891,9 +1896,11 @@ A man with deep brown skin falls through a dusk sky, wind tearing at his face. T
 
 ## 033 · HEARTWOOD
 
-Status: draft · Engine: NDCH_039_HEARTWOOD
+Status: draft · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_039_HEARTWOOD.json, adapted from concept reel_002. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+Note: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
+
+Covers: `assets/covers/033_HEARTWOOD_vertical.png`
 
 Location tag: `General Sherman Tree` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -1920,7 +1927,6 @@ You are not an echo. You are the rings in the tree.
 
 A tree doesn't argue with a fence. It grows around it.
 
-—
 HEARTWOOD · 033 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #SelfBelief #Identity #Resilience
@@ -1947,7 +1953,6 @@ A tree doesn't argue with a fence. It grows around it.
 
 Send this to someone who keeps being told who they are. 💪
 
-—
 HEARTWOOD · 033 · NDCH Dreamforge
 
 #NDCH #Stoicism #SelfBelief #Identity #Resilience
@@ -2024,7 +2029,7 @@ A label repeated in every review is still only a label. What you built over year
 ### Alt text
 
 ```text
-Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
+Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. He walks along an old iron fence toward a vast oak, then the camera finds where the trunk has grown over the iron. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
 ## 034 · ANECHOIC
@@ -2190,7 +2195,6 @@ A wave that hits what holds doesn't win. It turns around and breaks the wave beh
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-—
 BACKWASH · 035 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy
@@ -2217,7 +2221,6 @@ Push hard against what holds, and the force comes home.
 
 Send this to the one person in the room who didn't move. 💪
 
-—
 BACKWASH · 035 · NDCH Dreamforge
 
 #NDCH #Stoicism #Integrity #Courage #Philosophy
@@ -5127,7 +5130,9 @@ Ten scenes of a sculpted gold spider, Kwaku Anansi, in a world of black obsidian
 
 Status: draft · YouTube: Sun, Dec 20, 11:00 AM CT · Instagram: Sun, Dec 20, 11:00 AM CT · TikTok: Sun, Dec 20, 11:00 AM CT · Facebook: Sun, Dec 20, 11:00 AM CT
 
-Note: NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: art/recall-s1/render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v5.mp4 (50.4 s, 9:16, H.264 CRF 17, -14.6 LUFS, -3.1 dBTP, seamless loop). Cover: assets/covers/RECALL_S1_cover_vertical.jpg (ChatGPT V5, rated 9.5, official emblem added in code; future RECALL covers are made in the same chat, see assets/covers/the-recall/README.md). The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Free pipeline (art/recall-s1/README.md): outpainted 9:16 plates, depth parallax, a tailored transition at every join, Anansi moving in four slides (climb, calabash, storm, turn; Wan 2.2, free lane), the web laid strand by strand. Sound: the reel's own music, Anansesem (The Recall), an Akan storyteller's instrumental made in Suno and chosen by the creator (reels/recall-s1/music/), with the house narrator reading all ten lines. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+
+Covers: `assets/covers/RECALL_S1_cover_vertical.jpg`
 
 Location tag: `Manhyia Palace` (Instagram, TikTok, Facebook, YouTube (Video location))
 
