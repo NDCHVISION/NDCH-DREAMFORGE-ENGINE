@@ -1,22 +1,14 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-041-backwash-collision-wan",
+  "note": "035 BACKWASH clip 3 rework: the head-on collision (FLUX collide_side take 3) on Wan 2.2. Owner approved this prompt 2026-12-07.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "NDCH_041_BACKWASH_clip03_collision_wan",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "takes": 3,
+      "image": "reels/express/stills/approved/NDCH_041_clip03_collision.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
-    },
-    {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Locked camera, no camera movement. Two dark walls of water rush toward each other from the left and the right and collide head-on in the centre; a column of white water explodes straight upward between them, hangs at its peak, then collapses back down into both waves, which fall into each other; the foam spreads and keeps churning. The stone breakwater in the foreground stays completely still."
     }
   ]
 }
