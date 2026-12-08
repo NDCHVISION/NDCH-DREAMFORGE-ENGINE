@@ -133,3 +133,24 @@ when a wrong guess would spend credits or can't be undone (Runway, paid generati
 ```
 
 Not yet enforced in code: today the block is checked in PR review. A missing or empty block is a review failure.
+
+## Rule 35: the first two seconds, then peaks and valleys
+
+Owner asked 2026-12-07, after 035 BACKWASH. The viewer decides in about 1.5 to 2.5 seconds
+(creator data puts the swipe decision near 1.4 s on Reels, 1.7 s on TikTok and 2.3 s on Shorts),
+so a reel is cut like a heartbeat, not a slope.
+
+1. **Frame one is already the most striking image in the reel, or its promise.** Mid-action,
+   something the eye has not seen before (035's best frame, the two waves colliding, sat at 15 s:
+   too late). Plan the "damn" shot first and open on it, or on its first half. A face alone is
+   not enough unless something impossible is happening around it.
+2. **Peak, mellow, peak.** Map the reel before prompting: hook peak (0-2 s), a breath to set up
+   the idea, a second peak by about 8-12 s, a valley for the line that lands the meaning, a final
+   peak or image before the turn, then the quiet loop. Write the map into the seed as
+   `pacing_map` and check every clip against it.
+3. **A pattern break every 2-3 seconds** while energy is high: a new scale, a cut on a word, a
+   sound hit, a speed ramp. Never hold one composition longer than its idea needs.
+4. **The argument is shown, not only said.** If a line names a mechanism, one shot makes it
+   visible (035: "breaks the wave behind it" needed the collision, not a wave hitting a wall).
+5. **Research before the concept, not after the render.** Look at what top accounts in the niche
+   open with, then decide the hook frame.

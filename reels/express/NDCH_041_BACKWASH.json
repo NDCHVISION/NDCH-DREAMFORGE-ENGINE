@@ -469,7 +469,9 @@
       "look": "ndch_gold",
       "grain": 0.6,
       "sharpen": 0.25,
-      "vignette": true
+      "vignette": true,
+      "temperature": 0.6,
+      "saturation": 0.8
     },
     "2": {
       "look": "ndch_gold",

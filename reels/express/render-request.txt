@@ -4,4 +4,3 @@ r2
 
 1
 
-partial_budget=1
