@@ -22,12 +22,12 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Facebook | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
-| Mon, Dec 7, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
-| Mon, Dec 7, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
-| Mon, Dec 7, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
 | Tue, Dec 8, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 7:00 AM CT | Facebook | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
+| Tue, Dec 8, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
+| Tue, Dec 8, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
+| Tue, Dec 8, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
 | Thu, Dec 10, 7:00 AM CT | Instagram | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | Facebook | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | TikTok | ARTIFACT 007 · THE RECALL S1 | draft |
@@ -1758,9 +1758,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Mon, Dec 7, 11:00 AM CT · Instagram: Mon, Dec 7, 1:00 PM CT · TikTok: Mon, Dec 7, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
+Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Slots set Dec 6 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Mon Dec 7 (after FREQ 003 at 7:00), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
 
 Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -1787,7 +1787,6 @@ But you packed this in the dark. Every early alarm. Every promise kept with no o
 
 It was enough. Now pull.
 
-—
 FREE FALL · 032 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Discipline #Faith #Transition
@@ -1814,7 +1813,6 @@ It was enough. Now pull.
 
 Send this to the one who just jumped and keeps asking if it was a mistake.
 
-—
 FREE FALL · 032 · NDCH Dreamforge
 
 #NDCH #Stoicism #Discipline #Faith #Transition
