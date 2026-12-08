@@ -4,7 +4,7 @@
   "engine_id": "NDCH_038_FREE_FALL",
   "emoji": "🪂",
   "status": "draft",
-  "note": "Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.",
+  "note": "Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS). Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.",
   "alt_text": "A man with deep brown skin falls through a dusk sky, wind tearing at his face. The camera pulls back to show him tiny in a canyon of gold-lit cloud. A packed parachute rests on a wooden bench under a lamp before dawn. Back in the sky he closes his eyes, then looks into the camera, and a parachute opens gold against the sun. It ends on the title FREE FALL.",
   "location": {
     "name": "Angel Falls",
@@ -46,5 +46,8 @@
     "tiktok": "2026-12-08T15:30:00-06:00",
     "linkedin": "2026-12-29T08:00:00-06:00",
     "facebook": "2027-01-07T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/032_FREE_FALL_vertical.png"
   }
 }

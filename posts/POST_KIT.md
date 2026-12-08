@@ -1760,7 +1760,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Still to make: the vertical cover (Master Cover Architecture V2.0, NDCH logo uploaded by the owner) and the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS). Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+
+Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
 Location tag: `Angel Falls` (Instagram, TikTok, Facebook, YouTube (Video location))
 
