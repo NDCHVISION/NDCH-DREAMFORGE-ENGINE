@@ -177,9 +177,12 @@ def web_layer(d, tau):
 # slide and blended in only where it differs from its own first frame (both where he was and where he is now),
 # feathered to the crop's edges, so the approved pixels stay everywhere he is not moving.
 import os
-FIGC = {1: '02_the_climb', 6: '07_the_storm'}   # v3 takes: CLIMB take1, STORM take1. CALABASH (the calabash melted into his
+FIGC = {1: '02_the_climb', 3: '04_the_calabash', 6: '07_the_storm', 9: '10_the_turn'}   # v3 takes: CLIMB take1, STORM take1. CALABASH (the calabash melted into his
 # body from ~2 s) and TURN (turned into an off-model face) were rejected on the leg-and-form check.
 FIG_OFF = {}                       # seconds into the clip at the slide's cut
+# v5: CALABASH take 2 and TURN take 1 (gentler retries) hold their form only for their first ~3.3 s and ~2.8 s
+# (later frames grow extra feelers / turn him off-model), so they play slowed to fit the slide inside that span
+FIG_SPEED = {3: 0.75, 9: 0.8}
 _clipc = {}
 
 
@@ -208,7 +211,7 @@ def clip_frames(i):
 def figure(out, i, t):
     c = clip_frames(i)
     if c is None: return out
-    k = min(len(c['fr']) - 1, int((t + FIG_OFF.get(i, 0)) * c['fps']))
+    k = min(len(c['fr']) - 1, int((t + FIG_OFF.get(i, 0)) * FIG_SPEED.get(i, 1.0) * c['fps']))
     F = c['fr'][k]; F0 = c['fr'][0]
     dmap = np.abs(F - F0).mean(2)
     m = cv2.GaussianBlur(cv2.dilate((dmap > 10).astype(np.uint8), np.ones((15, 15), np.uint8)).astype(np.float32), (0, 0), 6)

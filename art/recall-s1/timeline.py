@@ -17,7 +17,7 @@ LEAD, TAIL = 0.30, 0.35       # the line starts this long after the cut; this mu
 LEAD1 = 0.12                  # the opening line starts almost at once (the first frame is already in motion)
 CHORD = 189.17                # the outro's resolving note (the ritardando settles on Bb), in the take
 STEADY_END = 184.5            # the 12/8 grid holds steady until here, then the outro slows
-SILENT = {2, 3, 4, 5}           # v3: PRICE, CALABASH, WRONG TURN and PLUMB play under music alone (lines in the art); PLUMB's silence makes the stillness before the storm
+SILENT = set()                 # v5: every line voiced (the creator wants all ten read)
 SILENT_BEATS = 4               # 2.6 s: long enough to read the line
 END_CARD = 4.4                # the chord's bloom and decay, over the end card and the dissolve back to the opening
 
