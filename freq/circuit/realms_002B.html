@@ -17,6 +17,7 @@ import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
 
 const P = new URLSearchParams(location.search);
 const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
@@ -32,7 +33,7 @@ function beatAt(t) { const n = BEATS.length; if (t <= BEATS[0]) return (t - BEAT
   return lo + (t - BEATS[lo]) / (BEATS[hi] - BEATS[lo]); }
 const SONG_END = 424.76, HOLD_FROM = 421.1;
 const LENS_BEATS = 16;            // one turn per 4 bars -> a beam passes on each bar
-const TWOS = 1 / 12;              // figure on twos; camera, light and weather on ones
+const TWOS = 1 / 24;              // figure on ones (production pass: smoother motion); camera, light and weather on ones
 
 let seed = 11; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const clamp01 = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
@@ -439,7 +440,10 @@ const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
       float fall = (pow(along, 2.2) * .9 + .1 * along) * smoothstep(2.4, 7.5, (1. - along) * 120.);
       float drift = .8 + .2*sin(uT*.6 + vUv.x*30. + along*40.);
       // rain in the beam: the light turns solid where it falls through the storm
-      float streaks = uRain * step(.86, h(vec2(floor(vUv.x*220.), floor(along*60. + uT*9.))));
+      // thin tapered streaks (were hard 2 m blocks): narrow across the beam, soft at both ends, falling with the rain
+      vec2 sc = vec2(vUv.x*260., along*150. + uT*22.); vec2 cell = floor(sc), f = fract(sc);
+      float rnd = h(cell), off = h(cell + 7.1)*.5 - .25;
+      float streaks = uRain * step(.83, rnd) * (1. - smoothstep(.05, .2, abs(f.x - .5 - off*.6))) * sin(3.14159*f.y) * (.6 + .4*h(cell + 3.3));
       vec3 col = vec3(1.,.80,.45) * edge * fall * (drift + streaks*1.6) * nearFade * (.22 + .12*uRain) * uGain;
       if (any(isnan(col)) || any(isinf(col))) col = vec3(0.);
       gl_FragColor = vec4(col, 1.); }` });
@@ -587,8 +591,10 @@ const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.va
 const ACTIONS = {}; for (const n of ['idle', 'walk', 'walk_wind', 'climb', 'push', 'pushout', 'brace', 'crank', 'grip', 'look', 'run']) {
   const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero, THREE.NormalAnimationBlendMode); if (!ACTIONS[c.uuid]) a.play(); ACTIONS[n] = a; }
 // moves are exported from Mixamo "In Place", so code drives position (the rigs' armatures are rotated, so hips tracks must not be edited by axis here)
-function act(t, a, ta, b = null, tb = 0, wb = 0) { // pose on twos: a at local time ta, optionally blended toward b
-  const q = (x) => Math.floor(x / TWOS) * TWOS;
+let ACT_CAPTURE = null;   // when set, act() records the requested move instead of posing (used by heroDayBlend)
+function act(t, a, ta, b = null, tb = 0, wb = 0) { // pose: a at local time ta, optionally blended toward b
+  if (ACT_CAPTURE) { ACT_CAPTURE.push([a, ta, b, tb, wb]); return; }
+  const q = (x) => x;   // no pose rounding: on ones, rounding off the frame grid skipped poses
   for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
   const A = ACTIONS[a], Bn = b ? ACTIONS[b] : null;
   if (Bn && Bn !== A) { A.setEffectiveWeight(1 - wb); Bn.setEffectiveWeight(wb); Bn.time = q(tb) % Bn.getClip().duration; }
@@ -620,14 +626,19 @@ function route(t, t0, t1, pts, y = 0.02, mv = 'walk') {
   const P = pts.map(([a, r]) => V3(Math.sin(a) * r, y, Math.cos(a) * r)); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1]));
   const k = seg(t, t0, t1), D = L[L.length - 1], ramp = Math.min(0.18, 0.7 / Math.max(0.1, t1 - t0));
   const e = k < ramp ? k * k / (2 * ramp * (1 - ramp)) : k > 1 - ramp ? 1 - (1 - k) * (1 - k) / (2 * ramp * (1 - ramp)) : (k - ramp / 2) / (1 - ramp);
-  const d = clamp01(e) * D; let i = 1; while (i < L.length - 1 && L[i] < d) i++;
-  const u = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]); const p = P[i - 1].clone().lerp(P[i], u); const dir = P[i].clone().sub(P[i - 1]);
-  place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, k > 0.97 || k < 0.02 ? 0.6 : 0);
+  const at = (dd) => { dd = Math.max(0, Math.min(D, dd)); let i = 1; while (i < L.length - 1 && L[i] < dd) i++;
+    return P[i - 1].clone().lerp(P[i], (dd - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1])); };
+  const d = clamp01(e) * D, p = at(d);
+  // heading looks along the route a little either side, so he turns into corners instead of snapping at them
+  const dir = at(d + 0.35).sub(at(d - 0.35)); if (dir.lengthSq() < 1e-8) dir.copy(P[P.length - 1]).sub(P[0]);
+  // settle into idle at the ends with an eased weight (was a hard switch)
+  const wb = 0.6 * Math.max(1 - ease(k / 0.03), ease((k - 0.95) / 0.05));
+  place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, wb);
 }
 const PUSH2_R = 1.55;
 let _p2e = null;   // [az, r] of his hips at the end of the push2 phase (255.5)
-function push2End() { if (_p2e) return _p2e; placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(255.5, 'pushout', 255.5 - 252.0); hero.updateMatrixWorld(true);
-  const p = HIPS.getWorldPosition(V3(0, 0, 0)); _p2e = [Math.atan2(p.x, p.z), Math.hypot(p.x, p.z)]; return _p2e; }   // where he starts the outward push, so his hand meets the door as it swings
+function push2End() { if (_p2e) return _p2e; const cap = ACT_CAPTURE; ACT_CAPTURE = null; placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(255.5, 'pushout', 255.5 - 252.0); hero.updateMatrixWorld(true);
+  const p = HIPS.getWorldPosition(V3(0, 0, 0)); _p2e = [Math.atan2(p.x, p.z), Math.hypot(p.x, p.z)]; ACT_CAPTURE = cap; return _p2e; }   // where he starts the outward push, so his hand meets the door as it swings
 const DOOR_IN = [GDOOR_AZ, 1.85], DOOR_OUT = [GDOOR_AZ, 2.7];
 const toGallery = (a, r = 2.85) => [DOOR_IN, DOOR_OUT, ...arcPts(GDOOR_AZ, na(GDOOR_AZ, a), 2.75).slice(1), [na(GDOOR_AZ, a), r]];
 const fromGallery = (a, r = 2.85) => toGallery(a, r).reverse();
@@ -638,14 +649,48 @@ const DAY = [
   [306.0, 'back_in2'], [312.1, 'lens'], [360.73, 'keeper'], [382.6, 'toA'], [T_A, 'walkA'], [T_A + 2 * 4 * BEAT78, 'windowA'], [392.6, 'falter'], [T_CUT, 'surge'], [T_CUT + 3.2, 'rail3'],
 ];
 function phaseAt(t) { let p = DAY[0]; for (const d of DAY) if (t >= d[0]) p = d; return p; }
+// Crossfade between moves at every phase change, so he never snaps from one pose to the next.
+// Stateless: for any t it looks back for the moment the move last changed, and blends over XFADE seconds from there.
+const XFADE = 0.4, XTURN = 0.8;   // pose blend, and the slower ease for his facing and footing
+function moveAt(t) { ACT_CAPTURE = []; heroDay(t); const m = ACT_CAPTURE[0] || null; ACT_CAPTURE = null;
+  if (m) m.root = [hero.position.clone(), hero.rotation.y]; return m; }
+// a phase change that lands on a camera cut snaps (the cut hides it); everywhere else it blends
+const cutBetween = (a, b) => SHOTS.some((sh) => sh.t0 > a && sh.t0 <= b && sh.into !== 'cont');
+const sameMove = (m, n) => m && n && m[0] === n[0] && m[2] === n[2];
+function heroDayBlend(t) {
+  const cur = moveAt(t); let prev = null, s = 0;
+  if (cur) { let lo = 0, hi = -1;
+    for (let k = 1; k <= 8; k++) { const dt = XTURN * k / 8; const m = moveAt(t - dt); if (!sameMove(m, cur)) { hi = dt; prev = m; break; } lo = dt; }
+    if (hi > 0) { for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; const m = moveAt(t - mid); if (sameMove(m, cur)) lo = mid; else { hi = mid; prev = m; } }
+      s = (lo + hi) / 2; } }
+  heroDay(t);   // places him for t (and poses the current move alone)
+  if (!prev || !cur || cutBetween(t - s - 1e-3, t)) return;
+  // facing and footing: ease from where the last phase left him (prev.root, sampled just before the change)
+  // only the jump at the change is eased out, so walking speed and turns after it are untouched
+  const wr = ease(Math.min(1, s / XTURN)), [p0, r0] = prev.root, c1 = moveAt(t - s + 2e-3).root;
+  let dr = c1[1] - r0; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
+  heroDay(t); hero.rotation.y -= dr * (1 - wr); hero.position.add(p0.clone().sub(c1[0]).multiplyScalar(1 - wr));
+  if (s >= XFADE) { mixer.update(0); return; }
+  const w = ease(Math.min(1, s / XFADE)), q = (x) => x;
+  const W8 = new Map(), TM = new Map();
+  const add = (n, wt, tt) => { const A = ACTIONS[n]; if (!A || wt <= 0) return; W8.set(A, (W8.get(A) || 0) + wt); if (!TM.has(A) || wt > 0.5) TM.set(A, tt); };
+  // the previous move keeps playing from where it was when the change happened
+  add(prev[0], (1 - w) * (1 - (prev[2] ? prev[4] : 0)), prev[1] + s); if (prev[2]) add(prev[2], (1 - w) * prev[4], prev[3] + s);
+  add(cur[0], w * (1 - (cur[2] ? cur[4] : 0)), cur[1]); if (cur[2]) add(cur[2], w * cur[4], cur[3]);
+  for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
+  for (const [A, wt] of W8) { A.setEffectiveWeight(wt); A.time = q(TM.get(A)) % A.getClip().duration; }
+  mixer.update(0);
+}
 function heroDay(t) {
   const [t0, ph] = phaseAt(t); const u = t - t0; lanternOn = t < T_TOP + 1.6;
-  if (ph === 'path') { const s = (t - T_START) * WALK_SPEED; const p = pathAt(s); const y = landH(p.x, p.z);
+  if (ph === 'path') { const s = (t - T_START) * WALK_SPEED; const p = pathAt(s);
+    let y = 0; for (const o of [-0.9, -0.45, 0, 0.45, 0.9]) { const q = pathAt(s + o); y += landH(q.x, q.z) / 5; }   // ground steps spread over 1.8 m
     place(p.x, y, p.z, p.heading); act(t, s > WOODS_FROM ? 'walk_wind' : 'walk', t - T_START); return; }
   if (ph === 'steps') { const k = seg(t, T_DOOR, T_DOOR + 2.4); place(Math.sin(DOOR_AZ) * lerp(6.3, 3.9, k), G + lerp(0, 1.2, k), Math.cos(DOOR_AZ) * lerp(6.3, 3.9, k), DOOR_AZ + Math.PI); act(t, 'climb', u); return; }
   if (ph === 'enter') { const s0 = polar(STAIR_A0, 1.55, STAIR_Y0); const pts = [polar(DOOR_AZ, 3.95, 0), polar(DOOR_AZ, 2.6, 0), V3(s0.x, 0, s0.z)];
-    const k = ease(seg(t, T_DOOR + 3.6, T_IN)); const p = k < 0.6 ? pts[0].clone().lerp(pts[1], k / 0.6) : pts[1].clone().lerp(pts[2], (k - 0.6) / 0.4);
-    const d = (k < 0.6 ? pts[1].clone().sub(pts[0]) : pts[2].clone().sub(pts[1])); place(p.x, G + 1.2, p.z, Math.atan2(d.x, d.z)); act(t, 'walk', u); return; }
+    const at = (k) => { k = clamp01(k); return k < 0.6 ? pts[0].clone().lerp(pts[1], k / 0.6) : pts[1].clone().lerp(pts[2], (k - 0.6) / 0.4); };
+    const k = ease(seg(t, T_DOOR + 3.6, T_IN)), p = at(k), d = at(k + 0.08).sub(at(k - 0.08));   // turns into the stair, no snap
+    place(p.x, G + 1.2, p.z, Math.atan2(d.x, d.z)); act(t, 'walk', u); return; }
   if (ph === 'push') { place(Math.sin(DOOR_AZ) * 3.95, G + 1.2, Math.cos(DOOR_AZ) * 3.95, DOOR_AZ + Math.PI); act(t, 'push', u); return; }
   if (ph === 'stair') { // up the spiral: k goes step by step, he faces along the helix
     const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1); const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
@@ -678,8 +723,56 @@ const heroHead = () => heroBody().add(V3(0, 1.6, 0));
 const cam = new THREE.PerspectiveCamera(50, W / H, 0.05, 2500);
 class OutlinedRender extends Pass { constructor() { super(); this.needsSwap = false; }
   render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); outline.render(scene, cam); } }
+// ---- ink: interior and contour lines from a depth + view-normal prepass (Sobel-style, Moebius / manga line method) ----
+// The hull outlines (OutlineEffect) draw silhouettes; this pass adds creases and overlaps an animator would ink:
+// door frames, stair treads, roof and gallery edges, rocks and ridgelines. Line weight scales with frame height,
+// and lines thin out with distance so the far coast doesn't fill with noise.
+const inkRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+inkRT.depthTexture = new THREE.DepthTexture(W, H); inkRT.depthTexture.type = THREE.UnsignedIntType;
+const inkNormalMat = new THREE.MeshNormalMaterial();
+let inkHidden = null;
+class InkPrepass extends Pass { constructor() { super(); this.needsSwap = false; }
+  render(r) {
+    if (!inkHidden) { inkHidden = []; scene.traverse((o) => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (o.isPoints || o.isLine || o.isSprite || o === pines || m.transparent || m.isShaderMaterial || m.blending === THREE.AdditiveBlending
+        || (m.userData && m.userData.noInk) || o.userData.noInk) inkHidden.push(o); }); }
+    const vis = inkHidden.map((o) => o.visible); for (const o of inkHidden) o.visible = false;
+    const bg = scene.background, fog = scene.fog, cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
+    inkPass.uniforms.uNear.value = cam.near; inkPass.uniforms.uFar.value = cam.far;
+    scene.background = null; scene.fog = null; scene.overrideMaterial = inkNormalMat;
+    r.setRenderTarget(inkRT); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam);
+    scene.overrideMaterial = null; scene.background = bg; scene.fog = fog; r.setClearColor(cc, ca);
+    inkHidden.forEach((o, i) => { o.visible = vis[i]; });
+  } }
+const inkPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, tN: { value: inkRT.texture }, tD: { value: inkRT.depthTexture }, uRes: { value: new THREE.Vector2(W, H) },
+    uNear: { value: 0.05 }, uFar: { value: 2500 }, uPx: { value: Math.max(0.75, H / 1080) }, uInk: { value: new THREE.Color(0x0b0712) }, uStrength: { value: 0.9 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse, tN, tD; uniform vec2 uRes; uniform float uNear, uFar, uPx, uStrength; uniform vec3 uInk; varying vec2 vUv;
+    float lin(float d){ float z = d*2.-1.; return 2.*uNear*uFar/(uFar+uNear - z*(uFar-uNear)); }
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec4 N0 = texture2D(tN, vUv); float d0 = lin(texture2D(tD, vUv).r);
+      vec3 n0 = N0.rgb*2.-1.; float facing = N0.a > .5 ? abs(n0.z) : 1.;
+      vec2 px = uPx / uRes; float ed = 0., en = 0., dn = d0;
+      for (int i = 0; i < 8; i++) {
+        vec2 o = i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):i==3?vec2(0,-1):i==4?vec2(.7,.7):i==5?vec2(-.7,-.7):i==6?vec2(.7,-.7):vec2(-.7,.7);
+        vec4 N = texture2D(tN, vUv + o*px); float d = lin(texture2D(tD, vUv + o*px).r);
+        dn = min(dn, d);
+        if (N.a > .5 && N0.a > .5) en = max(en, length(N.rgb - N0.rgb));
+        ed = max(ed, abs(d - d0) / max(min(d, d0), 1e-3));
+      }
+      float thr = .035 + .22*(1. - facing);                                   // grazing planes need a bigger jump to count
+      float line = max(smoothstep(thr, thr*1.8, ed), smoothstep(.38, .62, en));
+      if (N0.a < .5 && dn > uFar*.9) line = 0.;                                // open sky stays clean
+      float fade = 1. - .8*smoothstep(25., 240., dn);                          // ink thins with distance
+      gl_FragColor = vec4(mix(c.rgb, uInk, clamp(line*fade*uStrength, 0., 1.)), c.a);
+    }` });
 const composer = new EffectComposer(renderer);
+composer.addPass(new InkPrepass());
 composer.addPass(new OutlinedRender());
+composer.addPass(inkPass);
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
   fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
@@ -704,6 +797,7 @@ const grade = new ShaderPass({
 });
 composer.addPass(grade);
 composer.addPass(new OutputPass());
+const fxaa = new ShaderPass(FXAAShader); fxaa.material.uniforms.resolution.value.set(1 / W, 1 / H); composer.addPass(fxaa);   // smooths stair-stepping on ink and rain
 
 // ---------------- the world at time t ----------------
 const GAIN_KEYS = [[0, 0.72], [47.62, 0.86], [74.69, 0.9], [110.32, 1.0], [122.93, 1.12], [161.9, 0.95], [198.58, 0.9],
@@ -834,7 +928,8 @@ const SHOTS = [
   S('window_watch', 223.3, 235.7, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().setY(0).normalize();   // over his shoulder: the ship out there in it
     const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.1)).add(side.multiplyScalar(0.12)).add(V3(0, 1.55, 0)), l: V3(sp.x, SEA_Y + 2, sp.z), fov: 50 }; }, 2.5),
   S('lens_close', 235.7, 247.74, 'flash', (t) => { const k = K(t, 235.7, 247.74); const sa = Math.atan2(shipPos(t).x, shipPos(t).z);
-    return { p: polar(sa + Math.PI + lerp(0.1, 0.45, k), 1.95, 1.5), l: V3(0, 1.4, 0), fov: 42 }; }),
+    // over his shoulder from his side of the lens: cap and shoulder in the foreground, the ship in the window beyond
+    return { p: polar(sa + lerp(0.2, 0.26, k), lerp(1.12, 1.05, k), lerp(1.82, 1.74, k)), l: polar(sa - 0.06, 9, lerp(1.05, 0.95, k)), fov: 56 }; }),
   S('to_door', 247.74, 260.31, 'cont', (t) => ({ p: polar(GDOOR_AZ - 0.95, 3.2, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25).lerp(heroBody().setY(1.25), 0.85), fov: 62 }), 2),
   S('gallery_brace', 260.31, 272.7, 'wipe', (t) => { const k = K(t, 260.31, 272.7), ca = lerp(0.2, 0.1, k);   // (the _cut3m opens here)
     return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; }),
@@ -847,7 +942,7 @@ const SHOTS = [
   S('storm_peak', 304.94, 312.1, 'cont', (t) => { const k = K(t, 304.94, 312.1);
     return { p: polar(HG2 + 0.3 + 0.9 * k, lerp(4.6, 70, k), lerp(10.5, 26, k)), l: hero.position.clone().lerp(V3(0, -8, 0), ease(k * 1.3)), fov: lerp(50, 40, k) }; }),
   S('lens_keeper', 312.1, 323.0, 'wipe', (t) => { const k = K(t, 312.1, 323.0);
-    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.35), fov: 64 }; }),
+    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.62), fov: 64 }; }),   // keeps him fully in frame (QC Q6)
   S('prism', 323.0, 335.97, 'flash', (t) => { const k = K(t, 323.0, 335.97);
     return { p: polar(HB + Math.PI + lerp(-0.25, 0.25, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; }),
   S('storm_inside', 335.97, 348.4, 'strike', (t) => { const k = K(t, 335.97, 348.4);   // past the lens: him against the storm in the glass
@@ -898,7 +993,7 @@ function prepStrike(t) { const { cur } = lightningAt(t); if (!cur || strikeDirs.
 window.renderAt = (t, still) => {
   if (still) t = STILLS[still];
   prepStrike(t);
-  heroDay(t);
+  heroDayBlend(t);
   songShot(t);
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   world(t);
@@ -907,5 +1002,22 @@ window.renderAt = (t, still) => {
   return renderer.domElement.toDataURL('image/jpeg', 0.95);
 };
 window.META = { START: 0, END: SONG_END, PILOT: { START: T_A, CUT: T_CUT, END: T_END }, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS), STRIKES: STRIKES.length };
+// ---- QC hooks for freq/circuit/qc_circuit.mjs (CIRCUIT_QUALITY.md). Read-only: nothing here changes a frame. ----
+// barriers: solid surfaces the hero must never pass through, each with its real openings.
+{ const dAz = (a, b) => Math.abs(((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+  const crossR = (p0, p1, R) => (Math.hypot(p0.x, p0.z) - R) * (Math.hypot(p1.x, p1.z) - R) < 0;
+  window.QC = {
+    hero, cam: () => cam, start: T_START, end: META.END, height: [1.6, 2.0],
+    pose: (t) => heroDayBlend(t),
+    // reveals: shots that start on him and deliberately leave him (Q6 exemption; each needs its reason here)
+    reveals: { woods_rise: 'crane up through the canopy off him to reveal the lighthouse ahead' },
+    shots: SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, cut: sh.into !== 'cont', aims: /hero(Head|Body)|HIPS/.test(sh.cam.toString()) })),
+    barriers: [
+      { name: 'lantern glass', crossed: (a, b) => b.y > -0.5 && crossR(a, b, LR) && dAz(Math.atan2(b.x, b.z), GDOOR_AZ) > 0.2 },
+      { name: 'tower wall', crossed: (a, b) => b.y < -10 && crossR(a, b, 3.45) && dAz(Math.atan2(b.x, b.z), DOOR_AZ) > 0.16 },
+      { name: 'compound wall', crossed: (a, b) => crossR(a, b, 11.5) && dAz(Math.atan2(b.x, b.z), GATE_AZ) > 0.2 },
+      { name: 'gallery rail', crossed: (a, b) => b.y > -0.5 && crossR(a, b, 3.25) },
+    ],
+  }; }
 window.READY = true;
 </script></body></html>

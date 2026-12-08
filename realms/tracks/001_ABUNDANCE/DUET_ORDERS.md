@@ -84,3 +84,10 @@ folder drops single files over about 500 MB and rewrites MP4 headers. Rebuild ea
 `_youtube` and `_vertical` in `realms/001_abundance_v2/`: those are the 9 Mbps review copies.
 The project folder writes a content-credentials (C2PA) block into media files it stores; upload the files listed here as
 they are, since a copy written back into the folder gets a new block and a new hash.
+
+## Pre-render QC is now a hard gate (added 2026-12-07 from the 002B production pass)
+
+`CIRCUIT_QUALITY.md` (repo root) applies to this rebuild. Before 001's plates render, `realms_001.html` must expose
+`window.QC` (see `realms_002B.html` for the pattern) and pass `node qc_circuit.mjs realms_001.html` in `freq/circuit/`,
+with the report committed. `render_realms.mjs` refuses 1080p plates until then. When it passes, remove 001 from
+`PENDING` in `circuit-quality.test.ts`.

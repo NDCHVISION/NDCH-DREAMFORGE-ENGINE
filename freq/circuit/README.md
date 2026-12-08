@@ -23,6 +23,10 @@ The page needs a local web server in this folder (`python3 -m http.server 8765`)
 
 ## Rules it follows
 
+- **`CIRCUIT_QUALITY.md` (repo root) is binding:** run `node qc_circuit.mjs <scene>` and commit `qc/<scene>.qc.json`
+  before any plate render. `render_realms.mjs` refuses plates without a passing report, and CI fails a scene change
+  that skips it.
+
 - Hub rule 5 (`DIRECTION.md`): no dancing, no soft poses. Motion is purposeful (walk, run, strike, kneel, swim); the beat
   drives the world, the light and the camera.
 - Casting: the hero is recoloured brown-skinned, charcoal gear.
