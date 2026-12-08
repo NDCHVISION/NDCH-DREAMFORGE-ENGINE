@@ -29,3 +29,4 @@ Sent, awaiting reply · Followed up · Replied · Call booked · Pilot won · Pa
 - Verify every on-screen claim against the brand's own site before sending.
 
 - 2026-12-08 (Mon LinkedIn check): Chrome extension not reachable, so the sent-invites page could not be read. Gmail shows no LinkedIn acceptance emails and no replies from buckmason.com, propercloth.com or american-giant.com since Dec 6. Re-check when Chrome is back.
+- 2026-12-08 17:55 CT (re-check, Chrome back): Joe A., Luca Vescovi and Lauren Milroy Young all still pending on LinkedIn; no acceptances yet.
