@@ -27,4 +27,4 @@ vocals, choir, chanting, orchestra, strings, epic trailer, hybrid synths, trap d
 5. c6e56347-e579-4d22-9792-ed5c707ff899 (2:52)
 6. 1d71b8d4-1b92-4164-aaf8-e18c4bbc17f8 (3:37)
 
-Downloads cost a Premier download unlock (2 left until Dec 26 2026), so only the chosen take is downloaded. Chosen take: pending the creator's listen.
+Downloads cost a Premier download unlock (2 left until Dec 26 2026), so only the chosen take is downloaded. Chosen take: picked by the creator by ear and downloaded by them (Dec 7): `ANANSESEM_chosen.wav`, 3:14.6, 48 kHz stereo. Bb major, 12/8 at 92.3 dotted-quarter beats a minute; the 12/8 grid holds to about 184.5 s, then a slowing outro settles on Bb at 189.2 s and rings out to 194.5 s.

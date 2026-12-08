@@ -5128,7 +5128,9 @@ Ten scenes of a sculpted gold spider, Kwaku Anansi, in a world of black obsidian
 
 Status: draft · YouTube: Sun, Dec 20, 11:00 AM CT · Instagram: Sun, Dec 20, 11:00 AM CT · TikTok: Sun, Dec 20, 11:00 AM CT · Facebook: Sun, Dec 20, 11:00 AM CT
 
-Note: NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: art/recall-s1/render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v5.mp4 (50.4 s, 9:16, H.264 CRF 17, -14.6 LUFS, -3.1 dBTP, seamless loop). Cover: assets/covers/RECALL_S1_cover_vertical.jpg (ChatGPT V5, rated 9.5, official emblem added in code; future RECALL covers are made in the same chat, see assets/covers/the-recall/README.md). The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Free pipeline (art/recall-s1/README.md): outpainted 9:16 plates, depth parallax, a tailored transition at every join, Anansi moving in four slides (climb, calabash, storm, turn; Wan 2.2, free lane), the web laid strand by strand. Sound: the reel's own music, Anansesem (The Recall), an Akan storyteller's instrumental made in Suno and chosen by the creator (reels/recall-s1/music/), with the house narrator reading all ten lines. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+
+Covers: `assets/covers/RECALL_S1_cover_vertical.jpg`
 
 Location tag: `Manhyia Palace` (Instagram, TikTok, Facebook, YouTube (Video location))
 
