@@ -40,3 +40,16 @@ test('finishing options: look, echo, grain, sharpen, vignette', () => {
   assert.match(f3, /all_opacity=0\.4\[et\]/);
   assert.match(f3, /lagfun=decay=0\.93$/);
 });
+
+test('radial echo: zoomed about the horizon, masked to the sky', () => {
+  assert.throws(() => resolveClipGrade({ '1': { echo: 1, echo_mode: 'spiral' } }, 5), /echo_mode/);
+  assert.throws(() => resolveClipGrade({ '1': { echo_mode: 'radial' } }, 5), /need echo/);
+  assert.throws(() => resolveClipGrade({ '1': { echo: 1, echo_center: 0.3 } }, 5), /needs echo_mode "radial"/);
+  assert.throws(() => resolveClipGrade({ '1': { echo: 1, echo_mode: 'radial', echo_center: 1 } }, 5), /echo_center/);
+  const g = resolveClipGrade({ '2': { echo: 1, echo_mode: 'radial', echo_center: 0.283 } }, 5);
+  const f = clipGradeFilter(g.get(2));
+  assert.match(f, /crop=w=iw\/1\.05:h=ih\/1\.05:x=\(iw-ow\)\/2:y=0\.283\*\(ih-oh\)/);
+  assert.match(f, /scale2ref=w=iw:h=ih/);
+  assert.match(f, /blend=all_mode=screen:all_opacity=0\.5\[rt\]/);
+  assert.match(f, /a='255\*clip\(\(0\.28\*H-Y\)\/\(0\.055\*H\)/);
+});

@@ -476,10 +476,10 @@
     "2": {
       "look": "ndch_gold",
       "echo": 1,
-      "echo_top": 0.5,
       "grain": 0.7,
       "sharpen": 0.55,
-      "vignette": true
+      "echo_mode": "radial",
+      "echo_center": 0.283
     },
     "3": {
       "look": "ndch_gold",
