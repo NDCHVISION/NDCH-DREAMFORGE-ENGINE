@@ -291,5 +291,42 @@
       "fade_out_seconds": 1.2,
       "note": "on 'breaks the wave behind it'; re-time to the word timings after the narration is generated"
     }
-  ]
+  ],
+  "clip_grade": {
+    "1": {
+      "look": "ndch_gold",
+      "grain": 0.6,
+      "sharpen": 0.25,
+      "vignette": true
+    },
+    "2": {
+      "look": "ndch_gold",
+      "echo": 1,
+      "echo_top": 0.5,
+      "grain": 0.7,
+      "sharpen": 0.55,
+      "vignette": true
+    },
+    "3": {
+      "look": "ndch_gold",
+      "echo": 0.8,
+      "grain": 0.7,
+      "sharpen": 0.55,
+      "vignette": true
+    },
+    "4": {
+      "look": "ndch_gold",
+      "grain": 0.6,
+      "sharpen": 0.25,
+      "vignette": true
+    },
+    "5": {
+      "look": "ndch_gold",
+      "echo": 0.35,
+      "echo_top": 0.42,
+      "grain": 0.6,
+      "sharpen": 0.55,
+      "vignette": true
+    }
+  }
 }
