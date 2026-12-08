@@ -20,6 +20,7 @@ What made BACKWASH better, and what to do from the start next time.
 - Mixed sources only read as one film with one grade: clip_grade look "ndch_gold" on every clip,
   grain, vignette, sharpen on upscaled clips (CAMERA.md, Finishing look).
 - Confine effects so the hero stays solid (echo_top): the idea of the reel in one image.
+- A shifted echo on a still horizon stacks a second horizon and reads as an AI defect. On wide sea or sky shots use echo_mode "radial" with echo_center measured on the real horizon: the sky bursts into rays and the horizon stays single (owner picked it over a swirl, 2026-12-08).
 - A reel without its own music fails the loop seam (the fallback bed fades out). Give every reel
   candidates in reels/express/music/<ID>/candidates (free ACE-Step works) before the first render.
 - Keep the Runway clips: a failed release check is re-rendered with the same cache_bust and
