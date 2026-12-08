@@ -133,7 +133,7 @@ def build_climb(d, key, box, thread_x, rise, every, clip=None):
     # the thread runs on through where he hung: redraw it from its own pixels above the hole
     ys = np.where(hole[:, SL + thread_x] > 0)[0]
     if len(ys):
-        top = ys.min(); ref = E[top - 60:top - 10, SL + thread_x - 6:SL + thread_x + 7].mean(0)
+        top = ys.min(); ref = E[top - 60:top - 10, SL + thread_x - 6:SL + thread_x + 7].mean(0); d[key + '_tref'] = ref
         for y in ys: clean[y, SL + thread_x - 6:SL + thread_x + 7] = ref
     d[key] = dict(clean=clean, box=(X0, Y0, X1, Y1), alpha0=cv2.GaussianBlur(body.astype(np.float32), (0, 0), 1.0),
                   tx=SL + thread_x, rise=rise, every=every, clip=clip)
@@ -156,16 +156,34 @@ def apply_climb(d, key, t, beat, dur, frame=None):
     X0, Y0, X1, Y1 = r['box']
     src = d['E'][Y0:Y1, X0:X1] if frame is None else frame
     alpha = r['alpha0']
+    dx = 0.0
     if frame is not None:                                                # the Wan frame's own silhouette
-        V = _val(frame); m = (V > 36).astype(np.uint8)
-        tx = r['tx'] - X0; band = m[:, max(0, tx - 10):tx + 11]
-        thin = band.sum(1) <= 8                                          # rows where only the thread crosses the band
-        band[thin] = 0
-        m = cv2.dilate(_solid(m, 900), np.ones((5, 5), np.uint8))
-        alpha = np.maximum(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0), r['alpha0'] * 0.0)
+        V = _val(frame); m = (V > 36).astype(np.uint8); h, w = m.shape
+        tx = int(round(r['tx'] - X0))
+        # v8: the clip's thread drifts while he drifts the other way. Find it each frame in the rows he is not in,
+        # lock his grip onto the plate's thread, and cut the clip's own strand out of him (one thread, never two)
+        body = _solid(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)), 900)
+        ys_b = np.nonzero(body.sum(1))[0]
+        lo, hi = max(0, tx - 45), min(w, tx + 46)
+        if len(ys_b) and ys_b.max() + 80 < h:                           # the strand right under him
+            prof = V[ys_b.max() + 5:ys_b.max() + 80, lo:hi].mean(0)
+        else:
+            prof = V[body.sum(1) == 0][:, lo:hi].mean(0)
+        prof = np.convolve(prof, np.ones(3) / 3, 'same')
+        wx = lo + int(np.argmax(prof))
+        dx = float(tx - wx)
+        wide = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((1, 13), np.uint8))   # runs wider than a thread
+        tall = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((11, 1), np.uint8))   # near-vertical lines
+        core = cv2.erode(body, np.ones((3, 3), np.uint8))
+        cut = np.zeros_like(m); c0, c1 = max(0, wx - 28), min(w, wx + 29)
+        cut[:, c0:c1] = (m & (1 - wide) & tall & (1 - core))[:, c0:c1]   # thin strands off his body: the clip's
+        cut[:, max(0, wx - 5):wx + 6] |= (m & (1 - wide))[:, max(0, wx - 5):wx + 6]   # and the one he holds
+        m = m * (1 - cut)
+        m = cv2.dilate(_solid(m, 900), np.ones((5, 5), np.uint8)) * (1 - cv2.dilate(cut, np.ones((1, 3), np.uint8)))
+        alpha = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0)
     dy, tilt = climb_offset(t, beat, r['rise'], r['every'], dur)
     cx, cy = (X1 - X0) / 2, (Y1 - Y0) / 2
-    M = cv2.getRotationMatrix2D((cx, cy), tilt, 1.0); M[:, 2] += (X0, Y0 - dy)
+    M = cv2.getRotationMatrix2D((cx, cy), tilt, 1.0); M[:, 2] += (X0 + dx, Y0 - dy)
     # the strand he leaves below him burns fresh, then cools
     ys, xs = np.nonzero(alpha > 0.5)
     if len(ys):
@@ -182,6 +200,17 @@ def apply_climb(d, key, t, beat, dur, frame=None):
         alpha = alpha.copy(); ramp = np.clip((np.arange(alpha.shape[0]) - lim) / 25.0, 0, 1)
         alpha *= ramp[:, None]
     out = _place(out, src.astype(np.float32), alpha, M)
+    if frame is not None and key + '_tref' in d:
+        # v8: the one true thread, laid back over him wherever his body is not in front of it
+        H, W = out.shape[:2]
+        occ = cv2.warpAffine(cv2.erode(body, np.ones((5, 5), np.uint8)).astype(np.float32), M, (W, H))
+        occ = cv2.GaussianBlur(occ, (0, 0), 1.5)
+        x = int(r['tx']); ref = d[key + '_tref']                         # 13 px column profile of the thread
+        bg = (ref[0] + ref[-1]) / 2; line = np.clip(ref - bg, 0, None)  # the thread's own light over its dark
+        top = ST + 105
+        k = np.clip(1 - occ[top:, x - 6:x + 7], 0, 1)[..., None]
+        seg = out[top:, x - 6:x + 7]
+        out[top:, x - 6:x + 7] = np.maximum(seg, seg * (1 - k) + (bg + line) * k * 0 + np.maximum(seg, bg + line) * k * 0 + (seg * 0.35 + (bg + line) * 0.65) * k)
     return out
 
 

@@ -191,7 +191,7 @@ FIGC = {1: '02_the_climb', 3: '04_the_calabash', 6: '07_the_storm', 9: '10_the_t
 FIG_OFF = {}                       # seconds into the clip at the slide's cut
 # v5: CALABASH take 2 and TURN take 1 (gentler retries) hold their form only for their first ~3.3 s and ~2.8 s
 # (later frames grow extra feelers / turn him off-model), so they play slowed to fit the slide inside that span
-FIG_SPEED = {3: 0.75, 9: 0.8}
+FIG_SPEED = {1: 0.75, 3: 0.75, 9: 0.8}   # v8: CLIMB too (its later frames grow a second strand)
 _clipc = {}
 
 
@@ -450,7 +450,38 @@ def end_card(f):
 TR = 0.42   # one beat
 
 
+# ------------------------------------------------------------------ v8: the lens (one finish over every frame)
+_GOLD = np.array([0.42, 0.78, 1.0], np.float32)                 # BGR warm gold
+_grain = np.stack([cv2.GaussianBlur(g, (0, 0), 0.9) * 2.2 for g in np.random.default_rng(11).normal(0, 1, (8, H // 3, W // 3)).astype(np.float32)])
+
+
+def lens(img, t):
+    """halation round the gold, a thin anamorphic streak off the hottest gold points (never the white type),
+    and fine grain that lives in the shadows. Deterministic in t, so the loop seam stays clean."""
+    x = np.clip(img, 0, 255)
+    sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    hsv = cv2.cvtColor(sm.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
+    v = hsv[..., 2] / 255.0; sat = hsv[..., 1] / 255.0
+    gold = np.clip((sat - 0.3) / 0.25, 0, 1)                    # gold, not white type
+    hal = np.clip((v - 0.62) / 0.38, 0, 1) ** 1.5 * (0.35 + 0.65 * gold)
+    hal = cv2.GaussianBlur(hal, (0, 0), 7)
+    hot = np.clip((v - 0.80) / 0.2, 0, 1) ** 2 * gold
+    streak = cv2.GaussianBlur(hot, (0, 0), sigmaX=34, sigmaY=0.8) * 3.0
+    glow = cv2.resize(hal * 38 + streak * 46, (W, H), interpolation=cv2.INTER_CUBIC)
+    x = x + glow[..., None] * _GOLD
+    # grain: two-pixel, monochrome, strongest in the shadows, a fresh pattern every frame (cycled, deterministic)
+    g = _grain[(int(round(t * FPS)) // 3) % len(_grain)]          # grain refreshes 10x a second: alive, and light to encode
+    g = cv2.resize(g, (W, H), interpolation=cv2.INTER_LINEAR)
+    lum = x.mean(2, keepdims=True) / 255.0
+    x = x + g[..., None] * (1.9 * (1 - lum) + 0.4)
+    return x
+
+
 def frame_at(P, t):
+    return lens(_frame_at(P, t), t)
+
+
+def _frame_at(P, t):
     if t >= ENDC:
         return end_frame(P, t)
     i = max(k for k in range(NS) if S[k] <= t + 1e-6)

@@ -1,6 +1,6 @@
 # THE RECALL, Season 1: motion reel (9:16)
 
-A 50.4 s reel (v7) from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_RECALL_S1_slide_01..10_*.png`). Built entirely free: no Runway or Suno credits. The approved art is never redrawn.
+A 50.4 s reel (v8) from the ten approved RECALL S1 slides (`assets/artifacts/007_THE_RECALL_S1_slide_01..10_*.png`). Built entirely free: no Runway or Suno credits. The approved art is never redrawn.
 
 | Layer | How |
 | --- | --- |
@@ -13,6 +13,7 @@ A 50.4 s reel (v7) from the ten approved RECALL S1 slides (`assets/artifacts/007
 | Figures (v3) | Wan 2.2 image-to-video on the free lane (release `free-recall-s1-figures`, prompts approved by the creator Dec 7) from crops of the slides above the line (`ai/crops.json`). `figure()` in `render.py` colour-matches each clip and blends it in only where it differs from its own first frame, feathered to the crop edge, never over the header. Kept: CLIMB take 1 (he reaches up the thread, eight legs held in every frame checked; `ai/clips/WAN_RECALL_02_the_climb_take1.mp4`) and STORM take 1 (the shards whirl round him, he never moves, the storm calms as he holds; replaces the code shards; `ai/clips/WAN_RECALL_07_the_storm_take1.mp4`). v5 adds the gentler retries (release `free-recall-s1-figures2`, prompts shown to the creator first): CALABASH take 2 (he grips, the calabash shifts; played at 0.75x so the slide ends before frame 56, where feelers start to grow; `ai/clips/WAN_RECALL_04_the_calabash_take2_retry.mp4`) and TURN take 1 (his legs settle in the dawn light; played at 0.8x, ending before he starts to turn off-model; `ai/clips/WAN_RECALL_10_the_turn_take1_retry.mp4`). First-round CALABASH and TURN takes were rejected (the calabash melted into his body; he turned into an off-model face). |
 | Rigs (v6) | `rigs.py`: parts of the approved slides are cut out in code and moved with physics, no generation. PRICE: the scale's beam is a damped pendulum on its pivot (3.2 deg, kicked at the cut and again on the line's key word), each pan hangs from its beam end and swings 0.2 s behind it; the thread from the boss to his back stays put. CLIMB and CALABASH: his body (carrying the Wan clip's leg motion) is pulled up his thread one step per beat (CALABASH every two beats, heavier), tilting into each pull, and the strand he leaves below him burns fresh gold and cools ("He spun one"). WRONG TURN: the knotted thread is lifted out and a damped transverse wave runs along it, kicked at the cut and on the line. Holes left by moving parts are filled from their own surroundings and threads redrawn from their own pixels. |
 | Finish (v7) | THRESHOLD opens on a purpose: his raised front leg is rigged at its joint, reaches up and grips the thread by half a beat, then tugs on every beat, each grip flaring at the tip and sending light up the thread. Every line lights up as it is read: a warm sweep crosses the words in step with the narrator. Light travels through the webs on the music, in rings from the hub (THE WEB once it is complete, the temple web at dawn). The climb's sprite drops only the thin strand near his thread, so his thread no longer doubles. |
+| Finish (v8) | One thread in the climb: the free clip's thread drifts left while he drifts right, so each frame finds the clip's strand under him, locks his grip onto the plate's thread and cuts every thin strand off his body; the clip plays at 0.75x to stay inside its clean frames. The lens: every frame gets halation round the gold, a thin anamorphic streak off the hottest gold points (never the white type) and fine shadow grain that refreshes 10x a second (deterministic, so the loop holds). |
 | Timing | `timeline.py`: each slide runs from its cut to its line's end plus a breath, rounded up to whole beats of the music, so every cut lands on the beat. v5 voices all ten lines again (the creator wants every line read). |
 
 ## Run
@@ -28,6 +29,6 @@ python3 render.py --stills 0 5 9 13 17 22 26 31 37 42 45.5   # contact sheet fir
 python3 render.py out.mp4                          # about 2.5 min on 2 cores
 ```
 
-v7: 1080x1920, 30 fps, 50.4 s, H.264 CRF 17, -14.5 LUFS, -3.0 dBTP (measured on the AAC), loop seam 1.3/255. Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v7.mp4`. v6 replaced.
+v8: 1080x1920, 30 fps, 50.4 s, H.264 CRF 17, 78 MB, -14.5 LUFS, -3.0 dBTP (measured on the AAC), loop seam 2.0/255 (grain level). Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v8.mp4`. v7 replaced.
 v1 showed the outpaint's bright sky at the top of DAWN and loud web arcs under WEB; both are graded down in v2.
 
