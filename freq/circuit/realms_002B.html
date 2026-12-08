@@ -942,7 +942,7 @@ const SHOTS = [
   S('storm_peak', 304.94, 312.1, 'cont', (t) => { const k = K(t, 304.94, 312.1);
     return { p: polar(HG2 + 0.3 + 0.9 * k, lerp(4.6, 70, k), lerp(10.5, 26, k)), l: hero.position.clone().lerp(V3(0, -8, 0), ease(k * 1.3)), fov: lerp(50, 40, k) }; }),
   S('lens_keeper', 312.1, 323.0, 'wipe', (t) => { const k = K(t, 312.1, 323.0);
-    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.35), fov: 64 }; }),
+    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.62), fov: 64 }; }),   // keeps him fully in frame (QC Q6)
   S('prism', 323.0, 335.97, 'flash', (t) => { const k = K(t, 323.0, 335.97);
     return { p: polar(HB + Math.PI + lerp(-0.25, 0.25, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; }),
   S('storm_inside', 335.97, 348.4, 'strike', (t) => { const k = K(t, 335.97, 348.4);   // past the lens: him against the storm in the glass
@@ -1002,5 +1002,22 @@ window.renderAt = (t, still) => {
   return renderer.domElement.toDataURL('image/jpeg', 0.95);
 };
 window.META = { START: 0, END: SONG_END, PILOT: { START: T_A, CUT: T_CUT, END: T_END }, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS), STRIKES: STRIKES.length };
+// ---- QC hooks for freq/circuit/qc_circuit.mjs (CIRCUIT_QUALITY.md). Read-only: nothing here changes a frame. ----
+// barriers: solid surfaces the hero must never pass through, each with its real openings.
+{ const dAz = (a, b) => Math.abs(((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
+  const crossR = (p0, p1, R) => (Math.hypot(p0.x, p0.z) - R) * (Math.hypot(p1.x, p1.z) - R) < 0;
+  window.QC = {
+    hero, cam: () => cam, start: T_START, end: META.END, height: [1.6, 2.0],
+    pose: (t) => heroDayBlend(t),
+    // reveals: shots that start on him and deliberately leave him (Q6 exemption; each needs its reason here)
+    reveals: { woods_rise: 'crane up through the canopy off him to reveal the lighthouse ahead' },
+    shots: SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, cut: sh.into !== 'cont', aims: /hero(Head|Body)|HIPS/.test(sh.cam.toString()) })),
+    barriers: [
+      { name: 'lantern glass', crossed: (a, b) => b.y > -0.5 && crossR(a, b, LR) && dAz(Math.atan2(b.x, b.z), GDOOR_AZ) > 0.2 },
+      { name: 'tower wall', crossed: (a, b) => b.y < -10 && crossR(a, b, 3.45) && dAz(Math.atan2(b.x, b.z), DOOR_AZ) > 0.16 },
+      { name: 'compound wall', crossed: (a, b) => crossR(a, b, 11.5) && dAz(Math.atan2(b.x, b.z), GATE_AZ) > 0.2 },
+      { name: 'gallery rail', crossed: (a, b) => b.y > -0.5 && crossR(a, b, 3.25) },
+    ],
+  }; }
 window.READY = true;
 </script></body></html>

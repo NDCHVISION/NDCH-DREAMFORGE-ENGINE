@@ -2,6 +2,7 @@
 // Usage:
 //   node render_realms.mjs <scene.html> stills <outDir> <w> <h>
 //   node render_realms.mjs <scene.html> frames <outDir> <w> <h> <fps> <from|start> <to|end> [step]
+// Plates (any side >= 1080 px) are refused unless qc/<scene>.qc.json passed for the scene's current SHA-256 (qc_circuit.mjs).
 // Env: PW_MODULE (playwright index.mjs; default /opt/npm-tools copy if present), CHROME (default /usr/bin/google-chrome if present,
 //      else Playwright's own Chromium), PORT (default 8765). Serve this folder first: python3 -m http.server 8765
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
@@ -10,6 +11,15 @@ const PW = process.env.PW_MODULE || (existsSync(NPM_TOOLS) ? NPM_TOOLS : 'playwr
 const { chromium } = await import(PW);
 const [,, scene, mode, out, w, h, fps, from, to, step] = process.argv;
 if (!scene || !['stills', 'frames'].includes(mode)) { console.error('see usage at top of file'); process.exit(2); }
+// Hard gate (CIRCUIT_QUALITY.md): plates (any side >= 1080 px) render only from a scene that passed qc_circuit.mjs as it is now.
+if (mode === 'frames' && Math.max(+w, +h) >= 1080) {
+  const { readFileSync: rf, existsSync: ex } = await import('node:fs'); const { createHash } = await import('node:crypto');
+  const rep = `qc/${scene.replace(/^.*\//, '').replace(/\.html$/, '')}.qc.json`;
+  const sha = createHash('sha256').update(rf(scene)).digest('hex');
+  const r = ex(rep) ? JSON.parse(rf(rep, 'utf8')) : null;
+  if (!r || !r.pass || r.sha256 !== sha) {
+    console.error(`REFUSED: ${scene} has no passing QC for its current contents (${rep}). Run: node qc_circuit.mjs ${scene}`); process.exit(3); }
+}
 mkdirSync(out, { recursive: true });
 const launch = { args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 const CHROME = process.env.CHROME || (existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : '');
