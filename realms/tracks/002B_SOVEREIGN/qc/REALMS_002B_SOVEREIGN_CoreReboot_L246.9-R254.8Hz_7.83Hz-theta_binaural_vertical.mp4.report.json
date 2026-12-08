@@ -1,0 +1,120 @@
+{
+  "track": "002B_SOVEREIGN",
+  "label": "REALMS 002B SOVEREIGN",
+  "role": "vertical",
+  "file": "REALMS_002B_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical.mp4",
+  "bytes": 1597967094,
+  "sha256": "4f0bc0ea7894ffec00d33f82d5d256c7ae7c85d872ec6bd0d5dc93470c240f2a",
+  "verdict": "NOT READY",
+  "checkedAt": "2026-12-08T05:00:28.270Z",
+  "commit": "debdbd727695a96601df9e5ee02283dcc0885189",
+  "songJson": {
+    "path": "remotion/public/realms/002B_SOVEREIGN/song.json",
+    "sha256": "106819b11802a0d52359eb2235fe2dbe595b272571a046a05d6bc058ff5f1595"
+  },
+  "checks": [
+    {
+      "area": "post kit",
+      "name": "copy",
+      "level": "ok",
+      "detail": "all platforms valid (format, hashtags, headphones line, no health claims, location)"
+    },
+    {
+      "area": "covers",
+      "name": "present",
+      "level": "fail",
+      "detail": "post needs cover.horizontal and cover.vertical"
+    },
+    {
+      "area": "captions",
+      "name": "match lyric sheet",
+      "level": "warn",
+      "detail": "76 sheet word(s) not captioned (first: sovereign (lyric word 551), sovereign (lyric word 552), i (lyric word 553), belong (lyric word 554)), 0 extra"
+    },
+    {
+      "area": "vertical video",
+      "name": "video codec",
+      "level": "ok",
+      "detail": "h264 1080×1920"
+    },
+    {
+      "area": "vertical video",
+      "name": "frame rate",
+      "level": "ok",
+      "detail": "24 fps"
+    },
+    {
+      "area": "vertical video",
+      "name": "length",
+      "level": "ok",
+      "detail": "424.8 s"
+    },
+    {
+      "area": "vertical video",
+      "name": "audio format",
+      "level": "ok",
+      "detail": "AAC stereo 48 kHz 318 kbps"
+    },
+    {
+      "area": "vertical video",
+      "name": "loudness",
+      "level": "ok",
+      "detail": "-14.0 LUFS"
+    },
+    {
+      "area": "vertical video",
+      "name": "true peak",
+      "level": "ok",
+      "detail": "-1.1 dBTP"
+    },
+    {
+      "area": "vertical video",
+      "name": "true stereo",
+      "level": "ok",
+      "detail": "left and right differ"
+    },
+    {
+      "area": "vertical video",
+      "name": "binaural tones",
+      "level": "ok",
+      "detail": "L 246.942 / R 254.772 Hz (expected 246.942 / 254.772, locked to D major); beat 7.830 Hz"
+    },
+    {
+      "area": "vertical video",
+      "name": "binaural ears",
+      "level": "ok",
+      "detail": "right tone 40 dB stronger in the right ear"
+    },
+    {
+      "area": "vertical video",
+      "name": "frame",
+      "level": "ok",
+      "detail": "1080×1920"
+    },
+    {
+      "area": "vertical video",
+      "name": "colour range",
+      "level": "ok",
+      "detail": "TV range, BT.709"
+    },
+    {
+      "area": "vertical video",
+      "name": "cut",
+      "level": "ok",
+      "detail": "0:00.0–7:04.8 (424.8 s)"
+    },
+    {
+      "area": "vertical video",
+      "name": "captions in the cut",
+      "level": "ok",
+      "detail": "no sung line crosses the cut; captions come from the same timing as the audio"
+    }
+  ],
+  "byHand": [
+    "Watch the full vertical once on a phone, with headphones, start to finish.",
+    "One-earbud test: the 7.83 Hz beat disappears with one earbud out.",
+    "The hook captions (\"I belong to myself\", from 2:02.9) read at arm's length, and so do the dimmed words.",
+    "The corner mark stays visible all through (gold throughout).",
+    "Look at the covers at thumbnail size (about 200 px wide)."
+  ]
+}

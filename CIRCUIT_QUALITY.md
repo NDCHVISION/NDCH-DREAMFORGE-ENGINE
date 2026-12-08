@@ -53,3 +53,5 @@ preview, and each render's PR says how they were met.
 | P4 | Plates: 24 fps, JPEG 0.95 frames, encoded CRF 12 for the masters, then the release encode (H.264 1080p, CRF ≤ 18 or 10 Mbps+, −14 ±1 LUFS, true peak ≤ −1 dBTP) and `npm run realms:qc` READY on the exact upload files. |
 | P5 | Any window re-rendered after a fix (a shot re-framed, say) is re-rendered in **both** shapes, and QC runs again first. |
 | P6 | Every finding that raises quality on a later render is added here as a rule, with its check in code where one is possible. |
+| P7 | A QC failure that a direct measurement contradicts is a **checker bug: fix the checker** (with the measurement in the PR), never wave the file through. 002B: `realms:qc` looked for `binaural_core reboot.report.json` and failed a correct Short. |
+| P8 | Long renders write numbered frames and **resume from the last good frame** after a restart (verify the last few files decode, then render `from` that time); never restart from zero. |

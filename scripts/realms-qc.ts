@@ -98,7 +98,8 @@ function checkLyrics(): Check[] {
 }
 
 // The base the track's binaural layer was actually locked to, from its mix report (e.g. "D4 (293.665 Hz)").
-const binReport = join('realms', 'tracks', name, `binaural_${(post.binaural?.protocol ?? '').toLowerCase()}.report.json`);
+// Named as the track's mix step writes it: protocol lower-cased with spaces and punctuation dropped ("Core Reboot" → corereboot).
+const binReport = join('realms', 'tracks', name, `binaural_${(post.binaural?.protocol ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')}.report.json`);
 const mixedBaseHz = existsSync(binReport) ? Number(/\(([\d.]+) Hz\)/.exec(JSON.parse(readFileSync(binReport, 'utf8')).key?.locked_to ?? '')?.[1]) || undefined : undefined;
 
 const checks: Check[] = [...checkPost(post), ...checkCovers(post), ...checkLyrics()];
