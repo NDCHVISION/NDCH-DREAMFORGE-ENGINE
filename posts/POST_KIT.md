@@ -1895,6 +1895,8 @@ Status: draft · Engine: NDCH_039_HEARTWOOD
 
 Note: Draft copy for the seed in reels/express/drafts/NDCH_039_HEARTWOOD.json, adapted from concept reel_002. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
 
+Covers: `assets/covers/033_HEARTWOOD_vertical.png`
+
 Location tag: `General Sherman Tree` (Instagram, TikTok, Facebook, YouTube (Video location))
 
 If it isn't listed, search: `General Sherman Tree` → `Sequoia National Park` → `Giant Forest` → `Sequoia and Kings Canyon National Parks`. If none of these show, leave it blank; never tag a look-alike.
@@ -2024,7 +2026,7 @@ A label repeated in every review is still only a label. What you built over year
 ### Alt text
 
 ```text
-Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. The camera tracks along a vast trunk that has grown over an old iron fence. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
+Rain falls past the face of a young man with warm brown skin and a trimmed beard, his eyes steady. A raindrop falls into a black puddle among tree roots, and its rings spread and fade. The rings become the gold growth rings of a fallen limb. He walks along an old iron fence toward a vast oak, then the camera finds where the trunk has grown over the iron. He stands small at the foot of the tree as gold light breaks through. It ends on the title HEARTWOOD.
 ```
 
 ## 034 · ANECHOIC
