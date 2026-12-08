@@ -1,22 +1,20 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-041-backwash-music",
+  "note": "035 BACKWASH music beds on ACE-Step (free lane): the first render had no Suno track, so the bed faded before the loop point. Prompts follow the seed's suno_prompt.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "backwash_bed_a",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "seconds": 60,
+      "prompt": "dark cinematic instrumental, psychedelic, 62 bpm, E phrygian, huge low frame drums like waves on stone, reversed cymbal swells, deep bowed bass drone, warped tape organ, ring-modulated echoes, hypnotic, heavy, restrained, no vocals"
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "backwash_bed_b",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "seconds": 60,
+      "prompt": "dark ambient instrumental, slow ritual percussion, deep taiko and frame drums, sub drone, detuned analog organ with tape wobble, multiplying delay echoes, storm sea atmosphere, 60 bpm, minor, brooding, grounded, no vocals"
     }
   ]
 }
