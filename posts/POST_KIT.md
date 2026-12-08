@@ -2190,7 +2190,6 @@ A wave that hits what holds doesn't win. It turns around and breaks the wave beh
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-—
 BACKWASH · 035 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy
@@ -2217,7 +2216,6 @@ Push hard against what holds, and the force comes home.
 
 Send this to the one person in the room who didn't move. 💪
 
-—
 BACKWASH · 035 · NDCH Dreamforge
 
 #NDCH #Stoicism #Integrity #Courage #Philosophy
