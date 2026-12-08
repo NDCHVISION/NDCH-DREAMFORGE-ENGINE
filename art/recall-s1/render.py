@@ -22,6 +22,8 @@ usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of j
        python3 render.py --stills t1 t2 ...      (contact sheet stills.jpg)
 """
 import json, math, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rigs
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -37,14 +39,14 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 # rigid bands (slide rows as fractions): the header and the line + wordmark
 BANDS = [(0.0, 0.065), (0.635, 0.83)]
 # the thread each slide hangs on (slide px polyline, drawn bottom to top so the light travels upward)
-THREAD = {0: [(661, 560), (675, 0)], 1: [(553, 900), (553, 0)], 2: [(540, 525), (540, 0)], 3: [(640, 900), (640, 0)],
-          4: [(470, 590), (1053, 498)], 5: [(540, 300), (540, 0)], 6: [(538, 300), (538, 0)], 8: [(535, 380), (535, 0)],
+THREAD = {0: [(661, 560), (675, 0)], 1: [(553, 900), (553, 0)], 3: [(640, 900), (640, 0)],
+          5: [(540, 300), (540, 0)], 6: [(538, 300), (538, 0)], 8: [(535, 380), (535, 0)],
           9: [(532, 410), (532, 0)]}
 SPIDER = [(405, 783), (513, 472), (540, 640), (486, 580), (405, 580), (540, 513), (535, 513), (532, 472), (535, 459), (532, 580)]
 # camera per slide: (y0 start, y0 end) frame-top offset into the plate's vertical room (0..288),
 # (z start, z end) push (window = frame / z; z <= 1.035 keeps the line and wordmark whole), parallax amp px
 CAM = [((280, 40), (1.0, 1.02), 12),      # THRESHOLD: from the floor up the thread
-       ((230, 20), (1.01, 1.025), 10),    # CLIMB: rising with him
+       ((200, 110), (1.01, 1.025), 10),   # CLIMB: the camera follows him up, a little behind
        ((150, 110), (1.0, 1.03), 9),      # PRICE: a slow push on the scale
        ((40, 200), (1.025, 1.01), 9),     # CALABASH: the weight pulls the frame down
        ((160, 175), (1.035, 1.0), 10),    # WRONG TURN: a slow pull back from the fork
@@ -121,6 +123,11 @@ def load():
     P[7]['noweb'] = cv2.inpaint(E.astype(np.uint8), hole, 4, cv2.INPAINT_TELEA).astype(np.float32)
     P[7]['ang'] = (np.arctan2(xx - cx, -(yy - cy)) % (2 * np.pi)) / (2 * np.pi)   # 0 straight up, clockwise
     P[7]['r'] = r
+    # v6 rigs: the scale rocks, he climbs (CLIMB, CALABASH), the knotted thread trembles
+    rigs.build_price(P[2])
+    rigs.build_climb(P[1], 'climb', (200, 90, 830, 840), 573, rise=135, every=1)
+    rigs.build_climb(P[3], 'climb', (210, 200, 850, 840), 637, rise=110, every=2)
+    rigs.build_wrong(P[4])
     return P
 
 
@@ -226,7 +233,19 @@ def figure(out, i, t):
 def effects(d, i, tau, src):
     t = tau * D[i]
     out = src.copy() if src is d['E'] else src
-    if i in FIGC: out = figure(out, i, t)
+    a_, b_ = tl['speech'][i]; line_mid = (tl['vo_at'][i] or 0) + a_ + 0.42 * (b_ - a_) - S[i]   # about the line's key word
+    if i == 2:
+        out = rigs.apply_price(d, t, line_mid)
+    elif i in (1, 3):
+        c = clip_frames(i)
+        fr = None
+        if c is not None:
+            k = min(len(c['fr']) - 1, int(t * FIG_SPEED.get(i, 1.0) * c['fps'])); fr = c['fr'][k]
+        out = rigs.apply_climb(d, 'climb', t, tl['beat'], D[i], fr)
+    elif i == 4:
+        out = rigs.apply_wrong(d, t, line_mid)
+    elif i in FIGC:
+        out = figure(out, i, t)
     # light running up the thread
     if 'thr' in d:
         speed = 0.75 if i in (0, 1, 3) else 0.45
@@ -239,7 +258,8 @@ def effects(d, i, tau, src):
             out = out + (d['thr'] * band * 1.3)[..., None] * np.array([110, 190, 255], np.float32)
     # the gold breathes with the counting figure (one swell per two beats), very lightly
     swell = 0.5 + 0.5 * math.cos(2 * math.pi * (S[i] + t) / (2 * tl['beat']))
-    out = out + (d['gold'] * 0.10 * swell)[..., None] * out
+    if i not in (1, 2, 3, 4):                         # rigged slides: their gold has moved
+        out = out + (d['gold'] * 0.10 * swell)[..., None] * out
     if i == 8:                                         # DAWN: the light grows through the door
         out = dawn(out, d, t / D[8], (589 + SL, 702 + ST), 0.15, 0.55)
     if i == 9:
