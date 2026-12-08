@@ -144,7 +144,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
-| 032 | [FREE FALL](#032--free-fall) | draft | Mon, Dec 7, 11:00 AM CT | Angel Falls |
+| 032 | [FREE FALL](#032--free-fall) | draft | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
