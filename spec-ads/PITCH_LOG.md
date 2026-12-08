@@ -27,3 +27,5 @@ Sent, awaiting reply · Followed up · Replied · Call booked · Pilot won · Pa
 - Connect note first ("Want the link?"); send the Drive link only after they accept. Free LinkedIn allows about 3-5 personalized invites a month, so spend them on the warmest leads.
 - People sell the ad: product-only reads flat. Keep people, and design around AI weak spots: frame chest-up or head-up, keep hands out of frame or in gloves/pockets, split face shots and hand inserts into separate 3-4 s clips, one action + one camera move + one environmental motion per clip (cinematic-director), trim before any melt. Animated product stills are the fallback for inserts, not the whole ad.
 - Verify every on-screen claim against the brand's own site before sending.
+
+- 2026-12-08 (Mon LinkedIn check): Chrome extension not reachable, so the sent-invites page could not be read. Gmail shows no LinkedIn acceptance emails and no replies from buckmason.com, propercloth.com or american-giant.com since Dec 6. Re-check when Chrome is back.
