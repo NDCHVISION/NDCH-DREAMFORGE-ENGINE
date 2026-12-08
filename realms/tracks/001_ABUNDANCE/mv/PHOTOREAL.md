@@ -50,3 +50,20 @@ Real grip and physics go in whatever the look. `?look=anime` still gives look pa
 This is the most real a real-time engine running on CPU WebGL can look: a high-end game cinematic, not filmed footage. To look truly filmed, it would take the paid route: these frames as the motion and composition guide for a video model. That route needs the owner's approval and a review of every prompt first.
 
 Cost: 2.3 s a frame at 540×960 on the 2-core render box, roughly 10× pass 2. On the owner's GPU machine it will be far faster.
+
+## Physics pass (Dec 8, from the owner's review)
+| What the owner saw | Cause | Fix |
+| --- | --- | --- |
+| Walking through the door | The doorway hole in each gable reached below the outline's bottom edge, so the triangulator dropped it. Both doorways were glazed shut. | The doorway is now notched out of the gable outline. |
+| Walking through metal at the dome | The dome's glass, ribs, rings and plinth ran unbroken across both aisles where the hall meets the dome. | Everything of the dome inside the hall's cross-section is cut away (`cutHall`). |
+| Walking through the stairs | Planted feet sat 0.1–0.2 m inside the treads, and he stepped from the floor onto tread 0 in one frame. | Clip phase and height fitted to the treads (`STAIRFIT`). Climbing starts from the floor. Two-bone leg IK lifts any foot sunk into floor, tread, deck or land, and on the stair lowers a floating planted foot onto its tread. |
+| Gallery: head and arms in the dome and rail | He walked too far out, where the dome closes in overhead. | The deck is widened inward and the rail moved in with it. He walks the middle, with about 0.35 m of headroom. |
+| Ledger opening through the desk | The cover rotated downward. | The cover now opens up and over the spine onto a left-hand page block. |
+| Rope stiff | A straight tube. | The rope now has slack-driven sag and bows sideways, swings with the bell while hanging, and its tail lags his hands. |
+| Glass pane through his body | The pane was square to the line between his hands. | He carries it upright about 0.24 m in front of him, hands on its side edges. At each frame he sets it into the wing's east wall, and that bay glazes as he places it. |
+| Sowing in the road | The sow spot was 0.8 m from the field path's centre. | He now kneels at a tilled bed of furrows 3 m off the path, where no crop grows. |
+| Barrow | It snapped into his hands and then dropped. He walked through it on the way to the bed. | He lifts it over half a second and sets it down on its legs. The handles match his grip. It is parked on the path, and he steps back off the handles and walks around it. |
+| East doors | His hands went through the glass before the doors opened. | His palms meet the glass at the door line and the leaves go out as he pushes. |
+| Cameras through glass | Some shot blends flew the camera through a wall or door. | Those cuts no longer blend. The track-side camera stays outside the gable. The west door closes off screen. |
+
+Validator: `window.CLIP3()` checks every limb point (22 bones plus the midpoints of the limbs) and the camera, sample to sample, against every visible solid, and checks feet against the surface under them. Over the whole song at 12 samples a second, it is down from 557 events to about 60. Nearly all that remain are toe-brushes on stair nosings and the hands' grip contact on the barrow handles; the rest are single-sample touches.
