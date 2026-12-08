@@ -1,13 +1,13 @@
 """THE RECALL S1 motion reel: the sound.
 
-Bed: Four Notes, Four Phases (library take, music.mp3), its opening joined on a beat to its own ending so the final
+Bed: Anansesem (The Recall) (anansesem.wav, the creator's chosen Suno take), its opening joined on a beat to its own ending so the final
 chord blooms on the end card. Narrator: the ten lines (release vo-recall-s1), the bed ducked under each.
 Sound design, all synthesised here (nothing licensed):
   - a low sub thump on every cut, so each cut lands as a step in the climb
   - an upward air whoosh on the two climbing transitions (1>2, 2>3) and a falling one into the wrong turn (4>5)
   - a shatter as the stillness of THE PLUMB breaks into THE STORM (6>7), then wind and gusts that drop away
     once he holds the thread
-  - in THE WEB a soft glass tick, in key (G major), as each new strand is laid
+  - in THE WEB a soft glass tick, in key (Bb major), as each new strand is laid
   - a breath of air as the end card lands
 Writes audio_raw.wav (48 kHz stereo); the loudness pass is in the README run steps.
 """
@@ -27,12 +27,13 @@ def place(buf, x, t, gain=1.0):
 
 
 # --- bed
-m, _ = librosa.load('music.mp3', sr=SR, mono=False)
+m, _ = librosa.load('anansesem.wav', sr=SR, mono=False)
 m = m.T if m.ndim == 2 else np.stack([m, m], 1)
 on = librosa.onset.onset_detect(y=m.mean(1), sr=SR, units='time')
-join_to = float(on[np.argmin(abs(on - tl['join_to']))])        # snap to the ending's real onset
+join_to = tl['join_to']                                          # a beat of the ending's steady grid
+hs = int(tl['head_start'] * SR)
 ja = int(tl['join_at'] * SR); jt = int(join_to * SR); xf = int(0.04 * SR)
-head = m[:ja + xf].copy(); tail = m[jt - xf: jt - xf + (N - ja) + xf].copy()
+head = m[hs:hs + ja + xf].copy(); tail = m[jt - xf: jt - xf + (N - ja) + xf].copy()
 fade = np.linspace(0, 1, 2 * xf)[:, None]
 bed = np.zeros((N, 2), np.float32)
 bed[:ja + xf] = head[:ja + xf]
@@ -115,8 +116,8 @@ n = int(sd * SR); t = np.arange(n) / SR
 gust = 0.55 + 0.45 * np.sin(2 * np.pi * 0.7 * t + 1.0) ** 2
 calm = np.clip(1 - (t - sd * 0.55) / (sd * 0.35), 0.08, 1)
 place(fx, noise_band(sd, 120, 1800, 0.25, 99, rise=np.minimum(t / 0.25, 1) * gust * calm), st, 0.13)
-# the web: a tick per strand, in G major, as the strands are laid (render.py lays 12 spokes over the line)
-notes = [392.0, 493.9, 587.3, 784.0, 587.3, 659.3, 784.0, 987.8, 784.0, 880.0, 987.8, 1174.7]
+# the web: a tick per strand, in Bb major, as the strands are laid (render.py lays 12 spokes over the line)
+notes = [466.2, 587.3, 698.5, 932.3, 698.5, 784.0, 932.3, 1174.7, 932.3, 1046.5, 1174.7, 1396.9]   # Bb major, the take's key
 w0 = tl['vo_at'][7] + tl['speech'][7][0]; w1 = tl['vo_at'][7] + tl['speech'][7][1]
 for k, f in enumerate(notes):
     place(fx, tick(f), w0 + (w1 - w0) * k / len(notes), 0.035)

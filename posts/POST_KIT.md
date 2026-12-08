@@ -144,7 +144,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
-| 032 | [FREE FALL](#032--free-fall) | draft | Mon, Dec 7, 11:00 AM CT | Angel Falls |
+| 032 | [FREE FALL](#032--free-fall) | draft | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
@@ -5128,7 +5128,9 @@ Ten scenes of a sculpted gold spider, Kwaku Anansi, in a world of black obsidian
 
 Status: draft · YouTube: Sun, Dec 20, 11:00 AM CT · Instagram: Sun, Dec 20, 11:00 AM CT · TikTok: Sun, Dec 20, 11:00 AM CT · Facebook: Sun, Dec 20, 11:00 AM CT
 
-Note: NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: art/recall-s1/render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v4.mp4 (43.9 s, 9:16, H.264 CRF 17, -14.6 LUFS, -3.1 dBTP, seamless loop). Cover: assets/covers/RECALL_S1_cover_vertical.jpg (ChatGPT V5, rated 9.5, official emblem added in code; future RECALL covers are made in the same chat, see assets/covers/the-recall/README.md). The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Free pipeline (art/recall-s1/README.md): outpainted 9:16 plates, depth parallax, a tailored transition at every join, Anansi climbing and holding through the storm (Wan 2.2, free lane), the web laid strand by strand. Sound: the reel's own music, Anansesem (The Recall), an Akan storyteller's instrumental made in Suno and chosen by the creator (reels/recall-s1/music/), with the house narrator on six of the ten lines. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+
+Covers: `assets/covers/RECALL_S1_cover_vertical.jpg`
 
 Location tag: `Manhyia Palace` (Instagram, TikTok, Facebook, YouTube (Video location))
 
