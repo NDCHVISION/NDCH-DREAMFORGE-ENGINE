@@ -158,7 +158,9 @@ def apply_climb(d, key, t, beat, dur, frame=None):
     alpha = r['alpha0']
     if frame is not None:                                                # the Wan frame's own silhouette
         V = _val(frame); m = (V > 36).astype(np.uint8)
-        tx = r['tx'] - X0; m[:, max(0, tx - 5):tx + 6] = 0
+        tx = r['tx'] - X0; band = m[:, max(0, tx - 10):tx + 11]
+        thin = band.sum(1) <= 8                                          # rows where only the thread crosses the band
+        band[thin] = 0
         m = cv2.dilate(_solid(m, 900), np.ones((5, 5), np.uint8))
         alpha = np.maximum(cv2.GaussianBlur(m.astype(np.float32), (0, 0), 1.0), r['alpha0'] * 0.0)
     dy, tilt = climb_offset(t, beat, r['rise'], r['every'], dur)
@@ -213,3 +215,56 @@ def apply_wrong(d, t, kick2):
     c = cv2.remap(r['crop'], mx, my, cv2.INTER_LINEAR)
     out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a[..., None]) + c * a[..., None]
     return out
+
+
+# ---------------------------------------------------------------- THRESHOLD: he reaches for the thread (v7 hook)
+JOINT = (608, 622); TIP = (678, 544); THREAD_X = 676
+
+
+def build_reach(d):
+    """the upper part of his raised front leg, from the joint by his head to the tip on the thread"""
+    E = d['E']; H, W = E.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    J = np.array(JOINT, np.float32) + (SL, ST); T = np.array(TIP, np.float32) + (SL, ST)
+    v = T - J; ln = np.linalg.norm(v); u = v / ln
+    s = ((xx - J[0]) * u[0] + (yy - J[1]) * u[1]) / ln
+    dp = np.abs((xx - J[0]) * (-u[1]) + (yy - J[1]) * u[0])
+    near = (s > 0.04) & (s < 1.08) & (dp < 24)
+    lit = _val(E) > 40
+    leg = _solid(lit & near, 300)
+    leg[:, SL + THREAD_X - 2:SL + THREAD_X + 3] &= (s[:, SL + THREAD_X - 2:SL + THREAD_X + 3] < 0.97)   # not the thread above the tip
+    a = cv2.GaussianBlur(leg.astype(np.float32), (0, 0), 1.0)
+    # soft root: the leg's base blends into the joint so the rotation never opens a gap there
+    a *= np.clip((s - 0.04) / 0.10, 0, 1)
+    hole = cv2.dilate((leg > 0).astype(np.uint8), np.ones((9, 9), np.uint8)).astype(np.float32) * (s > 0.14)
+    clean = _fill(E, hole, 16)
+    ys = np.where(hole[:, SL + THREAD_X] > 0)[0]                         # redraw his thread through the hole
+    if len(ys):
+        ref = E[ys.max() + 8:ys.max() + 40, SL + THREAD_X - 4:SL + THREAD_X + 5].mean(0)
+        for y in ys: clean[y, SL + THREAD_X - 4:SL + THREAD_X + 5] = ref
+    d['reach'] = dict(clean=clean, alpha=a, J=J, T=T)
+
+
+def reach_angle(t, beat):
+    """reaches up on frame one and grips by half a beat, then tugs on each beat after the first"""
+    if t < 0.5:
+        f = t / 0.5; f = 1 - (1 - f) ** 3
+        return -16.0 * (1 - f), True
+    k = int((t - 0.19) / beat); ph = ((t - 0.19) / beat) - k
+    tug = -3.2 * math.sin(math.pi * min(1.0, ph / 0.35)) if k >= 1 else 0.0
+    return tug, ph < 0.1 and k >= 1
+
+
+def apply_reach(d, t, beat):
+    r = d['reach']; out = r['clean'].copy()
+    ang, spark = reach_angle(t, beat)
+    M = cv2.getRotationMatrix2D((float(r['J'][0]), float(r['J'][1])), ang, 1.0)
+    out = _place(out, d['E'], r['alpha'], M)
+    # where his tip meets the thread: a hot point that flares on each grip and tug
+    tip = M @ np.array([r['T'][0], r['T'][1], 1.0])
+    k = int((t - 0.19) / beat); ph = ((t - 0.19) / beat) - k
+    flare = 0.55 + (0.9 * math.exp(-ph * 5) if k >= 1 else 0.9 * math.exp(-max(0.0, t - 0.4) * 5) * (t > 0.4))
+    x0, y0 = int(tip[0]) - 40, int(tip[1]) - 40
+    g = np.exp(-((np.arange(80)[None] - 40) ** 2 + (np.arange(80)[:, None] - 40) ** 2) / (2 * 9.0 ** 2))
+    out[y0:y0 + 80, x0:x0 + 80] += (g * flare)[..., None] * np.array([90, 190, 255], np.float32)
+    return out, (k if t >= 0.4 else -1), ph

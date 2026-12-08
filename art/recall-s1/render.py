@@ -34,6 +34,7 @@ ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
 tl = json.load(open('timeline.json'))
 S, D, TOTAL, ENDC = tl['starts'], tl['durs'], tl['total'], tl['end_card']
 NS = 10
+GRID_T0 = 0.19   # the music's first beat in reel time
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 
 # rigid bands (slide rows as fractions): the header and the line + wordmark
@@ -45,7 +46,7 @@ THREAD = {0: [(661, 560), (675, 0)], 1: [(553, 900), (553, 0)], 3: [(640, 900), 
 SPIDER = [(405, 783), (513, 472), (540, 640), (486, 580), (405, 580), (540, 513), (535, 513), (532, 472), (535, 459), (532, 580)]
 # camera per slide: (y0 start, y0 end) frame-top offset into the plate's vertical room (0..288),
 # (z start, z end) push (window = frame / z; z <= 1.035 keeps the line and wordmark whole), parallax amp px
-CAM = [((280, 40), (1.0, 1.02), 12),      # THRESHOLD: from the floor up the thread
+CAM = [((280, 40), (1.0, 1.03), 12),      # THRESHOLD: from the floor up the thread
        ((200, 110), (1.01, 1.025), 10),   # CLIMB: the camera follows him up, a little behind
        ((150, 110), (1.0, 1.03), 9),      # PRICE: a slow push on the scale
        ((40, 200), (1.025, 1.01), 9),     # CALABASH: the weight pulls the frame down
@@ -124,6 +125,7 @@ def load():
     P[7]['ang'] = (np.arctan2(xx - cx, -(yy - cy)) % (2 * np.pi)) / (2 * np.pi)   # 0 straight up, clockwise
     P[7]['r'] = r
     # v6 rigs: the scale rocks, he climbs (CLIMB, CALABASH), the knotted thread trembles
+    rigs.build_reach(P[0])
     rigs.build_price(P[2])
     rigs.build_climb(P[1], 'climb', (200, 90, 830, 840), 573, rise=135, every=1)
     rigs.build_climb(P[3], 'climb', (210, 200, 850, 840), 637, rise=110, every=2)
@@ -234,6 +236,9 @@ def effects(d, i, tau, src):
     t = tau * D[i]
     out = src.copy() if src is d['E'] else src
     a_, b_ = tl['speech'][i]; line_mid = (tl['vo_at'][i] or 0) + a_ + 0.42 * (b_ - a_) - S[i]   # about the line's key word
+    tugk = None
+    if i == 0:
+        out, tugk, tugph = rigs.apply_reach(d, t, tl['beat'])
     if i == 2:
         out = rigs.apply_price(d, t, line_mid)
     elif i in (1, 3):
@@ -254,12 +259,45 @@ def effects(d, i, tau, src):
             pulse = 0.35 + 0.15 * math.sin(t * 2.2)
             out = out + (d['thr'] * pulse)[..., None] * np.array([90, 170, 230], np.float32)
         else:
+            if i == 0 and tugk is not None and tugk >= 0:
+                ph = min(1.2, tugph * tl['beat'] * 1.6)                 # each tug sends the light up the thread
             band = np.exp(-((d['thr_u'] - ph) / 0.06) ** 2)
             out = out + (d['thr'] * band * 1.3)[..., None] * np.array([110, 190, 255], np.float32)
     # the gold breathes with the counting figure (one swell per two beats), very lightly
     swell = 0.5 + 0.5 * math.cos(2 * math.pi * (S[i] + t) / (2 * tl['beat']))
     if i not in (1, 2, 3, 4):                         # rigged slides: their gold has moved
         out = out + (d['gold'] * 0.10 * swell)[..., None] * out
+    # v7: the line lights up as the narrator reads it: a warm sweep runs across the words in step with the voice
+    if tl['vo_at'][i] is not None:
+        a_, b_ = tl['speech'][i]; v0 = tl['vo_at'][i] + a_ - S[i]; v1 = tl['vo_at'][i] + b_ - S[i]
+        if v0 - 0.2 < t < v1 + 0.6:
+            tm = d.get('textmask')
+            if tm is None:
+                hsv = cv2.cvtColor(np.clip(d['E'], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
+                tm = np.zeros(hsv.shape[:2], np.float32)
+                y0b, y1b = ST + int(0.635 * 1350), ST + int(0.83 * 1350)
+                sub = hsv[y0b:y1b, SL:SL + 760]
+                tm[y0b:y1b, SL:SL + 760] = ((sub[..., 2] > 150) & (sub[..., 1] < 70)).astype(np.float32)
+                tm = cv2.GaussianBlur(tm, (0, 0), 1.2); d['textmask'] = tm
+                xs = np.where(tm.max(0) > 0.3)[0]; d['textx'] = (xs.min(), xs.max()) if len(xs) else (SL, SL + 700)
+            xa, xb = d['textx']; prog = (t - v0) / max(0.3, v1 - v0)
+            cx = xa + (xb - xa) * prog
+            xx = np.arange(tm.shape[1], dtype=np.float32)
+            sweep = np.exp(-((xx - cx) / 70.0) ** 2) * 0.55 + np.clip((cx - xx) / 400.0, 0, 1) * 0.0
+            fade = min(1.0, (v1 + 0.6 - t) / 0.6)
+            out = out + (tm * sweep[None, :] * fade)[..., None] * np.array([60, 120, 160], np.float32)
+    # v7: light travels through the webs on the beat, in rings from the hub
+    if (i == 7 and t > (tl['vo_at'][7] + tl['speech'][7][1] - S[7])) or i == 8:
+        hub = (SPIDER[i][0] + SL, SPIDER[i][1] + ST)
+        rr = d.get('hubr')
+        if rr is None:
+            yy, xx = np.mgrid[0:PH, 0:PW].astype(np.float32); rr = np.hypot(xx - hub[0], yy - hub[1]); d['hubr'] = rr
+            hsv = cv2.cvtColor(np.clip(d['E'], 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
+            web = cv2.inRange(hsv, np.array([8, 40, 60]), np.array([34, 255, 255])).astype(np.float32) / 255
+            d['webm'] = web * (rr > 70) * (1 - band_cache())
+        per = 2 * tl['beat']; phase = ((S[i] + t - GRID_T0) % per) / per
+        ring = sum(np.exp(-((rr - (phase + k) * 520.0) / 26.0) ** 2) for k in range(0, 2))
+        out = out + (d['webm'] * ring * 0.9)[..., None] * np.array([80, 170, 255], np.float32)
     if i == 8:                                         # DAWN: the light grows through the door
         out = dawn(out, d, t / D[8], (589 + SL, 702 + ST), 0.15, 0.55)
     if i == 9:
