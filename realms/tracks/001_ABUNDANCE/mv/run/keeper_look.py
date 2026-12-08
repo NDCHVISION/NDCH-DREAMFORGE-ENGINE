@@ -22,8 +22,8 @@ HIDE = ROOT / 'freq/circuit/keeper_hide.json'
 
 PALETTE = {                     # lit colour of each part (sRGB); the texture's value pattern rides on top
     'skin': (104, 62, 40),      # deep brown, warm undertone (red-brown shade, never grey)
-    'jacket': (112, 56, 38),    # rust, a shade under #9A4A2A so it reads canvas, not signal red
-    'trousers': (96, 102, 66),  # olive
+    'jacket': (104, 60, 42),      # weathered rust-brown canvas    # rust, a shade under #9A4A2A so it reads canvas, not signal red
+    'trousers': (72, 74, 54),     # olive drab, worn  # olive
     'boots': (74, 48, 34),      # brown #4A3022
     'cap': (62, 40, 28),        # deep brown #3E281C
     'shirt': (238, 232, 218),   # cream, where the texture shows a light collar or cuff
@@ -75,15 +75,15 @@ def main():
     def paint(mask, key, gain=0.9):
         if not mask.any(): return
         m = lum[mask].mean() or 1e-3
-        shade = np.clip((lum / m) ** gain, 0.55, 1.35)                  # keep the folds, seams and features
+        shade = np.clip((lum / m) ** gain, 0.45, 1.5)                  # keep the folds, seams and features
         col = np.array(PALETTE[key], np.float32) / 255.0
         out[mask] = (col[None, :] * shade[mask][:, None])
     L = {k: np.asarray(v) > 127 for k, v in labels.items()}
     paint(L['head'] & skinny, 'skin', 0.7); paint(L['hand'] & skinny, 'skin', 0.7)
     paint(L['head'] & ~skinny, 'cap'); paint(L['hand'] & ~skinny, 'boots')
     light = lum > 0.55
-    paint(L['jacket'] & ~skinny & ~light, 'jacket'); paint(L['jacket'] & light & ~skinny, 'shirt', 0.4); paint(L['jacket'] & skinny, 'skin', 0.7)
-    paint(L['trousers'], 'trousers'); paint(L['boots'], 'boots')
+    paint(L['jacket'] & ~skinny & ~light, 'jacket', 1.15); paint(L['jacket'] & light & ~skinny, 'shirt', 0.4); paint(L['jacket'] & skinny, 'skin', 0.7)
+    paint(L['trousers'], 'trousers', 1.1); paint(L['boots'], 'boots', 1.1)
     Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(OUT)
     HIDE.write_text(json.dumps(hidden_triangles(j, binb, joints)))
     print(OUT, {k: int(v.sum()) for k, v in L.items()}, 'skin texels', int(skinny.sum()))
