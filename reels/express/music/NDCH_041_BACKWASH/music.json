@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_041_BACKWASH",
-  "recorded_at": "2026-12-08T05:26:03.998Z",
-  "run_id": "47992306268",
+  "recorded_at": "2026-12-08T08:21:56.443Z",
+  "run_id": "48016451705",
   "source": "suno",
   "suno_prompt": {
     "style": "Dark psychedelic cinematic instrumental, 62 BPM, E Phrygian. Opens immediately on huge low frame drums hit like waves against stone, a long hiss of reversed cymbal after each, over a deep bowed-bass drone, no intro build. Around 0:06 a warped tape organ enters, slowly detuning and re-tuning, doubled by a ring-modulated echo that multiplies each phrase into overlapping copies. Around 0:15 the drums answer each other in two layers that collide off the beat. Around 0:25 everything drops to the drone and one sustained low organ note. Around 0:37 the drums return as one steady pulse, the echoes fall away, and the organ resolves to the root. Ends on the drone and one distant drum hit so it loops seamlessly. Heavy, hypnotic, grounded, restrained.",
@@ -15,10 +15,10 @@
     "source_name": "backwash_bed_b_take1",
     "window_start_seconds": 0,
     "window_end_seconds": 45,
-    "score": 0.755,
+    "score": 0.753,
     "confidence": 0.886,
     "reasons": [
-      "Highest overall score: 0.755 across 4 evaluated tracks",
+      "Highest overall score: 0.753 across 4 evaluated tracks",
       "Strong hook section — low, stable, sparse",
       "Good build arc — positive slope with variation",
       "Pivot section has identifiable dynamic event",
@@ -43,14 +43,14 @@
     {
       "name": "backwash_bed_a_take2",
       "rank": 3,
-      "best_window_start_seconds": 10,
-      "score": 0.684
+      "best_window_start_seconds": 12,
+      "score": 0.674
     },
     {
       "name": "backwash_bed_a_take1",
       "rank": 4,
-      "best_window_start_seconds": 1,
-      "score": 0.626
+      "best_window_start_seconds": 5,
+      "score": 0.621
     }
   ]
 }
