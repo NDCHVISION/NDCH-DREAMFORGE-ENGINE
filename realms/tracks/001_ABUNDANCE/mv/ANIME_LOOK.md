@@ -137,3 +137,26 @@ and the test pass section 6.
   colour patches, warm daylight)
 - RESEARCH.md and SOURCES.md for 001 (Dec 3, project files `realms/_reference/001_abundance/`): Oga backgrounds,
   Shinkai light and rain, Hosoda character, Arcane detail on touched surfaces, Spider-Verse on glow, *Soul* on dark skin.
+
+## 8. Look pass 1 (Dec 7): what is in the scene now
+
+The keeper stays Alex (one REALMS protagonist with 002B, all 14 moves bound), recoloured to this brief's palette by
+`run/keeper_look.py`. It writes `freq/circuit/keeper_look.png` from `keeper.glb` (git-ignored: it is derived from
+Mixamo's texture). The result is deep brown skin with a warm sheen, a rust work jacket (the one accent), olive trousers,
+brown boots and a deep brown cap.
+
+| §5 fix | Status |
+| --- | --- |
+| 1 Bar shadows | Done. The sun casts hard PCF shadows. The glazing bars are real thin iron, so the lattice falls across the brick, the staging and him. The frustum follows him into the field. |
+| 2 Two-tone ramp | Done. The ramp is a hard shade/lit threshold. The shade colour is set by a warm cream/brown hemisphere light and the grade. |
+| 3 Brown linework | Done. Ink is #3E281C everywhere, and the keeper's outline is brown too. |
+| 4 Glass | Done. Cream haze by day, a sun-side edge highlight on the bars, warm bar colour, and faint lead lines. |
+| 5 Interior | Done. Two-tier slatted staging replaces the boxes, with terracotta pots in two or three sizes, leafy pot plants, pots along the walls, and a chair and crate by the west door. |
+| 6 Brick floor | Done. Running bond in warm brown-reds, worn down the aisle, with moss in the joints by the staging. The wing is bricked too. |
+| 7 Plants | Done. Heart-to-lance leaves (six per stem) and sunflowers with a dark disc and two rings of overlapping petals. |
+| 8 Sky | Done. Painted cumulus in two tones with lit tops and warm undersides. Rain-blue pre-dawn, cream horizon, dusty blue overhead. |
+| 9 Ground | Partly done. Grass in two greens with dry gold patches, a warmer stone apron, and rounder tree blobs. The track edges are unchanged. |
+| 10 Grade | Done. Warm brown shadow lift by day, rain-blue shadows before the sun, cream highlight roll-off, lighter vignette, grain, and bloom only on the sun and bulbs. |
+
+Checks: the clipping probe has no hits. In daylight stills the shadow quartile is warm (red > green > blue in every
+daylight still). A 1080×1920 frame takes 0.82 s, so the full 7,159 frames take about 98 minutes on the 2-core render box.
