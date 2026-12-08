@@ -116,6 +116,20 @@ behind each move. A missing move falls back to walk or idle; with no keeper file
 - **Framing:** shots aim at his hips (`heroBody`, `heroHead`), not his root. The clockwork shots (`crank`, `falter`)
   are wide enough to hold him kneeling.
 
+## Production pass (2026-12-07)
+
+- **Ink lines.** A depth and view-normal prepass feeds a Sobel-style line pass (the Moebius and manga-rendering method):
+  creases and overlaps an animator would ink (stair treads, door frames, gallery and roof edges, rocks, ridgelines),
+  on top of the hull outlines. Line weight scales with frame height, lines fade with distance, and open sky, water,
+  rain, beams and glass are left out. FXAA runs last.
+- **Motion on ones.** The figure animates every frame (it was on twos).
+- **No snaps.** `heroDayBlend` crossfades poses over 0.4 s at every change of move, and eases his facing and footing
+  over 0.8 s, except where the change lands on a camera cut. Routes turn into corners instead of snapping, the
+  woods path spreads ground steps over 1.8 m, and routes settle into idle with an eased weight.
+  Check: every bone's frame-to-frame jump at 24 fps; nothing over 0.3 m inside a shot.
+- **Lens shot (3:55.7–4:07.7)** is now over his shoulder from his side of the lens, with the ship beyond.
+- **Beam rain** is thin tapered streaks (it was hard 2 m blocks).
+
 ## Render
 
 Preview (review only): 540×960 at 8 fps, 0.18 s a frame on two cores, about 7 minutes for the whole song. The plates
