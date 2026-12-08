@@ -6,3 +6,5 @@ in/
 *.fbx
 *.mp4
 *.wav
+# derived from the Mixamo keeper texture (realms/tracks/001_ABUNDANCE/mv/run/keeper_look.py); not redistributable
+keeper_look.png
