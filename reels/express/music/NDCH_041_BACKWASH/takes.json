@@ -3,9 +3,24 @@
   "about": "Every Suno take made for this reel, kept so prompts and results can be compared and unused takes reused.",
   "prompt_file": "PROMPT.md",
   "takes": [
-    { "title": "BACKWASH - The Force Comes Home", "suno_file": "BACKWASH_-_The_Force_Comes_Home.wav", "status": "chosen", "rank": 1,
-      "note": "Chosen by the creator in Suno (2026-12-08) from six v6 takes; 203.8 s, 48 kHz WAV converted to 320 kbps MP3 for candidates/.", "duration_seconds": 203.8 },
-    { "title": "BACKWASH - The Force Comes Home", "status": "unused", "note": "Other five takes of the same prompt (covers: purple stone wall x2, forest monolith x2, flooded stone arch x2 minus the winner; lengths 3:34, 3:24, 3:33, 2:30, 3:13, 3:15 across all six). Kept in the creator's Suno library, not downloaded." },
-    { "title": "backwash_bed_a/b take1/2", "source": "ACE-Step (free lane)", "status": "stand-in", "note": "Carried the first renders before the Suno take; removed from candidates/ 2026-12-08." }
+    {
+      "title": "BACKWASH - The Force Comes Home",
+      "suno_file": "BACKWASH_-_The_Force_Comes_Home.wav",
+      "status": "chosen",
+      "rank": 1,
+      "note": "Chosen by the creator in Suno (2026-12-08) from six v6 takes; 203.8 s, 48 kHz WAV converted to 320 kbps MP3 for candidates/. 2026-12-08 (owner OK): candidates/ cut to 1:42.5-2:32.5 so the song's drop (about 2:08) lands under the reel's valley (~0:25) and its return (about 2:20) under 'So hold' (~0:37); the first auto-picked window (0:07-0:52) only built steadily.",
+      "duration_seconds": 203.8
+    },
+    {
+      "title": "BACKWASH - The Force Comes Home",
+      "status": "unused",
+      "note": "Other five takes of the same prompt (covers: purple stone wall x2, forest monolith x2, flooded stone arch x2 minus the winner; lengths 3:34, 3:24, 3:33, 2:30, 3:13, 3:15 across all six). Kept in the creator's Suno library, not downloaded."
+    },
+    {
+      "title": "backwash_bed_a/b take1/2",
+      "source": "ACE-Step (free lane)",
+      "status": "stand-in",
+      "note": "Carried the first renders before the Suno take; removed from candidates/ 2026-12-08."
+    }
   ]
 }
