@@ -196,7 +196,7 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
         rx, ry = rotate(px_, py_, rig[0], rig[1])
         rx = rx.astype(np.float32); ry = ry.astype(np.float32)
         a = cv2.remap(d['Sa'], rx, ry, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
-        sp = cv2.remap(d['S'], rx, ry, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        sp = cv2.remap(d['S'], rx, ry, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
         sh = cv2.GaussianBlur(a, (0, 0), 14 * cam.z)
         sh = np.roll(np.roll(sh, int(14 * cam.z), 0), int(10 * cam.z), 1)      # a soft contact shadow on the bark
         img = img * (1 - 0.38 * sh[..., None])
@@ -297,14 +297,21 @@ def sparks(img, cam, t, pts, seed=0, k=1.0):
 _debris = np.random.default_rng(33).uniform(0, 1, (60, 4))
 
 
+_CHIP = (22, 38, 62)      # dark warm bark (BGR)
+
+
 def debris(img, t, k=1.0):
-    """bark fragments rushing up past the camera as he falls"""
+    """bark fragments rushing up past the camera as he falls: warm bark, motion-streaked, never hard black ovals"""
+    lay = np.zeros((H, W), np.float32); glints = []
     for x, y, s, p in _debris:
         px = x * W + 20 * math.sin(t * 3 + p * 6)
         py = (y * H - t * (700 + 900 * s)) % (H + 200) - 100
         r = 2 + 4 * s
-        cv2.ellipse(img, (int(px), int(py)), (int(r), int(r * (3 + 4 * s))), 0, 0, 360, (14, 16, 22), -1, cv2.LINE_AA)
-        if s > 0.6: img = dot(img, px, py - r, 1.6, GOLD, 50 * k)
+        cv2.ellipse(lay, (int(px), int(py)), (int(r), int(r * (3 + 4 * s))), 0, 0, 360, 1.0, -1, cv2.LINE_AA)
+        if s > 0.6: glints.append((px, py - r))
+    a = cv2.GaussianBlur(lay, (0, 0), sigmaX=1.2, sigmaY=6)[..., None] * 0.7       # chips streak with the fall
+    img = img * (1 - a) + np.array(_CHIP, np.float32) * a
+    for gx, gy in glints: img = dot(img, gx, gy, 1.6, GOLD, 50 * k)
     return img
 
 
