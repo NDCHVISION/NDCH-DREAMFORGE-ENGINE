@@ -1,0 +1,44 @@
+{
+  "_about": "Brand-ad prospects and pitch log. Method: ads/README.md. Validated by ads-prospects.test.ts.",
+  "prospects": [
+    {
+      "brand": "Beardbrand",
+      "site": "https://www.beardbrand.com",
+      "category": "grooming",
+      "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=Beardbrand",
+      "status": "pitched",
+      "angle": "Temple Smoke",
+      "spec_cuts": [
+        "Temple Smoke A: brand film",
+        "Temple Smoke B: 120-day returns"
+      ],
+      "notes": "First spec ad, Dec 2026. Exact pitch date and channel to confirm."
+    },
+    {
+      "brand": "American Giant",
+      "site": "https://www.american-giant.com",
+      "category": "apparel",
+      "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=American%20Giant",
+      "status": "pitched",
+      "angle": "Classic Full Zip",
+      "spec_cuts": ["Classic Full Zip"],
+      "notes": "Fourth spec ad, Dec 2026. Exact pitch date and channel to confirm."
+    },
+    {
+      "brand": "Buck Mason",
+      "site": "https://www.buckmason.com",
+      "category": "apparel",
+      "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=Buck%20Mason",
+      "status": "idea",
+      "notes": "Named as a next pitch after Beardbrand. Status to confirm; run the Ad Library check before the spec."
+    },
+    {
+      "brand": "Proper Cloth",
+      "site": "https://propercloth.com",
+      "category": "apparel",
+      "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=Proper%20Cloth",
+      "status": "idea",
+      "notes": "Named as a next pitch after Beardbrand. Status to confirm; run the Ad Library check before the spec."
+    }
+  ]
+}
