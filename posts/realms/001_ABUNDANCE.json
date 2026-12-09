@@ -57,5 +57,45 @@
     "instagram": "2026-12-09T07:00:00-06:00",
     "tiktok": "2026-12-09T07:00:00-06:00",
     "facebook": "2026-12-09T07:00:00-06:00"
+  },
+  "youtube_uploads": [
+    {
+      "cut": "_youtube (full 4:58, 16:9)",
+      "when": "2026-12-09T07:00:00-06:00",
+      "state": "scheduled",
+      "url": "https://youtu.be/vzefLR3z2Ks",
+      "title": "REALMS 001 | ABUNDANCE · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_horizontal.jpg",
+      "file_note": "Uploaded the 9 Mbps review copy (run/shrink_full.sh output, QC READY otherwise); the owner approved this one exception to the 10 Mbps rule on 2026-12-08 because the CRF 18 master was not on his PC."
+    },
+    {
+      "cut": "_short (3:30.3-4:23.5, 9:16)",
+      "when": "2026-12-09T12:00:00-06:00",
+      "state": "scheduled",
+      "url": "https://youtube.com/shorts/ulrJTTb-b-Q",
+      "title": "REALMS 001 | ABUNDANCE 🌻 #NDCHRealms #ThisIsAbundance #binauralbeats",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "Re-cut 2026-12-08 from the 9 Mbps vertical copy with run/recut_from_vertical.sh (CRF 18, 12 Mbps, -13.8 LUFS, -1.3 dBTP)."
+    },
+    {
+      "cut": "_cut3m (2:27.0-4:58.3, 9:16)",
+      "when": "2026-12-12T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "The exact QC'd release file. Saturday slot: no other YouTube post that day."
+    },
+    {
+      "cut": "_hook (3:42.1-3:58.3, 9:16)",
+      "when": "2026-12-15T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "Re-cut 2026-12-08 from the vertical copy (CRF 18, 11 Mbps, -14.1 LUFS, -1.3 dBTP); opens on 'This is abundance,'. Tuesday slot: no other YouTube post that day."
+    }
+  ],
+  "youtube_rule": "Owner rule (2026-12-08): every REALMS release goes to YouTube in all its cuts: the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover. Each takes a slot that no other YouTube post uses.",
+  "remaster": {
+    "what": "The photoreal / physics rebuild of 001 in THE CIRCUIT (freq/circuit/realms_001.src.html, PRs #403-#420). Released as its own post next to this one, so both can be compared.",
+    "status": "needs the full 1080x1920 24 fps render, release QC, and a new cover (ChatGPT, 9.3+ rating, NDCH logo uploaded by the owner)",
+    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken."
   }
 }
