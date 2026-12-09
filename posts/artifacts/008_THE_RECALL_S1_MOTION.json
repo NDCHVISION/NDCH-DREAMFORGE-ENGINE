@@ -9,7 +9,7 @@
     "tiktok": "2026-12-20T11:00:00-06:00",
     "facebook": "2026-12-20T11:00:00-06:00"
   },
-  "note": "NOT BUILT YET: do not schedule until an upload file is named here. The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Plan: ~25 s, 9:16, code-only motion like ASCENT and RESONANCE MOTION (slow push on each slide, the gold thread drawn between cuts, about 2.5 s a slide so every line reads), bed: Four Notes, Four Phases (library take from 026 INVENTORY, the same sound as the carousel), end card with the official emblem, loop back to the opening. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.",
+  "note": "Upload file: art/recall-s1/render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v8.mp4 (50.4 s, 9:16, H.264 CRF 17, -14.5 LUFS, -3.0 dBTP, seamless loop). Cover: assets/covers/RECALL_S1_cover_vertical.jpg (ChatGPT V5, rated 9.5, official emblem added in code; future RECALL covers are made in the same chat, see assets/covers/the-recall/README.md). The motion reel cut from THE RECALL Season 1's ten slides (007), the second half of RECALL's carousel-first order test. Free pipeline (art/recall-s1/README.md): outpainted 9:16 plates, depth parallax, a tailored transition at every join, Anansi climbing his thread step by step on the beat, the scale rocking on its pivot and the knotted thread trembling (physics rigs in code), plus Wan 2.2 leg motion (free lane), the web laid strand by strand, and a lens finish (gold halation, anamorphic streaks, fine grain). Sound: the reel's own music, Anansesem (The Recall), an Akan storyteller's instrumental made in Suno and chosen by the creator (reels/recall-s1/music/), with the house narrator reading all ten lines. Slot: Sun Dec 20, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.",
   "alt_text": "A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes of black obsidian and gold, ending in a temple doorway at dawn with the line: What story are you carrying forward?",
   "location": {
     "name": "Manhyia Palace",
@@ -39,5 +39,8 @@
       "description": "Sound on.\n\nAll the stories belonged to the sky. He went up anyway.\n\n#NDCH #Anansi #Stoicism",
       "first_comment": "What story are you carrying forward? 💪"
     }
+  },
+  "cover": {
+    "vertical": "assets/covers/RECALL_S1_cover_vertical.jpg"
   }
 }

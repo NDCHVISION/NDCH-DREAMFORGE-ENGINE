@@ -140,3 +140,21 @@ still goes to the owner before anything is generated.
 
 What the builder can't check, review at phone size: the move actually happened in the
 clip, it is one move, and the joins follow it.
+
+## Finishing look (`clip_grade`)
+
+Five clips from three sources (Runway, FLUX/Wan on the free lane, upscales) read as one
+film only when they share a grade. Since 035 BACKWASH a seed can finish each clip in the
+engine, before transitions and captions (`lib/clip-grade.ts`):
+
+```json
+"clip_grade": {
+  "1": { "look": "ndch_gold", "grain": 0.6, "sharpen": 0.25, "vignette": true },
+  "2": { "look": "ndch_gold", "echo": 1, "echo_top": 0.5, "grain": 0.7, "sharpen": 0.55, "vignette": true }
+}
+```
+
+- `look: "ndch_gold"`: the house grade (deep blacks, no green in the shadows, gold highlights). Put it on every clip.
+- `echo` 0-1: the psychedelic multiple exposure. Bright crests, spray and light double upward with red/blue fringes; dark areas stay clean. Image and video models would not draw this (035: Runway gen4 image, FLUX and Wan all ignored it), so it is made here, for free.
+- `echo_top` 0.2-1: keeps the echo in the top part of the frame so a figure lower down stays solid (035: the waves multiply, the man does not).
+- `grain`, `sharpen` (use about 0.55 on upscaled free-lane clips), `vignette`.

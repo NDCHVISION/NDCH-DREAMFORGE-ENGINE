@@ -1,7 +1,7 @@
-reels/express/seeds/NDCH_039_HEARTWOOD.json
+reels/express/seeds/NDCH_041_BACKWASH.json
 auto
+r2
 
+1
 
-
-
-HEARTWOOD 033 pacing pass: sections 0/5/16/26/36/43 (cuts the 2 s hold after the hook and 2 s of the 3.5 s hold after "It grows around it"), quicker gold fade-in on the opening; all clips from cache, no Runway spend
+render note: clip 2 radial echo

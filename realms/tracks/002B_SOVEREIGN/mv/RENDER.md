@@ -1,6 +1,12 @@
 # REALMS 002B · SOVEREIGN: render inputs
 
-Nothing is rendered yet. This folder holds everything the full render reads, built and measured on 2026-12-06.
+**Rendered 2026-12-07 (production pass, PR #407).** Plates: 1920×1080 and 1080×1920, 24 fps, 10,194 frames each, from
+`realms_002B.html` after `qc_circuit.mjs` passed (`freq/circuit/qc/realms_002B.qc.json`). RealmsMV masters at CRF 12,
+muxed with the mix below (SHA-256 `c16677e8…`). `npm run realms:qc`: every video and audio check passes; NOT READY only
+for the missing covers, plus three review items (76 sheet words never sung, one line crossing the end of `_cut3m` and of
+`_hook`). Reports: `../qc/`. The five MP4s go on the draft release `realms-002B`, never in git (the rendering session could not create releases; the owner attaches them).
+
+This folder holds everything the full render reads, built and measured on 2026-12-06.
 
 ## Inputs (this folder)
 

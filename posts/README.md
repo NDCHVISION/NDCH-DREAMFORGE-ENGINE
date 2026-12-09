@@ -26,6 +26,8 @@ npm run posts -- freq 001        # an NDCH FREQ track
 
 `status` is `draft`, `scheduled` or `posted`; update it as the reel goes out.
 
+**Schedule the night before (owner's rule, Dec 7, 2026).** Every post is set in each platform's own scheduler the evening before its date, never on the day: day-of posting doesn't happen. A slot that passes unscheduled moves to the next opening on the release calendar. Only the first comments wait for go-live.
+
 ## House format
 
 - **YouTube title:** `<posting> | <TITLE> <emoji> #philosophy #motivation` (max 100 characters). The description opens with the hook line, ends with `<TITLE> · <posting> · NDCH Dreamforge` and six hashtags.

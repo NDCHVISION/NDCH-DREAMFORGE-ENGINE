@@ -2,7 +2,7 @@
   "reel_id": "NDCH_041_BACKWASH",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "035 BACKWASH. Round A: master (clip 0). Round B: clip 1 on the chosen master = face ref. Round C: clips 2-5 on master + face.",
+  "note": "035 BACKWASH. Round A: master v2 approved. Round B: face = clip 1 v1. Round C: clips 2-5 (clip 3 rewritten after round B read as fire, not water).",
   "stills": [
     {
       "clip": 0,
@@ -34,7 +34,7 @@
           "path": "reels/express/stills/refs/NDCH_041_face.jpg"
         }
       ],
-      "prompt": "High aerial 24mm wide shot looking out to sea past the man from @face, warm medium-brown skin,, who stands very small and still on the pierhead at the end of the long black basalt breakwater of @master. Rank after rank of steep waves marches toward him in straight parallel lines, all backlit gold by the low sun on the horizon, and every crest is doubled by fainter mirrored copies like a multiple exposure, so the sea reads as a crowd standing shoulder to shoulder; thin red-and-blue chromatic fringes on the brightest crests. One man only, tiny. Photoreal aerial cinematography, fine grain. No lettering."
+      "prompt": "High aerial 24mm wide shot looking out to sea past the man from @face, warm medium-brown skin,, who stands very small and still on the square pierhead at the end of the paved breakwater of @master, its edges lined with rounded black boulders. Rank after rank of steep waves marches toward him in straight parallel lines, all backlit gold by the low sun on the horizon, and every crest is doubled by fainter mirrored copies like a multiple exposure, so the sea reads as a crowd standing shoulder to shoulder; thin red-and-blue chromatic fringes on the brightest crests. One man only, tiny. Photoreal aerial cinematography, fine grain. No lettering."
     },
     {
       "clip": 3,
@@ -45,7 +45,7 @@
           "path": "reels/express/stills/refs/NDCH_041_master.jpg"
         }
       ],
-      "prompt": "35mm low side view at water level along the vertical wall of the black basalt breakwater of @master, fast shutter: a wave that has just struck the wall is rebounding straight back out and meets the next incoming wave head-on; where the two crests collide a single vertical plume of spray erupts many metres high, backlit by the low sun so every droplet glows gold, with a crimson (#DC143C) core where the sun shines straight through it, and its top fractured into fainter mirrored copies. Wet stone wall on the left of frame, sea on the right. Nobody in frame. Photoreal, frozen droplets, fine grain. No lettering."
+      "prompt": "35mm low angle at water level beside the breakwater of @master, its paved walkway and rounded black boulders running in from the left edge of frame, fast shutter: in the foreground a wave thrown back off the boulders meets the next incoming wave head-on, and where the two crests collide a single column of white water and spray bursts straight up, translucent and backlit by the low sun so every droplet glows gold (#C6A94F), the top of the column fanning into fainter mirrored copies like a multiple exposure. Near-black water, bone (#F5F2EB) foam, dark storm sky. Nobody in frame. Photoreal, frozen droplets, fine grain. No lettering."
     },
     {
       "clip": 4,
@@ -75,7 +75,7 @@
           "path": "reels/express/stills/refs/NDCH_041_face.jpg"
         }
       ],
-      "prompt": "High 24mm wide shot from behind and above: the man from @face, warm medium-brown skin, stands small and planted on the pierhead at the end of the black basalt breakwater of @master, back to the camera. The storm has spent itself: the sea around the breakwater lies flat and glassy, mirroring the gold sky, with faint concentric rings spreading outward from the foot of the wall; far out on the horizon, under the low sun, a new line of dark waves is gathering. One man only, far away. Photoreal, fine grain. No lettering."
+      "prompt": "High 24mm wide shot from behind and above: the man from @face, warm medium-brown skin, stands small and planted on the square pierhead at the end of the paved breakwater of @master, lined with rounded black boulders, back to the camera. The storm has spent itself: the sea around the breakwater lies flat and glassy, mirroring the gold sky, with faint concentric rings spreading outward from the foot of the wall; far out on the horizon, under the low sun, a new line of dark waves is gathering. One man only, far away. Photoreal, fine grain. No lettering."
     }
   ]
 }
