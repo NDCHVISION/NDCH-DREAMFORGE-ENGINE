@@ -1,0 +1,9 @@
+{
+  "_note": "Copy to song005.json once the song lands (songprep writes bpm, bar0, dur and down from the mastered file). Anchors are the treatment's section starts in song seconds; each snaps to the nearest real downbeat. Leave out any anchor to keep the estimate.",
+  "bpm": 119,
+  "bar0": 0.0,
+  "dur": 193.0,
+  "down": [],
+  "anchors": { "crane": 12, "verse1": 20, "wall": 28, "gate": 36, "hook1": 52, "terr": 64, "terr2": 70, "verse2": 76, "inti": 92, "build": 104,
+    "drop": 116, "drop2": 124, "hook3": 132, "turn": 140, "bridge": 148, "final": 164, "outro": 178, "seam": 185 }
+}

@@ -1,0 +1,737 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- FREQ 005 "I Prioritize Myself" on THE CIRCUIT engine: THE HOUR BEFORE ANYONE ELSE (freq/tracks/005_I_PRIORITIZE_MYSELF/TREATMENT.md).
+     One man, one night-to-night day at Machu Picchu. He climbs the stone stair from the Urubamba in the dark and cloud,
+     reaches Inti Punku at blue hour, meets the sun through the gate, trains on the terraces, walks the doorways, stops at
+     the Intihuatana, climbs Huayna Picchu out of the cloud on the drop, stands on the summit, comes down at dusk past the
+     llamas, and crosses the river at night to start the climb again: the last frame is the first.
+     Song time in seconds drives everything. Timing comes from song005.json (songprep); until it exists the treatment's
+     estimates at 119 BPM are used, so stills can be checked before the song lands. Never render plates on the estimates. -->
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { FXAAShader } from 'three/addons/shaders/FXAAShader.js';
+import { setupFX } from './fx.js';
+
+const P = new URLSearchParams(location.search);
+const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+
+// ---------------- time: the song map, or the treatment's estimates ----------------
+const SONG_FILE = await fetch('./song005.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const SONG = { bpm: 119, bar0: 0, dur: 193.0, down: [], ...(SONG_FILE || {}) };
+const ESTIMATED = !SONG_FILE;
+const BEAT = 60 / SONG.bpm, BAR = 4 * BEAT, DUR = SONG.dur;
+const A = { crane: 12, verse1: 20, wall: 28, gate: 36, hook1: 52, terr: 64, terr2: 70, verse2: 76, inti: 92, build: 104,
+  drop: 116, drop2: 124, hook3: 132, turn: 140, bridge: 148, final: 164, outro: 178, seam: 185, ...(SONG.anchors || {}) };
+const snapDown = (s) => { if (!SONG.down || !SONG.down.length) return s; let b = SONG.down[0]; for (const d of SONG.down) if (Math.abs(d - s) < Math.abs(b - s)) b = d; return b; };
+for (const k in A) A[k] = snapDown(A[k]);
+const LOOP0 = A.outro - DUR;            // the closing river crossing is the opening one, a loop earlier (tv < 0)
+const tvOf = (t) => (t >= A.outro ? t - DUR : t);
+// the four montage cuts on the bridge, two bars each
+const MON = [A.bridge, A.bridge + 2 * BAR, A.bridge + 4 * BAR, A.bridge + 6 * BAR, A.final];
+
+let seed = 5005; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const ease = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const lerp = THREE.MathUtils.lerp;
+const seg = (t, t0, t1) => clamp01((t - t0) / (t1 - t0));
+const sstep = (e0, e1, x) => { const k = clamp01((x - e0) / (e1 - e0)); return k * k * (3 - 2 * k); };   // GLSL smoothstep (edges may run either way)
+const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+const NO_LINE = { outlineParameters: { visible: false } };
+const scene = new THREE.Scene();
+
+// ---------------- renderer and materials ----------------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+document.body.appendChild(renderer.domElement);
+const outline = new OutlineEffect(renderer, { defaultThickness: 0.0036, defaultColor: [0.02, 0.018, 0.03], defaultAlpha: 1 });
+function ramp(stops) { const d = new Uint8Array(stops.length * 4); stops.forEach((v, i) => d.set([v, v, v, 255], i * 4));
+  const t = new THREE.DataTexture(d, stops.length, 1); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }
+const RAMP = ramp([22, 76, 156, 255]);
+const toon = (c, extra = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: RAMP, ...extra });
+const noOutline = (m) => { m.userData.outlineParameters = { visible: false }; return m; };
+const canvasTex = (w, h, draw, rep = [1, 1]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+const NOISE = `float h1(float n){ return fract(sin(n)*43758.5453); } float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+  float vn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
+  float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p*=2.03; a*=.5; } return s; }`;
+const softTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.4, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+// Machu Picchu granite: pale grey ashlar and polygonal blocks with dark joints
+const graniteTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#4a4a4c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const cx = rnd() * w, cy = rnd() * h, r = 22 + rnd() * 30; const v = 168 + rnd() * 50; g.fillStyle = `rgb(${v},${v - 2},${v - 8})`; g.beginPath();
+    const n = 5 + Math.floor(rnd() * 3); for (let k = 0; k < n; k++) { const a = k / n * 6.283 + rnd() * 0.5, rr = r * (0.78 + rnd() * 0.25); g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * 0.75); } g.closePath(); g.fill(); }
+  for (let i = 0; i < 5000; i++) { const v = 120 + rnd() * 90; g.fillStyle = `rgba(${v},${v},${v - 6},.25)`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); } }, [1, 1]);
+const ashlarTex = canvasTex(512, 256, (g, w, h) => { g.fillStyle = '#3e3d3f'; g.fillRect(0, 0, w, h);
+  for (let y = 0, row = 0; y < h; y += 32, row++) for (let x = -((row % 2) * 30); x < w; x += 60 + rnd() * 20) { const v = 175 + rnd() * 45; g.fillStyle = `rgb(${v},${v - 3},${v - 10})`; g.fillRect(x + 2, y + 2, 56 + rnd() * 16, 28); }
+  for (let i = 0; i < 3000; i++) { const v = 120 + rnd() * 90; g.fillStyle = `rgba(${v},${v},${v - 6},.2)`; g.fillRect(rnd() * w, rnd() * h, 1, 1); } }, [1, 1]);
+const grassTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5d7a3e'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 6000; i++) { const v = rnd(); g.fillStyle = `rgba(${60 + v * 60},${100 + v * 60},${40 + v * 25},.45)`; g.fillRect(rnd() * w, rnd() * h, 1, 2 + rnd() * 3); } }, [1, 1]);
+const granite = (rep = [1, 1], col = 0xd6d4ce) => { const t = graniteTex.clone(); t.repeat.set(...rep); t.needsUpdate = true; return toon(col, { map: t }); };
+const ashlar = (rep = [1, 1], col = 0xd8d6d0) => { const t = ashlarTex.clone(); t.repeat.set(...rep); t.needsUpdate = true; return toon(col, { map: t }); };
+const grassMat = (rep = [1, 1]) => { const t = grassTex.clone(); t.repeat.set(...rep); t.needsUpdate = true; return toon(0xc8e0a8, { map: t }); };
+
+// ================= THE LAND: one ridge between two peaks, the gorge on both sides =================
+// Compressed but true to the site: the citadel on the saddle (y 0), Huayna Picchu north (-z), Machu Picchu Mountain
+// south (+z), the Sun Gate on the spur to the south-east, the agricultural terraces stepping down the east flank,
+// the Urubamba in the gorge to the west. 1 unit = 1 m.
+const GORGE = -175, RIVER_Y = -171, DECK_Y = -168;
+const riverX = (z) => -147 + 14 * Math.sin(z * 0.012);
+const HU = V3(0, 0, -150), MPM = V3(60, 0, 330), GATE_C2 = new THREE.Vector2(150, 130);
+const huay = (x, z) => { const d = Math.hypot(x - HU.x, z - HU.z); const h = 105 * Math.pow(Math.max(0, 1 - d / 95), 1.6); return h > 56 ? 56 + (h - 56) * 0.25 : h; }; // sugarloaf, flat-topped summit
+const mpm = (x, z) => { const d = Math.hypot(x - MPM.x, z - MPM.z); return 260 * Math.pow(Math.max(0, 1 - d / 260), 1.4); };
+const RD = new THREE.Vector2(60, 480).normalize();
+function H0(x, z) {
+  const r = Math.abs((x - 0) * RD.y - (z + 150) * RD.x);                 // distance from the ridge line Huayna -> Machu Picchu Mountain
+  let h = GORGE + (0 - GORGE) * Math.exp(-(r / 105) * (r / 105));
+  const p = sstep(62, 40, Math.hypot(x * 0.9, z * 1.0)); h = lerp(h, 0, p);   // the saddle: the citadel's level ground
+  h += huay(x, z) + mpm(x, z);
+  const dg = Math.hypot(x - GATE_C2.x, z - GATE_C2.y); h += 172 * Math.exp(-(dg / 64) * (dg / 64));   // the Sun Gate spur
+  const rd = Math.abs(x - riverX(z)); h = lerp(-178, h, sstep(8, 30, rd)); // the river cut
+  return h;
+}
+// ---------------- the routes he takes (x, z); heights come from the ground, smoothed along the route (M4) ----------------
+class Route {
+  constructor(pts, yFn) { this.c = new THREE.CatmullRomCurve3(pts.map(([x, z]) => V3(x, 0, z)), false, 'centripetal', 0.5); this.L = this.c.getLength(); this.yFn = yFn || null; }
+  xz(s) { return this.c.getPointAt(clamp01(s / this.L)); }
+  y(s) { if (this.yFn) return this.yFn(this.xz(s), s); let y = 0; for (const o of [-0.9, -0.45, 0, 0.45, 0.9]) { const q = this.xz(s + o); y += H0(q.x, q.z) / 5; } return y; }
+  at(s) { const p = this.xz(s); p.y = this.y(s); return p; }
+  heading(s) { const d = this.xz(s + 0.6).sub(this.xz(s - 0.6)); return Math.atan2(d.x, d.z); }   // M3: look along the route either side
+}
+// terrace treads: tread 0 is the saddle's edge, treads 1..9 step down the east flank, 3.2 m deep, 2.4 m apart
+const TREAD_N = 9, TREAD_D = 3.2, TREAD_R = 2.4, TREAD_X0 = 65.2, TERR_Z = [-56, 56];
+const treadX0 = (i) => (i === 0 ? 46 : TREAD_X0 + TREAD_D * (i - 1)), treadX1 = (i) => TREAD_X0 + TREAD_D * i, treadY = (i) => -TREAD_R * i;
+const treadMid = (i) => (i === 0 ? 56 : TREAD_X0 + TREAD_D * (i - 0.5));
+function terraceY(x, z) { if (z < TERR_Z[0] || z > TERR_Z[1] || x < 46 || x > treadX1(TREAD_N)) return -1e9; const i = x < TREAD_X0 ? 0 : Math.min(TREAD_N, Math.floor((x - TREAD_X0) / TREAD_D) + 1); return treadY(i); }
+// the stone stair up from the river: across the footbridge, then switchbacks in the cloud
+const BRIDGE_Z = 40, BRIDGE_X1 = riverX(BRIDGE_Z) + 14;
+const R_RIVER = new Route([[riverX(BRIDGE_Z) + 3.5, BRIDGE_Z], [BRIDGE_X1, BRIDGE_Z], [-112, 45], [-100.5, 50.5], [-108, 58], [-122, 64], [-110, 72]],
+  (p, s) => { let y = 0; for (const o of [-0.9, -0.45, 0, 0.45, 0.9]) { const q = R_RIVER.xz(s + o); y += H0(q.x, q.z) / 5; } return Math.max(DECK_Y, y); });
+const WALL_S = 52;   // where the high step is: he plants a palm on the mortarless wall to take it (verse 1)
+// the Sun Gate and the trail down from it
+const GATE = V3(GATE_C2.x, 0, GATE_C2.y); GATE.y = H0(GATE.x, GATE.z);
+const DIRG = V3(-GATE.x, 0, -GATE.z).normalize();                          // from the gate toward the citadel
+const gp = (k, side = 0) => { const s = V3(-DIRG.z, 0, DIRG.x); return [GATE.x + DIRG.x * k + s.x * side, GATE.z + DIRG.z * k + s.z * side]; };
+const R_GATE = new Route([gp(-11), gp(-5), gp(0), gp(4.5)]);
+const R_TRAIL = new Route([gp(4.5), gp(11, 1.5), gp(18, -1), gp(25, 1), gp(32, 0)]);
+// the terraces: sprints along the treads; the stair that cuts down across them; the dusk tread
+const treadRoute = (i, z0, z1) => new Route([[treadMid(i), z0], [treadMid(i) + 0.15, (z0 + z1) / 2], [treadMid(i), z1]], () => treadY(i) + 0.02);
+const R_TERR1 = treadRoute(2, -32, -11), R_TERR2 = treadRoute(4, -11, 10), R_MON2 = treadRoute(6, -24, -10), R_DUSK = treadRoute(8, 16, -28);
+const TSTAIR_Z = 46;
+const tstairY = (x) => (x < TREAD_X0 ? 0 : -TREAD_R * clamp((x - TREAD_X0) / TREAD_D + 0.5, 0, TREAD_N));
+const R_MON4 = new Route([[60, TSTAIR_Z], [68, TSTAIR_Z], [77, TSTAIR_Z]], (p) => tstairY(p.x) + 0.02);
+// the doorways: a straight run of trapezoid doors on one axis, one door a bar at his walking pace
+const DOOR_Z = 25, DOOR_N = 8, DOOR_DX = 1.55 * BAR, DOOR_X0 = -39;
+const R_DOORS = new Route([[-42, DOOR_Z], [-30, DOOR_Z + 0.01], [-17.2, DOOR_Z]], () => 0.02);
+const R_MON3 = new Route([[-17.5, DOOR_Z], [-22.5, DOOR_Z - 0.01], [-27.5, DOOR_Z]], () => 0.02);
+// the Intihuatana on its stepped mound
+const INTI = V3(-20, 4.0, -18);
+const R_INTI = new Route([[-20, -8.2], [-20, -11], [-20, -14.4]], (p) => 4.0 * ease(seg(-p.z, 9.0, 14.0)) + 0.02);
+// Huayna Picchu: the lower stair from the saddle, and the upper stair that winds round the peak above the cloud
+const R_HLOW = new Route([[-2, -58], [-3, -66], [1, -72], [4, -75]]);
+const spiral = (a0, a1, r0, r1, n = 10) => { const o = []; for (let i = 0; i <= n; i++) { const k = i / n, a = lerp(a0, a1, k), r = lerp(r0, r1, k); o.push([HU.x + Math.sin(a) * r, HU.z + Math.cos(a) * r]); } return o; };
+const R_HUP = new Route(spiral(-0.3, 0.25, 40, 27));
+const R_HDOWN = new Route(spiral(0.25, -0.3, 27, 40));
+const SUMMIT = R_HUP.at(R_HUP.L);
+const ROUTES = [R_RIVER, R_GATE, R_TRAIL, R_TERR1, R_TERR2, R_MON2, R_MON4, R_DUSK, R_DOORS, R_MON3, R_INTI, R_HLOW, R_HUP];
+
+// the ground he stands on, and the ground a camera must stay above
+function surfY(x, z) { let y = H0(x, z); y = Math.max(y, terraceY(x, z)); if (Math.abs(z - TSTAIR_Z) < 1.2 && x > 60 && x < 96) y = Math.max(y, tstairY(x));
+  if (Math.abs(x - INTI.x) < 9 && Math.abs(z - INTI.z) < 9) y = Math.max(y, 4.0 * (1 - Math.max(Math.abs(x - INTI.x), Math.abs(z - INTI.z)) / 9) * 1.3);
+  return y; }
+
+// ---------------- terrain mesh: carved to the routes so his feet meet the ground ----------------
+const routeSamples = []; for (const R of [R_RIVER, R_GATE, R_TRAIL, R_HLOW, R_HUP]) for (let s = 0; s <= R.L; s += 1) { const p = R.at(s); routeSamples.push(p); }
+const CELL = 8, grid = new Map(); for (const p of routeSamples) { const k = `${Math.floor(p.x / CELL)},${Math.floor(p.z / CELL)}`; if (!grid.has(k)) grid.set(k, []); grid.get(k).push(p); }
+function carve(x, z, h) { const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL); let best = null, bd = 1e9;
+  for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const L = grid.get(`${cx + i},${cz + j}`); if (!L) continue; for (const p of L) { const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = p; } } }
+  if (!best || bd > 12 || Math.abs(best.y - h) > 6) return h; return lerp(best.y - 0.06, h, sstep(2.2, 12, bd)); }
+const TER_C = { x: -10, z: 60 }, TER_S = 1500, TER_N = 300;
+const terrainGeo = new THREE.PlaneGeometry(TER_S, TER_S, TER_N, TER_N); terrainGeo.rotateX(-Math.PI / 2);
+{ const pos = terrainGeo.attributes.position, col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i) + TER_C.x, z = pos.getZ(i) + TER_C.z; const h = carve(x, z, H0(x, z)); pos.setXYZ(i, x, h - 0.02, z); }
+  terrainGeo.computeVertexNormals(); const nrm = terrainGeo.attributes.normal;
+  for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), ny = nrm.getY(i); const x = pos.getX(i), z = pos.getZ(i);
+    let c; if (ny < 0.55) c = [0.42, 0.42, 0.40];                                   // cliff: bare granite
+    else if (y > -3 && Math.hypot(x * 0.9, z) < 58) c = [0.46, 0.62, 0.30];           // the citadel's lawns
+    else if (y < RIVER_Y - 2) c = [0.30, 0.29, 0.26];                               // river stones
+    else c = [0.16 + 0.04 * Math.sin(x * 0.11), 0.30 + 0.05 * Math.sin(z * 0.07), 0.17];  // cloud forest floor
+    col.set(c, i * 3); }
+  terrainGeo.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+const terrain = new THREE.Mesh(terrainGeo, noOutline(toon(0xffffff, { vertexColors: true }))); scene.add(terrain);
+
+// ---------------- the Urubamba: white water in the gorge, cel-banded, flowing north ----------------
+const water = new THREE.Mesh((() => { const g = new THREE.PlaneGeometry(22, 1000, 8, 400); g.rotateX(-Math.PI / 2); const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const z = p.getZ(i) + 60; p.setXYZ(i, riverX(z) + p.getX(i), RIVER_Y, z); } return g; })(),
+  new THREE.ShaderMaterial({ fog: false, userData: { noInk: true, ...NO_LINE }, uniforms: { uT: { value: 0 }, uDeep: { value: new THREE.Color(0x1c2a3a) }, uFoam: { value: new THREE.Color(0xd8e4ee) } },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: NOISE + `uniform float uT; uniform vec3 uDeep, uFoam; varying vec3 vW;
+      void main(){ vec2 q = vec2(vW.x * .35, vW.z * .06 - uT * 1.6); float n = fbm(q) + .35 * fbm(q * 3.1 + 7.);
+        float foam = step(.78, n);                                    // white water: crisp cel streaks, no soft gradient
+        vec3 c = mix(uDeep, uFoam, foam * .9); c = mix(c, uDeep * 1.4, step(.55, n) * (1. - foam) * .5);
+        gl_FragColor = vec4(c, 1.); }` }));
+scene.add(water);
+// the footbridge: a plank deck slung between stone abutments, rope rails
+{ const L = 28, x0 = riverX(BRIDGE_Z) - 14; const deck = new THREE.Mesh(new THREE.BoxGeometry(L, 0.22, 1.7), toon(0x4a3626)); deck.position.set(x0 + L / 2, DECK_Y - 0.11, BRIDGE_Z); scene.add(deck);
+  for (const sz of [-0.85, 0.85]) { const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, L, 6), toon(0x2a1e14)); rope.rotation.z = Math.PI / 2; rope.position.set(x0 + L / 2, DECK_Y + 1.0, BRIDGE_Z + sz); scene.add(rope);
+    for (let k = 0; k <= 8; k++) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.05, 0.12), toon(0x2a1e14)); post.position.set(x0 + k * L / 8, DECK_Y + 0.5, BRIDGE_Z + sz); scene.add(post); } }
+  for (const ax of [x0 - 2, x0 + L + 2]) { const ab = new THREE.Mesh(new THREE.BoxGeometry(5, 8, 4), granite([2, 3])); ab.position.set(ax, DECK_Y - 4.05, BRIDGE_Z); scene.add(ab); } }
+
+// ---------------- stairs: granite steps laid on the routes, each reaching down to the ground ----------------
+function stairOn(R, s0, s1, w = 1.4, run = 0.42) {
+  const list = []; for (let s = s0; s < s1; s += run) { const p = R.at(s), h = R.heading(s); const g = Math.min(H0(p.x, p.z), p.y); list.push([p, h, Math.max(0.32, p.y - g + 0.4)]); }
+  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), granite([0.4, 0.4], 0xcfcdc6), list.length); im.userData.outlineParameters = { thickness: 0.0022 };
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  list.forEach(([p, h, hh], i) => { q.setFromAxisAngle(V3(0, 1, 0), h); m.compose(V3(p.x, p.y - hh / 2 - 0.02, p.z), q, V3(w, hh, run + 0.02)); im.setMatrixAt(i, m); });
+  scene.add(im); return im; }
+const riverStairFrom = (() => { for (let s = 0; s < R_RIVER.L; s += 0.25) { const p = R_RIVER.xz(s); if (p.x > BRIDGE_X1 + 0.5) return s; } return 0; })();
+stairOn(R_RIVER, riverStairFrom, R_RIVER.L + 6);
+stairOn(R_HLOW, 0, R_HLOW.L + 4, 1.2); stairOn(R_HUP, -2, R_HUP.L, 1.1, 0.38); stairOn(R_INTI, 0, R_INTI.L, 2.2, 0.4); stairOn(R_MON4, 0, R_MON4.L + 18, 1.6, 0.4);
+// mortarless retaining walls on the uphill side of the river stair; a tall course at the high step he takes with a hand
+{ const wm = granite([1, 0.6], 0xc4c2bb);
+  for (let s = riverStairFrom + 2; s < R_RIVER.L; s += 2.6) { const p = R_RIVER.at(s), h = R_RIVER.heading(s); const left = V3(Math.cos(h), 0, -Math.sin(h));
+    const tall = Math.abs(s - WALL_S) < 1.4, hh = tall ? 2.1 : 1.1 + 0.3 * Math.sin(s); const b = new THREE.Mesh(new THREE.BoxGeometry(2.5, hh + 2, 0.8), wm);
+    b.position.copy(p).add(left.multiplyScalar(1.15)); b.position.y = p.y + hh / 2 - 1; b.rotation.y = h + Math.PI / 2; scene.add(b); } }
+
+// ---------------- trapezoid doorways (Inca): a wall with a door narrower at the lintel than at the sill ----------------
+function doorWallGeo(w, h, thick, ow0, ow1, oh, off = 0) {
+  const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h); s.lineTo(-w / 2, h); s.lineTo(-w / 2, 0);
+  const hole = new THREE.Path(); hole.moveTo(off - ow0 / 2, 0.001); hole.lineTo(off + ow0 / 2, 0.001); hole.lineTo(off + ow1 / 2, oh); hole.lineTo(off - ow1 / 2, oh); hole.lineTo(off - ow0 / 2, 0.001); s.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: false }); g.translate(0, 0, -thick / 2);
+  const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.25, uv.getY(i) * 0.25); return g; }
+function gableGeo(w, h, thick) { const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.lineTo(-w / 2, 0);
+  const g = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: false }); g.translate(0, 0, -thick / 2); return g; }
+const wallMat = ashlar([1, 1], 0xd9d7d0), thatchMat = toon(0x4a3a22);
+// a roofless (or thatched) house: four granite walls, a trapezoid door in the front, gables on the ends
+function house(x, z, w, d, rot, roof) {
+  const g = new THREE.Group(); const hw = 2.9, th = 0.62; const y = H0(x, z);
+  const front = new THREE.Mesh(doorWallGeo(w, hw, th, 1.15, 0.9, 2.05), wallMat); front.position.set(0, 0, d / 2); g.add(front);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(w, hw, th), wallMat); back.position.set(0, hw / 2, -d / 2); g.add(back);
+  for (const sx of [-1, 1]) { const side = new THREE.Mesh(new THREE.BoxGeometry(th, hw, d), wallMat); side.position.set(sx * (w / 2 - th / 2), hw / 2, 0); g.add(side);
+    const gab = new THREE.Mesh(gableGeo(d, d * 0.42, th), wallMat); gab.rotation.y = Math.PI / 2; gab.position.set(sx * (w / 2 - th / 2), hw, 0); g.add(gab); }
+  if (roof) { const rl = Math.hypot(d / 2, d * 0.42) + 0.5; for (const sz of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w + 0.8, 0.35, rl), thatchMat); r.position.set(0, hw + d * 0.21, sz * d / 4); r.rotation.x = sz * Math.atan2(d * 0.42, d / 2); g.add(r); } }
+  g.position.set(x, y - 0.05, z); g.rotation.y = rot; scene.add(g); return g; }
+// the doorway run: transverse walls across one axis, one trapezoid door each, the corridor walled on both sides
+const DOOR_XS = []; { for (let k = 0; k < DOOR_N; k++) { const x = DOOR_X0 + k * DOOR_DX; DOOR_XS.push(x);
+    const m = new THREE.Mesh(doorWallGeo(8, 3.3, 0.9, 1.25, 0.95, 2.35), wallMat); m.rotation.y = Math.PI / 2; m.position.set(x, 0, DOOR_Z); scene.add(m); }
+  for (const sz of [-4, 4]) { const L = DOOR_XS[DOOR_N - 1] - DOOR_XS[0] + 2; const m = new THREE.Mesh(new THREE.BoxGeometry(L, 3.3, 0.9), wallMat); m.position.set((DOOR_XS[0] + DOOR_XS[DOOR_N - 1]) / 2, 1.65, DOOR_Z + sz); scene.add(m); } }
+// the citadel's houses, kept clear of his routes, the plaza and the Intihuatana
+const CLEAR = [[-46, -10, 19, 31], [-32, -8, -30, -4], [-10, 32, -22, 20], [44, 999, -60, 60], [-8, 10, -999, -48]];
+{ seed = 777; let n = 0, tries = 0;
+  while (n < 44 && tries < 900) { tries++; const x = -52 + rnd() * 96, z = -50 + rnd() * 100; if (Math.hypot(x * 0.9, z) > 52) continue;
+    if (CLEAR.some(([a, b, c, d]) => x > a - 4 && x < b + 4 && z > c - 4 && z < d + 4)) continue; if (H0(x, z) < -1) continue;
+    if (scene.userData.houses && scene.userData.houses.some(([hx, hz]) => Math.hypot(hx - x, hz - z) < 9.5)) continue;
+    const rot = Math.round(rnd() * 3) * Math.PI / 2 + (rnd() - 0.5) * 0.1; house(x, z, 5 + rnd() * 3, 4 + rnd() * 2, rot, rnd() < 0.3);
+    (scene.userData.houses = scene.userData.houses || []).push([x, z]); n++; } }
+// ---------------- Inti Punku: the gate in the wall on the spur, its door facing the citadel ----------------
+{ const g = new THREE.Group(); const m = new THREE.Mesh(doorWallGeo(15, 4.4, 1.6, 2.1, 1.65, 3.05), ashlar([1, 1], 0xd2d0c8)); m.position.y = -0.6; g.add(m);
+  for (const sx of [-1, 1]) { const wing = new THREE.Mesh(new THREE.BoxGeometry(6, 2.4, 1.2), wallMat); wing.position.set(sx * 10.2, 0.6, 1.6); wing.rotation.y = sx * 0.35; g.add(wing); }
+  g.position.set(GATE.x, R_GATE.at(R_GATE.L * 0.69).y, GATE.z); g.rotation.y = Math.atan2(DIRG.x, DIRG.z); scene.add(g); }
+// ---------------- the agricultural terraces: granite walls, grass treads, stepping down the east flank ----------------
+{ const top = grassMat([4, 30]);
+  for (let i = 0; i <= TREAD_N; i++) { const x0 = treadX0(i), x1 = treadX1(i), y = treadY(i); const hgt = y + 130;
+    const side = granite([(TERR_Z[1] - TERR_Z[0]) / 4.5, hgt / 4.5], 0xcac8c0);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, hgt, TERR_Z[1] - TERR_Z[0]), [side, side, top, side, side, side]); b.position.set((x0 + x1) / 2, y - hgt / 2, 0);
+    b.userData.outlineParameters = { thickness: 0.0024 }; scene.add(b); } }
+// ---------------- the Intihuatana on its stepped mound ----------------
+{ const am = ashlar([2, 0.5], 0xd4d2ca); [[18, 1.3], [13, 2.6], [8, 4.0]].forEach(([s, top]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(s, 1.4, s), am); b.position.set(INTI.x, top - 0.7, INTI.z); scene.add(b); });
+  const base = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.6, 1.6), granite([0.5, 0.3], 0xe2e0d8)); base.position.set(INTI.x, 4.3, INTI.z - 0.8); scene.add(base);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.95, 0.42), granite([0.3, 0.3], 0xe8e6de)); post.position.set(INTI.x + 0.25, 5.05, INTI.z - 0.9); post.rotation.y = 0.5; scene.add(post); }
+// ---------------- Huayna Picchu's summit: granite boulders and small terraces above the cloud ----------------
+{ seed = 31; const rm = granite([0.6, 0.6], 0xb8b6ae); for (let i = 0; i < 9; i++) { const a = rnd() * 6.28, r = 4 + rnd() * 12; const x = HU.x + Math.sin(a) * r, z = HU.z + Math.cos(a) * r;
+    if (Math.hypot(x - SUMMIT.x, z - SUMMIT.z) < 5) continue; const b = new THREE.Mesh(new THREE.DodecahedronGeometry(2 + rnd() * 3.5, 0), rm); b.position.set(x, H0(x, z) + 1, z); b.rotation.set(rnd(), rnd(), rnd()); b.scale.y = 0.7 + rnd() * 0.6; scene.add(b); }
+  for (let k = 0; k < 3; k++) { const r = 30 + k * 5; const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.6, 48, 1, true, -1.2, 1.0), wallMat); w.position.set(HU.x, huay(HU.x + Math.sin(-0.7) * r, HU.z + Math.cos(-0.7) * r) - 0.6, HU.z); w.material.side = THREE.DoubleSide; scene.add(w); } }
+
+// ---------------- cloud forest: instanced crowns on the flanks, clear of his routes, the citadel and the terraces ----------------
+{ seed = 99; const N = 7000; const geo = new THREE.IcosahedronGeometry(1, 0); const mats = [noOutline(toon(0x2c4a26)), noOutline(toon(0x1f3a22))]; const ims = mats.map((m) => new THREE.InstancedMesh(geo, m, N));
+  const cnt = [0, 0]; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i = 0; i < N * 3 && cnt[0] + cnt[1] < N * 2 - 2; i++) { const x = -420 + rnd() * 820, z = -480 + rnd() * 1080; const y = H0(x, z);
+    if (y < RIVER_Y + 3 || Math.hypot(x * 0.9, z) < 60 || (x > 44 && x < treadX1(TREAD_N) + 3 && z > TERR_Z[0] - 3 && z < TERR_Z[1] + 3)) continue;
+    if (Math.hypot(x - HU.x, z - HU.z) < 30 || Math.abs(x - riverX(z)) < 13) continue;
+    let near = false; const cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
+    for (let a = -1; a <= 1 && !near; a++) for (let b = -1; b <= 1 && !near; b++) { const L = grid.get(`${cx + a},${cz + b}`); if (L) for (const p of L) if (Math.hypot(p.x - x, p.z - z) < 5.5) { near = true; break; } }
+    if (near) continue; const k = rnd() < 0.5 ? 0 : 1; if (cnt[k] >= N) continue; const s = 2.2 + rnd() * 2.4;
+    m4.compose(V3(x, y + s * 0.7, z), q, V3(s * 1.25, s * 0.9, s * 1.25)); ims[k].setMatrixAt(cnt[k]++, m4); }
+  ims.forEach((im, k) => { im.count = cnt[k]; scene.add(im); }); }
+
+// ---------------- llamas: grazing on the terraces, ink silhouettes with no rim; they never react to him ----------------
+const LLAMAS = [];
+{ const lm = toon(0x14110f); const mk = (x, y, z, yaw, ph) => { const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.55, 12, 10), lm); body.scale.set(0.75, 0.62, 1.3); body.position.y = 1.15; g.add(body);
+    const neck = new THREE.Group(); neck.position.set(0, 1.35, 0.55); g.add(neck);
+    const nk = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.85, 8), lm); nk.position.y = 0.4; nk.rotation.x = 0.25; neck.add(nk);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.22, 0.42), lm); head.position.set(0, 0.84, 0.18); neck.add(head);
+    for (const ex of [-0.07, 0.07]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.18, 5), lm); ear.position.set(ex, 1.02, 0.08); neck.add(ear); }
+    for (const [lx, lz] of [[-0.22, 0.45], [0.22, 0.45], [-0.22, -0.45], [0.22, -0.45]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.95, 6), lm); leg.position.set(lx, 0.47, lz); g.add(leg); }
+    const tail = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), lm); tail.position.set(0, 1.25, -0.72); g.add(tail);
+    g.position.set(x, y, z); g.rotation.y = yaw; g.userData = { neck, ph }; scene.add(g); LLAMAS.push(g); };
+  mk(treadMid(7) + 0.4, treadY(7), -12, 0.3, 0); mk(treadMid(7) - 0.5, treadY(7), -3.5, Math.PI - 0.4, 1.7); mk(treadMid(7), treadY(7), 6, 0.1, 3.1);
+  mk(treadMid(9), treadY(9), -1.5, Math.PI + 0.3, 2.2); mk(treadMid(9) + 0.3, treadY(9), 9, -0.2, 0.8); mk(treadMid(5), treadY(5), 22, 1.4, 4.0); }
+
+// ---------------- sky: gradient by time of day, sun disc and halo, moon, stars, cel cloud bands lit from the sun side ----------------
+const skyU = { uT: { value: 0 }, uSun: { value: V3(0, 1, 0) }, uMoon: { value: V3(-0.3, 0.55, -0.78).normalize() }, uTop: { value: new THREE.Color() }, uMid: { value: new THREE.Color() },
+  uHor: { value: new THREE.Color() }, uSunCol: { value: new THREE.Color() }, uSunK: { value: 0 }, uMoonK: { value: 0 }, uStar: { value: 0 }, uCloudLit: { value: new THREE.Color() }, uCloudSh: { value: new THREE.Color() } };
+const sky = new THREE.Mesh(new THREE.SphereGeometry(2400, 48, 24), noOutline(new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU, userData: { noInk: true },
+  vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: NOISE + `varying vec3 vD; uniform float uT, uSunK, uMoonK, uStar; uniform vec3 uSun, uMoon, uTop, uMid, uHor, uSunCol, uCloudLit, uCloudSh;
+    void main(){ vec3 d = normalize(vD); float y = d.y; float sd = max(dot(d, normalize(uSun)), 0.), md = max(dot(d, normalize(uMoon)), 0.);
+      vec3 c = mix(uHor, uMid, smoothstep(-.02, .22, y)); c = mix(c, uTop, smoothstep(.22, .8, y)); c = mix(c, uHor * .55, smoothstep(0., -.2, y));
+      float az = pow(max(dot(normalize(d.xz + 1e-5), normalize(uSun.xz + 1e-5)), 0.), 4.);
+      c += uSunCol * az * smoothstep(.35, 0., y) * .35 * uSunK;
+      c += uSunCol * (pow(sd, 7.) * .35 + pow(sd, 70.) * .9) * uSunK;
+      c = mix(c, vec3(1.,.95,.82) * 1.6, smoothstep(.99935, .9997, sd) * step(-.02, uSun.y) * uSunK);
+      c += vec3(.55,.65,.9) * pow(md, 260.) * .5 * uMoonK; c = mix(c, vec3(.96,.95,.88), smoothstep(.99965, .99985, md) * uMoonK);
+      vec2 sp = d.xz / max(y + .3, .05) * 70.; vec2 cell = floor(sp); vec2 fo = fract(sp) - .5 - (vec2(h2(cell), h2(cell + 7.)) - .5) * .6;
+      float tw = .6 + .4 * sin(uT * 3. + h2(cell) * 40.);
+      c += vec3(.85,.9,1.) * step(.955, h2(cell)) * smoothstep(.13, 0., length(fo)) * smoothstep(.08, .45, y) * uStar * tw;
+      vec2 cp = d.xz / max(y + .1, .04) * .32 + vec2(uT * .006, 0.);
+      float cl = smoothstep(.54, .8, fbm(cp * 1.5)) * smoothstep(.03, .14, y) * smoothstep(.65, .22, y);
+      vec3 cc = mix(uCloudSh, uCloudLit, clamp(pow(sd, 2.) * 1.2 + .25 * fbm(cp * 4.), 0., 1.)); c = mix(c, cc, cl * .85);
+      gl_FragColor = vec4(c, 1.); }` })));
+scene.add(sky);
+// the Andes all round: three layers of ranges, snow on the far one (Salkantay's side)
+const ridgeU = []; const ridgeMat = (seedv, amp, freq, near, snow) => { const u = { uCol: { value: new THREE.Color() }, uHaze: { value: new THREE.Color() }, uRim: { value: new THREE.Color() }, uSnow: { value: new THREE.Color(0xf2f4f8) } }; ridgeU.push([u, near]);
+  return noOutline(new THREE.ShaderMaterial({ side: THREE.DoubleSide, fog: false, uniforms: u, userData: { noInk: true },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: NOISE + `varying vec2 vUv; uniform vec3 uCol, uHaze, uRim, uSnow;
+    void main(){ float x = vUv.x * ${freq.toFixed(2)} + ${seedv.toFixed(2)}; float top = .42 + ${amp.toFixed(2)} * (fbm(vec2(x, 0.)) - .5) * 2. + .22 * pow(fbm(vec2(x * .3, 9.)), 2.);
+      if (vUv.y > top) discard; float depth = top - vUv.y;
+      vec3 c = mix(uHaze, uCol, smoothstep(0., .55, depth)); c += uRim * smoothstep(.015, 0., depth) * .7;
+      ${snow ? 'c = mix(c, uSnow * (uHaze * .5 + .6), step(depth, .09 + .05 * vn(vec2(x * 7., 3.))) * step(.55, top));' : ''}
+      gl_FragColor = vec4(c, 1.); }` })); };
+[[2100, 900, 3.1, .24, 14, 0, true], [1650, 640, 7.7, .27, 18, .4, false], [1250, 460, 1.3, .3, 22, .75, false]].forEach(([r, h, s, a, f, n, snow]) => {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 256, 1, true), ridgeMat(s, a, f, n, snow)); m.position.set(0, h * 0.5 - 260 - (1 - n) * 80, 60); scene.add(m); });
+
+// ---------------- cloud: the sea of cloud in the gorge, the band round Huayna Picchu, and the drifting night cloud ----------------
+// Gold rings ride on the cloud: the sunrise ring from the gate on hook 1, and a ring from each of his steps on the drop.
+const RINGS_N = 6;
+function cloudMat(radial) {
+  return new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, userData: { noInk: true, ...NO_LINE }, side: THREE.DoubleSide,
+    uniforms: { uT: { value: 0 }, uLit: { value: new THREE.Color() }, uSh: { value: new THREE.Color() }, uSun: { value: V3(0, 1, 0) }, uDens: { value: 1 },
+      uRad: { value: new THREE.Vector3(radial ? radial[0] : 0, radial ? radial[1] : 0, radial ? radial[2] : 0) },
+      uRingC: { value: Array.from({ length: RINGS_N }, () => new THREE.Vector2()) }, uRingR: { value: new Float32Array(RINGS_N) }, uRingA: { value: new Float32Array(RINGS_N) }, uGold: { value: new THREE.Color(0xffc46a) } },
+    vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
+    fragmentShader: NOISE + `uniform float uT, uDens; uniform vec3 uLit, uSh, uSun, uRad, uGold; uniform vec2 uRingC[${RINGS_N}]; uniform float uRingR[${RINGS_N}], uRingA[${RINGS_N}]; varying vec3 vW;
+      void main(){ vec2 p = vW.xz * .0045 + vec2(uT * .004, uT * .0015); float n = fbm(p) * .7 + fbm(p * 3.3 + 4.) * .3;
+        float a = smoothstep(.36, .52, n) * uDens;
+        if (uRad.z > 0.) a *= smoothstep(uRad.z, uRad.z * .55, length(vW.xz - uRad.xy));
+        float lit = smoothstep(.4, .75, fbm(p * 2. + normalize(uSun.xz + 1e-4) * .08) + .25 * uSun.y);
+        vec3 c = mix(uSh, uLit, step(.5, lit) * .7 + step(.8, lit) * .3);           // three cel bands, no soft gradient
+        float ring = 0.; for (int i = 0; i < ${RINGS_N}; i++) { float d = abs(length(vW.xz - uRingC[i]) - uRingR[i]); ring += uRingA[i] * smoothstep(1.6 + uRingR[i] * .015, 0., d); }
+        c += uGold * ring * 1.6; a = max(a, min(1., ring) * .9);
+        if (a < .01) discard; gl_FragColor = vec4(c, a); }` }); }
+const cloudSea = new THREE.Mesh(new THREE.PlaneGeometry(4200, 4200, 1, 1), cloudMat(null)); cloudSea.rotation.x = -Math.PI / 2; cloudSea.renderOrder = 2; scene.add(cloudSea);
+const cloudBand = new THREE.Mesh(new THREE.PlaneGeometry(420, 420, 1, 1), cloudMat([HU.x, HU.z, 170])); cloudBand.rotation.x = -Math.PI / 2; cloudBand.position.set(HU.x, 30, HU.z); cloudBand.renderOrder = 3; scene.add(cloudBand);
+const PUFF_N = 90, puffGeo = new THREE.BufferGeometry(), puffPos = new Float32Array(PUFF_N * 3), puffSeed = []; { seed = 3; for (let i = 0; i < PUFF_N; i++) puffSeed.push([rnd(), rnd(), rnd(), rnd()]); }
+puffGeo.setAttribute('position', new THREE.BufferAttribute(puffPos, 3));
+const puffs = new THREE.Points(puffGeo, new THREE.PointsMaterial({ map: softTex, size: 26, color: 0x8796c0, transparent: true, opacity: 0.2, depthWrite: false, fog: false, userData: { noInk: true } }));
+puffs.frustumCulled = false; puffs.renderOrder = 4; scene.add(puffs);
+// gold rings round his feet on the drop (3D), and the pulse light
+const footRings = []; for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.04, 6, 72), noOutline(new THREE.MeshBasicMaterial({ color: 0xffc46a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, userData: { noInk: true } })));
+  m.rotation.x = Math.PI / 2; m.visible = false; scene.add(m); footRings.push(m); }
+const upLight = new THREE.PointLight(0xffc070, 0, 14, 1.4); scene.add(upLight);
+// motes, and the steam off his shoulders in the cold when he stops
+const MN = 360, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = []; { seed = 12; for (let i = 0; i < MN; i++) mSeed.push([rnd() * 24 - 12, rnd() * 7, rnd() * 24 - 12, rnd()]); }
+mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
+const motes = new THREE.Points(mGeo, new THREE.PointsMaterial({ map: softTex, size: 0.05, color: 0xffe0b0, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending, userData: { noInk: true } })); motes.frustumCulled = false; scene.add(motes);
+const SN = 40, sGeo = new THREE.BufferGeometry(), sPos = new Float32Array(SN * 3); sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+const steam = new THREE.Points(sGeo, new THREE.PointsMaterial({ map: softTex, size: 0.42, color: 0xe8ecf4, transparent: true, opacity: 0, depthWrite: false, userData: { noInk: true } })); steam.frustumCulled = false; scene.add(steam);
+
+// ---------------- lights ----------------
+const sunL = new THREE.DirectionalLight(0xffffff, 1); scene.add(sunL); scene.add(sunL.target);
+const hemi = new THREE.HemisphereLight(0x8090c0, 0x302820, 1); scene.add(hemi);
+scene.fog = new THREE.Fog(0x202030, 140, 1600);
+
+// ================= THE HERO =================
+// Stand-in until the hero's own rig is converted: the three.js Xbot (MIT), skinned brown, gold rim from the key light.
+const RIM = { value: 1.0 }, RIMDIR = { value: new THREE.Vector3(0, 1, 0) };
+function inkMat(col) { const m = toon(col);
+  m.onBeforeCompile = (sh) => { sh.uniforms.uRim = RIM; sh.uniforms.uRimDir = RIMDIR;
+    sh.fragmentShader = 'uniform float uRim; uniform vec3 uRimDir;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      `float facing = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
+       float side = smoothstep(-.05, .6, dot(normalize(normal), normalize(uRimDir)));
+       outgoingLight += vec3(1.0, .74, .34) * smoothstep(.70, .96, 1. - facing) * side * 1.5 * uRim;
+       #include <opaque_fragment>`); };
+  return m; }
+const loader = new GLTFLoader();
+async function tryLoad(u) { try { return await loader.loadAsync(u); } catch (e) { return null; } }
+let HERO_GLB = P.get('hero') || './hero005.glb'; let heroSrc = await tryLoad(HERO_GLB);
+if (!heroSrc) { HERO_GLB = './Xbot.glb'; heroSrc = await loader.loadAsync(HERO_GLB); }
+const FACE = /soldier/i.test(HERO_GLB) ? Math.PI : 0;   // Xbot and Mixamo rigs face +z; the Soldier faces -z
+const hero = SkeletonUtils.clone(heroSrc.scene);
+const SKIN = 0x6b4630, KIT = 0x17141a;   // brown skin; dark training kit
+hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; const skin = /surface|body|skin/i.test(o.name) || /skin/i.test(o.material && o.material.name || '');
+  o.material = inkMat(skin ? SKIN : KIT); o.material.userData.outlineParameters = { thickness: 0.0042, color: [0, 0, 0] }; });
+scene.add(hero);
+{ const h = new THREE.Box3().setFromObject(hero).getSize(new THREE.Vector3()).y; if (h > 2.2 || h < 1.5) hero.scale.setScalar(1.8 / h * hero.scale.x); }
+const mixer = new THREE.AnimationMixer(hero);
+const CLIPS = {}; for (const c of heroSrc.animations) CLIPS[c.name.toLowerCase()] = c;
+// the hero's own moves, if converted (hero005_<move>.glb, kept out of git); missing moves fall back to the stand-in's
+for (const mv of ['walk', 'run', 'idle', 'climb', 'look']) { const g = await tryLoad(`./hero005_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
+const FALLBACK = { climb: 'walk', look: 'idle' };
+const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.values(CLIPS)[0];
+const ACTIONS = {}; const _played = new Set();
+for (const n of ['idle', 'walk', 'run', 'climb', 'look']) { const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero); if (!_played.has(a)) { a.play(); _played.add(a); } ACTIONS[n] = a; }
+let ACT_CAPTURE = null;
+function act(t, a, ta, b = null, tb = 0, wb = 0) {
+  if (ACT_CAPTURE) { ACT_CAPTURE.push([a, ta, b, tb, wb]); return; }
+  for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
+  const A_ = ACTIONS[a], B_ = b ? ACTIONS[b] : null;
+  if (B_ && B_ !== A_) { A_.setEffectiveWeight(1 - wb); B_.setEffectiveWeight(wb); B_.time = tb % B_.getClip().duration; } else A_.setEffectiveWeight(1);
+  A_.time = ta % A_.getClip().duration; mixer.update(0); }
+const BONE = (re) => { let b = null; hero.traverse((o) => { if (!b && o.isBone && re.test(o.name)) b = o; }); return b; };
+const HIPS = BONE(/Hips$/), L_ARM = BONE(/LeftArm$/), L_FORE = BONE(/LeftForeArm$/), L_HAND = BONE(/LeftHand$/);
+const heroBody = () => { hero.updateMatrixWorld(true); const p = HIPS ? HIPS.getWorldPosition(V3(0, 0, 0)) : hero.position.clone(); p.y = hero.position.y; return p; };
+const heroHead = () => heroBody().add(V3(0, 1.62, 0));
+const place = (p, heading) => { hero.position.set(p.x, p.y, p.z); hero.rotation.y = heading + FACE; };
+const heading = () => hero.rotation.y - FACE;
+
+// gaits: [clip, metres per clip cycle]; the clip plays by distance covered, so the feet never slide
+const GAIT = { walk: ['walk', 1.56], climb: ['climb', 1.3], jog: ['run', 1.64], sprint: ['run', 2.21] };
+// along a route from s0 to s1 between t0 and t1, a steady pace with eased ends (r0/r1 false: no ease at that end, for moves that run on through a cut)
+function goRoute(t, t0, t1, R, gait, s0 = 0, s1 = R.L, r0 = true, r1 = true) {
+  const k = seg(t, t0, t1), rp = Math.min(0.18, 0.7 / Math.max(0.1, t1 - t0)), a = r0 ? rp : 0, b = r1 ? rp : 0, tot = 1 - a / 2 - b / 2;
+  const e = (k < a ? k * k / (2 * a) : k > 1 - b ? 1 - a / 2 - b / 2 - (1 - k) * (1 - k) / (2 * b) : k - a / 2) / tot;
+  const d = s0 + clamp01(e) * (s1 - s0), p = R.at(d); let h = R.heading(d); if (s1 < s0) h += Math.PI;
+  const [clip, stride] = GAIT[gait]; const ta = Math.abs(d - s0) / stride * clipFor(clip).duration;
+  const wb = 0.6 * Math.max(a ? 1 - ease(k / 0.03) : 0, b ? ease((k - 0.95) / 0.05) : 0);
+  place(p, h); act(t, clip, ta, 'idle', t - t0, wb); return d; }
+function hold(t, t0, p, h, mv = 'idle') { place(p, h); act(t, mv, t - t0); }
+
+// ---------------- his day, in loop time tv (song time, with the closing river crossing wrapped to before 0) ----------------
+const T_HOLD = A.gate + (A.hook1 - A.gate) * 0.69, T_ITOP = A.inti + 2 * BAR;
+const R_HLOWR = new Route([[4, -75], [1, -72], [-3, -66], [-2, -58]]);
+const DAY = [[-1e9, 'river'], [A.gate, 'gate'], [T_HOLD, 'gate_hold'], [A.hook1, 'trail'], [A.terr, 'terr1'], [A.terr2, 'terr2'], [A.verse2, 'doors'],
+  [A.inti, 'inti'], [T_ITOP, 'inti_hold'], [A.build, 'hlow'], [A.drop, 'hup'], [A.hook3, 'summit'], [A.turn, 'hdown'],
+  [MON[0], 'mon1'], [MON[1], 'mon2'], [MON[2], 'mon3'], [MON[3], 'mon4'], [A.final, 'dusk']];
+function phaseAt(t) { let p = DAY[0]; for (const d of DAY) if (t >= d[0]) p = d; return p; }
+const WALL_P = (() => { const p = R_RIVER.at(WALL_S), h = R_RIVER.heading(WALL_S); return p.add(V3(Math.cos(h), 0, -Math.sin(h)).multiplyScalar(0.78)).add(V3(0, 1.35, 0)); })();
+let AIM = null;   // the left hand's target this frame (his palm on the high wall), or null
+function heroDay(t) {
+  const [t0, ph] = phaseAt(t); AIM = null;
+  if (ph === 'river') { const s = goRoute(t, LOOP0, A.gate, R_RIVER, 'walk', 0, R_RIVER.L, true, false);
+    const w = ease(1 - Math.abs(s - WALL_S) / 1.6); if (w > 0) AIM = { p: WALL_P, w }; return; }
+  if (ph === 'gate') { goRoute(t, A.gate, T_HOLD, R_GATE, 'walk'); return; }
+  if (ph === 'gate_hold') { hold(t, t0, R_GATE.at(R_GATE.L), Math.atan2(DIRG.x, DIRG.z), 'look'); return; }
+  if (ph === 'trail') { goRoute(t, A.hook1, A.terr, R_TRAIL, 'jog', 0, R_TRAIL.L, true, false); return; }
+  if (ph === 'terr1') { goRoute(t, A.terr, A.terr2, R_TERR1, 'sprint', 0, R_TERR1.L, false, false); return; }
+  if (ph === 'terr2') { goRoute(t, A.terr2, A.verse2, R_TERR2, 'sprint', 0, R_TERR2.L, false, true); return; }
+  if (ph === 'doors') { goRoute(t, A.verse2, A.inti, R_DOORS, 'walk'); return; }
+  if (ph === 'inti') { goRoute(t, A.inti, T_ITOP, R_INTI, 'climb'); return; }
+  if (ph === 'inti_hold') { hold(t, t0, R_INTI.at(R_INTI.L), Math.PI, 'look'); return; }
+  if (ph === 'hlow') { goRoute(t, A.build, A.drop, R_HLOW, 'climb'); return; }
+  if (ph === 'hup') { goRoute(t, A.drop, A.hook3, R_HUP, 'climb'); return; }
+  if (ph === 'summit') { hold(t, t0, SUMMIT, Math.atan2(SUMMIT.x - HU.x, SUMMIT.z - HU.z)); return; }
+  if (ph === 'hdown') { goRoute(t, A.turn, MON[0], R_HDOWN, 'walk', 0, Math.min(12.4, R_HDOWN.L)); return; }
+  if (ph === 'mon1') { goRoute(t, MON[0], MON[1], R_HLOWR, 'jog', 0, 9, false, false); return; }
+  if (ph === 'mon2') { goRoute(t, MON[1], MON[2], R_MON2, 'jog', 0, R_MON2.L, false, false); return; }
+  if (ph === 'mon3') { goRoute(t, MON[2], MON[3], R_MON3, 'jog', 0, R_MON3.L, false, false); return; }
+  if (ph === 'mon4') { goRoute(t, MON[3], MON[4], R_MON4, 'jog', 0, 11, false, false); return; }
+  if (ph === 'dusk') { goRoute(t, A.final, A.outro, R_DUSK, 'jog', 0, R_DUSK.L, false, true); return; }
+}
+// crossfade at every phase change (M2), stateless, as realms_002B: pose over XFADE, facing and footing over XTURN; a cut snaps
+const XFADE = 0.4, XTURN = 0.8;
+function moveAt(t) { ACT_CAPTURE = []; heroDay(t); const m = ACT_CAPTURE[0] || null; ACT_CAPTURE = null; if (m) m.root = [hero.position.clone(), hero.rotation.y]; return m; }
+const cutBetween = (a, b) => SHOTS.some((sh) => sh.t0 > a && sh.t0 <= b && sh.into !== 'cont');
+const sameMove = (m, n) => m && n && m[0] === n[0] && m[2] === n[2];
+function heroDayBlend(t) {
+  const cur = moveAt(t); let prev = null, s = 0;
+  if (cur) { let lo = 0, hi = -1;
+    for (let k = 1; k <= 8; k++) { const dt = XTURN * k / 8; const m = moveAt(t - dt); if (!sameMove(m, cur)) { hi = dt; prev = m; break; } lo = dt; }
+    if (hi > 0) { for (let i = 0; i < 7; i++) { const mid = (lo + hi) / 2; const m = moveAt(t - mid); if (sameMove(m, cur)) lo = mid; else { hi = mid; prev = m; } } s = (lo + hi) / 2; } }
+  heroDay(t);
+  if (!prev || !cur || cutBetween(t - s - 1e-3, t)) return;
+  const wr = ease(Math.min(1, s / XTURN)), [p0, r0] = prev.root, c1 = moveAt(t - s + 2e-3).root;
+  let dr = c1[1] - r0; dr = Math.atan2(Math.sin(dr), Math.cos(dr));
+  heroDay(t); hero.rotation.y -= dr * (1 - wr); hero.position.add(p0.clone().sub(c1[0]).multiplyScalar(1 - wr));
+  if (s >= XFADE) { mixer.update(0); return; }
+  const w = ease(Math.min(1, s / XFADE)); const W8 = new Map(), TM = new Map();
+  const add = (n, wt, tt) => { const A_ = ACTIONS[n]; if (!A_ || wt <= 0) return; W8.set(A_, (W8.get(A_) || 0) + wt); if (!TM.has(A_) || wt > 0.5) TM.set(A_, tt); };
+  add(prev[0], (1 - w) * (1 - (prev[2] ? prev[4] : 0)), prev[1] + s); if (prev[2]) add(prev[2], (1 - w) * prev[4], prev[3] + s);
+  add(cur[0], w * (1 - (cur[2] ? cur[4] : 0)), cur[1]); if (cur[2]) add(cur[2], w * cur[4], cur[3]);
+  for (const n in ACTIONS) ACTIONS[n].setEffectiveWeight(0);
+  for (const [A_, wt] of W8) { A_.setEffectiveWeight(wt); A_.time = TM.get(A_) % A_.getClip().duration; }
+  mixer.update(0); }
+// his palm to the wall: swing the upper arm, then the forearm, toward the target (a two-bone reach, weighted)
+function aimBone(bone, child, target, w) { const bp = bone.getWorldPosition(V3(0, 0, 0)), cp = child.getWorldPosition(V3(0, 0, 0));
+  const dq = new THREE.Quaternion().setFromUnitVectors(cp.sub(bp).normalize(), target.clone().sub(bp).normalize());
+  const wq = bone.getWorldQuaternion(new THREE.Quaternion()), pq = bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.slerp(pq.invert().multiply(dq.multiply(wq)), w); }
+function heroPose(tv) { heroDayBlend(tv);
+  if (AIM && L_ARM && L_FORE && L_HAND) { hero.updateMatrixWorld(true); aimBone(L_ARM, L_FORE, AIM.p, AIM.w * 0.9); hero.updateMatrixWorld(true); aimBone(L_FORE, L_HAND, AIM.p, AIM.w * 0.7); }
+  hero.updateMatrixWorld(true); }
+
+// ================= TIME OF DAY: night on the river, blue hour at the gate, sunrise through it, day, gold, dusk, night =================
+const C = (h) => new THREE.Color(h);
+const SUN_E = V3(0.74, 0, 0.66), SUN_W = V3(-0.56, 0, 0.8);   // rises through the gate (east-south-east), sets south-west behind Machu Picchu Mountain
+const sunDir = (base, el) => base.clone().setY(0).normalize().multiplyScalar(Math.cos(el)).setY(Math.sin(el));
+const PRE = {
+  night: { sun: sunDir(SUN_W, -0.45), key: skyU.uMoon.value.clone(), keyCol: C(0x9fb4e8), keyI: 0.55, sky: [C(0x02040c), C(0x0a1430), C(0x1c2a4c)], sunCol: C(0x000000), sunK: 0, moonK: 1, star: 1,
+    hemi: [C(0x3a4a7a), C(0x0c0a10), 0.55], cloud: [C(0x5d6a94), C(0x1e2440), -125], fog: [C(0x0c1428), 120, 1300], expo: 1.05, ridge: [C(0x0a0f1e), C(0x1c2848), C(0x2a3a66)] },
+  blue: { sun: sunDir(SUN_E, -0.06), key: V3(0.2, 0.7, 0.3).normalize(), keyCol: C(0x8aa0d8), keyI: 0.4, sky: [C(0x0a1840), C(0x2a4a88), C(0x6a7aa8)], sunCol: C(0xff9a6a), sunK: 0.15, moonK: 0.5, star: 0.3,
+    hemi: [C(0x7088c0), C(0x1a1a28), 0.9], cloud: [C(0x9aa8d0), C(0x3a4470), -62], fog: [C(0x5a6a98), 140, 1500], expo: 1.1, ridge: [C(0x1a2448), C(0x5a6a9a), C(0xa08ab0)] },
+  dawn: { sun: sunDir(SUN_E, 0.0), key: sunDir(SUN_E, 0.06), keyCol: C(0xffa868), keyI: 1.2, sky: [C(0x2a4a8a), C(0x8a8ab8), C(0xffa070)], sunCol: C(0xffa060), sunK: 1, moonK: 0.1, star: 0,
+    hemi: [C(0x9aa0c8), C(0x40302a), 0.9], cloud: [C(0xffc490), C(0x6a6a98), -60], fog: [C(0xc09a98), 150, 1600], expo: 1.15, ridge: [C(0x3a3a5a), C(0xd09a90), C(0xffc080)] },
+  sunrise: { sun: sunDir(SUN_E, 0.2), key: sunDir(SUN_E, 0.2), keyCol: C(0xffd0a0), keyI: 2.2, sky: [C(0x3a6ab0), C(0x9ab8e0), C(0xffd0a0)], sunCol: C(0xffc890), sunK: 1, moonK: 0, star: 0,
+    hemi: [C(0xa8c0e8), C(0x4a3a2a), 1.0], cloud: [C(0xfff0d8), C(0x8a90b8), -58], fog: [C(0xd8c8c0), 160, 1700], expo: 1.15, ridge: [C(0x4a5a7a), C(0xc8d0e0), C(0xffe0b0)] },
+  day: { sun: V3(0.3, 0.9, 0.3).normalize(), key: V3(0.3, 0.9, 0.3).normalize(), keyCol: C(0xfff4e4), keyI: 2.6, sky: [C(0x2a5ab0), C(0x6a9ad8), C(0xc0d8f0)], sunCol: C(0xfff4e0), sunK: 0.8, moonK: 0, star: 0,
+    hemi: [C(0xb0c8f0), C(0x4a4430), 1.1], cloud: [C(0xffffff), C(0x9aa8c8), -55], fog: [C(0xb8c8e0), 180, 1900], expo: 1.1, ridge: [C(0x4a6070), C(0xa8bcd8), C(0xffffff)] },
+  gold: { sun: sunDir(SUN_W, 0.16), key: sunDir(SUN_W, 0.16), keyCol: C(0xffb870), keyI: 2.4, sky: [C(0x2a4a90), C(0x8aa0c8), C(0xffc078)], sunCol: C(0xffb060), sunK: 1, moonK: 0, star: 0,
+    hemi: [C(0x8a98c8), C(0x5a3a20), 0.95], cloud: [C(0xffd090), C(0x7a6a98), -62], fog: [C(0xd0a888), 160, 1700], expo: 1.15, ridge: [C(0x3a3a58), C(0xc89a88), C(0xffc070)] },
+  dusk: { sun: sunDir(SUN_W, -0.03), key: sunDir(SUN_W, 0.05), keyCol: C(0xc07a90), keyI: 0.7, sky: [C(0x101a40), C(0x4a3a78), C(0xd86a50)], sunCol: C(0xff6a40), sunK: 0.6, moonK: 0.3, star: 0.2,
+    hemi: [C(0x5a5a98), C(0x1a1218), 0.75], cloud: [C(0xc07a8a), C(0x3a2a58), -70], fog: [C(0x5a4068), 130, 1400], expo: 1.1, ridge: [C(0x1a1a38), C(0x6a4a78), C(0xff8a60)] },
+};
+const TOD = [[-1e9, 'night'], [A.gate - 2, 'night'], [A.gate + 2, 'blue'], [A.hook1 - 3, 'blue'], [A.hook1 - 0.5, 'dawn'], [A.hook1 + 2, 'sunrise'], [A.terr + 6, 'sunrise'],
+  [A.verse2 + 4, 'day'], [A.turn, 'day'], [A.bridge + 2, 'gold'], [A.final - 2, 'gold'], [A.final + 4, 'dusk'], [A.outro - 2, 'dusk'], [A.outro, 'night']];
+const L = { sun: V3(0, 1, 0), key: V3(0, 1, 0), keyCol: C(0), sky: [C(0), C(0), C(0)], sunCol: C(0), hemi: [C(0), C(0), 0], cloud: [C(0), C(0), 0], fog: [C(0), 0, 0], ridge: [C(0), C(0), C(0)] };
+function todAt(tv) { let i = 0; while (i < TOD.length - 1 && TOD[i + 1][0] <= tv) i++; const a = PRE[TOD[i][1]], b = PRE[(TOD[i + 1] || TOD[i])[1]];
+  const k = TOD[i + 1] ? ease((tv - TOD[i][0]) / Math.max(1e-3, TOD[i + 1][0] - TOD[i][0])) : 0;
+  L.sun.copy(a.sun).lerp(b.sun, k).normalize(); L.key.copy(a.key).lerp(b.key, k).normalize(); L.keyCol.copy(a.keyCol).lerp(b.keyCol, k); L.keyI = lerp(a.keyI, b.keyI, k);
+  for (let j = 0; j < 3; j++) { L.sky[j].copy(a.sky[j]).lerp(b.sky[j], k); L.ridge[j].copy(a.ridge[j]).lerp(b.ridge[j], k); }
+  L.sunCol.copy(a.sunCol).lerp(b.sunCol, k); for (const n of ['sunK', 'moonK', 'star', 'expo']) L[n] = lerp(a[n], b[n], k);
+  L.hemi[0].copy(a.hemi[0]).lerp(b.hemi[0], k); L.hemi[1].copy(a.hemi[1]).lerp(b.hemi[1], k); L.hemi[2] = lerp(a.hemi[2], b.hemi[2], k);
+  L.cloud[0].copy(a.cloud[0]).lerp(b.cloud[0], k); L.cloud[1].copy(a.cloud[1]).lerp(b.cloud[1], k); L.cloud[2] = lerp(a.cloud[2], b.cloud[2], k);
+  L.fog[0].copy(a.fog[0]).lerp(b.fog[0], k); L.fog[1] = lerp(a.fog[1], b.fog[1], k); L.fog[2] = lerp(a.fog[2], b.fog[2], k); return L; }
+
+// ================= THE CUT (plan: freq/tracks/005_I_PRIORITIZE_MYSELF/TREATMENT.md), in loop time tv =================
+// Into each shot: 'cut'; 'dip' (to 15%, never black); 'shape' (a doorway-shaped iris closes and opens on the cut);
+// 'flare' (the sun or the lamp flares the lens across the cut); 'light' (the first sun floods the frame); 'push' (a zoom
+// push through the cut); 'shadow' (a shadow band sweeps the frame); 'cont' (one camera move carries on, blended).
+const cam = new THREE.PerspectiveCamera(46, W / H, 0.05, 5000);
+const heroFwd = () => { const h = heading(); return V3(Math.sin(h), 0, Math.cos(h)); };
+const heroRight = () => { const h = heading(); return V3(-Math.cos(h), 0, Math.sin(h)); };
+const at = (base, f, r, u) => base.clone().add(heroFwd().multiplyScalar(f)).add(heroRight().multiplyScalar(r)).add(V3(0, u, 0));
+const above = (p, m = 0.5) => { p.y = Math.max(p.y, surfY(p.x, p.z) + m); return p; };
+const S = (name, t0, t1, into, camFn, blend = 0) => ({ name, t0, t1, into, cam: camFn, blend });
+const K = (t, t0, t1) => ease(seg(t, t0, t1));
+const SHOTS = [
+  S('river_bridge', LOOP0, LOOP0 + 7, 'dip', (t) => { const k = K(t, LOOP0, LOOP0 + 7);   // downstream on the rocks: the bridge in the dark, him crossing, cloud above
+    const z = BRIDGE_Z + lerp(34, 30, k); return { p: V3(riverX(z) + 3, RIVER_Y + 3.2, z), l: heroBody().add(V3(0, 1.0, 0)), fov: 34 }; }),
+  S('stair_side', LOOP0 + 7, A.crane, 'cut', (t) => ({ p: above(at(hero.position, 0.9, 5.2, 1.3), 0.6), l: heroBody().add(V3(0, 0.95, 0)), fov: 44 })),   // the seam: same framing either side of 0
+  S('gorge_crane', A.crane, A.verse1, 'cut', (t) => { const k = K(t, A.crane, A.verse1);   // across the gorge, rising through the cloud: him small on the stair
+    return { p: at(hero.position, -7, 30, lerp(-14, 16, k)), l: heroBody().add(V3(0, 1, 0)), fov: 38 }; }),
+  S('feet_push', A.verse1, A.wall, 'shape', (t) => ({ p: above(at(hero.position, 1.7, 0.8, 0.3), 0.15), l: at(hero.position, -0.4, 0, 0.35), fov: 52 })),   // detail: his feet on the stone
+  S('wall_step', A.wall, A.gate, 'cut', (t) => ({ p: above(at(hero.position, 3.0, 1.9, 0.9), 0.4), l: heroBody().add(V3(0, 1.1, 0)), fov: 46 })),   // his palm on the mortarless wall
+  S('gate_behind', A.gate, A.hook1, 'flare', (t) => { const k = K(t, A.gate, A.hook1);   // behind him through Inti Punku at blue hour, the citadel below in the cloud
+    return { p: above(at(hero.position, lerp(-3.4, -4.2, k), 0.6, 1.75), 0.6), l: heroBody().add(DIRG.clone().multiplyScalar(9)).add(V3(0, 0.4, 0)), fov: 50 }; }),
+  S('sunrise_front', A.hook1, A.terr, 'light', (t) => ({ p: above(at(hero.position, 5.4, -0.7, 0.6), 0.5), l: heroBody().add(V3(0, 1.25, 0)), fov: 44 })),   // the sun behind him through the gate
+  S('terrace_track', A.terr, A.terr2, 'cut', (t) => ({ p: above(heroBody().add(V3(7, 0.4, -1.5)), 0.8), l: heroBody().add(V3(0, 1.0, 0)), fov: 42 })),
+  S('terrace_track2', A.terr2, A.verse2, 'cut', (t) => ({ p: above(at(hero.position, 14, 0.8, 0.6), 0.6), l: heroBody().add(V3(0, 1.0, 0)), fov: 26 })),
+  S('doorways_axis', A.verse2, A.inti, 'shape', (t) => ({ p: V3(DOOR_XS[DOOR_N - 1] + 4.2, 1.55, DOOR_Z), l: heroBody().setY(1.25), fov: 30 })),   // down the axis: door inside door, him coming through each on the bar
+  S('inti_orbit', A.inti, A.build, 'push', (t) => { const a = lerp(-0.4, 0.9, K(t, A.inti, A.build));
+    return { p: V3(INTI.x + Math.sin(a) * 9, INTI.y + 2.4, INTI.z + Math.cos(a) * 9), l: heroBody().add(V3(0, 1.1, 0)), fov: 44 }; }),
+  S('huayna_low', A.build, A.drop, 'cut', (t) => ({ p: above(at(hero.position, -4.2, 1.1, -0.4), 0.4), l: heroBody().add(V3(0, 2.0, 0)), fov: 50 })),   // up the stair at him, the peak above
+  S('drop_orbit', A.drop, A.drop2, 'flare', (t) => { const a = heading() + 2.2 + (t - A.drop) * 0.22;   // out of the cloud on the drop: round him, the gold rings on the cloud below
+    return { p: heroBody().add(V3(Math.sin(a) * 6.5, 1.6, Math.cos(a) * 6.5)), l: heroBody().add(V3(0, 1.0, 0)), fov: 48 }; }),
+  S('drop_push', A.drop2, A.hook3, 'cut', (t) => { const k = K(t, A.drop2, A.hook3);
+    return { p: above(at(hero.position, lerp(12, 5, k), 2.0, lerp(3.2, 1.6, k)), 0.5), l: heroBody().add(V3(0, 1.2, 0)), fov: 44 }; }),
+  S('summit_wide', A.hook3, A.hook3 + 6, 'cut', (t) => ({ p: SUMMIT.clone().add(V3(-34, 12, 26)), l: heroBody().add(V3(0, 0.9, 0)), fov: 26 })),   // alone on the summit above the sea of cloud
+  S('summit_close', A.hook3 + 6, A.bridge, 'cut', (t) => ({ p: above(at(hero.position, 1.7, 2.1, 1.6), 0.4), l: heroHead().add(V3(0, -0.15, 0)), fov: 40 })),
+  S('mon_stair', MON[0], MON[1], 'cut', (t) => ({ p: above(at(hero.position, 4.2, 0.6, 1.3), 0.4), l: heroBody().add(V3(0, 1.0, 0)), fov: 46 })),
+  S('mon_tread', MON[1], MON[2], 'cut', (t) => ({ p: above(heroBody().add(V3(6.5, -1.0, 0)), 0.6), l: heroBody().add(V3(0, 1.0, 0)), fov: 40 })),
+  S('mon_doors', MON[2], MON[3], 'cut', (t) => ({ p: V3(-31.2, 1.5, DOOR_Z + 0.4), l: heroBody().setY(1.2), fov: 36 })),
+  S('mon_down', MON[3], MON[4], 'cut', (t) => ({ p: above(at(hero.position, 5, 1.2, -1.2), 0.4), l: heroBody().add(V3(0, 1.0, 0)), fov: 46 })),
+  S('dusk_track', A.final, A.outro, 'shadow', (t) => ({ p: V3(treadMid(9) + 1.2, treadY(9) + 1.3, hero.position.z + 4), l: heroBody().add(V3(0, 1.0, 0)), fov: 40 })),   // past the llamas, low from the tread below
+];
+function transitionAt(tv) { const o = { light: 0, dip: 0, shape: 1, push: 0, sweep: -1, flare: 0 };
+  for (const sh of SHOTS) { const d = tv - sh.t0;
+    if (sh.into === 'dip') o.dip = Math.max(o.dip, 0.85 * (1 - ease(Math.abs(d) / 0.6)));
+    if (sh.into === 'light') o.light = Math.max(o.light, d < 0 ? ease((d + 0.35) / 0.35) : Math.exp(-d * 3.5));
+    if (sh.into === 'flare') o.flare = Math.max(o.flare, d < 0 ? 0.6 * ease((d + 0.4) / 0.4) : 1.4 * Math.exp(-d * 2.2));
+    if (sh.into === 'shape' && Math.abs(d) < 0.4) o.shape = Math.min(o.shape, ease(Math.abs(d) / 0.4));
+    if (sh.into === 'push') o.push = Math.max(o.push, d < 0 ? ease((d + 0.4) / 0.4) : Math.exp(-d * 6));
+    if (sh.into === 'shadow' && Math.abs(d) < 0.45) o.sweep = (d + 0.45) / 0.9 * 1.6 - 0.3; }
+  return o; }
+// M6: keep his hips in frame; nudge the aim, never the move
+function applyCam(v) { cam.fov = v.fov; cam.position.copy(v.p); above(cam.position, 0.12); cam.lookAt(v.l); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const hp = heroBody().add(V3(0, 0.95, 0));
+  for (let i = 0; i < 5; i++) { const q = hp.clone().project(cam); if (Math.abs(q.x) <= 0.8 && Math.abs(q.y) <= 0.8 && q.z < 1) break;
+    const f = cam.getWorldDirection(V3(0, 0, 0)).multiplyScalar(cam.position.distanceTo(hp)).add(cam.position); cam.lookAt(f.lerp(hp, 0.5)); cam.updateMatrixWorld(); } }
+let SHOT = SHOTS[0];
+function songShot(tv) { let i = SHOTS.findIndex((s) => tv < s.t1); if (i < 0) i = SHOTS.length - 1; const sh = SHOTS[i]; SHOT = sh; let v = sh.cam(tv);
+  if (sh.blend && i > 0) { const pv = SHOTS[i - 1].cam(sh.t0), b = ease((tv - sh.t0) / sh.blend); const p = pv.p.clone().lerp(v.p, b);
+    const d = pv.l.clone().sub(pv.p).normalize().lerp(v.l.clone().sub(v.p).normalize(), b).normalize(); v = { p, l: p.clone().add(d), fov: lerp(pv.fov, v.fov, b) }; }
+  applyCam(v); }
+// look-test stills (song time): one per scene, both shapes (L3)
+const STILLS = { s01_stair_night: 6, s02_gorge: 16, s03_wall: A.wall + 1.2, s04_gate_blue: A.gate + 6, s05_sunrise: A.hook1 + 4, s06_terraces: A.terr + 2,
+  s07_doorways: A.verse2 + 9, s08_inti: A.inti + 6, s09_huayna: A.build + 6, s10_drop: A.drop + 3, s11_summit: A.hook3 + 3, s12_montage: MON[1] + 1.5,
+  s13_dusk: A.final + 6, s14_river_night: A.outro + 3 };
+
+// ================= POST: ink prepass and line pass (L1), outline, NaN clamp, bloom, grade, output, FXAA =================
+class OutlinedRender extends Pass { constructor() { super(); this.needsSwap = false; }
+  render(r, writeBuffer, readBuffer) { r.setRenderTarget(this.renderToScreen ? null : readBuffer); r.clear(); outline.render(scene, cam); } }
+const inkRT = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType });
+inkRT.depthTexture = new THREE.DepthTexture(W, H); inkRT.depthTexture.type = THREE.UnsignedIntType;
+const inkNormalMat = new THREE.MeshNormalMaterial();
+let inkHidden = null;
+class InkPrepass extends Pass { constructor() { super(); this.needsSwap = false; }
+  render(r) {
+    if (!inkHidden) { inkHidden = []; scene.traverse((o) => { if (!(o.isMesh || o.isPoints || o.isLine || o.isSprite)) return;
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (o.isPoints || o.isLine || o.isSprite || m.transparent || m.isShaderMaterial || m.blending === THREE.AdditiveBlending || (m.userData && m.userData.noInk) || o.userData.noInk) inkHidden.push(o); }); }
+    const vis = inkHidden.map((o) => o.visible); for (const o of inkHidden) o.visible = false;
+    const bg = scene.background, fog = scene.fog, cc = r.getClearColor(new THREE.Color()), ca = r.getClearAlpha();
+    inkPass.uniforms.uNear.value = cam.near; inkPass.uniforms.uFar.value = cam.far;
+    scene.background = null; scene.fog = null; scene.overrideMaterial = inkNormalMat;
+    r.setRenderTarget(inkRT); r.setClearColor(0x000000, 0); r.clear(); r.render(scene, cam);
+    scene.overrideMaterial = null; scene.background = bg; scene.fog = fog; r.setClearColor(cc, ca);
+    inkHidden.forEach((o, i) => { o.visible = vis[i]; }); } }
+const inkPass = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, tN: { value: inkRT.texture }, tD: { value: inkRT.depthTexture }, uRes: { value: new THREE.Vector2(W, H) },
+    uNear: { value: 0.05 }, uFar: { value: 5000 }, uPx: { value: Math.max(0.75, Math.min(W, H) / 1080) }, uInk: { value: new THREE.Color(0x0b0712) }, uStrength: { value: 0.9 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse, tN, tD; uniform vec2 uRes; uniform float uNear, uFar, uPx, uStrength; uniform vec3 uInk; varying vec2 vUv;
+    float lin(float d){ float z = d*2.-1.; return 2.*uNear*uFar/(uFar+uNear - z*(uFar-uNear)); }
+    void main(){
+      vec4 c = texture2D(tDiffuse, vUv);
+      vec4 N0 = texture2D(tN, vUv); float d0 = lin(texture2D(tD, vUv).r);
+      vec3 n0 = N0.rgb*2.-1.; float facing = N0.a > .5 ? abs(n0.z) : 1.;
+      vec2 px = uPx / uRes; float ed = 0., en = 0., dn = d0;
+      for (int i = 0; i < 8; i++) {
+        vec2 o = i==0?vec2(1,0):i==1?vec2(-1,0):i==2?vec2(0,1):i==3?vec2(0,-1):i==4?vec2(.7,.7):i==5?vec2(-.7,-.7):i==6?vec2(.7,-.7):vec2(-.7,.7);
+        vec4 N = texture2D(tN, vUv + o*px); float d = lin(texture2D(tD, vUv + o*px).r);
+        dn = min(dn, d);
+        if (N.a > .5 && N0.a > .5) en = max(en, length(N.rgb - N0.rgb));
+        ed = max(ed, abs(d - d0) / max(min(d, d0), 1e-3)); }
+      float thr = .035 + .22*(1. - facing);
+      float line = max(smoothstep(thr, thr*1.8, ed), smoothstep(.38, .62, en));
+      if (N0.a < .5 && dn > uFar*.9) line = 0.;
+      float fade = 1. - .85*smoothstep(25., 320., dn);
+      gl_FragColor = vec4(mix(c.rgb, uInk, clamp(line*fade*uStrength, 0., 1.)), c.a); }` });
+const composer = new EffectComposer(renderer);
+composer.addPass(new InkPrepass());
+composer.addPass(new OutlinedRender());
+composer.addPass(inkPass);
+composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); if (any(isnan(c)) || any(isinf(c))) c = vec4(0.,0.,0.,1.); gl_FragColor = vec4(min(c.rgb, vec3(64.)), c.a); }` }));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.5, 0.5, 0.82); composer.addPass(bloom);
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uT: { value: 0 }, uAspect: { value: W / H }, uSunUv: { value: new THREE.Vector2(-9, -9) },
+    uFlare: { value: 0 }, uLight: { value: 0 }, uDip: { value: 0 }, uShape: { value: 1 }, uPush: { value: 0 }, uSweep: { value: -1 },
+    uTint: { value: new THREE.Vector3(1, 1, 1) }, uWarp: { value: 0 }, uKaleido: { value: 0 }, uSpeed: { value: 0 }, uImpact: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT, uAspect, uFlare, uLight, uDip, uShape, uPush, uSweep, uWarp, uKaleido, uSpeed, uImpact; uniform vec2 uSunUv; uniform vec3 uTint; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    void main(){ vec2 uv = vUv;
+      if (uKaleido > .001) { vec2 p = uv - .5; p.x *= uAspect; float a = atan(p.y, p.x), r = length(p), s = 6.2831853 / 6.; a = abs(mod(a, s) - s * .5); vec2 q = vec2(cos(a), sin(a)) * r; q.x /= uAspect; uv = mix(uv, q + .5, uKaleido); }
+      uv += uWarp * .012 * vec2(sin(uv.y * 18. + uT * 3.), cos(uv.x * 14. + uT * 2.6));
+      vec3 c; if (uPush > .001) { vec2 d = (uv - .5) * uPush * .07; c = vec3(0.); for (int i = 0; i < 6; i++) c += texture2D(tDiffuse, uv - d * float(i)).rgb; c /= 6.; } else c = texture2D(tDiffuse, uv).rgb;
+      float L = dot(c, vec3(.3,.59,.11));
+      c = pow(c, vec3(1.08)); c = mix(c * vec3(.94,.92,1.08), c * vec3(1.06,1.0,.9), smoothstep(.35,.9,L)); c *= uTint;
+      vec2 p = vUv - .5; p.x *= uAspect; float r = length(p), an = atan(p.y, p.x);
+      c = mix(c, vec3(1.), step(.86, h(vec2(floor(an * 90.), floor(uT * 24.)))) * smoothstep(.25, .7, r) * uSpeed * .5);       // speed lines
+      vec2 sp = vUv - uSunUv; sp.x *= uAspect; c += vec3(1.,.82,.55) * (exp(-abs(sp.y) * 70.) * exp(-abs(sp.x) * 1.7) * .8 + exp(-length(sp) * 5.) * .55) * uFlare;   // flare: streak and bloom from the sun
+      c = mix(c, c * 1.6 + vec3(1.,.86,.6) * .06, uLight);
+      if (uImpact > .001) { vec3 imp = mix(vec3(.04,.03,.06), vec3(1.,.94,.84), step(.45, L)); c = mix(c, imp, uImpact * .85); }   // impact frame: two-tone ink
+      if (uShape < .999) { float top = uShape * 1.12, y = vUv.y / max(top, 1e-3); float hw = mix(.62, .47, clamp(y, 0., 1.)) * uShape;   // doorway iris: an Inca trapezoid
+        float inside = step(abs(vUv.x - .5), hw) * step(vUv.y, top); c *= mix(.12, 1., inside); }
+      if (uSweep > -.9) { float d = abs(vUv.x - uSweep + (vUv.y - .5) * .22); c *= 1. - .85 * smoothstep(.24, .04, d); }   // shadow sweep
+      c *= mix(1., smoothstep(1.1, .3, r), .5);
+      c += (h(vUv * vec2(W_, H_) + floor(uT * 12.)) - .5) * .022;
+      c *= 1. - uDip;
+      gl_FragColor = vec4(c, 1.); }`.replace('W_', W.toFixed(1)).replace('H_', H.toFixed(1)) });
+composer.addPass(grade);
+composer.addPass(new OutputPass());
+const fxaa = new ShaderPass(FXAAShader); fxaa.material.uniforms.resolution.value.set(1 / W, 1 / H); composer.addPass(fxaa);
+const FX = await setupFX(P, SONG);
+
+// ================= THE WORLD AT TIME t =================
+const hashf = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const beatsIn = (a, b) => FX.beats.filter((s) => s >= a && s < b);
+function world(tv, t) {
+  const L_ = todAt(tv);
+  // sky, ridges, fog, lights
+  skyU.uT.value = t; skyU.uSun.value.copy(L_.sun); skyU.uTop.value.copy(L_.sky[0]); skyU.uMid.value.copy(L_.sky[1]); skyU.uHor.value.copy(L_.sky[2]);
+  skyU.uSunCol.value.copy(L_.sunCol); skyU.uSunK.value = L_.sunK; skyU.uMoonK.value = L_.moonK; skyU.uStar.value = L_.star;
+  skyU.uCloudLit.value.copy(L_.cloud[0]); skyU.uCloudSh.value.copy(L_.cloud[1]);
+  for (const [u, near] of ridgeU) { u.uCol.value.copy(L_.ridge[0]).lerp(L_.ridge[1], 0.65 * (1 - near)); u.uHaze.value.copy(L_.ridge[1]); u.uRim.value.copy(L_.ridge[2]).multiplyScalar(0.4 + 0.6 * L_.sunK); }
+  scene.fog.color.copy(L_.fog[0]); scene.fog.near = L_.fog[1]; scene.fog.far = L_.fog[2];
+  sunL.color.copy(L_.keyCol); sunL.intensity = L_.keyI; sunL.position.copy(hero.position).add(L_.key.clone().multiplyScalar(80)); sunL.target.position.copy(hero.position);
+  hemi.color.copy(L_.hemi[0]); hemi.groundColor.copy(L_.hemi[1]); hemi.intensity = L_.hemi[2];
+  renderer.toneMappingExposure = 1.2 * L_.expo;
+  // water and cloud
+  water.material.uniforms.uT.value = t;
+  cloudSea.position.y = L_.cloud[2]; cloudBand.visible = tv > A.inti && tv < A.final;   // the band round Huayna Picchu, from mid-morning
+  for (const m of [cloudSea.material, cloudBand.material]) { const u = m.uniforms; u.uT.value = t; u.uLit.value.copy(L_.cloud[0]); u.uSh.value.copy(L_.cloud[1]); u.uSun.value.copy(L_.sun);
+    u.uDens.value = m === cloudBand.material ? 0.9 : 1; for (let i = 0; i < RINGS_N; i++) u.uRingA.value[i] = 0; }
+  // the sunrise ring: out across the cloud from below the gate on hook 1
+  { const d = tv - A.hook1; if (d > -0.2 && d < 5) { const u = cloudSea.material.uniforms; u.uRingC.value[0].set(GATE.x, GATE.z); u.uRingR.value[0] = Math.max(0, d) * 46; u.uRingA.value[0] = (1 - d / 5) * 0.9; } }
+  // the drop: a ring from his steps on each beat, on the cloud band below him and at his feet
+  const onDrop = tv >= A.drop && tv < A.hook3, bs = onDrop ? beatsIn(A.drop, tv + 1e-4).slice(-5) : [];
+  bs.forEach((b, i) => { const age = tv - b, u = cloudBand.material.uniforms; u.uRingC.value[i + 1].set(hero.position.x, hero.position.z); u.uRingR.value[i + 1] = 2 + age * 18; u.uRingA.value[i + 1] = Math.max(0, 1 - age / 2.2) * 0.8; });
+  footRings.forEach((m, i) => { const b = bs[bs.length - 1 - i]; if (b === undefined) { m.visible = false; return; } const age = tv - b;
+    m.visible = age < 1.4; m.position.set(hero.position.x, hero.position.y + 0.04, hero.position.z); m.scale.setScalar(0.4 + age * 2.6); m.material.opacity = Math.max(0, 1 - age / 1.4) * 0.9; });
+  upLight.position.copy(hero.position).add(V3(0, 0.3, 0)); upLight.intensity = onDrop ? 6 * Math.exp(-(tv - (bs[bs.length - 1] ?? -9)) / 0.25) : 0;
+  // night cloud drifting through the river stair
+  const night = 1 - clamp01((tv - (A.gate - 2)) / 4) + clamp01((tv - (A.outro - 2)) / 2);
+  puffs.visible = night > 0.02 && tv < A.gate + 2; puffs.material.opacity = 0.2 * Math.min(1, night);
+  for (let i = 0; i < PUFF_N; i++) { const [a, b, c, d] = puffSeed[i]; const r = 6 + a * 30, an = b * 6.28 + t * 0.02 * (c - 0.5);
+    puffPos.set([hero.position.x + Math.sin(an) * r + ((t * 0.6 + d * 40) % 40) - 20, hero.position.y - 6 + c * 16, hero.position.z + Math.cos(an) * r], i * 3); }
+  puffGeo.attributes.position.needsUpdate = true;
+  // motes in the light round him; breath and steam off his shoulders when he stops in the cold
+  const hp = hero.position;
+  for (let i = 0; i < MN; i++) { const [x, y, z, s] = mSeed[i]; mPos.set([hp.x + x + Math.sin(t * 0.2 + s * 9) * 0.6, hp.y + y + Math.sin(t * 0.3 + s * 5) * 0.3, hp.z + z], i * 3); }
+  mGeo.attributes.position.needsUpdate = true; motes.material.opacity = 0.15 + 0.35 * L_.sunK;
+  const still = ['gate_hold', 'inti_hold', 'summit'].includes(phaseAt(tv)[1]) || tv < A.gate;   // the cold: night climb and every halt
+  const head = heroHead();
+  for (let i = 0; i < SN; i++) { const life = (t * 0.45 + i / SN) % 1; const ox = Math.sin(i * 2.3) * 0.25, oz = Math.cos(i * 1.7) * 0.25;
+    sPos.set([head.x + ox * (1 + life), head.y - 0.35 + life * 1.1, head.z + oz * (1 + life)], i * 3); }
+  sGeo.attributes.position.needsUpdate = true; steam.material.opacity = still ? 0.18 : 0.05;
+  // llamas graze
+  for (const g of LLAMAS) g.userData.neck.rotation.x = 0.55 + 0.45 * Math.sin(t * 0.6 + g.userData.ph) * Math.sin(t * 0.17 + g.userData.ph * 2);
+  // grade: transitions, flare from the sun when it is in frame
+  const tr = transitionAt(tv); const G = grade.uniforms;
+  G.uT.value = t; G.uLight.value = tr.light; G.uDip.value = tr.dip; G.uShape.value = tr.shape; G.uPush.value = tr.push; G.uSweep.value = tr.sweep;
+  const sp = cam.position.clone().add(L_.sun.clone().multiplyScalar(3000)).project(cam); const inF = sp.z < 1 && Math.abs(sp.x) < 1.3 && Math.abs(sp.y) < 1.3 && L_.sun.y > -0.04;
+  G.uSunUv.value.set(sp.x * 0.5 + 0.5, sp.y * 0.5 + 0.5); G.uFlare.value = tr.flare + (inF ? 0.35 * L_.sunK * (1 - Math.min(1, L_.sun.y * 2)) : 0);
+  G.uTint.value.set(1, 1, 1); G.uWarp.value = 0; G.uKaleido.value = 0; G.uSpeed.value = 0; G.uImpact.value = 0;
+  bloom.strength = 0.42 + 0.25 * L_.sunK * (inF ? 1 : 0.4) + (onDrop ? 0.15 : 0);
+  return L_; }
+function rimToward(dir) { RIMDIR.value.copy(dir.clone().normalize().transformDirection(cam.matrixWorldInverse)); }
+
+// ================= RENDER, META, QC =================
+window.renderAt = (t, still) => {
+  if (still) t = STILLS[still];
+  const tv = tvOf(t);
+  heroPose(tv);
+  songShot(tv);
+  const L_ = world(tv, t);
+  rimToward(L_.key);
+  FX.apply(t, grade.uniforms, bloom, renderer, cam);
+  composer.render();
+  return renderer.domElement.toDataURL('image/jpeg', 0.95);
+};
+// shots in song time (the loop shots before 0 sit at the end of the song; the seam shot runs both sides of the wrap)
+const SONG_SHOTS = []; for (const sh of SHOTS) { if (sh.t1 <= 0) SONG_SHOTS.push({ ...sh, t0: sh.t0 + DUR, t1: sh.t1 + DUR });
+  else if (sh.t0 < 0) { SONG_SHOTS.push({ ...sh, t0: sh.t0 + DUR, t1: DUR }); SONG_SHOTS.push({ ...sh, t0: 0, t1: sh.t1, into: 'cut' }); } else SONG_SHOTS.push(sh); }
+SONG_SHOTS.sort((a, b) => a.t0 - b.t0);
+window.META = { START: 0, END: DUR, ESTIMATED, SYNTHETIC_BEATS: FX.synthetic, LOOP: { OUTRO: A.outro, SEAM: 0 }, SHOTS: SONG_SHOTS.map((s) => [s.name, +s.t0.toFixed(3), s.into]),
+  STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS) };
+{ const dP = (p) => V3(p.x - GATE.x, 0, p.z - GATE.z), perp = V3(-DIRG.z, 0, DIRG.x);
+  window.QC = {
+    hero, cam: () => cam, start: 0, end: DUR, height: [1.6, 2.0],
+    pose: (t) => heroPose(tvOf(t)),
+    reveals: {},
+    shots: SONG_SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, cut: sh.into !== 'cont', aims: /hero(Head|Body)|HIPS/.test(sh.cam.toString()) })),
+    barriers: [
+      ...DOOR_XS.map((X, i) => ({ name: `doorway wall ${i + 1}`, crossed: (a, b) => (a.x - X) * (b.x - X) < 0 && Math.abs(b.z - DOOR_Z) > 0.55 && Math.abs(b.z - DOOR_Z) < 3.6 && b.y < 3.5 })),
+      { name: 'Inti Punku wall', crossed: (a, b) => dP(a).dot(DIRG) * dP(b).dot(DIRG) < 0 && Math.abs(dP(b).dot(perp)) > 0.9 && Math.abs(dP(b).dot(perp)) < 7.5 },
+    ],
+  }; }
+if (ESTIMATED) console.log('machu: running on the treatment\'s estimated timing (no song005.json); stills only, never plates');
+window.READY = true;
+</script></body></html>
