@@ -1,0 +1,13 @@
+{
+ "lock_sons": {"v1": 8.4, "v2": 9.4, "note": "v1 12 eyes per son; v2 anatomy 10/10, 8 legs and 8 eyes each"},
+ "01_the_names": {"v1": 8.2, "v3": 8.8, "v4": 9.2, "note": "v1 faced camera vs brief; v2 (from behind) read as eggs, rejected; brief changed to a facing roll call; v4 staggered for separation. Legs 4+4 hand-checked on all six"},
+ "02_the_lost": {"v1": 9.1, "note": "story 9.7, composition 9.6; anatomy hand-checked 4+4, 8 eyes"},
+ "03_the_swallow": {"v1": null, "note": "not graded; legs 4+4 hand-checked"},
+ "04_the_road": {"v2": null, "note": "v1 silk came from the head; v2 silk from the abdomen tip"},
+ "05_the_river": {"v1": 9.2, "note": "dim fifth leg pair behind the body removed in code (OpenCV inpaint)"},
+ "06_the_opening": {"v1": null},
+ "07_the_talons": {"v1": null},
+ "08_the_catch": {"v1": null, "note": "dorsal, every leg countable"},
+ "09_the_light": {"v1": null, "note": "eyes visible on heads that should face away: candidate for a v2"},
+ "10_the_moon": {"opt2": null, "note": "ChatGPT offered two; option 2 chosen"}
+}
