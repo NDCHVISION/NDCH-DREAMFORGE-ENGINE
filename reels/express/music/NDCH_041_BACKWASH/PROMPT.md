@@ -23,3 +23,8 @@ the echo that multiplies; the drop at 0:25 sits under the valley line "A crowd n
 
 Before this: four free ACE-Step beds (backwash_bed_{a,b}_take{1,2}) carried the first renders as stand-ins;
 they were removed from candidates/ once the Suno take was chosen (still in git history).
+
+**Window (2026-12-08):** the first render auto-picked 0:07-0:52, which only builds steadily. The song's one real
+drop is at about 2:08 and its return at about 2:20, so `candidates/` now holds only 1:42.5-2:32.5 (starting on a
+drum hit): the drop lands under the valley line (~0:25) and the return under "So hold" (~0:37). Lesson: when a
+reel has a peak/valley map, map the song's loudness and pin the window to it; the scorer favours narration fit.
