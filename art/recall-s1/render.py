@@ -191,7 +191,7 @@ FIGC = {1: '02_the_climb', 3: '04_the_calabash', 6: '07_the_storm', 9: '10_the_t
 FIG_OFF = {}                       # seconds into the clip at the slide's cut
 # v5: CALABASH take 2 and TURN take 1 (gentler retries) hold their form only for their first ~3.3 s and ~2.8 s
 # (later frames grow extra feelers / turn him off-model), so they play slowed to fit the slide inside that span
-FIG_SPEED = {1: 0.75, 3: 0.75, 9: 0.8}   # v8: CLIMB too (its later frames grow a second strand)
+FIG_SPEED = {1: 0.75, 3: 0.75, 9: 0.55}   # v8: CLIMB too (its later frames grow a second strand)
 _clipc = {}
 
 
