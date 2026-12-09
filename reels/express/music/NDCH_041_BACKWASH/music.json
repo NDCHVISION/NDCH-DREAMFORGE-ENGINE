@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_041_BACKWASH",
-  "recorded_at": "2026-12-09T01:11:41.428Z",
-  "run_id": "48200017853",
+  "recorded_at": "2026-12-09T01:58:38.206Z",
+  "run_id": "48206796502",
   "source": "suno",
   "suno_prompt": {
     "style": "Dark psychedelic cinematic instrumental, 62 BPM, E Phrygian. Opens immediately on huge low frame drums hit like waves against stone, a long hiss of reversed cymbal after each, over a deep bowed-bass drone, no intro build. Around 0:06 a warped tape organ enters, slowly detuning and re-tuning, doubled by a ring-modulated echo that multiplies each phrase into overlapping copies. Around 0:15 the drums answer each other in two layers that collide off the beat. Around 0:25 everything drops to the drone and one sustained low organ note. Around 0:37 the drums return as one steady pulse, the echoes fall away, and the organ resolves to the root. Ends on the drone and one distant drum hit so it loops seamlessly. Heavy, hypnotic, grounded, restrained.",
@@ -12,25 +12,25 @@
   },
   "chosen": {
     "file": "chosen.mp3",
-    "source_name": "BACKWASH_-_The_Force_Comes_Home",
-    "window_start_seconds": 7,
-    "window_end_seconds": 52,
-    "score": 0.847,
+    "source_name": "BACKWASH_-_The_Force_Comes_Home_from_1m42",
+    "window_start_seconds": 0,
+    "window_end_seconds": 45,
+    "score": 0.809,
     "confidence": 1,
     "reasons": [
-      "Highest overall score: 0.847 across 1 evaluated tracks",
+      "Highest overall score: 0.809 across 1 evaluated tracks",
       "Strong hook section — low, stable, sparse",
       "Good build arc — positive slope with variation",
       "Pivot section has identifiable dynamic event",
       "Clean Möbius seam — energy declining at end",
       "Strong doctrine alignment — dark, mechanical, restrained",
       "Sits under the narration: clear speech band, steady, loops cleanly",
-      "Hook score: 1.00",
-      "Build score: 0.98",
-      "Pivot score: 0.91",
-      "Möbius seam score: 0.87",
+      "Hook score: 0.88",
+      "Build score: 0.76",
+      "Pivot score: 1.00",
+      "Möbius seam score: 0.84",
       "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
-      "Best extraction window: 7.0s – 52.0s"
+      "Best extraction window: 0.0s – 45.0s"
     ]
   },
   "candidates": []
