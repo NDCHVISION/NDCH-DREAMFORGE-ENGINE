@@ -25,3 +25,6 @@ For the next season, go back into that same chat, attach the locked Anansi refer
 Metaphor: "All the stories belonged to the sky. He went up anyway." He climbs a single gold thread out of the dark toward a sky of woven gold knots (the stories), a calabash hanging below him; the thread runs on down through the title.
 Grades: V1 8.6 (legs coiled round the thread like a vine), V2 8.9, V3 9.1 (overlapping attachments, stray comma), V4 9.4 (symmetry read as hanging, not climbing), V5 9.5 (mid-stride climb; eight legs checked).
 Raw: `RECALL_S1_cover_chatgpt_v5_raw.png` (941x1672). Final: `assets/covers/RECALL_S1_cover_vertical.jpg` (1080x1920, Lanczos upscale, official emblem composited).
+
+
+Dec 8 fix: the V5 cover gave Anansi a lidded pot for a head. The lid and knob were removed in code (the eyed head, all eight legs, the thread and the calabash below are the original pixels; the gap is filled from the surrounding dark background). Final updated in place; the raw V5 is kept as it was.

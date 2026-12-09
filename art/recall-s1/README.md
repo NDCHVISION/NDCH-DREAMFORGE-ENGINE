@@ -32,3 +32,8 @@ python3 render.py out.mp4                          # about 2.5 min on 2 cores
 v8: 1080x1920, 30 fps, 50.4 s, H.264 CRF 17, 78 MB, -14.5 LUFS, -3.0 dBTP (measured on the AAC), loop seam 2.0/255 (grain level). Upload file: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v8.mp4`. v7 replaced.
 v1 showed the outpaint's bright sky at the top of DAWN and loud web arcs under WEB; both are graded down in v2.
 
+
+
+## v9 (Dec 8): Anansi's head
+
+Slides 06-10 (and plates 06-10, the STORM and TURN crops and clips) showed a lidded pot where his head should be. `headfix.py` removes the pot in code: the ring of front legs, his eyed head and body stay pixel-exact; the space inside the ring is filled from the same image one ring-height above (brightness matched per row), so his plumb line now runs down to his head. TURN now plays at 0.55x (its first ~31 frames, before he turns and the fix would cut his legs). Render: `render/All_The_Stories_Belonged_To_The_Sky_NDCH_The_Recall_S1_9x16_v9.mp4` (1080x1920, 12.1 Mbps, -14.5 LUFS, true peak -3.0 dBTP). The cover still needs its FIX round in ChatGPT.
