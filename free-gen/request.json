@@ -1,22 +1,126 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s2-plates",
+  "note": "THE RECALL S2 motion reel: each textless 2:3 master extended to a 9:16 plate with camera room on every side (art at 87% width). The master is put back pixel-exact afterwards.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "recall2_01_the_gathering",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "image": "art/recall-s2/art/01_the_gathering.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the black obsidian floor and the darkness continue on every side, more fine threads of white-gold light streaming in from the dark toward the centre, gold dust motes. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "recall2_02_the_seal",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "image": "art/recall-s2/art/02_the_seal.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark void continues above and around, the polished black obsidian floor continues below with faint gold reflections, gold dust motes. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_03_the_tree",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/03_the_tree.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the colossal gold-veined black obsidian trunk continues straight up into darkness, its buttress roots and the dark forest floor continue below and to the sides. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_04_the_climb",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/04_the_climb.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the gold-veined black obsidian bark of the colossal trunk continues in every direction, sparks and bark dust drifting. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_05_the_fall",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/05_the_fall.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the gold-veined black obsidian trunk continues above, the dark forest floor and buttress roots continue below, falling bark debris. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_06_the_witness",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/06_the_witness.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the colossal gold-veined obsidian trunk continues up into darkness, the dark forest floor and roots continue below and to the sides, a warm shaft of light with dust. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_07_the_words",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/07_the_words.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the gold-veined black obsidian trunk continues up into darkness, the buttress roots and dark forest floor continue below, warm light and dust. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_08_the_summit",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/08_the_summit.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark sky continues above, the dark forest canopy continues far below, the obsidian branch continues to the side, dawn glow on the horizon. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_09_the_break",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/09_the_break.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark forest floor among obsidian roots continues on every side, sparks and fine glowing threads of white-gold light flying outward into the dark. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall2_10_the_question",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s2/art/10_the_question.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the deep dark dawn sky continues above, the dark obsidian branch and shadowed forest canopy continue below, the misty valley continues to the sides. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
     }
   ]
 }
