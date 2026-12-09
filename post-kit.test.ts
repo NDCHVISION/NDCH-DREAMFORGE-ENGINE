@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ARTIFACTS_DIR, FREQ_DIR, REALMS_DIR, REALMS_LISTENING_NOTE, findPost, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
+import { ARTIFACTS_DIR, FREQ_DIR, REALMS_DIR, REALMS_LISTENING_NOTE, findPost, loadPostedIG, loadPosts, readinessWarnings, renderKit, validatePost, type ReelPost } from './lib/post-kit.ts';
 
 const dir = join(process.cwd(), 'posts', 'reels');
 
@@ -203,4 +204,19 @@ test('REALMS 002B: a lettered second take is a valid id and findPost finds it', 
   assert.equal(findPost([...realms, b], 'realms 2'), base);           // 002 stays its own track
   assert.equal(validatePost({ ...b, posting: '002b' }).some((e) => /posting must be/.test(e)), true);
   assert.equal(validatePost({ ...b, posting: '02B' }).some((e) => /posting must be/.test(e)), true);
+});
+
+test('loadPostedIG: a missing log is empty, a corrupt log fails loudly', () => {
+  const cwd = process.cwd();
+  const dir = mkdtempSync(join(tmpdir(), 'posted-'));
+  try {
+    process.chdir(dir);
+    assert.deepEqual(loadPostedIG(), []);
+    mkdirSync(join(dir, 'posts', 'instagram'), { recursive: true });
+    writeFileSync(join(dir, 'posts', 'instagram', 'posted.json'), '[{"shortcode": ');
+    assert.throws(() => loadPostedIG(), /posted\.json is not valid JSON/);
+  } finally {
+    process.chdir(cwd);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

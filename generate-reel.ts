@@ -144,7 +144,10 @@ function loadClipCheckpoint(): Record<number, string> {
       const raw = JSON.parse(readFileSync(CLIP_CHECKPOINT_PATH, 'utf-8')) as Record<string, string>;
       return Object.fromEntries(Object.entries(raw).map(([k, v]) => [Number(k), v]));
     }
-  } catch { /* ignore corrupt checkpoint */ }
+  } catch (err) {
+    // Starting over regenerates every clip and spends Runway credits again, so say so.
+    console.warn(`[checkpoint] ${CLIP_CHECKPOINT_PATH} is unreadable (${(err as Error).message}); all clips will be regenerated.`);
+  }
   return {};
 }
 

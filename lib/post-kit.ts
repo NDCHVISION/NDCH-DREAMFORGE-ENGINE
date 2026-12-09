@@ -295,7 +295,13 @@ function validateSymbol(p: ReelPost, where: string): string[] {
 /** What is already live on Instagram (posts/instagram/posted.json, captured from the account). */
 export interface PostedIG { shortcode: string; url: string; format: 'reel' | 'photo'; posted_at: string; posted_ct: string; series: string; number: string | null; title: string | null; role: string; location: string | null; caption: string }
 export function loadPostedIG(): PostedIG[] {
-  try { return JSON.parse(readFileSync(join(process.cwd(), 'posts', 'instagram', 'posted.json'), 'utf8')); } catch { return []; }
+  // A missing log means nothing is recorded yet. A corrupt one must fail loudly: returning [] would
+  // silently switch off the "repeats a live Instagram post" check.
+  const path = join(process.cwd(), 'posts', 'instagram', 'posted.json');
+  if (!existsSync(path)) return [];
+  try { return JSON.parse(readFileSync(path, 'utf8')); } catch (err) {
+    throw new Error(`posts/instagram/posted.json is not valid JSON: ${(err as Error).message}`);
+  }
 }
 /** This post's live Instagram entries (reel and symbol), matched by series and number. */
 export function postedOn(p: ReelPost, log = loadPostedIG()): PostedIG[] {
