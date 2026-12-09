@@ -1,7 +1,7 @@
-{"id": "SPEC_AG_CFZ", "lines": [
-  {"name": "A1_once", "voice": "Eric", "text": "Some things you buy once. They only get better with every wash.", "stability": 0.55, "style": 0.25},
-  {"name": "A2_cotton", "voice": "Eric", "text": "Grown in Carolina. Made in the USA.", "stability": 0.55, "style": 0.25},
-  {"name": "A3_worn", "voice": "Eric", "text": "Made to be worn in... not out.", "stability": 0.55, "style": 0.3},
-  {"name": "A4_down", "voice": "Eric", "text": "Some get handed down.", "stability": 0.5, "style": 0.35},
-  {"name": "A5_greatest", "voice": "Eric", "text": "The greatest hoodie ever made.", "stability": 0.55, "style": 0.3}
+{"id": "PORTFOLIO", "lines": [
+  {"name": "BM_F1_starts", "voice": "Eric", "text": "Every one starts the same way.", "stability": 0.55, "style": 0.25},
+  {"name": "BM_F3_made", "voice": "Eric", "text": "Knit, cut and sewn in Pennsylvania.", "stability": 0.55, "style": 0.25},
+  {"name": "BM_F6_coast", "voice": "Eric", "text": "From the mill... to the coast.", "stability": 0.55, "style": 0.3},
+  {"name": "PC_F2_fit", "voice": "Eric", "text": "Answer ten questions. We adjust sixteen fit points... to you.", "stability": 0.55, "style": 0.25},
+  {"name": "AG_F5_outlast", "voice": "Eric", "text": "Built to outlast you.", "stability": 0.55, "style": 0.3}
 ]}
