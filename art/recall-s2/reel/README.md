@@ -1,0 +1,29 @@
+# THE RECALL, Season 2: motion reel (9:16)
+
+A 64.05 s reel (v2) cut from the ten approved RECALL S2 slides (`assets/artifacts/009_THE_RECALL_S2_slide_*.png`, art in `../art/`). Code only: no Runway, Suno or video-generation credits, and the approved art is never redrawn.
+
+| Layer | How |
+| --- | --- |
+| Plates | Each 1024x1536 slide art extended to a 1242x2208 plate in one outpaint pass on the free lane (branch `free-gen/recall-s2-plates`, release `free-recall-s2-plates`, take 1 of each). `composite.py` aligns the outpaint to the original with ORB + affine, puts the art back pixel-exact at (81,294) scaled to 1080x1620, and feathers the join over 48 px. Plates are in `plates/`. |
+| Depth | Depth Anything V2 Small (Apache-2.0, ONNX), `depth.py`, writing `plates/pdepth01..10.npy` (not committed, 105 MB; regenerate). |
+| Camera | One move per slide (`CAM` in `render.py`); TREE and FALL are framed so Anansi stays above the line band. |
+| Life | GATHER: comets of light pour into the pot mouth. SEAL: glints run round the gold thread. TREE, TIED, FALL: the pot swings from his body as a damped pendulum (`swing()`), sparks and bark debris on the falls. WITNESS: a focus pull onto Ntikuma (mask, not depth: the son sits at the same depth as the floor). CARRY: the thread pulses on the beat. SUMMIT: the sun swells behind the pot. LET GO: a shock ring, burst streaks and a flash on the hit. DAWN: trails of light run from the branch out to the villages. |
+| Transitions | 1>2 zoom into the pot mouth on a white flash; 2>3 dip; 3>4 and 7>8 whip up (next slide stacked above, 200 px crossfade); 4>5 and 8>9 whip down; 5>6 thud to black; 6>7 focus blur; 9>10 the burst's light opens into dawn; 10>end card, which dissolves back into frame one (loop seam 1.66/255). |
+| Type | `type_layer()`: header THE RECALL · numeral, the line at y 1440 in 52 px, words revealed in step with the narrator, NDCH mark at the right; end card THE RECALL / SEASON 2 / What are you still holding alone? with the emblem. No em dashes. |
+| Sound | Anansesem (The Recall), shared with Season 1 (`reels/recall-s1/music/ANANSESEM_chosen.wav`), beat-locked (`timeline.py`: BEAT 0.65016 s, first beat 0.19 s). Narrator reads all ten lines (release `vo-recall-s2`, branch `vo/recall-s2`), bed ducked under each. `audio.py` adds thumps on cuts, a shimmer on I, whooshes on the whips, bark scrapes on IV, fall air and a landing thump on V, glass ticks in Bb on VII, a shatter with a 30 Hz boom on IX, wind on VIII and an end breath. |
+| Finish | `lens()`: gold halation, a thin anamorphic streak off the hottest gold, fine shadow grain, deterministic so the loop holds. |
+
+## Run
+
+From a working folder holding `plates/` (this folder's), `vo/*.wav` (release `vo-recall-s2`), `anansesem.wav`, `da2s.onnx` and `lines.json` (`../lines.json`):
+
+```
+python3 depth.py
+python3 timeline.py                                # timeline.json (committed copy here)
+python3 audio.py                                   # audio_raw.wav
+ffmpeg -i audio_raw.wav -af "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=180:makeup=2,alimiter=limit=0.82:attack=3:release=60,loudnorm=I=-14:TP=-2.5:LRA=11,alimiter=limit=0.69:attack=1:release=40:level=false" -ar 48000 -c:a pcm_s16le audio_final.wav
+python3 render.py out.mp4                          # about 7 min
+```
+
+v2: 1080x1920, 30 fps, 64.05 s, 1921 frames, H.264 CRF 18 (12.6 Mbps, 101 MB), -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255. QC sheet: `qc_sheet_v2.jpg`.
+Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v2.mp4`. It is over the 50 MB commit limit and belongs on release `recall-s2-reel-v2`, which this session could not create (release creation is blocked here); it was delivered in chat.
