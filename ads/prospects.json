@@ -29,16 +29,30 @@
       "site": "https://www.buckmason.com",
       "category": "apparel",
       "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=Buck%20Mason",
-      "status": "idea",
-      "notes": "Named as a next pitch after Beardbrand. Status to confirm; run the Ad Library check before the spec."
+      "status": "qualified",
+      "notes": "Ad Library check Dec 8, 2026, first page of results only (~30 ads, 29 theirs). Strong brand creative already, so the spec has to clearly beat it. They do own a Pennsylvania mill (named in their ads); show it only abstractly, never invent its look.",
+      "signals": {
+        "checked_on": "2026-12-08",
+        "active_ads": 29,
+        "video_share": 0.38,
+        "oldest_active_days": 159
+      },
+      "angle": "Polished, mostly static product and store-opening ads. Spec: a people-led story around one hero piece (Toughknit tee or Felted Chore Coat) worn through a real day, built to hook in the first second."
     },
     {
       "brand": "Proper Cloth",
       "site": "https://propercloth.com",
       "category": "apparel",
       "ad_library_url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&search_type=keyword_unordered&q=Proper%20Cloth",
-      "status": "idea",
-      "notes": "Named as a next pitch after Beardbrand. Status to confirm; run the Ad Library check before the spec."
+      "status": "qualified",
+      "notes": "Ad Library check Dec 8, 2026, first page of results only (keyword search mixed in other advertisers; 19 were theirs). Biggest gap between what they run and what we make.",
+      "signals": {
+        "checked_on": "2026-12-08",
+        "active_ads": 19,
+        "video_share": 0.53,
+        "oldest_active_days": 378
+      },
+      "angle": "Video ads are 6 to 11 second clips plus static review-quote ads; an ad running since Nov 2025. Spec: a 20 to 30 second people-led piece dramatizing the 10-question custom-fit promise, man to perfect fit."
     }
   ]
 }
