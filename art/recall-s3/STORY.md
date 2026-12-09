@@ -55,3 +55,19 @@ Lake Bosomtwe, Ghana: the sacred crater lake of the Asante, ringed by forest, wh
 ## Copy rules carried from S1 and S2
 
 No em dashes. Dark, grounded, no cheer, no promises. Avoid "noise" and "the work". First comment is the slide X question with 💪: "Who caught you when you fell? 💪"
+
+
+## Lines (v3, Dec 9): written for a viewer who has never heard the tale
+
+The first line set assumed the tale (who "he" was, which son did what). v3 names who acts on every slide, two lines max:
+
+1. Anansi had six sons. / Each born able to do one thing. Only one.
+2. One night Anansi went too far from home. / Alone. Everyone does, once.
+3. A river fish swallowed him whole. / Miles away, the son who sees trouble saw it.
+4. The son who builds roads / spun one across the dark to reach him.
+5. The son who drinks rivers / drank this one dry.
+6. The son with blades for legs cut the fish open. / His father walked out breathing.
+7. Then a falcon took Anansi into the sky. / The son who throws stones took him back.
+8. Anansi fell. One son didn't move, / so his father had somewhere to land.
+9. He found a light worth more than the forest. / Every son had earned it.
+10. So the Sky God hung it up for everyone: the moon. / Who caught you when you fell?
