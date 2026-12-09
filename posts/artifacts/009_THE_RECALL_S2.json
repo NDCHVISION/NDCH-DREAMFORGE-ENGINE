@@ -1,0 +1,76 @@
+{
+  "posting": "009",
+  "title": "THE RECALL S2",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2026-12-27T07:00:00-06:00",
+    "facebook": "2026-12-27T07:00:00-06:00",
+    "tiktok": "2026-12-27T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_02_the_seal.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_03_the_tree.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_04_the_climb.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_05_the_fall.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_06_the_witness.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_07_the_words.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_08_the_summit.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_09_the_break.png",
+      "assets/artifacts/009_THE_RECALL_S2_slide_10_the_question.png"
+    ],
+    "tiktok": [
+      "assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_02_the_seal_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_03_the_tree_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_04_the_climb_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_05_the_fall_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_06_the_witness_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_07_the_words_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_08_the_summit_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_09_the_break_tiktok_916.jpg",
+      "assets/artifacts/009_THE_RECALL_S2_slide_10_the_question_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "Anansesem (The Recall)",
+    "from_post": "008 THE RECALL S1 MOTION (live on TikTok from Dec 20 as YNDCH's original sound)",
+    "why": "The series' own music: an Akan storyteller's instrumental, traditional and unhurried. Season 2 opening on the sound of Season 1 ties the two seasons together as one story told in chapters.",
+    "how": {
+      "tiktok": "Photo mode. Open the 008 RECALL S1 MOTION post on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; then in photo mode choose Sounds > Favorites > that sound and start it at 0:00. If the narrator's voice is on that sound, post with no sound rather than a trending track.",
+      "instagram": "Optional. If the carousel's music picker offers YNDCH's original audio from the RECALL S1 reel, add it from the start; otherwise post the carousel without music. Never a library track.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.",
+  "alt_text": "Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: Anansi pouring threads of light into a clay pot; sealing the pot with gold thread; tiny at the foot of a colossal tree; clinging to the bark as the pot hanging from him drags him down; falling from the trunk; his small son Ntikuma watching from the roots; the son raising one leg to his father; Anansi at the top of the tree at dawn with the pot on his back; the pot shattering into light on a rock; father and son on a branch watching threads of light reach distant villages. Each slide carries one line, ending: What are you still holding alone?",
+  "location": {
+    "name": "Kakum National Park",
+    "why": "The rainforest canopy of the Akan heartland in Ghana, where the tall trees of this season stand: the tale of the pot of wisdom is an Akan story.",
+    "search": [
+      "Kakum National Park",
+      "Kakum Canopy Walkway",
+      "Cape Coast, Ghana"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "THE RECALL · Season 2\n\nHe gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.\n\nTen chapters. Swipe slow.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Humility",
+      "first_comment": "What are you still holding alone? 💪"
+    },
+    "facebook": {
+      "title": "THE RECALL · Season 2",
+      "description": "He gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.\n\nTen chapters. Read them in order.\n\n#NDCH #TheRecallNDCH #Anansi",
+      "first_comment": "What are you still holding alone? 💪"
+    },
+    "tiktok": {
+      "caption": "THE RECALL · Season 2\n\nHe gathered every answer the world had. Then decided no one else would hold it.",
+      "first_comment": "What are you still holding alone? 💪"
+    }
+  }
+}

@@ -75,6 +75,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
+| Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
+| Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
+| Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
@@ -4615,6 +4618,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 006 | [ASCENT](#artifact-006--ascent) | draft | Tue, Dec 15, 7:00 AM CT | Mount Tai |
 | ARTIFACT 007 | [THE RECALL S1](#artifact-007--the-recall-s1) | draft | Thu, Dec 10, 7:00 AM CT | Manhyia Palace |
 | ARTIFACT 008 | [THE RECALL S1 MOTION](#artifact-008--the-recall-s1-motion) | draft | Sun, Dec 20, 11:00 AM CT | Manhyia Palace |
+| ARTIFACT 009 | [THE RECALL S2](#artifact-009--the-recall-s2) | draft | Sun, Dec 27, 7:00 AM CT | Kakum National Park |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -5228,4 +5232,120 @@ What story are you carrying forward? 💪
 
 ```text
 A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes of black obsidian and gold, ending in a temple doorway at dawn with the line: What story are you carrying forward?
+```
+
+## ARTIFACT 009 · THE RECALL S2
+
+Status: draft · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT
+
+Note: THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
+
+Covers: `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png`
+
+Location tag: `Kakum National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Kakum National Park` → `Kakum Canopy Walkway` → `Cape Coast, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The rainforest canopy of the Akan heartland in Ghana, where the tall trees of this season stand: the tale of the pot of wisdom is an Akan story.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 2
+
+He gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Humility
+```
+
+**First comment (pin it)**
+
+```text
+What are you still holding alone? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 2
+
+He gathered every answer the world had. Then decided no one else would hold it.
+```
+
+**First comment (pin it)**
+
+```text
+What are you still holding alone? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 2
+```
+
+**Description**
+
+```text
+He gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png`
+2. `assets/artifacts/009_THE_RECALL_S2_slide_02_the_seal.png`
+3. `assets/artifacts/009_THE_RECALL_S2_slide_03_the_tree.png`
+4. `assets/artifacts/009_THE_RECALL_S2_slide_04_the_climb.png`
+5. `assets/artifacts/009_THE_RECALL_S2_slide_05_the_fall.png`
+6. `assets/artifacts/009_THE_RECALL_S2_slide_06_the_witness.png`
+7. `assets/artifacts/009_THE_RECALL_S2_slide_07_the_words.png`
+8. `assets/artifacts/009_THE_RECALL_S2_slide_08_the_summit.png`
+9. `assets/artifacts/009_THE_RECALL_S2_slide_09_the_break.png`
+10. `assets/artifacts/009_THE_RECALL_S2_slide_10_the_question.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering_tiktok_916.jpg`
+2. `assets/artifacts/009_THE_RECALL_S2_slide_02_the_seal_tiktok_916.jpg`
+3. `assets/artifacts/009_THE_RECALL_S2_slide_03_the_tree_tiktok_916.jpg`
+4. `assets/artifacts/009_THE_RECALL_S2_slide_04_the_climb_tiktok_916.jpg`
+5. `assets/artifacts/009_THE_RECALL_S2_slide_05_the_fall_tiktok_916.jpg`
+6. `assets/artifacts/009_THE_RECALL_S2_slide_06_the_witness_tiktok_916.jpg`
+7. `assets/artifacts/009_THE_RECALL_S2_slide_07_the_words_tiktok_916.jpg`
+8. `assets/artifacts/009_THE_RECALL_S2_slide_08_the_summit_tiktok_916.jpg`
+9. `assets/artifacts/009_THE_RECALL_S2_slide_09_the_break_tiktok_916.jpg`
+10. `assets/artifacts/009_THE_RECALL_S2_slide_10_the_question_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: 008 THE RECALL S1 MOTION (live on TikTok from Dec 20 as YNDCH's original sound) · The series' own music: an Akan storyteller's instrumental, traditional and unhurried. Season 2 opening on the sound of Season 1 ties the two seasons together as one story told in chapters.
+
+- **TikTok:** Photo mode. Open the 008 RECALL S1 MOTION post on @ndchvision, tap its sound (original sound - YNDCH), Add to Favorites; then in photo mode choose Sounds > Favorites > that sound and start it at 0:00. If the narrator's voice is on that sound, post with no sound rather than a trending track.
+- **Instagram:** Optional. If the carousel's music picker offers YNDCH's original audio from the RECALL S1 reel, add it from the start; otherwise post the carousel without music. Never a library track.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: Anansi pouring threads of light into a clay pot; sealing the pot with gold thread; tiny at the foot of a colossal tree; clinging to the bark as the pot hanging from him drags him down; falling from the trunk; his small son Ntikuma watching from the roots; the son raising one leg to his father; Anansi at the top of the tree at dawn with the pot on his back; the pot shattering into light on a rock; father and son on a branch watching threads of light reach distant villages. Each slide carries one line, ending: What are you still holding alone?
 ```

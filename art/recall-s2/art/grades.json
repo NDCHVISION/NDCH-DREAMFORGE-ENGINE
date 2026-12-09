@@ -1,0 +1,86 @@
+{
+ "01": {
+  "file": "01_the_gathering.png",
+  "rounds": [
+   "v1 8.8 (width rule, since dropped)",
+   "rescore 9.5 LOCK"
+  ],
+  "score": 9.5
+ },
+ "02": {
+  "file": "02_the_seal.png",
+  "rounds": [
+   "v1 9.2 (too tight, 14 eyes)",
+   "v2 9.65 LOCK"
+  ],
+  "score": 9.65
+ },
+ "03": {
+  "file": "03_the_tree.png",
+  "rounds": [
+   "v1 9.5 LOCK"
+  ],
+  "score": 9.5
+ },
+ "04": {
+  "file": "04_the_climb.png",
+  "rounds": [
+   "v1 9.5 by ChatGPT, rejected by Claude (beetle-like split abdomen, ~6 legs)",
+   "v2 9.3 (7 legs)",
+   "v3 8.4 new chat (7 legs)",
+   "v4 dorsal camera: 8 legs, pot too low for type",
+   "v5 pulled back: 8.8 (12 eyes)",
+   "v5 eyes corrected in code 12->8: 9.4, ChatGPT advises no further round"
+  ],
+  "score": 9.4
+ },
+ "05": {
+  "file": "05_the_fall.png",
+  "rounds": [
+   "v1 ~6-7 legs (rejected by Claude)",
+   "v2 8 legs, 10 eyes; 2 surplus eyes removed in code: 9.4 LOCK"
+  ],
+  "score": 9.4
+ },
+ "06": {
+  "file": "06_the_witness.png",
+  "rounds": [
+   "v1 8.7 (legs bunched)",
+   "v2 8.7 (toy-like, bulbous)",
+   "v3 9.3 LOCK (flaw: feet 2% into type zone, handled in layout)"
+  ],
+  "score": 9.3
+ },
+ "07": {
+  "file": "07_the_words.png",
+  "rounds": [
+   "v1 8.5 (gesture read as extra limbs)",
+   "v2 8.6 (Ntikuma 9 legs, Anansi 9 eyes)",
+   "v2 corrected in code: 9.3 LOCK"
+  ],
+  "score": 9.3
+ },
+ "08": {
+  "file": "08_the_summit.png",
+  "rounds": [
+   "v1 9.0 (9 eyes)",
+   "v1 corrected in code: 9.4 LOCK"
+  ],
+  "score": 9.4
+ },
+ "09": {
+  "file": "09_the_break.png",
+  "rounds": [
+   "v1 9.5 LOCK"
+  ],
+  "score": 9.5
+ },
+ "10": {
+  "file": "10_the_question.png",
+  "rounds": [
+   "v1 8.8 (seen from the front, eyes visible; Ntikuma rounder)",
+   "v2 9.3 LOCK"
+  ],
+  "score": 9.3
+ }
+}
