@@ -95,6 +95,11 @@ def load():
         E = cv2.imread(f'plates/plate{i + 1:02d}.png').astype(np.float32)
         Dm = cv2.GaussianBlur(np.load(f'plates/pdepth{i + 1:02d}.npy'), (0, 0), 3).astype(np.float32)
         d = dict(E=E, D=Dm)
+        if i + 1 in RIGGED:                          # the pot is its own piece: a clean plate behind it, the sprite on top
+            d['E'] = cv2.imread(f'plates/clean{i + 1:02d}.png').astype(np.float32)
+            d['Dc'] = cv2.GaussianBlur(np.load(f'plates/cdepth{i + 1:02d}.npy'), (0, 0), 3).astype(np.float32)
+            spr = cv2.imread(f'plates/pot{i + 1:02d}.png', cv2.IMREAD_UNCHANGED).astype(np.float32)
+            d['S'] = spr[..., :3]; d['Sa'] = spr[..., 3] / 255.0
         if i == 5:                                   # WITNESS: a blurred copy and the son's mask for the focus pull
             d['Eb'] = cv2.GaussianBlur(E, (0, 0), 10)
             m = np.zeros((PH, PW), np.float32)
@@ -131,6 +136,17 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     return Cam(cx, cy, z), e, amp
 
 
+RIGGED = {4: 'CLIMB', 5: 'FALL', 7: 'WORDS'}
+
+
+def rotate(sx, sy, pivot, ang):
+    """sampling coordinates for an image turned by ang (deg) round the pivot (art px)"""
+    px, py = A(*pivot)
+    th = math.radians(ang); c, s_ = math.cos(th), math.sin(th)
+    dx, dy = sx - px, sy - py
+    return px + c * dx + s_ * dy, py - s_ * dx + c * dy
+
+
 def swing(sx, sy, pivot, pot, ang):
     """rotate the plate sampling round the pivot by ang (deg), weighted to the hanging pot and its threads"""
     px, py = A(*pivot); qx, qy = A(*pot)
@@ -150,21 +166,20 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
     t = S[i] + tau * D[i]
     sx = XX / cam.z + cam.ox; sy = YY / cam.z + cam.oy
     d = P[i]
+    bx, by = sx, sy
     if amp:
-        Dv = cv2.remap(d['D'], sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
         ph = (e - 0.5) * 2
-        sx = sx + amp * (Dv - 0.5) * ph
-        sy = sy + amp * 0.7 * (Dv - 0.5) * ph
-    # the pot swings on its threads (a damped pendulum, kicked on the beat)
+        Dv = cv2.remap(d.get('Dc', d['D']), bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        sx = bx + amp * (Dv - 0.5) * ph
+        sy = by + amp * 0.7 * (Dv - 0.5) * ph
+    # the pot swings on its threads (a damped pendulum, kicked on the beat): only the pot turns, the world holds still
+    rig = None
     if i == 3:
-        ang = 4.5 * math.sin(2 * math.pi * t / (BEAT * 2)) * (0.7 + 0.3 * pulse(t, 0.4))
-        sx, sy = swing(sx, sy, CLIMB_PIVOT, CLIMB_POT, ang)
+        rig = (CLIMB_PIVOT, 4.5 * math.sin(2 * math.pi * t / (BEAT * 2)) * (0.7 + 0.3 * pulse(t, 0.4)))
     if i == 4:
-        ang = 7.0 * math.sin(2 * math.pi * t / (BEAT * 1.5) + 0.7)
-        sx, sy = swing(sx, sy, FALL_PIVOT, FALL_POT, ang)
+        rig = (FALL_PIVOT, 7.0 * math.sin(2 * math.pi * t / (BEAT * 1.5) + 0.7))
     if i == 6:
-        ang = 2.4 * math.sin(2 * math.pi * t / (BEAT * 2.5))
-        sx, sy = swing(sx, sy, WORDS_PIVOT, WORDS_POT, ang)
+        rig = (WORDS_PIVOT, 2.4 * math.sin(2 * math.pi * t / (BEAT * 2.5)))
     src = d['E']
     if i == 5:                                     # WITNESS: focus from the father (far) to the son (near)
         line_a = tl['vo_at'][5] + tl['speech'][5][0]
@@ -173,6 +188,19 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
         blur = ((1 - k) * m + k * (1 - m) * 0.55)[..., None]
         src = d['E'] * (1 - blur) + d['Eb'] * blur
     img = cv2.remap(src, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if rig is not None and 'S' in d:
+        px_, py_ = bx, by
+        if amp:                                    # the pot rides the parallax at its own depth
+            Dp = cv2.remap(d['D'], bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            px_ = bx + amp * (Dp - 0.5) * ph; py_ = by + amp * 0.7 * (Dp - 0.5) * ph
+        rx, ry = rotate(px_, py_, rig[0], rig[1])
+        rx = rx.astype(np.float32); ry = ry.astype(np.float32)
+        a = cv2.remap(d['Sa'], rx, ry, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+        sp = cv2.remap(d['S'], rx, ry, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        sh = cv2.GaussianBlur(a, (0, 0), 14 * cam.z)
+        sh = np.roll(np.roll(sh, int(14 * cam.z), 0), int(10 * cam.z), 1)      # a soft contact shadow on the bark
+        img = img * (1 - 0.38 * sh[..., None])
+        img = img * (1 - a[..., None]) + sp * a[..., None]
     return img, cam
 
 
