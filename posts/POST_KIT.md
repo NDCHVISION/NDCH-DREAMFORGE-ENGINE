@@ -88,6 +88,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
+| Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Sun, Jan 3, 11:00 AM CT | Facebook | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
@@ -4623,6 +4627,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 007 | [THE RECALL S1](#artifact-007--the-recall-s1) | draft | Thu, Dec 10, 7:00 AM CT | Manhyia Palace |
 | ARTIFACT 008 | [THE RECALL S1 MOTION](#artifact-008--the-recall-s1-motion) | draft | Sun, Dec 20, 11:00 AM CT | Manhyia Palace |
 | ARTIFACT 009 | [THE RECALL S2](#artifact-009--the-recall-s2) | draft | Sun, Dec 27, 7:00 AM CT | Kakum National Park |
+| ARTIFACT 010 | [THE RECALL S2 MOTION](#artifact-010--the-recall-s2-motion) | draft | Sun, Jan 3, 11:00 AM CT | Kakum National Park |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -5352,4 +5357,108 @@ From: 008 THE RECALL S1 MOTION (live on TikTok from Dec 20 as YNDCH's original s
 
 ```text
 Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: Anansi pouring threads of light into a clay pot; sealing the pot with gold thread; tiny at the foot of a colossal tree; clinging to the bark as the pot hanging from him drags him down; falling from the trunk; his small son Ntikuma watching from the roots; the son raising one leg to his father; Anansi at the top of the tree at dawn with the pot on his back; the pot shattering into light on a rock; father and son on a branch watching threads of light reach distant villages. Each slide carries one line, ending: What are you still holding alone?
+```
+
+## ARTIFACT 010 · THE RECALL S2 MOTION
+
+Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT
+
+Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v2.mp4 (64.05 s, 9:16, H.264 CRF 18 at 12.6 Mbps, -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255). Too big to commit (101 MB): it is in the chat and goes on a GitHub release (tag recall-s2-reel-v2) once one can be created. Cover: still to make in the ChatGPT RECALL cover chat, with the official NDCH emblem. The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot swinging from his body on a pendulum, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+
+Covers: `assets/covers/RECALL_S2_cover_vertical.jpg (to make)`
+
+Location tag: `Kakum National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Kakum National Park` → `Kakum Canopy Walkway` → `Cape Coast, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The rainforest canopy of the Akan heartland in Ghana, where the tall trees of this season stand: the tale of the pot of wisdom is an Akan story.
+
+### YouTube
+
+**Title**
+
+```text
+He Tried to Keep Every Answer 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+He gathered every answer the world had. Then decided no one else would hold it. He climbed. He fell. A child saw what all his wisdom missed. What he tried to keep, the whole world caught.
+
+THE RECALL · Season 2
+
+#NDCH #Stoicism #Humility #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 2, in motion.
+
+He tied it to his own body. It fought him on every step.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Humility
+```
+
+**First comment (pin it)**
+
+```text
+What are you still holding alone? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. He gathered every answer the world had. Then decided no one else would hold it.
+```
+
+**First comment (pin it)**
+
+```text
+What are you still holding alone? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 2
+```
+
+**Description**
+
+```text
+Sound on.
+
+He climbed the tallest tree to keep every answer to himself. A child had the one he was missing.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### Alt text
+
+```text
+Two sculpted gold spiders in a forest of black obsidian and gold, in motion: Anansi pours light into a clay pot and seals it, climbs a colossal tree with the pot swinging from his body, falls, and is watched by his small son Ntikuma, who tells him to carry it on his back. At the top at dawn the pot shatters into light that runs out to distant villages. It ends on: What are you still holding alone?
 ```
