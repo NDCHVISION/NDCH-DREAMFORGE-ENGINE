@@ -32,3 +32,8 @@ Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v2.mp4`. 
 
 v2 swung the pot by bending the plate round it, so the bark and his legs near it stretched. `potrig.py` cuts the pot and its threads out of plates 04, 05 and 07 (GrabCut seeded with the pot's ellipse, strands found by top-hat inside the hang triangle) into `plates/potNN.png`, and rebuilds the bark behind it with LaMa (big-lama ONNX, Apache-2.0, `Carve/LaMa-ONNX` on Hugging Face) into `plates/cleanNN.png`. `render.py` plays the clean plate with the camera and parallax and turns only the sprite round its knot, with a soft contact shadow on the bark. Nothing else moves with the pot. Run `python3 potrig.py` after `depth.py` (it needs `lama_fp32.onnx` at the path in its header).
 Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v3.mp4` (64.05 s, CRF 18, 99.9 MB, -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255). v2 replaced.
+
+## v4 (Dec 8): no ghost, sharper pot
+
+v3 left part of the glowing rim on the clean plate (the clip ellipse was upright and missed the pot's tilt), so a faint second rim trailed the swing. `potrig.py` now clips with an ellipse fitted to each pot's own tilt (fitted to the core on IV and VII, where bark sticks to the pot), trims the pot's outline by 3 px so the baked bark shadow stays behind, and inpaints a wider hole. The sprite is resampled bicubic. FALL's bark chips are warm and motion-streaked instead of hard black ovals.
+Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v4.mp4` (64.05 s, CRF 18, 99.4 MB, -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255). v3 replaced.
