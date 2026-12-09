@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
     "horizontal": "assets/covers/REALMS_001_ABUNDANCE_horizontal.jpg"
   },
-  "note": "Not scheduled. On 2026-12-07 the owner chose to redo 001 in the cel-shaded anime pipeline (THE CIRCUIT), so the Nov 30 cut-paper set and the Dec 4 engine set are both withdrawn and it no longer posts Wed Dec 9. Realms post in order, so no other realm takes that slot. A new date is set once the motion test shows how long a full render takes. The captions, alt text, cover and cut times below describe the withdrawn cut-paper version and must be redone for the new render before release. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "Back on Wed Dec 9 (owner, 2026-12-08): the Nov 30 cut-paper v2 render releases as approved on 2026-12-06, and the photoreal CIRCUIT rebuild releases separately (see remaster) so both can be compared. YouTube audience: \"No, it's not made for kids\". Files: YouTube = _youtube (full 4:58, 16:9); YouTube Shorts = _short (3:30-4:23), _cut3m and _hook, each in its own slot (see youtube_uploads); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2); _hook (3:42.1-3:58.3, 9:16) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, keeps an open ledger, helps a neighbour with a problem on the table and opens the greenhouse door as sunflowers rise into full bloom. The lyrics appear word by word, and the hook reads This is abundance, an open room. NDCH REALMS 001, ABUNDANCE.",
   "location": {
     "name": "Temperate House, Kew",
@@ -51,5 +51,51 @@
   "release": {
     "tag": "realms-001",
     "url": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001"
+  },
+  "schedule": {
+    "youtube": "2026-12-09T07:00:00-06:00",
+    "instagram": "2026-12-09T07:00:00-06:00",
+    "tiktok": "2026-12-09T07:00:00-06:00",
+    "facebook": "2026-12-09T07:00:00-06:00"
+  },
+  "youtube_uploads": [
+    {
+      "cut": "_youtube (full 4:58, 16:9)",
+      "when": "2026-12-09T07:00:00-06:00",
+      "state": "scheduled",
+      "url": "https://youtu.be/vzefLR3z2Ks",
+      "title": "REALMS 001 | ABUNDANCE · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_horizontal.jpg",
+      "file_note": "Uploaded the 9 Mbps review copy (run/shrink_full.sh output, QC READY otherwise); the owner approved this one exception to the 10 Mbps rule on 2026-12-08 because the CRF 18 master was not on his PC."
+    },
+    {
+      "cut": "_short (3:30.3-4:23.5, 9:16)",
+      "when": "2026-12-09T12:00:00-06:00",
+      "state": "scheduled",
+      "url": "https://youtube.com/shorts/ulrJTTb-b-Q",
+      "title": "REALMS 001 | ABUNDANCE 🌻 #NDCHRealms #ThisIsAbundance #binauralbeats",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "Re-cut 2026-12-08 from the 9 Mbps vertical copy with run/recut_from_vertical.sh (CRF 18, 12 Mbps, -13.8 LUFS, -1.3 dBTP)."
+    },
+    {
+      "cut": "_cut3m (2:27.0-4:58.3, 9:16)",
+      "when": "2026-12-12T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "The exact QC'd release file. Saturday slot: no other YouTube post that day."
+    },
+    {
+      "cut": "_hook (3:42.1-3:58.3, 9:16)",
+      "when": "2026-12-15T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "Re-cut 2026-12-08 from the vertical copy (CRF 18, 11 Mbps, -14.1 LUFS, -1.3 dBTP); opens on 'This is abundance,'. Tuesday slot: no other YouTube post that day."
+    }
+  ],
+  "youtube_rule": "Owner rule (2026-12-08): every REALMS release goes to YouTube in all its cuts: the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover. Each takes a slot that no other YouTube post uses.",
+  "remaster": {
+    "what": "The photoreal / physics rebuild of 001 in THE CIRCUIT (freq/circuit/realms_001.src.html, PRs #403-#420). Released as its own post next to this one, so both can be compared.",
+    "status": "needs the full 1080x1920 24 fps render, release QC, and a new cover (ChatGPT, 9.3+ rating, NDCH logo uploaded by the owner)",
+    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken."
   }
 }

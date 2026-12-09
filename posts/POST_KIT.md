@@ -28,6 +28,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 8, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
 | Tue, Dec 8, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
 | Tue, Dec 8, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
+| Wed, Dec 9, 7:00 AM CT | YouTube | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | Instagram | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | TikTok | REALMS 001 · ABUNDANCE | draft |
+| Wed, Dec 9, 7:00 AM CT | Facebook | REALMS 001 · ABUNDANCE | draft |
 | Thu, Dec 10, 7:00 AM CT | Instagram | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | Facebook | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | TikTok | ARTIFACT 007 · THE RECALL S1 | draft |
@@ -3991,16 +3995,16 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
-| REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft |  | Temperate House, Kew |
+| REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
 
-Status: draft
+Status: draft · YouTube: Wed, Dec 9, 7:00 AM CT · Instagram: Wed, Dec 9, 7:00 AM CT · TikTok: Wed, Dec 9, 7:00 AM CT · Facebook: Wed, Dec 9, 7:00 AM CT
 
-Note: Not scheduled. On 2026-12-07 the owner chose to redo 001 in the cel-shaded anime pipeline (THE CIRCUIT), so the Nov 30 cut-paper set and the Dec 4 engine set are both withdrawn and it no longer posts Wed Dec 9. Realms post in order, so no other realm takes that slot. A new date is set once the motion test shows how long a full render takes. The captions, alt text, cover and cut times below describe the withdrawn cut-paper version and must be redone for the new render before release. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Back on Wed Dec 9 (owner, 2026-12-08): the Nov 30 cut-paper v2 render releases as approved on 2026-12-06, and the photoreal CIRCUIT rebuild releases separately (see remaster) so both can be compared. YouTube audience: "No, it's not made for kids". Files: YouTube = _youtube (full 4:58, 16:9); YouTube Shorts = _short (3:30-4:23), _cut3m and _hook, each in its own slot (see youtube_uploads); Instagram Reels, TikTok and Facebook = _cut3m (2:27.0-4:58, 9:16, opens on the sung hook of chorus 2); _hook (3:42.1-3:58.3, 9:16) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 001 <song>`, then `npm run freq:qc -- 001 --full … --short …`)
 

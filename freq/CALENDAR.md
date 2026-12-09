@@ -6,6 +6,8 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 
 **Trade-off of the faster pace:** FREQ runs through Jan 11 instead of Feb 8, so the themed dates of the old weekly plan are gone (008 MY VOICE MATTERS is no longer on Martin Luther King Jr. Day, and 010 I LOVE THE SKIN I'M IN no longer opens Black History Month). The copy never named those dates, so nothing posted changes.
 
+**Every cut goes to YouTube (owner rule, Dec 8, 2026):** the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover, each in a slot no other YouTube post uses.
+
 **Midweek clip: retired.** With three releases a week, a Thursday repost of the same week's song would only compete with them. Thursdays stay with the Dreamforge film backlog on Facebook at 11:00 AM.
 
 | FREQ | Date | Title | Song (Suno take) | Length | Protocol | Location |
@@ -22,7 +24,7 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 | 010 | Fri Jan 8, 2027 | [I LOVE THE SKIN I'M IN](../posts/freq/010_I_LOVE_THE_SKIN_IM_IN.json) | I Love the Skin I'm In (`22876c64`) | 3:31 | DreamForge · 9 Hz | Black Star Square |
 | 011 | Mon Jan 11, 2027 | [ALWAYS IN CONTROL](../posts/freq/011_ALWAYS_IN_CONTROL.json) | Always In Control (`e03746ff`) | 3:58 | Lucid Commander · 14.5 Hz | Johnson Space Center |
 
-**REALMS on Wednesdays** (release order is fixed, see `realms/README.md`): 001 Abundance Wed Dec 9; 002 Sovereign Wed Dec 16; 002B Sovereign ("I Belong to Myself") Wed Dec 23 once rendered and given a post kit; 003 Infinite Mind Wed Dec 30 only if it is produced in time (its Suno package doesn't exist yet), otherwise the Wednesday slot holds and nothing later jumps ahead. 004 Genesis waits for 003.
+**REALMS on Wednesdays** (release order is fixed, see `realms/README.md`): 001 Abundance Wed Dec 9 (YouTube full 7:00 AM and Short 12:00 PM scheduled Dec 8; its cut3m goes to YouTube Sat Dec 12 and its hook Tue Dec 15, both 7:00 AM; the photoreal 001 rebuild goes out Sat Dec 19, 7:00 AM, as its own post); 002 Sovereign Wed Dec 16; 002B Sovereign ("I Belong to Myself") Wed Dec 23 once rendered and given a post kit; 003 Infinite Mind Wed Dec 30 only if it is produced in time (its Suno package doesn't exist yet), otherwise the Wednesday slot holds and nothing later jumps ahead. 004 Genesis waits for 003.
 
 ## Per track
 
