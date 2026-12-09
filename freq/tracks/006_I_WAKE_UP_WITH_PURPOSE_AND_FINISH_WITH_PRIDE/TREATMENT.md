@@ -1,0 +1,64 @@
+# FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE: treatment (THE CIRCUIT, code only)
+
+**Status: plan for owner review. Waiting on the song (Suno `75396ca6`, 3:14, 119 BPM, warm bass-driven hip-hop) and
+its lyric sheet.** Estimated times (bar = 2.017 s) snap to the real downbeats once the song lands. Release Fri Dec 18,
+7:00 AM CT; render and QC due Tue Dec 15.
+
+## The idea: ONE DAY, START LINE TO FINISH LINE
+
+The marathon was named for a run that began with a purpose and ended at a finish line. Our man lives one whole day
+that way in Athens. He's up before the city, moving the second his feet hit the floor. He runs the dark streets under
+the lit Acropolis to the Kallimarmaro, the all-marble Panathenaic Stadium where the Athens Marathon ends. He trains
+there through the day: laps of the hairpin track, sprints up the marble tiers. At night, under the floodlights, he
+crosses the finish line one last time and walks out through the old athletes' tunnel. The last frame is the first:
+the next morning starts.
+
+Location tag: **Panathenaic Stadium** (post kit). Built from the real site: the long marble horseshoe with its hairpin
+track, the marble tiers, the ancient tunnel at the curved end, the double herms at the turn, Ardettos Hill behind it,
+Lycabettus and the Acropolis in view from the upper rows.
+
+## Cast
+
+One man, the house ink silhouette with a gold rim (David when his files land, Xbot stand-in until then). Charcoal
+running gear, dark hood for the pre-dawn street, hood down in the stadium.
+
+## Light states
+
+| World | Light |
+| --- | --- |
+| His room, 4:45 AM | One warm streetlight through the blinds, bars of gold across the floor |
+| Athens streets, pre-dawn | Sodium gold on empty streets, the Acropolis floodlit gold above, deep blue sky |
+| Stadium, sunrise | First sun from the east raking the white marble pink and gold, long tier shadows |
+| Stadium, noon heat | Hard white light, heat shimmer over the track, the marble too bright to look at |
+| Drop | Gold rings ripple down the tiers; the horseshoe repeats into a kaleidoscope seen from above |
+| Night finish | Floodlights on the marble, deep blue sky, the finish line lit gold |
+
+## Shots
+
+| # | Est. time | Section | Shot | Camera and motion | Transition in |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 0:00 | Intro / hook | He's already up: sits up and swings his feet to the floor in one motion, laces his shoes, out the door. Frame one bright and moving | Tight on his feet hitting the floorboards in the gold bars of streetlight, then a whip to the door as he goes | Loop seam from shot 15 |
+| 2 | 0:12 | Intro | Down the stairwell two steps at a time, out into the empty street | High angle down the stairwell spiral | Slide down with his descent |
+| 3 | 0:20 | Verse 1 | Running the streets under the floodlit Acropolis | Long side tracking, the Acropolis gliding past high in frame | Cut on the footfall |
+| 4 | 0:36 | Verse 1 | Through the stadium gates; the marble horseshoe opens up, empty, the sky going pale | From behind him, a crane up as the stadium reveals | Flare through the gate's light |
+| 5 | 0:52 | Hook 1 | Laps of the hairpin track at sunrise, cut on every bar, the sun line climbing the tiers | Low tracking on the track, a whip around the turn at the herms | Light match on the sun |
+| 6 | 1:08 | Verse 2 | Stair sprints up the marble tiers, one row per beat, down and up again | Steep from the top row looking down, he climbs toward the lens | Cut on the downbeat |
+| 7 | 1:24 | Verse 2 | Noon: he drives a sled push down the straight in the heat shimmer | Long lens head-on, heat haze, the camera kicking on the 808 | Shadow sweep as the light goes hard white |
+| 8 | 1:40 | Build | He stops at the top row, breathing hard, looking out over Athens to Lycabettus, then turns and goes back down | Behind him, slow push past his shoulder to the city | Push-dissolve |
+| 9 | 1:52 | Drop (psychedelic) | Gold rings ripple down the tiers with each footfall; the horseshoe folds into a gold kaleidoscope seen from straight above; he keeps running laps through it; palette turns every two bars | Overhead spin easing to a stop on the bars, impact frames on the biggest hits | Flare through |
+| 10 | 2:10 | Hook 3 | Late afternoon: the last hard lap, gold light low across the track | Side tracking, then close on his stride and the gold rim | Cut on the footfall |
+| 11 | 2:26 | Breakdown | Dusk: he sits on the marble steps lacing his spikes tight for the final effort | Slow push-in on his hands pulling the laces tight with one hard tug | Dip to near-black (15%) |
+| 12 | 2:38 | Final hook | Night, floodlights: the final sprint down the straight to the finish line | Low head-on, the line rushing toward the lens; he crosses it | Cut on the downbeat |
+| 13 | 2:52 | Final hook | Past the line he slows to a walk, chest working, and stands tall at the line; a gold ring rolls out from the line along the marble | Slow orbit at hip height | Shape match on the ring |
+| 14 | 3:02 | Outro | He walks out through the ancient tunnel, its far end glowing | From behind him down the tunnel axis | Iris close on the tunnel's far light |
+| 15 | 3:08 | Tail | The tunnel light opens into the gold bars of the streetlight in his room: shot 1's opening frame, so the last frame is the first | Shot 1's opening seconds | Loop: no fade |
+
+## Captions and brand
+
+FREQ caption system; header "NDCH · FREQ 006"; flat NDCH mark. Reel cuts open on the sung hook from frame one. 3:14:
+per the calendar a 14 s trim gives one cut for every platform. IG and TikTok get the Short (60 s or less).
+
+## Done means
+
+Rule 5 passes on this file; `qc_circuit.mjs` passes on every page; owner sees stills and a motion test before the
+full render; `npm run freq:qc -- 006 …` READY on the exact upload files (NeuroBlade 16 Hz beat).
