@@ -25,9 +25,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 8, 7:00 AM CT | Instagram | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 7:00 AM CT | Facebook | ARTIFACT 003 · RESONANCE | draft |
 | Tue, Dec 8, 8:00 AM CT | LinkedIn | 029 · PRESENCE | scheduled |
-| Tue, Dec 8, 11:00 AM CT | YouTube | 032 · FREE FALL | draft |
-| Tue, Dec 8, 1:00 PM CT | Instagram | 032 · FREE FALL | draft |
-| Tue, Dec 8, 3:30 PM CT | TikTok | 032 · FREE FALL | draft |
+| Tue, Dec 8, 11:00 AM CT | YouTube | 032 · FREE FALL | scheduled |
+| Tue, Dec 8, 1:00 PM CT | Instagram | 032 · FREE FALL | scheduled |
+| Tue, Dec 8, 3:30 PM CT | TikTok | 032 · FREE FALL | scheduled |
 | Wed, Dec 9, 7:00 AM CT | YouTube | REALMS 001 · ABUNDANCE | draft |
 | Wed, Dec 9, 7:00 AM CT | Instagram | REALMS 001 · ABUNDANCE | draft |
 | Wed, Dec 9, 7:00 AM CT | TikTok | REALMS 001 · ABUNDANCE | draft |
@@ -83,14 +83,14 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
-| Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | draft |
+| Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | draft |
-| Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | draft |
+| Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -148,7 +148,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
-| 032 | [FREE FALL](#032--free-fall) | draft | Tue, Dec 8, 11:00 AM CT | Angel Falls |
+| 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | draft | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
@@ -1762,9 +1762,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: draft · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
+Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed (not scheduled ahead); moved Dec 7 to the next opening: YouTube/Instagram/TikTok Tue Dec 8 (after ARTIFACT 003 RESONANCE at 7:00 on Instagram/Facebook), LinkedIn next Tuesday after 031 (Dec 29), Facebook next Thursday after 031 (Jan 7). Status stays draft until each slot is set on the platform. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS). Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (Angel Falls) set in the app once live.
+Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
 
 Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
@@ -1801,7 +1801,7 @@ FREE FALL · 032 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What are you in free fall over right now?
+What did you jump into that still feels like falling?
 ```
 
 ### Instagram
@@ -1827,7 +1827,7 @@ FREE FALL · 032 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What are you in free fall over right now?
+What did you jump into that still feels like falling?
 ```
 
 ### TikTok
@@ -1843,7 +1843,7 @@ You packed it in the dark. Now pull.
 **First comment (pin it)**
 
 ```text
-What are you in free fall over right now?
+What did you jump into that still feels like falling?
 ```
 
 ### Facebook
@@ -1869,7 +1869,7 @@ It was enough. Now pull.
 **First comment**
 
 ```text
-What are you in free fall over right now?
+What did you jump into that still feels like falling?
 ```
 
 ### LinkedIn
