@@ -1,22 +1,126 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s3-plates",
+  "note": "THE RECALL S3 motion reel: each textless 2:3 master extended to a 9:16 plate with camera room on every side (art at 87% width). The master is put back pixel-exact afterwards.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "recall3_01_the_names",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "image": "art/recall-s3/art/01_the_names.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark jungle floor and the night continue on every side, gold dust motes. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "recall3_02_the_lost",
+      "engine": "image-outpaint",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "image": "art/recall-s3/art/02_the_lost.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark jungle and the night continue on every side, gold dust motes. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_03_the_swallow",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/03_the_swallow.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark river, spray and gold light continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_04_the_road",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/04_the_road.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark canyon, cliffs and mist continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_05_the_river",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/05_the_river.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the cracked riverbed and the night sky continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_06_the_opening",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/06_the_opening.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the cracked dark ground and the glow continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_07_the_talons",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/07_the_talons.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the night sky above and the dark rocks below continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_08_the_catch",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/08_the_catch.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark cracked ground and jungle leaves continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_09_the_light",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/09_the_light.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the dark jungle, the wet black stone and the warm glow continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
+    },
+    {
+      "name": "recall3_10_the_moon",
+      "engine": "image-outpaint",
+      "takes": 2,
+      "image": "art/recall-s3/art/10_the_moon.png",
+      "width": 864,
+      "height": 1536,
+      "resize": 87,
+      "sides": true,
+      "steps": 12,
+      "prompt": "Seamless continuation of the same artwork: the night sky, the dark jungle and the moonlit lake continue on every side. Same dark cinematic lighting, black obsidian and polished antique gold, photoreal, high detail. No text, no letters, no logo, no extra spider, no people."
     }
   ]
 }
