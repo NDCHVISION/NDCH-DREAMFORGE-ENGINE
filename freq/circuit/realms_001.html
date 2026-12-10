@@ -761,7 +761,30 @@ function groundFeet() { if (!LEGS.length) return; hero.updateMatrixWorld(true);
   for (const x of st) { let dy = 0; if (x.gap < -0.004) dy = -x.gap;
     if (x.L.toe) { const tp = x.L.toe.getWorldPosition(V3()), ts = surfaceAt(tp.x, tp.z, tp.y) + 0.02; if (tp.y < ts) dy = Math.max(dy, ts - tp.y); } else if (onStair && x === low && x.gap > 0.01 && x.gap < 0.22) dy = -x.gap;
     if (dy) legIK(x.L, x.f.clone().add(V3(0, dy, 0))); } }
-function heroDay(t) { onStair = false; heroDay0(t); groundFeet(); }
+// pose smoothing: the clips pop at their changeovers and loop wraps (fingers and toes jump 0.4-1 m in one frame).
+// Average each bone's local rotation (and the hips' offset) over +-3/32 s (triangular weights), then plant the feet again. Stateless, so any frame renders alone.
+const SM_OFF = [-3, -2, -1, 1, 2, 3].map((k) => k / 32), SM_W = [1, 2, 3, 3, 2, 1], SM_W0 = 4; let SM_B = null;
+function heroDay(t) {
+  if (!SM_B) { SM_B = []; hero.traverse((o) => { if (o.isBone) SM_B.push(o); }); }
+  const acc = SM_B.map(() => [0, 0, 0, 0]); const hipsB = SM_B[0], hp = new THREE.Vector3(); let hw = 0;
+  const add = (w) => (hp.addScaledVector(hipsB.position, w), hw += w, SM_B.forEach((b, i) => { const q = b.quaternion, a = acc[i]; const sg = (a[0] * q.x + a[1] * q.y + a[2] * q.z + a[3] * q.w) < 0 ? -w : w;
+    a[0] += sg * q.x; a[1] += sg * q.y; a[2] += sg * q.z; a[3] += sg * q.w; }));
+  onStair = false; heroDay0(t); add(SM_W0);
+  // at a phase handover (one clip straight into the next) the window widens to +-0.3 s: a crossfade, not a snap
+  const nearPh = DAY.some((d) => Math.abs(d[0] - t) < 0.35), sc = nearPh ? 0.1 * 32 : 1;
+  SM_OFF.forEach((o, k) => { onStair = false; heroDay0(Math.max(0, t + o * sc)); add(SM_W[k]); });
+  // facing: a heading flip between frames whips his hands and feet ~0.4 m round his axis. Unwrapped mean over +-1/2 s, triangular.
+  // unwrap the headings in time order so a 180-degree reversal becomes a turn, then take the weighted mean
+  let u = 0, prevY = null, hsum = 0, wsum = 0; for (let k = -12; k <= 12; k++) { const w = 13 - Math.abs(k); onStair = false; heroDay0(Math.max(0, t + k / 24)); const y = hero.rotation.y;
+    u = prevY === null ? y : u + ((((y - prevY) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); prevY = y; hsum += w * u; wsum += w; }
+  const cutNear = heroCut(t);
+  onStair = false; heroDay0(t);
+  if (!cutNear) hero.rotation.y = hsum / wsum;
+  SM_B.forEach((b, i) => { const a = acc[i]; const n = Math.hypot(a[0], a[1], a[2], a[3]) || 1; b.quaternion.set(a[0] / n, a[1] / n, a[2] / n, a[3] / n); });
+  if (!cutNear) hipsB.position.copy(hp.multiplyScalar(1 / hw));
+  groundFeet(); }
+// a hard teleport of his root inside the window (a scene change) is not smoothed
+function heroCut(t) { onStair = false; heroDay0(Math.max(0, t - 0.25)); const a = hero.position.clone(); heroDay0(t + 0.25); const b = hero.position.clone(); return a.distanceTo(b) > 2.5; }
 function heroDay0(t) {
   const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; placing = 0; barrowHeld = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
   if (ph === 'track') { const s = (t - T_TRACK0) * WALK; const p = track.at(s); place(p.x, landH(p.x, p.z), p.z, p.heading); act(t, 'walk', s / STRIDE.walk * (ACTIONS.walk ? ACTIONS.walk.getClip().duration : 1)); return; }
@@ -992,7 +1015,7 @@ const SHOTS = [
     return { p: V3(lerp(-62, -50, k), lerp(34, 28, k), lerp(52, 44, k)), l: V3(-14, 1, -4), fov: 48 }; }),
   S('track_follow', D(5), D(8), 'dip', (t) => ({ p: aboveLand(at(hero.position, -3.4, 0.5, 1.9)), l: at(hero.position, 9, -0.3, 1.1), fov: 50 })),
   S('track_side', D(8), D(11), 'cont', (t) => { const k = K(t, D(8), D(11));
-    const p = aboveLand(at(hero.position, lerp(1.2, 2.4, k), -3.6, 1.0)); p.x = Math.min(p.x, -HALL_X - 0.8); return { p, l: heroHead().lerp(V3(-HALL_X, 3, 0), 0.25), fov: 46 }; }, 2),   // stays outside the gable glass   // the open side of the track, away from the fence
+    const p = aboveLand(at(hero.position, lerp(1.2, 2.4, k), -3.6, 1.0)); p.x = Math.min(p.x, -HALL_X - 0.8); return { p, l: heroHead(), fov: lerp(46, 56, k) }; }, 2),   // stays outside the gable glass   // the open side of the track, away from the fence
   S('door', D(11), D(13), 'wipe', (t) => ({ p: V3(-HALL_X - 3.6, 1.45, 2.2), l: V3(-HALL_X, 1.4, 0), fov: 48 })),
   S('bench', D(13), D(16), 'cont', (t) => { const k = K(t, D(13), D(16));
     return { p: V3(BENCH.x + lerp(3.0, 2.5, k), lerp(2.0, 1.8, k), BENCH.z + lerp(2.9, 2.5, k)), l: V3(BENCH.x + 0.15, 1.15, BENCH.z + 0.75), fov: 46 }; }, 2),   // from the side: him, the ledger, the candles
@@ -1195,5 +1218,25 @@ window.STAIRFIT = (mv, ta, tb) => { let treads = null; scene.traverse((o) => { i
       if (lowest < 9) hover += Math.max(0, lowest - 0.05); n++; }
     res.push([+o.toFixed(1), +dy.toFixed(3), +(sunk / n).toFixed(3), +(hover / n).toFixed(3)]); }
   STAIR_PHASE[mv] = 0; STAIR_DY[mv] = 0; return res.sort((a, b) => (a[2] + a[3]) - (b[2] + b[3])).slice(0, 6); };
+// ---------------- pre-render gate (qc_circuit.mjs, CIRCUIT_QUALITY.md) ----------------
+{ let qcSolids = null; const qrc = new THREE.Raycaster(); qrc.firstHitOnly = true;
+  const qvis = (o) => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
+  const solidsNow = () => { if (qcSolids) return qcSolids; qcSolids = []; const skip = new Set([sky, terrain, fStems, fLeaves, fHeads, bedStems, bedLeaves, bedHeads, carried, rope, fRope, rope.userData.sally, fRope.userData.sally]);
+    scene.traverse((o) => { if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || skip.has(o)) return; let h = o; while (h) { if (h === hero || h === handLantern) return; h = h.parent; }
+      if (o.material && (o.material.isPointsMaterial || (o.material.isShaderMaterial && o.material !== glassMat))) return; if (o.material && o.material.transparent && o.material !== glassMat) return; qcSolids.push(o); });
+    return qcSolids; };
+  window.QC = {
+    hero, cam: () => cam, start: 0, end: SONG_END, height: [1.6, 2.0],
+    pose: (t) => { heroDay(t); world(t); },
+    phase: (t) => phaseAt(t)[1], pose0: (t) => { onStair = false; heroDay0(t); }, cut: (t) => heroCut(t),
+    ground: (x, z, y) => surfaceAt(x, z, y) + ANKLE,   // what his feet stand on (Q3 measures the foot bone against this)
+    // shots that start on him and deliberately leave him (Q6 exemption; each needs its reason)
+    reveals: { reveal: 'flare shot that swings off him to show the sunflower field opening ahead', noon: 'his over-the-shoulder view down the glasshouse at noon; he is the eye, not the subject' },
+    shots: SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, cut: sh.into !== 'cont', aims: /hero(Head|Body)|hero\.position|HIPS/.test(sh.cam.toString()) })),
+    barriers: [
+      { name: 'glass, walls or a solid', crossed: (a, b) => { const d = b.clone().sub(a), L = d.length(); if (L < 1e-4 || L > 1.2) return false;
+        scene.updateMatrixWorld(true); qrc.set(a, d.normalize()); qrc.far = L; return qrc.intersectObjects(solidsNow(), false).some((h) => qvis(h.object)); } },
+    ],
+  }; }
 window.READY = true;
 </script></body></html>
