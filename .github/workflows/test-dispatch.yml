@@ -4,6 +4,9 @@ on:
     inputs:
       msg:
         required: false
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
