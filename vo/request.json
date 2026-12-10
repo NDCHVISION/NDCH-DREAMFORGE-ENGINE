@@ -1,11 +1,46 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "recall-s3",
+  "note": "THE RECALL S3 (THE SIX) motion reel: the line set in each slide, house narrator.",
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    {
+      "name": "01_anansi_had_six_sons_each_born_able_to_do",
+      "text": "Anansi had six sons. Each born able to do one thing. Only one."
+    },
+    {
+      "name": "02_one_night_anansi_went_too_far_from_home_",
+      "text": "One night Anansi went too far from home. Alone. Everyone does, once."
+    },
+    {
+      "name": "03_a_river_fish_swallowed_him_whole_miles_a",
+      "text": "A river fish swallowed him whole. Miles away, the son who sees trouble saw it."
+    },
+    {
+      "name": "04_the_son_who_builds_roads_spun_one_across",
+      "text": "The son who builds roads spun one across the dark to reach him."
+    },
+    {
+      "name": "05_the_son_who_drinks_rivers_drank_this_one",
+      "text": "The son who drinks rivers drank this one dry."
+    },
+    {
+      "name": "06_the_son_with_blades_for_legs_cut_the_fis",
+      "text": "The son with blades for legs cut the fish open. His father walked out breathing."
+    },
+    {
+      "name": "07_then_a_falcon_took_anansi_into_the_sky_t",
+      "text": "Then a falcon took Anansi into the sky. The son who throws stones took him back."
+    },
+    {
+      "name": "08_anansi_fell_one_son_didn_t_move_so_his_f",
+      "text": "Anansi fell. One son didn't move, so his father had somewhere to land."
+    },
+    {
+      "name": "09_he_found_a_light_worth_more_than_the_for",
+      "text": "He found a light worth more than the forest. Every son had earned it."
+    },
+    {
+      "name": "10_so_the_sky_god_hung_it_up_for_everyone_t",
+      "text": "So the Sky God hung it up for everyone: the moon. Who caught you when you fell?"
+    }
   ]
 }
