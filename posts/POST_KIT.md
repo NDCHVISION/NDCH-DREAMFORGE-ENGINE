@@ -2049,6 +2049,8 @@ Status: draft · Engine: NDCH_040_ANECHOIC
 
 Note: Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
+Covers: `assets/covers/034_ANECHOIC_vertical.png`
+
 Location tag: `Meteora` (Instagram, TikTok, Facebook, YouTube (Video location))
 
 If it isn't listed, search: `Meteora` → `Monastery of Great Meteoron` → `Meteora Monasteries` → `Kalambaka, Greece`. If none of these show, leave it blank; never tag a look-alike.
