@@ -221,6 +221,17 @@ const iron = pbr(0x22201e, 0.48, 0.55, PHOTO ? { roughnessMap: IRON_ROUGH } : {}
 const stone = pbr(0x8a7b66, 0.9), wood = pbr(0xffffff, 0.72, 0, PHOTO ? { map: WOOD_DARK } : {}), soil = pbr(0x3a2618, 1.0), paper = pbr(0xe9dcbc, 0.85), tile = pbr(0x9c8a70, 0.9);
 const brass = pbr(0x9a6a2c, 0.32, 1.0);   // cast bell bronze
 if (!PHOTO) { wood.map = null; wood.color.set(0x5a3a22); brass.color.set(0xb08a3c); }
+if (PHOTO) { stone.color.set(0xffffff); stone.onBeforeCompile = (sh) => {   // dressed ashlar (look pass Dec 9): flat beige read as untextured blocks
+  sh.vertexShader = 'varying vec3 vSw; varying vec3 vSn;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vSw = (modelMatrix*vec4(position,1.)).xyz; vSn = normalize(mat3(modelMatrix)*normal);');
+  sh.fragmentShader = 'varying vec3 vSw; varying vec3 vSn;\nfloat sh1(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }\nfloat sn1(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(sh1(i),sh1(i+vec2(1,0)),f.x),mix(sh1(i+vec2(0,1)),sh1(i+vec2(1,1)),f.x),f.y); }\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    vec3 an = abs(vSn); vec2 uv2 = an.y > .7 ? vSw.xz : (an.x > an.z ? vSw.zy : vSw.xy);
+    vec2 b = uv2 / vec2(.62, .28); float row = floor(b.y); b.x += mod(row, 2.) * .5 + sh1(vec2(row, 3.)) * .3; vec2 id = floor(b), f = fract(b);
+    float joint = 1. - smoothstep(.015, .045, f.x) * smoothstep(.015, .045, 1. - f.x) * smoothstep(.03, .08, f.y) * smoothstep(.03, .08, 1. - f.y);
+    float r = sh1(id); vec3 sc = mix(vec3(.33,.29,.23), vec3(.42,.37,.29), r); sc = mix(sc, vec3(.28,.24,.19), step(.8, sh1(id + 5.)));
+    float n = sn1(uv2 * 9.) * .5 + sn1(uv2 * 31.) * .3 + sn1(uv2 * 90.) * .2; sc *= .82 + n * .3;
+    float grime = smoothstep(.45, 0., vSw.y) * .35 + smoothstep(.55, .8, sn1(uv2 * 2.2)) * .18; sc = mix(sc, sc * vec3(.62,.58,.50), grime);   // splash grime at the foot, lichen-dark patches
+    diffuseColor.rgb = mix(sc, vec3(.20,.17,.14), joint * .9);`); };
+  stone.roughness = 0.92; }
 const glassU = { uT: { value: 0 }, uRain: { value: 1 }, uSun: { value: V3(1, 0, 0) }, uDay: { value: 0 }, uLamp: { value: 0 } };
 const glassMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE, uniforms: glassU,
   vertexShader: `varying vec3 vN; varying vec3 vW; varying vec2 vUv; void main(){ vUv = uv; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`,
@@ -230,7 +241,7 @@ const glassMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false
       float fr = pow(1. - abs(dot(N, V)), 3.);
       // glazing bars: a 0.55 m lattice
       vec2 g = vW.xz * 0.; vec2 q = vec2(vUv.x * 60., vUv.y * 18.);
-      float bar = max(step(.965, fract(q.x)), step(.975, fract(q.y))) * .18;   // the real bars are geometry now; this is only a faint lead line
+      float bar = 0.;   // the bars are real iron geometry; a UV lead line here turned the small wing bays into grey slabs (look pass Dec 9)
       // rain beads and runs
       vec2 rp = vW.xy * vec2(9., 9.) + vW.zy * vec2(9., 0.);
       vec2 cell = floor(rp); vec2 f = fract(rp) - .5; float rr = h(cell);
@@ -238,12 +249,18 @@ const glassMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false
       float run = smoothstep(.06, .0, abs(f.x)) * step(.82, rr) * fract(-vW.y * 2. + uT * (1. + rr * 2.) + rr);
       float wet = uRain * (bead * .9 + run * .5);
       vec3 sky = mix(vec3(.05,.05,.11), vec3(.75,.78,.82), uDay);
-      vec3 R = reflect(-V, N); float glint = pow(max(dot(R, normalize(uSun)), 0.), 120.) * smoothstep(-.05, .05, uSun.y);
+      vec3 R = reflect(-V, N);
+      // what the glass mirrors: the sky gradient above the horizon, the warm valley below it (Schlick Fresnel, F0 = .04)
+      float F = .04 + .96 * pow(1. - abs(dot(N, V)), 5.);
+      vec3 skyR = mix(mix(vec3(.10,.12,.16), vec3(.93,.90,.84), uDay), mix(vec3(.06,.08,.12), vec3(.46,.60,.76), uDay), smoothstep(.0, .6, R.y));
+      vec3 refl = mix(mix(vec3(.04,.04,.05), vec3(.30,.27,.20), uDay), skyR, smoothstep(-.08, .04, R.y));
+      float glint = pow(max(dot(R, normalize(uSun)), 0.), 120.) * smoothstep(-.05, .05, uSun.y);
       vec3 c = sky * (.06 + .35 * fr) + vec3(1.,.8,.5) * glint * 1.5 + vec3(1.,.78,.45) * wet * (.15 + .9*uLamp) + mix(vec3(.30,.32,.48), vec3(.85,.85,.95), uDay) * wet * .5;
+      c = mix(c, refl, uDay * .85) + refl * F * .6;
       float haze = .10 * uDay;                                                       // cream haze in full morning glass
       c = mix(c, vec3(.96,.93,.86), haze * 1.6);
-      float a = .06 + haze + .3 * fr + .32 * wet + .3 * glint + bar * .6;
-      float edge = max(step(.93, fract(q.x)) - step(.965, fract(q.x)), 0.) * max(dot(N, normalize(uSun)), 0.) * uDay;
+      float a = mix(.06 + haze + .3 * fr, .07 + .06 * fr, uDay) + .7 * F + .32 * wet + .3 * glint;
+      float edge = 0.;
       vec3 barC = mix(vec3(.24,.16,.11), vec3(.30,.20,.14), uDay);
       c = mix(c, barC, bar) + vec3(.96,.92,.80) * edge * 1.2; a += edge * .5;
       gl_FragColor = vec4(c, clamp(a, 0., .92)); }` });
@@ -440,7 +457,7 @@ const RIB_T = DOWN.filter((d) => d >= 115.1 && d < 136).slice(0, 8), PANE_T = [0
 for (let k = 0; k <= 8; k++) { const z = lerp(WING.z0 + 0.4, WING.z1, k / 8);
   const rib = new THREE.Mesh(ribGeoFrom(WP.map(([zz, y]) => V3(WING.x + zz, y, z)), 0.07), iron); scene.add(rib); WING_RIBS.push(rib); }
 for (let k = 0; k < 8; k++) { const za = lerp(WING.z0 + 0.4, WING.z1, k / 8), zb = lerp(WING.z0 + 0.4, WING.z1, (k + 1) / 8);
-  const g = sweepGeo(WP, za, zb, 2); g.rotateY(Math.PI / 2); g.scale(1, 1, -1); g.translate(WING.x, 0, 0); // swept along z
+  const g = sweepGeo(WP, za, zb, 2); g.rotateY(Math.PI / 2); g.scale(1, 1, -1); g.translate(WING.x, 0, 0); g.computeVertexNormals(); // swept along z; normals rebuilt after the mirror, or the glass shades as a dark slab
   const m = new THREE.Mesh(g, glassMat); scene.add(m); WING_PANES.push(m); }
 const WING_BAY = lerp(WING.z0 + 0.4, WING.z1, 1 / 8);   // the open entrance bay on the east side
 { const wf = new THREE.Mesh(new THREE.PlaneGeometry(WING.hw * 2 - 0.3, WING.z1 - WING.z0), brick); wf.rotation.x = -Math.PI / 2; wf.position.set(WING.x, 0.021, (WING.z0 + WING.z1) / 2); scene.add(wf); }
@@ -452,7 +469,8 @@ const wingPlinth = (() => { const ps = []; { const b = new THREE.BoxGeometry(0.4
 const wingGable = (() => { const s = new THREE.Shape(); WP.forEach(([z, y], i) => i ? s.lineTo(z, y) : s.moveTo(z, y)); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), glassMat); m.position.set(WING.x, 0, WING.z1); scene.add(m); return m; })();
 // the stack of panes and timber he carries from
 const STACK = V3(-4.2, 0, 12.3);
-{ for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.03, 0.9), toon(0x9fb4b0, { transparent: true, opacity: 0.7 })); p.position.set(STACK.x, 0.15 + i * 0.05, STACK.z); p.rotation.y = 0.1; scene.add(p); }
+{ for (let i = 0; i < 7; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.012, 0.9), PHOTO ? new THREE.MeshPhysicalMaterial({ color: 0xc8dcd6, roughness: 0.06, metalness: 0, transparent: true, opacity: 0.28, envMapIntensity: 1.4 }) : toon(0x9fb4b0, { transparent: true, opacity: 0.7 }));
+    p.add(new THREE.LineSegments(new THREE.EdgesGeometry(p.geometry), new THREE.LineBasicMaterial({ color: 0x5f7a72 }))); p.position.set(STACK.x, 0.15 + i * 0.05, STACK.z); p.rotation.y = 0.1; scene.add(p); }
   for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.12, 0.14), wood); b.position.set(STACK.x + 1.4, 0.08 + i * 0.13, STACK.z + 1.0 + (i % 2) * 0.16); scene.add(b); } }
 const carried = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.95, 0.66), PHOTO ? new THREE.MeshPhysicalMaterial({ color: 0xd8e6e2, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.35, envMapIntensity: 1.2 }) : toon(0xa9c0bc, { transparent: true, opacity: 0.55 })); scene.add(carried);
 carried.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.014, 0.95, 0.66)), new THREE.LineBasicMaterial({ color: 0x2a201a })));   // the pane's ground edges catch the light
@@ -549,7 +567,7 @@ const POT = V3(16.9, 0, -3.3);
   const so = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.04, 16), soil); so.position.set(POT.x, 0.66, POT.z); scene.add(so); }
 const sapling = new THREE.Group(); sapling.position.set(POT.x, 0.66, POT.z); scene.add(sapling);
 { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 1.3, 6), wood); tr.position.y = 0.65; sapling.add(tr);
-  for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32 - i * 0.05, 0), toon(0x5d8a2e)); c.position.set((hash(i) - 0.5) * 0.3, 1.2 + i * 0.22, (hash(i * 3) - 0.5) * 0.3); sapling.add(c); } }
+  for (let i = 0; i < (PHOTO ? 14 : 3); i++) { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(PHOTO ? 0.13 + hash(i * 11 + 4) * 0.09 : 0.32 - i * 0.05, PHOTO ? 1 : 0), toon(PHOTO ? [0x4f7a26, 0x5d8a2e, 0x6a9434][i % 3] : 0x5d8a2e, PHOTO ? { roughness: 0.85, flatShading: true } : {})); if (PHOTO) { const a = i * 2.4, r = 0.08 + hash(i * 5 + 2) * 0.26; c.position.set(Math.cos(a) * r, 1.05 + hash(i * 7 + 1) * 0.6, Math.sin(a) * r); c.rotation.set(i, i * 1.3, 0); } else c.position.set((hash(i) - 0.5) * 0.3, 1.2 + i * 0.22, (hash(i * 3) - 0.5) * 0.3); sapling.add(c); } }
 // the wheelbarrow, built around its axle: he lifts the handles, it pivots on the wheel; the wheel rolls on the ground
 const barrow = new THREE.Group(); barrow.rotation.order = 'YXZ'; scene.add(barrow);
 const BARROW_GRIP = V3(0, 0.42, -1.92), BARROW_WHEEL_R = 0.22;   // grips relative to the axle (handle ends)
@@ -863,6 +881,9 @@ if (PHOTO) { composer.addPass(new RenderPass(scene, cam));
   gtao = new GTAOPass(scene, cam, W, H); gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 });
   gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); gtao.blendIntensity = 0.85; composer.addPass(gtao);
   dof = new BokehPass(scene, cam, { focus: 6, aperture: 0.00012, maxblur: 0.0055 }); composer.addPass(dof);
+  // AO and focus see only solid things: glass in their depth and normal passes shaded everything behind a pane as a dark slab (look pass Dec 9)
+  const seeThrough = (o) => o.visible && o.material && !Array.isArray(o.material) && (o.material === glassMat || o.material.transparent || o.isPoints || o.isLine);
+  for (const ps of [gtao, dof]) { const r0 = ps.render.bind(ps); ps.render = (...a) => { const hid = []; scene.traverse((o) => { if (seeThrough(o)) { o.visible = false; hid.push(o); } }); try { r0(...a); } finally { for (const o of hid) o.visible = true; } }; }
 } else composer.addPass(new OutlinedRender());
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -1055,7 +1076,8 @@ const SHOTS = [
     return out ? { p: V3(-3.5, 1.6, -3.2), l: heroHead(), fov: 48 } : { p: V3(Math.sin(TOP_A + 1.2) * 3.2, Math.max(1.4, hero.position.y + 0.8), Math.cos(TOP_A + 1.2) * 3.2), l: heroHead(), fov: 54 }; }),
   S('carry', D(42), D(44) + 1.6, 'wipe', (t) => ({ p: aboveLand(at(hero.position, 3.0, CARRY_SIDE, 1.75)), l: heroHead().add(V3(0, -0.45, 0)), fov: 46 })),   // eye height, the open side: the hall's plinth stays out of the bottom of frame
   S('frame_rise', D(44) + 1.6, D(48) + 0.8, 'cont', (t) => { const k = K(t, D(44) + 1.6, D(48) + 0.8);
-    return { p: keepOff(V3(WING.x + lerp(7, 6, k), 0.8, lerp(6.8, 10, k)), 4.0), l: V3(WING.x, 3.0, lerp(12, 18, k)), fov: 52 }; }, 1.5),   // low, outside the hall's north plinth; steps back when he passes
+    const wingL = V3(WING.x, 3.0, lerp(12, 18, k)), hb = heroHead().add(V3(0, -0.5, 0));
+    return { p: keepOff(V3(WING.x + lerp(7, 6, k), 0.8, lerp(6.8, 10, k)), 4.0), l: wingL.lerp(hb, 0.4), fov: 56 }; }, 1.5),   // low, outside the hall's north plinth; steps back when he passes. Aim splits wing and man so he stays in frame while the bays fill (look pass Dec 9)
   S('compound', D(48) + 0.8, D(51), 'flash', (t) => ({ p: V3(14, 9, 34), l: V3(-6, 2.6, 8), fov: 44 })),
   S('climb2', D(51), 147.03, 'dip', (t) => { const k = lerp(CLIMB2, STAIR_N - 1, seg(t, 137.81, 146.5)); const a = stairA(k) + 2.2; return { p: V3(Math.sin(a) * 4.4, Math.min(stairY(k) + 2.0, STAIR_Y1 - 0.4), Math.cos(a) * 4.4), l: heroHead(), fov: 54 }; }),
   S('noon', 147.03, D(57), 'wipe', (t) => { const k = K(t, 147.03, D(57));
@@ -1113,7 +1135,7 @@ window.renderAt = (t, still) => {
   heroDay(t); songShot(t);
   if (P.get('closeup')) { const h = heroHead(); cam.position.copy(h).add(heroFwd().multiplyScalar(1.1)).add(V3(0, 0.05, 0)); cam.lookAt(h.clone().add(V3(0, -0.15, 0))); cam.fov = 40; }   // review only: a portrait of him
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-  if (dof) { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.00012 : 0.00003; }   // focus pulls on him
+  if (dof) { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.0002 : 0.00003; }   // focus pulls on him
   world(t); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS),
