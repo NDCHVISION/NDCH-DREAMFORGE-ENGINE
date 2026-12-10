@@ -17,4 +17,11 @@ The lyric sheet is in `lyrics.txt`. The Suno page shows only the Advanced packag
 
 ## Status
 
-Song archived only. No song map, binaural bed, picture or post kit yet. Binaural: use DreamForge like 004 unless the owner picks another.
+Song archived. No song map, picture or post kit yet.
+
+**Binaural: DreamForge, like 004** (2026-12-09). The song is in G minor, so the 285 Hz base is locked to D4: L 293.665 Hz / R 302.665 Hz, 9 Hz beat, bed 18 LU under the song. Every check passed (tones exact, ears separate at -163 dB, mix = song + bed, bed -33.9 LUFS, song kept at -15.9 LUFS, true peak -3.0 dBTP); the report is `binaural_dreamforge.report.json`. Rebuild:
+
+```sh
+npm run freq:binaural -- --protocol DreamForge realms/tracks/004B_GENESIS/songs/genesis_f4730f9a_3m58.flac --out renders/realms
+mv renders/realms/TEST_DreamForge_binaural.wav renders/realms/REALMS_004B_GENESIS_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural.wav
+```

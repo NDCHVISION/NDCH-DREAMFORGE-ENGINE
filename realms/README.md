@@ -124,7 +124,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | 002B | Sovereign | `159e6d2d` | 7:05 | 78.9 | 89% | 0.54 | owner's second Sovereign pick (ChatGPT take); binaural Core Reboot; cut off at the end, so every version fades; see `tracks/002B_SOVEREIGN` |
 | 003 | Infinite Mind | `26a42058` | 4:37 | | | | chosen 2026-12-09; see `tracks/003_INFINITE_MIND` |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |
-| 004B | Genesis | (ID to add) | 3:58 | | | | owner's second Genesis pick ("love that version"); made in the Infinite Mind Create; binaural DreamForge; see `tracks/004B_GENESIS` |
+| 004B | Genesis | `f4730f9a` | 3:58 | | | | owner's second Genesis pick ("love that version"); made in the Infinite Mind Create; binaural DreamForge; see `tracks/004B_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
 | 006 | Sanctuary | — | | | | | waiting for the owner's favorites |
 | 007 | Magnetism | `3a94d9c9` | 3:07 | 85.0 | 99% | 0.36 | hard stop at the end, needs a short fade |
