@@ -42,6 +42,7 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - **Test hooks before posting to followers.** For each new reel, post 2 Trial Reels with different openings (line, image or cut). After 24 hours, share the one with the higher average watch time to followers.
 - **If the Trial toggle is missing.** Trial Reels usually needs 200 or more followers, and the account has 64. Until the toggle appears, post opening A as a normal reel, then opening B of a different song in the next slot, and compare average watch time as a share of each reel's length. This is a weaker test: the two songs, days and audiences differ, so treat one result as a hint and act only on a pattern that repeats.
 - **Check every opening with `.claude/skills/hook-lab`** before posting: its 8 checks on the plan, and `hook_frames.sh` on the render (fails a static first 3 seconds).
+- **Research from outliers, not averages**: before a concept, run hook-lab section 8 (`outlier_scan.py`) on the niche and tear down only the videos that beat their own channel's median by 3x or more.
 - **Target:** average watch time at least 40% of the reel's length (18 s on a 45 s reel), and a skip rate under 50%.
 - **Length is open for testing.** If 45 s keeps holding under 30%, trial a 20 to 25 s cut of the same reel. Variable length is a noted engine change in `docs/EXPRESS.md`.
 

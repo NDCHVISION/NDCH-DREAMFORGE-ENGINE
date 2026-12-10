@@ -1,9 +1,9 @@
 ---
 name: hook-lab
-description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, or turning comments and critiques into reel ideas.
+description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), or turning comments and critiques into reel ideas.
 license: MIT
 metadata:
-  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining. See SOURCE.md.
+  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; section 8 (outlier scan) is hub-written. See SOURCE.md.
 ---
 
 # Hook lab
@@ -97,3 +97,23 @@ python3 -I .claude/skills/hook-lab/mine_hooks.py hooks.csv --top 40
 ```
 
 It ranks hooks, groups them by pattern and lists the charged words. To make new openings from a proven one: keep the structure, rhythm and tension; swap only the charged words; never reuse a peer line verbatim; a number stays a number and must be ours and true.
+
+## 8. Outlier scan (study the edge of the curve, not the middle)
+
+Rule 35 step 5 starts here: before tearing anything down, pick what to tear down. Almost every video lands in the middle of the view curve; the middle teaches nothing. Study only the videos that beat their own channel by a wide margin, because a 50x spike on a small channel is a stronger signal than a big channel's ordinary upload.
+
+1. **Gather 30 to 200 rows** from the niche (stoic and philosophy reels, motivation, anime edits, ambient and affirmation music, whatever the piece competes with): `channel, views, url, hook`, plus `platform` and `posted` if handy. At least 5 recent uploads per channel, so each has a median. Read the numbers on the platform itself in the owner's browser, or pull them from the official YouTube Data API. No scrapers, downloaders or private-API tools (GROWTH_PLAYBOOK "Avoid").
+2. **Run the scan:**
+
+   ```bash
+   python3 -I .claude/skills/hook-lab/outlier_scan.py peers.csv            # >= 3x the channel median
+   python3 -I .claude/skills/hook-lab/outlier_scan.py peers.csv --min-ratio 5 --min-pctile 90
+   ```
+
+   It writes `peers.outliers.csv` with each row's ratio to its channel median and its percentile in the sheet.
+3. **Tear down each outlier with section 5**, and add one line the reel called out: **where viewers leave**. For our own reels, read it off the retention graph (YouTube Studio, Instagram insights); for a peer, name the second where the energy dips. Then name the **template underneath**: the structure that would still work with a different subject.
+4. **Keep only what repeats.** A move that shows up in three or more outliers becomes a candidate rule (DIRECTION.md / LESSONS file, per the owner's standing ask). A move seen once is a note in the reel's research, not a rule.
+5. **Feed the hooks to section 7.** The outliers' opening lines, with their real view counts, are the CSV `mine_hooks.py` wants.
+
+Save the sheet and the teardown with the reel's research (e.g. `docs/research/<reel>/`), so later reels can reuse the scan.
+
