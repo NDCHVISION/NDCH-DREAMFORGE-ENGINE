@@ -736,6 +736,12 @@ const barrowAtHandles = () => hero.position.clone().add(heroFwd().multiplyScalar
 // onto the surface, and on the stair also brings a floating planted foot down onto its tread
 const LEGS = (() => { const g = (n) => { let b = null; hero.traverse((o) => { if (!b && o.isBone && new RegExp(n + '$').test(o.name)) b = o; }); return b; };
   return ['Left', 'Right'].map((s) => ({ up: g(s + 'UpLeg'), knee: g(s + 'Leg'), foot: g(s + 'Foot'), toe: g(s + 'ToeBase') })).filter((l) => l.up && l.knee && l.foot); })();
+const ARMS = (() => { const g = (n) => { let b = null; hero.traverse((o) => { if (!b && o.isBone && new RegExp(n + '$').test(o.name)) b = o; }); return b; };
+  return ['Left', 'Right'].map((s) => ({ side: s === 'Left' ? -1 : 1, up: g(s + 'Arm'), knee: g(s + 'ForeArm'), foot: g(s + 'Hand') })).filter((l) => l.up && l.knee && l.foot); })();
+// the pane while he carries it: upright, chest high, a forearm in front of him; his hands take its side edges
+const PANE_HALF_W = 0.33;
+function carryCenter() { const f = heroFwd(); return hero.position.clone().add(f.multiplyScalar(0.36)).setY(hero.position.y + 1.02); }
+let carryK = 0;   // 0..1: how far his hands have closed on the pane edges (eases in and out at pickup and set-down)
 const ANKLE = 0.085;   // ankle above the sole when the foot is flat
 function surfaceAt(x, z, yRef) { const r = Math.hypot(x, z); let best = -9;
   const inHall = Math.abs(x) < HALL_X && Math.abs(z) < HW, inWing = Math.abs(x - WING.x) < WING.hw && z > HW && z < WING.z1;
@@ -782,11 +788,14 @@ function heroDay(t) {
   if (!cutNear) hero.rotation.y = hsum / wsum;
   SM_B.forEach((b, i) => { const a = acc[i]; const n = Math.hypot(a[0], a[1], a[2], a[3]) || 1; b.quaternion.set(a[0] / n, a[1] / n, a[2] / n, a[3] / n); });
   if (!cutNear) hipsB.position.copy(hp.multiplyScalar(1 / hw));
-  groundFeet(); }
+  groundFeet();
+  if (carrying && carryK > 0 && ARMS.length === 2) { hero.updateMatrixWorld(true); const c = carryCenter(), r = heroRight();
+    for (const A of ARMS) { const edge = c.clone().add(r.clone().multiplyScalar(A.side * PANE_HALF_W)).add(V3(0, 0.04, 0));
+      const now = A.foot.getWorldPosition(V3()); legIK(A, now.lerp(edge, carryK)); } } }
 // a hard teleport of his root inside the window (a scene change) is not smoothed
 function heroCut(t) { onStair = false; heroDay0(Math.max(0, t - 0.25)); const a = hero.position.clone(); heroDay0(t + 0.25); const b = hero.position.clone(); return a.distanceTo(b) > 2.5; }
 function heroDay0(t) {
-  const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; placing = 0; barrowHeld = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
+  const [t0, ph] = phaseAt(t); const u = t - t0; carrying = false; carryK = 0; placing = 0; barrowHeld = false; lanternHeld = t < 37.6 || (t >= 269.5); sowing = 0;
   if (ph === 'track') { const s = (t - T_TRACK0) * WALK; const p = track.at(s); place(p.x, landH(p.x, p.z), p.z, p.heading); act(t, 'walk', s / STRIDE.walk * (ACTIONS.walk ? ACTIONS.walk.getClip().duration : 1)); return; }
   if (ph === 'door') { place(-HALL_X - 0.62, 0.03, 0.12, Math.PI / 2); act(t, 'push', u + 0.4); return; }
   if (ph === 'enter') { route(t, 33.6, 37.0, [[-HALL_X - 0.62, 0.12], [-HALL_X + 0.6, 0.2], [-16.15, 0.05], [-15.75, -1.5], BENCH_AT]); return; }
@@ -805,7 +814,7 @@ function heroDay0(t) {
   if (ph === 'wingin') { route(t, 113.81, 115.15, WING_OUT.slice(1)); return; }
   if (ph === 'work') { const c = CARRY.find((c) => t >= c[0] && t < c[1]) || CARRY[CARRY.length - 1]; const fp = FRAME_AT(c[3] ?? 9.2);
     if (c[2] === 'stack') route(t, c[0], c[1], [WING_OUT[2], [-5.8, 10.4], STACK_AT]);
-    else if (c[2] === 'to') { carrying = true; route(t, c[0], c[1] - 0.9, [STACK_AT, [-5.6, (STACK_AT[1] + fp[1]) / 2], fp], 'carry'); if (t > c[1] - 0.9) { placing = seg(t, c[1] - 0.9, c[1] - 0.1); placeZ = fp[1]; place(fp[0], 0.03, fp[1], -Math.PI / 2); act(t, 'hold', t - c[1] + 0.9); } }   // sets it into the wall
+    else if (c[2] === 'to') { carrying = true; carryK = Math.min(1, Math.max(0, Math.min(t - c[0], c[1] - 0.9 - t) / 0.35)); route(t, c[0], c[1] - 0.9, [STACK_AT, [-5.6, (STACK_AT[1] + fp[1]) / 2], fp], 'carry'); if (t > c[1] - 0.9) { placing = seg(t, c[1] - 0.9, c[1] - 0.1); placeZ = fp[1]; place(fp[0], 0.03, fp[1], -Math.PI / 2); act(t, 'hold', t - c[1] + 0.9); } }   // sets it into the wall
     else route(t, c[0], c[1], [FRAME_AT(CARRY.find((x) => x[1] === c[0])?.[3] ?? 9.2), [-5.6, (STACK_AT[1] + (CARRY.find((x) => x[1] === c[0])?.[3] ?? 9.2)) / 2], STACK_AT]);
     return; }
   if (ph === 'in2') { route(t, 135.6, 137.81, [FRAME_AT(17.4), [-6.4, 15.0]]); return; }
@@ -956,7 +965,7 @@ function world(t) {
   handLight.intensity = 5 * (1 - 0.8 * day) + 0.4;
   const handL = V3(); if (handBoneL) handBoneL.getWorldPosition(handL); else handL.copy(hand);
   carried.visible = carrying || placing > 0; if (carried.visible) { const h = hero.rotation.y - YAW0, f = V3(Math.sin(h), 0, Math.cos(h));
-    const held = hand.clone().add(handL).multiplyScalar(0.5).add(f.clone().multiplyScalar(0.24)).add(V3(0, 0.1, 0));   // upright, a hand's width in front of him, hands on its side edges
+    const held = carryCenter();   // upright, chest high, in front of him; heroDay puts his hands on its side edges
     const slot = V3(WING.x + WING.hw + 0.06, 1.25, placeZ); const k = ease(placing);
     carried.position.copy(held).lerp(slot, k); carried.rotation.set(-0.06 * (1 - k), lerp(h - Math.PI / 2, 0, k), 0); }
   // the sapling goes into the pot while he plants it; the barrow waits by the field bell, rolls with him, then stays at the furrow
@@ -1006,6 +1015,10 @@ function world(t) {
 
 // ---------------- the cut (plan: realms/tracks/001_ABUNDANCE/mv/SHOTS.md) ----------------
 const S = (name, t0, t1, into, cam, blend = 0) => ({ name, t0, t1, into, cam, blend });
+let CARRY_SIDE = -2.6;
+// a fixed camera he walks past: hold it at least d from his body (pushed straight away from him, never below 0.5 m)
+const keepOff = (p, d) => { const h = hero.position.clone().setY(hero.position.y + 1.0), v = p.clone().sub(h); const L = v.length();
+  if (L >= d) return p; if (L < 1e-3) v.set(1, 0, 0); const q = h.add(v.normalize().multiplyScalar(d)); q.y = Math.max(q.y, 0.5); return q; };
 const K = (t, t0, t1) => ease(seg(t, t0, t1));
 const D = (i) => DOWN[i];
 const SHOTS = [
@@ -1040,9 +1053,9 @@ const SHOTS = [
     return { p: V3(lerp(36, 52, k), lerp(6, 34, k), lerp(22, 46, k)), l: V3(0, lerp(9, 3, k), 0), fov: lerp(50, 44, k) }; }, 2),
   S('descend', D(39), D(42), 'dip', (t) => { const out = phaseAt(t)[1] !== 'descend1';
     return out ? { p: V3(-3.5, 1.6, -3.2), l: heroHead(), fov: 48 } : { p: V3(Math.sin(TOP_A + 1.2) * 3.2, Math.max(1.4, hero.position.y + 0.8), Math.cos(TOP_A + 1.2) * 3.2), l: heroHead(), fov: 54 }; }),
-  S('carry', D(42), D(44) + 1.6, 'wipe', (t) => ({ p: aboveLand(at(hero.position, 3.0, 2.6, 1.3)), l: heroHead().add(V3(0, -0.3, 0)), fov: 46 })),
+  S('carry', D(42), D(44) + 1.6, 'wipe', (t) => ({ p: aboveLand(at(hero.position, 3.0, CARRY_SIDE, 1.75)), l: heroHead().add(V3(0, -0.45, 0)), fov: 46 })),   // eye height, the open side: the hall's plinth stays out of the bottom of frame
   S('frame_rise', D(44) + 1.6, D(48) + 0.8, 'cont', (t) => { const k = K(t, D(44) + 1.6, D(48) + 0.8);
-    return { p: V3(WING.x + lerp(7, 6, k), 0.8, lerp(6.8, 10, k)), l: V3(WING.x, 3.0, lerp(12, 18, k)), fov: 52 }; }, 1.5),   // low, outside the hall's north plinth
+    return { p: keepOff(V3(WING.x + lerp(7, 6, k), 0.8, lerp(6.8, 10, k)), 4.0), l: V3(WING.x, 3.0, lerp(12, 18, k)), fov: 52 }; }, 1.5),   // low, outside the hall's north plinth; steps back when he passes
   S('compound', D(48) + 0.8, D(51), 'flash', (t) => ({ p: V3(14, 9, 34), l: V3(-6, 2.6, 8), fov: 44 })),
   S('climb2', D(51), 147.03, 'dip', (t) => { const k = lerp(CLIMB2, STAIR_N - 1, seg(t, 137.81, 146.5)); const a = stairA(k) + 2.2; return { p: V3(Math.sin(a) * 4.4, Math.min(stairY(k) + 2.0, STAIR_Y1 - 0.4), Math.cos(a) * 4.4), l: heroHead(), fov: 54 }; }),
   S('noon', 147.03, D(57), 'wipe', (t) => { const k = K(t, 147.03, D(57));
@@ -1228,7 +1241,7 @@ window.STAIRFIT = (mv, ta, tb) => { let treads = null; scene.traverse((o) => { i
   window.QC = {
     hero, cam: () => cam, start: 0, end: SONG_END, height: [1.6, 2.0],
     pose: (t) => { heroDay(t); world(t); },
-    phase: (t) => phaseAt(t)[1], pose0: (t) => { onStair = false; heroDay0(t); }, cut: (t) => heroCut(t),
+    phase: (t) => phaseAt(t)[1], setCarrySide: (v) => { CARRY_SIDE = v; }, pose0: (t) => { onStair = false; heroDay0(t); }, cut: (t) => heroCut(t),
     ground: (x, z, y) => surfaceAt(x, z, y) + ANKLE,   // what his feet stand on (Q3 measures the foot bone against this)
     // shots that start on him and deliberately leave him (Q6 exemption; each needs its reason)
     reveals: { reveal: 'flare shot that swings off him to show the sunflower field opening ahead', noon: 'his over-the-shoulder view down the glasshouse at noon; he is the eye, not the subject' },
