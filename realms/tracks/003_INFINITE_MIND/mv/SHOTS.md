@@ -21,6 +21,11 @@ References: Radcliffe Camera and Trinity Long Room (stacks, galleries); the Moun
 - **Floors.** Oak boards in the naves; in the rotunda, slate flags with a brass compass rose.
 - **Outside.** The valley, the track and the cottage from 001's world, with no crops. Trees are kept clear of the exterior camera lines.
 
+## Wardrobe and the final chorus (pass 2, 2026-12-10)
+
+- **The keeper, dressed for this realm.** He is the same man as 001, now without the cap, which showed a shaved head. He wears a deep navy knit over a cream collar, charcoal trousers and dark brown boots. The look comes from `run/keeper3_look.py`, which writes `keeper3_look.png` and `keeper3_hide.json` (both git-ignored, because they are derived from Mixamo's texture and mesh).
+- **The stars find each other.** At the final chorus, a thread of stars climbs the sky beyond the slit and closes into a ring, one segment on each downbeat ("I follow the thread", "the pieces find each other"). The stars are joined by a luminous thread of beads, and one meteor crosses on "opens a sky". The dome turns to that side of the sky during the build, so the thread is seen both up the slit from inside and above the dome from outside.
+
 ## Light and time
 
 The hours are keyed to the song (`HOURS`):
