@@ -1,0 +1,3793 @@
+{
+ "schema": 1,
+ "master": "infinite_mind_26a42058_4m37.flac",
+ "master_sha256": "9280da8a4f2f4b3111545cb41c6d43c3daa45048f1041d2873e2adb9c8964dc5",
+ "duration": 277.2,
+ "made_with": {
+  "structure": "allin1 harmonix-all (Demucs htdemucs stems)",
+  "words": "WhisperX medium.en transcript for placement, wav2vec2 forced alignment of lyrics.txt"
+ },
+ "bpm": 103,
+ "beats": [
+  0.13,
+  0.56,
+  0.99,
+  1.42,
+  1.85,
+  2.28,
+  2.71,
+  3.14,
+  3.58,
+  4.01,
+  4.44,
+  4.87,
+  5.3,
+  5.88,
+  6.46,
+  7.05,
+  7.62,
+  8.2,
+  8.77,
+  9.35,
+  9.92,
+  10.5,
+  11.08,
+  11.65,
+  12.23,
+  12.81,
+  13.4,
+  13.98,
+  14.56,
+  15.14,
+  15.71,
+  16.29,
+  16.87,
+  17.45,
+  18.02,
+  18.63,
+  19.19,
+  19.76,
+  20.35,
+  20.92,
+  21.5,
+  22.09,
+  22.67,
+  23.24,
+  23.83,
+  24.4,
+  24.98,
+  25.57,
+  26.15,
+  26.7,
+  27.3,
+  27.88,
+  28.45,
+  29.03,
+  29.61,
+  30.19,
+  30.78,
+  31.36,
+  31.92,
+  32.52,
+  33.1,
+  33.68,
+  34.25,
+  34.84,
+  35.41,
+  35.99,
+  36.58,
+  37.16,
+  37.74,
+  38.31,
+  38.9,
+  39.46,
+  40.06,
+  40.62,
+  41.21,
+  41.78,
+  42.35,
+  42.95,
+  43.53,
+  44.1,
+  44.69,
+  45.27,
+  45.84,
+  46.42,
+  47.0,
+  47.58,
+  48.17,
+  48.74,
+  49.32,
+  49.9,
+  50.49,
+  51.06,
+  51.64,
+  52.22,
+  52.79,
+  53.38,
+  53.96,
+  54.53,
+  55.12,
+  55.69,
+  56.26,
+  56.84,
+  57.43,
+  58.0,
+  58.59,
+  59.16,
+  59.73,
+  60.33,
+  60.9,
+  61.48,
+  62.06,
+  62.63,
+  63.2,
+  63.79,
+  64.37,
+  64.94,
+  65.53,
+  66.1,
+  66.67,
+  67.25,
+  67.84,
+  68.41,
+  68.99,
+  69.57,
+  70.14,
+  70.73,
+  71.32,
+  71.89,
+  72.47,
+  73.05,
+  73.61,
+  74.2,
+  74.78,
+  75.35,
+  75.94,
+  76.52,
+  77.09,
+  77.67,
+  78.26,
+  78.83,
+  79.42,
+  79.99,
+  80.57,
+  81.15,
+  81.73,
+  82.3,
+  82.89,
+  83.47,
+  84.04,
+  84.62,
+  85.2,
+  85.77,
+  86.35,
+  86.93,
+  87.5,
+  88.09,
+  88.67,
+  89.24,
+  89.82,
+  90.4,
+  90.98,
+  91.56,
+  92.14,
+  92.71,
+  93.29,
+  93.87,
+  94.44,
+  95.03,
+  95.61,
+  96.18,
+  96.76,
+  97.35,
+  97.92,
+  98.51,
+  99.09,
+  99.67,
+  100.26,
+  100.84,
+  101.41,
+  102.0,
+  102.58,
+  103.15,
+  103.74,
+  104.33,
+  104.9,
+  105.49,
+  106.07,
+  106.64,
+  107.23,
+  107.82,
+  108.39,
+  108.98,
+  109.56,
+  110.14,
+  110.72,
+  111.3,
+  111.88,
+  112.46,
+  113.04,
+  113.62,
+  114.21,
+  114.79,
+  115.36,
+  115.95,
+  116.53,
+  117.1,
+  117.69,
+  118.27,
+  118.85,
+  119.43,
+  120.01,
+  120.59,
+  121.17,
+  121.75,
+  122.33,
+  122.91,
+  123.49,
+  124.06,
+  124.65,
+  125.22,
+  125.8,
+  126.38,
+  126.96,
+  127.53,
+  128.12,
+  128.69,
+  129.27,
+  129.85,
+  130.43,
+  131.01,
+  131.59,
+  132.17,
+  132.75,
+  133.32,
+  133.9,
+  134.48,
+  135.06,
+  135.64,
+  136.22,
+  136.8,
+  137.38,
+  137.95,
+  138.54,
+  139.12,
+  139.7,
+  140.27,
+  140.86,
+  141.42,
+  142.01,
+  142.59,
+  143.17,
+  143.75,
+  144.33,
+  144.9,
+  145.48,
+  146.07,
+  146.63,
+  147.22,
+  147.8,
+  148.37,
+  148.95,
+  149.54,
+  150.11,
+  150.69,
+  151.27,
+  151.85,
+  152.42,
+  153.01,
+  153.59,
+  154.16,
+  154.74,
+  155.31,
+  155.89,
+  156.48,
+  157.05,
+  157.63,
+  158.21,
+  158.78,
+  159.36,
+  159.94,
+  160.52,
+  161.1,
+  161.67,
+  162.25,
+  162.82,
+  163.4,
+  163.99,
+  164.56,
+  165.14,
+  165.71,
+  166.28,
+  166.87,
+  167.44,
+  168.01,
+  168.56,
+  169.16,
+  169.74,
+  170.31,
+  170.9,
+  171.47,
+  172.05,
+  172.63,
+  173.2,
+  173.78,
+  174.37,
+  174.94,
+  175.5,
+  176.08,
+  176.68,
+  177.26,
+  177.83,
+  178.41,
+  178.99,
+  179.56,
+  180.14,
+  180.72,
+  181.3,
+  181.87,
+  182.45,
+  183.02,
+  183.6,
+  184.18,
+  184.76,
+  185.34,
+  185.92,
+  186.49,
+  187.07,
+  187.65,
+  188.22,
+  188.8,
+  189.38,
+  189.95,
+  190.54,
+  191.13,
+  191.7,
+  192.28,
+  192.86,
+  193.43,
+  194.01,
+  194.59,
+  195.17,
+  195.74,
+  196.32,
+  196.89,
+  197.47,
+  198.06,
+  198.63,
+  199.2,
+  199.79,
+  200.36,
+  200.93,
+  201.52,
+  202.09,
+  202.67,
+  203.25,
+  203.83,
+  204.4,
+  204.99,
+  205.57,
+  206.15,
+  206.74,
+  207.31,
+  207.88,
+  208.45,
+  209.02,
+  209.58,
+  210.18,
+  210.77,
+  211.33,
+  211.92,
+  212.49,
+  213.07,
+  213.65,
+  214.22,
+  214.8,
+  215.38,
+  215.96,
+  216.53,
+  217.11,
+  217.68,
+  218.26,
+  218.84,
+  219.42,
+  220.0,
+  220.58,
+  221.15,
+  221.73,
+  222.31,
+  222.89,
+  223.46,
+  224.04,
+  224.61,
+  225.19,
+  225.77,
+  226.35,
+  226.93,
+  227.5,
+  228.08,
+  228.66,
+  229.24,
+  229.81,
+  230.4,
+  230.97,
+  231.55,
+  232.13,
+  232.73,
+  233.31,
+  233.9,
+  234.49,
+  235.06,
+  235.65,
+  236.24,
+  236.82,
+  237.41,
+  238.0,
+  238.57,
+  239.17,
+  239.75,
+  240.33,
+  240.92,
+  241.51,
+  242.09,
+  242.68,
+  243.26,
+  243.84,
+  244.43,
+  245.02,
+  245.6,
+  246.19,
+  246.78,
+  247.36,
+  247.96,
+  248.55,
+  249.13,
+  249.72,
+  250.31,
+  250.9,
+  251.49,
+  252.08,
+  252.66,
+  253.26,
+  253.85,
+  254.43,
+  255.03,
+  255.62,
+  256.21,
+  256.8,
+  257.39,
+  257.98,
+  258.57,
+  259.17,
+  259.76,
+  260.35,
+  260.95,
+  261.54,
+  262.13,
+  262.73,
+  263.32,
+  263.91,
+  264.51,
+  265.1,
+  265.69,
+  266.29,
+  266.88,
+  267.48,
+  268.08,
+  268.66,
+  269.26,
+  269.87,
+  270.47,
+  271.08,
+  271.7,
+  272.32
+ ],
+ "downbeats": [
+  0.13,
+  1.42,
+  2.71,
+  4.01,
+  5.3,
+  7.05,
+  8.77,
+  10.5,
+  12.23,
+  13.98,
+  15.71,
+  17.45,
+  19.19,
+  20.92,
+  22.67,
+  24.4,
+  26.15,
+  27.88,
+  29.61,
+  31.36,
+  33.1,
+  34.84,
+  36.58,
+  38.31,
+  40.06,
+  41.78,
+  43.53,
+  45.27,
+  47.0,
+  48.74,
+  50.49,
+  52.22,
+  53.96,
+  55.69,
+  57.43,
+  59.16,
+  60.9,
+  62.63,
+  64.37,
+  66.1,
+  67.84,
+  69.57,
+  71.32,
+  73.05,
+  74.78,
+  76.52,
+  78.26,
+  79.99,
+  81.73,
+  83.47,
+  85.2,
+  86.93,
+  88.67,
+  90.4,
+  92.14,
+  93.87,
+  95.61,
+  97.35,
+  99.09,
+  100.84,
+  102.58,
+  104.33,
+  106.07,
+  107.82,
+  109.56,
+  111.3,
+  113.04,
+  114.79,
+  116.53,
+  118.27,
+  120.01,
+  121.75,
+  123.49,
+  125.22,
+  126.96,
+  128.69,
+  130.43,
+  132.17,
+  133.9,
+  135.64,
+  137.38,
+  139.12,
+  140.86,
+  142.59,
+  144.33,
+  146.07,
+  147.8,
+  149.54,
+  151.27,
+  153.01,
+  154.74,
+  156.48,
+  158.21,
+  159.94,
+  161.67,
+  163.4,
+  165.14,
+  166.87,
+  168.56,
+  170.31,
+  172.05,
+  173.78,
+  175.5,
+  177.26,
+  178.99,
+  180.72,
+  182.45,
+  184.18,
+  185.92,
+  187.65,
+  189.38,
+  191.13,
+  192.86,
+  194.59,
+  196.32,
+  198.06,
+  199.79,
+  201.52,
+  203.25,
+  204.99,
+  206.74,
+  208.45,
+  210.18,
+  211.92,
+  213.65,
+  215.38,
+  217.11,
+  218.84,
+  220.58,
+  222.31,
+  224.04,
+  225.77,
+  227.5,
+  229.24,
+  230.97,
+  232.73,
+  234.49,
+  236.24,
+  238.0,
+  239.75,
+  241.51,
+  243.26,
+  245.02,
+  246.78,
+  248.55,
+  250.31,
+  252.08,
+  253.85,
+  255.62,
+  257.39,
+  259.17,
+  260.95,
+  262.73,
+  264.51,
+  266.29,
+  268.08,
+  269.87,
+  271.7
+ ],
+ "beat_positions": [
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2,
+  3,
+  1,
+  2
+ ],
+ "sections": [
+  {
+   "start": 0.12,
+   "end": 13.98,
+   "label": "intro"
+  },
+  {
+   "start": 13.98,
+   "end": 37.43,
+   "label": "verse"
+  },
+  {
+   "start": 37.43,
+   "end": 53.95,
+   "label": "verse"
+  },
+  {
+   "start": 53.95,
+   "end": 81.72,
+   "label": "chorus"
+  },
+  {
+   "start": 81.72,
+   "end": 95.6,
+   "label": "inst"
+  },
+  {
+   "start": 95.6,
+   "end": 121.74,
+   "label": "verse"
+  },
+  {
+   "start": 121.74,
+   "end": 153.0,
+   "label": "chorus"
+  },
+  {
+   "start": 153.0,
+   "end": 177.25,
+   "label": "verse"
+  },
+  {
+   "start": 177.25,
+   "end": 191.12,
+   "label": "verse"
+  },
+  {
+   "start": 191.12,
+   "end": 211.91,
+   "label": "verse"
+  },
+  {
+   "start": 211.91,
+   "end": 232.72,
+   "label": "chorus"
+  },
+  {
+   "start": 232.72,
+   "end": 257.38,
+   "label": "chorus"
+  },
+  {
+   "start": 257.38,
+   "end": 277.19,
+   "label": "outro"
+  }
+ ],
+ "lines": [
+  {
+   "section": "Verse 1",
+   "text": "A door I never noticed",
+   "start": 13.848,
+   "end": 15.4,
+   "words": [
+    {
+     "text": "A",
+     "start": 13.848,
+     "end": 13.909
+    },
+    {
+     "text": "door",
+     "start": 13.949,
+     "end": 14.231
+    },
+    {
+     "text": "I",
+     "start": 14.372,
+     "end": 14.493
+    },
+    {
+     "text": "never",
+     "start": 14.574,
+     "end": 14.796
+    },
+    {
+     "text": "noticed",
+     "start": 14.897,
+     "end": 15.4
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Was open all along",
+   "start": 17.271,
+   "end": 18.963,
+   "words": [
+    {
+     "text": "Was",
+     "start": 17.271,
+     "end": 17.473
+    },
+    {
+     "text": "open",
+     "start": 17.594,
+     "end": 17.916
+    },
+    {
+     "text": "all",
+     "start": 18.077,
+     "end": 18.198
+    },
+    {
+     "text": "along",
+     "start": 18.278,
+     "end": 18.963
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "One question in my pocket",
+   "start": 20.673,
+   "end": 22.245,
+   "words": [
+    {
+     "text": "One",
+     "start": 20.673,
+     "end": 20.814
+    },
+    {
+     "text": "question",
+     "start": 20.895,
+     "end": 21.399
+    },
+    {
+     "text": "in",
+     "start": 21.459,
+     "end": 21.56
+    },
+    {
+     "text": "my",
+     "start": 21.62,
+     "end": 21.761
+    },
+    {
+     "text": "pocket",
+     "start": 21.822,
+     "end": 22.245
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "And the hallway hums a song",
+   "start": 23.874,
+   "end": 27.069,
+   "words": [
+    {
+     "text": "And",
+     "start": 23.874,
+     "end": 24.055
+    },
+    {
+     "text": "the",
+     "start": 24.115,
+     "end": 24.216
+    },
+    {
+     "text": "hallway",
+     "start": 24.256,
+     "end": 25.039
+    },
+    {
+     "text": "hums",
+     "start": 25.26,
+     "end": 25.883
+    },
+    {
+     "text": "a",
+     "start": 25.964,
+     "end": 25.984
+    },
+    {
+     "text": "song",
+     "start": 26.104,
+     "end": 27.069
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Every shelf is leaning closer",
+   "start": 27.638,
+   "end": 29.15,
+   "words": [
+    {
+     "text": "Every",
+     "start": 27.638,
+     "end": 27.82
+    },
+    {
+     "text": "shelf",
+     "start": 27.86,
+     "end": 28.122
+    },
+    {
+     "text": "is",
+     "start": 28.203,
+     "end": 28.303
+    },
+    {
+     "text": "leaning",
+     "start": 28.344,
+     "end": 28.727
+    },
+    {
+     "text": "closer",
+     "start": 28.747,
+     "end": 29.15
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "Every margin has a light",
+   "start": 31.002,
+   "end": 32.553,
+   "words": [
+    {
+     "text": "Every",
+     "start": 31.002,
+     "end": 31.183
+    },
+    {
+     "text": "margin",
+     "start": 31.223,
+     "end": 31.828
+    },
+    {
+     "text": "has",
+     "start": 31.908,
+     "end": 32.11
+    },
+    {
+     "text": "a",
+     "start": 32.17,
+     "end": 32.19
+    },
+    {
+     "text": "light",
+     "start": 32.251,
+     "end": 32.553
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I don't need the whole map yet",
+   "start": 32.4,
+   "end": 35.397,
+   "words": [
+    {
+     "text": "I",
+     "start": 32.4,
+     "end": 32.581
+    },
+    {
+     "text": "don't",
+     "start": 33.727,
+     "end": 33.928
+    },
+    {
+     "text": "need",
+     "start": 33.969,
+     "end": 34.351
+    },
+    {
+     "text": "the",
+     "start": 34.391,
+     "end": 34.512
+    },
+    {
+     "text": "whole",
+     "start": 34.552,
+     "end": 34.813
+    },
+    {
+     "text": "map",
+     "start": 34.874,
+     "end": 35.216
+    },
+    {
+     "text": "yet",
+     "start": 35.276,
+     "end": 35.397
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 1",
+   "text": "I just need the next right question",
+   "start": 37.457,
+   "end": 41.254,
+   "words": [
+    {
+     "text": "I",
+     "start": 37.457,
+     "end": 37.558
+    },
+    {
+     "text": "just",
+     "start": 37.578,
+     "end": 37.799
+    },
+    {
+     "text": "need",
+     "start": 37.879,
+     "end": 38.12
+    },
+    {
+     "text": "the",
+     "start": 38.16,
+     "end": 38.261
+    },
+    {
+     "text": "next",
+     "start": 38.321,
+     "end": 38.743
+    },
+    {
+     "text": "right",
+     "start": 39.205,
+     "end": 39.526
+    },
+    {
+     "text": "question",
+     "start": 40.008,
+     "end": 41.254
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Two ideas touch, and a spark runs through",
+   "start": 41.761,
+   "end": 44.597,
+   "words": [
+    {
+     "text": "Two",
+     "start": 41.761,
+     "end": 41.962
+    },
+    {
+     "text": "ideas",
+     "start": 42.163,
+     "end": 42.586
+    },
+    {
+     "text": "touch,",
+     "start": 42.646,
+     "end": 42.928
+    },
+    {
+     "text": "and",
+     "start": 42.988,
+     "end": 43.149
+    },
+    {
+     "text": "a",
+     "start": 43.289,
+     "end": 43.35
+    },
+    {
+     "text": "spark",
+     "start": 43.41,
+     "end": 43.873
+    },
+    {
+     "text": "runs",
+     "start": 43.973,
+     "end": 44.295
+    },
+    {
+     "text": "through",
+     "start": 44.355,
+     "end": 44.597
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.75,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Old becomes new",
+   "start": 46.204,
+   "end": 47.351,
+   "words": [
+    {
+     "text": "Old",
+     "start": 46.204,
+     "end": 46.385
+    },
+    {
+     "text": "becomes",
+     "start": 46.425,
+     "end": 46.948
+    },
+    {
+     "text": "new",
+     "start": 47.049,
+     "end": 47.351
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.67,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Old becomes new",
+   "start": 49.666,
+   "end": 51.052,
+   "words": [
+    {
+     "text": "Old",
+     "start": 49.666,
+     "end": 49.847
+    },
+    {
+     "text": "becomes",
+     "start": 49.907,
+     "end": 50.67
+    },
+    {
+     "text": "new",
+     "start": 50.811,
+     "end": 51.052
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.67,
+   "structure": "verse"
+  },
+  {
+   "section": "Chorus",
+   "text": "Oh, the pieces find each other",
+   "start": 53.509,
+   "end": 56.365,
+   "words": [
+    {
+     "text": "Oh,",
+     "start": 53.509,
+     "end": 53.63
+    },
+    {
+     "text": "the",
+     "start": 53.69,
+     "end": 53.891
+    },
+    {
+     "text": "pieces",
+     "start": 53.952,
+     "end": 54.736
+    },
+    {
+     "text": "find",
+     "start": 55.078,
+     "end": 55.38
+    },
+    {
+     "text": "each",
+     "start": 55.521,
+     "end": 55.722
+    },
+    {
+     "text": "other",
+     "start": 55.903,
+     "end": 56.365
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.83,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "When I look with patient eyes",
+   "start": 56.832,
+   "end": 60.009,
+   "words": [
+    {
+     "text": "When",
+     "start": 56.832,
+     "end": 57.053
+    },
+    {
+     "text": "I",
+     "start": 57.335,
+     "end": 57.355
+    },
+    {
+     "text": "look",
+     "start": 57.435,
+     "end": 57.536
+    },
+    {
+     "text": "with",
+     "start": 57.978,
+     "end": 58.179
+    },
+    {
+     "text": "patient",
+     "start": 58.561,
+     "end": 59.084
+    },
+    {
+     "text": "eyes",
+     "start": 59.627,
+     "end": 60.009
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 60.113,
+   "end": 65.104,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 60.113,
+     "end": 60.755
+    },
+    {
+     "text": "mind,",
+     "start": 60.895,
+     "end": 61.456
+    },
+    {
+     "text": "infinite",
+     "start": 63.56,
+     "end": 64.222
+    },
+    {
+     "text": "mind",
+     "start": 64.382,
+     "end": 65.104
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Every answer opens a sky",
+   "start": 65.808,
+   "end": 68.282,
+   "words": [
+    {
+     "text": "Every",
+     "start": 65.808,
+     "end": 66.15
+    },
+    {
+     "text": "answer",
+     "start": 66.271,
+     "end": 66.915
+    },
+    {
+     "text": "opens",
+     "start": 67.055,
+     "end": 67.478
+    },
+    {
+     "text": "a",
+     "start": 67.618,
+     "end": 67.679
+    },
+    {
+     "text": "sky",
+     "start": 67.739,
+     "end": 68.282
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.8,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I follow the thread, I follow the thread",
+   "start": 68.469,
+   "end": 71.244,
+   "words": [
+    {
+     "text": "I",
+     "start": 68.469,
+     "end": 68.57
+    },
+    {
+     "text": "follow",
+     "start": 68.67,
+     "end": 68.992
+    },
+    {
+     "text": "the",
+     "start": 69.032,
+     "end": 69.112
+    },
+    {
+     "text": "thread,",
+     "start": 69.233,
+     "end": 69.917
+    },
+    {
+     "text": "I",
+     "start": 70.198,
+     "end": 70.299
+    },
+    {
+     "text": "follow",
+     "start": 70.399,
+     "end": 70.761
+    },
+    {
+     "text": "the",
+     "start": 70.781,
+     "end": 70.882
+    },
+    {
+     "text": "thread",
+     "start": 70.962,
+     "end": 71.244
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Curious, clear, and alive",
+   "start": 71.23,
+   "end": 73.603,
+   "words": [
+    {
+     "text": "Curious,",
+     "start": 71.23,
+     "end": 71.994
+    },
+    {
+     "text": "clear,",
+     "start": 72.115,
+     "end": 72.718
+    },
+    {
+     "text": "and",
+     "start": 72.798,
+     "end": 72.899
+    },
+    {
+     "text": "alive",
+     "start": 72.959,
+     "end": 73.603
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 73.609,
+   "end": 78.708,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 73.609,
+     "end": 74.552
+    },
+    {
+     "text": "mind,",
+     "start": 74.773,
+     "end": 75.396
+    },
+    {
+     "text": "infinite",
+     "start": 75.416,
+     "end": 78.086
+    },
+    {
+     "text": "mind",
+     "start": 78.246,
+     "end": 78.708
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I learn it, I test it, I make it mine",
+   "start": 78.793,
+   "end": 81.769,
+   "words": [
+    {
+     "text": "I",
+     "start": 78.793,
+     "end": 78.813
+    },
+    {
+     "text": "learn",
+     "start": 79.135,
+     "end": 79.457
+    },
+    {
+     "text": "it,",
+     "start": 79.618,
+     "end": 79.718
+    },
+    {
+     "text": "I",
+     "start": 79.819,
+     "end": 79.899
+    },
+    {
+     "text": "test",
+     "start": 79.98,
+     "end": 80.301
+    },
+    {
+     "text": "it,",
+     "start": 80.462,
+     "end": 80.603
+    },
+    {
+     "text": "I",
+     "start": 80.703,
+     "end": 80.824
+    },
+    {
+     "text": "make",
+     "start": 80.884,
+     "end": 81.166
+    },
+    {
+     "text": "it",
+     "start": 81.266,
+     "end": 81.367
+    },
+    {
+     "text": "mine",
+     "start": 81.467,
+     "end": 81.769
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I sketch it on the window",
+   "start": 95.325,
+   "end": 96.616,
+   "words": [
+    {
+     "text": "I",
+     "start": 95.325,
+     "end": 95.406
+    },
+    {
+     "text": "sketch",
+     "start": 95.506,
+     "end": 95.809
+    },
+    {
+     "text": "it",
+     "start": 95.829,
+     "end": 95.91
+    },
+    {
+     "text": "on",
+     "start": 95.97,
+     "end": 96.031
+    },
+    {
+     "text": "the",
+     "start": 96.071,
+     "end": 96.172
+    },
+    {
+     "text": "window",
+     "start": 96.212,
+     "end": 96.616
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Then I say it in my own words",
+   "start": 96.765,
+   "end": 98.818,
+   "words": [
+    {
+     "text": "Then",
+     "start": 96.765,
+     "end": 96.926
+    },
+    {
+     "text": "I",
+     "start": 97.128,
+     "end": 97.148
+    },
+    {
+     "text": "say",
+     "start": 97.289,
+     "end": 97.59
+    },
+    {
+     "text": "it",
+     "start": 97.631,
+     "end": 97.691
+    },
+    {
+     "text": "in",
+     "start": 97.752,
+     "end": 97.852
+    },
+    {
+     "text": "my",
+     "start": 97.933,
+     "end": 98.214
+    },
+    {
+     "text": "own",
+     "start": 98.315,
+     "end": 98.456
+    },
+    {
+     "text": "words",
+     "start": 98.516,
+     "end": 98.818
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "I lay it out in pieces",
+   "start": 98.362,
+   "end": 100.217,
+   "words": [
+    {
+     "text": "I",
+     "start": 98.362,
+     "end": 98.443
+    },
+    {
+     "text": "lay",
+     "start": 98.483,
+     "end": 98.806
+    },
+    {
+     "text": "it",
+     "start": 98.947,
+     "end": 99.29
+    },
+    {
+     "text": "out",
+     "start": 99.33,
+     "end": 99.411
+    },
+    {
+     "text": "in",
+     "start": 99.511,
+     "end": 99.592
+    },
+    {
+     "text": "pieces",
+     "start": 99.693,
+     "end": 100.217
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "And rebuild it, row by row",
+   "start": 100.346,
+   "end": 102.259,
+   "words": [
+    {
+     "text": "And",
+     "start": 100.346,
+     "end": 100.487
+    },
+    {
+     "text": "rebuild",
+     "start": 100.568,
+     "end": 101.212
+    },
+    {
+     "text": "it,",
+     "start": 101.232,
+     "end": 101.333
+    },
+    {
+     "text": "row",
+     "start": 101.413,
+     "end": 101.735
+    },
+    {
+     "text": "by",
+     "start": 101.776,
+     "end": 101.997
+    },
+    {
+     "text": "row",
+     "start": 102.037,
+     "end": 102.259
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "When I'm stuck, I take a breath",
+   "start": 102.289,
+   "end": 103.338,
+   "words": [
+    {
+     "text": "When",
+     "start": 102.289,
+     "end": 102.41
+    },
+    {
+     "text": "I'm",
+     "start": 102.45,
+     "end": 102.551
+    },
+    {
+     "text": "stuck,",
+     "start": 102.571,
+     "end": 102.733
+    },
+    {
+     "text": "I",
+     "start": 102.773,
+     "end": 102.854
+    },
+    {
+     "text": "take",
+     "start": 102.874,
+     "end": 103.035
+    },
+    {
+     "text": "a",
+     "start": 103.076,
+     "end": 103.096
+    },
+    {
+     "text": "breath",
+     "start": 103.157,
+     "end": 103.338
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Try it from another side",
+   "start": 103.989,
+   "end": 105.179,
+   "words": [
+    {
+     "text": "Try",
+     "start": 103.989,
+     "end": 104.191
+    },
+    {
+     "text": "it",
+     "start": 104.211,
+     "end": 104.272
+    },
+    {
+     "text": "from",
+     "start": 104.312,
+     "end": 104.453
+    },
+    {
+     "text": "another",
+     "start": 104.534,
+     "end": 104.857
+    },
+    {
+     "text": "side",
+     "start": 104.897,
+     "end": 105.179
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Mistakes are only markers",
+   "start": 105.229,
+   "end": 107.102,
+   "words": [
+    {
+     "text": "Mistakes",
+     "start": 105.229,
+     "end": 106.236
+    },
+    {
+     "text": "are",
+     "start": 106.296,
+     "end": 106.397
+    },
+    {
+     "text": "only",
+     "start": 106.437,
+     "end": 106.598
+    },
+    {
+     "text": "markers",
+     "start": 106.679,
+     "end": 107.102
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Verse 2",
+   "text": "Showing where the real map hides",
+   "start": 107.19,
+   "end": 109.423,
+   "words": [
+    {
+     "text": "Showing",
+     "start": 107.19,
+     "end": 107.491
+    },
+    {
+     "text": "where",
+     "start": 107.512,
+     "end": 107.632
+    },
+    {
+     "text": "the",
+     "start": 107.652,
+     "end": 107.793
+    },
+    {
+     "text": "real",
+     "start": 107.813,
+     "end": 108.055
+    },
+    {
+     "text": "map",
+     "start": 108.095,
+     "end": 108.397
+    },
+    {
+     "text": "hides",
+     "start": 108.679,
+     "end": 109.423
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Two ideas touch, and a spark runs through",
+   "start": 109.53,
+   "end": 112.465,
+   "words": [
+    {
+     "text": "Two",
+     "start": 109.53,
+     "end": 109.731
+    },
+    {
+     "text": "ideas",
+     "start": 109.972,
+     "end": 110.374
+    },
+    {
+     "text": "touch,",
+     "start": 110.394,
+     "end": 110.716
+    },
+    {
+     "text": "and",
+     "start": 110.776,
+     "end": 110.937
+    },
+    {
+     "text": "a",
+     "start": 111.078,
+     "end": 111.138
+    },
+    {
+     "text": "spark",
+     "start": 111.199,
+     "end": 111.661
+    },
+    {
+     "text": "runs",
+     "start": 111.761,
+     "end": 112.083
+    },
+    {
+     "text": "through",
+     "start": 112.163,
+     "end": 112.465
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.88,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Old becomes new",
+   "start": 113.932,
+   "end": 114.983,
+   "words": [
+    {
+     "text": "Old",
+     "start": 113.932,
+     "end": 114.094
+    },
+    {
+     "text": "becomes",
+     "start": 114.195,
+     "end": 114.7
+    },
+    {
+     "text": "new",
+     "start": 114.801,
+     "end": 114.983
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.67,
+   "structure": "verse"
+  },
+  {
+   "section": "Pre-Chorus",
+   "text": "Old becomes new",
+   "start": 117.474,
+   "end": 118.545,
+   "words": [
+    {
+     "text": "Old",
+     "start": 117.474,
+     "end": 117.616
+    },
+    {
+     "text": "becomes",
+     "start": 117.697,
+     "end": 118.222
+    },
+    {
+     "text": "new",
+     "start": 118.323,
+     "end": 118.545
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.67,
+   "structure": "verse"
+  },
+  {
+   "section": "Chorus",
+   "text": "Oh, the pieces find each other",
+   "start": 121.295,
+   "end": 124.19,
+   "words": [
+    {
+     "text": "Oh,",
+     "start": 121.295,
+     "end": 121.436
+    },
+    {
+     "text": "the",
+     "start": 121.496,
+     "end": 121.657
+    },
+    {
+     "text": "pieces",
+     "start": 121.717,
+     "end": 122.562
+    },
+    {
+     "text": "find",
+     "start": 122.903,
+     "end": 123.205
+    },
+    {
+     "text": "each",
+     "start": 123.285,
+     "end": 124.009
+    },
+    {
+     "text": "other",
+     "start": 124.029,
+     "end": 124.19
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "When I look with patient eyes",
+   "start": 124.616,
+   "end": 127.59,
+   "words": [
+    {
+     "text": "When",
+     "start": 124.616,
+     "end": 124.817
+    },
+    {
+     "text": "I",
+     "start": 124.837,
+     "end": 124.857
+    },
+    {
+     "text": "look",
+     "start": 124.877,
+     "end": 125.4
+    },
+    {
+     "text": "with",
+     "start": 125.781,
+     "end": 126.022
+    },
+    {
+     "text": "patient",
+     "start": 126.364,
+     "end": 126.887
+    },
+    {
+     "text": "eyes",
+     "start": 127.489,
+     "end": 127.59
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 127.756,
+   "end": 132.873,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 127.756,
+     "end": 128.518
+    },
+    {
+     "text": "mind,",
+     "start": 128.719,
+     "end": 129.441
+    },
+    {
+     "text": "infinite",
+     "start": 129.461,
+     "end": 132.01
+    },
+    {
+     "text": "mind",
+     "start": 132.19,
+     "end": 132.873
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Every answer opens a sky",
+   "start": 133.598,
+   "end": 136.071,
+   "words": [
+    {
+     "text": "Every",
+     "start": 133.598,
+     "end": 133.9
+    },
+    {
+     "text": "answer",
+     "start": 134.081,
+     "end": 134.784
+    },
+    {
+     "text": "opens",
+     "start": 134.805,
+     "end": 135.327
+    },
+    {
+     "text": "a",
+     "start": 135.428,
+     "end": 135.488
+    },
+    {
+     "text": "sky",
+     "start": 135.549,
+     "end": 136.071
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.8,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I follow the thread, I follow the thread",
+   "start": 136.057,
+   "end": 139.073,
+   "words": [
+    {
+     "text": "I",
+     "start": 136.057,
+     "end": 136.379
+    },
+    {
+     "text": "follow",
+     "start": 136.479,
+     "end": 136.841
+    },
+    {
+     "text": "the",
+     "start": 136.861,
+     "end": 136.962
+    },
+    {
+     "text": "thread,",
+     "start": 137.062,
+     "end": 137.726
+    },
+    {
+     "text": "I",
+     "start": 137.967,
+     "end": 138.088
+    },
+    {
+     "text": "follow",
+     "start": 138.228,
+     "end": 138.55
+    },
+    {
+     "text": "the",
+     "start": 138.59,
+     "end": 138.711
+    },
+    {
+     "text": "thread",
+     "start": 138.791,
+     "end": 139.073
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Curious, clear, and alive",
+   "start": 139.099,
+   "end": 141.532,
+   "words": [
+    {
+     "text": "Curious,",
+     "start": 139.099,
+     "end": 139.803
+    },
+    {
+     "text": "clear,",
+     "start": 139.944,
+     "end": 140.567
+    },
+    {
+     "text": "and",
+     "start": 140.627,
+     "end": 140.728
+    },
+    {
+     "text": "alive",
+     "start": 140.768,
+     "end": 141.532
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 141.477,
+   "end": 143.163,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 141.477,
+     "end": 141.738
+    },
+    {
+     "text": "mind,",
+     "start": 141.758,
+     "end": 142.059
+    },
+    {
+     "text": "infinite",
+     "start": 142.079,
+     "end": 142.38
+    },
+    {
+     "text": "mind",
+     "start": 142.581,
+     "end": 143.163
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Chorus",
+   "text": "I learn it, I test it, I make it mine",
+   "start": 146.358,
+   "end": 149.754,
+   "words": [
+    {
+     "text": "I",
+     "start": 146.358,
+     "end": 146.579
+    },
+    {
+     "text": "learn",
+     "start": 146.921,
+     "end": 147.282
+    },
+    {
+     "text": "it,",
+     "start": 147.423,
+     "end": 147.524
+    },
+    {
+     "text": "I",
+     "start": 147.624,
+     "end": 147.724
+    },
+    {
+     "text": "test",
+     "start": 147.765,
+     "end": 148.327
+    },
+    {
+     "text": "it,",
+     "start": 148.348,
+     "end": 148.408
+    },
+    {
+     "text": "I",
+     "start": 148.548,
+     "end": 148.649
+    },
+    {
+     "text": "make",
+     "start": 148.689,
+     "end": 148.971
+    },
+    {
+     "text": "it",
+     "start": 149.352,
+     "end": 149.453
+    },
+    {
+     "text": "mine",
+     "start": 149.513,
+     "end": 149.754
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Bridge",
+   "text": "Hold one thing in the light",
+   "start": 162.935,
+   "end": 166.331,
+   "words": [
+    {
+     "text": "Hold",
+     "start": 162.935,
+     "end": 163.618
+    },
+    {
+     "text": "one",
+     "start": 164.341,
+     "end": 164.502
+    },
+    {
+     "text": "thing",
+     "start": 165.125,
+     "end": 165.467
+    },
+    {
+     "text": "in",
+     "start": 165.547,
+     "end": 165.708
+    },
+    {
+     "text": "the",
+     "start": 165.748,
+     "end": 165.848
+    },
+    {
+     "text": "light",
+     "start": 165.909,
+     "end": 166.331
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Let the noise drift past",
+   "start": 165.894,
+   "end": 168.99,
+   "words": [
+    {
+     "text": "Let",
+     "start": 165.894,
+     "end": 166.497
+    },
+    {
+     "text": "the",
+     "start": 166.577,
+     "end": 166.738
+    },
+    {
+     "text": "noise",
+     "start": 166.859,
+     "end": 167.281
+    },
+    {
+     "text": "drift",
+     "start": 167.703,
+     "end": 168.145
+    },
+    {
+     "text": "past",
+     "start": 168.588,
+     "end": 168.99
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Name the pattern underneath",
+   "start": 169.476,
+   "end": 172.391,
+   "words": [
+    {
+     "text": "Name",
+     "start": 169.476,
+     "end": 170.019
+    },
+    {
+     "text": "the",
+     "start": 170.059,
+     "end": 170.26
+    },
+    {
+     "text": "pattern",
+     "start": 170.34,
+     "end": 171.506
+    },
+    {
+     "text": "underneath",
+     "start": 171.647,
+     "end": 172.391
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Let it ask, let it last",
+   "start": 172.938,
+   "end": 175.933,
+   "words": [
+    {
+     "text": "Let",
+     "start": 172.938,
+     "end": 173.561
+    },
+    {
+     "text": "it",
+     "start": 173.722,
+     "end": 173.802
+    },
+    {
+     "text": "ask,",
+     "start": 174.084,
+     "end": 174.365
+    },
+    {
+     "text": "let",
+     "start": 174.687,
+     "end": 175.189
+    },
+    {
+     "text": "it",
+     "start": 175.33,
+     "end": 175.43
+    },
+    {
+     "text": "last",
+     "start": 175.531,
+     "end": 175.933
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "I recall it by returning",
+   "start": 176.881,
+   "end": 178.553,
+   "words": [
+    {
+     "text": "I",
+     "start": 176.881,
+     "end": 176.901
+    },
+    {
+     "text": "recall",
+     "start": 177.002,
+     "end": 177.566
+    },
+    {
+     "text": "it",
+     "start": 177.626,
+     "end": 177.707
+    },
+    {
+     "text": "by",
+     "start": 177.727,
+     "end": 177.969
+    },
+    {
+     "text": "returning",
+     "start": 178.029,
+     "end": 178.553
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Not by forcing, not by fear",
+   "start": 178.017,
+   "end": 180.053,
+   "words": [
+    {
+     "text": "Not",
+     "start": 178.017,
+     "end": 178.541
+    },
+    {
+     "text": "by",
+     "start": 178.803,
+     "end": 178.945
+    },
+    {
+     "text": "forcing,",
+     "start": 178.985,
+     "end": 179.408
+    },
+    {
+     "text": "not",
+     "start": 179.448,
+     "end": 179.59
+    },
+    {
+     "text": "by",
+     "start": 179.65,
+     "end": 179.791
+    },
+    {
+     "text": "fear",
+     "start": 179.852,
+     "end": 180.053
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Once tomorrow, once next week",
+   "start": 180.203,
+   "end": 181.934,
+   "words": [
+    {
+     "text": "Once",
+     "start": 180.203,
+     "end": 180.384
+    },
+    {
+     "text": "tomorrow,",
+     "start": 180.424,
+     "end": 181.149
+    },
+    {
+     "text": "once",
+     "start": 181.209,
+     "end": 181.371
+    },
+    {
+     "text": "next",
+     "start": 181.411,
+     "end": 181.592
+    },
+    {
+     "text": "week",
+     "start": 181.652,
+     "end": 181.934
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Each return makes it more clear",
+   "start": 182.103,
+   "end": 183.534,
+   "words": [
+    {
+     "text": "Each",
+     "start": 182.103,
+     "end": 182.265
+    },
+    {
+     "text": "return",
+     "start": 182.325,
+     "end": 182.708
+    },
+    {
+     "text": "makes",
+     "start": 182.748,
+     "end": 182.93
+    },
+    {
+     "text": "it",
+     "start": 182.97,
+     "end": 183.01
+    },
+    {
+     "text": "more",
+     "start": 183.05,
+     "end": 183.212
+    },
+    {
+     "text": "clear",
+     "start": 183.292,
+     "end": 183.534
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "I can doubt it, I can check it",
+   "start": 183.723,
+   "end": 185.475,
+   "words": [
+    {
+     "text": "I",
+     "start": 183.723,
+     "end": 183.804
+    },
+    {
+     "text": "can",
+     "start": 183.864,
+     "end": 184.106
+    },
+    {
+     "text": "doubt",
+     "start": 184.166,
+     "end": 184.509
+    },
+    {
+     "text": "it,",
+     "start": 184.569,
+     "end": 184.65
+    },
+    {
+     "text": "I",
+     "start": 184.71,
+     "end": 184.791
+    },
+    {
+     "text": "can",
+     "start": 184.891,
+     "end": 185.012
+    },
+    {
+     "text": "check",
+     "start": 185.073,
+     "end": 185.355
+    },
+    {
+     "text": "it",
+     "start": 185.415,
+     "end": 185.475
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "I can change my mind",
+   "start": 185.403,
+   "end": 187.136,
+   "words": [
+    {
+     "text": "I",
+     "start": 185.403,
+     "end": 185.504
+    },
+    {
+     "text": "can",
+     "start": 185.746,
+     "end": 185.887
+    },
+    {
+     "text": "change",
+     "start": 185.907,
+     "end": 186.29
+    },
+    {
+     "text": "my",
+     "start": 186.371,
+     "end": 186.673
+    },
+    {
+     "text": "mind",
+     "start": 186.794,
+     "end": 187.136
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "That's the strength of a mind that's growing",
+   "start": 187.205,
+   "end": 188.958,
+   "words": [
+    {
+     "text": "That's",
+     "start": 187.205,
+     "end": 187.407
+    },
+    {
+     "text": "the",
+     "start": 187.467,
+     "end": 187.568
+    },
+    {
+     "text": "strength",
+     "start": 187.588,
+     "end": 187.971
+    },
+    {
+     "text": "of",
+     "start": 187.991,
+     "end": 188.092
+    },
+    {
+     "text": "a",
+     "start": 188.152,
+     "end": 188.192
+    },
+    {
+     "text": "mind",
+     "start": 188.232,
+     "end": 188.373
+    },
+    {
+     "text": "that's",
+     "start": 188.394,
+     "end": 188.514
+    },
+    {
+     "text": "growing",
+     "start": 188.555,
+     "end": 188.958
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Bridge",
+   "text": "Always wide, always kind",
+   "start": 189.066,
+   "end": 190.998,
+   "words": [
+    {
+     "text": "Always",
+     "start": 189.066,
+     "end": 189.368
+    },
+    {
+     "text": "wide,",
+     "start": 189.408,
+     "end": 189.75
+    },
+    {
+     "text": "always",
+     "start": 189.831,
+     "end": 190.153
+    },
+    {
+     "text": "kind",
+     "start": 190.253,
+     "end": 190.998
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Build",
+   "text": "One more question, one more door",
+   "start": 191.206,
+   "end": 194.502,
+   "words": [
+    {
+     "text": "One",
+     "start": 191.206,
+     "end": 191.347
+    },
+    {
+     "text": "more",
+     "start": 191.407,
+     "end": 191.608
+    },
+    {
+     "text": "question,",
+     "start": 191.668,
+     "end": 192.552
+    },
+    {
+     "text": "one",
+     "start": 192.934,
+     "end": 193.055
+    },
+    {
+     "text": "more",
+     "start": 193.155,
+     "end": 193.376
+    },
+    {
+     "text": "door",
+     "start": 193.437,
+     "end": 194.502
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Build",
+   "text": "One more angle I hadn't seen",
+   "start": 194.688,
+   "end": 197.883,
+   "words": [
+    {
+     "text": "One",
+     "start": 194.688,
+     "end": 194.808
+    },
+    {
+     "text": "more",
+     "start": 194.869,
+     "end": 195.21
+    },
+    {
+     "text": "angle",
+     "start": 195.311,
+     "end": 196.094
+    },
+    {
+     "text": "I",
+     "start": 196.135,
+     "end": 196.255
+    },
+    {
+     "text": "hadn't",
+     "start": 196.295,
+     "end": 196.798
+    },
+    {
+     "text": "seen",
+     "start": 196.898,
+     "end": 197.883
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Build",
+   "text": "Small and steady, then much more",
+   "start": 197.908,
+   "end": 204.609,
+   "words": [
+    {
+     "text": "Small",
+     "start": 197.908,
+     "end": 198.931
+    },
+    {
+     "text": "and",
+     "start": 199.392,
+     "end": 199.613
+    },
+    {
+     "text": "steady,",
+     "start": 199.673,
+     "end": 200.957
+    },
+    {
+     "text": "then",
+     "start": 200.977,
+     "end": 201.057
+    },
+    {
+     "text": "much",
+     "start": 202.382,
+     "end": 202.803
+    },
+    {
+     "text": "more",
+     "start": 203.284,
+     "end": 204.609
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.83,
+   "structure": "verse"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Oh, the pieces find each other",
+   "start": 204.531,
+   "end": 207.447,
+   "words": [
+    {
+     "text": "Oh,",
+     "start": 204.531,
+     "end": 204.712
+    },
+    {
+     "text": "the",
+     "start": 204.732,
+     "end": 204.913
+    },
+    {
+     "text": "pieces",
+     "start": 204.973,
+     "end": 205.798
+    },
+    {
+     "text": "find",
+     "start": 206.12,
+     "end": 206.441
+    },
+    {
+     "text": "each",
+     "start": 206.522,
+     "end": 206.763
+    },
+    {
+     "text": "other",
+     "start": 207.065,
+     "end": 207.447
+    }
+   ],
+   "source": "aligned",
+   "confidence": 0.83,
+   "structure": "verse"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "When I look with patient eyes",
+   "start": 207.873,
+   "end": 211.068,
+   "words": [
+    {
+     "text": "When",
+     "start": 207.873,
+     "end": 208.074
+    },
+    {
+     "text": "I",
+     "start": 208.315,
+     "end": 208.415
+    },
+    {
+     "text": "look",
+     "start": 208.456,
+     "end": 208.737
+    },
+    {
+     "text": "with",
+     "start": 208.998,
+     "end": 209.541
+    },
+    {
+     "text": "patient",
+     "start": 209.601,
+     "end": 210.164
+    },
+    {
+     "text": "eyes",
+     "start": 210.747,
+     "end": 211.068
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "verse"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 211.153,
+   "end": 216.171,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 211.153,
+     "end": 211.735
+    },
+    {
+     "text": "mind,",
+     "start": 211.916,
+     "end": 212.879
+    },
+    {
+     "text": "infinite",
+     "start": 214.605,
+     "end": 215.187
+    },
+    {
+     "text": "mind",
+     "start": 215.428,
+     "end": 216.171
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Every answer opens a sky",
+   "start": 216.876,
+   "end": 219.33,
+   "words": [
+    {
+     "text": "Every",
+     "start": 216.876,
+     "end": 217.158
+    },
+    {
+     "text": "answer",
+     "start": 217.319,
+     "end": 218.144
+    },
+    {
+     "text": "opens",
+     "start": 218.244,
+     "end": 218.586
+    },
+    {
+     "text": "a",
+     "start": 218.666,
+     "end": 218.727
+    },
+    {
+     "text": "sky",
+     "start": 218.787,
+     "end": 219.33
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "I follow the thread, I follow the thread",
+   "start": 219.477,
+   "end": 222.272,
+   "words": [
+    {
+     "text": "I",
+     "start": 219.477,
+     "end": 219.598
+    },
+    {
+     "text": "follow",
+     "start": 219.678,
+     "end": 220.06
+    },
+    {
+     "text": "the",
+     "start": 220.08,
+     "end": 220.181
+    },
+    {
+     "text": "thread,",
+     "start": 220.281,
+     "end": 221.045
+    },
+    {
+     "text": "I",
+     "start": 221.226,
+     "end": 221.327
+    },
+    {
+     "text": "follow",
+     "start": 221.428,
+     "end": 221.789
+    },
+    {
+     "text": "the",
+     "start": 221.81,
+     "end": 221.89
+    },
+    {
+     "text": "thread",
+     "start": 221.95,
+     "end": 222.272
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Curious, clear, and alive",
+   "start": 221.997,
+   "end": 224.852,
+   "words": [
+    {
+     "text": "Curious,",
+     "start": 221.997,
+     "end": 222.922
+    },
+    {
+     "text": "clear,",
+     "start": 223.143,
+     "end": 223.766
+    },
+    {
+     "text": "and",
+     "start": 223.807,
+     "end": 223.907
+    },
+    {
+     "text": "alive",
+     "start": 223.967,
+     "end": 224.852
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "Infinite mind, infinite mind",
+   "start": 224.677,
+   "end": 226.364,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 224.677,
+     "end": 225.119
+    },
+    {
+     "text": "mind,",
+     "start": 225.159,
+     "end": 225.4
+    },
+    {
+     "text": "infinite",
+     "start": 225.46,
+     "end": 225.641
+    },
+    {
+     "text": "mind",
+     "start": 225.782,
+     "end": 226.364
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Final Chorus",
+   "text": "I learn it, I test it, I make it mine",
+   "start": 229.481,
+   "end": 232.799,
+   "words": [
+    {
+     "text": "I",
+     "start": 229.481,
+     "end": 229.782
+    },
+    {
+     "text": "learn",
+     "start": 230.104,
+     "end": 230.446
+    },
+    {
+     "text": "it,",
+     "start": 230.567,
+     "end": 230.687
+    },
+    {
+     "text": "I",
+     "start": 230.788,
+     "end": 230.888
+    },
+    {
+     "text": "test",
+     "start": 230.969,
+     "end": 231.311
+    },
+    {
+     "text": "it,",
+     "start": 231.431,
+     "end": 231.592
+    },
+    {
+     "text": "I",
+     "start": 231.673,
+     "end": 231.773
+    },
+    {
+     "text": "make",
+     "start": 231.854,
+     "end": 232.175
+    },
+    {
+     "text": "it",
+     "start": 232.256,
+     "end": 232.356
+    },
+    {
+     "text": "mine",
+     "start": 232.457,
+     "end": 232.799
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Ask the next question",
+   "start": 234.527,
+   "end": 236.26,
+   "words": [
+    {
+     "text": "Ask",
+     "start": 234.527,
+     "end": 234.729
+    },
+    {
+     "text": "the",
+     "start": 234.789,
+     "end": 234.93
+    },
+    {
+     "text": "next",
+     "start": 235.071,
+     "end": 235.394
+    },
+    {
+     "text": "question",
+     "start": 235.635,
+     "end": 236.26
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Take the next small step",
+   "start": 237.97,
+   "end": 239.882,
+   "words": [
+    {
+     "text": "Take",
+     "start": 237.97,
+     "end": 238.232
+    },
+    {
+     "text": "the",
+     "start": 238.292,
+     "end": 238.453
+    },
+    {
+     "text": "next",
+     "start": 238.594,
+     "end": 238.896
+    },
+    {
+     "text": "small",
+     "start": 239.037,
+     "end": 239.58
+    },
+    {
+     "text": "step",
+     "start": 239.601,
+     "end": 239.882
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Write it down, explain it out loud",
+   "start": 241.191,
+   "end": 244.046,
+   "words": [
+    {
+     "text": "Write",
+     "start": 241.191,
+     "end": 241.392
+    },
+    {
+     "text": "it",
+     "start": 241.412,
+     "end": 241.473
+    },
+    {
+     "text": "down,",
+     "start": 241.513,
+     "end": 242.156
+    },
+    {
+     "text": "explain",
+     "start": 242.217,
+     "end": 242.739
+    },
+    {
+     "text": "it",
+     "start": 242.78,
+     "end": 242.82
+    },
+    {
+     "text": "out",
+     "start": 243.041,
+     "end": 243.122
+    },
+    {
+     "text": "loud",
+     "start": 243.262,
+     "end": 244.046
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Then go use it",
+   "start": 244.152,
+   "end": 245.919,
+   "words": [
+    {
+     "text": "Then",
+     "start": 244.152,
+     "end": 244.674
+    },
+    {
+     "text": "go",
+     "start": 244.734,
+     "end": 245.015
+    },
+    {
+     "text": "use",
+     "start": 245.176,
+     "end": 245.597
+    },
+    {
+     "text": "it",
+     "start": 245.798,
+     "end": 245.919
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Infinite mind",
+   "start": 249.335,
+   "end": 255.576,
+   "words": [
+    {
+     "text": "Infinite",
+     "start": 249.335,
+     "end": 250.158
+    },
+    {
+     "text": "mind",
+     "start": 250.279,
+     "end": 255.576
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  },
+  {
+   "section": "Outro",
+   "text": "Begin again",
+   "start": 256.385,
+   "end": 257.354,
+   "words": [
+    {
+     "text": "Begin",
+     "start": 256.385,
+     "end": 256.89
+    },
+    {
+     "text": "again",
+     "start": 256.991,
+     "end": 257.354
+    }
+   ],
+   "source": "aligned",
+   "confidence": 1.0,
+   "structure": "chorus"
+  }
+ ],
+ "stats": {
+  "aligned": 67,
+  "partial": 0,
+  "interpolated": 0,
+  "words_on_voice": 0.997,
+  "lines": 67,
+  "seconds": {
+   "structure": 376,
+   "words": 229
+  }
+ }
+}

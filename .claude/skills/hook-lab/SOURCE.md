@@ -27,3 +27,11 @@
 ## Review at pin time (2026-12-09)
 
 The six source SKILL.md files and `mine_hooks.py` were read in full: prompts and a local CSV parser, no network calls, no installs. `hook_frames.sh` was tested on a hub clip (moving, exit 0) and on a 4 s grey clip (static, exit 2); `mine_hooks.py --selftest` passes.
+
+## Added 2026-12-09: outlier scan (section 8, `outlier_scan.py`)
+
+- Source: an Instagram reel the owner shared on 2026-12-09 (@nostro_ai, https://www.instagram.com/reel/Dfaq-ufOEf-/), promoting Gump's "Viral Map" and "Super Search". Its claim: line up about 6,000 viral videos by views and you get a bell, most in the middle and very few past 100 million; study only the ones that already beat the curve, broken down by hook, format, the second people leave, and the template underneath.
+- **Taken:** the method only (outlier selection, then hook / format / drop-off / template). Written fresh for the hub; no upstream code exists to copy.
+- **Left out:** Gump itself. It is a third-party service whose link is given only to people who comment "NICHE" on the reel, and it would mean a paid account and a scraped data set. The free route here uses numbers read on the platforms or from the official YouTube Data API.
+- `outlier_scan.py --selftest` passes; tested on a sample CSV. Standard library only, no network calls.
+
