@@ -7,6 +7,7 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 | `music-ace` | victor/ace-step-jam (ACE-Step v1) | Full instrumental beds, genre and tempo control | Apache-2.0: yes |
 | `music-sao` | artificialguybr/Stable-Audio-Open-Zero, falling back to ameerazam08/stableaudio-open-1.0 | Short beds, textures, sound effects | Stability AI Community License: yes while revenue is under $1M/yr |
 | `image-flux` | black-forest-labs/FLUX.1-schnell | Concept and storyboard stills, 768x1344 by default | Apache-2.0: yes |
+| `image-api` | Hugging Face Inference Providers, model per job (`model`, default `Qwen/Qwen-Image`) | Hero stills that need anatomy and complex prompts (hands, grips, mechanics); 1056x1584 for 2:3. Uses the account's monthly inference credits, not ZeroGPU | Qwen-Image: Apache-2.0, yes |
 | `image-outpaint` | fffiloni/diffusers-image-outpaint | Masked outpainting: extends approved art to a new aspect ratio (4:5 to 9:16) without redrawing it. Give `image` (a repo path); target size up to 1536 px a side, so 864x1536 for 9:16. Put the approved original back over the middle afterwards (`art/ascent/composite.py`) | RealVisXL V5 (CreativeML OpenRAIL++-M) + ControlNet Union SDXL (Apache-2.0): yes |
 | `video-wan` | zerogpu-aoti/wan2-2-fp8da-aoti-faster (Wan 2.2 I2V A14B + Lightning LoRA) | Image-to-video from an approved still: 5 s, up to 832 px, 16 fps. Give `image` (a repo path) and `prompt` | Apache-2.0: yes |
 

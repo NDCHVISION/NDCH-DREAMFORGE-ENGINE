@@ -40,6 +40,10 @@ SPACES = {
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
+    # Any text-to-image model on Inference Providers, named per job in `model` (default Qwen/Qwen-Image,
+    # Apache-2.0: much stronger prompt adherence, hands and anatomy than FLUX.1-schnell). Billed against
+    # the account's monthly inference credits (PRO includes some), not the ZeroGPU quota.
+    "image-api": "Inference Providers text-to-image (job.model, default Qwen/Qwen-Image)",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
@@ -111,6 +115,17 @@ def main():
             errors, eng = [], engine
             while eng:
                 try:
+                    if eng == "image-api":
+                        from huggingface_hub import InferenceClient
+                        model = job.get("model", "Qwen/Qwen-Image")
+                        kw = {k: job[k] for k in ("width", "height", "seed", "negative_prompt", "guidance_scale") if k in job}
+                        if "steps" in job:
+                            kw["num_inference_steps"] = job["steps"]
+                        img = InferenceClient(provider="auto", api_key=token).text_to_image(job["prompt"], model=model, **kw)
+                        dest = os.path.join(out_dir, label + ".png")
+                        img.save(dest)
+                        entry.update(ok=True, file=os.path.basename(dest), space=model + " (Inference Providers)")
+                        break
                     if eng == "image-flux-api":
                         from huggingface_hub import InferenceClient
                         img = InferenceClient(provider="auto", api_key=token).text_to_image(
