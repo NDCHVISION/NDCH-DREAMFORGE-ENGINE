@@ -8,7 +8,8 @@
 // Checks (the numbers are the rules, not suggestions):
 //   Q1 load      the scene loads with no page errors and exposes window.QC
 //   Q2 scale     the hero is a real person's height (QC.height, default 1.6-2.0 m); Mixamo comes in centimetres
-//   Q3 footing   his feet sit on what he stands on: lowest foot bone 0.0-0.30 m above his root, every sample
+//   Q3 footing   his feet sit on what he stands on: lowest foot bone 0.0-0.30 m above his root, every sample; a scene that
+//                exposes QC.ground(x, z, y) (the surface plus ankle height) is measured against that instead (-0.05 to 0.30 m)
 //   Q4 snaps     no bone moves more than 0.35 m between frames at 24 fps inside a shot (cuts excepted): no pose pops,
 //                no facing flips, no teleports, no skipped poses
 //   Q5 solids    his hips never cross a barrier (glass, walls, rails) away from its real openings
@@ -50,8 +51,10 @@ const res = await pg.evaluate(() => {
     const cur = bones.map((bn) => bn.getWorldPosition(V()));
     if (prev && !isCut(prevT, t)) { let m = 0, wi = 0; cur.forEach((p, i) => { const d = p.distanceTo(prev[i]); if (d > m) { m = d; wi = i; } });
       out.maxSnap = Math.max(out.maxSnap, m); if (m > 0.35) out.snaps.push(`${t.toFixed(3)}s ${m.toFixed(2)} m (${bones[wi].name})`); }
-    if (f % 6 === 0) { const foot = Math.min(...feet.map((o) => o.getWorldPosition(V()).y)) - QC.hero.position.y;
-      if (foot < 0 || foot > 0.3) out.footing.push(`${t.toFixed(2)}s foot ${foot.toFixed(2)} m from root`); }
+    if (f % 6 === 0) { let foot, what = 'root';
+      if (QC.ground) { what = 'ground'; foot = Math.min(...feet.map((o) => { const p = o.getWorldPosition(V()); return p.y - QC.ground(p.x, p.z, p.y); })); }   // scenes with stairs and slopes: feet against what they stand on
+      else foot = Math.min(...feet.map((o) => o.getWorldPosition(V()).y)) - QC.hero.position.y;
+      if (foot < (QC.ground ? -0.05 : 0) || foot > 0.3) out.footing.push(`${t.toFixed(2)}s foot ${foot.toFixed(2)} m from ${what}`); }
     const hp = hips.getWorldPosition(V());
     if (prevHips && !isCut(prevT, t)) for (const br of QC.barriers || []) if (br.crossed(prevHips, hp)) out.solids.push(`${t.toFixed(2)}s through ${br.name}`);
     prev = cur; prevT = t; prevHips = hp;
