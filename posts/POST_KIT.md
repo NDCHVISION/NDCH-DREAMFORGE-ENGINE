@@ -2181,6 +2181,8 @@ Status: draft · Engine: NDCH_041_BACKWASH
 
 Note: Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
 
+Covers: `assets/covers/035_BACKWASH_vertical.png`
+
 Location tag: `Fastnet Rock Lighthouse` (Instagram, TikTok, Facebook, YouTube (Video location))
 
 If it isn't listed, search: `Fastnet Rock Lighthouse` → `Fastnet Lighthouse` → `Fastnet Rock` → `Cape Clear Island`. If none of these show, leave it blank; never tag a look-alike.

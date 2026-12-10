@@ -9,7 +9,12 @@
   "location": {
     "name": "Meteora",
     "why": "Monasteries built on sandstone pillars by monks who chose solitude; for centuries the only way up was by ladder or a net hauled on a rope.",
-    "search": ["Meteora", "Monastery of Great Meteoron", "Meteora Monasteries", "Kalambaka, Greece"]
+    "search": [
+      "Meteora",
+      "Monastery of Great Meteoron",
+      "Meteora Monasteries",
+      "Kalambaka, Greece"
+    ]
   },
   "platforms": {
     "youtube": {
