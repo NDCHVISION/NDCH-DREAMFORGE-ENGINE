@@ -1,0 +1,99 @@
+---
+name: hook-lab
+description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, or turning comments and critiques into reel ideas.
+license: MIT
+metadata:
+  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining. See SOURCE.md.
+---
+
+# Hook lab
+
+Read `NDCH_RULES.md` in this folder first. The hub's rules decide; this skill is the method for meeting them.
+
+Why it exists: NDCH loses most viewers in the first seconds (GROWTH_PLAYBOOK.md: average watch 1 to 16 s on 45 s reels, TikTok drop at 0:01, Shorts 35% stayed). DIRECTION.md rule 35 says frame one must be the most striking image. This skill turns that into checks you can run on a plan and on a finished file.
+
+## 1. The hook doctor: 8 checks on every opening
+
+Run on the plan (seed / `pacing_map`) and again on the render. An opening ships only when all 8 pass.
+
+1. **Frame 0 is already moving.** No fade from black, no empty frame, no establishing hold.
+2. **It is not static.** The frames at 0.5 s and 3 s must look clearly different. `hook_frames.sh` measures it (SSIM 0.90 or higher fails).
+3. **One dominant subject owns at least 40% of the frame** from frame 1. Small figures in a wide landscape lose the thumb.
+4. **Something happens before 3 s** that the eye has not seen before: it breaks, ignites, collapses, rises, collides, transforms. Rule 35's "damn" shot, or its first half.
+5. **The line is on screen from frame one** (GROWTH_PLAYBOOK hook rules), 8 words or fewer, caption law size and contrast. The sung or spoken hook starts within 0.5 s.
+6. **It works on mute.** Read only the frames and the caption: does a stranger know why to keep watching?
+7. **It is about the viewer's life**, a moment they have lived or a plain claim, never the creator's story or an announcement (universal viewer rule).
+8. **No abstract-only opening.** A gradient, tunnel, starfield or fog with nothing happening in it is the most common flop frame. Atmosphere is fine once a subject acts inside it.
+
+Report it like this:
+
+```
+REEL: 0NN TITLE
+0.0s  [what is on screen, already moving]
+0.5s  [first sung/spoken word, the caption]
+1.5s  [the event lands]
+3.0s  [how it hands off to the first valley]
+CHECKS: 1 ✓ 2 ✓ 3 ✓ 4 ✓ 5 ✓ 6 ✓ 7 ✓ 8 ✓   (any ✗: rewrite before anything else)
+```
+
+## 2. Write three openings, different mechanisms
+
+For each reel, write three openings that pull different levers, not one line reworded. NDCH angles:
+
+- **Lived moment:** the viewer's own situation, mid-action ("You said you'd start Monday.").
+- **Plain claim:** a hard line stated flat ("Comfort is a slow leak.").
+- **Something breaks:** the event is the hook; the line names it.
+- **Contrarian:** turns a common belief over, without preaching.
+- **Result first:** open on the end state (the summit, the scar, the finished blade), then show the cost.
+
+For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
+
+## 3. A/B pair for Trial Reels
+
+Follow GROWTH_PLAYBOOK.md "Test hooks before posting" for the posting mechanics. This adds the design:
+
+- **One variable.** Only the opening differs (first 1 to 3 s: image, line or cut). Cover, length, caption, sound, time stay identical, or it is two reels, not a test.
+- **Different mechanisms.** If A and B pull the same lever, replace one.
+- **Hypothesis written first:** what NDCH learns if A wins, and if B wins.
+- **Decide on** average watch time as % of length (and 3 s hold where shown), never likes. One result is a hint; act on a pattern that repeats.
+- Log both in `posts/instagram/REEL_STATS.md` with the opening named (e.g. `036 TITLE (A: lived)`).
+
+## 4. Why a reel lost viewers (flop read)
+
+1. `bash .claude/skills/hook-lab/hook_frames.sh <render.mp4> /tmp/hook` and look only at the sheet: 0, 0.5, 1, 2, 3 s.
+2. Run the 8 checks. Name the first one that fails.
+3. Give the one change that would have mattered most, then a rewritten opening that passes all 8.
+4. If it is a lesson for every reel, it goes into the hub as a rule (DIRECTION.md / LESSONS file), per the owner's standing ask.
+
+## 5. Peer teardown (research before the concept)
+
+Rule 35 step 5. For a peer reel that clearly works (link, or a file the owner provides), write:
+
+1. **Hook:** frame 0 to 3 s, the on-screen line and sound, and which of the 8 checks it wins on.
+2. **Beats:** each beat in order with rough timestamps, what is shown and said.
+3. **Pacing:** where it peaks and where it breathes (compare with our peak, mellow, peak map).
+4. **Technique:** camera, light, type, transitions; what changes on screen each beat.
+5. **Two or three reusable moves.** The technique, never the words, footage or voice.
+6. **Our version in one line**, in NDCH's world and voice.
+
+Watch it on the platform itself (the owner's browser). No scrapers, downloaders or private-API tools (GROWTH_PLAYBOOK "Avoid").
+
+## 6. Comment and critique mining
+
+The owner's edge is perfecting what others tried and reading critique comments. With 30 to 100 comments from a peer's top reel or our own (pasted, or read on the page):
+
+1. **Complaints and wishes:** what viewers say is missing or wrong. Tally into the Critiques table in `REEL_STATS.md`, in our words.
+2. **Their phrases:** the words viewers use for the feeling. They feed hook lines and captions (as phrasing, not copied comments).
+3. **Ideas:** the top repeated wishes as reel concepts, each with an opening from section 2.
+
+Every idea traces to real comments; nothing invented. Monthly, the top three complaints become playbook rules.
+
+## 7. Hook mining (once there is data)
+
+When `REEL_STATS.md` has 10+ logged reels, or there is a list of peer hooks with real view counts, export them to CSV (columns: hook, views) and run:
+
+```bash
+python3 -I .claude/skills/hook-lab/mine_hooks.py hooks.csv --top 40
+```
+
+It ranks hooks, groups them by pattern and lists the charged words. To make new openings from a proven one: keep the structure, rhythm and tension; swap only the charged words; never reuse a peer line verbatim; a number stays a number and must be ours and true.
