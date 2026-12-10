@@ -1,51 +1,23 @@
 {
-  "id": "pulled-back-qwen-2",
-  "note": "PULLED BACK round 2 on Qwen-Image: no hood, true release, small arrow on a monumental disc, tight profile hold, over-shoulder aim.",
+  "id": "pulled-back-qwen-3",
+  "note": "PULLED BACK round 3: 05 MARK disc plate without an arrow (arrow composited in code at true scale); 02 HOLD as a Qwen-Image-Edit close-up of the 03 anchor so the man stays the same.",
   "jobs": [
     {
-      "name": "pb2_01_pull",
-      "engine": "image-api",
-      "model": "Qwen/Qwen-Image",
-      "takes": 2,
-      "width": 1056,
-      "height": 1584,
-      "prompt": "A black basalt ridge veined with thin gold above a vast misty canyon at stormy dusk, charcoal clouds with ember light. Low heroic three-quarter view of a lean, powerful archer of African descent with deep brown skin, a short black beard and short cropped black hair, BAREHEADED with no hood and nothing on his head, worn dark leather vest and wrapped dark cloth with a crimson sash, holding a black horn recurve bow inlaid with gold, at full draw against a gale, one black arrow with bone-white fletching on the string, the fletching at his cheek and the point past the bow. Bow arm straight toward the target, right hand anchored under his jaw with three fingers hooked on the string, string touching the tip of his nose, both limbs bent deep, the gold inlay glowing. Across the canyon a plain carved gold disc with concentric rings set into a far cliff, lit by a single shaft of gold light. A dark cloak whips sideways from his shoulders in the wind. Portrait composition, the subject centred with every key element inside the central 84 percent of the width. Colour palette: near-black, antique gold, bone white, a small trace of crimson; deep blacks and warm gold light. Dark, monumental, cinematic photorealism with painterly depth, dramatic gold rim light, wind-driven rain, ultra detailed, anatomically correct hands. No text, letters, logo or watermark."
-    },
-    {
-      "name": "pb2_02_hold",
+      "name": "pb3_05_disc_plate",
       "engine": "image-api",
       "model": "Qwen/Qwen-Image",
       "takes": 3,
       "width": 1056,
       "height": 1584,
-      "prompt": "Extreme close-up, exact side profile of the face of a lean, powerful archer of African descent with deep brown skin, a short black beard and short cropped black hair, BAREHEADED with no hood and nothing on his head, worn dark leather vest and wrapped dark cloth with a crimson sash, holding a black horn recurve bow inlaid with gold at full draw, framed from the top of his head to his chin: the taut bowstring presses a vertical line against the tip of his nose and his closed lips, the knuckles of his right hand tucked under his jawbone with three fingers hooked on the string, the bone-white fletching of the arrow beside his cheek. Breath fogging in cold air, eyes narrowed and locked forward, rain beading on his brow and beard. Background a dark storm blur; warm gold rim light along his profile and the string. Portrait composition, the subject centred with every key element inside the central 84 percent of the width. Colour palette: near-black, antique gold, bone white, a small trace of crimson; deep blacks and warm gold light. Dark, monumental, cinematic photorealism with painterly depth, dramatic gold rim light, wind-driven rain, ultra detailed, anatomically correct hands. No text, letters, logo or watermark."
+      "prompt": "Vertical view of the sheer face of a black basalt cliff veined with thin gold, in a storm at dusk. Carved deep into the rock face is a MONUMENTAL plain gold disc with fine concentric rings, about fifteen metres across, filling the middle of the frame, flush with the cliff, its exact centre a small dark bullseye. The storm breaks open above and one shaft of gold light falls onto the disc. Rain streaks, mist rising from the canyon below, wet rock glistening. No arrows, no people, nothing stuck in the disc. Near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photorealism, rain, ultra detailed. No text, letters, logo or watermark."
     },
     {
-      "name": "pb2_03_aim",
-      "engine": "image-api",
-      "model": "Qwen/Qwen-Image",
+      "name": "pb3_02_hold_edit",
+      "engine": "image-edit",
+      "model": "Qwen/Qwen-Image-Edit",
       "takes": 3,
-      "width": 1056,
-      "height": 1584,
-      "prompt": "Camera directly behind his right shoulder, looking past the back of his head along the arrow: a lean, powerful archer of African descent with deep brown skin, a short black beard and short cropped black hair, BAREHEADED with no hood and nothing on his head, worn dark leather vest and wrapped dark cloth with a crimson sash, holding a black horn recurve bow inlaid with gold, at full draw, we see his shoulder, the back of his head and his anchored right hand in the near foreground, the single black arrow running forward along the bow toward a vast misty canyon. Far across the canyon, the only lit thing is a plain carved gold disc with concentric rings in a black cliff under a shaft of gold light, and the arrow point lines up with it. Rain and shadow everywhere else. Portrait composition, the subject centred with every key element inside the central 84 percent of the width. Colour palette: near-black, antique gold, bone white, a small trace of crimson; deep blacks and warm gold light. Dark, monumental, cinematic photorealism with painterly depth, dramatic gold rim light, wind-driven rain, ultra detailed, anatomically correct hands. No text, letters, logo or watermark."
-    },
-    {
-      "name": "pb2_04_release",
-      "engine": "image-api",
-      "model": "Qwen/Qwen-Image",
-      "takes": 3,
-      "width": 1056,
-      "height": 1584,
-      "prompt": "A black basalt ridge veined with thin gold above a vast misty canyon at stormy dusk, charcoal clouds with ember light. Freeze-frame action photograph one instant AFTER the shot: a lean, powerful archer of African descent with deep brown skin, a short black beard and short cropped black hair, BAREHEADED with no hood and nothing on his head, worn dark leather vest and wrapped dark cloth with a crimson sash, holding a black horn recurve bow inlaid with gold. The bow is EMPTY, no arrow on it. The bowstring has snapped forward and is straight, vibrating. His left bow arm is still extended toward the canyon with the bow rolling forward in his open, relaxed hand; his right hand has flown back past his ear with the fingers open. Far out over the canyon, a single black arrow is flying away from him, small, trailing spray. Raindrops are blasted outward in a ring from the string. Portrait composition, the subject centred with every key element inside the central 84 percent of the width. Colour palette: near-black, antique gold, bone white, a small trace of crimson; deep blacks and warm gold light. Dark, monumental, cinematic photorealism with painterly depth, dramatic gold rim light, wind-driven rain, ultra detailed, anatomically correct hands. No text, letters, logo or watermark."
-    },
-    {
-      "name": "pb2_05_mark",
-      "engine": "image-api",
-      "model": "Qwen/Qwen-Image",
-      "takes": 3,
-      "width": 1056,
-      "height": 1584,
-      "prompt": "A MONUMENTAL carved gold disc with concentric rings, as tall as a house, set into the face of a black basalt cliff in a storm. A single ordinary-size black arrow with bone-white fletching is buried dead centre, small against the huge disc, still quivering, a small burst of gold dust and stone chips at the impact, the storm breaking into one shaft of gold light on the disc. Far away across the misty canyon, tiny on a black ridge, the bareheaded archer reaches back to his quiver for the next arrow. Portrait composition, the subject centred with every key element inside the central 84 percent of the width. Colour palette: near-black, antique gold, bone white, a small trace of crimson; deep blacks and warm gold light. Dark, monumental, cinematic photorealism with painterly depth, dramatic gold rim light, wind-driven rain, ultra detailed, anatomically correct hands. No text, letters, logo or watermark."
+      "image": "art/pulled-back/ai/pb_03_aim_anchor.png",
+      "prompt": "Change the camera to an extreme close-up exact side profile of this same man's face at full draw, framed from the top of his head to his chin: the taut bowstring presses a vertical line against the tip of his nose and his lips, his right hand anchored under his jaw with three fingers on the string, the bone-white fletching beside his cheek. Rain on his brow and beard, breath fogging, eyes narrowed forward. Keep his face, skin, beard, haircut and clothing identical. Dark storm background with warm gold rim light along his profile. No text."
     }
   ]
 }

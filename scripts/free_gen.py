@@ -43,6 +43,8 @@ SPACES = {
     # Any text-to-image model on Inference Providers, named per job in `model` (default Qwen/Qwen-Image,
     # Apache-2.0: much stronger prompt adherence, hands and anatomy than FLUX.1-schnell). Billed against
     # the account's monthly inference credits (PRO includes some), not the ZeroGPU quota.
+    # Edit an approved still (job.image, a repo path) with a text instruction, keeping the character: Qwen-Image-Edit, Apache-2.0.
+    "image-edit": "Inference Providers image-to-image (job.model, default Qwen/Qwen-Image-Edit)",
     "image-api": "Inference Providers text-to-image (job.model, default Qwen/Qwen-Image)",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
@@ -115,6 +117,15 @@ def main():
             errors, eng = [], engine
             while eng:
                 try:
+                    if eng == "image-edit":
+                        from huggingface_hub import InferenceClient
+                        model = job.get("model", "Qwen/Qwen-Image-Edit")
+                        img = InferenceClient(provider="auto", api_key=token).image_to_image(
+                            job["image"], prompt=job["prompt"], model=model)
+                        dest = os.path.join(out_dir, label + ".png")
+                        img.save(dest)
+                        entry.update(ok=True, file=os.path.basename(dest), space=model + " (Inference Providers)")
+                        break
                     if eng == "image-api":
                         from huggingface_hub import InferenceClient
                         model = job.get("model", "Qwen/Qwen-Image")
