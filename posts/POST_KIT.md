@@ -102,11 +102,18 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
+| Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
+| Sun, Jan 10, 7:00 AM CT | TikTok | ARTIFACT 011 · THE RECALL S3 | draft |
 | Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
+| Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
+| Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
+| Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
+| Sun, Jan 17, 11:00 AM CT | Facebook | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 
 ### Series copy
 
@@ -4632,6 +4639,8 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 008 | [THE RECALL S1 MOTION](#artifact-008--the-recall-s1-motion) | draft | Sun, Dec 20, 11:00 AM CT | Manhyia Palace |
 | ARTIFACT 009 | [THE RECALL S2](#artifact-009--the-recall-s2) | draft | Sun, Dec 27, 7:00 AM CT | Kakum National Park |
 | ARTIFACT 010 | [THE RECALL S2 MOTION](#artifact-010--the-recall-s2-motion) | draft | Sun, Jan 3, 11:00 AM CT | Kakum National Park |
+| ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
+| ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -5465,4 +5474,224 @@ What are you still holding alone? 💪
 
 ```text
 Two sculpted gold spiders in a forest of black obsidian and gold, in motion: Anansi pours light into a clay pot and seals it, climbs a colossal tree with the pot swinging from his body, falls, and is watched by his small son Ntikuma, who tells him to carry it on his back. At the top at dawn the pot shatters into light that runs out to distant villages. It ends on: What are you still holding alone?
+```
+
+## ARTIFACT 011 · THE RECALL S3
+
+Status: draft · Instagram: Sun, Jan 10, 7:00 AM CT · Facebook: Sun, Jan 10, 7:00 AM CT · TikTok: Sun, Jan 10, 7:00 AM CT
+
+Note: THE RECALL, Season 3 (THE SIX): the Akan tale of Anansi's six sons and why the moon hangs in the sky. Ten-slide Instagram carousel (1080x1350), Facebook album, TikTok photo post (1080x1920). Art made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from the S3 sons lock (9.4); IX is the walk toward the light (v2), X the moon over the lake. Lines v3 (art/recall-s3/lines.json), written so a viewer who never heard the tale can follow. Layout art/recall-s3/layout.py. Slot: Sun Jan 10, 7:00 AM CT, one week after the S2 motion reel, carousel first as with S1 and S2. Schedule the night before (Sat Jan 9). Instagram: AI label on. Upload the files in the listed order. First comment within a minute, all three.
+
+Covers: `assets/artifacts/011_THE_RECALL_S3_slide_01_the_names.png`
+
+Location tag: `Lake Bosomtwe` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Lake Bosomtwe` → `Lake Bosumtwi` → `Abono, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Ghana's sacred crater lake in the Akan heartland, ringed by forest: the moon this season ends on rises over still water like it, and the tale of Anansi's six sons is an Akan story.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 3
+
+Six sons. Each could do one thing. Alone, not one of them could have brought their father home.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
+```
+
+**First comment (pin it)**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 3
+
+Six sons. One thing each. None of them enough alone.
+```
+
+**First comment (pin it)**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 3
+```
+
+**Description**
+
+```text
+Six sons. Each could do one thing. Alone, not one of them could have brought their father home.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/011_THE_RECALL_S3_slide_01_the_names.png`
+2. `assets/artifacts/011_THE_RECALL_S3_slide_02_the_lost.png`
+3. `assets/artifacts/011_THE_RECALL_S3_slide_03_the_swallow.png`
+4. `assets/artifacts/011_THE_RECALL_S3_slide_04_the_road.png`
+5. `assets/artifacts/011_THE_RECALL_S3_slide_05_the_river.png`
+6. `assets/artifacts/011_THE_RECALL_S3_slide_06_the_opening.png`
+7. `assets/artifacts/011_THE_RECALL_S3_slide_07_the_talons.png`
+8. `assets/artifacts/011_THE_RECALL_S3_slide_08_the_catch.png`
+9. `assets/artifacts/011_THE_RECALL_S3_slide_09_the_light.png`
+10. `assets/artifacts/011_THE_RECALL_S3_slide_10_the_moon.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/011_THE_RECALL_S3_slide_01_the_names_tiktok_916.jpg`
+2. `assets/artifacts/011_THE_RECALL_S3_slide_02_the_lost_tiktok_916.jpg`
+3. `assets/artifacts/011_THE_RECALL_S3_slide_03_the_swallow_tiktok_916.jpg`
+4. `assets/artifacts/011_THE_RECALL_S3_slide_04_the_road_tiktok_916.jpg`
+5. `assets/artifacts/011_THE_RECALL_S3_slide_05_the_river_tiktok_916.jpg`
+6. `assets/artifacts/011_THE_RECALL_S3_slide_06_the_opening_tiktok_916.jpg`
+7. `assets/artifacts/011_THE_RECALL_S3_slide_07_the_talons_tiktok_916.jpg`
+8. `assets/artifacts/011_THE_RECALL_S3_slide_08_the_catch_tiktok_916.jpg`
+9. `assets/artifacts/011_THE_RECALL_S3_slide_09_the_light_tiktok_916.jpg`
+10. `assets/artifacts/011_THE_RECALL_S3_slide_10_the_moon_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: undefined · undefined
+
+- **TikTok:** Photo mode: Sounds > Favorites > original sound - YNDCH (from the 008 RECALL S1 MOTION post), from 0:00. If the narrator's voice is on it, post with no sound rather than a trending track.
+- **Instagram:** Optional: YNDCH's original audio from a RECALL reel, from the start; otherwise no music. Never a library track.
+- **Facebook:** None: albums carry no sound.
+
+### Alt text
+
+```text
+Ten scenes of sculpted gold spiders in a jungle of black obsidian and gold: Anansi and his six sons on a branch; Anansi alone on a vine bridge far from home; a giant gold-scaled fish leaping from a river with its jaws open beneath him; a son spinning a line of gold across a canyon; a son drinking a river that pours from the sky; a son with blade legs as light pours from a cut in the fish and Anansi walks out; a falcon carrying Anansi into the sky as a stone flies up; Anansi falling toward a son spread flat on the ground beneath him; the family walking toward a great glowing light; the light hung in the sky as a full moon over a lake, the family watching from a branch. It ends: Who caught you when you fell?
+```
+
+## ARTIFACT 012 · THE RECALL S3 MOTION
+
+Status: draft · YouTube: Sun, Jan 17, 11:00 AM CT · Instagram: Sun, Jan 17, 11:00 AM CT · TikTok: Sun, Jan 17, 11:00 AM CT · Facebook: Sun, Jan 17, 11:00 AM CT
+
+Note: Upload file: Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v1.mp4 (76.4 s, 9:16, H.264 CRF 18 at 13.1 Mbps, -14.4 LUFS, -2.8 dBTP, loop seam 2.2/255; approved by the creator Dec 10). Too big to commit (125 MB): in the chat. Pipeline art/recall-s3/reel/README.md: outpainted plates, seven Wan 2.2 beats QC'd frame by frame (clean spans only), depth parallax, a transition made for every join (the jaws snap shut to black, the river flares into the cut, the fall lands with a ring and dust). Sound: Anansesem (The Recall) with the house narrator reading all ten lines. Cover: still to make in the ChatGPT RECALL cover chat, iterated to 9.3+, with the official NDCH emblem. Slot: Sun Jan 17, 11:00 AM CT, the art-reel Sunday slot. Schedule the night before (Sat Jan 16). First comment within a minute of going live, pinned on YouTube.
+
+Covers: `assets/covers/RECALL_S3_cover_vertical.jpg (to make)`
+
+Location tag: `Lake Bosomtwe` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Lake Bosomtwe` → `Lake Bosumtwi` → `Abono, Ghana`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Ghana's sacred crater lake in the Akan heartland, ringed by forest: the moon this season ends on rises over still water like it, and the tale of Anansi's six sons is an Akan story.
+
+### YouTube
+
+**Title**
+
+```text
+Six Sons, One Father, and the Moon 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+Anansi went too far from home. A fish swallowed him. Six sons, each able to do one thing, brought him back: one saw the trouble, one built the road, one drank the river, one cut him free, one struck down the falcon, one lay still so he had somewhere to land. The light they found became the moon.
+
+THE RECALL · Season 3
+
+#NDCH #Stoicism #Brotherhood #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 3, in motion.
+
+One son didn't move, so his father had somewhere to land.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
+```
+
+**First comment (pin it)**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. Six sons. One thing each. None of them enough alone.
+```
+
+**First comment (pin it)**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 3
+```
+
+**Description**
+
+```text
+Sound on.
+
+Six sons, each able to do one thing. Together they brought their father home.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+Who caught you when you fell? 💪
+```
+
+### Alt text
+
+```text
+Sculpted gold spiders in a jungle of black obsidian and gold, in motion: Anansi's six sons are counted one by one; he wanders far from home; a giant fish leaps and its jaws close on him; one son spins a road of gold across a canyon, another drinks the river dry, another cuts the fish open and Anansi walks out into the light; a falcon carries him off and a stone brings him back; he falls and a son lies still beneath him so he lands; the family walks toward a great light, and the Sky God hangs it up as the moon over a lake. It ends on: Who caught you when you fell?
 ```
