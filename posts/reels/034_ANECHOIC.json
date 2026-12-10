@@ -9,7 +9,12 @@
   "location": {
     "name": "Meteora",
     "why": "Monasteries built on sandstone pillars by monks who chose solitude; for centuries the only way up was by ladder or a net hauled on a rope.",
-    "search": ["Meteora", "Monastery of Great Meteoron", "Meteora Monasteries", "Kalambaka, Greece"]
+    "search": [
+      "Meteora",
+      "Monastery of Great Meteoron",
+      "Meteora Monasteries",
+      "Kalambaka, Greece"
+    ]
   },
   "platforms": {
     "youtube": {
@@ -34,5 +39,8 @@
       "title": "034 | ANECHOIC",
       "post": "034 | ANECHOIC\n\nIn the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.\n\nA quiet season after a move, a role change or an exit can read as being forgotten. It is also the one stretch where nobody else's expectations are loud enough to drown out your own judgment.\n\n#NDCH #Leadership #CareerGrowth"
     }
+  },
+  "cover": {
+    "vertical": "assets/covers/034_ANECHOIC_vertical.png"
   }
 }
