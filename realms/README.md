@@ -24,8 +24,9 @@ Production does not follow that order. Songs are made whenever their takes are r
 | **001** | Abundance | ✅ 2026-11-29 | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001) | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
 | 002 | Sovereign | ✅ 2026-11-29 (#248) | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002) | — | Hold until 001 is released. |
 | 002B | Sovereign, second song ("I Belong to Myself") | ✅ 2026-11-29 | Inputs ready 2026-12-06 (song map, captions, -14 LUFS master, post kit); hero locked (Soldier); full-song CIRCUIT picture and covers still to make | — | Posts after 002, before 003. Take `159e6d2d`. |
-| 003 | Infinite Mind | — | — | — | Not generated yet; needs its Perplexity package. |
+| 003 | Infinite Mind | — | — | — | Not generated yet. The 2026-12-09 Create titled PERP ADV INFINITE MIND REALM sang the Genesis lyrics (now 004B), so Infinite Mind still needs a Create with its own lyrics. Binaural planned: Lucid Commander (owner's pick, 2026-12-09). |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
+| 004B | Genesis, second song ("Begin Again", 3:58) | ✅ 2026-12-09 (master, DreamForge binaural) | — | — | Posts after 004, before 005. Made in the Infinite Mind Create; sings the Genesis sheet. Suno take ID, style text, song map and picture still to do. |
 | 005 | Mastery | — | — | — | Waiting for the owner's pick. |
 | 006 | Sanctuary | — | — | — | Waiting for the owner's pick. |
 | 007 | Magnetism | pick ready | — | — | |
@@ -111,6 +112,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | 002 | Sovereign | Core Reboot | 246.942 / 254.772 Hz (key-locked to A minor) | 7.83 Hz (theta) |
 | 002B | Sovereign (second song) | Core Reboot | 246.942 / 254.772 Hz (key-locked to D major) | 7.83 Hz (theta) |
 | 004 | Genesis | DreamForge | 285 / 294 Hz | 9 Hz (alpha) |
+| 004B | Genesis (second song) | DreamForge | 293.665 / 302.665 Hz (key-locked to G minor) | 9 Hz (alpha) |
 
 ## Picks (2026-11-28)
 
@@ -121,6 +123,7 @@ Every REALMS track says which binaural bed it uses and at what frequencies. This
 | 002B | Sovereign | `159e6d2d` | 7:05 | 78.9 | 89% | 0.54 | owner's second Sovereign pick (ChatGPT take); binaural Core Reboot; cut off at the end, so every version fades; see `tracks/002B_SOVEREIGN` |
 | 003 | Infinite Mind | — | | | | | not generated yet |
 | 004 | Genesis | `5ddb2136` | 3:27 | 87.9 | 89% | 0.42 | made first as a pilot (release slot 004); binaural DreamForge; see `tracks/004_GENESIS` |
+| 004B | Genesis | (ID to add) | 3:58 | | | | owner's second Genesis pick ("love that version"); made in the Infinite Mind Create; binaural DreamForge; see `tracks/004B_GENESIS` |
 | 005 | Mastery | — | | | | | waiting for the owner's favorites |
 | 006 | Sanctuary | — | | | | | waiting for the owner's favorites |
 | 007 | Magnetism | `3a94d9c9` | 3:07 | 85.0 | 99% | 0.36 | hard stop at the end, needs a short fade |
