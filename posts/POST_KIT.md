@@ -1068,6 +1068,8 @@ What's one thing you did right by yourself this year?
 027| BEARING
 
 They don't get credit for where you turn. You do.
+
+#NDCH #Bearing #SelfRespect #Boundaries #ClearThinking
 ```
 
 **First comment (pin it)**
@@ -1208,6 +1210,8 @@ What are you building right now that no one could copy from the outside?
 028| RUN
 
 A mold takes the shape. Not the work that keeps it turning.
+
+#NDCH #Run #Authorship #Discipline #SelfMastery
 ```
 
 **First comment (pin it)**
@@ -1368,6 +1372,8 @@ Who do you see every day but don't really know?
 029| PRESENCE
 
 Familiar isn't the same as close. Presence is not access.
+
+#NDCH #Presence #Perception #Connection #ClearThinking
 ```
 
 **First comment (pin it)**
@@ -1526,6 +1532,8 @@ Who finally opened up to you, and what changed before they did?
 030| RECEPTION
 
 Pressure gets you answers. Only trust gets you the person.
+
+#NDCH #Trust #Boundaries #Relationships #Patience
 ```
 
 **First comment (pin it)**
@@ -1686,6 +1694,8 @@ What did someone use against you that you now use to build?
 031| SAME IRON
 
 You are not the metal. You are the hand.
+
+#NDCH #Stoicism #Responsibility #Parenting #Leadership
 ```
 
 **First comment (pin it)**
@@ -1852,6 +1862,8 @@ What did you jump into that still feels like falling?
 032| FREE FALL
 
 You packed it in the dark. Now pull.
+
+#NDCH #Stoicism #Discipline #Faith #Transition
 ```
 
 **First comment (pin it)**
@@ -1990,6 +2002,8 @@ What have you heard about yourself so often it started to sound true?
 033| HEARTWOOD
 
 A tree doesn't argue with a fence. It grows around it.
+
+#NDCH #Stoicism #SelfBelief #Identity #Resilience
 ```
 
 **First comment (pin it)**
@@ -2126,6 +2140,8 @@ What did the silence tell you that nobody else would?
 034| ANECHOIC
 
 Isolation isn't the absence of people. It's the presence of you.
+
+#NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork
 ```
 
 **First comment (pin it)**
@@ -2262,6 +2278,8 @@ When did you last hold a position the whole room was against?
 035| BACKWASH
 
 A crowd needs agreement to feel real. Truth needs no one.
+
+#NDCH #Stoicism #Integrity #Courage #Philosophy
 ```
 
 **First comment (pin it)**
@@ -2400,6 +2418,8 @@ What are you still waiting to be sure about before you move?
 036| SOUNDING
 
 The map draws itself behind the one who moves.
+
+#NDCH #Stoicism #Courage #Action #Philosophy
 ```
 
 **First comment (pin it)**
@@ -2599,6 +2619,8 @@ What's one thing you love about you? Say it here. 💪
 FREQ 001| I LOVE MYSELF
 
 You do not have to become someone else to be worthy of your own love. 🎧
+
+#NDCH #NDCHFREQ #affirmations #selflove #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -2920,6 +2942,8 @@ FREQ 003| I TRUST MY JUDGMENT AND MY INSTINCTS
 
 Today's frequency: I trust my judgment and my instincts.
 Headphones on. Say it back. 🎧
+
+#affirmations #selftrust #NDCH #NDCHFREQ #TrustYourself
 ```
 
 **First comment (pin it)**
@@ -3051,6 +3075,8 @@ What's one small way you'll look after yourself this week? Say it here. 🌿
 FREQ 004| I TAKE CARE OF MYSELF
 
 Looking after yourself is part of the discipline, not a break from it. 🎧
+
+#NDCH #NDCHFREQ #affirmations #selfcare #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3181,6 +3207,8 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 FREQ 005| I PRIORITIZE MYSELF
 
 Putting yourself first is how you keep showing up for everyone else. 🎧
+
+#NDCH #NDCHFREQ #affirmations #selfworth #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3311,6 +3339,8 @@ What will you finish this week that you'll be proud of? Say it here. 🌅
 FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
 Start the day on purpose. End it proud of what you did. 🎧
+
+#NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3441,6 +3471,8 @@ What's one promise to yourself you're keeping this week? Say it here. 🤝
 FREQ 007| I FOLLOW THROUGH ON WHAT I COMMIT TO
 
 Say it, then do it. That's the whole promise. 🎧
+
+#NDCH #NDCHFREQ #affirmations #discipline #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3571,6 +3603,8 @@ Where will you speak up this week? Say it here. 🎤
 FREQ 008| MY VOICE MATTERS
 
 Say what you mean, clearly, and let it be heard. 🎧
+
+#NDCH #NDCHFREQ #affirmations #confidence #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3701,6 +3735,8 @@ Who's one person you'll reach out to this week? Say it here. 🌉
 FREQ 009| CONNECT WITH EASE
 
 Show up as yourself, and the right people meet you there. 🎧
+
+#NDCH #NDCHFREQ #affirmations #connection #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3831,6 +3867,8 @@ What do you love about the skin you're in? Say it here. ✨
 FREQ 010| I LOVE THE SKIN I'M IN
 
 Look good in the light. Feel good in the dark. 🎧
+
+#NDCH #NDCHFREQ #affirmations #blackhistorymonth #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -3961,6 +3999,8 @@ What's fully in your hands this week? Say it here. 🕹️
 FREQ 011| ALWAYS IN CONTROL
 
 Steady hands, clear head, your call. 🎧
+
+#NDCH #NDCHFREQ #affirmations #composure #dailyaffirmations
 ```
 
 **First comment (pin it)**
@@ -4683,6 +4723,8 @@ What matches it answers. What doesn't was never yours.
 Strike one fork and every fork tuned to it starts to ring. The rest stay silent.
 
 You don't chase what's meant for you. You hold your note.
+
+#NDCH #Frequency #Stoicism #Discipline #VisualPhilosophy
 ```
 
 **First comment (pin it)**
@@ -4894,6 +4936,8 @@ Which line are you carrying right now? 💪
 
 ```text
 Sound on. Nothing up there is borrowed. You carried every piece of it.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
 ```
 
 **First comment (pin it)**
@@ -4972,6 +5016,8 @@ Which frame is where you are right now? 💪
 
 ```text
 The mountain isn't waiting at the top. It's made of every step you already carried.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
 ```
 
 **First comment (pin it)**
@@ -5078,6 +5124,8 @@ What story are you carrying forward? 💪
 THE RECALL · Season 1
 
 All the stories belonged to the sky. He went up anyway.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline
 ```
 
 **First comment (pin it)**
@@ -5218,6 +5266,8 @@ What story are you carrying forward? 💪
 
 ```text
 Sound on. All the stories belonged to the sky. He went up anyway.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Discipline
 ```
 
 **First comment (pin it)**
@@ -5298,6 +5348,8 @@ What are you still holding alone? 💪
 THE RECALL · Season 2
 
 He gathered every answer the world had. Then decided no one else would hold it.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Humility
 ```
 
 **First comment (pin it)**
@@ -5438,6 +5490,8 @@ What are you still holding alone? 💪
 
 ```text
 Sound on. He gathered every answer the world had. Then decided no one else would hold it.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Humility
 ```
 
 **First comment (pin it)**
@@ -5518,6 +5572,8 @@ Who caught you when you fell? 💪
 THE RECALL · Season 3
 
 Six sons. One thing each. None of them enough alone.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
 ```
 
 **First comment (pin it)**
@@ -5658,6 +5714,8 @@ Who caught you when you fell? 💪
 
 ```text
 Sound on. Six sons. One thing each. None of them enough alone.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
 ```
 
 **First comment (pin it)**

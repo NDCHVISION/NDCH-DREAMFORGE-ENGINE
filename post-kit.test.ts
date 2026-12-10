@@ -112,12 +112,16 @@ test('validatePost requires a monumental location tag', () => {
   assert.ok(errs.some((e) => e.includes('location.why')));
 });
 
-test('TikTok captions follow the house format: number| TITLE, blank line, one line', () => {
+test('TikTok captions follow the house format: number| TITLE, blank line, one line, then an optional hashtag line', () => {
   const p = structuredClone(loadPosts()[0]);
   assert.deepEqual(validatePost(p).filter((e) => e.includes('tiktok')), []);
-  p.platforms.tiktok.caption += '\n\n#NDCH #mindset';
+  const base = p.platforms.tiktok.caption;
+  p.platforms.tiktok.caption = base + '\n\n#NDCH #mindset';
+  assert.deepEqual(validatePost(p).filter((e) => e.includes('tiktok')), []);
+  p.platforms.tiktok.caption = base + '\nA second line.';
   assert.ok(validatePost(p).some((e) => e.includes('tiktok.caption must be')));
-  assert.ok(validatePost(p).some((e) => e.includes('tiktok has')));
+  p.platforms.tiktok.caption = base + '\n\n#a #b #c #d #e #f';
+  assert.ok(validatePost(p).some((e) => e.includes('tiktok has 6 hashtags')));
 });
 
 test('LinkedIn posts follow the house format: number | TITLE, line, paragraph, #NDCH + two', () => {

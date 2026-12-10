@@ -100,7 +100,7 @@ footer{margin-top:48px;color:var(--mute);font-size:13px;display:grid;gap:6px}
 <footer>
 <div>YouTube: "NNN | TITLE emoji #philosophy #motivation"; hashtags at the end of the description. Set Video location in Studio.</div>
 <div>Instagram: the first line is the hook, five hashtags at most, first comment within a minute. Symbol posts use the short grid caption.</div>
-<div>TikTok: "NNN| TITLE", a blank line, one line, no hashtags.</div>
+<div>TikTok: "NNN| TITLE", a blank line, one line, then a blank line and up to five hashtags.</div>
 <div>Facebook: three hashtags at most. LinkedIn: title, line, paragraph, hashtags; no location tag.</div>
 <div>Location: if the name isn't listed, try the fallbacks in order; if none show, leave it blank rather than tag a look-alike.</div>
 </footer>

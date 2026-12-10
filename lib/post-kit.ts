@@ -39,7 +39,8 @@ export const FIELDS: Record<Platform, { key: string; label: string; required: bo
 };
 
 /** Hashtag caps we hold ourselves to (Instagram allows at most 5; TikTok captions carry none). */
-export const MAX_HASHTAGS: Partial<Record<Platform, number>> = { instagram: 5, tiktok: 0, facebook: 3, linkedin: 3 };
+// TikTok carries hashtags too (the creator's rule: hashtags wherever the platform allows, for reach), as a last line.
+export const MAX_HASHTAGS: Partial<Record<Platform, number>> = { instagram: 5, tiktok: 5, facebook: 3, linkedin: 3 };
 
 
 /**
@@ -370,11 +371,14 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   const tt = p.platforms?.tiktok?.caption;
   // Artifacts carry no public number or title line: the caption is the blurb alone.
   if (tt && p.series !== 'artifact') {
-    const [head, blank, line, ...rest] = tt.split('\n');
+    const all = tt.split('\n');
+    // an optional hashtag line may close the caption, after a blank line
+    if (all.length >= 5 && /^#[\p{L}\p{N}_]+( #[\p{L}\p{N}_]+)*$/u.test(all[all.length - 1]) && all[all.length - 2] === '') all.splice(-2, 2);
+    const [head, blank, line, ...rest] = all;
     // FREQ (from 002) may add its signature close as a second line under the affirmation.
     const signed = p.series === 'freq' && rest.length === 1 && rest[0].includes(FREQ_SIGNATURE.close);
     if (head !== `${n}| ${p.title}` || blank !== '' || !line?.trim() || (rest.length && !signed))
-      errs.push(`${where}: tiktok.caption must be "${n}| ${p.title}", a blank line, then one line from the reel${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
+      errs.push(`${where}: tiktok.caption must be "${n}| ${p.title}", a blank line, then one line from the reel (a hashtag line may close it after a blank line)${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
   }
   const li = p.platforms?.linkedin;
   if (li) {
