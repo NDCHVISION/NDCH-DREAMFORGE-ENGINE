@@ -1,0 +1,74 @@
+{
+  "posting": "011",
+  "title": "THE RECALL S3",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-10T07:00:00-06:00",
+    "facebook": "2027-01-10T07:00:00-06:00",
+    "tiktok": "2027-01-10T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/011_THE_RECALL_S3_slide_01_the_names.png"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/011_THE_RECALL_S3_slide_01_the_names.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_02_the_lost.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_03_the_swallow.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_04_the_road.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_05_the_river.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_06_the_opening.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_07_the_talons.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_08_the_catch.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_09_the_light.png",
+      "assets/artifacts/011_THE_RECALL_S3_slide_10_the_moon.png"
+    ],
+    "tiktok": [
+      "assets/artifacts/011_THE_RECALL_S3_slide_01_the_names_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_02_the_lost_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_03_the_swallow_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_04_the_road_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_05_the_river_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_06_the_opening_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_07_the_talons_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_08_the_catch_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_09_the_light_tiktok_916.jpg",
+      "assets/artifacts/011_THE_RECALL_S3_slide_10_the_moon_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "Anansesem (The Recall)",
+    "how": {
+      "tiktok": "Photo mode: Sounds > Favorites > original sound - YNDCH (from the 008 RECALL S1 MOTION post), from 0:00. If the narrator's voice is on it, post with no sound rather than a trending track.",
+      "instagram": "Optional: YNDCH's original audio from a RECALL reel, from the start; otherwise no music. Never a library track.",
+      "facebook": "None: albums carry no sound."
+    }
+  },
+  "note": "THE RECALL, Season 3 (THE SIX): the Akan tale of Anansi's six sons and why the moon hangs in the sky. Ten-slide Instagram carousel (1080x1350), Facebook album, TikTok photo post (1080x1920). Art made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from the S3 sons lock (9.4); IX is the walk toward the light (v2), X the moon over the lake. Lines v3 (art/recall-s3/lines.json), written so a viewer who never heard the tale can follow. Layout art/recall-s3/layout.py. Slot: Sun Jan 10, 7:00 AM CT, one week after the S2 motion reel, carousel first as with S1 and S2. Schedule the night before (Sat Jan 9). Instagram: AI label on. Upload the files in the listed order. First comment within a minute, all three.",
+  "alt_text": "Ten scenes of sculpted gold spiders in a jungle of black obsidian and gold: Anansi and his six sons on a branch; Anansi alone on a vine bridge far from home; a giant gold-scaled fish leaping from a river with its jaws open beneath him; a son spinning a line of gold across a canyon; a son drinking a river that pours from the sky; a son with blade legs as light pours from a cut in the fish and Anansi walks out; a falcon carrying Anansi into the sky as a stone flies up; Anansi falling toward a son spread flat on the ground beneath him; the family walking toward a great glowing light; the light hung in the sky as a full moon over a lake, the family watching from a branch. It ends: Who caught you when you fell?",
+  "location": {
+    "name": "Lake Bosomtwe",
+    "why": "Ghana's sacred crater lake in the Akan heartland, ringed by forest: the moon this season ends on rises over still water like it, and the tale of Anansi's six sons is an Akan story.",
+    "search": [
+      "Lake Bosomtwe",
+      "Lake Bosumtwi",
+      "Abono, Ghana"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "THE RECALL · Season 3\n\nSix sons. Each could do one thing. Alone, not one of them could have brought their father home.\n\nTen chapters. Swipe slow.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood",
+      "first_comment": "Who caught you when you fell? 💪"
+    },
+    "facebook": {
+      "title": "THE RECALL · Season 3",
+      "description": "Six sons. Each could do one thing. Alone, not one of them could have brought their father home.\n\nTen chapters. Read them in order.\n\n#NDCH #TheRecallNDCH #Anansi",
+      "first_comment": "Who caught you when you fell? 💪"
+    },
+    "tiktok": {
+      "caption": "THE RECALL · Season 3\n\nSix sons. One thing each. None of them enough alone.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood",
+      "first_comment": "Who caught you when you fell? 💪"
+    }
+  }
+}
