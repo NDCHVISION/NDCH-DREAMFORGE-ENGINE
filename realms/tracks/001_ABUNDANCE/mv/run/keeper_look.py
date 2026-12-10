@@ -7,7 +7,7 @@ It also writes freq/circuit/keeper_hide.json: the triangles of Alex's aviator su
 scene collapses (a keeper at work in a glasshouse at dawn wears neither; with them his face read as a black band).
 
 Each texel is labelled by the body part its triangles are skinned to, then recoloured to the palette while keeping
-the texture's own light and shade: deep brown skin with warm undertones, a rust work jacket (the one accent),
+the texture's own light and shade: deep brown skin with warm undertones, a waxed charcoal work jacket (two stops under the skin, so it never reads as bare skin),
 olive trousers, brown boots, a deep brown cap. Usage: python3 -I keeper_look.py [repo_root]
 """
 import json, struct, sys
@@ -22,7 +22,7 @@ HIDE = ROOT / 'freq/circuit/keeper_hide.json'
 
 PALETTE = {                     # lit colour of each part (sRGB); the texture's value pattern rides on top
     'skin': (104, 62, 40),      # deep brown, warm undertone (red-brown shade, never grey)
-    'jacket': (104, 60, 42),      # weathered rust-brown canvas    # rust, a shade under #9A4A2A so it reads canvas, not signal red
+    'jacket': (54, 52, 47),       # waxed charcoal work canvas: two stops darker than the skin so the jacket never reads as bare skin (look pass Dec 9)
     'trousers': (72, 74, 54),     # olive drab, worn  # olive
     'boots': (74, 48, 34),      # brown #4A3022
     'cap': (62, 40, 28),        # deep brown #3E281C
