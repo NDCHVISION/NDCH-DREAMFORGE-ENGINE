@@ -1,0 +1,95 @@
+{
+  "song": "/home/claude/ndch-dreamforge-engine/realms/tracks/004B_GENESIS/songs/genesis_infinite-mind-create_3m58.flac",
+  "out": "/home/claude/realms003/004B/TEST_DreamForge_binaural.wav",
+  "bed": "/home/claude/realms003/004B/TEST_DreamForge_bed.wav",
+  "spec": {
+    "beat_hz": 9,
+    "base_hz": 293.665,
+    "left_hz": 293.665,
+    "right_hz": 302.665,
+    "level_lu_below": 18,
+    "fade_s": 4,
+    "key_lock": true,
+    "source": "protocol DreamForge"
+  },
+  "key": {
+    "detected": {
+      "tonic": 7,
+      "mode": "minor",
+      "name": "G minor",
+      "score": 0.5071665715952126,
+      "runner_up": "A# major",
+      "margin": 0.026945841035378504
+    },
+    "protocol_base_hz": 285,
+    "locked_to": "D4 (293.665 Hz)"
+  },
+  "duration_s": 238,
+  "song_lufs": -15.9,
+  "bed_target_lufs": -33.9,
+  "bed_lufs": -33.9,
+  "mix_lufs": -15.9,
+  "mix_true_peak_dbtp": -3,
+  "song_true_peak_dbtp": -3.2,
+  "measured": {
+    "bed_left_hz": 293.665,
+    "bed_right_hz": 302.665,
+    "null_left_hz": 293.665,
+    "null_right_hz": 302.665,
+    "null_beat_hz": 9,
+    "null_cross_db": -163.3729
+  },
+  "checks": [
+    {
+      "name": "bed left tone",
+      "ok": true,
+      "detail": "293.665 Hz (spec 293.665)"
+    },
+    {
+      "name": "bed right tone",
+      "ok": true,
+      "detail": "302.665 Hz (spec 302.665)"
+    },
+    {
+      "name": "mix left tone (null test)",
+      "ok": true,
+      "detail": "293.665 Hz"
+    },
+    {
+      "name": "mix right tone (null test)",
+      "ok": true,
+      "detail": "302.665 Hz"
+    },
+    {
+      "name": "beat",
+      "ok": true,
+      "detail": "9 Hz (spec 9)"
+    },
+    {
+      "name": "ears separate",
+      "ok": true,
+      "detail": "right tone in left ear -163.4 dB"
+    },
+    {
+      "name": "mix = song + bed",
+      "ok": true,
+      "detail": "residual vs bed -0.000 dB"
+    },
+    {
+      "name": "bed level",
+      "ok": true,
+      "detail": "-33.9 LUFS (target -33.9, 18 LU under the song)"
+    },
+    {
+      "name": "song loudness kept",
+      "ok": true,
+      "detail": "-15.9 → -15.9 LUFS"
+    },
+    {
+      "name": "headroom",
+      "ok": true,
+      "detail": "true peak -3.0 dBTP (song -3.2)"
+    }
+  ],
+  "ok": true
+}
