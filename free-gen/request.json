@@ -1,22 +1,46 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "pulled-back-slides",
+  "note": "MOTICLIPS 002 PULLED BACK: five carousel slides on FLUX.1-schnell (ChatGPT image filter refused the archer). 3 takes each, 1024x1536 (2:3).",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "pb_01_pull",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Black basalt ridge veined with thin gold above a vast misty canyon at stormy dusk, charcoal and ember sky. Low heroic three-quarter angle of a lean, strong archer with deep brown skin and a short dark beard, worn dark leather and cloth with a small crimson accent, no hood, holding a black horn recurve bow inlaid with gold, black arrows with bone fletching, at full draw against a gale. Textbook target archery form: bow arm straight toward a distant carved gold disc in a far cliff, three fingers hooked on the string (index above the arrow, two below), string touching the tip of his nose, drawing elbow in line with the arrow, arrow resting on the bow shelf, limbs bent deep, the gold inlay glowing with strain. Dark cloak ripping sideways in the wind, rain streaks, one shaft of gold light on the far disc. Portrait composition, subject centred with all key elements inside the central 84 percent of the width. Palette: near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photoreal with painterly depth, dramatic rim light, volumetric rain, ultra detailed, sharp focus, anatomically correct hands. No text, no letters, no logo, no watermark."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "pb_02_hold",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Tight side-profile close-up of a lean, strong archer with deep brown skin and a short dark beard, worn dark leather and cloth with a small crimson accent, no hood, holding a black horn recurve bow inlaid with gold, black arrows with bone fletching, holding at full draw and anchor: bowstring pressed to the tip of his nose, three fingers hooked on the string at the corner of his mouth, breath fogging in cold air, eyes locked and unblinking, rain on his brow, a single bead of water on the black arrow shaft. Background a soft stormy blur, gold rim light along his face and the string. Portrait composition, subject centred with all key elements inside the central 84 percent of the width. Palette: near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photoreal with painterly depth, dramatic rim light, volumetric rain, ultra detailed, sharp focus, anatomically correct hands. No text, no letters, no logo, no watermark."
+    },
+    {
+      "name": "pb_03_aim",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Over-the-shoulder view from behind a lean, strong archer with deep brown skin and a short dark beard, worn dark leather and cloth with a small crimson accent, no hood, holding a black horn recurve bow inlaid with gold, black arrows with bone fletching at full draw, looking down the black arrow shaft past the bone fletching: across a vast canyon in the storm, the only lit thing is a carved gold disc with concentric rings set into a far black cliff, a shaft of gold light on it. The arrow tip sits exactly on the disc. Rain and cloud in shadow everywhere else. Portrait composition, subject centred with all key elements inside the central 84 percent of the width. Palette: near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photoreal with painterly depth, dramatic rim light, volumetric rain, ultra detailed, sharp focus, anatomically correct hands. No text, no letters, no logo, no watermark."
+    },
+    {
+      "name": "pb_04_release",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Black basalt ridge veined with thin gold above a vast misty canyon at stormy dusk, charcoal and ember sky. The instant after the release, frozen like a high-speed photograph: a lean, strong archer with deep brown skin and a short dark beard, worn dark leather and cloth with a small crimson accent, no hood, holding a black horn recurve bow inlaid with gold, black arrows with bone fletching. The string has snapped forward, the bow rolls forward in his open relaxed hand, his drawing hand flies back past his jaw, and the black arrow leaves the bow visibly flexing in a slight S curve, rain droplets blasted outward in a ring from the string. Portrait composition, subject centred with all key elements inside the central 84 percent of the width. Palette: near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photoreal with painterly depth, dramatic rim light, volumetric rain, ultra detailed, sharp focus, anatomically correct hands. No text, no letters, no logo, no watermark."
+    },
+    {
+      "name": "pb_05_mark",
+      "engine": "image-flux",
+      "takes": 3,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "A carved gold disc with concentric rings set into a black basalt cliff in a storm, a single black arrow with bone fletching buried dead centre, still quivering, gold dust and stone chips bursting outward, the storm breaking into a shaft of gold light on the disc. Far away across the misty canyon, tiny on a black ridge, a lone archer silhouette reaches back to his quiver for the next arrow. Portrait composition, subject centred with all key elements inside the central 84 percent of the width. Palette: near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photoreal with painterly depth, dramatic rim light, volumetric rain, ultra detailed, sharp focus, anatomically correct hands. No text, no letters, no logo, no watermark."
     }
   ]
 }
