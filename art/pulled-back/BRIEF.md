@@ -1,4 +1,6 @@
-# MOTICLIPS 002: THE DRAW (brief)
+# MOTICLIPS 002: PULLED BACK (brief)
+
+Cover title **PULLED BACK**; hook title (YouTube and captions) **It Only Looked Like Retreat 🏹**. Working name was THE DRAW. Opening and wave: see docs/moticlips/SERIES_PLAN.md.
 
 **Idea.** Being pulled back is not losing ground. A bow stores every inch of the draw and gives it all back on release. The setback is the draw.
 
