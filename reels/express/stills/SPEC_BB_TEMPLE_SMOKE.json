@@ -1,0 +1,18 @@
+{
+  "reel_id": "SPEC_BB_TEMPLE_SMOKE",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 4,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic medium close-up film still of @man, the same brown-skinned man in his thirties with a short dark beard and dark wool coat, eyes closed, calmly breathing in, inside a dim stone temple, low-key warm rim light. Nothing near his face or mouth: no incense stick, no cigarette, no smoke at his lips. Only a faint soft haze of incense far behind him in the background. Stillness and confidence, amber and black palette, 35mm film grain. No text.",
+      "references": [
+        {
+          "tag": "man",
+          "path": "reels/express/stills/refs/SPEC_BB_man.png"
+        }
+      ]
+    }
+  ]
+}

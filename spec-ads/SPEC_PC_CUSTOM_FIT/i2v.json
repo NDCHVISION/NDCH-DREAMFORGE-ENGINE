@@ -1,0 +1,22 @@
+{
+  "spec_id": "SPEC_PC_CUSTOM_FIT",
+  "model": "gen4.5",
+  "ratio": "720:1280",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/SPEC_PC_CUSTOM_FIT_clip01.png",
+      "duration": 5,
+      "prompt": "Already moving: the tailor's hands draw the tape measure snug and read the number, a subtle push-in, warm atelier light."
+    },
+    "2": {
+      "image": "reels/express/stills/approved/SPEC_PC_CUSTOM_FIT_clip02.png",
+      "duration": 5,
+      "prompt": "The chalk glides along the fabric drawing one clean line, then lifts away, steady overhead push-in."
+    },
+    "3": {
+      "image": "reels/express/stills/approved/SPEC_PC_CUSTOM_FIT_clip03.png",
+      "duration": 5,
+      "prompt": "He fastens the cuff, straightens, and checks the fit in the mirror with a small satisfied look, the camera slowly arcs toward his shoulder. Same face, shirt and watch."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# Spec ads: ElevenLabs dialogue lines. Push spec-ads/vo_request.json on a spec/** branch.
+# Each line: {name, voice (premade voice name), text, stability?, style?}. Output: release spec-<id>-vo.
+name: Spec VO
+on:
+  push:
+    branches: ['spec/**']
+    paths: ['spec-ads/vo_request.json']
+permissions:
+  contents: write
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    env:
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate lines
+        run: |
+          set -e
+          mkdir -p out
+          curl -s -H "xi-api-key: $ELEVENLABS_API_KEY" https://api.elevenlabs.io/v1/voices > voices.json
+          jq -r '.voices[] | "\(.name)\t\(.voice_id)"' voices.json | cut -c1-80 > out/voices.txt
+          ID=$(jq -r .id spec-ads/vo_request.json)
+          jq -c '.lines[]' spec-ads/vo_request.json | while read -r L; do
+            NAME=$(echo "$L" | jq -r .name); VN=$(echo "$L" | jq -r .voice); TEXT=$(echo "$L" | jq -r .text)
+            STAB=$(echo "$L" | jq -r '.stability // 0.45'); STYLE=$(echo "$L" | jq -r '.style // 0.35')
+            VID=$(jq -r --arg n "$VN" '[.voices[] | select(.name | ascii_downcase | startswith($n | ascii_downcase))][0].voice_id' voices.json)
+            [ "$VID" != "null" ] || { echo "voice $VN not found" | tee -a out/errors.txt; continue; }
+            BODY=$(jq -n --arg t "$TEXT" --argjson s "$STAB" --argjson st "$STYLE" '{text:$t, model_id:"eleven_multilingual_v2", voice_settings:{stability:$s, similarity_boost:0.8, style:$st, use_speaker_boost:true}}')
+            CODE=$(curl -s -w "%{http_code}" -o "out/${NAME}.mp3" -X POST "https://api.elevenlabs.io/v1/text-to-speech/${VID}?output_format=mp3_44100_192" -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" -d "$BODY")
+            echo "$NAME $VN $VID HTTP $CODE" | tee -a out/log.txt
+            [ "$CODE" = "200" ] || mv "out/${NAME}.mp3" "out/${NAME}.error.json"
+          done
+          gh release view "spec-${ID}-vo" >/dev/null 2>&1 || gh release create "spec-${ID}-vo" --target "$GITHUB_SHA" --prerelease --title "Spec VO: ${ID}" --notes "ElevenLabs dialogue lines"
+          gh release upload "spec-${ID}-vo" out/* --clobber

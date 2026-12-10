@@ -1,0 +1,12 @@
+{
+  "reel_id": "SPEC_BM_V2Q",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 2,
+      "variants": 2,
+      "prompt": "Vertical 9:16 cinematic film still, golden hour, shot from the driver's seat inside the cab of a vintage pickup truck: a racially ambiguous Latino man in his early thirties with a short full beard and wavy shoulder-length dark hair sits in the passenger seat, seat belt across his chest, three-quarter profile turned toward the open passenger window, a faint easy smile, the dashboard edge and windshield frame in soft focus in the foreground, dry golden hills streaking past outside the window behind him, wearing a plain white heavyweight crewneck t-shirt, warm low sun rim-lighting his hair, both arms below the frame line, shallow depth of field, Kodak 35mm film grain. No text, no logos, no labels."
+    }
+  ]
+}

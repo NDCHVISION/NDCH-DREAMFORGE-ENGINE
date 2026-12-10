@@ -1,0 +1,17 @@
+{
+  "reel_id": "SPEC_PC_NOPEOPLE",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 1,
+      "variants": 1,
+      "prompt": "Vertical 9:16 overhead still life film still: a tailor's dark walnut cutting table with a piece of pale blue shirting fabric, a crisp white triangle of tailor's chalk resting on it, heavy steel tailoring shears and a brown paper shirt pattern, soft daylight, refined navy and cream palette, quiet luxury, 35mm film grain. No people, no hands, no text, no logos, no labels."
+    },
+    {
+      "clip": 2,
+      "variants": 1,
+      "prompt": "Vertical 9:16 cinematic film still: a perfectly fitted white custom dress shirt on a tailor's dress form in an elegant menswear showroom, deep navy walls, warm brass lamp light, a tall mirror softly out of focus behind, crisp collar, clean shoulders and sleeves, quiet luxury, 35mm film grain. No people, no hands, no text, no logos, no labels."
+    }
+  ]
+}

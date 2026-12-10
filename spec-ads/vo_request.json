@@ -1,0 +1,7 @@
+{"id": "PORTFOLIO", "lines": [
+  {"name": "BM_F1_starts", "voice": "Eric", "text": "Every one starts the same way.", "stability": 0.55, "style": 0.25},
+  {"name": "BM_F3_made", "voice": "Eric", "text": "Knit, cut and sewn in Pennsylvania.", "stability": 0.55, "style": 0.25},
+  {"name": "BM_F6_coast", "voice": "Eric", "text": "From the mill... to the coast.", "stability": 0.55, "style": 0.3},
+  {"name": "PC_F2_fit", "voice": "Eric", "text": "Answer ten questions. We adjust sixteen fit points... to you.", "stability": 0.55, "style": 0.25},
+  {"name": "AG_F5_outlast", "voice": "Eric", "text": "Built to outlast you.", "stability": 0.55, "style": 0.3}
+]}

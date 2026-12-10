@@ -1,0 +1,27 @@
+{
+  "spec_id": "SPEC_BM_TOUGHKNIT",
+  "model": "gen4.5",
+  "ratio": "720:1280",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/SPEC_BM_TOUGHKNIT_clip01.png",
+      "duration": 5,
+      "prompt": "Already moving on frame one: slow push forward down the cotton row at golden hour, bolls swaying in the wind, sun flaring through, dust drifting in the light."
+    },
+    "2": {
+      "image": "reels/express/stills/approved/SPEC_BM_TOUGHKNIT_clip02.png",
+      "duration": 5,
+      "prompt": "The needles rise and fall in rapid rhythm as the knitted cotton feeds steadily toward camera, warm light flickering across the fabric, slight push-in."
+    },
+    "3": {
+      "image": "reels/express/stills/approved/SPEC_BM_TOUGHKNIT_clip03.png",
+      "duration": 5,
+      "prompt": "He pulls the white tee down over his torso and it settles cleanly, he rolls his shoulders once and looks toward the window, sunlight shifts across the room. Same face and shirt."
+    },
+    "4": {
+      "image": "reels/express/stills/approved/SPEC_BM_TOUGHKNIT_clip04.png",
+      "duration": 5,
+      "prompt": "Slow overhead drift across the folded white tee, yarn and brass tape measure, warm light sliding across the fabric. Objects stay unchanged."
+    }
+  }
+}

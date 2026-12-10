@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter"; src: url("assets/Inter-Bold.otf"); font-weight: 700; }
+      @font-face { font-family: "Inter"; src: url("assets/Inter-Medium.otf"); font-weight: 500; }
+      @font-face { font-family: "Caslon"; src: url("assets/libre-caslon-text-latin-400-normal.woff2"); font-weight: 400; }
+      @font-face { font-family: "Caslon"; src: url("assets/libre-caslon-text-latin-400-italic.woff2"); font-weight: 400; font-style: italic; }
+      @font-face { font-family: "Caslon"; src: url("assets/libre-caslon-text-latin-700-normal.woff2"); font-weight: 700; }
+      @font-face { font-family: "CaslonDisplay"; src: url("assets/libre-caslon-display-latin-400-normal.woff2"); font-weight: 400; }
+      :root { --ground: #0f1116; --cream: #f4f1ea; --red: #c8463b; --navy: #1d2a44; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Inter", sans-serif; }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      img.clip, video.clip { object-fit: cover; }
+      .cap { position: absolute; inset: auto; left: 120px; right: 120px; top: 1330px; height: auto; width: auto; text-align: center; color: var(--cream); font-family: "Caslon", serif; font-size: 64px; line-height: 1.18; text-shadow: 0 2px 6px rgba(0,0,0,0.75), 0 0 28px rgba(0,0,0,0.55); opacity: 0; z-index: 50; }
+      #years { position: absolute; inset: auto; left: 0; right: 0; top: 560px; height: auto; width: auto; text-align: center; z-index: 45; }
+      #ylabel { color: var(--cream); font-weight: 500; font-size: 30px; letter-spacing: 0.3em; opacity: 0.9; text-shadow: 0 2px 8px rgba(0,0,0,0.8); }
+      #ynum { position: relative; height: 190px; margin-top: 18px; }
+      #ynum span { position: absolute; left: 0; right: 0; font-family: "CaslonDisplay", serif; font-size: 180px; color: var(--cream); opacity: 0; text-shadow: 0 4px 24px rgba(0,0,0,0.7); }
+      #title { display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 200px; background: radial-gradient(ellipse at 50% 45%, #2a2117 0%, var(--ground) 68%); z-index: 55; }
+      #t1 { color: var(--cream); font-family: "CaslonDisplay", serif; font-size: 104px; line-height: 1.1; text-align: center; opacity: 0; }
+      #t2 { margin-top: 34px; color: var(--cream); font-family: "Caslon", serif; font-style: italic; font-size: 40px; opacity: 0; }
+      #end { opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 240px; background: radial-gradient(ellipse at 50% 40%, #1f2738 0%, var(--ground) 65%); z-index: 60; }
+      #e1 { color: var(--cream); font-weight: 700; font-size: 84px; letter-spacing: 0.08em; opacity: 0; }
+      #e2 { margin-top: 30px; color: var(--red); font-weight: 700; font-size: 34px; letter-spacing: 0.16em; opacity: 0; border: 3px solid var(--red); padding: 14px 24px 12px; transform: rotate(-3deg); }
+      #erule { margin-top: 44px; width: 300px; height: 2px; background: var(--red); transform: scaleX(0); }
+      #e3 { margin-top: 44px; color: var(--cream); font-family: "Caslon", serif; font-weight: 700; font-size: 56px; opacity: 0; }
+      #e4 { margin-top: 70px; color: var(--cream); font-weight: 500; font-size: 36px; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0.00" data-duration="17.90" data-width="1080" data-height="1920">
+      <img id="s1" class="clip" style="transform-origin:45% 45%" src="assets/fleece.png" alt="" data-start="0.00" data-duration="4.15" data-track-index="0" />
+      <div id="years" class="clip" data-start="0.25" data-duration="3.50" data-track-index="9"><div id="ylabel">THE CLASSIC FULL ZIP</div><div id="ynum"></div></div>
+      <img id="s2" class="clip" style="transform-origin:50% 35%" src="assets/cotton.png" alt="" data-start="3.60" data-duration="3.85" data-track-index="2" />
+      <video id="s3" class="clip" style="transform-origin:50% 30%" src="assets/jobsite.mp4" muted data-start="6.90" data-duration="3.70" data-media-start="0.1" data-track-index="3"></video>
+      <video id="s4" class="clip" style="transform-origin:28% 45%" src="assets/porch.mp4" muted data-start="10.25" data-duration="3.95" data-media-start="0.0" data-track-index="4"></video>
+      <div id="scrim" class="clip" style="z-index:4;background:linear-gradient(to bottom,rgba(0,0,0,0) 52%,rgba(0,0,0,0.5) 72%,rgba(0,0,0,0.62) 86%,rgba(0,0,0,0.3) 100%)" data-start="0.00" data-duration="14.10" data-track-index="7"></div>
+      <div id="c1" class="clip cap" data-start="0.62" data-duration="3.03" data-track-index="1">Some things you buy once.</div>
+      <div id="c2" class="clip cap" data-start="4.05" data-duration="2.85" data-track-index="1">Grown in Carolina.<br/>Made in the USA.</div>
+      <div id="c3" class="clip cap" data-start="7.45" data-duration="2.85" data-track-index="1">Made to be worn in,<br/>not out.</div>
+      <div id="c4" class="clip cap" data-start="10.90" data-duration="2.95" data-track-index="1">Some get handed down.</div>
+      <div id="title" class="clip" data-start="13.85" data-duration="2.10" data-track-index="5"><div id="t1">The Greatest Hoodie<br/>Ever Made.</div><div id="t2">— Slate</div></div>
+      <div id="end" class="clip" data-start="15.80" data-duration="2.10" data-track-index="6">
+        <div id="e1">AMERICAN GIANT</div>
+        <div id="e2" data-layout-allow-safe-zone>MADE IN THE USA</div>
+        <div id="erule"></div>
+        <div id="e3">The Classic Full Zip</div>
+        <div id="e4">american-giant.com</div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // year counter: 2012 (launch) rolling to 2026, the hoodie still worn
+      (function () {
+        const box = document.getElementById("ynum");
+        for (let y = 2012; y <= 2026; y++) {
+          const s = document.createElement("span"); s.textContent = y; box.appendChild(s);
+          const at = 0.30 + (y - 2012) * 0.17;
+          tl.set(s, { opacity: 1 }, at); if (y < 2026) tl.set(s, { opacity: 0 }, at + 0.17);
+        }
+      })();
+      tl.fromTo("#years", { opacity: 1 }, { opacity: 0, duration: 0.35 }, 3.40);
+            tl.fromTo("#s1", { scale: 1.14 }, { scale: 1.0, duration: 3.6, ease: "power1.out" }, 0.0);
+      // fleece -> cotton: texture match, the soft fleece dissolves into soft cotton
+      tl.to("#s1", { scale: 0.96, duration: 0.55, ease: "power1.in" }, 3.60);
+      tl.fromTo("#s2", { opacity: 0, scale: 1.14 }, { opacity: 1, scale: 1.1, duration: 0.55, ease: "sine.inOut" }, 3.60);
+      tl.to("#s2", { scale: 1.0, duration: 3.30, ease: "none" }, 4.15);
+      // cotton -> job site: light match on the sunrise
+      tl.fromTo("#s3", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.1, duration: 0.55, ease: "sine.inOut" }, 6.90);
+      tl.to("#s3", { scale: 1.12, duration: 3.15, ease: "none" }, 7.45);
+      // job site -> porch: he looks across, the frame follows his look
+      tl.fromTo("#s3", { xPercent: 0 }, { xPercent: -100, duration: 0.6, ease: "power3.inOut" }, 10.25);
+      tl.fromTo("#s4", { xPercent: 100, scale: 1.03 }, { xPercent: 0, scale: 1.03, duration: 0.6, ease: "power3.inOut" }, 10.25);
+      tl.to("#s4", { scale: 1.08, duration: 3.35, ease: "none" }, 10.85);
+      [["#c1",0.62],["#c2",4.05],["#c3",7.45],["#c4",10.90]].forEach(([s,t]) => tl.fromTo(s, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, t));
+      // porch -> title: warm dip
+      tl.fromTo("#title", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.inOut" }, 13.85);
+      tl.fromTo("#t1", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 14.15);
+      tl.fromTo("#t2", { opacity: 0 }, { opacity: 0.85, duration: 0.4 }, 14.75);
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.out" }, 15.80);
+      tl.fromTo("#e1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 15.90);
+      tl.fromTo("#e2", { opacity: 0, scale: 1.45 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 16.20);
+      tl.fromTo("#end", { x: 0 }, { keyframes: [{ x: -7, duration: 0.04 }, { x: 5, duration: 0.04 }, { x: -3, duration: 0.04 }, { x: 0, duration: 0.05 }] }, 16.38);
+      tl.fromTo("#erule", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 16.38);
+      tl.fromTo("#e3", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 16.50);
+      tl.fromTo("#e4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35 }, 16.55);
+      tl.to("#end", { opacity: 0, duration: 0.3 }, 17.60);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

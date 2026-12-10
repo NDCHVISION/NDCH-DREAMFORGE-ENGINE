@@ -1,0 +1,45 @@
+name: Spec Ad (client pitch, never publishes)
+
+# Runs on pushes to spec/** branches that change spec-ads/request.txt.
+#   line 1: spec id (folder in spec-ads/)
+#   line 2: i2v clips to render (e.g. 1,2,3; blank = none)
+#   line 3: stills plan path to run (blank = none)   line 4: stills clips
+# Outputs go to the release spec-<ID>. Costs Runway credits; checks balance first.
+on:
+  push:
+    branches: ['spec/**']
+    paths: ['spec-ads/request.txt']
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - id: in
+        run: |
+          F=spec-ads/request.txt
+          ID=$(sed -n 1p $F | tr -d '[:space:]'); CLIPS=$(sed -n 2p $F | tr -d '[:space:]')
+          SPLAN=$(sed -n 3p $F | tr -d '[:space:]'); SCLIPS=$(sed -n 4p $F | tr -d '[:space:]')
+          [[ "$ID" =~ ^[A-Za-z0-9_]+$ ]] || { echo bad id; exit 1; }
+          [[ "$CLIPS" =~ ^([0-9]+(,[0-9]+)*)?$ && "$SCLIPS" =~ ^([0-9]+(,[0-9]+)*)?$ ]] || { echo bad clips; exit 1; }
+          [[ -z "$SPLAN" || "$SPLAN" =~ ^reels/express/stills/[A-Za-z0-9_]+\.json$ ]] || { echo bad plan; exit 1; }
+          { echo "id=$ID"; echo "clips=$CLIPS"; echo "splan=$SPLAN"; echo "sclips=$SCLIPS"; } >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with: { node-version: '20', cache: npm }
+      - run: npm ci
+      - name: Stills
+        if: steps.in.outputs.splan != ''
+        env: { RUNWAY_API_KEY: '${{ secrets.RUNWAY_API_KEY }}' }
+        run: npx tsx scripts/runway-stills.ts "${{ steps.in.outputs.splan }}" "${{ steps.in.outputs.sclips }}" /tmp/out
+      - name: Image to video
+        if: steps.in.outputs.clips != ''
+        env: { RUNWAY_API_KEY: '${{ secrets.RUNWAY_API_KEY }}' }
+        run: npx tsx scripts/spec-i2v.ts "spec-ads/${{ steps.in.outputs.id }}/i2v.json" "${{ steps.in.outputs.clips }}" /tmp/out
+      - name: Upload
+        env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}', ID: '${{ steps.in.outputs.id }}' }
+        run: |
+          gh release view "spec-$ID" >/dev/null 2>&1 || gh release create "spec-$ID" --title "Spec $ID" --notes "Client pitch assets (not an NDCH reel)." --prerelease
+          gh release upload "spec-$ID" /tmp/out/* --clobber
