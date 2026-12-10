@@ -9,6 +9,7 @@ Which engine to reach for. Every one of them takes the song's binaural master as
 | `anidoodle` | 32 hand-made styles; pictures that draw themselves | Title cards and hooks that draw themselves, painted or inked worlds, moving covers | Free |
 | `animate` | Cut paper, crosshatch ink, riso, sketchbook, or a style matched from references | Storybook worlds with real scene changes, 45–60 s Shorts | Free |
 | `huashu-art-motion` | Ink wash, woodblock, paper cut and 30+ art styles | Contemplative realms, animating a cover illustration | Free |
+| `code-3d-inserts` | Code-only 3D exploded views with labelled parts, hairline line art (a growing tree, climbing steps), low-poly on request | Reel hooks and inserts, anatomy shots, Shorts hooks, ascent beats, end scenes. Silent 4 s clips: the hub adds audio | Free |
 
 ## Timing comes from the song map
 
@@ -23,7 +24,7 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 ## How to choose
 
 1. **Start from the song.** What world do the lyrics describe, and does it want a story (characters, scenes) or a mood (one evolving place)?
-2. **Story → `animate` or `paint-mv`. Mood → `huashu-art-motion` or `anidoodle`. Words first → `remotion-motion-graphics`.**
+2. **Story → `animate` or `paint-mv`. Mood → `huashu-art-motion` or `anidoodle`. Words first → `remotion-motion-graphics`. An object or idea taken apart, or one thing compounding → `code-3d-inserts`.**
 3. **Mix them.** A Remotion lyric video can open on an `anidoodle` title that draws itself, or cut to a painted scene for each chorus.
 4. **Prove the look on stills first.** Two to four frames, approved by the owner, before any full render.
 5. **One look per realm.** Lettered extras (002B) may share their realm's world from a new angle.
@@ -34,3 +35,5 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 - **Motion (Nano Banana + Kling)**: paid image and video generation. Hold for hook shots on songs that prove themselves; show the prompts to the owner before generating.
 
 Source for the shortlist: the "9 Claude Skills To Create Animations" carousel the owner shared on 2026-11-29.
+
+`code-3d-inserts` came from sina.growthtech's 3D agent-video reel the owner shared on 2026-12-09. The reel's own skill sits behind a comment-for-DM, so the hub uses the open-source MIT pack that builds the same format (see its `SOURCE.md`).
