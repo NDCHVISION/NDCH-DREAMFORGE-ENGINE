@@ -10,6 +10,7 @@
     "music:analyze": "sh -c 'if [ -f .env ]; then exec tsx --env-file=.env scripts/analyze-reel-music.ts; else exec tsx scripts/analyze-reel-music.ts; fi'",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
+    "graph": "node -e \"process.env.GRAPHIFY_NO_TIPS='1';const r=require('child_process').spawnSync('graphify',['update','.'],{stdio:'inherit',shell:process.platform==='win32'});if(r.error){console.error('Graphify is not installed: pip install graphifyy==0.9.129');process.exit(1)}process.exit(r.status)\"",
     "lint": "eslint .",
     "format": "prettier --write .",
     "generate": "sh -c 'if [ -f .env ]; then exec tsx --env-file=.env generate-reel.ts; else exec tsx generate-reel.ts; fi'",
