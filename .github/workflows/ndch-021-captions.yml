@@ -12,6 +12,11 @@ on:
         required: false
         default: 'ndch-021-caption-master'
 
+# Inputs reach shell through env, never as ${{ }} inside run: (no command injection).
+env:
+  IN_SOURCE_TAG: ${{ inputs.source_release_tag }}
+  IN_OUTPUT_TAG: ${{ inputs.output_release_tag }}
+
 permissions:
   contents: write
 
@@ -38,7 +43,7 @@ jobs:
 
       - name: Download VO-locked V2 master
         run: |
-          TAG="${{ inputs.source_release_tag }}"
+          TAG="$IN_SOURCE_TAG"
           VIDEO_URL=$(curl -sf -H "Authorization: Bearer ${GH_TOKEN}" \
             "https://api.github.com/repos/${{ github.repository }}/releases/tags/${TAG}" | \
             jq -r '.assets[] | select(.name | endswith(".mp4")) | .browser_download_url')
@@ -71,7 +76,7 @@ jobs:
 
       - name: Upload captioned master to release
         run: |
-          TAG="${{ inputs.output_release_tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NDCH_021 FAITH — Caption Master" --notes "Captioned master from ${{ inputs.source_release_tag }}. Picture and VO unchanged; video re-encoded only to composite typography, audio stream copied byte-for-byte."
+          TAG="$IN_OUTPUT_TAG"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NDCH_021 FAITH — Caption Master" --notes "Captioned master from $IN_SOURCE_TAG. Picture and VO unchanged; video re-encoded only to composite typography, audio stream copied byte-for-byte."
           gh release upload "$TAG" NDCH_021_FAITH_CAPTION_MASTER_V1.mp4 captions.ass --clobber
           echo "Uploaded to release: ${TAG}"

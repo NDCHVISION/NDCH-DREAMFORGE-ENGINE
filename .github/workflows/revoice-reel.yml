@@ -8,6 +8,10 @@ on:
         required: false
         default: 'reel-1778425210333'
 
+# Inputs reach shell through env, never as ${{ }} inside run: (no command injection).
+env:
+  IN_RELEASE_TAG: ${{ inputs.release_tag }}
+
 permissions:
   contents: write
 
@@ -26,7 +30,7 @@ jobs:
 
       - name: Download original video
         run: |
-          TAG="${{ inputs.release_tag }}"
+          TAG="$IN_RELEASE_TAG"
           echo "Fetching asset list for release: ${TAG}"
           VIDEO_URL=$(curl -sf \
             -H "Authorization: Bearer ${GH_TOKEN}" \

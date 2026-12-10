@@ -14,6 +14,10 @@ on:
         required: false
         default: 'free-gen/request.json'
 
+# Inputs reach shell through env, never as ${{ }} inside run: (no command injection).
+env:
+  IN_REQUEST: ${{ github.event.inputs.request || 'free-gen/request.json' }}
+
 permissions:
   contents: write
 
@@ -42,7 +46,7 @@ jobs:
       - name: Generate
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 scripts/free_gen.py "${{ github.event.inputs.request || 'free-gen/request.json' }}" free-gen-out
+        run: python3 scripts/free_gen.py "$IN_REQUEST" free-gen-out
       - name: Upload to release
         if: always()
         env:
@@ -51,7 +55,7 @@ jobs:
           shopt -s nullglob
           FILES=(free-gen-out/*)
           [ ${#FILES[@]} -gt 0 ] || exit 0
-          ID=$(jq -r .id "${{ github.event.inputs.request || 'free-gen/request.json' }}")
+          ID=$(jq -r .id "$IN_REQUEST")
           gh release view "free-$ID" >/dev/null 2>&1 || gh release create "free-$ID" --target "$GITHUB_SHA" --prerelease \
             --title "Free gen: $ID" --notes "Hugging Face Spaces output (ACE-Step / Stable Audio Open / FLUX.1-schnell). See results.json."
           gh release upload "free-$ID" "${FILES[@]}" --clobber

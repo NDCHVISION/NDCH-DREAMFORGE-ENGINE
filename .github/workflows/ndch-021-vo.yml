@@ -12,6 +12,11 @@ on:
         required: false
         default: 'ndch-021-vo-master'
 
+# Inputs reach shell through env, never as ${{ }} inside run: (no command injection).
+env:
+  IN_SOURCE_TAG: ${{ inputs.source_release_tag }}
+  IN_OUTPUT_TAG: ${{ inputs.output_release_tag }}
+
 permissions:
   contents: write
 
@@ -33,7 +38,7 @@ jobs:
 
       - name: Download picture-locked source video
         run: |
-          TAG="${{ inputs.source_release_tag }}"
+          TAG="$IN_SOURCE_TAG"
           VIDEO_URL=$(curl -sf -H "Authorization: Bearer ${GH_TOKEN}" \
             "https://api.github.com/repos/${{ github.repository }}/releases/tags/${TAG}" | \
             jq -r '.assets[] | select(.name | endswith(".mp4")) | .browser_download_url')
@@ -215,7 +220,7 @@ jobs:
 
       - name: Upload VO master + timing report to release
         run: |
-          TAG="${{ inputs.output_release_tag }}"
+          TAG="$IN_OUTPUT_TAG"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "NDCH_021 FAITH — VO Master" --notes "VO-integrated working master. Picture lock preserved from ndch-021-vo-source."
           gh release upload "$TAG" NDCH_021_FAITH_VO_MASTER_V2.mp4 vo_timing_report.json --clobber
           echo "Uploaded to release: ${TAG}"
