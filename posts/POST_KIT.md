@@ -36,9 +36,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 10, 7:00 AM CT | Facebook | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 7:00 AM CT | TikTok | ARTIFACT 007 · THE RECALL S1 | draft |
 | Thu, Dec 10, 11:00 AM CT | Facebook | 028 · RUN | scheduled |
-| Thu, Dec 10, 11:00 AM CT | YouTube | 033 · HEARTWOOD | draft |
-| Thu, Dec 10, 1:00 PM CT | Instagram | 033 · HEARTWOOD | draft |
-| Thu, Dec 10, 3:30 PM CT | TikTok | 033 · HEARTWOOD | draft |
+| Thu, Dec 10, 11:00 AM CT | YouTube | 033 · HEARTWOOD | scheduled |
+| Thu, Dec 10, 1:00 PM CT | Instagram | 033 · HEARTWOOD | scheduled |
+| Thu, Dec 10, 3:30 PM CT | TikTok | 033 · HEARTWOOD | scheduled |
 | Fri, Dec 11, 7:00 AM CT | YouTube | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | Instagram | FREQ 004 · I TAKE CARE OF MYSELF | draft |
 | Fri, Dec 11, 7:00 AM CT | TikTok | FREQ 004 · I TAKE CARE OF MYSELF | draft |
@@ -96,7 +96,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
-| Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | draft |
+| Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -106,7 +106,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | draft |
+| Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 
 ### Series copy
 
@@ -156,7 +156,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
-| 033 | [HEARTWOOD](#033--heartwood) | draft | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
+| 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
 | 036 | [SOUNDING](#036--sounding) | draft |  | Hang Son Doong |
@@ -1907,7 +1907,7 @@ A man with deep brown skin falls through a dusk sky, wind tearing at his face. T
 
 ## 033 · HEARTWOOD
 
-Status: draft · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT
+Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT
 
 Note: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
 
