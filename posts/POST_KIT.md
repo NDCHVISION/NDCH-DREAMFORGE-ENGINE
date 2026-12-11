@@ -5572,8 +5572,6 @@ Who caught you when you fell? 💪
 THE RECALL · Season 3
 
 Six sons. One thing each. None of them enough alone.
-
-#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
 ```
 
 **First comment (pin it)**
@@ -5714,8 +5712,6 @@ Who caught you when you fell? 💪
 
 ```text
 Sound on. Six sons. One thing each. None of them enough alone.
-
-#NDCH #TheRecallNDCH #Anansi #Stoicism #Brotherhood
 ```
 
 **First comment (pin it)**
