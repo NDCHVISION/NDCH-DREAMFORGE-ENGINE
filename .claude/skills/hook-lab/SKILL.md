@@ -45,6 +45,7 @@ For each reel, write three openings that pull different levers, not one line rew
 - **Something breaks:** the event is the hook; the line names it.
 - **Contrarian:** turns a common belief over, without preaching.
 - **Result first:** open on the end state (the summit, the scar, the finished blade), then show the cost.
+- **Taken apart:** open on an object already splitting into labelled layers (free, coded: `code-3d-inserts` exploded-view). The labels carry the argument.
 
 For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
 

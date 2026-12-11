@@ -19,3 +19,6 @@ Two silent test clips rendered from the pinned upstream with the owner's yes. Sp
 3. **The line tree is white only** (no accent field). For NDCH, copy its `template.html` and make the tips and dot gold, the strokes cream.
 4. **Bitrate is ~4 Mbps from HyperFrames.** Fine for an insert, since the reel's final encode sets the standard (10 Mbps+ or CRF 18 or lower). A standalone Short from these must be re-encoded to standard, with the brand mark and audio added.
 5. Both clips need audio, the NDCH mark (standalone use) and a fitted transition from the reel pipeline. They are not posts on their own.
+
+## Gold pass (same night)
+Fixes 1-3 done: NDCH templates in `.claude/skills/code-3d-inserts/templates/` (line tree: gold dots, cream hairlines, near-black ground; exploded view: black-to-gold lock screen, cream labels), applied by `scripts/make_insert.py`. Gold specs: `*_gold.*.json` in this folder. Lesson: a code comment pasted mid-line in a template silently kills the draw call after it (the first gold render had a blank, over-lit screen). Snap and look after every template edit.

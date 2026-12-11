@@ -152,5 +152,8 @@ so a reel is cut like a heartbeat, not a slope.
    sound hit, a speed ramp. Never hold one composition longer than its idea needs.
 4. **The argument is shown, not only said.** If a line names a mechanism, one shot makes it
    visible (035: "breaks the wave behind it" needed the collision, not a wave hitting a wall).
+   A free option for this, and for hooks, pattern breaks and end scenes: a coded insert from
+   `.claude/skills/code-3d-inserts/` (an exploded view with labelled parts, or gold line art).
+   See its `CREATIVE_USES.md`. Offer it when planning; never required.
 5. **Research before the concept, not after the render.** Look at what top accounts in the niche
    open with, then decide the hook frame.
