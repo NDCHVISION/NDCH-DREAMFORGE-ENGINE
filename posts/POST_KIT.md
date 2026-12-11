@@ -5650,9 +5650,9 @@ Ten scenes of sculpted gold spiders in a jungle of black obsidian and gold: Anan
 
 Status: draft · YouTube: Sun, Jan 17, 11:00 AM CT · Instagram: Sun, Jan 17, 11:00 AM CT · TikTok: Sun, Jan 17, 11:00 AM CT · Facebook: Sun, Jan 17, 11:00 AM CT
 
-Note: Upload file: Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v1.mp4 (76.4 s, 9:16, H.264 CRF 18 at 13.1 Mbps, -14.4 LUFS, -2.8 dBTP, loop seam 2.2/255; approved by the creator Dec 10). Too big to commit (125 MB): in the chat. Pipeline art/recall-s3/reel/README.md: outpainted plates, seven Wan 2.2 beats QC'd frame by frame (clean spans only), depth parallax, a transition made for every join (the jaws snap shut to black, the river flares into the cut, the fall lands with a ring and dust). Sound: Anansesem (The Recall) with the house narrator reading all ten lines. Cover: still to make in the ChatGPT RECALL cover chat, iterated to 9.3+, with the official NDCH emblem. Slot: Sun Jan 17, 11:00 AM CT, the art-reel Sunday slot. Schedule the night before (Sat Jan 16). First comment within a minute of going live, pinned on YouTube.
+Note: Upload file: Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v1.mp4 (76.4 s, 9:16, H.264 CRF 18 at 13.1 Mbps, -14.4 LUFS, -2.8 dBTP, loop seam 2.2/255; approved by the creator Dec 10). Too big to commit (125 MB): in the chat. Pipeline art/recall-s3/reel/README.md: outpainted plates, seven Wan 2.2 beats QC'd frame by frame (clean spans only), depth parallax, a transition made for every join (the jaws snap shut to black, the river flares into the cut, the fall lands with a ring and dust). Sound: Anansesem (The Recall) with the house narrator reading all ten lines. Cover: assets/covers/RECALL_S3_cover_vertical.jpg (ChatGPT RECALL cover chat, V6 graded 9.6, official NDCH emblem composited). Slot: Sun Jan 17, 11:00 AM CT, the art-reel Sunday slot. Schedule the night before (Sat Jan 16). First comment within a minute of going live, pinned on YouTube.
 
-Covers: `assets/covers/RECALL_S3_cover_vertical.jpg (to make)`
+Covers: `assets/covers/RECALL_S3_cover_vertical.jpg`
 
 Location tag: `Lake Bosomtwe` (Instagram, TikTok, Facebook, YouTube (Video location))
 

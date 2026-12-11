@@ -28,3 +28,10 @@ Raw: `RECALL_S1_cover_chatgpt_v5_raw.png` (941x1672). Final: `assets/covers/RECA
 
 
 Dec 8 fix: the V5 cover gave Anansi a lidded pot for a head. The lid and knob were removed in code (the eyed head, all eight legs, the thread and the calabash below are the original pixels; the gap is filled from the surrounding dark background). Final updated in place; the raw V5 is kept as it was.
+
+## Season 3
+
+Metaphor: "Who caught you when you fell?" Anansi falls from a snapped gold thread toward a woven gold net held by his six sons (three per side, each with his own abdomen from the S3 sons lock, the blade-legged son bottom left), a low warm moon behind the net. References attached: the S1 Anansi lock, the S3 sons lock and the S1 cover.
+Grades: V1 8.9 (sons' legs ambiguous), V2 rejected (seven sons, a knob on Anansi's head, star webs added), V3 came out 4:5, V4 9.2 (two sons alike, crimson son missing), V5 9.4 (two abdomens still alike), V6 9.6 (locked; legs counted at full size: eight on Anansi and on every son, the blade son's front pair are his blades).
+Raw: `RECALL_S3_cover_chatgpt_v6_raw.png` (940x1673). Final: `assets/covers/RECALL_S3_cover_vertical.jpg` (1080x1920, Lanczos upscale, official emblem composited at 132 px, centred at y 1645).
+Lesson: ask every fix "from V(n), only this change", and name the count ("exactly six sons, three per side"): a loose ask regenerates the scene and adds things back.
