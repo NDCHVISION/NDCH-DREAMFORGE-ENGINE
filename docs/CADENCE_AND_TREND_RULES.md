@@ -1,0 +1,52 @@
+# Cadence and trend rules (hard rules, Dec 10, 2026)
+
+Covers every NDCH-family account run from the hub: the NVS reels, FREQ, REALMS, MOTICLIPS, THE RECALL and art posts on YouTube @NDCH-v9b, Instagram @ndchvision, TikTok, Facebook and LinkedIn, plus NDCH LEDGER. The faceless Finance, Tech and Luxury channels follow the same rules in SIDEHUSTLE-ENGINE `docs/CADENCE_AND_TREND_RULES.md`.
+
+Owner's request (Dec 10, 2026): check the evidence on posting gaps against our own channels, spread posts only if the data says so, and set hard rules for watching trend changes.
+
+## What our own data says (YouTube @NDCH-v9b, read Dec 10, 2026)
+
+| Period | Uploads per week (Shorts) | Median views per Short | Notes |
+| --- | --- | --- | --- |
+| Aug 18 to Sep 24 | 1.7 | 9 | GRAVITAS 1,109 and SECOND MOVE 138 sit here |
+| Oct 23 to Nov 20 | 1.4 | 30.5 | THE STATUE 56 and AXIOM 151 came right after a 29-day gap |
+| Nov 25 to Dec 8 | 3.5 (plus long-forms, about 6 uploads a week) | 13 | newer posts have had less time, so this runs low |
+
+Channel totals: 9 subscribers, 243 views in 28 days. Full FREQ songs get 1 to 7 views; their Shorts get more (FREQ 002 Short 30 against the full song's 2).
+
+**Verdict:** posting more often has not lifted views per post, and the long gaps did not sink the next post. At this size, YouTube tests each upload on its own, so how often we post is not what holds NDCH back. The first seconds are (see `GROWTH_PLAYBOOK.md`: most viewers leave at 0:01 to 0:03). So the pending calendar keeps its pace. What does need spacing is **the same song or reel going out several times close together**. REALMS 001 is set for 5 YouTube uploads in 10 days (full and Short Dec 9, cut3m Dec 12, hook Dec 15, photoreal Dec 19), all shown to the same small test audience.
+
+Outside research (correlational, treat as rough): a predictable schedule beats random posting at the same volume; YouTube does not rank on upload frequency; long gaps can cost a few uploads to recover.
+
+## Hard rules
+
+1. **Fixed slots beat volume.** Each series keeps its day and time (FREQ Mon/Fri 7:00 AM CT, REALMS Wed 7:00 AM CT, NVS reels 11:00 AM CT). A slot only moves by the existing missed-slot rule (next best open slot). Never add volume to chase views.
+2. **One piece, spaced out.** The same song or reel gets at most 2 YouTube uploads in any 7 days (the full version and its own Short). Every other cut (cut3m, hook, a rebuild such as the REALMS photoreal) goes out at least 7 days after the last upload of that piece, in a slot no other YouTube post uses.
+3. **No dead air.** No active account goes more than 10 days without a post. If a series is paused, another series fills its slot.
+4. **At most 1 upload per account per day**, except a full song plus its own Short.
+5. **Judge on 7-day numbers.** Never call a post or a change a win or a loss on day-1 views. No cadence or format decision on fewer than 10 posts or 3 weeks of data.
+6. **One change at a time, dated.** Every change to cadence, slot, length, hook style or format gets a line in the change log below on the day it ships, so a trend can be tied to its cause.
+7. **Monitoring reports, the owner decides.** The weekly check below flags; it never moves, deletes or reschedules a post on its own.
+
+## Weekly trend check (every Monday)
+
+Read each account's numbers for posts aged 7 to 14 days and compare them with the 4 weeks before. Save the result to `docs/trend_checks/YYYY-MM-DD.md`.
+
+| Trigger | Threshold | What happens |
+| --- | --- | --- |
+| Drop | 7-day median views per post down 50% or more, two weeks running | Check the change log for what shipped before the drop; propose undoing that one change |
+| Rise | 7-day median up 2x or more | Name what the winners share; propose it as a hub rule |
+| Outlier | Any post at 5x the account's median or more | Hook teardown with `hook-lab`; record what it did |
+| Clash | Next 14 days of schedulers break rule 2, 3 or 4, or two posts share a slot | List the clash and the proposed fix |
+| Stall | 0 net subscribers or followers for 3 weeks on an account | Review whether that account's series mix fits its audience |
+| Long-form | 6 full songs in a row on an account under its Short median at 7 days | Propose putting long-form on hold there (owner decides) |
+
+Sources: YouTube Studio content lists and analytics, Instagram and Facebook insights in the Meta planner, TikTok Studio, LinkedIn page analytics. No scrapers (hub rule).
+
+## Change log
+
+| Date | Account | Change | Read it again on |
+| --- | --- | --- | --- |
+| Dec 1, 2026 | all | FREQ to Mon and Fri, REALMS Wed (3 releases a week) | Dec 22 |
+| Dec 8, 2026 | YouTube | every cut of a song goes to YouTube as its own upload | Dec 29 |
+| Dec 10, 2026 | all | these cadence and trend rules adopted | Dec 31 |
