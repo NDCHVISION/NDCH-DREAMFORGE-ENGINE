@@ -652,9 +652,12 @@ const hero = SkeletonUtils.clone(heroSrc.scene);
 const HIDE_TRIS = /keeper/.test(HERO_GLB) ? await fetch('./keeper3_hide.json').then((r) => (r.ok ? r.json() : [])).catch(() => []) : [];
 const LOOK_TEX = /keeper/.test(HERO_GLB) ? await new THREE.TextureLoader().loadAsync('./keeper3_look.png').catch(() => null) : null;
 if (LOOK_TEX) { LOOK_TEX.flipY = false; LOOK_TEX.colorSpace = THREE.SRGBColorSpace; }
+const LOOK_ROUGH = LOOK_TEX && PHOTO ? await new THREE.TextureLoader().loadAsync('./keeper3_rough.png').catch(() => null) : null;   // the hair is matte
+if (LOOK_ROUGH) LOOK_ROUGH.flipY = false;
 if (HIDE_TRIS.length) hero.traverse((o) => { if (!o.isSkinnedMesh || o.geometry.index) return; const g = o.geometry = o.geometry.clone(), pos = g.attributes.position;
   for (const tIdx of HIDE_TRIS) { const v0 = tIdx * 3; for (let k = 1; k < 3; k++) pos.setXYZ(v0 + k, pos.getX(v0), pos.getY(v0), pos.getZ(v0)); } pos.needsUpdate = true; });
 hero.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.material = inkMat(LOOK_TEX ? 0xffffff : 0x060405, LOOK_TEX);
+  if (LOOK_ROUGH) { o.material.roughnessMap = LOOK_ROUGH; o.material.roughness = 1; }
   o.material.userData.outlineParameters = { thickness: 0.0035, color: INK }; });
 scene.add(hero);
 // Mixamo rigs come through in centimetres: Alex (the REALMS keeper, as in 002B) is brought to 1.80 m
