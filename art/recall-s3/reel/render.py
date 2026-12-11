@@ -30,6 +30,11 @@ ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
 HERE = os.path.dirname(os.path.abspath(__file__))
 tl = json.load(open('timeline.json'))
 S, D, TOTAL, ENDC = tl['starts'], tl['durs'], tl['total'], tl['end_card']
+# CATCH lands on the word 'land', the line's last word; the fall itself takes the 1.2 s before it
+LAND = tl['vo_at'][7] + tl['speech'][7][0] + 0.95 * (tl['speech'][7][1] - tl['speech'][7][0])
+LAND_TAU = (LAND - S[7]) / D[7]
+FALL_TAU = 1.2 / D[7]
+COLD = 1.4      # the cold open: the fish erupts and the jaws snap shut before the story begins
 BEAT = tl['beat']
 NS = 10
 GRID_T0 = 0.19
@@ -55,7 +60,7 @@ CAM = [((200, 170), (1.0, 1.05), 12, 0),     # NAMES: a slow push along the line
        ((200, 170), (1.0, 1.07), 12, 18),    # LIGHT: push into the light, drifting toward it
        ((110, 160), (1.06, 1.0), 6, 0)]      # MOON: pull back from the moon to the family (clip)
 
-SONS = [(130, 850), (290, 650), (470, 850), (540, 590), (780, 850), (800, 540)]   # NAMES, roll-call order
+SONS = [(170, 815), (285, 650), (497, 770), (550, 560), (790, 525), (808, 770)]   # NAMES, roll-call order (measured on the master)
 WANDER = (530, 620)
 MOUTH = (440, 330)
 CUT = (430, 520)
@@ -148,7 +153,9 @@ class Clip:
 
     def plate(self, E, tau):
         p = min(max((tau - self.a) / (self.b - self.a), 0.0), 1.0)
-        x = self.f0 + (self.f1 - self.f0) * p
+        return self.plate_x(E, self.f0 + (self.f1 - self.f0) * p)
+
+    def plate_x(self, E, x):
         if x <= 0.02: return E
         f = cv2.resize(self.raw(x), (self.w, self.h), interpolation=cv2.INTER_CUBIC) * self.gain
         lp = cv2.GaussianBlur(f, (0, 0), 2.2)
@@ -173,13 +180,27 @@ class Cam:
 def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     (y0a, y0b), (za, zb), amp, dx = CAM[i]
     e = ease(tau) if i else (tau * (2 - tau) if tau < 1 else 1.0)     # the opening is already moving on frame one
-    if i == 7: e = ease(tau / 0.7)                                     # CATCH: the fall lands at 70%, on the line's turn
+    if i == 7:                                                         # CATCH: tight on the father, then the fall
+        f0 = LAND_TAU - FALL_TAU
+        if tau < f0:
+            k = tau / f0; z = 1.78 - 0.06 * k; y0 = -80 + 10 * k; e = 0.0
+        else:
+            e = min(1.0, (tau - f0) / FALL_TAU) ** 2.2
+            z = 1.72 + (1.0 - 1.72) * e; y0 = -70 + (250 + 70) * e
+        z *= extra[2]
+        cx = PW / 2 + extra[0]; cy = y0 + H / 2 + extra[1]
+        t = S[i] + tau * D[i]
+        age = t - LAND
+        if age > 0:
+            sh = 26 * math.exp(-age / 0.45)
+            cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
+        return Cam(cx, cy, z), e, amp
     z = (za + (zb - za) * e) * extra[2]
     y0 = y0a + (y0b - y0a) * e
     cx = PW / 2 + dx * e + extra[0]; cy = y0 + H / 2 + extra[1]
     t = S[i] + tau * D[i]
-    if i == 7:                                                     # the landing shakes, then settles
-        age = t - (S[7] + 0.7 * D[7])
+    if False:
+        age = 0
         if age > 0:
             sh = 20 * math.exp(-age / 0.5)
             cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
@@ -258,9 +279,9 @@ def roll_call(img, cam, t):
         age = t - tk
         if age < 0: continue
         x, y = cam.f(*A(*p))
-        flash = math.exp(-age / 0.35)
-        img = glow(img, x, y - 20, 70, GOLD, 26 * flash + 7)
-        img = glow(img, x, y - 20, 14, WG, 90 * flash)
+        flash = math.exp(-age / 0.45)
+        img = glow(img, x, y, 120, GOLD, 70 * flash + 14)
+        img = glow(img, x, y, 30, WG, 160 * flash)
     return img
 
 
@@ -309,7 +330,6 @@ def motes(img, t, k=1.0):
     return img
 
 
-LAND = None
 
 
 def effects(img, cam, i, tau):
@@ -320,7 +340,7 @@ def effects(img, cam, i, tau):
     elif i == 5:                                        # OPENING: the light out of the cut swells as he walks out
         img = sun(img, cam, CUT, 0.25 + 0.5 * ease(tau), 260, 70)
     elif i == 7:                                        # CATCH: the landing
-        tl_ = S[7] + 0.7 * D[7]
+        tl_ = LAND
         img = ring(img, cam, t, tl_, SON)
         img = dust_burst(img, cam, t, tl_, SON)
     elif i == 8:                                        # LIGHT: the light breathes on the beat
@@ -549,14 +569,30 @@ def end_frame(P, t):
         return flood * (1 - k) + card * k
     back = (t - (TOTAL - 0.7)) / 0.7
     if back > 0:
-        first = slide_frame(P, 0, 0.0)
-        first = type_layer(first, 0, 0.0, fade=1.0)     # exactly frame one, so the loop is seamless
+        first = cold_frame(P, 0.0)                      # exactly frame one (the cold open), so the loop is seamless
         return card * (1 - ease(back)) + first * ease(back)
     return card
 
 
+def cold_frame(P, t):
+    """the cold open: the fish erupts at full speed, the camera rushes the jaws, and they snap shut to black"""
+    if t >= 1.15: return np.zeros((H, W, 3), np.float32)
+    d = P[2]
+    src = d['clip'].plate_x(d['E'], 8 + 24 * min(1.0, t / 1.1))
+    cam, _, _ = cam_for(2, 0.55, (0.0, -60 * ease(t / 1.15), 1.0 + 0.16 * ease(t / 1.15)))
+    sx = (XX / cam.z + cam.ox).astype(np.float32); sy = (YY / cam.z + cam.oy).astype(np.float32)
+    img = cv2.remap(src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if t > 0.9: img = iris(img, cam.f(*A(*MOUTH)), ease((t - 0.9) / 0.25) ** 1.4)
+    return img
+
+
 def frame_at(P, t):
-    return lens(_frame_at(P, t), t)
+    if t < COLD:
+        return lens(cold_frame(P, t), t)
+    u = t - COLD
+    img = _frame_at(P, u)
+    if u < 0.3: img = img * ease(u / 0.3)
+    return lens(img, u)
 
 
 def main():
@@ -568,7 +604,7 @@ def main():
         rows = [np.hstack(ims[k:k + 6] + [np.zeros_like(ims[0])] * (6 - len(ims[k:k + 6]))) for k in range(0, len(ims), 6)]
         cv2.imwrite('stills.jpg', np.vstack(rows)); return
     out = sys.argv[1]
-    a, b = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (0.0, TOTAL)
+    a, b = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (0.0, TOTAL + COLD)
     n0, n1 = int(round(a * FPS)), int(round(b * FPS))
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
     if a == 0 and len(sys.argv) <= 3:
