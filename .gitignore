@@ -43,3 +43,8 @@ free-gen-out/
 
 # Graphify code graph (rebuilt per session with npm run graph; see .claude/graphify/)
 graphify-out/
+
+# REALMS 003 keeper wardrobe (derived from the Mixamo texture and mesh)
+freq/circuit/keeper3_look.png
+freq/circuit/keeper3_hide.json
+freq/circuit/keeper3_rough.png

@@ -23,7 +23,7 @@ References: Radcliffe Camera and Trinity Long Room (stacks, galleries); the Moun
 
 ## Wardrobe and the final chorus (pass 2, 2026-12-10)
 
-- **The keeper, dressed for this realm.** He is the same man as 001, now without the cap, which showed a shaved head. He wears a deep navy knit over a cream collar, charcoal trousers and dark brown boots. The look comes from `run/keeper3_look.py`, which writes `keeper3_look.png` and `keeper3_hide.json` (both git-ignored, because they are derived from Mixamo's texture and mesh).
+- **The keeper, dressed for this realm.** He is the same man as 001, now without the cap. His hair is a Caesar with a low fade and 360 waves: a short even crop on top with a straight line-up and squared temples, fading to skin above the ears and at the nape. The waves come from the owner's ChatGPT hair swatch (`ref/keeper3_waves_disc.png`), projected onto the scalp; the hair has its own matte roughness map (`keeper3_rough.png`). He wears a deep navy knit over a cream collar, charcoal trousers and dark brown boots. The look comes from `run/keeper3_look.py`, which writes `keeper3_look.png` and `keeper3_hide.json` (both git-ignored, because they are derived from Mixamo's texture and mesh).
 - **The stars find each other.** At the final chorus, a thread of stars climbs the sky beyond the slit and closes into a ring, one segment on each downbeat ("I follow the thread", "the pieces find each other"). The stars are joined by a luminous thread of beads, and one meteor crosses on "opens a sky". The dome turns to that side of the sky during the build, so the thread is seen both up the slit from inside and above the dome from outside.
 
 ## Light and time
