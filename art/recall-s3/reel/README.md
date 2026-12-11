@@ -31,3 +31,7 @@ Measured v1 frame to frame: the first 7 seconds were the stillest stretch of the
 3. **Roll call you can see:** the glints now sit on the six sons' measured positions and are strong enough to read on a phone.
 
 v2: 77.8 s, 14.3 Mbps, -14.2 LUFS, -2.9 dBTP, loop seam 2.7/255. File: `Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v2.mp4`.
+
+## v3 (Dec 11): the still scenes move
+
+`scripts/motion_profile.py` (new; rule 35.6) found the dead stretches left in v2. v3 gives them a move: LOST pulls back harder with more parallax (dead spot gone), ROAD travels the strand from the sons back to the father with a bead of light running down it on every second beat, LIGHT walks with the family into the glow, MOON pulls back further from the moon to the family. Median second 1.5 (v1) to 2.3, first second 1.2 to 15.9. Same length (77.8 s), 14.4 Mbps, -14.2 LUFS, -2.9 dBTP, loop seam 2.7/255. File: `Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v3.mp4`. Still to try next season: the roll call (I, 4-8 s) is the last stretch under 1.0, and the reel runs 14 s longer than S2.

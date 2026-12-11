@@ -50,15 +50,15 @@ def A(x, y):
 
 # camera per slide: (y0 start, y0 end) frame-top offset into the plate (0..288), (z start, z end), parallax px, x drift
 CAM = [((200, 170), (1.0, 1.05), 12, 0),     # NAMES: a slow push along the line of sons
-       ((150, 170), (1.07, 1.0), 12, 0),     # LOST: pull back, he is small and alone
+       ((150, 170), (1.16, 1.0), 20, 0),     # LOST: pull back, he is small and alone
        ((240, 170), (1.0, 1.06), 4, 0),      # SWALLOW: low at the waterline, pushing in (clip)
-       ((180, 170), (1.02, 1.05), 5, 0),     # ROAD: steady along the strand (clip)
+       ((240, 250), (1.08, 1.04), 8, -110),  # ROAD: travel the strand from the sons back to the father (clip)
        ((140, 170), (1.05, 1.08), 4, 0),     # RIVER: in on the son who drinks (clip)
        ((200, 180), (1.0, 1.05), 4, 0),      # OPENING: hold, very slow push (clip)
        ((260, 120), (1.04, 1.04), 4, 0),     # TALONS: tilt up with the falcon (clip)
        ((60, 288), (1.10, 1.02), 6, 0),      # CATCH: the frame falls from father to son
-       ((200, 170), (1.0, 1.07), 12, 18),    # LIGHT: push into the light, drifting toward it
-       ((110, 160), (1.06, 1.0), 6, 0)]      # MOON: pull back from the moon to the family (clip)
+       ((210, 160), (1.0, 1.12), 20, 70),    # LIGHT: walk with them into the light
+       ((90, 170), (1.18, 1.0), 10, 0)]      # MOON: pull back from the moon to the family (clip)
 
 SONS = [(170, 815), (285, 650), (497, 770), (550, 560), (790, 525), (808, 770)]   # NAMES, roll-call order (measured on the master)
 WANDER = (530, 620)
@@ -66,6 +66,7 @@ MOUTH = (440, 330)
 CUT = (430, 520)
 FATHER, SON = (512, 330), (512, 980)
 LIGHT = (1000, 520)
+ROAD = ((950, 470), (335, 605))       # the gold strand, sons' end to the father's cliff
 MOON = (512, 250)
 
 # Wan takes: slide -> (file, first frame, last frame, tau where it starts, tau where it ends). QC notes:
@@ -337,6 +338,14 @@ def effects(img, cam, i, tau):
     if i == 0: img = roll_call(img, cam, t)
     elif i == 1:                                        # LOST: one faint light on him, far from home
         x, y = cam.f(*A(*WANDER)); img = glow(img, x, y - 10, 60, GOLD, 10 + 6 * pulse(t, 0.5))
+    elif i == 3:                                        # ROAD: light runs down the strand to the father, on every second beat
+        (x0, y0), (x1, y1) = ROAD
+        per = 2 * tl['beat']
+        for back, k in ((0.0, 1.0), (0.05, 0.55), (0.10, 0.3), (0.15, 0.15)):
+            u = ((t - S[3]) / per - back * 2) % 1.0
+            x, y = cam.f(*A(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u))
+            img = glow(img, x, y, 26, GOLD, 70 * k)
+            img = glow(img, x, y, 7, WG, 170 * k)
     elif i == 5:                                        # OPENING: the light out of the cut swells as he walks out
         img = sun(img, cam, CUT, 0.25 + 0.5 * ease(tau), 260, 70)
     elif i == 7:                                        # CATCH: the landing
