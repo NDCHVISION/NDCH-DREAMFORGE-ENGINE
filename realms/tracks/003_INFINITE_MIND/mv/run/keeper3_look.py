@@ -116,6 +116,23 @@ def main():
     from PIL import ImageFilter                                     # bleed past the UV seams, so no skin line shows where islands meet
     full = np.asarray(Image.fromarray(((cover > .97) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(7))) > 127
     cover = np.where(full & np.isnan(pos[..., 1]), 1.0, cover).astype(np.float32)
+    # even skin tone round the eyes and cheeks: Alex's texture has dark, greyish sockets that the skin test leaves out, so
+    # they took the brow colour and read as heavy dark patches. Face texels there that are not lashes or brows (not near
+    # black in the source) get the skin colour with the source's own shading, kept a touch deeper than the cheek.
+    import io
+    bv = j['bufferViews'][j['images'][0]['bufferView']]; o = bv.get('byteOffset', 0)
+    src = np.asarray(Image.open(io.BytesIO(binb[o:o + bv['byteLength']])).convert('RGB').resize((W, H))).astype(np.float32) / 255
+    sl = src @ np.array([.3, .59, .11], np.float32)
+    y = pos[..., 1]
+    r_, g_, b_ = src[..., 0], src[..., 1], src[..., 2]
+    skinny = (r_ > g_ * 1.08) & (g_ > b_ * 0.95) & (sl > 0.25)          # the same skin test keeper_look uses
+    face = ~np.isnan(y) & (y > 155.0) & (y < 172.5) & (cover < 0.05)
+    ref = float(np.median(sl[face & skinny])) if (face & skinny).any() else .4
+    patch = face & (~skinny | (sl < 0.9 * ref)) & (sl > 0.55 * ref)                       # leave lashes, brows, nostrils and lips their own dark
+    skin = np.array(K.PALETTE['skin'], np.float32) / 255
+    sh = np.clip((sl / ref) ** 0.5, 0.84, 1.1) * 0.96
+    out = np.where(patch[..., None], skin[None, None, :] * sh[..., None], out)
+    print('evened face texels', int(patch.sum()))
     lum = out @ np.array([.3, .59, .11], np.float32)
     shade = np.clip((lum / max(float(np.nanmean(lum[cover > .5])) if (cover > .5).any() else .2, 1e-3)) ** .5, .7, 1.3)
     hair = np.array(HAIR, np.float32) / 255 * (shade * (0.8 + 0.4 * grain))[..., None]   # short coils: a fine light/dark grain
