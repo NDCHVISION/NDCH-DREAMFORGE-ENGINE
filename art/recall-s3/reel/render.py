@@ -29,6 +29,9 @@ PW, PH, AL, AT, AS = 1242, 2208, 81, 294, 1080 / 1024     # plate size; the art'
 ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
 HERE = os.path.dirname(os.path.abspath(__file__))
 tl = json.load(open('timeline.json'))
+# v4: X's question is spoken on the end card, so X's line is timed to its first sentence only (vo 0.043..4.016 s)
+Q_SPLIT, Q_LEAD = 4.2, 0.9
+tl['speech'][9] = [tl['speech'][9][0], 4.016]
 S, D, TOTAL, ENDC = tl['starts'], tl['durs'], tl['total'], tl['end_card']
 # CATCH lands on the word 'land', the line's last word; the fall itself takes the 1.2 s before it
 LAND = tl['vo_at'][7] + tl['speech'][7][0] + 0.95 * (tl['speech'][7][1] - tl['speech'][7][0])
@@ -40,6 +43,7 @@ NS = 10
 GRID_T0 = 0.19
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 LINES = json.load(open(os.path.join(HERE, 'lines.json')))
+LINES['10'] = LINES['10'][:1]      # v4: the reel says X's question on the end card only (the carousel keeps it on slide X)
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 
@@ -55,7 +59,7 @@ CAM = [((200, 170), (1.0, 1.05), 12, 0),     # NAMES: a slow push along the line
        ((240, 250), (1.08, 1.04), 8, -110),  # ROAD: travel the strand from the sons back to the father (clip)
        ((140, 170), (1.05, 1.08), 4, 0),     # RIVER: in on the son who drinks (clip)
        ((200, 180), (1.0, 1.05), 4, 0),      # OPENING: hold, very slow push (clip)
-       ((260, 120), (1.04, 1.04), 4, 0),     # TALONS: tilt up with the falcon (clip)
+       ((260, 225), (1.04, 1.09), 4, 0),     # TALONS: a short lift and push (v4: tilting to 120 showed the clip top edge cutting the wings)
        ((60, 288), (1.10, 1.02), 6, 0),      # CATCH: the frame falls from father to son
        ((210, 160), (1.0, 1.12), 20, 70),    # LIGHT: walk with them into the light
        ((90, 170), (1.18, 1.0), 10, 0)]      # MOON: pull back from the moon to the family (clip)
@@ -445,7 +449,7 @@ _card = {}
 def end_card(f):
     if not _card:
         _card['t'] = text_mask([('THE RECALL', 92, 1010, 22)])
-        _card['s'] = text_mask([('SEASON 3', 40, 1135, 16), ('Who caught you when you fell?', 38, 1215, 1)])
+        _card['s'] = text_mask([('SEASON 3', 40, 1135, 16), ('Who caught you when you fell?', 52, 1210, 1)])
         _card['e'] = cv2.resize(EMB, (210, int(210 * EMB.shape[0] / EMB.shape[1])), interpolation=cv2.INTER_AREA)
     img = np.zeros((H, W, 3), np.float32)
     yy = YY - 980; xx = XX - 540
