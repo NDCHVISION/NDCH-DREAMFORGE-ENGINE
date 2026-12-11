@@ -157,3 +157,10 @@ so a reel is cut like a heartbeat, not a slope.
    See its `CREATIVE_USES.md`. Offer it when planning; never required.
 5. **Research before the concept, not after the render.** Look at what top accounts in the niche
    open with, then decide the hook frame.
+6. **Measure it (added Dec 11, 2026, after THE RECALL S3).** Run `python3 scripts/motion_profile.py`
+   on every render. The first second must move more than the reel's median second, and the climax
+   must move: S3 v1 opened at 1.2 (its stillest second) and its peak line played over a still
+   picture. v2 fixed both: a 1.4 s cold open on the reel's strongest motion beat (the fish erupting,
+   jaws snapping shut to black, then the story starts), and a camera that holds tight then falls and
+   lands on the line's last word. For a story reel the cold open is a flash of the peril to come,
+   never the resolution, and the end card dissolves back into it so the loop still closes.

@@ -129,7 +129,7 @@ place(fx, noise_band(D[6], 100, 1200, 0.5, 99, rise=np.minimum(t / 0.5, 1) * (0.
 for k in range(int(D[6] / (2 * beat))):
     place(fx, noise_band(0.3, 80, 700, 0.05, 0.12), S[6] + 0.19 + 2 * k * beat, 0.10)
 # VIII: falling air, then the landing: a sub boom, a body thud and a cascade of dust
-land = S[7] + 0.7 * D[7]
+land = tl['vo_at'][7] + tl['speech'][7][0] + 0.95 * (tl['speech'][7][1] - tl['speech'][7][0])   # the word 'land' (render.py LAND)
 n = int((land - S[7]) * SR); t = np.arange(n) / SR
 place(fx, noise_band(land - S[7], 150, 2500, 0.3, 99, rise=np.minimum(t / 0.3, 1) * (t / t[-1]) ** 1.5), S[7], 0.10)
 place(fx, thump(30, 2.0), land, 0.9)
@@ -144,6 +144,15 @@ for k, f in enumerate([1174.7, 1396.9, 1864.7]):
 place(fx, noise_band(2.5, 200, 6000, 0.6, 0.9), tl['end_card'] - 0.3, 0.05)
 
 mix = bed + vo + fx
+# the cold open (render.py COLD = 1.4 s): the fish breaks the water at full speed and the jaws shut on a deep gulp, then the story
+COLD = 1.4
+c = np.zeros((int(COLD * SR), 2), np.float32)
+n = int(1.15 * SR); t = np.arange(n) / SR
+place(c, noise_band(1.15, 150, 9000, 0.02, 99, rise=np.minimum(t / 0.05, 1) * np.exp(-t / 0.9)), 0.0, 0.16)
+place(c, thump(36, 0.9), 0.0, 0.5)
+place(c, thump(30, 1.4), 1.12, 0.95)
+place(c, noise_band(0.3, 60, 500, 0.004, 0.09), 1.10, 0.3)
+mix = np.concatenate([c, mix])
 mix /= max(1.0, abs(mix).max() / 0.95)
 sf.write('audio_raw.wav', mix.astype(np.float32), SR, subtype='FLOAT')
 print(f'audio_raw.wav {N / SR:.2f} s, join {tl["join_at"]:.2f} s -> take {join_to:.2f} s')
