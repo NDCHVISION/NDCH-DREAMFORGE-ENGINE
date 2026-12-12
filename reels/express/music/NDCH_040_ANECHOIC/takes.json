@@ -1,0 +1,26 @@
+{
+  "reel_id": "NDCH_040_ANECHOIC",
+  "about": "Every Suno take made for this reel, kept so prompts and results can be compared and unused takes reused.",
+  "prompt_file": "PROMPT.md",
+  "takes": [
+    {
+      "title": "ANECHOIC - Finally Audible",
+      "suno_file": "ANECHOIC_-_Finally_Audible.wav",
+      "status": "chosen",
+      "rank": 1,
+      "duration_seconds": 197.6,
+      "note": "Chosen by the creator in Suno (2026-12-12) from six takes. candidates/ holds the 0:29.0-1:15.0 cut: the song's trough (0:48-0:54) sits under the heartbeat bloom (reel 0:19-0:25) and its hit at 0:54.0 lands exactly on the reel's flare at 0:25; its treble build (0:42-0:46) lands on the heartbeat line and mandala entry (reel 0:13-0:17)."
+    },
+    {
+      "title": "ANECHOIC - Finally Audible",
+      "status": "unused",
+      "note": "Other five takes of the same prompt, kept in the creator's Suno library, not downloaded."
+    },
+    {
+      "title": "anechoic_bed_a/b take1/2",
+      "source": "ACE-Step (free lane)",
+      "status": "stand-in",
+      "note": "Carried the first two renders; removed from candidates/ 2026-12-12."
+    }
+  ]
+}

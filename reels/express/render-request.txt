@@ -4,4 +4,4 @@ r1
 
 1
 
-render note: polish (grade trims, heartbeat bloom)
+render note: Suno song, drop pinned to 0:25
