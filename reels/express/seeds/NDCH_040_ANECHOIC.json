@@ -306,9 +306,10 @@
   "clip_grade": {
     "1": {
       "look": "ndch_gold",
-      "grain": 0.5,
+      "grain": 0.6,
+      "sharpen": 0.55,
       "vignette": true,
-      "contrast": 0.92
+      "exposure": 0.15
     },
     "2": {
       "look": "ndch_gold",

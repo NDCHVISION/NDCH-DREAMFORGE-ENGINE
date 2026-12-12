@@ -4,4 +4,4 @@ r1
 
 1
 
-render note: Suno song, drop pinned to 0:25
+render note: clip 1 face match preset
