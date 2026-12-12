@@ -13,7 +13,7 @@ Style: End,NDCH Freq Serif,72,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:04:37.64,Head,,0,0,0,,{\blur1}NDCH FREQ 005
+Dialogue: 0,0:00:00.00,0:04:40.50,Head,,0,0,0,,{\blur1}NDCH FREQ 005
 Dialogue: 1,0:00:00.13,0:00:01.10,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
 Dialogue: 1,0:00:01.10,0:00:03.02,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
 Dialogue: 1,0:00:03.02,0:00:04.00,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
@@ -222,4 +222,6 @@ Dialogue: 1,0:04:30.19,0:04:32.11,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200
 Dialogue: 1,0:04:32.22,0:04:33.73,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}Put me up
 Dialogue: 1,0:04:33.88,0:04:35.39,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}Self first
 Dialogue: 1,0:04:35.55,0:04:37.06,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}Me first, fair
-Dialogue: 1,0:04:37.84,0:04:40.54,End,,0,0,0,,{\pos(960,960)\blur1.5\fad(500,500)}I PRIORITIZE MYSELF\N{\fs34\1c&H6AC4E9&\fsp18}NDCH FREQ 005
+Dialogue: 1,0:04:37.34,0:04:37.95,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:04:37.95,0:04:38.55,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:04:38.55,0:04:40.40,Aff,,0,0,0,,{\pos(960,975)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}

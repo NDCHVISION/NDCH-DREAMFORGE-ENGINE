@@ -22,7 +22,7 @@ CUTS = {   # kind: (plate, start, length, captions, size)
 LOOP = 0.5
 # Level per cut (dB), measured Dec 4: each lands at -14.0 LUFS integrated, true peak <= -2.4 dBTP. A plain gain, no
 # compression or limiting, so the mix itself is untouched.
-GAIN = {'youtube': 0.8, 'vertical': 0.8, 'cut3m': 0.8, 'short': 0.8, 'hook': 0.8}   # song -14.8 LUFS; re-measure each cut after encode
+GAIN = {'youtube': -0.2, 'vertical': -0.2, 'cut3m': -0.3, 'short': 0.5, 'hook': -2.3}   # measured Dec 12 after encode: each lands within -14 ±1 LUFS, true peak <= -1 dBTP
 
 
 def band(w, h, out):

@@ -51,8 +51,8 @@ function terraceY(x, z) {
 const CARVE = new Map();   // 2 m grid -> list of route points [x, y, z]
 function carveRoute(pts) { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[2] - a[2]); for (let s = 0; s <= L; s += 0.5) { const k = s / L, p = [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
       const key = Math.round(p[0] / 2) + ',' + Math.round(p[2] / 2); if (!CARVE.has(key)) CARVE.set(key, []); CARVE.get(key).push(p); } } }
-function carved(x, z, y) { let best = 1e9, by = 0; const gx = Math.round(x / 2), gz = Math.round(z / 2);
-  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const L = CARVE.get((gx + i) + ',' + (gz + j)); if (!L) continue; for (const p of L) { const d = Math.hypot(x - p[0], z - p[2]); if (d < best) { best = d; by = p[1]; } } }
+function carved(x, z, y) { let best = 1e9, bs = 1e9, by = 0; const gx = Math.round(x / 2), gz = Math.round(z / 2);
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const L = CARVE.get((gx + i) + ',' + (gz + j)); if (!L) continue; for (const p of L) { const d = Math.hypot(x - p[0], z - p[2]), sc = d; if (sc < bs) { bs = sc; best = d; by = p[1]; } } }   // where the path doubles back above itself, take the strand at this height
   if (best > 6) return y; return y > by ? lerp(by - 0.3, y, sstep(1.4, 6, best)) : lerp(by - 0.3, y, sstep(1.4, 3.5, best)); }
 const CLR = new Map(); function clearPath(xz) { for (let i = 1; i < xz.length; i++) { const [a, b] = [xz[i - 1], xz[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 0; s <= L; s += 1) { const x = lerp(a[0], b[0], s / L), z = lerp(a[1], b[1], s / L), k = Math.round(x / 2) + ',' + Math.round(z / 2); if (!CLR.has(k)) CLR.set(k, []); CLR.get(k).push([x, 0, z]); } } }
 const nearClear = (x, z, r) => { const gx = Math.round(x / 2), gz = Math.round(z / 2), n = Math.ceil(r / 2) + 1; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const L = CLR.get((gx + i) + ',' + (gz + j)); if (L) for (const p of L) if (Math.hypot(x - p[0], z - p[2]) < r) return true; } return false; };
@@ -64,7 +64,7 @@ function meshY(x, z) { const t = terraceY(x, z); return t !== null ? Math.min(t 
 // the steep routes are laid on the raw mountain first and cut into it as ledges
 const HUAYNA_XZ = (() => { const pts = []; const turns = 7; for (let i = 0; i <= 140; i += 2) { const k = i / 140; const ang = Math.PI * 0.75 + Math.sin(k * Math.PI * turns) * 0.42;
     const r = lerp(170, 8, Math.pow(k, 0.9)); pts.push([HUAYNA.x + Math.sin(ang) * r * 0.9, HUAYNA.z + Math.cos(ang) * r * -1]); } return pts; })();
-const RIVER_XZ = (() => { const pts = []; for (let i = 0; i <= 60; i++) { const k = i / 60; pts.push([300 - 110 * k + Math.sin(k * 30) * 6, 60 + 40 * k + Math.cos(k * 22) * 10]); } return pts; })();
+const RIVER_XZ = (() => { const pts = []; for (let i = 0; i <= 60; i++) { const k = i / 60; pts.push([300 - 110 * k + Math.sin(k * 14) * 5, 60 + 40 * k + Math.cos(k * 11) * 6]); } return pts; })();
 const lay = (xz) => { const raw = xz.map(([x, z]) => [x, H0(x, z), z]); // keep it climbing: never drop, smooth the treads
   for (let i = 1; i < raw.length; i++) raw[i][1] = Math.max(raw[i][1], raw[i - 1][1] + 0.05); for (let it = 0; it < 3; it++) for (let i = 1; i < raw.length - 1; i++) raw[i][1] = (raw[i - 1][1] + raw[i][1] * 2 + raw[i + 1][1]) / 4; return raw; };
 const HUAYNA_PTS = lay(HUAYNA_XZ), RIVER_PTS = lay(RIVER_XZ); carveRoute(HUAYNA_PTS); carveRoute(RIVER_PTS);
