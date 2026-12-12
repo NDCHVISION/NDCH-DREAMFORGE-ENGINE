@@ -599,8 +599,10 @@ const FLOCKS = [{ t: 70.2, from: V3(40, 4, 22) }, { t: 252.5, from: V3(-40, 4, -
 // light shafts: through the slit (and the windows) when the sun is on them
 const shaftMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, userData: NO_LINE,
   uniforms: { uA: { value: 0 }, uT: { value: 0 } },
-  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-  fragmentShader: `varying vec2 vUv; uniform float uA, uT; void main(){ float e = smoothstep(0., .35, vUv.x) * smoothstep(1., .65, vUv.x);
+  // a shaft fades out within ~3 m of the camera: a sheet of added light that close reads as a white wash over the keeper
+  // (1:38 in the first PC render made his navy knit look white), not as light in the air
+  vertexShader: `varying vec2 vUv; varying float vD; void main(){ vUv = uv; vec4 mv = modelViewMatrix*vec4(position,1.); vD = -mv.z; gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `varying vec2 vUv; varying float vD; uniform float uA, uT; void main(){ float e = smoothstep(0., .35, vUv.x) * smoothstep(1., .65, vUv.x) * smoothstep(1.4, 3.2, vD);
     float along = smoothstep(0., .15, vUv.y) * smoothstep(1., .55, vUv.y); float fl = .75 + .25 * sin(uT * .7 + vUv.x * 9.);
     gl_FragColor = vec4(vec3(1.,.8,.5) * e * along * fl * uA, 1.); }` });
 const slitShaft = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 18), shaftMat); scene.add(slitShaft);
