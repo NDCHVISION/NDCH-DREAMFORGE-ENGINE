@@ -18,6 +18,9 @@ K.OUT = ROOT / 'freq/circuit/keeper3_look.png'
 K.HIDE = ROOT / 'freq/circuit/keeper3_hide.json'
 ROUGH = ROOT / 'freq/circuit/keeper3_rough.png'   # git-ignored too
 WAVES = ROOT / 'realms/tracks/003_INFINITE_MIND/mv/ref/keeper3_waves_disc.png'   # the owner's hair swatch (ChatGPT, Dec 10)
+# Alex's vest back is pale grey, which the 0.55 shirt test painted cream: in 003 the knit reads as a white jacket with a
+# navy patch from behind (first PC render, 1:38). Only near-white texels (true collar and cuffs) stay cream here.
+K.LIGHT = 0.86
 K.PALETTE.update({
     'jacket': (34, 40, 58),     # deep navy knit: three stops under the skin, cool against the warm lamplight
     'trousers': (52, 49, 46),   # charcoal wool

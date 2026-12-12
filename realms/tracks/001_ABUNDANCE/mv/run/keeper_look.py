@@ -28,6 +28,7 @@ PALETTE = {                     # lit colour of each part (sRGB); the texture's 
     'cap': (62, 40, 28),        # deep brown #3E281C
     'shirt': (238, 232, 218),   # cream, where the texture shows a light collar or cuff
 }
+LIGHT = 0.55   # jacket texels brighter than this are painted as the cream shirt (collar, cuffs)
 
 def part_of(bone):
     b = bone.lower()
@@ -81,7 +82,7 @@ def main():
     L = {k: np.asarray(v) > 127 for k, v in labels.items()}
     paint(L['head'] & skinny, 'skin', 0.7); paint(L['hand'] & skinny, 'skin', 0.7)
     paint(L['head'] & ~skinny, 'cap'); paint(L['hand'] & ~skinny, 'boots')
-    light = lum > 0.55
+    light = lum > LIGHT
     paint(L['jacket'] & ~skinny & ~light, 'jacket', 1.15); paint(L['jacket'] & light & ~skinny, 'shirt', 0.4); paint(L['jacket'] & skinny, 'skin', 0.7)
     paint(L['trousers'], 'trousers', 1.1); paint(L['boots'], 'boots', 1.1)
     Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8)).save(OUT)
