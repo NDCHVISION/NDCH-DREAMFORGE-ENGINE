@@ -2,7 +2,7 @@
 // One continuous mountain world: the citadel saddle at the origin, terraces on its east flank, Huayna Picchu to the
 // north, Machu Picchu Mountain to the south, the Sun Gate (Inti Punku) on the south-east ridge, the Urubamba gorge
 // 350 m below with a cloud sea filling it. Modes pick where he is and what time of day it is.
-const MODE = P.get('mode') || 'view';
+const MODE = P.get('mode') || 'film';
 const MAP = await (await fetch(P.get('env') || './env_song.json')).json();
 const noOutline = (m) => { m.userData.outlineParameters = { visible: false }; return m; };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -195,7 +195,11 @@ stairOn(R_RIVER, 1.5, 0.42);
 for (let s = 4; s < R_RIVER.L - 4; s += 3.1) { const p = R_RIVER.at(s), h = R_RIVER.heading(s), lx = Math.cos(h), lz = -Math.sin(h); const a = [p.x + lx * 1.3, p.z + lz * 1.3];
   const b = [a[0] + Math.sin(h) * 3, a[1] + Math.cos(h) * 3]; a[0] += lx * 0.4; a[1] += lz * 0.4; b[0] += lx * 0.4; b[1] += lz * 0.4; wall(a[0], a[1], b[0], b[1], p.y - 0.6, 1.4 + rnd() * 0.8, 0.8, null, (x, z) => p.y - 0.6 + (Math.hypot(x - a[0], z - a[1]) / 3) * 1.2); }
 // the gate trail down to the citadel, the terrace run, the dusk path
-const R_GATE_TRAIL = groundRoute(GATE_TRAIL_XZ, 0.02);
+// the trail is cut level across the slope like the stairs (dense, smoothed, carved), so both feet land on it
+const GATE_TRAIL_PTS = (() => { const g = groundRoute(GATE_TRAIL_XZ, 0); const pts = []; for (let d = 0; d <= g.L; d += 1) { const p = g.at(d); pts.push([p.x, H0(p.x, p.z), p.z]); }
+  for (let it = 0; it < 4; it++) for (let i = 1; i < pts.length - 1; i++) pts[i][1] = (pts[i - 1][1] + pts[i][1] * 2 + pts[i + 1][1]) / 4; return pts; })();
+carveRoute(GATE_TRAIL_PTS);
+const R_GATE_TRAIL = new Route(GATE_TRAIL_PTS.map((p) => [p[0], p[1] - 0.28, p[2]]));
 const R_TERRACE = (i) => { const x = TERR.x0 + TERR.step * (i - 0.5); return new Route([[x, -TERR.rise * i + 0.02, TERR.z1 - 8], [x, -TERR.rise * i + 0.02, TERR.z0 + 8]]); };
 const R_DOORS = new Route([[DOOR_X, 0.02, DOOR_Z0 + 8], [DOOR_X, 0.02, DOOR_Z0 - NDOOR * DOOR_DZ - 4]]);
 const R_INTI = new Route([[INTI.x + 14, 0.02, INTI.z + 14], [INTI.x + 9, 1.5, INTI.z + 9], [INTI.x + 5, 3.0, INTI.z + 5], [INTI.x + 2.2, INTI_TOP, INTI.z + 2.2]]);

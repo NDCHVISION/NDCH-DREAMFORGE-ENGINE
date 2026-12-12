@@ -1,0 +1,141 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Aff,NDCH Freq Serif,124,&H00EEF2F6,&H000000FF,&H40000000,&H80000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
+Style: Head,NDCH Freq Serif,44,&H006AC4E9,&H000000FF,&H60000000,&H00000000,0,0,0,0,100,100,22,0,1,1.5,0,8,60,60,190,1
+Style: End,NDCH Freq Serif,92,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,24,0,1,3,0,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:02:52.98,Head,,0,0,0,,{\blur1}NDCH FREQ 005
+Dialogue: 1,0:00:00.00,0:00:00.97,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(0,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:00.97,0:00:01.94,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:01.94,0:00:02.91,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:02.91,0:00:03.78,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:03.78,0:00:05.29,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:00:05.78,0:00:07.30,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:00:07.74,0:00:08.71,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:08.71,0:00:09.67,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:09.67,0:00:10.65,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:10.65,0:00:11.62,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:11.62,0:00:13.05,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:13.05,0:00:14.87,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:14.87,0:00:15.70,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:15.70,0:00:17.21,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:00:17.22,0:00:18.73,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:00:18.93,0:00:20.84,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:20.86,0:00:22.77,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:22.80,0:00:24.25,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:24.25,0:00:26.16,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:26.18,0:00:27.15,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:27.15,0:00:28.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:28.11,0:00:29.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:29.89,0:00:31.28,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:00:31.28,0:00:32.32,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:00:32.32,0:00:33.30,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:33.30,0:00:34.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:34.89,0:00:36.81,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:36.82,0:00:38.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:38.75,0:00:39.72,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:39.72,0:00:40.69,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:40.69,0:00:42.60,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:42.66,0:00:43.62,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:00:43.62,0:00:45.13,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:00:45.53,0:00:46.49,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:46.49,0:00:47.95,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:47.95,0:00:49.87,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:49.89,0:00:51.81,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:51.81,0:00:53.27,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:53.27,0:00:54.24,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:54.24,0:00:55.25,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:55.25,0:00:56.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:00:56.22,0:00:57.15,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:00:57.15,0:00:59.07,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:00:59.08,0:01:01.00,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:01.02,0:01:02.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:02.47,0:01:04.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:04.41,0:01:05.38,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:05.38,0:01:07.00,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:07.00,0:01:08.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:08.86,0:01:09.84,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:01:09.84,0:01:11.35,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:01:11.60,0:01:13.52,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:13.53,0:01:15.45,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:15.47,0:01:17.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:17.41,0:01:18.38,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:18.38,0:01:20.30,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:20.31,0:01:21.28,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:21.28,0:01:22.84,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:22.84,0:01:24.35,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:01:24.49,0:01:25.43,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:01:25.43,0:01:27.14,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:27.14,0:01:28.11,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:28.11,0:01:29.08,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:29.08,0:01:30.05,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:30.05,0:01:31.02,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:31.02,0:01:32.94,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:32.95,0:01:34.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:34.92,0:01:35.90,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:01:35.90,0:01:36.83,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:01:36.83,0:01:37.79,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:37.79,0:01:38.76,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:38.76,0:01:39.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:39.74,0:01:40.94,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:40.94,0:01:42.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:42.47,0:01:44.38,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:44.54,0:01:46.37,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:46.37,0:01:47.36,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:01:47.36,0:01:48.40,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:01:48.40,0:01:49.37,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:49.37,0:01:50.34,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:50.34,0:01:52.26,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:52.26,0:01:53.23,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:53.23,0:01:54.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:54.19,0:01:55.16,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:55.16,0:01:56.59,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:01:56.59,0:01:57.71,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:01:57.71,0:01:59.22,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:01:59.33,0:02:00.53,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:00.53,0:02:01.99,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:01.99,0:02:02.95,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:02.95,0:02:03.92,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:03.92,0:02:04.89,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:04.89,0:02:05.86,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:05.86,0:02:06.63,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:06.63,0:02:08.14,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:08.30,0:02:09.73,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:02:09.73,0:02:10.70,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:10.70,0:02:12.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:12.19,0:02:13.60,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:13.60,0:02:14.57,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:14.57,0:02:15.55,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:15.55,0:02:17.35,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:17.35,0:02:18.28,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:18.28,0:02:19.74,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:02:19.74,0:02:21.25,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:02:21.34,0:02:23.25,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:23.28,0:02:25.19,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:25.22,0:02:27.13,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:27.14,0:02:29.06,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:29.08,0:02:31.00,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:31.00,0:02:32.47,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:32.47,0:02:34.39,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:34.81,0:02:36.32,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I come first
+Dialogue: 1,0:02:36.39,0:02:37.79,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:02:37.79,0:02:39.71,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:39.73,0:02:40.69,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:40.69,0:02:41.66,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:41.66,0:02:43.58,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:43.60,0:02:44.56,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:44.56,0:02:45.53,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:45.53,0:02:47.45,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}I prioritize {\1c&H6AC4E9&}myself{\1c&HEEF2F6&}
+Dialogue: 1,0:02:47.56,0:02:49.07,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Put me up
+Dialogue: 1,0:02:49.22,0:02:50.73,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Self first
+Dialogue: 1,0:02:50.89,0:02:52.40,Aff,,0,0,0,,{\pos(540,1440)\blur1.5\fad(160,200)}Me first, fair
+Dialogue: 1,0:02:53.18,0:02:55.88,End,,0,0,0,,{\pos(540,1470)\blur1.5\fad(500,500)}I PRIORITIZE\NMYSELF\N{\fs44\1c&H6AC4E9&\fsp18}NDCH FREQ 005
