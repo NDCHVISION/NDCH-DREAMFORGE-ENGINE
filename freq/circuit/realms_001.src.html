@@ -633,11 +633,16 @@ const shafts = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new TH
 const MN = 700, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) mSeed.push([(rnd() - 0.5) * 34, 0.3 + rnd() * 6.5, (rnd() - 0.5) * 11, rnd()]);
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
-const motesMat = new THREE.PointsMaterial({ color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+// a soft round sprite for points: without one, WebGL draws each point as a square, and a mote that drifts
+// near the camera shows as a hard white square in the sky (seen at 3:25-3:35 in the first PC render)
+const DOT_TEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const motesMat = new THREE.PointsMaterial({ map: DOT_TEX, color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
 const motes = new THREE.Points(mGeo, motesMat); motes.frustumCulled = false; scene.add(motes);
 // seeds falling from his hand in the outro
 const SN = 40, seedGeo = new THREE.BufferGeometry(), seedPos = new Float32Array(SN * 3); seedGeo.setAttribute('position', new THREE.BufferAttribute(seedPos, 3));
-const seedsPts = new THREE.Points(seedGeo, new THREE.PointsMaterial({ color: 0x2a1a0e, size: 0.035, transparent: true, opacity: 1 })); seedsPts.frustumCulled = false; scene.add(seedsPts);
+const seedsPts = new THREE.Points(seedGeo, new THREE.PointsMaterial({ map: DOT_TEX, alphaTest: 0.35, color: 0x2a1a0e, size: 0.035, transparent: true, opacity: 1 })); seedsPts.frustumCulled = false; scene.add(seedsPts);
 // chimney smoke from the cottage
 const SMOKE_N = 50, smokeGeo = new THREE.BufferGeometry(), smokePos = new Float32Array(SMOKE_N * 3), smokeA = new Float32Array(SMOKE_N);
 smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3)); smokeGeo.setAttribute('aA', new THREE.BufferAttribute(smokeA, 1));
