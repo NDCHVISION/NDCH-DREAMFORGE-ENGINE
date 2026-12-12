@@ -53,3 +53,11 @@ test('radial echo: zoomed about the horizon, masked to the sky', () => {
   assert.match(f, /blend=all_mode=screen:all_opacity=0\.5\[rt\]/);
   assert.match(f, /a='255\*clip\(\(0\.28\*H-Y\)\/\(0\.055\*H\)/);
 });
+
+test('exposure and contrast trim the finished grade', () => {
+  assert.throws(() => resolveClipGrade({ '1': { exposure: 0.8 } }, 5), /exposure/);
+  assert.throws(() => resolveClipGrade({ '1': { contrast: 1.5 } }, 5), /contrast/);
+  const f = clipGradeFilter(resolveClipGrade({ '2': { look: 'ndch_gold', exposure: 0.3, contrast: 0.9 } }, 5).get(2));
+  assert.match(f, /colorbalance=.*,eq=contrast=0\.9:gamma=1\.36:brightness=0\.01/);
+  assert.equal(clipGradeFilter(resolveClipGrade({ '2': { exposure: 0 } }, 5).get(2)), '');
+});
