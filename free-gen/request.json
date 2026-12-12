@@ -1,22 +1,20 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-040-anechoic-music",
+  "note": "034 ANECHOIC stand-in beds (free ACE-Step) so the first render has its own music; the Suno take replaces them at 0 credits.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "anechoic_bed_a",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "seconds": 60,
+      "prompt": "dark psychedelic ambient instrumental, 56 bpm, C sharp minor, dry close sub-bass heartbeat thumps in a dead room, bowed glass harmonica tones mirrored by reversed swells, slow shimmering canon, granular shimmer, hypnotic, restrained, no vocals"
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "anechoic_bed_b",
+      "engine": "music-ace",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "seconds": 60,
+      "prompt": "minimal dark ambient instrumental, slow heartbeat pulse, deep sub drone, glass tones and reversed swells, crystalline shimmer building then dropping to silence and heartbeat, introspective, cinematic, 56 bpm, minor, no vocals"
     }
   ]
 }
