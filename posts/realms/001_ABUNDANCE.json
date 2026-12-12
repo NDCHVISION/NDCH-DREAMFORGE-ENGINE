@@ -98,7 +98,8 @@
   "youtube_rule": "Owner rule (2026-12-08): every REALMS release goes to YouTube in all its cuts: the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover. Each takes a slot that no other YouTube post uses.",
   "remaster": {
     "what": "The photoreal / physics rebuild of 001 in THE CIRCUIT (freq/circuit/realms_001.src.html, PRs #403-#420). Released as its own post next to this one, so both can be compared.",
-    "status": "needs the full 1080x1920 24 fps render, release QC, and a new cover (ChatGPT, 9.3+ rating, NDCH logo uploaded by the owner)",
-    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken."
+    "status": "needs the full 1080x1920 24 fps render, release QC, and its covers in the REALMS cover template (see cover_rule)",
+    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken.",
+    "cover_rule": "Owner decision 2026-12-12: keep the REALMS cover template (NDCH logo, NDCH REALMS · NNN, the title, the realm word, the binaural line, the video's own scene behind) for every realm, horizontal and vertical. For this photoreal re-release, modify the 001 covers slightly: same layout and type, with the background swapped for a frame from the photoreal render, so the two versions read as one song in two looks. Not a ChatGPT cover."
   }
 }
