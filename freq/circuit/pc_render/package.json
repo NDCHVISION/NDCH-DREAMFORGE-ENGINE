@@ -1,1 +1,1 @@
-{ "name": "realms-render", "private": true, "type": "module", "dependencies": { "playwright": "1.49.1" } }
+{"name": "realms-render", "private": true, "type": "module", "dependencies": {"playwright": "1.49.1", "three": "0.170.0"}}

@@ -33,7 +33,7 @@ const srv = http.createServer((req, res) => { const p = join(HERE, decodeURIComp
   res.writeHead(200, { 'Content-Type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(readFileSync(p)); }).listen(PORT);
 const LARGS = { args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11', '--enable-gpu-rasterization'] };
 // the PC's own Google Chrome first (no download); Playwright's bundled Chromium only if Chrome is missing
-const b = await chromium.launch({ ...LARGS, channel: 'chrome' }).catch(() => chromium.launch(LARGS));
+const b = await chromium.launch({ ...LARGS, channel: 'chrome' }).catch(() => chromium.launch({ ...LARGS, channel: 'msedge' })).catch(() => chromium.launch(LARGS));
 const pg = await b.newPage({ viewport: { width: W, height: H } });
 pg.on('pageerror', (e) => console.log('ERR', e.message));
 await pg.goto(`http://127.0.0.1:${PORT}/${JOB.scene}?w=${W}&h=${H}`);
