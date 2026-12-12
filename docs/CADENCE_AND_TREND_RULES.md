@@ -1,10 +1,10 @@
 # Cadence and trend rules (hard rules, Dec 10, 2026)
 
-Covers every NDCH-family account run from the hub: the NVS reels, FREQ, REALMS, MOTICLIPS, THE RECALL and art posts on YouTube @NDCH-v9b, Instagram @ndchvision, TikTok, Facebook and LinkedIn, plus NDCH LEDGER. The faceless Finance, Tech and Luxury channels follow the same rules in SIDEHUSTLE-ENGINE `docs/CADENCE_AND_TREND_RULES.md`.
+Covers every NDCH-family account run from the hub: the NVS reels, FREQ, REALMS, MOTICLIPS, THE RECALL and art posts on YouTube @ndchvision (was @NDCH-v9b until Dec 12, 2026), Instagram @ndchvision, TikTok, Facebook and LinkedIn, plus NDCH LEDGER. The faceless Finance, Tech and Luxury channels follow the same rules in SIDEHUSTLE-ENGINE `docs/CADENCE_AND_TREND_RULES.md`.
 
 Owner's request (Dec 10, 2026): check the evidence on posting gaps against our own channels, spread posts only if the data says so, and set hard rules for watching trend changes.
 
-## What our own data says (YouTube @NDCH-v9b, read Dec 10, 2026)
+## What our own data says (YouTube @ndchvision (was @NDCH-v9b until Dec 12, 2026), read Dec 10, 2026)
 
 | Period | Uploads per week (Shorts) | Median views per Short | Notes |
 | --- | --- | --- | --- |
@@ -51,4 +51,4 @@ Sources: YouTube Studio content lists and analytics, Instagram and Facebook insi
 | Dec 1, 2026 | all | FREQ to Mon and Fri, REALMS Wed (3 releases a week) | Dec 22 |
 | Dec 8, 2026 | YouTube | every cut of a song goes to YouTube as its own upload | Dec 29 |
 | Dec 10, 2026 | all | these cadence and trend rules adopted | Dec 31 |
-| Dec 12, 2026 | YouTube | Shorts linked to full songs (Related video); REALMS and THE RECALL playlists made; every series video filed | Jan 2 |
+| Dec 12, 2026 | YouTube | handle @NDCH-v9b to @ndchvision; description now opens "NDCH \| Affirmations & Stoicism" then the series line; "Physician-led" line removed (NDCH kept apart from MD credentials) | Jan 2 |
