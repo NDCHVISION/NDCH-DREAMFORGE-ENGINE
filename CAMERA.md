@@ -158,3 +158,4 @@ engine, before transitions and captions (`lib/clip-grade.ts`):
 - `echo` 0-1: the psychedelic multiple exposure. Bright crests, spray and light double upward with red/blue fringes; dark areas stay clean. Image and video models would not draw this (035: Runway gen4 image, FLUX and Wan all ignored it), so it is made here, for free.
 - `echo_top` 0.2-1: keeps the echo in the top part of the frame so a figure lower down stays solid (035: the waves multiply, the man does not).
 - `grain`, `sharpen` (use about 0.55 on upscaled free-lane clips), `vignette`.
+- `exposure` (-0.5 to 0.5) and `contrast` (0.7 to 1.3) trim the finished grade per clip: lift a shot that sits too dark for a phone screen, or tame a harsh, high-contrast Runway face (034 ANECHOIC: clip 2 exposure 0.3, clip 1 contrast 0.85).

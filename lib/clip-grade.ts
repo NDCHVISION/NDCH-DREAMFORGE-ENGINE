@@ -38,9 +38,11 @@ export interface ClipGrade {
   grain?: number;
   sharpen?: number;
   vignette?: boolean;
+  exposure?: number;
+  contrast?: number;
 }
 
-const KEYS = ['temperature', 'saturation', 'look', 'echo', 'echo_top', 'echo_mode', 'echo_center', 'grain', 'sharpen', 'vignette'];
+const KEYS = ['temperature', 'saturation', 'look', 'echo', 'echo_top', 'echo_mode', 'echo_center', 'grain', 'sharpen', 'vignette', 'exposure', 'contrast'];
 const unit = (v: unknown) => typeof v === 'number' && v >= 0 && v <= 1;
 
 export function resolveClipGrade(raw: unknown, clipCount: number): Map<number, ClipGrade> {
@@ -72,6 +74,10 @@ export function resolveClipGrade(raw: unknown, clipCount: number): Map<number, C
     if ((g.echo_mode !== undefined || g.echo_center !== undefined) && g.echo === undefined)
       throw new Error(`clip_grade: clip ${k} echo_mode/echo_center need echo`);
     if (g.echo_center !== undefined && g.echo_mode !== 'radial') throw new Error(`clip_grade: clip ${k} echo_center needs echo_mode "radial"`);
+    if (g.exposure !== undefined && (typeof g.exposure !== 'number' || g.exposure < -0.5 || g.exposure > 0.5))
+      throw new Error(`clip_grade: clip ${k} exposure must be -0.5 to 0.5`);
+    if (g.contrast !== undefined && (typeof g.contrast !== 'number' || g.contrast < 0.7 || g.contrast > 1.3))
+      throw new Error(`clip_grade: clip ${k} contrast must be 0.7 to 1.3`);
     if (g.vignette !== undefined && typeof g.vignette !== 'boolean') throw new Error(`clip_grade: clip ${k} vignette must be true or false`);
     out.set(n, {
       temperature: g.temperature as number | undefined,
@@ -84,6 +90,8 @@ export function resolveClipGrade(raw: unknown, clipCount: number): Map<number, C
       grain: g.grain as number | undefined,
       sharpen: g.sharpen as number | undefined,
       vignette: g.vignette as boolean | undefined,
+      exposure: g.exposure as number | undefined,
+      contrast: g.contrast as number | undefined,
     });
   }
   return out;
@@ -101,6 +109,12 @@ export function clipGradeFilter(g: ClipGrade | undefined): string {
   }
   if (g.saturation !== undefined && g.saturation !== 1) parts.push(`eq=saturation=${g.saturation}`);
   if (g.look === 'ndch_gold') parts.push(NDCH_GOLD);
+  if (g.exposure || (g.contrast !== undefined && g.contrast !== 1)) {
+    // exposure lifts or lowers the midtones (gamma) with a touch of level; contrast
+    // scales around mid-grey. Applied after the look so it trims the finished grade.
+    const e = g.exposure ?? 0;
+    parts.push(`eq=contrast=${r2(g.contrast ?? 1)}:gamma=${r2(1 + 1.2 * e)}:brightness=${r2(0.03 * e)}`);
+  }
   if (g.echo && g.echoMode === 'radial') parts.push(radialEchoFilter(g.echo, g.echoCenter ?? 0.5, g.echoTop));
   else if (g.echo) parts.push(echoFilter(g.echo, g.echoTop ?? 1));
   if (g.sharpen) parts.push(`unsharp=5:5:${r2(g.sharpen)}`);
