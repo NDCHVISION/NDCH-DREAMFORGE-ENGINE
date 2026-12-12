@@ -35,3 +35,12 @@ v2: 77.8 s, 14.3 Mbps, -14.2 LUFS, -2.9 dBTP, loop seam 2.7/255. File: `Who_Caug
 ## v3 (Dec 11): the still scenes move
 
 `scripts/motion_profile.py` (new; rule 35.6) found the dead stretches left in v2. v3 gives them a move: LOST pulls back harder with more parallax (dead spot gone), ROAD travels the strand from the sons back to the father with a bead of light running down it on every second beat, LIGHT walks with the family into the glow, MOON pulls back further from the moon to the family. Median second 1.5 (v1) to 2.3, first second 1.2 to 15.9. Same length (77.8 s), 14.4 Mbps, -14.2 LUFS, -2.9 dBTP, loop seam 2.7/255. File: `Who_Caught_You_When_You_Fell_NDCH_The_Recall_S3_9x16_v3.mp4`. Still to try next season: the roll call (I, 4-8 s) is the last stretch under 1.0, and the reel runs 14 s longer than S2.
+
+## v4 (Dec 11)
+
+Owner's notes on v3: the falcon's wings went odd at the end of VII, and "Who caught you when you fell?" sat on the moon slide when the end card already carries it.
+
+1. **VII (TALONS):** the camera tilted from y0 260 to 120, which lifted the frame past the top of the Wan clip, so the moving wings were cut by a hard line against the still wings in the plate. Now a short lift and push (y0 260 to 225, zoom 1.04 to 1.09); the wings stay whole.
+2. **X (MOON):** the on-screen line is the first sentence only ("So the Sky God hung it up for everyone: the moon."). The narrator's question is cut from the X take at 4.2 s and spoken over the end card, 0.9 s in, as the line fades in under SEASON 3. The card's question is set larger (52 px, was 38). The carousel's slide X is unchanged (`lines.json` is shared; the override is in `render.py`).
+
+Checks: 77.8 s, 14.3 Mbps, -14.2 LUFS, -2.9 dBTP; motion_profile first second 15.9 vs median 2.2, PASS.

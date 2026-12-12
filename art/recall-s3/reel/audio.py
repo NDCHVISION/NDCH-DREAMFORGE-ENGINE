@@ -49,6 +49,14 @@ vo = np.zeros((N, 2), np.float32); duck = np.zeros(N, np.float32)
 for f, at, (a, b) in zip(tl['vo'], tl['vo_at'], tl['speech']):
     if at is None: continue
     y, _ = librosa.load(f, sr=SR, mono=True)
+    if f == tl['vo'][-1]:
+        # v4: X's question ('Who caught you when you fell?') is held back and spoken over the end card
+        k = int(4.2 * SR); q = y[k:].copy(); y = y[:k].copy()
+        y[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR)); q[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
+        qat = tl['end_card'] + 0.9 - (4.427 - 4.2)
+        place(vo, np.stack([q, q], 1), qat)
+        duck[int((qat + 0.1) * SR):int((qat + 2.1) * SR)] = 1
+        b = 4.016
     place(vo, np.stack([y, y], 1), at)
     i0, i1 = int((at + a - 0.12) * SR), int((at + b + 0.25) * SR)
     duck[max(0, i0):i1] = 1
