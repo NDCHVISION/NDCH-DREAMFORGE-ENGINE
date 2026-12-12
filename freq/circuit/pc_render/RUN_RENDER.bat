@@ -5,7 +5,7 @@ echo REALMS photoreal renders: 001 Abundance first, then 003 Infinite Mind. Leav
 where node >nul 2>nul || (echo Installing Node.js... & winget install -e --id OpenJS.NodeJS.LTS --accept-source-agreements --accept-package-agreements & echo Node.js installed. Close this window and double-click RUN_RENDER.bat again. & pause & exit /b)
 where ffmpeg >nul 2>nul || (echo Installing ffmpeg... & winget install -e --id Gyan.FFmpeg --accept-source-agreements --accept-package-agreements & echo ffmpeg installed. Close this window and double-click RUN_RENDER.bat again. & pause & exit /b)
 if not exist node_modules\playwright (call npm install --no-audit --no-fund || goto fail)
-call npx playwright install chromium || goto fail
+if not exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" if not exist "%LocalAppData%\Google\Chrome\Application\chrome.exe" (call npx playwright install chromium || goto fail)
 node render_pc.mjs 001 || goto fail
 node render_pc.mjs 003 || goto fail
 echo.
