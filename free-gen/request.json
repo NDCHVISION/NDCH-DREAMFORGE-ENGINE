@@ -1,22 +1,30 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-040-anechoic-wan",
+  "note": "034 ANECHOIC clips 2, 3, 4 on free Wan 2.2 from the chosen FLUX plates. Owner approved these prompts 2026-12-12.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "NDCH_040_ANECHOIC_clip02_walkway_wan",
+      "image": "reels/express/stills/approved/NDCH_040_clip02.jpg",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Camera follows low behind him at walking pace, steady: he walks with purpose along the mesh walkway toward the gold lamp; the mesh trembles under each step. The wedge walls keep their exact shape. One man only, face never visible.",
+      "engine": "video-wan",
+      "seconds": 5.0
     },
     {
-      "name": "ascent_04_climber",
+      "name": "NDCH_040_ANECHOIC_clip03_mandala_wan",
+      "image": "reels/express/stills/approved/NDCH_040_clip03.jpg",
+      "takes": 3,
+      "prompt": "Slow push-in toward the centre: the red-gold core pulses like a slow heartbeat, and with each pulse the rings of wedges brighten outward one ring further, gold edges shimmering. Perfect symmetry, stable camera, nobody in frame.",
       "engine": "video-wan",
+      "seconds": 5.0
+    },
+    {
+      "name": "NDCH_040_ANECHOIC_clip04_overhead_wan",
+      "image": "reels/express/stills/approved/NDCH_040_clip04.jpg",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Slow rise straight up from overhead: the rings of wedges keep opening outward around him as a slow gold pulse travels from his platform to the edge. He stands still and square; he does not raise his arms or look up. Perfect symmetry, one man only.",
+      "engine": "video-wan",
+      "seconds": 5.0
     }
   ]
 }
