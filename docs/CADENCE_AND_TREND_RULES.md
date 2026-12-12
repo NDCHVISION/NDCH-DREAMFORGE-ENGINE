@@ -51,4 +51,5 @@ Sources: YouTube Studio content lists and analytics, Instagram and Facebook insi
 | Dec 1, 2026 | all | FREQ to Mon and Fri, REALMS Wed (3 releases a week) | Dec 22 |
 | Dec 8, 2026 | YouTube | every cut of a song goes to YouTube as its own upload | Dec 29 |
 | Dec 10, 2026 | all | these cadence and trend rules adopted | Dec 31 |
+| Dec 12, 2026 | YouTube | Shorts linked to full songs (Related video); REALMS and THE RECALL playlists made; every series video filed (rule 8) | Jan 2 |
 | Dec 12, 2026 | YouTube | handle @NDCH-v9b to @ndchvision; description now opens "NDCH \| Affirmations & Stoicism" then the series line; "Physician-led" line removed (NDCH kept apart from MD credentials) | Jan 2 |
