@@ -1,7 +1,6 @@
-reels/express/seeds/NDCH_041_BACKWASH.json
+reels/express/seeds/NDCH_040_ANECHOIC.json
 auto
-r2
+r1
 
-1
 
-render note: Suno window 1m42
+
