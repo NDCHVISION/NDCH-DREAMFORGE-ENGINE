@@ -1,0 +1,330 @@
+{
+  "reel_id": "NDCH_040_ANECHOIC",
+  "posting_number": "034",
+  "episode_name": "ANECHOIC",
+  "status": "seed",
+  "source_concept": "Owner's brief (2026-12-06): 'number 34 in the series, be creative in its execution', from the NDCH Vision concept generator output reel_034 ('34 — the irony of finding yourself in isolation (fleshed out, psychedelic)'). Kept: the theme, the irony (you lost the audience and met the performer), 'Isolation is not the absence of people. It is the presence of you. Unedited. Unapplauded. Finally audible.', the phone-for-permission mirror line, 'walk out as the one who stayed', the gold point of light at the centre that blooms into a mandala, hair-thin prismatic fringes only on gold edges, and the 'what did the silence teach you' comment angle. Changed for the engine: see adaptation_notes.",
+  "title_hook": "Isolation isn't the absence of people.",
+  "concept": "A man's face, lit cold from below by a phone screen we never see, as the glow dies out. Then he walks with purpose down a narrow wire-mesh walkway into an anechoic chamber, the quietest kind of room ever built: every wall, the ceiling and the floor far below are black sound-absorbing wedges, lit by one gold work lamp. In a room with no echo, people don't hear silence; they hear their own heartbeat. So the wedges start keeping time with his: the room's geometry repeats into a mirrored, breathing mandala around a gold point that pulses crimson on each beat. From straight above, he stands at the centre of it, square and still, the whole room blooming around him. Then he walks out toward a doorway of gold light, and the reel goes back to the phone.",
+  "theme": "Isolation is not the loss of self. It is the only room quiet enough for the self to be heard.",
+  "quote": "Isolation isn't the absence of people. It's the presence of you.",
+  "core_metaphor": "The anechoic chamber: a room built to kill every echo, where visitors report hearing their own heartbeat and blood. Take away every reflected voice and what's left is the source.",
+  "emotional_arc": "the phone goes dark (abandonment) -> the walk into the quiet (dread) -> the heartbeat (the irony: silence is full of you) -> the bloom (the self, unedited) -> chosen solitude: walk out as the one who stayed",
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "One man in his early thirties, racially ambiguous with warm light-brown skin, real skin texture with visible pores, close-cropped black hair with a low fade, clean-shaven, a fitted black merino crewneck, black trousers, black boots, no jewellery. Same face and clothes in every shot he appears in. Hands never in frame.",
+  "recurring_element": "the gold point: the last of the phone's light in his eyes, the single gold work lamp in the chamber, the beating gold centre of the mandala, the doorway of gold light he walks out through",
+  "material": "One place: an anechoic chamber. Every surface is deep matte black sound-absorbing wedges in a strict repeating grid, walls, ceiling and the floor far below, with a narrow suspended wire-mesh walkway and a small square platform at the centre. One warm gold (#C6A94F) work lamp, bone (#F5F2EB) highlights on the wedge tips, crimson (#DC143C) only as the pulse at the mandala's centre. Psychedelic layer on the wedges only (clips 3 and 4): the grid repeats into a mirrored kaleidoscopic bloom with hair-thin prismatic fringes on the gold edges, never filled colour. The man stays clean, gold and bone, never prismatic. Never full black.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "A phone vibrating once against a hard floor in a dark room, then the faint hum of the room cutting out into a dead, pressurised silence, as if the air itself was switched off, and far inside it one slow, muffled human heartbeat. Realistic, close, no music, no voice.",
+      "duration_seconds": 6,
+      "gain_db": -11,
+      "fade_out_seconds": 3
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film inside an anechoic chamber: every surface deep matte black sound-absorbing wedges in a repeating grid, a narrow suspended wire-mesh walkway, one warm gold (#C6A94F) work lamp. A man in his early thirties, racially ambiguous with warm light-brown skin, close-cropped black hair, clean-shaven, in a black crewneck. On the wedges only, the grid repeats into a mirrored kaleidoscopic bloom with hair-thin prismatic fringes on gold edges. Near-black, bone (#F5F2EB) highlights, crimson (#DC143C) only as a pulse, fine film grain. Hands never in frame. No readable text, no other people.",
+  "segments": {
+    "hook": {
+      "text": "Your phone stopped lighting up. The room went quiet.",
+      "visual": "Slow dolly push-in, already moving on the first frame, that eases in and comes to rest on an extreme close-up of his face in a dark room: a man in his early thirties, racially ambiguous with warm light-brown skin, close-cropped black hair, clean-shaven, lit cold bone-white from below by a phone screen just out of frame; the glow flickers, dims and dies, and the last of it is still fading in his eyes a beat after the screen goes dark, leaving a thin warm gold rim light from behind him. His eyes stay down where the light was. Face in the upper third. Hands never in frame. No lettering."
+    },
+    "build": {
+      "text": "You read it as being forgotten. But in the quietest rooms ever built, people don't hear silence. They hear their own heartbeat.",
+      "visual": "Low-angle camera follows behind him at his pace, steady, gathering speed slightly, as he walks with purpose along a narrow suspended wire-mesh walkway into a vast anechoic chamber: walls, ceiling and the floor far below all deep matte black sound-absorbing wedges in a strict repeating grid, lit by one warm gold work lamp ahead of him that rakes across the wedge tips in bone-white lines. The mesh keeps trembling under his steps a beat after each footfall. One man only, seen from behind. No lettering."
+    },
+    "pivot": {
+      "text": "You kept checking the screen for permission. Every voice that told you who to be has left. What's still beating is you.",
+      "visual": "Slow dolly push-in along the central axis toward the far wall of black wedges, perfectly symmetrical: a single point of warm gold light at the centre of the wall pulses like a slow heartbeat, glowing crimson on each beat, and with every pulse the wedge grid around it repeats outward into a mirrored, kaleidoscopic mandala, ring after ring, hair-thin prismatic fringes shimmering only on the gold edges, each ring still settling after the next one opens. The pulse eases into a steady rhythm as the camera comes to rest on the centre. No people, no lettering."
+    },
+    "resolution": {
+      "text": "Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.",
+      "visual": "Slow crane up from directly overhead, easing out and coming to rest high above: the man stands square and still on the small mesh platform at the exact centre of the chamber, lit gold from the lamp below him, while the black wedges on every side fold outward around him into one vast radial mandala, mirrored ring after ring, gold edges with hair-thin prismatic fringes, a slow crimson pulse travelling outward from him to the rim and still rippling outward after the camera settles. He breathes once and stays planted. One man only, small at the centre, seen from above. No lettering."
+    },
+    "mobius_close": {
+      "text": "Stay long enough to hear it. Then walk out as the one who stayed when...",
+      "visual": "Slow dolly pull-back, steady, ahead of him as he walks with purpose toward the camera along the wire-mesh walkway, shoulders square, chin level, out of the chamber: behind him the mandala folds back into plain black wedges and a single gold point, and the warm gold light of the open doorway at the camera's side falls across his face, the light still spreading up his face after the camera eases to a stop. One man only. Hands never in frame. No lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    5,
+    15,
+    25,
+    37,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Dip to near-black",
+      "how": "The phone's glow dies on his face and the frame dips with it, a half-second breath of near-black, then the chamber's one gold lamp is already there ahead of him. The light he was waiting for goes out; the light he walks toward comes on. Lands on 'You read it as being forgotten.'"
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Push-dissolve",
+      "how": "The follow shot keeps moving toward the far wall of wedges and dissolves into the symmetrical push on that same wall: from the man entering the quiet to what the quiet sounds like, landing just after 'their own heartbeat'."
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Flare through",
+      "how": "The beating gold point at the centre of the mandala widens (iris_open) and opens into the overhead shot, where that centre is him: the heartbeat the room was keeping is his. Lands on 'Isolation isn't the absence of people.'"
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'Stay', from the bloom seen from above to him walking out at eye level."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Light match (bookend)",
+      "how": "Warm gold doorway light on his face at the end, cold phone light on the same face at the start: the loop shows what he walked out of and what he walked back into. Line seam: 'walk out as the one who stayed when...' -> 'Your phone stopped lighting up.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "dip",
+      "seconds": 0.5,
+      "note": "dip to near-black: the phone's glow dies and the chamber's single gold lamp is already lit ahead of him"
+    },
+    {
+      "after_clip": 2,
+      "type": "dissolve",
+      "seconds": 0.7,
+      "note": "push-dissolve: the follow shot moving toward the far wedge wall dissolves into the symmetrical push on that wall"
+    },
+    {
+      "after_clip": 3,
+      "type": "iris_open",
+      "seconds": 0.7,
+      "note": "flare through: the beating gold centre of the mandala opens into the overhead shot where the centre is him"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'Stay', from the bloom from above to him walking out at eye level"
+    }
+  ],
+  "clip_source_seconds": {
+    "1": [
+      0,
+      5
+    ],
+    "2": [
+      0,
+      10
+    ],
+    "3": [
+      0,
+      10
+    ],
+    "4": [
+      0,
+      10
+    ],
+    "5": [
+      0,
+      5
+    ]
+  },
+  "voice_holds": [
+    {
+      "before": "They hear their own heartbeat",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "Unedited",
+      "pause_seconds": 0.6,
+      "tempo": 0.92
+    },
+    {
+      "before": "Then walk out",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    }
+  ],
+  "loop_light": {
+    "color": "#FFE2B0",
+    "strength": 0.3,
+    "head_seconds": 0.4,
+    "tail_seconds": 1.2
+  },
+  "loop_audio": "seamless",
+  "loop_music_lift_db": 5,
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "FINALLY AUDIBLE"
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "ANECHOIC - Finally Audible",
+    "style": "Dark psychedelic ambient instrumental, 56 BPM, C sharp minor. Opens immediately on a dry, close sub-bass heartbeat, two soft thumps per beat, in a dead room with no reverb at all, no intro build. Around 0:05 a single bowed glass-harmonica tone enters, close and dry. Around 0:15 the glass tones start to mirror themselves: each note returns as a reversed swell, then a second, then a third, layering into a slow shimmering canon. Around 0:25 everything drops to the heartbeat and one sustained low glass note. Around 0:30 a soft granular shimmer opens wide around the heartbeat, still dry at its centre. Around 0:37 the mirrors fall away and the glass resolves to the root. Ends on the heartbeat alone so it loops seamlessly. Intimate, hypnotic, grave, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, contrabass, duduk, bamboo flute, frame drums, tape organ, guitar, strings swell, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "distinct_from": {
+    "reel": "NDCH_039_HEARTWOOD (033, draft), NDCH_041_BACKWASH (035, draft), NDCH_038_FREE_FALL (032)",
+    "how": "HEARTWOOD and BACKWASH are both about other people's voices pressing in; ANECHOIC has no 'they' at all: the others are simply gone, and the reel is about what you find when they are. It rhymes with HEARTWOOD on purpose (HEARTWOOD: 'An echo is loud because it has no source'; ANECHOIC: a room with no echo, where only the source is left) without repeating a line. Interior, man-made, one room, a man in his early thirties and a clean-shaven face, against HEARTWOOD's rain and tree and BACKWASH's storm sea and a man in his forties. Sound: a sub-bass heartbeat and mirrored glass harmonica in C sharp minor, against bamboo flute in B minor and frame drums with tape organ in E Phrygian. Posting before BACKWASH, ANECHOIC is the series' first psychedelic reel."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "The person after a breakup, when the phone goes quiet and the evenings get long.",
+      "Anyone who moved to a new city for work or school and knows no one yet.",
+      "The one who quit drinking, or left a scene, and lost the group that came with it.",
+      "The builder who has quietly outgrown their circle and mistook the silence for failure."
+    ],
+    "made_to_be_sent": "The friend in a quiet season who thinks the silence means something is wrong with them.",
+    "changes_for_this_law": "No villain and no 'they': nobody abandoned you on purpose, the phone just stopped. The reel never says the silence is permanent or good for everyone; it says what's in it. No line reads as the creator's own season."
+  },
+  "highlight_words": [
+    "heartbeat",
+    "presence",
+    "audible"
+  ],
+  "peak_words": [
+    "you"
+  ],
+  "caption": "034 | ANECHOIC\n\nYour phone stopped lighting up. The room went quiet.\n\nIsolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.\n\nStay long enough to hear it.",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#Solitude",
+    "#SelfDiscovery",
+    "#InnerWork",
+    "#Mindset"
+  ],
+  "adaptation_notes": [
+    "The creative turn: the concept's void became a real place, the anechoic chamber. It is the brief's irony made physical and checkable: the room built to remove every echo is where visitors report hearing their own heartbeat and blood (Orfield Laboratories and Microsoft Building 87 accounts: Smithsonian, CNN, Guinness World Records). Its wedge grid is already sacred geometry, so the psychedelic mandala grows out of the room itself instead of being pasted on, and the whole reel stays inside the house Gilded Cinematic look.",
+    "Hook rewritten: 'Why did you have to disappear... to finally appear?' is a paradox to decode; the opening rule wants a lived moment of 8 words or fewer, with the first frame already moving. Now: 'Your phone stopped lighting up.' The paradox still lands, at 0:25, as the central line.",
+    "Style: the generator picked style_1_fractal by 'Priority 3 — inner-world / consciousness'. The express series has one house look (CAMERA.md), so the fractal is met as a psychedelic layer on the wedges only, as BACKWASH does on its sea; the man stays clean.",
+    "The tiny silhouette became a man people can see: the people rules, and presence rule 5 (he walks in and walks out with purpose, and stands square at the centre). No dancing, no hands on the chest; the heartbeat lives in the room's light, never in a gesture.",
+    "Cut for the voice rule: 'the noise you mistook for a self' ('noise' is on the banned-crutch list). Cut for distinctness: 'Stay in the dark' (HEARTWOOD and FREE FALL both lean on dark). Kept nearly whole: 'Unedited. Unapplauded. Finally audible.' and 'walk out as the one who stayed'.",
+    "Numbering: posted 034 is engine NDCH_040 (engine = posted + 6 from 029 AXIOM on, NUMBERING.md; checked by production-rules.test.ts). BACKWASH, drafted first, moved to engine NDCH_041 to post as 035.",
+    "Concept format (24 fps, 42 s, ElevenLabs Antoni at 0.88, Bebas Neue at 52 pt) is superseded by the house 1080x1920 at 30 fps, anchored narration on the 045 grid, voice holds and the caption law."
+  ],
+  "amea_review": {
+    "disciplines": [
+      "philosopher",
+      "screenwriter",
+      "director and cinematographer",
+      "sound designer",
+      "retention strategist",
+      "brand keeper"
+    ],
+    "brief": "Reel 034: the irony of finding yourself in isolation, fleshed out and psychedelic; be creative in the execution.",
+    "underlying_aim": "Someone sitting alone with a quiet phone sees their own evening in the first second, stays because the room starts keeping time with a heartbeat, and sends it to the friend in their quiet season.",
+    "house_rules_checked": [
+      "opening",
+      "universal_viewer",
+      "casting",
+      "presence",
+      "camera",
+      "light_movement",
+      "framing",
+      "captions",
+      "transitions",
+      "loop",
+      "end",
+      "voice",
+      "no_promises"
+    ],
+    "strongest_objection": "Isolation reels are everywhere and most are the same sad man at a rain-streaked window with a quote about solitude; a psychedelic mandala on top is a screensaver. A critic would also say it romanticises loneliness to someone who is actually struggling.",
+    "fix": "No window, no rain, no sitting in the dark: a real, strange place most viewers have never seen, with a true fact behind it (silence is where you hear your heartbeat), and a man who walks in on purpose and walks out on purpose. The mandala only happens because of the heartbeat line, so it means something. On the second point: the reel never calls loneliness good and never says stay alone; it says stay long enough to hear yourself, then walk out. The pinned question asks what the silence told you, not whether you are fine.",
+    "vs_previous_reel": "HEARTWOOD tells the viewer not to believe the voices; ANECHOIC takes the voices away entirely and shows what's left, so it is a fresh angle rather than a third reel about the crowd. It carries the series' strongest single line from the concept intact, and its central image is built from a real phenomenon the viewer can look up, which is what makes it worth sending.",
+    "unverified": "Whether Runway gen4.5 holds the strict wedge grid while it repeats into a mirrored mandala (clips 3 and 4); review those two first. The heartbeat claim is checked against published accounts of the Orfield and Microsoft chambers; 'the quietest rooms ever built' stays plural because Guinness has given the title to both."
+  },
+  "stills_and_motion": {
+    "note": "DRAFT, nothing generated. Prompts for review before any credits are spent. Clips 2, 3, 4 at 10 s; 1 and 5 at 5 s = 40 s of image-to-video, about 480 credits, plus master and five stills at 2 variants, about 96 credits. Total about 580. Suggested order: stills, then clips 3 and 4 only (only_clips) to prove the wedge mandala before the rest.",
+    "still_prompts": {
+      "master": "Inside a vast anechoic chamber in near-darkness: every surface, walls, ceiling and the floor far below, covered in deep matte black sound-absorbing wedges in a strict repeating grid, a narrow suspended wire-mesh walkway running to a small square mesh platform at the exact centre. One warm gold (#C6A94F) work lamp raking across the wedge tips in bone-white (#F5F2EB) lines, deep shadow between the wedges, faint haze in the light. Perfect symmetry. Photoreal cinematography, 35mm, fine film grain, 9:16. No people, no lettering.",
+      "1": "Extreme close-up in a dark room: a man in his early thirties, racially ambiguous with warm light-brown skin, real skin texture with visible pores, close-cropped black hair with a low fade, clean-shaven, the neckline of a black merino crewneck at the bottom edge of the frame, his face lit cold bone-white from below by a phone screen just out of frame, a thin warm gold rim light behind his head, eyes looking down toward the light. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering, no phone visible.",
+      "2": "Low angle from behind on the walkway of @master: the man from @face, seen from behind in his black crewneck, trousers and boots, mid-stride along the narrow wire-mesh walkway into the chamber, the wedge grid on every side and the floor of wedges far below him, the single gold work lamp ahead lighting the wedge tips in bone-white lines. One man only. Photoreal, 35mm, fine grain. No lettering.",
+      "3": "Straight-on, perfectly symmetrical view of the far wall of black wedges in @master: at its exact centre a single point of warm gold light glowing crimson (#DC143C) at its core, and around it the wedge grid repeating outward into a mirrored kaleidoscopic mandala, ring after ring of wedges, hair-thin prismatic fringes only on the gold-lit edges, deep black between. No people. Photoreal, fine grain. No lettering.",
+      "4": "Directly overhead, high above the centre of @master: the man from @face standing square on the small mesh platform at the exact centre, small, lit gold from below, and the black wedges on every side opening outward around him into one vast radial mandala, mirrored ring after ring, gold edges with hair-thin prismatic fringes. One man only, small at the centre. Photoreal, fine grain, perfect symmetry. No lettering.",
+      "5": "Eye level on the walkway of @master, facing the man from @face as he walks toward the camera out of the chamber, shoulders square, chin level, his face lit warm gold from a doorway of light beside the camera, the wedge grid and a single gold point behind him. One man only. Hands never in frame. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering."
+    },
+    "motion_prompts": {
+      "1": "Slow dolly push-in toward his face, already moving on the first frame: the cold light from below flickers, dims and goes out, and the last of it keeps fading in his eyes a beat after the glow is gone, leaving the thin gold rim light behind him. He stays still, eyes down where the light was, and breathes once. His face keeps its shape and features in every frame. Hands never in frame. No new people, no phone visible.",
+      "2": "Low-angle camera follows behind him at his pace, steady, already moving on the first frame, gathering speed slightly: he walks with purpose along the wire-mesh walkway toward the gold work lamp, and the mesh keeps trembling a beat after each footfall. The wedges on every side keep their exact shapes and grid. Smooth, stable camera. One man only, no new people.",
+      "3": "Slow dolly push-in along the central axis toward the centre of the wall: the gold point pulses like a slow heartbeat, glowing crimson at each beat, and with every pulse the mandala of mirrored wedges blooms one more ring outward, the prismatic fringes shimmering on the gold edges, each ring still settling as the next opens. The pulse eases into a steady rhythm as the camera comes to rest. Perfect symmetry holds in every frame. Smooth, stable camera. No people.",
+      "4": "Slow crane up from directly overhead, easing out and coming to rest high above: the mandala of wedges keeps opening outward around him, ring after ring, and a slow crimson pulse travels outward from his platform to the rim and keeps rippling after the camera settles. He stands square and still at the centre and breathes once; he does not raise his arms or look up. Perfect symmetry holds. Smooth, stable camera. One man only, no new people.",
+      "5": "Slow dolly pull-back ahead of him, steady, easing to a stop: he walks toward the camera with purpose along the walkway, shoulders square, and the warm gold light keeps spreading up his face after the camera stops; behind him the wedges fold back into a plain grid and one gold point. His face keeps its shape and features in every frame. Hands never in frame. One man only, no new people."
+    },
+    "risks": [
+      "Clips 3 and 4 are the reel: Runway may melt the wedge grid into foam or lose the symmetry as the mandala blooms. The stills set the bloom so the motion only has to breathe it; review 3 and 4 first (only_clips: 3,4) before paying for 1, 2 and 5.",
+      "Clip 1: 'phone just out of frame' may draw a phone anyway, or text on a screen; the still must show none before motion is made.",
+      "Clip 2: the walkway must read as suspended mesh over a drop of wedges; image models may lay it on a solid floor.",
+      "Clip 5: walking toward camera invites face drift and gait wobble; source capped at 5 s.",
+      "No arcs and no hinged doors: the doorway in clip 5 is an open opening beside the camera, never shown swinging."
+    ]
+  },
+  "sound_events": [
+    {
+      "at_seconds": 13.0,
+      "prompt": "A single slow human heartbeat heard from inside a dead-silent room, deep and close, a muffled double thump, twice, with no room reverb at all. Realistic, intimate, no music, no voice.",
+      "duration_seconds": 2.5,
+      "gain_db": -7,
+      "fade_out_seconds": 1.0,
+      "note": "on 'They hear their own heartbeat'; re-time to the word timings after the narration is generated"
+    }
+  ],
+  "clip_grade": {
+    "1": {
+      "look": "ndch_gold",
+      "grain": 0.6,
+      "vignette": true,
+      "sharpen": 0.25
+    },
+    "2": {
+      "look": "ndch_gold",
+      "grain": 0.7,
+      "vignette": true,
+      "sharpen": 0.55
+    },
+    "3": {
+      "look": "ndch_gold",
+      "grain": 0.7,
+      "vignette": true,
+      "sharpen": 0.5
+    },
+    "4": {
+      "look": "ndch_gold",
+      "grain": 0.7,
+      "vignette": true,
+      "sharpen": 0.55
+    },
+    "5": {
+      "look": "ndch_gold",
+      "grain": 0.6,
+      "vignette": true,
+      "sharpen": 0.25
+    }
+  }
+}
