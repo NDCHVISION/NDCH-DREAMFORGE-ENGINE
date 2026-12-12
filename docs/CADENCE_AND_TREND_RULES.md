@@ -27,6 +27,7 @@ Outside research (correlational, treat as rough): a predictable schedule beats r
 5. **Judge on 7-day numbers.** Never call a post or a change a win or a loss on day-1 views. No cadence or format decision on fewer than 10 posts or 3 weeks of data.
 6. **One change at a time, dated.** Every change to cadence, slot, length, hook style or format gets a line in the change log below on the day it ships, so a trend can be tied to its cause.
 7. **Monitoring reports, the owner decides.** The weekly check below flags; it never moves, deletes or reschedules a post on its own.
+8. **Slot times come from `docs/POSTING_TIMES.md`** (Dec 12, 2026): every platform, every day, with separate YouTube long-form and Shorts slots. A series keeps its day; its time follows that table. Moving a series onto it is a schedule change under rule 6.
 
 ## Weekly trend check (every Monday)
 
@@ -50,3 +51,4 @@ Sources: YouTube Studio content lists and analytics, Instagram and Facebook insi
 | Dec 1, 2026 | all | FREQ to Mon and Fri, REALMS Wed (3 releases a week) | Dec 22 |
 | Dec 8, 2026 | YouTube | every cut of a song goes to YouTube as its own upload | Dec 29 |
 | Dec 10, 2026 | all | these cadence and trend rules adopted | Dec 31 |
+| Dec 12, 2026 | all | posting-times rule adopted (`docs/POSTING_TIMES.md`); no slot moved yet, each move gets its own line | Jan 2 |
