@@ -99,7 +99,7 @@
   "remaster": {
     "what": "The photoreal / physics rebuild of 001 in THE CIRCUIT (freq/circuit/realms_001.src.html, PRs #403-#420). Released as its own post next to this one, so both can be compared.",
     "status": "needs the full 1080x1920 24 fps render, release QC, and its covers in the REALMS cover template (see cover_rule)",
-    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken.",
+    "slot": "Sat Dec 19, 2026, 7:00 AM CT: the full photoreal video only, no Short that day (owner left the call to Claude 2026-12-12; cadence rule 2 counts a rebuild as another cut of the same song, so its Short would be a second Abundance cut on one day). The photoreal vertical can go out later as its own Short in a free slot at least 7 days after Jan 2, if the photoreal version earns it on 7-day numbers.",
     "cover_rule": "Owner decision 2026-12-12: keep the REALMS cover template (NDCH logo, NDCH REALMS · NNN, the title, the realm word, the binaural line, the video's own scene behind) for every realm, horizontal and vertical. For this photoreal re-release, modify the 001 covers slightly: same layout and type, with the background swapped for a frame from the photoreal render, so the two versions read as one song in two looks. Not a ChatGPT cover."
   }
 }

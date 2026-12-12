@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
     "horizontal": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
   },
-  "note": "Not released; waits for the owner's review. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "Owner approved 2026-12-12 as rendered (v2, all five READY). Releases Wed Dec 16, 7:00 AM CT. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -56,5 +56,33 @@
     "instagram": "2026-12-16T07:00:00-06:00",
     "tiktok": "2026-12-16T07:00:00-06:00",
     "facebook": "2026-12-16T07:00:00-06:00"
-  }
+  },
+  "youtube_uploads": [
+    {
+      "cut": "_youtube (full 5:23, 16:9)",
+      "when": "2026-12-16T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
+    },
+    {
+      "cut": "_short (3:56-4:52, 9:16)",
+      "when": "2026-12-16T12:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg"
+    },
+    {
+      "cut": "_cut3m (2:45.8-5:23, 9:16)",
+      "when": "2026-12-27T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
+      "file_note": "Sunday Dec 27: 11 days after the full song (cadence rule 2) and the first day after it with no other YouTube upload (Dec 23 is 002B, Dec 26 the 001 cut3m)."
+    },
+    {
+      "cut": "_hook (4:22.7-4:42.0, 9:16)",
+      "when": "2027-01-09T07:00:00-06:00",
+      "state": "planned",
+      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
+      "file_note": "Saturday Jan 9: 13 days after the cut3m, on a day with no other YouTube upload."
+    }
+  ]
 }

@@ -22,7 +22,7 @@ Production does not follow that order. Songs are made whenever their takes are r
 | Slot | Realm | Produced (handed to Duet) | Rendered | Released | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **001** | Abundance | ✅ 2026-11-29 | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-001) | — | **Next to release.** Take `aade0467`, binaural DreamForge. |
-| 002 | Sovereign | ✅ 2026-11-29 (#248) | ✅ Rendered 2026-12-01 (v2, all five READY); [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002) | — | Hold until 001 is released. |
+| 002 | Sovereign | ✅ 2026-11-29 (#248) | ✅ Rendered 2026-12-01 (v2, all five READY); approved by the owner 2026-12-12; [release files](https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002) | — | Releases Wed Dec 16, 7:00 AM CT. YouTube cut3m Sun Dec 27, hook Sat Jan 9. |
 | 002B | Sovereign, second song ("I Belong to Myself") | ✅ 2026-11-29 | Inputs ready 2026-12-06 (song map, captions, -14 LUFS master, post kit); hero locked (Soldier); full-song CIRCUIT picture and covers still to make | — | Posts after 002, before 003. Take `159e6d2d`. |
 | 003 | Infinite Mind | ✅ 2026-12-09 | Song package in progress (song map, Lucid Commander binaural, -14 LUFS master); photoreal CIRCUIT picture chosen | — | Take `26a42058` (4:37). Target Wed Dec 30. |
 | 004 | Genesis | ✅ 2026-11-28 (#243, #244, #247) | v1 reviewed, v2 ordered | — | Made first, as a pilot. Hold until 001–003 are released. |
