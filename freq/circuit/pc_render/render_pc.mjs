@@ -1,7 +1,7 @@
 // REALMS photoreal: full render on this PC's graphics card, then encode with the song.
 // Run by RUN_RENDER.bat as `node render_pc.mjs <job>` (001, 003). Safe to stop and start again: frames already on disk are skipped.
 import http from 'node:http';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join, extname, dirname } from 'node:path';
@@ -18,7 +18,7 @@ const JOBS = {
     final: 'REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_vertical.mp4' },
 };
 const JOB = JOBS[process.argv[2] || '001']; if (!JOB) { console.error('unknown job', process.argv[2]); process.exit(2); }
-const W = 1080, H = 1920, FPS = 24, PORT = 8766;
+const W = 1080, H = 1920, FPS = 24, PORT = 8766, SS = +(process.env.SS || 2);
 const FINAL = join(JOB.out, JOB.final), AUDIO = join(JOB.out, JOB.audio);
 if (existsSync(FINAL) && statSync(FINAL).size > 1e6) { console.log('already finished:', FINAL); process.exit(0); }
 const FRAMES = join(HERE, JOB.frames); mkdirSync(FRAMES, { recursive: true });
@@ -36,7 +36,7 @@ const LARGS = { args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3
 const b = await chromium.launch({ ...LARGS, channel: 'chrome' }).catch(() => chromium.launch({ ...LARGS, channel: 'msedge' })).catch(() => chromium.launch(LARGS));
 const pg = await b.newPage({ viewport: { width: W, height: H } });
 pg.on('pageerror', (e) => console.log('ERR', e.message));
-await pg.goto(`http://127.0.0.1:${PORT}/${JOB.scene}?w=${W}&h=${H}`);
+await pg.goto(`http://127.0.0.1:${PORT}/${JOB.scene}?w=${W}&h=${H}&ss=${SS}`);   // ss=2: drawn at 2160x3840 and scaled down
 await pg.waitForFunction(() => window.READY === true, null, { timeout: 600000 });
 const gl = await pg.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c && c.getExtension('WEBGL_debug_renderer_info'); return e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; });
 console.log(`REALMS ${process.argv[2] || '001'}  graphics:`, gl); if (/swiftshader|llvmpipe|basic render/i.test(gl)) console.log('NOTE: software rendering (no GPU). It will work, just slowly.');
@@ -58,7 +58,8 @@ const missing = []; for (let f = f0; f < f1; f++) if (!existsSync(name(f))) miss
 if (!existsSync(AUDIO)) { console.error('song not found:', AUDIO); process.exit(5); }
 const audioArgs = JOB.audioCopy ? ['-c:a', 'copy'] : ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];
 const ff = spawnSync('ffmpeg', ['-y', '-framerate', String(FPS), '-start_number', String(f0), '-i', join(FRAMES, 'f_%05d.jpg'), '-i', AUDIO,
-  '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+  '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p',
   '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', ...audioArgs, '-shortest', '-movflags', '+faststart', FINAL], { stdio: 'inherit' });
 if (ff.status !== 0) { console.error('ffmpeg failed'); process.exit(6); }
 console.log('DONE:', FINAL);
+rmSync(FRAMES, { recursive: true, force: true }); console.log('frames removed to free disk space');   // the video is the keeper; frames run to several GB

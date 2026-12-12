@@ -25,7 +25,11 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const P = new URLSearchParams(location.search);
-const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+// ss=2 renders at twice the size and scales each frame down (supersampling: cleaner edges, finer texture and shadow detail)
+const SS = Math.max(1, Math.min(3, +(P.get('ss') || 1))), OW = +(P.get('w') || 1080), OH = +(P.get('h') || 1920), W = OW * SS, H = OH * SS;
+const SS_OUT = SS > 1 ? Object.assign(document.createElement('canvas'), { width: OW, height: OH }) : null;
+function frameJpeg(src) { if (!SS_OUT) return src.toDataURL('image/jpeg', 0.95); const x = SS_OUT.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(src, 0, 0, OW, OH); return SS_OUT.toDataURL('image/jpeg', 0.95); }
 
 // ---------------- time: measured beats and downbeats (songmap.json) ----------------
 const BEATS = __BEATS__;
@@ -1141,7 +1145,7 @@ window.renderAt = (t, still) => {
   if (P.get('closeup')) { const h = heroHead(); cam.position.copy(h).add(heroFwd().multiplyScalar(1.1)).add(V3(0, 0.05, 0)); cam.lookAt(h.clone().add(V3(0, -0.15, 0))); cam.fov = 40; }   // review only: a portrait of him
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (dof) { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.0002 : 0.00003; }   // focus pulls on him
-  world(t); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.93);
+  world(t); composer.render(); return frameJpeg(renderer.domElement);
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS),
   FLOWERS: FIELD_PTS.length, PLANTS: BED_PLANTS.length, TREES: TREES.length };

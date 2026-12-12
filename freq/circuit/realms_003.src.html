@@ -25,7 +25,11 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const P = new URLSearchParams(location.search);
-const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+// ss=2 renders at twice the size and scales each frame down (supersampling: cleaner edges, finer texture and shadow detail)
+const SS = Math.max(1, Math.min(3, +(P.get('ss') || 1))), OW = +(P.get('w') || 1080), OH = +(P.get('h') || 1920), W = OW * SS, H = OH * SS;
+const SS_OUT = SS > 1 ? Object.assign(document.createElement('canvas'), { width: OW, height: OH }) : null;
+function frameJpeg(src) { if (!SS_OUT) return src.toDataURL('image/jpeg', 0.95); const x = SS_OUT.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(src, 0, 0, OW, OH); return SS_OUT.toDataURL('image/jpeg', 0.95); }
 
 // ---------------- time: measured beats and downbeats (songmap.json) ----------------
 const BEATS = __BEATS__;
@@ -465,6 +469,10 @@ const deskBulbMat = new THREE.MeshBasicMaterial({ color: 0xffd8a0, userData: NO_
 const deskLight = new THREE.PointLight(0xffc98a, 0, 7, 1.7); deskLight.position.set(BENCH.x - 0.55, 1.28, BENCH.z - 0.32); scene.add(deskLight);
 deskLight.castShadow = true; deskLight.shadow.mapSize.set(1024, 1024); deskLight.shadow.bias = -0.002;
 // the lens he holds up to the light in the bridge
+// the two pieces he joins at the table (0:42-0:48): a brass cog and a brass pin
+const pieceA = new THREE.Group(), pieceB = new THREE.Group(); scene.add(pieceA, pieceB);
+{ const cog = new THREE.Mesh(new THREE.TorusGeometry(0.035, 0.011, 8, 16), brass); pieceA.add(cog); for (let k = 0; k < 10; k++) { const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.014, 0.014), brass); const a = k / 10 * Math.PI * 2; tooth.position.set(Math.cos(a) * 0.05, Math.sin(a) * 0.05, 0); tooth.rotation.z = a; pieceA.add(tooth); }
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.09, 10), brass); pin.rotation.z = Math.PI / 2; pieceB.add(pin); const head = new THREE.Mesh(new THREE.SphereGeometry(0.016, 12, 8), brass); head.position.x = -0.045; pieceB.add(head); }
 const lensProp = new THREE.Group(); scene.add(lensProp);
 { const rim = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.008, 8, 28), brass); lensProp.add(rim); const gl = new THREE.Mesh(new THREE.CircleGeometry(0.07, 28), new THREE.MeshPhysicalMaterial({ color: 0xeaf4ff, roughness: 0.02, transparent: true, opacity: 0.35, clearcoat: 1, side: THREE.DoubleSide })); lensProp.add(gl);
   const hd = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.012, 0.12, 8), wood); hd.position.y = -0.13; lensProp.add(hd); }
@@ -683,6 +691,7 @@ function act(t, a, ta, b = null, tb = 0, wb = 0) { const q = (x) => Math.floor(x
   A.time = q(Math.max(0, ta)) % A.getClip().duration; mixer.update(0); }
 const handBone = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /RightHand$/.test(o.name)) b = o; }); return b; })();
 const handMid = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /RightHandMiddle1$/.test(o.name)) b = o; }); return b; })();
+const handMidL = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /LeftHandMiddle1$/.test(o.name)) b = o; }); return b; })();
 const handBoneL = (() => { let b = null; hero.traverse((o) => { if (o.isBone && /LeftHand$/.test(o.name)) b = o; }); return b; })();
 const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
 const handLantern = new THREE.Group(); scene.add(handLantern);
@@ -800,7 +809,7 @@ function heroDay(t) {
     const f = heroFwd(), r = heroRight(), base = hero.position.clone(), hipsP = HIPS ? HIPS.getWorldPosition(V3()) : base.clone().setY(base.y + 1);
     for (const A of ARMS) { const now = A.foot.getWorldPosition(V3()); const sd = A.foot === handBone ? 1 : -1, hs = Math.sign(now.clone().sub(hipsP).dot(r)) || 1; let tgt = null;   // sd: +1 is the hand that holds the pen, the chalk, the lens
       const tableAt = (fwd, y, side) => base.clone().add(f.clone().multiplyScalar(fwd)).add(r.clone().multiplyScalar(side)).setY(y);
-      if (W.mode === 'table') { const j = ease(seg(t, 43.1, 44.0)) * (1 - ease(seg(t, 46.6, 47.4))); tgt = tableAt(0.52, 1.02 + 0.12 * j, hs * lerp(0.24, 0.07, j)); }   // two pieces brought together, held up
+      if (W.mode === 'table') { const j = ease(seg(t, 43.0, 44.0)) * (1 - ease(seg(t, 46.6, 47.6))); tgt = tableAt(lerp(0.42, 0.47, j), lerp(1.0, 1.07, j), hs * lerp(0.2, 0.045, j)); }   // forearms on the work, the two pieces brought together   // two pieces brought together, held up
       if (W.mode === 'write') { tgt = sd > 0 ? tableAt(0.56 + 0.03 * Math.sin(t * 7.1), 1.0, hs * (0.1 + 0.05 * Math.sin(t * 3.3))) : tableAt(0.5, 0.99, hs * 0.22); }   // the pen moves; the other hand holds the page
       if (W.mode === 'orrery') { const near = RING_T.reduce((m, x) => Math.min(m, Math.abs(t - x)), 9); const reach = 1 - ease(near / 0.7);
         tgt = sd > 0 ? tableAt(0.55 + 0.25 * reach, ORR_TOP + 0.22 + 0.15 * reach, hs * 0.14) : tableAt(0.5, ORR_TOP + 0.12, hs * 0.2); }
@@ -1005,6 +1014,13 @@ function world(t) {
   handLight.intensity = (5 * (1 - 0.8 * day) + 0.4) * (lanternHeld ? 1 : 0.35);
   const handL = V3(); if (handBoneL) handBoneL.getWorldPosition(handL); else handL.copy(hand);
   carried.visible = false;
+  { const ph = phaseAt(t)[1], palmOf = (h, m) => (m ? h.clone().lerp(m.getWorldPosition(V3()), 0.7) : h.clone());
+    if (ph === 'pieces') { const pr = palmOf(hand, handMid), pl = palmOf(handL, handMidL), joined = t > 44.0;
+      pieceA.position.copy(pr).add(V3(0, 0.03, 0)); pieceA.lookAt(heroHead()); pieceB.position.copy(joined ? pr.clone().add(V3(0, 0.03, 0)) : pl.clone().add(V3(0, 0.02, 0))); pieceB.lookAt(heroHead());
+      if (t > 43.95 && t < 45.3) { const mid = pr.clone().lerp(pl, 0.5).add(V3(0, 0.04, 0)); spark.position.copy(mid); sparkLight.position.copy(mid); } }
+    else { const after = t > 48.8; pieceA.position.set(BENCH.x + 0.05, 0.99, BENCH.z + 0.4); pieceA.rotation.set(-Math.PI / 2, 0, 0);   // apart on the table before, joined after
+      pieceB.position.copy(pieceA.position).add(after ? V3(0, 0.012, 0) : V3(0.3, 0.0, 0.05)); pieceB.rotation.set(0, 0.6, 0); pieceA.visible = pieceB.visible = true; }
+    if (ph === 'pieces') pieceA.visible = pieceB.visible = true; }
   lensProp.visible = holdingLens; if (holdingLens) { const palm = handMid ? hand.clone().lerp(handMid.getWorldPosition(V3()), 0.75) : hand.clone().add(V3(0, 0.08, 0));   // the handle sits in his closed fist
     lensProp.position.copy(palm).add(V3(0, 0.15, 0)); lensProp.lookAt(heroHead()); }
   else lensProp.position.set(BENCH.x - 0.2, 0.975, BENCH.z + 0.25), lensProp.rotation.set(-Math.PI / 2, 0, 0.4), lensProp.visible = t > 160;
@@ -1121,7 +1137,7 @@ window.renderAt = (t, still) => {
   if (P.get('closeup')) { const h = heroHead(); cam.position.copy(h).add(heroFwd().multiplyScalar(1.1)).add(V3(0, 0.05, 0)); cam.lookAt(h.clone().add(V3(0, -0.15, 0))); cam.fov = 40; }
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (dof) { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.0002 : 0.00003; }
-  world(t); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.93);
+  world(t); composer.render(); return frameJpeg(renderer.domElement);
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS), BOOKS: BOOKS.length, TREES: TREES.length };
 // shadows: solids cast and receive; the terrain only receives
