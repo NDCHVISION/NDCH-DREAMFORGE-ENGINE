@@ -1,22 +1,22 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-040-anechoic-faces2",
+  "note": "034 ANECHOIC face stills round 2: one identical, more specific description for clips 1 and 5 so the same man reads in both; clip 1 framed from the collarbones up so no phone appears.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "NDCH_040_clip01_face_v2",
+      "takes": 4,
+      "prompt": "Close-up portrait framed from the collarbones up, in a near-black room: a man about thirty-two, racially ambiguous mixed heritage with warm light-brown skin, short black hair cropped close on the sides and slightly longer on top, thick straight dark eyebrows, dark brown eyes, a short trimmed black stubble beard along a strong jaw, a black merino crewneck. His face is lit cold bone-white from directly below, as if by a glowing screen held low and far out of frame, nothing below his collarbones visible. A thin warm gold rim light behind his head, and far behind him in the darkness one small soft out-of-focus point of warm gold light. Eyes looking down, calm and still. Photoreal 35mm film still, shallow depth of field, fine film grain, 9:16 vertical. No phone, no hands, no screen in frame. One man only. No lettering.",
+      "engine": "image-flux",
+      "width": 768,
+      "height": 1344
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "NDCH_040_clip05_walkout_v2",
+      "takes": 4,
+      "prompt": "Eye level, 50mm, framed from the chest up, inside a vast anechoic chamber whose walls are deep matte black sound-absorbing foam wedges in a strict grid: a man about thirty-two, racially ambiguous mixed heritage with warm light-brown skin, short black hair cropped close on the sides and slightly longer on top, thick straight dark eyebrows, dark brown eyes, a short trimmed black stubble beard along a strong jaw, a black merino crewneck, walking toward the camera along a narrow wire-mesh walkway, shoulders square, chin level, his face lit warm antique gold from an open doorway of light beside the camera, behind him the wedge corridor fading into darkness with one small gold point. Photoreal 35mm film still, shallow depth of field, fine film grain, 9:16 vertical. No hands in frame. One man only. No lettering.",
+      "engine": "image-flux",
+      "width": 768,
+      "height": 1344
     }
   ]
 }
