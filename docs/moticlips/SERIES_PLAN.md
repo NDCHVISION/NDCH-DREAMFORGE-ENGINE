@@ -67,4 +67,4 @@ Lines are working drafts; each is rewritten and measured against 001 when its br
 4. Motion: margins outpainted, depth, real image-to-video shots (prompts shown first), transitions from `TRANSITIONS.md`.
 5. Sound: bed from the Suno library (an unused take), foley, house narrator VO.
 6. QA: framing pass, contact sheet, loudness, loop seam, CRF 18 or better.
-7. Cover in the fixed chat, post kit in `posts/artifacts/`, schedule the night before.
+7. Cover in the fixed chat, post kit in `posts/artifacts/`, schedule as early as each platform allows (see `posts/README.md`).

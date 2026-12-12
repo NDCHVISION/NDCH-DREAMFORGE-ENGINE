@@ -26,7 +26,15 @@ npm run posts -- freq 001        # an NDCH FREQ track
 
 `status` is `draft`, `scheduled` or `posted`; update it as the reel goes out.
 
-**Schedule the night before (owner's rule, Dec 7, 2026).** Every post is set in each platform's own scheduler the evening before its date, never on the day: day-of posting doesn't happen. A slot that passes unscheduled moves to the next opening on the release calendar. Only the first comments wait for go-live.
+**Schedule as early as each platform allows (owner's rule, Dec 11, 2026; replaces "the night before" from Dec 7).** The moment a post is approved, set it in every platform scheduler whose window already reaches its date. Where the date is still past a window, the post goes in on the first day that window reaches it, with a real reminder set for that day; never leave a far-out post for the night before. Day-of posting still never happens. A slot that passes unscheduled moves to the next opening on the release calendar. Only the first comments wait for go-live.
+
+Native windows (the scheduler's own date picker is the final word; check it, and update this table when it disagrees):
+
+| Platform | How far ahead | Notes |
+| --- | --- | --- |
+| YouTube Studio | no practical limit | upload as Private with a publish time |
+| Meta Business Suite (Instagram, Facebook) | about 29 days for reels; Instagram's own app allows longer (sources disagree: 30 to 75 days) | |
+| TikTok Studio (desktop web) | 10 days (some 2026 accounts report 30) | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
 
 ## House format
 
