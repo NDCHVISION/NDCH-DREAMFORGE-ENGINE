@@ -1,22 +1,16 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-040-face-match",
+  "note": "034 ANECHOIC clip 1 rebuilt from the clip 5 man (approved walkout still, relit by a phone glow) so the loop joins the same face; prompt approved by the creator 2026-12-12.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "NDCH_040_clip01_face_match",
       "engine": "video-wan",
+      "image": "reels/express/stills/drafts/NDCH_040_clip01_face_match.jpg",
+      "prompt": "Close-up portrait of a man in a dark room, lit only from below by a cold phone glow, a small warm light blurred behind him. He holds still and breathes slowly, eyes fixed forward. The cold light under his face slowly fades and dies out, leaving his face sinking into darkness. Very slow, subtle camera push-in. No hand movement, no speaking, no phone visible, realistic, cinematic.",
+      "seconds": 5,
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
-    },
-    {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "width": 480,
+      "height": 832
     }
   ]
 }
