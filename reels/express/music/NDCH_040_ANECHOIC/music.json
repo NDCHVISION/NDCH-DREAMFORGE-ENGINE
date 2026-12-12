@@ -1,0 +1,54 @@
+{
+  "reel_id": "NDCH_040_ANECHOIC",
+  "recorded_at": "2026-12-12T07:27:48.092Z",
+  "run_id": "48945772673",
+  "source": "suno",
+  "suno_prompt": {
+    "style": "Dark psychedelic ambient instrumental, 56 BPM, C sharp minor. Opens immediately on a dry, close sub-bass heartbeat, two soft thumps per beat, in a dead room with no reverb at all, no intro build. Around 0:05 a single bowed glass-harmonica tone enters, close and dry. Around 0:15 the glass tones start to mirror themselves: each note returns as a reversed swell, then a second, then a third, layering into a slow shimmering canon. Around 0:25 everything drops to the heartbeat and one sustained low glass note. Around 0:30 a soft granular shimmer opens wide around the heartbeat, still dry at its centre. Around 0:37 the mirrors fall away and the glass resolves to the root. Ends on the heartbeat alone so it loops seamlessly. Intimate, hypnotic, grave, restrained.",
+    "exclude": "vocals, choir, humming, piano, cello, contrabass, duduk, bamboo flute, frame drums, tape organ, guitar, strings swell, synth pads, EDM, trap, lo-fi, drum kit, risers, braams, orchestral hits, bright, cheerful, epic trailer",
+    "title": "ANECHOIC - Finally Audible",
+    "instrumental": true,
+    "model": "v5"
+  },
+  "chosen": {
+    "file": "chosen.mp3",
+    "source_name": "anechoic_bed_a_take1",
+    "window_start_seconds": 0,
+    "window_end_seconds": 42.8,
+    "score": 0.731,
+    "confidence": 0.872,
+    "reasons": [
+      "Highest overall score: 0.731 across 4 evaluated tracks",
+      "Strong hook section — low, stable, sparse",
+      "Good build arc — positive slope with variation",
+      "Pivot section has identifiable dynamic event",
+      "Strong doctrine alignment — dark, mechanical, restrained",
+      "Hook score: 0.88",
+      "Build score: 1.00",
+      "Pivot score: 1.00",
+      "Möbius seam score: 0.65",
+      "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
+      "Best extraction window: 0.0s – 42.8s"
+    ]
+  },
+  "candidates": [
+    {
+      "name": "anechoic_bed_a_take2",
+      "rank": 2,
+      "best_window_start_seconds": 0,
+      "score": 0.685
+    },
+    {
+      "name": "anechoic_bed_b_take1",
+      "rank": 3,
+      "best_window_start_seconds": 2,
+      "score": 0.658
+    },
+    {
+      "name": "anechoic_bed_b_take2",
+      "rank": 4,
+      "best_window_start_seconds": 1,
+      "score": 0.528
+    }
+  ]
+}
