@@ -608,7 +608,7 @@ const winShafts = []; for (const s of [-1, 1]) for (const x of WIN_X) { const m 
 const MN = 900, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) { const inRot = i < 300; mSeed.push(inRot ? [(rnd() - 0.5) * 9, 0.3 + rnd() * 12, (rnd() - 0.5) * 9, rnd()] : [(rnd() - 0.5) * 34, 0.3 + rnd() * 5.5, (rnd() - 0.5) * 11, rnd()]); }
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
-const motesMat = new THREE.PointsMaterial({ color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+const motesMat = new THREE.PointsMaterial({ map: GLOW_TEX, color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
 const motes = new THREE.Points(mGeo, motesMat); motes.frustumCulled = false; scene.add(motes);
 // the final chorus: stars find each other. A thread of stars climbs the sky beyond the slit and closes into a ring
 // ("I follow the thread", "the pieces find each other"), a segment on each downbeat; one meteor crosses on "opens a sky".
