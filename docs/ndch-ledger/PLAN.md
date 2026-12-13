@@ -37,7 +37,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [x] First-comment reminders set for all 10
 - [ ] Pin ENTRY 001 and 002 after 002 posts (Dec 15)
 - [ ] Facebook cover through the ChatGPT 9.3+ loop
-- [ ] Comment and DM auto reply in style A voice
+- [x] DM auto reply on (Instagram and Messenger, first message): "You made it in. Most men scroll past their own numbers. You stopped. Start with ENTRY 001 on the grid and count honestly. Your message is in. 💪" (Dec 13)
 - [ ] ENTRY 011 to 015 (nothing queued after Dec 31)
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
