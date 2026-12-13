@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_040_ANECHOIC",
-  "recorded_at": "2026-12-13T00:55:40.866Z",
-  "run_id": "49046941691",
+  "recorded_at": "2026-12-13T01:20:57.756Z",
+  "run_id": "49049015351",
   "source": "suno",
   "suno_prompt": {
     "style": "Dark psychedelic ambient instrumental, 56 BPM, C sharp minor. Opens immediately on a dry, close sub-bass heartbeat, two soft thumps per beat, in a dead room with no reverb at all, no intro build. Around 0:05 a single bowed glass-harmonica tone enters, close and dry. Around 0:15 the glass tones start to mirror themselves: each note returns as a reversed swell, then a second, then a third, layering into a slow shimmering canon. Around 0:25 everything drops to the heartbeat and one sustained low glass note. Around 0:30 a soft granular shimmer opens wide around the heartbeat, still dry at its centre. Around 0:37 the mirrors fall away and the glass resolves to the root. Ends on the heartbeat alone so it loops seamlessly. Intimate, hypnotic, grave, restrained.",
@@ -14,11 +14,11 @@
     "file": "chosen.mp3",
     "source_name": "ANECHOIC_-_Finally_Audible_from_0m29",
     "window_start_seconds": 0,
-    "window_end_seconds": 43,
-    "score": 0.732,
+    "window_end_seconds": 43.5,
+    "score": 0.734,
     "confidence": 1,
     "reasons": [
-      "Highest overall score: 0.732 across 1 evaluated tracks",
+      "Highest overall score: 0.734 across 1 evaluated tracks",
       "Strong hook section — low, stable, sparse",
       "Good build arc — positive slope with variation",
       "Pivot section has identifiable dynamic event",
@@ -28,7 +28,7 @@
       "Pivot score: 0.88",
       "Möbius seam score: 0.66",
       "Doctrine alignment: 1.00 (cold, mechanical, restrained)",
-      "Best extraction window: 0.0s – 43.0s"
+      "Best extraction window: 0.0s – 43.5s"
     ]
   },
   "candidates": []
