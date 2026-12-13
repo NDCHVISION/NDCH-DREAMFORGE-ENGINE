@@ -1,5 +1,7 @@
 # NDCH Dreamforge Engine
 
+> Working on the B line? Its files are in a private repo; see [`docs/LIBRARY.md`](docs/LIBRARY.md).
+
 Generate and publish motivational Instagram reels via:
 
 - ElevenLabs (voiceover with word-level timestamps)
