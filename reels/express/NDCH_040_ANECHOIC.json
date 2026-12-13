@@ -475,11 +475,11 @@
   },
   "clip_grade": {
     "1": {
-      "look": "ndch_gold",
+      "saturation": 0.9,
+      "exposure": 0.35,
+      "contrast": 1.08,
       "grain": 0.6,
-      "sharpen": 0.55,
-      "vignette": true,
-      "exposure": 0.15
+      "vignette": true
     },
     "2": {
       "look": "ndch_gold",

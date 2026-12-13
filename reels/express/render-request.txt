@@ -4,4 +4,4 @@ r1
 
 1
 
-render note: clip 1 face match preset
+render note: clip 1 grade without the gold look
