@@ -30,19 +30,20 @@ function H0(x, z) {
   let y = FLOOR;
   for (const [a, b, ha, hb] of RIDGE) { const [d, t] = segDist(x, z, a, b); const crest = lerp(ha, hb, t); y = Math.max(y, FLOOR + (crest - FLOOR) * Math.exp(-Math.pow(d / 95, 1.35))); }
   // Huayna Picchu: the sugarloaf horn
-  { const d = Math.hypot(x - HUAYNA.x, z - HUAYNA.z); y = Math.max(y, 290 * Math.exp(-Math.pow(d / 105, 1.5)) + FLOOR * (1 - Math.exp(-Math.pow(d / 190, 2)))); }
+  { const d = Math.hypot(x - HUAYNA.x, z - HUAYNA.z); y = Math.max(y, 195 * Math.exp(-Math.pow(d / 130, 1.5)) + FLOOR * (1 - Math.exp(-Math.pow(d / 190, 2)))); }
   // Machu Picchu Mountain: the broad mass to the south
   { const d = Math.hypot(x - MPM.x, z - MPM.z); y = Math.max(y, -60 + 520 * Math.exp(-Math.pow(d / 170, 1.4))); }
   // far gorge walls (the Urubamba loops round the whole ridge)
   { const r = Math.hypot(x * 0.8, z * 0.55); y = Math.max(y, FLOOR + 900 * sstep(820, 1500, r)); }
   // rock and forest texture in the shape
-  y += (fbmj(x * 0.012, z * 0.012) - 0.5) * 70 * sstep(-300, 60, y) + (fbmj(x * 0.05 + 7, z * 0.05) - 0.5) * 10;
+  { const calm = 0.2 + 0.8 * sstep(90, 200, Math.hypot(x - HUAYNA.x, z - HUAYNA.z));   // Huayna Picchu's flanks are smoother so its stair can follow them
+    y += ((fbmj(x * 0.012, z * 0.012) - 0.5) * 70 * sstep(-300, 60, y) + (fbmj(x * 0.05 + 7, z * 0.05) - 0.5) * 10) * calm; }
   // the Sun Gate: a pass on the ridge (level shelf, the trail falling away from it to the citadel)
   { const GY0 = 92, gd = Math.hypot(x - GATE.x, z - GATE.z); const [d, t] = segDist(x, z, GATE, V3(46, 0, 64));
     const trailY = lerp(GY0, 0, Math.pow(t, 1.15)); y = lerp(y, trailY, sstep(26, 8, d) * sstep(-0.01, 0.06, t) ) ;
     const [d2] = segDist(x, z, V3(GATE.x * 1.18, 0, GATE.z * 1.18), GATE); y = lerp(y, GY0, sstep(22, 6, Math.min(gd, d2))); }
   // the citadel saddle: a level shelf
-  const sd = Math.hypot(x * 1.0, z * 0.75); y = lerp(y, 0, sstep(80, 38, sd));
+  const sd = Math.hypot(x * 1.0, z * 0.75); y = lerp(y, 0, sstep(95, 66, sd));   // the whole citadel (houses, doorways, the Intihuatana mound) stands on one level shelf
   return y;
 }
 // terraces: level treads stepping down the east flank (and a few down the west)
@@ -51,9 +52,14 @@ function terraceY(x, z) {
 const CARVE = new Map();   // 2 m grid -> list of route points [x, y, z]
 function carveRoute(pts) { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[2] - a[2]); for (let s = 0; s <= L; s += 0.5) { const k = s / L, p = [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
       const key = Math.round(p[0] / 2) + ',' + Math.round(p[2] / 2); if (!CARVE.has(key)) CARVE.set(key, []); CARVE.get(key).push(p); } } }
-function carved(x, z, y) { let best = 1e9, bs = 1e9, by = 0; const gx = Math.round(x / 2), gz = Math.round(z / 2);
-  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const L = CARVE.get((gx + i) + ',' + (gz + j)); if (!L) continue; for (const p of L) { const d = Math.hypot(x - p[0], z - p[2]), sc = d; if (sc < bs) { bs = sc; best = d; by = p[1]; } } }   // where the path doubles back above itself, take the strand at this height
-  if (best > 6) return y; return y > by ? lerp(by - 0.3, y, sstep(1.4, 6, best)) : lerp(by - 0.3, y, sstep(1.4, 3.5, best)); }
+let CAP = null;   // Huayna Picchu's top is levelled to its stair's last landing (set once the stair is laid)
+function carved(x, z, y) {
+  if (CAP) { const d = Math.hypot(x - CAP.x, z - CAP.z); if (d < 34) y = lerp(Math.min(y, CAP.y + 0.04 * d * d / 10), y, sstep(14, 34, d)); }
+  let best = 1e9, by = 0; const gx = Math.round(x / 2), gz = Math.round(z / 2);
+  for (let i = -8; i <= 8; i++) for (let j = -8; j <= 8; j++) { const L = CARVE.get((gx + i) + ',' + (gz + j)); if (!L) continue; for (const p of L) { const d = Math.hypot(x - p[0], z - p[2]); if (d < best) { best = d; by = p[1]; } } }
+  // the cut or fill beside the path slopes back at about 1 : 1.3, so a deep cut opens wide instead of a slot
+  if (best > 17) return y; const dep = Math.abs(y - (by - 0.3)), R = Math.max(y > by ? 6 : 3.5, 1.4 + 1.3 * dep);
+  return best > R ? y : lerp(by - 0.3, y, sstep(1.4, R, best)); }
 const CLR = new Map(); function clearPath(xz) { for (let i = 1; i < xz.length; i++) { const [a, b] = [xz[i - 1], xz[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = 0; s <= L; s += 1) { const x = lerp(a[0], b[0], s / L), z = lerp(a[1], b[1], s / L), k = Math.round(x / 2) + ',' + Math.round(z / 2); if (!CLR.has(k)) CLR.set(k, []); CLR.get(k).push([x, 0, z]); } } }
 const nearClear = (x, z, r) => { const gx = Math.round(x / 2), gz = Math.round(z / 2), n = Math.ceil(r / 2) + 1; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const L = CLR.get((gx + i) + ',' + (gz + j)); if (L) for (const p of L) if (Math.hypot(x - p[0], z - p[2]) < r) return true; } return false; };
 const nearRoute = (x, z, r) => { const gx = Math.round(x / 2), gz = Math.round(z / 2), n = Math.ceil(r / 2) + 1; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) { const L = CARVE.get((gx + i) + ',' + (gz + j)); if (L) for (const p of L) if (Math.hypot(x - p[0], z - p[2]) < r) return true; } return false; };
@@ -65,9 +71,62 @@ function meshY(x, z) { const t = terraceY(x, z); return t !== null ? Math.min(t 
 const HUAYNA_XZ = (() => { const pts = []; const turns = 7; for (let i = 0; i <= 140; i += 2) { const k = i / 140; const ang = Math.PI * 0.75 + Math.sin(k * Math.PI * turns) * 0.42;
     const r = lerp(170, 8, Math.pow(k, 0.9)); pts.push([HUAYNA.x + Math.sin(ang) * r * 0.9, HUAYNA.z + Math.cos(ang) * r * -1]); } return pts; })();
 const RIVER_XZ = (() => { const pts = []; for (let i = 0; i <= 60; i++) { const k = i / 60; pts.push([300 - 110 * k + Math.sin(k * 14) * 5, 60 + 40 * k + Math.cos(k * 11) * 6]); } return pts; })();
-const lay = (xz) => { const raw = xz.map(([x, z]) => [x, H0(x, z), z]); // keep it climbing: never drop, smooth the treads
-  for (let i = 1; i < raw.length; i++) raw[i][1] = Math.max(raw[i][1], raw[i - 1][1] + 0.05); for (let it = 0; it < 3; it++) for (let i = 1; i < raw.length - 1; i++) raw[i][1] = (raw[i - 1][1] + raw[i][1] * 2 + raw[i + 1][1]) / 4; return raw; };
-const HUAYNA_PTS = lay(HUAYNA_XZ), RIVER_PTS = lay(RIVER_XZ); carveRoute(HUAYNA_PTS); carveRoute(RIVER_PTS);
+// ---------------- stairs built from his feet ----------------
+// David's stair clip plants a foot every half cycle, 0.218 m up and 0.24 m on (measured from the clip: right toe at
+// phase 0, left at 0.5, root climbing 0.436 / 0.479 per cycle). So every flight here is built at exactly that rise and
+// run, and he starts each flight at phase 0 on its bottom tread: each tread sits under a planted foot. Between flights
+// he walks level landings. Riser k stands 0.04 m past his heel line so the heel lands on the tread, toes just short.
+const RISE = 0.218, RUN = 0.24, FSL = RISE / RUN, R_OFF = 0.04;
+class StairPath {
+  // xz: polyline; want(s): target height of the ground along it (the path climbs as needed to follow it)
+  // opts.flights: explicit [{ s0, n }] instead of the automatic layout; opts.y0 starting level
+  constructor(xz, want, opts = {}) {
+    const P = []; let acc = 0;
+    for (let i = 0; i < xz.length; i++) { if (i) acc += Math.hypot(xz[i][0] - xz[i - 1][0], xz[i][1] - xz[i - 1][1]); P.push([xz[i][0], xz[i][1], acc]); }
+    this.P = P; this.L = acc; const segs = []; let y = opts.y0 ?? want(0), s = 0, ls = 0;
+    if (opts.flights) { for (const f of opts.flights) { segs.push({ t: 'land', s0: ls, s1: f.s0, y0: y }); segs.push({ t: 'flight', s0: f.s0, s1: f.s0 + RUN * f.n, y0: y, n: f.n }); y += RISE * f.n; ls = f.s0 + RUN * f.n; } }
+    else while (s < this.L - 1.5) {
+      if (want(s + 0.7) - y > RISE * 1.6) { if (s - ls < 0.9 && segs.length) { s += 0.1; continue; }   // landings at least 0.9 m
+        let n = 0; while (s + RUN * (n + 1) < this.L - 1.2 && n < 64 && want(s + RUN * (n + 1)) - (y + RISE * n) > -0.12) n++; n = Math.max(n, 3);
+        segs.push({ t: 'land', s0: ls, s1: s, y0: y }); segs.push({ t: 'flight', s0: s, s1: s + RUN * n, y0: y, n }); y += RISE * n; s += RUN * n; ls = s; }
+      else s += 0.1; }
+    segs.push({ t: 'land', s0: ls, s1: this.L, y0: y }); this.segs = segs.filter((g) => g.s1 - g.s0 > 1e-4);
+    // time map: walk the landings at the walk clip's own pace, climb the flights at the stair clip's
+    let t = 0; for (const g of this.segs) { g.t0 = t; t += (g.s1 - g.s0) / (g.t === 'flight' ? 0.48 / 0.6 : 1.62 / 1.233); g.t1 = t; } this.T = t;
+  }
+  seg(s) { for (const g of this.segs) if (s <= g.s1) return g; return this.segs[this.segs.length - 1]; }
+  y(s) { const g = this.seg(s); return g.t === 'flight' ? g.y0 + FSL * clamp(s - g.s0, 0, RUN * g.n) : g.y0; }
+  // the stone surface under s (stepped on flights)
+  top(s) { const g = this.seg(s); if (g.t !== 'flight') return g.y0; const k = Math.floor((s - g.s0 - R_OFF) / RUN); return g.y0 + RISE * clamp(k, 0, g.n); }
+  xz(s) { s = clamp(s, 0, this.L); const P = this.P; let lo = 0, hi = P.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (P[m][2] <= s) lo = m; else hi = m; }
+    const a = P[lo], b = P[hi], k = (s - a[2]) / Math.max(1e-6, b[2] - a[2]); return [lerp(a[0], b[0], k), lerp(a[1], b[1], k)]; }
+  at(s) { const [x, z] = this.xz(s); return V3(x, this.y(s), z); }
+  heading(s) { const a = this.xz(s - 0.4), b = this.xz(s + 0.4); return Math.atan2(b[0] - a[0], b[1] - a[1]); }
+  sAt(t) { t = clamp(t, 0, this.T); for (const g of this.segs) if (t <= g.t1) return g.s0 + (g.s1 - g.s0) * (t - g.t0) / Math.max(1e-6, g.t1 - g.t0); return this.L; }
+  tAt(s) { const g = this.seg(s); return g.t0 + (g.t1 - g.t0) * (s - g.s0) / Math.max(1e-6, g.s1 - g.s0); }
+  // the ground under the path is cut to just below its stone so the treads and paving stand on it
+  carve() { const pts = []; for (let s = 0; s <= this.L; s += 0.5) { const [x, z] = this.xz(s); const g = this.seg(s); pts.push([x, (g.t === 'flight' ? this.y(s) - 0.62 : g.y0 - 0.45) + 0.3, z]); } carveRoute(pts); }   // deep enough that the ground's coarse triangles never poke up between the treads
+}
+const densify = (xz, step = 0.5) => { const o = [xz[0]]; for (let i = 1; i < xz.length; i++) { const [a, b] = [xz[i - 1], xz[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / step)); for (let j = 1; j <= n; j++) o.push([lerp(a[0], b[0], j / n), lerp(a[1], b[1], j / n)]); } return o; };
+const profileOf = (xz) => { const d = densify(xz), ys = d.map(([x, z]) => H0(x, z)); for (let it = 0; it < 6; it++) for (let i = 1; i < ys.length - 1; i++) ys[i] = (ys[i - 1] + 2 * ys[i] + ys[i + 1]) / 4;
+  const acc = [0]; for (let i = 1; i < d.length; i++) acc.push(acc[i - 1] + Math.hypot(d[i][0] - d[i - 1][0], d[i][1] - d[i - 1][1]));
+  return { xz: d, want: (s) => { let i = 0; while (i < acc.length - 1 && acc[i + 1] < s) i++; return ys[Math.min(i, ys.length - 1)]; } }; };
+const HP = profileOf(HUAYNA_XZ), RP = profileOf(RIVER_XZ);
+const P_HUAYNA = new StairPath(HP.xz, HP.want), P_RIVER = new StairPath(RP.xz, RP.want);
+// the Intihuatana mound: four rings 7 risers high; a flight against the south face of each ring, landings on the platforms
+const INTI = V3(-36, 0, -44), RING_H = 7 * RISE, INTI_TOP = 4 * RING_H, RING_R = (k) => 11 - k * 2.4;
+const P_INTI = new StairPath([[INTI.x, INTI.z + 15], [INTI.x, INTI.z + 1.4]], () => 0,
+  { y0: 0, flights: [0, 1, 2, 3].map((k) => ({ s0: (15 - (RING_R(k) + 0.5)) - (R_OFF + RUN * 7), n: 7 })) });
+P_HUAYNA.carve(); P_RIVER.carve(); { const e = P_HUAYNA.at(P_HUAYNA.L); CAP = { x: e.x, z: e.z, y: e.y - 0.3 }; }
+// the gate trail is cut level across its slope too (built before the visible ground, so what he walks on is what is drawn)
+class Route { constructor(pts) { this.c = new THREE.CatmullRomCurve3(pts.map((p) => V3(p[0], p[1], p[2])), false, 'centripetal', 0.5); this.L = this.c.getLength(); }
+  at(s) { return this.c.getPointAt(clamp01(s / this.L)); } heading(s) { const d = this.at(s + 0.6).sub(this.at(s - 0.6)); return Math.atan2(d.x, d.z); } }
+const groundRoute = (xz, lift = 0) => { const pts = []; for (let i = 1; i < xz.length; i++) { const [a, b] = [xz[i - 1], xz[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / 1.5));
+    for (let j = i === 1 ? 0 : 1; j <= n; j++) { const x = lerp(a[0], b[0], j / n), z = lerp(a[1], b[1], j / n); pts.push([x, surfY(x, z) + lift, z]); } } return new Route(pts); };
+const GATE_TRAIL_XZ = [[GATE.x - 4, GATE.z - 3], [150, 114], [124, 98], [98, 84], [72, 74], [46, 64]];
+const GATE_TRAIL_PTS = (() => { const g = groundRoute(GATE_TRAIL_XZ, 0); const pts = []; for (let d = 0; d <= g.L; d += 1) { const p = g.at(d); pts.push([p.x, H0(p.x, p.z), p.z]); }
+  for (let it = 0; it < 4; it++) for (let i = 1; i < pts.length - 1; i++) pts[i][1] = (pts[i - 1][1] + pts[i][1] * 2 + pts[i + 1][1]) / 4; return pts; })();
+carveRoute(GATE_TRAIL_PTS);
 
 // terrain: a coarse far sheet and a fine near sheet (citadel, terraces, Huayna Picchu, the gate ridge), coloured by slope
 function terrainMesh(cx, cz, sx, sz, nx, nz, sink = 0) {
@@ -88,14 +147,13 @@ terrMat.onBeforeCompile = (sh) => {   // world-space grain: rock strata, forest 
       float g = mix(.75 + .5 * n2, .8 + .4 * n1, smoothstep(.55, .85, up));
       float fine = fbm(vWP.xz * 2.2 + vWP.y) * .3 + .85; diffuseColor.rgb *= g * fine; }`); };
 terrMat.extensions = { derivatives: true };
-S.add(new THREE.Mesh(terrainMesh(0, 0, 2800, 2800, 360, 360, 2.0), terrMat));
-S.add(new THREE.Mesh(terrainMesh(40, -80, 520, 760, 400, 580), terrMat));
+{ const m = new THREE.Mesh(terrainMesh(0, 0, 2800, 2800, 360, 360, 2.0), terrMat); m.userData.ground = true; S.add(m); }
+{ const m = new THREE.Mesh(terrainMesh(50, -80, 560, 760, 430, 580), terrMat); m.userData.ground = true; S.add(m); }
 // terrace treads: level grass with a stone kerb, one per terrace
 for (let i = 1; i <= TERR.n; i++) { const x0 = TERR.x0 + TERR.step * (i - 1), y = -TERR.rise * i;
   const tr = new THREE.Mesh(new THREE.BoxGeometry(TERR.step, 2.5, TERR.z1 - TERR.z0 - 8), terrMat); tr.position.set(x0 + TERR.step / 2, y - 1.25, (TERR.z0 + TERR.z1) / 2);
-  const cg = tr.geometry; const cc = new Float32Array(cg.attributes.position.count * 3); for (let k = 0; k < cc.length; k += 3) { const r = 0.85 + 0.3 * Math.random(); cc[k] = 0.27 * r; cc[k + 1] = 0.45 * r; cc[k + 2] = 0.16 * r; } cg.setAttribute('color', new THREE.BufferAttribute(cc, 3)); S.add(tr); }
+  const cg = tr.geometry; const cc = new Float32Array(cg.attributes.position.count * 3); for (let k = 0; k < cc.length; k += 3) { const r = 0.85 + 0.3 * Math.random(); cc[k] = 0.27 * r; cc[k + 1] = 0.45 * r; cc[k + 2] = 0.16 * r; } cg.setAttribute('color', new THREE.BufferAttribute(cc, 3)); tr.userData.ground = true; S.add(tr); }
 
-const GATE_TRAIL_XZ = [[GATE.x - 4, GATE.z - 3], [150, 114], [124, 98], [98, 84], [72, 74], [46, 64]];
 clearPath(GATE_TRAIL_XZ); { const g = Math.atan2(-GATE.x, -GATE.z), fx = Math.sin(g), fz = Math.cos(g); clearPath([[GATE.x - fx * 30, GATE.z - fz * 30], [GATE.x + fx * 8, GATE.z + fz * 8]]); }
 // a tree crown: a cauliflower of lumps, not a ball
 const CROWN = (() => { const parts = []; const L = [[0, 0.15, 0, 0.72], [0.45, 0.0, 0.1, 0.55], [-0.4, 0.02, 0.2, 0.5], [0.05, 0.05, -0.45, 0.52], [0.1, 0.55, 0.05, 0.45], [-0.2, 0.35, -0.25, 0.4]];
@@ -151,18 +209,18 @@ for (let i = 0; i < NDOOR; i++) { const z = DOOR_Z0 - i * DOOR_DZ; doorway(DOOR_
 wall(DOOR_X - 3.25, DOOR_Z0 + 0.5, DOOR_X - 3.25, DOOR_Z0 - NDOOR * DOOR_DZ + 3, 0, 3.4, 0.8);
 wall(DOOR_X + 3.25, DOOR_Z0 + 0.5, DOOR_X + 3.25, DOOR_Z0 - NDOOR * DOOR_DZ + 3, 0, 3.0, 0.8);
 // houses
-const HOUSES = []; for (let i = 0; i < 22; i++) { const x = -60 + rnd() * 110, z = -55 + rnd() * 95; if (Math.abs(x - DOOR_X) < 9 && z < 26 && z > -14) continue; if (Math.hypot(x + 36, z + 44) < 18) continue;
+const HOUSES = []; for (let i = 0; i < 22; i++) { const x = -60 + rnd() * 110, z = -55 + rnd() * 95; if (Math.abs(x - DOOR_X) < 11 && z < 38 && z > -26) continue;   // keep the doorway walk clear if (Math.hypot(x + 36, z + 44) < 18 || Math.hypot(x, z * 0.75) > 58) continue;
   const w = 5 + rnd() * 5, d = 4 + rnd() * 4, h = 2.4 + rnd() * 1.4, r = Math.round(rnd() * 2) * Math.PI / 2 + (rnd() - 0.5) * 0.15; HOUSES.push([x, z, w, d, h, r]); }
 for (const [x, z, w, d, h, r] of HOUSES) { const c = Math.cos(r), s = Math.sin(r); const pt = (u, v) => [x + u * c + v * s, z - u * s + v * c];
   const [a, b, cc, dd] = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)];
   wall(a[0], a[1], b[0], b[1], 0, h, 0.7, [w * 0.4, w * 0.6, 2.0]); wall(b[0], b[1], cc[0], cc[1], 0, h + 1.6, 0.7); wall(cc[0], cc[1], dd[0], dd[1], 0, h, 0.7); wall(dd[0], dd[1], a[0], a[1], 0, h + 1.6, 0.7); }
-// Intihuatana: a stepped mound, the carved stone on top
-const INTI = V3(-36, 0, -44), INTI_TOP = 6.0;
-for (let k = 0; k < 4; k++) { const r = 11 - k * 2.4, y0 = k * 1.5; wall(INTI.x - r, INTI.z - r, INTI.x + r, INTI.z - r, y0, 1.5, 1.0); wall(INTI.x + r, INTI.z - r, INTI.x + r, INTI.z + r, y0, 1.5, 1.0);
-  wall(INTI.x + r, INTI.z + r, INTI.x - r, INTI.z + r, y0, 1.5, 1.0); wall(INTI.x - r, INTI.z + r, INTI.x - r, INTI.z - r, y0, 1.5, 1.0);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2 * r, 0.2, 2 * r), toon(0x6f9a4a)); top.position.set(INTI.x, y0 + 1.45, INTI.z); S.add(top); }
-{ const st = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 1.1), toon(0xc8c4b8, { map: granTex })); st.position.set(INTI.x, INTI_TOP + 0.5, INTI.z); S.add(st);
-  const post = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.42), toon(0xc8c4b8, { map: granTex })); post.position.set(INTI.x + 0.25, INTI_TOP + 1.4, INTI.z); post.rotation.y = 0.4; S.add(post); }
+// Intihuatana: a stepped mound of four rings, each exactly seven risers high, platforms flush with the ring tops
+for (let k = 0; k < 4; k++) { const r = RING_R(k), y0 = k * RING_H;
+  wall(INTI.x - r, INTI.z - r, INTI.x + r, INTI.z - r, y0, RING_H, 1.0); wall(INTI.x + r, INTI.z - r, INTI.x + r, INTI.z + r, y0, RING_H, 1.0);
+  wall(INTI.x + r, INTI.z + r, INTI.x - r, INTI.z + r, y0, RING_H, 1.0); wall(INTI.x - r, INTI.z + r, INTI.x - r, INTI.z - r, y0, RING_H, 1.0);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2 * r - 0.98, 0.2, 2 * r - 0.98), toon(0x6f9a4a)); top.position.set(INTI.x, y0 + RING_H - 0.1, INTI.z); top.userData.ground = true; S.add(top); }
+{ const st = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 1.1), toon(0xc8c4b8, { map: granTex })); st.position.set(INTI.x, INTI_TOP + 0.5, INTI.z - 0.6); st.userData.ground = true; S.add(st);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.85, 0.42), toon(0xc8c4b8, { map: granTex })); post.position.set(INTI.x + 0.25, INTI_TOP + 1.4, INTI.z - 0.6); post.rotation.y = 0.4; S.add(post); }
 // terrace retaining walls: one course-built wall per tread edge, grass on top (from the terrain)
 for (let i = 1; i <= TERR.n; i++) { const x = TERR.x0 + TERR.step * (i - 1); wall(x, TERR.z0 + 4, x, TERR.z1 - 4, -TERR.rise * i, TERR.rise + 0.25, 0.8); }
 // the Sun Gate: a stone gatehouse on the ridge, its trapezoid opening facing the citadel
@@ -171,41 +229,26 @@ doorway(GATE.x, GATE.z, GROT, GY - 0.4, { w0: 2.4, w1: 1.8, h: 3.4, wall: 9, hh:
 { const ux = Math.cos(GROT), uz = -Math.sin(GROT); for (const s of [-1, 1]) wall(GATE.x + ux * s * 4.5, GATE.z + uz * s * 4.5, GATE.x + ux * s * 9, GATE.z + uz * s * 9, GY - 0.6, 3.2, 1.2, null, surfY); }
 
 // ---------------- stairs and routes ----------------
-class Route { constructor(pts) { this.c = new THREE.CatmullRomCurve3(pts.map((p) => V3(p[0], p[1], p[2])), false, 'centripetal', 0.5); this.L = this.c.getLength(); }
-  at(s) { return this.c.getPointAt(clamp01(s / this.L)); } heading(s) { const d = this.at(s + 0.6).sub(this.at(s - 0.6)); return Math.atan2(d.x, d.z); } }
-// a route that hugs the ground from xz points, lifted by `lift`
-const groundRoute = (xz, lift = 0) => { const pts = []; for (let i = 1; i < xz.length; i++) { const [a, b] = [xz[i - 1], xz[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / 1.5));
-    for (let j = i === 1 ? 0 : 1; j <= n; j++) { const x = lerp(a[0], b[0], j / n), z = lerp(a[1], b[1], j / n); pts.push([x, surfY(x, z) + lift, z]); } } return new Route(pts); };
-// granite steps laid along a route: each step a few blocks wide
-function stairOn(R, w = 1.6, run = 0.42) { for (let s = 0; s < R.L; s += run) { const p = R.at(s), h = R.heading(s); const g = surfY(p.x, p.z), hh = clamp(p.y - g + 0.3, 0.22, 0.5);
-    const ux = Math.cos(h), uz = -Math.sin(h); let o = -w / 2; while (o < w / 2 - 0.05) { const bw = Math.min(w / 2 - o, 0.3 + rnd() * 0.35); const m = o + bw / 2;
-      block(p.x + ux * m, p.y - hh / 2, p.z + uz * m, bw - 0.03, hh, run + 0.02, h + Math.PI / 2 * 0); o += bw; } } }
-
-// Huayna Picchu stair: switchbacks up the south face, from the saddle to the summit
-const R_HUAYNA = new Route(HUAYNA_PTS.map((p) => [p[0], p[1] + 0.02, p[2]]));
-const SUMMIT = R_HUAYNA.at(R_HUAYNA.L);
-stairOn(R_HUAYNA, 1.2, 0.4);
-for (let d = 3; d < R_HUAYNA.L - 6; d += 2.6) { const p = R_HUAYNA.at(d), h = R_HUAYNA.heading(d), lx = Math.cos(h), lz = -Math.sin(h);
-  const up = H0(p.x + lx * 3, p.z + lz * 3) > H0(p.x - lx * 3, p.z - lz * 3) ? 1 : -1; const a = [p.x + lx * up * 1.0, p.z + lz * up * 1.0], b = [a[0] + Math.sin(h) * 2.6, a[1] + Math.cos(h) * 2.6];
-  wall(a[0], a[1], b[0], b[1], p.y - 0.3, 0.9 + rnd() * 0.5, 0.6, null, (x, z) => p.y - 0.3 + Math.hypot(x - a[0], z - a[1]) / 2.6 * (R_HUAYNA.at(d + 2.6).y - p.y)); }
-// the river stair (night): up the steep east flank below the Sun Gate ridge
-const R_RIVER = new Route(RIVER_PTS.map((p) => [p[0], p[1] + 0.02, p[2]]));
-stairOn(R_RIVER, 1.5, 0.42);
-// along the river stair: retaining walls on the uphill side
-for (let s = 4; s < R_RIVER.L - 4; s += 3.1) { const p = R_RIVER.at(s), h = R_RIVER.heading(s), lx = Math.cos(h), lz = -Math.sin(h); const a = [p.x + lx * 1.3, p.z + lz * 1.3];
-  const b = [a[0] + Math.sin(h) * 3, a[1] + Math.cos(h) * 3]; a[0] += lx * 0.4; a[1] += lz * 0.4; b[0] += lx * 0.4; b[1] += lz * 0.4; wall(a[0], a[1], b[0], b[1], p.y - 0.6, 1.4 + rnd() * 0.8, 0.8, null, (x, z) => p.y - 0.6 + (Math.hypot(x - a[0], z - a[1]) / 3) * 1.2); }
-// the gate trail down to the citadel, the terrace run, the dusk path
-// the trail is cut level across the slope like the stairs (dense, smoothed, carved), so both feet land on it
-const GATE_TRAIL_PTS = (() => { const g = groundRoute(GATE_TRAIL_XZ, 0); const pts = []; for (let d = 0; d <= g.L; d += 1) { const p = g.at(d); pts.push([p.x, H0(p.x, p.z), p.z]); }
-  for (let it = 0; it < 4; it++) for (let i = 1; i < pts.length - 1; i++) pts[i][1] = (pts[i - 1][1] + pts[i][1] * 2 + pts[i + 1][1]) / 4; return pts; })();
-carveRoute(GATE_TRAIL_PTS);
+// lay a StairPath in stone: a tread under every planted foot on the flights, paving on the landings
+function buildStair(P, w, wallSide = 0) {
+  const across = (s, y, depth, hgt) => { const [x, z] = P.xz(s), h = P.heading(s), ux = Math.cos(h), uz = -Math.sin(h); let o = -w / 2;
+    while (o < w / 2 - 0.05) { const bw = Math.min(w / 2 - o, 0.32 + rnd() * 0.4); const m = o + bw / 2; block(x + ux * m, y - hgt / 2, z + uz * m, bw - 0.025, hgt, depth, h); o += bw; } };
+  P.segs.forEach((g, gi) => {
+    if (g.t === 'flight') for (let k = 1; k < g.n; k++) { const sA = g.s0 + R_OFF + RUN * k, top = g.y0 + RISE * k, bottom = P.y(sA + RUN) - 0.85; across(sA + RUN / 2, top, RUN + 0.012, top - bottom); }
+    else { const prev = P.segs[gi - 1], next = P.segs[gi + 1]; const sA = prev ? prev.s0 + R_OFF + RUN * prev.n : 0, sB = next ? next.s0 + R_OFF + RUN : P.L;
+      for (let sx = sA; sx < sB - 0.05;) { const len = Math.min(sB - sx, 0.55 + rnd() * 0.35); across(sx + len / 2, g.y0, len - 0.02, 0.6); sx += len; } } });
+  // a low retaining wall on the uphill side, set back clear of his arms
+  if (wallSide) for (let sx = 2; sx < P.L - 3; sx += 2.6) { const [x, z] = P.xz(sx), h = P.heading(sx), lx = Math.cos(h), lz = -Math.sin(h);
+    const up = H0(x + lx * 3, z + lz * 3) > H0(x - lx * 3, z - lz * 3) ? 1 : -1, off = w / 2 + 0.75;
+    const [x2, z2] = P.xz(sx + 2.6); const a = [x + lx * up * off, z + lz * up * off], b = [x2 + lx * up * off, z2 + lz * up * off];
+    const y0 = P.y(sx) - 0.35, y1 = P.y(sx + 2.6) - 0.35; if (surfY(a[0], a[1]) < y0 + 0.3 || surfY(b[0], b[1]) < y1 + 0.3) continue;   // only where the bank it holds is really there
+    wall(a[0], a[1], b[0], b[1], y0, 1.0 + rnd() * 0.5, 0.6, null, (px, pz) => lerp(y0, y1, clamp01(Math.hypot(px - a[0], pz - a[1]) / 2.6))); } }
+buildStair(P_HUAYNA, 1.3, 1); buildStair(P_RIVER, 1.4, 1); buildStair(P_INTI, 1.6, 0);
+const SUMMIT = P_HUAYNA.at(P_HUAYNA.L);
 const R_GATE_TRAIL = new Route(GATE_TRAIL_PTS.map((p) => [p[0], p[1] - 0.28, p[2]]));
 const R_TERRACE = (i) => { const x = TERR.x0 + TERR.step * (i - 0.5); return new Route([[x, -TERR.rise * i + 0.02, TERR.z1 - 8], [x, -TERR.rise * i + 0.02, TERR.z0 + 8]]); };
 const R_DOORS = new Route([[DOOR_X, 0.02, DOOR_Z0 + 8], [DOOR_X, 0.02, DOOR_Z0 - NDOOR * DOOR_DZ - 4]]);
-const R_INTI = new Route([[INTI.x + 14, 0.02, INTI.z + 14], [INTI.x + 9, 1.5, INTI.z + 9], [INTI.x + 5, 3.0, INTI.z + 5], [INTI.x + 2.2, INTI_TOP, INTI.z + 2.2]]);
-stairOn(R_INTI, 2.0, 0.45);
 
-const HUAYNA_GRID = new Set(); for (let d = 0; d < R_HUAYNA.L; d += 1) { const p = R_HUAYNA.at(d); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) HUAYNA_GRID.add((Math.round(p.x / 3) + i) + ',' + (Math.round(p.z / 3) + j)); }
 // a dense jungle coat on Huayna Picchu and the slopes round the citadel: small crowns packed tight
 { const N = 55000, im = new THREE.InstancedMesh(CROWN, toon(0xffffff), N); im.material.userData.outlineParameters = { thickness: 0.001 };
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color(); let n = 0, tries = 0;
@@ -223,7 +266,7 @@ const HUAYNA_GRID = new Set(); for (let d = 0; d < R_HUAYNA.L; d += 1) { const p
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
   BLOCKS.forEach(([x, y, z, w, h, d, r, tint], i) => { q.setFromAxisAngle(V3(0, 1, 0), r); m4.compose(V3(x, y, z), q, V3(w, h, d)); im.setMatrixAt(i, m4);
     col.setRGB(tint * (0.98 + rnd() * 0.04), tint * 0.97, tint * (0.9 + rnd() * 0.05)); im.setColorAt(i, col); });
-  im.instanceColor.needsUpdate = true; S.add(im); }
+  im.instanceColor.needsUpdate = true; im.userData.ground = true; S.add(im); window.__blocks = im; }
 
 // ---------------- llamas (grazing on the terraces) ----------------
 const LLAMAS = [];
@@ -232,7 +275,7 @@ const LLAMAS = [];
     for (const [lx, lz] of [[-0.35, -0.15], [-0.35, 0.15], [0.35, -0.15], [0.35, 0.15]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.8, 5), body.material); l.position.set(lx, 0.45, lz); g.add(l); }
     const neck = new THREE.Group(); neck.position.set(0.5, 1.1, 0); const nk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.8, 6), body.material); nk.position.y = 0.38; neck.add(nk);
     const hd = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.18), body.material); hd.position.set(0.12, 0.8, 0); neck.add(hd); g.add(neck); g.userData = { neck, ph: rnd() * 6 };
-    const ti = 2 + (i % 4) * 2, x = TERR.x0 + TERR.step * (ti - 0.5) + (rnd() - 0.5) * 1.5, z = -40 + rnd() * 80; g.position.set(x, -TERR.rise * ti, z); g.rotation.y = rnd() * 6; S.add(g); LLAMAS.push(g); } }
+    const ti = 10 + (i % 3), x = TERR.x0 + TERR.step * (ti - 0.5) + (rnd() - 0.5) * 1.5, z = -50 + i * 13; /* only on the lower terraces, which none of his routes use */ g.position.set(x, -TERR.rise * ti, z); g.rotation.y = rnd() * 6; S.add(g); LLAMAS.push(g); } }
 
 // ---------------- sky, cloud sea, river ----------------
 const SKY_U = { uT: { value: 0 }, uSun: { value: V3(0, 1, 0) }, uZen: { value: new THREE.Color() }, uHor: { value: new THREE.Color() }, uSunCol: { value: new THREE.Color() }, uStar: { value: 0 }, uMoon: { value: V3(-0.4, 0.5, 0.7).normalize() }, uMoonK: { value: 0 } };
@@ -285,7 +328,7 @@ const MN = 160, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
 const mist = new THREE.Points(mGeo, new THREE.PointsMaterial({ map: soft, size: 18, color: 0xc8d0e0, transparent: true, opacity: 0.0, depthWrite: false, fog: false })); mist.frustumCulled = false; S.add(mist);
 // gold frequency rings (the drop): flat rings that roll out from his feet on the beat
-const RING_N = 6, rings = []; for (let i = 0; i < RING_N; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.96, 1.0, 96), noOutline(new THREE.MeshBasicMaterial({ color: 0xffc860, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })));
+const RING_N = 4, rings = []; for (let i = 0; i < RING_N; i++) { const r = new THREE.Mesh(new THREE.RingGeometry(0.86, 1.0, 128), noOutline(new THREE.MeshBasicMaterial({ color: 0xffc860, transparent: true, opacity: 0, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })));
   r.rotation.x = -Math.PI / 2; S.add(r); rings.push(r); }
 
 // ---------------- time of day ----------------

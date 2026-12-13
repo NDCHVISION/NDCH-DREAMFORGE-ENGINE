@@ -6,7 +6,9 @@ FLAT=/home/claude/ndch-dreamforge-engine/assets/brand/flat
 # cream mark over the bright passages (ridge, dawn lake, sunrise, dawn outro), gold elsewhere; 80% opacity, top-right corner
 BRIGHT="between(t,59.27,245.36)"
 MARK="[1:v]format=rgba,colorchannelmixer=aa=0.8[g];[2:v]format=rgba,colorchannelmixer=aa=0.8[c]"
-[ -s plate_raw.mp4 ] || ffmpeg -y -v error -framerate 24 -i final/f_%05d.jpg -c:v libx264 -preset medium -crf 11 -pix_fmt yuv420p plate_raw.mp4
+[ -s plate_raw.mp4 ] || ffmpeg -y -v error -framerate 24 -i final/f_%05d.jpg -c:v libx264 -preset medium -crf 14 -pix_fmt yuv420p plate_raw.mp4
+# the frames are in plate_raw now; free their space (the disk is tight)
+[ -s plate_raw.mp4 ] && rm -rf final
 ffmpeg -y -v error -i plate_raw.mp4 -i $FLAT/ndch_mark_flat_gold_96.png -i $FLAT/ndch_mark_flat_cream_96.png -filter_complex "$MARK;
  [0:v][g]overlay=x=W-w-54:y=200:enable='not($BRIGHT)'[a];[a][c]overlay=x=W-w-54:y=200:enable='$BRIGHT',format=yuv420p[v]" \
  -map "[v]" -c:v libx264 -preset medium -crf 17 -r 24 plate_v.mp4
@@ -16,3 +18,4 @@ ffmpeg -y -v error -i plate_raw.mp4 -i $FLAT/ndch_mark_flat_gold_96.png -i $FLAT
  [b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0[p];[p][g]overlay=x=W-w-48:y=40:enable='not($BRIGHT)'[q];[q][c]overlay=x=W-w-48:y=40:enable='$BRIGHT',format=yuv420p[v]" \
  -map "[v]" -c:v libx264 -preset medium -crf 17 -r 24 plate_h.mp4
 ls -la plate_v.mp4 plate_h.mp4
+[ -s plate_v.mp4 ] && [ -s plate_h.mp4 ] && rm -f plate_raw.mp4

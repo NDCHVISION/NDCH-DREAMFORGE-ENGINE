@@ -1,10 +1,10 @@
 {
   "scene": "machu.html",
-  "sha256": "07b3d0d86984ffe06ae62070980880a0802b5deb30bc0b543e0c147e7c2af265",
+  "sha256": "6b34149b7998e044fd9d3f3db0632e598a2fc0bfbb9e4804c0f33cb20b3d6e67",
   "pass": true,
-  "when": "2026-12-12T09:47:53.669Z",
-  "height": 1.73,
-  "maxSnapM": 0.301,
+  "when": "2026-12-13T01:56:01.819Z",
+  "height": 1.88,
+  "maxSnapM": 0.331,
   "checks": {
     "Q1": [],
     "Q2": [],

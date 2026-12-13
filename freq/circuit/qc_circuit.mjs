@@ -8,7 +8,8 @@
 // Checks (the numbers are the rules, not suggestions):
 //   Q1 load      the scene loads with no page errors and exposes window.QC
 //   Q2 scale     the hero is a real person's height (QC.height, default 1.6-2.0 m); Mixamo comes in centimetres
-//   Q3 footing   his feet sit on what he stands on: lowest foot bone 0.0-0.30 m above his root, every sample; a scene that
+//   Q3 footing   his feet sit on what he stands on: lowest foot bone (ankle, or toe joint when he is up on his toes)
+//                0.0-0.30 m above his root, every sample; a scene that
 //                exposes QC.ground(x, z, y) (the surface plus ankle height) is measured against that instead (-0.05 to 0.30 m)
 //   Q4 snaps     no bone moves more than 0.35 m between frames at 24 fps inside a shot (cuts excepted): no pose pops,
 //                no facing flips, no teleports, no skipped poses
@@ -38,6 +39,7 @@ const res = await pg.evaluate(() => {
   const bones = []; QC.hero.traverse((o) => { if (o.isBone) bones.push(o); });
   const find = (re) => bones.find((o) => re.test(o.name));
   const hips = find(/Hips$/), head = find(/Head$/), feet = [find(/LeftFoot$/), find(/RightFoot$/)].filter(Boolean);
+  const toes = [find(/LeftToeBase$/), find(/RightToeBase$/)].filter(Boolean);   // a foot up on its toes is still on the stone (stair climbing)
   const isCut = (a, c) => QC.shots.some((s) => s.cut && s.t0 > a && s.t0 <= c);
   const out = { height: 0, footing: [], snaps: [], solids: [], maxSnap: 0 };
   // Q2 scale (bind pose bounding box at the first moment of his day)
@@ -52,7 +54,8 @@ const res = await pg.evaluate(() => {
     if (prev && !isCut(prevT, t)) { let m = 0, wi = 0; cur.forEach((p, i) => { const d = p.distanceTo(prev[i]); if (d > m) { m = d; wi = i; } });
       out.maxSnap = Math.max(out.maxSnap, m); if (m > 0.35) out.snaps.push(`${t.toFixed(3)}s ${m.toFixed(2)} m (${bones[wi].name})`); }
     if (f % 6 === 0) { let foot, what = 'root';
-      if (QC.ground) { what = 'ground'; foot = Math.min(...feet.map((o) => { const p = o.getWorldPosition(V()); return p.y - QC.ground(p.x, p.z, p.y); })); }   // scenes with stairs and slopes: feet against what they stand on
+      if (QC.ground) { what = 'ground'; foot = Math.min(...feet.map((o) => { const p = o.getWorldPosition(V()); return p.y - QC.ground(p.x, p.z, p.y); }),
+          ...toes.map((o) => { const p = o.getWorldPosition(V()); return p.y - (QC.ground(p.x, p.z, p.y) - 0.076); })); }   // the toe joint sits 0.024 m above the sole (measured on the stair clip), the ankle ~0.10   // scenes with stairs and slopes: feet against what they stand on
       else foot = Math.min(...feet.map((o) => o.getWorldPosition(V()).y)) - QC.hero.position.y;
       if (foot < (QC.ground ? -0.05 : 0) || foot > 0.3) out.footing.push(`${t.toFixed(2)}s foot ${foot.toFixed(2)} m from ${what}`); }
     const hp = hips.getWorldPosition(V());
