@@ -1,7 +1,7 @@
 // REALMS photoreal: full render on this PC's graphics card, then encode with the song.
 // Run by RUN_RENDER.bat as `node render_pc.mjs <job>` (001, 003). Safe to stop and start again: frames already on disk are skipped.
 import http from 'node:http';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { join, extname, dirname } from 'node:path';
@@ -31,24 +31,41 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 const srv = http.createServer((req, res) => { const p = join(HERE, decodeURIComponent(req.url.split('?')[0]));
   if (!p.startsWith(HERE) || !existsSync(p) || statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[extname(p)] || 'application/octet-stream' }); res.end(readFileSync(p)); }).listen(PORT);
-const LARGS = { args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11', '--enable-gpu-rasterization'] };
-// the PC's own Google Chrome first (no download); Playwright's bundled Chromium only if Chrome is missing
-const b = await chromium.launch({ ...LARGS, channel: 'chrome' }).catch(() => chromium.launch({ ...LARGS, channel: 'msedge' })).catch(() => chromium.launch(LARGS));
-const pg = await b.newPage({ viewport: { width: W, height: H } });
-pg.on('pageerror', (e) => console.log('ERR', e.message));
-await pg.goto(`http://127.0.0.1:${PORT}/${JOB.scene}?w=${W}&h=${H}&ss=${SS}`);   // ss=2: drawn at 2160x3840 and scaled down
-await pg.waitForFunction(() => window.READY === true, null, { timeout: 600000 });
-const gl = await pg.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c && c.getExtension('WEBGL_debug_renderer_info'); return e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unknown'; });
+// GPU check before any frame is written: a launch whose WebGL comes up broken renders pure black frames (seen Dec 12 after a reboot).
+// Try launch setups in turn; keep the first whose test frame of a lit moment is not black. Everything goes to render_log.txt too.
+const LOG = join(HERE, 'render_log.txt'); const log = (...a) => { const l = a.join(' '); console.log(l); try { appendFileSync(LOG, `${new Date().toISOString()} ${l}\n`); } catch {} };
+const SETUPS = [['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=d3d11', '--enable-gpu-rasterization'], ['--ignore-gpu-blocklist', '--use-angle=default'], ['--ignore-gpu-blocklist', '--use-angle=gl'], []];
+const CHANNELS = ['chrome', 'msedge', undefined];
+const lumaOf = (pg, url) => pg.evaluate((u) => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 64; c.height = 114; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 64, 114);
+  const d = x.getImageData(0, 0, 64, 114).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; ok(s / (d.length / 4)); }; im.onerror = () => ok(-1); im.src = u; }), url);
+let b = null, pg = null, gl = 'unknown';
+outer: for (const args of SETUPS) for (const channel of CHANNELS) {
+  const tag = `${channel || 'bundled chromium'} [${args.join(' ') || 'no flags'}]`;
+  try { b = await chromium.launch({ args, ...(channel ? { channel } : {}) }); } catch { continue; }
+  try { pg = await b.newPage({ viewport: { width: W, height: H } }); pg.on('pageerror', (e) => console.log('ERR', e.message));
+    const hasGL = await pg.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); return !!c && !c.isContextLost(); });
+    if (!hasGL) { log(`GPU check ${tag}: no WebGL2, skipped`); throw new Error('no webgl2'); }
+    await pg.goto(`http://127.0.0.1:${PORT}/${JOB.scene}?w=${W}&h=${H}&ss=${SS}`);   // ss=2: drawn at 2160x3840 and scaled down
+    await pg.waitForFunction(() => window.READY === true, null, { timeout: 300000 });
+    gl = await pg.evaluate(() => { const c = document.createElement('canvas').getContext('webgl2'); const e = c && c.getExtension('WEBGL_debug_renderer_info'); return e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'no webgl2'; });
+    const m = await pg.evaluate(() => window.META), tt = (m.START + m.END) / 2;
+    const L = await lumaOf(pg, await pg.evaluate((t) => window.renderAt(t), tt));
+    log(`GPU check ${tag}: ${gl}, test frame brightness ${L.toFixed(1)}/255`);
+    if (L > 12) { log(`using ${tag}`); break outer; }
+  } catch (e) { log(`GPU check ${tag} failed: ${e.message.split('\n')[0]}`); }
+  await b.close().catch(() => {}); b = null; pg = null; }
+if (!pg) { log('STOPPED: every browser setup rendered black frames. Nothing was written. Restart the PC (or update the graphics driver) and run again.'); srv.close(); process.exit(7); }
 console.log(`REALMS ${process.argv[2] || '001'}  graphics:`, gl); if (/swiftshader|llvmpipe|basic render/i.test(gl)) console.log('NOTE: software rendering (no GPU). It will work, just slowly.');
 const meta = await pg.evaluate(() => window.META);
 const f0 = Math.round(meta.START * FPS), f1 = Math.round(meta.END * FPS), total = f1 - f0;
 const name = (f) => join(FRAMES, `f_${String(f).padStart(5, '0')}.jpg`);
-const LIMIT = +process.env.LIMIT || Infinity;
-let done = 0; for (let f = f0; f < f1; f++) if (existsSync(name(f)) && statSync(name(f)).size > 10000) done++;
+const LIMIT = +process.env.LIMIT || Infinity, GOOD = 30000;   // a real frame is 100-800 KB; a black one about 13 KB, so tiny files are rendered again
+let done = 0; for (let f = f0; f < f1; f++) if (existsSync(name(f)) && statSync(name(f)).size > GOOD) done++;
 console.log(`frames: ${total} total, ${done} already rendered`);
-const t0 = Date.now(); let n = 0;
-for (let f = f0; f < f1 && n < LIMIT; f++) { if (existsSync(name(f)) && statSync(name(f)).size > 10000) continue;
-  const url = await pg.evaluate((t) => window.renderAt(t), f / FPS); writeFileSync(name(f), Buffer.from(url.split(',')[1], 'base64')); n++; done++;
+const t0 = Date.now(); let n = 0, dark = 0;
+for (let f = f0; f < f1 && n < LIMIT; f++) { if (existsSync(name(f)) && statSync(name(f)).size > GOOD) continue;
+  const url = await pg.evaluate((t) => window.renderAt(t), f / FPS); const buf = Buffer.from(url.split(',')[1], 'base64'); writeFileSync(name(f), buf); n++; done++;
+  dark = buf.length < GOOD ? dark + 1 : 0; if (dark >= 240) { log(`STOPPED at frame ${f}: 10 s of black frames in a row, the GPU has stopped drawing. Run again to resume.`); await b.close(); srv.close(); process.exit(8); }
   if (n % 48 === 0) { const per = (Date.now() - t0) / 1000 / n, left = (total - done) * per;
     console.log(`${done}/${total} frames (${(100 * done / total).toFixed(1)}%), ${per.toFixed(2)} s/frame, about ${(left / 3600).toFixed(1)} h left`); } }
 await b.close(); srv.close();
