@@ -10,7 +10,7 @@ metadata:
 
 The hub's own quality gate, run before every PR. Changes reach `main` only by PR, reviewed by a second session and merged by the owner; this report goes in the PR description so the reviewer starts from evidence.
 
-This checks code. It does not replace the release checks on renders (`npm run freq:qc`, `npm run realms:qc`, `npm run v2:qc`, `CIRCUIT_QUALITY.md`). Run those on the exact upload file when a PR ships a render.
+This checks code. It does not replace the release checks on renders (`npm run freq:qc`, `npm run realms:qc`, `npm run v2:qc`, `CIRCUIT_QUALITY.md`). Run those on the exact upload file when a PR ships a render. Then run `gemini-review` (DIRECTION.md rule 36) on the same file and put its verdict and cost in the PR.
 
 ## Phases
 

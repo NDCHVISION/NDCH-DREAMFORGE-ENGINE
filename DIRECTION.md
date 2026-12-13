@@ -164,3 +164,13 @@ so a reel is cut like a heartbeat, not a slope.
    jaws snapping shut to black, then the story starts), and a camera that holds tight then falls and
    lands on the line's last word. For a story reel the cold open is a flash of the peril to come,
    never the resolution, and the end card dissolves back into it so the loop still closes.
+
+## Rule 36: a second pair of eyes that watches and listens
+
+Owner asked 2026-12-13. Claude builds renders in code but cannot watch them with their sound. Before
+any render is published, run the `gemini-review` skill (`npm run review:gemini`, or the **Gemini review**
+workflow) on the exact upload file, after the kind's machine gates pass. Gemini 4 Neon grades it against
+these rules with timestamped findings; Claude triages each one (fixed, or rejected with the rule that
+overrides it), re-renders and re-reviews. The loop stops at PASS or after 3 rounds, and the owner gets the
+render with any open findings. Commit `reviews/<SLUG>/round-<N>.json` and `.md` with the render's PR.
+Gemini never overrides a hub rule, the concept or the owner's approval.
