@@ -124,7 +124,10 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1400, 48, 24), new THREE.Sha
       // stars wheel round the pole through the night
       float ang = uHours * .2618; vec3 sp = vec3(d.x*cos(ang)-d.y*sin(ang), d.x*sin(ang)+d.y*cos(ang), d.z);
       vec2 su = vec2(atan(sp.z, sp.x)*60., asin(clamp(sp.y,-1.,1.))*60.);
-      float st = step(.9975, h(floor(su))) * (1. - day) * smoothstep(.0, .25, up) * (1. - uCloud * .9);
+      // a star is a small soft point inside its 1-degree cell (a whole lit cell read as a white diamond on the PC GPU); the cell hash avoids sin() so every GPU picks the same cells
+      vec2 cs = floor(su); vec3 p3 = fract(vec3(cs.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); float hs = fract((p3.x + p3.y) * p3.z);
+      vec3 p4 = fract(vec3(cs.yxy + 17.) * .1031); p4 += dot(p4, p4.yzx + 33.33); vec2 off = vec2(fract((p4.x + p4.y) * p4.z), fract((p4.y + p4.z) * p4.x)) - .5;
+      float st = step(.9975, hs) * smoothstep(.07, .02, length(fract(su) - .5 - off * .6)) * smoothstep(.4, .05, day) * smoothstep(.0, .25, up) * (1. - uCloud * .9);
       c += vec3(.9,.9,1.) * st * 1.4;
       // cloud deck
       vec2 cp = d.xz / max(d.y + .12, .05) * .9 + vec2(uT * .01, uT * .004);
