@@ -3158,7 +3158,6 @@ The frequencies change what you tell yourself.
 005 | I PRIORITIZE MYSELF
 Putting yourself first is how you keep showing up for everyone else.
 
-—
 NDCH FREQ · 005 · I Prioritize Myself
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3186,7 +3185,8 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Putting yourself first is how you keep showing up for everyone else.
 
-—
+This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
+
 NDCH FREQ · 005
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3206,7 +3206,7 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ```text
 FREQ 005| I PRIORITIZE MYSELF
 
-Putting yourself first is how you keep showing up for everyone else. 🎧
+Putting yourself first is how you keep showing up for everyone else. Full track on YouTube: search NDCH FREQ 005. 🎧
 
 #NDCH #NDCHFREQ #affirmations #selfworth #dailyaffirmations
 ```
@@ -3236,6 +3236,8 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Putting yourself first is how you keep showing up for everyone else.
 
+This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
+
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.
@@ -3252,7 +3254,7 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ### Alt text
 
 ```text
-A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title I PRIORITIZE MYSELF, NDCH FREQ 005. The picture pushes in slowly and the gold breathes brighter while one line repeats: I prioritize myself.
+An animated figure in black silhouette climbs the stone stairways and terraces of Machu Picchu from night to dawn, through cloud forest and past the Sun Gate, while gold lines of light run across the ridges. The caption repeats: I prioritize myself.
 ```
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
