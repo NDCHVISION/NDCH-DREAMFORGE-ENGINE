@@ -49,5 +49,12 @@ on the calm night). The full list with times is the `SHOTS` array in the scene.
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q6) with the keeper rig
 - [x] Audio master
 - [x] Review stills sent to the owner (Dec 14)
-- [ ] PC render (`RUN_RENDER.bat`, job 002, supersampled ss=2)
+- [x] PC render (`RUN_RENDER.bat`, job 002, ss=2): Dec 14, 7.0 h, 7,752 frames, 62 Mbps master
+- [x] Release checks on the master: -14.0 LUFS, peak -1.7 dBFS, 1080x1920 24 fps, 323.04 s. Two defects found by
+      blackdetect and fixed in the scene: 0.5 s of black at 1:14.6 (the stair's last turn goes dark under the floor:
+      the hatch shot now cuts in at 1:14.3) and 0.4 s at 4:07.3 (the final-chorus crane passed behind the lantern:
+      redesigned, up at him on the gallery then up and out). Redrawn with `PATCH_002.bat` (patch mode in render_pc)
+      and spliced, not a full re-render.
+- [x] Cuts (`run/cuts.sh`): _vertical_youtube 16.2 Mbps -14.0 LUFS; _short 53.2 s -13.1; _cut3m 171.9 s -13.6; _hook 28.7 s -13.0; all peaks <= -1.6 dBFS
+- [x] Covers in the REALMS template from the render (`run/covers.mjs`): assets/covers/REALMS_002_SOVEREIGN_photoreal_{vertical,horizontal}.jpg
 - [ ] Gemini review (rule 36), release checks, cuts (youtube/vertical/short/cut3m/hook), covers in the REALMS template, schedule Wed Dec 23
