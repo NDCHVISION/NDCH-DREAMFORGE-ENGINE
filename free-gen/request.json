@@ -1,36 +1,36 @@
 {
-  "id": "pulled-back-pose-2",
-  "note": "PULLED BACK pose-guided round 2: 2:3 output size; 01 PULL again from its pose plate with the ridge, chasm and storm pushed; 02 HOLD as a close-up edit of the round 1 01 anchor (same man); 04 RELEASE from its pose plate.",
+  "id": "pulled-back-pose-3",
+  "note": "PULLED BACK pose round 3: the poses from rounds 1-2 are right, the worlds are not. 01 and 04: keep the archer, replace the setting with the brief's ridge and chasm. 02 HOLD: a tight crop of the 01 anchor, refined in place so the face and hand stay his.",
   "jobs": [
     {
-      "name": "pp2_01_pull",
+      "name": "pp3_01_pull_world",
       "engine": "image-edit",
       "model": "Qwen/Qwen-Image-Edit-2509",
       "takes": 2,
       "width": 1056,
       "height": 1584,
-      "image": "art/pulled-back/pose/plate_01_pull.png",
-      "prompt": "Turn this rough grey clay mannequin sketch into a cinematic photoreal photograph, keeping the exact pose, proportions, hand positions, bow shape, string lines and arrow position. Low camera. The mannequin becomes a brown-skinned, bearded, lean and powerful archer with a short haircut, no hood, in dark leather and wrapped cloth with a crimson sash and a black cloak ripping sideways in a gale. His left arm is straight toward the target gripping a black horn composite recurve bow with gold inlay, drawn to full so the limbs bend deep. His right hand is anchored under his jaw with three fingers hooked on the bowstring, one above the arrow and two below; the taut string touches the tip of his nose and runs in a sharp V to both bow tips. The black arrow with bone-white fletching starts at his fingers under the jaw and rests on top of his bow hand. He stands on the edge of a black basalt ridge with thin glowing gold veins, a deep chasm falling away behind him, at storm dusk: charcoal and ember sky, heavy rain in slanting streaks, one break of gold light on the horizon. Grounded, strong, focused. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
+      "image": "art/pulled-back/pose/pp2_01_pull_take2.png",
+      "prompt": "Keep the archer, his pose, his hands, the bow, the string and the arrow exactly as they are. Replace only the setting: he kneels on the edge of a black basalt ridge with thin glowing gold veins in the rock, a deep chasm falling away beside him into mist, at storm dusk. Charcoal and ember sky with one break of gold light on the horizon, heavy rain in slanting streaks, wind tearing his cloak. Wet rock, rain on his skin and leather. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
     },
     {
-      "name": "pp2_02_hold",
+      "name": "pp3_02_hold_refine",
       "engine": "image-edit",
       "model": "Qwen/Qwen-Image-Edit-2509",
       "takes": 2,
       "width": 1056,
       "height": 1584,
-      "image": "art/pulled-back/pose/pp1_01_pull_anchor.png",
-      "prompt": "Change the camera to an extreme close-up of this same man's face in exact side profile, facing right, framed from the top of his head to his collarbone. Keep his face, skin, beard, haircut and clothing identical. He is at full draw and anchor: the taut bowstring is a straight vertical line touching the tip of his nose, his lips and his chin; his right hand is tucked under his jaw with three fingers hooked on the string, one above the arrow and two below; the black arrow with bone-white fletching runs from his fingers beside his cheek out of frame to the right. Rain on his brow and beard, breath fogging in the cold, eyes narrowed and locked forward. Dark storm background, soft and out of focus, with a warm gold rim light along his profile and the string. Dark, gritty cinematic photorealism. No text, letters, logo or watermark."
+      "image": "art/pulled-back/pose/plate_02_hold_crop.png",
+      "prompt": "Keep this exact framing, the same man, his face, beard, haircut, clothing and the position of his hand, the string and the arrow. Render it as a sharp, high-detail cinematic photograph, not an illustration. Correct the drawing hand: three fingers hooked around the bowstring just under his jaw, one finger above the arrow's nock and two below, the back of the hand toward the camera, thumb relaxed; the taut string touches the tip of his nose and his lips. Add cold rain beading on his brow and beard, faint breath fog, a dark out-of-focus storm behind him and a warm gold rim light along his face and the string. Eyes narrowed and locked forward. No text, letters, logo or watermark."
     },
     {
-      "name": "pp2_04_release",
+      "name": "pp3_04_release_world",
       "engine": "image-edit",
       "model": "Qwen/Qwen-Image-Edit-2509",
       "takes": 2,
       "width": 1056,
       "height": 1584,
-      "image": "art/pulled-back/pose/plate_04_release.png",
-      "prompt": "Turn this rough grey clay mannequin sketch into a photoreal high-speed photograph, keeping the exact pose, proportions, arm positions and bow position. The mannequin becomes a brown-skinned, bearded, lean and powerful archer with a short haircut, no hood, in dark leather and wrapped cloth with a crimson sash and a black cloak whipping in a gale. The instant after release: the bowstring has snapped forward and is straight, the black horn composite recurve bow with gold inlay rolls forward in his open, relaxed left hand, his right hand has flown back past his ear with the fingers open, and the black arrow with bone-white fletching has just left the bow, visibly flexing in a slight S curve, with rain blown outward in a ring from the string. Black basalt ridge with thin gold veins above a chasm, storm dusk, heavy rain frozen mid-air, one break of gold light on the horizon. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
+      "image": "art/pulled-back/pose/pp2_04_release_take1.png",
+      "prompt": "Keep the archer's pose, his arms, the bow and the arrow exactly as they are. Make him a real person photographed with a high-speed camera: real skin, real leather and cloth, nothing plastic or toy-like. The string has snapped forward and is straight, the bow rolls forward in his open left hand, his right hand is flung back past his ear with the fingers open, the black arrow flies clear of the bow flexing in a slight S curve, and rain is blown outward in a ring from the string. Replace the setting: the edge of a black basalt ridge with thin glowing gold veins above a deep misty chasm at storm dusk, charcoal and ember sky, one break of gold light on the horizon, rain frozen mid-air. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
     }
   ]
 }
