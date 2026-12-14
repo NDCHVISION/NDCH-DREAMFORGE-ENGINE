@@ -23,8 +23,11 @@ const JOBS = {
 const JOB = JOBS[process.argv[2] || '001']; if (!JOB) { console.error('unknown job', process.argv[2]); process.exit(2); }
 const W = 1080, H = 1920, FPS = 24, PORT = 8766, SS = +(process.env.SS || 2);
 const FINAL = join(JOB.out, JOB.final), AUDIO = join(JOB.out, JOB.audio);
-if (existsSync(FINAL) && statSync(FINAL).size > 1e6) { console.log('already finished:', FINAL); process.exit(0); }
-const FRAMES = join(HERE, JOB.frames); mkdirSync(FRAMES, { recursive: true });
+// PATCH="74-76.5,245.5-259": redraw only these stretches (seconds) after a scene fix, each to its own silent clip
+// (<final>_patch_<from>-<to>.mp4) for splicing into the finished master. The full video is left alone.
+const PATCH = (process.env.PATCH || '').split(',').filter(Boolean).map((r) => r.split('-').map(Number));
+if (!PATCH.length && existsSync(FINAL) && statSync(FINAL).size > 1e6) { console.log('already finished:', FINAL); process.exit(0); }
+const FRAMES = join(HERE, JOB.frames + (PATCH.length ? '_patch' : '')); mkdirSync(FRAMES, { recursive: true });
 // the hub's pre-render gate: only a scene that passed qc_circuit.mjs as it is now renders full size
 const qcFile = join(HERE, 'qc', JOB.scene.replace('.html', '.qc.json'));
 const qc = existsSync(qcFile) ? JSON.parse(readFileSync(qcFile, 'utf8')) : { pass: false };
@@ -60,13 +63,15 @@ outer: for (const args of SETUPS) for (const channel of CHANNELS) {
 if (!pg) { log('STOPPED: every browser setup rendered black frames. Nothing was written. Restart the PC (or update the graphics driver) and run again.'); srv.close(); process.exit(7); }
 console.log(`REALMS ${process.argv[2] || '001'}  graphics:`, gl); if (/swiftshader|llvmpipe|basic render/i.test(gl)) console.log('NOTE: software rendering (no GPU). It will work, just slowly.');
 const meta = await pg.evaluate(() => window.META);
-const f0 = Math.round(meta.START * FPS), f1 = Math.round(meta.END * FPS), total = f1 - f0;
+const f0 = Math.round(meta.START * FPS), f1 = Math.round(meta.END * FPS);
+const inPatch = (f) => !PATCH.length || PATCH.some(([a, b]) => f >= Math.round(a * FPS) && f < Math.round(b * FPS));
+let total = 0; for (let f = f0; f < f1; f++) if (inPatch(f)) total++;
 const name = (f) => join(FRAMES, `f_${String(f).padStart(5, '0')}.jpg`);
 const LIMIT = +process.env.LIMIT || Infinity, GOOD = 30000;   // a real frame is 100-800 KB; a black one about 13 KB, so tiny files are rendered again
-let done = 0; for (let f = f0; f < f1; f++) if (existsSync(name(f)) && statSync(name(f)).size > GOOD) done++;
+let done = 0; for (let f = f0; f < f1; f++) if (inPatch(f) && existsSync(name(f)) && statSync(name(f)).size > GOOD) done++;
 console.log(`frames: ${total} total, ${done} already rendered`);
 const t0 = Date.now(); let n = 0, dark = 0;
-for (let f = f0; f < f1 && n < LIMIT; f++) { if (existsSync(name(f)) && statSync(name(f)).size > GOOD) continue;
+for (let f = f0; f < f1 && n < LIMIT; f++) { if (!inPatch(f) || (existsSync(name(f)) && statSync(name(f)).size > GOOD)) continue;
   const url = await pg.evaluate((t) => window.renderAt(t), f / FPS); const buf = Buffer.from(url.split(',')[1], 'base64'); writeFileSync(name(f), buf); n++; done++;
   dark = buf.length < GOOD ? dark + 1 : 0; if (dark >= 240) { log(`STOPPED at frame ${f}: 10 s of black frames in a row, the GPU has stopped drawing. Run again to resume.`); await b.close(); srv.close(); process.exit(8); }
   if (n % 48 === 0) { const per = (Date.now() - t0) / 1000 / n, left = (total - done) * per;
@@ -74,6 +79,11 @@ for (let f = f0; f < f1 && n < LIMIT; f++) { if (existsSync(name(f)) && statSync
 await b.close(); srv.close();
 if (n >= LIMIT) { console.log('LIMIT reached (test run)'); process.exit(0); }
 console.log('all frames rendered; encoding');
+if (PATCH.length) { for (const [a, b] of PATCH) { const fa = Math.round(a * FPS), out = FINAL.replace(/\.mp4$/, `_patch_${a}-${b}.mp4`);
+    const r = spawnSync('ffmpeg', ['-y', '-framerate', String(FPS), '-start_number', String(fa), '-i', join(FRAMES, 'f_%05d.jpg'), '-frames:v', String(Math.round(b * FPS) - fa),
+      '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], { stdio: 'inherit' });
+    if (r.status !== 0) { console.error('ffmpeg failed'); process.exit(6); } console.log('PATCH DONE:', out); }
+  rmSync(FRAMES, { recursive: true, force: true }); process.exit(0); }
 const missing = []; for (let f = f0; f < f1; f++) if (!existsSync(name(f))) missing.push(f); if (missing.length) { console.error('missing frames:', missing.slice(0, 10)); process.exit(4); }
 if (!existsSync(AUDIO)) { console.error('song not found:', AUDIO); process.exit(5); }
 const audioArgs = JOB.audioCopy ? ['-c:a', 'copy'] : ['-c:a', 'aac', '-b:a', '320k', '-ar', '48000'];

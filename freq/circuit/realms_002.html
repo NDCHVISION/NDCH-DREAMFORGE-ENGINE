@@ -950,9 +950,9 @@ const SHOTS = [
   S('door', 58.0, 62.6, 'cont', (t) => ({ p: above(at(hero.position, -2.3, 0.7, 1.75)), l: polar(DOOR_AZ, 3.2, G + 2.0), fov: 50 }), 2),   // over his shoulder as the door gives onto the dark stair
   S('stair_up', 62.6, 68.8, 'dip', (t) => { const k = K(t, 62.6, 68.8);   // "Breathe in, slow": straight up the spiral, his lantern climbing it
     return { p: polar(DOOR_AZ + 0.2, 1.0, STAIR_Y0 + 0.5), l: polar(DOOR_AZ + 0.2, 0.75, STAIR_Y0 + 6), fov: lerp(74, 66, k) }; }),
-  S('stair_follow', 68.8, 75.1, 'flash', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+  S('stair_follow', 68.8, 74.3, 'flash', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
     return { p: polar(a, 2.05, STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 1.0), l: heroHead(), fov: 62 }; }),
-  S('hatch', 75.1, 83.0, 'flare', (t) => { const k = K(t, 75.1, 83.0);   // he rises through the hatch and the lamp catches (chorus 1)
+  S('hatch', 74.3, 83.0, 'flare', (t) => { const k = K(t, 74.3, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
     return { p: polar(HATCH_AZ + 1.1, 2.0, lerp(0.3, 0.9, k)), l: heroHead().add(V3(0, -0.15, 0)), fov: 66 }; }),
   S('gallery_out', 83.0, 92.6, 'cont', (t) => { const k = K(t, 83.0, 92.6);
     return { p: polar(HG + lerp(0.55, -0.15, k), lerp(5.4, 6.0, k), lerp(2.3, 2.9, k)), l: heroHead(), fov: 46 }; }, 2.5),
@@ -986,9 +986,10 @@ const SHOTS = [
     return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; }, 2.5),
   S('walk_round', T_B, T_FC, 'cont', (t) => { const u = t - T_B;   // the build: him walking round the lens
     return { p: polar(Math.PI + 0.12 - 0.08 * ease(u / 12), lerp(4.1, 3.6, ease(u / 12)), 1.55), l: V3(0, 1.25, 0), fov: lerp(52, 46, ease(u / (T_FC - T_B))) }; }),
-  S('rise', T_FC, 258.0, 'flare', (t) => { const k = K(t, T_FC, 258.0), ha = 0.35;   // final chorus: the lamp lifts, crane up and out to the moon
-    const ma = Math.atan2(MOON_DIR.x, MOON_DIR.z);
-    return { p: polar(lerp(ha - 0.2, ha - 0.62, k), lerp(2.4, 24, k), lerp(1.9, 15, k)), l: polar(lerp(ma, ha, k), lerp(30, 6, k), lerp(4, -3, k)), fov: lerp(48, 40, k) }; }),
+  S('rise', T_FC, 258.0, 'flare', (t) => { const k = K(t, T_FC, 258.0), ha = 0.35;   // final chorus: the lamp lifts; low on the gallery up at him, then a crane up and out over the headland
+    // (the first cut craned toward the moon, which sits behind the lantern from his side of the gallery: 0.5 s of dark tower at 4:07, render check Dec 14)
+    return { p: polar(lerp(ha + 0.38, ha + 0.12, k), lerp(4.6, 24, Math.pow(k, 0.8)), lerp(1.3, 15, Math.pow(k, 1.4))),
+      l: heroHead().lerp(V3(0, 1.2, 0), ease(Math.min(1, k * 1.6))), fov: lerp(50, 42, k) }; }),
   S('rail_close', 258.0, 269.0, 'wipe', (t) => ({ p: polar(0.35 + 0.3, 4.2, 1.8), l: heroHead(), fov: 42 })),   // "Quiet hands and a steady mind"
   S('ship_round', 269.0, T_OUT, 'flash', (t) => { const k = K(t, 269.0, T_OUT); const sp = shipPos(t);   // down on the water: the ship rounds the point under the light
     const away = sp.clone().setY(0).normalize(), side = V3(away.z, 0, -away.x);
