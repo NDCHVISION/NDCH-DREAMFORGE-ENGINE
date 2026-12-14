@@ -1,6 +1,6 @@
 # NDCH LEDGER
 
-Instagram carousel page in the money discipline niche for men. Account: [@ndch.ledger](https://www.instagram.com/ndch.ledger/). Facebook Page: NDCH Ledger (Creator), linked in Meta Business Suite under the "NDCH LEDGER | Money Discipline" portfolio.
+Instagram carousel page in the money discipline niche, for a broad audience (Jan 2027 on; 001 to 010 were written for men). Account: [@ndch.ledger](https://www.instagram.com/ndch.ledger/). Facebook Page: NDCH Ledger (Creator), linked in Meta Business Suite under the "NDCH LEDGER | Money Discipline" portfolio.
 
 Full copy, research and post kits live in the Claude doc "Money Discipline Page: Names and First 5 Carousels" (https://claude.ai/artifact/J1Q3D1odAmoGCFb92w6CQu). This file is the status board any assistant can read.
 
@@ -9,7 +9,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - NDCH logo on every hook slide and cover. No em dashes. No heart emojis, 💪 only.
 - Hashtags on every post, a landmark location tag, and the first comment within a minute of going live.
 - Dark, gritty, grounded voice. No hype, no income claims, no fake scarcity, no posting-cadence promises.
-- Diverse casting, grounded men, no posing.
+- Diverse casting (women and men), grounded, no posing. Every close slide says Education, not financial advice.
 - Posting slots come from `docs/POSTING_TIMES.md`. Schedule as early as possible.
 
 ## Post system
@@ -38,7 +38,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [ ] Pin ENTRY 001 and 002 after 002 posts (Dec 15)
 - [ ] Facebook cover through the ChatGPT 9.3+ loop
 - [x] DM auto reply on (Instagram and Messenger, first message): "You made it in. Most men scroll past their own numbers. You stopped. Start with ENTRY 001 on the grid and count honestly. Your message is in. 💪" (Dec 13)
-- [ ] ENTRY 011 to 015 (nothing queued after Dec 31)
+- [x] ENTRY 011 to 015, the Level series (LEVEL 01 beginner to LEVEL 05 advanced), researched, sharpened in ChatGPT, rendered (`kit/render_slides_v3.js`), scheduled through Supermetrics (Dec 13). First comments post through Supermetrics; location tags added by hand in the app.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
 ## Schedule (Instagram only, CT)
@@ -55,3 +55,10 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 | 008 | TWO MEN | Same paycheck, different December | Mon Dec 28, 7:00 PM |
 | 009 | MATH | One Christmas, $1,223, 7+ years | Wed Dec 30, 12:00 PM |
 | 010 | AUDIT | 6 numbers to know before midnight | Thu Dec 31, 9:00 AM |
+| 011 | LIST | L01: 6 money moves nobody taught you at 18 | Sat Jan 2, 9:00 PM |
+| 012 | MATH | L02: Your money doubles in 185 years | Mon Jan 4, 7:00 PM |
+| 013 | TWO PEOPLE | L03: Same job, same pay, different retirements | Wed Jan 6, 12:00 PM |
+| 014 | AUDIT | L04: A small fee, a $101,744 difference | Sat Jan 9, 9:00 PM |
+| 015 | LEDGER LINE | L05: 6 money rules beyond the basics | Tue Jan 12, 7:00 PM |
+
+011 to 015 are scheduled in Supermetrics (scheduled_id 103640 to 103644), not Business Suite. Slide JPEGs in `slides/` are the public media URLs; delete after Jan 12.
