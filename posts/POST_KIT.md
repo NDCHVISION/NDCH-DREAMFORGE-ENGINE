@@ -87,6 +87,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -4058,6 +4062,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
+| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Dec 30, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
@@ -4515,6 +4520,140 @@ Full song: REALMS 002 | SOVEREIGN on YouTube. Where are you holding your ground 
 
 ```text
 A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.
+```
+
+## REALMS 003 · INFINITE MIND
+
+Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
+
+Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m.
+
+Binaural bed: protocol Lucid Commander · base 340 Hz moved to the song's key, right = base + 14.5 Hz · 14.5 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
+
+Covers: `assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg`, `assets/covers/REALMS_003_INFINITE_MIND_horizontal.jpg`
+
+Location tag: `Radcliffe Camera, Oxford` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Radcliffe Camera` → `University of Oxford` → `Oxford, England`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A round, domed library built for reading and thinking: the same drum of shelves under a dome that the video climbs through.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #InfiniteMind
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Infinite mind, infinite mind,
+every answer opens a sky.
+
+A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+
+REALMS · 003. A song for each realm of a life.
+
+NDCH REALMS · 003 · INFINITE MIND · Every Answer Opens a Sky
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #InfiniteMind #EveryAnswerOpensASky #Curiosity #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+What question are you chasing right now? Put it here. 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+Infinite mind, infinite mind,
+every answer opens a sky.
+
+Nobody hands you the map. Ask, test it, say it out loud, make it yours. 💪
+
+Full song on YouTube: REALMS 003 | INFINITE MIND.
+
+REALMS · 003. A song for each realm of a life.
+
+NDCH REALMS · 003 · INFINITE MIND
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
+
+#NDCH #NDCHRealms #InfiniteMind #binauralbeats #curiosity
+```
+
+**First comment (pin it)**
+
+```text
+What question are you chasing right now? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 003| INFINITE MIND
+
+Every answer opens a sky 🎧
+
+#NDCHRealms #InfiniteMind #binauralbeats #curiosity
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question are you chasing right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Infinite mind, infinite mind, every answer opens a sky.
+
+A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+
+Full song on YouTube: REALMS 003 | INFINITE MIND.
+
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #InfiniteMind
+```
+
+**First comment**
+
+```text
+What question are you chasing right now? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A round stone library at night. A man climbs a spiral stair past shelves of books, fits two brass pieces together at a table, turns a crank that opens the dome, and looks up through a telescope at a constellation. NDCH REALMS 003, INFINITE MIND.
 ```
 
 ## REALMS 004 · GENESIS
