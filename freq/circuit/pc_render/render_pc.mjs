@@ -1,5 +1,5 @@
 // REALMS photoreal: full render on this PC's graphics card, then encode with the song.
-// Run by RUN_RENDER.bat as `node render_pc.mjs <job>` (001, 003). Safe to stop and start again: frames already on disk are skipped.
+// Run by RUN_RENDER.bat as `node render_pc.mjs <job>` (001, 002, 003). Safe to stop and start again: frames already on disk are skipped.
 import http from 'node:http';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync, appendFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,6 +13,9 @@ const JOBS = {
   '001': { scene: 'realms_001.html', frames: 'frames', out: join(REL, '001_ABUNDANCE'),
     audio: 'REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_youtube.mp4', audioCopy: true,
     final: 'REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical.mp4' },
+  '002': { scene: 'realms_002.html', frames: 'frames_002', out: join(REL, '002_SOVEREIGN'),
+    audio: 'REALMS_002_SOVEREIGN_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural.wav', audioCopy: false,
+    final: 'REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical.mp4' },
   '003': { scene: 'realms_003.html', frames: 'frames_003', out: join(REL, '003_INFINITE_MIND'),
     audio: 'REALMS_003_INFINITE_MIND_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural.wav', audioCopy: false,
     final: 'REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_vertical.mp4' },
