@@ -11,4 +11,4 @@ All three locked in ChatGPT at 9.3+ (Finance 9.4, Tech 9.46, Luxury 9.46). 2560 
 Template: `kit/make_banner.py` composites a ChatGPT background (`kit/*_bg.png`, no text), the channel's current profile logo and the tagline (Anton, gold). To change only the words, rerun it with a new tagline.
 
 - [x] Banners made and scored
-- [ ] Uploaded in YouTube Studio (Customize channel > Branding > Banner image) for each channel
+- [x] Uploaded and live on all three channels (verified Dec 13, 11:55 PM CT)
