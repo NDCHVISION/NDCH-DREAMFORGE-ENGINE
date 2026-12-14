@@ -55,10 +55,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 15, 7:00 AM CT | Facebook | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 7:00 AM CT | TikTok | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
-| Wed, Dec 16, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 17, 7:00 AM CT | TikTok | ARTIFACT 003 · RESONANCE | draft |
 | Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
 | Fri, Dec 18, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -74,10 +70,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
-| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
@@ -87,6 +83,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -4056,8 +4056,8 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
-| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Fastnet Lighthouse |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
+| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 30, 7:00 AM CT | Fastnet Lighthouse |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Tower of Hercules |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
@@ -4219,9 +4219,9 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 ## REALMS 002B · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
+Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
 
-Note: Planned for Wed Dec 23, 7:00 AM CT, the REALMS slot one week after 002 (one realm a week). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Planned for Wed Dec 30, 7:00 AM CT, one week after the rebuilt 002 (calendar moved a week by the owner 2026-12-13). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002B <song>`, then `npm run freq:qc -- 002B --full … --short …`)
 
@@ -4368,9 +4368,9 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 16, 7:00 AM CT · Instagram: Wed, Dec 16, 7:00 AM CT · TikTok: Wed, Dec 16, 7:00 AM CT · Facebook: Wed, Dec 16, 7:00 AM CT
+Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
 
-Note: ON HOLD (owner, 2026-12-12): the v2 render is NOT approved and will not be released; 002 is to be rebuilt in the new REALMS style like 002B (CIRCUIT scene, reference pics, HyperFrames, directed camera). Do not schedule or upload the v2 files. New release date pending the owner's decision (proposed Wed Dec 23, with 002B Dec 30 and 003 Jan 6). Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: ON HOLD (owner, 2026-12-12): the v2 render is NOT approved and will not be released; 002 is to be rebuilt in the new REALMS style like 002B (CIRCUIT scene, reference pics, HyperFrames, directed camera). Do not schedule or upload the v2 files. Releases Wed Dec 23, 7:00 AM CT, once the rebuild is rendered, checked and approved (owner set the calendar 2026-12-13: 002 Dec 23, 002B Dec 30, 003 Jan 6). The v2 file names below are placeholders for the rebuild's files. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
