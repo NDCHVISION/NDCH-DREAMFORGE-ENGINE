@@ -120,8 +120,11 @@ def main():
                     if eng == "image-edit":
                         from huggingface_hub import InferenceClient
                         model = job.get("model", "Qwen/Qwen-Image-Edit")
+                        kw = {}
+                        if "width" in job and "height" in job:  # output size (the provider otherwise returns 1024x1024)
+                            kw["target_size"] = {"width": job["width"], "height": job["height"]}
                         img = InferenceClient(provider="auto", api_key=token).image_to_image(
-                            job["image"], prompt=job["prompt"], model=model)
+                            job["image"], prompt=job["prompt"], model=model, **kw)
                         dest = os.path.join(out_dir, label + ".png")
                         img.save(dest)
                         entry.update(ok=True, file=os.path.basename(dest), space=model + " (Inference Providers)")
