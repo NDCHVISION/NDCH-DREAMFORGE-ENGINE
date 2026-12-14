@@ -80,21 +80,21 @@
     {
       "cut": "_cut3m (2:27.0-4:58.3, 9:16)",
       "when": "2026-12-26T07:00:00-06:00",
-      "state": "swap needed: delete the scheduled old-version upload and re-upload this file in the same slot with the same title and description",
-      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_photoreal_vertical.jpg",
-      "file_note": "Photoreal re-cut 2026-12-13 (owner: cuts updated to photoreal): 2:27.0 to end, 151.2 s, 1080x1920 24 fps, 12.4 Mbps, -13.4 LUFS, -1.0 dBTP, no on-screen lyrics (matches the photoreal full). Saturday slot; cadence rule unchanged.",
-      "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4"
+      "state": "scheduled",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "The original cut-paper cut3m, kept as scheduled (owner, 2026-12-13): both looks stay out so the cut-paper and photoreal versions can be compared. Saturday slot; cadence rule unchanged.",
+      "file": "renders/realms/001_v1/REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4"
     },
     {
       "cut": "_hook (3:42.1-3:58.3, 9:16)",
       "when": "2027-01-02T07:00:00-06:00",
-      "state": "swap needed: delete the scheduled old-version upload (https://youtube.com/shorts/x0e_TtSPW_g) and re-upload this file in the same slot with the same title and description",
-      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_photoreal_vertical.jpg",
-      "file_note": "Photoreal re-cut 2026-12-13: 3:42.1 for 16.2 s (0.8 s fade), opens on 'This is abundance,', 12.2 Mbps, -14.1 LUFS, -1.3 dBTP.",
+      "state": "scheduled",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
+      "file_note": "The original cut-paper hook (3:42.1-3:58.3), kept as scheduled (owner, 2026-12-13) for the comparison; opens on 'This is abundance,'.",
       "url": "https://youtube.com/shorts/x0e_TtSPW_g",
       "title": "This Is Abundance 🌻 REALMS 001 #binauralbeats #NDCHRealms #ThisIsAbundance",
       "scheduled_on": "2026-12-12",
-      "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4"
+      "file": "renders/realms/001_v1/REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4"
     }
   ],
   "youtube_rule": "Owner rule (2026-12-08): every REALMS release goes to YouTube in all its cuts: the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover. Each takes a slot that no other YouTube post uses.",
@@ -122,10 +122,14 @@
       "scheduled_on": "2026-12-13",
       "note": "Scheduled in YouTube Studio 2026-12-13 (title, description, not made for kids, photoreal horizontal thumbnail, public Dec 19 7:00 AM GMT-06:00). Pinned comment goes on once it is public."
     },
-    "short": {
-      "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4",
+    "held_cuts": {
+      "files": [
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4",
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4",
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4"
+      ],
       "state": "held",
-      "note": "Photoreal Short (3:30.3 for 53.2 s, 12.4 Mbps, -13.8 LUFS, -1.3 dBTP) is ready but held: no Short on Dec 19 under cadence rule 2; it can go out at least 7 days after Jan 2 in a free slot if the photoreal version earns it."
+      "note": "Photoreal Short, cut3m and hook are rendered and QC-passed (2026-12-13) but held: the owner keeps the original cut-paper cuts on Dec 26 and Jan 2 so the two looks can be compared. Release any of them later in free slots, at least 7 days apart from other ABUNDANCE cuts, if the photoreal version earns it on 7-day numbers."
     }
   }
 }
