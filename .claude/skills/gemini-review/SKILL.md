@@ -21,6 +21,8 @@ npm run review:gemini -- <render_v2.mp4> --kind reel --title "031 SAME IRON" --r
 npm run review:gemini -- <render.mp4> --kind reel --title "031 SAME IRON" --dry-run    # machine checks + prompt, no key, no cost
 ```
 
+Without an API key: paste the reel's `youtube.com/watch?v=<id>` link (Shorts links are sometimes refused) or upload the file into the Gemini app with the Neon model and the rubric from `lib/gemini-review.ts`. Use the findings, not the score: the 2026-12-13 trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md) showed the score does not predict views.
+
 Or from GitHub: Actions → **Gemini review** → release tag, asset name, title, kind, round. The report lands in the run summary and as an artifact.
 
 `--kind`: `reel` (stoic reels, MOTICLIPS, THE RECALL), `short` (Shorts cut from a longer piece), `freq`, `realms`, `long` (horizontal YouTube). Kind changes the rubric (only reels and Shorts are judged on the loop) and the sampling rate (4 fps up to 90 s, 2 fps to 4 min, 1 fps beyond; Gemini's own default of 1 fps misses one-frame flashes).
