@@ -1,23 +1,22 @@
 {
-  "id": "pulled-back-qwen-3",
-  "note": "PULLED BACK round 3: 05 MARK disc plate without an arrow (arrow composited in code at true scale); 02 HOLD as a Qwen-Image-Edit close-up of the 03 anchor so the man stays the same.",
+  "id": "pulled-back-pose-1",
+  "note": "PULLED BACK pose-guided round 1: code-drawn clay pose plates (art/pulled-back/pose/pose_plates.py) with exact archery geometry, turned photoreal by Qwen-Image-Edit-2509 so the hands, string and arrow keep the plate's form. Test on 01 PULL and 02 HOLD before the rest.",
   "jobs": [
     {
-      "name": "pb3_05_disc_plate",
-      "engine": "image-api",
-      "model": "Qwen/Qwen-Image",
-      "takes": 3,
-      "width": 1056,
-      "height": 1584,
-      "prompt": "Vertical view of the sheer face of a black basalt cliff veined with thin gold, in a storm at dusk. Carved deep into the rock face is a MONUMENTAL plain gold disc with fine concentric rings, about fifteen metres across, filling the middle of the frame, flush with the cliff, its exact centre a small dark bullseye. The storm breaks open above and one shaft of gold light falls onto the disc. Rain streaks, mist rising from the canyon below, wet rock glistening. No arrows, no people, nothing stuck in the disc. Near-black, antique gold, bone white, a trace of crimson. Dark, monumental, cinematic photorealism, rain, ultra detailed. No text, letters, logo or watermark."
+      "name": "pp1_01_pull",
+      "engine": "image-edit",
+      "model": "Qwen/Qwen-Image-Edit-2509",
+      "takes": 2,
+      "image": "art/pulled-back/pose/plate_01_pull.png",
+      "prompt": "Turn this rough grey clay mannequin sketch into a cinematic photoreal photograph, keeping the exact pose, camera angle, proportions, hand positions, bow shape, string lines and arrow position. The mannequin becomes a brown-skinned, bearded, lean and powerful archer with a short haircut, no hood, in dark leather and wrapped cloth with a crimson sash and a black cloak ripping sideways in the wind. His left arm is straight toward the target, gripping a black horn composite recurve bow with gold inlay, drawn to full so the limbs bend deep. His right hand is anchored under his jaw with three fingers hooked on the bowstring, one above the arrow and two below; the taut string touches the tip of his nose and runs in a sharp V to both bow tips. The black arrow with bone-white fletching rests on top of his bow hand and points at the target. He stands on a black basalt ridge with thin gold veins above a chasm at storm dusk, rain in streaks, one break of gold light on the horizon. Grounded, strong, focused. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
     },
     {
-      "name": "pb3_02_hold_edit",
+      "name": "pp1_02_hold",
       "engine": "image-edit",
-      "model": "Qwen/Qwen-Image-Edit",
-      "takes": 3,
-      "image": "art/pulled-back/ai/pb_03_aim_anchor.png",
-      "prompt": "Change the camera to an extreme close-up exact side profile of this same man's face at full draw, framed from the top of his head to his chin: the taut bowstring presses a vertical line against the tip of his nose and his lips, his right hand anchored under his jaw with three fingers on the string, the bone-white fletching beside his cheek. Rain on his brow and beard, breath fogging, eyes narrowed forward. Keep his face, skin, beard, haircut and clothing identical. Dark storm background with warm gold rim light along his profile. No text."
+      "model": "Qwen/Qwen-Image-Edit-2509",
+      "takes": 2,
+      "image": "art/pulled-back/pose/plate_02_hold.png",
+      "prompt": "Turn this rough grey clay mannequin sketch into a cinematic photoreal extreme close-up, keeping the exact side-profile composition, head position, hand position, string line and arrow position. The mannequin becomes a brown-skinned, bearded archer with a short haircut, no hood, at full draw and anchor: the taut bowstring presses a straight vertical line against the tip of his nose, his lips and his chin; his drawing hand is tucked under his jaw with three fingers hooked on the string, one above the arrow and two below; the black arrow with bone-white fletching runs from beside his cheek out of frame to the right. Rain on his brow and beard, breath fogging in cold air, eyes narrowed and locked forward. Dark storm background with a warm gold rim light along his profile and the string. Dark, gritty cinematic photorealism, sharp detail on skin, beard and fingers. No text, letters, logo or watermark."
     }
   ]
 }
