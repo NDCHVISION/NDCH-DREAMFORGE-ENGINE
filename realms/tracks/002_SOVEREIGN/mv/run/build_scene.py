@@ -95,6 +95,8 @@ rep("if (ph === 'toA') { arcWalk(t, 382.6, T_A, HB, A_START, 1.2, 1.58, 0.02); r
 rep("if (ph === 'walkA') { arcWalk(t, T_A, T_A + 2 * 4 * BEAT78, A_START, Math.PI - 0.32, 1.58, 1.58, 0.02); return; }",
     "if (ph === 'walkA') { arcWalk(t, T_B, T_B + 7.0, A_START, Math.PI - 0.32, 1.58, 1.58, 0.02); return; }")
 rep("const k = ease((t - (T_A + 8 * BEAT78)) / BEAT78);", "const k = ease((t - (T_B + 7.0)) / 0.9);")
+rep("lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', u, 'look', u, k); return; }",
+    "lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', t - T_B, 'look', u, k); return; }   // walk clock carries on from walkA: no stride reset")
 rep("  if (ph === 'falter') { placeP(CLOCK_AZ, 1.48, 0.02, CLOCK_AZ + Math.PI); act(t, 'crank', u * 1.6); return; }\n", "")
 rep("if (ph === 'surge') { route(t, T_CUT, T_CUT + 3.2, [[CLOCK_AZ, 1.5], ...arcPts(CLOCK_AZ, na(CLOCK_AZ, GDOOR_AZ), 1.6).slice(1), ...toGallery(0.35)]); return; }",
     "if (ph === 'surge') { const aw = Math.PI - 0.32; route(t, T_FC, T_FC + 4.5, [[aw, 1.58], ...arcPts(aw, na(aw, GDOOR_AZ), 1.6).slice(1), ...toGallery(0.35)]); return; }")
@@ -156,7 +158,7 @@ rep_block("const SHOTS = [", "function transitionAt(t) {",
   S('ship_beam', 185.0, 194.0, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().sub(hero.position).setY(0).normalize();   // behind him: the beam finds the ship, bar after bar
     const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.7)).add(side.multiplyScalar(0.15)).add(V3(0, 1.62, 0)), l: V3(sp.x, SEA_Y + 6, sp.z), fov: 34 }; }, 2.5),
   S('lens_keeper', 194.0, 204.6, 'dip', (t) => { const k = K(t, 194.0, 204.6);   // the bridge, intimate: inside by the lens
-    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: V3(0, 1.6, 0).lerp(heroHead(), 0.62), fov: 64 }; }),
+    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: heroHead(), fov: 64 }; }),   // he comes in from the gallery to the lens: keep him framed
   S('prism', 204.6, 214.8, 'flash', (t) => { const k = K(t, 204.6, 214.8);
     return { p: polar(HB + Math.PI + lerp(-0.25, 0.25, k), lerp(2.08, 1.95, k), 1.55), l: V3(0, 1.35, 0), fov: 42 }; }),
   S('keeper_low', 214.8, 224.6, 'dip', (t) => { const k = K(t, 214.8, 224.6);   // "I can be wrong and still be whole"
