@@ -355,6 +355,29 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$RC"
 
+      # Blocking (DIRECTION.md rule 37), from reel 042: hook text on frame one, no dead air over 1.5 s,
+      # no composition held over 4 s, no stall. Runs before the upload, so a failing reel is never
+      # released. To ship one anyway, the seed must say why in release_gate_waiver: { "<check>": "<reason>" }.
+      - name: Release gate (rule 37)
+        if: ${{ steps.in.outputs.only_clips == '' }}
+        run: |
+          ID="${{ steps.seed.outputs.reel_id }}"
+          SPEC="${{ steps.seed.outputs.spec }}"
+          SRT=$(ls -t /tmp/reel-subtitles-*.srt 2>/dev/null | head -1 || true)
+          if [ -z "$SRT" ]; then echo "::error::No caption file (/tmp/reel-subtitles-*.srt) to check the reel against."; exit 1; fi
+          cp "$SRT" "/tmp/${ID}_captions.srt"
+          RC=0
+          npx tsx scripts/release-gate.ts "/tmp/${ID}_FINAL.mp4" --srt "/tmp/${ID}_captions.srt" --spec "$SPEC" --out "/tmp/${ID}_release_gate.json" --strict > /tmp/release-gate.txt 2>&1 || RC=$?
+          cat /tmp/release-gate.txt
+          {
+            echo "## Release gate (rule 37)"
+            echo '```'
+            cat /tmp/release-gate.txt
+            echo '```'
+            if [ "$RC" -ne 0 ]; then echo "**❌ Not released: the release gate failed.** Fix what it lists, or add \`release_gate_waiver\` (check: reason) to the seed."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$RC"
+
       - name: Upload final video + caption
         if: ${{ steps.in.outputs.only_clips == '' }}
         env:
@@ -371,6 +394,8 @@ jobs:
             jq -r .instagram_config.caption "$SPEC"
           } > "/tmp/${ID}_caption.txt"
           gh release upload "$TAG" "/tmp/${ID}_FINAL.mp4" "/tmp/${ID}_caption.txt" --clobber
+          # Captions in the final timeline and the gate's report, so any later review can re-check the release.
+          for F in "/tmp/${ID}_captions.srt" "/tmp/${ID}_release_gate.json"; do [ -f "$F" ] && gh release upload "$TAG" "$F" --clobber; done
           # Clean narration (no music or effects), so the music can be swapped later without re-recording.
           if [ -f /tmp/voiceover_clean.mp3 ]; then
             cp /tmp/voiceover_clean.mp3 "/tmp/${ID}_narration.mp3"
