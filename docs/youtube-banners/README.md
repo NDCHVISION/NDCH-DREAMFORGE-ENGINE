@@ -6,7 +6,7 @@ All three locked in ChatGPT at 9.3+ (Finance 9.4, Tech 9.46, Luxury 9.46). 2560 
 | --- | --- | --- |
 | NDCH Finance | `ndch_finance_youtube_banner.jpg` | KNOW THE NUMBERS. KEEP THE MONEY. |
 | NDCH Tech | `ndch_tech_youtube_banner.jpg` | YOUR PHONE. YOUR DATA. YOUR MONEY. |
-| NDCH Luxury | `ndch_luxury_youtube_banner.jpg` | WHAT THE WEALTHY BUY. AND WHY. |
+| NDCH Luxury | `ndch_luxury_youtube_banner.jpg` | THE WORLD OF WEALTH, DECODED. (ChatGPT 9.8 tagline, banner 9.6) |
 
 Template: `kit/make_banner.py` composites a ChatGPT background (`kit/*_bg.png`, no text), the channel's current profile logo and the tagline (Anton, gold). To change only the words, rerun it with a new tagline.
 
