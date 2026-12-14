@@ -1,0 +1,101 @@
+{
+  "posting": "003",
+  "title": "INFINITE MIND",
+  "series": "realms",
+  "emoji": "🔭",
+  "status": "draft",
+  "cover": {
+    "vertical": "assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg",
+    "horizontal": "assets/covers/REALMS_003_INFINITE_MIND_horizontal.jpg",
+    "note": "REALMS title-card template (logo, NDCH REALMS · 003, title, gold rule, hook line, binaural lines) over photoreal frames: 16:9 the library and spiral stair at 1:00; 9:16 the dome slit and constellation at 3:35. Title is the song name; the hook line 'Every answer opens a sky' sits under the rule because the sung hook is the song name."
+  },
+  "note": "Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy.",
+  "alt_text": "A round stone library at night. A man climbs a spiral stair past shelves of books, fits two brass pieces together at a table, turns a crank that opens the dome, and looks up through a telescope at a constellation. NDCH REALMS 003, INFINITE MIND.",
+  "location": {
+    "name": "Radcliffe Camera, Oxford",
+    "why": "A round, domed library built for reading and thinking: the same drum of shelves under a dome that the video climbs through.",
+    "search": [
+      "Radcliffe Camera",
+      "University of Oxford",
+      "Oxford, England"
+    ]
+  },
+  "binaural": {
+    "protocol": "Lucid Commander"
+  },
+  "youtube_uploads": [
+    {
+      "cut": "_vertical_youtube (full 4:37, 9:16)",
+      "when": "2026-12-30T07:00:00-06:00",
+      "state": "to schedule",
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_vertical_youtube.mp4",
+      "title": "REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #InfiniteMind",
+      "thumbnail": "assets/covers/REALMS_003_INFINITE_MIND_horizontal.jpg",
+      "description": "🎧 Best with headphones.\n\nInfinite mind, infinite mind,\nevery answer opens a sky.\n\nA round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.\n\nREALMS · 003. A song for each realm of a life.\n\nNDCH REALMS · 003 · INFINITE MIND · Every Answer Opens a Sky\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #InfiniteMind #EveryAnswerOpensASky #Curiosity #BinauralBeats",
+      "pinned_comment": "What question are you chasing right now? Put it here. 💪",
+      "audience": "No, it's not made for kids",
+      "playlist": "NDCH REALMS"
+    },
+    {
+      "cut": "_short (3:31.0 for 50.0 s, opens on 'Infinite mind')",
+      "when": "2026-12-30T12:00:00-06:00",
+      "state": "to schedule",
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_short.mp4",
+      "title": "Infinite Mind 🔭 REALMS 003 #NDCHRealms #InfiniteMind #binauralbeats",
+      "thumbnail": "assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg",
+      "description": "🎧 Headphones on.\n\nInfinite mind, infinite mind.\nEvery answer opens a sky.\n\nFull song on YouTube: REALMS 003 | INFINITE MIND (link added once the full video is up).\n\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.\n\n#NDCHRealms #InfiniteMind #binauralbeats #curiosity",
+      "pinned_comment": "Full song: REALMS 003 | INFINITE MIND on YouTube. What are you learning the hard way right now? 💪",
+      "related_video": "the full INFINITE MIND upload",
+      "playlist": "NDCH REALMS",
+      "file_note": "12.3 Mbps, -14.0 LUFS, -1.0 dBTP. Full song plus its own Short on one day (cadence rules 2 and 4)."
+    },
+    {
+      "cut": "_cut3m (2:07.6 to end, 2:29.5)",
+      "when": "2027-01-12T07:00:00-06:00",
+      "state": "to schedule",
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_cut3m.mp4",
+      "title": "REALMS 003 | INFINITE MIND (2:30 cut) 🔭 #NDCHRealms #InfiniteMind",
+      "thumbnail": "assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg",
+      "description": "🎧 Headphones on.\n\nOne more question, one more door.\n\nFull song on YouTube: REALMS 003 | INFINITE MIND (link added once the full video is up).\n\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.\n\n#NDCHRealms #InfiniteMind #binauralbeats",
+      "related_video": "the full INFINITE MIND upload",
+      "playlist": "NDCH REALMS",
+      "file_note": "Opens on the second chorus hook ('Infinite mind', 2:07.6) and runs to the final note. 12.4 Mbps, -14.0 LUFS, -1.0 dBTP. Tuesday: 13 days after the full song (rule 2), and keeps Wednesdays free for 004 GENESIS."
+    },
+    {
+      "cut": "_hook (3:31.0 for 16.2 s)",
+      "when": "2027-01-19T07:00:00-06:00",
+      "state": "to schedule",
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_hook.mp4",
+      "title": "Every Answer Opens a Sky 🔭 REALMS 003 #binauralbeats #NDCHRealms #InfiniteMind",
+      "thumbnail": "assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg",
+      "description": "🎧 Headphones on.\n\nInfinite mind, infinite mind.\nEvery answer opens a sky.\n\nFull song on YouTube: REALMS 003 | INFINITE MIND (link added once the full video is up).\n\n#NDCHRealms #InfiniteMind #binauralbeats",
+      "related_video": "the full INFINITE MIND upload",
+      "playlist": "NDCH REALMS",
+      "file_note": "Opens on the final-chorus 'Infinite mind' (key lift). 12.5 Mbps, -14.0 LUFS, -2.6 dBTP. 7 days after the cut3m (rule 2)."
+    }
+  ],
+  "platforms": {
+    "instagram": {
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_cut3m.mp4",
+      "caption": "🎧 Headphones on.\n\nInfinite mind, infinite mind,\nevery answer opens a sky.\n\nNobody hands you the map. Ask, test it, say it out loud, make it yours. 💪\n\nFull song on YouTube: REALMS 003 | INFINITE MIND.\n\nREALMS · 003. A song for each realm of a life.\n\nNDCH REALMS · 003 · INFINITE MIND\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.\n\n#NDCH #NDCHRealms #InfiniteMind #binauralbeats #curiosity #learning",
+      "first_comment": "What question are you chasing right now? Say it here. 💪"
+    },
+    "tiktok": {
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_cut3m.mp4",
+      "caption": "REALMS 003 | INFINITE MIND\n\nNobody hands you the map. 🎧 Lucid Commander binaural · 14.5 Hz beta · best with headphones. Full song on YouTube: REALMS 003 | INFINITE MIND #NDCHRealms #InfiniteMind #binauralbeats #curiosity",
+      "first_comment": "Headphones on. Full song on YouTube: REALMS 003 | INFINITE MIND. What question are you chasing right now? 💪"
+    },
+    "facebook": {
+      "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_cut3m.mp4",
+      "title": "EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND",
+      "description": "🎧 Best with headphones.\n\nInfinite mind, infinite mind, every answer opens a sky.\n\nA round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.\n\nFull song on YouTube: REALMS 003 | INFINITE MIND.\n\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #InfiniteMind",
+      "first_comment": "What question are you chasing right now? Say it here. 💪"
+    }
+  },
+  "schedule": {
+    "youtube": "2026-12-30T07:00:00-06:00",
+    "instagram": "2026-12-30T07:00:00-06:00",
+    "tiktok": "2026-12-30T07:00:00-06:00",
+    "facebook": "2026-12-30T07:00:00-06:00"
+  }
+}
