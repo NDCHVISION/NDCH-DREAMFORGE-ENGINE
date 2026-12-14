@@ -37,7 +37,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [x] First-comment reminders set for all 10
 - [ ] Pin ENTRY 001 and 002 after 002 posts (Dec 15)
 - [ ] Facebook cover through the ChatGPT 9.3+ loop
-- [x] DM auto reply on (Instagram and Messenger, first message): "You made it in. Most men scroll past their own numbers. You stopped. Start with ENTRY 001 on the grid and count honestly. Your message is in. 💪" (Dec 13)
+- [x] DM auto reply on (Instagram and Messenger, first message): "Most people avoid facing their own numbers. You showed up. Start with ENTRY 001 on the grid. Count honestly. Your message is welcome here. 💪" (Dec 13, rewritten for a broad audience, ChatGPT 9.5)
 - [x] ENTRY 011 to 015, the Level series (LEVEL 01 beginner to LEVEL 05 advanced), researched, sharpened in ChatGPT, rendered (`kit/render_slides_v3.js`), scheduled through Supermetrics (Dec 13). First comments post through Supermetrics; location tags added by hand in the app.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
