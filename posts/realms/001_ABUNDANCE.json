@@ -110,14 +110,17 @@
     },
     "youtube": {
       "when": "2026-12-19T07:00:00-06:00",
-      "state": "to schedule",
+      "state": "scheduled",
       "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical_youtube.mp4",
       "file_note": "Upload copy of the QC'd 49 Mbps master (_vertical.mp4, kept as archive): re-encoded CRF 18 capped 12 Mbps, every frame kept, original audio untouched.",
       "title": "REALMS 001 | ABUNDANCE (Photoreal) · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
       "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_photoreal_horizontal.jpg",
       "description": "🎧 Best with headphones.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nThe same song, rebuilt from the ground up in photoreal 3D. He walks in out of the rain with nothing but his hands, sets the glass, raises the dome and grows a hall of sunflowers out of bare ground. Nothing handed over. Everything built.\n\nThe original cut-paper version: https://youtu.be/vzefLR3z2Ks\n\nREALMS · 001. A song for each realm of a life.\n\nNDCH REALMS · 001 · ABUNDANCE · This Is Abundance (photoreal)\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance #Abundance #BinauralBeats #Photoreal",
       "pinned_comment": "Same song. Two worlds. Cut paper or photoreal, which one hits harder? 💪",
-      "audience": "No, it's not made for kids"
+      "audience": "No, it's not made for kids",
+      "url": "https://youtu.be/IVe7TQNyDoc",
+      "scheduled_on": "2026-12-13",
+      "note": "Scheduled in YouTube Studio 2026-12-13 (title, description, not made for kids, photoreal horizontal thumbnail, public Dec 19 7:00 AM GMT-06:00). Pinned comment goes on once it is public."
     },
     "short": {
       "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4",
