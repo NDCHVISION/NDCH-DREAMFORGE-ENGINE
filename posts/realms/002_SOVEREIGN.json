@@ -8,7 +8,7 @@
     "vertical": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
     "horizontal": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
   },
-  "note": "ON HOLD (owner, 2026-12-12): the v2 render is NOT approved and will not be released; 002 is to be rebuilt in the new REALMS style like 002B (CIRCUIT scene, reference pics, HyperFrames, directed camera). Do not schedule or upload the v2 files. New release date pending the owner's decision (proposed Wed Dec 23, with 002B Dec 30 and 003 Jan 6). Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "note": "ON HOLD (owner, 2026-12-12): the v2 render is NOT approved and will not be released; 002 is to be rebuilt in the new REALMS style like 002B (CIRCUIT scene, reference pics, HyperFrames, directed camera). Do not schedule or upload the v2 files. Releases Wed Dec 23, 7:00 AM CT, once the rebuild is rendered, checked and approved (owner set the calendar 2026-12-13: 002 Dec 23, 002B Dec 30, 003 Jan 6). The v2 file names below are placeholders for the rebuild's files. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -52,37 +52,33 @@
     "url": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002"
   },
   "schedule": {
-    "youtube": "2026-12-16T07:00:00-06:00",
-    "instagram": "2026-12-16T07:00:00-06:00",
-    "tiktok": "2026-12-16T07:00:00-06:00",
-    "facebook": "2026-12-16T07:00:00-06:00"
+    "youtube": "2026-12-23T07:00:00-06:00",
+    "instagram": "2026-12-23T07:00:00-06:00",
+    "tiktok": "2026-12-23T07:00:00-06:00",
+    "facebook": "2026-12-23T07:00:00-06:00"
   },
   "youtube_uploads": [
     {
-      "cut": "_youtube (full 5:23, 16:9)",
-      "when": "2026-12-16T07:00:00-06:00",
-      "state": "on hold (rebuild)",
-      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
+      "cut": "_youtube (full song, 16:9)",
+      "when": "2026-12-23T07:00:00-06:00",
+      "state": "planned (rebuild)"
     },
     {
-      "cut": "_short (3:56-4:52, 9:16)",
-      "when": "2026-12-16T12:00:00-06:00",
-      "state": "on hold (rebuild)",
-      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg"
+      "cut": "_short (9:16)",
+      "when": "2026-12-23T12:00:00-06:00",
+      "state": "planned (rebuild)"
     },
     {
-      "cut": "_cut3m (2:45.8-5:23, 9:16)",
-      "when": "2026-12-27T07:00:00-06:00",
-      "state": "on hold (rebuild)",
-      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
-      "file_note": "Sunday Dec 27: 11 days after the full song (cadence rule 2) and the first day after it with no other YouTube upload (Dec 23 is 002B, Dec 26 the 001 cut3m)."
+      "cut": "_cut3m (9:16)",
+      "when": "2026-12-31T07:00:00-06:00",
+      "state": "planned (rebuild)",
+      "file_note": "Thu Dec 31: 8 days after the full song (cadence rule 2), on a day with no other YouTube upload."
     },
     {
-      "cut": "_hook (4:22.7-4:42.0, 9:16)",
-      "when": "2027-01-09T07:00:00-06:00",
-      "state": "on hold (rebuild)",
-      "thumbnail": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
-      "file_note": "Saturday Jan 9: 13 days after the cut3m, on a day with no other YouTube upload."
+      "cut": "_hook (9:16)",
+      "when": "2027-01-07T07:00:00-06:00",
+      "state": "planned (rebuild)",
+      "file_note": "Thu Jan 7: 7 days after the cut3m, on a day with no other YouTube upload."
     }
   ]
 }
