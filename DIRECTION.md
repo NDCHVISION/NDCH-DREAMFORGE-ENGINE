@@ -174,3 +174,21 @@ these rules with timestamped findings; Claude triages each one (fixed, or reject
 overrides it), re-renders and re-reviews. The loop stops at PASS or after 3 rounds, and the owner gets the
 render with any open findings. Commit `reviews/<SLUG>/round-<N>.json` and `.md` with the render's PR.
 Gemini never overrides a hub rule, the concept or the owner's approval.
+
+## Rule 37: the release gate (what the Gemini trial found, made permanent)
+
+Owner asked 2026-12-13, after the Gemini review trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md) flagged the
+same four faults on every reel and no machine check covered them. From reel 042 (engine number) the
+Express workflow runs `scripts/release-gate.ts` on the final file before the upload, so a reel that
+fails is never released:
+
+- **hook-text**: the first caption is on screen by 0.10 s (the hook line from frame one).
+- **voice-gap**: no gap over 1.5 s between spoken lines (the longest planned voice hold).
+- **hold**: no single composition held over 4 s before the last line; break it with a cut, punch-in or
+  new angle (a moving camera alone does not count; Gemini flagged 8-12 s camera-move holds).
+- **stall**: no 2+ seconds where the picture all but stops moving (under 1.0 on the motion_profile scale).
+
+A failed check ships only with a reason in the seed's `release_gate_waiver` ({ "<check>": "<why>" },
+a sentence). The limits are locked by `release-gate.test.ts`: tighten them on purpose once reels pass
+cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
+checks here, so a fault caught once stays caught.
