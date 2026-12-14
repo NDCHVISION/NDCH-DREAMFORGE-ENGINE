@@ -54,7 +54,8 @@ on the calm night). The full list with times is the `SHOTS` array in the scene.
       blackdetect and fixed in the scene: 0.5 s of black at 1:14.6 (the stair's last turn goes dark under the floor:
       the hatch shot now cuts in at 1:14.3) and 0.4 s at 4:07.3 (the final-chorus crane passed behind the lantern:
       redesigned, up at him on the gallery then up and out). Redrawn with `PATCH_002.bat` (patch mode in render_pc)
-      and spliced, not a full re-render.
+      and spliced, not a full re-render. Done Dec 14: frame counts match, splices seamless, blackdetect clean (only the
+      opening fade and the planned dip at 2:25.5).
 - [x] Cuts (`run/cuts.sh`): _vertical_youtube 16.2 Mbps -14.0 LUFS; _short 53.2 s -13.1; _cut3m 171.9 s -13.6; _hook 28.7 s -13.0; all peaks <= -1.6 dBFS
 - [x] Covers in the REALMS template from the render (`run/covers.mjs`): assets/covers/REALMS_002_SOVEREIGN_photoreal_{vertical,horizontal}.jpg
-- [ ] Gemini review (rule 36), release checks, cuts (youtube/vertical/short/cut3m/hook), covers in the REALMS template, schedule Wed Dec 23
+- [ ] Gemini review (rule 36), then schedule Wed Dec 23
