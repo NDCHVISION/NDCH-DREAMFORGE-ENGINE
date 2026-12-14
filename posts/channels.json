@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-14",
+  "channels": [
+    { "id": "x", "name": "NDCH on X", "url": "https://x.com/ndch_vision" },
+    { "id": "main", "name": "NDCH", "url": "https://www.youtube.com/@ndchvision", "pitch": "NDCH offers affirmations set to sound, Stoic visuals, and music for each area of life." },
+    { "id": "luxury", "name": "NDCH Luxury", "url": "https://www.youtube.com/@NDCHLuxury", "pitch": "NDCH Luxury shows what luxury really costs and whether it holds its value." },
+    { "id": "tech", "name": "NDCH Tech", "url": "https://www.youtube.com/@NDCHTech", "pitch": "NDCH Tech gives plain-English guides to scams, privacy, and account security." },
+    { "id": "finance", "name": "NDCH Finance", "url": "https://www.youtube.com/@NDCHFinance", "pitch": "NDCH Finance explains the math behind savings, debt, taxes, and big purchases." }
+  ],
+  "footer_intro": "If you enjoyed this, subscribe to the NDCH channels: https://x.com/ndch_vision"
+}
