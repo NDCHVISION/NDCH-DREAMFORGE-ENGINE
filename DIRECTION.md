@@ -192,3 +192,15 @@ A failed check ships only with a reason in the seed's `release_gate_waiver` ({ "
 a sentence). The limits are locked by `release-gate.test.ts`: tighten them on purpose once reels pass
 cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
 checks here, so a fault caught once stays caught.
+
+## Rule 38: fix small flaws, don't just flag them (Dec 15, 2026)
+
+When a pick is right except for a small, local flaw (a stray line, a doubled string, a smudge, an
+over-done texture), fix it in code or with a targeted edit before it is shown or locked. Do not
+present it with the flaw listed as "easy to clean up later". The owner's words: "You could also edit
+it out. This is a good rule of thumb." Flag a flaw instead of fixing it only when the fix would change
+the approved look, and say why.
+
+Watch for over-done surface effects: rain, sweat or water drops on skin stay a light sheen. Dense,
+evenly spaced beads on the head read as makeup or scarification, not weather (02 HOLD of MOTICLIPS
+002 PULLED BACK; cleaned with art/pulled-back/pose/bead_02_cleanup.py).
