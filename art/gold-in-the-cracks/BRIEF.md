@@ -1,0 +1,67 @@
+# MOTICLIPS 003: GOLD IN THE CRACKS (brief)
+
+Cover title **GOLD IN THE CRACKS**; hook title (YouTube and captions) **Where You Broke Is Where the Gold Goes 🪙**. Opening and wave: see docs/moticlips/SERIES_PLAN.md. Made in parallel with 002 PULLED BACK (Dec 15, 2026).
+
+**Idea.** A war mask shatters. The man who wore it gathers every piece, joins them, and fills each crack with gold. The mask he puts back on is stronger at the seams and lit by them. Your breaks are where the gold goes.
+
+**Closing line.** Where you broke is where the gold goes.
+
+**Why it beats 001 and 002.** 001 was weight, 002 was tension. 003 is the first MOTICLIP about repair, and its key action is a craft most viewers have never seen done for real. Kintsugi is an overused quote-card cliché online (static bowl, cursive caption). This one shows the actual method on a warrior's mask, then sends him back out wearing it. The craft carries the story, and the ending turns it from consolation into a return to the fight.
+
+## Change from the slate
+
+The slate's beat 3 was "molten gold poured into the seams". Cut, for two reasons:
+1. **It is fake.** Kintsugi never pours molten gold. The pieces are glued with urushi lacquer (tree sap) mixed with clay or flour, cured for weeks in a humid cabinet (muro), sanded, then a thin line of lacquer is painted along each seam and gold powder is tapped onto it from a tube or brush while the lacquer is half-dry. Anyone who knows the craft would call a pour wrong.
+2. **It repeats 001.** ASCENT's FIRE slide already has a molten stream dropping into a basin.
+
+The real method is also the better shot: a fine stream of gold dust falling from a bamboo tube onto a black lacquer seam, catching one shaft of light.
+
+## Research that shapes the pictures
+
+- **Method.** Join with urushi lacquer mixed with clay powder (tonoko); fill gaps with lacquer putty; cure in a muro; sand with charcoal; paint a thin line of e-urushi along the seam; sprinkle or tap gold powder onto it half-dry; burnish. Sources: Cardiff University conservation blog; GLTJP "The Appeal of Kintsugi"; Wikipedia, *Kintsugi*; LACMA Unframed (brush tapping onto half-set urushi).
+- **Meaning.** Kintsugi ("golden joinery") shows the repair instead of hiding it; the vessel's history becomes part of its beauty. That is the whole reel in one word, so the art must show the seams proudly, never faintly.
+- **Avoid.** Do not copy a samurai menpo, a Noh mask, an African ceremonial mask or any game/film helmet (e.g. Destiny 2's "Precious Scars"). The mask is an original NDCH design: a black, lacquered half-face war mask covering brow to jaw, plain and severe, with eye openings and no ornament but its cracks.
+- **Hands (the 002 lesson).** 002 lost days to wrong hands. Every hand here does something simple and readable: one hand holds a shard by its edges, one hand holds a brush like a pen, one hand taps a bamboo tube. No complex grips; the anatomy check runs on every slide.
+
+## World
+
+A stone workshop at night: black basalt walls, one low lantern, rain on a paper window, a black lacquered workbench with a cloth laid out. Palette bone and black with gold as the only bright colour; a trace of crimson where a shard has cut his thumb. Slide 05 steps outside into a grey dawn on an ash-covered training ground. Different from 002 (open storm ridge) and 001 (stone, stairs, forge).
+
+**Casting.** 002 was brown-skinned. 003 is an East Asian man in his early 50s, a veteran: grey at the temples, a short beard, a scar through one brow, broad and steady, in dark quilted work clothes with sleeves bound back. Kintsugi comes from Japan, and showing the craft done properly by a man of that heritage honours it without costume. Swap him if you want a different face.
+
+## Five slides (textless art; lines set in code)
+
+| Slide | Picture | Line | Beat |
+| --- | --- | --- | --- |
+| 01 THE BREAK | The black war mask hits the black stone floor and bursts: shards in mid-air, lantern light flaring on every broken edge, dust kicked up. | Everything breaks. | Peak (0.3 s shatter) |
+| 02 THE PIECES | Low over the workbench: his weathered hands lay the last shard on the cloth beside the others, a thin cut on his thumb, lantern light, rain on the window behind. | Keep every piece. Even the sharp ones. | Valley |
+| 03 THE SEAM | Macro: the mask rejoined, black lacquer lines along every crack; a bamboo tube tapped by his finger sends a fine stream of gold dust onto the seam, glittering in one shaft of light. | Don't hide the crack. Fill it. | Rise |
+| 04 THE MEND | The finished mask stands on a black wooden stand, a web of bright gold seams across it, glowing like a lit map in the dark room. | Stronger at the seams now. | Peak |
+| 05 THE RETURN | Outside at grey dawn on the ash-covered training ground, he wears the mended mask, gold seams catching first light, eyes open and steady behind it, a training staff in hand, already walking. | Where you broke is where the gold goes. | Final hit and release |
+
+## Motion and sound plan
+
+- **Opening (frame one in motion):** the mask is already falling; it hits stone at 0.3 s with a sharp ceramic crack and a sub hit. Shards scatter in slow motion, then real speed.
+- **01 to 02:** a shard slides across the floor and lands on the cloth: the floor becomes the workbench (match cut on the shard).
+- **02 to 03:** the lantern flame gutters; time passes in the shadows on the wall (the weeks in the muro); push in to the seam.
+- **03 to 04:** the gold dust catches fire with light and the frame pulls back to reveal the whole mended mask blazing.
+- **04 to 05:** his hands lift the mask off the stand toward camera; it fills the frame and we cut to the far side of it, outside, on his face.
+- **05 to end and loop:** he walks into first light, the end card lands on a low bell, and the light in the seams flares white; the last frame is the mask falling again, so the loop starts on the shatter (slate loop seam).
+- **Sound:** an unused Suno library take picked with the sound engine (low, patient, no bright synths), cut so a hit lands on each cut; foley for the ceramic shatter, shards skittering, rain, the brush, the soft tap on bamboo and the whisper of falling powder (the valley sound the viewer leans in to hear), footsteps in ash; house narrator for the five lines; the A440 tuning-fork ending if that becomes the house ending.
+- **Shots:** 01 and 05 are full image-to-video shots; 03 is image-to-video for the falling gold (Runway prompts shown to the user before any credits are spent; Wan on the free lane as the fallback). 02 and 04 are 2.5D depth moves with code-made light (lantern flicker, the seam glow building).
+
+## ChatGPT slide prompts (NDCH_SYMBOLS_REALITY)
+
+Every slide prompt ends with the shared block.
+
+> Shared block: Portrait 2:3. Keep the subject and anything that matters inside the central safe area (the middle 84% of the width and the middle 83% of the height) so the image survives both a 4:5 and a 9:16 crop. No text, no letters, no watermark, no logo. NDCH palette: black #1A1A1A, gold #C6A94F, bone #F5F2EB, a trace of crimson #DC143C. Dark, gritty, monumental, cinematic photoreal with painterly depth. The mask is an original design, not a samurai, Noh, tribal or video game mask. Then grade it strictly out of 10 as a premium Instagram carousel slide, including a separate anatomy and physics check (hands, fingers, grip, how the shards break and fall, how the gold sits in the seams), list every flaw and give the improved prompt you would use next.
+
+- **01 THE BREAK:** A black lacquered half-face war mask (brow to jaw, plain and severe, with two eye openings) at the instant it hits a black basalt stone floor and bursts apart. Shards in mid-air, sharp ceramic fracture edges, a burst of stone dust, lantern light from the side flaring along every broken edge. Low angle at floor level, shallow depth of field, rain-dark stone walls in shadow behind. Frozen like a high-speed photograph.
+- **02 THE PIECES:** Low over a black lacquered workbench in a stone workshop at night. The weathered, strong hands of a man in his fifties (East Asian, dark quilted sleeves bound back) lay the last shard of a broken black mask onto a bone-coloured cloth beside the other shards, arranged in order. One hand only does the placing, holding the shard lightly by its edges; the other rests flat on the bench. A thin fresh cut on his thumb. One low lantern, rain streaking a paper window in the background.
+- **03 THE SEAM:** Extreme close-up of the black mask rejoined, fine black lacquer lines along every crack. His finger taps a small bamboo tube held over the seam, and a fine stream of gold powder falls onto the half-dry lacquer, glittering in a single shaft of lantern light. Gold dust hangs in the air. Real kintsugi detail, macro lens, everything else falls to black.
+- **04 THE MEND:** The finished mended mask standing upright on a simple black wooden stand in the dark workshop, facing the camera. Bright gold seams run across it in a web where every crack was, glowing like a lit map. Lantern light low on one side, the rest in deep shadow. Monumental, still, centred.
+- **05 THE RETURN:** Outside at grey dawn on an ash-covered training ground walled by black stone. A broad, scarred East Asian man in his early fifties, grey at the temples, short beard, dark quilted training clothes, wears the mended black war mask; its gold seams catch the first light, his eyes open and steady behind the eye holes. He walks toward camera with purpose, a wooden training staff in one hand at his side, ash lifting at his feet. No posing.
+
+## Release
+
+Tentative slot: Sun Jan 3, 2027, 11:00 AM CT on YouTube, with Instagram, Facebook and TikTok at the same time, one week after 002 (Dec 27). Confirmed against the calendar when the reel passes QA.
