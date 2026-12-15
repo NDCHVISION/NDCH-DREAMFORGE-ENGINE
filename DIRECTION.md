@@ -193,14 +193,27 @@ a sentence). The limits are locked by `release-gate.test.ts`: tighten them on pu
 cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
 checks here, so a fault caught once stays caught.
 
-## Rule 38: fix small flaws, don't just flag them (Dec 15, 2026)
+## Rule 38: write for the cold viewer (every story, every slide, every line)
 
-When a pick is right except for a small, local flaw (a stray line, a doubled string, a smudge, an
-over-done texture), fix it in code or with a targeted edit before it is shown or locked. Do not
-present it with the flaw listed as "easy to clean up later". The owner's words: "You could also edit
-it out. This is a good rule of thumb." Flag a flaw instead of fixing it only when the fix would change
-the approved look, and say why.
+Owner asked 2026-12-15, after THE RECALL S4 (THE TABLE). Assume the person seeing it has never seen the
+series, never heard the tale and never met the characters. Most views come from people who were never
+following, and a carousel or reel can be met on any slide or second. Applies to THE RECALL, reels,
+MOTICLIPS, carousels and any piece that tells a story.
 
-Watch for over-done surface effects: rain, sweat or water drops on skin stay a light sheen. Dense,
-evenly spaced beads on the head read as makeup or scarification, not weather (02 HOLD of MOTICLIPS
-002 PULLED BACK; cleaned with art/pulled-back/pose/bead_02_cleanup.py).
+1. **Name who acts, on every slide or line.** Never open on "he", "they" or "it". A character's first
+   appearance says who they are and, if it matters, what they are to the others ("Anansi had six sons",
+   "the son who builds roads", "the tortoise"). Nicknames and Akan names come after, never instead.
+2. **No borrowed context.** Nothing depends on an earlier season, an earlier slide the viewer may have
+   skipped, or knowing the original tale. If a line only works for someone who knows the story, rewrite it.
+3. **Each beat stands alone.** Every slide or line, read by itself, still tells a viewer what is
+   happening. Two lines max per slide; the first carries the action, the second the turn.
+4. **Tell the source story straight.** Retell the folklore faithfully and in order. Cut invented beats
+   that blur it (the S4 bible's truce and night-watch slides were dropped for this); our own work goes
+   into the lines, the images and the closing question.
+5. **Close on a question aimed at the viewer**, in plain words, that lands even without the story
+   (S3: "Who caught you when you fell?", S4: "Who have you sent to wash their hands?").
+6. **Check before images.** A season's STORY.md lines are read cold (as if never seen) and pass 1 to 5
+   before any character lock or slide is generated. Seasons 5 to 10 in the series bible predate this
+   rule and must be rewritten to it before production.
+
+Worked examples: `art/recall-s3/STORY.md` (Lines v3) and `art/recall-s4/STORY.md`.
