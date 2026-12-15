@@ -366,7 +366,7 @@ const pines = new THREE.InstancedMesh(pineGeo, swayMat(0x22301f), treeSpots.leng
   treeSpots.forEach(([x, y, z, sc, r], i) => { q.setFromAxisAngle(V3(0, 1, 0), r); s.set(sc, sc * (0.9 + hash(i) * 0.35), sc); m.compose(V3(x, y, z), q, s); pines.setMatrixAt(i, m); }); }
 pines.frustumCulled = false; scene.add(pines);
 // fence posts along the cliff stretch of the path (parallax, scale)
-const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.0, 0.12), pbr(0xffffff, 0.8, 0, { map: WOOD_DARK }), 40);
+const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 1.0, 0.12), pbr(0xffffff, 0.8, 0, { map: WOOD_DARK }), 40); posts.name = 'path post';
 { const m = new THREE.Matrix4(); let k = 0;
   for (let s = WOODS_FROM + 4; s < PATH_L - 14 && k < 40; s += 3.2, k++) { const p = pathAt(s); const nx = Math.cos(p.heading), nz = -Math.sin(p.heading);
     const x = p.x + nx * 1.6, z = p.z + nz * 1.6; m.makeTranslation(x, landH(x, z) + 0.45, z); posts.setMatrixAt(k, m); }
@@ -385,19 +385,24 @@ towerLow.position.y = G + 1.2 + (LOW_H - 1.2) / 2; scene.add(towerLow);
 { const lintel = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.45, LOW_H - 1.2 - 2.3, 12, 1, true, Math.PI - DOOR_W / 2, DOOR_W), whitewash); lintel.position.y = G + 1.2 + 2.3 + (LOW_H - 1.2 - 2.3) / 2; scene.add(lintel); }
 const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.4, 1.2, 40), stone); plinth.position.y = G + 0.6; scene.add(plinth);
 const DOOR_AZ = Math.PI;   // the door faces the path (-z)
-for (const sgn of [-1, 1]) { const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.45, 0.55), stone); jamb.position.copy(polar(DOOR_AZ + sgn * DOOR_W / 2, 3.45, G + 1.2 + 1.22)); jamb.rotation.y = DOOR_AZ; scene.add(jamb); }
+for (const sgn of [-1, 1]) { const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.45, 0.55), stone); jamb.name = 'tower door jamb'; jamb.position.copy(polar(DOOR_AZ + sgn * DOOR_W / 2, 3.45, G + 1.2 + 1.22)); jamb.rotation.y = DOOR_AZ; scene.add(jamb); }
 // the door: hinged at one jamb, closed across the doorway, swings INTO the tower
-const doorHinge = polar(DOOR_AZ + DOOR_W / 2 - 0.03, 3.42, G + 1.2);
+const doorHinge = polar(DOOR_AZ - DOOR_W / 2 + 0.03, 3.42, G + 1.2);   // hinge on the side away from the stair (STAIR_A0 is DOOR_AZ + 0.55): the open leaf lies clear of his turn
 const doorPivot = new THREE.Group(); doorPivot.position.copy(doorHinge); scene.add(doorPivot);
-const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.08, 2.25, 0.08), wood); doorLeaf.position.set(0.54, 1.125, 0); doorPivot.add(doorLeaf);
-const DOOR_CLOSED = Math.atan2(-(polar(DOOR_AZ - DOOR_W / 2, 3.42, 0).z - doorHinge.z), polar(DOOR_AZ - DOOR_W / 2, 3.42, 0).x - doorHinge.x);
+const doorLeaf = new THREE.Mesh(new THREE.BoxGeometry(1.08, 2.25, 0.08), wood); doorLeaf.name = 'tower door'; doorLeaf.position.set(0.54, 1.125, 0); doorPivot.add(doorLeaf);
+const DOOR_CLOSED = Math.atan2(-(polar(DOOR_AZ + DOOR_W / 2, 3.42, 0).z - doorHinge.z), polar(DOOR_AZ + DOOR_W / 2, 3.42, 0).x - doorHinge.x);
+// which way is "into the tower": the swing whose leaf tip ends nearer the axis
+const DOOR_SWING = (() => { const tip = (r) => V3(Math.cos(r) * 1.08, 0, -Math.sin(r) * 1.08).add(doorHinge); return Math.hypot(tip(DOOR_CLOSED + 1.55).x, tip(DOOR_CLOSED + 1.55).z) < Math.hypot(tip(DOOR_CLOSED - 1.55).x, tip(DOOR_CLOSED - 1.55).z) ? 1 : -1; })();
+{ const handle = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), brass); handle.position.set(0.95, 1.0, 0.07); doorLeaf.add(handle);   // the handle he takes hold of
+  const handle2 = handle.clone(); handle2.position.z = -0.07; doorLeaf.add(handle2);
+  for (const y of [0.45, 1.8]) { const strap = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 0.01), iron); strap.position.set(0.5, y, 0.045); doorLeaf.add(strap); } }
 const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 2.12), new THREE.MeshBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0, userData: NO_LINE }));
-doorGlow.position.copy(polar(DOOR_AZ, 2.9, G + 1.2 + 1.07)); doorGlow.rotation.y = DOOR_AZ; scene.add(doorGlow);
-for (let k = 0; k < 6; k++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.2, 0.42), stone); st.position.copy(polar(DOOR_AZ, 4.6 + (5 - k) * 0.4, G + 0.1 + k * 0.2)); st.rotation.y = DOOR_AZ; scene.add(st); }
+doorGlow.position.copy(polar(DOOR_AZ, 2.9, G + 1.2 + 1.07)); doorGlow.rotation.y = DOOR_AZ; doorGlow.visible = false; scene.add(doorGlow);   // retired: a flat glowing card hid the real stair behind the open door (owner, Dec 14: the white staircase on entry)
+for (let k = 0; k < 6; k++) { const st = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.2, 0.42), stone); st.name = 'door step ' + k; st.position.copy(polar(DOOR_AZ, 4.6 + (5 - k) * 0.4, G + 0.1 + k * 0.2)); st.rotation.y = DOOR_AZ; scene.add(st); }
 // low compound wall with a gap for the path
 const GATE_AZ = (() => { for (let q = 0; q <= PATH_L; q += 0.2) { const p = pathAt(q); if (Math.hypot(p.x, p.z) < 11.5) return Math.atan2(p.x, p.z); } return DOOR_AZ; })();
 for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2; if (Math.abs(((a - GATE_AZ + 3 * Math.PI) % (2 * Math.PI)) - Math.PI) < 0.26) continue;
-  const b = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.0, 0.45), whitewash); b.position.copy(polar(a, 11.5, G + 0.5)); b.rotation.y = a; scene.add(b); }
+  const b = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.0, 0.45), whitewash); b.name = 'compound wall'; b.position.copy(polar(a, 11.5, G + 0.5)); b.rotation.y = a; scene.add(b); }
 // keeper's cottage: whitewashed, slate roof, warm windows, chimney smoke bent by the wind
 const cottage = new THREE.Group(); cottage.position.set(8.2, G, -2.5); cottage.rotation.y = -0.35; scene.add(cottage);
 { const body = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 4.2), whitewash); body.position.y = 1.6; cottage.add(body);
@@ -423,11 +428,11 @@ const stairY = (k) => STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0);
 const wrap = (a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
 const na = (from, to) => { let d = wrap(to - from); if (d > Math.PI) d -= 2 * Math.PI; return from + d; };   // `to`, taken the short way round from `from`
 const HATCH_AZ = wrap(stairA(STAIR_N - 1)), HATCH_R = 1.55;
-const inner = new THREE.Mesh(new THREE.CylinderGeometry(IN_R, IN_R, TOWER_H - 1.2, 32, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), pbr(0xd8d0c0, 0.92, 0, { side: THREE.BackSide, map: LIME }));
+const inner = new THREE.Mesh(new THREE.CylinderGeometry(IN_R, IN_R, TOWER_H - 1.2, 32, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), pbr(0x8c8273, 0.92, 0, { side: THREE.BackSide, map: LIME }));   // old lime, smoke-darkened: the first build's near-white wall blew out by lantern light (owner, Dec 14: "the staircase is white")
 inner.position.y = (STAIR_Y0 + 0) / 2; scene.add(inner);
 const column = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, TOWER_H - 1.2, 12), stone); column.position.y = (STAIR_Y0 + 0) / 2; scene.add(column);
 { const stepGeo = new THREE.BoxGeometry(2.3, 0.08, 0.5); stepGeo.translate(1.45, 0, 0);
-  const steps = new THREE.InstancedMesh(stepGeo, pbr(0xffffff, 0.85, 0, { map: STONE }), STAIR_N); const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  const steps = new THREE.InstancedMesh(stepGeo, pbr(0xffffff, 0.85, 0, { map: STONE }), STAIR_N); steps.name = 'stair tread'; const m = new THREE.Matrix4(), q = new THREE.Quaternion();
   for (let k = 0; k < STAIR_N; k++) { q.setFromAxisAngle(V3(0, 1, 0), stairA(k) - Math.PI / 2); m.compose(V3(0, stairY(k), 0), q, V3(1, 1, 1)); steps.setMatrixAt(k, m); }
   steps.frustumCulled = false; scene.add(steps);
   const rail = []; for (let k = 0; k <= 200; k++) { const u = k / 200 * (STAIR_N - 1); const a = STAIR_A0 + u / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
@@ -443,16 +448,20 @@ const stairLight = new THREE.PointLight(0xffb060, 0, 12, 1.6); stairLight.positi
 
 // ---------------- gallery and lantern (as approved), plus the gallery door and the clockwork ----------------
 const gallery = new THREE.Mesh(new THREE.CylinderGeometry(3.35, 3.0, 0.3, 48), iron); gallery.position.y = -0.15; scene.add(gallery);
-for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), iron); p.position.set(Math.sin(a) * 3.25, 0.55, Math.cos(a) * 3.25); scene.add(p); }
+for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), iron); p.name = 'gallery rail post'; p.position.set(Math.sin(a) * 3.25, 0.55, Math.cos(a) * 3.25); scene.add(p); }
 for (const y of [0.55, 1.1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.03, 6, 96), iron); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); }
 const LR = 2.25;
-const parapet = new THREE.Mesh(new THREE.CylinderGeometry(LR, LR, 0.6, 48, 1, true), stone); parapet.position.y = 0.3; parapet.material.side = THREE.DoubleSide; scene.add(parapet);
+const GDW = 0.4 / LR;   // half-width of the gallery doorway (rad): 0.8 m door
+const parapet = new THREE.Mesh(new THREE.CylinderGeometry(LR, LR, 0.6, 48, 1, true, GDW, Math.PI * 2 - 2 * GDW), stone); parapet.position.y = 0.3; parapet.material.side = THREE.DoubleSide; scene.add(parapet);   // the parapet stops at the doorway (it used to run across it: he stepped through solid stone)
 { const shape = new THREE.Shape(); shape.absarc(0, 0, LR, 0, Math.PI * 2); const hole = new THREE.Path(); const hx = Math.sin(HATCH_AZ) * HATCH_R, hz = Math.cos(HATCH_AZ) * HATCH_R;
   hole.absarc(hx, -hz, 0.5, 0, Math.PI * 2, true); shape.holes.push(hole);
   const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape, 48), pbr(0x2a2826, 0.6, 0.3, { side: THREE.DoubleSide, roughnessMap: IRON_ROUGH })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.01; scene.add(fl); }
-const GDOOR_AZ = 0;   // gallery door, between two mullions
-for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), iron); m.position.set(Math.sin(a) * LR, 2.0, Math.cos(a) * LR); m.rotation.y = a; scene.add(m); }
-for (const y of [0.6, 2.0, 3.4]) { const r = new THREE.Mesh(new THREE.TorusGeometry(LR, 0.035, 6, 96), iron); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); }
+const GDOOR_AZ = 0;   // gallery door, between two mullions (the parapet gap above is centred on azimuth 0)
+for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), iron); m.name = 'lantern mullion'; m.position.set(Math.sin(a) * LR, 2.0, Math.cos(a) * LR); m.rotation.y = a; scene.add(m); }
+for (const y of [0.6, 2.0, 3.4]) { const lo = y < 1; const r = new THREE.Mesh(new THREE.TorusGeometry(LR, 0.035, 6, 96, lo ? Math.PI * 2 - 2 * GDW : Math.PI * 2), iron); r.rotation.x = Math.PI / 2;
+  if (lo) r.rotation.z = Math.PI / 2 + GDW; r.position.y = y; scene.add(r); }   // the low glazing bar is cut at the doorway too
+{ const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.08), iron); head.name = 'gallery door head'; head.position.copy(polar(GDOOR_AZ, LR, 2.08)); head.rotation.y = GDOOR_AZ; scene.add(head);
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.02, 0.3), stone); sill.position.copy(polar(GDOOR_AZ, LR, 0.0)); sill.rotation.y = GDOOR_AZ; scene.add(sill); sill.name = 'gallery door sill'; }
 const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 2.8, 48, 1, true),
   new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uRain: { value: 0 }, uLamp: { value: 0 } },
     vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`,
@@ -467,18 +476,26 @@ const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 2.
         gl_FragColor = vec4(c, clamp(.02 + .35*fr + bead*.4, 0., .6)); }` }));
 const glassMat = glass.material;
 glass.position.y = 2.0; scene.add(glass);
-const gdoorPivot = new THREE.Group(); gdoorPivot.position.copy(polar(GDOOR_AZ - 0.13, LR, 0.6)); scene.add(gdoorPivot);
-const gdoor = new THREE.Mesh(new THREE.BoxGeometry(0.58, 1.9, 0.04), iron); gdoor.position.set(0.29, 0.95, 0); gdoorPivot.add(gdoor);
-gdoorPivot.rotation.y = 0;
+const GD_SWING = 0.52;   // the gallery door slides round inside the glazing on a curved track (rad: 1.1 m of travel for a 0.8 m door, clear of his swinging hands); a swinging leaf always ended up in his path on the narrow gallery
+const gdoorPivot = new THREE.Group(); gdoorPivot.position.set(0, 0.02, 0); scene.add(gdoorPivot);
+const gdoor = new THREE.Group(); gdoor.position.set(0, 1.02, LR - 0.09); gdoorPivot.add(gdoor);   // a framed glass door on a track just inside the glazing
+{ const part = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), brass); m.name = 'gallery door'; m.position.set(x, y, 0); gdoor.add(m); };   // brass frame: it catches the lamp, so the door reads as a door (the first one was a dark slab: the owner's "invisible door")
+  part(0.8, 0.07, 0, 0.97); part(0.8, 0.07, 0, -0.97); part(0.8, 0.07, 0, -0.35); part(0.07, 2.0, -0.365, 0); part(0.07, 2.0, 0.365, 0);
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 1.25), new THREE.MeshPhysicalMaterial({ color: 0xd8e4ea, transparent: true, opacity: 0.26, roughness: 0.08, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }));
+  pane.position.y = 0.3; gdoor.add(pane);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), brass); knob.position.set(0.3, -0.02, 0.05); gdoor.add(knob); const knob2 = knob.clone(); knob2.position.z = -0.05; gdoor.add(knob2);
+  gdoor.userData.knobs = [knob, knob2]; }
+gdoorPivot.rotation.y = GDOOR_AZ;
 const roof = new THREE.Mesh(new THREE.ConeGeometry(2.55, 1.25, 48, 1, true), iron); roof.position.y = 4.02; roof.material.side = THREE.DoubleSide; scene.add(roof);
 const vent = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), iron); vent.position.y = 4.85; scene.add(vent);
 // clockwork that turns the lens: an iron case with a crank he winds
 const CLOCK_AZ = wrap(HATCH_AZ + 1.4);
 const clock = new THREE.Group(); clock.position.copy(polar(CLOCK_AZ, 1.05, 0)); clock.rotation.y = CLOCK_AZ; scene.add(clock);
-{ const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.0, 0.4), iron); box.position.y = 0.5; clock.add(box); }   // waist high: he winds it standing
-const crank = new THREE.Group(); crank.position.set(0, 0.9, 0.22); clock.add(crank);
-{ const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.26, 0.04), brass); arm.position.y = 0.11; crank.add(arm);
-  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8), brass); knob.rotation.x = Math.PI / 2; knob.position.set(0, 0.22, 0.07); crank.add(knob); }
+{ const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.25, 0.3), iron); box.name = 'clockwork case'; box.position.set(0, 0.625, -0.05); clock.add(box); }   // waist high: he winds it standing
+const CRANK_DAZ = Number(new URLSearchParams(location.search).get('cdaz') ?? -0.2);   // his stance beside the crank, so it sits under his right hand
+const crank = new THREE.Group(); crank.position.set(0, 1.1, 0.22); clock.add(crank);   // chest-low, where a standing man's hand turns it
+{ const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.18, 0.04), brass); arm.position.y = 0.07; crank.add(arm);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8), brass); knob.rotation.x = Math.PI / 2; knob.position.set(0, 0.14, 0.07); crank.add(knob); }
 
 // Fresnel lens, lamp, beams (unchanged from the approved build)
 const lens = new THREE.Group(); lens.position.y = 0.6; scene.add(lens);
@@ -488,7 +505,7 @@ const prismMats = [];
 function prismRing(y, r) { const m = prismMat.clone(); prismMats.push(m); const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.022, 6, 64), m); t.rotation.x = Math.PI / 2; t.position.y = y; lens.add(t); }
 for (let i = 0; i < 9; i++) { const k = i / 8; prismRing(1.35 + k * 0.75, lerp(0.74, 0.34, k * k)); }
 for (let i = 0; i < 6; i++) { const k = i / 5; prismRing(0.55 - k * 0.45, lerp(0.74, 0.42, k * k)); }
-for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.05, 0.035), brass); rib.position.set(Math.sin(a) * 0.76, 1.05, Math.cos(a) * 0.76); lens.add(rib); }
+for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.05, 0.035), brass); rib.name = 'lens rib'; rib.position.set(Math.sin(a) * 0.76, 1.05, Math.cos(a) * 0.76); lens.add(rib); }
 const panels = [];
 for (let k = 0; k < 4; k++) { const g = new THREE.Group(); const a = k * Math.PI / 2; g.rotation.y = a; lens.add(g); const mats = [];
   for (let j = 0; j < 6; j++) { const m = new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(0.8), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
@@ -722,7 +739,7 @@ function route(t, t0, t1, pts, y = 0.02, mv = 'walk') {
   const wb = 0.6 * Math.max(1 - ease(k / 0.03), ease((k - 0.95) / 0.05));
   place(p.x, y, p.z, Math.atan2(dir.x, dir.z)); act(t, mv, t - t0, 'idle', t - t0, wb);
 }
-const PUSH2_R = 1.55, TG2 = 151.3, P2 = 155.6, R2 = P2 + 3.5, BI = 113.0, B2 = 194.0;
+const PUSH2_R = 1.75, TG2 = 151.3, P2 = 155.6, R2 = P2 + 3.5, BI = 113.0, B2 = 194.0;
 let _p2e = null;   // [az, r] of his hips at the end of the push2 phase (R2)
 function push2End() { if (_p2e) return _p2e; const cap = ACT_CAPTURE; ACT_CAPTURE = null; placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(R2, 'pushout', R2 - P2); hero.updateMatrixWorld(true);
   const p = HIPS.getWorldPosition(V3(0, 0, 0)); _p2e = [Math.atan2(p.x, p.z), Math.hypot(p.x, p.z)]; ACT_CAPTURE = cap; return _p2e; }   // where he starts the outward push, so his hand meets the door as it swings
@@ -743,7 +760,7 @@ function moveAt(t) { ACT_CAPTURE = []; heroDay(t); const m = ACT_CAPTURE[0] || n
   if (m) m.root = [hero.position.clone(), hero.rotation.y]; return m; }
 // a phase change that lands on a camera cut snaps (the cut hides it); everywhere else it blends
 const cutBetween = (a, b) => SHOTS.some((sh) => sh.t0 > a && sh.t0 <= b && sh.into !== 'cont');
-const sameMove = (m, n) => m && n && m[0] === n[0] && m[2] === n[2];
+const sameMove = (m, n) => m && n && m[0] === n[0] && m[2] === n[2] && m[1] <= n[1] + 1e-6;   // m is the earlier one: a move whose clock went back restarted (a new walk leg), so it is crossfaded too
 function heroDayBlend(t) {
   const cur = moveAt(t); let prev = null, s = 0;
   if (cur) { let lo = 0, hi = -1;
@@ -783,15 +800,18 @@ function heroDay(t) {
     const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1); const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
     const y = STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.04; placeP(a, 1.55, y, a + Math.PI / 2); act(t, 'climb', u); return; }
   if (ph === 'hatch') { const k = ease(seg(t, T_TOP, T_TOP + 1.6)); placeP(HATCH_AZ, HATCH_R, lerp(STAIR_Y1, 0.02, k), HATCH_AZ + Math.PI / 2); act(t, 'climb', u, 'idle', u, k); return; }
-  if (ph === 'to_gdoor') { route(t, T_TOP + 1.6, 79.6, [[H_IN, HATCH_R], ...arcPts(H_IN, na(H_IN, GDOOR_AZ), 1.6).slice(1), DOOR_IN]); return; }
+  if (ph === 'to_gdoor') { route(t, T_TOP + 1.6, 79.6, [[H_IN, HATCH_R], ...arcPts(H_IN, na(H_IN, GDOOR_AZ), 1.75).slice(1), DOOR_IN]); return; }
   if (ph === 'gallery_out') { route(t, 79.6, 83.9, toGallery(HG), 0.02, 'walk'); return; }
-  if (ph === 'rail1') { placeP(HG, 2.85, 0.02, HG + 0.8); act(t, u < 30 ? 'grip' : 'look', u); return; }
-  if (ph === 'back_in') { if (t < BI + 3.6) route(t, BI, BI + 3.6, [...fromGallery(HG), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, CLOCK_AZ), 1.5).slice(1)]); else { placeP(CLOCK_AZ, 1.5, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); } return; }
-  if (ph === 'crank') { placeP(CLOCK_AZ, 1.48, 0.02, CLOCK_AZ + Math.PI); act(t, 'crank', u); return; }
-  if (ph === 'window') { const sa = Math.atan2(shipPos(t).x, shipPos(t).z); placeP(sa, 2.0, 0.02, sa); act(t, 'look', u); return; }
-  if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(TG2).x, shipPos(TG2).z); arcWalk(t, TG2, P2, sa, GDOOR_AZ + 0.05, 2.0, 1.95, 0.02); return; }
+  if (ph === 'rail1') { placeP(HG, 2.97, 0.02, HG + 0.35); act(t, u < 30 ? 'grip' : 'look', u); return; }
+  if (ph === 'back_in') { if (t < BI + 3.6) route(t, BI, BI + 3.6, [...fromGallery(HG), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, CLOCK_AZ), 1.75).slice(1), [CLOCK_AZ + CRANK_DAZ, 1.52]]); else { placeP(CLOCK_AZ + CRANK_DAZ, 1.52, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); } return; }
+  if (ph === 'crank') { placeP(CLOCK_AZ + CRANK_DAZ, 1.52, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); return; }   // standing at the case; his right hand is put on the crank by IK (heroFix)
+  if (ph === 'window') { const sa = Math.atan2(shipPos(t).x, shipPos(t).z), WIN_ARR = 139.0;
+    if (t < WIN_ARR) { const c0 = CLOCK_AZ + CRANK_DAZ, se = na(c0, Math.atan2(shipPos(WIN_ARR).x, shipPos(WIN_ARR).z));   // he walks round to the glass (he used to slide straight through the lens)
+      route(t, 136.0, WIN_ARR, [[c0, 1.52], ...arcPts(c0, se, 1.75).slice(1), [se, 1.8]]); return; }
+    placeP(sa, 1.8, 0.02, sa); act(t, 'look', u); return; }   // 0.45 m in from the glass: clear of the mullions
+  if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(TG2).x, shipPos(TG2).z); arcWalk(t, TG2, P2, sa, GDOOR_AZ + 0.05, 1.8, 1.75, 0.02); return; }
   if (ph === 'push2') { placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(t, 'pushout', u); return; }   // the outward push carries its own steps through the door (about 1.4 m by 255.5)
-  if (ph === 'rail2') { if (t < R2 + 4.1) route(t, R2, R2 + 4.1, [push2End(), ...toGallery(HG2).slice(2)], 0.02, 'walk'); else { const k = ease(seg(t, R2 + 4.1, R2 + 4.8)); placeP(HG2, 2.85, 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.25, k)); act(t, t < 170 ? 'grip' : 'look', u); } return; }
+  if (ph === 'rail2') { if (t < R2 + 4.1) route(t, R2, R2 + 4.1, [push2End(), ...toGallery(HG2).slice(2)], 0.02, 'walk'); else { const k = ease(seg(t, R2 + 4.1, R2 + 4.8)); placeP(HG2, lerp(2.85, 2.97, k), 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.1, k)); act(t, t < 170 ? 'grip' : 'look', u); } return; }
   if (ph === 'back_in2') { if (t < B2 + 5.4) route(t, B2, B2 + 5.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), 1.2]]); else { placeP(HB, 1.2, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
   if (ph === 'lens') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
   if (ph === 'keeper') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
@@ -802,6 +822,91 @@ function heroDay(t) {
   if (ph === 'rail3') { placeP(0.35, 2.85, 0.02, 0.35); act(t, 'look', u); return; }
 }
 const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
+// ---------------- physical fixes, applied after the pose (owner's review of the first 002 render, Dec 14) ----------------
+// Mixamo clips know nothing of this set: feet sank through the treads, hands missed the crank and the doors. Everything
+// here is checked by qc_circuit.mjs (Q7 bodies, Q8 contacts, Q9 doors), so a regression fails before it renders.
+const BONE = (re) => { let b = null; hero.traverse((o) => { if (!b && o.isBone && re.test(o.name)) b = o; }); return b; };
+const FEET = [BONE(/LeftToeBase$/), BONE(/RightToeBase$/), BONE(/LeftFoot$/), BONE(/RightFoot$/)].filter(Boolean);
+// the doors, as functions of time (and of where he is), so pose and render agree
+function doorState(t) {
+  const dOpen = ease(seg(t, T_DOOR + 2.45, T_DOOR + 3.3)) * (1 - ease(seg(t, T_IN + 1.6, T_IN + 2.8)));
+  doorPivot.rotation.y = DOOR_CLOSED + DOOR_SWING * dOpen * 1.6; doorGlow.material.opacity = 0;
+  const hp = HIPS.getWorldPosition(V3(0, 0, 0)), dDoor = Math.hypot(hp.x - Math.sin(GDOOR_AZ) * LR, hp.z - Math.cos(GDOOR_AZ) * LR);
+  const forced = phaseAt(t)[1] === 'push2' ? ease(seg(t, P2 + 0.6, P2 + 1.6)) : 0;
+  const ph0 = phaseAt(t)[1], second = ph0 === 'to_gdoor2' || ph0 === 'push2' || ph0 === 'rail2';
+  // the second time it stays shut until his hand is on it, slides open under his push, and closes once he is out
+  const gOpen = second ? ease(seg(t, P2 + 0.6, P2 + 1.6)) * (1 - ease(seg(t, R2 + 3.0, R2 + 4.0))) : hp.y > -0.5 ? 1 - ease((dDoor - 1.15) / 0.55) : 0;   // he pushes it as he reaches it (hand IK below), fully open while he is in the doorway
+  gdoorPivot.rotation.y = GDOOR_AZ + gOpen * GD_SWING; doorPivot.updateMatrixWorld(true); gdoorPivot.updateMatrixWorld(true);
+  return { dOpen, gOpen, dDoor };
+}
+// walkable box tops he can stand on: the six door steps and the stair treads (the only places a clip's feet can sink)
+const STEP_MESHES = []; scene.traverse((o) => { if (/^door step|^stair tread/.test(o.name || '')) STEP_MESHES.push(o); });
+const _m4 = new THREE.Matrix4(), _mi = new THREE.Matrix4(), _lp = V3(0, 0, 0);
+function supportUnder(p) { let top = -Infinity;
+  for (const o of STEP_MESHES) { o.updateMatrixWorld(true); const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox, n = o.isInstancedMesh ? o.count : 1;
+    for (let i = 0; i < n; i++) { if (o.isInstancedMesh) { o.getMatrixAt(i, _mi); _m4.multiplyMatrices(o.matrixWorld, _mi); } else _m4.copy(o.matrixWorld);
+      _lp.copy(p).applyMatrix4(_mi.copy(_m4).invert());
+      if (_lp.x > bb.min.x - 0.04 && _lp.x < bb.max.x + 0.04 && _lp.z > bb.min.z - 0.04 && _lp.z < bb.max.z + 0.04 && _lp.y < bb.max.y + 0.35 && _lp.y > bb.min.y - 1.0) {   // a tread up to a metre above a foot counts (the next step up); the turn overhead (6 m up) never does
+        const tp = V3(0, bb.max.y, 0).applyMatrix4(_m4).y; if (tp > top) top = tp; } } }
+  return top; }
+// how far he must rise so no foot is in a tread: worked out once over the steps and the stair, then smoothed so it never pops
+const LIFT_T0 = T_DOOR - 2.5, LIFT_T1 = T_TOP + 1.8, LIFT = [];
+function needLift(t) { heroDayBlend(t); hero.updateMatrixWorld(true); let need = 0;
+  for (const b of FEET) { const p = b.getWorldPosition(V3(0, 0, 0)), top = supportUnder(p); if (top === -Infinity) continue;
+    const clear = /ToeBase$/.test(b.name) ? 0.035 : 0.06; need = Math.max(need, top + clear - p.y); }
+  return need; }
+function buildLift() { const n = Math.ceil((LIFT_T1 - LIFT_T0) * 24) + 1, raw = []; for (let i = 0; i < n; i++) raw.push(needLift(LIFT_T0 + i / 24));
+  const mx = raw.map((_, i) => { let m = 0; for (let j = Math.max(0, i - 9); j <= Math.min(n - 1, i + 9); j++) m = Math.max(m, raw[j]); return m; });   // moving max over +-0.375 s
+  for (let i = 0; i < n; i++) { let s2 = 0, c = 0; for (let j = Math.max(0, i - 4); j <= Math.min(n - 1, i + 4); j++) { s2 += mx[j]; c++; } LIFT.push(s2 / c); } }   // then averaged over +-0.17 s: never below the need
+function liftAt(t) { if (!LIFT.length || t < LIFT_T0 || t > LIFT_T1) return 0; const x = (t - LIFT_T0) * 24, i = Math.floor(x), f = x - i;
+  return lerp(LIFT[Math.min(i, LIFT.length - 1)], LIFT[Math.min(i + 1, LIFT.length - 1)], f); }
+// two-bone arm IK (cyclic coordinate descent on arm and forearm), blended in by weight w
+const ARM = { R: [BONE(/RightArm$/), BONE(/RightForeArm$/), BONE(/RightHand$/)], L: [BONE(/LeftArm$/), BONE(/LeftForeArm$/), BONE(/LeftHand$/)] };
+const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _qp = new THREE.Quaternion(), _va = V3(0, 0, 0), _vb = V3(0, 0, 0), _vc = V3(0, 0, 0);
+function reach(side, target, w) { if (w <= 0) return; const [A, B, C] = ARM[side]; if (!A || !B || !C) return;
+  const a0 = A.quaternion.clone(), b0 = B.quaternion.clone();
+  for (let it = 0; it < 16; it++) for (const bone of [B, A]) { hero.updateMatrixWorld(true);
+    const bp = bone.getWorldPosition(_va), hp = C.getWorldPosition(_vb); const v1 = hp.sub(bp).normalize(), v2 = _vc.copy(target).sub(bp).normalize();
+    _qa.setFromUnitVectors(v1, v2); bone.parent.getWorldQuaternion(_qp); bone.getWorldQuaternion(_qb);
+    bone.quaternion.copy(_qp.clone().invert().multiply(_qa).multiply(_qb)); }
+  A.quaternion.copy(a0.slerp(A.quaternion.clone(), w)); B.quaternion.copy(b0.slerp(B.quaternion.clone(), w)); hero.updateMatrixWorld(true); }
+const win = (t, t0, t1, e = 0.35) => Math.min(ease(seg(t, t0, t0 + e)), 1 - ease(seg(t, t1 - e, t1)));   // 0..1..0 over a window
+const knobPos = () => { clock.updateMatrixWorld(true); return crank.children[1].getWorldPosition(V3(0, 0, 0)); };
+const leafPoint = (along, up) => { doorLeaf.updateMatrixWorld(true); return doorLeaf.localToWorld(V3(along - 0.54, up - 1.125, 0.1 * DOOR_SWING * -1)); };
+const gKnob = () => { gdoor.updateMatrixWorld(true); return gdoor.userData.knobs[0].getWorldPosition(V3(0, 0, 0)); };
+const SHOULDER = { R: BONE(/RightArm$/), L: BONE(/LeftArm$/) };
+const shoulderAt = (side) => SHOULDER[side].getWorldPosition(V3(0, 0, 0));
+// nearest point of a horizontal ring (radius r, height y) to a shoulder: the rail top, the lens frame
+const ringNear = (side, r, y, dAz = 0) => { const sp = shoulderAt(side); return polar(Math.atan2(sp.x, sp.z) + dAz, r, y); };
+// nearest point of the tower door's face to his shoulder, kept off its edges: a flat palm on the planks
+const leafNear = (side) => { doorLeaf.updateMatrixWorld(true); const lp = doorLeaf.worldToLocal(shoulderAt(side));
+  return doorLeaf.localToWorld(V3(THREE.MathUtils.clamp(lp.x, -0.4, 0.45), THREE.MathUtils.clamp(lp.y, -0.3, 0.3), Math.sign(lp.z || 1) * 0.1)); };
+const gNear = (side) => { gdoor.updateMatrixWorld(true); const lp = gdoor.worldToLocal(shoulderAt(side));   // nearest point of the gallery door's frame
+  return gdoor.localToWorld(V3(THREE.MathUtils.clamp(lp.x, -0.36, 0.36), THREE.MathUtils.clamp(lp.y, -0.45, 0.3), Math.sign(lp.z || 1) * 0.07)); };
+const railPoint = (az, dAz) => polar(az + dAz, 3.22, 1.1);
+const lensRing = (az, dAz) => polar(az + dAz, 0.86, 1.25);
+// what each hand holds, and when (also QC.contacts)
+const CONTACTS = [
+  { name: 'tower door push', t0: T_DOOR + 2.35, t1: T_DOOR + 2.62, side: 'L', bone: 'LeftHand', target: () => leafNear('L') },   // left hand: the lantern is in his right
+  { name: 'crank reach', t0: 116.2, t1: 117.9, side: 'R', bone: 'RightHand', target: knobPos, qc: false },
+  { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: knobPos, max: 0.10 },   // the knob is 14 cm long: anywhere on it is a grip
+  { name: 'gallery door push (out)', t0: P2 + 0.35, t1: P2 + 1.0, side: 'R', bone: 'RightHand', target: () => gNear('R') },
+  { name: 'rail grip (chorus 1)', t0: 84.6, t1: 113.0, side: 'R', bone: 'RightHand', target: () => ringNear('R', 3.22, 1.14) },
+  { name: 'rail grip (chorus 1, left)', t0: 84.6, t1: 113.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
+  { name: 'rail grip (chorus 2)', t0: R2 + 4.6, t1: 170.0, side: 'R', bone: 'RightHand', target: () => ringNear('R', 3.22, 1.14) },
+  { name: 'rail grip (chorus 2, left)', t0: R2 + 4.6, t1: 170.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
+  { name: 'lens frame (bridge)', t0: 215.2, t1: 231.6, side: 'R', bone: 'RightHand', target: () => ringNear('R', 0.86, 1.25) },
+  { name: 'lens frame (bridge, left)', t0: 215.2, t1: 231.6, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 0.86, 1.25) },
+];
+// he reaches for the gallery door handle as he comes to it, whichever way he is going
+const doorReach = (t, ds) => { const ph = phaseAt(t)[1]; if (!/to_gdoor|push2|gallery_out|back_in|rail2|back_in2|surge/.test(ph)) return 0; return 1 - ease((ds.dDoor - 0.7) / 0.6) * 1; };
+function heroFix(t) {
+  const ds = doorState(t);
+  const L = liftAt(t); if (L > 0) { hero.position.y += L; hero.updateMatrixWorld(true); }
+  let wR = 0; for (const c of CONTACTS) { const w = win(t, c.t0 - 0.35, c.t1 + 0.35); if (w > 0) { reach(c.side, c.target(t), w); if (c.side === 'R') wR = Math.max(wR, w); } }
+  const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR);   // a held contact owns his right hand if (wd > 0.02) reach('R', gKnob(), wd * 0.9);
+}
+function heroPose(t) { heroDayBlend(t); heroFix(t); }
 const heroBody = () => { hero.updateMatrixWorld(true); const p = HIPS ? HIPS.getWorldPosition(V3(0, 0, 0)) : hero.position.clone(); p.y = hero.position.y; return p; };
 const heroHead = () => heroBody().add(V3(0, 1.6, 0));
 
@@ -899,13 +1004,8 @@ function world(t) {
   slitIn.forEach((m) => m.color.setRGB(0.012 + 1.6 * flash, 0.022 + 1.6 * flash, 0.045 + 1.8 * flash));
   stairLight.intensity = 14 * g;
   // doors
-  const dOpen = ease(seg(t, T_DOOR + 2.6, T_DOOR + 3.6)) * (1 - ease(seg(t, T_IN + 1.2, T_IN + 2.4)));
-  doorPivot.rotation.y = DOOR_CLOSED + dOpen * 1.55; doorGlow.material.opacity = dOpen * 0.9;
-  const dDoor = hero.position.distanceTo(polar(GDOOR_AZ, LR, hero.position.y));   // the gallery door opens as he reaches it
-  const forced = phaseAt(t)[1] === 'push2' ? ease(seg(t, P2 + 0.6, P2 + 1.6)) : 0;
-  const gOpen = Math.max(forced, hero.position.y > -0.5 ? 1 - ease((dDoor - 0.7) / 0.7) : 0);
-  gdoorPivot.rotation.y = -gOpen * 1.65;
-  crank.rotation.z = phaseAt(t)[1] === 'crank' ? -t * 4.2 : crank.rotation.z;
+  doorState(t);
+  crank.rotation.z = -4.2 * Math.max(0, Math.min(t, 135.5) - 117.9);   // it turns only while his hand is on it
   // ship: rides the swell, rolls and pitches; the beam lights it as it passes
   const sp = shipPos(t), sp2 = shipPos(t + 0.5); const wv = waveH(sp.x, sp.z, t, st);
   ship.position.set(sp.x, SEA_Y + wv.h + 0.2, sp.z); ship.rotation.set(-wv.gz * 0.8 * 3, Math.atan2(sp2.x - sp.x, sp2.z - sp.z) || 0, wv.gx * 3);
@@ -919,7 +1019,7 @@ function world(t) {
   handLantern.visible = lanternOn;
   if (handBone && lanternOn) { hero.updateMatrixWorld(true); handBone.getWorldPosition(handLantern.position); handLantern.position.y -= 0.22; }
   else if (!lanternOn) handLantern.position.copy(polar(HATCH_AZ + 0.5, 1.7, 0.12));
-  handLantern.visible = true; handLight.intensity = 5 * (t < T_TOP + 1.6 ? 1 : 0.4);
+  handLantern.visible = true; handLight.intensity = (t < T_DOOR + 3.0 ? 5 : t < T_TOP + 1.6 ? 2.4 : 2);   // softer once he is inside the narrow tower
   grade.uniforms.uT.value = t;
   grade.uniforms.uFlare.value = (t >= T_LIGHT ? 0.8 * Math.exp(-(t - T_LIGHT) * 2.2) : 0) + (t >= T_FC ? 0.6 * Math.exp(-(t - T_FC) * 3) : 0);
   const tr = transitionAt(t); grade.uniforms.uWipe.value = tr.wipe; grade.uniforms.uDip.value = tr.dip; grade.uniforms.uStrike.value = tr.strike;
@@ -934,6 +1034,7 @@ function rimToward(target) { const v = target.clone().sub(hero.position.clone().
 const heroFwd = () => { const h = hero.rotation.y - YAW0; return V3(Math.sin(h), 0, Math.cos(h)); };
 const heroRight = () => { const h = hero.rotation.y - YAW0; return V3(Math.cos(h), 0, -Math.sin(h)); };
 const at = (base, f, r, u) => base.clone().add(heroFwd().multiplyScalar(f)).add(heroRight().multiplyScalar(r)).add(V3(0, u, 0));
+const ringClamp = (p, r0, r1) => { const r = Math.hypot(p.x, p.z), k = THREE.MathUtils.clamp(r, r0, r1) / Math.max(r, 1e-6); p.x *= k; p.z *= k; return p; };   // keep a camera between two radii (outside a wall, on a deck)
 const above = (p, m = 0.4) => { const h = landH(p.x, p.z); if (Math.hypot(p.x, p.z) > 4.5 && p.y < h + m) p.y = h + m; return p; };
 const S = (name, t0, t1, into, cam, blend = 0) => ({ name, t0, t1, into, cam, blend });
 const K = (t, t0, t1) => ease(seg(t, t0, t1));
@@ -947,12 +1048,13 @@ const SHOTS = [
     return { p: at(hero.position, lerp(-4, -8, k), 30, 15), l: at(hero.position, 3, 0, 0), fov: 40 }; }, 2.5),
   S('path_front', 49.8, 54.5, 'flash', (t) => ({ p: above(at(hero.position, lerp(5.6, 4.6, K(t, 49.8, 54.5)), 0.4, 1.1)), l: heroHead().add(V3(0, -0.2, 0)), fov: 44 })),   // walking at us, lantern low
   S('gate', 54.5, 58.0, 'flash', (t) => ({ p: polar(DOOR_AZ + 0.5, 8.5, G + 1.7), l: heroHead(), fov: 48 })),
-  S('door', 58.0, 62.6, 'cont', (t) => ({ p: above(at(hero.position, -2.3, 0.7, 1.75)), l: polar(DOOR_AZ, 3.2, G + 2.0), fov: 50 }), 2),   // over his shoulder as the door gives onto the dark stair
-  S('stair_up', 62.6, 68.8, 'dip', (t) => { const k = K(t, 62.6, 68.8);   // "Breathe in, slow": straight up the spiral, his lantern climbing it
+  S('door', 58.0, 61.8, 'cont', (t) => ({ p: above(ringClamp(at(hero.position, -2.3, 0.7, 1.75), 4.4, 99)), l: polar(DOOR_AZ, 3.2, G + 2.0), fov: 50 }), 2),   // over his shoulder as the door gives onto the dark stair
+  S('stair_up', 61.8, 68.8, 'dip', (t) => { const k = K(t, 61.8, 68.8);   // cut on the beat as he steps through (the door camera used to follow him into the jamb)
+   // "Breathe in, slow": straight up the spiral, his lantern climbing it
     return { p: polar(DOOR_AZ + 0.2, 1.0, STAIR_Y0 + 0.5), l: polar(DOOR_AZ + 0.2, 0.75, STAIR_Y0 + 6), fov: lerp(74, 66, k) }; }),
-  S('stair_follow', 68.8, 74.3, 'flash', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+  S('stair_follow', 68.8, 73.4, 'flash', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
     return { p: polar(a, 2.05, STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 1.0), l: heroHead(), fov: 62 }; }),
-  S('hatch', 74.3, 83.0, 'flare', (t) => { const k = K(t, 74.3, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
+  S('hatch', 73.4, 83.0, 'flare', (t) => { const k = K(t, 73.4, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
     return { p: polar(HATCH_AZ + 1.1, 2.0, lerp(0.3, 0.9, k)), l: heroHead().add(V3(0, -0.15, 0)), fov: 66 }; }),
   S('gallery_out', 83.0, 92.6, 'cont', (t) => { const k = K(t, 83.0, 92.6);
     return { p: polar(HG + lerp(0.55, -0.15, k), lerp(5.4, 6.0, k), lerp(2.3, 2.9, k)), l: heroHead(), fov: 46 }; }, 2.5),
@@ -965,10 +1067,12 @@ const SHOTS = [
   S('reflection', 130.5, 136.5, 'flash', (t) => { const k = K(t, 130.5, 136.5);   // from the gallery, in through the rain on the glass
     return { p: polar(CLOCK_AZ + lerp(0.2, 0.08, k), 3.0, 1.45), l: polar(CLOCK_AZ, 1.3, 1.1), fov: 44 }; }),
   S('window_watch', 136.5, 145.6, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().setY(0).normalize();   // "I can listen, I can stay": over his shoulder to the ship
-    const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.1)).add(side.multiplyScalar(0.12)).add(V3(0, 1.55, 0)), l: V3(sp.x, SEA_Y + 2, sp.z), fov: 50 }; }, 2.5),
+    const side = V3(d.z, 0, -d.x); const spot = polar(Math.atan2(sp.x, sp.z), 1.8, 0.02);   // set at the spot he walks to, so he walks into the frame (the camera used to follow him through the lens)
+    return { p: spot.sub(d.clone().multiplyScalar(0.85)).add(side.multiplyScalar(0.12)).add(V3(0, 1.75, 0)), l: V3(sp.x, SEA_Y + 2, sp.z), fov: 58 }; }, 2.5),   // camera at r 0.95: just outside the lens
   S('ship_far', 145.6, 151.3, 'dip', (t) => { const k = K(t, 145.6, 151.3); const sp = shipPos(t);   // long lens: the ship holding its course through the squall
     return { p: polar(Math.atan2(sp.x, sp.z) - 0.05, 6, 2.5), l: V3(sp.x, SEA_Y + 5, sp.z), fov: lerp(7, 9, k) }; }),
-  S('to_door', 151.3, 165.8, 'flash', (t) => ({ p: polar(GDOOR_AZ - 0.95, 3.2, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25).lerp(heroBody().setY(1.25), 0.85), fov: 62 })),   // "Breathe out, long. Choose once more": back out
+  S('to_door', 151.3, 161.15, 'flash', (t) => ({ p: polar(GDOOR_AZ - 0.95, 3.2, 1.65), l: polar(GDOOR_AZ, 2.0, 1.25).lerp(heroBody().setY(1.25), 0.85), fov: 62 })),   // "Breathe out, long. Choose once more": back out
+  S('gallery_walk2', 161.15, 165.8, 'cut', (t) => ({ p: polar(HG2 + 0.55, 2.95, 1.55), l: heroHead(), fov: 50 })),   // ahead of him on the gallery: he walks round toward us to the rail   // round the gallery behind him (the lantern hid him from the old to_door camera)
   S('gallery_clear', 165.8, 176.3, 'wipe', (t) => { const k = K(t, 165.8, 176.3), ca = lerp(0.2, 0.1, k);   // chorus 2: the squall gone, the moon back (the _cut3m opens near here)
     return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; }),
   S('under_gallery', 176.3, 185.0, 'flash', (t) => { const k = K(t, 176.3, 185.0);   // low under the gallery: the beam sweeps out over a calm sea
@@ -976,7 +1080,8 @@ const SHOTS = [
   S('ship_beam', 185.0, 194.0, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().sub(hero.position).setY(0).normalize();   // behind him: the beam finds the ship, bar after bar
     const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.7)).add(side.multiplyScalar(0.15)).add(V3(0, 1.62, 0)), l: V3(sp.x, SEA_Y + 6, sp.z), fov: 34 }; }, 2.5),
   S('lens_keeper', 194.0, 204.6, 'dip', (t) => { const k = K(t, 194.0, 204.6);   // the bridge, intimate: inside by the lens
-    return { p: polar(HB + lerp(-0.5, -0.36, k), 2.1, lerp(0.55, 0.7, k)), l: heroHead(), fov: 64 }; }),   // he comes in from the gallery to the lens: keep him framed
+    const out = 1 - ease(seg(t, 194.0, 198.0));   // while he is still outside: higher and further in, so no mullion sits on the lens between us
+    return { p: polar(HB + lerp(-0.5, -0.36, k), lerp(2.1, 1.6, out), lerp(0.55, 0.7, k) + 0.6 * out), l: heroHead(), fov: 64 }; }),   // he comes in from the gallery to the lens: keep him framed
   S('prism', 204.6, 214.8, 'flash', (t) => { const k = K(t, 204.6, 214.8);
     const p = hero.position.clone().add(V3(Math.sin(HB) * lerp(0.95, 0.75, k), 1.68, Math.cos(HB) * lerp(0.95, 0.75, k))).add(V3(Math.cos(HB), 0, -Math.sin(HB)).multiplyScalar(0.32));
     return { p, l: V3(0, 1.45, 0).lerp(heroHead(), 0.15), fov: 46 }; }),   // over his shoulder into the lens: his head against the light he keeps
@@ -1025,7 +1130,7 @@ function prepStrike(t) { const { cur } = lightningAt(t); if (!cur || strikeDirs.
 window.renderAt = (t, still) => {
   if (still) t = STILLS[still];
   prepStrike(t);
-  heroDayBlend(t);
+  heroPose(t);
   songShot(t);
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   world(t);
@@ -1040,11 +1145,16 @@ window.META = { START: 0, END: SONG_END, LANDMARKS: { LIGHT: T_LIGHT, BUILD: T_B
 { const dAz = (a, b) => Math.abs(((a - b + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
   const crossR = (p0, p1, R) => (Math.hypot(p0.x, p0.z) - R) * (Math.hypot(p1.x, p1.z) - R) < 0;
   window.QC = {
-    hero, cam: () => cam, start: T_START, end: META.END, height: [1.6, 2.0],
-    pose: (t) => heroDayBlend(t),
+    hero, scene, cam: () => cam, start: T_START, end: META.END, height: [1.6, 2.0],
+    pose: (t) => heroPose(t), world: (t) => world(t),
+    lift: (t) => liftAt(t), needLift: (t) => needLift(t),   // footing diagnostics
+    THREE, frame: (t) => { prepStrike(t); heroPose(t); songShot(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); world(t); },
+    contacts: CONTACTS.filter((c) => c.qc !== false).map((c) => ({ name: c.name, t0: c.t0, t1: c.t1, bone: c.bone, target: c.target, max: c.max || 0.10 })),
+    doors: [{ name: 'tower door', at: () => polar(DOOR_AZ, 3.42, G + 1.2), radius: 0.35, open: (t) => doorState(t).dOpen, min: 0.6 },
+      { name: 'gallery door', at: () => polar(GDOOR_AZ, LR, 0), radius: 0.3, open: (t) => doorState(t).gOpen, min: 0.6 }],
     // reveals: shots that start on him and deliberately leave him (Q6 exemption; each needs its reason here)
     reveals: { sea_approach: 'opens on the headland from the sea before he is in frame', night_aerial: 'climbs off him to show the light turning over the sea', rise: 'final chorus crane up off him to the moon', ship_round: 'the ship rounding the point under the light', end_hold: 'outro settles wide on the whole headland' },
-    shots: SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, cut: sh.into !== 'cont', aims: /hero(Head|Body)|HIPS/.test(sh.cam.toString()) })),
+    shots: SHOTS.map((sh) => ({ name: sh.name, t0: sh.t0, t1: sh.t1, into: sh.into, cut: sh.into !== 'cont', aims: /hero(Head|Body)|HIPS/.test(sh.cam.toString()) })),
     barriers: [
       { name: 'lantern glass', crossed: (a, b) => b.y > -0.5 && crossR(a, b, LR) && dAz(Math.atan2(b.x, b.z), GDOOR_AZ) > 0.2 },
       { name: 'tower wall', crossed: (a, b) => b.y < -10 && crossR(a, b, 3.45) && dAz(Math.atan2(b.x, b.z), DOOR_AZ) > 0.16 },
@@ -1055,5 +1165,9 @@ window.META = { START: 0, END: SONG_END, LANDMARKS: { LIGHT: T_LIGHT, BUILD: T_B
 { scene.traverse((o) => { if (!o.isMesh && !o.isInstancedMesh) return; if (o.material === glassMat) return;
     if (o.material && (o.material.isShaderMaterial || o.material.isPointsMaterial || o.material.transparent || o.material.isMeshBasicMaterial)) return;
     o.receiveShadow = true; if (o === terrain || o === pines) return; o.castShadow = true; }); }
+// everything he handles must actually be in the scene (a swallowed .add() once left the gallery door out entirely, and
+// every hand and door check passed against a door nobody could see): a page error here fails QC Q1
+for (const [n, o] of [['tower door', doorLeaf], ['gallery door', gdoor], ['crank', crank], ['clockwork', clock]]) { let r = o; while (r.parent) r = r.parent; if (r !== scene) throw new Error(`${n} is not in the scene`); }
+buildLift();
 window.READY = true;
 </script></body></html>

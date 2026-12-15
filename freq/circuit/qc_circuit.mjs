@@ -15,6 +15,21 @@
 //   Q5 solids    his hips never cross a barrier (glass, walls, rails) away from its real openings
 //   Q6 framing   every shot whose camera aims at him keeps his head or hips in frame in >= 80% of samples; a shot that
 //                deliberately leaves him (a reveal) is listed in QC.reveals with its reason
+//   (added 2026-12-14 after the owner caught, in the REALMS 002 render: feet through the stair treads, a walk through a
+//    solid wall and an open door, a crank wound with the hand nowhere near it, a white-out on entering the stairwell)
+//   Q7 bodies    no part of him is inside a solid: every box-shaped solid in the scene (steps, jambs, doors, mullions,
+//                cases, posts) is tested against his feet, toes, legs, hips, chest, head, arms and hands, each with the
+//                body's own thickness, every 4th frame. A box he may be inside is named in QC.passable(mesh) with a reason
+//   Q8 contact   a move that handles something puts the hand on it: every QC.contacts entry ({ name, t0, t1, bone, target(),
+//                max }) holds the named bone within max (default 0.10 m) of the target through its window
+//   Q9 doors     he passes a door only when it is open: every QC.doors entry ({ name, at(), radius, open(t), min }) needs
+//                open(t) >= min (default 0.6) whenever his hips are within radius of the doorway
+//   Q10 exposure no white-out or black-out: frames every 1.5 s (fades and dips into cuts excepted, QC.darkOK windows too)
+//                must have under 25% of pixels near white and under 90% near black
+//   Q11 lens     the camera is never pressed against the set, and the set never hides him: every 0.25 s, 35 rays through
+//                the frame (glass and him excluded, both faces of every surface counted) may not have 40% or more hit within
+//                0.4 m, nor 80% within 1.0 m (a frame filled by a door leaf); and in a shot aimed at him, a wall or door may not hide both his head and hips for 0.5 s or more.
+//                (002's first render entered the stair with the frame filled by the open door leaf: a blank pale frame)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -39,7 +54,25 @@ const res = await pg.evaluate(() => {
   const find = (re) => bones.find((o) => re.test(o.name));
   const hips = find(/Hips$/), head = find(/Head$/), feet = [find(/LeftFoot$/), find(/RightFoot$/)].filter(Boolean);
   const isCut = (a, c) => QC.shots.some((s) => s.cut && s.t0 > a && s.t0 <= c);
-  const out = { height: 0, footing: [], snaps: [], solids: [], maxSnap: 0 };
+  const out = { height: 0, footing: [], snaps: [], solids: [], maxSnap: 0, bodies: [], contacts: [], doors: [] };
+  // Q7: every box-shaped solid (incl. each instance of an instanced box), tested in its own frame against his body points
+  const Mat4 = QC.hero.matrixWorld.constructor, heroParts = new Set(); QC.hero.traverse((o) => heroParts.add(o));
+  const boxMeshes = []; if (QC.scene) QC.scene.traverse((o) => { if (!(o.isMesh || o.isInstancedMesh) || heroParts.has(o) || !o.geometry || o.geometry.type !== 'BoxGeometry') return;
+    const m = o.material; if (!m || (Array.isArray(m) ? m[0] : m).transparent || (QC.passable && QC.passable(o))) return; o.geometry.computeBoundingBox(); boxMeshes.push(o); });
+  const BODY = [[/(LeftToeBase|RightToeBase)$/, -0.01], [/(LeftFoot|RightFoot)$/, -0.01],   // feet may stand ON a surface: they fail only 1 cm into it
+    [/(LeftLeg|RightLeg)$/, 0.06], [/(LeftUpLeg|RightUpLeg)$/, 0.08],
+    [/Hips$/, 0.12], [/Spine2$/, 0.13], [/Head$/, 0.1], [/(LeftArm|RightArm)$/, 0.05], [/(LeftForeArm|RightForeArm)$/, 0.04], [/(LeftHand|RightHand)$/, 0.03]];
+  const bodyPts = []; for (const [re, r] of BODY) for (const bn of bones) if (re.test(bn.name)) bodyPts.push([bn, r]);
+  const inv = new Mat4(), mi = new Mat4(), lp = V(), wp = V();
+  const insideAny = () => { for (const o of boxMeshes) { const bb = o.geometry.boundingBox, n = o.isInstancedMesh ? o.count : 1;
+      for (let i = 0; i < n; i++) { if (o.isInstancedMesh) { o.getMatrixAt(i, mi); mi.premultiply(o.matrixWorld); } else mi.copy(o.matrixWorld);
+        if (Math.abs(mi.determinant()) < 1e-9) continue;   // a collapsed (hidden) solid
+        { const c = wp.setFromMatrixPosition(mi), rad = bb.min.distanceTo(bb.max) * mi.getMaxScaleOnAxis() / 2 + Math.hypot(bb.max.x + bb.min.x, bb.max.y + bb.min.y, bb.max.z + bb.min.z) / 2 + 3;
+          if (c.distanceTo(QC.hero.position) > rad) continue; }   // far from him: skip
+        inv.copy(mi).invert();
+        for (const [bn, r] of bodyPts) { lp.copy(bn.getWorldPosition(wp)).applyMatrix4(inv);
+          if (lp.x > bb.min.x - r && lp.x < bb.max.x + r && lp.y > bb.min.y - r && lp.y < bb.max.y + r && lp.z > bb.min.z - r && lp.z < bb.max.z + r)
+            return `${bn.name.replace(/^mixamorig:?/, '')} inside ${o.name || o.geometry.type + (o.isInstancedMesh ? ' #' + i : '')}`; } } } return null; };
   // Q2 scale (bind pose bounding box at the first moment of his day)
   QC.pose(QC.start + 1); QC.hero.updateMatrixWorld(true);
   { let lo = Infinity, hi = -Infinity; for (const bn of bones) { const p = bn.getWorldPosition(V()); lo = Math.min(lo, p.y); hi = Math.max(hi, p.y); }
@@ -55,7 +88,13 @@ const res = await pg.evaluate(() => {
       if (QC.ground) { what = 'ground'; foot = Math.min(...feet.map((o) => { const p = o.getWorldPosition(V()); return p.y - QC.ground(p.x, p.z, p.y); })); }   // scenes with stairs and slopes: feet against what they stand on
       else foot = Math.min(...feet.map((o) => o.getWorldPosition(V()).y)) - QC.hero.position.y;
       if (foot < (QC.ground ? -0.05 : 0) || foot > 0.3) out.footing.push(`${t.toFixed(2)}s foot ${foot.toFixed(2)} m from ${what}`); }
+    if (f % 4 === 0 && boxMeshes.length) { if (QC.world) { QC.world(t); QC.pose(t); } QC.scene.updateMatrixWorld(true);   // moving solids (doors, the ship) where they are at t
+      const hit = insideAny(); if (hit) out.bodies.push(`${t.toFixed(2)}s ${hit}`); }
+    if (f % 2 === 0) for (const c of QC.contacts || []) if (t >= c.t0 && t <= c.t1) { const bn = find(new RegExp(c.bone + '$'));
+      const d = bn.getWorldPosition(V()).distanceTo(c.target(t)); if (d > (c.max || 0.10)) out.contacts.push(`${t.toFixed(2)}s ${c.name}: ${c.bone} ${d.toFixed(2)} m from it`); }
     const hp = hips.getWorldPosition(V());
+    for (const d of QC.doors || []) { const a = d.at(t); if (Math.hypot(hp.x - a.x, hp.z - a.z) < (d.radius || 0.7) && Math.abs(hp.y - a.y) < 2.5 && d.open(t) < (d.min || 0.6))
+      out.doors.push(`${t.toFixed(2)}s through ${d.name} while it is ${Math.round(100 * d.open(t))}% open`); }
     if (prevHips && !isCut(prevT, t)) for (const br of QC.barriers || []) if (br.crossed(prevHips, hp)) out.solids.push(`${t.toFixed(2)}s through ${br.name}`);
     prev = cur; prevT = t; prevHips = hp;
   }
@@ -75,6 +114,51 @@ if (!res.noQC) {
       if (inF / n < 0.8) out.push(`${s.name} (${s.t0.toFixed(1)}-${s.t1.toFixed(1)}s): him in frame ${inF}/${n}`); }
     return out; });
 }
+// Q10 exposure: whole frames, every 1.5 s, at the QC size
+let exposure = [];
+if (!res.noQC) exposure = await pg.evaluate(async () => { const QC = window.QC, out = [];
+  const dip = (t) => QC.shots.some((s) => /fade|dip|flash|flare|strike/.test(s.into || '') && Math.abs(t - s.t0) < 0.6) || (QC.darkOK || []).some(([a, b]) => t >= a && t <= b);
+  const lum = (u) => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 90; c.height = 160; const x = c.getContext('2d');
+    x.drawImage(im, 0, 0, 90, 160); const d = x.getImageData(0, 0, 90, 160).data; let hi = 0, lo = 0, wash = 0, n = d.length / 4;
+    for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; if (L > 0.92) hi++; if (L < 0.04) lo++; if (L > 0.8) wash++; } ok([hi / n, lo / n, wash / n]); }; im.src = u; });
+  for (let t = 0.5; t < QC.end - 0.5; t += 1.5) { if (dip(t)) continue; const [hi, lo, wash] = await lum(window.renderAt(t));
+    if (hi > 0.25 || wash > 0.6) out.push(`${t.toFixed(1)}s white-out: ${Math.round(hi * 100)}% of the frame near white, ${Math.round(wash * 100)}% washed`);
+    if (lo > 0.9) out.push(`${t.toFixed(1)}s black-out: ${Math.round(lo * 100)}% of the frame near black`); }
+  return out; });
+// Q11 lens: the camera's own clearance, and nothing of the set standing between the camera and him
+// (scenes expose QC.frame(t) to set the shot without rendering, and QC.THREE; else renderAt)
+let lens = [];
+if (!res.noQC) lens = await pg.evaluate(() => { const QC = window.QC, out = [], T = QC.THREE;
+  if (!T) return ['scene exposes no QC.THREE (needed for the lens check)'];
+  const set = (t) => (QC.frame ? QC.frame(t) : window.renderAt(t));
+  const heroSet = new Set(); QC.hero.traverse((o) => heroSet.add(o));
+  let hips, head; QC.hero.traverse((o) => { if (o.isBone && !hips && /Hips$/.test(o.name)) hips = o; if (o.isBone && !head && /Head$/.test(o.name)) head = o; });
+  const solids = []; QC.scene.traverse((o) => { if (!o.isMesh || heroSet.has(o) || o.isPoints || o.isSprite) return; const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (!m || m.transparent || m.opacity < 0.9 || !o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+    if (o.isInstancedMesh) o.computeBoundingBox(); else if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); solids.push(o); });
+  const sides = solids.map((o) => { const m = Array.isArray(o.material) ? o.material[0] : o.material; const sd = m.side; m.side = T.DoubleSide; return [m, sd]; });
+  const box = new T.Box3(), rc = new T.Raycaster(), ndc = new T.Vector2(), V = () => new T.Vector3();
+  const wbox = (o) => box.copy(o.isInstancedMesh ? o.boundingBox : o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+  const aims = (t) => QC.shots.some((s) => s.aims && t >= s.t0 && t < s.t1 && !(QC.reveals && QC.reveals[s.name]));
+  let lastNear = -9, run = 0, runT = 0, lastOcc = -9;
+  for (let t = 0.25; t < QC.end - 0.25; t += 0.25) { set(t); const cam = QC.cam(); cam.updateMatrixWorld(true); QC.scene.updateMatrixWorld(true); const cp = cam.position;
+    // 1. pressed against the set: of 35 rays through the frame, 40% or more meet a surface within 0.4 m
+    const close = solids.filter((o) => wbox(o).expandByScalar(1.05).containsPoint(cp));
+    let near = 0, full = 0; if (close.length) for (let i = 0; i < 5; i++) for (let j = 0; j < 7; j++) { ndc.set(-0.9 + 1.8 * i / 4, -0.9 + 1.8 * j / 6); rc.setFromCamera(ndc, cam); rc.near = 0; rc.far = 1.0;
+      const h = rc.intersectObjects(close, false); if (h.length) { full++; if (h[0].distance < 0.4) near++; } }
+    if (near / 35 >= 0.4 && t - lastNear > 0.9) { out.push(`${t.toFixed(2)}s camera against the set: ${Math.round(100 * near / 35)}% of the frame within 0.4 m`); lastNear = t; }
+    // 3. a frame filled by one near surface (a door leaf, a wall a metre off): 80% or more of the rays within 1.0 m
+    else if (full / 35 >= 0.8 && t - lastNear > 0.9) { out.push(`${t.toFixed(2)}s the set fills the frame: ${Math.round(100 * full / 35)}% of it within 1.0 m`); lastNear = t; }
+    // 2. blocked: in a shot that aims at him, both his head and his hips hidden behind solid set (a wall, a door) for 0.5 s or more
+    if (aims(t)) { const blocked = [head, hips].every((bn) => { const bp = bn.getWorldPosition(V()), d = bp.distanceTo(cp) - 0.25; if (d <= 0) return false;
+        rc.set(cp, bp.clone().sub(cp).normalize()); rc.near = 0.05; rc.far = d;
+        const cand = solids.filter((o) => { const bx = wbox(o); return bx.containsPoint(cp) || rc.ray.intersectsBox(bx) && rc.ray.distanceToPoint(bx.getCenter(V())) < d + bx.getSize(V()).length(); });
+        return rc.intersectObjects(cand, false).length > 0; });
+      if (blocked) { if (!run) runT = t; run++; } else run = 0;
+      if (run === 2 && runT - lastOcc > 1) { out.push(`${runT.toFixed(2)}s the set hides him from the camera (head and hips) for 0.5 s or more`); lastOcc = runT; } }
+    else run = 0; }
+  for (const [m, sd] of sides) m.side = sd;
+  return out; });
 await b.close();
 const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q1: errors,
@@ -83,9 +167,17 @@ const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q4: res.snaps.slice(0, 20),
   Q5: res.solids.slice(0, 20),
   Q6: framing,
+  Q7: res.bodies.length > 20 ? [...res.bodies.slice(0, 20), `... and ${res.bodies.length - 20} more`] : res.bodies,
+  Q8: res.contacts.slice(0, 20),
+  Q9: res.doors.slice(0, 20),
+  Q10: exposure.slice(0, 20),
+  Q11: lens.slice(0, 20),
 };
 const pass = Object.values(checks).every((v) => v.length === 0);
-const report = { scene, sha256: sha, pass, when: new Date().toISOString(), height: res.height, maxSnapM: res.maxSnap && +res.maxSnap.toFixed(3), checks };
+// Q7 detail for fixing: each solid he enters, with the time spans
+const q7spans = {}; for (const h of res.bodies || []) { const m = h.match(/^([\d.]+)s \S+ inside (.+)$/); if (!m) continue; const k = m[2].replace(/ \d+$/, ''), t = +m[1];
+  const a = (q7spans[k] ||= []); if (a.length && t - a[a.length - 1][1] < 0.5) a[a.length - 1][1] = t; else a.push([t, t]); }
+const report = { scene, sha256: sha, pass, q7spans, when: new Date().toISOString(), height: res.height, maxSnapM: res.maxSnap && +res.maxSnap.toFixed(3), checks };
 mkdirSync('qc', { recursive: true }); writeFileSync(`qc/${basename(scene, '.html')}.qc.json`, JSON.stringify(report, null, 2) + '\n');
 for (const [k, v] of Object.entries(checks)) console.log(`${k} ${v.length ? 'FAIL' : 'ok'}${v.length ? '\n  ' + v.join('\n  ') : ''}`);
 console.log(pass ? 'PASS' : 'FAIL', `qc/${basename(scene, '.html')}.qc.json`);

@@ -4,9 +4,9 @@ Owner's order (2026-12-07): every finding that raised a render's quality becomes
 at that bar instead of re-learning it. Written from the REALMS 002B production pass (`realms/tracks/002B_SOVEREIGN/mv/SHOTS.md`,
 "Production pass"). Applies to every THE CIRCUIT scene (`freq/circuit/realms_*.html`) and every plate rendered from one.
 
-**Enforced in code.** `freq/circuit/qc_circuit.mjs` runs checks Q1–Q6 on a scene in the browser. `render_realms.mjs`
-**refuses** to render plates (any side 1080 px or more) unless `qc/<scene>.qc.json` passed for the scene's current
-SHA-256. `circuit-quality.test.ts` (run by `npm test` in CI) fails any PR whose scene changed without a fresh passing
+**Enforced in code.** `freq/circuit/qc_circuit.mjs` runs checks Q1–Q11 on a scene in the browser. `render_realms.mjs` and the PC kit's `render_pc.mjs`
+**refuse** to render plates (any side 1080 px or more) unless `qc/<scene>.qc.json` passed for the scene's current
+SHA-256 and comes from the current checker (it holds Q1–Q11). `circuit-quality.test.ts` (run by `npm test` in CI) fails any PR whose scene changed without a fresh passing
 report, or that removes the gate or loosens a threshold. Rules marked *review* are checked by a person on the stills and
 preview, and each render's PR says how they were met.
 
@@ -21,6 +21,12 @@ preview, and each render's PR says how they were met.
 | Q4 | **No bone moves more than 0.35 m between frames at 24 fps inside a shot** (camera cuts excepted). | Pose pops at phase changes, a 166° facing flip in a wide shot, a 0.5 m drop on a ground step, snaps at path corners, and skipped poses from rounding the pose clock off the frame grid. |
 | Q5 | His hips never cross a barrier away from its openings. | He once walked through the lantern glass and the tower wall. |
 | Q6 | Every shot that aims at him keeps his head or hips in frame in at least 80% of samples. A shot that deliberately leaves him (a reveal) is listed in `QC.reveals` with its reason. | Kneeling moved his head out of the clockwork shots; door travel carried him out of `to_door`; he sat half out of `lens_keeper`. |
+| Q7 | **No part of him is inside a solid.** Every box-shaped solid (steps, treads, jambs, doors, mullions, posts, cases) is tested against his feet, legs, hips, chest, head, arms and hands with the body's own thickness, every 4th frame. Feet may stand *on* a surface (they fail 1 cm into it). A solid he may be inside is named in `QC.passable(mesh)` with its reason. | 002, Dec 14 (owner): **feet through the stair treads**, the open door leaf swinging into his path, arms through the gallery door and mullions, a hand in the clockwork case. |
+| Q8 | **A move that handles something puts the hand on it.** Every `QC.contacts` entry (`{ name, t0, t1, bone, target(t), max }`) holds the bone within `max` (default 10 cm) of the target through its window. The scene puts the hand there (two-bone arm IK onto the real handle, knob, rail or frame), never a clip that merely mimes it. | 002, Dec 14 (owner): **the crank was wound with his hand nowhere near the lever**; doors opened with no hand on them. |
+| Q9 | **He passes a door only when it is open.** Every `QC.doors` entry (`{ name, at(), radius, open(t), min }`) needs `open(t)` ≥ 60% whenever his hips are in the doorway. Doors open because his hand opens them (Q8), not by themselves. | 002, Dec 14 (owner): **a door opened onto solid stone he walked through** (the parapet ran across the gallery doorway) and an **"invisible door"** that opened on its own. |
+| Q10 | No white-out or black-out: frames every 1.5 s may have under 25% of pixels near white, under 60% washed and under 90% near black (fades and dips into cuts, and `QC.darkOK` windows, excepted). | 002, Dec 14 (owner): the stair entry read as a **white frame**. |
+| Q11 | **The camera is never pressed against the set, and the set never hides him.** Every 0.25 s: 35 rays through the frame may not have 40% or more meet a surface within 0.4 m, nor 80% within 1.0 m; in a shot aimed at him, solid set may not hide both his head and hips for 0.5 s or more. Needs `QC.THREE` and `QC.frame(t)`. | 002, Dec 14: the over-shoulder door shot followed him in until **the open door leaf filled the frame** (the white stairwell entry). |
+| C2 | Every scene's `window.QC` lists `contacts` and `doors` (`[]` when he handles nothing / passes no door), so Q8 and Q9 can't be skipped by leaving them out. `circuit-quality.test.ts` checks it. | |
 
 ## M. Motion (how the code must be written)
 
@@ -54,4 +60,6 @@ preview, and each render's PR says how they were met.
 | P5 | Any window re-rendered after a fix (a shot re-framed, say) is re-rendered in **both** shapes, and QC runs again first. |
 | P6 | Every finding that raises quality on a later render is added here as a rule, with its check in code where one is possible. |
 | P7 | A QC failure that a direct measurement contradicts is a **checker bug: fix the checker** (with the measurement in the PR), never wave the file through. 002B: `realms:qc` looked for `binaural_core reboot.report.json` and failed a correct Short. |
+| P9 | **No blatant error reaches the owner.** Before any render is handed to him: Q1–Q11 pass, then the review stills include every door he passes, every handled object (hand on it), every stair or step (feet on the treads) and his body side-on in his costume. A costume never shares the skin's hue under the scene's key light (002's oxblood coat read as a **bare torso** under the warm lamp). |
+| P10 | A scene check that hangs (no `window.READY`) is a syntax error first: in a one-line statement a `//` comment swallows the code after it (it cost 002 three times). Put comments at the end of the line, after all code. |
 | P8 | Long renders write numbered frames and **resume from the last good frame** after a restart (verify the last few files decode, then render `from` that time); never restart from zero. |
