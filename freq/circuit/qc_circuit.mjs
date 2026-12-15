@@ -24,7 +24,7 @@
 //                max }) holds the named bone within max (default 0.10 m) of the target through its window
 //   Q9 doors     he passes a door only when it is open: every QC.doors entry ({ name, at(), radius, open(t), min }) needs
 //                open(t) >= min (default 0.6) whenever his hips are within radius of the doorway
-//   Q10 exposure no white-out or black-out: frames every 1.5 s (fades and dips into cuts excepted, QC.darkOK windows too)
+//   Q10 exposure no white-out, black-out or unreadably dark stretch (mean luma < 0.05 and 90% of pixels < 0.08, for 1.5 s): frames every 0.75 s (fades and dips into cuts excepted, QC.darkOK windows too)
 //                must have under 25% of pixels near white and under 90% near black
 //   Q11 lens     the camera is never pressed against the set, and the set never hides him: every 0.25 s, 35 rays through
 //                the frame (glass and him excluded, both faces of every surface counted) may not have 40% or more hit within
@@ -119,9 +119,15 @@ let exposure = [];
 if (!res.noQC) exposure = await pg.evaluate(async () => { const QC = window.QC, out = [];
   const dip = (t) => QC.shots.some((s) => /fade|dip|flash|flare|strike/.test(s.into || '') && Math.abs(t - s.t0) < 0.6) || (QC.darkOK || []).some(([a, b]) => t >= a && t <= b);
   const lum = (u) => new Promise((ok) => { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 90; c.height = 160; const x = c.getContext('2d');
-    x.drawImage(im, 0, 0, 90, 160); const d = x.getImageData(0, 0, 90, 160).data; let hi = 0, lo = 0, wash = 0, n = d.length / 4;
-    for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; if (L > 0.92) hi++; if (L < 0.04) lo++; if (L > 0.8) wash++; } ok([hi / n, lo / n, wash / n]); }; im.src = u; });
-  for (let t = 0.5; t < QC.end - 0.5; t += 1.5) { if (dip(t)) continue; const [hi, lo, wash] = await lum(window.renderAt(t));
+    x.drawImage(im, 0, 0, 90, 160); const d = x.getImageData(0, 0, 90, 160).data; let hi = 0, lo = 0, wash = 0, sum = 0, n = d.length / 4; const hist = new Array(64).fill(0);
+    for (let i = 0; i < d.length; i += 4) { const L = (d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11) / 255; if (L > 0.92) hi++; if (L < 0.04) lo++; if (L > 0.8) wash++; sum += L; hist[Math.min(63, Math.floor(L * 64))]++; }
+    let acc = 0, p90 = 1; for (let k = 0; k < 64; k++) { acc += hist[k]; if (acc >= 0.9 * n) { p90 = (k + 1) / 64; break; } }
+    ok([hi / n, lo / n, wash / n, sum / n, p90]); }; im.src = u; });
+  let dimRun = 0, dimT = 0;
+  for (let t = 0.5; t < QC.end - 0.5; t += 0.75) { if (dip(t)) { dimRun = 0; continue; } const [hi, lo, wash, mean, p90] = await lum(window.renderAt(t));
+    // too dark to read: mean luma under 0.05 with 90% of the frame under 0.08 (no sky, no rim light, nothing to read) for
+    // 1.5 s or more. 002's stair, Dec 15: 2 s at 0.03 on the PC. A figure against a night sky (mean 0.05, p90 0.09) passes.
+    if (mean < 0.05 && p90 < 0.08) { if (!dimRun) dimT = t; dimRun++; if (dimRun === 3) out.push(`${dimT.toFixed(1)}s too dark to read: mean luma ${mean.toFixed(3)}, 90% under ${p90.toFixed(3)}, for 1.5 s or more`); } else dimRun = 0;
     if (hi > 0.25 || wash > 0.6) out.push(`${t.toFixed(1)}s white-out: ${Math.round(hi * 100)}% of the frame near white, ${Math.round(wash * 100)}% washed`);
     if (lo > 0.9) out.push(`${t.toFixed(1)}s black-out: ${Math.round(lo * 100)}% of the frame near black`); }
   return out; });
