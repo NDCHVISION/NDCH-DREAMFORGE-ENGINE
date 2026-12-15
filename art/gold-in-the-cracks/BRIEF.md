@@ -65,3 +65,15 @@ Every slide prompt ends with the shared block.
 ## Release
 
 Tentative slot: Sun Jan 3, 2027, 11:00 AM CT on YouTube, with Instagram, Facebook and TikTok at the same time, one week after 002 (Dec 27). Confirmed against the calendar when the reel passes QA.
+
+## Progress
+
+| Slide | Status | File | Notes |
+| --- | --- | --- | --- |
+| 01 THE BREAK | **Locked, V5, 9.6** (Dec 15, 2026) | `slides/01_the_break_v5.png` (1024x1536) | ChatGPT chat "Image critique and prompt" in NDCH_SYMBOLS_REALITY (c/6b20dd18-6c78-83e9-b433-278fedd862e2). V1 9.0, V2 9.2, V3 9.3, V4 9.4, V5 9.6. Cracks are raw dark ceramic, gold only as reflected lantern light, so the gold is held back for 03. |
+| 02 THE PIECES | Next | | |
+| 03 THE SEAM | | | |
+| 04 THE MEND | | | |
+| 05 THE RETURN | | | |
+
+**Mask design locked by 01:** a full-face black lacquered ceramic mask (brow, almond eye openings, a sculpted nose, closed lips, a rounded jaw), thin shell with a bone-white ceramic interior, no ornament. Every later slide uses this exact mask, with the same crack pattern down its right side: the gold seams in 03 to 05 follow the breaks seen in 01. In 05 his eyes show through the openings and the rest of his face stays hidden, which fits "eyes open behind it".
