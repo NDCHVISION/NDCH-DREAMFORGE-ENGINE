@@ -11,6 +11,16 @@ const DIR = 'freq/circuit';
 const PENDING: Record<string, string> = {
   'realms_001.html': 'rebuild in progress since 2026-12-07; add window.QC and pass qc_circuit.mjs before its plates render',
 };
+// Every check the gate runs today. A report from an older checker doesn't count: the scene has not been tested for
+// what the owner caught in the REALMS 002 render (Dec 14): feet through treads, walls and doors walked through, hands
+// nowhere near what they hold, a frame filled by the set. Q7-Q11 exist so those never reach him again.
+const CHECKS = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11'];
+// Scenes whose committed report predates Q7-Q11. Each says why; render_pc.mjs and render_realms.mjs refuse them anyway.
+const OLD_CHECKER: Record<string, string> = {
+  'realms_001.html': 'passed Q1-Q6 on 2026-12-13; needs QC.scene/THREE/frame hooks and a Q7-Q11 pass before any re-render',
+  'realms_002B.html': 'passed Q1-Q6 on 2026-12-13; needs QC.scene/THREE/frame hooks and a Q7-Q11 pass before its Dec 30 release',
+  'realms_003.html': 'passed Q1-Q6 on 2026-12-12; needs QC.scene/THREE/frame hooks and a Q7-Q11 pass before its Jan 6 release',
+};
 const scenes = readdirSync(DIR).filter((f) => /^realms_.*\.html$/.test(f) && !f.endsWith('.src.html'));
 
 test('every CIRCUIT scene exposes the QC hooks (window.QC) or is listed as pending with a reason', () => {
@@ -31,7 +41,14 @@ test('every scene with QC hooks has a passing report for its exact current conte
     const sha = createHash('sha256').update(src).digest('hex');
     assert.equal(r.sha256, sha, `${f} changed since its QC ran: run "node qc_circuit.mjs ${f}" again and commit the report`);
     assert.equal(r.pass, true, `${f} failed QC: ${JSON.stringify(r.checks)}`);
-    for (const k of ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6']) assert.ok(k in r.checks, `${f}: QC report lacks ${k}`);
+    const need = OLD_CHECKER[f] ? CHECKS.slice(0, 6) : CHECKS;
+    for (const k of need) assert.ok(k in r.checks, `${f}: QC report lacks ${k} (run the current qc_circuit.mjs)`);
+    if (!OLD_CHECKER[f]) {
+      // a scene where he handles things or walks through doors says so, so Q8 and Q9 test them
+      const txt = src.toString('utf8');
+      assert.match(txt, /contacts: /, `${f}: window.QC must list what his hands hold (contacts), [] if nothing`);
+      assert.match(txt, /doors: /, `${f}: window.QC must list the doors he passes (doors), [] if none`);
+    }
   }
 });
 
@@ -41,9 +58,26 @@ test('the plate renderer keeps its QC gate', () => {
   assert.match(drv, /Math\.max\(\+w, \+h\) >= 1080/);
 });
 
+test('scenes on the old checker are few, explained and dated', () => {
+  for (const [f, why] of Object.entries(OLD_CHECKER)) assert.match(why, /20\d\d-\d\d-\d\d.*before/, `${f}: say when it passed and what it needs before release`);
+});
+
+test('the PC renderer refuses a scene without a passing, current QC report', () => {
+  const pc = readFileSync(join(DIR, 'pc_render', 'render_pc.mjs'), 'utf8');
+  assert.match(pc, /REFUSED: .* has no passing quality check/);
+  assert.match(pc, /Q11/, 'render_pc.mjs must refuse reports from before Q7-Q11');
+});
+
 test('the QC script keeps its thresholds', () => {
   const qc = readFileSync(join(DIR, 'qc_circuit.mjs'), 'utf8');
   assert.match(qc, /m > 0\.35/, 'Q4 snap limit is 0.35 m per frame at 24 fps');
   assert.match(qc, /inF \/ n < 0\.8/, 'Q6 framing needs 80%');
   assert.match(qc, /res\.height >= 1\.6 && res\.height <= 2\.0/, 'Q2 height 1.6-2.0 m');
+  assert.match(qc, /ToeBase[^\n]*-0\.01/, 'Q7 feet must be 1 cm inside a solid to count (standing on it is fine)');
+  assert.match(qc, /\.max \|\| 0\.10|max = 0\.10|0\.10\)/, 'Q8 contact within 10 cm by default');
+  assert.match(qc, /min \?\? 0\.6|\|\| 0\.6/, 'Q9 a door must be 60% open');
+  assert.match(qc, /hi > 0\.25 \|\| wash > 0\.6/, 'Q10 white-out limits');
+  assert.match(qc, /near \/ 35 >= 0\.4/, 'Q11 lens: 40% of the frame within 0.4 m');
+  assert.match(qc, /full \/ 35 >= 0\.8/, 'Q11 lens: 80% of the frame within 1.0 m');
+  assert.match(qc, /run === 2/, 'Q11 hidden for 0.5 s');
 });

@@ -5,7 +5,7 @@
   "emoji": "🗼",
   "status": "draft",
   "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_horizontal.jpg",
-  "note": "READY (rebuilt photoreal, rendered and checked 2026-12-14). The old v2 render is rejected and never released. 002 is the photoreal calm night (001/003 engine, the keeper in an oxblood coat), realms/tracks/002_SOVEREIGN/mv/SHOTS.md. Releases Wed Dec 23, 7:00 AM CT (owner calendar 2026-12-13: 002 Dec 23, 002B Dec 30, 003 Jan 6). All files are 9:16 (the photoreal renders are vertical, like the photoreal 001), in Downloads\\REALMS_RELEASES\\002_SOVEREIGN on the PC: full REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4 (5:23, 16 Mbps, -14.0 LUFS); Short REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4 (4:06.4-4:59.6, final chorus); cut3m REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4 (2:31.1-end); hook REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4 (1:14.95-1:43.6, chorus 1). Covers: assets/covers/REALMS_002_SOVEREIGN_photoreal_horizontal.jpg (full) and _vertical.jpg (Short). Gemini review (rule 36) still to do before going public.",
+  "note": "RE-RENDER PENDING (owner, 2026-12-14): the first photoreal render is rejected and never released. He caught feet through the stair treads, a walk through solid stone and a door that opened by itself at the gallery, the crank wound with the hand nowhere near it, a white frame on entering the stair, and a coat that read as bare skin. All fixed in the scene and now caught by qc_circuit.mjs Q7-Q11 (CIRCUIT_QUALITY.md). The keeper now wears a slate wool coat. Do not upload or schedule the Dec 14 files. Releases Wed Dec 23, 7:00 AM CT once re-rendered, checked and approved (owner calendar 2026-12-13: 002 Dec 23, 002B Dec 30, 003 Jan 6). realms/tracks/002_SOVEREIGN/mv/SHOTS.md.",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -58,27 +58,27 @@
     {
       "cut": "_vertical_youtube (full song, 9:16)",
       "when": "2026-12-23T07:00:00-06:00",
-      "state": "ready (files checked 2026-12-14), not yet scheduled",
+      "state": "re-render pending (Dec 14 render rejected by owner), not scheduled",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4"
     },
     {
       "cut": "_short (9:16)",
       "when": "2026-12-23T12:00:00-06:00",
-      "state": "ready (files checked 2026-12-14), not yet scheduled",
+      "state": "re-render pending (Dec 14 render rejected by owner), not scheduled",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4",
       "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_vertical.jpg"
     },
     {
       "cut": "_cut3m (9:16)",
       "when": "2026-12-31T07:00:00-06:00",
-      "state": "ready (files checked 2026-12-14), not yet scheduled",
+      "state": "re-render pending (Dec 14 render rejected by owner), not scheduled",
       "file_note": "Thu Dec 31: 8 days after the full song (cadence rule 2), on a day with no other YouTube upload.",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4"
     },
     {
       "cut": "_hook (9:16)",
       "when": "2027-01-07T07:00:00-06:00",
-      "state": "ready (files checked 2026-12-14), not yet scheduled",
+      "state": "re-render pending (Dec 14 render rejected by owner), not scheduled",
       "file_note": "Thu Jan 7: 7 days after the cut3m, on a day with no other YouTube upload.",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4"
     }

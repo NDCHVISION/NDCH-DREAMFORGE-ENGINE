@@ -58,4 +58,29 @@ on the calm night). The full list with times is the `SHOTS` array in the scene.
       opening fade and the planned dip at 2:25.5).
 - [x] Cuts (`run/cuts.sh`): _vertical_youtube 16.2 Mbps -14.0 LUFS; _short 53.2 s -13.1; _cut3m 171.9 s -13.6; _hook 28.7 s -13.0; all peaks <= -1.6 dBFS
 - [x] Covers in the REALMS template from the render (`run/covers.mjs`): assets/covers/REALMS_002_SOVEREIGN_photoreal_{vertical,horizontal}.jpg
-- [ ] Gemini review (rule 36), then schedule Wed Dec 23
+- [x] ~~Gemini review, then schedule~~: **the Dec 14 render is rejected** (owner watched it, Dec 14, before upload)
+
+### Owner review, Dec 14, and what changed
+
+He caught, from the render: no hand on the crank lever; feet through the stair steps; a white stair on entering; at
+the gallery a door that opens onto a solid wall he walks through, and an "invisible door". His order: make sure these
+blatant errors never reach him again, hard-coded in GitHub for every future reel. Not one of them was caught by Q1-Q6.
+
+| He saw | Cause | Fix |
+|---|---|---|
+| crank wound with no hand on it | the rope-pull clip, no IK; crank too low to reach | two-bone arm IK onto the knob; crank at chest height; he stands to its side; it turns only while held |
+| feet through the steps | clip feet know nothing of the treads | per-frame lift table from the step and tread tops (moving max, then averaged: never pops) |
+| white stair on entry | a flat glowing card in the doorway, a near-white wall, a 5x lantern a metre off, and the camera following him into the jamb | card removed, wall darkened, lantern 2.4 inside, door shot cuts on the beat at 61.8 s |
+| door onto a solid wall | the parapet ran across the gallery doorway | gaps in the parapet and the low glazing bar |
+| invisible door | an unlit dark slab that opened by itself as he neared | a glazed, iron-framed door with handles, on a curved track: it slides aside as his hand reaches it, and stays shut the second time until he pushes |
+| walking through the tower door | hinged on the stair side, the open leaf stood in his turn | hinged on the far jamb; his left hand pushes it (the lantern is in his right) |
+| (found by Q7) arms through mullions, a leg in the lens | window spot 0.25 m from the glass; he slid from the crank to the window through the lens | window spot r 1.85; he walks round |
+| bare-looking torso | the oxblood coat shared his skin's hue under the warm lamp | slate wool coat; Alex's printed back lettering covered |
+
+New gate checks (all scenes): Q7 bodies, Q8 contacts, Q9 doors, Q10 exposure, Q11 lens. `render_pc.mjs` and
+`render_realms.mjs` refuse any scene without a current Q1-Q11 pass. CIRCUIT_QUALITY.md Q7-Q11, C2, P9, P10.
+
+- [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q11)
+- [x] Review stills of every door, the crank, the stair and his side view: review/2026-12-14_fix_review_stills.jpg (sent to the owner)
+- [ ] Re-render on the PC (new kit: scene, qc report, keeper2 textures), cuts, covers
+- [ ] Unlisted upload, Gemini review (rule 36), then schedule Wed Dec 23

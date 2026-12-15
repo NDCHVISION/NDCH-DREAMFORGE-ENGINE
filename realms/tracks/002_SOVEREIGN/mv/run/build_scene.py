@@ -6,9 +6,20 @@ History: the first 002 rebuild (Dec 13) was generated from the cel-shaded 002B b
 realms_002.src.html, which was then converted to the photoreal engine of 001 and 003 (owner, Dec 13). from_002B.py
 is kept for the record and is no longer run.
 """
+import re, subprocess, sys, tempfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[5]
 src = (root / "freq/circuit/realms_002.src.html").read_text()
+# syntax check first (CIRCUIT_QUALITY.md P10): a // comment in a one-line statement swallows the code after it, and the
+# scene then just never loads. node --check names the line at once, instead of a QC that times out after 5 minutes.
+scripts = re.findall(r'<script type="module"[^>]*>(.*?)</script>', src, re.S)
+for code in scripts:
+    with tempfile.NamedTemporaryFile("w", suffix=".mjs", delete=False) as f:
+        f.write(code)
+    r = subprocess.run(["node", "--check", f.name], capture_output=True, text=True)
+    Path(f.name).unlink()
+    if r.returncode:
+        sys.exit("realms_002.src.html does not parse:\n" + r.stderr.replace(f.name, "<module script>"))
 (root / "freq/circuit/realms_002.html").write_text(src)
-print("freq/circuit/realms_002.html built from realms_002.src.html")
+print("freq/circuit/realms_002.html built from realms_002.src.html (module script parses)")
