@@ -1,36 +1,16 @@
 {
-  "id": "pulled-back-pose-3",
-  "note": "PULLED BACK pose round 3: the poses from rounds 1-2 are right, the worlds are not. 01 and 04: keep the archer, replace the setting with the brief's ridge and chasm. 02 HOLD: a tight crop of the 01 anchor, refined in place so the face and hand stay his.",
+  "id": "pulled-back-pose-4",
+  "note": "PULLED BACK 02 HOLD hand fix: a clay three-finger hook painted over the pinching hand (hand_02_plate.py). Qwen-Image-Edit renders it as his real hand; only the masked hand region is composited back over cand_02_hold_v1.",
   "jobs": [
     {
-      "name": "pp3_01_pull_world",
+      "name": "pp4_02_hand",
       "engine": "image-edit",
       "model": "Qwen/Qwen-Image-Edit-2509",
-      "takes": 2,
-      "width": 1056,
-      "height": 1584,
-      "image": "art/pulled-back/pose/pp2_01_pull_take2.png",
-      "prompt": "Keep the archer, his pose, his hands, the bow, the string and the arrow exactly as they are. Replace only the setting: he kneels on the edge of a black basalt ridge with thin glowing gold veins in the rock, a deep chasm falling away beside him into mist, at storm dusk. Charcoal and ember sky with one break of gold light on the horizon, heavy rain in slanting streaks, wind tearing his cloak. Wet rock, rain on his skin and leather. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
-    },
-    {
-      "name": "pp3_02_hold_refine",
-      "engine": "image-edit",
-      "model": "Qwen/Qwen-Image-Edit-2509",
-      "takes": 2,
-      "width": 1056,
-      "height": 1584,
-      "image": "art/pulled-back/pose/plate_02_hold_crop.png",
-      "prompt": "Keep this exact framing, the same man, his face, beard, haircut, clothing and the position of his hand, the string and the arrow. Render it as a sharp, high-detail cinematic photograph, not an illustration. Correct the drawing hand: three fingers hooked around the bowstring just under his jaw, one finger above the arrow's nock and two below, the back of the hand toward the camera, thumb relaxed; the taut string touches the tip of his nose and his lips. Add cold rain beading on his brow and beard, faint breath fog, a dark out-of-focus storm behind him and a warm gold rim light along his face and the string. Eyes narrowed and locked forward. No text, letters, logo or watermark."
-    },
-    {
-      "name": "pp3_04_release_world",
-      "engine": "image-edit",
-      "model": "Qwen/Qwen-Image-Edit-2509",
-      "takes": 2,
-      "width": 1056,
-      "height": 1584,
-      "image": "art/pulled-back/pose/pp2_04_release_take1.png",
-      "prompt": "Keep the archer's pose, his arms, the bow and the arrow exactly as they are. Make him a real person photographed with a high-speed camera: real skin, real leather and cloth, nothing plastic or toy-like. The string has snapped forward and is straight, the bow rolls forward in his open left hand, his right hand is flung back past his ear with the fingers open, the black arrow flies clear of the bow flexing in a slight S curve, and rain is blown outward in a ring from the string. Replace the setting: the edge of a black basalt ridge with thin glowing gold veins above a deep misty chasm at storm dusk, charcoal and ember sky, one break of gold light on the horizon, rain frozen mid-air. Dark, gritty, monumental cinematic photorealism. No text, letters, logo or watermark."
+      "takes": 3,
+      "width": 864,
+      "height": 1248,
+      "image": "art/pulled-back/pose/plate_02_hand.png",
+      "prompt": "Replace the flat grey clay hand and the black patch behind it with this man's real right hand, matching his dark brown skin, the rain on his skin and the gold rim light, as a sharp cinematic photograph. Keep the hand's exact shape and position: the back of the hand faces the camera, the wrist runs back to the left toward his elbow in a black leather sleeve, and three fingers are hooked around the bowstring at the first joint, the index finger above the arrow and the middle and ring fingers below it, with the arrow's nock between the index and middle finger. The thumb and little finger are relaxed and tucked. Fill the patch with his black cloak and jacket. Keep his face, beard, the string, the arrow, the background and the lighting exactly as they are. No ring. No text, letters, logo or watermark."
     }
   ]
 }
