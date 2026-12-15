@@ -64,7 +64,7 @@ Every slide prompt ends with the shared block.
 
 ## Release
 
-Tentative slot: Sun Jan 3, 2027, 11:00 AM CT on YouTube, with Instagram, Facebook and TikTok at the same time, one week after 002 (Dec 27). Confirmed against the calendar when the reel passes QA.
+Slot: Sat Jan 2, 2027, 11:00 AM CT on TikTok, Instagram, YouTube and Facebook; carousel Tue Jan 12, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md).
 
 ## Progress
 

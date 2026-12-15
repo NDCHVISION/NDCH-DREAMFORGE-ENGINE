@@ -1,5 +1,7 @@
 # NDCH MOTICLIPS: series plan (002 to 011)
 
+Release slots and posting strategy: `RELEASE_PLAN.md` (weekly, Saturday 11:00 AM CT, Dec 26 to Feb 27).
+
 MOTICLIPS are motion reels built from five-slide NDCH art carousels. 001 THE ASCENT (weight, stone, stairs, forge) set the bar; RESONANCE (tuning forks, holding your note) came before it. Each new MOTICLIP must beat the last one and must not repeat a world, an element or a lesson already used by MOTICLIPS, the NVS reels (FAITH through SOUNDING) or THE RECALL.
 
 Made one at a time, in this order. The order alternates warm and cold worlds, human and animal, peak and quiet, so no two in a row feel alike. Any of them can move if a better idea comes up.
