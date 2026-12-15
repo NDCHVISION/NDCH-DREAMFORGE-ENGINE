@@ -97,7 +97,9 @@ def run_job(client, job):
         res = client.predict(images=[{"image": handle_file(job["image"]), "caption": None}], prompt=job["prompt"],
                              seed=int(seed or 0) + int(job.get("_take", 1)), randomize_seed=seed is None,
                              true_guidance_scale=job.get("guidance", 4.0), num_inference_steps=job.get("steps", 40),
-                             height=job.get("height", 1024), width=job.get("width", 1024), rewrite_prompt=False,
+                             # 256x256 is the Space's "keep the input's aspect" value; any other size arrives as a
+                             # float from the sliders and the pipeline raises TypeError, so size the input image instead
+                             height=256, width=256, rewrite_prompt=False,
                              api_name="/infer")
         res = res[0] if isinstance(res, (list, tuple)) else res
         if isinstance(res, list) and res and isinstance(res[0], dict) and "image" in res[0]:

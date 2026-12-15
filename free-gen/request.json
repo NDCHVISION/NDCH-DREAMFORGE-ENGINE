@@ -1,5 +1,5 @@
 {
-  "id": "pulled-back-pose-4b",
+  "id": "pulled-back-pose-4c",
   "note": "PULLED BACK 02 HOLD hand fix: a clay three-finger hook painted over the pinching hand (hand_02_plate.py). Qwen-Image-Edit renders it as his real hand; only the masked hand region is composited back over cand_02_hold_v1. Re-run on the free Qwen-Image-Edit-2509 Space after the monthly Inference Providers credit ran out (402).",
   "jobs": [
     {
