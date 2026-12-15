@@ -1,16 +1,17 @@
 {
-  "id": "pulled-back-pose-4",
-  "note": "PULLED BACK 02 HOLD hand fix: a clay three-finger hook painted over the pinching hand (hand_02_plate.py). Qwen-Image-Edit renders it as his real hand; only the masked hand region is composited back over cand_02_hold_v1.",
+  "id": "pulled-back-pose-4b",
+  "note": "PULLED BACK 02 HOLD hand fix: a clay three-finger hook painted over the pinching hand (hand_02_plate.py). Qwen-Image-Edit renders it as his real hand; only the masked hand region is composited back over cand_02_hold_v1. Re-run on the free Qwen-Image-Edit-2509 Space after the monthly Inference Providers credit ran out (402).",
   "jobs": [
     {
       "name": "pp4_02_hand",
-      "engine": "image-edit",
+      "engine": "image-edit-space",
       "model": "Qwen/Qwen-Image-Edit-2509",
-      "takes": 3,
+      "takes": 2,
       "width": 864,
       "height": 1248,
       "image": "art/pulled-back/pose/plate_02_hand.png",
-      "prompt": "Replace the flat grey clay hand and the black patch behind it with this man's real right hand, matching his dark brown skin, the rain on his skin and the gold rim light, as a sharp cinematic photograph. Keep the hand's exact shape and position: the back of the hand faces the camera, the wrist runs back to the left toward his elbow in a black leather sleeve, and three fingers are hooked around the bowstring at the first joint, the index finger above the arrow and the middle and ring fingers below it, with the arrow's nock between the index and middle finger. The thumb and little finger are relaxed and tucked. Fill the patch with his black cloak and jacket. Keep his face, beard, the string, the arrow, the background and the lighting exactly as they are. No ring. No text, letters, logo or watermark."
+      "prompt": "Replace the flat grey clay hand and the black patch behind it with this man's real right hand, matching his dark brown skin, the rain on his skin and the gold rim light, as a sharp cinematic photograph. Keep the hand's exact shape and position: the back of the hand faces the camera, the wrist runs back to the left toward his elbow in a black leather sleeve, and three fingers are hooked around the bowstring at the first joint, the index finger above the arrow and the middle and ring fingers below it, with the arrow's nock between the index and middle finger. The thumb and little finger are relaxed and tucked. Fill the patch with his black cloak and jacket. Keep his face, beard, the string, the arrow, the background and the lighting exactly as they are. No ring. No text, letters, logo or watermark.",
+      "steps": 30
     }
   ]
 }

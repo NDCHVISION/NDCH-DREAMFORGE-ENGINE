@@ -46,9 +46,12 @@ SPACES = {
     # Edit an approved still (job.image, a repo path) with a text instruction, keeping the character: Qwen-Image-Edit, Apache-2.0.
     "image-edit": "Inference Providers image-to-image (job.model, default Qwen/Qwen-Image-Edit)",
     "image-api": "Inference Providers text-to-image (job.model, default Qwen/Qwen-Image)",
+    # The same Qwen-Image-Edit-2509 on its official ZeroGPU Space: free (daily ZeroGPU quota, no credits).
+    # image-edit falls back to it when the monthly Inference Providers credit is spent (HTTP 402).
+    "image-edit-space": "Qwen/Qwen-Image-Edit-2509",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
-FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
+FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api", "image-edit": "image-edit-space"}
 
 
 def first_path(result):
@@ -89,6 +92,16 @@ def run_job(client, job):
                              overlap_right=bool(job.get("sides", False)), overlap_top=True, overlap_bottom=True,
                              api_name="/infer")
         return first_path(res[1] if isinstance(res, (list, tuple)) and len(res) > 1 else res)
+    elif engine == "image-edit-space":
+        # job["image"]: repo path of the still to edit; the Space snaps width/height to multiples of 16
+        res = client.predict(images=[{"image": handle_file(job["image"]), "caption": None}], prompt=job["prompt"],
+                             seed=int(seed or 0) + int(job.get("_take", 1)), randomize_seed=seed is None,
+                             true_guidance_scale=job.get("guidance", 4.0), num_inference_steps=job.get("steps", 40),
+                             height=job.get("height", 1024), width=job.get("width", 1024), rewrite_prompt=False,
+                             api_name="/infer")
+        res = res[0] if isinstance(res, (list, tuple)) else res
+        if isinstance(res, list) and res and isinstance(res[0], dict) and "image" in res[0]:
+            res = res[0]["image"]
     elif engine == "video-wan":
         # job["image"]: repo path of the still to animate (480x832 is native for 9:16)
         res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"], steps=job.get("steps", 6),
