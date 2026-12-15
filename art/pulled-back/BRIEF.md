@@ -53,4 +53,4 @@ Every slide prompt ends with the shared block below.
 
 ## Release
 
-Tentative slot: Sun Dec 27, 11:00 AM CT on YouTube (free), with Instagram, Facebook and TikTok at the same time; THE RECALL S2 carousel is at 7:00 AM that day on those three, so the fallback is the next free Sunday. Confirmed when the reel passes QA.
+Slot: Sat Dec 26, 11:00 AM CT on TikTok, Instagram, YouTube and Facebook; carousel Tue Jan 5, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md). Moved off Sun Dec 27, which THE RECALL S2 carousel already holds on the same accounts.
