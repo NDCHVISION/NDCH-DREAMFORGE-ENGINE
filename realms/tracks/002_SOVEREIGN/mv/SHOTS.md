@@ -83,7 +83,7 @@ New gate checks (all scenes): Q7 bodies, Q8 contacts, Q9 doors, Q10 exposure, Q1
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q11)
 - [x] Review stills of every door, the crank, the stair and his side view: review/2026-12-14_fix_review_stills.jpg (sent to the owner)
 - [x] Re-render on the PC (Dec 15): every fix present. The check of the render found the climb 1:04-1:06 black on the PC (mean luma 0.03): the darker wall and dimmer lantern overcorrected. Stair relit (lantern 4.2 inside, cold moonlight fill, wall 0xa0968a) and Q10 now fails any unreadably dark stretch (mean < 0.05 with 90% < 0.08, 1.5 s)
-- [ ] PATCH_002.bat: redraw 0:59.5-1:18 and splice into the YouTube file
+- [x] PATCH_002.bat (Dec 16): 0:59.5-1:18 redrawn (stair mean luma 20-25/255, was 8), spliced frame-exact into `..._vertical_youtube_final.mp4` (323.04 s, 7752 frames, 16.3 Mbps, -14.0 LUFS, -1.6 dBTP; seams checked; the only dark frames are the intended dips)
 - [x] Short, cut3m, hook re-cut from the new master (none touch the stair): -13.1 / -13.6 / -13.0 LUFS, 16 Mbps
-- [ ] Covers
+- [x] Covers: unchanged (neither shows the keeper, so the coat change does not touch them)
 - [ ] Unlisted upload, Gemini review (rule 36), then schedule Wed Dec 23
