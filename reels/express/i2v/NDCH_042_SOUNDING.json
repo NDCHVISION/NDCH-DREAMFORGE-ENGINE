@@ -1,0 +1,17 @@
+{
+  "reel_id": "NDCH_042_SOUNDING",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/NDCH_042_clip01.jpg",
+      "model": "gen4.5",
+      "duration": 5,
+      "prompt": "Slow dolly push-in toward her face, already moving on the first frame. She clicks her tongue once, a small sharp movement of the lips and jaw, then holds still, eyes open and steady. Her face keeps its shape and features in every frame. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
+    },
+    "5": {
+      "image": "reels/express/stills/approved/NDCH_042_clip05.jpg",
+      "model": "gen4.5",
+      "duration": 10,
+      "prompt": "Locked camera, no camera movement. She walks steadily away from the lens toward the thin crack of dawn far ahead, deliberate grounded steps on the wet stone, the dawn light staying thin and cold. The light stays dim and even. No glow, no rings. One woman only, no new people. Hands never in frame."
+    }
+  }
+}
