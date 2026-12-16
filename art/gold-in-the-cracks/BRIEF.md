@@ -81,3 +81,15 @@ Slot: Sat Jan 2, 2027, 11:00 AM CT on TikTok, Instagram, YouTube and Facebook; c
 **Continuity lesson (slide 03):** the image model redraws cracks wherever it likes unless the framing forces them. Framing the shot on the broken side, with the whole half visible at the frame edge, is what put the seams back on the slide 01 break. Do the same for 04 and 05: name the side and the landmarks the gold seams cross (right eye opening, right cheek, right jaw), and attach slides 01 and 03.
 
 **Art set complete (Dec 15, 2026): all five slides locked.** Next: the reel. Motion prompts for 01 (shatter), 03 (falling gold) and 05 (the walk) go to the owner for review before any clip is generated; then sound, narration, the end card and QA, then the cover in the MOTICLIPS cover chat.
+
+## Motion clips (Dec 15, 2026)
+
+Owner approved the three motion prompts as written (`ai/clips.json`). Runway refused before spending (balance 5 credits, run needs ~75), so the same prompts ran on Wan 2.2 on the free lane (release `free-gitc-clips`, 2 takes each, 480x832 at 16 fps; upscale to 1080x1920 and interpolate to 30 fps in the build).
+
+| Clip | Pick | Why |
+| --- | --- | --- |
+| 01 THE BREAK | `ai/clips/gitc_01_break_take2.mp4` | Shards fly and settle with real brittle physics; use the first ~2.5 s before the camera drifts right. Take 1 rejected: a lantern glint reads as glowing eyes and the camera wanders. |
+| 03 THE SEAM | `ai/clips/gitc_03_seam_take1.mp4` | Steady stream from the bamboo tube, the gold line builds on the right-cheek seam only. Take 2 rejected: a second gold spot appears lower on the cheek. |
+| 05 THE RETURN | `ai/clips/gitc_05_return_take1.mp4` | Natural grounded stride, staff low at his side, the mask stays on with the gold seams on the viewer's right throughout (seam detail shimmers slightly at 480p; check after upscale). |
+
+Next: the reel build (02 and 04 as code depth moves, sound bed from the Suno library, house narrator VO, end card, QA, Gemini review).
