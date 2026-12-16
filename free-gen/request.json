@@ -1,46 +1,14 @@
 {
-  "id": "ndch-042-sounding-stills",
-  "note": "036 SOUNDING stills 1-5 (owner approved hybrid route 2026-12-16). Dim and ringless: rings are composited in code (scripts/sound_rings.py).",
+  "id": "ndch-042-sounding-clip03-wan",
+  "note": "036 SOUNDING clip 3 (owner approved 2026-12-16): Wan 2.2 I2V from still 3 take 2. Rings composited later in code.",
   "jobs": [
     {
-      "name": "sounding_s1_face",
-      "engine": "image-flux",
+      "name": "sounding_clip03",
+      "engine": "video-wan",
       "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical extreme close-up in near-total darkness of one woman in her thirties, racially ambiguous with light-brown skin, real skin texture with visible pores, close-cropped dark hair, wearing a dark olive field jacket with the collar up. Her face sits in the upper third of the frame, just readable in very faint light, lips slightly parted as if about to click her tongue, eyes open and steady, the jacket collar at the bottom edge, black wet rock close behind her. Shallow depth of field. Hands not visible. Very dim, even, neutral light so surfaces are faintly readable; no light source in frame, no glow, no lamp, no torch. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
-    },
-    {
-      "name": "sounding_s2_wide",
-      "engine": "image-flux",
-      "takes": 1,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical wide shot from high and far back inside a vast limestone cave with a black wet rock floor, tall mineral columns, a still black pool and a ledge dropping into darkness: the cave immense and almost black, a single woman in her thirties, racially ambiguous with light-brown skin, real skin texture with visible pores, close-cropped dark hair, wearing a dark olive field jacket with the collar up very small and motionless on the wet floor in the lower third, faint dust hanging in the dark. Very dim, even, neutral light so surfaces are faintly readable; no light source in frame, no glow, no lamp, no torch. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
-    },
-    {
-      "name": "sounding_s3_ankle",
-      "engine": "image-flux",
-      "takes": 2,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical low shot at ankle height from directly behind a woman's boots and lower legs (dark olive trousers, worn leather boots) mid-step on the black wet floor of a vast limestone cave with a black wet rock floor, tall mineral columns, a still black pool and a ledge dropping into darkness, the columns, the pool and the ledge ahead of her in the dark. Only boots and lower legs visible, no hands. Very dim, even, neutral light so surfaces are faintly readable; no light source in frame, no glow, no lamp, no torch. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
-    },
-    {
-      "name": "sounding_s4_topdown",
-      "engine": "image-flux",
-      "takes": 1,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical photograph looking straight down from high above onto the wet black stone floor of a vast cave, with puddles and scattered rock; a single woman in a dark olive jacket, small near the top of the frame, walking forward. Very dim, even, neutral light so surfaces are faintly readable; no light source in frame, no glow, no lamp, no torch. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
-    },
-    {
-      "name": "sounding_s5_dawn",
-      "engine": "image-flux",
-      "takes": 1,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Vertical wide low shot from behind a single woman in her thirties, racially ambiguous with light-brown skin, real skin texture with visible pores, close-cropped dark hair, wearing a dark olive field jacket with the collar up, walking away across a vast limestone cave with a black wet rock floor, tall mineral columns, a still black pool and a ledge dropping into darkness toward a thin, cold blue-grey crack of dawn light far ahead, the only light source; the chamber around her almost black. Seen from behind only. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
+      "image": "reels/express/stills/drafts/NDCH_042_clip03.jpg",
+      "seconds": 5.0,
+      "prompt": "Low tracking shot following behind her at ankle height: she shifts her weight back, then steps forward with slow, deliberate, grounded steps across the wet floor, steady pace, boots landing firmly in the shallow water. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
     }
   ]
 }
