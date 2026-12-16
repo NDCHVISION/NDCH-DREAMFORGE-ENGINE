@@ -66,7 +66,7 @@ export function stillsPlanToFreeGen(
     let prompt = own ?? stripReferenceTags(s.prompt);
     if (!own && plan.free_context && s.references?.length) prompt = `${plan.free_context} ${prompt}`;
     if (castingViolation(plan.reel_id, prompt)) {
-      throw new Error(`clip ${s.clip}: the free prompt shows a person but lost the casting words; give it a free_prompt that states brown skin`);
+      throw new Error(`clip ${s.clip}: the free prompt shows a person but lost the casting words; give it a free_prompt that names their complexion or heritage`);
     }
     return { name: `${plan.reel_id}_clip${String(s.clip).padStart(2, '0')}`, engine: 'image-flux' as const, takes: s.variants, width, height, prompt };
   });

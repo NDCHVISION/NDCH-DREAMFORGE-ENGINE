@@ -47,7 +47,7 @@ preview, and each render's PR says how they were met.
 | L1 | **Ink line pass on**: depth + view-normal prepass and Sobel-style lines (creases, overlaps, ridgelines) on top of the hull outlines. Line weight scales with frame height; lines fade with distance; sky, water, rain, beams, glass and particles stay unlined. FXAA last. |
 | L2 | **No hard-edged procedural blocks.** Hashed cells (rain, sparkle, streaks) are shaped inside each cell: narrow, tapered, soft-ended. The 002B beam rain read as 2 m slabs at 1080p until reshaped. |
 | L3 | *review* Check **full-resolution stills in both shapes** (1920×1080 and 1080×1920) before the plates. Some flaws only show at 1080p. |
-| L4 | People on screen are brown-skinned or racially ambiguous; the ink silhouette with a motivated rim light is the house figure look. |
+| L4 | Casting is diverse and chosen (any heritage, varied across episodes, named in the prompt); the ink silhouette with a motivated rim light is the house figure look. |
 
 ## P. Process
 

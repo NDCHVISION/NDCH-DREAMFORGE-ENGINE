@@ -11,7 +11,7 @@ Read this before starting a new brand. The outreach rules are in `PITCH_LOG.md`.
 
 ## 2. Story and people
 - People sell the ad; product-only reads flat. Keep people and design around AI weak spots: chest-up or head-up, hands out of frame or gloved, one action + one camera move + one environmental motion per clip (`.claude/skills/cinematic-director`).
-- People on screen are brown-skinned or racially ambiguous; when two appear, make them clearly different people.
+- Casting is diverse (NDCH casting rule, 2026-12-09): any heritage, majority-group people included; name each person's complexion or heritage in the prompt, and when two appear, make them clearly different people.
 - One narrator voice (ElevenLabs via `spec-vo.yml`, Eric is the default), not on-screen dialogue: generated mouths don't move.
 - **Cut a shot before it goes wrong.** Check every clip frame by frame for face drift (Buck Mason passenger changed face at 11.2 s), backwards motion, melting hands; trim and let the transition carry the move.
 - Give the last line its own beat (title card), then the end card. End card holds at least 2 s.

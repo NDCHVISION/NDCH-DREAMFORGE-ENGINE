@@ -18,6 +18,6 @@ Read this before the upstream instructions. Where they differ, this file wins.
 - **Captions match the sung words exactly**, cream `#F5F2EB` at 4.5:1 or better with a soft dark shadow, never over a face or the key action. Lines the song map marks `interpolated` are checked by ear first.
 - **Reels, TikTok and Facebook cuts open on the sung hook**, with movement in frame one; no opening title card. YouTube full versions keep the title card.
 - **Brand:** NDCH black, gold and cream lead; the flat mark from `assets/brand/flat/` in the corner.
-- **Casting:** every person is brown-skinned or racially ambiguous. No unintended racial juxtapositions.
+- **Casting:** diverse, a huge part of the brand (owner, 2026-12-09): any heritage, majority-group people included, and varied across pieces. Name each person's complexion or heritage in the prompt so the model does not pick a default. No unintended racial juxtapositions.
 - **Tone:** positive and affirming. No hearts, no calls to action, no posting-cadence promises, no health claims, no money or luxury imagery.
 - **Never full black. Transitions run 0.5 to 0.8 s and fit the moment. The end fades for a clean loop.**

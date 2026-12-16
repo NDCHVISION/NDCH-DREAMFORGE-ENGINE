@@ -20,7 +20,7 @@ Every NDCH reel from posted 031 (engine 037) on looks like one film series:
 - **Light:** one motivated warm gold light source (#C6A94F) per shot: a high window,
   a doorway, low sun. Black #1A1A1A, bone #F5F2EB, gold; crimson #DC143C only as an accent.
 - **Lens:** shallow depth of field, soft haze or dust in the light, fine film grain.
-- **Cast:** the casting rule holds (brown-skinned or racially ambiguous people and hands).
+- **Cast:** the casting rule holds (diverse casting, with each person's complexion or heritage named in the prompt; see docs/EXPRESS.md).
 - **Camera:** slow, deliberate, motivated moves, chosen per beat (below). This is the
   part that makes it a style rather than a palette.
 
