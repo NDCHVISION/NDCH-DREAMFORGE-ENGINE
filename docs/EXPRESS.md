@@ -369,12 +369,15 @@ Every reel's captions share one size, place and halo, and their colours hold con
 
 ### Casting rule (standing until the owner changes it)
 
-Any person on screen, hands included, is cast with **brown skin or a racially ambiguous
-complexion**. Say it in every still prompt that shows a person or hands ("two bare hands with
-warm brown skin"); image models default otherwise, and the motion clip inherits whatever the
-still shows. The stills builder rejects a prompt that shows people without it, from engine 037 (posted 031) on
-(`CASTING_RULE_FROM` in `lib/stills-plan.ts`). Reels already in production (034-036) were
-made before the rule; 034 RUN was recast by hand.
+NDCH casting is **diverse**, a huge part of the brand (owner, 2026-12-09): any heritage works,
+majority-group people included, and the people on screen should vary across the series. Casting is
+chosen, never left to the model: every still prompt that shows a person or hands **names their
+complexion or heritage** ("two bare hands with warm brown skin", "an East Asian man in his fifties",
+"a White woman with pale freckled skin"); image models default otherwise, and the motion clip
+inherits whatever the still shows. The stills builder rejects a prompt that shows people without it,
+from engine 037 (posted 031) on (`CASTING_RULE_FROM` in `lib/stills-plan.ts`). No unintended racial
+juxtapositions. From 2026-10-26 to 2026-12-09 the rule was brown skin or a racially ambiguous
+complexion only; reels made then keep their casting.
 
 ### People rules (from 029 PRESENCE, 030 FRAMES and 034 RUN)
 
@@ -428,7 +431,7 @@ only reads `reels/express/seeds/`.
 > under 300 characters naming the palette hex codes; title_hook is the most quotable line, under
 > 50 characters. The reel must work for a stranger who has never heard of the creator: no brand or creator
 > named in the narration, no villain, no launch or episode framing, no follow asks; first person only if any
-> viewer could say the line about their own life. Any person or hands on screen are cast with brown skin or a racially ambiguous complexion, stated in the visual. Output only the JSON.
+> viewer could say the line about their own life. Casting is diverse (any heritage, varied across reels); any person or hands on screen have their complexion or heritage stated in the visual. Output only the JSON.
 
 ## Costs
 

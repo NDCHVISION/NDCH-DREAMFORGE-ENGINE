@@ -36,7 +36,7 @@ These override the upstream skill wherever they differ. They bring the repo's ow
 
 ## People
 
-- Any person or hands on screen are brown-skinned or racially ambiguous (DreamForge casting rule).
+- Casting is diverse (DreamForge casting rule, 2026-12-09): any heritage, majority-group people included, varied across pieces; name each person's complexion or heritage.
 
 ## Sizes and audio
 
