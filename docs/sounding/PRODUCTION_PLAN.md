@@ -76,3 +76,7 @@ Command used for clip 3:
 
     python3 scripts/sound_rings.py clip03_base.mp4 ndch_036_sounding_clip03_rings_v1.mp4 --people --horizon 0.34 --mask-top 0.3 \
       --events 0.25:0.36:0.93::0.2,4.75:0.55:0.9::0.2,7.75:0.47:0.86:c:0.2,9.6:0.58:0.82::0.2
+- 2026-12-16: the Runway pass (PR #538, run 49740561723) stopped at preflight: balance 5 credits, needs about 180. Nothing was spent. Clips 1 and 5 were made on the free lane instead with the same approved prompts.
+- Clip 1: Wan take 1 of the retake (`free-ndch-042-sounding-clip01-r2`). The first takes showed her tongue out because the model read "clicks her tongue" literally; the retake asks for the lips to part slightly and close once, and the click lives in the sound and the ring. Ring: one event at 0.6 s from her mouth, `--horizon 1.0 --dark 0.2 --speed 2.4 --width 0.018 --decay 1.2` (faces sit close to the camera, so the band must be very thin and fast). Preset `clip01.mp4`, 5 s.
+- Clip 5: Wan take 1 (`free-ndch-042-sounding-clips15-wan`), slowed 1.6x to 7.9 s. Rings on nine steps every 0.8 s from the boots; `--keep-light 0.85` keeps the dawn crack (new flag). Preset `clip05.mp4`.
+- Still to make: clips 2 and 4 on Wan with rings, the Suno song, narration, then the express build, end card, gemini-review and release gate.
