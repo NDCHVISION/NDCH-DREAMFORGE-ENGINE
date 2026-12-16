@@ -57,9 +57,9 @@ def layers_svg(layers):
     return "".join(f'<path fill="{c}" fill-rule="evenodd" d="{d}"/>' for c, d in layers)
 
 
-def place(art_svg, x0, y0, x1, y1, width_in, top_in=1.0):
+def place(art_svg, x0, y0, x1, y1, width_in, top_in=2.5, max_h=11.5):
     """Scale art box to width_in inches, centered, top margin top_in, on the 12x16 print canvas."""
-    k = min(width_in * 300 / (x1 - x0), 12.5 * 300 / (y1 - y0))  # never taller than 12.5 in
+    k = min(width_in * 300 / (x1 - x0), max_h * 300 / (y1 - y0))
     tx = PRINT_W / 2 - (x0 + x1) / 2 * k
     ty = top_in * 300 - y0 * k
     assert (y1 - y0) * k + top_in * 300 <= PRINT_H, "art too tall for print area"
