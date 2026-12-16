@@ -154,7 +154,9 @@ so a reel is cut like a heartbeat, not a slope.
    visible (035: "breaks the wave behind it" needed the collision, not a wave hitting a wall).
    A free option for this, and for hooks, pattern breaks and end scenes: a coded insert from
    `.claude/skills/code-3d-inserts/` (an exploded view with labelled parts, or gold line art).
-   See its `CREATIVE_USES.md`. Offer it when planning; never required.
+   See its `CREATIVE_USES.md`. For a lit, physical 3D shot instead (forge, fog, moonlight, a summit,
+   product light), `.claude/skills/cpp-3d-styles/` renders one free in C++; start from its
+   `SHORTLIST.md`. Offer either when planning; never required.
 5. **Research before the concept, not after the render.** Look at what top accounts in the niche
    open with, then decide the hook frame.
 6. **Measure it (added Dec 11, 2026, after THE RECALL S3).** Run `python3 scripts/motion_profile.py`

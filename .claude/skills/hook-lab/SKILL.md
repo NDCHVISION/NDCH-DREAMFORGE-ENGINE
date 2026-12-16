@@ -46,6 +46,7 @@ For each reel, write three openings that pull different levers, not one line rew
 - **Contrarian:** turns a common belief over, without preaching.
 - **Result first:** open on the end state (the summit, the scar, the finished blade), then show the cost.
 - **Taken apart:** open on an object already splitting into labelled layers (free, coded: `code-3d-inserts` exploded-view). The labels carry the argument.
+- **Strike:** open on a physical hit already landing: a hammer on a glowing billet, a match flaring, a stick on a wet snare (free, coded: `cpp-3d-styles` #7, #78, #571).
 
 For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
 
