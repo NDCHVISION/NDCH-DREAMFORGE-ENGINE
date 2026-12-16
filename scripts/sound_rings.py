@@ -138,6 +138,10 @@ def render(plate, P, n, t, events, o, pm=None):
 
     plate_f = plate.astype(np.float32) / 255
     out = plate_f * o.dark                                   # never full black
+    if o.keep_light > 0:                                     # real light sources in the plate (a dawn crack) survive
+        lum = cv2.cvtColor(plate, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        hl = np.clip((lum - 0.5) / 0.3, 0, 1)[..., None] * o.keep_light
+        out = out * (1 - hl) + plate_f * hl
     for L, tint in ((gold, GOLD), (red, CRIMSON)):
         if not L.any():
             continue
@@ -168,6 +172,7 @@ def main():
     a.add_argument('--decay', type=float, default=1.6)
     a.add_argument('--dark', type=float, default=0.07, help='how much of the plate survives outside the rings')
     a.add_argument('--horizon', type=float, default=0.56, help='floor horizon, 0-1 from the top')
+    a.add_argument('--keep-light', type=float, default=0.0, help='0-1: keep the plate\'s brightest areas (real light sources)')
     a.add_argument('--people', action='store_true', help='keep rings off people (a faint rim only)')
     a.add_argument('--mask-top', type=float, default=0.0, help='no ring light above this line, 0-1 from the top')
     a.add_argument('--depth-every', type=int, default=2, help='clips: recompute depth every N frames')
