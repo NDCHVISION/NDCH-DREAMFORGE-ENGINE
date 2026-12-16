@@ -1,9 +1,9 @@
 ---
 name: hook-lab
-description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), or turning comments and critiques into reel ideas.
+description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), turning comments and critiques into reel ideas, or running the optional mirror check on a caption or opening line.
 license: MIT
 metadata:
-  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; section 8 (outlier scan) is hub-written. See SOURCE.md.
+  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; sections 8 (outlier scan) and 9 (mirror check) are hub-written. See SOURCE.md.
 ---
 
 # Hook lab
@@ -118,3 +118,26 @@ Rule 35 step 5 starts here: before tearing anything down, pick what to tear down
 
 Save the sheet and the teardown with the reel's research (e.g. `docs/research/<reel>/`), so later reels can reuse the scan.
 
+
+## 9. Mirror check (optional pass on a line)
+
+An option, not a gate: use it when an opening line or a caption's first line reads like a topic instead of a moment. A hook names a topic ("Faith feels like falling"); a mirror names the moment the viewer is in, so they think "that's me" within 3 seconds. It sharpens check 7 (about the viewer's life); it never overrides the 8 checks, the caption formats or the voice rules.
+
+Three ways to turn a topic into a mirror:
+
+1. **Swap the outcome for the obstacle:** "You don't need another ___. You need one that ___."
+   e.g. "You don't need another 5am alarm. You need a reason that gets you up before it rings."
+2. **Name the feeling they won't admit:** "You ___, so why does ___ still ___?"
+   e.g. "You quit the safe thing, so why does every morning still feel like falling?"
+3. **Use their real week:** "You somehow found time to ___, but you haven't ___."
+   e.g. "Three different people called you too much this year, and you're starting to agree."
+
+How to run it:
+
+1. Write the current line and one mirror per method (three options).
+2. Read each as a stranger mid-scroll. If they would not say "that's me" within 3 seconds, add one more real, concrete detail (a time, a count, a person, an object), never a vaguer word. Concrete and true, never invented statistics.
+3. Keep the NDCH voice: dark, gritty, plain. No em dashes, no promises, no "the noise" or "the work". The mirror is the viewer's moment, never the creator's story.
+4. Where it goes: the on-screen line from frame one (section 1, check 5) matters most. On Instagram the "<no.> | <TITLE>" line comes first, so the mirror is the caption's second line. TikTok's one line from the reel can be the mirror. The first comment can use the same method as a question.
+5. Already-posted captions: do not rewrite live posts for this; use it on the next ones.
+
+Source: an Instagram reel the owner shared on 2026-12-15 (@hilzuckerman, https://www.instagram.com/reel/DgYhIqDt5xR/, "Stop writing hooks. Start writing mirrors"). Method only, rewritten in NDCH's voice; her "comment MIRROR" DM funnel is left out (see NDCH_RULES.md, not selling reels).
