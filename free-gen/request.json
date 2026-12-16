@@ -1,14 +1,16 @@
 {
-  "id": "pulled-back-pose-7c",
-  "note": "PULLED BACK 01 head fix (owner OK Dec 15): turn the head to the target so he looks down the arrow, drop the ring. Free FLUX Kontext Space. Round 2: stronger turn to a full right-facing profile. Round 3: direction tied to the arrowhead.",
+  "id": "pulled-back-pose-8",
+  "note": "PULLED BACK 04 RELEASE remade from 01 pick v3 (head now faces the target). Prompt approved Dec 14, unchanged (art/pulled-back/pose/wan_04_release.md).",
   "jobs": [
     {
-      "name": "pp7c_01_head",
-      "engine": "image-edit-kontext",
+      "name": "pp8_04_release",
+      "engine": "video-wan",
       "takes": 3,
-      "image": "art/pulled-back/pose/pick_01_pull_v2.png",
-      "prompt": "Turn the archer's head so his nose points the same direction as the arrowhead, to the right edge of the image. His face is seen in profile facing right, his gaze running along the arrow shaft toward the arrowhead and the bow. Do not turn him to the left. Keep the full-body framing, the kneeling pose, both arms, both hands at full draw, the bow, the string, the arrow, the clothing, the storm and the lighting exactly as they are, and remove the ring from his drawing hand.",
-      "guidance": 3.0
+      "seconds": 5.0,
+      "steps": 6,
+      "image": "art/pulled-back/pose/pick_01_pull_v3.png",
+      "prompt": "The kneeling archer holds full draw for a heartbeat in the storm, then releases. His three fingers open off the string in one clean motion, the string snaps forward and the arrow leaves the bow fast toward the horizon light, his drawing hand travels straight back past his ear from the recoil, and the bow rolls forward in his open bow hand. Rain sprays outward off the string, his cloak whips in the gale, the gold light flares on the horizon. Locked-off camera. Grounded, powerful, real-speed motion, photoreal.",
+      "negative": "camera movement, zoom, pan, dancing, posing, slow motion drift, warping, morphing, extra limbs, extra fingers, second arrow, arrow stuck on the string, text, watermark, blurry, low quality"
     }
   ]
 }
