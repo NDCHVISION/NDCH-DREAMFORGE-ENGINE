@@ -59,8 +59,8 @@ Rules: a design needs 9.5+ to be built. Saturated phrases cap differentiation at
 - [x] Printful auto-confirm orders on both stores; billing card on file
 - [x] Return protections set (see SETUP.md)
 - [x] Design shortlist (14 at 9.5+)
-- [ ] Image prompts approved by owner
-- [ ] Illustrations generated and cleaned
+- [x] Image prompts approved by owner (designs 1 to 4)
+- [ ] Illustrations generated and cleaned (1 to 4 generated and locked Dec 16; vector cleanup pending)
 - [ ] Vector type and print files built
 - [ ] Printful mockups approved
 - [ ] Trademark checks done
