@@ -1,22 +1,14 @@
 {
-  "id": "ndch-042-sounding-clips15-wan",
-  "note": "036 SOUNDING clips 1 and 5 on the free lane: Runway balance was 5 credits (run 49740561723 stopped at preflight, nothing spent). Same approved prompts as reels/express/i2v/NDCH_042_SOUNDING.json.",
+  "id": "ndch-042-sounding-clip01-r2",
+  "note": "036 SOUNDING clip 1 retake: take 1/2 showed the tongue out (the model read 'clicks her tongue' literally). The click is carried by sound and the code ring.",
   "jobs": [
     {
-      "name": "sounding_clip01",
+      "name": "sounding_clip01_r2",
       "engine": "video-wan",
       "takes": 2,
       "image": "reels/express/stills/approved/NDCH_042_clip01.jpg",
       "seconds": 5.0,
-      "prompt": "Slow dolly push-in toward her face, already moving on the first frame. She clicks her tongue once, a small sharp movement of the lips and jaw, then holds still, eyes open and steady. Her face keeps its shape and features in every frame. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
-    },
-    {
-      "name": "sounding_clip05",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "reels/express/stills/approved/NDCH_042_clip05.jpg",
-      "seconds": 5.0,
-      "prompt": "Locked camera, no camera movement. She walks steadily away from the lens toward the thin crack of dawn far ahead, deliberate grounded steps on the wet stone, the dawn light staying thin and cold. The light stays dim and even. No glow, no rings. One woman only, no new people. Hands never in frame."
+      "prompt": "Slow dolly push-in toward her face, already moving on the first frame. Her lips part very slightly and close once, a tiny, quick, almost invisible movement; her mouth stays nearly closed and her tongue is never visible. Then she holds completely still, eyes open, steady and focused. Her face keeps its shape and features in every frame. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
     }
   ]
 }
