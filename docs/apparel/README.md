@@ -85,3 +85,13 @@ Rules: a design needs 9.5+ to be built. Saturated phrases cap differentiation at
 | THE SEEDS WERE NEVER JUST SEEDS | no mark; only NOT JUST SEEDS (dead, class 31 seed kits) | none |
 | [SURNAME] / LEGACY | LEGACY appears in many marks; live class 25 hits are compound marks (LEGACY LSA, DRIPPIN LEGACY, NSPIRE LEGACY), none for LEGACY alone on the first results page; used here decoratively with the buyer's surname | n/a |
 Not legal advice; a clearance opinion from a trademark attorney is the only definitive check.
+
+## Rollout status (Dec 16, 2026, later)
+
+- [x] All four print files lowered (art starts 2.5 in below the print-area top, max 11.5 in tall; medallion keeps its size)
+- [x] Legacy (Etsy, live): Printful synced product switched to `NDCH_Legacy_SURNAME_base_v2.png`; surname text layer re-stacked above the base and re-centred on the top banner; mockups refreshed (flat front + on-model fronts)
+- [x] Seeds (Etsy): Printful template updated to v2, pushed to NDCHGoldenStudios, Etsy draft 4642106130 finished (No returns, Heritage Apparel section, Printful partner, AI disclosed, 13 tags). Price S-XL $32.99, 2XL $34.99, 3XL $36.99, 4XL $38.99
+- [ ] Seeds: publish on Etsy ($0.20), awaiting owner OK
+- [x] Art of Leaving Early (TikTok, SONNARA '91): template built from v2 file, Black S-4XL, $29.99 S-XL / $31.99 / $33.99 / $35.99, title + description written; held at the final Publish step
+- [x] Memories Never Uploaded (TikTok): template built from v2 file (v2 file re-uploaded to Printful library, the earlier upload had not landed)
+- [ ] Art of Leaving Early + Memories: push to TikTok Shop, awaiting owner OK
