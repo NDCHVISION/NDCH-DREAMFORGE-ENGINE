@@ -72,8 +72,10 @@ Slot: Sat Jan 2, 2027, 11:00 AM CT on TikTok, Instagram, YouTube and Facebook; c
 | --- | --- | --- | --- |
 | 01 THE BREAK | **Locked, V5, 9.6** (Dec 15, 2026) | `slides/01_the_break_v5.png` (1024x1536) | ChatGPT chat "Image critique and prompt" in NDCH_SYMBOLS_REALITY (c/6b20dd18-6c78-83e9-b433-278fedd862e2). V1 9.0, V2 9.2, V3 9.3, V4 9.4, V5 9.6. Cracks are raw dark ceramic, gold only as reflected lantern light, so the gold is held back for 03. |
 | 02 THE PIECES | **Locked, V4** (Dec 15, 2026) | `slides/02_the_pieces_v4.png` (1024x1536) | Same ChatGPT chat, with slide 01 V5 attached as the mask reference. ChatGPT: V1 8.6, V2 9.1, V3 9.3, V4 9.3. Locked by Claude below the 9.5 bar: ChatGPT's remaining marks were the crop and the shard count, but measured on the file both hands, the mask and every shard sit inside the 4:5 and 9:16 crops, and the hands pass (five fingers each, natural grip, the thumb cut visible). Both forearms come from one seated man at the near side of the bench. |
-| 03 THE SEAM | Next | | |
-| 04 THE MEND | | | |
+| 03 THE SEAM | **Locked, V4, 9.5** (Dec 15, 2026) | `slides/03_the_seam_v4.png` (1024x1536) | Same ChatGPT chat, slides 01 and 02 attached. V1 8.8 (main seam down the centre of the face, so not the slide 01 break), V2 9.0, V3 9.4 (framed on the mask's right half so the seams follow the slide 01 break), V4 9.5. Unfinished seams are bonded black lacquer; the fresh gold is one thin line on the right-cheek seam under the eye; the powder falls from the bamboo tube as fine dust. |
+| 04 THE MEND | Next | | |
 | 05 THE RETURN | | | |
 
 **Mask design locked by 01:** a full-face black lacquered ceramic mask (brow, almond eye openings, a sculpted nose, closed lips, a rounded jaw), thin shell with a bone-white ceramic interior, no ornament. Every later slide uses this exact mask, with the same crack pattern down its right side: the gold seams in 03 to 05 follow the breaks seen in 01. In 05 his eyes show through the openings and the rest of his face stays hidden, which fits "eyes open behind it".
+
+**Continuity lesson (slide 03):** the image model redraws cracks wherever it likes unless the framing forces them. Framing the shot on the broken side, with the whole half visible at the frame edge, is what put the seams back on the slide 01 break. Do the same for 04 and 05: name the side and the landmarks the gold seams cross (right eye opening, right cheek, right jaw), and attach slides 01 and 03.
