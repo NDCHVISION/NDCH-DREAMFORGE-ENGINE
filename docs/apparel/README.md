@@ -72,3 +72,16 @@ Rules: a design needs 9.5+ to be built. Saturated phrases cap differentiation at
 - Printful automated personalization is not available on this account, so it uses Etsy's custom field + Printful drafts: buyer types surname (required, max 12) on Etsy; order imports to Printful as a draft; edit the JOHNSON text layer to the buyer's surname, check, approve.
 - Printful NDCHGoldenStudios store: "Import personalized orders as drafts" ON; order import set to "Manually confirm imported orders" (every order waits for approval).
 - Etsy draft listing 4641514276: Black only, S-4XL, $34.99 / 36.99 (2XL) / 38.99 (3XL) / 40.99 (4XL) = $14.44 per shirt after Printful cost and shipping, before Etsy fees. Custom option "Family surname" required, 12 chars. Policy: No returns or exchanges. Section: Heritage Apparel. Production partner: Printful, Charlotte NC. Tools: computerized + AI generator. Renewal: manual.
+
+## Brand packaging (Dec 16, 2026)
+- Printful Branding set per store. NDCHGoldenStudios: B&W NDCH mark + NDCH GOLDEN STUDIOS packing slip logo, gold color logo on the tracking page, slip message "Thank you for carrying a name forward..." SONNARA '91: B&W and color SONNARA '91 wordmark, slip message "Thanks for rolling with SONNARA '91...". No email or phone shown (shop stays anonymous). Logos in `brand/`.
+- Tracking page CTA button (Etsy shop link) would not persist in Printful; skipped.
+
+## Trademark and exact-match checks (Dec 16, 2026, USPTO tmsearch + Etsy search)
+| Phrase | USPTO | Etsy exact match |
+|---|---|---|
+| THE ART OF LEAVING EARLY | no live or dead mark for the phrase; nearest live class 25 marks are different (LEAVING TRACKS, NEVER LEAVING) | none |
+| MEMORIES NEVER UPLOADED | no mark for the phrase | none |
+| THE SEEDS WERE NEVER JUST SEEDS | no mark; only NOT JUST SEEDS (dead, class 31 seed kits) | none |
+| [SURNAME] / LEGACY | LEGACY appears in many marks; live class 25 hits are compound marks (LEGACY LSA, DRIPPIN LEGACY, NSPIRE LEGACY), none for LEGACY alone on the first results page; used here decoratively with the buyer's surname | n/a |
+Not legal advice; a clearance opinion from a trademark attorney is the only definitive check.
