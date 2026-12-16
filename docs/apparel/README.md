@@ -66,3 +66,9 @@ Rules: a design needs 9.5+ to be built. Saturated phrases cap differentiation at
 - [ ] Trademark checks done
 - [ ] Listings published
 - [ ] Samples ordered
+
+## Design 1 live setup (Dec 16, 2026)
+- Layout changed to one personalized field: top banner = buyer's SURNAME (Printful text layer, Bitter Bold, size 0.53, arc 22, black), bottom banner = LEGACY baked into `print/medallion_base_legacy_print.png`. Generation line dropped.
+- Printful automated personalization is not available on this account, so it uses Etsy's custom field + Printful drafts: buyer types surname (required, max 12) on Etsy; order imports to Printful as a draft; edit the JOHNSON text layer to the buyer's surname, check, approve.
+- Printful NDCHGoldenStudios store: "Import personalized orders as drafts" ON; order import set to "Manually confirm imported orders" (every order waits for approval).
+- Etsy draft listing 4641514276: Black only, S-4XL, $34.99 / 36.99 (2XL) / 38.99 (3XL) / 40.99 (4XL) = $14.44 per shirt after Printful cost and shipping, before Etsy fees. Custom option "Family surname" required, 12 chars. Policy: No returns or exchanges. Section: Heritage Apparel. Production partner: Printful, Charlotte NC. Tools: computerized + AI generator. Renewal: manual.
