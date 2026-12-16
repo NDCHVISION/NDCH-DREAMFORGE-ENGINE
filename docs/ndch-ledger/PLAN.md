@@ -1,0 +1,64 @@
+# NDCH LEDGER
+
+Instagram carousel page in the money discipline niche, for a broad audience (Jan 2027 on; 001 to 010 were written for men). Account: [@ndch.ledger](https://www.instagram.com/ndch.ledger/). Facebook Page: NDCH Ledger (Creator), linked in Meta Business Suite under the "NDCH LEDGER | Money Discipline" portfolio.
+
+Full copy, research and post kits live in the Claude doc "Money Discipline Page: Names and First 5 Carousels" (https://claude.ai/artifact/J1Q3D1odAmoGCFb92w6CQu). This file is the status board any assistant can read.
+
+## Rules carried over from NDCH
+
+- NDCH logo on every hook slide and cover. No em dashes. No heart emojis, 💪 only.
+- Hashtags on every post, a landmark location tag, and the first comment within a minute of going live.
+- Dark, gritty, grounded voice. No hype, no income claims, no fake scarcity, no posting-cadence promises.
+- Diverse casting (women and men), grounded, no posing. Every close slide says Education, not financial advice.
+- Posting slots come from `docs/POSTING_TIMES.md`. Schedule as early as possible.
+
+## Post system
+
+- 4:5 carousels, 1080 x 1350, 10 slides: hook, re-hook, 6 body, peak, close (send line + save line).
+- Five formats on rotation: THE LIST, THE TWO MEN, THE MATH, THE AUDIT, THE LEDGER LINE.
+- Primary metric: sends per reach. Then saves per reach and follows per post.
+
+## Production kit (`kit/`)
+
+- Hook images: ChatGPT project NDCH _IMAGE_AESTHETIC, chat "Generate Image". Rules prefix: portrait 4:5, no text, bottom 40% dark and clean, face in the upper half, gold and black palette, photoreal, film grain.
+- `render_slides.js`: renders all slides in a browser canvas on chatgpt.com. Needs `window.__ENTRIES` (see `entries_006_010.json`), `window.__H` (hook ImageBitmaps, one per entry), the `ndchLedgerKit` localStorage logo, and `anton_sub2.woff2` stored as `ndchA2`.
+- `facebook_cover.py`: builds the 1640 x 624 Facebook cover.
+- File names: `ndch_ledger_v2_entry_<NNN>_<slug>_<NN>.png`.
+- Uploading in Business Suite: attach in two batches (01 to 05, then 06 to 10) and check order before scheduling.
+
+## Status
+
+- [x] Niche, name, page system (Dec 9, 2026)
+- [x] Instagram account @ndch.ledger, bio, profile photo, notes
+- [x] Facebook Page created and linked to @ndch.ledger (Dec 12)
+- [x] Facebook cover made (`assets/ndch_ledger_facebook_cover.png`); Page profile photo added
+- [x] ENTRY 001 to 005 written, rendered, scheduled
+- [x] ENTRY 006 to 010 researched, sharpened in ChatGPT, rendered, scheduled
+- [x] First-comment reminders set for all 10
+- [ ] Pin ENTRY 001 and 002 after 002 posts (Dec 15)
+- [ ] Facebook cover through the ChatGPT 9.3+ loop
+- [x] DM auto reply on (Instagram and Messenger, first message): "Most people avoid facing their own numbers. You showed up. Start with ENTRY 001 on the grid. Count honestly. Your message is welcome here. 💪" (Dec 13, rewritten for a broad audience, ChatGPT 9.5)
+- [x] ENTRY 011 to 015, the Level series (LEVEL 01 beginner to LEVEL 05 advanced), researched, sharpened in ChatGPT, rendered (`kit/render_slides_v3.js`), scheduled through Supermetrics (Dec 13). First comments post through Supermetrics; location tags added by hand in the app.
+- [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
+
+## Schedule (Instagram only, CT)
+
+| Entry | Format | Post | When |
+| --- | --- | --- | --- |
+| 001 | LIST | 7 habits that keep men broke | Sun Dec 13, 9:00 PM |
+| 002 | TWO MEN | Same raise | Tue Dec 15, 7:00 PM |
+| 003 | MATH | $500 a month, 30 years | Thu Dec 17, 9:00 AM |
+| 004 | AUDIT | 5 questions before you buy | Sat Dec 19, 9:00 PM |
+| 005 | TWO MEN | Looks rich vs is rich | Mon Dec 21, 7:00 PM |
+| 006 | LEDGER LINE | 7 truths your Christmas table won't admit | Wed Dec 23, 12:00 PM |
+| 007 | LIST | 6 leaks draining your account | Sat Dec 26, 9:00 PM |
+| 008 | TWO MEN | Same paycheck, different December | Mon Dec 28, 7:00 PM |
+| 009 | MATH | One Christmas, $1,223, 7+ years | Wed Dec 30, 12:00 PM |
+| 010 | AUDIT | 6 numbers to know before midnight | Thu Dec 31, 9:00 AM |
+| 011 | LIST | L01: 6 money moves nobody taught you at 18 | Sat Jan 2, 9:00 PM |
+| 012 | MATH | L02: Your money doubles in 185 years | Mon Jan 4, 7:00 PM |
+| 013 | TWO PEOPLE | L03: Same job, same pay, different retirements | Wed Jan 6, 12:00 PM |
+| 014 | AUDIT | L04: A small fee, a $101,744 difference | Sat Jan 9, 9:00 PM |
+| 015 | LEDGER LINE | L05: 6 money rules beyond the basics | Tue Jan 12, 7:00 PM |
+
+011 to 015 are scheduled in Supermetrics (scheduled_id 103640 to 103644), not Business Suite. Slide JPEGs in `slides/` are the public media URLs; delete after Jan 12.
