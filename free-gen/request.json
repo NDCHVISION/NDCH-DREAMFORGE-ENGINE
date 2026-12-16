@@ -1,14 +1,14 @@
 {
-  "id": "pulled-back-pose-7b",
-  "note": "PULLED BACK 01 head fix (owner OK Dec 15): turn the head to the target so he looks down the arrow, drop the ring. Free FLUX Kontext Space. Round 2: stronger turn to a full right-facing profile.",
+  "id": "pulled-back-pose-7c",
+  "note": "PULLED BACK 01 head fix (owner OK Dec 15): turn the head to the target so he looks down the arrow, drop the ring. Free FLUX Kontext Space. Round 2: stronger turn to a full right-facing profile. Round 3: direction tied to the arrowhead.",
   "jobs": [
     {
-      "name": "pp7b_01_head",
+      "name": "pp7c_01_head",
       "engine": "image-edit-kontext",
       "takes": 3,
       "image": "art/pulled-back/pose/pick_01_pull_v2.png",
-      "prompt": "Rotate only the archer's head about 70 degrees to the right of the image so his face is in strict side profile facing right, looking along the arrow toward the target: we see his right cheek, his right ear and his nose and beard in silhouette against the sky, his eye just above the arrow, the bowstring touching the tip of his nose and the front of his chin, his drawing hand under his jaw. Remove the ring from his drawing hand. Keep the same man (same skin, beard, short haircut), his body, both arms, both hands, the bow, the string, the arrow, the clothing, the storm and the lighting unchanged.",
-      "guidance": 3.5
+      "prompt": "Turn the archer's head so his nose points the same direction as the arrowhead, to the right edge of the image. His face is seen in profile facing right, his gaze running along the arrow shaft toward the arrowhead and the bow. Do not turn him to the left. Keep the full-body framing, the kneeling pose, both arms, both hands at full draw, the bow, the string, the arrow, the clothing, the storm and the lighting exactly as they are, and remove the ring from his drawing hand.",
+      "guidance": 3.0
     }
   ]
 }
