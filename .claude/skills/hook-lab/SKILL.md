@@ -142,3 +142,7 @@ How to run it:
 5. Already-posted captions: do not rewrite live posts for this; use it on the next ones.
 
 Source: an Instagram reel the owner shared on 2026-12-15 (@hilzuckerman, https://www.instagram.com/reel/DgYhIqDt5xR/, "Stop writing hooks. Start writing mirrors"). Method only, rewritten in NDCH's voice; her "comment MIRROR" DM funnel is left out (see NDCH_RULES.md, not selling reels).
+
+## 10. Copy lint (every caption, before it is scheduled)
+
+The written half of the polish check. `npm run copy:lint` reads every draft post kit and blocks em dashes, invisible characters, "noise" and "the work"; `validatePost` (and so `npm test`) blocks the same in drafts, and the release gate's `caption-copy` check blocks them in burned-in captions. It also warns on stock AI wording ("unlock", "embark on", "follow for more"...) from a trimmed slop lexicon (`config/copy-lint/slop.json`, see its SOURCE.md). Warnings are prompts to rewrite in NDCH's voice, never automatic: code fixes only dashes and invisible characters (`--fix`), never wording. Any text file or .srt works too: `npm run copy:lint -- path/to/caption.txt`.

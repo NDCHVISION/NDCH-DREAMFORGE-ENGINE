@@ -1,12 +1,13 @@
 /**
- * Release gate (DIRECTION.md rule 37): four checks on the exact file that will be posted, each one a
- * finding that Gemini 4 Neon made on every reel in the 2026-12-13 trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md)
- * and that no machine check covered:
+ * Release gate (DIRECTION.md rule 37): checks on the exact file that will be posted. The first four are
+ * findings that Gemini 4 Neon made on every reel in the 2026-12-13 trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md)
+ * and that no machine check covered; the fifth is the owner's copy rules applied to the burned-in captions:
  *
- *   hook-text   the first caption is on screen from frame one          (first cue starts by 0.10 s)
- *   voice-gap   no dead air between spoken lines                      (gap between cues at most 1.5 s)
- *   hold        no single composition held too long                    (at most 4.0 s, up to the last line)
- *   stall       no stretch where the picture all but stops moving      (under 1.0 motion for 2 s or more)
+ *   hook-text     the first caption is on screen from frame one        (first cue starts by 0.10 s)
+ *   voice-gap     no dead air between spoken lines                    (gap between cues at most 1.5 s)
+ *   hold          no single composition held too long                  (at most 4.0 s, up to the last line)
+ *   stall         no stretch where the picture all but stops moving    (under 1.0 motion for 2 s or more)
+ *   caption-copy  captions follow lib/copy-lint.ts                     (no em dashes, invisibles, banned phrases)
  *
  * The Express workflow runs it before the upload, like the loop seam check, so a reel that fails is
  * never released. From reel RELEASE_GATE_FROM (engine number) it blocks; earlier reels are reported only.
@@ -14,6 +15,7 @@
  * Limits start loose on purpose; tighten them once reels pass cleanly.
  */
 import { spawnSync } from 'node:child_process';
+import { lintCopy } from './copy-lint.ts';
 import { HOLD_MAX_PAUSE } from './voice-holds.ts';
 
 export const RELEASE_GATE_FROM = 42;
@@ -26,7 +28,7 @@ export const STALL_MOTION_MAX = 1.0;
 export const STALL_MIN_SECS = 2;
 export const WAIVER_MIN_CHARS = 20;
 
-export const CHECKS = ['hook-text', 'voice-gap', 'hold', 'stall'] as const;
+export const CHECKS = ['hook-text', 'voice-gap', 'hold', 'stall', 'caption-copy'] as const;
 export type Check = (typeof CHECKS)[number];
 export interface Cue { start: number; end: number; text: string }
 export interface CheckResult { check: Check; ok: boolean; detail: string; problems: string[]; waived?: string }
@@ -63,6 +65,13 @@ export function voiceGapCheck(cues: Cue[]): CheckResult {
     if (gap > VOICE_GAP_MAX_SECS + 1e-6) problems.push(`${f(gap)} of dead air from ${f(cues[i - 1].end)} to ${f(cues[i].start)} (before "${cues[i].text}")`);
   }
   return { check: 'voice-gap', ok: !problems.length, detail: `longest gap ${f(worst)} (max ${f(VOICE_GAP_MAX_SECS)})`, problems };
+}
+
+/** The burned-in captions follow the copy rules too: no em dashes, no invisible characters, no banned phrases. */
+export function captionCopyCheck(cues: Cue[]): CheckResult {
+  const problems: string[] = [];
+  for (const c of cues) for (const e of lintCopy(c.text).errors) problems.push(`${f(c.start)} "${c.text}": ${e.message}`);
+  return { check: 'caption-copy', ok: !problems.length, detail: problems.length ? `${problems.length} caption copy problem(s)` : 'captions follow the copy rules', problems };
 }
 
 /** Pearson correlation of two equal-length vectors. */

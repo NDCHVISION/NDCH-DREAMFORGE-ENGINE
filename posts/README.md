@@ -22,7 +22,7 @@ npm run posts -- freq 001        # an NDCH FREQ track
 
 1. Copy the latest file in `reels/` to `<posting>_<TITLE>.json` (the posting number printed on the cover, not the engine ID).
 2. Fill in `engine_id`, `emoji`, `schedule`, `cover`, `alt_text`, `location` and the five platforms.
-3. Run `npm run posts -- --write` to validate and regenerate `POST_KIT.md`, then `npm test`.
+3. Run `npm run posts -- --write` to validate and regenerate `POST_KIT.md`, `npm run copy:lint` for wording warnings, then `npm test`.
 
 `status` is `draft`, `scheduled` or `posted`; update it as the reel goes out.
 
@@ -50,6 +50,7 @@ Native windows (the scheduler's own date picker is the final word; check it, and
 - **No cadence promises (rule, everywhere):** captions, descriptions, blurbs and bios never promise when the next post comes (no "every Monday", "weekly", "every week", "new films every …"). Release dates stay in each post's `schedule` and in `freq/CALENDAR.md`, which are never posted.
 - **Clips point to the full song (rule, owner Dec 9, 2026):** any cut that is not the whole video (REALMS and FREQ `_cut3m`, `_short`, `_hook`, and any reel clipped from a longer piece) tells viewers where the full song is: YouTube, with the exact link (e.g. `https://youtu.be/vzefLR3z2Ks` for REALMS 001). Put it in the caption where the platform allows, and post it as a comment right after the first comment on every platform (Instagram and TikTok don't make caption links clickable). If the full video isn't live yet when the clip posts, come back and add the link the moment it is.
 - **No heart emojis (rule, everywhere):** use 💪 where a heart would go, in titles, captions and comments.
+- **No em dashes, no invisible characters, no "noise", no "the work" (rule, everywhere):** `validatePost` blocks them in every draft kit and the release gate blocks them in on-screen captions (`lib/copy-lint.ts`). `npm run copy:lint` shows them plus stock-wording warnings; `npm run copy:lint -- --fix` makes the mechanical fixes (a `—` divider line is dropped, other dashes become commas). The signature close is just `<TITLE> · <posting> · NDCH Dreamforge` after a blank line.
 
 The test suite (`post-kit.test.ts`) checks every file against these limits and fails if `POST_KIT.md` is out of date.
 

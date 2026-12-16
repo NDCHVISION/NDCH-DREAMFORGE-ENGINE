@@ -8,6 +8,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { resolveBinaural, validateBinaural, type TrackBinaural } from './binaural.ts';
+import { describe, lintCopy } from './copy-lint.ts';
 
 export const PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook', 'linkedin'] as const;
 export type Platform = (typeof PLATFORMS)[number];
@@ -331,6 +332,19 @@ export function validateCarousel(p: ReelPost, where: string): string[] {
 }
 
 /** Returns a list of problems; empty means the file is valid. */
+/** Every public string in a kit: platform copy and the hook reel's caption and first comment. */
+export function publicCopy(p: ReelPost): [string, string][] {
+  const out: [string, string][] = [];
+  for (const [plat, copy] of Object.entries(p.platforms ?? {}))
+    for (const [k, v] of Object.entries(copy ?? {})) if (typeof v === 'string') out.push([`${plat}.${k}`, v]);
+  for (const k of ['caption', 'first_comment'] as const) if (p.hook_reel?.[k]) out.push([`hook_reel.${k}`, p.hook_reel[k]!]);
+  return out;
+}
+
+export function copyLintErrors(p: ReelPost, where: string): string[] {
+  return publicCopy(p).flatMap(([field, v]) => lintCopy(v).errors.map((f) => describe(`${where}: ${field}`, f)));
+}
+
 export function validatePost(p: ReelPost, fileName?: string): string[] {
   const errs: string[] = [];
   const where = fileName ?? `${p.posting}_${p.title}`;
@@ -361,6 +375,9 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   for (const [plat, copy] of Object.entries(p.platforms ?? {}))
     for (const [k, v] of Object.entries(copy ?? {}))
       if (typeof v === 'string' && HEART_EMOJI.test(v)) errs.push(`${where}: ${plat}.${k} has a heart emoji; NDCH copy never uses hearts (use 💪 on FREQ)`);
+  // Copy lint (lib/copy-lint.ts): the hard rules block drafts, so nothing unpolished is scheduled. Live and
+  // scheduled copy is already out; `npm run copy:lint -- --all` reports it without failing the kit.
+  if (p.status === 'draft') errs.push(...copyLintErrors(p, where));
   if (p.series === 'freq' || p.series === 'realms') errs.push(...validateFreq(p, where));
   if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));

@@ -2097,7 +2097,6 @@ In the quietest rooms ever built, people don't hear silence. They hear their own
 
 Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.
 
-—
 ANECHOIC · 034 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Solitude #SelfDiscovery #InnerWork
@@ -2122,7 +2121,6 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 
 Send this to someone in their quiet season. 💪
 
-—
 ANECHOIC · 034 · NDCH Dreamforge
 
 #NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork
@@ -2373,7 +2371,6 @@ Some people cross caves with no light at all. They make a sound, and the walls a
 
 The map draws itself behind the one who moves.
 
-—
 SOUNDING · 036 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy
@@ -2400,7 +2397,6 @@ The map draws itself behind the one who moves.
 
 Send this to the one still waiting to be sure. 💪
 
-—
 SOUNDING · 036 · NDCH Dreamforge
 
 #NDCH #Stoicism #Courage #Action #Philosophy
@@ -2574,7 +2570,6 @@ The frequencies change what you tell yourself.
 You do not have to become someone else to be worthy of your own love.
 You begin here.
 
-—
 NDCH FREQ · 001 · I Love Myself
 Set over 285 Hz left / 294 Hz right, a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2600,7 +2595,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 You do not have to become someone else to be worthy of your own love. You begin here.
 
-—
 NDCH FREQ · 001
 Best with headphones: 285 Hz left / 294 Hz right, a 9 Hz binaural beat.
 
@@ -2893,7 +2887,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2922,7 +2915,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2972,7 +2964,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3028,7 +3019,6 @@ The frequencies change what you tell yourself.
 004 | I TAKE CARE OF MYSELF
 Looking after yourself is part of the discipline, not a break from it.
 
-—
 NDCH FREQ · 004 · I Take Care of Myself
 Set over a 7.83 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3056,7 +3046,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Looking after yourself is part of the discipline, not a break from it.
 
-—
 NDCH FREQ · 004
 Best with headphones: a 7.83 Hz binaural beat, one tone in each ear.
 
@@ -3294,7 +3283,6 @@ The frequencies change what you tell yourself.
 006 | I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 Start the day on purpose. End it proud of what you did.
 
-—
 NDCH FREQ · 006 · I Wake Up with Purpose and Finish with Pride
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3322,7 +3310,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Start the day on purpose. End it proud of what you did.
 
-—
 NDCH FREQ · 006
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 
@@ -3426,7 +3413,6 @@ The frequencies change what you tell yourself.
 007 | I FOLLOW THROUGH ON WHAT I COMMIT TO
 Say it, then do it. That's the whole promise.
 
-—
 NDCH FREQ · 007 · I Follow Through on What I Commit To
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3454,7 +3440,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Say it, then do it. That's the whole promise.
 
-—
 NDCH FREQ · 007
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
 
@@ -3558,7 +3543,6 @@ The frequencies change what you tell yourself.
 008 | MY VOICE MATTERS
 Say what you mean, clearly, and let it be heard.
 
-—
 NDCH FREQ · 008 · My Voice Matters, and I Use It with Confidence
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3586,7 +3570,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Say what you mean, clearly, and let it be heard.
 
-—
 NDCH FREQ · 008
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 
@@ -3690,7 +3673,6 @@ The frequencies change what you tell yourself.
 009 | CONNECT WITH EASE
 Show up as yourself, and the right people meet you there.
 
-—
 NDCH FREQ · 009 · Connect with Ease
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3718,7 +3700,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Show up as yourself, and the right people meet you there.
 
-—
 NDCH FREQ · 009
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3822,7 +3803,6 @@ The frequencies change what you tell yourself.
 010 | I LOVE THE SKIN I'M IN
 Look good in the light. Feel good in the dark.
 
-—
 NDCH FREQ · 010 · I Love the Skin I'm In
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3850,7 +3830,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Look good in the light. Feel good in the dark.
 
-—
 NDCH FREQ · 010
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3954,7 +3933,6 @@ The frequencies change what you tell yourself.
 011 | ALWAYS IN CONTROL
 Steady hands, clear head, your call.
 
-—
 NDCH FREQ · 011 · Always In Control
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3982,7 +3960,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Steady hands, clear head, your call.
 
-—
 NDCH FREQ · 011
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
 
@@ -4099,7 +4076,6 @@ A cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neig
 
 REALMS · 001. A song for each realm of a life.
 
-—
 NDCH REALMS · 001 · ABUNDANCE · This Is Abundance
 Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
 
@@ -4128,7 +4104,6 @@ I have enough to begin, and I'm building more. 💪
 
 REALMS · 001. A song for each realm of a life.
 
-—
 NDCH REALMS · 001 · ABUNDANCE
 Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.
 
@@ -4252,7 +4227,6 @@ My mind is my own. My time is my own.
 
 Inside the lamp room, looking out. The tide pulls at everything and the light keeps turning. The second Sovereign song: for the hours when everyone wants a piece of you, and you decide what they get.
 
-—
 NDCH REALMS · 002B · SOVEREIGN · I Belong to Myself
 Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
 
@@ -4279,7 +4253,6 @@ My mind is my own. My time is my own.
 
 The tide pulls at everything. The lamp keeps turning. 💪
 
-—
 NDCH REALMS · 002B · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4401,7 +4374,6 @@ I decide where my light will turn.
 
 A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
 
-—
 NDCH REALMS · 002 · SOVEREIGN · I Am Sovereign
 Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
 
@@ -4428,7 +4400,6 @@ I decide where my light will turn.
 
 The sea moves. The tower stays. 💪
 
-—
 NDCH REALMS · 002 · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4686,7 +4657,6 @@ I am allowed to start.
 
 A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
 
-—
 NDCH REALMS · 004 · GENESIS · Begin Again
 Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
 
@@ -4713,7 +4683,6 @@ I am allowed to start.
 
 One honest step, then the next. 💪
 
-—
 NDCH REALMS · 004 · GENESIS
 Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.
 
