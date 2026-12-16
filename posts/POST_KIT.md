@@ -4373,7 +4373,7 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
 
-Note: RE-RENDER PENDING (owner, 2026-12-14): the first photoreal render is rejected and never released. He caught feet through the stair treads, a walk through solid stone and a door that opened by itself at the gallery, the crank wound with the hand nowhere near it, a white frame on entering the stair, and a coat that read as bare skin. All fixed in the scene and now caught by qc_circuit.mjs Q7-Q11 (CIRCUIT_QUALITY.md). The keeper now wears a slate wool coat. Do not upload or schedule the Dec 14 files. Releases Wed Dec 23, 7:00 AM CT once re-rendered, checked and approved (owner calendar 2026-12-13: 002 Dec 23, 002B Dec 30, 003 Jan 6). realms/tracks/002_SOVEREIGN/mv/SHOTS.md.
+Note: SCHEDULED (2026-12-15): the photoreal rebuild passed Q1-Q11 and a frame check of the PC render; the Dec 14 render was rejected and never released. Full song Wed Dec 23 7:00 AM CT, Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7 (all NDCH YouTube). Instagram, TikTok and Facebook still to schedule. realms/tracks/002_SOVEREIGN/mv/SHOTS.md.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 

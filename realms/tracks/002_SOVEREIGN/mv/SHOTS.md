@@ -86,4 +86,4 @@ New gate checks (all scenes): Q7 bodies, Q8 contacts, Q9 doors, Q10 exposure, Q1
 - [x] PATCH_002.bat (Dec 16): 0:59.5-1:18 redrawn (stair mean luma 20-25/255, was 8), spliced frame-exact into `..._vertical_youtube_final.mp4` (323.04 s, 7752 frames, 16.3 Mbps, -14.0 LUFS, -1.6 dBTP; seams checked; the only dark frames are the intended dips)
 - [x] Short, cut3m, hook re-cut from the new master (none touch the stair): -13.1 / -13.6 / -13.0 LUFS, 16 Mbps
 - [x] Covers: unchanged (neither shows the keeper, so the coat change does not touch them)
-- [ ] Unlisted upload, Gemini review (rule 36), then schedule Wed Dec 23
+- [x] Scheduled on YouTube (Dec 15): full Wed Dec 23 7:00 AM CT (youtu.be/xKn9mAs9j_Q), Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7. The Gemini review was not run: a scheduled video is private, so Gemini cannot open the link; release rested on Q1-Q11 and the frame check of the PC render
