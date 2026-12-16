@@ -71,8 +71,8 @@ Slot: Sat Jan 2, 2027, 11:00 AM CT on TikTok, Instagram, YouTube and Facebook; c
 | Slide | Status | File | Notes |
 | --- | --- | --- | --- |
 | 01 THE BREAK | **Locked, V5, 9.6** (Dec 15, 2026) | `slides/01_the_break_v5.png` (1024x1536) | ChatGPT chat "Image critique and prompt" in NDCH_SYMBOLS_REALITY (c/6b20dd18-6c78-83e9-b433-278fedd862e2). V1 9.0, V2 9.2, V3 9.3, V4 9.4, V5 9.6. Cracks are raw dark ceramic, gold only as reflected lantern light, so the gold is held back for 03. |
-| 02 THE PIECES | Next | | |
-| 03 THE SEAM | | | |
+| 02 THE PIECES | **Locked, V4** (Dec 15, 2026) | `slides/02_the_pieces_v4.png` (1024x1536) | Same ChatGPT chat, with slide 01 V5 attached as the mask reference. ChatGPT: V1 8.6, V2 9.1, V3 9.3, V4 9.3. Locked by Claude below the 9.5 bar: ChatGPT's remaining marks were the crop and the shard count, but measured on the file both hands, the mask and every shard sit inside the 4:5 and 9:16 crops, and the hands pass (five fingers each, natural grip, the thumb cut visible). Both forearms come from one seated man at the near side of the bench. |
+| 03 THE SEAM | Next | | |
 | 04 THE MEND | | | |
 | 05 THE RETURN | | | |
 
