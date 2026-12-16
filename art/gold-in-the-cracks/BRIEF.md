@@ -93,3 +93,18 @@ Owner approved the three motion prompts as written (`ai/clips.json`). Runway ref
 | 05 THE RETURN | `ai/clips/gitc_05_return_take1.mp4` | Natural grounded stride, staff low at his side, the mask stays on with the gold seams on the viewer's right throughout (seam detail shimmers slightly at 480p; check after upscale). |
 
 Next: the reel build (02 and 04 as code depth moves, sound bed from the Suno library, house narrator VO, end card, QA, Gemini review).
+
+## Reel v1 (Dec 15, 2026)
+
+`render/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_003_9x16_v1.mp4`: 1080x1920, 30 fps, 22.45 s, H.264 at 16.4 Mbps (46 MB), -14.0 LUFS, -1.5 dBTP; last frame dissolves into the first (seam difference 2.9/255).
+
+| Part | What it is |
+| --- | --- |
+| Cuts | On Gold Frame's beat grid (69.84 BPM): bed from 71.54 s so its strongest hit lands on the shatter at 0.30 s; 02 at 3.74 s, 03 at 7.17 s (bar hit), 04 at 10.61 s, 05 at 14.05 s (bar hit), the light floods at 20.06 s and the emblem lands on the bar hit at 20.92 s. |
+| Shots | 01, 03, 05 the picked Wan clips (interpolated to 30 fps, upscaled 2.25x with a light sharpen; 01 at 0.85x, 05 at 0.83x so the walk carries weight). 02 a push-in with the lantern flickering; 04 a pull-back with the seams' glow building and pulsing on each beat. |
+| Transitions | 01 to 02 a whip toward the bench; 02 to 03 the lantern gutters out (the weeks of curing); 03 to 04 the gold catches fire and the frame opens on the finished mask; 04 to 05 the mask comes up to the lens and we cut to it on his face; 05 to end the seams flare and light floods in, the emblem and title land; end dissolves into the opening shatter. |
+| Lines | Set in code, Cormorant Garamond Bold 84 px, bone with a soft dark halo, each in its shot's darkest band; on screen while the narrator speaks. |
+| Sound | Gold Frame (library take, first use) ducked 7 dB under the narrator (release `vo-gitc`, house voice); sub hits on the shatter, each cut and the emblem; foley made in code (`build/foley/`) because Stable Audio Open on the free lane failed all six requests: ceramic shatter, shards on cloth, rain on paper, gold powder hiss with two bamboo taps, footsteps in ash, a low bell under the emblem. |
+| Build | `build/render.py` and `build/audio.py` (run from a folder with the three 30 fps clips, `music/gold-frame.mp3` from `suno-archive`, `vo/01..05.wav` from `vo-gitc`). |
+
+Still to do: owner review, cover (MOTICLIPS cover chat, with the NDCH logo uploaded by the owner), post kit, scheduling for Sat Jan 2, 11:00 AM CT.
