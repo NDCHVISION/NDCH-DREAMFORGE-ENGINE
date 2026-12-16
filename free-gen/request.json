@@ -1,22 +1,30 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "gitc-clips",
+  "note": "MOTICLIPS 003 GOLD IN THE CRACKS: owner-approved motion prompts (Dec 15) on Wan 2.2 because Runway had 5 credits. 9:16 centre crops of the locked slides.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "gitc_01_break",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/gold-in-the-cracks/ai/gitc_01_916.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera, high-speed slow motion. The black ceramic mask has just struck the wet stone floor: the shards already in the air keep travelling outward from the impact point, tumbling and catching the side lantern light on their raw bone-white edges, then drop and skitter across the wet black basalt. A small low puff of pale ceramic dust rises from the impact and settles. The large intact left part of the mask rocks once on its rim and comes to rest. Real brittle ceramic: no gold, no glow, no sparks, no new pieces, nothing reassembles. No camera movement."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "gitc_03_seam",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/gold-in-the-cracks/ai/gitc_03_916.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera, macro. His index finger taps the bamboo tube twice, gently and patiently; each tap releases a fine thin stream of gold powder that falls straight down onto the wet black lacquer seam under the right eye and settles there as a crisp fine gold line. A few gold motes drift and glint in the single shaft of lantern light. Both hands stay steady and natural, five fingers each; the mask does not move and every other seam stays black. Slow, calm, precise. No camera movement."
+    },
+    {
+      "name": "gitc_05_return",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/gold-in-the-cracks/ai/gitc_05_916.jpg",
+      "seconds": 5.0,
+      "prompt": "Slow steady camera tracking backward at walking pace, so he stays the same size in frame. He walks straight toward the camera with heavy, grounded, deliberate strides: the plain wooden staff stays low in his right hand at his side, his left arm swings naturally, ash lifts and drifts from the ground at each footfall. The mended black mask stays rigid on his face, its gold seams catching the cold dawn light, his eyes steady behind the openings. No dancing, no posing, no gestures. Grey sky and black stone walls stay still."
     }
   ]
 }
