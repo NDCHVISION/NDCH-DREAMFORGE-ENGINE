@@ -1,5 +1,6 @@
 /**
- * Release gate (DIRECTION.md rule 37): hook text on frame one, no dead air, no long holds, no stalls.
+ * Release gate (DIRECTION.md rule 37): hook text on frame one, no dead air, no long holds, no stalls,
+ * and on-screen captions that follow the copy rules (lib/copy-lint.ts: no em dashes, no invisible characters).
  *
  *   tsx scripts/release-gate.ts <video.mp4> --srt <captions.srt> [--spec <render spec.json>] [--reel-id NDCH_042_X]
  *                               [--out <report.json>] [--strict]
@@ -12,7 +13,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
-  RELEASE_GATE_FROM, gateApplies, holdCheck, hookTextCheck, measureCompositions, measureMotion, parseSrt,
+  RELEASE_GATE_FROM, captionCopyCheck, gateApplies, holdCheck, hookTextCheck, measureCompositions, measureMotion, parseSrt,
   resolveWaivers, stallCheck, verdict, voiceGapCheck,
 } from '../lib/release-gate.ts';
 
@@ -35,6 +36,7 @@ const lastLine = cues.length ? cues[cues.length - 1].end : Infinity;
 const results = [
   hookTextCheck(cues),
   voiceGapCheck(cues),
+  captionCopyCheck(cues),
   holdCheck(measureCompositions(video), lastLine),
   stallCheck(measureMotion(video), lastLine),
 ];
