@@ -1,0 +1,28 @@
+{
+  "id": "ART_GITC",
+  "model": "gen4_turbo",
+  "ratio": "720:1280",
+  "clips": [
+    {
+      "clip": 1,
+      "image": "art/gold-in-the-cracks/ai/gitc_01_916.jpg",
+      "duration": 5,
+      "seed": 31,
+      "prompt": "Static locked camera, high-speed slow motion. The black ceramic mask has just struck the wet stone floor: the shards already in the air keep travelling outward from the impact point, tumbling and catching the side lantern light on their raw bone-white edges, then drop and skitter across the wet black basalt. A small low puff of pale ceramic dust rises from the impact and settles. The large intact left part of the mask rocks once on its rim and comes to rest. Real brittle ceramic: no gold, no glow, no sparks, no new pieces, nothing reassembles. No camera movement."
+    },
+    {
+      "clip": 3,
+      "image": "art/gold-in-the-cracks/ai/gitc_03_916.jpg",
+      "duration": 5,
+      "seed": 33,
+      "prompt": "Static locked camera, macro. His index finger taps the bamboo tube twice, gently and patiently; each tap releases a fine thin stream of gold powder that falls straight down onto the wet black lacquer seam under the right eye and settles there as a crisp fine gold line. A few gold motes drift and glint in the single shaft of lantern light. Both hands stay steady and natural, five fingers each; the mask does not move and every other seam stays black. Slow, calm, precise. No camera movement."
+    },
+    {
+      "clip": 5,
+      "image": "art/gold-in-the-cracks/ai/gitc_05_916.jpg",
+      "duration": 5,
+      "seed": 35,
+      "prompt": "Slow steady camera tracking backward at walking pace, so he stays the same size in frame. He walks straight toward the camera with heavy, grounded, deliberate strides: the plain wooden staff stays low in his right hand at his side, his left arm swings naturally, ash lifts and drifts from the ground at each footfall. The mended black mask stays rigid on his face, its gold seams catching the cold dawn light, his eyes steady behind the openings. No dancing, no posing, no gestures. Grey sky and black stone walls stay still."
+    }
+  ]
+}
