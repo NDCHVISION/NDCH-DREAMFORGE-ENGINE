@@ -87,3 +87,19 @@ New gate checks (all scenes): Q7 bodies, Q8 contacts, Q9 doors, Q10 exposure, Q1
 - [x] Short, cut3m, hook re-cut from the new master (none touch the stair): -13.1 / -13.6 / -13.0 LUFS, 16 Mbps
 - [x] Covers: unchanged (neither shows the keeper, so the coat change does not touch them)
 - [x] Scheduled on YouTube (Dec 15): full Wed Dec 23 7:00 AM CT (youtu.be/xKn9mAs9j_Q), Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7. The Gemini review was not run: a scheduled video is private, so Gemini cannot open the link; release rested on Q1-Q11 and the frame check of the PC render
+
+### Owner review of the scheduled render (Dec 15): two of the same errors were still there
+
+"his hand doesnt turn the lever" and "he doesnt open the door but just walks through a wall". Both were real, and both
+had passed the gate, so the gate was wrong as well as the scene.
+
+| Found | Cause | Fix |
+|---|---|---|
+| walks through a wall at the gallery door | the lantern glass was one full cylinder: the doorway was full of glass. Q5 passed because the scene's own barrier list said there was an opening | glass split at the doorway; **new check Q12** tests the real geometry 12 times a second (hips, chest, head against every mesh, glass included) |
+| no hand on the handle at the gallery door | the line that reaches for the handle sat inside a `//` comment | moved out; `build_scene.py` now fails any comment that holds code (P11) |
+| hand beside the crank, not on it | Q8 allowed 10 cm; the scene posed him before it turned the crank, so the hand went to last frame's knob; the crank turned faster than the hand | grip tolerance 5 cm; crank set before the hand; one turn every 2.6 s; he stands 6 cm further back so the elbow stays out of the case |
+| (found by Q12) rose through a solid lantern floor; floated up to 26 cm over the treads and the path; stood on nothing at the door (a 29 cm gap between the top step and the plinth, and the plinth's position sat in a comment) | the lift raised the whole body by the deepest foot; no stairwell opening; plinth too narrow | stairwell opening; body lifted by the stance foot, the other foot stepped up by leg IK; climb move locked to the treads at r 1.2 (P12); the cut at 1:08.8 jumps him a turn and a half up so the climb runs at a real pace; plinth widened |
+| (found by Q12) his walk round the lens at 3:56 crossed the stairwell opening | the bridge walk ran at r 1.58 | runs at r 1.8, outside the opening; the walk_round camera re-aimed |
+
+- [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 16)
+- [ ] Full re-render on the PC, then re-cut, re-upload the four YouTube videos with the same titles and times, and remove the four scheduled from the flawed render (owner's OK first)

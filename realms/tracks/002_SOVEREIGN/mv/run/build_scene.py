@@ -21,5 +21,12 @@ for code in scripts:
     Path(f.name).unlink()
     if r.returncode:
         sys.exit("realms_002.src.html does not parse:\n" + r.stderr.replace(f.name, "<module script>"))
+# the same trap when the swallowed code still parses (Dec 16: the gallery door handle reach and the plinth's position
+# and name were both inside comments, so he never reached for the handle and stood on nothing): code after a // fails
+swallowed = re.compile(r"(scene\.add\(|\b\w+\.(position|rotation|name|scale)\b[^,]*=[^=]|\bif \(.*\) \w+\(|\b(const|let) \w+ = )")
+for i, line in enumerate(src.splitlines(), 1):
+    m = re.search(r"(?<!:)//", line)
+    if m and "http" not in line[m.start():] and swallowed.search(line[m.start():]):
+        sys.exit(f"realms_002.src.html line {i}: code inside a // comment (it would never run):\n  {line[m.start():m.start() + 160]}")
 (root / "freq/circuit/realms_002.html").write_text(src)
 print("freq/circuit/realms_002.html built from realms_002.src.html (module script parses)")

@@ -383,7 +383,8 @@ const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 3.5 - (3.5 - 2.9) *
 const towerLow = new THREE.Mesh(new THREE.CylinderGeometry(3.5 - (3.5 - 2.9) * LOW_H / TOWER_H, 3.5, LOW_H - 1.2, 40, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), whitewash);
 towerLow.position.y = G + 1.2 + (LOW_H - 1.2) / 2; scene.add(towerLow);
 { const lintel = new THREE.Mesh(new THREE.CylinderGeometry(3.42, 3.45, LOW_H - 1.2 - 2.3, 12, 1, true, Math.PI - DOOR_W / 2, DOOR_W), whitewash); lintel.position.y = G + 1.2 + 2.3 + (LOW_H - 1.2 - 2.3) / 2; scene.add(lintel); }
-const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.4, 1.2, 40), stone); plinth.position.y = G + 0.6; scene.add(plinth);
+// its top meets the top door step (a 4.1 m top left a 29 cm sloped gap he stepped into: Dec 16)
+const plinth = new THREE.Mesh(new THREE.CylinderGeometry(4.42, 4.55, 1.2, 40), stone); plinth.position.y = G + 0.6; plinth.name = 'plinth'; scene.add(plinth);
 const DOOR_AZ = Math.PI;   // the door faces the path (-z)
 for (const sgn of [-1, 1]) { const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 2.45, 0.55), stone); jamb.name = 'tower door jamb'; jamb.position.copy(polar(DOOR_AZ + sgn * DOOR_W / 2, 3.45, G + 1.2 + 1.22)); jamb.rotation.y = DOOR_AZ; scene.add(jamb); }
 // the door: hinged at one jamb, closed across the doorway, swings INTO the tower
@@ -427,7 +428,14 @@ const stairA = (k) => STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
 const stairY = (k) => STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0);
 const wrap = (a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
 const na = (from, to) => { let d = wrap(to - from); if (d > Math.PI) d -= 2 * Math.PI; return from + d; };   // `to`, taken the short way round from `from`
-const HATCH_AZ = wrap(stairA(STAIR_N - 1)), HATCH_R = 1.55;
+const HATCH_AZ = wrap(stairA(STAIR_N - 1)), HATCH_R = 1.85;   // he steps off the stair onto the floor outside the opening
+// How he climbs (owner, Dec 14 and 15: feet through the treads, then standing on air). The climb move steps 24 cm forward
+// and 22 cm up per step, one tread per step, so he climbs on the line where a tread is 24 cm deep (r 1.2, with the
+// 21.5 cm rise), with the move's clock locked to the tread he is on: every foot lands on a tread. At a real pace that
+// is 2 treads a second, so the 58 treads are not all on screen: the cut at 68.8 s jumps him a turn and a half up.
+const STAIR_R = 1.2, STAIR_RATE = 2.0, STAIR_CUT = 68.8; let STAIR_PHI = 0.25;   // the move's phase on the treads, found by search (the toe-over-air count was 2 of 75, against 26-38 off phase)
+function stairK(t) { return t < STAIR_CUT ? Math.max(0, (t - T_IN) * STAIR_RATE) : Math.min(STAIR_N - 1, (STAIR_N - 1) - (T_TOP - t) * STAIR_RATE); }
+function climbClock(k) { const D = ACTIONS.climb.getClip().duration, x = (k + STAIR_PHI) * D / 2; return ((x % D) + D) % D; }   // half a cycle (one step) per tread
 const inner = new THREE.Mesh(new THREE.CylinderGeometry(IN_R, IN_R, TOWER_H - 1.2, 32, 1, true, Math.PI + DOOR_W / 2, Math.PI * 2 - DOOR_W), pbr(0xa0968a, 0.92, 0, { side: THREE.BackSide, map: LIME }));   // old lime, smoke-darkened: the first build's near-white wall blew out by lantern light (owner, Dec 14: "the staircase is white")
 inner.position.y = (STAIR_Y0 + 0) / 2; scene.add(inner);
 const column = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, TOWER_H - 1.2, 12), stone); column.position.y = (STAIR_Y0 + 0) / 2; scene.add(column);
@@ -448,22 +456,36 @@ const stairLight = new THREE.PointLight(0xffb060, 0, 12, 1.6); stairLight.positi
 const stairFill = new THREE.PointLight(0x9fb4d8, 0, 9, 1.4); stairFill.position.set(0, G + 7.0, 0); scene.add(stairFill);
 
 // ---------------- gallery and lantern (as approved), plus the gallery door and the clockwork ----------------
-const gallery = new THREE.Mesh(new THREE.CylinderGeometry(3.35, 3.0, 0.3, 48), iron); gallery.position.y = -0.15; scene.add(gallery);
+const stairwellHole = () => {
+  // the stairwell opening follows the last steps of the spiral (every step whose tread is within 2.1 m of the floor) and the hatch:
+  // he climbs up through it head first, so the opening has to be over the stair, not only where he steps off
+  let k0 = STAIR_N - 1; while (k0 > 0 && stairY(k0 - 1) > -2.1) k0--;
+  const a0 = stairA(k0) - 0.25, a1 = stairA(STAIR_N - 1) + 0.35, pts = [];
+  for (let i = 0; i <= 24; i++) { const a = lerp(a0, a1, i / 24); pts.push(new THREE.Vector2(Math.sin(a) * 1.62, -Math.cos(a) * 1.62)); }   // outer edge 1.62: his lantern (r 1.55) clears it, and the floor from 1.62 to the glass is his to walk (out to 2.05 he stood over the hole on the bridge walk: Q12, Dec 16)
+  for (let i = 24; i >= 0; i--) { const a = lerp(a0, a1, i / 24); pts.push(new THREE.Vector2(Math.sin(a) * 0.9, -Math.cos(a) * 0.9)); }   // inner edge 0.9: he climbs at STAIR_R 1.2, shoulders clear
+  if (!THREE.ShapeUtils.isClockWise(pts)) pts.reverse(); return new THREE.Path(pts); };
+// the lantern floor, with the hatch cut through it (it used to be a solid disc: he rose through iron, caught by Q12, Dec 15)
+const HATCH_HOLE = 0.5;
+const gallery = (() => { const sh = new THREE.Shape(); sh.absarc(0, 0, 3.35, 0, Math.PI * 2, false);
+  sh.holes.push(stairwellHole());
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false, curveSegments: 48 }); g.rotateX(-Math.PI / 2); g.translate(0, -0.3, 0);
+  const m = new THREE.Mesh(g, iron); m.name = 'lantern floor'; return m; })(); scene.add(gallery);
+
 for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.05), iron); p.name = 'gallery rail post'; p.position.set(Math.sin(a) * 3.25, 0.55, Math.cos(a) * 3.25); scene.add(p); }
 for (const y of [0.55, 1.1]) { const r = new THREE.Mesh(new THREE.TorusGeometry(3.25, 0.03, 6, 96), iron); r.rotation.x = Math.PI / 2; r.position.y = y; scene.add(r); }
 const LR = 2.25;
 const GDW = 0.4 / LR;   // half-width of the gallery doorway (rad): 0.8 m door
 const parapet = new THREE.Mesh(new THREE.CylinderGeometry(LR, LR, 0.6, 48, 1, true, GDW, Math.PI * 2 - 2 * GDW), stone); parapet.position.y = 0.3; parapet.material.side = THREE.DoubleSide; scene.add(parapet);   // the parapet stops at the doorway (it used to run across it: he stepped through solid stone)
-{ const shape = new THREE.Shape(); shape.absarc(0, 0, LR, 0, Math.PI * 2); const hole = new THREE.Path(); const hx = Math.sin(HATCH_AZ) * HATCH_R, hz = Math.cos(HATCH_AZ) * HATCH_R;
-  hole.absarc(hx, -hz, 0.5, 0, Math.PI * 2, true); shape.holes.push(hole);
-  const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape, 48), pbr(0x2a2826, 0.6, 0.3, { side: THREE.DoubleSide, roughnessMap: IRON_ROUGH })); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.01; scene.add(fl); }
+{ const shape = new THREE.Shape(); shape.absarc(0, 0, LR, 0, Math.PI * 2); shape.holes.push(stairwellHole());   // the same stairwell opening as the iron floor below it
+  const fl = new THREE.Mesh(new THREE.ShapeGeometry(shape, 48), pbr(0x2a2826, 0.6, 0.3, { side: THREE.DoubleSide, roughnessMap: IRON_ROUGH })); fl.name = 'lamp room floor'; fl.rotation.x = -Math.PI / 2; fl.position.y = 0.01; scene.add(fl); }
 const GDOOR_AZ = 0;   // gallery door, between two mullions (the parapet gap above is centred on azimuth 0)
 for (let i = 0; i < 12; i++) { const a = (i + 0.5) / 12 * Math.PI * 2; const m = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.8, 0.06), iron); m.name = 'lantern mullion'; m.position.set(Math.sin(a) * LR, 2.0, Math.cos(a) * LR); m.rotation.y = a; scene.add(m); }
 for (const y of [0.6, 2.0, 3.4]) { const lo = y < 1; const r = new THREE.Mesh(new THREE.TorusGeometry(LR, 0.035, 6, 96, lo ? Math.PI * 2 - 2 * GDW : Math.PI * 2), iron); r.rotation.x = Math.PI / 2;
   if (lo) r.rotation.z = Math.PI / 2 + GDW; r.position.y = y; scene.add(r); }   // the low glazing bar is cut at the doorway too
 { const head = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.06, 0.08), iron); head.name = 'gallery door head'; head.position.copy(polar(GDOOR_AZ, LR, 2.08)); head.rotation.y = GDOOR_AZ; scene.add(head);
   const sill = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.02, 0.3), stone); sill.position.copy(polar(GDOOR_AZ, LR, 0.0)); sill.rotation.y = GDOOR_AZ; scene.add(sill); sill.name = 'gallery door sill'; }
-const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 2.8, 48, 1, true),
+// below the door head the glazing stops at the doorway (it used to run across it: he walked through a pane, owner Dec 15)
+const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 1.48, 48, 1, true, GDW, Math.PI * 2 - 2 * GDW),
   new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uRain: { value: 0 }, uLamp: { value: 0 } },
     vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vN = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `varying vec3 vN; varying vec3 vW; uniform float uT, uRain, uLamp;
@@ -476,7 +498,8 @@ const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 2.
         vec3 c = vec3(.05,.07,.10) * fr + vec3(1.,.7,.4) * .05 * uLamp * (1. - fr) + vec3(.5,.55,.65) * bead * .25;
         gl_FragColor = vec4(c, clamp(.02 + .35*fr + bead*.4, 0., .6)); }` }));
 const glassMat = glass.material;
-glass.position.y = 2.0; scene.add(glass);
+glass.name = 'lantern glass (lower)'; glass.position.y = 1.34; scene.add(glass);
+const glassUp = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 1.32, 48, 1, true), glassMat); glassUp.name = 'lantern glass (upper)'; glassUp.position.y = 2.74; scene.add(glassUp);
 const GD_SWING = 0.52;   // the gallery door slides round inside the glazing on a curved track (rad: 1.1 m of travel for a 0.8 m door, clear of his swinging hands); a swinging leaf always ended up in his path on the narrow gallery
 const gdoorPivot = new THREE.Group(); gdoorPivot.position.set(0, 0.02, 0); scene.add(gdoorPivot);
 const gdoor = new THREE.Group(); gdoor.position.set(0, 1.02, LR - 0.09); gdoorPivot.add(gdoor);   // a framed glass door on a track just inside the glazing
@@ -492,9 +515,11 @@ const vent = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), iron); vent.
 // clockwork that turns the lens: an iron case with a crank he winds
 const CLOCK_AZ = wrap(HATCH_AZ + 1.4);
 const clock = new THREE.Group(); clock.position.copy(polar(CLOCK_AZ, 1.05, 0)); clock.rotation.y = CLOCK_AZ; scene.add(clock);
-{ const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.25, 0.3), iron); box.name = 'clockwork case'; box.position.set(0, 0.625, -0.05); clock.add(box); }   // waist high: he winds it standing
+{ const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.38, 0.3), iron); box.name = 'clockwork case'; box.position.set(0, 0.69, -0.05); clock.add(box); }   // waist high: he winds it standing
+const WR_END = Number(new URLSearchParams(location.search).get('wra') ?? 0.31);   // walk_round camera's drift round the lantern, set so no mullion covers him (Q11, Dec 16)
+const CRANK_R = Number(new URLSearchParams(location.search).get('cr') ?? 1.58);   // back from the case so the elbow stays in front of it (at 1.52 his elbow went into it reaching for the knob: Q7, Dec 16)
 const CRANK_DAZ = Number(new URLSearchParams(location.search).get('cdaz') ?? -0.2);   // his stance beside the crank, so it sits under his right hand
-const crank = new THREE.Group(); crank.position.set(0, 1.1, 0.22); clock.add(crank);   // chest-low, where a standing man's hand turns it
+const crank = new THREE.Group(); crank.position.set(0, 1.2, 0.22); clock.add(crank);   // chest-low, where a standing man's hand turns it
 { const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.18, 0.04), brass); arm.position.y = 0.07; crank.add(arm);
   const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8), brass); knob.rotation.x = Math.PI / 2; knob.position.set(0, 0.14, 0.07); crank.add(knob); }
 
@@ -539,7 +564,7 @@ const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
       gl_FragColor = vec4(col, 1.); }` });
 const beamGeo = new THREE.CylinderGeometry(0.32, 7.5, 120, 32, 1, true); beamGeo.translate(0, -60, 0); beamGeo.rotateX(-Math.PI / 2);
 const beams = new THREE.Group(); beams.position.y = 1.55; scene.add(beams);
-for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(beamGeo, beamMat); b.rotation.y = k * Math.PI / 2; beams.add(b); }
+for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(beamGeo, beamMat); b.name = 'light beam'; b.rotation.y = k * Math.PI / 2; beams.add(b); }
 const beamSpots = []; for (let k = 0; k < 4; k++) { const sl = new THREE.SpotLight(0xffd08a, 0, 420, 0.075, 0.6, 1.0); sl.position.set(0, 1.55, 0); scene.add(sl); scene.add(sl.target); beamSpots.push(sl); }
 const MN = 500, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) mSeed.push([rnd() * 2 * Math.PI, 0.3 + rnd() * 1.9, rnd() * 3.4, rnd()]);
@@ -714,9 +739,9 @@ const handLantern = new THREE.Group(); scene.add(handLantern);
 const handLight = new THREE.PointLight(0xffb060, 6, 8, 1.6); handLantern.add(handLight);
 
 // ---------------- the keeper's day: where he is and what he does at song time t (independent of the camera) ----------------
-const WALK_SPEED = 1.5, T_DOOR = 58.0, T_IN = 62.6, T_TOP = 75.1;
+const WALK_SPEED = 1.5, T_DOOR = 58.0, T_IN = 63.6, T_TOP = 75.1;   // T_IN was 62.6: 3 m from the door to the stair in 1 s, a 4 m/s dash (Q4, Dec 16)
 const T_START = T_DOOR - PATH_L / WALK_SPEED;
-const HG = -0.9, HG2 = 1.0, H_IN = HATCH_AZ, A_START = Math.PI - 1.35, HB = 1.4;   // HG2: chorus 2 he stands on the side the ship passes
+const HG = -0.9, HG2 = 1.0, H_IN = HATCH_AZ, A_START = Math.PI - 1.35, HB = 1.4, A_R = 1.8;   // A_R: the bridge walk runs on the floor between the stairwell opening (to 1.62) and the glass (it was at 1.58, over the opening)   // HG2: chorus 2 he stands on the side the ship passes
 const YAW0 = /keeper/.test(HERO_GLB) ? 0 : Math.PI;   // Mixamo's Alex faces +z at rotation 0; the three.js Soldier faces -z
 const faceY = (dirAz) => dirAz + YAW0;
 function place(x, y, z, dirAz) { hero.position.set(x, y, z); hero.rotation.y = faceY(dirAz); }
@@ -792,23 +817,28 @@ function heroDay(t) {
     let y = 0; for (const o of [-0.9, -0.45, 0, 0.45, 0.9]) { const q = pathAt(s + o); y += landH(q.x, q.z) / 5; }   // ground steps spread over 1.8 m
     place(p.x, y, p.z, p.heading); act(t, s > WOODS_FROM ? 'walk_wind' : 'walk', t - T_START); return; }
   if (ph === 'steps') { const k = seg(t, T_DOOR, T_DOOR + 2.4); place(Math.sin(DOOR_AZ) * lerp(6.3, 3.9, k), G + lerp(0, 1.2, k), Math.cos(DOOR_AZ) * lerp(6.3, 3.9, k), DOOR_AZ + Math.PI); act(t, 'climb', u); return; }
-  if (ph === 'enter') { const s0 = polar(STAIR_A0, 1.55, STAIR_Y0); const pts = [polar(DOOR_AZ, 3.95, 0), polar(DOOR_AZ, 2.6, 0), V3(s0.x, 0, s0.z)];
+  if (ph === 'enter') { const s0 = polar(STAIR_A0, STAIR_R, STAIR_Y0); const pts = [polar(DOOR_AZ, 3.95, 0), polar(DOOR_AZ, 2.6, 0), V3(s0.x, 0, s0.z)];
     const at = (k) => { k = clamp01(k); return k < 0.6 ? pts[0].clone().lerp(pts[1], k / 0.6) : pts[1].clone().lerp(pts[2], (k - 0.6) / 0.4); };
     const k = ease(seg(t, T_DOOR + 3.6, T_IN)), p = at(k), d = at(k + 0.08).sub(at(k - 0.08));   // turns into the stair, no snap
-    place(p.x, G + 1.2, p.z, Math.atan2(d.x, d.z)); act(t, 'walk', u); return; }
+    // the last 0.6 s hands over to the climb: position, height, facing and move blend into where the stair line would have
+    // him (k below 0 runs the helix on down to the floor), so there is no pop onto the first tread (Q4/Q7 at 62.3-62.6, Dec 16)
+    const w = ease(seg(t, T_IN - 0.6, T_IN)), ks = (t - T_IN) * STAIR_RATE, as = STAIR_A0 + ks / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    const ys = Math.max(G + 1.2, STAIR_Y0 + (ks + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.04), sp = polar(as, STAIR_R, 0), h0 = Math.atan2(d.x, d.z);
+    place(lerp(p.x, sp.x, w), lerp(G + 1.2, ys, w), lerp(p.z, sp.z, w), lerp(h0, na(h0, as + Math.PI / 2), w));
+    if (w > 0) act(t, 'walk', u, 'climb', climbClock(ks), w); else act(t, 'walk', u); return; }
   if (ph === 'push') { place(Math.sin(DOOR_AZ) * 3.95, G + 1.2, Math.cos(DOOR_AZ) * 3.95, DOOR_AZ + Math.PI); act(t, 'push', u); return; }
   if (ph === 'stair') { // up the spiral: k goes step by step, he faces along the helix
-    const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1); const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
-    const y = STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.04; placeP(a, 1.55, y, a + Math.PI / 2); act(t, 'climb', u); return; }
-  if (ph === 'hatch') { const k = ease(seg(t, T_TOP, T_TOP + 1.6)); placeP(HATCH_AZ, HATCH_R, lerp(STAIR_Y1, 0.02, k), HATCH_AZ + Math.PI / 2); act(t, 'climb', u, 'idle', u, k); return; }
+    const k = stairK(t); const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    const y = STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 0.04; placeP(a, STAIR_R, y, a + Math.PI / 2); act(t, 'climb', climbClock(k)); return; }
+  if (ph === 'hatch') { const k = ease(seg(t, T_TOP, T_TOP + 1.6)); placeP(HATCH_AZ, lerp(STAIR_R, HATCH_R, k), lerp(STAIR_Y1, 0.02, k), HATCH_AZ + Math.PI / 2); act(t, 'climb', climbClock(STAIR_N - 1 + (t - T_TOP) * STAIR_RATE), 'idle', u, k); return; }
   if (ph === 'to_gdoor') { route(t, T_TOP + 1.6, 79.6, [[H_IN, HATCH_R], ...arcPts(H_IN, na(H_IN, GDOOR_AZ), 1.75).slice(1), DOOR_IN]); return; }
   if (ph === 'gallery_out') { route(t, 79.6, 83.9, toGallery(HG), 0.02, 'walk'); return; }
   if (ph === 'rail1') { placeP(HG, 2.97, 0.02, HG + 0.35); act(t, u < 30 ? 'grip' : 'look', u); return; }
-  if (ph === 'back_in') { if (t < BI + 3.6) route(t, BI, BI + 3.6, [...fromGallery(HG), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, CLOCK_AZ), 1.75).slice(1), [CLOCK_AZ + CRANK_DAZ, 1.52]]); else { placeP(CLOCK_AZ + CRANK_DAZ, 1.52, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); } return; }
-  if (ph === 'crank') { placeP(CLOCK_AZ + CRANK_DAZ, 1.52, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); return; }   // standing at the case; his right hand is put on the crank by IK (heroFix)
+  if (ph === 'back_in') { if (t < BI + 3.6) route(t, BI, BI + 3.6, [...fromGallery(HG), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, CLOCK_AZ), 1.75).slice(1), [CLOCK_AZ + CRANK_DAZ, CRANK_R]]); else { placeP(CLOCK_AZ + CRANK_DAZ, CRANK_R, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); } return; }
+  if (ph === 'crank') { placeP(CLOCK_AZ + CRANK_DAZ, CRANK_R, 0.02, CLOCK_AZ + Math.PI); act(t, 'idle', u); return; }   // standing at the case; his right hand is put on the crank by IK (heroFix)
   if (ph === 'window') { const sa = Math.atan2(shipPos(t).x, shipPos(t).z), WIN_ARR = 139.0;
     if (t < WIN_ARR) { const c0 = CLOCK_AZ + CRANK_DAZ, se = na(c0, Math.atan2(shipPos(WIN_ARR).x, shipPos(WIN_ARR).z));   // he walks round to the glass (he used to slide straight through the lens)
-      route(t, 136.0, WIN_ARR, [[c0, 1.52], ...arcPts(c0, se, 1.75).slice(1), [se, 1.8]]); return; }
+      route(t, 136.0, WIN_ARR, [[c0, CRANK_R], ...arcPts(c0, se, 1.75).slice(1), [se, 1.8]]); return; }
     placeP(sa, 1.8, 0.02, sa); act(t, 'look', u); return; }   // 0.45 m in from the glass: clear of the mullions
   if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(TG2).x, shipPos(TG2).z); arcWalk(t, TG2, P2, sa, GDOOR_AZ + 0.05, 1.8, 1.75, 0.02); return; }
   if (ph === 'push2') { placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(t, 'pushout', u); return; }   // the outward push carries its own steps through the door (about 1.4 m by 255.5)
@@ -816,10 +846,10 @@ function heroDay(t) {
   if (ph === 'back_in2') { if (t < B2 + 5.4) route(t, B2, B2 + 5.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), 1.2]]); else { placeP(HB, 1.2, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
   if (ph === 'lens') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
   if (ph === 'keeper') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
-  if (ph === 'toA') { arcWalk(t, 232.0, T_B, HB, A_START, 1.2, 1.58, 0.02); return; }
-  if (ph === 'walkA') { arcWalk(t, T_B, T_B + 7.0, A_START, Math.PI - 0.32, 1.58, 1.58, 0.02); return; }
-  if (ph === 'windowA') { const k = ease((t - (T_B + 7.0)) / 0.9); placeP(Math.PI - 0.32, 1.58, 0.02, lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', t - T_B, 'look', u, k); return; }   // walk clock carries on from walkA: no stride reset
-  if (ph === 'surge') { const aw = Math.PI - 0.32; route(t, T_FC, T_FC + 4.5, [[aw, 1.58], ...arcPts(aw, na(aw, GDOOR_AZ), 1.6).slice(1), ...toGallery(0.35)]); return; }
+  if (ph === 'toA') { arcWalk(t, 232.0, T_B, HB, A_START, 1.2, A_R, 0.02); return; }
+  if (ph === 'walkA') { arcWalk(t, T_B, T_B + 7.0, A_START, Math.PI - 0.32, A_R, A_R, 0.02); return; }
+  if (ph === 'windowA') { const k = ease((t - (T_B + 7.0)) / 0.9); placeP(Math.PI - 0.32, A_R, 0.02, lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', t - T_B, 'look', u, k); return; }   // walk clock carries on from walkA: no stride reset
+  if (ph === 'surge') { const aw = Math.PI - 0.32; route(t, T_FC, T_FC + 4.5, [[aw, A_R], ...arcPts(aw, na(aw, GDOOR_AZ), 1.7).slice(1), ...toGallery(0.35)]); return; }
   if (ph === 'rail3') { placeP(0.35, 2.85, 0.02, 0.35); act(t, 'look', u); return; }
 }
 const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
@@ -843,35 +873,92 @@ function doorState(t) {
 // walkable box tops he can stand on: the six door steps and the stair treads (the only places a clip's feet can sink)
 const STEP_MESHES = []; scene.traverse((o) => { if (/^door step|^stair tread/.test(o.name || '')) STEP_MESHES.push(o); });
 const _m4 = new THREE.Matrix4(), _mi = new THREE.Matrix4(), _lp = V3(0, 0, 0);
+const FLOORS = []; scene.traverse((o) => { if (o.isMesh && (o.name === 'lantern floor' || o.name === 'lamp room floor' || o.name === 'plinth')) FLOORS.push(o); });
+const _rcF = new THREE.Raycaster(), _down = V3(0, -1, 0);
+// the highest surface under a foot: a step or tread box, the plinth top (the tower's ground floor and threshold), the lantern floors, or the ground itself (landH is what the terrain mesh is built from)
+// the ground's height as the terrain mesh actually draws it (a grid of landH samples, interpolated): standing on landH
+// itself left him up to half a metre over the drawn ground where the grid cuts across a bump
+function meshH(x, z) { const d = TERRAIN_S / TERRAIN_N, gx = (x - TERRAIN_C.x + TERRAIN_S / 2) / d, gz = (z - TERRAIN_C.z + TERRAIN_S / 2) / d;
+  const i = Math.floor(gx), j = Math.floor(gz), fx = gx - i, fz = gz - j, X = (k) => TERRAIN_C.x - TERRAIN_S / 2 + k * d, Z = (k) => TERRAIN_C.z - TERRAIN_S / 2 + k * d;
+  const h00 = landH(X(i), Z(j)), h10 = landH(X(i + 1), Z(j)), h01 = landH(X(i), Z(j + 1)), h11 = landH(X(i + 1), Z(j + 1));
+  return lerp(lerp(h00, h10, fx), lerp(h01, h11, fx), fz); }
 function supportUnder(p) { let top = -Infinity;
   for (const o of STEP_MESHES) { o.updateMatrixWorld(true); const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox, n = o.isInstancedMesh ? o.count : 1;
     for (let i = 0; i < n; i++) { if (o.isInstancedMesh) { o.getMatrixAt(i, _mi); _m4.multiplyMatrices(o.matrixWorld, _mi); } else _m4.copy(o.matrixWorld);
       _lp.copy(p).applyMatrix4(_mi.copy(_m4).invert());
-      if (_lp.x > bb.min.x - 0.04 && _lp.x < bb.max.x + 0.04 && _lp.z > bb.min.z - 0.04 && _lp.z < bb.max.z + 0.04 && _lp.y < bb.max.y + 0.35 && _lp.y > bb.min.y - 1.0) {   // a tread up to a metre above a foot counts (the next step up); the turn overhead (6 m up) never does
+      if (_lp.x > bb.min.x && _lp.x < bb.max.x && _lp.z > bb.min.z && _lp.z < bb.max.z && _lp.y < bb.max.y + 0.35 && _lp.y > bb.min.y - 1.0) {   // a tread up to a metre above a foot counts (the next step up); the turn overhead (6 m up) never does
         const tp = V3(0, bb.max.y, 0).applyMatrix4(_m4).y; if (tp > top) top = tp; } } }
+  { _rcF.set(V3(p.x, p.y + 0.35, p.z), _down); _rcF.near = 0; _rcF.far = 1.5; const h = _rcF.intersectObjects(FLOORS, false)[0]; if (h && h.point.y > top) top = h.point.y; }
+  if (Math.hypot(p.x, p.z) > 3.6) { const g = meshH(p.x, p.z); if (g <= p.y + 0.35 && g > p.y - 1.5 && g > top) top = g; }   // outside the tower: the ground as the terrain mesh draws it
   return top; }
-// how far he must rise so no foot is in a tread: worked out once over the steps and the stair, then smoothed so it never pops
-const LIFT_T0 = T_DOOR - 2.5, LIFT_T1 = T_TOP + 1.8, LIFT = [];
-function needLift(t) { heroDayBlend(t); hero.updateMatrixWorld(true); let need = 0;
-  for (const b of FEET) { const p = b.getWorldPosition(V3(0, 0, 0)), top = supportUnder(p); if (top === -Infinity) continue;
-    const clear = /ToeBase$/.test(b.name) ? 0.035 : 0.06; need = Math.max(need, top + clear - p.y); }
-  return need; }
-function buildLift() { const n = Math.ceil((LIFT_T1 - LIFT_T0) * 24) + 1, raw = []; for (let i = 0; i < n; i++) raw.push(needLift(LIFT_T0 + i / 24));
-  const mx = raw.map((_, i) => { let m = 0; for (let j = Math.max(0, i - 9); j <= Math.min(n - 1, i + 9); j++) m = Math.max(m, raw[j]); return m; });   // moving max over +-0.375 s
-  for (let i = 0; i < n; i++) { let s2 = 0, c = 0; for (let j = Math.max(0, i - 4); j <= Math.min(n - 1, i + 4); j++) { s2 += mx[j]; c++; } LIFT.push(s2 / c); } }   // then averaged over +-0.17 s: never below the need
+// how far to move him up (or down) so his lowest foot sits on what is under it: worked out once for the whole film at 24 fps,
+// lightly smoothed, and never letting a foot sink more than 1.5 cm. (The first fix only ever lifted, with a wide moving
+// maximum, so he floated up to 26 cm over the treads and the path: Q12's "standing on air" check, Dec 15.)
+const LIFT_T0 = T_START, LIFT_T1 = SONG_END, LIFT = [];
+// A walk clip is made on flat ground, so on steps one foot always ends up under its tread while the other is on its own.
+// Lifting the whole body by the deeper foot (the first rewrite) left the stance foot up to a riser (21 cm) over its tread:
+// Q12, Dec 16. So the body follows the stance foot (the lower one in the clip) and the other foot is put onto its own
+// tread by leg IK (stepFeet), the way a man steps up.
+const LEGS = { L: [BONE(/LeftUpLeg$/), BONE(/LeftLeg$/), BONE(/LeftFoot$/), BONE(/LeftToeBase$/)], R: [BONE(/RightUpLeg$/), BONE(/RightLeg$/), BONE(/RightFoot$/), BONE(/RightToeBase$/)] };
+function legNeed(side) { const [, , F, T] = LEGS[side]; let need = -Infinity, low = Infinity;
+  for (const [b, clear] of [[F, 0.07], [T, 0.03]]) { if (!b) continue; const p = b.getWorldPosition(V3(0, 0, 0)); low = Math.min(low, p.y - hero.position.y); const top = supportUnder(p); if (top !== -Infinity) need = Math.max(need, top + clear - p.y); }
+  return { need, low }; }
+let _legRaw = null;   // set by needLift for buildLift: each leg's own need at that frame
+function needLift(t) { heroDayBlend(t); hero.updateMatrixWorld(true); const L = legNeed('L'), R = legNeed('R'); _legRaw = [L.need, R.need];
+  const st = L.low <= R.low ? L : R, other = st === L ? R : L; let need = st.need === -Infinity ? other.need : st.need;
+  if (need === -Infinity) return 0;
+  return THREE.MathUtils.clamp(need, -0.4, 1.2); }
+// and each foot's own step up, worked out the same way and spread in time: the foot starts up before it reaches the tread
+// and comes down after, at most 3.5 cm a frame (an instant solve kicked the knee 37 cm forward in one frame: Q4, Dec 16)
+const STEP = { L: [], R: [] };
+function buildLift() { const n = Math.ceil((LIFT_T1 - LIFT_T0) * 24) + 1, raw = [], legs = []; for (let i = 0; i < n; i++) { raw.push(needLift(LIFT_T0 + i / 24)); legs.push(_legRaw); }
+  for (let i = 0; i < n; i++) { let s2 = 0, c = 0; for (let j = Math.max(0, i - 2); j <= Math.min(n - 1, i + 2); j++) { s2 += raw[j]; c++; } LIFT.push(Math.max(s2 / c, raw[i] - 0.015)); }
+  STEP.L.length = 0; STEP.R.length = 0;
+  for (const [si, side] of [[0, 'L'], [1, 'R']]) { const res = legs.map((g, i) => (g[si] === -Infinity ? 0 : Math.max(0, g[si] - LIFT[i])));
+    for (let i = 0; i < n; i++) { let m = 0; for (let j = Math.max(0, i - 8); j <= Math.min(n - 1, i + 8); j++) m = Math.max(m, res[j] - Math.abs(j - i) * 0.035); STEP[side].push(m); } } }
+const stepAt = (side, t) => { const A = STEP[side]; if (!A.length || t < LIFT_T0 || t > LIFT_T1) return 0; const x = (t - LIFT_T0) * 24, i = Math.floor(x);
+  return lerp(A[Math.min(i, A.length - 1)], A[Math.min(i + 1, A.length - 1)], x - i); };
 function liftAt(t) { if (!LIFT.length || t < LIFT_T0 || t > LIFT_T1) return 0; const x = (t - LIFT_T0) * 24, i = Math.floor(x), f = x - i;
   return lerp(LIFT[Math.min(i, LIFT.length - 1)], LIFT[Math.min(i + 1, LIFT.length - 1)], f); }
 // two-bone arm IK (cyclic coordinate descent on arm and forearm), blended in by weight w
 const ARM = { R: [BONE(/RightArm$/), BONE(/RightForeArm$/), BONE(/RightHand$/)], L: [BONE(/LeftArm$/), BONE(/LeftForeArm$/), BONE(/LeftHand$/)] };
 const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion(), _qp = new THREE.Quaternion(), _va = V3(0, 0, 0), _vb = V3(0, 0, 0), _vc = V3(0, 0, 0);
-function reach(side, target, w) { if (w <= 0) return; const [A, B, C] = ARM[side]; if (!A || !B || !C) return;
+function reach(side, target, w) { reachChain(ARM[side], target, w); }
+function reachChain(chain, target, w) { if (w <= 0) return; const [A, B, C] = chain; if (!A || !B || !C) return;
   const a0 = A.quaternion.clone(), b0 = B.quaternion.clone();
   for (let it = 0; it < 16; it++) for (const bone of [B, A]) { hero.updateMatrixWorld(true);
     const bp = bone.getWorldPosition(_va), hp = C.getWorldPosition(_vb); const v1 = hp.sub(bp).normalize(), v2 = _vc.copy(target).sub(bp).normalize();
     _qa.setFromUnitVectors(v1, v2); bone.parent.getWorldQuaternion(_qp); bone.getWorldQuaternion(_qb);
     bone.quaternion.copy(_qp.clone().invert().multiply(_qa).multiply(_qb)); }
   A.quaternion.copy(a0.slerp(A.quaternion.clone(), w)); B.quaternion.copy(b0.slerp(B.quaternion.clone(), w)); hero.updateMatrixWorld(true); }
+// a foot below its own tread or step goes up onto it: analytic two-bone IK on the leg, in the plane the clip's knee already
+// bends in (a CCD solve flipped the knee and popped the leg 47 cm in a frame: Q4, Dec 16), the foot kept at its own angle
+function aimBone(bone, from, to) {   // turn a bone so the world direction `from` becomes `to`
+  const q = new THREE.Quaternion().setFromUnitVectors(from.clone().normalize(), to.clone().normalize());
+  const qp = bone.parent.getWorldQuaternion(new THREE.Quaternion()), qw = bone.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.copy(qp.invert().multiply(q.multiply(qw))); bone.updateMatrixWorld(true); }
+function legTo(side, target) { const [U, K, F] = LEGS[side]; if (!U || !K || !F) return;
+  const h = U.getWorldPosition(V3(0, 0, 0)), k = K.getWorldPosition(V3(0, 0, 0)), f = F.getWorldPosition(V3(0, 0, 0));
+  const a = h.distanceTo(k), b = k.distanceTo(f), ht = target.clone().sub(h), d = Math.min(ht.length(), a + b - 1e-3), dir = ht.normalize();
+  // the knee stays on the side the clip bends it (continuous frame to frame); a near-straight leg, whose side is
+  // undefined, takes the way his toes point, blended between the two so the knee never jumps
+  const off = k.clone().sub(h); off.sub(dir.clone().multiplyScalar(off.dot(dir)));
+  const T = LEGS[side][3], toe = T ? T.getWorldPosition(V3(0, 0, 0)).sub(f).setY(0) : V3(0, 0, 1); toe.sub(dir.clone().multiplyScalar(toe.dot(dir)));
+  const sk = THREE.MathUtils.clamp((off.length() - 0.04 * a) / (0.2 * a), 0, 1);   // how clearly the clip bends the knee: blend, no switch
+  const bend = (off.lengthSq() > 1e-10 ? off.normalize() : off).multiplyScalar(sk).add(toe.lengthSq() > 1e-10 ? toe.normalize().multiplyScalar(1 - sk) : V3(0, 0, 0));
+  if (bend.lengthSq() < 1e-8) return; bend.normalize();
+  const x = (a * a - b * b + d * d) / (2 * d), y = Math.sqrt(Math.max(0, a * a - x * x));
+  const k2 = h.clone().add(dir.clone().multiplyScalar(x)).add(bend.multiplyScalar(y));
+  aimBone(U, k.clone().sub(h), k2.clone().sub(h));
+  const k3 = K.getWorldPosition(V3(0, 0, 0)), f3 = F.getWorldPosition(V3(0, 0, 0));
+  aimBone(K, f3.sub(k3), h.clone().add(dir.multiplyScalar(d)).sub(k3)); }
+let NO_STEP = false;
+function stepFeet(t) { if (NO_STEP) return; for (const side of ['L', 'R']) { hero.updateMatrixWorld(true); const need = Math.max(legNeed(side).need, stepAt(side, t)); if (!(need > 0.005)) continue;
+  const F = LEGS[side][2]; const q0 = F.getWorldQuaternion(new THREE.Quaternion()); const tgt = F.getWorldPosition(V3(0, 0, 0)); tgt.y += Math.min(need, 0.45);
+  legTo(side, tgt); hero.updateMatrixWorld(true);
+  const qp = F.parent.getWorldQuaternion(new THREE.Quaternion()); F.quaternion.copy(qp.invert().multiply(q0)); hero.updateMatrixWorld(true); } }
 const win = (t, t0, t1, e = 0.35) => Math.min(ease(seg(t, t0, t0 + e)), 1 - ease(seg(t, t1 - e, t1)));   // 0..1..0 over a window
+function crankAt(t) { crank.rotation.z = -2.4 * Math.max(0, Math.min(t, 135.5) - 117.9); }
 const knobPos = () => { clock.updateMatrixWorld(true); return crank.children[1].getWorldPosition(V3(0, 0, 0)); };
 const leafPoint = (along, up) => { doorLeaf.updateMatrixWorld(true); return doorLeaf.localToWorld(V3(along - 0.54, up - 1.125, 0.1 * DOOR_SWING * -1)); };
 const gKnob = () => { gdoor.updateMatrixWorld(true); return gdoor.userData.knobs[0].getWorldPosition(V3(0, 0, 0)); };
@@ -890,7 +977,7 @@ const lensRing = (az, dAz) => polar(az + dAz, 0.86, 1.25);
 const CONTACTS = [
   { name: 'tower door push', t0: T_DOOR + 2.35, t1: T_DOOR + 2.62, side: 'L', bone: 'LeftHand', target: () => leafNear('L') },   // left hand: the lantern is in his right
   { name: 'crank reach', t0: 116.2, t1: 117.9, side: 'R', bone: 'RightHand', target: knobPos, qc: false },
-  { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: knobPos, max: 0.10 },   // the knob is 14 cm long: anywhere on it is a grip
+  { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: knobPos, max: 0.05 },   // his hand on the knob itself (10 cm let it hover beside the crank: owner, Dec 15)
   { name: 'gallery door push (out)', t0: P2 + 0.35, t1: P2 + 1.0, side: 'R', bone: 'RightHand', target: () => gNear('R') },
   { name: 'rail grip (chorus 1)', t0: 84.6, t1: 113.0, side: 'R', bone: 'RightHand', target: () => ringNear('R', 3.22, 1.14) },
   { name: 'rail grip (chorus 1, left)', t0: 84.6, t1: 113.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
@@ -903,9 +990,12 @@ const CONTACTS = [
 const doorReach = (t, ds) => { const ph = phaseAt(t)[1]; if (!/to_gdoor|push2|gallery_out|back_in|rail2|back_in2|surge/.test(ph)) return 0; return 1 - ease((ds.dDoor - 0.7) / 0.6) * 1; };
 function heroFix(t) {
   const ds = doorState(t);
-  const L = liftAt(t); if (L > 0) { hero.position.y += L; hero.updateMatrixWorld(true); }
+  crankAt(t);   // the crank where it is NOW: renderAt poses him before world(t), so the hand went to last frame's knob (a still at 126 s showed his hand down by his hip while the knob was up)
+  const L = liftAt(t); if (L !== 0) { hero.position.y += L; hero.updateMatrixWorld(true); }
   let wR = 0; for (const c of CONTACTS) { const w = win(t, c.t0 - 0.35, c.t1 + 0.35); if (w > 0) { reach(c.side, c.target(t), w); if (c.side === 'R') wR = Math.max(wR, w); } }
-  const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR);   // a held contact owns his right hand if (wd > 0.02) reach('R', gKnob(), wd * 0.9);
+  const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR);   // a held contact owns his right hand
+  if (wd > 0.02) reach('R', gKnob(), wd * 0.9);
+  stepFeet(t);   // last: each foot onto its own tread
 }
 function heroPose(t) { heroDayBlend(t); heroFix(t); }
 const heroBody = () => { hero.updateMatrixWorld(true); const p = HIPS ? HIPS.getWorldPosition(V3(0, 0, 0)) : hero.position.clone(); p.y = hero.position.y; return p; };
@@ -1007,7 +1097,7 @@ function world(t) {
   stairFill.intensity = (t > T_DOOR + 2 && t < T_TOP + 2) ? 2.6 : 0;   // cold moonlight through the slit windows, so the climb reads before the lamp is lit
   // doors
   doorState(t);
-  crank.rotation.z = -4.2 * Math.max(0, Math.min(t, 135.5) - 117.9);   // it turns only while his hand is on it
+  crankAt(t);   // it turns only while his hand is on it: one slow, heavy turn every 2.6 s, so his arm visibly winds it
   // ship: rides the swell, rolls and pitches; the beam lights it as it passes
   const sp = shipPos(t), sp2 = shipPos(t + 0.5); const wv = waveH(sp.x, sp.z, t, st);
   ship.position.set(sp.x, SEA_Y + wv.h + 0.2, sp.z); ship.rotation.set(-wv.gz * 0.8 * 3, Math.atan2(sp2.x - sp.x, sp2.z - sp.z) || 0, wv.gx * 3);
@@ -1052,9 +1142,16 @@ const SHOTS = [
   S('gate', 54.5, 58.0, 'flash', (t) => ({ p: polar(DOOR_AZ + 0.5, 8.5, G + 1.7), l: heroHead(), fov: 48 })),
   S('door', 58.0, 61.8, 'cont', (t) => ({ p: above(ringClamp(at(hero.position, -2.3, 0.7, 1.75), 4.4, 99)), l: polar(DOOR_AZ, 3.2, G + 2.0), fov: 50 }), 2),   // over his shoulder as the door gives onto the dark stair
   S('stair_up', 61.8, 68.8, 'dip', (t) => { const k = K(t, 61.8, 68.8);   // cut on the beat as he steps through (the door camera used to follow him into the jamb)
-   // "Breathe in, slow": straight up the spiral, his lantern climbing it
-    return { p: polar(DOOR_AZ + 0.2, 1.0, STAIR_Y0 + 0.5), l: polar(DOOR_AZ + 0.2, 0.75, STAIR_Y0 + 6), fov: lerp(74, 66, k) }; }),
-  S('stair_follow', 68.8, 73.4, 'flash', (t) => { const k = seg(t, T_IN, T_TOP) * (STAIR_N - 1) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+   // "Breathe in, slow": from below and behind him on the spiral, his lantern climbing it and the turn going on above
+    // (it was a fixed camera looking straight up the well; with the climb at a real pace he never rose into it: Dec 16)
+    // (k runs on below 0 before he reaches the first tread, so the camera keeps its distance as he walks in: Dec 16)
+    const kc = (t - T_IN) * STAIR_RATE - 4, a = STAIR_A0 + kc / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
+    const pf = polar(a - 0.12, 2.15, Math.max(STAIR_Y0, STAIR_Y0 + (kc + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0)) + 0.55);
+    // as he walks in he passes a low camera by the stair foot, then it swings in behind him (following him from the door
+    // put the camera inside the open door leaf and the wall: black frames, Dec 16)
+    const w = ease(seg(t, T_IN - 0.3, T_IN + 0.9)), p0 = polar(DOOR_AZ - 0.45, 0.85, STAIR_Y0 + 0.45);   // off his line to the stair
+    return { p: p0.lerp(pf, w), l: heroHead().add(V3(0, 0.5 * w + 0.4 * k, 0)), fov: lerp(70, 64, k) }; }),
+  S('stair_follow', 68.8, 73.4, 'flash', (t) => { const k = stairK(t) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
     return { p: polar(a, 2.05, STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 1.0), l: heroHead(), fov: 62 }; }),
   S('hatch', 73.4, 83.0, 'flare', (t) => { const k = K(t, 73.4, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
     return { p: polar(HATCH_AZ + 1.1, 2.0, lerp(0.3, 0.9, k)), l: heroHead().add(V3(0, -0.15, 0)), fov: 66 }; }),
@@ -1092,7 +1189,7 @@ const SHOTS = [
   S('pullback', 224.6, T_B, 'cont', (t) => { const e = Math.pow(K(t, 224.6, T_B), 1.6);   // out through the glass
     return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; }, 2.5),
   S('walk_round', T_B, T_FC, 'cont', (t) => { const u = t - T_B;   // the build: him walking round the lens
-    return { p: polar(Math.PI + 0.12 - 0.08 * ease(u / 12), lerp(4.1, 3.6, ease(u / 12)), 1.55), l: V3(0, 1.25, 0), fov: lerp(52, 46, ease(u / (T_FC - T_B))) }; }),
+    return { p: polar(Math.PI - 0.05 - WR_END * ease(u / 12), lerp(4.1, 4.4, ease(u / 12)), 1.6), l: V3(0, 1.25, 0).lerp(heroBody().setY(1.3), 0.6), fov: 52 }; }),   // aim between the lens and him: on his walk outside the stairwell opening (r 1.8) he left the frame, Dec 16
   S('rise', T_FC, 258.0, 'flare', (t) => { const k = K(t, T_FC, 258.0), ha = 0.35;   // final chorus: the lamp lifts; low on the gallery up at him, then a crane up and out over the headland
     // (the first cut craned toward the moon, which sits behind the lantern from his side of the gallery: 0.5 s of dark tower at 4:07, render check Dec 14)
     return { p: polar(lerp(ha + 0.38, ha + 0.12, k), lerp(4.6, 24, Math.pow(k, 0.8)), lerp(1.3, 15, Math.pow(k, 1.4))),
@@ -1149,7 +1246,10 @@ window.META = { START: 0, END: SONG_END, LANDMARKS: { LIGHT: T_LIGHT, BUILD: T_B
   window.QC = {
     hero, scene, cam: () => cam, start: T_START, end: META.END, height: [1.6, 2.0],
     pose: (t) => heroPose(t), world: (t) => world(t),
-    lift: (t) => liftAt(t), needLift: (t) => needLift(t),   // footing diagnostics
+    lift: (t) => liftAt(t), needLift: (t) => needLift(t), support: (p) => supportUnder(p), act: (a, ta) => act(0, a, ta), clipLen: (a) => ACTIONS[a].getClip().duration, setPhi: (v) => { STAIR_PHI = v; LIFT.length = 0; buildLift(); }, stepAt: (s, t) => stepAt(s, t), noStep: (v) => { NO_STEP = v; },
+    teleportOK: (a, b) => a < STAIR_CUT && b >= STAIR_CUT,   // the stair ellipsis: the cut at 68.8 s jumps him a turn and a half up   // footing diagnostics
+    // Q12 passable: light, not matter (the lamp's beams are cones of light he may stand in)
+    passable: (o) => o.name === 'light beam',
     THREE, frame: (t) => { prepStrike(t); heroPose(t); songShot(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); world(t); },
     contacts: CONTACTS.filter((c) => c.qc !== false).map((c) => ({ name: c.name, t0: c.t0, t1: c.t1, bone: c.bone, target: c.target, max: c.max || 0.10 })),
     doors: [{ name: 'tower door', at: () => polar(DOOR_AZ, 3.42, G + 1.2), radius: 0.35, open: (t) => doorState(t).dOpen, min: 0.6 },
@@ -1170,6 +1270,6 @@ window.META = { START: 0, END: SONG_END, LANDMARKS: { LIGHT: T_LIGHT, BUILD: T_B
 // everything he handles must actually be in the scene (a swallowed .add() once left the gallery door out entirely, and
 // every hand and door check passed against a door nobody could see): a page error here fails QC Q1
 for (const [n, o] of [['tower door', doorLeaf], ['gallery door', gdoor], ['crank', crank], ['clockwork', clock]]) { let r = o; while (r.parent) r = r.parent; if (r !== scene) throw new Error(`${n} is not in the scene`); }
-buildLift();
+scene.updateMatrixWorld(true); buildLift();   // the floors are found by raycast: their world matrices must be current first
 window.READY = true;
 </script></body></html>

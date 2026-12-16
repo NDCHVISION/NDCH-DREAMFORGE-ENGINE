@@ -26,6 +26,8 @@
 //                open(t) >= min (default 0.6) whenever his hips are within radius of the doorway
 //   Q10 exposure no white-out, black-out or unreadably dark stretch (mean luma < 0.05 and 90% of pixels < 0.08, for 1.5 s): frames every 0.75 s (fades and dips into cuts excepted, QC.darkOK windows too)
 //                must have under 25% of pixels near white and under 90% near black
+//   Q12 through  between frames his hips, chest and head never cross a mesh of the set, glass included (geometry, not intent),
+//                and one foot or the other always has a surface under it (no standing on air)
 //   Q11 lens     the camera is never pressed against the set, and the set never hides him: every 0.25 s, 35 rays through
 //                the frame (glass and him excluded, both faces of every surface counted) may not have 40% or more hit within
 //                0.4 m, nor 80% within 1.0 m (a frame filled by a door leaf); and in a shot aimed at him, a wall or door may not hide both his head and hips for 0.5 s or more.
@@ -165,6 +167,45 @@ if (!res.noQC) lens = await pg.evaluate(() => { const QC = window.QC, out = [], 
     else run = 0; }
   for (const [m, sd] of sides) m.side = sd;
   return out; });
+// Q12 through: the body never passes through a real surface. Between consecutive frames, his hips, chest and head move along a
+// short segment; that segment may not cross any mesh of the set, glass included (a transparent pane is still a wall), unless
+// the scene names it in QC.passable (curtains of rain, light shafts) or it moves with him. This tests the geometry itself,
+// not the scene's own idea of where its openings are (002, Dec 15: Q5 passed while he walked through a pane of glass that
+// filled the doorway the scene thought was open).
+let through = [];
+if (!res.noQC) through = await pg.evaluate(() => { const QC = window.QC, T = QC.THREE, out = [];
+  if (!T || !QC.scene) return ['scene exposes no QC.THREE/QC.scene (needed for the pass-through check)'];
+  const heroSet = new Set(); QC.hero.traverse((o) => heroSet.add(o));
+  const pass = (o) => (QC.passable ? QC.passable(o) : false);
+  const footBones = []; QC.hero.traverse((o) => { if (o.isBone && /(LeftToeBase|RightToeBase)$/.test(o.name) && footBones.length < 2) footBones.push(o); });
+  const bones = []; QC.hero.traverse((o) => { if (o.isBone && /(Hips|Spine2|Head)$/.test(o.name) && !bones.some((b) => b.name.slice(-5) === o.name.slice(-5))) bones.push(o); });
+  const meshes = []; QC.scene.traverse((o) => { if (!o.isMesh || heroSet.has(o) || o.isPoints || o.isSprite || o.isLine) return;
+    if (!o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return; meshes.push(o); });
+  const mats = new Map(); for (const o of meshes) for (const m of [].concat(o.material)) if (m && !mats.has(m)) { mats.set(m, m.side); m.side = T.DoubleSide; }
+  for (const o of meshes) { if (o.isInstancedMesh) o.computeBoundingBox(); else if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); }
+  const box = new T.Box3(), rc = new T.Raycaster(), V = () => new T.Vector3();
+  const wbox = (o) => box.copy(o.isInstancedMesh ? o.boundingBox : o.geometry.boundingBox).applyMatrix4(o.matrixWorld);
+  const shown = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+  const cutAt = (a, b) => QC.shots.some((s) => s.cut && s.t0 > a && s.t0 <= b);
+  let prev = null, prevT = 0; const seen = new Map();
+  for (let t = QC.start ?? 0; t < QC.end; t += 1 / 12) { if (QC.world) QC.world(t); QC.pose(t); QC.scene.updateMatrixWorld(true);
+    const now = bones.map((b) => b.getWorldPosition(V()));
+    if (prev && !(QC.teleportOK && QC.teleportOK(prevT, t))) now.forEach((p, i) => { const a = prev[i], d = p.distanceTo(a); if (d < 1e-4 || d > 1.5) return;
+      const dir = p.clone().sub(a).normalize(); rc.set(a, dir); rc.near = 0; rc.far = d;
+      const cand = meshes.filter((o) => shown(o) && !pass(o) && rc.ray.intersectsBox(wbox(o).expandByScalar(0.01)));
+      const hit = cand.length ? rc.intersectObjects(cand, false)[0] : null;
+      if (hit) { const nm = hit.object.name || hit.object.geometry.type; const k = nm + ':' + Math.round(t); if (!seen.has(k)) { seen.set(k, 1); out.push(`${t.toFixed(2)}s ${bones[i].name.replace(/^mixamorig:?/, '')} through ${nm}`); } } });
+    // and he never stands on air: one foot or the other has a surface under it within 15 cm (002, Dec 15: a stairwell cut
+    // through the floor has to be walked around, not over). Either foot, not "the lower one": on a stair the lower foot is
+    // the one leaving the tread below while the upper one stands (Dec 16). A foot pushed into a solid is Q7's to catch.
+    const gap = (f) => { rc.set(f.clone().add(V().set(0, 0.05, 0)), V().set(0, -1, 0)); rc.near = 0; rc.far = 0.2;
+      const cand = meshes.filter((o) => shown(o) && !pass(o) && rc.ray.intersectsBox(wbox(o).expandByScalar(0.01)));
+      return cand.length && rc.intersectObjects(cand, false).length > 0; };
+    if (footBones.length && !(QC.airOK && QC.airOK(t)) && !footBones.some((b) => gap(b.getWorldPosition(V())))) {
+      const k = 'air:' + Math.round(t * 2); if (!seen.has(k)) { seen.set(k, 1); out.push(`${t.toFixed(2)}s standing on air (no surface under either foot)`); } }
+    prev = now; prevT = t; }
+  for (const [m, sd] of mats) m.side = sd;
+  return out; });
 await b.close();
 const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q1: errors,
@@ -178,6 +219,7 @@ const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q9: res.doors.slice(0, 20),
   Q10: exposure.slice(0, 20),
   Q11: lens.slice(0, 20),
+  Q12: through.slice(0, 30),
 };
 const pass = Object.values(checks).every((v) => v.length === 0);
 // Q7 detail for fixing: each solid he enters, with the time spans

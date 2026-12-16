@@ -35,7 +35,7 @@ const sha = createHash('sha256').update(readFileSync(join(HERE, JOB.scene))).dig
 if (!qc.pass || qc.sha256 !== sha) { console.error(`REFUSED: ${JOB.scene} has no passing quality check for its current contents.`); process.exit(3); }
 // and the report must come from the current checker: Q7-Q11 (bodies, contacts, doors, exposure, lens) were added after the
 // owner caught feet in the treads, a wall and door walked through and a crank wound in mid-air in 002's first render
-const NEED = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11'];
+const NEED = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12'];
 const lacks = NEED.filter((k) => !(qc.checks && k in qc.checks));
 if (lacks.length) { console.error(`REFUSED: ${JOB.scene} has no passing quality check from the current checker (missing ${lacks.join(', ')}).`); process.exit(3); }
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.glb': 'model/gltf-binary' };
