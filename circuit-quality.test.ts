@@ -14,7 +14,7 @@ const PENDING: Record<string, string> = {
 // Every check the gate runs today. A report from an older checker doesn't count: the scene has not been tested for
 // what the owner caught in the REALMS 002 render (Dec 14): feet through treads, walls and doors walked through, hands
 // nowhere near what they hold, a frame filled by the set. Q7-Q11 exist so those never reach him again.
-const CHECKS = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11'];
+const CHECKS = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12'];
 // Scenes whose committed report predates Q7-Q11. Each says why; render_pc.mjs and render_realms.mjs refuse them anyway.
 const OLD_CHECKER: Record<string, string> = {
   'realms_001.html': 'passed Q1-Q6 on 2026-12-13; needs QC.scene/THREE/frame hooks and a Q7-Q11 pass before any re-render',
@@ -65,7 +65,7 @@ test('scenes on the old checker are few, explained and dated', () => {
 test('the PC renderer refuses a scene without a passing, current QC report', () => {
   const pc = readFileSync(join(DIR, 'pc_render', 'render_pc.mjs'), 'utf8');
   assert.match(pc, /REFUSED: .* has no passing quality check/);
-  assert.match(pc, /Q11/, 'render_pc.mjs must refuse reports from before Q7-Q11');
+  assert.match(pc, /Q12/, 'render_pc.mjs must refuse reports from before Q7-Q12');
 });
 
 test('the QC script keeps its thresholds', () => {
@@ -82,4 +82,13 @@ test('the QC script keeps its thresholds', () => {
   assert.match(qc, /near \/ 35 >= 0\.4/, 'Q11 lens: 40% of the frame within 0.4 m');
   assert.match(qc, /full \/ 35 >= 0\.8/, 'Q11 lens: 80% of the frame within 1.0 m');
   assert.match(qc, /run === 2/, 'Q11 hidden for 0.5 s');
+  assert.match(qc, /Hips\|Spine2\|Head/, 'Q12 tests hips, chest and head against every mesh');
+  assert.match(qc, /t \+= 1 \/ 12/, 'Q12 samples 12 times a second');
+  assert.match(qc, /rc\.far = 0\.2/, 'Q12 a foot has a surface within 15 cm (ray from 5 cm above the toe, 20 cm long)');
+});
+
+test('002 scene build refuses code hidden inside a // comment (CIRCUIT_QUALITY P10, P11)', () => {
+  const b = readFileSync(join(DIR, '../../realms/tracks/002_SOVEREIGN/mv/run/build_scene.py'), 'utf8');
+  assert.match(b, /node", "--check"/, 'the module script must parse');
+  assert.match(b, /code inside a \/\/ comment/, 'a comment that swallowed code fails the build');
 });
