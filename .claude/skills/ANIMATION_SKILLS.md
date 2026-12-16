@@ -10,6 +10,7 @@ Which engine to reach for. Every one of them takes the song's binaural master as
 | `animate` | Cut paper, crosshatch ink, riso, sketchbook, or a style matched from references | Storybook worlds with real scene changes, 45–60 s Shorts | Free |
 | `huashu-art-motion` | Ink wash, woodblock, paper cut and 30+ art styles | Contemplative realms, animating a cover illustration | Free |
 | `code-3d-inserts` | Code-only 3D exploded views with labelled parts, hairline line art (a growing tree, climbing steps), low-poly on request | Reel hooks and inserts, anatomy shots, Shorts hooks, ascent beats, end scenes. Silent 4 s clips: the hub adds audio | Free |
+| `cpp-3d-styles` | Cinematic lit 3D in C++: forge fire, lighthouse fog, moonlit silhouettes, summit fly-throughs, luxury product light. 16 NDCH-fit styles in its `SHORTLIST.md` | Reel hooks, REALMS and FREQ scene shots, MOTICLIPS beats, Finance/Tech/Luxury B-roll. Native 1080x1920, silent 6 s studies: the hub adds audio | Free (CPU only) |
 
 ## Timing comes from the song map
 
@@ -24,7 +25,7 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 ## How to choose
 
 1. **Start from the song.** What world do the lyrics describe, and does it want a story (characters, scenes) or a mood (one evolving place)?
-2. **Story → `animate` or `paint-mv`. Mood → `huashu-art-motion` or `anidoodle`. Words first → `remotion-motion-graphics`. An object or idea taken apart, or one thing compounding → `code-3d-inserts`.**
+2. **Story → `animate` or `paint-mv`. Mood → `huashu-art-motion` or `anidoodle`. Words first → `remotion-motion-graphics`. An object or idea taken apart, or one thing compounding → `code-3d-inserts`. A physical, lit 3D world shot (fire, fog, stone, night water, product light) → `cpp-3d-styles`.**
 3. **Mix them.** A Remotion lyric video can open on an `anidoodle` title that draws itself, or cut to a painted scene for each chorus.
 4. **Prove the look on stills first.** Two to four frames, approved by the owner, before any full render.
 5. **One look per realm.** Lettered extras (002B) may share their realm's world from a new angle.
@@ -37,3 +38,5 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 Source for the shortlist: the "9 Claude Skills To Create Animations" carousel the owner shared on 2026-11-29.
 
 `code-3d-inserts` came from sina.growthtech's 3D agent-video reel the owner shared on 2026-12-09. The reel's own skill sits behind a comment-for-DM, so the hub uses the open-source MIT pack that builds the same format (see its `SOURCE.md`).
+
+`cpp-3d-styles` came from asharasjad's reel on Peter Gostev's C++ 3D styles repo, shared by the owner on 2026-12-15 (MIT; see its `SOURCE.md`).
