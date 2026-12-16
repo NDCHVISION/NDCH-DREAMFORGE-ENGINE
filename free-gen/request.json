@@ -1,16 +1,17 @@
 {
-  "id": "pulled-back-pose-8",
-  "note": "PULLED BACK 04 RELEASE remade from 01 pick v3 (head now faces the target). Prompt approved Dec 14, unchanged (art/pulled-back/pose/wan_04_release.md).",
+  "id": "pulled-back-pose-8b",
+  "note": "PULLED BACK 04 RELEASE remade from 01 pick v3 (head now faces the target). Prompt approved Dec 14, unchanged (art/pulled-back/pose/wan_04_release.md). Reroll (new seeds, same approved prompt): take 1 of round 8 left the arrow stub on his collar.",
   "jobs": [
     {
-      "name": "pp8_04_release",
+      "name": "pp8b_04_release",
       "engine": "video-wan",
-      "takes": 3,
+      "takes": 4,
       "seconds": 5.0,
       "steps": 6,
       "image": "art/pulled-back/pose/pick_01_pull_v3.png",
       "prompt": "The kneeling archer holds full draw for a heartbeat in the storm, then releases. His three fingers open off the string in one clean motion, the string snaps forward and the arrow leaves the bow fast toward the horizon light, his drawing hand travels straight back past his ear from the recoil, and the bow rolls forward in his open bow hand. Rain sprays outward off the string, his cloak whips in the gale, the gold light flares on the horizon. Locked-off camera. Grounded, powerful, real-speed motion, photoreal.",
-      "negative": "camera movement, zoom, pan, dancing, posing, slow motion drift, warping, morphing, extra limbs, extra fingers, second arrow, arrow stuck on the string, text, watermark, blurry, low quality"
+      "negative": "camera movement, zoom, pan, dancing, posing, slow motion drift, warping, morphing, extra limbs, extra fingers, second arrow, arrow stuck on the string, text, watermark, blurry, low quality",
+      "seed": 811
     }
   ]
 }
