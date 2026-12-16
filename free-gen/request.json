@@ -1,22 +1,22 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-042-sounding-stills-r2",
+  "note": "036 SOUNDING: retakes for clip 4 (top-down) and clip 5 (wardrobe locked: trousers and boots).",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "sounding_s4_topdown_r2",
+      "engine": "image-flux",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical overhead drone photograph looking straight down onto the wet black stone floor of a vast cave, scattered rocks and shallow puddles: a woman with light-brown skin and close-cropped dark hair, wearing a dark olive field jacket, dark olive trousers and worn brown leather boots, seen from directly above, small near the top third of the frame, mid-stride walking toward the top edge, her shoulders, head and one boot clearly readable from above, a long empty floor behind her. One woman only. Very dim, even, neutral light so surfaces are faintly readable; no glow, no lamp, no torch. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "sounding_s5_dawn_r2",
+      "engine": "image-flux",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "width": 768,
+      "height": 1344,
+      "prompt": "Vertical wide low shot from behind a woman with light-brown skin and close-cropped dark hair, wearing a dark olive field jacket, dark olive trousers and worn brown leather boots, full figure, walking away across the wet floor of a vast limestone cave with tall columns toward a thin, cold blue-grey crack of dawn light far ahead, the only light source; the chamber around her almost black. Seen from behind only, trousers and boots clearly visible, no bare skin on the legs. One woman only. Photoreal 35mm cinematography, deep shadows, fine film grain. No text."
     }
   ]
 }
