@@ -65,3 +65,14 @@ Every motion prompt ends with: "The light stays dim and even. No glow, no rings,
 1. Stills (free lane) and the owner's picks.
 2. Clip 3 first (the hardest beat), with rings composited, then gemini-review on that clip alone.
 3. Remaining clips, the Suno song (seed prompt), narration, express build, end card, gemini-review on the full cut, `release:gate`, then the post kit.
+
+## Progress
+
+- 2026-12-16: owner approved the hybrid route; end card changed to "MOVE. THEN SEE." (seed `end_card`).
+- Stills on the free lane (`free-ndch-042-sounding-stills`): face take 1 (take 2 too glossy), wide take 1, ankle take 2 (used for clip 3), top-down needs a new take, dawn take 1 has bare legs (fix wardrobe on the Runway pass).
+- Clip 3 (pivot): Wan 2.2 take 1 (`free-ndch-042-sounding-clip03-wan`), slowed 2x with motion interpolation to 24 fps (9.9 s), rings composited with `scripts/sound_rings.py` v2 (per-frame depth, person mask, mask above 0.3 for the hands, events on the four boot plants at 0.25, 4.75, 7.75 crimson, 9.6 s). Render: 5.5 min on 2 CPU cores. Next: gemini-review of clip 3, then clips 1 and 5 on Runway.
+
+Command used for clip 3:
+
+    python3 scripts/sound_rings.py clip03_base.mp4 ndch_036_sounding_clip03_rings_v1.mp4 --people --horizon 0.34 --mask-top 0.3 \
+      --events 0.25:0.36:0.93::0.2,4.75:0.55:0.9::0.2,7.75:0.47:0.86:c:0.2,9.6:0.58:0.82::0.2
