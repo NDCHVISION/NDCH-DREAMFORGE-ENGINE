@@ -1,7 +1,8 @@
-reels/express/seeds/NDCH_040_ANECHOIC.json
+reels/express/seeds/NDCH_042_SOUNDING.json
 auto
-r1
 
-1
 
-render note: clip 1 grade without the gold look
+
+1,5
+partial_budget=1
+render note: 036 SOUNDING Runway pass, clips 1 and 5 only (about 180 credits); clip 3 is a preset with code rings, clips 2 and 4 come from the free lane next
