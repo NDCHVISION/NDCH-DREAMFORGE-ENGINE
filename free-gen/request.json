@@ -1,22 +1,22 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-042-sounding-clips24-wan",
+  "note": "036 SOUNDING clips 2 and 4 on the free lane, approved prompts (docs/sounding/PRODUCTION_PLAN.md). Rings composited in code.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "sounding_clip02",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "reels/express/stills/approved/NDCH_042_clip02.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Slow crane pull-back and rise, already moving on the first frame, easing out and settling wide; she stands completely still, small in the dark; dust drifts. Smooth, stable camera. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "sounding_clip04",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "reels/express/stills/approved/NDCH_042_clip04.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Slow crane descent, easing in and coming to rest top-down: she walks forward steadily into the dark. Smooth, stable camera. The light stays dim and even. No glow, no rings, no light source appears. One woman only, no new people. Hands never in frame."
     }
   ]
 }
