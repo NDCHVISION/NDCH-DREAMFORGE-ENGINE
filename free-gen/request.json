@@ -1,14 +1,13 @@
 {
-  "id": "pulled-back-pose-6",
-  "note": "PULLED BACK 03 AIM on the free Qwen edit Space, from the 01 PULL pick (ChatGPT failed it twice on Dec 14).",
+  "id": "pulled-back-pose-7",
+  "note": "PULLED BACK 01 head fix (owner OK Dec 15): turn the head to the target so he looks down the arrow, drop the ring. Free FLUX Kontext Space.",
   "jobs": [
     {
-      "name": "pp6_03_aim",
-      "engine": "image-edit-space",
-      "takes": 2,
-      "steps": 8,
-      "image": "art/pulled-back/pose/pick_01_pull_v1.png",
-      "prompt": "Change the camera to a new shot of this same archer: seen from behind, over his right shoulder, close behind his head, looking along the black arrow shaft past the bone-white fletching. His right hand is anchored under his jaw on the string, his left arm straight out to the bow, the arrow resting on his bow hand. Across a vast misty chasm, the only lit thing in the storm is a carved gold sun-disc set into a far black basalt cliff, and the arrow tip lines up exactly on the disc. His shoulder and the back of his head are dark and soft in the foreground, the disc sharp and glowing. Rain, storm clouds, dark gritty cinematic photoreal. Keep his skin, haircut, black leather and the black recurve with gold inlay. No text, no logo."
+      "name": "pp7_01_head",
+      "engine": "image-edit-kontext",
+      "takes": 3,
+      "image": "art/pulled-back/pose/pick_01_pull_v2.png",
+      "prompt": "Turn the archer's head to his left, toward the arrow's target on the right of the image, so his face is in near-profile and he looks straight down the arrow shaft with his eye just above the arrow, the bowstring touching the tip of his nose and his chin resting near his drawing hand. Remove the ring from his drawing hand. Keep his face identity, beard, short haircut, skin, body, both arms, hands, the bow, the string, the arrow, the clothing, the storm background and the lighting exactly the same."
     }
   ]
 }

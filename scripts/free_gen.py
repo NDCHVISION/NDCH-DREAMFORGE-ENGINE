@@ -50,6 +50,9 @@ SPACES = {
     # image-edit falls back to it when the monthly Inference Providers credit is spent (HTTP 402).
     # The official Qwen/Qwen-Image-Edit-2509 Space raised TypeError on every API call (Dec 14, 2026).
     "image-edit-space": "multimodalart/Qwen-Image-Edit-Fast",
+    # FLUX.1 Kontext dev on its official ZeroGPU Space: free; strong at local edits that keep identity
+    # (head turns, removing small objects). Added Dec 15, 2026 for PULLED BACK 01.
+    "image-edit-kontext": "black-forest-labs/FLUX.1-Kontext-Dev",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api", "image-edit": "image-edit-space"}
@@ -99,6 +102,11 @@ def run_job(client, job):
                              seed=int(seed or 0) + int(job.get("_take", 1)), randomize_seed=seed is None,
                              true_guidance_scale=job.get("guidance", 1.0), num_inference_steps=job.get("steps", 8),
                              rewrite_prompt=False, api_name="/infer")
+    elif engine == "image-edit-kontext":
+        res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"],
+                             seed=int(seed or 0) + int(job.get("_take", 1)), randomize_seed=seed is None,
+                             guidance_scale=job.get("guidance", 2.5), steps=job.get("steps", 28),
+                             api_name="/infer")
     elif engine == "video-wan":
         # job["image"]: repo path of the still to animate (480x832 is native for 9:16)
         res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"], steps=job.get("steps", 6),
