@@ -1651,7 +1651,6 @@ The metal was never guilty. The hand that chose the mold was.
 
 You are not the metal. You are the hand.
 
-—
 SAME IRON · 031 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership
@@ -1678,7 +1677,6 @@ You are not the metal. You are the hand.
 
 Send this to the one who swore they'd never talk to their kids the way they were talked to.
 
-—
 SAME IRON · 031 · NDCH Dreamforge
 
 #NDCH #Stoicism #Responsibility #Parenting #Leadership
