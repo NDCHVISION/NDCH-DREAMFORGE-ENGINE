@@ -77,6 +77,8 @@ test('the QC script keeps its thresholds', () => {
   assert.match(qc, /\.max \|\| 0\.10|max = 0\.10|0\.10\)/, 'Q8 contact within 10 cm by default');
   assert.match(qc, /min \?\? 0\.6|\|\| 0\.6/, 'Q9 a door must be 60% open');
   assert.match(qc, /hi > 0\.25 \|\| wash > 0\.6/, 'Q10 white-out limits');
+  assert.match(qc, /mean < 0\.05 && p90 < 0\.08/, 'Q10 too dark to read: mean 0.05, p90 0.08');
+  assert.match(qc, /dimRun === 3/, 'Q10 dark for 1.5 s');
   assert.match(qc, /near \/ 35 >= 0\.4/, 'Q11 lens: 40% of the frame within 0.4 m');
   assert.match(qc, /full \/ 35 >= 0\.8/, 'Q11 lens: 80% of the frame within 1.0 m');
   assert.match(qc, /run === 2/, 'Q11 hidden for 0.5 s');
