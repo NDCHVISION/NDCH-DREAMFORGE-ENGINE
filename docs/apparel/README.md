@@ -60,8 +60,8 @@ Rules: a design needs 9.5+ to be built. Saturated phrases cap differentiation at
 - [x] Return protections set (see SETUP.md)
 - [x] Design shortlist (14 at 9.5+)
 - [x] Image prompts approved by owner (designs 1 to 4)
-- [ ] Illustrations generated and cleaned (1 to 4 generated and locked Dec 16; vector cleanup pending)
-- [ ] Vector type and print files built
+- [x] Illustrations generated and cleaned (designs 1 to 4)
+- [x] Vector type and print files built (designs 1 to 4, see print/)
 - [ ] Printful mockups approved
 - [ ] Trademark checks done
 - [ ] Listings published
