@@ -1,0 +1,35 @@
+# Apparel catalog (live tees)
+
+One place for every shirt: where it sells, what it costs, where its files are. Update when anything changes.
+All four are Comfort Colors 1717 (garment-dyed heavyweight), Black, S to 4XL, printed by Printful (DTG).
+Print files: `docs/apparel/print/` (the `*_print.png` / `.svg` are the lowered v2 placement, Dec 16, 2026).
+
+| Tee | Store | Status | Price (S-XL / 2XL / 3XL / 4XL) | Listing / product id | Printful |
+|---|---|---|---|---|---|
+| Custom Family Name Legacy (personalized surname) | Etsy, NDCH Golden Studios | Live | $34.99 / $36.99 / $38.99 / $40.99 | Etsy 4641514276 | store 19246766, product 509354797 (surname text layer on `NDCH_Legacy_SURNAME_base_v2.png`) |
+| The Seeds Were Never Just Seeds | Etsy, NDCH Golden Studios | Live (Dec 16, 2026) | $32.99 / $34.99 / $36.99 / $38.99 | Etsy 4642106130 | store 19246766 |
+| The Art of Leaving Early | TikTok Shop, SONNARA '91 | Active (Dec 16, 2026) | $29.99 / $31.99 / $33.99 / $35.99 | TikTok 1732976525794055028 | store 19246788, product 509637924 |
+| Memories Never Uploaded | TikTok Shop, SONNARA '91 | Active (Dec 16, 2026) | $29.99 / $31.99 / $33.99 / $35.99 | TikTok 1732976527138394996 | store 19246788, product 509639184 |
+
+Etsy orders import to Printful as drafts and wait for manual confirm (personalization check). Packing slips are
+branded per store (see README "Brand packaging").
+
+## Promo videos (`docs/apparel/promo/`)
+
+Built in Remotion (`remotion/src/sonnara/`), 12 s, 9:16, loop to frame one. A and B differ only in the first 3 s.
+Product photos used for the match cut: `promo/source/`.
+
+| Video | Status |
+|---|---|
+| SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_A | Scheduled on TikTok @psychtrendz, Thu Dec 17, 2026, 7:00 PM CT, product-tagged |
+| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_A | To schedule: Fri Dec 18, 7:00 PM CT |
+| SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_B | To schedule: Sat Dec 19, 7:00 PM CT |
+| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_B | To schedule: Sun Dec 20, 7:00 PM CT |
+
+Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
+
+## Next
+- [ ] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on)
+- [ ] TikTok Shop affiliate open plan for both SONNARA tees (15 to 20%)
+- [ ] Etsy listing videos for Legacy and Seeds (same method), then Pinterest video pins
+- [ ] Read results ~72 h after each post; double down on the winning opening
