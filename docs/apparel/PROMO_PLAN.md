@@ -1,6 +1,6 @@
 # SONNARA '91 TikTok Shop promo videos: plan (Dec 16, 2026)
 
-Status: hooks and shot plans drafted, waiting for owner pick. Nothing rendered yet.
+Status (Dec 16, 2026): all four rendered and checked, waiting for owner approval to post. Code: `remotion/src/sonnara/` (compositions SonnaraLeavingA/B, SonnaraMemoriesA/B); audio synth: `remotion/scripts/sonnara-audio.py`.
 
 Production lane: free and coded. The print files are already vectors (`docs/apparel/print/*_print.svg`),
 so the artwork itself can be animated in Remotion (`remotion/`) with no paid clip credits:
@@ -61,6 +61,6 @@ Each video passes the hook-lab 8 checks before render and again on the file.
 
 ## Steps
 - [x] Shirts live on TikTok Shop (Dec 16)
-- [ ] Owner picks openings (V1 picks + V2 Trial B suggested)
-- [ ] Build in Remotion, run hook-lab checks + gemini-review
-- [ ] Owner approves renders, then post with product tag
+- [x] Openings: V1 (A) + V2 (Trial B) for each shirt
+- [x] Built in Remotion (vector art animated, match cut onto the real product photo, push back into the print for a seamless loop). Hook-lab: all 8 checks pass, 0.5s vs 3s SSIM 0.54-0.64 (moving), first/last frame diff 1-2 (clean loop). -14 LUFS, peak <= -1.2 dBFS, H.264 1080x1920 CRF 16. gemini-review not run (no Gemini key in this session)
+- [ ] Owner approves renders, then post on TikTok with the product tag (A and B of each as a Trial pair, same caption, same time)

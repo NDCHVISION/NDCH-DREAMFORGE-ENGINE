@@ -4,6 +4,7 @@ import { NdchTitleCard } from './compositions/NdchTitleCard';
 import './fonts';
 import { RealmsMV, calculateRealmsMetadata } from './realms/RealmsMV';
 import type { RealmsProps } from './realms/types';
+import { SonnaraPromo } from './sonnara/SonnaraPromo';
 
 const FPS = 30;
 
@@ -76,6 +77,43 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ trackId: REALMS_TRACK, format: 'hook' } satisfies RealmsProps}
       calculateMetadata={calculateRealmsMetadata}
+    />
+    {/* SONNARA '91 TikTok Shop promos (docs/apparel/PROMO_PLAN.md), 9:16, 12 s, loop to frame one. */}
+    <Composition
+      id="SonnaraLeavingA"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'leaving' as const, variant: 'A' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraLeavingB"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'leaving' as const, variant: 'B' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraMemoriesA"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'memories' as const, variant: 'A' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraMemoriesB"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'memories' as const, variant: 'B' as const, withAudio: true }}
     />
   </>
 );
