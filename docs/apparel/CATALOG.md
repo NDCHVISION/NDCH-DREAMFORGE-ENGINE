@@ -22,14 +22,14 @@ Product photos used for the match cut: `promo/source/`.
 | Video | Status |
 |---|---|
 | SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_A | Scheduled on TikTok @psychtrendz, Thu Dec 17, 2026, 7:00 PM CT, product-tagged |
-| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_A | To schedule: Fri Dec 18, 7:00 PM CT |
-| SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_B | To schedule: Sat Dec 19, 7:00 PM CT |
-| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_B | To schedule: Sun Dec 20, 7:00 PM CT |
+| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_A | Scheduled on TikTok @psychtrendz, Fri Dec 18, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
+| SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sat Dec 19, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
+| SONNARA91_Memories_Never_Uploaded_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sun Dec 20, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
 
 Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 
 ## Next
-- [ ] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on)
+- [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
 - [ ] TikTok Shop affiliate open plan for both SONNARA tees (15 to 20%)
 - [ ] Etsy listing videos for Legacy and Seeds (same method), then Pinterest video pins
 - [ ] Read results ~72 h after each post; double down on the winning opening
