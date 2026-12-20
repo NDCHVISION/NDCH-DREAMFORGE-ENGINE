@@ -36,6 +36,7 @@ remotion/public/realms/
 .claude/skills/cinematic-director/upstream/
 .claude/skills/video-shotcraft/upstream/
 .claude/skills/code-3d-inserts/upstream/
+.claude/skills/cinetic/upstream/
 
 # Engine V2 bytecode
 engine-v2/**/__pycache__/
