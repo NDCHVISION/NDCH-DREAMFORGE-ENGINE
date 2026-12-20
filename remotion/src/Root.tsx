@@ -5,6 +5,7 @@ import './fonts';
 import { RealmsMV, calculateRealmsMetadata } from './realms/RealmsMV';
 import type { RealmsProps } from './realms/types';
 import { SonnaraPromo } from './sonnara/SonnaraPromo';
+import { HeritagePromo } from './sonnara/HeritagePromo';
 
 const FPS = 30;
 
@@ -114,6 +115,43 @@ export const RemotionRoot: React.FC = () => (
       width={1080}
       height={1920}
       defaultProps={{ design: 'memories' as const, variant: 'B' as const, withAudio: true }}
+    />
+    {/* NDCH Golden Studios Etsy listing videos (square, silent) and Pinterest pins (2:3), 10 s loops. */}
+    <Composition
+      id="HeritageLegacySquare"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1080}
+      defaultProps={{ design: 'legacy' as const }}
+    />
+    <Composition
+      id="HeritageLegacyPin"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1620}
+      defaultProps={{ design: 'legacy' as const }}
+    />
+    <Composition
+      id="HeritageSeedsSquare"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1080}
+      defaultProps={{ design: 'seeds' as const }}
+    />
+    <Composition
+      id="HeritageSeedsPin"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1620}
+      defaultProps={{ design: 'seeds' as const }}
     />
   </>
 );

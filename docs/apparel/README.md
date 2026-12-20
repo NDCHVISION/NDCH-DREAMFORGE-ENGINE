@@ -1,5 +1,7 @@
 # Apparel: SONNARA '91 and NDCH Golden Studios
 
+> Live tees, ids and prices: `CATALOG.md`. Promo videos: the house method is `PROMO_STYLE.md` (read it before making any product video).
+
 Print-on-demand apparel for two shops, started Dec 15, 2026. Every design, prompt and decision lives here so any assistant can pick up the work.
 
 | Shop | Channel | Positioning |
