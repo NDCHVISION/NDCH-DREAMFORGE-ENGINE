@@ -48,6 +48,8 @@ For each reel, write three openings that pull different levers, not one line rew
 - **Contrarian:** turns a common belief over, without preaching.
 - **Result first:** open on the end state (the summit, the scar, the finished blade), then show the cost.
 - **Taken apart:** open on an object already splitting into labelled layers (free, coded: `code-3d-inserts` exploded-view). The labels carry the argument.
+- **Contrast pair:** two states set against each other in the first line, the viewer placed between them ("Comfort or discipline. One of them is choosing for you."). Seen in 4 outliers across 3 channels in the Dec 19, 2026 niche scan (`docs/research/niche-outlier-scan-2026-12-19/`).
+- **Count up front:** when the argument has parts, the first line names how many and when they are needed ("On your worst day, remember these three things."). The count must be the real number of beats in the reel. Seen in 3 outliers across 3 channels in the same scan.
 - **Strike:** open on a physical hit already landing: a hammer on a glowing billet, a match flaring, a stick on a wet snare (free, coded: `cpp-3d-styles` #7, #78, #571).
 
 For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
