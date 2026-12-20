@@ -32,7 +32,7 @@ From 029 AXIOM on they differ by 6, because six seeds were written and never pro
 | 040 | 034 | ANECHOIC |
 | 041 | 035 | BACKWASH (draft) |
 | 042 | 036 | SOUNDING (draft) |
-| 043 | **037** | the next reel |
+| 043 | 037 | MAYBE (draft) |
 
 So a rule that says "from 037" starts with the next reel, posted **031**. That covers the
 production rules and the camera rule (`lib/production-rules.ts`, `CAMERA.md`) and the Suno
