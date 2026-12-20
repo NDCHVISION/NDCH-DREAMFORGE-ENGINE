@@ -1,0 +1,201 @@
+{
+  "note": "Rule 39 back-reading, 2026-12-19. Fortunes are a reading of each seed's emotional_arc (one value per segment: hook, build, pivot, resolution, mobius_close; -5 worst to +5 best), not measured from renders. The shape is computed from the fortunes by lib/story-shapes.ts classifyShape, and story-shapes.test.ts checks they agree.",
+  "reels": [
+    {
+      "posting_number": "023",
+      "reel_id": "NDCH_029_AXIOM",
+      "title": "AXIOM",
+      "shape": "man_in_hole",
+      "fortune": [
+        1,
+        -1,
+        -3,
+        0,
+        2
+      ],
+      "basis": "agreement -> disruption -> betrayal -> recognition -> invariance"
+    },
+    {
+      "posting_number": "024",
+      "reel_id": "NDCH_030_FRAMES",
+      "title": "FRAMES",
+      "shape": "man_in_hole",
+      "fortune": [
+        0,
+        -1,
+        -3,
+        0,
+        2
+      ],
+      "basis": "recognition -> unease -> fixation -> decision -> returned attention"
+    },
+    {
+      "posting_number": "025",
+      "reel_id": "NDCH_031_PARALLAX",
+      "title": "PARALLAX",
+      "shape": "man_in_hole",
+      "fortune": [
+        0,
+        -2,
+        -2,
+        1,
+        2
+      ],
+      "basis": "acceptance -> fact -> reassessment -> recognition -> grounded direction"
+    },
+    {
+      "posting_number": "026",
+      "reel_id": "NDCH_032_INVENTORY",
+      "title": "INVENTORY",
+      "shape": "rags_to_riches",
+      "fortune": [
+        -3,
+        -2,
+        0,
+        2,
+        3
+      ],
+      "basis": "loss -> concession -> discovery -> recognition of the giver -> gift -> instruction"
+    },
+    {
+      "posting_number": "027",
+      "reel_id": "NDCH_033_BEARING",
+      "title": "BEARING",
+      "shape": "man_in_hole",
+      "fortune": [
+        -2,
+        -2,
+        -3,
+        0,
+        2
+      ],
+      "basis": "grievance -> audit -> interruption -> nothing -> refusal to credit -> ownership"
+    },
+    {
+      "posting_number": "028",
+      "reel_id": "NDCH_034_RUN",
+      "title": "RUN",
+      "shape": "rags_to_riches",
+      "fortune": [
+        -2,
+        -1,
+        1,
+        1,
+        3
+      ],
+      "basis": "provocation -> respect for the copy -> distinction -> maintenance -> already building the next one"
+    },
+    {
+      "posting_number": "029",
+      "reel_id": "NDCH_035_PRESENCE",
+      "title": "PRESENCE",
+      "shape": "cinderella",
+      "fortune": [
+        0,
+        1,
+        -2,
+        1,
+        2
+      ],
+      "basis": "recognition -> assumption -> contradiction -> revelation -> reinterpretation"
+    },
+    {
+      "posting_number": "030",
+      "reel_id": "NDCH_036_RECEPTION",
+      "title": "RECEPTION",
+      "shape": "man_in_hole",
+      "fortune": [
+        -2,
+        -2,
+        -3,
+        0,
+        3
+      ],
+      "basis": "a familiar frustration -> the tidy rooms are for visitors -> answers are not trust -> growing into patience -> the door is open"
+    },
+    {
+      "posting_number": "031",
+      "reel_id": "NDCH_037_SAME_IRON",
+      "title": "SAME IRON",
+      "shape": "man_in_hole",
+      "fortune": [
+        -1,
+        -2,
+        -2,
+        1,
+        3
+      ],
+      "basis": "an uncomfortable truth you recognise -> power has no loyalty -> the guilt sits with the hand, not the metal -> what you are holding right now -> the next pour is yours"
+    },
+    {
+      "posting_number": "032",
+      "reel_id": "NDCH_038_FREE_FALL",
+      "title": "FREE FALL",
+      "shape": "man_in_hole",
+      "fortune": [
+        -2,
+        -4,
+        0,
+        2,
+        3
+      ],
+      "basis": "vertigo -> panic and the urge to grab -> recognition: you packed this -> suspended stillness -> command: trust it and pull"
+    },
+    {
+      "posting_number": "033",
+      "reel_id": "NDCH_039_HEARTWOOD",
+      "title": "HEARTWOOD",
+      "shape": "rags_to_riches",
+      "fortune": [
+        -2,
+        0,
+        2,
+        3,
+        3
+      ],
+      "basis": "the verdict heard again -> recognition that repetition is only volume -> rooted identity: you are what accumulated -> quiet inevitability: what was meant to contain you gets absorbed -> open close back into the next repetition"
+    },
+    {
+      "posting_number": "034",
+      "reel_id": "NDCH_040_ANECHOIC",
+      "title": "ANECHOIC",
+      "shape": "man_in_hole",
+      "fortune": [
+        -1,
+        -3,
+        -1,
+        2,
+        3
+      ],
+      "basis": "the phone goes dark (abandonment) -> the walk into the quiet (dread) -> the heartbeat (the irony: silence is full of you) -> the bloom (the self, unedited) -> chosen solitude: walk out as the one who stayed"
+    },
+    {
+      "posting_number": "035",
+      "reel_id": "NDCH_041_BACKWASH",
+      "title": "BACKWASH",
+      "shape": "man_in_hole",
+      "fortune": [
+        -2,
+        -4,
+        -1,
+        2,
+        3
+      ],
+      "basis": "isolation: everyone turned -> pressure: the crowd multiplies -> recognition: watch what the force does when it hits -> stillness: the sea calms around him -> command: hold, don't strike back"
+    },
+    {
+      "posting_number": "036",
+      "reel_id": "NDCH_042_SOUNDING",
+      "title": "SOUNDING",
+      "shape": "man_in_hole",
+      "fortune": [
+        -3,
+        -4,
+        0,
+        2,
+        3
+      ],
+      "basis": "paralysis in the dark -> the long wait to be sure -> discovery: some people see with sound -> momentum: the path appears behind her -> command: make the sound, take the step"
+    }
+  ]
+}

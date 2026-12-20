@@ -38,6 +38,8 @@ CHECKS: 1 ✓ 2 ✓ 3 ✓ 4 ✓ 5 ✓ 6 ✓ 7 ✓ 8 ✓   (any ✗: rewrite befo
 
 ## 2. Write three openings, different mechanisms
 
+Start from the reel's story shape (DIRECTION.md rule 39, `docs/STORY_SHAPES.md`): the hook is the first point on the fortune line, so it opens a question the close answers and sits below the end card on every non-dark shape.
+
 For each reel, write three openings that pull different levers, not one line reworded. NDCH angles:
 
 - **Lived moment:** the viewer's own situation, mid-action ("You said you'd start Monday.").
