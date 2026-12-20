@@ -1,0 +1,10 @@
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const out = {};
+for (const n of ['walk','run','sprint','stairs','idle']) { const g = await new GLTFLoader().loadAsync(`./david_${n}.glb`); const c = g.animations[0];
+  const tr = c.tracks.find(t => /Hips\.position$/.test(t.name)); const v = tr.values, k = v.length/3;
+  let s = 1; g.scene.traverse(o => { if (o.isBone && /Hips$/.test(o.name)) { let p=o.parent, sc=1; while(p){ sc*=p.scale.x; p=p.parent;} s=sc; } });
+  out[n] = { dur: c.duration, scale: s, d0: [v[0],v[1],v[2]], d1: [v[3*k-3],v[3*k-2],v[3*k-1]] }; }
+window.OUT = out;
+</script>

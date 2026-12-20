@@ -130,7 +130,7 @@ const R_TRAIL = new Route([gp(4.5), gp(11, 1.5), gp(18, -1), gp(25, 1), gp(32, 0
 const treadRoute = (i, z0, z1) => new Route([[treadMid(i), z0], [treadMid(i) + 0.15, (z0 + z1) / 2], [treadMid(i), z1]], () => treadY(i) + 0.02);
 const R_TERR1 = treadRoute(2, -32, -11), R_TERR2 = treadRoute(4, -11, 10), R_MON2 = treadRoute(6, -24, -10), R_DUSK = treadRoute(8, 16, -28);
 const TSTAIR_Z = 46;
-const tstairY = (x) => (x < TREAD_X0 ? 0 : -TREAD_R * clamp((x - TREAD_X0) / TREAD_D + 0.5, 0, TREAD_N));
+const tstairY = (x) => -TREAD_R * clamp((x - TREAD_X0) / TREAD_D + 0.5, 0, TREAD_N);   // continuous: the stair starts half a tread above the first edge
 const R_MON4 = new Route([[60, TSTAIR_Z], [68, TSTAIR_Z], [77, TSTAIR_Z]], (p) => tstairY(p.x) + 0.02);
 // the doorways: a straight run of trapezoid doors on one axis, one door a bar at his walking pace
 const DOOR_Z = 25, DOOR_N = 8, DOOR_DX = 1.55 * BAR, DOOR_X0 = -39;
@@ -379,11 +379,16 @@ scene.add(hero);
 const mixer = new THREE.AnimationMixer(hero);
 const CLIPS = {}; for (const c of heroSrc.animations) CLIPS[c.name.toLowerCase()] = c;
 // the hero's own moves, if converted (hero005_<move>.glb, kept out of git); missing moves fall back to the stand-in's
-for (const mv of ['walk', 'run', 'idle', 'climb', 'look']) { const g = await tryLoad(`./hero005_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
-const FALLBACK = { climb: 'walk', look: 'idle' };
+for (const mv of ['walk', 'run', 'sprint', 'idle', 'climb', 'look']) { const g = await tryLoad(`./hero005_${mv}.glb`); if (g && g.animations[0]) CLIPS[mv] = g.animations[0]; }
+// a stair clip that climbs on its own (Mixamo's rises ~0.44 m and moves ~0.48 m per cycle): take out the net drift and keep the bob, the route lifts him
+for (const mv of ['climb']) { const c = CLIPS[mv]; const tr = c && c.tracks.find((x) => /Hips\.position$/.test(x.name)); if (!tr) continue;
+  const v = tr.values, n = v.length / 3, T = tr.times[n - 1] - tr.times[0] || 1;
+  const d = [v[3 * n - 3] - v[0], v[3 * n - 2] - v[1], v[3 * n - 1] - v[2]];
+  for (let i = 0; i < n; i++) { const f = (tr.times[i] - tr.times[0]) / T; v[3 * i] -= d[0] * f; v[3 * i + 1] -= d[1] * f; v[3 * i + 2] -= d[2] * f; } }
+const FALLBACK = { climb: 'walk', look: 'idle', sprint: 'run' };
 const clipFor = (n) => CLIPS[n] || CLIPS[FALLBACK[n]] || CLIPS.idle || Object.values(CLIPS)[0];
 const ACTIONS = {}; const _played = new Set();
-for (const n of ['idle', 'walk', 'run', 'climb', 'look']) { const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero); if (!_played.has(a)) { a.play(); _played.add(a); } ACTIONS[n] = a; }
+for (const n of ['idle', 'walk', 'run', 'sprint', 'climb', 'look']) { const c = clipFor(n); if (!c) continue; const a = mixer.clipAction(c, hero); if (!_played.has(a)) { a.play(); _played.add(a); } ACTIONS[n] = a; }
 let ACT_CAPTURE = null;
 function act(t, a, ta, b = null, tb = 0, wb = 0) {
   if (ACT_CAPTURE) { ACT_CAPTURE.push([a, ta, b, tb, wb]); return; }
@@ -399,7 +404,8 @@ const place = (p, heading) => { hero.position.set(p.x, p.y, p.z); hero.rotation.
 const heading = () => hero.rotation.y - FACE;
 
 // gaits: [clip, metres per clip cycle]; the clip plays by distance covered, so the feet never slide
-const GAIT = { walk: ['walk', 1.56], climb: ['climb', 1.3], jog: ['run', 1.64], sprint: ['run', 2.21] };
+const GAIT = /xbot/i.test(HERO_GLB) ? { walk: ['walk', 1.56], climb: ['climb', 1.3], jog: ['run', 1.64], sprint: ['run', 2.21] }
+  : { walk: ['walk', 1.62], climb: ['climb', 0.8], jog: ['run', 2.9], sprint: ['sprint', 3.4] };   // David: metres per cycle measured from his clips
 // along a route from s0 to s1 between t0 and t1, a steady pace with eased ends (r0/r1 false: no ease at that end, for moves that run on through a cut)
 function goRoute(t, t0, t1, R, gait, s0 = 0, s1 = R.L, r0 = true, r1 = true) {
   const k = seg(t, t0, t1), rp = Math.min(0.18, 0.7 / Math.max(0.1, t1 - t0)), a = r0 ? rp : 0, b = r1 ? rp : 0, tot = 1 - a / 2 - b / 2;
@@ -426,8 +432,8 @@ function heroDay(t) {
   if (ph === 'gate') { goRoute(t, A.gate, T_HOLD, R_GATE, 'walk'); return; }
   if (ph === 'gate_hold') { hold(t, t0, R_GATE.at(R_GATE.L), Math.atan2(DIRG.x, DIRG.z), 'look'); return; }
   if (ph === 'trail') { goRoute(t, A.hook1, A.terr, R_TRAIL, 'jog', 0, R_TRAIL.L, true, false); return; }
-  if (ph === 'terr1') { goRoute(t, A.terr, A.terr2, R_TERR1, 'sprint', 0, R_TERR1.L, false, false); return; }
-  if (ph === 'terr2') { goRoute(t, A.terr2, A.verse2, R_TERR2, 'sprint', 0, R_TERR2.L, false, true); return; }
+  if (ph === 'terr1') { goRoute(t, A.terr, A.terr2, R_TERR1, 'jog', 0, R_TERR1.L * 0.78, false, false); return; }
+  if (ph === 'terr2') { goRoute(t, A.terr2, A.verse2, R_TERR2, 'jog', R_TERR2.L * 0.22, R_TERR2.L, false, true); return; }
   if (ph === 'doors') { goRoute(t, A.verse2, A.inti, R_DOORS, 'walk'); return; }
   if (ph === 'inti') { goRoute(t, A.inti, T_ITOP, R_INTI, 'climb'); return; }
   if (ph === 'inti_hold') { hold(t, t0, R_INTI.at(R_INTI.L), Math.PI, 'look'); return; }
@@ -436,9 +442,9 @@ function heroDay(t) {
   if (ph === 'summit') { hold(t, t0, SUMMIT, Math.atan2(SUMMIT.x - HU.x, SUMMIT.z - HU.z)); return; }
   if (ph === 'hdown') { goRoute(t, A.turn, MON[0], R_HDOWN, 'walk', 0, Math.min(12.4, R_HDOWN.L)); return; }
   if (ph === 'mon1') { goRoute(t, MON[0], MON[1], R_HLOWR, 'jog', 0, 9, false, false); return; }
-  if (ph === 'mon2') { goRoute(t, MON[1], MON[2], R_MON2, 'jog', 0, R_MON2.L, false, false); return; }
+  if (ph === 'mon2') { goRoute(t, MON[1], MON[2], R_MON2, 'jog', 0, R_MON2.L * 0.75, false, false); return; }
   if (ph === 'mon3') { goRoute(t, MON[2], MON[3], R_MON3, 'jog', 0, R_MON3.L, false, false); return; }
-  if (ph === 'mon4') { goRoute(t, MON[3], MON[4], R_MON4, 'jog', 0, 11, false, false); return; }
+  if (ph === 'mon4') { goRoute(t, MON[3], MON[4], R_MON4, 'jog', 0, Math.min(11, R_MON4.L), false, false); return; }
   if (ph === 'dusk') { goRoute(t, A.final, A.outro, R_DUSK, 'jog', 0, R_DUSK.L, false, true); return; }
 }
 // crossfade at every phase change (M2), stateless, as realms_002B: pose over XFADE, facing and footing over XTURN; a cut snaps
@@ -690,7 +696,7 @@ function world(tv, t) {
   const head = heroHead();
   for (let i = 0; i < SN; i++) { const life = (t * 0.45 + i / SN) % 1; const ox = Math.sin(i * 2.3) * 0.25, oz = Math.cos(i * 1.7) * 0.25;
     sPos.set([head.x + ox * (1 + life), head.y - 0.35 + life * 1.1, head.z + oz * (1 + life)], i * 3); }
-  sGeo.attributes.position.needsUpdate = true; steam.material.opacity = still ? 0.18 : 0.05;
+  sGeo.attributes.position.needsUpdate = true; steam.material.opacity = 0;   // read as a cartoon cloud over his head: off
   // llamas graze
   for (const g of LLAMAS) g.userData.neck.rotation.x = 0.55 + 0.45 * Math.sin(t * 0.6 + g.userData.ph) * Math.sin(t * 0.17 + g.userData.ph * 2);
   // grade: transitions, flare from the sun when it is in frame
