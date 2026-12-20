@@ -87,5 +87,6 @@ until the gates pass.
 
 ## Change log
 
+- 2026-12-19: ChatGPT agent briefs indexed in `docs/chatgpt-agents/README.md` (FREQ fresh eyes, subreddit rules, Ledger cover); Codex code review noted as covering the gate-guard job for free.
 - 2026-12-19: plan written; Review guidelines added to `AGENTS.md` for Codex code review.
 - 2026-12-19: trial kit written (`docs/ASTRA_REVIEW_TRIAL_KIT.md`), with the decision rule fixed before results.
