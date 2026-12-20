@@ -5,8 +5,9 @@ the curriculum he used to teach an AI editor flow. Numbering and the one-line le
 `notes/` holds what each source was found to teach when studied for the hub.
 
 **How they were studied (2026-12-19):** YouTube sources from their transcripts, the X articles from their
-text. 08 has no narration and 20 to 22 are narrated screen recordings with no transcript, so those notes
-rest on beegnyc's one-liners until a watching model goes through them (edit-flow step 4).
+text. 08 has no narration, so Gemini (Neon) watched it with sound on 2026-12-19. 20 to 22 are narrated
+screen recordings on Notion with downloads disabled by their owner and no transcript, so those notes
+rest on beegnyc's one-liners (edit-flow step 4).
 
 ## beegnyc's study prompt
 
