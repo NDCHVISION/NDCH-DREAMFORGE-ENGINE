@@ -9,7 +9,7 @@
       "clip": 0,
       "variants": 2,
       "master": true,
-      "prompt": "A small oasis farm on the Hexi Corridor frontier of northern China, 2nd century BCE: a rammed-earth farmhouse with a low dark doorway, a wooden horse pen with a lashed timber gate in the lower foreground, a few tall poplars, small irrigated green plots, then grey-brown Gobi gravel rising to one long bare brown ridge across the upper third; far behind it the snow-capped Qilian mountains; a small ruined rammed-earth beacon tower at the far end of the ridge. Late afternoon low side light, dust hanging in the air. Shadows toward #1A1A1A, gold #C6A94F light, bone #F5F2EB haze. Large-format film still, fine grain, 9:16. No people, no animals, no modern objects, no fortress. No lettering."
+      "prompt": "A small oasis farm on the Hexi Corridor frontier of northern China, 2nd century BCE: a rammed-earth farmhouse with a low dark doorway, a wooden horse pen with a lashed timber gate in the lower foreground, a few tall poplars, small irrigated green plots, then grey-brown Gobi gravel rising to one long bare brown ridge across the upper third; far behind it the snow-capped Qilian mountains; a small ruined rammed-earth beacon tower at the far end of the ridge. Late afternoon low side light, dust hanging in the air. Shadows toward #1A1A1A, gold #C6A94F light, bone #F5F2EB haze. Large-format film still, fine grain, 9:16. The yard is empty and still, no animals, no modern objects, no fortress. No lettering."
     },
     {
       "clip": 1,
@@ -20,7 +20,7 @@
           "path": "reels/express/stills/refs/NDCH_043_master.jpg"
         }
       ],
-      "prompt": "At dusk on the farm of @master: a stocky black-brown northern horse with a large head and one white sock on the near hind leg bursts through the broken pen gate at full gallop toward the ridge, splinters in the air, gold dust hanging in low side light, a thin crimson edge on the sky. In the near foreground, a northern Chinese farmer in his sixties stands still: grey beard, plain cloth head-wrap over a topknot, short undyed hemp jacket closed right over left with a cord belt, hemp trousers, face unreadable. Photoreal 35mm film still, motion in the horse, fine grain. No lettering."
+      "prompt": "At dusk on the farm of @master: a stocky black-brown northern horse with a large head and one white sock on the near hind leg bursts through the broken pen gate at full gallop toward the ridge, splinters in the air, gold dust hanging in low side light, a thin crimson edge on the sky. In the near foreground, a northern Chinese farmer in his sixties, an East Asian man with weathered sun-dark skin, stands still: grey beard, plain cloth head-wrap over a topknot, short undyed hemp jacket closed right over left with a cord belt, hemp trousers, face unreadable. Photoreal 35mm film still, motion in the horse, fine grain. No lettering."
     },
     {
       "clip": 2,
@@ -35,7 +35,7 @@
           "path": "reels/express/stills/refs/NDCH_043_farmer.jpg"
         }
       ],
-      "prompt": "Blue morning haze over the ridge of @master, soft cold light from the east: the black-brown horse comes over the crest leading a larger pale dun steppe stallion with a dark dorsal stripe, dark lower legs and a long dark mane lifting in the wind, unshod and unbridled; the farmer from @farmer stands in the haze below, face unreadable, no smile. Photoreal film still, fine grain. No lettering."
+      "prompt": "Blue morning haze over the ridge of @master, soft cold light from the east: the black-brown horse comes over the crest leading a larger pale dun steppe stallion with a dark dorsal stripe, dark lower legs and a long dark mane lifting in the wind, unshod and unbridled; the farmer from @farmer, an East Asian man with weathered sun-dark skin, stands in the haze below, face unreadable, no smile. Photoreal film still, fine grain. No lettering."
     },
     {
       "clip": 3,
@@ -46,15 +46,11 @@
           "path": "reels/express/stills/refs/NDCH_043_master.jpg"
         },
         {
-          "tag": "farmer",
-          "path": "reels/express/stills/refs/NDCH_043_farmer.jpg"
-        },
-        {
           "tag": "son",
           "path": "reels/express/stills/refs/NDCH_043_son.jpg"
         }
       ],
-      "prompt": "Hard noon light with short black shadows on the dry earth beside the pen of @master: the farmer's son from @son, about twenty, in the same hemp jacket and head-wrap, is thrown from the rearing pale dun stallion, caught mid-fall, dust exploding off the ground, his face turned away from the lens. No blood. Photoreal 35mm film still, fine grain. No lettering."
+      "prompt": "Hard noon light with short black shadows on the dry earth beside the pen of @master: the farmer's son from @son, an East Asian man of about twenty with sun-dark skin, in the same hemp jacket and head-wrap, is thrown from the rearing pale dun stallion, caught mid-fall, dust exploding off the ground, his face turned away from the lens. No blood. Photoreal 35mm film still, fine grain. No lettering."
     },
     {
       "clip": 4,
@@ -73,7 +69,7 @@
           "path": "reels/express/stills/refs/NDCH_043_son.jpg"
         }
       ],
-      "prompt": "Night on the farm of @master: a long column of young men with bows and spears marches past in torchlight, torch smoke trailing, the ridge black behind them; in the foreground the low doorway of the rammed-earth farmhouse, lit gold by firelight from inside, where the son from @son sits with his leg splinted in wood and cord, and the farmer from @farmer sits beside him, neither speaking. No gore. Photoreal film still, fine grain. No lettering."
+      "prompt": "Night on the farm of @master: a long column of young men with bows and spears marches past in torchlight, torch smoke trailing, the ridge black behind them; in the foreground the low doorway of the rammed-earth farmhouse, lit gold by firelight from inside, where the son from @son, an East Asian man with sun-dark skin, sits with his leg splinted in wood and cord, and the farmer from @farmer sits beside him, neither speaking. No gore. Photoreal film still, fine grain. No lettering."
     },
     {
       "clip": 5,
@@ -88,7 +84,7 @@
           "path": "reels/express/stills/refs/NDCH_043_farmer.jpg"
         }
       ],
-      "prompt": "Dawn on the farm of @master, cold blue-gold light low over the ridge, framed to match the hook: the farmer from @farmer leads the black-brown horse with the white hind sock out through the mended pen gate toward the ridge, both seen from behind and small against the long ridge line and the snow peaks. Photoreal film still, fine grain. No lettering."
+      "prompt": "Dawn on the farm of @master, cold blue-gold light low over the ridge, framed to match the hook: the farmer from @farmer, an East Asian man with weathered sun-dark skin, leads the black-brown horse with the white hind sock out through the mended pen gate toward the ridge, both seen from behind and small against the long ridge line and the snow peaks. Photoreal film still, fine grain. No lettering."
     }
   ]
 }
