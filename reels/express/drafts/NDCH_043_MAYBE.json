@@ -99,19 +99,19 @@
       "from": "hook",
       "to": "build",
       "strategy": "Match cut on the ridge",
-      "how": "The ridge holds its place in frame while dusk dissolves to blue morning: the same land, a new verdict."
+      "how": "The ridge line and beacon tower hold the upper right while dusk dissolves to blue morning, the horses moving left to right in both shots; the gallop slows to a trot under the join: the same land, a new verdict."
     },
     {
       "from": "build",
       "to": "pivot",
-      "strategy": "Follow the motion",
-      "how": "The stallion's rear carries the frame straight into the fall."
+      "strategy": "Hard cut on a beat",
+      "how": "The calm push-in breaks on the guqin pluck into the handheld fall; the stallion's scream leads the cut by a quarter second."
     },
     {
       "from": "pivot",
       "to": "resolution",
       "strategy": "Texture match",
-      "how": "The settling dust over the son becomes torch smoke over the marching column."
+      "how": "The dust over the son rises toward the upper right and becomes torch smoke over the marching column; the marching tramp starts under the dissolve."
     },
     {
       "from": "resolution",
@@ -123,7 +123,7 @@
       "from": "mobius_close",
       "to": "hook (loop)",
       "strategy": "Shape and light match",
-      "how": "Horse and ridge line up with the hook frame. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.'"
+      "how": "Horse and ridge line up with the hook frame. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.' Ear: the walking hooves of the close run into the opening gallop, a walk breaking into a run."
     }
   ],
   "clip_transitions": [
@@ -131,24 +131,57 @@
       "after_clip": 1,
       "type": "dissolve",
       "seconds": 0.8,
-      "note": "match cut on the ridge: dusk dissolves to blue morning"
+      "note": "eye: the ridge line and the beacon tower hold the upper right of both frames while dusk dissolves to blue morning, and both horses travel left to right; ear: the gallop slows into a trot under the dissolve and never stops (sound_events 1)"
     },
     {
       "after_clip": 2,
-      "type": "slide_down",
-      "seconds": 0.3,
-      "note": "follow the motion: the stallion's rear throws the frame into the fall"
+      "type": "cut",
+      "note": "hard cut on the guqin pluck at 15 s: the settled push-in on the calm farmer breaks into the handheld fall (steady, then break). The stallion's scream starts a quarter second before the picture changes, so the sound leads the cut (sound_events 2)"
     },
     {
       "after_clip": 3,
       "type": "dissolve",
       "seconds": 0.6,
-      "note": "texture match: dust becomes torch smoke"
+      "note": "eye: the dust over the son rises toward the upper right and becomes the torch smoke trailing across the upper right of the night road; ear: the marching tramp starts under the dissolve and becomes the drum pulse (sound_events 3)"
     },
     {
       "after_clip": 4,
       "type": "cut",
-      "note": "hard cut on 'Don't', firelight to dawn"
+      "note": "hard cut on 'Don't', firelight to dawn; the music falls to the drone here and the walking hooves carry the beat into the loop (sound_events 4)"
+    }
+  ],
+  "sound_events": [
+    {
+      "at_seconds": 4.2,
+      "duration_seconds": 10.6,
+      "gain_db": -15,
+      "fade_out_seconds": 2,
+      "prompt": "Two horses trotting on dry packed earth, a steady four-beat hoof rhythm, light wind across open ground. Realistic, mid distance, no music, no voice.",
+      "note": "one unbroken hoof rhythm across the hook-to-build dissolve: the opening gallop slows into this trot, never retriggered at the cut"
+    },
+    {
+      "at_seconds": 14.75,
+      "duration_seconds": 1.4,
+      "gain_db": -13,
+      "fade_out_seconds": 0.6,
+      "prompt": "A horse's sharp scream as it rears, hooves striking hard dry earth, a body hitting the ground in dust. Realistic, close, dry, no music, no voice.",
+      "note": "leads the hard cut at 15 s by a quarter second; dry attack, no reverb, so the hit stays sharp"
+    },
+    {
+      "at_seconds": 24.4,
+      "duration_seconds": 9,
+      "gain_db": -17,
+      "fade_out_seconds": 2.5,
+      "prompt": "Many men marching on a dirt road at night, feet tramping in a slow steady rhythm, torches crackling, gear rattling, distant. Realistic, no music, no voice.",
+      "note": "starts under the dust-to-smoke dissolve and doubles the drum pulse: a steady pulse under the war section"
+    },
+    {
+      "at_seconds": 37.0,
+      "duration_seconds": 8,
+      "gain_db": -14,
+      "fade_out_seconds": 1.5,
+      "prompt": "One horse walking slowly on a dirt road beside a man's footsteps, calm dawn, faint wind, a few distant birds. Realistic, no music, no voice.",
+      "note": "the valley: the music drops to the drone and real sound carries the beat; the walk runs into the opening gallop on the loop"
     }
   ],
   "voice_holds": [
@@ -246,7 +279,8 @@
       "Erhu dropped from the music for xun and guqin, which are old enough for the tale.",
       "Caption opens '037 | MAYBE' per the post format; hashtags in house style.",
       "ElevenLabs voice ids, CapCut subtitle styling, Kling settings and posting times dropped: the hub's voice, caption law, clip lanes and posting-time rule decide those."
-    ]
+    ],
+    "edit_flow_pass": "2026-12-19 (.claude/skills/edit-flow): every join now names what carries the eye and the ear; build-to-pivot changed from slide_down to a hard cut on the guqin pluck, because clip 2 ends on a settled push-in and has no downward motion for a slide to follow; four sound_events added (spanning trot, the scream leading the cut, the marching tramp, the dawn walk in the music's valley); motion prompts updated to match."
   },
   "stills_and_motion": {
     "note": "Stills approved by Claude's review and made in ChatGPT (project NDCH _IMAGE_AESTHETIC, chat 'Master Plate Generation', 2026-12-19), one chat for continuity. Refs: reels/express/stills/refs/NDCH_043_{master,farmer,son,horses}.jpg. Clip stills: reels/express/stills/approved/NDCH_043_clip01-05.jpg. Motion prompts: reels/express/i2v/NDCH_043_MAYBE.json, awaiting the owner's approval. Recommended route: Runway gen4.5 for clips 1 and 3 (fast gallop and the fall, where Wan breaks), Wan 2.2 free lane for 2, 4 and 5 (slow, simple motion), about 180 Runway credits; all-Runway is about 540."
