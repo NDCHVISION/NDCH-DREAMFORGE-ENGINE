@@ -84,10 +84,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
-| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
 | Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
@@ -102,6 +98,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
+| Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
+| Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
+| Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
+| Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -4036,7 +4036,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
-| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 30, 7:00 AM CT | Fastnet Lighthouse |
+| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Jan 6, 7:00 AM CT | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Tower of Hercules |
 | REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Dec 30, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
@@ -4198,9 +4198,9 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 ## REALMS 002B · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
+Status: draft · YouTube: Wed, Jan 6, 7:00 AM CT · Instagram: Wed, Jan 6, 7:00 AM CT · TikTok: Wed, Jan 6, 7:00 AM CT · Facebook: Wed, Jan 6, 7:00 AM CT
 
-Note: Planned for Wed Dec 30, 7:00 AM CT, one week after the rebuilt 002 (calendar moved a week by the owner 2026-12-13). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Planned for Wed Jan 6, 7:00 AM CT at the earliest (owner, 2026-12-19: INFINITE MIND 003 takes Wed Dec 30 because it is finished; 002B moves back a week and goes out only once its CIRCUIT picture and covers are made and it is READY, otherwise the next free Wednesday). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002B <song>`, then `npm run freq:qc -- 002B --full … --short …`)
 
@@ -4494,7 +4494,7 @@ A stone lighthouse on a dark headland at night over a moving violet sea. The lam
 
 Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
 
-Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m.
+Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30.
 
 Binaural bed: protocol Lucid Commander · base 340 Hz moved to the song's key, right = base + 14.5 Hz · 14.5 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
 
