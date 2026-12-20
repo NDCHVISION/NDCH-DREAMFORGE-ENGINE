@@ -20,6 +20,7 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 
 - `cinematic-director`: the plan. Beat sheet, director's book, blocking, shot list with coverage, sound plan, edit timeline, continuity bible. Use it for every storyboard, built on the song map. It also plans Runway shots for the NDCH reels (prompts go to the owner first).
 - `CAMERA.md` (repo root): the camera grammar, one move per beat, for Runway prompts and Remotion alike.
+- `cinetic`: the stopwatch. Checks the finished file the way a phone decodes it (loudness, true peak, stereo, colour tags, a still opening, still passages, straight cuts) and draws a rhythm map of motion peaks against the captions. Also a Suno take shootout and side-by-side hook comparison. Run it on every render before release, and on the animatic before spending credits.
 - `video-shotcraft`: the recipe book. 124 Remotion shot cards (camera moves, reveals, transitions, type). Borrow shots for Remotion videos, title cards and hooks; never its audio.
 
 ## How to choose
@@ -40,3 +41,5 @@ Source for the shortlist: the "9 Claude Skills To Create Animations" carousel th
 `code-3d-inserts` came from sina.growthtech's 3D agent-video reel the owner shared on 2026-12-09. The reel's own skill sits behind a comment-for-DM, so the hub uses the open-source MIT pack that builds the same format (see its `SOURCE.md`).
 
 `cpp-3d-styles` came from asharasjad's reel on Peter Gostev's C++ 3D styles repo, shared by the owner on 2026-12-15 (MIT; see its `SOURCE.md`).
+
+`cinetic` came from justinmendez.ai's reel on Leonxlnx/cinetic, shared by the owner on 2026-12-19 (MIT; see its `SOURCE.md`). Only its review tools are used, not its film kit.
