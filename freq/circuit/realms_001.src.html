@@ -25,7 +25,11 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const P = new URLSearchParams(location.search);
-const W = +(P.get('w') || 1080), H = +(P.get('h') || 1920);
+// ss=2 renders at twice the size and scales each frame down (supersampling: cleaner edges, finer texture and shadow detail)
+const SS = Math.max(1, Math.min(3, +(P.get('ss') || 1))), OW = +(P.get('w') || 1080), OH = +(P.get('h') || 1920), W = OW * SS, H = OH * SS;
+const SS_OUT = SS > 1 ? Object.assign(document.createElement('canvas'), { width: OW, height: OH }) : null;
+function frameJpeg(src) { if (!SS_OUT) return src.toDataURL('image/jpeg', 0.95); const x = SS_OUT.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(src, 0, 0, OW, OH); return SS_OUT.toDataURL('image/jpeg', 0.95); }
 
 // ---------------- time: measured beats and downbeats (songmap.json) ----------------
 const BEATS = __BEATS__;
@@ -120,7 +124,10 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(1400, 48, 24), new THREE.Sha
       // stars wheel round the pole through the night
       float ang = uHours * .2618; vec3 sp = vec3(d.x*cos(ang)-d.y*sin(ang), d.x*sin(ang)+d.y*cos(ang), d.z);
       vec2 su = vec2(atan(sp.z, sp.x)*60., asin(clamp(sp.y,-1.,1.))*60.);
-      float st = step(.9975, h(floor(su))) * (1. - day) * smoothstep(.0, .25, up) * (1. - uCloud * .9);
+      // a star is a small soft point inside its 1-degree cell (a whole lit cell read as a white diamond on the PC GPU); the cell hash avoids sin() so every GPU picks the same cells
+      vec2 cs = floor(su); vec3 p3 = fract(vec3(cs.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); float hs = fract((p3.x + p3.y) * p3.z);
+      vec3 p4 = fract(vec3(cs.yxy + 17.) * .1031); p4 += dot(p4, p4.yzx + 33.33); vec2 off = vec2(fract((p4.x + p4.y) * p4.z), fract((p4.y + p4.z) * p4.x)) - .5;
+      float st = step(.9975, hs) * smoothstep(.07, .02, length(fract(su) - .5 - off * .6)) * smoothstep(.4, .05, day) * smoothstep(.0, .25, up) * (1. - uCloud * .9);
       c += vec3(.9,.9,1.) * st * 1.4;
       // cloud deck
       vec2 cp = d.xz / max(d.y + .12, .05) * .9 + vec2(uT * .01, uT * .004);
@@ -633,11 +640,16 @@ const shafts = []; for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new TH
 const MN = 700, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) mSeed.push([(rnd() - 0.5) * 34, 0.3 + rnd() * 6.5, (rnd() - 0.5) * 11, rnd()]);
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
-const motesMat = new THREE.PointsMaterial({ color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+// a soft round sprite for points: without one, WebGL draws each point as a square, and a mote that drifts
+// near the camera shows as a hard white square in the sky (seen at 3:25-3:35 in the first PC render)
+const DOT_TEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const motesMat = new THREE.PointsMaterial({ map: DOT_TEX, color: 0xffdca0, size: 0.03, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
 const motes = new THREE.Points(mGeo, motesMat); motes.frustumCulled = false; scene.add(motes);
 // seeds falling from his hand in the outro
 const SN = 40, seedGeo = new THREE.BufferGeometry(), seedPos = new Float32Array(SN * 3); seedGeo.setAttribute('position', new THREE.BufferAttribute(seedPos, 3));
-const seedsPts = new THREE.Points(seedGeo, new THREE.PointsMaterial({ color: 0x2a1a0e, size: 0.035, transparent: true, opacity: 1 })); seedsPts.frustumCulled = false; scene.add(seedsPts);
+const seedsPts = new THREE.Points(seedGeo, new THREE.PointsMaterial({ map: DOT_TEX, alphaTest: 0.35, color: 0x2a1a0e, size: 0.035, transparent: true, opacity: 1 })); seedsPts.frustumCulled = false; scene.add(seedsPts);
 // chimney smoke from the cottage
 const SMOKE_N = 50, smokeGeo = new THREE.BufferGeometry(), smokePos = new Float32Array(SMOKE_N * 3), smokeA = new Float32Array(SMOKE_N);
 smokeGeo.setAttribute('position', new THREE.BufferAttribute(smokePos, 3)); smokeGeo.setAttribute('aA', new THREE.BufferAttribute(smokeA, 1));
@@ -1136,7 +1148,7 @@ window.renderAt = (t, still) => {
   if (P.get('closeup')) { const h = heroHead(); cam.position.copy(h).add(heroFwd().multiplyScalar(1.1)).add(V3(0, 0.05, 0)); cam.lookAt(h.clone().add(V3(0, -0.15, 0))); cam.fov = 40; }   // review only: a portrait of him
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   if (dof) { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.0002 : 0.00003; }   // focus pulls on him
-  world(t); composer.render(); return renderer.domElement.toDataURL('image/jpeg', 0.93);
+  world(t); composer.render(); return frameJpeg(renderer.domElement);
 };
 window.META = { START: 0, END: SONG_END, SHOTS: SHOTS.map((s) => [s.name, s.t0, s.into]), STILLS: Object.keys(STILLS), HERO: HERO_GLB, CLIPS: Object.keys(CLIPS),
   FLOWERS: FIELD_PTS.length, PLANTS: BED_PLANTS.length, TREES: TREES.length };

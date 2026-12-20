@@ -17,7 +17,8 @@ if (mode === 'frames' && Math.max(+w, +h) >= 1080) {
   const rep = `qc/${scene.replace(/^.*\//, '').replace(/\.html$/, '')}.qc.json`;
   const sha = createHash('sha256').update(rf(scene)).digest('hex');
   const r = ex(rep) ? JSON.parse(rf(rep, 'utf8')) : null;
-  if (!r || !r.pass || r.sha256 !== sha) {
+  const NEED = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12'];   // a report from before Q7-Q11 doesn't count
+  if (!r || !r.pass || r.sha256 !== sha || NEED.some((k) => !(r.checks && k in r.checks))) {
     console.error(`REFUSED: ${scene} has no passing QC for its current contents (${rep}). Run: node qc_circuit.mjs ${scene}`); process.exit(3); }
 }
 mkdirSync(out, { recursive: true });

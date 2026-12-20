@@ -36,6 +36,7 @@ remotion/public/realms/
 .claude/skills/cinematic-director/upstream/
 .claude/skills/video-shotcraft/upstream/
 .claude/skills/code-3d-inserts/upstream/
+.claude/skills/cinetic/upstream/
 
 # Engine V2 bytecode
 engine-v2/**/__pycache__/
@@ -48,3 +49,8 @@ graphify-out/
 freq/circuit/keeper3_look.png
 freq/circuit/keeper3_hide.json
 freq/circuit/keeper3_rough.png
+# REALMS 002 keeper wardrobe (derived from the Mixamo texture and mesh)
+freq/circuit/keeper2_look.png
+freq/circuit/keeper2_hide.json
+freq/circuit/keeper2_rough.png
+.claude/skills/cpp-3d-styles/upstream/

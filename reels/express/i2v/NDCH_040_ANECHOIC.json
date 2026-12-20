@@ -1,0 +1,17 @@
+{
+  "reel_id": "NDCH_040_ANECHOIC",
+  "clips": {
+    "1": {
+      "image": "reels/express/stills/approved/NDCH_040_clip01.jpg",
+      "model": "gen4.5",
+      "duration": 5,
+      "prompt": "Slow push-in toward his face, already moving on the first frame: the cold phone light from below flickers and dies, and as it goes, a small gold point begins pulsing slowly in the darkness behind his head like a heartbeat. He stays still, eyes down, and breathes once. Face keeps its features. Hands never in frame, no phone visible."
+    },
+    "5": {
+      "image": "reels/express/stills/approved/NDCH_040_clip05.jpg",
+      "model": "gen4.5",
+      "duration": 5,
+      "prompt": "Slow pull-back ahead of him: he walks toward the camera along the walkway with purpose, shoulders square, warm gold light spreading up his face; behind him the wedges and one gold point. Face keeps its features. Hands never in frame. One man only."
+    }
+  }
+}

@@ -4,11 +4,8 @@
   "series": "realms",
   "emoji": "🗼",
   "status": "draft",
-  "cover": {
-    "vertical": "assets/covers/REALMS_002_SOVEREIGN_vertical.jpg",
-    "horizontal": "assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg"
-  },
-  "note": "Not released; waits for the owner's review. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.",
+  "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_horizontal.jpg",
+  "note": "SCHEDULED (2026-12-15): the photoreal rebuild passed Q1-Q11 and a frame check of the PC render; the Dec 14 render was rejected and never released. Full song Wed Dec 23 7:00 AM CT, Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7 (all NDCH YouTube). Instagram, TikTok and Facebook still to schedule. realms/tracks/002_SOVEREIGN/mv/SHOTS.md.",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -27,11 +24,11 @@
   "platforms": {
     "youtube": {
       "title": "REALMS 002 | SOVEREIGN · I Am Sovereign 🎧 #NDCHRealms #IAmSovereign",
-      "description": "🎧 Best with headphones.\n\nI am sovereign, I am steady.\nI decide where my light will turn.\n\nA stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.\n\n—\nNDCH REALMS · 002 · SOVEREIGN · I Am Sovereign\nCore Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #IAmSovereign #Sovereign #BinauralBeats",
+      "description": "🎧 Best with headphones.\n\nI am sovereign, I am steady.\nI decide where my light will turn.\n\nA stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.\n\nNDCH REALMS · 002 · SOVEREIGN · I Am Sovereign\nCore Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #IAmSovereign #Sovereign #BinauralBeats",
       "pinned_comment": "Headphones on. Where are you placing your mind today? 💪"
     },
     "instagram": {
-      "caption": "🎧 Headphones on.\n\nI am sovereign, I am steady.\nI decide where my light will turn.\n\nThe sea moves. The tower stays. 💪\n\n—\nNDCH REALMS · 002 · SOVEREIGN\nCore Reboot binaural · 7.83 Hz theta · best with headphones.\n\n#NDCH #NDCHRealms #IAmSovereign #binauralbeats #lighthouse",
+      "caption": "🎧 Headphones on.\n\nI am sovereign, I am steady.\nI decide where my light will turn.\n\nThe sea moves. The tower stays. 💪\n\nNDCH REALMS · 002 · SOVEREIGN\nCore Reboot binaural · 7.83 Hz theta · best with headphones.\n\n#NDCH #NDCHRealms #IAmSovereign #binauralbeats #lighthouse",
       "first_comment": "Where are you placing your mind today? Say it here. 💪"
     },
     "tiktok": {
@@ -52,9 +49,38 @@
     "url": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/tag/realms-002"
   },
   "schedule": {
-    "youtube": "2026-12-16T07:00:00-06:00",
-    "instagram": "2026-12-16T07:00:00-06:00",
-    "tiktok": "2026-12-16T07:00:00-06:00",
-    "facebook": "2026-12-16T07:00:00-06:00"
-  }
+    "youtube": "2026-12-23T07:00:00-06:00",
+    "instagram": "2026-12-23T07:00:00-06:00",
+    "tiktok": "2026-12-23T07:00:00-06:00",
+    "facebook": "2026-12-23T07:00:00-06:00"
+  },
+  "youtube_uploads": [
+    {
+      "cut": "_vertical_youtube (full song, 9:16)",
+      "when": "2026-12-23T07:00:00-06:00",
+      "state": "scheduled on YouTube (NDCH), Wed Dec 23 2026 7:00 AM CT: https://youtu.be/xKn9mAs9j_Q (horizontal cover, REALMS playlist, Tower of Hercules, AI disclosure)",
+      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4"
+    },
+    {
+      "cut": "_short (9:16)",
+      "when": "2026-12-23T12:00:00-06:00",
+      "state": "scheduled on YouTube (NDCH), Wed Dec 23 2026 12:00 PM CT; description links the full song",
+      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4",
+      "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_vertical.jpg"
+    },
+    {
+      "cut": "_cut3m (9:16)",
+      "when": "2026-12-31T07:00:00-06:00",
+      "state": "scheduled on YouTube (NDCH), Thu Dec 31 2026 7:00 AM CT; description links the full song",
+      "file_note": "Thu Dec 31: 8 days after the full song (cadence rule 2), on a day with no other YouTube upload.",
+      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4"
+    },
+    {
+      "cut": "_hook (9:16)",
+      "when": "2027-01-07T07:00:00-06:00",
+      "state": "scheduled on YouTube (NDCH), Thu Jan 7 2027 7:00 AM CT; description links the full song",
+      "file_note": "Thu Jan 7: 7 days after the cut3m, on a day with no other YouTube upload.",
+      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4"
+    }
+  ]
 }

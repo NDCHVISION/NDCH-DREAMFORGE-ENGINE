@@ -41,7 +41,7 @@ designed fresh from each song's lyrics. Upstream says a user's own direction ove
   into `freq/tracks/<track-id>/mv/` so it is kept.
 - **Audio is the binaural master.** Feed `<track>_binaural.wav`. The final encode is AAC, so check the result
   with `npm run freq:qc` (or the same stereo-difference check) before calling it done.
-- **Casting:** every person is brown-skinned or racially ambiguous. Upstream's "cute cartoon" cast still applies;
+- **Casting:** diverse (owner, 2026-12-09): any heritage, majority-group people included, varied across pieces. Upstream's "cute cartoon" cast still applies;
   NDCH characters can be people, animals or symbols, but no unintended racial juxtapositions.
 - **Tone:** positive and affirming, matching the song. No hearts anywhere; no emoji glyphs; no calls to action.
 - **Karaoke must meet the caption law:** cream body text `#F5F2EB` at 4.5:1 or better, gold highlight `#E9C46A` at 3:1,

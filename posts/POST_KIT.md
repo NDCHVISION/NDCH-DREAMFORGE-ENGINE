@@ -47,18 +47,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 13, 11:00 AM CT | Instagram | ARTIFACT 005 · ASCENT MOTION | draft |
 | Sun, Dec 13, 11:00 AM CT | TikTok | ARTIFACT 005 · ASCENT MOTION | draft |
 | Sun, Dec 13, 11:00 AM CT | Facebook | ARTIFACT 005 · ASCENT MOTION | draft |
-| Mon, Dec 14, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Tue, Dec 15, 7:00 AM CT | Instagram | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 7:00 AM CT | Facebook | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 7:00 AM CT | TikTok | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
-| Wed, Dec 16, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 16, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 17, 7:00 AM CT | TikTok | ARTIFACT 003 · RESONANCE | draft |
 | Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
 | Fri, Dec 18, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -69,15 +61,20 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
+| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | undefined | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
-| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
+| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
@@ -87,6 +84,14 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
+| Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -1647,7 +1652,6 @@ The metal was never guilty. The hand that chose the mold was.
 
 You are not the metal. You are the hand.
 
-—
 SAME IRON · 031 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership
@@ -1674,7 +1678,6 @@ You are not the metal. You are the hand.
 
 Send this to the one who swore they'd never talk to their kids the way they were talked to.
 
-—
 SAME IRON · 031 · NDCH Dreamforge
 
 #NDCH #Stoicism #Responsibility #Parenting #Leadership
@@ -2095,7 +2098,6 @@ In the quietest rooms ever built, people don't hear silence. They hear their own
 
 Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded. Finally audible.
 
-—
 ANECHOIC · 034 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Solitude #SelfDiscovery #InnerWork
@@ -2120,7 +2122,6 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 
 Send this to someone in their quiet season. 💪
 
-—
 ANECHOIC · 034 · NDCH Dreamforge
 
 #NDCH #Stoicism #Solitude #SelfDiscovery #InnerWork
@@ -2371,7 +2372,6 @@ Some people cross caves with no light at all. They make a sound, and the walls a
 
 The map draws itself behind the one who moves.
 
-—
 SOUNDING · 036 · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy
@@ -2398,7 +2398,6 @@ The map draws itself behind the one who moves.
 
 Send this to the one still waiting to be sure. 💪
 
-—
 SOUNDING · 036 · NDCH Dreamforge
 
 #NDCH #Stoicism #Courage #Action #Philosophy
@@ -2526,7 +2525,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | posted | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
-| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 14, 7:00 AM CT | Machu Picchu |
+| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 21, 7:00 AM CT | Machu Picchu |
 | FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Dec 18, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Dec 21, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Dec 28, 7:00 AM CT | Lincoln Memorial |
@@ -2572,7 +2571,6 @@ The frequencies change what you tell yourself.
 You do not have to become someone else to be worthy of your own love.
 You begin here.
 
-—
 NDCH FREQ · 001 · I Love Myself
 Set over 285 Hz left / 294 Hz right, a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2598,7 +2596,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 You do not have to become someone else to be worthy of your own love. You begin here.
 
-—
 NDCH FREQ · 001
 Best with headphones: 285 Hz left / 294 Hz right, a 9 Hz binaural beat.
 
@@ -2891,7 +2888,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2920,7 +2916,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -2970,7 +2965,6 @@ Hear it out before the second-guessing starts.
 
 🎧 Headphones on. Say it back.
 
-—
 NDCH FREQ · 003 · I Trust My Judgment and My Instincts
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3026,7 +3020,6 @@ The frequencies change what you tell yourself.
 004 | I TAKE CARE OF MYSELF
 Looking after yourself is part of the discipline, not a break from it.
 
-—
 NDCH FREQ · 004 · I Take Care of Myself
 Set over a 7.83 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3054,7 +3047,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Looking after yourself is part of the discipline, not a break from it.
 
-—
 NDCH FREQ · 004
 Best with headphones: a 7.83 Hz binaural beat, one tone in each ear.
 
@@ -3125,7 +3117,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Mon, Dec 14, 7:00 AM CT · Instagram: Mon, Dec 14, 7:00 AM CT · TikTok: Mon, Dec 14, 7:00 AM CT · Facebook: Mon, Dec 14, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT · undefined: Mon, Dec 21, 7:00 AM CT
 
 Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md.
 
@@ -3158,7 +3150,6 @@ The frequencies change what you tell yourself.
 005 | I PRIORITIZE MYSELF
 Putting yourself first is how you keep showing up for everyone else.
 
-—
 NDCH FREQ · 005 · I Prioritize Myself
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3186,7 +3177,8 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Putting yourself first is how you keep showing up for everyone else.
 
-—
+This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
+
 NDCH FREQ · 005
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3206,7 +3198,7 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ```text
 FREQ 005| I PRIORITIZE MYSELF
 
-Putting yourself first is how you keep showing up for everyone else. 🎧
+Putting yourself first is how you keep showing up for everyone else. Full track on YouTube: search NDCH FREQ 005. 🎧
 
 #NDCH #NDCHFREQ #affirmations #selfworth #dailyaffirmations
 ```
@@ -3236,6 +3228,8 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Putting yourself first is how you keep showing up for everyone else.
 
+This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
+
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.
@@ -3252,7 +3246,7 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ### Alt text
 
 ```text
-A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title I PRIORITIZE MYSELF, NDCH FREQ 005. The picture pushes in slowly and the gold breathes brighter while one line repeats: I prioritize myself.
+An animated figure in black silhouette climbs the stone stairways and terraces of Machu Picchu from night to dawn, through cloud forest and past the Sun Gate, while gold lines of light run across the ridges. The caption repeats: I prioritize myself.
 ```
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
@@ -3290,7 +3284,6 @@ The frequencies change what you tell yourself.
 006 | I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 Start the day on purpose. End it proud of what you did.
 
-—
 NDCH FREQ · 006 · I Wake Up with Purpose and Finish with Pride
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3318,7 +3311,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Start the day on purpose. End it proud of what you did.
 
-—
 NDCH FREQ · 006
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 
@@ -3422,7 +3414,6 @@ The frequencies change what you tell yourself.
 007 | I FOLLOW THROUGH ON WHAT I COMMIT TO
 Say it, then do it. That's the whole promise.
 
-—
 NDCH FREQ · 007 · I Follow Through on What I Commit To
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3450,7 +3441,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Say it, then do it. That's the whole promise.
 
-—
 NDCH FREQ · 007
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
 
@@ -3554,7 +3544,6 @@ The frequencies change what you tell yourself.
 008 | MY VOICE MATTERS
 Say what you mean, clearly, and let it be heard.
 
-—
 NDCH FREQ · 008 · My Voice Matters, and I Use It with Confidence
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3582,7 +3571,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Say what you mean, clearly, and let it be heard.
 
-—
 NDCH FREQ · 008
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 
@@ -3686,7 +3674,6 @@ The frequencies change what you tell yourself.
 009 | CONNECT WITH EASE
 Show up as yourself, and the right people meet you there.
 
-—
 NDCH FREQ · 009 · Connect with Ease
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3714,7 +3701,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Show up as yourself, and the right people meet you there.
 
-—
 NDCH FREQ · 009
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3818,7 +3804,6 @@ The frequencies change what you tell yourself.
 010 | I LOVE THE SKIN I'M IN
 Look good in the light. Feel good in the dark.
 
-—
 NDCH FREQ · 010 · I Love the Skin I'm In
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3846,7 +3831,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Look good in the light. Feel good in the dark.
 
-—
 NDCH FREQ · 010
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
 
@@ -3950,7 +3934,6 @@ The frequencies change what you tell yourself.
 011 | ALWAYS IN CONTROL
 Steady hands, clear head, your call.
 
-—
 NDCH FREQ · 011 · Always In Control
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
 
@@ -3978,7 +3961,6 @@ The reels change how you see. The frequencies change what you tell yourself.
 
 Steady hands, clear head, your call.
 
-—
 NDCH FREQ · 011
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
 
@@ -4054,8 +4036,9 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | # | Realm | Status | YouTube | Location |
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
-| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Fastnet Lighthouse |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 16, 7:00 AM CT | Tower of Hercules |
+| REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Dec 30, 7:00 AM CT | Fastnet Lighthouse |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Tower of Hercules |
+| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Dec 30, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
@@ -4094,7 +4077,6 @@ A cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neig
 
 REALMS · 001. A song for each realm of a life.
 
-—
 NDCH REALMS · 001 · ABUNDANCE · This Is Abundance
 Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
 
@@ -4123,7 +4105,6 @@ I have enough to begin, and I'm building more. 💪
 
 REALMS · 001. A song for each realm of a life.
 
-—
 NDCH REALMS · 001 · ABUNDANCE
 Binaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.
 
@@ -4217,9 +4198,9 @@ A cut-paper greenhouse at dawn. A man labels seed envelopes at his workbench, ke
 
 ## REALMS 002B · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
+Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
 
-Note: Planned for Wed Dec 23, 7:00 AM CT, the REALMS slot one week after 002 (one realm a week). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: Planned for Wed Dec 30, 7:00 AM CT, one week after the rebuilt 002 (calendar moved a week by the owner 2026-12-13). Rendered 2026-12-07 (production pass, all video and audio QC checks pass); waits for the owner's review and the covers. Posts after 002 and before 003. Files: YouTube = _youtube (the whole song, 7:04.8, 16:9, keeps the title card, fades out after "I am free to choose my way"); YouTube Shorts = _short (6:05.2-7:03.0); Instagram Reels, TikTok and Facebook = _cut3m (4:20.3-7:03.4, 9:16, opens on the sung hook of chorus 2); _hook (6:36.6-6:54.6, 9:16, the final chorus) posts as its own reel; _vertical is the full song in 9:16. Covers not made yet. Run npm run realms:qc on the exact upload files and post only on READY.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002B <song>`, then `npm run freq:qc -- 002B --full … --short …`)
 
@@ -4247,7 +4228,6 @@ My mind is my own. My time is my own.
 
 Inside the lamp room, looking out. The tide pulls at everything and the light keeps turning. The second Sovereign song: for the hours when everyone wants a piece of you, and you decide what they get.
 
-—
 NDCH REALMS · 002B · SOVEREIGN · I Belong to Myself
 Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
 
@@ -4274,7 +4254,6 @@ My mind is my own. My time is my own.
 
 The tide pulls at everything. The lamp keeps turning. 💪
 
-—
 NDCH REALMS · 002B · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4366,13 +4345,11 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 16, 7:00 AM CT · Instagram: Wed, Dec 16, 7:00 AM CT · TikTok: Wed, Dec 16, 7:00 AM CT · Facebook: Wed, Dec 16, 7:00 AM CT
+Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
 
-Note: Not released; waits for the owner's review. Files: YouTube = _youtube (the whole song, 5:23, 16:9, keeps the title card); YouTube Shorts = _short (3:56-4:52); Instagram Reels, TikTok and Facebook = _cut3m (2:45.8-5:23, 9:16, opens on the sung hook of chorus 2 with the series tag small in a corner); _hook (4:22.7-4:42.0, 9:16, the final chorus with the choir) posts as its own reel; _vertical is the full song in 9:16. Run npm run realms:qc on the exact upload files and post only on READY.
+Note: SCHEDULED (2026-12-15): the photoreal rebuild passed Q1-Q11 and a frame check of the PC render; the Dec 14 render was rejected and never released. Full song Wed Dec 23 7:00 AM CT, Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7 (all NDCH YouTube). Instagram, TikTok and Facebook still to schedule. realms/tracks/002_SOVEREIGN/mv/SHOTS.md.
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
-
-Covers: `assets/covers/REALMS_002_SOVEREIGN_vertical.jpg`, `assets/covers/REALMS_002_SOVEREIGN_horizontal.jpg`
 
 Location tag: `Tower of Hercules` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -4398,7 +4375,6 @@ I decide where my light will turn.
 
 A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
 
-—
 NDCH REALMS · 002 · SOVEREIGN · I Am Sovereign
 Core Reboot binaural · 7.83 Hz theta · best with headphones. Left ear 246.9 Hz, right ear 254.8 Hz: each ear hears its own tone, so phone speakers blend them away.
 
@@ -4425,7 +4401,6 @@ I decide where my light will turn.
 
 The sea moves. The tower stays. 💪
 
-—
 NDCH REALMS · 002 · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4515,6 +4490,140 @@ Full song: REALMS 002 | SOVEREIGN on YouTube. Where are you holding your ground 
 A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.
 ```
 
+## REALMS 003 · INFINITE MIND
+
+Status: draft · YouTube: Wed, Dec 30, 7:00 AM CT · Instagram: Wed, Dec 30, 7:00 AM CT · TikTok: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Dec 30, 7:00 AM CT
+
+Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m.
+
+Binaural bed: protocol Lucid Commander · base 340 Hz moved to the song's key, right = base + 14.5 Hz · 14.5 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
+
+Covers: `assets/covers/REALMS_003_INFINITE_MIND_vertical.jpg`, `assets/covers/REALMS_003_INFINITE_MIND_horizontal.jpg`
+
+Location tag: `Radcliffe Camera, Oxford` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Radcliffe Camera` → `University of Oxford` → `Oxford, England`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A round, domed library built for reading and thinking: the same drum of shelves under a dome that the video climbs through.
+
+### YouTube
+
+**Title**
+
+```text
+REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #InfiniteMind
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Infinite mind, infinite mind,
+every answer opens a sky.
+
+A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+
+REALMS · 003. A song for each realm of a life.
+
+NDCH REALMS · 003 · INFINITE MIND · Every Answer Opens a Sky
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #InfiniteMind #EveryAnswerOpensASky #Curiosity #BinauralBeats
+```
+
+**Pinned comment**
+
+```text
+What question are you chasing right now? Put it here. 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+🎧 Headphones on.
+
+Infinite mind, infinite mind,
+every answer opens a sky.
+
+Nobody hands you the map. Ask, test it, say it out loud, make it yours. 💪
+
+Full song on YouTube: REALMS 003 | INFINITE MIND.
+
+REALMS · 003. A song for each realm of a life.
+
+NDCH REALMS · 003 · INFINITE MIND
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
+
+#NDCH #NDCHRealms #InfiniteMind #binauralbeats #curiosity
+```
+
+**First comment (pin it)**
+
+```text
+What question are you chasing right now? Say it here. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+REALMS 003| INFINITE MIND
+
+Every answer opens a sky 🎧
+
+#NDCHRealms #InfiniteMind #binauralbeats #curiosity
+```
+
+**First comment (pin it)**
+
+```text
+Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question are you chasing right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
+```
+
+**Description**
+
+```text
+🎧 Best with headphones.
+
+Infinite mind, infinite mind, every answer opens a sky.
+
+A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+
+Full song on YouTube: REALMS 003 | INFINITE MIND.
+
+Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
+
+Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
+
+#NDCH #NDCHRealms #InfiniteMind
+```
+
+**First comment**
+
+```text
+What question are you chasing right now? Say it here. 💪
+```
+
+### Alt text
+
+```text
+A round stone library at night. A man climbs a spiral stair past shelves of books, fits two brass pieces together at a table, turns a crank that opens the dome, and looks up through a telescope at a constellation. NDCH REALMS 003, INFINITE MIND.
+```
+
 ## REALMS 004 · GENESIS
 
 Status: draft
@@ -4549,7 +4658,6 @@ I am allowed to start.
 
 A gold sunrise and a path that lights one step at a time: a song about starting over without needing the whole plan first.
 
-—
 NDCH REALMS · 004 · GENESIS · Begin Again
 Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.
 
@@ -4576,7 +4684,6 @@ I am allowed to start.
 
 One honest step, then the next. 💪
 
-—
 NDCH REALMS · 004 · GENESIS
 Binaural: DreamForge · L 285 Hz / R 294 Hz · 9 Hz beat (alpha) · best with headphones.
 

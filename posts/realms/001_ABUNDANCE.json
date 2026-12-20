@@ -28,11 +28,11 @@
   "platforms": {
     "youtube": {
       "title": "REALMS 001 | ABUNDANCE · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
-      "description": "🎧 Best with headphones.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nA cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neighbour's problem solved, and a door that opens onto sunflowers. A song about seeing what's already here and building on it.\n\nREALMS · 001. A song for each realm of a life.\n\n—\nNDCH REALMS · 001 · ABUNDANCE · This Is Abundance\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance #Abundance #BinauralBeats",
+      "description": "🎧 Best with headphones.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nA cut-paper greenhouse at dawn: seeds labelled by hand, an honest ledger, a neighbour's problem solved, and a door that opens onto sunflowers. A song about seeing what's already here and building on it.\n\nREALMS · 001. A song for each realm of a life.\n\nNDCH REALMS · 001 · ABUNDANCE · This Is Abundance\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance #Abundance #BinauralBeats",
       "pinned_comment": "Headphones on. What are you building with what you already have? 💪"
     },
     "instagram": {
-      "caption": "🎧 Headphones on.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nI have enough to begin, and I'm building more. 💪\n\nREALMS · 001. A song for each realm of a life.\n\n—\nNDCH REALMS · 001 · ABUNDANCE\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.\n\n#NDCH #NDCHRealms #ThisIsAbundance #binauralbeats #abundance",
+      "caption": "🎧 Headphones on.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nI have enough to begin, and I'm building more. 💪\n\nREALMS · 001. A song for each realm of a life.\n\nNDCH REALMS · 001 · ABUNDANCE\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones.\n\n#NDCH #NDCHRealms #ThisIsAbundance #binauralbeats #abundance",
       "first_comment": "What are you building with what you already have? Say it here. 💪"
     },
     "tiktok": {
@@ -82,20 +82,54 @@
       "when": "2026-12-26T07:00:00-06:00",
       "state": "scheduled",
       "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
-      "file_note": "The exact QC'd release file. Saturday slot: no other YouTube post that day. Moved from Dec 12 to Dec 26 in YouTube Studio (owner, 2026-12-11) under the cadence rule of at most 2 YouTube uploads of one piece in 7 days."
+      "file_note": "The original cut-paper cut3m, kept as scheduled (owner, 2026-12-13): both looks stay out so the cut-paper and photoreal versions can be compared. Saturday slot; cadence rule unchanged.",
+      "file": "renders/realms/001_v1/REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4"
     },
     {
       "cut": "_hook (3:42.1-3:58.3, 9:16)",
       "when": "2027-01-02T07:00:00-06:00",
-      "state": "planned",
+      "state": "scheduled",
       "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_vertical.jpg",
-      "file_note": "Re-cut 2026-12-08 from the vertical copy (CRF 18, 11 Mbps, -14.1 LUFS, -1.3 dBTP); opens on 'This is abundance,'. Moved from Tue Dec 15 to Sat Jan 2 (owner, 2026-12-11), 7 days after the cut3m, under the same cadence rule; check the slot is still free before uploading."
+      "file_note": "The original cut-paper hook (3:42.1-3:58.3), kept as scheduled (owner, 2026-12-13) for the comparison; opens on 'This is abundance,'.",
+      "url": "https://youtube.com/shorts/x0e_TtSPW_g",
+      "title": "This Is Abundance 🌻 REALMS 001 #binauralbeats #NDCHRealms #ThisIsAbundance",
+      "scheduled_on": "2026-12-12",
+      "file": "renders/realms/001_v1/REALMS_001_ABUNDANCE_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4"
     }
   ],
   "youtube_rule": "Owner rule (2026-12-08): every REALMS release goes to YouTube in all its cuts: the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover. Each takes a slot that no other YouTube post uses.",
   "remaster": {
     "what": "The photoreal / physics rebuild of 001 in THE CIRCUIT (freq/circuit/realms_001.src.html, PRs #403-#420). Released as its own post next to this one, so both can be compared.",
-    "status": "needs the full 1080x1920 24 fps render, release QC, and a new cover (ChatGPT, 9.3+ rating, NDCH logo uploaded by the owner)",
-    "slot": "Sat Dec 19, 2026, 7:00 AM CT (full) and 12:00 PM CT (Short). Dec 16 is REALMS 002 SOVEREIGN and Dec 23 is 002B, so the Wednesday slots are taken."
+    "status": "READY (2026-12-13): full 1080x1920 24 fps render passed release QC (-14.4 LUFS, -1.4 dBTP, sky fix PR #488); upload copy _vertical_youtube.mp4 (439 MB, 12.3 Mbps); covers made from the photoreal render in the REALMS template.",
+    "slot": "Sat Dec 19, 2026, 7:00 AM CT: the full photoreal video only, no Short that day (owner left the call to Claude 2026-12-12; cadence rule 2 counts a rebuild as another cut of the same song, so its Short would be a second Abundance cut on one day). The photoreal vertical can go out later as its own Short in a free slot at least 7 days after Jan 2, if the photoreal version earns it on 7-day numbers.",
+    "cover_rule": "Owner decision 2026-12-12: keep the REALMS cover template (NDCH logo, NDCH REALMS · NNN, the title, the realm word, the binaural line, the video's own scene behind) for every realm, horizontal and vertical. For this photoreal re-release, modify the 001 covers slightly: same layout and type, with the background swapped for a frame from the photoreal render, so the two versions read as one song in two looks. Not a ChatGPT cover.",
+    "cover": {
+      "horizontal": "assets/covers/REALMS_001_ABUNDANCE_photoreal_horizontal.jpg",
+      "vertical": "assets/covers/REALMS_001_ABUNDANCE_photoreal_vertical.jpg",
+      "note": "Same REALMS title-card layout, type and logo as the 001 covers; backgrounds are photoreal frames (16:9 at 2:58, the sunflower hall; 9:16 at 3:25, the night dome)."
+    },
+    "youtube": {
+      "when": "2026-12-19T07:00:00-06:00",
+      "state": "scheduled",
+      "file": "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_vertical_youtube.mp4",
+      "file_note": "Upload copy of the QC'd 49 Mbps master (_vertical.mp4, kept as archive): re-encoded CRF 18 capped 12 Mbps, every frame kept, original audio untouched.",
+      "title": "REALMS 001 | ABUNDANCE (Photoreal) · This Is Abundance 🎧 #NDCHRealms #ThisIsAbundance",
+      "thumbnail": "assets/covers/REALMS_001_ABUNDANCE_photoreal_horizontal.jpg",
+      "description": "🎧 Best with headphones.\n\nThis is abundance, an open room,\nspace to build and time to bloom.\n\nThe same song, rebuilt from the ground up in photoreal 3D. He walks in out of the rain with nothing but his hands, sets the glass, raises the dome and grows a hall of sunflowers out of bare ground. Nothing handed over. Everything built.\n\nThe original cut-paper version: https://youtu.be/vzefLR3z2Ks\n\nREALMS · 001. A song for each realm of a life.\n\nNDCH REALMS · 001 · ABUNDANCE · This Is Abundance (photoreal)\nBinaural: DreamForge · L 293.665 Hz / R 302.665 Hz · 9 Hz beat (alpha) · best with headphones. Each ear hears its own tone, so phone speakers blend them away.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.\n\n#NDCH #NDCHRealms #ThisIsAbundance #Abundance #BinauralBeats #Photoreal",
+      "pinned_comment": "Same song. Two worlds. Cut paper or photoreal, which one hits harder? 💪",
+      "audience": "No, it's not made for kids",
+      "url": "https://youtu.be/IVe7TQNyDoc",
+      "scheduled_on": "2026-12-13",
+      "note": "Scheduled in YouTube Studio 2026-12-13 (title, description, not made for kids, photoreal horizontal thumbnail, public Dec 19 7:00 AM GMT-06:00). Pinned comment goes on once it is public."
+    },
+    "held_cuts": {
+      "files": [
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_short.mp4",
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_cut3m.mp4",
+        "REALMS_001_ABUNDANCE_photoreal_DreamForge_L293.7-R302.7Hz_9Hz-alpha_binaural_hook.mp4"
+      ],
+      "state": "held",
+      "note": "Photoreal Short, cut3m and hook are rendered and QC-passed (2026-12-13) but held: the owner keeps the original cut-paper cuts on Dec 26 and Jan 2 so the two looks can be compared. Release any of them later in free slots, at least 7 days apart from other ABUNDANCE cuts, if the photoreal version earns it on 7-day numbers."
+    }
   }
 }

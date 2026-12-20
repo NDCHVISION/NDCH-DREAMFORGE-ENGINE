@@ -1,5 +1,7 @@
 # NDCH MOTICLIPS: series plan (002 to 011)
 
+Release slots and posting strategy: `RELEASE_PLAN.md` (weekly, Saturday 11:00 AM CT, Dec 26 to Feb 27).
+
 MOTICLIPS are motion reels built from five-slide NDCH art carousels. 001 THE ASCENT (weight, stone, stairs, forge) set the bar; RESONANCE (tuning forks, holding your note) came before it. Each new MOTICLIP must beat the last one and must not repeat a world, an element or a lesson already used by MOTICLIPS, the NVS reels (FAITH through SOUNDING) or THE RECALL.
 
 Made one at a time, in this order. The order alternates warm and cold worlds, human and animal, peak and quiet, so no two in a row feel alike. Any of them can move if a better idea comes up.
@@ -26,7 +28,7 @@ Every MOTICLIP opens already in motion on its strongest image, with the cover ti
 | No. | 0 to 2 s (the hook) | Wave | Loop seam |
 | --- | --- | --- | --- |
 | 002 PULLED BACK | Mid-draw in a gale: limbs creak, the cloak rips sideways, VO "Let it pull you back." First hit as the string reaches his face. | Peak the draw; valley the hold (breath, rain, near silence); rise the aim (wind drops, heartbeat); peak the release (string crack, arrow flexing in slow motion); peak the strike (gold burst). | He reaches for the next arrow, which becomes the opening draw. |
-| 003 GOLD IN THE CRACKS | The mask is already falling and shatters on black stone at 0.3 s. | Peak the shatter; valley hands gathering shards in the dark; rise molten gold poured into the seams; peak the mended mask blazing; valley he puts it on, eyes open behind it. | Light in the seams flares white, then the mask falls again. |
+| 003 GOLD IN THE CRACKS | The mask is already falling and shatters on black stone at 0.3 s. | Peak the shatter; valley hands gathering shards in the dark; rise gold powder tapped onto the lacquered seams (real kintsugi, no molten pour; see art/gold-in-the-cracks/BRIEF.md); peak the mended mask blazing; valley he puts it on, eyes open behind it. | Light in the seams flares white, then the mask falls again. |
 | 004 HUNGER WAITS | Snow-covered wolf's eyes snap open, snow sliding off its brow, a branch cracks. | Tense open; long valley of stillness in falling snow (the point of the piece); rise ears turn, muscles load; peak the burst from the snow; release the wolf on a moonlit ridge. | Snow settles over it, the eyes close, and open again. |
 | 005 NO OTHER SIDE | A plank drops into the mist at frame one, his boot already on the swaying rope. | Peak the fall and sway; valley the hammer rhythm as he lays plank after plank; rise the wind, a rope fraying; peak the leap to the last plank; release the bridge he built, seen from the far side. | He turns to the next chasm and the first plank drops. |
 | 006 THE SLOW ONES | Glacier calving: a wall of ice splits across the frame with a boom. | Peak the calving; valley a slow timelapse of ice creeping; rise a man walking the ice, his pick dragging a line; peak the pull-back revealing the valley it carved; release sunrise in the valley. | Meltwater runs back into a crack in the ice. |

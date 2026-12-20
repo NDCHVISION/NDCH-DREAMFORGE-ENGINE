@@ -2,7 +2,7 @@
   "reel_id": "NDCH_040_ANECHOIC",
   "model": "gen4_image",
   "ratio": "1080:1920",
-  "note": "034 ANECHOIC. Round A: master (clip 0) on Runway; the clip 3 and 4 wedge-mandala looks are tested in parallel on the free FLUX lane (free-gen/anechoic-mandala). Round B: clip 1 on the chosen master = face ref. Round C: clips 2-5 on master + face, or ChatGPT/FLUX per docs/OUT_OF_CREDITS.md.",
+  "note": "034 ANECHOIC. Round A: master (clip 0) on Runway; the clip 3 and 4 wedge-mandala looks are tested in parallel on the free FLUX lane (free-gen/anechoic-mandala). Round B: clip 1 on the chosen master = face ref. Round C: clips 2-5 on master + face, or ChatGPT/FLUX per docs/OUT_OF_CREDITS.md. 2026-12-12 (owner OK, elite route): master is the free FLUX plate (master take 3) at refs/NDCH_040_master.jpg; clips 2, 3, 4 are free FLUX plates animated on Wan; Runway only for the face stills: round B clip 1 (with a soft gold point behind his head for the hook), then round C clip 5 on master + face.",
   "stills": [
     {
       "clip": 0,
@@ -19,7 +19,7 @@
           "path": "reels/express/stills/refs/NDCH_040_master.jpg"
         }
       ],
-      "prompt": "85mm extreme close-up in a dark room, in the same near-black and gold light as @master: a man in his early thirties, racially ambiguous with warm light-brown skin, real skin texture with visible pores, close-cropped black hair with a low fade, clean-shaven, the neckline of a black merino crewneck at the bottom edge of the frame, his face lit cold bone-white from below by a phone screen just out of frame, a thin warm gold rim light behind his head, eyes looking down toward the light. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering, no phone visible."
+      "prompt": "85mm extreme close-up in a dark room, in the same near-black and gold light as @master: a man in his early thirties, racially ambiguous with warm light-brown skin, real skin texture with visible pores, close-cropped black hair with a low fade, clean-shaven, the neckline of a black merino crewneck at the bottom edge of the frame, his face lit cold bone-white from below by a phone screen just out of frame, a thin warm gold rim light behind his head, and far behind him in the darkness one small soft point of warm gold light, out of focus, eyes looking down toward the light. Face in the upper third. Hands never in frame. One man only. Photoreal 35mm film still, shallow depth of field, fine grain. No lettering, no phone visible."
     },
     {
       "clip": 2,

@@ -20,7 +20,7 @@ Every NDCH reel from posted 031 (engine 037) on looks like one film series:
 - **Light:** one motivated warm gold light source (#C6A94F) per shot: a high window,
   a doorway, low sun. Black #1A1A1A, bone #F5F2EB, gold; crimson #DC143C only as an accent.
 - **Lens:** shallow depth of field, soft haze or dust in the light, fine film grain.
-- **Cast:** the casting rule holds (brown-skinned or racially ambiguous people and hands).
+- **Cast:** the casting rule holds (diverse casting, with each person's complexion or heritage named in the prompt; see docs/EXPRESS.md).
 - **Camera:** slow, deliberate, motivated moves, chosen per beat (below). This is the
   part that makes it a style rather than a palette.
 
@@ -158,3 +158,4 @@ engine, before transitions and captions (`lib/clip-grade.ts`):
 - `echo` 0-1: the psychedelic multiple exposure. Bright crests, spray and light double upward with red/blue fringes; dark areas stay clean. Image and video models would not draw this (035: Runway gen4 image, FLUX and Wan all ignored it), so it is made here, for free.
 - `echo_top` 0.2-1: keeps the echo in the top part of the frame so a figure lower down stays solid (035: the waves multiply, the man does not).
 - `grain`, `sharpen` (use about 0.55 on upscaled free-lane clips), `vignette`.
+- `exposure` (-0.5 to 0.5) and `contrast` (0.7 to 1.3) trim the finished grade per clip: lift a shot that sits too dark for a phone screen, or tame a harsh, high-contrast Runway face (034 ANECHOIC: clip 2 exposure 0.3, clip 1 contrast 0.85).

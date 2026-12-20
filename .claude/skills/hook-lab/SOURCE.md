@@ -35,3 +35,9 @@ The six source SKILL.md files and `mine_hooks.py` were read in full: prompts and
 - **Left out:** Gump itself. It is a third-party service whose link is given only to people who comment "NICHE" on the reel, and it would mean a paid account and a scraped data set. The free route here uses numbers read on the platforms or from the official YouTube Data API.
 - `outlier_scan.py --selftest` passes; tested on a sample CSV. Standard library only, no network calls.
 
+
+## Added 2026-12-15: mirror check (section 9)
+
+- Source: an Instagram reel the owner shared on 2026-12-15 (@hilzuckerman, https://www.instagram.com/reel/DgYhIqDt5xR/): "Stop writing hooks. Start writing mirrors", three ways to turn a topic line into one that names the viewer's moment.
+- **Taken:** the three methods and the 3-second "that's me" test, rewritten with NDCH examples. The owner asked for it as an option, not a required gate.
+- **Left out:** the "comment MIRROR and I'll send you my guide" DM funnel (NDCH_RULES.md: not selling reels; a keyword funnel was judged premature for NDCH in Dec 2026).

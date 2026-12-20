@@ -2,6 +2,10 @@
 
 Why NDCH isn't growing yet, what to change, and how to measure it. Built from each account's own insights (Instagram and Facebook read Nov 29, 2026; TikTok and YouTube read Nov 30, 2026), each platform's own guidance and a peer benchmark. `INSTAGRAM_PLAYBOOK.md` holds the per-post routine; this file sets the priorities above it. Where the two disagree, this file wins.
 
+Off-site distribution (Reddit, Pinterest, streaming, Quora) is planned in `docs/OFFSITE_DISTRIBUTION.md`; canonical channel links live in `posts/CHANNEL_LINKS.md`.
+
+X (@ndch_vision) has its own rules in `docs/X_PLAYBOOK.md` (Dec 19, 2026).
+
 Posting rhythm, spacing between cuts of the same piece and the weekly trend check are hard rules in `docs/CADENCE_AND_TREND_RULES.md` (Dec 10, 2026).
 
 ## Where we are (28 days, Nov 1 to 28, 2026)

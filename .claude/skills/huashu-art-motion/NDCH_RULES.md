@@ -22,7 +22,7 @@ Read this before the upstream instructions. Where they differ, this file wins.
 - **Release numbers and labels** follow `realms/README.md`: the slot number, the binaural line, and the file-name stem.
 - **Captions meet the caption law:** cream body `#F5F2EB` at 4.5:1 or better, hook gold at 3:1, a soft dark shadow on every word, never over a face or the key action. Captions match the sung words exactly.
 - **Brand:** NDCH black, gold and cream lead. The flat mark from `assets/brand/flat/` goes in the corner, gold on dark and cream on bright. The full gold emblem is for title cards only.
-- **Casting:** every person is brown-skinned or racially ambiguous. No unintended racial juxtapositions.
+- **Casting:** diverse, a huge part of the brand (owner, 2026-12-09): any heritage, majority-group people included, and varied across pieces. Name each person's complexion or heritage in the prompt so the model does not pick a default. No unintended racial juxtapositions.
 - **Tone:** positive and affirming. No hearts anywhere, no calls to action, no posting-cadence promises, no health claims, and no money or luxury imagery.
 - **Never full black. Transitions run 0.5 to 0.8 s and fit the moment. The end fades for a clean loop.**
 - **Formats:** deliver 16:9 and 9:16. Keep the key action inside the centre 9:16 band, or export each format natively.

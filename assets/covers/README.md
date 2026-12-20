@@ -26,3 +26,8 @@ number between gold rules, and a deep black velvet surround with a faint gold sh
 
 Not read by the engine. The style references for generation live in
 `../cover_references/`.
+
+
+## REALMS covers
+
+Owner decision (2026-12-12): every realm keeps the REALMS cover template, horizontal 1920x1080 and vertical 1080x1920: the NDCH logo, `NDCH REALMS · NNN`, the song title, the realm word, the binaural line, and a frame of that realm's own video behind. The ChatGPT 9.3+ loop is not used for REALMS covers, so the series stays one visual set. A re-release (e.g. the photoreal 001) keeps the layout and type and swaps the background for a frame from the new render.

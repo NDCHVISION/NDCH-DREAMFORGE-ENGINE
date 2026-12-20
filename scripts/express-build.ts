@@ -47,6 +47,7 @@ import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
 import { cameraProblems, directionProblems, postingNumberProblems } from '../lib/production-rules.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
+import { resolveWaivers as resolveReleaseGateWaivers } from '../lib/release-gate.ts';
 
 const ROOT = resolve('.');
 const TEMPLATE_PATH = join(ROOT, 'reels', 'NDCH_016_ILLUSION_OF_MOTION.json');
@@ -194,6 +195,8 @@ export interface ExpressSeed {
   loop_audio?: 'fade' | 'seamless';
   /** Why this reel may ship with a failed loop seam check (LOOPING.md). The check blocks the render unless this is set. */
   loop_seam_waiver?: string;
+  /** Why this reel may ship with a failed release gate check (DIRECTION.md rule 37): { "<check>": "<reason>" }. */
+  release_gate_waiver?: Record<string, string>;
   /** Seconds after the last word where the reel ends (lib/end-tail.ts). Default 2.5 from reel 036 on. */
   end_tail_secs?: number;
   /** Caption colours when the visual palette's own fail the caption law (CAPTIONS.md). Default: palette.light/accent/peak. */
@@ -206,7 +209,7 @@ export interface ExpressSeed {
   /** Light match across the loop point: { color, strength, head_seconds, tail_seconds, head_zoom, zoom_center } (lib/loop-light.ts). */
   loop_light?: Record<string, unknown>;
   /** Per-clip colour temperature: { "1": { temperature: -0.5, saturation: 0.92 } } (lib/clip-grade.ts). Needs narration_timing "anchored". */
-  clip_grade?: Record<string, { temperature?: number; saturation?: number; look?: string; echo?: number; echo_top?: number; echo_mode?: 'shift' | 'radial'; echo_center?: number; grain?: number; sharpen?: number; vignette?: boolean }>;
+  clip_grade?: Record<string, { temperature?: number; saturation?: number; look?: string; echo?: number; echo_top?: number; echo_mode?: 'shift' | 'radial'; echo_center?: number; grain?: number; sharpen?: number; vignette?: boolean; exposure?: number; contrast?: number }>;
   /** Pause before a line and slow it slightly: [{ before, until?, pause_seconds, tempo }] (lib/voice-holds.ts). */
   voice_holds?: unknown[];
   /** Caption backing: 'scrim' (default, caption law) or 'contact_shadow' for bright films (CAPTIONS.md). */
@@ -366,6 +369,7 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
   if (posting.length) throw new Error(`${source}: ${posting.join('; ')}`);
   resolveOpeningAudio(seed.opening_audio, `${source}: opening_audio`);
   resolveLoopSeamWaiver(seed.loop_seam_waiver, `${source}: loop_seam_waiver`);
+  resolveReleaseGateWaivers(seed.release_gate_waiver, `${source}: release_gate_waiver`);
   resolveNarrationTiming(seed.narration_timing);
   resolveFinish(seed.finish);
   // Caption law (CAPTIONS.md), from 035 PRESENCE on: one readable style, colours that hold contrast.
@@ -569,6 +573,9 @@ export function buildReel(seed: ExpressSeed, template: Json): Json {
   const waiver = resolveLoopSeamWaiver(seed.loop_seam_waiver, `${seed.reel_id}.loop_seam_waiver`);
   if (waiver) spec.loop_seam_waiver = waiver;
   else delete spec.loop_seam_waiver;
+  const gateWaivers = resolveReleaseGateWaivers(seed.release_gate_waiver, `${seed.reel_id}.release_gate_waiver`);
+  if (Object.keys(gateWaivers).length) spec.release_gate_waiver = gateWaivers;
+  else delete spec.release_gate_waiver;
   if (seed.narration_timing) spec.narration_timing = seed.narration_timing;
   else delete spec.narration_timing;
   if (seed.clip_transitions) spec.clip_transitions = structuredClone(seed.clip_transitions);

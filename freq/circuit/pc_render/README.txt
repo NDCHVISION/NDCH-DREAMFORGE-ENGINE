@@ -1,4 +1,4 @@
-REALMS photoreal renders: 001 Abundance, then 003 Infinite Mind (1080x1920, 24 fps; about 7,160 and 6,650 frames)
+REALMS photoreal renders: 001 Abundance, 002 Sovereign, then 003 Infinite Mind (1080x1920, 24 fps; about 7,160 and 6,650 frames)
 
 1. Double-click RUN_RENDER.bat. The first run may install Node.js and ffmpeg; if it says so, run it again.
 2. Leave the window open. It prints progress and the time left about every 2 seconds of video.

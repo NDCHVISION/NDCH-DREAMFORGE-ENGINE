@@ -41,6 +41,10 @@ sequence, not five separate decisions.
 `clip_transitions` carries a `note` with its reason, and a reel with three or more
 blends uses at least two types.
 
+## Remotion pieces
+
+REALMS, FREQ cards, title cards and Shorts hooks built in Remotion take their transitions from `remotion/src/remocn/` (`ndchTransition()`: whip-pan, push-through, focus-pull, zoom-blur, light-leak, iris), already held to the rules above, plus the REALMS overlays in `remotion/src/realms/Transitions.tsx`. The table there says which moment each one fits.
+
 ## Engine types (`clip_transitions[].type`)
 
 | Type | Strategy it realises |

@@ -13,11 +13,13 @@
     "realms:cut3m": "remotion render src/index.ts RealmsCut3m --muted --overwrite",
     "realms:hook": "remotion render src/index.ts RealmsHook --muted --overwrite",
     "typecheck": "tsc --noEmit",
-    "realms:mux": "node scripts/realms-mux.mjs"
+    "realms:mux": "node scripts/realms-mux.mjs",
+    "remocn:demo": "remotion render src/index.ts RemocnDemo out/remocn-demo.mp4 --overwrite"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",
     "@remotion/fonts": "4.0.547",
+    "@remotion/transitions": "4.0.547",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "remotion": "4.0.547"

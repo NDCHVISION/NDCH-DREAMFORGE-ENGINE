@@ -40,7 +40,7 @@ test('the FRAMES stills plan is valid', () => {
   for (const s of p.stills) assert.ok(s.prompt.includes('#F5F2EB'), `clip ${s.clip} keeps the beam colour`);
 });
 
-test('casting rule: people and hands are cast brown-skinned or racially ambiguous from 037 on', () => {
+test('casting rule: from 037 every person or hand has a named complexion or heritage (diverse casting, 2026-12-09)', () => {
   // From 037 every still also references the reel's master plate (production rule 2).
   const master = { tag: 'master', path: 'reels/express/stills/refs/NDCH_037_master.jpg' };
   const plan = (reel_id: string, prompt: string) =>
@@ -48,8 +48,12 @@ test('casting rule: people and hands are cast brown-skinned or racially ambiguou
       ? { ...base(), reel_id, stills: [{ clip: 1, variants: 1, prompt: `${prompt} Same room as @master.`, references: [master] }] }
       : { ...base(), reel_id, stills: [{ clip: 1, variants: 1, prompt }] };
   assert.throws(() => parseStillsPlan(plan('NDCH_037_X', 'Two bare hands hold a cup.')), /casting rule/);
+  assert.throws(() => parseStillsPlan(plan('NDCH_037_X', 'A man in a white shirt stands in the hall.')), /casting rule/, 'a white shirt is not casting');
   parseStillsPlan(plan('NDCH_037_X', 'Two bare hands with warm brown skin hold a cup.'));
   parseStillsPlan(plan('NDCH_037_X', 'A racially ambiguous man stands in the hall.'));
+  parseStillsPlan(plan('NDCH_037_X', 'An East Asian man in his fifties stands in the hall.'));
+  parseStillsPlan(plan('NDCH_037_X', 'A White woman with pale freckled skin stands in the hall.'));
+  parseStillsPlan(plan('NDCH_037_X', 'A Black man with a grey beard stands in the hall.'));
   parseStillsPlan(plan('NDCH_037_X', 'An empty stone hall.'));
   parseStillsPlan(plan('NDCH_036_X', 'Two bare hands hold a cup.')); // earlier reels unchanged
 });

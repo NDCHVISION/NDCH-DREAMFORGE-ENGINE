@@ -41,15 +41,21 @@ export function stillCostCredits(ratio: string): number {
 export const STILL_PROMPT_MAX_CHARS = 1000;
 
 /**
- * Casting rule (standing, set by the owner on 2026-10-26; change it only when
- * the owner says so): any person on screen, hands included, is cast with brown
- * skin or a racially ambiguous complexion, and the still prompt says so
- * explicitly, because image models default otherwise. Binding from
- * CASTING_RULE_FROM on; earlier reels keep the prompts they were made with.
+ * Casting rule (standing; changed by the owner on 2026-12-09, change it only when the owner says so):
+ * NDCH casting is diverse, a huge part of the brand. Any heritage works, majority-group people included;
+ * across the series the people on screen should vary. What every still prompt that shows a person or hands
+ * must do is NAME the person's complexion or heritage ("warm brown skin", "an East Asian man", "pale freckled
+ * skin", "racially ambiguous"), because image models pick a default otherwise and the motion clip inherits it.
+ * Casting is chosen, never left to the model. Binding from CASTING_RULE_FROM on; earlier reels keep their prompts.
+ * (2026-10-26 to 2026-12-09 the rule was: brown skin or a racially ambiguous complexion only.)
  */
 export const CASTING_RULE_FROM = 37;
 export const PEOPLE = /\b(hands?|fingers?|arms?|person|people|figure|man|woman|silhouette|face)\b/i;
-const CAST = /brown[- ]skin|brown-skinned|racially ambiguous/i;
+/** A stated complexion: skin, complexion, racially ambiguous, mixed-race (any case). */
+const CAST_WORDS = /\bskin(?:ned)?\b|\bcomplexions?\b|racially ambiguous|mixed[- ]race|\bbiracial\b/i;
+/** A stated heritage, capitalised as a heritage is (so "a white shirt" is not read as casting). */
+const CAST_HERITAGE = /\b(?:Black|White|Asian|East Asian|South Asian|Southeast Asian|Latino|Latina|Latinx|Hispanic|Arab|Middle Eastern|North African|African|European|Mediterranean|Indigenous|Native American|First Nations|Pacific Islander|Polynesian|Caribbean)\b/;
+const CAST = { test: (p: string) => CAST_WORDS.test(p) || CAST_HERITAGE.test(p) };
 
 export function castingViolation(reelId: string, prompt: string): boolean {
   const m = reelId.match(/^NDCH_(\d+)/);
@@ -99,7 +105,7 @@ export function parseStillsPlan(raw: unknown): StillsPlan {
     if (continuity.length) throw new Error(`stills plan: ${continuity.join('; ')}`);
     if (castingViolation(p.reel_id, s.prompt)) {
       throw new Error(
-        `stills plan: clip ${s.clip} shows a person or hands; casting rule: state brown skin or a racially ambiguous complexion`,
+        `stills plan: clip ${s.clip} shows a person or hands; casting rule: name their complexion or heritage (e.g. "warm brown skin", "an East Asian man"); casting is diverse and chosen, never the model's default`,
       );
     }
   }

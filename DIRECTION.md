@@ -154,7 +154,9 @@ so a reel is cut like a heartbeat, not a slope.
    visible (035: "breaks the wave behind it" needed the collision, not a wave hitting a wall).
    A free option for this, and for hooks, pattern breaks and end scenes: a coded insert from
    `.claude/skills/code-3d-inserts/` (an exploded view with labelled parts, or gold line art).
-   See its `CREATIVE_USES.md`. Offer it when planning; never required.
+   See its `CREATIVE_USES.md`. For a lit, physical 3D shot instead (forge, fog, moonlight, a summit,
+   product light), `.claude/skills/cpp-3d-styles/` renders one free in C++; start from its
+   `SHORTLIST.md`. Offer either when planning; never required.
 5. **Research before the concept, not after the render.** Look at what top accounts in the niche
    open with, then decide the hook frame.
 6. **Measure it (added Dec 11, 2026, after THE RECALL S3).** Run `python3 scripts/motion_profile.py`
@@ -164,3 +166,56 @@ so a reel is cut like a heartbeat, not a slope.
    jaws snapping shut to black, then the story starts), and a camera that holds tight then falls and
    lands on the line's last word. For a story reel the cold open is a flash of the peril to come,
    never the resolution, and the end card dissolves back into it so the loop still closes.
+
+## Rule 36: a second pair of eyes that watches and listens
+
+Owner asked 2026-12-13. Claude builds renders in code but cannot watch them with their sound. Before
+any render is published, run the `gemini-review` skill (`npm run review:gemini`, or the **Gemini review**
+workflow) on the exact upload file, after the kind's machine gates pass. Gemini 4 Neon grades it against
+these rules with timestamped findings; Claude triages each one (fixed, or rejected with the rule that
+overrides it), re-renders and re-reviews. The loop stops at PASS or after 3 rounds, and the owner gets the
+render with any open findings. Commit `reviews/<SLUG>/round-<N>.json` and `.md` with the render's PR.
+Gemini never overrides a hub rule, the concept or the owner's approval.
+
+## Rule 37: the release gate (what the Gemini trial found, made permanent)
+
+Owner asked 2026-12-13, after the Gemini review trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md) flagged the
+same four faults on every reel and no machine check covered them. From reel 042 (engine number) the
+Express workflow runs `scripts/release-gate.ts` on the final file before the upload, so a reel that
+fails is never released:
+
+- **hook-text**: the first caption is on screen by 0.10 s (the hook line from frame one).
+- **voice-gap**: no gap over 1.5 s between spoken lines (the longest planned voice hold).
+- **hold**: no single composition held over 4 s before the last line; break it with a cut, punch-in or
+  new angle (a moving camera alone does not count; Gemini flagged 8-12 s camera-move holds).
+- **stall**: no 2+ seconds where the picture all but stops moving (under 1.0 on the motion_profile scale).
+
+A failed check ships only with a reason in the seed's `release_gate_waiver` ({ "<check>": "<why>" },
+a sentence). The limits are locked by `release-gate.test.ts`: tighten them on purpose once reels pass
+cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
+checks here, so a fault caught once stays caught.
+
+## Rule 38: write for the cold viewer (every story, every slide, every line)
+
+Owner asked 2026-12-15, after THE RECALL S4 (THE TABLE). Assume the person seeing it has never seen the
+series, never heard the tale and never met the characters. Most views come from people who were never
+following, and a carousel or reel can be met on any slide or second. Applies to THE RECALL, reels,
+MOTICLIPS, carousels and any piece that tells a story.
+
+1. **Name who acts, on every slide or line.** Never open on "he", "they" or "it". A character's first
+   appearance says who they are and, if it matters, what they are to the others ("Anansi had six sons",
+   "the son who builds roads", "the tortoise"). Nicknames and Akan names come after, never instead.
+2. **No borrowed context.** Nothing depends on an earlier season, an earlier slide the viewer may have
+   skipped, or knowing the original tale. If a line only works for someone who knows the story, rewrite it.
+3. **Each beat stands alone.** Every slide or line, read by itself, still tells a viewer what is
+   happening. Two lines max per slide; the first carries the action, the second the turn.
+4. **Tell the source story straight.** Retell the folklore faithfully and in order. Cut invented beats
+   that blur it (the S4 bible's truce and night-watch slides were dropped for this); our own work goes
+   into the lines, the images and the closing question.
+5. **Close on a question aimed at the viewer**, in plain words, that lands even without the story
+   (S3: "Who caught you when you fell?", S4: "Who have you sent to wash their hands?").
+6. **Check before images.** A season's STORY.md lines are read cold (as if never seen) and pass 1 to 5
+   before any character lock or slide is generated. Seasons 5 to 10 in the series bible predate this
+   rule and must be rewritten to it before production.
+
+Worked examples: `art/recall-s3/STORY.md` (Lines v3) and `art/recall-s4/STORY.md`.

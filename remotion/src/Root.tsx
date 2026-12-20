@@ -3,6 +3,7 @@ import { Composition } from 'remotion';
 import { NdchTitleCard } from './compositions/NdchTitleCard';
 import './fonts';
 import { RealmsMV, calculateRealmsMetadata } from './realms/RealmsMV';
+import { RemocnDemo, remocnDemoFrames } from './remocn/RemocnDemo';
 import type { RealmsProps } from './realms/types';
 
 const FPS = 30;
@@ -22,6 +23,8 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ kicker: 'NDCH FREQ 002', title: 'MASTER MY FOCUS' }}
     />
+    {/* The NDCH remocn transition set (src/remocn/README.md), one scene each. Vertical, for checking a transition. */}
+    <Composition id="RemocnDemo" component={RemocnDemo} durationInFrames={remocnDemoFrames(FPS)} fps={FPS} width={1080} height={1920} />
     {/* REALMS music video, full song, 16:9. Size and length come from the track's song.json. */}
     <Composition
       id="RealmsMV"

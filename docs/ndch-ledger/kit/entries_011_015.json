@@ -1,0 +1,213 @@
+[
+ {
+  "n": "011",
+  "slug": "six_money_moves",
+  "level": "LEVEL 01  |  BEGINNER",
+  "hook": [
+   "6 MONEY MOVES",
+   "NOBODY TAUGHT",
+   "YOU AT 18."
+  ],
+  "rehook": "Count how many you've already done. The ones you haven't are your next moves.",
+  "body": [
+   [
+    "01. Move your savings.",
+    "Average savings account: 0.39%. Top online high-yield accounts: about 4%. Same FDIC insurance."
+   ],
+   [
+    "02. Pay the full statement balance.",
+    "Do it every month and your purchases usually cost $0 in interest."
+   ],
+   [
+    "03. Automate on payday.",
+    "Move the money before you get a chance to spend it."
+   ],
+   [
+    "04. Take the full employer match.",
+    "Skipping it is turning down part of your pay."
+   ],
+   [
+    "05. Build your cash floor.",
+    "3 to 6 months of expenses in cash before you chase returns."
+   ],
+   [
+    "06. Check your credit reports.",
+    "Free at AnnualCreditReport.com. Errors there cost you on every rate you're quoted."
+   ]
+  ],
+  "peak": "Not knowing has an interest rate too.",
+  "close": [
+   "Send this to someone who just got their first real paycheck.",
+   "Save it. Start with one move this week."
+  ]
+ },
+ {
+  "n": "012",
+  "slug": "rule_of_72",
+  "level": "LEVEL 02  |  THE MATH",
+  "hook": [
+   "YOUR MONEY",
+   "DOUBLES IN",
+   "185 YEARS."
+  ],
+  "rehook": "At 0.39%, that's the timeline. Change the rate and you change the timeline. This is the Rule of 72.",
+  "body": [
+   [
+    "72 ÷ your rate",
+    "= the years it takes your money to double. Approximate. No app needed."
+   ],
+   [
+    "0.39%",
+    "The average savings account. About 185 years to double."
+   ],
+   [
+    "4%",
+    "A top high-yield account. About 18 years to double."
+   ],
+   [
+    "7%",
+    "A common long-run stock assumption. About 10 years. Not promised. Markets fall too."
+   ],
+   [
+    "22%",
+    "Now flip it. A credit card at 22%. The balance can double in about 3.3 years."
+   ],
+   [
+    "Same math.",
+    "Your savings can compound. So can what you owe."
+   ]
+  ],
+  "peak": "Compounding has no loyalty. It works for whoever owns the rate.",
+  "close": [
+   "Send this to someone who'd want to see the math.",
+   "Save it. Run your own rates tonight."
+  ]
+ },
+ {
+  "n": "013",
+  "slug": "same_pay_different_retirement",
+  "level": "LEVEL 03  |  THE MATCH",
+  "hook": [
+   "SAME JOB.",
+   "SAME PAY.",
+   "DIFFERENT",
+   "RETIREMENTS."
+  ],
+  "rehook": "Both earn $60,000. The company matches up to 4%. Only one of them takes it.",
+  "body": [
+   [
+    "PERSON A",
+    "Contributes 0%. The company contributes $0."
+   ],
+   [
+    "PERSON B",
+    "Contributes 4%, $200 a month. The company adds $200 more."
+   ],
+   [
+    "$2,400 a year.",
+    "Same salary. That's the match B collects and A never sees."
+   ],
+   [
+    "About $244,000.",
+    "Invested for 30 years at 7%, the match alone could grow to that."
+   ],
+   [
+    "1 in 5.",
+    "Even among people earning $150,000 or more, about 1 in 5 miss the full match. (Vanguard, 2026)"
+   ],
+   [
+    "B never earned more.",
+    "B just claimed the pay that was already on the table."
+   ]
+  ],
+  "peak": "The match is not a bonus. It's pay you have to claim.",
+  "close": [
+   "Send this to someone with a workplace retirement plan.",
+   "Save it. Check your contribution rate Monday."
+  ]
+ },
+ {
+  "n": "014",
+  "slug": "one_percent_fee",
+  "level": "LEVEL 04  |  THE FEES",
+  "hook": [
+   "A SMALL FEE.",
+   "A $101,744",
+   "DIFFERENCE."
+  ],
+  "rehook": "$500 a month for 30 years. 7% a year before fees. Same market. Only the fee changes.",
+  "body": [
+   [
+    "$604,000",
+    "About that much. Fund A, with a 0.05% fee."
+   ],
+   [
+    "$502,000",
+    "About that much. Fund B, with a 1.00% fee."
+   ],
+   [
+    "$101,744",
+    "The gap. Taken quietly, a little every year, from everything you had."
+   ],
+   [
+    "79%",
+    "Of active large-cap U.S. funds trailed the S&P 500 in 2025. (S&P SPIVA)"
+   ],
+   [
+    "0.14%",
+    "What index equity ETFs averaged in fees in 2025. (ICI)"
+   ],
+   [
+    "YOUR AUDIT",
+    "Open every fund you own. Find the expense ratio. Write it down."
+   ]
+  ],
+  "peak": "You don't just lose the fee. You lose what it would have earned.",
+  "close": [
+   "Send this to someone investing for the long haul.",
+   "Save it. Audit your funds this weekend."
+  ]
+ },
+ {
+  "n": "015",
+  "slug": "six_rules_beyond_basics",
+  "level": "LEVEL 05  |  ADVANCED",
+  "hook": [
+   "6 MONEY RULES",
+   "BEYOND",
+   "THE BASICS."
+  ],
+  "rehook": "Saving is one skill. Knowing where each dollar belongs is another.",
+  "body": [
+   [
+    "01. Know the order.",
+    "Full employer match first. Then high-interest debt. Then everything else."
+   ],
+   [
+    "02. Roth IRA.",
+    "Pay tax now. Qualified withdrawals come out tax-free. 2027 limit: $7,500. Income limits apply."
+   ],
+   [
+    "03. HSA.",
+    "Eligible health plan required. Pre-tax in, tax-free growth, tax-free for medical costs. 2027: $4,500 single, $9,000 family."
+   ],
+   [
+    "04. T-bills.",
+    "Treasury interest is exempt from state and local income tax."
+   ],
+   [
+    "05. 401(k).",
+    "2027 limit: $25,500. Most people never get close. Raise your rate 1% a year."
+   ],
+   [
+    "06. Know the cost.",
+    "Check the expense ratio before you buy a fund. See Level 04."
+   ]
+  ],
+  "peak": "Wealth isn't secret knowledge. It's boring knowledge, learned early.",
+  "close": [
+   "Send this to the person you're building with.",
+   "Save it for your next money review."
+  ]
+ }
+]

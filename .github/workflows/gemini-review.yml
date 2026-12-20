@@ -1,0 +1,82 @@
+# Gemini review: Gemini watches and listens to a finished render on a release and grades it against the
+# NDCH house standard (lib/gemini-review.ts). Run it from Actions on the exact upload file.
+# Output: the report in the run summary, plus round-<N>.json/.md as an artifact to commit under reviews/<SLUG>/.
+# Needs the GEMINI_API_KEY repo secret (paid tier). Nothing is published or changed.
+name: Gemini review
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Release tag holding the render (e.g. express-NDCH_037_SAME_IRON)'
+        required: true
+      asset:
+        description: 'File name of the render on that release (exact upload file)'
+        required: true
+      title:
+        description: 'Title for the report (e.g. 031 SAME IRON)'
+        required: true
+      kind:
+        description: 'reel, short, freq, realms or long'
+        required: true
+        default: 'reel'
+      round:
+        description: 'Review round (1-3)'
+        required: true
+        default: '1'
+      previous:
+        description: 'Optional: path in the repo to last round''s JSON (reviews/<SLUG>/round-<N-1>.json)'
+        required: false
+        default: ''
+
+# Inputs reach shell through env, never as ${{ }} inside run: (no command injection).
+env:
+  IN_RELEASE: ${{ inputs.release }}
+  IN_ASSET: ${{ inputs.asset }}
+  IN_TITLE: ${{ inputs.title }}
+  IN_KIND: ${{ inputs.kind }}
+  IN_ROUND: ${{ inputs.round }}
+  IN_PREVIOUS: ${{ inputs.previous }}
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download the render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p review-in
+          gh release download "$IN_RELEASE" --pattern "$IN_ASSET" --dir review-in
+          ls -la review-in
+      - name: Review
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then echo "::error::GEMINI_API_KEY secret is missing. Add a paid-tier key under Settings > Secrets and variables > Actions."; exit 2; fi
+          set +e
+          PREV_ARGS=()
+          if [ -n "$IN_PREVIOUS" ]; then PREV_ARGS=(--prev "$IN_PREVIOUS"); fi
+          npx tsx scripts/gemini-review.ts "review-in/$IN_ASSET" --kind "$IN_KIND" --title "$IN_TITLE" --round "$IN_ROUND" --out review-out "${PREV_ARGS[@]}"
+          code=$?
+          set -e
+          cat review-out/round-*.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          if [ "$code" -eq 2 ]; then exit 2; fi
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gemini-review
+          path: review-out/
+          if-no-files-found: ignore
