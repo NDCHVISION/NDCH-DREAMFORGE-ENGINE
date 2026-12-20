@@ -45,6 +45,7 @@ import { validateCompiledReel } from '../reel-validation.ts';
 import { checkUniversalViewer } from '../lib/universal-viewer.ts';
 import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
 import { cameraProblems, directionProblems, postingNumberProblems } from '../lib/production-rules.ts';
+import { isStoryShape, recentShapes, shapeRotationProblems, storyShapeProblems, type ShapeHistoryEntry } from '../lib/story-shapes.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
 import { resolveWaivers as resolveReleaseGateWaivers } from '../lib/release-gate.ts';
@@ -367,6 +368,18 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
   // Posted number (docs/NUMBERING.md), from 037 on: engine 037 posts as 031.
   const posting = postingNumberProblems(seed.reel_id, (seed as { posting_number?: unknown }).posting_number);
   if (posting.length) throw new Error(`${source}: ${posting.join('; ')}`);
+  // Story shape (DIRECTION.md rule 39), from engine 043 on: a declared shape, a beat map that reads as it, and rotation.
+  const shapeSeed = seed as ExpressSeed & { story_shape?: unknown; beat_map?: unknown; dark_end_reason?: unknown; posting_number?: string };
+  const shapes = storyShapeProblems(shapeSeed);
+  if (shapes.length) throw new Error(`${source}: story shape: ${shapes.join('; ')}`);
+  if (isStoryShape(shapeSeed.story_shape) && typeof shapeSeed.posting_number === 'string') {
+    const history = (JSON.parse(readFileSync(join(ROOT, 'config', 'story-shapes', 'history.json'), 'utf8')) as { reels: ShapeHistoryEntry[] }).reels;
+    const others = seedPaths()
+      .map((p) => loadSeed(p) as { reel_id: string; posting_number?: string | null; story_shape?: unknown })
+      .filter((s) => s.reel_id !== seed.reel_id);
+    const rotation = shapeRotationProblems(shapeSeed.story_shape, recentShapes(shapeSeed.posting_number, history, others));
+    if (rotation.length) throw new Error(`${source}: story shape: ${rotation.join('; ')}`);
+  }
   resolveOpeningAudio(seed.opening_audio, `${source}: opening_audio`);
   resolveLoopSeamWaiver(seed.loop_seam_waiver, `${source}: loop_seam_waiver`);
   resolveReleaseGateWaivers(seed.release_gate_waiver, `${source}: release_gate_waiver`);
