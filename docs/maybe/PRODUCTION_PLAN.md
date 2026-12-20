@@ -25,3 +25,10 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [ ] Suno takes from `suno_prompt` (guqin and xun, no erhu), then the cinetic take shootout
 - [ ] Narration, express build, end card "DON'T NAME IT YET.", gemini-review, `release:gate`
 - [ ] Post kit: caption, hashtags, location tag Jiayuguan Pass, first comment
+
+## Progress
+
+- 2026-12-19: owner OK'd generation. Free lane first, so the Runway preflight (production rule 1) only has to cover what Runway makes.
+- Clip 4 (resolution): Wan take 1 (`free-ndch-043-maybe-clips`), cropped to 9:16, slowed 2.4x with motion interpolation to 24 fps (11.9 s for the 12 s slot), upscaled to 1080x1920. Smoke trails across the upper right as the dissolve needs; father and son turn their heads slightly, no drift. Preset `clip04.mp4`.
+- Clip 5 (close): Wan take 1, slowed 1.6x the same way to 7.9 s for the 8 s slot; locked, the farmer and horse walk away up the road, the ridge and tower match the hook frame. Preset `clip05.mp4`.
+- Clip 2 (build): not usable from the free lane after three tries. Take 1 turned "beacon tower" into a white lighthouse at 3 s (that wording is now out of the prompt); the camera-move retakes panned right and lost the farmer; the locked-camera retakes kept the frame but the dark horse backed out of frame left while the stallion trotted in place, so the "came back leading a stallion" beat breaks after 2 s. Takes on `free-ndch-043-maybe-clip02-r2` and `-r3`. Next: clip 2 on Runway (owner's call), then clips 1 and 3.

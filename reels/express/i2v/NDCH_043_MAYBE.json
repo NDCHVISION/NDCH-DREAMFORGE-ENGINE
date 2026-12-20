@@ -5,14 +5,14 @@
     "1": {
       "duration": 5,
       "model": "gen4.5",
-      "prompt": "Fast low tracking shot moving with the horse, already moving on the first frame: the black-brown horse lands from its leap through the broken gate and gallops hard left to right up the road toward the ridge, splinters and gold dust still spinning in the air behind it a beat after it passes; the camera eases to a stop as the horse shrinks toward the ridge, the ridge line and the beacon tower staying fixed in the upper right of the frame. The farmer in the left foreground stays completely still, only the edge of his jacket lifting in the wind. The dusk light stays low and gold. No new people or animals appear. No text.",
+      "prompt": "Fast low tracking shot moving with the horse, already moving on the first frame: the black-brown horse lands from its leap through the broken gate and gallops hard left to right up the road toward the ridge, splinters and gold dust still spinning in the air behind it a beat after it passes; the camera eases to a stop as the horse shrinks toward the ridge, the ridge line and the small square mud-brick watchtower staying fixed in the upper right of the frame. The farmer in the left foreground stays completely still, only the edge of his jacket lifting in the wind. The dusk light stays low and gold. No new people or animals appear. No text.",
       "image": "reels/express/stills/approved/NDCH_043_clip01.jpg"
     },
     "2": {
       "duration": 10,
       "model": "gen4.5",
       "free_lane": "video-wan (2 x 5 s)",
-      "prompt": "Slow push-in at one constant speed, already moving on the first frame, easing to rest only in the last second: the two horses trot left to right along the crest of the ridge, the pale stallion's mane still lifting after each stride, dust drifting behind their hooves in the blue morning light, the beacon tower fixed in the upper right. The farmer in the foreground does not move. Smooth, stable camera. No new people or animals appear. No text.",
+      "prompt": "Slow push-in at one constant speed, already moving on the first frame, easing to rest only in the last second: the two horses trot left to right along the crest of the ridge, the pale stallion's mane still lifting after each stride, dust drifting behind their hooves in the blue morning light, the small square mud-brick watchtower fixed on the right end of the ridge. The farmer in the foreground does not move. Smooth, stable camera. No new people or animals appear. No text.",
       "image": "reels/express/stills/approved/NDCH_043_clip02.jpg"
     },
     "3": {
