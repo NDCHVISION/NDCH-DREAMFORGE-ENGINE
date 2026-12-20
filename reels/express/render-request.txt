@@ -4,4 +4,4 @@ auto
 
 
 1,2,3
-render note: 037 MAYBE Runway pass, clips 1, 2 and 3 only (about 300 credits, owner OK 2026-12-20); clips 4 and 5 are free-lane presets (PR #571)
+render note: 037 MAYBE Runway pass, retry after top-up (2026-12-20 12:06 CT): clips 1, 2 and 3 only (about 300 credits; the first run stopped at the preflight with balance 5, nothing spent); clips 4 and 5 are free-lane presets (PR #571)
