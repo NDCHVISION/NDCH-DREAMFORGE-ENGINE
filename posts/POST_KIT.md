@@ -47,10 +47,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 13, 11:00 AM CT | Instagram | ARTIFACT 005 · ASCENT MOTION | draft |
 | Sun, Dec 13, 11:00 AM CT | TikTok | ARTIFACT 005 · ASCENT MOTION | draft |
 | Sun, Dec 13, 11:00 AM CT | Facebook | ARTIFACT 005 · ASCENT MOTION | draft |
-| Mon, Dec 14, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 14, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Tue, Dec 15, 7:00 AM CT | Instagram | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 7:00 AM CT | Facebook | ARTIFACT 006 · ASCENT | draft |
 | Tue, Dec 15, 7:00 AM CT | TikTok | ARTIFACT 006 · ASCENT | draft |
@@ -65,6 +61,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
+| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | undefined | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
@@ -2524,7 +2525,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | posted | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
-| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 14, 7:00 AM CT | Machu Picchu |
+| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Mon, Dec 21, 7:00 AM CT | Machu Picchu |
 | FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Dec 18, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Dec 21, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Dec 28, 7:00 AM CT | Lincoln Memorial |
@@ -3116,7 +3117,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Mon, Dec 14, 7:00 AM CT · Instagram: Mon, Dec 14, 7:00 AM CT · TikTok: Mon, Dec 14, 7:00 AM CT · Facebook: Mon, Dec 14, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT · undefined: Mon, Dec 21, 7:00 AM CT
 
 Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md.
 
