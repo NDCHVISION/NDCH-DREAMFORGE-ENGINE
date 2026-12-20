@@ -1,0 +1,254 @@
+{
+  "reel_id": "NDCH_043_MAYBE",
+  "posting_number": "037",
+  "episode_name": "MAYBE",
+  "status": "draft",
+  "source_concept": "Claude's concept for the first Hamlet-shape reel (DIRECTION.md rule 39), run by the owner through the Perplexity reel maker and Asta 6.3 on 2026-12-19, then tightened here. Source tale: Sai Weng's horse, Huainanzi chapter 18 (Western Han, 2nd century BCE), told straight (rule 38).",
+  "title_hook": "A farmer's only horse bolted north.",
+  "concept": "A farmer's horse bolts through a broken gate and is gone; the village calls it bad luck and the farmer only says maybe. It comes back leading a stallion from the steppe; good luck, says the village; maybe. His son rides the stallion and breaks his leg; bad luck; maybe. Then war takes every able young man and nine in ten never return, and the son with the broken leg stays home. The same ridge returns in every beat in a different light, and the farmer's face never tells you which way to feel. The close turns the question on the viewer and loops back to the gate.",
+  "theme": "You cannot judge an event while you are still inside it. The verdict belongs to time, not to the moment.",
+  "quote": "Don't name it yet.",
+  "core_metaphor": "One ridge seen in five lights: the land never changes, only the hour the village judges it in.",
+  "emotional_arc": "a loss the village names (-1) -> a windfall the village names (+1) -> an injury the village names (-1) -> the injury turns out to be a reprieve (+1, the reframe) -> suspended judgment handed to the viewer (0)",
+  "story_shape": "hamlet",
+  "beat_map": {
+    "hook": {
+      "fortune": -1,
+      "beat": "the only horse runs off; the village calls it bad luck"
+    },
+    "build": {
+      "fortune": 1,
+      "beat": "the horse returns with a stallion; the village calls it good luck",
+      "link": "but"
+    },
+    "pivot": {
+      "fortune": -1,
+      "beat": "the stallion throws the son and breaks his leg",
+      "link": "but"
+    },
+    "resolution": {
+      "fortune": 1,
+      "beat": "war takes the able men; the broken leg keeps the son home",
+      "link": "but",
+      "reframe": true
+    },
+    "mobius_close": {
+      "fortune": 0,
+      "beat": "the viewer is asked what they are still calling a loss",
+      "link": "therefore"
+    }
+  },
+  "music_mood": "cinematic",
+  "palette": {
+    "base": "#1A1A1A",
+    "accent": "#C6A94F",
+    "light": "#F5F2EB",
+    "peak": "#DC143C"
+  },
+  "caption_colors": {
+    "highlight": "#E9C46A",
+    "peak": "#E9C46A"
+  },
+  "character": "The farmer: a northern Chinese man in his sixties, weathered skin with real texture, grey beard, plain undyed hemp tunic and trousers, straw sandals; his face stays unreadable in every shot, never a smile, never a knowing look. The son: about twenty, same family features, short dark hair tied back, the same hemp clothes. The dark horse: black-brown with one white sock on the near hind leg. The stallion: a large pale dun steppe horse with a dark mane. Same faces and horses in every shot they appear in. Period dress only, no modern objects.",
+  "recurring_element": "the same ridge line above the farm, seen in a new light in every beat (dusk, blue morning, hard noon, torchlit night, dawn), and the pen gate: broken in the hook, mended in the close",
+  "material": "A dry northern frontier valley: loess earth, a wooden pen with a lashed timber gate, a rammed-earth farmhouse with a low doorway, one long ridge line on the horizon. No fortress, walls or towers in frame (the tale is far older than any that stands today). Grade: shadows toward #1A1A1A, dust and firelight gold #C6A94F, morning haze bone #F5F2EB, crimson #DC143C only on the thin dusk sky edge in the hook and the flash of the fall. Fine film grain, large-format look. Never warm saturated sunset grading.",
+  "opening_audio": {
+    "mode": "immediate",
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "prompt": "Hooves thundering hard on dry earth, a wooden gate cracking and swinging open, a horse snorting as it gallops away into wind. Realistic, close, no music, no voice.",
+      "duration_seconds": 5,
+      "gain_db": -9,
+      "fade_out_seconds": 2.5
+    }
+  },
+  "primary_prompt": "A photoreal 9:16 film of an old Chinese parable on a dry northern frontier: a farmer in his sixties in plain undyed hemp, his son about twenty, a dark horse with one white hind sock and a pale dun steppe stallion, a wooden pen gate, a rammed-earth farmhouse and one long ridge line that returns in every shot in a different light. Large-format film look, fine grain, shadows near #1A1A1A, gold #C6A94F dust and firelight, bone #F5F2EB haze. Period dress, no modern objects, no fortress. Hands never the subject. No readable text.",
+  "segments": {
+    "hook": {
+      "text": "A farmer's only horse bolted north. The village said: bad luck. The farmer said: maybe.",
+      "visual": "Fast low tracking shot, already moving on the first frame: the dark horse bursts through the broken pen gate at dusk, splinters still spinning in the air a beat after it passes, and gallops toward the ridge, dust hanging gold in low side light from the setting sun, a thin crimson edge on the sky; the camera eases to a stop as the horse crests the ridge. The farmer stands still in the near foreground, face unreadable. No lettering."
+    },
+    "build": {
+      "text": "Months later, the horse came back leading a stallion from the steppe. The village said: good luck. The farmer said: maybe.",
+      "visual": "Slow push-in, easing in on the same ridge in blue morning haze, soft cold light from the east: the dark horse comes over the crest leading a huge pale dun stallion, its dark mane still whipping after it stops; the push-in settles on the farmer's face in the haze, no smile. No lettering."
+    },
+    "pivot": {
+      "text": "The farmer's son rode the stallion, fell, and broke his leg. Bad luck. Maybe.",
+      "visual": "Handheld follow at hip height in hard noon light with short black shadows: the son draws back his weight before he swings up onto the pale stallion, the stallion rears, a whip-pan follows him off its back, and the dust keeps drifting over him a beat after he lands on the dry earth, face turned away from the lens. No blood. No lettering."
+    },
+    "resolution": {
+      "text": "But war came. Every able young man was sent to fight, and nine in ten never came back. The farmer's son, with his broken leg, stayed home.",
+      "visual": "Slow crane rise at night that eases out and comes to rest: a long column of young men with bows and spears marches past the farm in torchlight, smoke trailing from the torches, the ridge black behind them; the rise settles on the low doorway of the farmhouse, lit by firelight from inside, where the son sits with his leg splinted and the farmer sits beside him, neither speaking. No gore. No lettering."
+    },
+    "mobius_close": {
+      "text": "Don't name it yet. The story isn't done. What are you still calling a loss...",
+      "visual": "Locked camera, the reel's one held shot, framed to match the hook: at dawn, cold blue-gold light low over the ridge, the farmer leads the dark horse out through the mended pen gate toward the ridge, the horse's tail still swaying after it stops at the gate, then both walk on and settle small against the ridge line where the hook began. No lettering."
+    }
+  },
+  "narration_timing": "anchored",
+  "section_boundaries": [
+    0,
+    5,
+    15,
+    25,
+    37,
+    45
+  ],
+  "transitions": [
+    {
+      "from": "hook",
+      "to": "build",
+      "strategy": "Match cut on the ridge",
+      "how": "The ridge holds its place in frame while dusk dissolves to blue morning: the same land, a new verdict."
+    },
+    {
+      "from": "build",
+      "to": "pivot",
+      "strategy": "Follow the motion",
+      "how": "The stallion's rear carries the frame straight into the fall."
+    },
+    {
+      "from": "pivot",
+      "to": "resolution",
+      "strategy": "Texture match",
+      "how": "The settling dust over the son becomes torch smoke over the marching column."
+    },
+    {
+      "from": "resolution",
+      "to": "mobius_close",
+      "strategy": "Hard cut on a beat",
+      "how": "Cut exactly on 'Don't', from firelight to dawn."
+    },
+    {
+      "from": "mobius_close",
+      "to": "hook (loop)",
+      "strategy": "Shape and light match",
+      "how": "Horse and ridge line up with the hook frame. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.'"
+    }
+  ],
+  "clip_transitions": [
+    {
+      "after_clip": 1,
+      "type": "dissolve",
+      "seconds": 0.8,
+      "note": "match cut on the ridge: dusk dissolves to blue morning"
+    },
+    {
+      "after_clip": 2,
+      "type": "slide_down",
+      "seconds": 0.3,
+      "note": "follow the motion: the stallion's rear throws the frame into the fall"
+    },
+    {
+      "after_clip": 3,
+      "type": "dissolve",
+      "seconds": 0.6,
+      "note": "texture match: dust becomes torch smoke"
+    },
+    {
+      "after_clip": 4,
+      "type": "cut",
+      "note": "hard cut on 'Don't', firelight to dawn"
+    }
+  ],
+  "voice_holds": [
+    {
+      "before": "The farmer said: maybe",
+      "pause_seconds": 0.4,
+      "tempo": 0.95
+    },
+    {
+      "before": "But war came",
+      "pause_seconds": 0.6,
+      "tempo": 0.94
+    },
+    {
+      "before": "The farmer's son, with his broken leg",
+      "pause_seconds": 0.5,
+      "tempo": 0.94
+    },
+    {
+      "before": "Don't name it yet",
+      "pause_seconds": 0.5,
+      "tempo": 0.95
+    }
+  ],
+  "loop_audio": "seamless",
+  "end_tail_secs": 1.5,
+  "end_card": {
+    "line": "DON'T NAME IT YET."
+  },
+  "caption_backing": "contact_shadow",
+  "finish": {
+    "subtitle_layout": "readable",
+    "output": "1080x1920",
+    "loudness_lufs": -14
+  },
+  "suno_prompt": {
+    "title": "MAYBE - The Ridge",
+    "style": "Dark cinematic instrumental, 60 BPM, D minor. Opens immediately on a low struck frame drum and a deep sustained drone, no intro build. Around 0:05 a single low xun (ancient clay vessel flute) phrase, breathy and plain, over the drone and wind. Around 0:15 a sharp guqin pluck on the fall, then sparse plucked notes that leave long silences. Around 0:25 a slow, heavy hand drum pulse like a marching column, low and steady, the drone darkening. Around 0:37 everything drops to the drone and one unresolved guqin note that hangs, so it loops into the opening drum. Ancient, plain, grounded, restrained, never ornamental.",
+    "exclude": "vocals, choir, humming, erhu, pipa, gong, piano, strings swell, synth pad, electric guitar, trap drums, wind chimes, pentatonic cliché melody",
+    "instrumental": true
+  },
+  "distinct_from": {
+    "reel": "NDCH_042_SOUNDING (036), NDCH_041_BACKWASH (035), NDCH_039_HEARTWOOD (033)",
+    "how": "The first hamlet-shape reel: every earlier reel from 023 to 036 rises (10 of 14 were man_in_hole). The first told parable in the main series and the first period setting. 036 SOUNDING closed on 'Take the next step', so MAYBE's close avoids that phrase. No reel has used a horse, a ridge, guqin or xun."
+  },
+  "universal_viewer_check": {
+    "test": "Could someone who knows nothing about the creator say every line about their own life?",
+    "entry_points": [
+      "Someone a week after a layoff, rejection or breakup who is calling it the end.",
+      "Someone celebrating a win they are sure settles everything.",
+      "An athlete sidelined by an injury.",
+      "A founder whose deal just fell through."
+    ],
+    "made_to_be_sent": "The friend who is sure this setback ruined everything.",
+    "changes_for_this_law": "A 2,000-year-old folk tale with no creator in it; every line names who acts (rule 38) and the close speaks only to the viewer."
+  },
+  "highlight_words": [
+    "maybe",
+    "loss"
+  ],
+  "peak_words": [
+    "broke",
+    "war"
+  ],
+  "caption": "037 | MAYBE\n\nDon't name it yet.\n\nThe village judged every chapter. The farmer waited for the end.\n\nWhat are you still calling a loss?",
+  "hashtags": [
+    "#NDCH",
+    "#NVSSeries",
+    "#Stoicism",
+    "#Perspective",
+    "#Philosophy",
+    "#AncientWisdom",
+    "#Mindset",
+    "#Resilience"
+  ],
+  "location_tag": "Jiayuguan Pass",
+  "amea_review": {
+    "disciplines": [
+      "philosopher",
+      "folklorist",
+      "screenwriter",
+      "director and cinematographer",
+      "sound designer",
+      "retention strategist",
+      "brand keeper"
+    ],
+    "brief": "037 as the first hamlet reel (rule 39), from the farmer parable, after the owner's Perplexity and Asta pass.",
+    "underlying_aim": "Someone in the middle of a setback stops on the bolting horse, recognises their own verdict in the village's, and sends it to the friend who is sure it is over.",
+    "strongest_objection": "The Chinese farmer story is widely retold; a viewer may think they know it.",
+    "fix": "It is told in its original form (the war and the nine in ten come from Huainanzi, and most retellings drop them), the farmer never explains himself, and the close turns it on the viewer. The loop makes the question repeat.",
+    "changes_from_the_perplexity_pass": [
+      "Close no longer says 'Take the next step' (036 SOUNDING's close line, back to back).",
+      "War beat made faithful to Huainanzi: the frontier men were sent to fight and nine in ten died.",
+      "Fortress removed from the picture: Jiayuguan (built 1372) is centuries younger than the tale; it stays as the location tag only.",
+      "Erhu dropped from the music for xun and guqin, which are old enough for the tale.",
+      "Caption opens '037 | MAYBE' per the post format; hashtags in house style.",
+      "ElevenLabs voice ids, CapCut subtitle styling, Kling settings and posting times dropped: the hub's voice, caption law, clip lanes and posting-time rule decide those."
+    ]
+  },
+  "stills_and_motion": {
+    "note": "DRAFT, nothing generated. Still and motion prompts come for the owner's review before any credits or free-lane runs."
+  }
+}
