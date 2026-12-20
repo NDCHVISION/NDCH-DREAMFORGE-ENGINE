@@ -65,7 +65,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Mon, Dec 21, 7:00 AM CT | undefined | FREQ 005 · I PRIORITIZE MYSELF | draft |
+| Mon, Dec 21, 7:00 AM CT | X | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
@@ -3117,7 +3117,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT · undefined: Mon, Dec 21, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT · X: Mon, Dec 21, 7:00 AM CT
 
 Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md.
 
@@ -3241,6 +3241,32 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 What's one thing you're putting first for yourself this week? Say it here. 👑
+```
+
+### X
+
+**Post text**
+
+```text
+I prioritize myself. 👑
+
+Putting yourself first is how you keep showing up for everyone else.
+
+NDCH FREQ 005. Headphones on: 9 Hz binaural. Full track on YouTube: search NDCH FREQ 005.
+
+#NDCH #NDCHFREQ #affirmations #selfworth
+```
+
+**Video**
+
+```text
+short (0:58; X allows up to 2:20 without Premium)
+```
+
+**First reply**
+
+```text
+What's one thing you're putting first for yourself this week? 👑
 ```
 
 ### Alt text

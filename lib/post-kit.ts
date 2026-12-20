@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { resolveBinaural, validateBinaural, type TrackBinaural } from './binaural.ts';
 import { describe, lintCopy } from './copy-lint.ts';
 
-export const PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook', 'linkedin'] as const;
+export const PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook', 'linkedin', 'x'] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
 /** Field order per platform, with labels and hard limits where the platform has one. */
@@ -37,11 +37,16 @@ export const FIELDS: Record<Platform, { key: string; label: string; required: bo
     { key: 'title', label: 'Video title', required: true },
     { key: 'post', label: 'Post text', required: true, max: 3000 },
   ],
+  x: [
+    { key: 'text', label: 'Post text', required: true, max: 280 },
+    { key: 'video', label: 'Video', required: false },
+    { key: 'first_reply', label: 'First reply', required: false },
+  ],
 };
 
 /** Hashtag caps we hold ourselves to (Instagram allows at most 5; TikTok captions carry none). */
 // TikTok carries hashtags too (the creator's rule: hashtags wherever the platform allows, for reach), as a last line.
-export const MAX_HASHTAGS: Partial<Record<Platform, number>> = { instagram: 5, tiktok: 5, facebook: 3, linkedin: 3 };
+export const MAX_HASHTAGS: Partial<Record<Platform, number>> = { instagram: 5, tiktok: 5, facebook: 3, linkedin: 3, x: 4 };
 
 
 /**
@@ -101,7 +106,7 @@ export interface ReelPost {
 export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.series === 'realms' ? `REALMS ${p.posting}` : p.series === 'artifact' ? `ARTIFACT ${p.posting}` : p.posting);
 /** FREQ posts to YouTube and Instagram for now; REALMS also cuts for TikTok and Facebook; LinkedIn is optional for both. */
 const REQUIRED: Record<'reel' | 'freq' | 'realms' | 'artifact', readonly Platform[]> = {
-  reel: PLATFORMS,
+  reel: PLATFORMS.filter((p) => p !== 'x'),
   freq: ['youtube', 'instagram'],
   realms: ['youtube', 'instagram', 'tiktok', 'facebook'],
   /** Art posts (internal series 'artifact'): stills or carousels; the posting number is an internal id, never posted. */
@@ -438,7 +443,7 @@ function fmtWhen(iso: string): string {
   return d.toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT';
 }
 
-const LABEL: Record<Platform, string> = { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', linkedin: 'LinkedIn' };
+const LABEL: Record<Platform, string> = { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X' };
 
 /** Markdown for one reel, optionally one platform. Text sits in fenced blocks so it copies exactly. */
 export function renderPost(p: ReelPost, only?: Platform): string {
