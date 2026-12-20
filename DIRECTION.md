@@ -238,3 +238,11 @@ its plan. Enforced in `lib/story-shapes.ts`, checked by `scripts/express-build.t
 5. **Start in the viewer's life, end above the hook.** Dark-ending shapes give `dark_end_reason`.
 
 Run `npm run story:shapes` to see every reel's shape and which shapes are open next.
+
+## Rule 40: a second check on everything that ships
+
+Owner asked 2026-12-19. Before a finished workbook, printable, document or cover goes to print, an upload
+or a listing, Claude double-checks it in the owner's ChatGPT project "NDCH Publication Quality Inspection
+Instructions" (links and steps in `docs/SECOND_CHECK_GPT.md`). Claude's own gates run first; the GPT is a
+second opinion. Claude triages every finding against the real files (fixed, or rejected with the rule or
+approval that overrides it) and reports the round to the owner. Videos keep rule 36 (`gemini-review`).
