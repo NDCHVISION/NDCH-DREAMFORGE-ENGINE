@@ -50,7 +50,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 
 ## 5. Keep out of this public repo
 
-- **The B line** (books and printables). Its files, names and listings live in the private repo `NDCHVISION/SIDEHUSTLE-ENGINE`. See `docs/LIBRARY.md`. Call it "the B line" here.
+- **The B line** (books and printables). Its files, names and listings live in the private repo `NDCHVISION/NDCH-B-LINE`. See `docs/LIBRARY.md`. Call it "the B line" here.
 - **The owner's medical identity.** NDCH is kept separate from it; keep medical imagery and credentials out of NDCH work.
 - **How the automation works**, on anything public-facing (site, captions, bios).
 - **Mixamo files** stay in the yt-freq channel's files (`freq/mixamo/` there), never here.
