@@ -1,8 +1,7 @@
-reels/express/seeds/NDCH_042_SOUNDING.json
+reels/express/drafts/NDCH_043_MAYBE.json
 auto
 
 
 
-1,5
-partial_budget=1
-render note: 036 SOUNDING Runway pass, clips 1 and 5 only (about 180 credits); clip 3 is a preset with code rings, clips 2 and 4 come from the free lane next
+1,2,3
+render note: 037 MAYBE Runway pass, clips 1, 2 and 3 only (about 300 credits, owner OK 2026-12-20); clips 4 and 5 are free-lane presets (PR #571)
