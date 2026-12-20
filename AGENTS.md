@@ -23,7 +23,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 | Area | File |
 | --- | --- |
-| Reel direction, numbered rules 4 to 38 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer) | `DIRECTION.md` |
+| Reel direction, numbered rules 4 to 41 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
@@ -31,6 +31,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Post copy for every platform, scheduling, hashtags, location tags | `posts/README.md` (source of truth) |
 | Covers | `docs/COVER_SPEC.md`, `docs/covers/`, `assets/covers/README.md` and the series READMEs under it |
 | Out of Runway credits, free routes | `docs/OUT_OF_CREDITS.md`, `free-gen/` |
+| One broken beat in a finished cut (pickups, rule 41) | `docs/PICKUP_LANE.md`, `npm run pickup` |
 | The reasoning standard for any model writing a reel | `docs/AMEA_v2.md` (DIRECTION.md rule 34) |
 | Skills (Gemini review, hook-lab, cinetic, code-3d-inserts, cpp-3d-styles, and more) | `.claude/skills/` |
 
