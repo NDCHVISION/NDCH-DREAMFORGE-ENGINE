@@ -4,6 +4,8 @@ Why NDCH isn't growing yet, what to change, and how to measure it. Built from ea
 
 Off-site distribution (Reddit, Pinterest, streaming, Quora) is planned in `docs/OFFSITE_DISTRIBUTION.md`; canonical channel links live in `posts/CHANNEL_LINKS.md`.
 
+X (@ndch_vision) has its own rules in `docs/X_PLAYBOOK.md` (Dec 19, 2026).
+
 Posting rhythm, spacing between cuts of the same piece and the weekly trend check are hard rules in `docs/CADENCE_AND_TREND_RULES.md` (Dec 10, 2026).
 
 ## Where we are (28 days, Nov 1 to 28, 2026)
