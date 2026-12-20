@@ -1,0 +1,72 @@
+# Instructions for any AI assistant working in this repo
+
+This file is for Codex, Cursor, Copilot, Gemini, ChatGPT, Claude, Claude Duet, Dot and any other assistant. It is a map, not the rulebook: the rules live in the files it points to, and those files win if anything here disagrees.
+
+This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FREQ, REALMS, MOTICLIPS, THE RECALL and art post, and holds their post copy, covers, music records and lessons.
+
+## 1. Before you suggest or start anything
+
+- **Check it isn't already done.** Read the relevant plan, log or post kit first (`posts/`, `freq/CALENDAR.md`, `docs/moticlips/RELEASE_PLAN.md`, `docs/PIPELINE_CHANGELOG.md`, the series' own folder). Don't propose work that has already shipped.
+- **Facts come from files, never memory.** Style ids, numbering, durations, voices and schedules are read from the hub (`engine/viral-reel-engine.json`, `docs/NUMBERING.md`, `docs/EXPRESS.md`, `posts/`).
+- **Two numbers per reel.** The posted number (public) and the engine number (file names, `reel_id`) differ. `docs/NUMBERING.md` maps them. Say the posted number to the owner.
+
+## 2. How changes land
+
+- **`main` changes only by pull request.** Another session reviews; the owner merges. Never push to `main`.
+- **Before every PR:** run the `hub-verify` skill (`.claude/skills/hub-verify/SKILL.md`): `npm test`, `npm run typecheck`, `npm run lint`, the secrets grep, and the diff check. Paste its report in the PR.
+- **Never commit an MP4 or WAV over 50 MB.** Finished renders go on GitHub releases (e.g. `realms-<NNN>`).
+- **Never commit a key.** Secrets live in `.env` (git-ignored) and repo secrets. This repo is public.
+- **Mark steps done** in the plan you worked from, with the date and proof (commit, release tag, live link), in the same PR.
+- **Lessons become rules.** What a reel taught goes into `docs/LESSONS_*.md` and, if it should bind later work, into `DIRECTION.md` with a number and a test where possible.
+
+## 3. The rulebook (read before working on that area)
+
+| Area | File |
+| --- | --- |
+| Reel direction, numbered rules 4 to 38 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer) | `DIRECTION.md` |
+| Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
+| Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
+| Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
+| FREQ and REALMS | `FREQ_AUDIO.md`, `FREQ_COVERS.md`, `CIRCUIT_QUALITY.md`, `freq/`, `realms/` |
+| Post copy for every platform, scheduling, hashtags, location tags | `posts/README.md` (source of truth) |
+| Covers | `docs/COVER_SPEC.md`, `docs/covers/`, `assets/covers/README.md` and the series READMEs under it |
+| Out of Runway credits, free routes | `docs/OUT_OF_CREDITS.md`, `free-gen/` |
+| The reasoning standard for any model writing a reel | `docs/AMEA_v2.md` (DIRECTION.md rule 34) |
+| Skills (Gemini review, hook-lab, cinetic, code-3d-inserts, cpp-3d-styles, and more) | `.claude/skills/` |
+
+## 4. Owner rules that apply everywhere
+
+These hold for every NDCH-family output. Most are enforced in code; don't weaken a check to get something through. Fix the work instead.
+
+- **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why.
+- **Renders:** H.264 1080p at 10 Mbps+ (or CRF 18 or lower), audio -14 ±1 LUFS, true peak -1 dBTP or lower. Reels open on the strongest moment from frame one and loop the last frame into the first.
+- **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
+- **Every post** gets hashtags where the platform allows, a landmark location tag, and its first comment within a minute of going live. Clips say where the full version is on YouTube, with the link.
+- **Every cover and thumbnail carries the NDCH logo.** No exceptions, on every channel.
+- **Every video file uploaded to YouTube gets a descriptive file name** (e.g. `031_SAME_IRON_ndch_reel.mp4`), never an id or `final_v2.mp4`.
+- **On screen:** diverse casting; people move with purpose (walking, running, training), never dancing or soft poses (rule 5).
+- **Schedule early, never day-of.** See `posts/README.md`.
+- **Ask before you spend.** Runway, paid generations and posting need the owner's yes. Reversible creative choices don't: make the best call and state it in one line.
+
+## 5. Keep out of this public repo
+
+- **The B line** (books and printables). Its files, names and listings live in the private repo `NDCHVISION/SIDEHUSTLE-ENGINE`. See `docs/LIBRARY.md`. Call it "the B line" here.
+- **The owner's medical identity.** NDCH is kept separate from it; keep medical imagery and credentials out of NDCH work.
+- **How the automation works**, on anything public-facing (site, captions, bios).
+- **Mixamo files** stay in the yt-freq channel's files (`freq/mixamo/` there), never here.
+- **No scrapers.** The hub's no-scrapers rule protects the brand accounts.
+
+## 6. Commands
+
+```bash
+npm ci                 # install
+npm test               # unit tests (about 70 s)
+npm run typecheck
+npm run lint
+npm run copy:lint      # wording rules on post copy
+npm run posts -- 031   # pull up one reel's copy on every platform
+npm run release:gate   # final-file checks before a reel is released
+npm run review:gemini  # Gemini watches and grades a render (rule 36)
+```
+
+Node 20+, `ffmpeg` and `ffprobe` on PATH. Setup and env vars: `README.md`.
