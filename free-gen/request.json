@@ -1,22 +1,33 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-043-maybe-clips",
+  "note": "037 MAYBE (engine NDCH_043): clips 2, 4 and 5 on the free lane (Wan 2.2 I2V), approved motion prompts from reels/express/i2v/NDCH_043_MAYBE.json after the edit-flow pass. Owner OK'd generation 2026-12-19. Each take is 5 s at 16 fps: upscale, frame-interpolate, then slow to its slot before it becomes a preset.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "ndch_043_maybe_clip02",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "takes": 1,
+      "image": "reels/express/stills/approved/NDCH_043_clip02.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Slow push-in at one constant speed, already moving on the first frame, easing to rest only in the last second: the two horses trot left to right along the crest of the ridge, the pale stallion's mane still lifting after each stride, dust drifting behind their hooves in the blue morning light, the beacon tower fixed in the upper right. The farmer in the foreground does not move. Smooth, stable camera. No new people or animals appear. No text.",
+      "negative": "dancing, posing, warping, morphing, melting, extra people, extra animals, extra limbs, text, watermark, blur, flicker"
     },
     {
-      "name": "ascent_04_climber",
+      "name": "ndch_043_maybe_clip04",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "takes": 1,
+      "image": "reels/express/stills/approved/NDCH_043_clip04.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Slow crane move that eases down and comes to rest on the doorway, already moving on the first frame: the torchlit column keeps marching up the road toward the ridge at a slow steady pace, torch flames flickering and smoke trailing across the upper right of the frame; the farmer and his son sit still on the threshold, only the firelight moving on their faces. No one comes near the doorway. No gore. No new people or animals appear. No text.",
+      "negative": "dancing, posing, warping, morphing, melting, extra people, extra animals, extra limbs, text, watermark, blur, flicker"
+    },
+    {
+      "name": "ndch_043_maybe_clip05",
+      "engine": "video-wan",
+      "takes": 1,
+      "image": "reels/express/stills/approved/NDCH_043_clip05.jpg",
+      "seconds": 5.0,
+      "prompt": "Locked camera, no camera movement, the reel's one held shot: the farmer leads the black-brown horse at a steady walk up the road toward the ridge, the horse's tail still swaying, both growing smaller; the dawn light slowly warms on the ridge and a little dust settles behind them. No new people or animals appear. No text.",
+      "negative": "dancing, posing, warping, morphing, melting, extra people, extra animals, extra limbs, text, watermark, blur, flicker"
     }
   ]
 }
