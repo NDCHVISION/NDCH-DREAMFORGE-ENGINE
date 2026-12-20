@@ -1,11 +1,11 @@
 # FREQ 005 rebuild checkpoint
 
-Status: **blocked before frame 0**. No new render, upload, schedule, or release QC is claimed. The original plates and WAV are no longer available.
+Status: **six animation assets recovered; picture preflight started; AAC still pending**. The assets are staged locally and excluded from Git. The tracker now loads to READY with the original 280.64-second picture timeline. The original plates and WAV are gone. No new release QC, upload or schedule is claimed.
 
 ## Verified
 
 - Work on `claude/freq-005-machu`. Tracker sources are unchanged from `380289b9a91dccedc73a345831fd33f79e026dec`. On the current branch, `tracker/build.sh` rebuilt `machu.html` with SHA-256 `6b34149b7998e044fd9d3f3db0632e598a2fc0bfbb9e4804c0f33cb20b3d6e67`, matching the prior receipt. The prior receipt is not proof of a new gate pass.
-- The local browser reached the engine's asset loader. All six requests to `glb/david_{walk,run,sprint,stairs,idle,box_idle}.glb` returned 404, so `READY` never became true. These particular Mixamo exports were deliberately kept out of Git. Do not substitute a different rig or bypass BODYHITS.
+- All six `glb/david_{walk,run,sprint,stairs,idle,box_idle}.glb` files were supplied by the owner. Their GLB headers, embedded animation and skin data, and local load were verified. Keep these originals private. The gate is being tested using the 380289b version with BODYHITS, the committed beat grid, and the original render query (FX and punch disabled).
 - No exact `FREQ_005_I_PRIORITIZE_MYSELF_full_4m40_1080p.mp4` found in the checked FREQ branches, documented PRs, or available release assets. The checked-in FLAC matches the raw source named by the song map, not the requested mixed master. Need the exact MP4 link or file.
 - The generated tracker page also needs `env_song.json`. The committed `prep/env.json` is a different 30 fps schema; it cannot be copied as the final render input. Use the original tracker envelope if found. Otherwise reconstruct the low/high 24 fps envelope with the sibling FREQ 004 `mkenv.py` algorithm, using the recovered master and FREQ 005's `prep/songmap.json` (`duration` to `dur`, `beats` to `beats`, `downbeats` to `down`; preserve the original 280.64-second picture timeline). Record envelope provenance.
 
