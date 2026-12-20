@@ -49,9 +49,9 @@
     "highlight": "#E9C46A",
     "peak": "#E9C46A"
   },
-  "character": "The farmer: a northern Chinese man in his sixties, weathered skin with real texture, grey beard, plain undyed hemp tunic and trousers, straw sandals; his face stays unreadable in every shot, never a smile, never a knowing look. The son: about twenty, same family features, short dark hair tied back, the same hemp clothes. The dark horse: black-brown with one white sock on the near hind leg. The stallion: a large pale dun steppe horse with a dark mane. Same faces and horses in every shot they appear in. Period dress only, no modern objects.",
+  "character": "The farmer: a northern Chinese man in his sixties, weathered skin with real texture, grey beard, a plain cloth head-wrap over a topknot, a short undyed hemp jacket closed right over left with a cord belt, hemp trousers, cloth leggings and straw sandals; his face stays unreadable in every shot, never a smile, never a knowing look. The son: about twenty, same family features, no beard, the same head-wrap and hemp clothes. The dark horse: a stocky black-brown northern horse, large head, short strong legs, one white sock on the near hind leg. The stallion: a larger pale dun steppe horse with a dark dorsal stripe, dark lower legs, a long dark mane and tail, unshod and unbridled. Same faces and horses in every shot they appear in. Period dress only (no wide-sleeved robes, no opera or wuxia costume, no conical hats), no modern objects.",
   "recurring_element": "the same ridge line above the farm, seen in a new light in every beat (dusk, blue morning, hard noon, torchlit night, dawn), and the pen gate: broken in the hook, mended in the close",
-  "material": "A dry northern frontier valley: loess earth, a wooden pen with a lashed timber gate, a rammed-earth farmhouse with a low doorway, one long ridge line on the horizon. No fortress, walls or towers in frame (the tale is far older than any that stands today). Grade: shadows toward #1A1A1A, dust and firelight gold #C6A94F, morning haze bone #F5F2EB, crimson #DC143C only on the thin dusk sky edge in the hook and the flash of the fall. Fine film grain, large-format look. Never warm saturated sunset grading.",
+  "material": "A small oasis farm on the Hexi Corridor frontier (docs/maybe/REFERENCE.md): a rammed-earth farmhouse with a low doorway, a wooden pen with a lashed timber gate, tall poplars, small irrigated green plots, then grey-brown Gobi gravel rising to one long bare brown ridge, the snow-capped Qilian mountains far behind it, and a small ruined rammed-earth Han beacon tower at the far end of the ridge. No fortress, no Great Wall, no lanterns. Grade: shadows toward #1A1A1A, dust and firelight gold #C6A94F, morning haze bone #F5F2EB, crimson #DC143C only on the thin dusk sky edge in the hook and the flash of the fall. Fine film grain, large-format look. Never warm saturated sunset grading.",
   "opening_audio": {
     "mode": "immediate",
     "music_fade_in_seconds": 0.2,
@@ -78,7 +78,7 @@
     },
     "resolution": {
       "text": "But war came. Every able young man was sent to fight, and nine in ten never came back. The farmer's son, with his broken leg, stayed home.",
-      "visual": "Slow crane rise at night that eases out and comes to rest: a long column of young men with bows and spears marches past the farm in torchlight, smoke trailing from the torches, the ridge black behind them; the rise settles on the low doorway of the farmhouse, lit by firelight from inside, where the son sits with his leg splinted and the farmer sits beside him, neither speaking. No gore. No lettering."
+      "visual": "Slow crane move at night that eases down and comes to rest: a long column of young men with bows and spears marches past the farm in torchlight, smoke trailing from the torches, the ridge black behind them; the rise settles on the low doorway of the farmhouse, lit by firelight from inside, where the son sits with his leg splinted and the farmer sits beside him, neither speaking. No gore. No lettering."
     },
     "mobius_close": {
       "text": "Don't name it yet. The story isn't done. What are you still calling a loss...",
@@ -249,6 +249,6 @@
     ]
   },
   "stills_and_motion": {
-    "note": "DRAFT, nothing generated. Still and motion prompts come for the owner's review before any credits or free-lane runs."
+    "note": "Stills approved by Claude's review and made in ChatGPT (project NDCH _IMAGE_AESTHETIC, chat 'Master Plate Generation', 2026-12-19), one chat for continuity. Refs: reels/express/stills/refs/NDCH_043_{master,farmer,son,horses}.jpg. Clip stills: reels/express/stills/approved/NDCH_043_clip01-05.jpg. Motion prompts: reels/express/i2v/NDCH_043_MAYBE.json, awaiting the owner's approval. Recommended route: Runway gen4.5 for clips 1 and 3 (fast gallop and the fall, where Wan breaks), Wan 2.2 free lane for 2, 4 and 5 (slow, simple motion), about 180 Runway credits; all-Runway is about 540."
   }
 }

@@ -1,0 +1,39 @@
+{
+  "reel_id": "NDCH_043_MAYBE",
+  "status": "draft: motion prompts await the owner's approval; nothing generated",
+  "clips": {
+    "1": {
+      "duration": 5,
+      "model": "gen4.5",
+      "prompt": "Fast low tracking shot moving with the horse, already moving on the first frame: the black-brown horse lands from its leap through the broken gate and gallops hard up the road toward the ridge, splinters and gold dust still spinning in the air behind it a beat after it passes; the camera eases to a stop as the horse shrinks toward the ridge. The farmer in the left foreground stays completely still, only the edge of his jacket lifting in the wind. The dusk light stays low and gold. No new people or animals appear. No text.",
+      "image": "reels/express/stills/approved/NDCH_043_clip01.jpg"
+    },
+    "2": {
+      "duration": 10,
+      "model": "gen4.5",
+      "free_lane": "video-wan (2 x 5 s)",
+      "prompt": "Slow push-in that eases in and settles, already moving on the first frame: the two horses trot along the crest of the ridge, the pale stallion's mane still lifting after each stride, dust drifting behind their hooves in the blue morning light. The farmer in the foreground does not move. Smooth, stable camera. No new people or animals appear. No text.",
+      "image": "reels/express/stills/approved/NDCH_043_clip02.jpg"
+    },
+    "3": {
+      "duration": 10,
+      "model": "gen4.5",
+      "prompt": "Handheld follow at hip height, already moving on the first frame: the son hits the dry earth and rolls once onto his side, face turned away, the stallion comes down from its rear and wheels away out of frame, and the dust keeps billowing and drifting over him a beat after he lands. Hard noon light, short black shadows. No blood. No new people or animals appear. No text.",
+      "image": "reels/express/stills/approved/NDCH_043_clip03.jpg"
+    },
+    "4": {
+      "duration": 10,
+      "model": "gen4.5",
+      "free_lane": "video-wan (2 x 5 s)",
+      "prompt": "Slow crane move that eases down and comes to rest on the doorway, already moving on the first frame: the torchlit column keeps marching up the road toward the ridge, torch flames flickering and smoke trailing behind them; the farmer and his son sit still on the threshold, only the firelight moving on their faces. No one comes near the doorway. No gore. No new people or animals appear. No text.",
+      "image": "reels/express/stills/approved/NDCH_043_clip04.jpg"
+    },
+    "5": {
+      "duration": 10,
+      "model": "gen4.5",
+      "free_lane": "video-wan (2 x 5 s)",
+      "prompt": "Locked camera, no camera movement, the reel's one held shot: the farmer leads the black-brown horse at a steady walk up the road toward the ridge, the horse's tail still swaying, both growing smaller; the dawn light slowly warms on the ridge and a little dust settles behind them. No new people or animals appear. No text.",
+      "image": "reels/express/stills/approved/NDCH_043_clip05.jpg"
+    }
+  }
+}
