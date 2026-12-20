@@ -63,29 +63,51 @@ Reply "ready" and wait for the first reel.
 When done, share the chat link (or paste the five JSON answers) to Claude. Claude saves them under
 `reviews/astra-trial/` and fills in the tables below.
 
-## Results (Claude fills this in)
+## Results, round 1 (2026-12-19, run by Claude in the owner's ChatGPT)
 
-Gemini columns are from the Gemini trial, Dec 13.
+Chat: "Video Editing Review" in the owner's ChatGPT (GPT-6.3 Astra, thinking Max, about 5 min per reel).
+Astra confirmed it processed the audio and sampled 2 to 4 fps, with 24 fps spot checks.
+
+**Run as 3 of 5 reels.** 020 SECOND MOVE and 021 FAITH were downloaded from Studio to the owner's
+Downloads folder but could not be uploaded from there (folder access declined); they are still to run.
+Files were 720p copies compressed to fit the 3.8 MB upload limit, and Astra was told to ignore compression.
+
+**File caveat found during the run:** the release files for 023 AXIOM and 025 PARALLAX are *not* the
+posted versions. Their audio ends at 24.4 s and 15.7 s of 35 s (ffprobe), while the posted PARALLAX runs
+36.0 s with sound throughout (checked in the YouTube player). Astra correctly reported the silent tails in
+the files it saw, but those findings say nothing about the posted reels, so they are excluded below. The
+posted SAME IRON matches its release file frame for frame at the checked moments (38.4 s, 42.6 s).
 
 | Reel | Gemini score | Astra score | Gemini hook | Astra hook | Gemini swipe-away | Astra swipe-away |
 |---|---|---|---|---|---|---|
-| 023 AXIOM | 5 | | fails | | 0:00-0:03 | |
-| 020 SECOND MOVE | 5 | | weak | | 0:03-0:05 | |
-| 031 SAME IRON | 7 | | stops the scroll | | 0:08-0:18 | |
-| 021 FAITH | 6 | | weak | | 0:00-0:02 | |
-| 025 PARALLAX | 4 | | fails | | 0:02-0:03 | |
+| 023 AXIOM | 5 | 4 | fails | weak | 0:00-0:03 | 0:03 |
+| 020 SECOND MOVE | 5 | not run | weak | | 0:03-0:05 | |
+| 031 SAME IRON | 7 | 5.5 | stops the scroll | stops the scroll | 0:08-0:18 | 0:07 |
+| 021 FAITH | 6 | not run | weak | | 0:00-0:02 | |
+| 025 PARALLAX | 4 | 2.5 | fails | fails | 0:02-0:03 | 0:02 |
 
-Findings, per reel: **both** (same fault at overlapping timestamps), **Gemini only**, **Astra only**. Each
-"only" finding is checked against the file (`npm run release:gate`, the cinetic check, frame grabs) and
-marked **real** or **false**. Anything rule 37 now catches by machine is noted as already covered.
+The two models agree on the ranking, the hook verdicts (2 of 3 exact, 1 adjacent) and where viewers leave.
 
-| Reel | Both | Gemini only (real / false) | Astra only (real / false) | Already caught by rule 37 |
+| Reel | Both | Astra only, checked | Astra only, not yet checked | Already caught by rule 37 |
 |---|---|---|---|---|
-| 023 AXIOM | | | | |
-| 020 SECOND MOVE | | | | |
-| 031 SAME IRON | | | | |
-| 021 FAITH | | | | |
-| 025 PARALLAX | | | | |
+| 023 AXIOM | static opener; long holds; captions low in the UI zone | none | weight and wire leave frame 0:22.9-0:24.2; clicks 0:07.3; jarring room change 0:20.0; dark red emphasis hard to read | hold, stall |
+| 031 SAME IRON | long portrait hold 0:08.3-0:17.8; hand artifacts | **REAL, blocker:** captions lag the voice by 1.2-2.1 s from about 0:25 ("You are the hand" spoken at about 38.0 s, captioned at 39.2 s; "So cast the key" spoken at about 41.7 s, captioned at 43.8 s; frames and SRT checked). **FALSE:** a 73 ms audio dropout at 0:45.5 (no timestamp gap, no level dip in the file) | fused fingers 0:30.0-0:34.6; mold shapes change at 0:18.2; "So cast the key" never shows the casting; 3.6 s music tail | hold |
+| 025 PARALLAX | static opener; long holds; captions small and low | none | staircase revealed after the line that names it (0:05.9 vs about 0:23.7) | hook-text, hold, stall |
+
+Gemini-only findings were not re-checked in this round (the Gemini trial recorded summaries, not every
+finding), so the false-finding comparison is still open.
+
+**Reading against the decision rule (provisional, 3 of 5):**
+- Criterion 1 is met: the SAME IRON caption lag is real, published, missed by Gemini, and no rule 37
+  check measures caption-to-voice sync.
+- Criterion 2 (no more false findings than Gemini) can't be judged yet: 1 confirmed false for Astra,
+  Gemini's not counted.
+- To close the trial: run 020 and 021 (files are in the owner's Downloads), re-run 023 and 025 on the
+  posted files (Studio download), then check the remaining "not yet checked" rows.
+
+**Separate from the trial:** the caption lag is a pipeline fault, not only a SAME IRON fault. Cues drift
+behind the voice in the second half, so later reels need checking, and a `caption-sync` check (SRT cue
+starts against voice onsets, fail over 0.3 s) belongs in the rule 37 release gate.
 
 ## Decision rule (fixed before the results, so they can't bend it)
 
