@@ -1,6 +1,6 @@
 ---
 name: hook-lab
-description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), turning comments and critiques into reel ideas, or running the optional mirror check on a caption or opening line.
+description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), turning comments and critiques into reel ideas, running the optional mirror check on a caption or opening line, or running the send test on a caption before it is scheduled.
 license: MIT
 metadata:
   origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; sections 8 (outlier scan) and 9 (mirror check) are hub-written. See SOURCE.md.
@@ -146,3 +146,9 @@ Source: an Instagram reel the owner shared on 2026-12-15 (@hilzuckerman, https:/
 ## 10. Copy lint (every caption, before it is scheduled)
 
 The written half of the polish check. `npm run copy:lint` reads every draft post kit and blocks em dashes, invisible characters, "noise" and "the work"; `validatePost` (and so `npm test`) blocks the same in drafts, and the release gate's `caption-copy` check blocks them in burned-in captions. It also warns on stock AI wording ("unlock", "embark on", "follow for more"...) from a trimmed slop lexicon (`config/copy-lint/slop.json`, see its SOURCE.md). Warnings are prompts to rewrite in NDCH's voice, never automatic: code fixes only dashes and invisible characters (`--fix`), never wording. Any text file or .srt works too: `npm run copy:lint -- path/to/caption.txt`.
+
+## 11. Send test (every caption and opening, before it is scheduled)
+
+Finish this sentence for the post: *someone sends this to ___ because ___.* Name a person, not an audience ("his brother who quit the gym in March", not "people who need motivation"). If it can't be finished, the post is only quotable; rewrite the opening line or the caption's first line until it can. Shares and sends weigh far more than likes on X, Instagram and TikTok (GROWTH_PLAYBOOK "Made to be sent"). Same voice rules as section 9: the viewer's moment, never the creator's story.
+
+Source: Max Levoshin's X Article (Dec 2026), see `docs/X_PLAYBOOK.md`.

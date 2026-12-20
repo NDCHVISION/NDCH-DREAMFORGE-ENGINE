@@ -33,7 +33,7 @@ Plan for sending outside traffic to the NDCH channels (links: `posts/CHANNEL_LIN
 1. **Pinterest.** Search-driven and long-lived: a pin can bring traffic for months, every pin can carry an outbound link, and AI art is ordinary there. The 1:1 symbols, RECALL slides, MOTICLIPS stills and Luxury visuals all fit. Lowest effort per click of anything here. Start with one board per series.
 2. **Streaming for FREQ / REALMS.** "Binaural beats", "focus music" and "sleep frequency" are heavy search terms on Spotify, Apple Music and YouTube Music. Distribution (e.g. DistroKid) costs a yearly fee; confirm the Suno plan's commercial terms for each track before release.
 3. **Quora.** Long-tail Google traffic for Finance and Tech answers. Same rule as Reddit: the full answer in the post, the link as a source.
-4. **Threads and X.** Already open. Use the reel's single line as a text post (no video), reply to larger accounts in the niche with a substantive point, and let the profile link work.
+4. **Threads and X.** Already open. Threads: use the reel's single line as a text post, reply to larger accounts in the niche with a substantive point, and let the profile link work. X: native video and the rules in `docs/X_PLAYBOOK.md` (Dec 19, 2026), which replace the text-only approach there.
 5. **Facebook groups.** Scam-awareness and personal-finance groups, with the same answer-first method.
 
 Skipped as low yield for now: Medium and Substack (no audience to start from), Product Hunt (not a product), Hacker News (only for a code-tool release, and that reveals the pipeline).

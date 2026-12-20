@@ -29,6 +29,10 @@ Outside research (correlational, treat as rough): a predictable schedule beats r
 7. **Monitoring reports, the owner decides.** The weekly check below flags; it never moves, deletes or reschedules a post on its own.
 8. **Every YouTube upload is linked and filed.** Each Short or cut of a song sets **Related video** to that song's full version, and every upload goes into its series playlist: NVS reels to "The NVS Series", FREQ to "NDCH FREQ", REALMS to "NDCH REALMS", MOTICLIPS to "NDCH MOTICLIPS", THE RECALL to "THE RECALL" (its own series, never MOTICLIPS). Set both before the video goes public. Backfilled Dec 12, 2026 for every FREQ, REALMS and RECALL upload and 031 SAME IRON.
 
+9. **Second version while it's warm (Dec 19, 2026).** When a post does 5x its account's median or more (the Outlier trigger below), the report proposes a sharper version of the same idea: built from what the comments said was missing, a new first line, or the missing half. Off YouTube it should go out within 48 hours of the original, while the topic is still in feeds; on YouTube rule 2 still sets the spacing. Video second versions are a recut, new hook or new cut from what exists, made on the free lane, not a fresh paid render. The caption says it's the second version, and a reply under the original links to it. Owner decides (rule 7). Source: the second version of a chart in Max Levoshin's X Article got about 100x the first (see `docs/X_PLAYBOOK.md`).
+10. **Shape before topic.** A "shape" is the repeatable form of a post (MOTICLIPS motion reel, THE RECALL carousel, a symbol carousel, a FREQ hook clip). When a shape that was working goes quiet, change the topic first and keep the shape. Only if three new topics in that shape also miss does the shape change. Never change both at once (rule 6).
+11. **Batch read every 30 posts.** Each series gets a batch read once it has 30 new posts on an account: take its top 5 at 7 days, hide the topics, and name what they share (shape, length, opening, first line). If 3 of 5 share it, propose making more of that shape. Single posts are not judged on their own (rule 5).
+
 ## Weekly trend check (every Monday)
 
 Read each account's numbers for posts aged 7 to 14 days and compare them with the 4 weeks before. Save the result to `docs/trend_checks/YYYY-MM-DD.md`.
@@ -37,7 +41,7 @@ Read each account's numbers for posts aged 7 to 14 days and compare them with th
 | --- | --- | --- |
 | Drop | 7-day median views per post down 50% or more, two weeks running | Check the change log for what shipped before the drop; propose undoing that one change |
 | Rise | 7-day median up 2x or more | Name what the winners share; propose it as a hub rule |
-| Outlier | Any post at 5x the account's median or more | Hook teardown with `hook-lab`; record what it did |
+| Outlier | Any post at 5x the account's median or more | Hook teardown with `hook-lab`; record what it did; propose its second version (rule 9) |
 | Clash | Next 14 days of schedulers break rule 2, 3 or 4, or two posts share a slot | List the clash and the proposed fix |
 | Stall | 0 net subscribers or followers for 3 weeks on an account | Review whether that account's series mix fits its audience |
 | Long-form | 6 full songs in a row on an account under its Short median at 7 days | Propose putting long-form on hold there (owner decides) |
@@ -53,3 +57,4 @@ Sources: YouTube Studio content lists and analytics, Instagram and Facebook insi
 | Dec 10, 2026 | all | these cadence and trend rules adopted | Dec 31 |
 | Dec 12, 2026 | YouTube | Shorts linked to full songs (Related video); REALMS and THE RECALL playlists made; every series video filed (rule 8) | Jan 2 |
 | Dec 12, 2026 | YouTube | handle @NDCH-v9b to @ndchvision; description now opens "NDCH \| Affirmations & Stoicism" then the series line; "Physician-led" line removed (NDCH kept apart from MD credentials) | Jan 2 |
+| Dec 19, 2026 | all, X | rules 9 to 11 (second version, shape before topic, 30-post batch read); X playbook adopted (`docs/X_PLAYBOOK.md`) | Jan 9 |
