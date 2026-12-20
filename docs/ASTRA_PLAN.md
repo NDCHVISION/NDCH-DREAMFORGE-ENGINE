@@ -34,7 +34,7 @@ until the gates pass.
       `AGENTS.md` (added with this plan). `@codex review` in a PR comment asks for one by hand;
       `@codex security review` checks for leaked keys and risky changes, which matters because this repo is
       public. Covered by the ChatGPT plan, no API cost.
-- [ ] **Astra blind trial in ChatGPT**, mirroring the Gemini trial so the two are directly comparable:
+- [~] **Astra blind trial in ChatGPT** (kit ready 2026-12-19: `docs/ASTRA_REVIEW_TRIAL_KIT.md`; waiting on the owner's run), mirroring the Gemini trial so the two are directly comparable:
       same 5 reels (023 AXIOM, 020 SECOND MOVE, 031 SAME IRON, 021 FAITH, 025 PARALLAX), same rubric
       (`rubricFor('reel')` in `lib/gemini-review.ts`), one reel per message, views hidden. Record in
       `docs/ASTRA_REVIEW_TRIAL_<date>.md` with three columns per reel: found by both, Gemini only, Astra only.
@@ -88,3 +88,4 @@ until the gates pass.
 ## Change log
 
 - 2026-12-19: plan written; Review guidelines added to `AGENTS.md` for Codex code review.
+- 2026-12-19: trial kit written (`docs/ASTRA_REVIEW_TRIAL_KIT.md`), with the decision rule fixed before results.

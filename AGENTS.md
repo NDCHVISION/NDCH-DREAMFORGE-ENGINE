@@ -70,3 +70,16 @@ npm run review:gemini  # Gemini watches and grades a render (rule 36)
 ```
 
 Node 20+, `ffmpeg` and `ffprobe` on PATH. Setup and env vars: `README.md`.
+
+## 7. Review guidelines (Codex code review and any PR reviewer)
+
+Flag as P0 or P1 when a PR:
+
+- loosens a gate: raises or lowers a limit in `lib/release-gate.ts`, `lib/caption-law.ts`, `lib/copy-lint.ts`, `scripts/*-qc.ts` or their tests in the lenient direction, or turns a failure into a note or waiver without a reason in the seed;
+- commits a key, token or `.env` value, or an MP4/WAV over 50 MB (this repo is public);
+- adds B line files or names, the owner's medical identity, Mixamo files, or a scraper;
+- changes render specs below H.264 1080p 10 Mbps+ (or CRF 18 or lower), -14 ±1 LUFS, true peak -1 dBTP or lower;
+- adds post copy with an em dash, a heart emoji, a cadence promise, or "the noise" / "the work" as filler;
+- exposes a secret to a `pull_request` workflow (secrets belong only in `workflow_dispatch` or same-repo jobs).
+
+Leave formatting and lint to CI. Plan for GPT-6.3 Astra and Codex in this repo: `docs/ASTRA_PLAN.md`.
