@@ -37,6 +37,10 @@ sequence, not five separate decisions.
   changes, an object leaves frame), end the shot on its last good second and let
   the transition carry the move.
 
+**The flow pass.** Before choosing a type, answer for each join what carries the eye
+and what carries the ear across it (`.claude/skills/edit-flow`). A join with neither
+is the one that will feel off, however good both shots are.
+
 **Enforced from 035 PRESENCE on** (`scripts/express-build.ts`): every blend in
 `clip_transitions` carries a `note` with its reason, and a reel with three or more
 blends uses at least two types.
