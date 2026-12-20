@@ -46,6 +46,10 @@ const rms = (f: string, ss: number, t: number) => {
 };
 
 const reelSecs = ffprobeDur(video);
+// Render at the reel's own frame rate. HyperFrames defaults to 30, which turned every 24 fps reel into
+// 30 fps by repeating one frame in four: a judder on every camera move (035 BACKWASH, 034 ANECHOIC).
+const reelFps = run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate', '-of', 'csv=p=0', video]).trim();
+if (!/^\d+(\/\d+)?$/.test(reelFps)) throw new Error(`end card: unreadable frame rate "${reelFps}"`);
 const total = reelSecs + END_CARD_HOLD_SECS;
 const work = mkdtempSync(join(tmpdir(), 'end-card-'));
 const proj = join(work, 'project');
@@ -57,7 +61,7 @@ writeFileSync(tpl, fillEndCardTemplate(readFileSync(tpl, 'utf8'), card, reelSecs
 console.log(`end card: ${card.number} / ${card.title}${card.line ? ` / ${card.line}` : ''}; reel ${reelSecs.toFixed(2)} s -> ${total.toFixed(2)} s`);
 
 const picture = join(work, 'card.mp4');
-execFileSync('npx', ['--yes', 'hyperframes@0.10.10', 'render', '-q', 'delivery', '--crf', '16', '-o', picture], { cwd: proj, stdio: 'inherit' });
+execFileSync('npx', ['--yes', 'hyperframes@0.10.10', 'render', '-q', 'delivery', '--crf', '16', '--fps', reelFps, '-o', picture], { cwd: proj, stdio: 'inherit' });
 
 // Audio
 const reelWav = join(work, 'reel.wav');

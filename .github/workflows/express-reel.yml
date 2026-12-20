@@ -378,6 +378,28 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$RC"
 
+      # Report only for now (.claude/skills/cinetic): the finished file decoded as a phone plays it
+      # (loudness, true peak, stereo, colour tags, a still opening, still passages, straight cuts) and a
+      # rhythm map of motion peaks against the captions (rule 35). Never blocks the release; its report
+      # and map go on the release next to the video. Make it blocking once reels pass it clean.
+      - name: cinetic check (report only)
+        if: ${{ steps.in.outputs.only_clips == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ID: ${{ steps.seed.outputs.reel_id }}
+        run: |
+          node .claude/skills/cinetic/scripts/fetch_upstream.mjs
+          python3 -m pip install --quiet --break-system-packages numpy scipy opencv-python-headless
+          OUT="/tmp/cinetic-$ID"
+          SRT_ARGS=()
+          [ -f "/tmp/${ID}_captions.srt" ] && SRT_ARGS=(--srt "/tmp/${ID}_captions.srt")
+          python3 .claude/skills/cinetic/scripts/ndch_check.py "/tmp/${ID}_FINAL.mp4" --kind reel "${SRT_ARGS[@]}" --out "$OUT" --report-only
+          cp "$OUT/report.md" "/tmp/${ID}_cinetic_report.md"
+          cp "$OUT/rhythm.png" "/tmp/${ID}_rhythm.png"
+          gh release upload "express-$ID" "/tmp/${ID}_cinetic_report.md" "/tmp/${ID}_rhythm.png" --clobber
+          { echo "## cinetic check (report only)"; sed '/^!\[rhythm\]/d' "$OUT/report.md"; echo; echo "Rhythm map: \`${ID}_rhythm.png\` on the release."; } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload final video + caption
         if: ${{ steps.in.outputs.only_clips == '' }}
         env:
