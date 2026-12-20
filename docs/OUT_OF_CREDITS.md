@@ -27,6 +27,9 @@ for FLUX). The converter refuses a prompt that shows a person but lost its casti
 | **Wan 2.2 I2V, free lane** (`video-wan`) | Free (same ZeroGPU quota) | 5 s, up to 832 px, 16 fps. Upscale to 1080x1920 and interpolate to 30 fps before the build. Used for THE ASCENT figure moves. Best on slow, simple motion; a 10 s slot needs two 5 s takes joined by a transition |
 | No generation | Free | Camera moves over the approved stills (Remotion, `remotion/`); last resort for a clip, never for a whole reel |
 
+**One beat wrong, the rest right?** Don't regenerate the clip: make a pickup for just that stretch
+(`docs/PICKUP_LANE.md`, DIRECTION.md rule 41). It costs a few seconds of generation, often none.
+
 ## Music
 
 | Route | Cost | Notes |

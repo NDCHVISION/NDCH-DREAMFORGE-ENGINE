@@ -22,6 +22,7 @@ Every music video is built on `<track>/mv/songmap.json` (`lib/songmap.ts`): cut 
 - `CAMERA.md` (repo root): the camera grammar, one move per beat, for Runway prompts and Remotion alike.
 - `cinetic`: the stopwatch. Checks the finished file the way a phone decodes it (loudness, true peak, stereo, colour tags, a still opening, still passages, straight cuts) and draws a rhythm map of motion peaks against the captions. Also a Suno take shootout and side-by-side hook comparison. Run it on every render before release, and on the animatic before spending credits.
 - `edit-flow`: the joins. What carries the eye and the ear across each cut (motion, speed, shape, gesture, spanning sound, pulse, music drops) and the pacing between peaks and holds. Use it to write every `clip_transitions` note and the sound plan, and as the flow pass before `gemini-review`.
+- `pickup-lane`: the patch. One beat wrong in a finished cut (an early reveal, a glitching hand, a stall)? Replace only that stretch from the cut's own frames, audio untouched, joins checked (rule 41). Try it before regenerating a clip.
 - `video-shotcraft`: the recipe book. 124 Remotion shot cards (camera moves, reveals, transitions, type). Borrow shots for Remotion videos, title cards and hooks; never its audio.
 
 ## How to choose

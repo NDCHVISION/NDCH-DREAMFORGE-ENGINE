@@ -246,3 +246,22 @@ or a listing, Claude double-checks it in the owner's ChatGPT project "NDCH Publi
 Instructions" (links and steps in `docs/SECOND_CHECK_GPT.md`). Claude's own gates run first; the GPT is a
 second opinion. Claude triages every finding against the real files (fixed, or rejected with the rule or
 approval that overrides it) and reports the round to the owner. Videos keep rule 36 (`gemini-review`).
+
+## Rule 41: fix a broken beat with a pickup, never a full reroll
+
+Owner asked 2026-12-20, from a chase.h.ai carousel (a 3-second pickup patched a reveal that landed too
+early, for 3 credits). When a finished cut is right except for one stretch (a reveal too early, a hand or
+face glitch, a prop that pops), replace only that stretch. Method and commands: `docs/PICKUP_LANE.md`.
+Code: `lib/pickup.ts`, `scripts/pickup.ts` (`npm run pickup`), tested in `pickup.test.ts`.
+
+1. **Pickup first.** A stretch of up to 6 s gets a pickup; regenerating a whole clip or reel over it needs
+   a reason (the shot itself is wrong, or the stretch is longer than 6 s).
+2. **Start on the cut's own frame.** `npm run pickup -- plan` pulls the cut's frame just before the beat
+   (`first.png`) and just after it (`last.png`). Every pickup starts on `first.png`, and ends on `last.png`
+   wherever the route can pin it.
+3. **Cheapest route that holds the look.** Code shots are re-rendered in code; then the free lane (Wan
+   2.2 I2V); Runway only with the owner's yes, the exact prompt shown first.
+4. **The soundtrack does not move.** The splice copies the cut's audio bit for bit, so voice, music,
+   captions and the loop seam stay where they were.
+5. **The joins are checked.** `npm run pickup -- splice` fails on a changed length, touched audio, or a
+   join below SSIM 0.7. Then the whole reel goes through rules 36 and 37 again before release.
