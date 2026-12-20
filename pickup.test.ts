@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -18,6 +18,8 @@ import {
 } from './lib/pickup.ts';
 
 const base = { fps: 30, durationSecs: 20 };
+// CI runners have no ffmpeg; the rendered test runs wherever renders are made (as in loop-seam.test.ts).
+const hasFfmpeg = !spawnSync('ffmpeg', ['-version']).error;
 
 test('pickup: the window covers the beat plus a blend at each side', () => {
   const w = resolvePickupWindow({ ...base, inSecs: 3.2, outSecs: 4.6, blendFrames: 3 });
@@ -80,7 +82,7 @@ test('pickup: the check fails a drifted length, touched audio and a jumping join
   assert.match(bad[2], /end join/);
 });
 
-test('pickup: a real splice keeps length and audio, and the pickup fills the beat', () => {
+test('pickup: a real splice keeps length and audio, and the pickup fills the beat', { skip: !hasFfmpeg }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'pickup-test-'));
   const cut = join(dir, 'cut.mp4');
   const pick = join(dir, 'pick.mp4');
