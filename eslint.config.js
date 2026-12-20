@@ -3,7 +3,16 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/**', 'package-lock.json', 'index.js', '.claude/**', 'remotion/out/**', 'freq/circuit/freq005/tracker/head.js', 'freq/circuit/freq005/tracker/machu_time.js'], // HTML fragments that tracker/build.sh concatenates into machu.html
+    ignores: [
+      'node_modules/**',
+      'package-lock.json',
+      'index.js',
+      '.claude/**',
+      'remotion/out/**',
+      // FREQ 005 TRACKER: HTML fragments that build.sh joins into machu.html, not standalone JS.
+      'freq/circuit/freq005/tracker/head.js',
+      'freq/circuit/freq005/tracker/machu_time.js',
+    ],
   },
   {
     files: ['eslint.config.js'],

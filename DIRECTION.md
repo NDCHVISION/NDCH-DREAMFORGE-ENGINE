@@ -219,3 +219,30 @@ MOTICLIPS, carousels and any piece that tells a story.
    rule and must be rewritten to it before production.
 
 Worked examples: `art/recall-s3/STORY.md` (Lines v3) and `art/recall-s4/STORY.md`.
+
+## Rule 39: every reel has a story shape, mapped before the prompts
+
+Owner asked 2026-12-19, after Kurt Vonnegut's "shapes of stories" lecture (via a Tuan Le post), for more
+relatable storytelling. Binding from engine 043 (posted 037); 042 SOUNDING was drafted before it and keeps
+its plan. Enforced in `lib/story-shapes.ts`, checked by `scripts/express-build.ts`, tested in
+`story-shapes.test.ts`. Full method: `docs/STORY_SHAPES.md`.
+
+1. **Declare the shape.** `story_shape` is one of rags_to_riches, man_in_hole, cinderella, hamlet, icarus,
+   oedipus, tragedy. Hamlet (the event is neither good nor bad, reframed) is the Stoic signature.
+2. **Map fortune per segment.** `beat_map` gives each segment a fortune from -5 to +5 and a plain beat. The
+   build reads the shape from the numbers and fails if it does not match. Fortune is how well things go;
+   rule 35's pacing map is how hard the picture moves. Plan both.
+3. **But or therefore, never "and then".** Every beat after the hook names its `link`.
+4. **Rotate.** Never the shape of the reel posted just before; no shape more than twice in any five.
+   The back-reading of 023 to 036 found 10 of 14 were man_in_hole, so 037 may not be one.
+5. **Start in the viewer's life, end above the hook.** Dark-ending shapes give `dark_end_reason`.
+
+Run `npm run story:shapes` to see every reel's shape and which shapes are open next.
+
+## Rule 40: a second check on everything that ships
+
+Owner asked 2026-12-19. Before a finished workbook, printable, document or cover goes to print, an upload
+or a listing, Claude double-checks it in the owner's ChatGPT project "NDCH Publication Quality Inspection
+Instructions" (links and steps in `docs/SECOND_CHECK_GPT.md`). Claude's own gates run first; the GPT is a
+second opinion. Claude triages every finding against the real files (fixed, or rejected with the rule or
+approval that overrides it) and reports the round to the owner. Videos keep rule 36 (`gemini-review`).
