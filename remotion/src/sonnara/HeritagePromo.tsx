@@ -224,7 +224,7 @@ export const HeritagePromo: React.FC<HeritageProps> = ({ design, withAudio = fal
       ]
     : [
         { lines: ['WHAT THEY BURIED', 'GREW ROOTS.'], hl: ['ROOTS.'], from: -30, to: TL.hookEnd - 20, instant: true },
-        { lines: ['WEAR WHERE', 'YOU COME FROM.'], hl: ['FROM.'], from: TL.matchEnd + 2, to: loopStart, dark: true },
+        { lines: ['HONOR THOSE', 'WHO PLANTED.'], hl: ['PLANTED.'], from: TL.matchEnd + 2, to: loopStart, dark: true },
         { lines: ['WHAT THEY BURIED', 'GREW ROOTS.'], hl: ['ROOTS.'], from: last - 20, to: last + 30 },
       ];
 

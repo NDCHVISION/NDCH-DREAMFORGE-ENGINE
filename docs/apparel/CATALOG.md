@@ -35,6 +35,8 @@ Product photos used for the match cut: `promo/source/`.
 
 Pinterest covers: Pinterest picks the first frame unless told otherwise, and a cover cannot be changed after publishing. Always pick the late frame with the NDCH logo (owner rule: every cover carries the logo).
 
+Seeds closing line changed Dec 20, 2026 from "WEAR WHERE YOU COME FROM." to "HONOR THOSE WHO PLANTED." (owner: the old line implied a claim about origin; picked with ChatGPT 6.3 Astra). Seeds Etsy video replaced and Seeds pin re-posted with the new line the same night.
+
 TikTok cuts' music: free ACE-Step lane (release `free-heritage-tiktok-beds`, prompts in `free-gen/request.json` on branch `free-gen/heritage-tiktok-beds`), 10 s windows (Legacy from 12.5 s, Seeds from 13.5 s), loudnorm to -14 LUFS, true peak under -1 dBTP.
 
 How these are made, and the standard every new one must meet: `PROMO_STYLE.md`.
