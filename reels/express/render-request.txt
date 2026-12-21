@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 10 (2026-12-20): last word "loss" kept whole, fall shot rebuilt (no third arm); voice_only=1
+render note: 037 MAYBE render 11 (2026-12-21): Gemini fixes: stayed-home shot replaces the walk, captions break at held pauses, fall cut after "maybe", no ghost title under the end card; voice_only=1

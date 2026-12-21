@@ -370,8 +370,10 @@ jobs:
           SRT=$(ls -t /tmp/reel-subtitles-*.srt 2>/dev/null | head -1 || true)
           if [ -z "$SRT" ]; then echo "::error::No caption file (/tmp/reel-subtitles-*.srt) to check the reel against."; exit 1; fi
           cp "$SRT" "/tmp/${ID}_captions.srt"
+          WORDS_ARGS=()
+          [ -f "${SRT%.srt}.words.json" ] && WORDS_ARGS=(--words "${SRT%.srt}.words.json")
           RC=0
-          npx tsx scripts/release-gate.ts "/tmp/${ID}_FINAL.mp4" --srt "/tmp/${ID}_captions.srt" --spec "$SPEC" --out "/tmp/${ID}_release_gate.json" --strict > /tmp/release-gate.txt 2>&1 || RC=$?
+          npx tsx scripts/release-gate.ts "/tmp/${ID}_FINAL.mp4" --srt "/tmp/${ID}_captions.srt" "${WORDS_ARGS[@]}" --spec "$SPEC" --out "/tmp/${ID}_release_gate.json" --strict > /tmp/release-gate.txt 2>&1 || RC=$?
           cat /tmp/release-gate.txt
           {
             echo "## Release gate (rule 37)"

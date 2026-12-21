@@ -8,6 +8,8 @@
  *   hold          no single composition held too long                  (at most 4.0 s, up to the last line)
  *   stall         no stretch where the picture all but stops moving    (under 1.0 motion for 2 s or more)
  *   caption-copy  captions follow lib/copy-lint.ts                     (no em dashes, invisibles, banned phrases)
+ *   caption-sync  no caption shows a word before a held pause ends      (no pause of 0.6 s or more inside one cue;
+ *                 needs the spoken word timings, --words; Gemini review of 037 MAYBE render 10: 'maybe' 1.8 s early)
  *
  * The Express workflow runs it before the upload, like the loop seam check, so a reel that fails is
  * never released. From reel RELEASE_GATE_FROM (engine number) it blocks; earlier reels are reported only.
@@ -17,6 +19,7 @@
 import { spawnSync } from 'node:child_process';
 import { lintCopy } from './copy-lint.ts';
 import { HOLD_MAX_PAUSE } from './voice-holds.ts';
+import { PAUSE_BREAK_SECS } from './elevenlabs-alignment.ts';
 
 export const RELEASE_GATE_FROM = 42;
 export const HOOK_TEXT_MAX_START_SECS = 0.1;
@@ -28,7 +31,7 @@ export const STALL_MOTION_MAX = 1.0;
 export const STALL_MIN_SECS = 2;
 export const WAIVER_MIN_CHARS = 20;
 
-export const CHECKS = ['hook-text', 'voice-gap', 'hold', 'stall', 'caption-copy'] as const;
+export const CHECKS = ['hook-text', 'voice-gap', 'hold', 'stall', 'caption-copy', 'caption-sync'] as const;
 export type Check = (typeof CHECKS)[number];
 export interface Cue { start: number; end: number; text: string }
 export interface CheckResult { check: Check; ok: boolean; detail: string; problems: string[]; waived?: string }
@@ -75,6 +78,24 @@ export function captionCopyCheck(cues: Cue[]): CheckResult {
 }
 
 /** Pearson correlation of two equal-length vectors. */
+export interface SpokenWord { word: string; startSeconds: number; endSeconds: number }
+
+/** Each caption cue may only hold words spoken without a held pause between them. */
+export function captionSyncCheck(cues: Cue[], words: SpokenWord[] | undefined): CheckResult {
+  if (!words) return { check: 'caption-sync', ok: true, detail: 'skipped (no word timings given)', problems: [] };
+  const problems: string[] = [];
+  for (const c of cues) {
+    const inCue = words.filter(w => w.startSeconds >= c.start - 0.05 && w.startSeconds < c.end - 0.01);
+    for (let i = 1; i < inCue.length; i++) {
+      const gap = inCue[i].startSeconds - inCue[i - 1].endSeconds;
+      if (gap >= PAUSE_BREAK_SECS) {
+        problems.push(`"${inCue[i].word}" is on screen from ${f(c.start)} but spoken at ${f(inCue[i].startSeconds)} (a ${f(gap)} pause inside "${c.text.replace(/\n/g, ' ')}")`);
+      }
+    }
+  }
+  return { check: 'caption-sync', ok: problems.length === 0, detail: problems.length ? `${problems.length} word(s) shown before they are spoken` : 'every captioned word appears with its line', problems };
+}
+
 export function corr(a: ArrayLike<number>, b: ArrayLike<number>): number {
   let ma = 0, mb = 0; const n = a.length;
   for (let i = 0; i < n; i++) { ma += a[i]; mb += b[i]; }

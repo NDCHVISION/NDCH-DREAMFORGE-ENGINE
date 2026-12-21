@@ -82,3 +82,14 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Gemini review run: trigger works, but the repo has no GEMINI_API_KEY secret; reviews go through the Gemini app until one is added.
 - [x] Render 9 (run 50730600278): every gate passes, all words spoken; last word cut to "law" by the engine tail trim. Fixed in assemble-free-voice.py.
 - [ ] Render 10, then the Gemini review.
+
+## Render 11 (2026-12-21): Gemini review fixes
+
+Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked against the frames and the mixed audio before acting.
+
+- [x] 34-40 s: son walked with no limp under "his broken leg, stayed home". Clip 5 rebuilt from free Wan 2.2 takes (release `free-maybe-stayed-home`, stills from clip 4): the army leaves while father and son sit at the wall, splint in view; push on the son; the same light-bloom into frame one.
+- [x] "maybe" on screen 1.8 s before it is spoken. Engine: a held pause (0.6 s+) starts a new cue; long lines prefer to break on commas; release gate `caption-sync` check (needs the word timings the render now writes next to the .srt).
+- [x] Fall cut landed mid "maybe": boundary 17 -> 18.
+- [x] Faint spaced "MAYBE" under the end card: the end title rule doubled the card. From engine 043 an end card replaces it.
+- Not acted on: "What are you" missing (it is on screen at 40.6 s, word at 40.7 s); closing shot mismatch (the last frame is frame one).
+- [ ] Render 11, then a second Gemini pass.

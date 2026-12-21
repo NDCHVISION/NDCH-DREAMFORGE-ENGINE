@@ -75,6 +75,9 @@ const SECTION_MIN_SECS = 3;
  * `section_boundaries` (needs narration_timing "anchored") so each window fits
  * its line instead of leaving dead air; otherwise the 016 grid 0/6/20/29/38/45.
  */
+/** From this engine number an end card replaces the end title rule (037 MAYBE is engine 043). */
+export const END_CARD_REPLACES_TITLE_FROM = 43;
+
 export function sectionBoundaries(seed: Pick<ExpressSeed, 'section_boundaries'>): readonly number[] {
   return seed.section_boundaries ?? BOUNDARIES;
 }
@@ -612,11 +615,15 @@ export function buildReel(seed: ExpressSeed, template: Json): Json {
   } else if (finish) spec.finish = finish;
   else delete spec.finish;
   // End title rule (from 033 BEARING): the reel closes on its name unless the seed says otherwise.
+  // An end card already names the reel; the rule's title under it doubled up as faint ghost
+  // text under the card's scrim (Gemini review of 037 MAYBE render 10), so from engine 043 a card
+  // replaces it. Reels already released keep the spec they were rendered from.
+  const hasEndCard = reelNumber(seed.reel_id) >= END_CARD_REPLACES_TITLE_FROM && Boolean((seed as unknown as Record<string, unknown>).end_card);
   const endTitle =
     seed.end_title === false
       ? undefined
       : seed.end_title ??
-        (reelNumber(seed.reel_id) >= END_TITLE_RULE_FROM && seed.episode_name
+        (!hasEndCard && reelNumber(seed.reel_id) >= END_TITLE_RULE_FROM && seed.episode_name
           ? ruleEndTitle(seed.episode_name, sectionBoundaries(seed)[SEGMENT_IDS.length - 1])
           : undefined);
   if (endTitle) spec.end_title = structuredClone(endTitle);
