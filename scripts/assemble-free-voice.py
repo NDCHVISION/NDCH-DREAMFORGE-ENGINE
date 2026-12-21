@@ -14,12 +14,18 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 SR = 44100
-GAP_IN, GAP_SECTION = 0.45, 0.8
+GAP_IN, GAP_SECTION = 0.1, 0.45  # each clip already carries ~0.45 s of its own lead-in and tail
 TARGET_RMS_DB = -20.0
 
 
 def load(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def load16(path):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
@@ -41,10 +47,13 @@ def main():
             name = f'v_{key}_{ni:02d}'
             path = os.path.join(takes_dir, f'{name}_take{picks.get(name, take)}.wav')
             a = load(path)
-            a16 = a[::max(1, SR // 16000)][: int(len(a) * 16000 / SR)]
+            # The recogniser needs 16 kHz: resample properly. (Decimating 44.1 kHz by 2 and cutting to 16/44.1 of
+            # the length made it hear only the first ~73% of each line, so the trim cut sentence ends:
+            # 037 MAYBE lost the word 'maybe'.)
+            a16 = load16(path)
             ws = [w for s in model.transcribe(a16, word_timestamps=True)[0] for w in s.words]
             if not ws: raise SystemExit(f'{path}: no speech recognised')
-            start, end = max(0.0, ws[0].start - 0.08), min(len(a) / SR, ws[-1].end + 0.15)
+            start, end = max(0.0, ws[0].start - 0.1), min(len(a) / SR, ws[-1].end + 0.35)
             clip = a[int(start * SR): int(end * SR)]
             # Each take comes back at its own level (up to 8 dB apart on 037): match every sentence's
             # speech RMS to TARGET_RMS_DB so no line drops away; peaks stay under -1 dBFS.
