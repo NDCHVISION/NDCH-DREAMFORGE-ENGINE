@@ -50,7 +50,7 @@ const mixPose = (a: Pose, b: Pose, t: number): Pose => ({
   rot: lerp(a.rot, b.rot, t),
 });
 const seg = (f: number, s: number, e: number, easing = ease.inOut) =>
-  interpolate(f, [s, e], [0, 1], { ...clamp, easing });
+  interpolate(f, [s, e], [0, 1], { ...clamp, easing: easing });
 
 // ---------- shared timeline (seconds) ----------
 const T = (fps: number) => ({
@@ -254,6 +254,7 @@ export const SonnaraPromo: React.FC<SonnaraProps> = ({ design, variant, withAudi
     };
     const pose0 = follow(P0, 1.45);
     const punch = seg(f, 70, 82, ease.out) * (1 - seg(f, 82, t.pullStart, ease.inOut)); // the door swings
+    // linear-ok: a slow 1.45 to 1.3 zoom drift that rides under the eased route glide and the eased door punch; kept as posted
     const kRoute = interpolate(f, [0, t.routeEnd], [1.45, 1.3], clamp) + 0.08 * punch;
     const full: Pose = { cx: 548, cy: 770, k: 0.86, rot: 0 };
     if (f < t.pullStart) pose = follow(p, kRoute);

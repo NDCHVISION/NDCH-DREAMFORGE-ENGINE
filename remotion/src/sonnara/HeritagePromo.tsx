@@ -32,7 +32,7 @@ const mixPose = (a: Pose, b: Pose, t: number): Pose => ({
   k: Math.exp(lerp(Math.log(a.k), Math.log(b.k), t)),
 });
 const seg = (f: number, s: number, e: number, easing = ease.inOut) =>
-  interpolate(f, [s, e], [0, 1], { ...clamp, easing });
+  interpolate(f, [s, e], [0, 1], { ...clamp, easing: easing });
 
 const ink = {
   cream: sonnara.ink.cream,
