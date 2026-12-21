@@ -1,22 +1,22 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "maybe-stayed-home",
+  "note": "037 MAYBE: replaces the 34-40 s walking shot (Gemini review of render 10: the son walked with no limp while the voice says 'his broken leg, stayed home'). Stills are frames of the approved clip 4 so the father and son stay the same people. Wan 2.2 I2V, no Runway credits.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "maybe_stayed_home_close",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/maybe/wan/stayed_home_close.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Slow, steady push-in. Night after the army has passed: the torchlight on the road fades and drifting dust settles. The young man with the wooden splint on his leg stays seated against the mud wall beside his father, rests one hand on the splinted knee and lets out a slow breath; the old father turns his head and looks at his son. Grounded, quiet, heavy. Faces and hands stay stable, two arms each, no extra limbs. No one stands up."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "maybe_stayed_home_wide",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "takes": 1,
+      "image": "art/maybe/wan/stayed_home_wide.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera, very slow push-in. The last soldiers of the torchlit column march away down the road and out of frame, their torches shrinking into the distance; smoke drifts and the road goes dark and empty. The father and his son with the splinted leg stay seated at the foot of the house wall, still, watching the road. Grounded, quiet. No one stands up. Hands and faces stay stable."
     }
   ]
 }
