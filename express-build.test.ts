@@ -471,4 +471,6 @@ test('express: end title rule — from 033 every reel closes on its name unless 
   assert.equal(title({ ...run, end_title: false }), undefined);
   // Reels before the rule keep what they were made with.
   assert.equal(title(load('NDCH_032_INVENTORY.json')), undefined);
+  // An end card names the reel, so the rule's title is not added under it (037 MAYBE ghost text).
+  assert.equal(title({ ...run, reel_id: 'NDCH_043_MAYBE', end_card: { line: 'DON\'T NAME IT YET.' } } as unknown as ExpressSeed), undefined);
 });

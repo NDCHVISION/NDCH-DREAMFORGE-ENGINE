@@ -28,6 +28,14 @@ export const MAX_WORDS_PER_TIMED_CUE = 8;
 
 const SENTENCE_END_PATTERN = /[.!?…]['"’”)\]]*$/;
 const CLAUSE_END_PATTERN = /[,;:—–]['"’”)\]]*$/;
+/**
+ * A pause this long (seconds) before a word starts a new cue, so a word the
+ * narrator holds back (the farmer said: ... maybe) is not on screen before it
+ * is spoken. Gemini review of 037 MAYBE render 10: 'maybe' showed 1.8 s early.
+ */
+export const PAUSE_BREAK_SECS = 0.6;
+/** A cue cut by a pause stays up through the pause when the pause is at most this long. */
+export const PAUSE_HOLD_MAX_SECS = 1.5;
 
 /**
  * Collapses character-level alignment into word-level timings.
@@ -103,20 +111,48 @@ export function balancedBreaks(words: readonly WordTiming[], maxWords: number): 
   const out = new Set<number>();
   let start = 0;
   for (let i = 0; i < words.length; i++) {
-    if (!SENTENCE_END_PATTERN.test(words[i].word) && i < words.length - 1) continue;
-    const n = i - start + 1;
-    if (n > maxWords) {
-      const parts = Math.ceil(n / maxWords);
-      let at = start - 1;
-      for (let p = 0; p < parts - 1; p++) {
-        // Shorter parts first: floor of the remaining words over the remaining parts.
-        at += Math.floor((i - at) / (parts - p));
-        out.add(at);
-      }
-    }
+    const last = i === words.length - 1;
+    // A held pause ends a run like a sentence does (the cue builder cuts there too).
+    const pause = !last && words[i + 1].startSeconds - words[i].endSeconds >= PAUSE_BREAK_SECS;
+    if (!SENTENCE_END_PATTERN.test(words[i].word) && !pause && !last) continue;
+    if (i - start + 1 > maxWords) for (const at of splitRun(words, start, i, maxWords)) out.add(at);
     start = i + 1;
   }
   return out;
+}
+
+/**
+ * Break points for one run of words (start..end inclusive) longer than maxWords: the fewest parts,
+ * or one more when that lets the lines break on commas instead of mid-phrase
+ * ("sent to fight, and nine / in ten" in the 037 MAYBE review), each part at most maxWords.
+ */
+function splitRun(words: readonly WordTiming[], start: number, end: number, maxWords: number): number[] {
+  const n = end - start + 1;
+  const minParts = Math.ceil(n / maxWords);
+  let best: { cost: number; cuts: number[] } | undefined;
+  for (let parts = minParts; parts <= Math.min(minParts + 1, n); parts++) {
+    const target = n / parts;
+    // dp[k][j]: best cost of the first j words in k parts.
+    const dp: { cost: number; cuts: number[] }[][] = Array.from({ length: parts + 1 }, () => []);
+    dp[0][0] = { cost: 0, cuts: [] };
+    for (let k = 1; k <= parts; k++) {
+      for (let j = 1; j <= n; j++) {
+        for (let len = 1; len <= Math.min(maxWords, j); len++) {
+          const prev = dp[k - 1][j - len];
+          if (!prev) continue;
+          const atIdx = start + j - 1;
+          const clause = j < n && CLAUSE_END_PATTERN.test(words[atIdx].word);
+          const cost = prev.cost + (len - target) ** 2 - (clause ? 3 : 0) + (len === 1 ? 4 : 0) + (1e-3 * len) / k; // ties: shorter parts first
+          if (!dp[k][j] || cost < dp[k][j].cost) dp[k][j] = { cost, cuts: j < n ? [...prev.cuts, atIdx] : prev.cuts };
+        }
+      }
+    }
+    const done = dp[parts][n];
+    if (!done) continue;
+    const total = done.cost + 2 * (parts - minParts);
+    if (!best || total < best.cost) best = { cost: total, cuts: done.cuts };
+  }
+  return best?.cuts ?? [];
 }
 
 export function buildCuesFromWordTimings(
@@ -142,7 +178,13 @@ export function buildCuesFromWordTimings(
 
   const breakAfter = balancedBreaks(words, maxWords);
 
+  const pauseBroken = new Set<number>();
   for (const [i, word] of words.entries()) {
+    const prev = buffer[buffer.length - 1];
+    if (prev && word.startSeconds - prev.endSeconds >= PAUSE_BREAK_SECS) {
+      flush();
+      pauseBroken.add(cues.length - 1);
+    }
     buffer.push(word);
     const textLength = buffer.reduce((sum, entry) => sum + entry.word.length + 1, -1);
 
@@ -155,6 +197,11 @@ export function buildCuesFromWordTimings(
 
   for (let i = 0; i < cues.length; i++) {
     const cue = cues[i];
+    // Cut at a held pause: keep the lead-in up until the held word lands.
+    if (pauseBroken.has(i) && i + 1 < cues.length) {
+      const next = cues[i + 1].startSeconds;
+      if (next - cue.endSeconds <= PAUSE_HOLD_MAX_SECS) cue.endSeconds = Math.max(cue.endSeconds, next);
+    }
     const desiredEnd = cue.startSeconds + minDuration;
     if (cue.endSeconds < desiredEnd) {
       const cap = i + 1 < cues.length ? cues[i + 1].startSeconds : desiredEnd;

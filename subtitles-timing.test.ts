@@ -192,3 +192,29 @@ test('buildCuesFromWordTimings splits a long sentence evenly, never leaving a st
   const twelve = buildWordTimingsFromAlignment(alignmentFromText('one two three four five six seven eight nine ten eleven twelve.'));
   assert.deepEqual(buildCuesFromWordTimings(twelve, { maxWordsPerCue: 5 }).map((c) => c.text.split(/\s+/).length), [4, 4, 4]);
 });
+
+test('buildCuesFromWordTimings starts a new cue after a held pause (037 MAYBE)', () => {
+  const words = [
+    { word: 'The', startSeconds: 5.28, endSeconds: 5.4 },
+    { word: 'farmer', startSeconds: 5.4, endSeconds: 5.7 },
+    { word: 'said:', startSeconds: 5.7, endSeconds: 5.96 },
+    { word: 'maybe.', startSeconds: 7.06, endSeconds: 7.8 },
+  ];
+  const cues = buildCuesFromWordTimings(words);
+  assert.equal(cues.length, 2);
+  assert.equal(cues[0].text, 'The farmer said:');
+  assert.equal(cues[1].text, 'maybe.');
+  assert.equal(cues[1].startSeconds, 7.06);
+  // The lead-in holds through the pause, no blank flash.
+  assert.equal(cues[0].endSeconds, 7.06);
+});
+
+test('buildCuesFromWordTimings keeps short pauses inside one cue', () => {
+  const words = [
+    { word: 'Bad', startSeconds: 23.7, endSeconds: 23.9 },
+    { word: 'luck,', startSeconds: 23.9, endSeconds: 24.2 },
+    { word: 'maybe.', startSeconds: 24.56, endSeconds: 24.9 },
+  ];
+  const cues = buildCuesFromWordTimings(words);
+  assert.equal(cues.length, 1);
+});

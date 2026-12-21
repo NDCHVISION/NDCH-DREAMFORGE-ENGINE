@@ -76,14 +76,14 @@
     },
     "mobius_close": {
       "text": "Don't name it yet. The story isn't done. What are you still calling a loss...",
-      "visual": "Locked camera, the reel's one held shot, framed to match the hook: at dawn, cold blue-gold light low over the ridge, the farmer leads the dark horse out through the mended pen gate toward the ridge, the horse's tail still swaying after it stops at the gate, then both walk on and settle small against the ridge line where the hook began. No lettering."
+      "visual": "Night at the house wall, lit by the dying torchlight of the column and a warm rim light from the doorway: the last soldiers march away down the road while the father and his son, the wooden splint on his leg in full view, stay seated; the torches shrink into the distance and the road settles dark and empty. A slow push-in eases toward the son, who lowers his head and lets his hand settle at his chin beside his father. No lettering. (Preset: Wan 2.2 from a clip 4 frame, 2026-12-21.)"
     }
   },
   "narration_timing": "anchored",
   "section_boundaries": [
     0,
     8,
-    17,
+    18,
     23,
     34,
     45
@@ -117,7 +117,7 @@
       "from": "mobius_close",
       "to": "hook (loop)",
       "strategy": "Close on the opening frame",
-      "how": "Over 'still calling a loss...' the dawn walk dissolves on a warm light bloom into the hook's first frame (the ridge and watchtower stay in place), which holds under the end card, so the last frame is frame one and the loop picks up mid-leap. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.'"
+      "how": "Over 'still calling a loss...' the seated son dissolves on a warm light bloom into the hook's first frame (the ridge and watchtower stay in place), which holds under the end card, so the last frame is frame one and the loop picks up mid-leap. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.'"
     }
   ],
   "clip_transitions": [
@@ -141,7 +141,7 @@
     {
       "after_clip": 4,
       "type": "cut",
-      "note": "hard cut on 'Don't', firelight to dawn; the music falls to the drone here and the walking hooves carry the beat into the loop (sound_events 4)"
+      "note": "hard cut into the empty road as the army leaves; the music falls to the drone here and carries the beat into the loop (sound_events 4)"
     }
   ],
   "voice_holds": [],
@@ -229,7 +229,8 @@
     "maybe_and_limbs_fix_2026_12_20": "Owner watched render 7: (1) the son had extra limbs while falling, (2) the narrator never said 'maybe'. (1) The Runway fall shot's first 1.6 s (mid-tumble) carried the extra limbs; clip 3 is now a preset starting 1.6 s in (son already down, the stallion wheeling away), clean on every frame checked. (2) A bug in scripts/assemble-free-voice.py fed the recogniser audio at the wrong sample rate, so it heard only ~73% of each line and the trim cut sentence ends, 'maybe' among them. Fixed (proper 16 kHz resample, 0.35 s tail), narration re-assembled and verified word for word (both 'maybe's and 'loss' present, small.en). Pauses tightened (0.1 / 0.45 s added), windows moved to the new read (0 / 8 / 17 / 23 / 34, ending ~42 s), clip 5 dissolve moved to 4.0-5.2 s so it lands under the closing question.",
     "close_stall_fix_2026_12_20": "Render 8 (run 50727126122): 'maybe' restored, fall clean, voice-gap 1.0 s max, loop seam 0.92, master -14.2 LUFS / -1.8 dBTP; only stall failed (41-43 s): the close line starts at 37.3 s (anchored), later than planned, so clip 5 reached the frozen frame one under the question. Clip 5 re-timed: walk with push (3.4 s), punch-in (3.6 s), dissolve 6.8-8.0 s (40.8-42.0 s, under 'still calling a loss'), pull-back to 100% by 9.3 s.",
     "loss_fix_2026_12_20": "Render 9 (run 50730600278) passed every gate (release gate PASS, loop seam 0.92, master -14.2 LUFS / -1.8 dBTP) and all 92 words are spoken, but the last word read 'law': the recogniser ends 'loss' at its vowel and the engine trims the narration at the last word's end, cutting the 'ss'. assemble-free-voice.py now runs each sentence's last word to the end of its clip; the 'ss' is present after 41.4 s.",
-    "fall_arms_fix_2026_12_20": "Owner's screenshot of render 9 at ~20.5 s: the son grows a third arm while lying down (the Runway take morphs from ~3 s in after the 1.6 s trim). Clip 3 rebuilt from the clean first 3 s only: the wide shot (horse wheeling, son down), then a 3 s close-up on the son's legs with the hooves stamping beside them (preset 0.2-2.6 s slowed 1.25x), under 'and broke his leg'. No arms in frame after 3 s."
+    "fall_arms_fix_2026_12_20": "Owner's screenshot of render 9 at ~20.5 s: the son grows a third arm while lying down (the Runway take morphs from ~3 s in after the 1.6 s trim). Clip 3 rebuilt from the clean first 3 s only: the wide shot (horse wheeling, son down), then a 3 s close-up on the son's legs with the hooves stamping beside them (preset 0.2-2.6 s slowed 1.25x), under 'and broke his leg'. No arms in frame after 3 s.",
+    "gemini_render10_fix_2026_12_21": "Gemini (Roman account) reviewed render 10 at 6.2/10. Checked against the frames and the mixed audio; real: (1) 34-40 s showed the son walking with no limp under 'his broken leg, stayed home' -> clip 5 rebuilt: the torchlit army leaves while father and son sit at the wall, splint in view (Wan 2.2 from a clip 4 frame, free lane release free-maybe-stayed-home), then a slow push on the son lowering his head, then the same light-bloom into frame one; (2) 'maybe' showed 1.8 s before it was spoken because one cue spanned the held pause -> engine: cues break at pauses of 0.6 s or more and lines prefer commas, release gate gains caption-sync; (3) the cut into the fall landed mid 'maybe' (16.9-17.9 s) -> boundary 17 -> 18; (4) faint spaced 'MAYBE' under the end card scrim was the end title rule doubling the card -> from engine 043 an end card replaces the rule's title. Not real: 'What are you' missing (it shows at 40.6 s with the word at 40.7 s) and the closing shot mismatching frame one (it is frame one; Gemini compared it with 0.6 s in)."
   },
   "stills_and_motion": {
     "note": "Stills approved by Claude's review and made in ChatGPT (project NDCH _IMAGE_AESTHETIC, chat 'Master Plate Generation', 2026-12-19), one chat for continuity. Refs: reels/express/stills/refs/NDCH_043_{master,farmer,son,horses}.jpg. Clip stills: reels/express/stills/approved/NDCH_043_clip01-05.jpg. Motion prompts: reels/express/i2v/NDCH_043_MAYBE.json, awaiting the owner's approval. Recommended route: Runway gen4.5 for clips 1 and 3 (fast gallop and the fall, where Wan breaks), Wan 2.2 free lane for 2, 4 and 5 (slow, simple motion), about 180 Runway credits; all-Runway is about 540."

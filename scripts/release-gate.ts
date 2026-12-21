@@ -2,11 +2,13 @@
  * Release gate (DIRECTION.md rule 37): hook text on frame one, no dead air, no long holds, no stalls,
  * and on-screen captions that follow the copy rules (lib/copy-lint.ts: no em dashes, no invisible characters).
  *
- *   tsx scripts/release-gate.ts <video.mp4> --srt <captions.srt> [--spec <render spec.json>] [--reel-id NDCH_042_X]
+ *   tsx scripts/release-gate.ts <video.mp4> --srt <captions.srt> [--spec <render spec.json>] [--reel-id NDCH_042_X] [--words <words.json>]
  *                               [--out <report.json>] [--strict]
  *
  * --srt     the reel's captions in the final timeline (generate-reel writes /tmp/reel-subtitles-*.srt;
  *           the Express workflow also releases it as <ID>_captions.srt).
+ * --words   the spoken word timings in the final timeline ([{word,startSeconds,endSeconds}]; generate-reel writes
+ *           /tmp/reel-subtitles-*.words.json next to the .srt). Without it the caption-sync check is skipped.
  * --spec    reads reel_id and `release_gate_waiver` ({ "<check>": "<reason>" }) from the render spec.
  * --strict  exit 1 when a check fails on a reel from RELEASE_GATE_FROM on. The Express workflow runs
  *           with it before the upload, so a failing reel is not released. Earlier reels only report.
@@ -14,12 +16,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import {
   RELEASE_GATE_FROM, captionCopyCheck, gateApplies, holdCheck, hookTextCheck, measureCompositions, measureMotion, parseSrt,
-  resolveWaivers, stallCheck, verdict, voiceGapCheck,
+  captionSyncCheck, resolveWaivers, stallCheck, verdict, voiceGapCheck,
 } from '../lib/release-gate.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
-const VALUE_OPTS = ['--srt', '--spec', '--reel-id', '--out'];
+const VALUE_OPTS = ['--srt', '--spec', '--reel-id', '--out', '--words'];
 const video = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes(args[i - 1]));
 const srtPath = opt('--srt');
 if (!video || !srtPath) {
@@ -37,6 +39,7 @@ const results = [
   hookTextCheck(cues),
   voiceGapCheck(cues),
   captionCopyCheck(cues),
+  captionSyncCheck(cues, opt('--words') ? JSON.parse(readFileSync(opt('--words')!, 'utf8')) : undefined),
   holdCheck(measureCompositions(video), lastLine),
   stallCheck(measureMotion(video), lastLine),
 ];

@@ -1381,6 +1381,8 @@ function writeSubtitleArtifacts(
     ))
     .join('\n');
   writeFileSync(srtPath, srt);
+  // Spoken word timings in the same timeline, for the release gate's caption-sync check.
+  if (wordTimings.length > 0) writeFileSync(srtPath.replace(/\.srt$/, '.words.json'), JSON.stringify(wordTimings));
   console.log(`  subtitles srt : ${srtPath} (${cues.length} cues, ${timingSource})`);
 
   const style = parseSubtitleStyle(plan.subtitles, plan.finish.subtitleLayout);

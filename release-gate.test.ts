@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   HOLD_MAX_SECS, HOOK_TEXT_MAX_START_SECS, RELEASE_GATE_FROM, STALL_MIN_SECS, STALL_MOTION_MAX, VOICE_GAP_MAX_SECS,
-  compositions, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, voiceGapCheck,
+  captionSyncCheck, compositions, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, voiceGapCheck,
 } from './lib/release-gate.ts';
 
 const SRT = `1
@@ -98,4 +98,22 @@ test('wiring: the Express workflow runs the gate before the upload, strict, with
   assert.match(wf.slice(gate, upload), /exit "\$RC"/);
   assert.match(readFileSync('scripts/express-build.ts', 'utf8'), /spec\.release_gate_waiver = gateWaivers/);
   assert.match(readFileSync('DIRECTION.md', 'utf8'), /## Rule 37/);
+});
+
+test('caption-sync flags a word held back behind a pause inside one cue (037 MAYBE render 10)', () => {
+  const words = [
+    { word: 'The', startSeconds: 5.28, endSeconds: 5.4 },
+    { word: 'farmer', startSeconds: 5.4, endSeconds: 5.7 },
+    { word: 'said:', startSeconds: 5.7, endSeconds: 5.96 },
+    { word: 'maybe.', startSeconds: 7.06, endSeconds: 7.8 },
+  ];
+  const bad = captionSyncCheck([{ start: 5.28, end: 7.8, text: 'The farmer said: maybe.' }], words);
+  assert.equal(bad.ok, false);
+  assert.match(bad.problems[0], /maybe/);
+  const good = captionSyncCheck([
+    { start: 5.28, end: 7.06, text: 'The farmer said:' },
+    { start: 7.06, end: 7.8, text: 'maybe.' },
+  ], words);
+  assert.equal(good.ok, true);
+  assert.equal(captionSyncCheck([], undefined).ok, true);
 });
