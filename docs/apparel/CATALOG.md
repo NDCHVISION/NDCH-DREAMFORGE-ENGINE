@@ -30,8 +30,10 @@ Product photos used for the match cut: `promo/source/`.
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4642106130 (Dec 20, 2026) |
 | NDCH_Legacy_Custom_Family_Name_Tee_Pinterest_Pin (2:3) | Live on Pinterest (NDCH Golden Studios, board Heritage Apparel), links to Etsy 4641514276, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Pinterest_Pin (2:3) | Live on Pinterest (board Heritage Apparel), links to Etsy 4642106130, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
-| NDCH_Legacy_Custom_Family_Name_Tee_TikTok (9:16, music) | Rendered Dec 20, 2026 for TikTok @ndchgoldencoast (NDCH Golden Studios); not posted yet |
-| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok (9:16, music) | Rendered Dec 20, 2026 for TikTok @ndchgoldencoast; not posted yet |
+| NDCH_Legacy_Custom_Family_Name_Tee_TikTok_Voiced (9:16, voice + music) | Scheduled on TikTok @ndchgoldencoast, Tue Dec 22, 2026, 7:00 PM CT (Your brand + AI labels, logo cover) |
+| NDCH_Legacy_Custom_Family_Name_Tee_TikTok (9:16, music only) | Scheduled on @ndchgoldencoast, Mon Dec 28, 2026, 7:00 PM CT, own caption |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok_Voiced (9:16, voice + music) | Scheduled on @ndchgoldencoast, Sat Dec 26, 2026, 7:00 PM CT |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok (9:16, music only) | Scheduled on @ndchgoldencoast, Wed Dec 30, 2026, 7:00 PM CT, own caption |
 
 Pinterest covers: Pinterest picks the first frame unless told otherwise, and a cover cannot be changed after publishing. Always pick the late frame with the NDCH logo (owner rule: every cover carries the logo).
 
@@ -64,6 +66,9 @@ Leaving A lost a third of viewers in the first second and two thirds by 3 s. The
 - [x] Etsy listing videos for Legacy and Seeds, plus Pinterest pin cuts (Dec 20, 2026)
 - [x] Upload the two Etsy videos to their listings (Dec 20, 2026; uploaded as 2.6 Mbps copies, Etsy re-encodes anyway)
 - [x] Post the two Pinterest pins (Dec 20, 2026)
-- [ ] Post the two heritage TikTok cuts on @ndchgoldencoast (caption names the Etsy shop: no clickable bio link until the account is Business, which needs the EIN)
+- [x] Heritage TikToks scheduled on @ndchgoldencoast (Dec 20, 2026): voiced Legacy Dec 22, voiced Seeds Dec 26, music-only Legacy Dec 28, music-only Seeds Dec 30, all 7:00 PM CT. Test: voice vs music only, judged on avg watch time and 3 s hold
+- [ ] Read the voice vs music-only test after Dec 30 + 72 h
+
+Voiceovers (Dec 20, 2026): ElevenLabs credits were out, so the lines were made free with Chatterbox (Resemble AI, MIT licence, commercial use allowed), cloning the owner's NDCH Legacy voice from the Tubman and Morgan narration clips (B line repo). Checks: Whisper transcript matches every word; voice match 0.86 to 0.90 against the real clips (real vs real 0.95 to 0.98); each sentence placed on its beat; voice about 10 dB over the bed; -14 LUFS, true peak -1.5. Scripts written with ChatGPT 6.3 Astra. Legacy: "That name carries weight. Every letter holds a story. Every generation gets to decide what comes next." Seeds: "Some never saw the harvest. They planted anyway. You carry their memory close to your heart." Scripts in `remotion/scripts/heritage-vo-chatterbox.py` and `heritage-vo-mix.py`.
 - [x] First read of results (Dec 20, 2026; table above)
 - [ ] Re-read Memories A, Leaving B and Memories B on Dec 23; if they stay under 100 views, test a new opening with its own caption
