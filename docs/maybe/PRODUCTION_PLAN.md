@@ -60,3 +60,9 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Release gate (rule 37) blocked holds over 4 s in clips 2, 4, 5 and stalls at 36-40 s and 44-46 s: presets re-cut with punch-ins; the close pulls back onto frame one instead of freezing.
 - [x] Render 4 (run 50709366215): seam 0.93; gate still read clip 2 as one framing and clip 4 faces as a stall. Re-cut, checked with the gate measures.
 - [ ] Render 5, then the checks and the Gemini review.
+
+### 2026-12-20: render 5 stopped (ElevenLabs quota spent, resets Dec 28)
+
+- [x] Free voice: Chatterbox on the free lane, per sentence, calm setting chosen by the owner; assembled with word timings (scripts/assemble-free-voice.py). Engine reads seed `voice.file` / `voice.timings` instead of calling ElevenLabs.
+- [x] Sound effects parked (`sound_events_parked`): no free source works tonight.
+- [ ] Render 6, then the checks and the Gemini review. Restore the sound effects when possible.

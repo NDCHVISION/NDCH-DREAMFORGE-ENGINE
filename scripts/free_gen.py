@@ -5,6 +5,7 @@ Reads a request JSON (default free-gen/request.json) and writes every result to 
 
 Engines (all open weights, all allow commercial use; see free-gen/README.md):
   music-ace    victor/ace-step-jam (ACE-Step v1)     (Apache-2.0)
+  tts-chatterbox ResembleAI/Chatterbox (MIT): narration from a reference voice clip
   music-sao    artificialguybr/Stable-Audio-Open-Zero (Stability AI Community License: free under $1M revenue)
   image-flux   black-forest-labs/FLUX.1-schnell       (Apache-2.0)
   image-outpaint fffiloni/diffusers-image-outpaint     (RealVisXL V5 Lightning + ControlNet Union SDXL: masked outpainting,
@@ -37,6 +38,8 @@ SPACES = {
     "image-flux": "black-forest-labs/FLUX.1-schnell",
     "image-outpaint": "fffiloni/diffusers-image-outpaint",
     "video-wan": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+    # Chatterbox TTS (Resemble AI, MIT): narration in the voice of a short reference clip (`ref`, a repo path).
+    "tts-chatterbox": "ResembleAI/Chatterbox",
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
@@ -62,6 +65,10 @@ def run_job(client, job):
                              audio_duration=seconds, infer_step=job.get("steps", 27), guidance_scale=7.0,
                              seed=-1 if seed is None else int(seed), lora_name_or_path="", lora_weight=0.8,
                              api_name="/generate")
+    elif engine == "tts-chatterbox":
+        res = client.predict(job["prompt"], handle_file(job["ref"]), float(job.get("exaggeration", 0.4)),
+                             float(job.get("temperature", 0.7)), int(seed if seed is not None else job["_take"]),
+                             float(job.get("cfg", 0.4)), False, api_name="/generate_tts_audio")
     elif engine == "music-sao":
         res = client.predict(prompt=job["prompt"], seconds_total=seconds, steps=job.get("steps", 100),
                              cfg_scale=job.get("cfg", 7), api_name="/predict")

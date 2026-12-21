@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 5 (2026-12-20): clip 2 re-cut and clip 4 faces push for the release gate; voice_only=1 so Runway is never called
+render note: 037 MAYBE render 6 (2026-12-20): free Chatterbox narration (no ElevenLabs), sound effects parked; voice_only=1 so Runway is never called

@@ -12,6 +12,10 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 
 Both Stable Audio Spaces errored inside the Space on 2026-12-03 (RuntimeError / TypeError); ACE-Step is the working music engine for now.
 
+| `tts-chatterbox` | ResembleAI/Chatterbox | Narration in the voice of a short reference clip (`ref`, a repo path); one call per sentence, long passages break down | MIT: yes |
+
+Narration: run one job per sentence, then `python3 scripts/assemble-free-voice.py <seed> <takes_dir> reels/express/voice/<ID>` and point the seed's `voice.file` / `voice.timings` at the output; the render then skips ElevenLabs (first used on 037 MAYBE, Dec 2026).
+
 Not used: Meta MusicGen (weights are non-commercial) and YuE (no working public Space at the time of writing).
 
 Out of Runway credits? `docs/OUT_OF_CREDITS.md` lists every free route; `scripts/stills-to-free-gen.ts` turns a reel's stills plan into a request for this lane.

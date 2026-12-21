@@ -1,0 +1,462 @@
+[
+ {
+  "word": "A",
+  "startSeconds": 0.0,
+  "endSeconds": 0.058
+ },
+ {
+  "word": "farmer's",
+  "startSeconds": 0.058,
+  "endSeconds": 0.522
+ },
+ {
+  "word": "only",
+  "startSeconds": 0.522,
+  "endSeconds": 0.754
+ },
+ {
+  "word": "horse",
+  "startSeconds": 0.754,
+  "endSeconds": 1.044
+ },
+ {
+  "word": "bolted",
+  "startSeconds": 1.044,
+  "endSeconds": 1.392
+ },
+ {
+  "word": "north.",
+  "startSeconds": 1.392,
+  "endSeconds": 1.74
+ },
+ {
+  "word": "The",
+  "startSeconds": 2.34,
+  "endSeconds": 2.619
+ },
+ {
+  "word": "village",
+  "startSeconds": 2.619,
+  "endSeconds": 3.27
+ },
+ {
+  "word": "said:",
+  "startSeconds": 3.27,
+  "endSeconds": 3.736
+ },
+ {
+  "word": "bad",
+  "startSeconds": 3.736,
+  "endSeconds": 4.015
+ },
+ {
+  "word": "luck.",
+  "startSeconds": 4.015,
+  "endSeconds": 4.48
+ },
+ {
+  "word": "The",
+  "startSeconds": 4.95,
+  "endSeconds": 5.25
+ },
+ {
+  "word": "farmer",
+  "startSeconds": 5.25,
+  "endSeconds": 5.85
+ },
+ {
+  "word": "said:",
+  "startSeconds": 5.85,
+  "endSeconds": 6.35
+ },
+ {
+  "word": "maybe.",
+  "startSeconds": 6.35,
+  "endSeconds": 6.95
+ },
+ {
+  "word": "Months",
+  "startSeconds": 7.9,
+  "endSeconds": 8.256
+ },
+ {
+  "word": "later,",
+  "startSeconds": 8.256,
+  "endSeconds": 8.612
+ },
+ {
+  "word": "the",
+  "startSeconds": 8.612,
+  "endSeconds": 8.79
+ },
+ {
+  "word": "horse",
+  "startSeconds": 8.79,
+  "endSeconds": 9.086
+ },
+ {
+  "word": "came",
+  "startSeconds": 9.086,
+  "endSeconds": 9.323
+ },
+ {
+  "word": "back",
+  "startSeconds": 9.323,
+  "endSeconds": 9.561
+ },
+ {
+  "word": "leading",
+  "startSeconds": 9.561,
+  "endSeconds": 9.976
+ },
+ {
+  "word": "a",
+  "startSeconds": 9.976,
+  "endSeconds": 10.035
+ },
+ {
+  "word": "stallion",
+  "startSeconds": 10.035,
+  "endSeconds": 10.51
+ },
+ {
+  "word": "from",
+  "startSeconds": 10.51,
+  "endSeconds": 10.747
+ },
+ {
+  "word": "the",
+  "startSeconds": 10.747,
+  "endSeconds": 10.925
+ },
+ {
+  "word": "steppe.",
+  "startSeconds": 10.925,
+  "endSeconds": 11.34
+ },
+ {
+  "word": "The",
+  "startSeconds": 11.91,
+  "endSeconds": 12.13
+ },
+ {
+  "word": "village",
+  "startSeconds": 12.13,
+  "endSeconds": 12.43
+ },
+ {
+  "word": "said:",
+  "startSeconds": 12.43,
+  "endSeconds": 12.99
+ },
+ {
+  "word": "good",
+  "startSeconds": 13.33,
+  "endSeconds": 13.53
+ },
+ {
+  "word": "luck.",
+  "startSeconds": 13.53,
+  "endSeconds": 13.77
+ },
+ {
+  "word": "The",
+  "startSeconds": 14.24,
+  "endSeconds": 14.54
+ },
+ {
+  "word": "farmer",
+  "startSeconds": 14.54,
+  "endSeconds": 15.14
+ },
+ {
+  "word": "said:",
+  "startSeconds": 15.14,
+  "endSeconds": 15.64
+ },
+ {
+  "word": "maybe.",
+  "startSeconds": 15.64,
+  "endSeconds": 16.24
+ },
+ {
+  "word": "The",
+  "startSeconds": 17.19,
+  "endSeconds": 17.428
+ },
+ {
+  "word": "farmer's",
+  "startSeconds": 17.428,
+  "endSeconds": 18.061
+ },
+ {
+  "word": "son",
+  "startSeconds": 18.061,
+  "endSeconds": 18.299
+ },
+ {
+  "word": "rode",
+  "startSeconds": 18.299,
+  "endSeconds": 18.616
+ },
+ {
+  "word": "the",
+  "startSeconds": 18.616,
+  "endSeconds": 18.853
+ },
+ {
+  "word": "stallion,",
+  "startSeconds": 18.853,
+  "endSeconds": 19.566
+ },
+ {
+  "word": "fell,",
+  "startSeconds": 19.566,
+  "endSeconds": 19.962
+ },
+ {
+  "word": "and",
+  "startSeconds": 19.962,
+  "endSeconds": 20.2
+ },
+ {
+  "word": "broke",
+  "startSeconds": 20.2,
+  "endSeconds": 20.596
+ },
+ {
+  "word": "his",
+  "startSeconds": 20.596,
+  "endSeconds": 20.833
+ },
+ {
+  "word": "leg.",
+  "startSeconds": 20.833,
+  "endSeconds": 21.15
+ },
+ {
+  "word": "Bad",
+  "startSeconds": 21.75,
+  "endSeconds": 22.03
+ },
+ {
+  "word": "luck.",
+  "startSeconds": 22.03,
+  "endSeconds": 22.53
+ },
+ {
+  "word": "Maybe.",
+  "startSeconds": 23.13,
+  "endSeconds": 23.51
+ },
+ {
+  "word": "But",
+  "startSeconds": 24.46,
+  "endSeconds": 24.809
+ },
+ {
+  "word": "war",
+  "startSeconds": 24.809,
+  "endSeconds": 25.158
+ },
+ {
+  "word": "came.",
+  "startSeconds": 25.158,
+  "endSeconds": 25.74
+ },
+ {
+  "word": "Every",
+  "startSeconds": 26.34,
+  "endSeconds": 26.781
+ },
+ {
+  "word": "able",
+  "startSeconds": 26.781,
+  "endSeconds": 27.134
+ },
+ {
+  "word": "young",
+  "startSeconds": 27.134,
+  "endSeconds": 27.576
+ },
+ {
+  "word": "man",
+  "startSeconds": 27.576,
+  "endSeconds": 27.841
+ },
+ {
+  "word": "was",
+  "startSeconds": 27.841,
+  "endSeconds": 28.106
+ },
+ {
+  "word": "sent",
+  "startSeconds": 28.106,
+  "endSeconds": 28.459
+ },
+ {
+  "word": "to",
+  "startSeconds": 28.459,
+  "endSeconds": 28.635
+ },
+ {
+  "word": "fight,",
+  "startSeconds": 28.635,
+  "endSeconds": 29.165
+ },
+ {
+  "word": "and",
+  "startSeconds": 29.165,
+  "endSeconds": 29.43
+ },
+ {
+  "word": "nine",
+  "startSeconds": 29.43,
+  "endSeconds": 29.783
+ },
+ {
+  "word": "in",
+  "startSeconds": 29.783,
+  "endSeconds": 29.959
+ },
+ {
+  "word": "ten",
+  "startSeconds": 29.959,
+  "endSeconds": 30.224
+ },
+ {
+  "word": "never",
+  "startSeconds": 30.224,
+  "endSeconds": 30.666
+ },
+ {
+  "word": "came",
+  "startSeconds": 30.666,
+  "endSeconds": 31.019
+ },
+ {
+  "word": "back.",
+  "startSeconds": 31.019,
+  "endSeconds": 31.46
+ },
+ {
+  "word": "The",
+  "startSeconds": 31.99,
+  "endSeconds": 32.257
+ },
+ {
+  "word": "farmer's",
+  "startSeconds": 32.257,
+  "endSeconds": 32.967
+ },
+ {
+  "word": "son,",
+  "startSeconds": 32.967,
+  "endSeconds": 33.323
+ },
+ {
+  "word": "with",
+  "startSeconds": 33.323,
+  "endSeconds": 33.678
+ },
+ {
+  "word": "his",
+  "startSeconds": 33.678,
+  "endSeconds": 33.944
+ },
+ {
+  "word": "broken",
+  "startSeconds": 33.944,
+  "endSeconds": 34.477
+ },
+ {
+  "word": "leg,",
+  "startSeconds": 34.477,
+  "endSeconds": 34.833
+ },
+ {
+  "word": "stayed",
+  "startSeconds": 34.833,
+  "endSeconds": 35.366
+ },
+ {
+  "word": "home.",
+  "startSeconds": 35.366,
+  "endSeconds": 35.81
+ },
+ {
+  "word": "Don't",
+  "startSeconds": 36.76,
+  "endSeconds": 37.247
+ },
+ {
+  "word": "name",
+  "startSeconds": 37.247,
+  "endSeconds": 37.636
+ },
+ {
+  "word": "it",
+  "startSeconds": 37.636,
+  "endSeconds": 37.831
+ },
+ {
+  "word": "yet.",
+  "startSeconds": 37.831,
+  "endSeconds": 38.22
+ },
+ {
+  "word": "The",
+  "startSeconds": 38.69,
+  "endSeconds": 38.93
+ },
+ {
+  "word": "story",
+  "startSeconds": 38.93,
+  "endSeconds": 39.33
+ },
+ {
+  "word": "isn't",
+  "startSeconds": 39.33,
+  "endSeconds": 39.73
+ },
+ {
+  "word": "done.",
+  "startSeconds": 39.73,
+  "endSeconds": 40.13
+ },
+ {
+  "word": "What",
+  "startSeconds": 40.7,
+  "endSeconds": 41.1
+ },
+ {
+  "word": "are",
+  "startSeconds": 41.1,
+  "endSeconds": 41.2
+ },
+ {
+  "word": "you",
+  "startSeconds": 41.2,
+  "endSeconds": 41.42
+ },
+ {
+  "word": "still",
+  "startSeconds": 41.42,
+  "endSeconds": 41.74
+ },
+ {
+  "word": "calling",
+  "startSeconds": 41.74,
+  "endSeconds": 42.32
+ },
+ {
+  "word": "a",
+  "startSeconds": 42.32,
+  "endSeconds": 43.04
+ },
+ {
+  "word": "loss...",
+  "startSeconds": 43.04,
+  "endSeconds": 43.2
+ }
+]

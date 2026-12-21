@@ -231,7 +231,11 @@ jobs:
           ONLY_CLIPS: ${{ steps.in.outputs.only_clips }}
           ALLOW_PARTIAL_BUDGET: ${{ steps.in.outputs.partial_budget }}
           REEL_ID: ${{ steps.seed.outputs.reel_id }}
+          SEED_PATH: ${{ steps.in.outputs.seed }}
         run: |
+          # A seed with voice.file + voice.timings narrates from that file (free voice lane), not ElevenLabs.
+          VF=$(jq -r '.voice.file // empty' "$SEED_PATH"); VT=$(jq -r '.voice.timings // empty' "$SEED_PATH")
+          if [ -n "$VF" ]; then export VOICE_FILE="$VF" VOICE_TIMINGS="$VT"; echo "voice from file: $VF"; fi
           # Clips listed in reels/express/i2v/<REEL_ID>.json start from approved stills.
           I2V="reels/express/i2v/${REEL_ID}.json"
           if [ -f "$I2V" ]; then export I2V_PLAN="$I2V"; echo "image-to-video plan: $I2V"; fi
