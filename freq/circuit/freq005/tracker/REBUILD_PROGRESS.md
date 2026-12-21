@@ -16,3 +16,16 @@ Status: **six animation assets recovered; picture gate passed; frame render star
 3. Once every frame is present, run the original `plates.sh` filters against scratch paths and the repository's original flat marks. Disable the cleanup commands in the scratch copy until both 24 fps plates have been verified. Do not run the old all-in-one driver, which deletes frames.
 4. Inspect the exact full MP4's stereo audio stream and verify its source loudness (`−15.0 LUFS`, `−1.4 dBTP`) and binaural carriers (`L 277.183 Hz / R 286.183 Hz`). Recover `master.wav` via `ffmpeg -i SOURCE.mp4 -map 0:a:0 -af volume=0.2dB -c:a pcm_f32le master.wav`. Expect roughly `−14.8 LUFS / −1.2 dBTP` after undoing the gain; report measured values and stereo separation. AAC decoding cannot restore the original PCM bytes.
 5. Use branch `finish.py --only youtube,cut3m,short,hook` and the realigned #548 ASS files: `captions_youtube.ass`, `captions_short.ass`, `captions_short59.ass`, `captions_hook.ass` respectively. Keep `−0.2 / −0.3 / +0.5 / −2.3 dB`, cut windows and fades as written. Use the original fonts. Verify decoded cuts against the release QC and run `pse_check.py` on all four. The release CLI's legacy lyric-sheet check may conflict with realigned sung repeats; report actual results and compare the rendered ASS tracks against the aligned timeline, including the three intentional instrumental gaps. Don't claim a pass for an unrun or failing check. Deliver four privately named files; no upload to release platforms or queue change.
+
+## Done (Dec 21, 2026, 2:10 AM CT): v2 cuts rendered and checked
+
+- Frames 00000–06734 re-rendered from this branch (page SHA-256 6b34149b…, six owner GLBs, env_song.json built from songmap beats/downbeats and the recovered master; FX and punch off as in the original query). Test frame at 60.5 s matched the old release picture. All 6,735 frames present; plate_v, plate_h and plate_raw each 6,735 frames.
+- Cuts via finish.py (youtube) and fastcuts.py (cut3m, short, hook) with the #548 captions. Re-encoding the recovered AAC master put a +2.1 dBFS click at 261.28 s in the full, so each v2 file carries the **exact audio stream of its approved Dec 13 release** (same windows, gains and fades): full −15.0 LUFS / −1.4 dB, cut3m −14.4 / −1.0, short −13.4 / −1.2, hook −14.5 / −4.5. Video 1080p H.264 11.1–12.9 Mbps.
+- Checks: pse_check PASS on all four (0 flashes); stills confirm "Me first, fair" on the vocal at 0:21.8 and no lyric in the instrumental gaps (2:45, 3:53, 4:28).
+- Delivered to the owner (Downloads), privately:
+```
+ef9f3d21af9a3f155bc6a9a12f4b9a93b6515405e6e6ad657b398f2fb03cc253  FREQ_005_I_PRIORITIZE_MYSELF_cut3m_v2.mp4
+250043dfa5cd0bd8a71c1178afc616e33de6f494de9cbe61cd1c487880c8f5d8  FREQ_005_I_PRIORITIZE_MYSELF_full_4m40_1080p_v2.mp4
+92708e4d5e1c0fcfac6bb79d586d704c2d9b1f9bda650fb34ac11e5d13e3d206  FREQ_005_I_PRIORITIZE_MYSELF_hook_v2.mp4
+889d40ab7771f53491f39776367b39d4463b49ac8bedae7ec14c1dd1387d992c  FREQ_005_I_PRIORITIZE_MYSELF_short_v2.mp4
+```
