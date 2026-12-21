@@ -28,8 +28,14 @@ Product photos used for the match cut: `promo/source/`.
 
 | NDCH_Legacy_Custom_Family_Name_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4641514276 (Dec 20, 2026) |
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4642106130 (Dec 20, 2026) |
-| NDCH_Legacy_Custom_Family_Name_Tee_Pinterest_Pin (2:3) | Rendered; Pinterest video pin linking to the Legacy listing |
-| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Pinterest_Pin (2:3) | Rendered; Pinterest video pin linking to the Seeds listing |
+| NDCH_Legacy_Custom_Family_Name_Tee_Pinterest_Pin (2:3) | Live on Pinterest (NDCH Golden Studios, board Heritage Apparel), links to Etsy 4641514276, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Pinterest_Pin (2:3) | Live on Pinterest (board Heritage Apparel), links to Etsy 4642106130, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
+| NDCH_Legacy_Custom_Family_Name_Tee_TikTok (9:16, music) | Rendered Dec 20, 2026 for TikTok @ndchgoldencoast (NDCH Golden Studios); not posted yet |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok (9:16, music) | Rendered Dec 20, 2026 for TikTok @ndchgoldencoast; not posted yet |
+
+Pinterest covers: Pinterest picks the first frame unless told otherwise, and a cover cannot be changed after publishing. Always pick the late frame with the NDCH logo (owner rule: every cover carries the logo).
+
+TikTok cuts' music: free ACE-Step lane (release `free-heritage-tiktok-beds`, prompts in `free-gen/request.json` on branch `free-gen/heritage-tiktok-beds`), 10 s windows (Legacy from 12.5 s, Seeds from 13.5 s), loudnorm to -14 LUFS, true peak under -1 dBTP.
 
 How these are made, and the standard every new one must meet: `PROMO_STYLE.md`.
 
@@ -40,5 +46,6 @@ Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 - [x] TikTok Shop affiliate open collaboration for both SONNARA tees: already on at 14.5% standard commission, auto-add new products on (checked Dec 20, 2026). Free samples not offered yet (each costs a printed shirt plus shipping)
 - [x] Etsy listing videos for Legacy and Seeds, plus Pinterest pin cuts (Dec 20, 2026)
 - [x] Upload the two Etsy videos to their listings (Dec 20, 2026; uploaded as 2.6 Mbps copies, Etsy re-encodes anyway)
-- [ ] Post the two Pinterest pins
+- [x] Post the two Pinterest pins (Dec 20, 2026)
+- [ ] Post the two heritage TikTok cuts on @ndchgoldencoast (caption names the Etsy shop: no clickable bio link until the account is Business, which needs the EIN)
 - [ ] Read results ~72 h after each post; double down on the winning opening

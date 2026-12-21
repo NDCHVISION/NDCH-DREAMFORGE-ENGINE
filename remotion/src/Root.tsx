@@ -156,5 +156,24 @@ export const RemotionRoot: React.FC = () => (
       height={1620}
       defaultProps={{ design: 'seeds' as const }}
     />
+    {/* NDCH Golden Studios TikTok cuts (9:16, with sound). */}
+    <Composition
+      id="HeritageLegacyTikTok"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'legacy' as const, withAudio: true }}
+    />
+    <Composition
+      id="HeritageSeedsTikTok"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'seeds' as const, withAudio: true }}
+    />
   </>
 );

@@ -2,6 +2,7 @@ import type React from 'react';
 import { useEffect, useState } from 'react';
 import {
   AbsoluteFill,
+  Audio,
   continueRender,
   delayRender,
   interpolate,
@@ -19,7 +20,7 @@ import { sonnara } from './theme';
 // print file itself is animated, then a match cut onto the real Etsy product photo, then back into the print so
 // the last frame loops into the first. Coordinates are print units (the 3600 x 4800 print canvas).
 
-export type HeritageProps = { design: 'legacy' | 'seeds' };
+export type HeritageProps = { design: 'legacy' | 'seeds'; withAudio?: boolean };
 
 type Pose = { cx: number; cy: number; k: number };
 
@@ -52,7 +53,7 @@ const NAMES = ['MENSAH', 'GARCIA', 'NGUYEN', 'OKAFOR', 'WILLIAMS', 'JOHNSON'] as
 const NAME_STEP = 18;
 const MED_T = 'translate(-49.33 578.72) scale(2.95302)';
 
-export const HeritagePromo: React.FC<HeritageProps> = ({ design }) => {
+export const HeritagePromo: React.FC<HeritageProps> = ({ design, withAudio = false }) => {
   const f = useCurrentFrame();
   const { fps, width: W, height: H, durationInFrames } = useVideoConfig();
   const [handle] = useState(() => delayRender('heritage font'));
@@ -69,9 +70,13 @@ export const HeritagePromo: React.FC<HeritageProps> = ({ design }) => {
   const last = durationInFrames - 1;
 
   // ----- layout per format -----
+  // tall = TikTok 9:16: captions sit above the app's bottom caption/UI zone, logo below its top bar
+  const tall = H / W > 1.7;
   const L = square
     ? { capY: H * 0.875, capSize: 70, logoW: 190, logoTop: 26, specTop: 124, specSize: 26, shirtH: 600, shirtY: 500 }
-    : { capY: H * 0.83, capSize: 86, logoW: 250, logoTop: 46, specTop: 176, specSize: 32, shirtH: 900, shirtY: 720 };
+    : tall
+      ? { capY: H * 0.72, capSize: 92, logoW: 260, logoTop: 170, specTop: 306, specSize: 32, shirtH: 880, shirtY: 790 }
+      : { capY: H * 0.83, capSize: 86, logoW: 250, logoTop: 46, specTop: 176, specSize: 32, shirtH: 900, shirtY: 720 };
 
   // ----- poses -----
   const shirtCx = (sx + sw / 2 - ox) / kpx;
@@ -378,6 +383,7 @@ export const HeritagePromo: React.FC<HeritageProps> = ({ design }) => {
           pointerEvents: 'none',
         }}
       />
+      {withAudio && <Audio src={staticFile(`sonnara/aud_heritage_${design}.wav`)} />}
     </AbsoluteFill>
   );
 };
