@@ -48,6 +48,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **On screen:** diverse casting; people move with purpose (walking, running, training), never dancing or soft poses (rule 5).
 - **Schedule early, never day-of.** See `posts/README.md`.
 - **Ask before you spend.** Runway, paid generations and posting need the owner's yes. Reversible creative choices don't: make the best call and state it in one line.
+- **Pickups are the agent's job, not the owner's.** When a review, gate or the owner points at one stretch of a finished cut (6 s or less), the agent working that render runs the pickup lane itself, start to finish, on the free routes (`.claude/skills/pickup-lane/`, rule 41): no asking first, no handing the owner commands. Ask only before a paid route, with the prompt shown. Regenerating a whole clip over a short stretch needs a written reason. Log every pickup in the trial log in `docs/PICKUP_LANE.md`.
 
 ## 5. Keep out of this public repo
 

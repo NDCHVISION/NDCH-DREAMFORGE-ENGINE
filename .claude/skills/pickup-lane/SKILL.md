@@ -6,7 +6,9 @@ description: >-
 
 # Pickup lane
 
-DIRECTION.md rule 41. Full method: `docs/PICKUP_LANE.md`. Code: `lib/pickup.ts`, `scripts/pickup.ts`.
+DIRECTION.md rule 41. Full method: `docs/PICKUP_LANE.md` (read "For agents"). Code: `lib/pickup.ts`, `scripts/pickup.ts`.
+
+**You run this, not the owner.** When a finding points at one stretch of 6 s or less, do every step below yourself on the free routes, without asking first. Ask only before a paid route. Report after, in one line: posted number, window, route, cost, join scores, and the re-run gate and Gemini verdicts.
 
 1. Get the window from the finding (Gemini timestamps, the cinetic rhythm map, the owner's note).
 2. `npm run pickup -- plan <cut.mp4> --in <s> --out <s> --id <name>`. Spends nothing.

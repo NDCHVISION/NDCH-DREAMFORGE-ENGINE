@@ -13,6 +13,8 @@ persistent mode for long tasks. So:
 - **Don't need Astra** for image making (covers come from ChatGPT's image flow), for web research (the owner's
   research pick is Perplexity; ChatGPT agent mode also works), or for clicking through websites (agent mode).
 - Astra never generates video, covers or music, and never overrides a hub rule or the owner's approval (rule 36).
+- When a review finds a fault in one stretch of 6 s or less, report it with the start and end seconds, so the
+  agent fixing the render can run a pickup on exactly that window (rule 41, `docs/PICKUP_LANE.md`).
 
 ## Briefs
 
