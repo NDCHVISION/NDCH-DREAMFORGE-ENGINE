@@ -6,6 +6,7 @@ and `chosen.mp3` (the bed the reel went out with).
 
 | Reel | Source | Prompt | Chosen | Window | Score | Candidates |
 | --- | --- | --- | --- | --- | --- | --- |
+| [NDCH_043_MAYBE](NDCH_043_MAYBE/music.json) | suno | Dark cinematic instrumental, 60 BPM, D minor. Opens immediately on a low struck frame d... | MAYBE_ACE_b_take1 | 3-48s | 0.664 | 1 |
 | [NDCH_041_BACKWASH](NDCH_041_BACKWASH/music.json) | suno | Dark psychedelic cinematic instrumental, 62 BPM, E Phrygian. Opens immediately on huge ... | BACKWASH_-_The_Force_Comes_Home_from_1m42 | 0-45s | 0.809 | 0 |
 | [NDCH_040_ANECHOIC](NDCH_040_ANECHOIC/music.json) | suno | Dark psychedelic ambient instrumental, 56 BPM, C sharp minor. Opens immediately on a dr... | ANECHOIC_-_Finally_Audible_from_0m29 | 0-43.5s | 0.734 | 0 |
 | [NDCH_039_HEARTWOOD](NDCH_039_HEARTWOOD/music.json) | suno | Dark cinematic instrumental, 58 BPM, B minor. Opens immediately on a breathy low bamboo... | Ostinato_de_Bois | 14-56.3s | 0.751 | 0 |
