@@ -26,8 +26,8 @@ Product photos used for the match cut: `promo/source/`.
 | SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sat Dec 19, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
 | SONNARA91_Memories_Never_Uploaded_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sun Dec 20, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
 
-| NDCH_Legacy_Custom_Family_Name_Tee_Etsy_Video (1:1, silent) | Rendered Dec 20, 2026; to upload to Etsy listing 4641514276 |
-| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Etsy_Video (1:1, silent) | Rendered Dec 20, 2026; to upload to Etsy listing 4642106130 |
+| NDCH_Legacy_Custom_Family_Name_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4641514276 (Dec 20, 2026) |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4642106130 (Dec 20, 2026) |
 | NDCH_Legacy_Custom_Family_Name_Tee_Pinterest_Pin (2:3) | Rendered; Pinterest video pin linking to the Legacy listing |
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Pinterest_Pin (2:3) | Rendered; Pinterest video pin linking to the Seeds listing |
 
@@ -39,5 +39,6 @@ Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 - [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
 - [ ] TikTok Shop affiliate open plan for both SONNARA tees (15 to 20%)
 - [x] Etsy listing videos for Legacy and Seeds, plus Pinterest pin cuts (Dec 20, 2026)
-- [ ] Upload the two Etsy videos to their listings; post the two Pinterest pins
+- [x] Upload the two Etsy videos to their listings (Dec 20, 2026; uploaded as 2.6 Mbps copies, Etsy re-encodes anyway)
+- [ ] Post the two Pinterest pins
 - [ ] Read results ~72 h after each post; double down on the winning opening
