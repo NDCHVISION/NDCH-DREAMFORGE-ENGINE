@@ -2,6 +2,6 @@ reels/express/drafts/NDCH_043_MAYBE.json
 auto
 
 
+1
 
-1,2,3
-render note: 037 MAYBE Runway pass, retry after top-up (2026-12-20 12:06 CT): clips 1, 2 and 3 only (about 300 credits; the first run stopped at the preflight with balance 5, nothing spent); clips 4 and 5 are free-lane presets (PR #571)
+render note: 037 MAYBE full render (2026-12-20): clips 1 and 3 from the Runway cache, clips 2, 4 and 5 presets; voice_only=1 so Runway is never called
