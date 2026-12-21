@@ -53,3 +53,9 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Picture seam 0.42: the end card's 103% push on the held frame. End card now settles back to 100% (seam 0.92 locally).
 - [x] Windows moved to the measured read (0 / 8 / 18 / 25 / 36), tail 2.5 s, clip 1 and clip 5 presets remade.
 - [ ] Render 3, then the checks and the Gemini review.
+
+### 2026-12-20: render 3 (run 50707393277)
+
+- [x] Loop seam passed (picture 0.91, sound clean), loudness -14.3 LUFS, music b_take2.
+- [x] Release gate (rule 37) blocked holds over 4 s in clips 2, 4, 5 and stalls at 36-40 s and 44-46 s: presets re-cut with punch-ins; the close pulls back onto frame one instead of freezing.
+- [ ] Render 4, then the checks and the Gemini review.

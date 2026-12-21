@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 3 (2026-12-20): end card settles to 100% for the loop seam, windows moved to the measured read, 2.5 s tail; voice_only=1 so Runway is never called
+render note: 037 MAYBE render 4 (2026-12-20): punch-ins for the release gate holds and stalls; voice_only=1 so Runway is never called
