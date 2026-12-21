@@ -20,6 +20,8 @@ export interface EndCard {
 export const END_CARD_HOLD_SECS = 2;
 /** The card starts this long before the reel's own end (inside its end tail). */
 export const END_CARD_LEAD_SECS = 1.6;
+/** The held frame eases back from its slow push to 100% over the last this-many seconds, ending on the reel's true last frame. */
+export const END_CARD_SETTLE_SECS = 0.7;
 
 const KEYS = new Set(['line', 'number', 'title']);
 
@@ -79,6 +81,9 @@ export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: numbe
     LINE_IN: r1(start + 0.8),
     OUT: r1(total - 0.75),
     SCRIM_OUT: r1(total - 0.7),
+    HOLD_PUSH: r1(END_CARD_HOLD_SECS - END_CARD_SETTLE_SECS),
+    HOLD_SETTLE: r1(END_CARD_SETTLE_SECS - 0.05),
+    HOLD_SETTLE_IN: r1(total - END_CARD_SETTLE_SECS),
   };
   return html.replace(/\{\{([A-Z_]+)\}\}/g, (m, k: string) => {
     if (!(k in vals)) throw new Error(`end card template: unknown placeholder ${m}`);

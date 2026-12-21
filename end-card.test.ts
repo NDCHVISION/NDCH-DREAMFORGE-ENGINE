@@ -28,3 +28,10 @@ test('the template fills every placeholder and times the card to the reel', () =
   const noLine = fillEndCardTemplate(html, { number: '031', title: 'X', line: '' }, 40);
   assert.match(noLine, /#line \{ display: none/);
 });
+
+test('the held frame settles back to 100% by the end, so the loop seam sees the true last frame', () => {
+  const html = readFileSync('hyperframes/end-card-template/index.html', 'utf8');
+  const out = fillEndCardTemplate(html, { number: '037', title: 'MAYBE', line: "DON'T NAME IT YET" }, 43.6);
+  assert.match(out, /scale: 1\.03, duration: 1\.3, ease: "none" \}, 43\.6\)/);
+  assert.match(out, /tl\.to\("#hold", \{ scale: 1\.0, duration: 0\.65, ease: "power1\.inOut" \}, 44\.9\)/);
+});
