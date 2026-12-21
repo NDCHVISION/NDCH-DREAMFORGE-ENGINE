@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE full render (2026-12-20): clips 1 and 3 from the Runway cache, clips 2, 4 and 5 presets; voice_only=1 so Runway is never called
+render note: 037 MAYBE full render (2026-12-20) after the timing fix (#579), with the free ACE-Step bed; voice_only=1 so Runway is never called
