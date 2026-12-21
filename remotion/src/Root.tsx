@@ -5,6 +5,8 @@ import './fonts';
 import { RealmsMV, calculateRealmsMetadata } from './realms/RealmsMV';
 import { RemocnDemo, remocnDemoFrames } from './remocn/RemocnDemo';
 import type { RealmsProps } from './realms/types';
+import { SonnaraPromo } from './sonnara/SonnaraPromo';
+import { HeritagePromo } from './sonnara/HeritagePromo';
 
 const FPS = 30;
 
@@ -79,6 +81,80 @@ export const RemotionRoot: React.FC = () => (
       height={1920}
       defaultProps={{ trackId: REALMS_TRACK, format: 'hook' } satisfies RealmsProps}
       calculateMetadata={calculateRealmsMetadata}
+    />
+    {/* SONNARA '91 TikTok Shop promos (docs/apparel/PROMO_PLAN.md), 9:16, 12 s, loop to frame one. */}
+    <Composition
+      id="SonnaraLeavingA"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'leaving' as const, variant: 'A' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraLeavingB"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'leaving' as const, variant: 'B' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraMemoriesA"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'memories' as const, variant: 'A' as const, withAudio: true }}
+    />
+    <Composition
+      id="SonnaraMemoriesB"
+      component={SonnaraPromo}
+      durationInFrames={12 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1920}
+      defaultProps={{ design: 'memories' as const, variant: 'B' as const, withAudio: true }}
+    />
+    {/* NDCH Golden Studios Etsy listing videos (square, silent) and Pinterest pins (2:3), 10 s loops. */}
+    <Composition
+      id="HeritageLegacySquare"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1080}
+      defaultProps={{ design: 'legacy' as const }}
+    />
+    <Composition
+      id="HeritageLegacyPin"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1620}
+      defaultProps={{ design: 'legacy' as const }}
+    />
+    <Composition
+      id="HeritageSeedsSquare"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1080}
+      defaultProps={{ design: 'seeds' as const }}
+    />
+    <Composition
+      id="HeritageSeedsPin"
+      component={HeritagePromo}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={1080}
+      height={1620}
+      defaultProps={{ design: 'seeds' as const }}
     />
   </>
 );

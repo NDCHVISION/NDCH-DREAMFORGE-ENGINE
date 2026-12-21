@@ -95,3 +95,7 @@ the configured font during burn-in; otherwise it falls back to a system font.
 - `REEL_RUNWAY_CONCURRENCY` (1-4)
 
 Use `.env.example` as the reference for the supported generation, release, and publish configuration.
+
+## Apparel shops (SONNARA '91, NDCH Golden Studios)
+
+Live tees and ids: `docs/apparel/CATALOG.md`. Product promo videos follow `docs/apparel/PROMO_STYLE.md`; code in `remotion/src/sonnara/`, finished videos in `docs/apparel/promo/`.
