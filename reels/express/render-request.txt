@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 7 (2026-12-20): voice holds parked and first cut at 7 s for the voice-gap check; free narration; voice_only=1
+render note: 037 MAYBE render 8 (2026-12-20): pivot cut at 17 s for the last voice gap; free narration; voice_only=1

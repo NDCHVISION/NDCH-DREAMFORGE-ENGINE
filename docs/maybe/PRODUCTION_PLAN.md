@@ -71,4 +71,5 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 
 - [x] Free narration from file, no ElevenLabs; loop seam 0.91; master -14.6 LUFS, -1.6 dBTP; hold and stall pass.
 - [x] Voice-gap (two silences over 1.5 s): holds parked, first cut at 7 s, clip 2 slowed to fill its slot.
-- [ ] Render 7, then the checks and the Gemini review.
+- [x] Render 7 (run 50724369884): seam 0.92, master pass, hold and stall pass; one 1.77 s gap before the pivot line. Pivot cut moved to 17 s.
+- [ ] Render 8, then the checks and the Gemini review.
