@@ -1,22 +1,19 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "maybe-music",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "a",
+      "engine": "music-ace",
+      "seconds": 60,
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "dark cinematic instrumental, 60 bpm, D minor, ancient Chinese, opens immediately on a low struck frame drum and a deep sustained drone, breathy low xun clay vessel flute phrases, sparse plucked guqin notes with long silences, slow heavy hand drum pulse like a marching column in the middle, wind atmosphere, plain, grounded, grave, restrained, no vocals, no choir, no erhu, no pipa, no gong, no piano, no strings, no synth pads, no drum kit"
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "b",
+      "engine": "music-ace",
+      "seconds": 60,
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "dark cinematic instrumental, 60 bpm, D minor, ancient, low frame drum and deep drone from the first second, sharp guqin pluck then sparse notes, a steady low hand drum pulse builds and darkens, then drops back to the drone and one unresolved guqin note that hangs, restrained, sparse, no vocals, no choir, no erhu, no pipa, no gong, no piano, no strings, no synth pads, no drum kit"
     }
   ]
 }
