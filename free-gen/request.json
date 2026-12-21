@@ -1,44 +1,204 @@
 {
-  "id": "maybe-voice",
+  "id": "maybe-voice-full",
   "jobs": [
     {
-      "name": "hook_a",
+      "name": "v_hook_00",
       "engine": "tts-chatterbox",
-      "prompt": "A farmer's only horse bolted north. The village said: bad luck. The farmer said: maybe.",
+      "prompt": "A farmer's only horse bolted north.",
       "ref": "free-gen/ref/maybe_narrator_9s.wav",
       "exaggeration": 0.35,
       "cfg": 0.35,
       "temperature": 0.7,
-      "takes": 1
+      "seed": 7,
+      "takes": 2
     },
     {
-      "name": "build_a",
+      "name": "v_hook_01",
       "engine": "tts-chatterbox",
-      "prompt": "Months later, the horse came back leading a stallion from the steppe. The village said: good luck. The farmer said: maybe.",
+      "prompt": "The village said: bad luck.",
       "ref": "free-gen/ref/maybe_narrator_9s.wav",
       "exaggeration": 0.35,
       "cfg": 0.35,
       "temperature": 0.7,
-      "takes": 1
+      "seed": 7,
+      "takes": 2
     },
     {
-      "name": "close_a",
+      "name": "v_hook_02",
       "engine": "tts-chatterbox",
-      "prompt": "Don't name it yet. The story isn't done. What are you still calling a loss...",
+      "prompt": "The farmer said: maybe.",
       "ref": "free-gen/ref/maybe_narrator_9s.wav",
       "exaggeration": 0.35,
       "cfg": 0.35,
       "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_build_00",
+      "engine": "tts-chatterbox",
+      "prompt": "Months later, the horse came back leading a stallion from the steppe.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_build_01",
+      "engine": "tts-chatterbox",
+      "prompt": "The village said: good luck.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_build_02",
+      "engine": "tts-chatterbox",
+      "prompt": "The farmer said: maybe.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_pivot_00",
+      "engine": "tts-chatterbox",
+      "prompt": "The farmer's son rode the stallion, fell, and broke his leg.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_pivot_01",
+      "engine": "tts-chatterbox",
+      "prompt": "Bad luck.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_pivot_02",
+      "engine": "tts-chatterbox",
+      "prompt": "Maybe.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_resolution_00",
+      "engine": "tts-chatterbox",
+      "prompt": "But war came.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_resolution_01",
+      "engine": "tts-chatterbox",
+      "prompt": "Every able young man was sent to fight, and nine in ten never came back.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_resolution_02",
+      "engine": "tts-chatterbox",
+      "prompt": "The farmer's son, with his broken leg, stayed home.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_mobius_close_00",
+      "engine": "tts-chatterbox",
+      "prompt": "Don't name it yet.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_mobius_close_01",
+      "engine": "tts-chatterbox",
+      "prompt": "The story isn't done.",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "v_mobius_close_02",
+      "engine": "tts-chatterbox",
+      "prompt": "What are you still calling a loss...",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "exaggeration": 0.35,
+      "cfg": 0.35,
+      "temperature": 0.7,
+      "seed": 7,
+      "takes": 2
+    },
+    {
+      "name": "sfx_open",
+      "engine": "music-sao",
+      "prompt": "Hooves thundering hard on dry earth, a wooden gate cracking and swinging open, a horse snorting as it gallops away into wind. Realistic, close, no music, no voice.",
+      "seconds": 6,
       "takes": 1
     },
     {
-      "name": "hook_b",
-      "engine": "tts-chatterbox",
-      "prompt": "A farmer's only horse bolted north. The village said: bad luck. The farmer said: maybe.",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "exaggeration": 0.55,
-      "cfg": 0.3,
-      "temperature": 0.8,
+      "name": "sfx_1",
+      "engine": "music-sao",
+      "prompt": "Two horses trotting on dry packed earth, a steady four-beat hoof rhythm, light wind across open ground. Realistic, mid distance, no music, no voice.",
+      "seconds": 11,
+      "takes": 1
+    },
+    {
+      "name": "sfx_2",
+      "engine": "music-sao",
+      "prompt": "A horse's sharp scream as it rears, hooves striking hard dry earth, a body hitting the ground in dust. Realistic, close, dry, no music, no voice.",
+      "seconds": 3,
+      "takes": 1
+    },
+    {
+      "name": "sfx_3",
+      "engine": "music-sao",
+      "prompt": "Many men marching on a dirt road at night, feet tramping in a slow steady rhythm, torches crackling, gear rattling, distant. Realistic, no music, no voice.",
+      "seconds": 10,
+      "takes": 1
+    },
+    {
+      "name": "sfx_4",
+      "engine": "music-sao",
+      "prompt": "One horse walking slowly on a dirt road beside a man's footsteps, calm dawn, faint wind, a few distant birds. Realistic, no music, no voice.",
+      "seconds": 8,
       "takes": 1
     }
   ]
