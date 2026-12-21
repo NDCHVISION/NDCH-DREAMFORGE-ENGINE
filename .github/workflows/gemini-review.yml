@@ -5,6 +5,12 @@
 name: Gemini review
 
 on:
+  # Also runs when reels/express/gemini-request.txt changes on main (the render-request pattern), so a review
+  # can be started by merging a PR: line 1 release tag, 2 asset file name or "latest" (newest reel-*.mp4 on that
+  # release), 3 title, 4 kind (default reel), 5 round (default 1), 6 optional previous round JSON path.
+  push:
+    branches: [main]
+    paths: ['reels/express/gemini-request.txt']
   workflow_dispatch:
     inputs:
       release:
@@ -53,10 +59,29 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Read the request file (push)
+        if: github.event_name == 'push'
+        run: |
+          F=reels/express/gemini-request.txt
+          line() { sed -n "${1}p" "$F" | tr -d '\r'; }
+          REL=$(line 1 | tr -d '[:space:]'); AS=$(line 2 | tr -d '[:space:]'); TI=$(line 3); KI=$(line 4 | tr -d '[:space:]'); RO=$(line 5 | tr -d '[:space:]'); PR=$(line 6 | tr -d '[:space:]')
+          [[ "$REL" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "line 1 must be a release tag" >&2; exit 1; }
+          [[ "$AS" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "line 2 must be an asset name or latest" >&2; exit 1; }
+          [[ "${KI:-reel}" =~ ^(reel|short|freq|realms|long)$ ]] || { echo "line 4 must be reel, short, freq, realms or long" >&2; exit 1; }
+          [[ "${RO:-1}" =~ ^[1-3]$ ]] || { echo "line 5 must be 1-3" >&2; exit 1; }
+          [[ -z "$PR" || "$PR" =~ ^reviews/[A-Za-z0-9._/-]+\.json$ ]] || { echo "line 6 must be a reviews/ JSON path" >&2; exit 1; }
+          TI=$(printf '%s' "$TI" | tr -cd 'A-Za-z0-9 ._()-' | cut -c1-80)
+          { echo "REQ_RELEASE=$REL"; echo "REQ_ASSET=$AS"; echo "REQ_TITLE=${TI:-$REL}"; echo "REQ_KIND=${KI:-reel}"; echo "REQ_ROUND=${RO:-1}"; echo "REQ_PREVIOUS=$PR"; } >> "$GITHUB_ENV"
       - name: Download the render
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          IN_RELEASE="${REQ_RELEASE:-$IN_RELEASE}"; IN_ASSET="${REQ_ASSET:-$IN_ASSET}"
+          if [ "$IN_ASSET" = "latest" ]; then
+            IN_ASSET=$(gh release view "$IN_RELEASE" --json assets --jq '[.assets[]|select(.name|test("^reel-.*\\.mp4$"))]|sort_by(.createdAt)|last|.name')
+            echo "latest render on $IN_RELEASE: $IN_ASSET"
+          fi
+          echo "R_ASSET=$IN_ASSET" >> "$GITHUB_ENV"
           mkdir -p review-in
           gh release download "$IN_RELEASE" --pattern "$IN_ASSET" --dir review-in
           ls -la review-in
@@ -67,6 +92,8 @@ jobs:
           if [ -z "$GEMINI_API_KEY" ]; then echo "::error::GEMINI_API_KEY secret is missing. Add a paid-tier key under Settings > Secrets and variables > Actions."; exit 2; fi
           set +e
           PREV_ARGS=()
+          IN_ASSET="${R_ASSET:-$IN_ASSET}"; IN_TITLE="${REQ_TITLE:-$IN_TITLE}"; IN_KIND="${REQ_KIND:-$IN_KIND}"
+          IN_ROUND="${REQ_ROUND:-$IN_ROUND}"; IN_PREVIOUS="${REQ_PREVIOUS:-$IN_PREVIOUS}"
           if [ -n "$IN_PREVIOUS" ]; then PREV_ARGS=(--prev "$IN_PREVIOUS"); fi
           npx tsx scripts/gemini-review.ts "review-in/$IN_ASSET" --kind "$IN_KIND" --title "$IN_TITLE" --round "$IN_ROUND" --out review-out "${PREV_ARGS[@]}"
           code=$?
