@@ -72,6 +72,9 @@ def main():
                     d = dur * len(x) / total; spans.append((pos, pos + d)); pos += d
             for tok, (s0, s1) in zip(tokens, spans):
                 words.append({'word': tok, 'startSeconds': round(t + s0, 3), 'endSeconds': round(t + s1, 3)})
+            # The recogniser ends a word at its vowel; a trailing sibilant ('loss') runs on. The engine trims the
+            # narration at the last word's end, so each sentence's last word runs to the end of its clip.
+            words[-1]['endSeconds'] = round(t + len(clip) / SR - 0.05, 3)
             pieces.append(clip); t += len(clip) / SR
             last_sentence = ni == len(sents) - 1
             if not (last_sentence and si == len(segs) - 1):
