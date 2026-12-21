@@ -47,7 +47,10 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#hold", { scale: 1.0 }, { scale: 1.03, duration: {{HOLD}}, ease: "none" }, {{REEL}});
+      // Slow push on the held frame, then back to full frame as the card clears, so the last frame is the
+      // reel's own last frame at 100% and the loop seam check (LOOPING.md) sees the true seam (037 MAYBE).
+      tl.fromTo("#hold", { scale: 1.0 }, { scale: 1.03, duration: {{HOLD_PUSH}}, ease: "none" }, {{REEL}});
+      tl.to("#hold", { scale: 1.0, duration: {{HOLD_SETTLE}}, ease: "power1.inOut" }, {{HOLD_SETTLE_IN}});
       tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, {{SCRIM_IN}});
       tl.fromTo("#no", { opacity: 0 }, { opacity: 0.85, duration: 0.5 }, {{NO_IN}});
       tl.fromTo("#word", { opacity: 0, y: 22, scale: 1.05 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, {{WORD_IN}});

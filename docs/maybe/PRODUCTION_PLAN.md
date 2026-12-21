@@ -44,5 +44,12 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Found the cause: the read at voice speed 0.82 ran 49.3 s against 45 s of picture, so the closing question was cut and the cuts landed about 4 s before their lines; no Suno track, so the end card faded the sound to silence; the last frame (dawn walk) did not match frame one (SSIM 0.43).
 - [x] Timing fix: voice speed 0.9, the hook's first hold dropped, windows 0 / 7 / 16 / 23 / 35 (ends 1.5 s after the last word, about 43 s), sound events and the Suno prompt retimed.
 - [x] Clip 1 preset: Runway take slowed 1.34x with motion interpolation (6.7 s). Clip 5 preset: the walk dissolves on a warm light bloom into the hook's first frame and holds it (last frame vs frame one SSIM 0.998).
-- [ ] Suno bed: make takes from the retimed `suno_prompt`, add them to `reels/express/music/NDCH_043_MAYBE/candidates/`.
+- [x] Music bed (free ACE-Step, PR #581) instead of Suno: make takes from the retimed `suno_prompt`, add them to `reels/express/music/NDCH_043_MAYBE/candidates/`.
 - [ ] Full render (voice_only=1), then the checks: cuts against lines, LUFS, caption readability, loop, Gemini review.
+
+### 2026-12-20: render 2 (run 50704055790)
+
+- [x] Free ACE-Step bed (engine picked b_take1 against the real cut): sound seam passes, loudness -14.2 LUFS.
+- [x] Picture seam 0.42: the end card's 103% push on the held frame. End card now settles back to 100% (seam 0.92 locally).
+- [x] Windows moved to the measured read (0 / 8 / 18 / 25 / 36), tail 2.5 s, clip 1 and clip 5 presets remade.
+- [ ] Render 3, then the checks and the Gemini review.
