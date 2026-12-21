@@ -15,6 +15,7 @@ from faster_whisper import WhisperModel
 
 SR = 44100
 GAP_IN, GAP_SECTION = 0.45, 0.8
+TARGET_RMS_DB = -20.0
 
 
 def load(path):
@@ -45,6 +46,14 @@ def main():
             if not ws: raise SystemExit(f'{path}: no speech recognised')
             start, end = max(0.0, ws[0].start - 0.08), min(len(a) / SR, ws[-1].end + 0.15)
             clip = a[int(start * SR): int(end * SR)]
+            # Each take comes back at its own level (up to 8 dB apart on 037): match every sentence's
+            # speech RMS to TARGET_RMS_DB so no line drops away; peaks stay under -1 dBFS.
+            act = clip[np.abs(clip) > 0.01]
+            rms = float(np.sqrt(np.mean(act ** 2))) if act.size else 0.0
+            if rms > 0:
+                g = 10 ** (TARGET_RMS_DB / 20) / rms
+                g = min(g, 0.89 / max(1e-6, float(np.max(np.abs(clip)))))
+                clip = clip * g
             tokens = sent.split()
             if len(ws) == len(tokens):
                 spans = [(w.start - start, w.end - start) for w in ws]
