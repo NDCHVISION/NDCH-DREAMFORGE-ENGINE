@@ -1,7 +1,7 @@
 {
   "reel_id": "NDCH_043_MAYBE",
-  "recorded_at": "2026-12-21T04:56:50.621Z",
-  "run_id": "50730600278",
+  "recorded_at": "2026-12-21T05:29:16.475Z",
+  "run_id": "50733993039",
   "source": "suno",
   "suno_prompt": {
     "style": "Dark cinematic instrumental, 60 BPM, D minor. Opens immediately on a low struck frame drum and a deep sustained drone, no intro build. Around 0:08 a single low xun (ancient clay vessel flute) phrase, breathy and plain, over the drone and wind. Around 0:18 a sharp guqin pluck on the fall, then sparse plucked notes that leave long silences. Around 0:25 a slow, heavy hand drum pulse like a marching column, low and steady, the drone darkening. Around 0:36 everything drops to the drone and one unresolved guqin note that hangs, so it loops into the opening drum. Ancient, plain, grounded, restrained, never ornamental.",
@@ -14,10 +14,10 @@
     "source_name": "MAYBE_ACE_b_take1",
     "window_start_seconds": 3,
     "window_end_seconds": 48,
-    "score": 0.664,
+    "score": 0.665,
     "confidence": 0.888,
     "reasons": [
-      "Highest overall score: 0.664 across 2 evaluated tracks",
+      "Highest overall score: 0.665 across 2 evaluated tracks",
       "Strong hook section — low, stable, sparse",
       "Good build arc — positive slope with variation",
       "Pivot section has identifiable dynamic event",
