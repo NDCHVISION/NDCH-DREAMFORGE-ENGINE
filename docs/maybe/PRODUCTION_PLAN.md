@@ -38,3 +38,11 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
   - Clip 3 (pivot): kept. The stallion rears, the son falls and lands in dust, the horse wheels away right, dust drifts right as the dissolve needs. No blood.
 - Full render requested with voice_only=1 (never calls Runway; all five clips are cached or presets).
 
+
+### 2026-12-20: first full render blocked by the loop seam check (run 50699397456)
+
+- [x] Found the cause: the read at voice speed 0.82 ran 49.3 s against 45 s of picture, so the closing question was cut and the cuts landed about 4 s before their lines; no Suno track, so the end card faded the sound to silence; the last frame (dawn walk) did not match frame one (SSIM 0.43).
+- [x] Timing fix: voice speed 0.9, the hook's first hold dropped, windows 0 / 7 / 16 / 23 / 35 (ends 1.5 s after the last word, about 43 s), sound events and the Suno prompt retimed.
+- [x] Clip 1 preset: Runway take slowed 1.34x with motion interpolation (6.7 s). Clip 5 preset: the walk dissolves on a warm light bloom into the hook's first frame and holds it (last frame vs frame one SSIM 0.998).
+- [ ] Suno bed: make takes from the retimed `suno_prompt`, add them to `reels/express/music/NDCH_043_MAYBE/candidates/`.
+- [ ] Full render (voice_only=1), then the checks: cuts against lines, LUFS, caption readability, loop, Gemini review.
