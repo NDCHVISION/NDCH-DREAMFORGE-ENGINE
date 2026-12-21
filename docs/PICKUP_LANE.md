@@ -8,6 +8,8 @@ eye), generated a 3 s pickup for 3 credits, and spliced it back with FFmpeg. His
 benchmarks were single, self-timed runs whose numbers disagreed between the caption and the slides, and
 the repo is gated behind a comment-for-DM, so none of his code is used here. The method is what we took.
 
+**Who runs it.** The agent working the render, not the owner: see "For agents" below.
+
 **Why it matters for NDCH.** A reel with one bad stretch was a full clip regeneration: 10 s at 12
 credits a second on Runway, or a day of free-lane quota, and a new take that can break something else.
 A pickup replaces only the stretch, from the cut's own frames, and leaves the voice, music, captions and
@@ -65,6 +67,40 @@ loop seam exactly where they were.
    window's end onto a cut.
 6. **Watch the joins at full speed**, then run the whole reel through the release gate and
    `gemini-review` again (rules 36, 37). A pickup is new picture, so it is checked like any other.
+
+## For agents (Claude, Claude Duet, Codex, Astra, Dot)
+
+The owner does not run this lane: the agent working the render does. If you are fixing, reviewing or
+finishing a render, this is your job, with no go-ahead needed for the free routes.
+
+**Run a pickup on your own when:**
+
+- a Gemini, Astra or fresh-eyes finding names one stretch of 6 s or less (a timestamp or a range);
+- the release gate fails `stall` or `hold` inside one stretch of 6 s or less (rule 37);
+- the owner says a moment is off ("the eye opens too early", "his hand glitches at 12 s");
+- you are about to regenerate a whole clip for a fault that sits in a short stretch of it.
+
+**Don't** run one when the shot itself is wrong (light, place, person, concept), the stretch is over 6 s,
+or the fault is in the audio or the captions (fix those in their own files and re-render).
+
+**Run it in this order, without stopping to ask:**
+
+1. Pin the window: extract frames either side of the finding (`ffmpeg -ss <t> -i <file> -frames:v 1`)
+   and set `--in` and `--out` on the frames where the fault starts and ends.
+2. `npm run pickup -- plan <file> --in <s> --out <s> --id <posted no.>_<what>`.
+3. Make it on the first route that fits: `code` for a code-made shot, else `free-wan` (two takes).
+4. `npm run pickup -- splice ...`. On FAIL: try the other take, a different `--offset`, or more blend
+   frames. After two failed pickups, stop and say so in the report.
+5. Re-run the release gate and the Gemini review on the whole new file (rules 36, 37).
+6. Add a row to the trial log below and commit it with the render's PR.
+
+**Ask the owner only** before a paid route (`runway-gen45`, `runway-keyframes`): show the exact prompt,
+the seconds and the credits from `plan.json`, then wait.
+
+**Tell the owner after, in one line** (in the PR and the chat), with the reel's posted number:
+
+> Pickup on 037 MAYBE, 12.4 to 13.6 s (hand glitch): free-wan, 0 credits, joins 0.91 / 0.84, gate and
+> Gemini re-run PASS.
 
 ## Notes
 

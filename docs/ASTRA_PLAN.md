@@ -25,7 +25,8 @@ catch faults that change what gets posted?
 
 Rules that still bind it: Astra never overrides a hub rule, the concept or the owner's approval (rule 36);
 no scrapers (only the owner's renders or files the owner supplies); ask before spending; nothing public
-until the gates pass.
+until the gates pass. When Astra (or Codex) finds a fault in one stretch of 6 s or less, the fix is a pickup
+(rule 41, `docs/PICKUP_LANE.md`, "For agents"), run by the agent, not a full regeneration.
 
 ## Phase 0: free, no API key (this week)
 

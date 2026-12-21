@@ -190,6 +190,9 @@ fails is never released:
   new angle (a moving camera alone does not count; Gemini flagged 8-12 s camera-move holds).
 - **stall**: no 2+ seconds where the picture all but stops moving (under 1.0 on the motion_profile scale).
 
+A **stall** or **hold** failure confined to one stretch of 6 s or less is fixed by the agent with a pickup
+(rule 41) before anyone reaches for a waiver or a full regeneration.
+
 A failed check ships only with a reason in the seed's `release_gate_waiver` ({ "<check>": "<why>" },
 a sentence). The limits are locked by `release-gate.test.ts`: tighten them on purpose once reels pass
 cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
@@ -265,3 +268,7 @@ Code: `lib/pickup.ts`, `scripts/pickup.ts` (`npm run pickup`), tested in `pickup
    captions and the loop seam stay where they were.
 5. **The joins are checked.** `npm run pickup -- splice` fails on a changed length, touched audio, or a
    join below SSIM 0.7. Then the whole reel goes through rules 36 and 37 again before release.
+6. **The agent runs it.** Whichever AI is working the render (Claude, Claude Duet, Codex, Astra, Dot)
+   runs steps 1 to 5 on its own when a finding points at one stretch, and tells the owner after, in one
+   line: the window, the route, the cost, the join scores. The owner is asked only before a paid route.
+   The playbook, with the report format, is in `docs/PICKUP_LANE.md` under "For agents".
