@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 9 (2026-12-20): clip 5 close re-timed to the measured line (stall); voice_only=1
+render note: 037 MAYBE render 10 (2026-12-20): last word "loss" kept whole; voice_only=1

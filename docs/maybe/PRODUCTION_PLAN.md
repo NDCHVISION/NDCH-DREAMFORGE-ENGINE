@@ -80,4 +80,5 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Gemini review: new push trigger (reels/express/gemini-request.txt); round 1 on render 7 runs on merge.
 - [x] Render 8 (run 50727126122): all checks pass but stall at 41-43 s (close froze early). Clip 5 re-timed.
 - [x] Gemini review run: trigger works, but the repo has no GEMINI_API_KEY secret; reviews go through the Gemini app until one is added.
-- [ ] Render 9, then the Gemini review.
+- [x] Render 9 (run 50730600278): every gate passes, all words spoken; last word cut to "law" by the engine tail trim. Fixed in assemble-free-voice.py.
+- [ ] Render 10, then the Gemini review.

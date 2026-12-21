@@ -27,7 +27,7 @@
  {
   "word": "north.",
   "startSeconds": 1.96,
-  "endSeconds": 2.42
+  "endSeconds": 2.67
  },
  {
   "word": "The",
@@ -52,7 +52,7 @@
  {
   "word": "luck.",
   "startSeconds": 4.3,
-  "endSeconds": 4.64
+  "endSeconds": 4.93
  },
  {
   "word": "The",
@@ -72,7 +72,7 @@
  {
   "word": "maybe.",
   "startSeconds": 6.78,
-  "endSeconds": 8.12
+  "endSeconds": 8.42
  },
  {
   "word": "Months",
@@ -132,7 +132,7 @@
  {
   "word": "steppe.",
   "startSeconds": 12.02,
-  "endSeconds": 12.24
+  "endSeconds": 12.43
  },
  {
   "word": "The",
@@ -157,7 +157,7 @@
  {
   "word": "luck.",
   "startSeconds": 13.78,
-  "endSeconds": 14.08
+  "endSeconds": 14.38
  },
  {
   "word": "The",
@@ -177,7 +177,7 @@
  {
   "word": "maybe.",
   "startSeconds": 16.23,
-  "endSeconds": 17.57
+  "endSeconds": 17.87
  },
  {
   "word": "The",
@@ -232,7 +232,7 @@
  {
   "word": "leg.",
   "startSeconds": 22.45,
-  "endSeconds": 22.77
+  "endSeconds": 23.0
  },
  {
   "word": "Bad",
@@ -242,12 +242,12 @@
  {
   "word": "luck.",
   "startSeconds": 23.45,
-  "endSeconds": 23.71
+  "endSeconds": 24.01
  },
  {
   "word": "Maybe.",
   "startSeconds": 24.16,
-  "endSeconds": 24.44
+  "endSeconds": 24.74
  },
  {
   "word": "But",
@@ -262,7 +262,7 @@
  {
   "word": "came.",
   "startSeconds": 25.74,
-  "endSeconds": 26.18
+  "endSeconds": 26.48
  },
  {
   "word": "Every",
@@ -337,7 +337,7 @@
  {
   "word": "back.",
   "startSeconds": 31.21,
-  "endSeconds": 31.49
+  "endSeconds": 31.78
  },
  {
   "word": "The",
@@ -382,7 +382,7 @@
  {
   "word": "home.",
   "startSeconds": 35.35,
-  "endSeconds": 35.79
+  "endSeconds": 36.04
  },
  {
   "word": "Don't",
@@ -402,7 +402,7 @@
  {
   "word": "yet.",
   "startSeconds": 37.36,
-  "endSeconds": 37.62
+  "endSeconds": 37.92
  },
  {
   "word": "The",
@@ -422,7 +422,7 @@
  {
   "word": "done.",
   "startSeconds": 39.15,
-  "endSeconds": 39.37
+  "endSeconds": 39.58
  },
  {
   "word": "What",
@@ -457,6 +457,6 @@
  {
   "word": "loss...",
   "startSeconds": 41.41,
-  "endSeconds": 41.67
+  "endSeconds": 41.97
  }
 ]
