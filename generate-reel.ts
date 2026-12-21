@@ -451,7 +451,30 @@ interface VoiceoverResult {
   wordTimings: WordTiming[];
 }
 
+/**
+ * A narration made outside ElevenLabs (seed `voice.file` + `voice.timings`, exported by the
+ * workflow as VOICE_FILE / VOICE_TIMINGS): the free Chatterbox lane (free-gen `tts-chatterbox`,
+ * scripts/assemble-free-voice.py). Word timings come from that script's alignment, so subtitles
+ * and anchoring work as they do with ElevenLabs. Origin: 037 MAYBE, ElevenLabs quota spent (Dec 2026).
+ */
+function loadVoiceFile(audioPath: string, timingsPath: string): { audio: Buffer; words: WordTiming[] } {
+  if (!existsSync(audioPath)) throw new Error(`VOICE_FILE not found: ${audioPath}`);
+  if (!existsSync(timingsPath)) throw new Error(`VOICE_TIMINGS not found: ${timingsPath}`);
+  const words = JSON.parse(readFileSync(timingsPath, 'utf8')) as WordTiming[];
+  if (!Array.isArray(words) || !words.length || words.some((w) => typeof w.word !== 'string' || !(w.endSeconds >= w.startSeconds))) {
+    throw new Error(`VOICE_TIMINGS ${timingsPath} must be a non-empty list of { word, startSeconds, endSeconds }`);
+  }
+  const mp3 = join(TMP, 'voiceover-file.mp3');
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', audioPath, '-ac', '1', '-ar', '44100', '-b:a', '192k', mp3]);
+  return { audio: readFileSync(mp3), words };
+}
+
 async function generateVoiceover(): Promise<VoiceoverResult> {
+  if (process.env.VOICE_FILE) {
+    console.log(`  [1/4] Voiceover from file (no ElevenLabs): ${process.env.VOICE_FILE}`);
+    const { audio, words } = loadVoiceFile(process.env.VOICE_FILE, process.env.VOICE_TIMINGS ?? '');
+    return finishVoiceover(audio, words);
+  }
   console.log('  [1/4] Generating voiceover via ElevenLabs…');
   const { elevenLabsKey, plan } = getConfig();
   const voiceId      = DR_NKRUMAH_VOICE_ID; // immutable — overrides any spec or engine default
@@ -537,6 +560,10 @@ async function generateVoiceover(): Promise<VoiceoverResult> {
     );
   }
 
+  return finishVoiceover(audioBuffer, wordTimings);
+}
+
+async function finishVoiceover(audioBuffer: Buffer, wordTimings: WordTiming[]): Promise<VoiceoverResult> {
   // ── 1a: Save raw TTS output ──────────────────────────────────────────────
   const rawAudioPath = join(TMP, 'voiceover-raw.mp3');
   writeFileSync(rawAudioPath, audioBuffer);

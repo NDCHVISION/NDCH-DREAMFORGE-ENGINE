@@ -227,7 +227,8 @@ export interface ExpressSeed {
   /** Timed sound effects after the opening (lib/sound-events.ts). */
   sound_events?: Record<string, unknown>[];
   /** Optional ElevenLabs override; anything omitted keeps 016's voice config. */
-  voice?: { voice_id?: string; stability?: number; speed?: number };
+  /** file + timings: narration made outside ElevenLabs (free Chatterbox lane); the engine reads them instead of calling the API. */
+  voice?: { voice_id?: string; stability?: number; speed?: number; file?: string; timings?: string };
 }
 
 type Json = Record<string, unknown>;
