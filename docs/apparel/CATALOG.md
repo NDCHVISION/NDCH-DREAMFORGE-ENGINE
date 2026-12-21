@@ -41,6 +41,21 @@ How these are made, and the standard every new one must meet: `PROMO_STYLE.md`.
 
 Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 
+## Results
+
+Read Dec 20, 2026, 7:30 PM CT (TikTok Studio, @psychtrendz).
+
+| Post | Views | Avg watch | 3 s hold | Full watch | Commercial disclosure |
+| --- | --- | --- | --- | --- | --- |
+| Leaving Early A, Dec 17 | 278 (all on day 1, 100% For You) | 4.4 s of 12 | 36% (67% at 1 s, 20% at 6 s) | 6.8% | Off (web edit allowed) |
+| Memories A, Dec 18 | 8 | 2.5 s | n/a | 0% | On (Your brand) |
+| Leaving Early B, Dec 19 | 8 | 3.8 s | n/a | 0% | On (Your brand) |
+| Memories B, Dec 20 | 0 (30 min old) | n/a | n/a | n/a | On (Your brand) |
+
+Read: no A/B verdict yet. Only Leaving A was shown to strangers; the three disclosed posts reached about 8 people each, so their openings were never tested. Two things changed together after Dec 17 (disclosure on, and repeated captions), so the cause is not proven. Disclosure stays on: TikTok requires it when promoting your own products.
+
+Leaving A lost a third of viewers in the first second and two thirds by 3 s. The floor plan reads slowly at thumbnail size; the next opening has to be legible in frame one.
+
 ## Next
 - [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
 - [x] TikTok Shop affiliate open collaboration for both SONNARA tees: already on at 14.5% standard commission, auto-add new products on (checked Dec 20, 2026). Free samples not offered yet (each costs a printed shirt plus shipping)
@@ -48,4 +63,5 @@ Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 - [x] Upload the two Etsy videos to their listings (Dec 20, 2026; uploaded as 2.6 Mbps copies, Etsy re-encodes anyway)
 - [x] Post the two Pinterest pins (Dec 20, 2026)
 - [ ] Post the two heritage TikTok cuts on @ndchgoldencoast (caption names the Etsy shop: no clickable bio link until the account is Business, which needs the EIN)
-- [ ] Read results ~72 h after each post; double down on the winning opening
+- [x] First read of results (Dec 20, 2026; table above)
+- [ ] Re-read Memories A, Leaving B and Memories B on Dec 23; if they stay under 100 views, test a new opening with its own caption
