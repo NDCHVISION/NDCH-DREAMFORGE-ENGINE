@@ -37,7 +37,7 @@ Judge A vs B on average watch time and 3 s hold after ~72 h, not likes.
 
 ## Next
 - [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
-- [ ] TikTok Shop affiliate open plan for both SONNARA tees (15 to 20%)
+- [x] TikTok Shop affiliate open collaboration for both SONNARA tees: already on at 14.5% standard commission, auto-add new products on (checked Dec 20, 2026). Free samples not offered yet (each costs a printed shirt plus shipping)
 - [x] Etsy listing videos for Legacy and Seeds, plus Pinterest pin cuts (Dec 20, 2026)
 - [x] Upload the two Etsy videos to their listings (Dec 20, 2026; uploaded as 2.6 Mbps copies, Etsy re-encodes anyway)
 - [ ] Post the two Pinterest pins
