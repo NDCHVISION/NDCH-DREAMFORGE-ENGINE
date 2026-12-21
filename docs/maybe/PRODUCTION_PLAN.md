@@ -66,3 +66,9 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Free voice: Chatterbox on the free lane, per sentence, calm setting chosen by the owner; assembled with word timings (scripts/assemble-free-voice.py). Engine reads seed `voice.file` / `voice.timings` instead of calling ElevenLabs.
 - [x] Sound effects parked (`sound_events_parked`): no free source works tonight.
 - [ ] Render 6, then the checks and the Gemini review. Restore the sound effects when possible.
+
+### 2026-12-20: render 6 (run 50721096288)
+
+- [x] Free narration from file, no ElevenLabs; loop seam 0.91; master -14.6 LUFS, -1.6 dBTP; hold and stall pass.
+- [x] Voice-gap (two silences over 1.5 s): holds parked, first cut at 7 s, clip 2 slowed to fill its slot.
+- [ ] Render 7, then the checks and the Gemini review.
