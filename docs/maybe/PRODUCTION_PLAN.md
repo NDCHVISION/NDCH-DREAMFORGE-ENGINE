@@ -58,4 +58,5 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 
 - [x] Loop seam passed (picture 0.91, sound clean), loudness -14.3 LUFS, music b_take2.
 - [x] Release gate (rule 37) blocked holds over 4 s in clips 2, 4, 5 and stalls at 36-40 s and 44-46 s: presets re-cut with punch-ins; the close pulls back onto frame one instead of freezing.
-- [ ] Render 4, then the checks and the Gemini review.
+- [x] Render 4 (run 50709366215): seam 0.93; gate still read clip 2 as one framing and clip 4 faces as a stall. Re-cut, checked with the gate measures.
+- [ ] Render 5, then the checks and the Gemini review.
