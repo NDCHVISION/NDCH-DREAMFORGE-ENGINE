@@ -61,4 +61,4 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 | 014 | AUDIT | L04: A small fee, a $101,744 difference | Sat Jan 9, 9:00 PM |
 | 015 | LEDGER LINE | L05: 6 money rules beyond the basics | Tue Jan 12, 7:00 PM |
 
-011 to 015 are scheduled in Supermetrics (scheduled_id 103640 to 103644), not Business Suite. Slide JPEGs in `slides/` are the public media URLs; delete after Jan 12.
+011 to 015 are scheduled in Supermetrics (scheduled_id 149506 to 149510, rescheduled Dec 20 with @ndchvision as collaborator; old 103640 to 103644 cancelled), not Business Suite. Slide JPEGs in `slides/` are the public media URLs; delete after Jan 12.
