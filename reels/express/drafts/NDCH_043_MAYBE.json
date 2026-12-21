@@ -88,10 +88,10 @@
   "narration_timing": "anchored",
   "section_boundaries": [
     0,
-    5,
-    15,
-    25,
-    37,
+    7,
+    16,
+    23,
+    35,
     45
   ],
   "transitions": [
@@ -99,7 +99,7 @@
       "from": "hook",
       "to": "build",
       "strategy": "Match cut on the ridge",
-      "how": "The ridge line and beacon tower hold the upper right while dusk dissolves to blue morning, the horses moving left to right in both shots; the gallop slows to a trot under the join: the same land, a new verdict."
+      "how": "The ridge line and watchtower hold the upper right while dusk dissolves to blue morning, the horses moving left to right in both shots; the gallop slows to a trot under the join: the same land, a new verdict."
     },
     {
       "from": "build",
@@ -122,8 +122,8 @@
     {
       "from": "mobius_close",
       "to": "hook (loop)",
-      "strategy": "Shape and light match",
-      "how": "Horse and ridge line up with the hook frame. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.' Ear: the walking hooves of the close run into the opening gallop, a walk breaking into a run."
+      "strategy": "Close on the opening frame",
+      "how": "Over 'still calling a loss...' the dawn walk dissolves on a warm light bloom into the hook's first frame (the ridge and watchtower stay in place), which holds under the end card, so the last frame is frame one and the loop picks up mid-leap. Line seam: 'What are you still calling a loss...' -> 'A farmer's only horse bolted north.'"
     }
   ],
   "clip_transitions": [
@@ -136,7 +136,7 @@
     {
       "after_clip": 2,
       "type": "cut",
-      "note": "hard cut on the guqin pluck at 15 s: the settled push-in on the calm farmer breaks into the handheld fall (steady, then break). The stallion's scream starts a quarter second before the picture changes, so the sound leads the cut (sound_events 2)"
+      "note": "hard cut on the guqin pluck at 16 s: the settled push-in on the calm farmer breaks into the handheld fall (steady, then break). The stallion's scream starts a quarter second before the picture changes, so the sound leads the cut (sound_events 2)"
     },
     {
       "after_clip": 3,
@@ -152,23 +152,23 @@
   ],
   "sound_events": [
     {
-      "at_seconds": 4.2,
-      "duration_seconds": 10.6,
+      "at_seconds": 6.2,
+      "duration_seconds": 9.4,
       "gain_db": -15,
       "fade_out_seconds": 2,
       "prompt": "Two horses trotting on dry packed earth, a steady four-beat hoof rhythm, light wind across open ground. Realistic, mid distance, no music, no voice.",
       "note": "one unbroken hoof rhythm across the hook-to-build dissolve: the opening gallop slows into this trot, never retriggered at the cut"
     },
     {
-      "at_seconds": 14.75,
+      "at_seconds": 15.75,
       "duration_seconds": 1.4,
       "gain_db": -13,
       "fade_out_seconds": 0.6,
       "prompt": "A horse's sharp scream as it rears, hooves striking hard dry earth, a body hitting the ground in dust. Realistic, close, dry, no music, no voice.",
-      "note": "leads the hard cut at 15 s by a quarter second; dry attack, no reverb, so the hit stays sharp"
+      "note": "leads the hard cut at 16 s by a quarter second; dry attack, no reverb, so the hit stays sharp"
     },
     {
-      "at_seconds": 24.4,
+      "at_seconds": 22.4,
       "duration_seconds": 9,
       "gain_db": -17,
       "fade_out_seconds": 2.5,
@@ -176,20 +176,15 @@
       "note": "starts under the dust-to-smoke dissolve and doubles the drum pulse: a steady pulse under the war section"
     },
     {
-      "at_seconds": 37.0,
-      "duration_seconds": 8,
+      "at_seconds": 35.0,
+      "duration_seconds": 6.4,
       "gain_db": -14,
       "fade_out_seconds": 1.5,
       "prompt": "One horse walking slowly on a dirt road beside a man's footsteps, calm dawn, faint wind, a few distant birds. Realistic, no music, no voice.",
-      "note": "the valley: the music drops to the drone and real sound carries the beat; the walk runs into the opening gallop on the loop"
+      "note": "the valley: the music drops to the drone and real sound carries the beat; the walk fades as the close dissolves back to the opening frame, and the gallop picks up on the loop"
     }
   ],
   "voice_holds": [
-    {
-      "before": "The farmer said: maybe",
-      "pause_seconds": 0.4,
-      "tempo": 0.95
-    },
     {
       "before": "But war came",
       "pause_seconds": 0.6,
@@ -219,7 +214,7 @@
   },
   "suno_prompt": {
     "title": "MAYBE - The Ridge",
-    "style": "Dark cinematic instrumental, 60 BPM, D minor. Opens immediately on a low struck frame drum and a deep sustained drone, no intro build. Around 0:05 a single low xun (ancient clay vessel flute) phrase, breathy and plain, over the drone and wind. Around 0:15 a sharp guqin pluck on the fall, then sparse plucked notes that leave long silences. Around 0:25 a slow, heavy hand drum pulse like a marching column, low and steady, the drone darkening. Around 0:37 everything drops to the drone and one unresolved guqin note that hangs, so it loops into the opening drum. Ancient, plain, grounded, restrained, never ornamental.",
+    "style": "Dark cinematic instrumental, 60 BPM, D minor. Opens immediately on a low struck frame drum and a deep sustained drone, no intro build. Around 0:07 a single low xun (ancient clay vessel flute) phrase, breathy and plain, over the drone and wind. Around 0:16 a sharp guqin pluck on the fall, then sparse plucked notes that leave long silences. Around 0:23 a slow, heavy hand drum pulse like a marching column, low and steady, the drone darkening. Around 0:35 everything drops to the drone and one unresolved guqin note that hangs, so it loops into the opening drum. Ancient, plain, grounded, restrained, never ornamental.",
     "exclude": "vocals, choir, humming, erhu, pipa, gong, piano, strings swell, synth pad, electric guitar, trap drums, wind chimes, pentatonic cliché melody",
     "instrumental": true
   },
@@ -280,9 +275,13 @@
       "Caption opens '037 | MAYBE' per the post format; hashtags in house style.",
       "ElevenLabs voice ids, CapCut subtitle styling, Kling settings and posting times dropped: the hub's voice, caption law, clip lanes and posting-time rule decide those."
     ],
-    "edit_flow_pass": "2026-12-19 (.claude/skills/edit-flow): every join now names what carries the eye and the ear; build-to-pivot changed from slide_down to a hard cut on the guqin pluck, because clip 2 ends on a settled push-in and has no downward motion for a slide to follow; four sound_events added (spanning trot, the scream leading the cut, the marching tramp, the dawn walk in the music's valley); motion prompts updated to match."
+    "edit_flow_pass": "2026-12-19 (.claude/skills/edit-flow): every join now names what carries the eye and the ear; build-to-pivot changed from slide_down to a hard cut on the guqin pluck, because clip 2 ends on a settled push-in and has no downward motion for a slide to follow; four sound_events added (spanning trot, the scream leading the cut, the marching tramp, the dawn walk in the music's valley); motion prompts updated to match.",
+    "timing_fix_2026_12_20": "First full render (run 50699397456) was blocked by the loop seam check. The read at voice speed 0.82 ran 49.3 s against 45 s of picture: the closing question was cut and every cut landed about 4 s before its line. Fix: voice speed 0.9, the hook's hold before 'The farmer said: maybe' dropped (the hook moves), and the section windows moved to the measured read (0 / 7 / 16 / 23 / 35, ending 1.5 s after the last word, about 43 s). Clip 1 preset: the Runway take slowed 1.34x with motion interpolation to fill 7 s. Clip 5 preset: the walk dissolves on a light bloom into the hook's first frame and holds it, so the last frame is frame one (SSIM 0.998 on the preset). Sound events and the Suno prompt retimed to the new windows. Still needed before the render: a Suno bed (no track existed, so the end card faded the sound to silence)."
   },
   "stills_and_motion": {
     "note": "Stills approved by Claude's review and made in ChatGPT (project NDCH _IMAGE_AESTHETIC, chat 'Master Plate Generation', 2026-12-19), one chat for continuity. Refs: reels/express/stills/refs/NDCH_043_{master,farmer,son,horses}.jpg. Clip stills: reels/express/stills/approved/NDCH_043_clip01-05.jpg. Motion prompts: reels/express/i2v/NDCH_043_MAYBE.json, awaiting the owner's approval. Recommended route: Runway gen4.5 for clips 1 and 3 (fast gallop and the fall, where Wan breaks), Wan 2.2 free lane for 2, 4 and 5 (slow, simple motion), about 180 Runway credits; all-Runway is about 540."
+  },
+  "voice": {
+    "speed": 0.9
   }
 }
