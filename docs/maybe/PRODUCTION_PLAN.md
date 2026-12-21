@@ -78,4 +78,6 @@ An old man living near the frontier loses his horse to the Hu lands. The people 
 - [x] Extra limbs in the fall: clip 3 preset starts 1.6 s in, past the tumble.
 - [x] "Maybe" missing: assemble-free-voice.py resample bug cut sentence ends; fixed and re-assembled, verified word for word.
 - [x] Gemini review: new push trigger (reels/express/gemini-request.txt); round 1 on render 7 runs on merge.
-- [ ] Render 8, then a Gemini review of render 8.
+- [x] Render 8 (run 50727126122): all checks pass but stall at 41-43 s (close froze early). Clip 5 re-timed.
+- [x] Gemini review run: trigger works, but the repo has no GEMINI_API_KEY secret; reviews go through the Gemini app until one is added.
+- [ ] Render 9, then the Gemini review.
