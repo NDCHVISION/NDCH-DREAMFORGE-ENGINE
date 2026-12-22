@@ -3119,11 +3119,11 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT · undefined: Mon, Dec 21, 7:00 AM CT
 
-Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used.
+Note: Not released. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
-Covers: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_3D_vertical.jpg`, `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_3D_horizontal.jpg`
+Covers: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_vertical.jpg`, `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_horizontal.jpg`
 
 Location tag: `Machu Picchu` (Instagram, TikTok, Facebook, YouTube (Video location))
 
