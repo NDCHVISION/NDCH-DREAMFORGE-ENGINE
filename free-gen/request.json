@@ -1,22 +1,30 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "sonnara-leaving-worn-stills",
+  "note": "SONNARA '91 Leaving Early worn test: start frames with a BLANK tee; the real print file is composited on afterwards. Owner OK'd generation 2026-12-21.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "party",
+      "engine": "image-flux",
+      "takes": 4,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, walking toward the camera through a crowded house party in a warm lamp-lit living room, blurred guests chatting behind him, arms relaxed at his sides, dark jeans."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "door",
+      "engine": "image-flux",
+      "takes": 4,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, stepping out through an open side door of a house onto a porch at night, one hand pushing the door open beside him, warm party light glowing in the doorway behind him, cool blue night outside, dark jeans."
+    },
+    {
+      "name": "porch",
+      "engine": "image-flux",
+      "takes": 4,
+      "width": 768,
+      "height": 1344,
+      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, standing on a house porch at night under a warm porch light, an open olive work jacket on his shoulders pulled wide apart so the full shirt front is visible, hands holding the jacket edges, blurred quiet street behind him."
     }
   ]
 }
