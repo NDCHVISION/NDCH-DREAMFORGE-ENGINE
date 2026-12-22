@@ -84,12 +84,18 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | draft |
+| Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | draft |
+| Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
 | Wed, Dec 30, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Dec 30, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Dec 30, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
+| Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
+| Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
+| Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -99,6 +105,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
+| Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
+| Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
+| Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | draft |
 | Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
@@ -108,6 +117,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 8, 11:00 AM CT | YouTube | 037 · MAYBE | draft |
+| Fri, Jan 8, 1:00 PM CT | Instagram | 037 · MAYBE | draft |
+| Fri, Jan 8, 3:30 PM CT | TikTok | 037 · MAYBE | draft |
 | Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | TikTok | ARTIFACT 011 · THE RECALL S3 | draft |
@@ -115,11 +127,19 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Facebook | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
+| Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | draft |
+| Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | draft |
+| Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | draft |
+| Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | draft |
+| Tue, Feb 2, 8:00 AM CT | LinkedIn | 037 · MAYBE | draft |
+| Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | draft |
+| Thu, Feb 11, 11:00 AM CT | Facebook | 037 · MAYBE | draft |
 
 ### Series copy
 
@@ -170,10 +190,10 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
-| 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
-| 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
-| 036 | [SOUNDING](#036--sounding) | draft |  | Hang Son Doong |
-| 037 | [MAYBE](#037--maybe) | draft |  | Vasa Museum |
+| 034 | [ANECHOIC](#034--anechoic) | draft | Mon, Dec 28, 11:00 AM CT | Meteora |
+| 035 | [BACKWASH](#035--backwash) | draft | Thu, Dec 31, 11:00 AM CT | Fastnet Rock Lighthouse |
+| 036 | [SOUNDING](#036--sounding) | draft | Tue, Jan 5, 11:00 AM CT | Hang Son Doong |
+| 037 | [MAYBE](#037--maybe) | draft | Fri, Jan 8, 11:00 AM CT | Vasa Museum |
 
 ## 021 · FAITH
 
@@ -2071,9 +2091,9 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 ## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_040_ANECHOIC
+Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2205,9 +2225,9 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 ## 035 · BACKWASH
 
-Status: draft · Engine: NDCH_041_BACKWASH
+Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut.
+Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2345,9 +2365,9 @@ Spray blasts past the face of a man in his forties with warm brown skin and a gr
 
 ## 036 · SOUNDING
 
-Status: draft · Engine: NDCH_042_SOUNDING
+Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT
 
-Note: Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Not ready: all five clips are done, still to do are the song pick, narration, final render, review and cover. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -2483,9 +2503,9 @@ In total darkness, a woman with light-brown skin and close-cropped hair clicks h
 
 ## 037 · MAYBE
 
-Status: draft · Engine: NDCH_043_MAYBE
+Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT
 
-Note: Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Posts after 036 SOUNDING, so no schedule yet.
+Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 

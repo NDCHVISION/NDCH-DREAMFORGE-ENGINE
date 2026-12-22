@@ -4,7 +4,14 @@
   "engine_id": "NDCH_042_SOUNDING",
   "emoji": "🦇",
   "status": "draft",
-  "note": "Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.",
+  "schedule": {
+    "youtube": "2027-01-05T11:00:00-06:00",
+    "instagram": "2027-01-05T13:00:00-06:00",
+    "tiktok": "2027-01-05T15:30:00-06:00",
+    "linkedin": "2027-01-26T08:00:00-06:00",
+    "facebook": "2027-02-04T11:00:00-06:00"
+  },
+  "note": "SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Not ready: all five clips are done, still to do are the song pick, narration, final render, review and cover. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.",
   "alt_text": "In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.",
   "location": {
     "name": "Hang Son Doong",
