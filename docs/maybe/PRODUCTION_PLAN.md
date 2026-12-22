@@ -113,3 +113,11 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Proof cut checked: release gate PASS, loop seam 0.92, -14.2 LUFS / -1.7 dBTP. Gemini (Roman account, Neon) 7.2/10.
 - Gemini findings not acted on: "horse clips through the gate" at 1-2 s (misread: it runs behind the smashed gate, checked frame by frame). Left for the owner, since they change approved scenes: the army is on screen before "But war came"; the dissolve at 23 s; the son's sandal in the air against the wrapped foot on the ground.
 - [ ] Render 15 matches the proof cut.
+
+### Added before render 15: moving ending and sound
+
+- [x] Frozen ending (Gemini, major): clip 5's close and the end card's hold are one continuous move that lands on frame one. Built in code, no generation (`art/maybe/living_ending`). The end card accepts `hold_clip`.
+- [x] Sound effects: opening gallop, two horses trotting, stallion neigh, hooves, night march, wind. Free, MOSS-SoundEffect v2.0 (`sfx-moss` in `scripts/free_gen.py`, Apache-2.0). Picked by audio-text match and level; nobody has listened yet, so the owner's ear is the last check.
+- [x] Full pipeline run on a workspace: release gate PASS, loop seam 0.92, -14.1 LUFS / -1.2 dBTP, 12.2 Mbps, all 92 words heard back by speech-to-text.
+- [x] Kept the closing "...": the loop rule needs an open last line.
+- [ ] Cover and post copy.

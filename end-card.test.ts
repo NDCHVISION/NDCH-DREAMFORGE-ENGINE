@@ -35,3 +35,15 @@ test('the held frame settles back to 100% by the end, so the loop seam sees the 
   assert.match(out, /scale: 1\.03, duration: 1\.3, ease: "none" \}, 43\.6\)/);
   assert.match(out, /tl\.to\("#hold", \{ scale: 1\.0, duration: 0\.65, ease: "power1\.inOut" \}, 44\.9\)/);
 });
+
+test('hold_clip plays a moving clip through the hold, with no push of its own', () => {
+  const seed = { episode_name: 'Maybe', posting_number: '037', end_card: { line: 'x', hold_clip: 'reels/express/presets/X/endhold.mp4' } };
+  const card = resolveEndCard(seed)!;
+  assert.equal(card.holdClip, 'reels/express/presets/X/endhold.mp4');
+  const out = fillEndCardTemplate(readFileSync('hyperframes/end-card-template/index.html', 'utf8'), card, 45);
+  assert.match(out, /<video id="hold"[^>]*assets\/hold\.mp4[^>]*data-start="45"[^>]*data-duration="2"/);
+  assert.doesNotMatch(out, /last_frame\.png/);
+  assert.match(out, /scale: 1\.0, duration: 1\.3/);
+  assert.throws(() => resolveEndCard({ ...seed, end_card: { hold_clip: '../x.mp4' } }), /inside the repo/);
+  assert.throws(() => resolveEndCard({ ...seed, end_card: { hold_clip: 'x.png' } }), /inside the repo/);
+});

@@ -56,6 +56,13 @@ const proj = join(work, 'project');
 cpSync('hyperframes/end-card-template', proj, { recursive: true });
 cpSync(video, join(proj, 'assets', 'reel.mp4'));
 run('ffmpeg', ['-v', 'error', '-y', '-sseof', '-0.15', '-i', video, '-update', '1', '-q:v', '1', join(proj, 'assets', 'last_frame.png')]);
+if (card.holdClip) {
+  const need = END_CARD_HOLD_SECS - 0.05;
+  if (!existsSync(card.holdClip)) throw new Error(`end card: hold_clip not found: ${card.holdClip}`);
+  if (ffprobeDur(card.holdClip) < need) throw new Error(`end card: hold_clip is shorter than the ${END_CARD_HOLD_SECS} s hold`);
+  cpSync(card.holdClip, join(proj, 'assets', 'hold.mp4'));
+  console.log(`end card: moving hold from ${card.holdClip}`);
+}
 const tpl = join(proj, 'index.html');
 writeFileSync(tpl, fillEndCardTemplate(readFileSync(tpl, 'utf8'), card, reelSecs));
 console.log(`end card: ${card.number} / ${card.title}${card.line ? ` / ${card.line}` : ''}; reel ${reelSecs.toFixed(2)} s -> ${total.toFixed(2)} s`);

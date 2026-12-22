@@ -54,7 +54,13 @@
   "material": "A small oasis farm on the Hexi Corridor frontier (docs/maybe/REFERENCE.md): a rammed-earth farmhouse with a low doorway, a wooden pen with a lashed timber gate, tall poplars, small irrigated green plots, then grey-brown Gobi gravel rising to one long bare brown ridge, the snow-capped Qilian mountains far behind it, and a small ruined rammed-earth Han beacon tower at the far end of the ridge. No fortress, no Great Wall, no lanterns. Grade: shadows toward #1A1A1A, dust and firelight gold #C6A94F, morning haze bone #F5F2EB, crimson #DC143C only on the thin dusk sky edge in the hook and the flash of the fall. Fine film grain, large-format look. Never warm saturated sunset grading.",
   "opening_audio": {
     "mode": "immediate",
-    "music_fade_in_seconds": 0.2
+    "music_fade_in_seconds": 0.2,
+    "sound_event": {
+      "file": "reels/express/sfx/NDCH_043_MAYBE/opening_gallop.mp3",
+      "duration_seconds": 5,
+      "gain_db": -9,
+      "fade_out_seconds": 2
+    }
   },
   "primary_prompt": "A photoreal 9:16 film of an old Chinese parable on a dry northern frontier: a farmer in his sixties in plain undyed hemp, his son about twenty, a dark horse with one white hind sock and a pale dun steppe stallion, a wooden pen gate, a rammed-earth farmhouse and one long ridge line that returns in every shot in a different light. Large-format film look, fine grain, shadows near #1A1A1A, gold #C6A94F dust and firelight, bone #F5F2EB haze. Period dress, no modern objects, no fortress. Hands never the subject. No readable text.",
   "segments": {
@@ -148,7 +154,8 @@
   "loop_audio": "seamless",
   "end_tail_secs": 2.5,
   "end_card": {
-    "line": "DON'T NAME IT YET."
+    "line": "DON'T NAME IT YET.",
+    "hold_clip": "reels/express/presets/NDCH_043_MAYBE/endhold.mp4"
   },
   "caption_backing": "contact_shadow",
   "finish": {
@@ -234,7 +241,8 @@
     "fall_hips_fix_2026_12_21": "Owner, render 11: as the son falls his hips turn 360 degrees. Frames show the torso flipping from his side onto his back at 20.3-20.9 s (clip 3 at 2.3-2.9 s, under the dust) while the legs stay put. Clip 3 re-cut from the same preset, no generation: the wide runs 0-2.3 s and cuts straight to the legs close-up (2.7 s), so the twist never plays. Shots 2.3 / 2.7 s.",
     "fall_still_fix_2026_12_21": "Owner, render 12: the hips still roll; the Runway take's body never holds its shape on the ground, so trimming could not fix it (my 0.3 s frame samples missed it; check falls at every frame from now on). Two owner-approved Wan prompts run free (release free-maybe-fall-still): both legs takes morphed the horse into a standing person, wide take 2 rolled him onto his front, wide take 1 is clean only for 1.4 s. Clip 3 rebuilt so his body never moves on screen: tight crop on the stallion bucking (2.4 s, 'rode the stallion,'), wide take 1's clean 1.4 s slowed to 1.75 s (him flat on his back under the hooves, 'fell,'), a held frame of his legs with a 5% push (0.85 s, 'and broke his leg.').",
     "fall_flash_fix_2026_12_22": "Render 13 (run 50970852795): every frame 18-23 s checked at 24 fps; the son lies flat on his back throughout, no roll, no extra limbs. One flaw: two frames of the old legs close-up flashed at 20.50-20.54 s (the stallion crop read 0.1 s past the old wide). Crop now ends at 2.25 s and holds its last frame to 2.4 s.",
-    "arms_and_horses_fix_2026_12_22": "Owner: his arms still look wrong in the fall, and the horses must come toward the farmer, not walk past him. (1) In the rebuilt fall the forearm leaves the sleeve backwards (Wan wide take 1). Clip 3 is now two shots with no arm in frame: the stallion rearing over the son's thrown leg (Runway stem, first 1.0 s, right-hand crop, slowed), then the son's legs under the hooves (Wan wide take 1, first 1.5 s, crop from x 38%, y 36%), cut on 'fell'. The stallion's ringed eye is painted dark. (2) Clip 2's last shot (sideways walk) is replaced by both horses head-on (Runway stem 1.17-2.8 s, slowed, 12% push). Crops upscaled with Real-ESRGAN (free, CPU). No generation, no credits. Proof cut on render 13's sound: release gate PASS, loop 0.92, -14.2 LUFS, -1.7 dBTP; Gemini 7.2/10, no arm or anatomy finding."
+    "arms_and_horses_fix_2026_12_22": "Owner: his arms still look wrong in the fall, and the horses must come toward the farmer, not walk past him. (1) In the rebuilt fall the forearm leaves the sleeve backwards (Wan wide take 1). Clip 3 is now two shots with no arm in frame: the stallion rearing over the son's thrown leg (Runway stem, first 1.0 s, right-hand crop, slowed), then the son's legs under the hooves (Wan wide take 1, first 1.5 s, crop from x 38%, y 36%), cut on 'fell'. The stallion's ringed eye is painted dark. (2) Clip 2's last shot (sideways walk) is replaced by both horses head-on (Runway stem 1.17-2.8 s, slowed, 12% push). Crops upscaled with Real-ESRGAN (free, CPU). No generation, no credits. Proof cut on render 13's sound: release gate PASS, loop 0.92, -14.2 LUFS, -1.7 dBTP; Gemini 7.2/10, no arm or anatomy finding.",
+    "living_end_and_sound_2026_12_22": "Gemini (8.2, PUBLISH) found one major worth fixing: the picture froze for about 5 s from 'still calling a loss' through the card. Clip 5's close and a new end_card.hold_clip are now one continuous 6.2 s move drawn in code from frame one (art/maybe/living_ending): dust and cloud drift, grit blows, the horse glides the last of its leap, the frame eases back, and it lands on frame one. The five sound events parked since the ElevenLabs quota ran out are back, free, from MOSS-SoundEffect v2.0 (Apache-2.0, release free-maybe-sfx), retimed to the current picture. Left alone: the closing '...' (the loop rule needs an open clause), the glance at the start, the sandal, the horses' jog."
   },
   "stills_and_motion": {
     "note": "Stills approved by Claude's review and made in ChatGPT (project NDCH _IMAGE_AESTHETIC, chat 'Master Plate Generation', 2026-12-19), one chat for continuity. Refs: reels/express/stills/refs/NDCH_043_{master,farmer,son,horses}.jpg. Clip stills: reels/express/stills/approved/NDCH_043_clip01-05.jpg. Motion prompts: reels/express/i2v/NDCH_043_MAYBE.json, awaiting the owner's approval. Recommended route: Runway gen4.5 for clips 1 and 3 (fast gallop and the fall, where Wan breaks), Wan 2.2 free lane for 2, 4 and 5 (slow, simple motion), about 180 Runway credits; all-Runway is about 540."
@@ -300,6 +308,48 @@
       "before": "Don't name it yet",
       "pause_seconds": 0.5,
       "tempo": 0.95
+    }
+  ],
+  "sound_events": [
+    {
+      "at_seconds": 7.8,
+      "duration_seconds": 9.8,
+      "gain_db": -16,
+      "fade_out_seconds": 1.5,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/two_horses_trot.mp3",
+      "note": "the bolt's gallop comes back as two horses trotting toward him"
+    },
+    {
+      "at_seconds": 17.9,
+      "duration_seconds": 2.0,
+      "gain_db": -14,
+      "fade_out_seconds": 0.8,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/stallion_neigh.mp3",
+      "note": "the stallion screams on the hard cut, in the breath before 'The farmer's son'"
+    },
+    {
+      "at_seconds": 20.7,
+      "duration_seconds": 2.4,
+      "gain_db": -15,
+      "fade_out_seconds": 0.8,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/stallion_hooves.mp3",
+      "note": "hooves beside his legs under 'fell'"
+    },
+    {
+      "at_seconds": 24.2,
+      "duration_seconds": 12.5,
+      "gain_db": -17,
+      "fade_out_seconds": 3,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/night_march.mp3",
+      "note": "the column tramps past and fades as the road empties on 'stayed home'"
+    },
+    {
+      "at_seconds": 35.5,
+      "duration_seconds": 8.0,
+      "gain_db": -16,
+      "fade_out_seconds": 2.5,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/night_wind.mp3",
+      "note": "only wind left under the last three lines"
     }
   ]
 }

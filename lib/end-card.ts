@@ -7,6 +7,9 @@
  *
  *   "end_card": { "line": "YOU ARE THE HAND" }   // optional; or `false` to go without
  *
+ * end_card.hold_clip (a repo .mp4 of at least 2 s) plays under the card instead of the still, for an ending that keeps
+ * moving. It must start where the reel's last clip stops and land on frame one (037 MAYBE; art/maybe/living_ending).
+ *
  * line defaults to the last sentence of the seed's quote when that is 5 words or fewer
  * ("You are not the metal. You are the hand." -> "YOU ARE THE HAND"); otherwise no line.
  */
@@ -15,6 +18,8 @@ export interface EndCard {
   number: string;
   title: string;
   line: string;
+  /** Repo path of a clip that plays through the hold in place of the held last frame. */
+  holdClip?: string;
 }
 
 export const END_CARD_HOLD_SECS = 2;
@@ -23,7 +28,7 @@ export const END_CARD_LEAD_SECS = 1.6;
 /** The held frame eases back from its slow push to 100% over the last this-many seconds, ending on the reel's true last frame. */
 export const END_CARD_SETTLE_SECS = 0.7;
 
-const KEYS = new Set(['line', 'number', 'title']);
+const KEYS = new Set(['line', 'number', 'title', 'hold_clip']);
 
 export function lineFromQuote(quote: unknown): string {
   if (typeof quote !== 'string') return '';
@@ -53,7 +58,12 @@ export function resolveEndCard(seed: Record<string, unknown>): EndCard | null {
   if (!title) return null;
   const number = text(r.number ?? seed.posting_number ?? '', 'number', 8);
   const line = r.line !== undefined ? text(r.line, 'line', 32).toUpperCase() : lineFromQuote(seed.quote);
-  return { number, title, line };
+  if (r.hold_clip === undefined) return { number, title, line };
+  const holdClip = text(r.hold_clip, 'hold_clip', 200);
+  if (!holdClip.endsWith('.mp4') || holdClip.startsWith('/') || holdClip.split('/').includes('..')) {
+    throw new Error('end_card.hold_clip must be an .mp4 path inside the repo');
+  }
+  return { number, title, line, holdClip };
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -71,6 +81,11 @@ export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: numbe
     REEL: r1(reelSecs),
     TOTAL: r1(total),
     HOLD: r1(END_CARD_HOLD_SECS),
+    // A moving hold carries its own push, so the template's push is for the still only.
+    HOLD_SCALE: card.holdClip ? '1.0' : '1.03',
+    HOLD_MEDIA: card.holdClip
+      ? `<video id="hold" class="clip" src="assets/hold.mp4" muted data-start="${r1(reelSecs)}" data-duration="${r1(END_CARD_HOLD_SECS)}" data-media-start="0" data-track-index="0"></video>`
+      : `<img id="hold" class="clip" src="assets/last_frame.png" data-start="${r1(reelSecs)}" data-duration="${r1(END_CARD_HOLD_SECS)}" data-track-index="0" />`,
     SCRIM_IN: r1(start),
     SCRIM_DUR: r1(total - start),
     CARD_IN: r1(start + 0.1),
