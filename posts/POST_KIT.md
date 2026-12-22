@@ -173,6 +173,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 034 | [ANECHOIC](#034--anechoic) | draft |  | Meteora |
 | 035 | [BACKWASH](#035--backwash) | draft |  | Fastnet Rock Lighthouse |
 | 036 | [SOUNDING](#036--sounding) | draft |  | Hang Son Doong |
+| 037 | [MAYBE](#037--maybe) | draft |  | Vasa Museum |
 
 ## 021 · FAITH
 
@@ -2478,6 +2479,146 @@ Most plans wait for certainty that only shows up after the first move. Each step
 
 ```text
 In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.
+```
+
+## 037 · MAYBE
+
+Status: draft · Engine: NDCH_043_MAYBE
+
+Note: Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Posts after 036 SOUNDING, so no schedule yet.
+
+Covers: `assets/covers/037_MAYBE_vertical.png`
+
+Location tag: `Vasa Museum` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Vasa Museum` → `Vasamuseet` → `Djurgården, Stockholm` → `Stockholm, Sweden`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The warship Vasa went down minutes into her first voyage in 1628, and Stockholm called it a disaster. The cold harbour that took her kept her whole. Raised in 1961, she is the great 17th-century ship that still exists, because she sank.
+
+### YouTube
+
+**Title**
+
+```text
+037 | MAYBE 🐎 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Don't name it yet. The story isn't done.
+
+A farmer's only horse bolted. The village said bad luck. He said maybe.
+
+Then the horse came back with a stallion. Then the stallion broke his son's leg. Then war came for every son who could walk.
+
+You keep passing sentence in the middle of the trial.
+
+MAYBE · 037 · NDCH Dreamforge
+
+#NDCH #NVSSeries #Stoicism #Patience #Resilience #Philosophy
+```
+
+**Pinned comment**
+
+```text
+What did you call bad luck before you saw the rest of it?
+```
+
+### Instagram
+
+**Caption**
+
+```text
+037 | MAYBE
+
+Don't name it yet. The story isn't done.
+
+His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+
+Then war came for every son who could walk.
+
+Send this to someone standing in the middle of a loss. 💪
+
+MAYBE · 037 · NDCH Dreamforge
+
+#NDCH #Stoicism #Patience #Resilience #Philosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did you call bad luck before you saw the rest of it?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+037| MAYBE
+
+Don't name it yet. The story isn't done.
+
+#NDCH #Stoicism #Patience #Resilience #Philosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did you call bad luck before you saw the rest of it?
+```
+
+### Facebook
+
+**Title**
+
+```text
+MAYBE · NDCH 037
+```
+
+**Description**
+
+```text
+Don't name it yet. The story isn't done.
+
+His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+
+Then war came for every son who could walk.
+
+#NDCH #Patience #Resilience
+```
+
+**First comment**
+
+```text
+What did you call bad luck before you saw the rest of it?
+```
+
+### LinkedIn
+
+**Video title**
+
+```text
+037 | MAYBE
+```
+
+**Post text**
+
+```text
+037 | MAYBE
+
+Don't name it yet. The story isn't done.
+
+The lost client, the failed launch, the role that went to someone else. Each one gets a verdict the same afternoon, and the next ten decisions get made from that verdict. Record what happened. Hold the label until you have seen what it leads to.
+
+#NDCH #Leadership #DecisionMaking
+```
+
+### Alt text
+
+```text
+A horse smashes through a wooden gate and gallops for the hills while an old farmer watches. Two horses come over a ridge toward him, one of them a pale stallion he has never seen. The stallion rears, and the farmer's son is down in the dust beneath its hooves. At night, a column of soldiers marches past the farmhouse by torchlight while the farmer and his son, a wooden splint on his leg, stay by the wall. The farmer looks straight at the viewer, then turns back as the first horse hangs in the air over the broken gate. It ends on the title MAYBE and the line DON'T NAME IT YET.
 ```
 
 # NDCH FREQ
