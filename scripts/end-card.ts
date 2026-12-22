@@ -5,7 +5,8 @@
  *     [--selection output/music_intelligence/<ID>/selection_report.json]
  *
  * 1. Fills hyperframes/end-card-template with the seed's number, title and line, timed to the reel.
- * 2. Renders it (picture only) with the reel underneath and its last frame held 2 s.
+ * 2. Renders it (picture only) with the reel underneath and its last frame held 2 s, or the reel's own
+ *    reels/express/presets/<REEL_ID>/hold.mp4 when it has one.
  * 3. Audio: the reel's own mix to its end, then the same Suno track continued from where the mix
  *    left off (window start + reel length), gain-matched over the last second, 0.5 s crossfade.
  *    With no Suno selection, the reel's audio fades out over the hold.
@@ -56,8 +57,16 @@ const proj = join(work, 'project');
 cpSync('hyperframes/end-card-template', proj, { recursive: true });
 cpSync(video, join(proj, 'assets', 'reel.mp4'));
 run('ffmpeg', ['-v', 'error', '-y', '-sseof', '-0.15', '-i', video, '-update', '1', '-q:v', '1', join(proj, 'assets', 'last_frame.png')]);
+const holdClip = join('reels', 'express', 'presets', String(seed.reel_id ?? ''), 'hold.mp4');
+const movingHold = existsSync(holdClip);
+if (movingHold) {
+  const secs = ffprobeDur(holdClip);
+  if (secs < END_CARD_HOLD_SECS - 0.05) throw new Error(`end card: ${holdClip} is ${secs.toFixed(2)} s, needs ${END_CARD_HOLD_SECS} s`);
+  cpSync(holdClip, join(proj, 'assets', 'hold.mp4'));
+  console.log(`end card: holding on ${holdClip}`);
+}
 const tpl = join(proj, 'index.html');
-writeFileSync(tpl, fillEndCardTemplate(readFileSync(tpl, 'utf8'), card, reelSecs));
+writeFileSync(tpl, fillEndCardTemplate(readFileSync(tpl, 'utf8'), card, reelSecs, movingHold));
 console.log(`end card: ${card.number} / ${card.title}${card.line ? ` / ${card.line}` : ''}; reel ${reelSecs.toFixed(2)} s -> ${total.toFixed(2)} s`);
 
 const picture = join(work, 'card.mp4');

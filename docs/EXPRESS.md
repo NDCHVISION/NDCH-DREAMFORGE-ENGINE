@@ -342,6 +342,10 @@ set `"end_card": { "line": "..." }` to choose it, or `"end_card": false` to go w
 fails to render, the reel ships without it (the burned-in end title stays) and the run summary
 says so. Engine: `lib/end-card.ts`. Adds about 5 minutes of CPU render to the run; no credits.
 
+**Moving hold (037 MAYBE on).** A frozen last frame reads as a paused video. To hold on footage instead,
+put a 2 s, 24 fps, 1080x1920 clip at `reels/express/presets/<REEL_ID>/hold.mp4`. It has to continue the
+last shot and end on the reel's first frame. No file means the still hold, as before.
+
 ```json
 "end_title": { "text": "BEARING", "start_seconds": 41.2, "fade_in_seconds": 1.2 }
 ```

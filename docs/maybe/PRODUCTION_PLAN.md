@@ -112,4 +112,14 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Clip 2: the sideways walk is out; both horses come head-on under "The farmer said: maybe."
 - [x] Proof cut checked: release gate PASS, loop seam 0.92, -14.2 LUFS / -1.7 dBTP. Gemini (Roman account, Neon) 7.2/10.
 - Gemini findings not acted on: "horse clips through the gate" at 1-2 s (misread: it runs behind the smashed gate, checked frame by frame). Left for the owner, since they change approved scenes: the army is on screen before "But war came"; the dissolve at 23 s; the son's sandal in the air against the wrapped foot on the ground.
-- [ ] Render 15 matches the proof cut.
+- [x] Render 15 matches the proof cut (2026-12-22, run 50988579182): largest frame difference 2.5 of 255, release gate PASS.
+
+## Render 16 (2026-12-22): real sound and a living ending
+
+- [x] Owner: "see if we have any other tools to play with to maximize then lets send her out."
+- [x] Sound: real recordings for the bolt, the two horses, the neigh and fall, the march and the torches (`reels/express/sfx/NDCH_043_MAYBE/README.md`). Every word still transcribes.
+- [x] Ending: the freeze is gone. The opening shot plays backward in slow motion, so the farmer looks at the viewer on "What are you still calling a loss" and turns back to the horse on the reel's first frame.
+- [x] Gemini (Roman account, Neon): first mix 6.5, FIX FIRST (march too heavy, ending read as frozen). After the fixes 8.5, PUBLISH, no blockers; the march then came down another 2.5 dB on its note.
+- [x] Owner: the sandal in the fall shows. It was in frame from 18.0 to 20.5 s, under narration, so the shot is reframed, not trimmed: the crop rides just above the sandal and eases out as it leaves. Only the wrapped foot on the ground is seen now.
+- Left as is: "loss..." with an ellipsis (approved wording).
+- [ ] Render 16 matches the proof cut.
