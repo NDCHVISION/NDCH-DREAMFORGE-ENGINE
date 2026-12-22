@@ -65,11 +65,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Tue, Dec 22, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | undefined | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
@@ -2687,7 +2682,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | posted | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
-| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
+| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | posted | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
 | FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Dec 18, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Dec 21, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Dec 28, 7:00 AM CT | Lincoln Memorial |
@@ -3279,9 +3274,9 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · undefined: Tue, Dec 22, 7:15 AM CT
+Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · undefined: Tue, Dec 22, 7:15 AM CT
 
-Note: Status stays draft only because the live YouTube, Instagram, Facebook and TikTok captions went out without the FREQ signature the kit requires of posted tracks; set it to posted once those captions are fixed here and live. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Still to upload to YouTube: hook Tue Dec 29, 12:00 PM; cut3m Tue Jan 5, 12:00 PM (cadence rule 2). Instagram dropped the location tag set in Meta; add it on the post. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
+Note: Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
@@ -3304,13 +3299,11 @@ FREQ 005 | I PRIORITIZE MYSELF 👑 #affirmations #selfworth
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I prioritize myself.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-005 | I PRIORITIZE MYSELF
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 005 · I Prioritize Myself
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3331,13 +3324,11 @@ Headphones on. What's one thing you're putting first for yourself this week? �
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I prioritize myself.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I prioritize myself.
 
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
 
@@ -3360,7 +3351,8 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ```text
 FREQ 005| I PRIORITIZE MYSELF
 
-Putting yourself first is how you keep showing up for everyone else. Full track on YouTube: search NDCH FREQ 005. 🎧
+Today's frequency: I prioritize myself. Full track on YouTube: search NDCH FREQ 005.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #selfworth #dailyaffirmations
 ```
@@ -3382,13 +3374,11 @@ I PRIORITIZE MYSELF · NDCH FREQ 005
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I prioritize myself.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I prioritize myself.
 
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
 
