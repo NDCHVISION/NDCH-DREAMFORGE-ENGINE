@@ -120,5 +120,6 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Sound: real recordings for the bolt, the two horses, the neigh and fall, the march and the torches (`reels/express/sfx/NDCH_043_MAYBE/README.md`). Every word still transcribes.
 - [x] Ending: the freeze is gone. The opening shot plays backward in slow motion, so the farmer looks at the viewer on "What are you still calling a loss" and turns back to the horse on the reel's first frame.
 - [x] Gemini (Roman account, Neon): first mix 6.5, FIX FIRST (march too heavy, ending read as frozen). After the fixes 8.5, PUBLISH, no blockers; the march then came down another 2.5 dB on its note.
-- Left as is (approved scenes): sandal in the air against the wrapped foot on the ground; "loss..." with an ellipsis.
+- [x] Owner: the sandal in the fall shows. It was in frame from 18.0 to 20.5 s, under narration, so the shot is reframed, not trimmed: the crop rides just above the sandal and eases out as it leaves. Only the wrapped foot on the ground is seen now.
+- Left as is: "loss..." with an ellipsis (approved wording).
 - [ ] Render 16 matches the proof cut.
