@@ -97,4 +97,9 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 ## Render 12 (2026-12-21): hip twist in the fall
 
 - [x] Owner spotted the son's hips turning 360 degrees as he falls (20.3-20.9 s). Clip 3 re-cut: wide to 2.3 s, then the legs close-up. No generation.
-- [ ] Render 12 and frame check.
+- [x] Render 12: the hips still rolled (owner). Trimming can't fix the Runway take.
+
+## Render 13 (2026-12-21): fall rebuilt
+
+- [x] Owner-approved Wan prompts (free). Only wide take 1's first 1.4 s held up. Clip 3: stallion crop / clean fall / held legs frame, so his body never moves on screen.
+- [ ] Render 13 and an every-frame check of 18-23 s.
