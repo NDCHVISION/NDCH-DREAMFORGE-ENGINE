@@ -12,7 +12,7 @@ no text for its first four seconds (hook-lab checks 5 and 6). Owner gave the go-
 
 Made from the v9 master, its narration (release `vo-ascent`) and Iron Center. No generation, no spend.
 Build: `python3 recut.py <workdir>` (inputs listed at the top of the script).
-Upload file: release `ascent-second-version` (not in git). The 48-hour window for a second version has passed, so it goes in as
+Upload file: `art/ascent/render/Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4`. The 48-hour window for a second version has passed, so it goes in as
 a normal post, on Instagram first, where v9 worked. It needs its own cover and post kit before scheduling.
 
 ## Checks (Dec 21, 2026)
