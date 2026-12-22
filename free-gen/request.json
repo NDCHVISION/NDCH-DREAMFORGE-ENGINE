@@ -1,22 +1,22 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "maybe-fall-still",
+  "note": "037 MAYBE: replaces the fall (clip 3). The Runway take's body rolls at the hips the whole time he is on the ground (owner, render 12). Two near-still shots from clean frames of the current clip 3; prompts approved by the owner 2026-12-21. Wan 2.2 I2V, no Runway credits.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "maybe_fall_still_wide",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/maybe/wan/fall_wide.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Locked camera. The stallion bucks once more and gallops out of frame to the right, dust drifting after it. The young man lies flat on his back in the dirt, still, his body does not roll or turn; only his chest heaves and his head lifts slightly toward his leg. Midday light, dust settling. Body shape stays stable, two arms, two legs, no twisting at the hips."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "maybe_fall_still_legs",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/maybe/wan/fall_legs.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Locked camera, close on the young man's legs in the dirt. His right shin lies bent wrong below the knee; his hands reach in from the top of frame and grip it, trembling. The legs stay still and in place; nothing rolls or crosses. Dust settles in the hard midday light. Two hands, two legs, stable shapes."
     }
   ]
 }
