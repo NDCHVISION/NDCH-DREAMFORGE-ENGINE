@@ -1,22 +1,36 @@
 {
-  "id": "sonnara-leaving-worn-stills-r2",
-  "note": "Round 2: front-facing, lit from the front; heads are cropped out afterwards.",
+  "id": "sonnara-leaving-worn-clips",
+  "note": "SONNARA '91 Leaving Early worn test: motion prompts reviewed by the owner 2026-12-21. Real print composited on the start frames.",
   "jobs": [
     {
       "name": "party",
-      "engine": "image-flux",
-      "takes": 5,
-      "width": 1024,
-      "height": 1792,
-      "prompt": "Candid vertical smartphone photo with soft on-camera flash, realistic skin and fabric texture. Front view of a dark-skinned Black man with short hair, facing us, walking straight toward the camera, wearing a plain blank solid black heavyweight cotton crew-neck t-shirt, no print, no logo, boxy fit, dark blue jeans, bare forearms. His chest is square to the camera, the whole front of the shirt is evenly lit and unobstructed. Behind him a crowded house party at night in a lamp-lit living room, a diverse group of friends chatting with drinks, soft background blur. Waist-up to mid-thigh framing."
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_party_start.png",
+      "prompt": "Handheld camera moving backward ahead of him. The man walks straight toward the camera through the crowded house party with purposeful, steady steps, arms swinging naturally, shirt fabric shifting with each step, guests moving and chatting behind him. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
     },
     {
       "name": "door",
-      "engine": "image-flux",
-      "takes": 5,
-      "width": 1024,
-      "height": 1792,
-      "prompt": "Candid vertical smartphone photo with soft on-camera flash, realistic skin and fabric texture. Front view of a dark-skinned Black man with short hair, facing us, stepping forward out of an open house side door at night, wearing a plain blank solid black heavyweight cotton crew-neck t-shirt, no print, no logo, boxy fit, dark blue jeans, bare forearms. His chest is square to the camera, the whole front of the shirt is evenly lit and unobstructed. One arm stretched out to the side holding the open door. Bright warm party light and blurred guests in the room behind him, night porch around him. Mid-thigh up framing."
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_door_start.png",
+      "prompt": "Handheld camera moving backward. The man steps out through the open side door into the night and keeps walking forward with purpose, his hand letting go of the door as it swings behind him, shirt fabric moving, party guests moving in the warm room behind. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
+    },
+    {
+      "name": "porch",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_porch_start.png",
+      "prompt": "Slow handheld camera arc. The man on the porch settles his open olive jacket onto his shoulders with both hands, then lowers his hands and smooths down the front hem of the black t-shirt, jacket staying open, natural breathing, constant small motion. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
     }
   ]
 }
