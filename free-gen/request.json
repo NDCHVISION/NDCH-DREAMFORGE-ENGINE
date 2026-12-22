@@ -1,22 +1,46 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "maybe-sfx",
+  "note": "037 MAYBE: free replacements for the sound events parked when the ElevenLabs quota ran out. Prompts follow the seed's own, updated to the current picture.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "maybe_gallop",
+      "engine": "sfx-moss",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "seconds": 6,
+      "steps": 40,
+      "prompt": "A single horse gallops hard on dry packed earth and races away into the distance, a wooden gate cracks and splinters at the start, a short snort. Realistic field recording, close, no music, no voice."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "maybe_trot",
+      "engine": "sfx-moss",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "seconds": 10,
+      "steps": 40,
+      "prompt": "Two horses trotting on dry packed earth, steady four-beat hoof rhythm, light wind across open ground. Realistic field recording, mid distance, no music, no voice."
+    },
+    {
+      "name": "maybe_rear",
+      "engine": "sfx-moss",
+      "takes": 2,
+      "seconds": 5,
+      "steps": 40,
+      "prompt": "A horse whinnies sharply as it rears up, then its hooves strike hard dry earth and a heavy body thuds into the dirt. Realistic, close, dry, no music."
+    },
+    {
+      "name": "maybe_march",
+      "engine": "sfx-moss",
+      "takes": 2,
+      "seconds": 14,
+      "steps": 40,
+      "prompt": "A large column of men marching on a dirt road at night, heavy feet tramping in a slow steady rhythm, torches crackling, gear rattling. Realistic, distant, no music, no voice."
+    },
+    {
+      "name": "maybe_wind",
+      "engine": "sfx-moss",
+      "takes": 2,
+      "seconds": 10,
+      "steps": 40,
+      "prompt": "Low lonely night wind blowing across open dry ground, faint dust and grit moving, very quiet. Realistic field recording, no music, no voice."
     }
   ]
 }

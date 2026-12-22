@@ -7,6 +7,7 @@ Engines (all open weights, all allow commercial use; see free-gen/README.md):
   music-ace    victor/ace-step-jam (ACE-Step v1)     (Apache-2.0)
   tts-chatterbox ResembleAI/Chatterbox (MIT): narration from a reference voice clip
   music-sao    artificialguybr/Stable-Audio-Open-Zero (Stability AI Community License: free under $1M revenue)
+  sfx-moss     OpenMOSS-Team/MOSS-SoundEffect-v2.0    (Apache-2.0): sound effects from a text prompt, up to 30 s, 48 kHz
   image-flux   black-forest-labs/FLUX.1-schnell       (Apache-2.0)
   image-outpaint fffiloni/diffusers-image-outpaint     (RealVisXL V5 Lightning + ControlNet Union SDXL: masked outpainting,
                                                         the source pixels are kept; use it to extend 4:5 art to 9:16)
@@ -35,6 +36,7 @@ SPACES = {
     "music-ace": "victor/ace-step-jam",
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
+    "sfx-moss": "OpenMOSS-Team/MOSS-SoundEffect-v2.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
     "image-outpaint": "fffiloni/diffusers-image-outpaint",
     "video-wan": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
@@ -45,7 +47,7 @@ SPACES = {
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
-FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
+FALLBACK = {"sfx-moss": "music-sao", "music-sao": "music-sao2", "image-flux": "image-flux-api"}
 
 
 def first_path(result):
@@ -76,6 +78,9 @@ def run_job(client, job):
         res = client.predict(prompt=job["prompt"], sampler_type_dropdown="dpmpp-3m-sde", seconds_total=seconds,
                              steps=job.get("steps", 100), cfg_scale=job.get("cfg", 7), sigma_min_slider=0.3,
                              sigma_max_slider=500, api_name="/generate_audio")
+    elif engine == "sfx-moss":
+        res = client.predict(job["prompt"], seconds, job.get("steps", 50), job.get("cfg", 4.0), 5.0,
+                             int(seed or 0) + int(job.get("_take", 1)), api_name="/run_inference")
     elif engine == "image-flux":
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),
