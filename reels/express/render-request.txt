@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 14 (2026-12-22): two-frame flash at 20.5 s removed from the fall; voice_only=1
+render note: 037 MAYBE render 15 (2026-12-22): no arm in the fall, horses come toward the farmer; voice_only=1

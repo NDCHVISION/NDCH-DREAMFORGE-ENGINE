@@ -74,6 +74,8 @@ with the view count in `why`), rerun `learn`, commit both files.
 
 ## Limits
 
+- **Recutting an existing reel? Start from its approved clips** (`reels/express/presets/<ID>/`), never the raw stems on
+  the release. The 037 trial used the stems and brought back a fall and a horse scene the owner had already had fixed.
 - **Whisper usually leaves out "um" and "uh".** The gap around one is often cut as silence anyway; listen for the rest.
 - **It can't see.** It places shots by movement and line breaks, not meaning. Matching picture to words is the agent's pass.
 - **720p sources go soft** past about 1.5x zoom. Use 1080p stems for close punch-ins.
