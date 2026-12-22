@@ -11,6 +11,7 @@ Which engine to reach for. Every one of them takes the song's binaural master as
 | `huashu-art-motion` | Ink wash, woodblock, paper cut and 30+ art styles | Contemplative realms, animating a cover illustration | Free |
 | `code-3d-inserts` | Code-only 3D exploded views with labelled parts, hairline line art (a growing tree, climbing steps), low-poly on request | Reel hooks and inserts, anatomy shots, Shorts hooks, ascent beats, end scenes. Silent 4 s clips: the hub adds audio | Free |
 | `cpp-3d-styles` | Cinematic lit 3D in C++: forge fire, lighthouse fog, moonlit silhouettes, summit fly-throughs, luxury product light. 16 NDCH-fit styles in its `SHORTLIST.md` | Reel hooks, REALMS and FREQ scene shots, MOTICLIPS beats, Finance/Tech/Luxury B-roll. Native 1080x1920, silent 6 s studies: the hub adds audio | Free (CPU only) |
+| `art/resonance-blender/` (a worked project, not a skill) | Blender (Cycles) in code: molten gold, velvet and marble, 300,000 grains of sand forming patterns, a tuning fork that opens into the NDCH mark | FREQ Visualized scenes, logo reveals, art posts. Native 1080x1920; its README says how to retime it to a song | Free (CPU only, hours per 30 s) |
 
 ## Timing comes from the song map
 
