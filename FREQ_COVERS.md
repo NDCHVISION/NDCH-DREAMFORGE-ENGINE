@@ -1,5 +1,7 @@
 # FREQ covers
 
+**YouTube thumbnails must read at phone size (owner, Dec 21, 2026).** The affirmation fills about two thirds of the frame in heavy condensed sans-serif capitals, and AFFIRMATIONS is a large line on its own bar, never a small subtitle. Keep the bottom right clear (duration stamp) and check the cover at 168 px wide before using it. Reference: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_horizontal.jpg`, built by `engine-v2/freq005/affirm005.py` from ChatGPT art graded 9.3 or higher.
+
 Every FREQ cover is made from the approved FREQ 001 covers (`assets/covers/templates/`).
 
 For a new track, the OpenAI image model (the one behind ChatGPT images) redraws two areas: the header number and the title. Every other pixel is copied from the template, so these stay identical on every release:
