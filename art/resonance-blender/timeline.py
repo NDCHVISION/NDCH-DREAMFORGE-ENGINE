@@ -4,7 +4,7 @@ import numpy as np
 from math import *
 FPS=30; N=900
 STR=[(36,1.0),(150,.8),(285,.75),(355,.75),(425,.85),(510,1.0),(702,1.35)]
-SHOTS=[('A',-16,60),('B',60,120),('C',120,285),('D',285,510),('E',510,702),('F',702,900)]
+SHOTS=[('A',-16,60),('B',60,120),('C',120,285),('D',285,510),('E',510,702),('F',702,770),('G',770,822),('F',822,900)]   # G: the close-up that breaks the end hold
 def shot(f):
     for s,a,b in SHOTS:
         if a<=f<b: return s,a,b
@@ -46,9 +46,14 @@ def camera(f):
     elif s=='E':
         e=.4*t+.6*ss(0,1,t)
         ang=radians(-75+75*e); R=12.5+7.0*e; p=(R*sin(ang),-R*cos(ang),1.3+2.0*e+2.1*exp(-((f-529)/10.5)**2)); tg=(0,0,4.4+.1*e); lens=30+3*e; roll=-.08*(1-e); foc=None; sh=.07
+    elif s=='G':
+        e=.6*t+.4*ss(0,1,t)
+        p=cr([(-5.2,-6.4,1.3),(-4.2,-7.0,3.2),(-2.6,-7.6,5.4)],e); tg=cr([(-.2,-.5,3.3),(.1,-.5,4.6),(.5,-.5,6.0)],e); lens=33; roll=.16-.20*e; foc=None; sh=0
     else:
+        t=(f-702)/198
         e=1-(1-min(1,t*1.02))**2.2
-        d=19.8-1.3*e; ang=radians(-7+15*t); drop=ss(.80,1.08,t)
+        punch=5.5*max(0,(f-757)/13)**2.4 if f<770 else 4.5*max(0,1-(f-822)/16)**3   # drives into the close-up, eases back out
+        d=19.8-1.3*e-punch; ang=radians(-7+15*t); drop=ss(.80,1.08,t)
         p=np.array((d*sin(ang),-d*cos(ang),3.3+1.1*e-.9*drop)); tg=np.array((0,0,3.45-.25*drop)); lens=33; roll=0; foc=None; sh=.12
         p[1]-=5*drop
     k=shake(f)*sh

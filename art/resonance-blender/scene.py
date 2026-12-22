@@ -274,7 +274,9 @@ def setframe(f):
     key.data.energy*=1.35
     panel.data.energy=2300*goldness(f)*dim
     gx=float(lerp(-30,34,sm(712,800,f))); gleam.location=(gx,-30,9); gleam.rotation_euler=(Vector((0,0,4.5))-Vector((gx,-30,9))).to_track_quat('-Z','Y').to_euler(); gleam.rotation_euler.rotate_axis('Z',.35)
-    gleam.data.energy=5200*(1 if 706<f<806 else 0)*dim
+    if 770<=f<822:   # close-up: the same light sweep, placed where this camera sees its reflection
+        gx=float(lerp(2,46,(f-770)/52)); gleam.location=(gx,-30,13); gleam.rotation_euler=(Vector((0,0,4.5))-Vector((gx,-30,13))).to_track_quat('-Z','Y').to_euler(); gleam.rotation_euler.rotate_axis('Z',.35)
+    gleam.data.energy=(2900 if 770<=f<822 else 5200)*(1 if 706<f<822 else 0)*dim
     setcam(f)
 if __name__=='__main__' and sys.argv[1]=='blend':
     S.render.resolution_x,S.render.resolution_y=1080,1920; cy.samples=64; setframe(int(sys.argv[2])); IMG.pack()
