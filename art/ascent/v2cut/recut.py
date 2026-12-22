@@ -159,7 +159,7 @@ class Crown:
         a = np.asarray(a)[300:600].astype(np.float32)
         self.a = a[..., None] / 255; self.s = cv2.GaussianBlur(a, (0, 0), 12)[..., None] / 255 * .7
 
-    def __call__(self, k):
+    def __call__(self, k, ink=1.0):
         p = k * self.LAST; i = int(p); u = p - i
         if u < .02: img = self.f[i]
         else:                                                     # each side pulled along its own motion, then joined
@@ -171,8 +171,8 @@ class Crown:
         img = cv2.convertScaleAbs(img, alpha=1.14, beta=2)
         noise = np.empty(img.shape[:2], np.int16); cv2.randn(noise, 0, 3)
         img = cv2.add(img, cv2.merge([noise] * 3), dtype=cv2.CV_8U)
-        roi = img[300:600].astype(np.float32) * (1 - self.s)
-        img[300:600] = (roi * (1 - self.a) + BGR(BONE) * self.a).astype(np.uint8)
+        roi = img[300:600].astype(np.float32) * (1 - self.s * ink)
+        img[300:600] = (roi * (1 - self.a * ink) + BGR(BONE) * self.a * ink).astype(np.uint8)
         return img
 
 
@@ -180,11 +180,11 @@ YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 
 
 def flood(img, v):
-    """The light takes the frame in the last third of a second, so the end card can open out of it."""
+    """The light takes the frame in the last five frames, so the end card can open out of it."""
     if v <= 0: return img
     e = v * v * (3 - 2 * v)
     g = np.exp(-(((XX - W * .95) / (420 + 1500 * v)) ** 2 + ((YY - H * .16) / (380 + 1700 * v)) ** 2)) * e
-    return cv2.add(img, cv2.merge([(g * c).astype(np.uint8) for c in (150, 192, 228)]))
+    return cv2.add(img, cv2.merge([(g * c).astype(np.uint8) for c in (70, 150, 215)]))
 
 
 def picture(src, t):
@@ -197,15 +197,21 @@ def picture(src, t):
             left = TOTAL - t
             if i == 2:
                 k = (t - t0) / d
-                img = CROWN(k)
+                img = CROWN(k, np.clip((t - t0 - .24) / .22, 0, 1))   # the line waits until the last one has gone
                 if t - t0 < .33:                                  # out of v9's own cloud bank
                     v = (t - t0) / .33; v = v * v * (3 - 2 * v)
-                    img = cv2.addWeighted(img, v, at(src, a), 1 - v, 0)
-                img = flood(img, 1 - (d - (t - t0)) / .30)
+                    img = cv2.addWeighted(img, v, CLOUD, 1 - v, 0)
+                img = flood(img, 1 - (d - (t - t0)) / .17)           # five frames: gold, and gone before it can veil him
             if i == 1: img = calm_flare(img, 1 - np.clip((t - t0 - 2.3) / .4, 0, 1))   # gone before the clouds roll in
             if i == len(SCENES) - 1:                              # the flood of light dies away behind the emblem
-                img = cv2.add(img, np.full_like(img, int(105 * np.exp(-(t - t0) / .09))))
-            if i == len(SCENES) - 1 and left < .45: img = add_text(img, 0, 1 - left / .45)
+                g = np.exp(-(t - t0) / .07)
+                img = cv2.add(img, np.full_like(img, (int(28 * g), int(66 * g), int(98 * g))))
+            if i == len(SCENES) - 1 and left < .60:              # the title goes dark first, then the climber rises for the loop
+                img = cv2.convertScaleAbs(src[630], alpha=float(np.clip((left - .30) / .28, 0, 1)))
+                if left < .30:
+                    u = 1 - left / .30; u = u * u * (3 - 2 * u)
+                    first = add_text(cv2.convertScaleAbs(src[0], alpha=.642), 0)
+                    img = cv2.add(img, cv2.convertScaleAbs(first, alpha=u))
             return img
         t0 += d
 
@@ -247,6 +253,7 @@ def audio():
 if __name__ == '__main__':
     CROWN = Crown()
     src = frames()
+    CLOUD = cv2.GaussianBlur(at(src, SCENES[2][0]), (0, 0), 60)   # v9's cloud bank, with the last line's letters dissolved in it
     if len(sys.argv) > 2:                                         # stills: recut.py work 0 0.5 1.7 ...
         cv2.imwrite(str(WORK / 'sheet.jpg'), np.hstack([cv2.resize(picture(src, float(t)), (270, 480), interpolation=cv2.INTER_AREA) for t in sys.argv[2:]])); sys.exit()
     audio()
