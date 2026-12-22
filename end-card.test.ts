@@ -35,3 +35,13 @@ test('the held frame settles back to 100% by the end, so the loop seam sees the 
   assert.match(out, /scale: 1\.03, duration: 1\.3, ease: "none" \}, 43\.6\)/);
   assert.match(out, /tl\.to\("#hold", \{ scale: 1\.0, duration: 0\.65, ease: "power1\.inOut" \}, 44\.9\)/);
 });
+
+test('a moving hold plays the clip in place of the still, with no push on top of its own move', () => {
+  const html = readFileSync('hyperframes/end-card-template/index.html', 'utf8');
+  const card = { number: '037', title: 'MAYBE', line: "DON'T NAME IT YET" };
+  const moving = fillEndCardTemplate(html, card, 43.6, true);
+  assert.match(moving, /<video id="hold"[^>]*src="assets\/hold\.mp4"[^>]*data-start="43\.6" data-duration="2"/);
+  assert.doesNotMatch(moving, /last_frame\.png/);
+  assert.match(moving, /\{ scale: 1, duration: 1\.3, ease: "none" \}, 43\.6\)/);
+  assert.match(fillEndCardTemplate(html, card, 43.6), /<img id="hold"[^>]*src="assets\/last_frame\.png"/);
+});

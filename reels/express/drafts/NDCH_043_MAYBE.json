@@ -243,6 +243,48 @@
     "file": "reels/express/voice/NDCH_043_MAYBE/narration.wav",
     "timings": "reels/express/voice/NDCH_043_MAYBE/words.json"
   },
+  "sound_events": [
+    {
+      "at_seconds": 0,
+      "duration_seconds": 7,
+      "gain_db": -7,
+      "fade_out_seconds": 1.8,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/gallop_away.mp3",
+      "note": "hook: the horse bolts and the hooves fall away up the road"
+    },
+    {
+      "at_seconds": 7.6,
+      "duration_seconds": 10.1,
+      "gain_db": -12,
+      "fade_out_seconds": 2.4,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/two_horses_trot.mp3",
+      "note": "one unbroken trot from the dissolve to the farmer's \"maybe\""
+    },
+    {
+      "at_seconds": 17.55,
+      "duration_seconds": 3.85,
+      "gain_db": -5,
+      "fade_out_seconds": 0.1,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/neigh_and_fall.mp3",
+      "note": "the stallion's scream leads the hard cut at 18 s; the body lands with the cut to the ground, just before \"fell\""
+    },
+    {
+      "at_seconds": 23.0,
+      "duration_seconds": 13.4,
+      "gain_db": -16.5,
+      "fade_out_seconds": 2.8,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/army_march.mp3",
+      "note": "starts under the dust-to-smoke dissolve, a pulse under the war; gone when the road empties"
+    },
+    {
+      "at_seconds": 23.0,
+      "duration_seconds": 18.6,
+      "gain_db": -13,
+      "fade_out_seconds": 2.2,
+      "file": "reels/express/sfx/NDCH_043_MAYBE/torch_fire.mp3",
+      "note": "torches under the night scenes, out before the last line"
+    }
+  ],
   "sound_events_parked": {
     "opening_sound_event": {
       "prompt": "Hooves thundering hard on dry earth, a wooden gate cracking and swinging open, a horse snorting as it gallops away into wind. Realistic, close, no music, no voice.",

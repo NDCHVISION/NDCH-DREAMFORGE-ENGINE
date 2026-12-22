@@ -7,6 +7,10 @@
  *
  *   "end_card": { "line": "YOU ARE THE HAND" }   // optional; or `false` to go without
  *
+ * A frozen hold reads as a paused video (Gemini, 037 MAYBE). A reel can hold on footage instead:
+ * put a 2 s clip at reels/express/presets/<REEL_ID>/hold.mp4 that continues the last shot and ends
+ * on the reel's first frame.
+ *
  * line defaults to the last sentence of the seed's quote when that is 5 words or fewer
  * ("You are not the metal. You are the hand." -> "YOU ARE THE HAND"); otherwise no line.
  */
@@ -58,8 +62,8 @@ export function resolveEndCard(seed: Record<string, unknown>): EndCard | null {
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-/** Fill the HyperFrames template for a reel of `reelSecs` seconds. */
-export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: number): string {
+/** Fill the HyperFrames template for a reel of `reelSecs` seconds. `movingHold`: hold on assets/hold.mp4, not a still. */
+export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: number, movingHold = false): string {
   const r1 = (n: number) => (Math.round(n * 1000) / 1000).toString();
   const start = Math.max(0, reelSecs - END_CARD_LEAD_SECS);
   const total = reelSecs + END_CARD_HOLD_SECS;
@@ -81,6 +85,11 @@ export function fillEndCardTemplate(html: string, card: EndCard, reelSecs: numbe
     LINE_IN: r1(start + 0.8),
     OUT: r1(total - 0.75),
     SCRIM_OUT: r1(total - 0.7),
+    // The clip carries its own move, so the still's slow push stays off it.
+    HOLD_SCALE: movingHold ? '1' : '1.03',
+    HOLD_MEDIA: movingHold
+      ? `<video id="hold" class="clip" src="assets/hold.mp4" muted data-start="${r1(reelSecs)}" data-duration="${r1(END_CARD_HOLD_SECS)}" data-media-start="0" data-track-index="0"></video>`
+      : `<img id="hold" class="clip" src="assets/last_frame.png" data-start="${r1(reelSecs)}" data-duration="${r1(END_CARD_HOLD_SECS)}" data-track-index="0" />`,
     HOLD_PUSH: r1(END_CARD_HOLD_SECS - END_CARD_SETTLE_SECS),
     HOLD_SETTLE: r1(END_CARD_SETTLE_SECS - 0.05),
     HOLD_SETTLE_IN: r1(total - END_CARD_SETTLE_SECS),

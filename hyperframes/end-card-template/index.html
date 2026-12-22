@@ -35,7 +35,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920">
       <video id="a" class="clip" src="assets/reel.mp4" muted data-start="0" data-duration="{{REEL}}" data-media-start="0" data-track-index="0"></video>
-      <img id="hold" class="clip" src="assets/last_frame.png" data-start="{{REEL}}" data-duration="{{HOLD}}" data-track-index="0" />
+      {{HOLD_MEDIA}}
       <div id="scrim" class="clip" data-start="{{SCRIM_IN}}" data-duration="{{SCRIM_DUR}}" data-track-index="1"></div>
       <div id="card" class="clip" data-start="{{CARD_IN}}" data-duration="{{CARD_DUR}}" data-track-index="2">
         <div id="no">{{NUMBER}}</div>
@@ -49,7 +49,7 @@
       const tl = gsap.timeline({ paused: true });
       // Slow push on the held frame, then back to full frame as the card clears, so the last frame is the
       // reel's own last frame at 100% and the loop seam check (LOOPING.md) sees the true seam (037 MAYBE).
-      tl.fromTo("#hold", { scale: 1.0 }, { scale: 1.03, duration: {{HOLD_PUSH}}, ease: "none" }, {{REEL}});
+      tl.fromTo("#hold", { scale: 1.0 }, { scale: {{HOLD_SCALE}}, duration: {{HOLD_PUSH}}, ease: "none" }, {{REEL}});
       tl.to("#hold", { scale: 1.0, duration: {{HOLD_SETTLE}}, ease: "power1.inOut" }, {{HOLD_SETTLE_IN}});
       tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, {{SCRIM_IN}});
       tl.fromTo("#no", { opacity: 0 }, { opacity: 0.85, duration: 0.5 }, {{NO_IN}});
