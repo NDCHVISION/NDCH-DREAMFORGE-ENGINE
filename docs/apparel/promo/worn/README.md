@@ -11,6 +11,7 @@ Method, all on the free lane:
 
 Scripts keep the cloud workspace paths. Rules: no held product photo, AI-generated label on, shirt must match the listing.
 
-- [x] Leaving Early worn v1 rendered
-- [ ] Owner review, then Gemini review
+- [x] Leaving Early worn v3 rendered (v1 and v2 replaced)
+- [x] Gemini review, three rounds, not passed (see `reviews/SONNARA91_LEAVING_EARLY_WORN/rounds.md`)
+- [ ] Owner decides on the opening fix
 - [ ] TikTok pre-check, then post as the single test
