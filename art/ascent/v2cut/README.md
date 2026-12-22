@@ -1,0 +1,23 @@
+# THE ASCENT, second version (15.0 s)
+
+Rule 9 (second version of an outlier): v9 did 142 views on Instagram, 8.9x that account's median, and opened with
+no text for its first four seconds (hook-lab checks 5 and 6). Owner gave the go-ahead Dec 21, 2026. Not scheduled.
+
+| | v9 | Second version |
+| --- | --- | --- |
+| Length | 21.5 s | 15.0 s |
+| First line on screen | about 4 s | frame one, each word turning gold as it is spoken |
+| Voice starts | 0.30 s | 0.10 s |
+| Scenes | 5 | 4: PRESSURE is out (no person, least movement) |
+
+Made from the v9 master, its narration (release `vo-ascent`) and Iron Center. No generation, no spend.
+Build: `python3 recut.py <workdir>` (inputs listed at the top of the script).
+Upload file: release `ascent-second-version` (not in git). The 48-hour window for a second version has passed, so it goes in as
+a normal post, on Instagram first, where v9 worked. It needs its own cover and post kit before scheduling.
+
+## Checks (Dec 21, 2026)
+
+1080x1920, H.264, about 18 Mbps, 30 fps, -14.5 LUFS, true peak -1.4 dBTP. hook_frames: moving.
+GPT-6.3 Astra watched round 1 and named four faults; all four are fixed in this file: word highlights lagging the
+voice, a sun flare cut off by the lettering's box, a gold ring crossing the title, and a brightness jump at the loop.
+**Still to do before it is scheduled:** the Gemini review (rule 36), a cover, a post kit.
