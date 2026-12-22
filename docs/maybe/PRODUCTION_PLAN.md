@@ -102,4 +102,5 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 ## Render 13 (2026-12-21): fall rebuilt
 
 - [x] Owner-approved Wan prompts (free). Only wide take 1's first 1.4 s held up. Clip 3: stallion crop / clean fall / held legs frame, so his body never moves on screen.
-- [ ] Render 13 and an every-frame check of 18-23 s.
+- [x] Render 13: every frame 18-23 s checked, body holds its shape; two-frame flash at 20.5 s found and removed.
+- [ ] Render 14 and a re-check.
