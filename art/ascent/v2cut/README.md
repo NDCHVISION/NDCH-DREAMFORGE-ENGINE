@@ -25,4 +25,4 @@ Gemini 4 Neon, round 1: two lines overlapping in the cloud bank, a grey veil ove
 climber at the loop. All fixed. It also asked for hard cuts in place of the designed transitions: rejected
 (TRANSITIONS.md). Round 2: PASS, no faults (Dec 22, 2026).
 
-**Scheduled:** Instagram @ndchvision, Thu Dec 24, 11:00 AM CT (post kit `posts/artifacts/013_ASCENT_SECOND_VERSION.json`).
+**Planned, not scheduled yet (waits on the owner's approval):** Instagram @ndchvision, Thu Dec 24, 11:00 AM CT (post kit `posts/artifacts/013_ASCENT_SECOND_VERSION.json`).

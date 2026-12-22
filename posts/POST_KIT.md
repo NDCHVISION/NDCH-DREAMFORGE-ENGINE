@@ -76,7 +76,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
-| Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | scheduled |
+| Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
@@ -4789,7 +4789,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 010 | [THE RECALL S2 MOTION](#artifact-010--the-recall-s2-motion) | draft | Sun, Jan 3, 11:00 AM CT | Kakum National Park |
 | ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
-| ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | scheduled | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
+| ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -5861,9 +5861,9 @@ Sculpted gold spiders in a jungle of black obsidian and gold, in motion: Anansi'
 
 ## ARTIFACT 013 · ASCENT SECOND VERSION
 
-Status: scheduled · Instagram: Thu, Dec 24, 11:00 AM CT
+Status: draft · Instagram: Thu, Dec 24, 11:00 AM CT
 
-Note: 15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.
+Note: NOT SCHEDULED YET: the Instagram post waits on the owner's approval; the time shown is the planned slot. 15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.
 
 Covers: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`
 

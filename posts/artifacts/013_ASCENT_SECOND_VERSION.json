@@ -2,14 +2,14 @@
   "posting": "013",
   "title": "ASCENT SECOND VERSION",
   "series": "artifact",
-  "status": "scheduled",
+  "status": "draft",
   "schedule": {
     "instagram": "2026-12-24T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/ASCENT_MOTION_cover_vertical.jpg"
   },
-  "note": "15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.",
+  "note": "NOT SCHEDULED YET: the Instagram post waits on the owner's approval; the time shown is the planned slot. 15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.",
   "alt_text": "A man carries a gold-veined black monolith up a stone staircase; ore is refined to a gold column over an ember basin; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch. Lines: Make the weight part of your strength. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.",
   "location": {
     "name": "Sri Pada (Adam's Peak)",
