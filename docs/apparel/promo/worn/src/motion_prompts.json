@@ -1,0 +1,36 @@
+{
+  "id": "sonnara-leaving-worn-clips",
+  "note": "SONNARA '91 Leaving Early worn test: motion prompts reviewed by the owner 2026-12-21. Real print composited on the start frames.",
+  "jobs": [
+    {
+      "name": "party",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_party_start.png",
+      "prompt": "Handheld camera moving backward ahead of him. The man walks straight toward the camera through the crowded house party with purposeful, steady steps, arms swinging naturally, shirt fabric shifting with each step, guests moving and chatting behind him. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
+    },
+    {
+      "name": "door",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_door_start.png",
+      "prompt": "Handheld camera moving backward. The man steps out through the open side door into the night and keeps walking forward with purpose, his hand letting go of the door as it swings behind him, shirt fabric moving, party guests moving in the warm room behind. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
+    },
+    {
+      "name": "porch",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "steps": 8,
+      "image": "docs/apparel/promo/worn/leaving_porch_start.png",
+      "prompt": "Slow handheld camera arc. The man on the porch settles his open olive jacket onto his shoulders with both hands, then lowers his hands and smooths down the front hem of the black t-shirt, jacket staying open, natural breathing, constant small motion. The white line-art floor plan print on the black t-shirt stays exactly the same, sharp and attached to the fabric, facing the camera. Head stays out of frame.",
+      "negative": "face, head, dancing, posing, warping, morphing, changing print, distorted text, extra limbs, extra fingers, static, frozen, watermark, blurry, low quality"
+    }
+  ]
+}
