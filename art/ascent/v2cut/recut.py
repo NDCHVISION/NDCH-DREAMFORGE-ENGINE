@@ -118,12 +118,73 @@ def _flare_mask():
 FLARE = _flare_mask()
 
 
-def calm_flare(img):
+def calm_flare(img, k):
+    if k <= 0: return img
     roi = img[300:960, :520].astype(np.float32)
     lum = roi.max(2, keepdims=True)
     gain = np.where(lum > 60, (60 + (lum - 60) * .12) / np.maximum(lum, 1), 1)
-    img[300:960, :520] = (roi * (1 + (gain - 1) * FLARE)).astype(np.uint8)
+    img[300:960, :520] = (roi * (1 + (gain - 1) * FLARE * k)).astype(np.uint8)
     return img
+
+
+class Crown:
+    """CROWN, rebuilt from the Runway clip (owner, Dec 21: the background overshadowed his face). v9 laid its glow over him,
+    let the letter clean-up eat the pale parts of his face, and slowed him by blending frames. Here nothing sits on
+    him: the clip's own light, in-between frames made by optical flow, the line set again with room between its rows."""
+    LAST = 44.0                                                   # clip frame he reaches when the scene ends
+    ROWS, SIZE, LEAD, X, Y = ('Stand beneath', 'no borrowed', 'authority.'), 66, 76, 62, 322
+
+    def __init__(self):
+        cap = cv2.VideoCapture(str(HERE.parent / 'ai/clips/ART_ASCENT_clip05.mp4'))
+        raw = [cap.read()[1] for _ in range(int(self.LAST) + 3)]
+        box = (slice(222, 392), slice(24, 404))                   # the old lettering; he never walks here
+        self.f = []
+        for f in raw:
+            f = f.copy(); roi = f[box]
+            pale = ((roi.max(2) > 78) & (roi.max(2).astype(int) - roi.min(2) < 60)).astype(np.uint8)
+            pale[158:] = 0                                        # the arch starts here
+            f[box] = cv2.inpaint(roi, cv2.dilate(pale, np.ones((9, 9), np.uint8)), 7, cv2.INPAINT_TELEA)
+            soft = cv2.GaussianBlur(f[box], (0, 0), 9); m = np.zeros(roi.shape[:2], np.float32); m[10:140, 10:-14] = 1
+            m = cv2.GaussianBlur(m, (0, 0), 5)[..., None]
+            f[box] = (f[box] * (1 - m) + soft * m).astype(np.uint8)
+            self.f.append(f)
+        g = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in self.f]
+        dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+        self.fw = [dis.calc(a, b, None) for a, b in zip(g, g[1:])]
+        self.bw = [dis.calc(b, a, None) for a, b in zip(g, g[1:])]
+        h, w = g[0].shape; self.xy = np.dstack(np.meshgrid(np.arange(w), np.arange(h))).astype(np.float32)
+        font = ImageFont.truetype(str(HERE / 'lct.ttf'), self.SIZE)
+        a = Image.new('L', (W, H)); d = ImageDraw.Draw(a)
+        for i, row in enumerate(self.ROWS): d.text((self.X, self.Y + i * self.LEAD), row, font=font, fill=255)
+        a = np.asarray(a)[300:600].astype(np.float32)
+        self.a = a[..., None] / 255; self.s = cv2.GaussianBlur(a, (0, 0), 12)[..., None] / 255 * .7
+
+    def __call__(self, k):
+        p = k * self.LAST; i = int(p); u = p - i
+        if u < .02: img = self.f[i]
+        else:                                                     # each side pulled along its own motion, then joined
+            a = cv2.remap(self.f[i], self.xy - self.fw[i] * u, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            b = cv2.remap(self.f[i + 1], self.xy - self.bw[i] * (1 - u), None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            img = cv2.addWeighted(a, 1 - u, b, u, 0)
+        img = cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)
+        img = cv2.addWeighted(img, 1.6, cv2.GaussianBlur(img, (0, 0), 1.6), -.6, 0)
+        img = cv2.convertScaleAbs(img, alpha=1.14, beta=2)
+        noise = np.empty(img.shape[:2], np.int16); cv2.randn(noise, 0, 3)
+        img = cv2.add(img, cv2.merge([noise] * 3), dtype=cv2.CV_8U)
+        roi = img[300:600].astype(np.float32) * (1 - self.s)
+        img[300:600] = (roi * (1 - self.a) + BGR(BONE) * self.a).astype(np.uint8)
+        return img
+
+
+YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
+
+
+def flood(img, v):
+    """The light takes the frame in the last third of a second, so the end card can open out of it."""
+    if v <= 0: return img
+    e = v * v * (3 - 2 * v)
+    g = np.exp(-(((XX - W * .95) / (420 + 1500 * v)) ** 2 + ((YY - H * .16) / (380 + 1700 * v)) ** 2)) * e
+    return cv2.add(img, cv2.merge([(g * c).astype(np.uint8) for c in (150, 192, 228)]))
 
 
 def picture(src, t):
@@ -134,7 +195,14 @@ def picture(src, t):
         if t < t0 + d or i == len(SCENES) - 1:
             img = at(src, a + (t - t0) * (b - a) / d)
             left = TOTAL - t
-            if i == 1: img = calm_flare(img)
+            if i == 2:
+                k = (t - t0) / d
+                img = CROWN(k)
+                if t - t0 < .33:                                  # out of v9's own cloud bank
+                    v = (t - t0) / .33; v = v * v * (3 - 2 * v)
+                    img = cv2.addWeighted(img, v, at(src, a), 1 - v, 0)
+                img = flood(img, 1 - (d - (t - t0)) / .30)
+            if i == 1: img = calm_flare(img, 1 - np.clip((t - t0 - 2.3) / .4, 0, 1))   # gone before the clouds roll in
             if i == len(SCENES) - 1:                              # the flood of light dies away behind the emblem
                 img = cv2.add(img, np.full_like(img, int(105 * np.exp(-(t - t0) / .09))))
             if i == len(SCENES) - 1 and left < .45: img = add_text(img, 0, 1 - left / .45)
@@ -177,6 +245,7 @@ def audio():
 
 
 if __name__ == '__main__':
+    CROWN = Crown()
     src = frames()
     if len(sys.argv) > 2:                                         # stills: recut.py work 0 0.5 1.7 ...
         cv2.imwrite(str(WORK / 'sheet.jpg'), np.hstack([cv2.resize(picture(src, float(t)), (270, 480), interpolation=cv2.INTER_AREA) for t in sys.argv[2:]])); sys.exit()

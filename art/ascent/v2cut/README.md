@@ -9,6 +9,7 @@ no text for its first four seconds (hook-lab checks 5 and 6). Owner gave the go-
 | First line on screen | about 4 s | frame one, each word turning gold as it is spoken |
 | Voice starts | 0.30 s | 0.10 s |
 | Scenes | 5 | 4: PRESSURE is out (no person, least movement) |
+| CROWN | glow laid over him, his face washed out | rebuilt from the Runway clip: nothing on top of him, line set again with room between its rows (owner, Dec 21) |
 
 Made from the v9 master, its narration (release `vo-ascent`) and Iron Center. No generation, no spend.
 Build: `python3 recut.py <workdir>` (inputs listed at the top of the script).
