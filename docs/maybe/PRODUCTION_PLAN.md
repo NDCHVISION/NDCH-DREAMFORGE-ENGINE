@@ -122,4 +122,11 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Gemini (Roman account, Neon): first mix 6.5, FIX FIRST (march too heavy, ending read as frozen). After the fixes 8.5, PUBLISH, no blockers; the march then came down another 2.5 dB on its note.
 - [x] Owner: the sandal in the fall shows. It was in frame from 18.0 to 20.5 s, under narration, so the shot is reframed, not trimmed: the crop rides just above the sandal and eases out as it leaves. Only the wrapped foot on the ground is seen now.
 - Left as is: "loss..." with an ellipsis (approved wording).
-- [ ] Render 16 matches the proof cut.
+- [x] Render 16 matches the proof cut (2026-12-22, run 51159296449): all 1,127 frames within 2.2 of 255, audio match 0.9996, release gate PASS, -14.1 LUFS, -1.7 dBTP.
+
+## Cover and post kit (2026-12-22)
+
+- [x] Cover `assets/covers/037_MAYBE_vertical.png` (Architecture V2.0). One horseshoe on one nail, hung sideways: neither up (luck kept) nor down (luck lost), half in dawn, half in storm. Drawn in ChatGPT, project NDCH COVERS, chat "Create MAYBE Cover". Graded 9.4 there; its one score under 8.5 was the approximated emblem (8.4), so the drawn stamp was replaced with the official mark. Geometry check PASS.
+- The assembler flags a 4.8% stretch. That is a correction, not a distortion: ChatGPT returned the 9:16 cover at 916x1717, too narrow, and the template restores it.
+- [x] Post kit `posts/reels/037_MAYBE.json`, all five platforms. Location: Vasa Museum, the ship that survives because she sank.
+- [ ] Schedule after 036 SOUNDING.
