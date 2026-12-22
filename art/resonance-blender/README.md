@@ -4,7 +4,7 @@
 
 The Y in the NDCH mark is already a tuning fork. The fork is struck, gold sand forms vibration patterns, then the fork goes molten, opens into the Y, and the arch closes over it. The last frame dissolves into the first.
 
-Made 2026-12-22, free and code only: Blender (Cycles) on two CPU cores, no GPU, no generation credits. Status: delivered to the owner, **not posted**, Gemini review (rule 36) not run yet. The MP4 is 102 MB, so it is not in this folder; it belongs on a release if the owner wants it stored here.
+Made 2026-12-22, free and code only: Blender (Cycles) on two CPU cores, no GPU, no generation credits. Status: delivered to the owner, **not posted**. Release gate run 2026-12-22 on the final cut: hook-text, caption-copy, hold and stall pass, loop check passes; **voice-gap fails** (8.73 s without a line, 15.87 to 24.60 s, while the fork becomes the mark; the film has no voice) and waits on the owner's decision. Gemini review (rule 36) not run yet. The MP4 is 102 MB, so it is not in this folder; it belongs on a release if the owner wants it stored here.
 
 ## Files
 
@@ -45,6 +45,7 @@ cd renders/resonance-blender && python3 ../../art/resonance-blender/scene.py ble
 
 ## Lessons
 
+- **Break the end hold.** The gate caught the emblem held 4.87 s. A close-up at 25.67 to 27.40 s fixed it, with the camera driving in before the cut and easing out after it.
 - **Turn off emission sampling on glowing meshes** (`emission_sampling='NONE'`). Cycles was treating every glowing triangle as a lamp, which made frames far slower.
 - **Bake the noise.** Textures read from an image cost much less than noise worked out per sample.
 - **Three samples at full 1080x1920, denoised, looked sharper than five at 720p.**

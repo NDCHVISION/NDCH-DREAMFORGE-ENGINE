@@ -12,7 +12,7 @@ if [ ! -d package ]; then npm pack @fontsource/cormorant-garamond@5.3.1 >/dev/nu
 # 1. Blender frames: every frame in the fast shots, every second one in the slow shots (comp.py fills the rest).
 #    FULL=1 renders all of them.
 if [ "${FULL:-0}" = 1 ]; then FR='range(-16,900)'
-else FR='[f for f in range(-16,900) if f<120 or 576<=f<702 or f%2==0 or f in (285,509,899)]'; fi
+else FR='[f for f in range(-16,900) if f<120 or 576<=f<702 or 758<=f<839 or f%2==0 or f in (285,509,899)]'; fi
 python3 "$SRC/scene.py" 1080 1920 3 ren "$FR"
 
 # 2. Finish and join.

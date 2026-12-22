@@ -76,8 +76,8 @@ def capimg(lines,size,bottom):
     sh=layer(0,6); sh=cv2.GaussianBlur(sh,(0,0),3.2)*1.1+cv2.GaussianBlur(sh,(0,0),26)*.9; al=np.clip(sh[...,3:],0,225); tx=layer(1); a=tx[...,3:]/255
     o=np.dstack([tx[...,:3],tx[...,3:]+al*(1-a)]); return np.clip(o,0,255).astype('u1').copy()
 CB=H-537-22
-CAPS=[(capimg([[('You',0),('were',0),('never',0)],[('silent.',1)]],108,CB),3,80),
-      (capimg([[('You',0),('were',0),('waiting',0)],[('to',0),('be',0),('struck.',1)]],108,CB+110),128,258),
+CAPS=[(capimg([[('You',0),('were',0),('never',0)],[('silent.',1)]],108,CB),3,85),
+      (capimg([[('You',0),('were',0),('waiting',0)],[('to',0),('be',0),('struck.',1)]],108,CB+110),128,263),
       (capimg([[('Every',0),('strike',0)],[('left',0),('a',0),('pattern.',1)]],108,CB+150),306,476),
       (capimg([[('Hold',0),('your',0),('note.',1)]],116,1570),738,872)]
 def caption(f):
@@ -102,13 +102,14 @@ def render(f,S):
     k=cam(f); s,a,_=shot(f); k0=cam(f-1) if f-1>=a else k
     img,Z,sharp=base(f,k)
     img=np.minimum(img,14.)
+    if s=='G': img=img*.52/(1+.16*img.max(2,keepdims=True)); img=np.ascontiguousarray(img.astype('f4'))   # keep the gold from glaring this close
     fl=sum(A*exp(-(f-q)/8.) for q,A in STR if f>=q); gl=sum(A*exp(-(f-q)/26.) for q,A in STR if f>=q)
-    if s=='F': gl+=.15
-    L.atmos(P(img),P(Z),ct.byref(k),I(W),I(H),P(NZ),I(512),F(f/30),F(gl*.8),F(((.05 if s=='A' else .09)+.09*min(gl,1.4)+(.05 if s in 'EF' else 0))*(0. if s=='B' else .55 if s=='D' else 1.)),F({'B':.5,'D':.8,'F':1.0}.get(s,1.45)))
+    if s in 'FG': gl+=.15
+    L.atmos(P(img),P(Z),ct.byref(k),I(W),I(H),P(NZ),I(512),F(f/30),F(gl*.8),F(((.05 if s=='A' else .09)+.09*min(gl,1.4)+(.05 if s in 'EF' else 0))*(0. if s=='B' else .55 if s=='D' else 1.)),F({'B':.5,'D':.8,'F':1.0,'G':.45}.get(s,1.45)))
     sp=np.zeros((H,W,3),'f4')
     foc=float(np.linalg.norm(np.array(k.p[:])-[0,0,3.])); 
     if s=='B': foc=3.4
-    dg={'A':.5,'B':.6,'C':.55,'D':.34,'E':.30-.10*sm(560,640,f),'F':.42}[s]*(1. if f>=285 else .32)
+    dg={'A':.5,'B':.6,'C':.55,'D':.34,'E':.30-.10*sm(560,640,f),'F':.42,'G':.30}[s]*(1. if f>=285 else .32)
     L.splat(I(N),P(S.p),P(S.pp),P(S.en),None,ct.byref(k),ct.byref(k0),P(Z),I(W),I(H),F(dg),F(.0085),F(foc),F(.05 if s!='B' else .08),I(1),I(f),P(sp))
     m,m0=motes(f),motes(f-1)
     L.splat(I(NM),P(m),P(m0),P(men),P(msz),ct.byref(k),ct.byref(k0),P(Z),I(W),I(H),F(1.5),F(.013),F(foc),F(.16),I(0),I(f),P(sp))
