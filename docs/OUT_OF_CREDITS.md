@@ -30,6 +30,9 @@ for FLUX). The converter refuses a prompt that shows a person but lost its casti
 **One beat wrong, the rest right?** Don't regenerate the clip: make a pickup for just that stretch
 (`docs/PICKUP_LANE.md`, DIRECTION.md rule 41). It costs a few seconds of generation, often none.
 
+**Clips made, no edit yet?** The free edit lane cuts them to the voice or song, captions and masters them
+(`docs/FREE_EDIT.md`).
+
 ## Music
 
 | Route | Cost | Notes |

@@ -32,6 +32,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Covers | `docs/COVER_SPEC.md`, `docs/covers/`, `assets/covers/README.md` and the series READMEs under it |
 | Out of Runway credits, free routes | `docs/OUT_OF_CREDITS.md`, `free-gen/` |
 | One broken beat in a finished cut (pickups, rule 41) | `docs/PICKUP_LANE.md`, `npm run pickup` |
+| Raw footage to a finished cut, free; how a cut compares with our best reels | `docs/FREE_EDIT.md`, `npm run edit`, `npm run style` |
 | The reasoning standard for any model writing a reel | `docs/AMEA_v2.md` (DIRECTION.md rule 34) |
 | Skills (Gemini review, hook-lab, cinetic, code-3d-inserts, cpp-3d-styles, and more) | `.claude/skills/` |
 

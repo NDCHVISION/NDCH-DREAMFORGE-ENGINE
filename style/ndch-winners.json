@@ -1,0 +1,131 @@
+{
+  "name": "NDCH winners",
+  "learnedAt": "2026-12-22",
+  "references": [
+    {
+      "name": "023 AXIOM",
+      "file": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/download/express-NDCH_029_AXIOM/NDCH_029_AXIOM_FINAL.mp4",
+      "why": "151 YouTube views, the most of the five reels in docs/GEMINI_REVIEW_TRIAL_2026-12-13.md",
+      "metrics": {
+        "durationSecs": 34.96,
+        "openingShotSecs": 10,
+        "typicalShotSecs": 1.46,
+        "longestShotSecs": 10,
+        "shotsPerMinute": 39.48,
+        "openingMotion": 0.12,
+        "medianMotion": 3.1,
+        "peakMotion": 11.28,
+        "brightness": 41.72,
+        "saturation": 2.64,
+        "lufs": -17.1,
+        "loudnessRange": 2.8
+      }
+    },
+    {
+      "name": "031 SAME IRON",
+      "file": "https://github.com/NDCHVISION/NDCH-DREAMFORGE-ENGINE/releases/download/express-NDCH_037_SAME_IRON/NDCH_037_SAME_IRON_FINAL.mp4",
+      "why": "51 YouTube views, top Short of its window (docs/trend_checks/2026-12-14.md)",
+      "metrics": {
+        "durationSecs": 48.42,
+        "openingShotSecs": 4.54,
+        "typicalShotSecs": 3.88,
+        "longestShotSecs": 6.75,
+        "shotsPerMinute": 23.55,
+        "openingMotion": 4.27,
+        "medianMotion": 4.07,
+        "peakMotion": 12.82,
+        "brightness": 71.08,
+        "saturation": 19.74,
+        "lufs": -14.5,
+        "loudnessRange": 3.1
+      }
+    },
+    {
+      "name": "MOTICLIPS 001 THE ASCENT",
+      "file": "art/ascent/render/Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_9x16_v9.mp4",
+      "why": "142 Instagram views, 8.9x the median (docs/trend_checks/2026-12-21.md)",
+      "metrics": {
+        "durationSecs": 21.5,
+        "openingShotSecs": 3.93,
+        "typicalShotSecs": 4,
+        "longestShotSecs": 4.17,
+        "shotsPerMinute": 16.74,
+        "openingMotion": 4.6,
+        "medianMotion": 2.78,
+        "peakMotion": 15.46,
+        "brightness": 50.19,
+        "saturation": 6.65,
+        "lufs": -14.4,
+        "loudnessRange": 2.3
+      }
+    }
+  ],
+  "bands": {
+    "durationSecs": {
+      "target": 34.96,
+      "low": 17.2,
+      "high": 58.1
+    },
+    "openingShotSecs": {
+      "target": 4,
+      "low": 3.14,
+      "high": 4,
+      "clamped": "rule 37: no composition held over 4 s"
+    },
+    "typicalShotSecs": {
+      "target": 3.88,
+      "low": 1.17,
+      "high": 4,
+      "clamped": "rule 37: no composition held over 4 s"
+    },
+    "longestShotSecs": {
+      "target": 4,
+      "low": 3.34,
+      "high": 4,
+      "clamped": "rule 37: no composition held over 4 s"
+    },
+    "shotsPerMinute": {
+      "target": 23.55,
+      "low": 15,
+      "high": 47.38,
+      "clamped": "rule 37: no composition held over 4 s"
+    },
+    "openingMotion": {
+      "target": 4.27,
+      "low": 1,
+      "high": 5.52,
+      "clamped": "rule 37: no stalled picture"
+    },
+    "medianMotion": {
+      "target": 3.1,
+      "low": 2.22,
+      "high": 4.88
+    },
+    "peakMotion": {
+      "target": 12.82,
+      "low": 9.02,
+      "high": 18.55
+    },
+    "brightness": {
+      "target": 50.19,
+      "low": 33.38,
+      "high": 85.3
+    },
+    "saturation": {
+      "target": 6.65,
+      "low": 2.11,
+      "high": 23.69
+    },
+    "lufs": {
+      "target": -14,
+      "low": -15,
+      "high": -13,
+      "clamped": "render spec: -14 LUFS, plus or minus 1"
+    },
+    "loudnessRange": {
+      "target": 2.8,
+      "low": 1.84,
+      "high": 3.72
+    }
+  }
+}
