@@ -92,4 +92,9 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Fall cut landed mid "maybe": boundary 17 -> 18.
 - [x] Faint spaced "MAYBE" under the end card: the end title rule doubled the card. From engine 043 an end card replaces it.
 - Not acted on: "What are you" missing (it is on screen at 40.6 s, word at 40.7 s); closing shot mismatch (the last frame is frame one).
-- [ ] Render 11, then a second Gemini pass.
+- [x] Render 11 (run 50750480039): release gate PASS incl. caption-sync, loop seam 0.92, -14.2 LUFS / -1.7 dBTP.
+
+## Render 12 (2026-12-21): hip twist in the fall
+
+- [x] Owner spotted the son's hips turning 360 degrees as he falls (20.3-20.9 s). Clip 3 re-cut: wide to 2.3 s, then the legs close-up. No generation.
+- [ ] Render 12 and frame check.
