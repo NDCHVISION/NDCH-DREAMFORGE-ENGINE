@@ -22,6 +22,7 @@ Product photos used for the match cut: `promo/source/`.
 | Video | Status |
 |---|---|
 | SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_A | Scheduled on TikTok @psychtrendz, Thu Dec 17, 2026, 7:00 PM CT, product-tagged |
+| SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_Worn_v1 | Rendered Dec 21, 2026, not posted. See `promo/worn/README.md` |
 | SONNARA91_Memories_Never_Uploaded_Tee_TikTok_A | Scheduled on TikTok @psychtrendz, Fri Dec 18, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
 | SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sat Dec 19, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
 | SONNARA91_Memories_Never_Uploaded_Tee_TikTok_B | Scheduled on TikTok @psychtrendz, Sun Dec 20, 2026, 7:00 PM CT, product-tagged, disclosure on (Your brand) |
