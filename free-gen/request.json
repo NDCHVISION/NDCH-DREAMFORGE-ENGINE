@@ -1,30 +1,22 @@
 {
-  "id": "sonnara-leaving-worn-stills",
-  "note": "SONNARA '91 Leaving Early worn test: start frames with a BLANK tee; the real print file is composited on afterwards. Owner OK'd generation 2026-12-21.",
+  "id": "sonnara-leaving-worn-stills-r2",
+  "note": "Round 2: front-facing, lit from the front; heads are cropped out afterwards.",
   "jobs": [
     {
       "name": "party",
       "engine": "image-flux",
-      "takes": 4,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, walking toward the camera through a crowded house party in a warm lamp-lit living room, blurred guests chatting behind him, arms relaxed at his sides, dark jeans."
+      "takes": 5,
+      "width": 1024,
+      "height": 1792,
+      "prompt": "Candid vertical smartphone photo with soft on-camera flash, realistic skin and fabric texture. Front view of a dark-skinned Black man with short hair, facing us, walking straight toward the camera, wearing a plain blank solid black heavyweight cotton crew-neck t-shirt, no print, no logo, boxy fit, dark blue jeans, bare forearms. His chest is square to the camera, the whole front of the shirt is evenly lit and unobstructed. Behind him a crowded house party at night in a lamp-lit living room, a diverse group of friends chatting with drinks, soft background blur. Waist-up to mid-thigh framing."
     },
     {
       "name": "door",
       "engine": "image-flux",
-      "takes": 4,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, stepping out through an open side door of a house onto a porch at night, one hand pushing the door open beside him, warm party light glowing in the doorway behind him, cool blue night outside, dark jeans."
-    },
-    {
-      "name": "porch",
-      "engine": "image-flux",
-      "takes": 4,
-      "width": 768,
-      "height": 1344,
-      "prompt": "Candid vertical smartphone photo, realistic, natural skin and fabric texture. Framed from the collarbone down to mid-thigh, head completely out of frame above the top edge, no face visible. A brown-skinned man wearing a plain blank solid black heavyweight cotton crew-neck t-shirt with no print and no logo, relaxed boxy fit, whole chest and stomach of the shirt visible and unobstructed, facing the camera, standing on a house porch at night under a warm porch light, an open olive work jacket on his shoulders pulled wide apart so the full shirt front is visible, hands holding the jacket edges, blurred quiet street behind him."
+      "takes": 5,
+      "width": 1024,
+      "height": 1792,
+      "prompt": "Candid vertical smartphone photo with soft on-camera flash, realistic skin and fabric texture. Front view of a dark-skinned Black man with short hair, facing us, stepping forward out of an open house side door at night, wearing a plain blank solid black heavyweight cotton crew-neck t-shirt, no print, no logo, boxy fit, dark blue jeans, bare forearms. His chest is square to the camera, the whole front of the shirt is evenly lit and unobstructed. One arm stretched out to the side holding the open door. Bright warm party light and blurred guests in the room behind him, night porch around him. Mid-thigh up framing."
     }
   ]
 }
