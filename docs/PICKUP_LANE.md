@@ -115,3 +115,4 @@ the seconds and the credits from `plan.json`, then wait.
 | Date | Reel (posted no.) | Window | Route | Cost | Joins (start / end SSIM) | Verdict |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-20 | Self-test on a synthetic cut (`pickup.test.ts`, plus a manual run) | 2.0 to 3.2 s | test clip | Free | 0.95 / 0.86; a mismatched pickup failed at 0.40 / 0.38 as it should | Tooling works; waiting for the first real broken beat |
+| 2026-12-22 | 037 MAYBE | 14.7 to 18.0 s (horses) and 18.0 to 23.3 s (fall) | code: unused parts of the original takes, re-cropped, slowed, upscaled | Free | Both windows start on a hard cut; the second ends inside the rebuilt dissolve | Sound copied bit for bit; release gate PASS; no arm or anatomy finding from Gemini |

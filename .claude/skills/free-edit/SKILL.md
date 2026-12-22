@@ -10,6 +10,7 @@ Full method, limits and trial results: `docs/FREE_EDIT.md`. Code: `lib/free-edit
 
 **You run this, not the owner.** Ask only before anything paid or before posting.
 
+0. Recutting a reel that already exists? Use its approved clips in `reels/express/presets/<ID>/`, not the raw stems: the stems still hold faults the owner had fixed.
 1. `npm run edit -- plan <clips or folder> --id <name>` with `--voice`, `--music` or both for silent clips. Clips are used in file-name order, so name them in story order.
 2. **Read `edit.json` and look at `sheet.jpg`. The draft is a start, not the edit.** Check in this order:
    - talking: every entry in `dropped`. If a repeat was deliberate, move it back into `segments`.

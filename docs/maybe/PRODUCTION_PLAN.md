@@ -104,3 +104,12 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Owner-approved Wan prompts (free). Only wide take 1's first 1.4 s held up. Clip 3: stallion crop / clean fall / held legs frame, so his body never moves on screen.
 - [x] Render 13: every frame 18-23 s checked, body holds its shape; two-frame flash at 20.5 s found and removed.
 - [ ] Render 14 and a re-check.
+
+## Render 15 (2026-12-22): the arm and the horses
+
+- [x] Owner: the son's arm still looks broken in the fall; the horses should jog toward the farmer, not past him.
+- [x] Clip 3: stallion rearing over his thrown leg, then his legs under the hooves. No arm in frame at any point. Cut lands on "fell".
+- [x] Clip 2: the sideways walk is out; both horses come head-on under "The farmer said: maybe."
+- [x] Proof cut checked: release gate PASS, loop seam 0.92, -14.2 LUFS / -1.7 dBTP. Gemini (Roman account, Neon) 7.2/10.
+- Gemini findings not acted on: "horse clips through the gate" at 1-2 s (misread: it runs behind the smashed gate, checked frame by frame). Left for the owner, since they change approved scenes: the army is on screen before "But war came"; the dissolve at 23 s; the son's sandal in the air against the wrapped foot on the ground.
+- [ ] Render 15 matches the proof cut.
