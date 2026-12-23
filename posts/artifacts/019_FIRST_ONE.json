@@ -1,0 +1,50 @@
+{
+  "posting": "019",
+  "title": "FIRST ONE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-22T11:00:00-06:00",
+    "instagram": "2027-01-22T11:00:00-06:00",
+    "tiktok": "2027-01-22T11:00:00-06:00",
+    "facebook": "2027-01-22T11:00:00-06:00",
+    "x": "2027-01-22T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/FIRST_ONE_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4",
+  "alt_text": "A domino smaller than a thumb tips on dark wet rock and knocks over one half again its size, then the next, each stamped with the gold NDCH mark, until one the height of a tower falls into a red sea. The storm wall opens on a gold sunrise with the mark standing in it. Lines: Smaller than your thumb. It can drop one half again its size. That one drops the next. Nobody watched the first one fall. Everybody looks up for the last. It opened on a tap. Tip the first one.",
+  "location": {
+    "name": "Giant's Causeway",
+    "why": "Some 40,000 stone columns standing in steps that lead down into the sea. Legend says a giant laid them one at a time.",
+    "search": [
+      "Giant's Causeway",
+      "Bushmills, Northern Ireland"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The First One Is Smaller Than Your Thumb 🌅 #philosophy #motivation",
+      "description": "It starts smaller than your thumb.\n\nA domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.\n\nNobody watched the first one. Everybody looked up for the last.\n\nTip the first one.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What is the first one for you? Say it plain. 💪"
+    },
+    "instagram": {
+      "caption": "It starts smaller than your thumb.\n\nA domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.\n\nNobody watched the first one. Everybody looked up for the last.\n\nTip the first one.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is the first one for you? Say it plain. 💪"
+    },
+    "tiktok": {
+      "caption": "It starts smaller than your thumb. Tip the first one.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is the first one for you? Say it plain. 💪"
+    },
+    "facebook": {
+      "title": "FIRST ONE",
+      "description": "It starts smaller than your thumb.\n\nA domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.\n\nNobody watched the first one. Everybody looked up for the last.\n\nTip the first one.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What is the first one for you? Say it plain. 💪"
+    },
+    "x": {
+      "text": "It starts smaller than your thumb. Tip the first one. #NDCH #Stoicism #Discipline",
+      "first_reply": "What is the first one for you? Say it plain. 💪"
+    }
+  }
+}

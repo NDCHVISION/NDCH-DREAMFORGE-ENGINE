@@ -1,0 +1,51 @@
+{
+  "posting": "023",
+  "title": "BY MORNING",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-02-19T11:00:00-06:00",
+    "instagram": "2027-02-19T11:00:00-06:00",
+    "tiktok": "2027-02-19T11:00:00-06:00",
+    "facebook": "2027-02-19T11:00:00-06:00",
+    "x": "2027-02-19T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/BY_MORNING_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: By_Morning_NDCH_9x16.mp4",
+  "alt_text": "A gold spider rides out a storm that tears its web off a ruined stone arch. It walks the one thread that held, ties new spokes under the stars, and spins the whole web again. At sunrise the threads catch the light and the NDCH mark glows in them. Lines: The wind took all of it. A spider doesn't count the loss. It finds the thread still holding. Ties one. Then the next. Nobody is watching. By morning, it holds light. Tie the first thread.",
+  "location": {
+    "name": "Ise Grand Shrine",
+    "why": "Torn down and built again from new wood about every twenty years for some thirteen centuries. It lasts because it is rebuilt.",
+    "search": [
+      "Ise Grand Shrine",
+      "Ise Jingu",
+      "Ise, Mie"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The Wind Took All of It 🕷️ #philosophy #motivation",
+      "description": "The wind took all of it.\n\nA spider does not count the loss. It finds the one thread still holding and ties the next one to that.\n\nNobody is watching. By morning, it holds light.\n\nTie the first thread.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What is the one thread still holding? 💪"
+    },
+    "instagram": {
+      "caption": "The wind took all of it.\n\nA spider does not count the loss. It finds the one thread still holding and ties the next one to that.\n\nNobody is watching. By morning, it holds light.\n\nTie the first thread.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is the one thread still holding? 💪"
+    },
+    "tiktok": {
+      "caption": "The wind took all of it. Tie the first thread.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is the one thread still holding? 💪"
+    },
+    "facebook": {
+      "title": "BY MORNING",
+      "description": "The wind took all of it.\n\nA spider does not count the loss. It finds the one thread still holding and ties the next one to that.\n\nNobody is watching. By morning, it holds light.\n\nTie the first thread.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What is the one thread still holding? 💪"
+    },
+    "x": {
+      "text": "The wind took all of it. Tie the first thread. #NDCH #Stoicism #Discipline",
+      "first_reply": "What is the one thread still holding? 💪"
+    }
+  }
+}
