@@ -258,13 +258,14 @@ def setframe(f):
     if not done:
         setsp(fk.data,[outline(mo,vib(f))]); fk.data.extrude=.27+.13*mo
         if ag>.002:
-            a1=-.015+ag*(pi/2+.0149); n=max(4,int(80*ag)); r=np.vstack([ringpts(RO_,-.015,a1,n),ringpts(RI_,a1,-.015,n)]); setsp(arch.data,[r,(r*[-1,1])[::-1]])
+            a0=ARCH0-(ARCH0+.015)*min(1,ag*2.2); a1=ARCH0+ag*(pi/2-ARCH0-.0001); n=max(4,int(90*ag)); r=np.vstack([ringpts(RO_,a0,a1,n),ringpts(RI_,a1,a0,n)]); setsp(arch.data,[r,(r*[-1,1])[::-1]])
     for o,y,r in ARCH:
         gz=0.
         for k,a in STR:
             d=(f-k)/30.-y/17.*.62
             if d>=0: gz+=a*exp(-d*1.25)*min(1,d*12+.2)
         gz+=.10*max(0,sin(f*.05-y*.25))+.20*sm(702,712,f)*(1-sm(850,899,f))
+        if 207<=f<285: gz+=.42*(.5+.5*sin((f-207)*.085-y*.12))*sm(204,214,f)
         o.color=(min(gz,2)*.8,0,0,1)
     GO.outputs[0].default_value=goldness(f); HE.outputs[0].default_value=heat(f)
     fl=sum(a*exp(-(f-k)/9.) for k,a in STR if f>=k)

@@ -4,7 +4,7 @@ import numpy as np
 from math import *
 FPS=30; N=900
 STR=[(36,1.0),(150,.8),(285,.75),(355,.75),(425,.85),(510,1.0),(702,1.35)]
-SHOTS=[('A',-16,60),('B',60,120),('C',120,285),('D',285,510),('E',510,702),('F',702,770),('G',770,822),('F',822,900)]   # G: the close-up that breaks the end hold
+SHOTS=[('A',-34,60),('B',60,120),('C',120,207),('K',207,285),('D',285,510),('E',510,702),('F',702,770),('G',770,822),('F',822,900)]   # G: the close-up that breaks the end hold
 def shot(f):
     for s,a,b in SHOTS:
         if a<=f<b: return s,a,b
@@ -37,8 +37,11 @@ def camera(f):
         e=t*.75+.25*ss(0,1,t)
         p=cr([(-2.5,-3.6,3.2),(-2.9,-3.5,5.4),(-2.5,-4.0,8.6)],e); tg=cr([(.15,0,4.2),(.1,0,6.2),(0,0,8.0)],e); lens=38; roll=-.22+.2*e; foc=True; sh=.02
     elif s=='C':
-        e=.35*t+.65*ss(-.15,1.1,t)
+        t=(f-120)/165; e=.35*t+.65*ss(-.15,1.1,t)
         ang=radians(-62+78*e); R=21-3*e; p=(R*sin(ang),-R*cos(ang),6.2+7.5*e); tg=(0,0,3.6-.5*e); lens=31; roll=.05*sin(t*3); foc=None; sh=.07
+    elif s=='K':   # the wide shot refreshes: low, close, the fork towering under the arches
+        e=.55*t+.45*ss(0,1,t)
+        p=cr([(3.7,-12.1,2.3),(3.3,-10.8,2.0),(1.9,-9.7,2.0)],e); tg=lerp((0,0,4.6),(0,0,5.1),e); lens=27; roll=-.07*(1-e); foc=None; sh=.04
     elif s=='D':
         e=.3*t+.7*ss(0,1,t)
         ang=radians(16+62*e); el=radians(26+37*e); R=14.5+1.0*e-1.2*sin(pi*e)
@@ -73,8 +76,9 @@ def ripple(r,f):
     return z,g
 def heat(f): return sm(560,625,f)*(1-sm(704,752,f))
 def goldness(f): return sm(590,690,f)
-def morph(f): return ss(575,690,f)
-def archgrow(f): return ss(628,702,f)
+def morph(f): return ss(570,674,f)
+ARCH0=.44   # the arch leaves the Y's arm tips at this angle and runs both ways
+def archgrow(f): return ss(660,702,f)
 def vib(f):
     o=0
     for k,a in STR[:6]:
