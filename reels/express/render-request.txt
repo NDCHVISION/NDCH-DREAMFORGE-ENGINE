@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 19 (2026-12-22): render 18 failed the hold check (wide and horses read as one 6.3 s composition); clip02 now wide, farmer, horses, farmer, wide, longest composition 3.4 s; voice_only=1, no Runway
+render note: 037 MAYBE render 20 (2026-12-23): free pickups from Gemini r19: whip ramp over the horse melting into the gate (0:01.2 to 0:02.5), hard cut instead of the 0:23 dissolve, slow push-in on the seated pair from 0:37; voice_only=1, no Runway
