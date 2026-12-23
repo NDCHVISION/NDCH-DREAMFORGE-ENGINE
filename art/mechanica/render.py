@@ -2,7 +2,7 @@
 import sys,os,time,importlib
 sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.path.join(os.path.dirname(os.path.abspath(__file__)),'films')]
 import kit as K,bpy
-F=importlib.import_module(sys.argv[1]); K.cycles(); F.build(K)
+F=importlib.import_module(sys.argv[1]); K.cycles(**getattr(F,'CYC',{})); F.build(K)
 if sys.argv[2]=='blend':
     K.setframe(F,int(sys.argv[3])); K.IMG.pack(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[4]),compress=True); sys.exit()
 W,H,sp=map(int,sys.argv[2:5]); out=sys.argv[5]; os.makedirs(out,exist_ok=True); r=K.S.render; r.resolution_x,r.resolution_y,r.resolution_percentage=W,H,100

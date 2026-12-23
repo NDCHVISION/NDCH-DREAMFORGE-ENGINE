@@ -50,10 +50,10 @@ def frame(F,f,ren,st):
     img,Z=load(f'{ren}/{f+100:04d}.exr'); img=np.nan_to_num(img,posinf=20,neginf=0)
     if img.shape[0]!=H: img=cv2.resize(img,(W,H),interpolation=cv2.INTER_LINEAR); Z=cv2.resize(Z,(W,H),interpolation=cv2.INTER_NEAREST)
     x.img=img=fa(np.clip(img,0,20)); x.Z=Z=fa(np.nan_to_num(Z,posinf=1e9)); x.sp=np.zeros((H,W,3),'f4'); t=f/30
+    x.st=st; x.proj=lambda q:projp(x.k,q)
     lk=dict(ex=1.1,bloom=.6,thr=.8,tint=(1.,.80,.62),ca=.0011,streak=.25,lens=None,sharp=.12); lk.update(F.look(f,x))
-    x.Zf=Z
-    if x.c['foc']:   # soft-focus pixels carry a mix of depths, so the air is laid over a softened depth
-        q=cv2.resize(1/np.clip(Z,1e-3,1e5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/cv2.resize(cv2.GaussianBlur(q,(0,0),7*H/1920),(W,H)))
+    # soft or motion-blurred edges carry a mix of depths, so the air is laid over a softened depth
+    q=cv2.resize(1/np.clip(cv2.medianBlur(np.minimum(Z,1e5),5),1e-3,1e5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/cv2.resize(cv2.GaussianBlur(q,(0,0),(getattr(F,'ZSOFT',{}).get(s,7 if x.c['foc'] else 1.2))*H/1920),(W,H),interpolation=cv2.INTER_LINEAR))
     def fog(dens,hfall=.05,h0=0,far=300,noise=.6,ns=1.,wind=(.9,-.3),base=(.02,.02,.025),glow=(0,0,0),dir=(0,1,0),pw=6): L.fog(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(NZ),I(512),Fl(t),P(fa([dens,hfall,h0,far,noise,ns,*wind,*base,*glow,*dir,pw])))
     def glow(p,r,col,cut=14): L.glow(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(fa(p)),Fl(r),P(fa(col)),Fl(cut))
     def shaft(p,d,ln,r0,r1,col,stripe=.3): d=np.array(d,float); L.shaft(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(fa(p)),P(fa(d/np.linalg.norm(d))),Fl(ln),Fl(r0),Fl(r1),P(fa(col)),P(NZ),I(512),Fl(t),Fl(stripe))

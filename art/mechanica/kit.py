@@ -87,6 +87,10 @@ def stone(name='stone',a=(.035,.032,.032),b=(.11,.095,.085),ro=.62,scale=.12,bum
         return dict(col=c,ro=r,nor=t.bump(h,bump,dist),met=t.mul(q[0],vein*.7))
     return mat(name,fn)
 def emit(name,col,v): return mat(name,lambda t:dict(col=(0,0,0),em=col,es=val(t,name,v),ro=1.))
+def thinglass(name='glass',tint=(.93,.96,.95),edge=(.42,.46,.44)):
+    """blown glass as a thin shell: clear face on, darker and mirror-like at the rim. The depth pass sees through it."""
+    m=bpy.data.materials.new(name); m.use_nodes=True; t=NT(m); t.n.clear(); o=t.a('OutputMaterial'); lw=t.a('LayerWeight',{'Blend':.5}).outputs['Facing']; f=t.m('POWER',lw,3.2)
+    tr=t.a('BsdfTransparent',{'Color':t.mix(t.m('POWER',lw,5.),tint,edge)}); gl=t.a('BsdfGlossy',{'Color':(1,1,1,1),'Roughness':.015}); mx=t.a('MixShader'); t.l.new(t.m('MINIMUM',t.add(.035,t.mul(f,.62)),.46),mx.inputs[0]); t.l.new(tr.outputs[0],mx.inputs[1]); t.l.new(gl.outputs[0],mx.inputs[2]); t.l.new(mx.outputs[0],o.inputs[0]); return m
 # ---------- shapes
 def obj(name,me,m=None):
     if m: me.materials.append(m)
@@ -132,12 +136,7 @@ def tube(name,pts,r,m,cyc=False,res=4,rad=None):
     s=c.splines.new('POLY'); s.points.add(len(pts)-1); s.points.foreach_set('co',np.c_[np.array(pts,float),np.ones(len(pts))].astype('f4').ravel()); s.use_cyclic_u=cyc; s.use_smooth=True
     if rad is not None: s.points.foreach_set('radius',np.array(rad,'f4'))
     o=bpy.data.objects.new(name,c); COL.objects.link(o); return o
-def _emb():
-    zc,RO,RI=3.67,4.33,3.53
-    arc=lambda r,a,b,n:np.c_[r*np.cos(np.linspace(a,b,n)),zc+r*np.sin(np.linspace(a,b,n))]
-    ai,aj=asin((4.86-zc)/RI),asin((5.545-zc)/RI); R=np.vstack([[(.65,0),(.65,2.29),(2.15,4.86)],arc(RI,ai,-.015,16)])
-    return np.vstack([R,arc(RO,-.015,pi+.015,160),(R*[-1,1])[::-1]]),np.vstack([[(0,3.26),(1.29,5.545)],arc(RI,aj,pi-aj,110),[(-1.29,5.545)]])
-EMB=[p-[0,4.0] for p in _emb()]   # centred, 8 units tall
+from kitshape import EMB
 def emblem(name,height,m,depth=.1,flat=False,ridge=True):
     """the NDCH mark as a solid, facing -y, centred on its origin; height in units"""
     s=height/8.; e=bpy.data.objects.new(name,None); COL.objects.link(e); out=[]
@@ -184,7 +183,7 @@ def ax(a,ang): return Quaternion(Vector(a).normalized(),ang)
 CD=bpy.data.cameras.new('cam'); CAM=bpy.data.objects.new('cam',CD); COL.objects.link(CAM); S.camera=CAM; CD.sensor_fit='VERTICAL'; CD.sensor_height=36; CD.clip_end=2000; CD.clip_start=.002; CAM.rotation_mode='QUATERNION'
 def camq(c): return ((Vector(c['t'])-Vector(c['p'])).to_track_quat('-Z','Y').to_matrix()@Matrix.Rotation(c['roll'],3,'Z')).to_quaternion()
 def setframe(F,f):
-    s,a,b=shot(F.SHOTS,f); g=[max(a,f-1),f,min(b-1e-3,f+1)]
+    s,a,b=shot(F.SHOTS,f); S.render.motion_blur_shutter=getattr(F,'SHUT',{}).get(s,.5); g=[max(a,f-1),f,min(b-1e-3,f+1)]
     prev=None
     if CAM.animation_data: CAM.animation_data_clear()
     for k,h in zip((99,100,101),g):
@@ -206,7 +205,7 @@ def setframe(F,f):
     S.frame_set(100)
 def cycles(bounces=4,diffuse=1,trans=0,clamp=6.):
     S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.denoising_prefilter='ACCURATE'
-    c.max_bounces=max(bounces,trans); c.diffuse_bounces=diffuse; c.glossy_bounces=bounces; c.transmission_bounces=trans; c.transparent_max_bounces=8; c.volume_bounces=0
+    c.max_bounces=max(bounces,trans); c.diffuse_bounces=diffuse; c.glossy_bounces=bounces; c.transmission_bounces=trans; c.transparent_max_bounces=16; c.volume_bounces=0
     c.sample_clamp_indirect=clamp; c.sample_clamp_direct=40; c.caustics_reflective=c.caustics_refractive=False; c.use_adaptive_sampling=False; c.use_light_tree=True; c.light_sampling_threshold=.03
-    r=S.render; r.use_persistent_data=True; r.use_motion_blur=True; r.motion_blur_shutter=.5; S.view_layers[0].use_pass_z=True
+    r=S.render; r.use_persistent_data=True; r.use_motion_blur=True; r.motion_blur_shutter=.5; S.view_layers[0].use_pass_z=True; S.view_layers[0].pass_alpha_threshold=.5
     im=r.image_settings; im.media_type='MULTI_LAYER_IMAGE'; im.file_format='OPEN_EXR_MULTILAYER'; im.color_depth='16'; im.exr_codec='DWAA'
