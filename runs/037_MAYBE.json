@@ -1,7 +1,7 @@
 {
   "slug": "037_MAYBE",
   "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
-  "phase": "review",
+  "phase": "edit",
   "updated": "2026-12-23T08:07:42.753Z",
   "by": "Claude",
   "confirmed": [
@@ -24,6 +24,10 @@
     {
       "fact": "Real defect: the cross-dissolve at about 0:23 from the stallion's legs to the torch march reads as a muddy double exposure",
       "proof": "render 19 frames at 6 fps, 22.4 to 23.6 s"
+    },
+    {
+      "fact": "Render 20 pickups built on free routes: clip 1 whip over the gate morph, hard cut at shot 3 into 4, clip 5 push-in",
+      "proof": "branch maybe-r20-pickups; docs/maybe/PRODUCTION_PLAN.md render 20 section"
     }
   ],
   "rejected": [
@@ -42,10 +46,14 @@
     {
       "idea": "Gemini r17 loop and end-hold findings",
       "why": "last frame matches the opening (seam SSIM 0.91); the end hold is the end-card design"
+    },
+    {
+      "idea": "Cut to the farmer on 'The farmer said:' around 0:05 (Gemini r19)",
+      "why": "clip 1 has no farmer footage after the gate; the road shot passes the gate and the camera move carries it"
     }
   ],
   "next": [
-    "Render 20, free pickups: trim the gate morph at 0:01 (cut from the horse mid-leap to the road wide), hard cut instead of the 0:23 dissolve, cut to the farmer on 'The farmer said:' around 0:05, slow push-in from 0:37; then release gate and Gemini again",
+    "Render 20 (PR maybe-r20-pickups): check the release gate, loop seam and frames, then Gemini again; aim 8+",
     "If the gate morph cannot be trimmed cleanly, regenerating the fence exit is a paid route: show the owner the prompt first",
     "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
   ],
