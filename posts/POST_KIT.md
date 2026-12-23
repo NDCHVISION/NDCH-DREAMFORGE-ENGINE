@@ -83,10 +83,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
-| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | scheduled |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -4915,7 +4915,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
-| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | draft | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
+| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | scheduled | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6023,9 +6023,9 @@ A man carries a gold-veined black monolith up a stone staircase; ore is refined 
 
 ## ARTIFACT 014 · STRUCK
 
-Status: draft · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
+Status: scheduled · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
 
-Note: NOT SCHEDULED YET: the time shown is the planned slot, checked open on the live Meta planner, YouTube Studio and TikTok Studio on Dec 22 (Dec 29 was passed over because YouTube already carries a FREQ 005 clip that day). 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
+Note: SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
 
 Covers: `assets/covers/STRUCK_cover_vertical.jpg`
 
