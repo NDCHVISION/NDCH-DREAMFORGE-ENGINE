@@ -87,6 +87,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
+| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | draft |
 | Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | draft |
 | Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | draft |
@@ -2102,7 +2106,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 034_ANECHOIC_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2236,7 +2240,7 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -4926,6 +4930,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [GOLD IN THE CRACKS MOTION](#artifact-014--gold-in-the-cracks-motion) | draft | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | draft | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
 | ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | draft | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
@@ -6140,6 +6145,116 @@ What did you keep that cut you to carry? 💪
 
 ```text
 A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.
+```
+
+## ARTIFACT 014 · STRUCK
+
+Status: draft · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
+
+Note: NOT SCHEDULED YET: the time shown is the planned slot, checked open on the live Meta planner, YouTube Studio and TikTok Studio on Dec 22 (Dec 29 was passed over because YouTube already carries a FREQ 005 clip that day). 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
+
+Covers: `assets/covers/STRUCK_cover_vertical.jpg`
+
+Location tag: `Gol Gumbaz` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Gol Gumbaz` → `Gol Gumbaz, Bijapur` → `Vijayapura, Karnataka`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A mausoleum whose whispering gallery carries one sound around the dome and gives it back again and again. A single strike, answered by the whole room.
+
+### YouTube
+
+**Title**
+
+```text
+You Were Never Silent 🎧 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on. The ring you hear is a real tuning fork.
+
+It stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.
+
+You were never silent. You were waiting to be struck. Every strike left a pattern.
+
+Hold your note.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+You were never silent. You were waiting to be struck.
+
+A tuning fork stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.
+
+Sound on. The ring is a real fork.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+You were never silent. You were waiting to be struck. Sound on, the ring is a real tuning fork.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+STRUCK
+```
+
+**Description**
+
+```text
+You were never silent. You were waiting to be struck.
+
+A tuning fork stands in the dark and says nothing. Then something hits it, and the whole room finds out what it was carrying.
+
+Sound on.
+
+#NDCH #Stoicism #Resilience
+```
+
+**First comment**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Alt text
+
+```text
+A bronze tuning fork stands on polished black marble inside rings of crimson velvet, under five gold arches. It is struck: light rolls outward and gold sand forms three petal patterns. The sand lifts, the fork turns molten, opens into a Y, and an arch closes over it to make the gold NDCH emblem. Lines: You were never silent. You were waiting to be struck. Every strike left a pattern. Hold your note.
 ```
 
 ## ARTIFACT 015 · GOLD IN THE CRACKS
