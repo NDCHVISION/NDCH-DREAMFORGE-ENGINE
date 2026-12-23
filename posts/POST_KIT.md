@@ -87,10 +87,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
-| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | draft |
-| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | draft |
 | Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | draft |
 | Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | draft |
@@ -4930,7 +4930,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [GOLD IN THE CRACKS MOTION](#artifact-014--gold-in-the-cracks-motion) | draft | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
-| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | draft | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
+| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | scheduled | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
 | ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | draft | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
