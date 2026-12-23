@@ -140,7 +140,14 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 ## Render 19 (2026-12-22): break the 6.3 s hold
 
 - [x] Clip 2 re-cut again from the same three shots, no new footage: wide 1.6 s, farmer's back 2.0 s, the two horses 3.4 s (on screen from about 11.5 s, so still under "stallion from the steppe"), farmer's back 1.6 s, then the rest of the wide (the farmer in frame with both horses) under "The farmer said: maybe." The farmer cuts are what reset the gate's composition clock. Measured with the gate's own `measureCompositions` on clip 1 + clip 2 + clip 3: longest 3.42 s. A punch-in on the horses (1.35x and 1.6x) was tried first and did not break the composition.
-- [ ] Render 19 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 19 (2026-12-23): express run 51278143380 on main after #635. Release gate PASS on all six checks (hold: 34 compositions, longest 3.96 s; caption-sync PASS), loop seam PASS (SSIM 0.91), master 1080x1920, 11.7 Mbps, -14.1 LUFS, -1.4 dBTP. Frames checked: horses under "stallion from the steppe" (12 to 13.5 s), the farmer's back under "The farmer said:", and the wide with the farmer and both horses under "maybe."
+- [x] Gemini r19 (Neon, Roman account, 720p review copy, chat "Reel Quality Review"): **7/10**. The r17 stallion finding is gone. Triage against frames:
+  - 0:01.0 to 0:01.8, blocker, artifacts: **real.** In clip 1 the bolting horse dissolves into the gate slats instead of clearing them (checked at 12 fps). It was in every earlier render; r17 missed it. Fix: trim the morph and cut from the horse mid-leap to the road wide, or regenerate the fence exit (paid, needs the owner's yes with the prompt shown).
+  - 0:03.0 to 0:07.5, major, rhythm: **partly real.** One moving road shot carries both "bad luck" and "The farmer said: maybe." The gate passes it (the camera move splits it at 3.6 s), but a cut to the farmer on "The farmer said:" would mirror the clip 2 pattern.
+  - 0:23.0, minor, transitions: **real.** The cross-dissolve from the stallion's legs to the torch march reads as a muddy double exposure. Fix: hard cut on the hoof impact.
+  - 0:23.5 to 0:40.5, major, rhythm: **partly real, overstated.** The march cutaways at about 31 to 33 s are there, but the seated pair repeats in near-identical angles; a slow push-in from 37 s would carry the closing lines.
+  - 0:37.0, minor, presence: **rejected.** The son is seated because his leg is broken; that is the story.
+- [ ] Render 20: free pickups for the fence morph, the 23 s dissolve and a push-in on the close, then the gate and Gemini again.
 
 ## Cover and post kit (2026-12-22)
 

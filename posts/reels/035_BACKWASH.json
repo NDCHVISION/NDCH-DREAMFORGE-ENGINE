@@ -9,10 +9,11 @@
     "instagram": "2026-12-31T13:00:00-06:00",
     "tiktok": "2026-12-31T15:30:00-06:00",
     "linkedin": "2027-01-19T08:00:00-06:00",
-    "facebook": "2027-01-28T11:00:00-06:00"
+    "facebook": "2027-01-28T11:00:00-06:00",
+    "x": "2026-12-31T13:00:00-06:00"
   },
-  "note": "USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
-  "alt_text": "Spray blasts past the face of a man in his forties with warm brown skin and a grey-flecked beard, his eyes steady, as a dark wave rises behind him. The camera rises to show him small at the end of a stone breakwater as wave after wave of a storm sea comes at him, their crests repeating into mirrored, shimmering copies. A wave hits the wall, rebounds and smashes into the next one, and both burst into a tower of gold spray. Gold spray falls around him as the sea goes flat. He stands alone on calm water while new waves gather on the horizon. It ends on the title BACKWASH.",
+  "note": "USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
+  "alt_text": "A man in his forties with warm brown skin and a grey-flecked beard faces us, steady, as a dark wave rises behind him. Then he is small at the end of a stone breakwater in a wide sea at sunset, and foam breaks around him. Under storm clouds the water draws back from a jetty, hits it in a tall burst lit gold by the low sun, falls, and runs back out. He stands in profile against a gold sky. One wave closes around the pier. The title BACKWASH appears over a long pier where he stands with his back to us, and the camera closes in on him until his face returns.",
   "location": {
     "name": "Fastnet Rock Lighthouse",
     "why": "Ireland's Teardrop: one granite tower on a lone rock off the south-west coast, first lit in 1904, standing in the full force of the Atlantic, where every storm breaks on it and falls back into the sea.",
@@ -45,6 +46,10 @@
     "linkedin": {
       "title": "035 | BACKWASH",
       "post": "035 | BACKWASH\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nThe person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.\n\n#NDCH #Leadership #Integrity"
+    },
+    "x": {
+      "text": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\n#Stoicism #Integrity",
+      "first_reply": "When did you last hold a position the whole room was against?"
     }
   },
   "cover": {

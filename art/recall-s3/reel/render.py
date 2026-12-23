@@ -43,7 +43,7 @@ NS = 10
 GRID_T0 = 0.19
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 LINES = json.load(open(os.path.join(HERE, 'lines.json')))
-LINES['10'] = LINES['10'][:1]      # v4: the reel says X's question on the end card only (the carousel keeps it on slide X)
+# LINES['10'] = LINES['10'][:1]      # (v2.4: removed; the question is read on X itself) v4: the reel says X's question on the end card only (the carousel keeps it on slide X)
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 
@@ -211,7 +211,24 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
             cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
     if i == 2:                                                     # SWALLOW: the water heaves
         cy += 6 * smooth_noise(5, t, 0.8)
+    k = sum(1 for c in SUBCUTS if S[i] - 1e-6 < c <= t)           # v2 template: a new framing every few beats
+    if k:                                                           # v2.2: each re-frame is a fast eased push (0.28 s), not a jump
+        last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t)
+        g = ease((t - last) / 0.28)
+        za_, pa_ = (1.0 + 0.10 * (k - 1), min(0.9, 0.3 * (k - 1)))   # v2.3: a step-in on each re-frame, never back out
+        zb_, pb_ = (1.0 + 0.10 * k, min(0.9, 0.3 * k))
+        za_, zb_ = min(za_, 1.42), min(zb_, 1.42)
+        zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
+        fx, fy = A(*FOCUS[i])
+        z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
+    z *= 1 + 0.014 * pulse(t, 0.16)
+    cx = min(max(cx, W / (2 * z)), PW - W / (2 * z)); cy = min(max(cy, H / (2 * z)), PH - H / (2 * z))
     return Cam(cx, cy, z), e, amp
+
+
+SUBCUTS = tl.get('subcuts', [])
+SHOTS = [(1.40, 0.95), (1.12, 0.25)]
+FOCUS = [(512, 700), (475, 625), (500, 480), (640, 560), (500, 900), (475, 860), (480, 380), (512, 700), (520, 820), (512, 880)]
 
 
 def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
@@ -367,7 +384,7 @@ def effects(img, cam, i, tau):
 SERIF = f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf'
 SERIF_B = f'{ASSETS}/fonts/CormorantGaramond-Bold.ttf'
 EMB = cv2.imread(f'{ASSETS}/brand/ndch_emblem_gold_rgba.png', cv2.IMREAD_UNCHANGED)
-LINE_Y, LINE_PX, LEFT = 1440, 52, 64
+LINE_Y, LINE_PX, LEFT = 1270, 60, 64      # v2.1
 _tcache = {}
 
 
@@ -376,8 +393,8 @@ def _word_masks(i):
     if i in _tcache: return _tcache[i]
     px = LINE_PX
     widest = max(ImageFont.truetype(SERIF, LINE_PX).getlength(ln) for ln in LINES[str(i + 1)])
-    if widest > W - 2 * LEFT: px = int(LINE_PX * (W - 2 * LEFT) / widest)      # a long line is set smaller, never off the edge
-    f_line = ImageFont.truetype(SERIF, px); f_hdr = ImageFont.truetype(SERIF_B, 30); f_mk = ImageFont.truetype(SERIF_B, 30)
+    if widest > W * 0.80 - LEFT: px = int(LINE_PX * (W * 0.80 - LEFT) / widest)      # v2.5: clear of the right-hand buttons (80 % of the width)      # a long line is set smaller, never off the edge
+    f_line = ImageFont.truetype(SERIF, px); f_hdr = ImageFont.truetype(SERIF_B, 36); f_mk = ImageFont.truetype(SERIF_B, 32)
     words = []
     y = LINE_Y
     for ln in LINES[str(i + 1)]:
@@ -388,18 +405,19 @@ def _word_masks(i):
             dr.text((x, y), wd, font=f_line, fill=255)
             words.append(np.array(im, np.float32) / 255)
             x += dr0.textlength(wd + ' ', font=f_line)
-        y += int(px * 1.14)
+        y += int(px * 1.16)
     hdr = 'THE RECALL  ·  SEASON 3' if i == 0 else f'THE RECALL  ·  {ROMAN[i]}'
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_hdr) for c in hdr]; tw = sum(ws) + 9 * (len(hdr) - 1); x = (W - tw) / 2
-    for c, w_ in zip(hdr, ws): dr.text((x, 160), c, font=f_hdr, fill=255); x += w_ + 9
+    for c, w_ in zip(hdr, ws): dr.text((x, 250), c, font=f_hdr, fill=255); x += w_ + 9
     hm = np.array(im, np.float32) / 255
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_mk) for c in 'NDCH']; tw = sum(ws) + 18; x = 900 - tw
-    for c, w_ in zip('NDCH', ws): dr.text((x, y + 30), c, font=f_mk, fill=255); x += w_ + 6
+    x = (W - tw) / 2 + 22
+    for c, w_ in zip('NDCH', ws): dr.text((x, 302), c, font=f_mk, fill=255); x += w_ + 6
     mk = np.array(im, np.float32) / 255
     e = cv2.resize(EMB, (int(34 * EMB.shape[1] / EMB.shape[0]), 34), interpolation=cv2.INTER_AREA)
-    ex, ey = int(900 - tw - e.shape[1] - 10), int(y + 34)
+    ex, ey = int((W - tw) / 2 - e.shape[1] + 12), 305
     em = np.zeros((H, W, 4), np.float32); em[ey:ey + e.shape[0], ex:ex + e.shape[1]] = e
     shadow_src = np.clip(sum(words) + hm + mk, 0, 1)
     sh = cv2.GaussianBlur(shadow_src, (0, 0), 7)
@@ -414,13 +432,14 @@ def type_layer(img, i, t, fade=1.0):
     text = ' '.join(LINES[str(i + 1)]).split(' ')
     lens = np.cumsum([len(w) + 1 for w in text]); lens = lens / lens[-1]
     # the dark under the line, so it reads over any art
-    g = np.clip((YY[:, :1] - 1200) / 260, 0, 1) ** 1.3 * 0.62 * fade
+    g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.76 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade
     img = img * (1 - g[..., None])
-    hk = ease((t - S[i] + 0.05) / 0.35) * fade
+    hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
+    img = img * (1 - (np.clip((460 - YY[:, :1]) / 220, 0, 1) * 0.86 * fade)[..., None])
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     for k, m in enumerate(words):
         wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
-        a = ease((t - wt) / 0.28) * fade
+        a = (1.0 if i == 0 and k < 4 else ease((t - wt) / 0.28)) * fade      # v2.4: the hook sentence is on screen from frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
     shk = sh * max(vis.max(), hk * 0.5)
@@ -471,8 +490,11 @@ _GOLD = np.array([0.42, 0.78, 1.0], np.float32)
 _grain = np.stack([cv2.GaussianBlur(g, (0, 0), 0.9) * 2.2 for g in np.random.default_rng(11).normal(0, 1, (8, H // 3, W // 3)).astype(np.float32)])
 
 
+_EDGE = (1 - np.clip((YY[:, :1] - 1500) / 260, 0, 1) ** 1.1 * 0.97)[..., None]
+
+
 def lens(img, t):
-    x = np.clip(img, 0, 255)
+    x = np.clip(img, 0, 255) * _EDGE
     sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     hsv = cv2.cvtColor(sm.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     v = hsv[..., 2] / 255.0; sat = hsv[..., 1] / 255.0
@@ -546,10 +568,10 @@ def join(P, i, img, f, out):
         return img * ease((f - 0.2) / 0.8)
     if i == 4:                 # the last of the river flares white-gold and opens on the cut
         k = (ease(f) if out else 1 - ease(f)) ** 1.5
-        return img + k * 220 * np.array([0.6, 0.88, 1.0], np.float32)
+        return img + k * 70 * np.array([0.6, 0.88, 1.0], np.float32)
     if i == 7:                 # the landing ring settles into the light he found
-        if out: return img + ease(f) * 150 * np.array([0.65, 0.88, 1.0], np.float32)
-        return img + (1 - ease(f)) * 150 * np.array([0.65, 0.88, 1.0], np.float32)
+        if out: return img + ease(f) * 55 * np.array([0.65, 0.88, 1.0], np.float32)
+        return img + (1 - ease(f)) * 55 * np.array([0.65, 0.88, 1.0], np.float32)
     return img
 
 
@@ -572,19 +594,14 @@ def _frame_at(P, t):
 
 
 def end_frame(P, t):
-    f = (t - ENDC) / (TOTAL - ENDC)
-    card = end_card(min(1.0, f / 0.62))
-    if f < 0.14:
-        last = slide_frame(P, 9, 1.0, (0, 0, 1 + 0.02 * f / 0.14))
-        last = type_layer(last, 9, t, fade=1 - ease(f / 0.14))
-        k = ease(f / 0.14)
-        flood = last + k * 230 * np.array([0.5, 0.82, 1.0], np.float32)
-        return flood * (1 - k) + card * k
-    back = (t - (TOTAL - 0.7)) / 0.7
-    if back > 0:
-        first = cold_frame(P, 0.0)                      # exactly frame one (the cold open), so the loop is seamless
-        return card * (1 - ease(back)) + first * ease(back)
-    return card
+    """v2 template: no end card. The last line breathes on the chord, leaves, and the picture crosses into the cold open"""
+    tout = 1 - ease((t - (TOTAL - 0.95)) / 0.3)
+    last = type_layer(slide_frame(P, NS - 1, 1.0 + (t - ENDC) / D[NS - 1]), NS - 1, t, fade=tout)
+    # v2.5: through the dark, never a double exposure
+    k = (t - (TOTAL - 0.8)) / 0.8
+    if k <= 0: return last
+    if k < 0.45: return last * (1 - 0.92 * ease(k / 0.45))
+    return type_layer(cold_frame(P, 0.0), 0, -COLD) * (0.08 + 0.92 * ease((k - 0.45) / 0.55))
 
 
 def cold_frame(P, t):
@@ -595,17 +612,19 @@ def cold_frame(P, t):
     cam, _, _ = cam_for(2, 0.55, (0.0, -60 * ease(t / 1.15), 1.0 + 0.16 * ease(t / 1.15)))
     sx = (XX / cam.z + cam.ox).astype(np.float32); sy = (YY / cam.z + cam.oy).astype(np.float32)
     img = cv2.remap(src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if t > 0.9: img = iris(img, cam.f(*A(*MOUTH)), ease((t - 0.9) / 0.25) ** 1.4)
+    # v2.5: no iris; the jaws rush the lens and it hard-cuts on the gulp
     return img
 
 
 def frame_at(P, t):
+    # v2.4: the hook line and header ride the cold open from frame one; when the jaws close it cuts
+    # straight to slide I (held until its motion starts), no black, no fade
+    if t < 1.15:
+        return lens(type_layer(cold_frame(P, t), 0, t - COLD), t)
     if t < COLD:
-        return lens(cold_frame(P, t), t)
+        return lens(_frame_at(P, 0.0), 0.0)
     u = t - COLD
-    img = _frame_at(P, u)
-    if u < 0.3: img = img * ease(u / 0.3)
-    return lens(img, u)
+    return lens(_frame_at(P, u), u)
 
 
 def main():

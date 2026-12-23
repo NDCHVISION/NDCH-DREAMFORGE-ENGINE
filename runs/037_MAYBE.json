@@ -1,0 +1,56 @@
+{
+  "slug": "037_MAYBE",
+  "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
+  "phase": "review",
+  "updated": "2026-12-23T08:07:42.753Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Render 19 passes the release gate on all six checks (longest hold 3.96 s, caption-sync PASS) and the loop seam (SSIM 0.91); master 1080x1920, 11.7 Mbps, -14.1 LUFS, -1.4 dBTP",
+      "proof": "express-reel run 51278143380 on main after PR #635; release express-NDCH_043_MAYBE asset NDCH_043_MAYBE_FINAL.mp4 (2026-12-23T07:55Z)"
+    },
+    {
+      "fact": "The stallion is on screen when named (clip02 re-cut: wide, farmer, horses, farmer, wide)",
+      "proof": "PR #626 and #635; frames at 12 to 13.5 s of render 19"
+    },
+    {
+      "fact": "Gemini r19 scored 7/10; r17 stallion finding cleared",
+      "proof": "Gemini Neon, Roman account, chat 'Reel Quality Review' 2026-12-23; triage in docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Real defect: in clip 1 the bolting horse dissolves into the gate slats at about 0:01.0 to 0:01.8, present in every render so far",
+      "proof": "render 19 frames at 12 fps, 1.0 to 2.0 s"
+    },
+    {
+      "fact": "Real defect: the cross-dissolve at about 0:23 from the stallion's legs to the torch march reads as a muddy double exposure",
+      "proof": "render 19 frames at 6 fps, 22.4 to 23.6 s"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Punch-in (1.35x, 1.6x) on the horses close-up to break the 6.29 s hold in render 18",
+      "why": "the gate's composition measure still read wide and horses as one shot; farmer cuts were needed (render 19)"
+    },
+    {
+      "idea": "Render 18 order wide, horses, farmer",
+      "why": "failed the hold check: one composition 6.29 s (8.13 to 14.42 s)"
+    },
+    {
+      "idea": "Gemini r19 note that the seated son should move",
+      "why": "his leg is broken; staying seated is the story"
+    },
+    {
+      "idea": "Gemini r17 loop and end-hold findings",
+      "why": "last frame matches the opening (seam SSIM 0.91); the end hold is the end-card design"
+    }
+  ],
+  "next": [
+    "Render 20, free pickups: trim the gate morph at 0:01 (cut from the horse mid-leap to the road wide), hard cut instead of the 0:23 dissolve, cut to the farmer on 'The farmer said:' around 0:05, slow push-in from 0:37; then release gate and Gemini again",
+    "If the gate morph cannot be trimmed cleanly, regenerating the fence exit is a paid route: show the owner the prompt first",
+    "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
+  ],
+  "unverified": [
+    "Whether the owner wants render 20 or to post render 19 as is"
+  ],
+  "actions": []
+}
