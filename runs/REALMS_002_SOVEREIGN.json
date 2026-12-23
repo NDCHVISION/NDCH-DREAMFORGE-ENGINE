@@ -1,0 +1,41 @@
+{
+  "slug": "REALMS_002_SOVEREIGN",
+  "goal": "Replace the four flawed YouTube uploads of REALMS 002 with a corrected render that passes Gemini",
+  "phase": "review",
+  "updated": "2026-12-23T21:01:59.641Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "The four uploads from the Dec 15 render are private on YouTube: xKn9mAs9j_Q, f7cdYb5gbj8, WUe9UfNgGZA, fX_UuhqZ9xk",
+      "proof": "Checked in Studio Dec 23, about 1 AM CT"
+    },
+    {
+      "fact": "Gemini round 1 on the Dec 22 render: not passed",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "The fixed scene passes Q1 to Q13",
+      "proof": "freq/circuit/qc/realms_002.qc.json"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Uploading the Dec 22 render (finished Dec 23, 12:14 AM CT)",
+      "why": "His arm goes through his chest at 2:34, the lantern vanishes at 1:16, the camera goes through him at 1:18"
+    },
+    {
+      "idea": "Sending Gemini clips of 1:48 or longer in the app",
+      "why": "It accepted them and never answered; 41 s clips work"
+    }
+  ],
+  "next": [
+    "Owner starts RUN_002.bat on the PC (full redraw)",
+    "Check the render, cut the four files, Gemini round 2 on 41 s clips",
+    "Owner picks the four files in YouTube's upload window; fill in, schedule, then delete each old upload once its replacement is scheduled",
+    "Dates proposed to the owner Dec 23, not answered yet: full and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16; 003 Wed Jan 6; 002B Wed Jan 13 at the earliest"
+  ],
+  "unverified": [
+    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall"
+  ],
+  "actions": []
+}

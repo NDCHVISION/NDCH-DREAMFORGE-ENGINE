@@ -282,8 +282,9 @@ function pathDist(x, z) { let best = 1e9; const p = new THREE.Vector2(x, z);
 function landH(x, z) {
   const { d, s } = spineQuery(x, z);
   const w = kfl(WIDTH, s) * (1 + 0.22 * (fbm2(s * 0.035, 3.1) - 0.5) * 2);
+  const crag = (fbm2(x * 0.09 + 40, z * 0.09) - 0.44) * 7;   // broken rock faces: with one smooth edge the point read as a cut block from the sea (0:09 to 0:20, Dec 23)
   const top = G + kfl(RISE, s) + (fbm2(x * 0.05, z * 0.05) - 0.5) * 2.4 * Math.min(1, s / 40);
-  const e = d - w;
+  const e = d - w - crag * clamp01((d - w * 0.6) / (w * 0.4)) * clamp01((Math.hypot(x, z) - 13) / 6);
   let h = e < 0 ? top - 0.35 * Math.pow(Math.max(0, d / w), 6) * 3 : top - 1.05 - e * (5.5 + 3 * fbm2(x * 0.08, z * 0.08)) - fbm2(x * 0.2, z * 0.2) * 3;
   const rt = Math.hypot(x, z); if (rt < 13) h = lerp(G, h, ease((rt - 10) / 3));   // the compound is level
   return Math.max(h, -52);
@@ -312,7 +313,14 @@ terrainMat.onBeforeCompile = (sh) => {   // close-up detail: turf tufts and rock
     float tn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(th(i),th(i+vec2(1,0)),f.x), mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x), f.y); }`)
     .replace('#include <color_fragment>', `#include <color_fragment>
     float dn = tn(vWp.xz*1.7)*.5 + tn(vWp.xz*6.1)*.3 + tn(vWp.xz*23.)*.2;
-    diffuseColor.rgb *= .72 + .56*dn;`); };
+    diffuseColor.rgb *= .72 + .56*dn;
+    float wq = tn(vWp.xz*.13)*2. + tn(vWp.zx*.31 + 7.)*1.1;
+    float bed = tn(vec2(vWp.y*.55 + wq*1.6, wq*.8)) * .5 + tn(vec2(dot(vWp.xz, vec2(.61,.37)) + wq*1.7, vWp.y*.42 + wq*1.3)) * .45 + tn(vec2(dot(vWp.xz, vec2(1.7,-1.1)) + wq, vWp.y*1.6 + wq*2.)) * .3;
+    vec3 gN = normalize(cross(dFdx(vWp), dFdy(vWp))); float steep = smoothstep(.75, .4, abs(gN.y)) * smoothstep(${(-14 - 0.5).toFixed(1)}, ${(-14 - 3).toFixed(1)}, vWp.y);
+    diffuseColor.rgb *= mix(1., .45 + 1.1*bed, steep);`)
+    // sky and sea light on the rock faces, so they hold their shape with the moon behind them
+    .replace('#include <opaque_fragment>', `outgoingLight += diffuseColor.rgb * vec3(.055, .075, .115) * steep * (.5 + .5*bed);
+    #include <opaque_fragment>`); };
 const terrain = new THREE.Mesh(terrainGeo, terrainMat); terrain.position.set(0, 0, 0); scene.add(terrain);
 const COAST_N = 256, COAST_S = 900, COAST_C = { x: -40, z: -120 };
 const coastTex = (() => { const N = COAST_N, land = new Uint8Array(N * N), dist = new Float32Array(N * N).fill(1e9), cell = COAST_S / N;
@@ -422,7 +430,7 @@ const puffMat = (col, base) => new THREE.ShaderMaterial({ transparent: true, dep
   vertexShader: `attribute float aA; varying float vA; uniform float uSize, uScale; void main(){ vA = aA; vec4 mv = modelViewMatrix*vec4(position,1.); gl_PointSize = uSize * uScale / max(.5, -mv.z) * (.6 + .8*(1.-aA)); gl_Position = projectionMatrix*mv; }`,
   fragmentShader: `varying float vA; uniform vec3 uCol; uniform float uFlash; void main(){ vec2 p = gl_PointCoord - .5; float r = length(p); if (r > .5) discard;
     float a = vA * smoothstep(.5, .1, r); gl_FragColor = vec4(uCol * (1. + 2.5*uFlash), a); }` });
-const smoke = new THREE.Points(smokeGeo, puffMat(0x5a6070, 1.4)); smoke.frustumCulled = false; scene.add(smoke);
+const smoke = new THREE.Points(smokeGeo, puffMat(0x4a5060, 2.0)); smoke.frustumCulled = false; scene.add(smoke);
 
 // ---------------- interior: spiral stair, inner wall, slit windows, the hatch into the lamp room ----------------
 const IN_R = 2.75, STAIR_N = 58, STAIR_Y0 = G + 1.2, STAIR_Y1 = -0.28, STAIR_TURNS = 2;
@@ -497,7 +505,8 @@ const glass = new THREE.Mesh(new THREE.CylinderGeometry(LR - 0.01, LR - 0.01, 1.
         float fr = pow(1. - abs(dot(N, V)), 4.);
         // clean storm glass: almost invisible face-on, a cool sky sheen at grazing angles, the lamp's warmth on the inner face, rain beads in the squall
         vec2 rp = vec2(atan(vW.x, vW.z) * 40., vW.y * 9.); vec2 cell = floor(rp), f = fract(rp) - .5; float rr = h(cell);
-        float bead = smoothstep(.18, .06, length(f)) * step(.6, rr) * uRain;
+        vec2 jt = (vec2(h(cell + 3.7), h(cell + 9.2)) - .5) * .62; float sz = .05 + .11*h(cell + 5.1);
+        float bead = smoothstep(sz, sz*.35, length(f - jt)) * step(.62, rr) * uRain;
         vec3 c = vec3(.05,.07,.10) * fr + vec3(1.,.7,.4) * .05 * uLamp * (1. - fr) + vec3(.5,.55,.65) * bead * .25;
         gl_FragColor = vec4(c, clamp(.02 + .35*fr + bead*.4, 0., .6)); }` }));
 const glassMat = glass.material;
@@ -513,7 +522,7 @@ const gdoor = new THREE.Group(); gdoor.position.set(0, 1.02, LR - 0.09); gdoorPi
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), brass); knob.position.set(0.3, -0.02, 0.05); gdoor.add(knob); const knob2 = knob.clone(); knob2.position.z = -0.05; gdoor.add(knob2);
   gdoor.userData.knobs = [knob, knob2]; }
 gdoorPivot.rotation.y = GDOOR_AZ;
-const roof = new THREE.Mesh(new THREE.ConeGeometry(2.55, 1.25, 48, 1, true), iron); roof.position.y = 4.02; roof.material.side = THREE.DoubleSide; scene.add(roof);
+const roof = new THREE.Mesh(new THREE.ConeGeometry(2.55, 1.25, 48, 1, true), pbr(0x15171b, 0.92, 0.1)); roof.position.y = 4.02; roof.material.side = THREE.DoubleSide; scene.add(roof);
 const vent = new THREE.Mesh(new THREE.SphereGeometry(0.28, 16, 10), iron); vent.position.y = 4.85; scene.add(vent);
 // clockwork that turns the lens: an iron case with a crank he winds
 const CLOCK_AZ = wrap(HATCH_AZ + 1.4);
@@ -537,6 +546,10 @@ function prismRing(y, r) { const m = prismMat.clone(); prismMats.push(m); const 
 for (let i = 0; i < 9; i++) { const k = i / 8; prismRing(1.35 + k * 0.75, lerp(0.74, 0.34, k * k)); }
 for (let i = 0; i < 6; i++) { const k = i / 5; prismRing(0.55 - k * 0.45, lerp(0.74, 0.42, k * k)); }
 for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const rib = new THREE.Mesh(new THREE.BoxGeometry(0.035, 2.05, 0.035), brass); rib.name = 'lens rib'; rib.position.set(Math.sin(a) * 0.76, 1.05, Math.cos(a) * 0.76); lens.add(rib); }
+{ const A0 = 0.72, A1 = 1.74, bar = new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.016, 10, 48, A1 - A0), brass); bar.name = 'lens guard rail';   // the keeper's rail: it stands still while the lens turns (his hands were in the path of the turning bars: 3:35, Dec 23)
+  bar.rotation.set(Math.PI / 2, 0, Math.PI / 2 - A1); bar.position.y = 1.17; scene.add(bar);
+  for (const [a, rr] of [[A0, 0.98], [A1, 0.875]]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 1.18, 10), brass); post.name = 'lens guard post'; post.position.copy(polar(a, rr, 0.59)); scene.add(post); }   // the far post stands on the rim inside the stairwell opening
+  const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.11, 10), brass); arm.position.copy(polar(A1, 0.928, 1.17)); arm.rotation.set(Math.PI / 2, 0, -A1); arm.name = 'lens guard arm'; scene.add(arm); }
 const panels = [];
 for (let k = 0; k < 4; k++) { const g = new THREE.Group(); const a = k * Math.PI / 2; g.rotation.y = a; lens.add(g); const mats = [];
   for (let j = 0; j < 6; j++) { const m = new THREE.MeshBasicMaterial({ color: GOLD.clone().multiplyScalar(0.8), transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide, userData: NO_LINE });
@@ -570,7 +583,7 @@ const beamMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
 const beamGeo = new THREE.CylinderGeometry(0.32, 7.5, 120, 32, 1, true); beamGeo.translate(0, -60, 0); beamGeo.rotateX(-Math.PI / 2);
 const beams = new THREE.Group(); beams.position.y = 1.55; scene.add(beams);
 for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(beamGeo, beamMat); b.name = 'light beam'; b.rotation.y = k * Math.PI / 2; beams.add(b); }
-const beamSpots = []; for (let k = 0; k < 4; k++) { const sl = new THREE.SpotLight(0xffd08a, 0, 420, 0.075, 0.6, 1.0); sl.position.set(0, 1.55, 0); scene.add(sl); scene.add(sl.target); beamSpots.push(sl); }
+const beamSpots = []; for (let k = 0; k < 4; k++) { const sl = new THREE.SpotLight(0xffc887, 0, 420, 0.1, 1, 0); sl.position.set(0, 1.55, 0); scene.add(sl); scene.add(sl.target); beamSpots.push(sl); }
 const MN = 500, mGeo = new THREE.BufferGeometry(), mPos = new Float32Array(MN * 3), mSeed = [];
 for (let i = 0; i < MN; i++) mSeed.push([rnd() * 2 * Math.PI, 0.3 + rnd() * 1.9, rnd() * 3.4, rnd()]);
 mGeo.setAttribute('position', new THREE.BufferAttribute(mPos, 3));
@@ -650,13 +663,35 @@ function buildBolt(b, camPos, amp) {
 const ship = new THREE.Group(); scene.add(ship);
 const shipLit = { value: 0 };
 { const hullMat = pbr(0x16171a, 0.55, 0.3); const hull = new THREE.Mesh(new THREE.BoxGeometry(5.5, 3.2, 26), hullMat); hull.position.y = 0.6; ship.add(hull);
-  const bow = new THREE.Mesh(new THREE.ConeGeometry(2.75, 6, 4), hullMat); bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.scale.set(1, 1, 0.6); bow.position.set(0, 0.6, 15.5); ship.add(bow);
+  { const sh = new THREE.Shape(); sh.moveTo(-1.9, -13); sh.quadraticCurveTo(-2.75, -12.4, -2.75, -9); sh.lineTo(-2.75, 5); sh.quadraticCurveTo(-2.6, 13, 0, 18.5); sh.quadraticCurveTo(2.6, 13, 2.75, 5); sh.lineTo(2.75, -9); sh.quadraticCurveTo(2.75, -12.4, 1.9, -13); sh.lineTo(-1.9, -13);
+    const g = new THREE.ExtrudeGeometry(sh, { depth: 3.2, bevelEnabled: false, curveSegments: 14 }); g.rotateX(-Math.PI / 2); g.scale(1, 1, -1); g.index || 0;
+    { const q = g.attributes.position; for (let i = 0; i < q.count; i++) { const y = q.getY(i), z = q.getZ(i), k = y / 3.2; q.setXYZ(i, q.getX(i) * lerp(0.8, 1, k), y - 1.0 + k * 1.5 * Math.pow(Math.max(0, z) / 18.5, 2) + k * 0.4 * Math.pow(Math.max(0, -z) / 13, 2), z * lerp(0.93, 1, k)); } }
+    g.computeVertexNormals(); hullMat.side = THREE.DoubleSide; hull.geometry.dispose(); hull.geometry = g; hull.position.y = 0;
+    const edge = sh.getPoints(14).map((v) => V3(v.x, 2.55 + 1.5 * Math.pow(Math.max(0, v.y) / 18.5, 2) + 0.4 * Math.pow(Math.max(0, -v.y) / 13, 2), v.y));
+    const rail = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge, false, 'centripetal'), 120, 0.07, 6), pbr(0x8f8a7c, 0.7)); ship.add(rail);
+    for (let i = 0; i < edge.length; i += 1) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.5, 5), pbr(0x8f8a7c, 0.7)); st.position.copy(edge[i]).add(V3(0, -0.2, 0)); ship.add(st); }
+    const bridge = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.9, 2.6), pbr(0xcfc6b0, 0.7)); bridge.position.set(0, 6.3, -1.4); ship.add(bridge);
+    const roofS = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.14, 3.1), pbr(0x2a2d33, 0.8)); roofS.position.set(0, 7.3, -1.4); ship.add(roofS);
+    const deckRoof = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.14, 7.0), pbr(0x3a3d42, 0.85)); deckRoof.position.set(0, 5.42, -3); ship.add(deckRoof);
+    for (const x of [-1, 0, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffa850).multiplyScalar(0.8), userData: NO_LINE })); w.position.set(x * 1.0, 6.5, -0.09); ship.add(w); }
+    const hatchS = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.7, 4.2), pbr(0x3b3327, 0.9)); hatchS.position.set(0, 2.5, 8.4); ship.add(hatchS); }
   const house = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.2, 6.5), pbr(0xd8d0bc, 0.6)); house.position.set(0, 3.8, -3); ship.add(house);
-  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 4, 12), pbr(0x8a2a20, 0.5)); funnel.position.set(0, 6.6, -5.5); ship.add(funnel);
+  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.9, 4, 12), pbr(0x8a2a20, 0.5)); funnel.position.set(0, 7.0, -4.9); ship.add(funnel);
   const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 12, 6), iron); mast.position.set(0, 7, 6); ship.add(mast);
   const lamp = (c, x, y, z, s = 0.35) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 10, 8), new THREE.MeshBasicMaterial({ color: c, userData: NO_LINE })); m.position.set(x, y, z); ship.add(m); return m; };
   lamp(0xff3a2a, -2.3, 4.6, 0); lamp(0x3aff7a, 2.3, 4.6, 0); lamp(0xfff2d8, 0, 13.2, 6, 0.45);
   for (let i = 0; i < 4; i++) lamp(0xffb060, 2.12, 3.9, -5.2 + i * 1.5, 0.22), lamp(0xffb060, -2.12, 3.9, -5.2 + i * 1.5, 0.22); }
+// white water along her side and astern, so she sits in the sea (against the haze the hull read as floating: 2:27, Dec 23)
+const wakeMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, userData: NO_LINE, uniforms: { uT: { value: 0 }, uA: { value: 1 } },
+  vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+  fragmentShader: `varying vec2 vP; uniform float uT, uA; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+    void main(){ float z = vP.y; float half_ = z > 5. ? 2.5*sqrt(max(0., 1.-(z-5.)/13.)) : z < -13. ? 2.2 : 2.5; float d = abs(vP.x) - half_;
+      float side = smoothstep(2.4, 0., d) * smoothstep(-1.4, -.2, d) * smoothstep(19., 15., z) * smoothstep(-15., -11., z);
+      float astern = smoothstep(-12., -15., z) * smoothstep(-44., -16., z) * smoothstep(5.5, 1., abs(vP.x));
+      float tx = n(vP*vec2(1.6,.7) + vec2(0., uT*2.2))*.6 + n(vP*3.7 + vec2(0., uT*3.1))*.4;
+      gl_FragColor = vec4(vec3(.20,.24,.31), clamp((side*1.1 + astern*.8) * smoothstep(.3, .75, tx), 0., .8) * uA); }` });
+const wake = new THREE.Mesh(new THREE.PlaneGeometry(14, 70, 1, 1).rotateX(0), wakeMat); wake.rotation.order = 'YXZ'; wake.renderOrder = 2; scene.add(wake);
 const shipGlow = new THREE.PointLight(0xffd29a, 0, 60, 1.2); scene.add(shipGlow);
 // course: far out in the storm, closing; on the final chorus it rounds the point through the beam into the lee of the headland
 const SHIP_KEYS = [[0, V3(520, 0, 430)], [109.8, V3(400, 0, 330)], [165.8, V3(300, 0, 270)], [194.0, V3(230, 0, 230)], [T_FC, V3(150, 0, 170)], [T_OUT, V3(20, 0, 125)], [SONG_END, V3(-80, 0, 85)]];
@@ -665,19 +700,22 @@ function shipPos(t) { let a = SHIP_KEYS[0], b = SHIP_KEYS[SHIP_KEYS.length - 1];
   const k = clamp01((t - a[0]) / (b[0] - a[0])); return a[1].clone().lerp(b[1], k); }
 
 // ---------------- gulls: calm only ----------------
-const gulls = []; { const gm = pbr(0xd9d6cf, 0.8, 0, { side: THREE.DoubleSide });
+const gulls = []; { const gm = pbr(0x2b3038, 1, 0, { side: THREE.DoubleSide, envMapIntensity: 0.4 });   // dark shapes against the night: white wings flashed like glitches in the moonlight and the beams
   for (let i = 0; i < 9; i++) { const g = new THREE.Group(); const wl = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), gm), wr = wl.clone();
-    wl.position.x = -0.45; wr.position.x = 0.45; const L = new THREE.Group(), R = new THREE.Group(); L.add(wl); R.add(wr); g.add(L, R); g.userData = { L, R, r: 14 + rnd() * 22, y: 3 + rnd() * 12, sp: 0.15 + rnd() * 0.15, ph: rnd() * 6.28 }; scene.add(g); gulls.push(g); } }
+    wl.position.x = -0.45; wr.position.x = 0.45; const L = new THREE.Group(), R = new THREE.Group(); L.add(wl); R.add(wr); g.add(L, R); g.userData = { L, R, r: 26 + rnd() * 22, y: 7 + rnd() * 12, sp: 0.15 + rnd() * 0.15, ph: rnd() * 6.28 }; scene.add(g); gulls.push(g); } }
 
 // ---------------- the keeper ----------------
+const FILL = { value: 0 };   // a soft key from the camera's side, on him only, so his face reads in the close shots
 const RIM = { value: 1.0 }, RIMDIR = { value: new THREE.Vector3(0, 1, 0) };
 function inkMat(col, map = null) { const m = pbr(col, 0.62, 0, map ? { map, envMapIntensity: 0.7 } : { envMapIntensity: 0.7 });
-  m.onBeforeCompile = (sh) => { sh.uniforms.uRim = RIM; sh.uniforms.uRimDir = RIMDIR;
-    sh.fragmentShader = 'uniform float uRim; uniform vec3 uRimDir;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+  m.onBeforeCompile = (sh) => { sh.uniforms.uRim = RIM; sh.uniforms.uRimDir = RIMDIR; sh.uniforms.uFill = FILL;
+    sh.fragmentShader = 'uniform float uFill; uniform float uRim; uniform vec3 uRimDir;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
       `float facing = clamp(dot(normalize(normal), normalize(vViewPosition)), 0., 1.);
        float side = smoothstep(-.05, .6, dot(normalize(normal), normalize(uRimDir)));
        outgoingLight += vec3(1.0, .72, .30) * smoothstep(.68, .96, 1. - facing) * side * 1.7 * uRim * .18;   // the lamp's warm edge on him
        outgoingLight += diffuseColor.rgb * vec3(1.0, .78, .55) * smoothstep(.55, .9, 1. - facing) * .12;   // warm sheen so dark skin never greys
+       float key = clamp(dot(normalize(normal), normalize(vec3(-.55, .45, .7))) * .8 + .2, 0., 1.);
+       outgoingLight += diffuseColor.rgb * vec3(1.0, .80, .58) * key * key * uFill;
        #include <opaque_fragment>`); };
   return m; }
 const loader = new GLTFLoader();
@@ -746,6 +784,8 @@ const handLight = new THREE.PointLight(0xffb060, 6, 8, 1.6); handLantern.add(han
 // ---------------- the keeper's day: where he is and what he does at song time t (independent of the camera) ----------------
 const WALK_SPEED = 1.5, T_DOOR = 58.0, T_IN = 63.6, T_TOP = 75.1;   // T_IN was 62.6: 3 m from the door to the stair in 1 s, a 4 m/s dash (Q4, Dec 16)
 const T_START = T_DOOR - PATH_L / WALK_SPEED;
+const LKA = Number(new URLSearchParams(location.search).get('lka') ?? 0.95);
+const KR = 1.42;   // where he stands at the lens: clear of the turning glass, his hands on the fixed rail
 const HG = -0.9, HG2 = 1.0, H_IN = HATCH_AZ, A_START = Math.PI - 1.35, HB = 1.4, A_R = 1.8;   // A_R: the bridge walk runs on the floor between the stairwell opening (to 1.62) and the glass (it was at 1.58, over the opening)   // HG2: chorus 2 he stands on the side the ship passes
 const YAW0 = /keeper/.test(HERO_GLB) ? 0 : Math.PI;   // Mixamo's Alex faces +z at rotation 0; the three.js Soldier faces -z
 const faceY = (dirAz) => dirAz + YAW0;
@@ -778,6 +818,11 @@ const DOOR_IN = [GDOOR_AZ, 1.85], DOOR_OUT = [GDOOR_AZ, 2.7];
 const toGallery = (a, r = 2.85) => [DOOR_IN, DOOR_OUT, ...arcPts(GDOOR_AZ, na(GDOOR_AZ, a), 2.75).slice(1), [na(GDOOR_AZ, a), r]];
 const fromGallery = (a, r = 2.85) => toGallery(a, r).reverse();
 let lanternOn = true;
+// he sets the lantern on a ledge under the glass as he steps off the stair (it used to jump from his hand to the floor in
+// plain sight: 1:16, Gemini review, Dec 23)
+const T_SET = T_TOP + 1.35, LEDGE = polar(HATCH_AZ + 0.12, 2.09, 0.66);
+{ const led = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.035, 0.26), wood); led.name = 'lantern ledge'; led.position.copy(LEDGE); led.rotation.y = HATCH_AZ + 0.12; scene.add(led); }
+const LANTERN_REST = LEDGE.clone().add(V3(0, 0.12, 0));
 const DAY = [
   [T_START, 'path'], [T_DOOR, 'steps'], [T_DOOR + 2.4, 'push'], [T_DOOR + 3.6, 'enter'], [T_IN, 'stair'], [T_TOP, 'hatch'], [T_TOP + 1.6, 'to_gdoor'], [79.6, 'gallery_out'],
   [83.9, 'rail1'], [BI, 'back_in'], [117.2, 'crank'], [136.0, 'window'], [TG2, 'to_gdoor2'], [P2, 'push2'], [R2, 'rail2'],
@@ -817,7 +862,7 @@ function heroDayBlend(t) {
   mixer.update(0);
 }
 function heroDay(t) {
-  const [t0, ph] = phaseAt(t); const u = t - t0; lanternOn = t < T_TOP + 1.6;
+  const [t0, ph] = phaseAt(t); const u = t - t0; lanternOn = t < T_SET;
   if (ph === 'path') { const s = (t - T_START) * WALK_SPEED; const p = pathAt(s);
     let y = 0; for (const o of [-0.9, -0.45, 0, 0.45, 0.9]) { const q = pathAt(s + o); y += landH(q.x, q.z) / 5; }   // ground steps spread over 1.8 m
     place(p.x, y, p.z, p.heading); act(t, s > WOODS_FROM ? 'walk_wind' : 'walk', t - T_START); return; }
@@ -845,13 +890,17 @@ function heroDay(t) {
     if (t < WIN_ARR) { const c0 = CLOCK_AZ + CRANK_DAZ, se = na(c0, Math.atan2(shipPos(WIN_ARR).x, shipPos(WIN_ARR).z));   // he walks round to the glass (he used to slide straight through the lens)
       route(t, 136.0, WIN_ARR, [[c0, CRANK_R], ...arcPts(c0, se, 1.75).slice(1), [se, 1.8]]); return; }
     placeP(sa, 1.8, 0.02, sa); act(t, 'look', u); return; }   // 0.45 m in from the glass: clear of the mullions
-  if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(TG2).x, shipPos(TG2).z); arcWalk(t, TG2, P2, sa, GDOOR_AZ + 0.05, 1.8, 1.75, 0.02); return; }
+  if (ph === 'to_gdoor2') { const sa = Math.atan2(shipPos(TG2).x, shipPos(TG2).z); const T1 = TG2 + 0.9, T2 = P2 - 1.5;
+    // a last look at the ship, the walk at a real pace, then a turn on the spot to face the door (he used to be walked sideways into the push and snap round in it)
+    if (t < T1) { placeP(sa, 1.8, 0.02, sa); act(t, 'look', u); return; }
+    if (t < T2) { arcWalk(t, T1, T2, sa, GDOOR_AZ, 1.8, PUSH2_R, 0.02); return; }
+    const k = ease(seg(t, T2, P2 - 0.25)); placeP(GDOOR_AZ, PUSH2_R, 0.02, lerp(GDOOR_AZ - Math.PI / 2, GDOOR_AZ, k)); act(t, 'walk', t - T1, 'idle', t - T2, ease(seg(t, T2 + 0.5, P2 - 0.2))); return; }
   if (ph === 'push2') { placeP(GDOOR_AZ, PUSH2_R, 0.02, GDOOR_AZ); act(t, 'pushout', u); return; }   // the outward push carries its own steps through the door (about 1.4 m by 255.5)
   if (ph === 'rail2') { if (t < R2 + 4.1) route(t, R2, R2 + 4.1, [push2End(), ...toGallery(HG2).slice(2)], 0.02, 'walk'); else { const k = ease(seg(t, R2 + 4.1, R2 + 4.8)); placeP(HG2, lerp(2.85, 2.97, k), 0.02, lerp(HG2 + Math.PI / 2, HG2 - 0.1, k)); act(t, t < 170 ? 'grip' : 'look', u); } return; }
-  if (ph === 'back_in2') { if (t < B2 + 5.4) route(t, B2, B2 + 5.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), 1.2]]); else { placeP(HB, 1.2, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
-  if (ph === 'lens') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
-  if (ph === 'keeper') { placeP(1.4, 1.2, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
-  if (ph === 'toA') { arcWalk(t, 232.0, T_B, HB, A_START, 1.2, A_R, 0.02); return; }
+  if (ph === 'back_in2') { if (t < B2 + 5.4) route(t, B2, B2 + 5.4, [...fromGallery(HG2), ...arcPts(GDOOR_AZ, na(GDOOR_AZ, HB), 1.5).slice(1), [na(GDOOR_AZ, HB), KR]]); else { placeP(HB, KR, 0.02, HB + Math.PI); act(t, 'look', u); } return; }
+  if (ph === 'lens') { placeP(1.4, KR, 0.02, 1.4 + Math.PI); act(t, 'look', u); return; }
+  if (ph === 'keeper') { placeP(1.4, KR, 0.02, 1.4 + Math.PI); act(t, 'grip', u); return; }
+  if (ph === 'toA') { arcWalk(t, 232.0, T_B, HB, A_START, KR, A_R, 0.02); return; }
   if (ph === 'walkA') { arcWalk(t, T_B, T_B + 7.0, A_START, Math.PI - 0.32, A_R, A_R, 0.02); return; }
   if (ph === 'windowA') { const k = ease((t - (T_B + 7.0)) / 0.9); placeP(Math.PI - 0.32, A_R, 0.02, lerp(Math.PI - 0.32 + Math.PI / 2, Math.PI - 0.32, k)); act(t, 'walk', t - T_B, 'look', u, k); return; }   // walk clock carries on from walkA: no stride reset
   if (ph === 'surge') { const aw = Math.PI - 0.32; route(t, T_FC, T_FC + 4.5, [[aw, A_R], ...arcPts(aw, na(aw, GDOOR_AZ), 1.7).slice(1), ...toGallery(0.35)]); return; }
@@ -999,8 +1048,9 @@ const railPoint = (az, dAz) => polar(az + dAz, 3.22, 1.1);
 const lensRing = (az, dAz) => polar(az + dAz, 0.86, 1.25);
 // what each hand holds, and when (also QC.contacts)
 const CONTACTS = [
+  { name: 'lantern to the ledge', t0: T_SET - 0.2, t1: T_SET + 0.12, side: 'R', bone: 'RightHand', target: () => LANTERN_REST.clone().add(V3(0, 0.22, 0)) },
   { name: 'tower door push', t0: T_DOOR + 2.35, t1: T_DOOR + 2.62, side: 'L', bone: 'LeftHand', target: () => leafNear('L') },   // left hand: the lantern is in his right
-  { name: 'crank reach', t0: 115.9, t1: 117.9, side: 'R', bone: 'RightHand', target: (t) => crankWrist().addScaledVector(V3(0, 0, 1).transformDirection(clock.matrixWorld), 0.3 * (1 - ease(seg(t, 117.0, 117.85)))), qc: false, grip: true },
+  { name: 'crank reach', t0: 116.75, t1: 117.9, side: 'R', bone: 'RightHand', target: (t) => crankWrist().addScaledVector(V3(0, 0, 1).transformDirection(clock.matrixWorld), 0.3 * (1 - ease(seg(t, 117.0, 117.85)))), qc: false, grip: true },
   { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: crankWrist, max: 0.05, grip: true },
   { name: 'crank knuckles', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHandMiddle1', target: knobPos, max: 0.085, check: true },   // check only: the knob is inside the closed hand, not at the wrist   // his hand on the knob itself (10 cm let it hover beside the crank: owner, Dec 15)
   { name: 'gallery door push (out)', t0: P2 + 0.35, t1: P2 + 1.0, side: 'R', bone: 'RightHand', target: () => gNear('R') },
@@ -1008,8 +1058,8 @@ const CONTACTS = [
   { name: 'rail grip (chorus 1, left)', t0: 84.6, t1: 113.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
   { name: 'rail grip (chorus 2)', t0: R2 + 4.6, t1: 170.0, side: 'R', bone: 'RightHand', target: () => ringNear('R', 3.22, 1.14) },
   { name: 'rail grip (chorus 2, left)', t0: R2 + 4.6, t1: 170.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
-  { name: 'lens frame (bridge)', t0: 215.2, t1: 231.6, side: 'R', bone: 'RightHand', target: () => ringNear('R', 0.86, 1.25) },
-  { name: 'lens frame (bridge, left)', t0: 215.2, t1: 231.6, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 0.86, 1.25) },
+  { name: 'lens frame (bridge)', t0: 215.2, t1: 231.6, side: 'R', bone: 'RightHand', target: () => ringNear('R', 1.02, 1.2) },
+  { name: 'lens frame (bridge, left)', t0: 215.2, t1: 231.6, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 1.02, 1.2) },
 ];
 // he reaches for the gallery door handle as he comes to it, whichever way he is going
 const doorReach = (t, ds) => { const ph = phaseAt(t)[1]; if (!/to_gdoor|push2|gallery_out|back_in|rail2|back_in2|surge/.test(ph)) return 0; return 1 - ease((ds.dDoor - 0.7) / 0.6) * 1; };
@@ -1019,7 +1069,11 @@ function heroFix(t) {
   const L = liftAt(t); if (L !== 0) { hero.position.y += L; hero.updateMatrixWorld(true); }
   let wR = 0, wG = 0; for (const c of CONTACTS) { if (c.check) continue; const w = win(t, c.t0 - 0.35, c.t1 + 0.35); if (w > 0) { reach(c.side, c.target(t), w); if (c.side === 'R') wR = Math.max(wR, w); if (c.grip) wG = Math.max(wG, w); } }
   closeHand(wG);
-  const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR);   // a held contact owns his right hand
+  // only when the handle is on his right side and ahead of him: walking up to the door along the glass it is on his far side,
+  // and the arm went straight through his chest to reach it (2:34, Gemini review, Dec 23)
+  const sR = shoulderAt('R'), acr = sR.clone().sub(shoulderAt('L')).setY(0).normalize(), rel = gKnob().sub(sR).setY(0);
+  const own = ease(seg(rel.dot(acr), -0.22, -0.02)) * ease(seg(rel.dot(V3(acr.z, 0, -acr.x)), -0.05, 0.15));
+  const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR) * own;   // a held contact owns his right hand
   if (wd > 0.02) reach('R', gKnob(), wd * 0.9);
   stepFeet(t);   // last: each foot onto its own tread
 }
@@ -1075,7 +1129,8 @@ function lampGain(t) { if (t < T_LIGHT) return 0.0;
 function world(t) {
   const st = stormAt(t), g = lampGain(t), th = 2 * Math.PI * beatAt(t) / LENS_BEATS;
   lens.rotation.y = th; beams.rotation.y = th;
-  beamSpots.forEach((sl, k) => { const a = th + k * Math.PI / 2; sl.position.copy(polar(a, 3.6, 1.55)); sl.target.position.set(Math.sin(a) * 100, -9, Math.cos(a) * 100); sl.intensity = 13000 * g; });   // 60000 burned the hillside and the cliff to a flat white patch (5:16, Dec 22)
+  beamSpots.forEach((sl, k) => { const a = th + k * Math.PI / 2; sl.position.copy(polar(a, 3.6, 1.55)); sl.target.position.set(Math.sin(a) * 100, -9, Math.cos(a) * 100); sl.intensity = 9 * g; });   // even with distance and soft-edged: near slopes and treetops used to flash as hard yellow discs (4:12, 4:55 on, Gemini review, Dec 23)
+  //   // 60000 burned the hillside and the cliff to a flat white patch (5:16, Dec 22)
     // starts outside the gallery so it never floods the lamp room
   // lightning
   const { f: fl, cur } = lightningAt(t);
@@ -1116,19 +1171,22 @@ function world(t) {
   sprayGeo.attributes.position.needsUpdate = true; sprayGeo.attributes.aA.needsUpdate = true; sprayMat.uniforms.uFlash.value = flash;
   // chimney smoke, bent flat by the wind
   const chim = cottage.localToWorld(V3(1.6, 5.5, 0.6));
-  for (let i = 0; i < SMOKE_N; i++) { const life = ((t * 0.35 + i / SMOKE_N) % 1); const k = life;
-    smokePos.set([chim.x + k * (1.5 + windS * 0.5) * 3, chim.y + k * (4 - st * 3), chim.z + k * windS * 0.6 + Math.sin(i * 7.1 + t) * 0.3 * k], i * 3); smokeA[i] = (1 - k) * 0.5; }
+  for (let i = 0; i < SMOKE_N; i++) { const life = ((t * 0.16 + i / SMOKE_N) % 1); const k = life;
+    const w1 = Math.sin(i * 2.4 + t * 0.5) * 0.55 + Math.sin(i * 7.1) * 0.35, w2 = Math.cos(i * 1.7 + t * 0.4) * 0.55;
+    // it rises, curls and thins out over the roof (drawn as one straight streak it read as a second, misplaced beam)
+    smokePos.set([chim.x + k * k * (1.2 + windS * 0.4) * 3 + w1 * k, chim.y + Math.sqrt(k) * (3.6 - st * 2.4), chim.z + k * windS * 0.6 + w2 * k], i * 3); smokeA[i] = (1 - k) * (1 - k) * 0.16 * Math.min(1, k * 8); }
   smokeGeo.attributes.position.needsUpdate = true; smokeGeo.attributes.aA.needsUpdate = true;
   // interior: slit windows flash; lamp light falls down the stair through the hatch
   slitIn.forEach((m) => m.color.setRGB(0.012 + 1.6 * flash, 0.022 + 1.6 * flash, 0.045 + 1.8 * flash));
   stairLight.intensity = 14 * g;
-  stairFill.intensity = (t > T_DOOR + 2 && t < T_TOP + 2) ? 2.6 : 0;   // cold moonlight through the slit windows, so the climb reads before the lamp is lit
+  stairFill.intensity = (t > T_DOOR + 2 && t < T_TOP + 2) ? 2.6 + 2.2 * ease(seg(t, 67, 70)) : 0; stairFill.position.y = Math.max(G + 7.0, Math.min(hero.position.y + 2.6, -0.9));   // cold moonlight through the slit windows, so the climb reads before the lamp is lit
   // doors
   doorState(t);
   crankAt(t);   // it turns only while his hand is on it: one slow, heavy turn every 2.6 s, so his arm visibly winds it
   // ship: rides the swell, rolls and pitches; the beam lights it as it passes
   const sp = shipPos(t), sp2 = shipPos(t + 0.5); const wv = waveH(sp.x, sp.z, t, st);
-  ship.position.set(sp.x, SEA_Y + wv.h + 0.2, sp.z); ship.rotation.set(-wv.gz * 0.8 * 3, Math.atan2(sp2.x - sp.x, sp2.z - sp.z) || 0, wv.gx * 3);
+  ship.position.set(sp.x, SEA_Y + wv.h - 0.25, sp.z); ship.rotation.set(-wv.gz * 0.8 * 3, Math.atan2(sp2.x - sp.x, sp2.z - sp.z) || 0, wv.gx * 3);
+  wake.position.set(sp.x, SEA_Y + wv.h + 0.25, sp.z); wake.rotation.set(Math.PI / 2, ship.rotation.y, 0); wakeMat.side = THREE.DoubleSide; wakeMat.uniforms.uT.value = t;
   const sAz = Math.atan2(sp.x, sp.z); let lit = 0; for (let k = 0; k < 4; k++) { const d = Math.abs(((sAz - (th + k * Math.PI / 2)) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI); lit = Math.max(lit, Math.exp(-d * d * 400)); }
   shipGlow.position.copy(ship.position).add(V3(0, 8, 0)); shipGlow.intensity = 220 * lit * g + 40 * flash; ship.visible = true;
   // gulls in the calm
@@ -1138,8 +1196,8 @@ function world(t) {
   // hand lantern follows his right hand
   handLantern.visible = lanternOn;
   if (handBone && lanternOn) { hero.updateMatrixWorld(true); handBone.getWorldPosition(handLantern.position); handLantern.position.y -= 0.22; }
-  else if (!lanternOn) handLantern.position.copy(polar(HATCH_AZ + 0.5, 1.7, 0.12));
-  handLantern.visible = true; handLight.intensity = (t < T_DOOR + 3.0 ? 5 : t < T_TOP + 1.6 ? 4.2 : 2);   // a little softer inside the narrow tower (5 blew the wall out; 2.4 left the stair black for 2 s: the Dec 15 render)
+  else if (!lanternOn) handLantern.position.copy(LANTERN_REST);
+  handLantern.visible = true; handLight.intensity = (t < T_DOOR + 3.0 ? 5 : t < T_SET ? 4.2 : lerp(4.2, 2, ease(seg(t, T_SET, T_SET + 2))));   // a little softer inside the narrow tower (5 blew the wall out; 2.4 left the stair black for 2 s: the Dec 15 render)
   grade.uniforms.uT.value = t;
   grade.uniforms.uFlare.value = (t >= T_LIGHT ? 0.8 * Math.exp(-(t - T_LIGHT) * 2.2) : 0) + (t >= T_FC ? 0.6 * Math.exp(-(t - T_FC) * 3) : 0);
   const tr = transitionAt(t); grade.uniforms.uWipe.value = tr.wipe; grade.uniforms.uDip.value = tr.dip; grade.uniforms.uStrike.value = tr.strike;
@@ -1163,7 +1221,7 @@ const SHOTS = [
     return { p: polar(lerp(0.35, 0.22, k), lerp(640, 170, k), lerp(SEA_Y + 6, -24, k)), l: V3(lerp(0, -6, k), lerp(-8, -12, k), lerp(0, -40, k)), fov: lerp(36, 40, k) }; }),
   S('headland_follow', 21.6, 31.1, 'dip', (t) => ({ p: above(at(hero.position, -3.6, 0.45, 2.0)), l: at(hero.position, 12, -0.4, 0.9), fov: 48 })),   // "Stone beneath me, lamp above"
   S('cliff_low', 31.1, 40.6, 'wipe', (t) => { const p = at(hero.position, 2.6, 0.9, -0.6); p.y = Math.max(p.y, landH(p.x, p.z) + 0.25);   // low on the path ahead of him (inside the fence line), up at him against the stars
-    return { p, l: heroHead().add(V3(0, 0.9, 0)), fov: 54 }; }),
+    return { p, l: heroHead().add(V3(0, 0.05, 0)), fov: 50 }; }),
   S('cliff_drone', 40.6, 49.8, 'cont', (t) => { const k = K(t, 40.6, 49.8);   // out over the sea alongside: him small on the path, quiet surf below
     return { p: at(hero.position, lerp(-4, -8, k), 30, 15), l: at(hero.position, 3, 0, 0), fov: 40 }; }, 2.5),
   S('path_front', 49.8, 54.5, 'flash', (t) => ({ p: above(at(hero.position, lerp(5.6, 4.6, K(t, 49.8, 54.5)), 0.4, 1.1)), l: heroHead().add(V3(0, -0.2, 0)), fov: 44 })),   // walking at us, lantern low
@@ -1181,10 +1239,11 @@ const SHOTS = [
     return { p: p0.lerp(pf, w), l: heroHead().add(V3(0, 0.5 * w + 0.4 * k, 0)), fov: lerp(70, 64, k) }; }),
   S('stair_follow', 68.8, 73.4, 'flash', (t) => { const k = stairK(t) - 5; const a = STAIR_A0 + k / (STAIR_N - 1) * STAIR_TURNS * Math.PI * 2;
     return { p: polar(a, 2.05, STAIR_Y0 + (k + 1) / STAIR_N * (STAIR_Y1 - STAIR_Y0) + 1.0), l: heroHead(), fov: 62 }; }),
-  S('hatch', 73.4, 83.0, 'flare', (t) => { const k = K(t, 73.4, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
+  S('hatch', 73.4, 77.2, 'flare', (t) => { const k = K(t, 73.4, 83.0);   // he rises through the hatch and the lamp catches (chorus 1). Cut in before the stair's last turn goes dark under the floor (render check, Dec 14)
     return { p: polar(HATCH_AZ + 1.1, 2.0, lerp(0.3, 0.9, k)), l: heroHead().add(V3(0, -0.15, 0)), fov: 66 }; }),
-  S('gallery_out', 83.0, 92.6, 'cont', (t) => { const k = K(t, 83.0, 92.6);
-    return { p: polar(HG + lerp(0.55, -0.15, k), lerp(5.4, 6.0, k), lerp(2.3, 2.9, k)), l: heroHead(), fov: 46 }; }, 2.5),
+  S('lamp_lit', 77.2, 83.0, 'flash', (t) => ({ p: polar(GDOOR_AZ + lerp(0.8, 0.7, K(t, 77.2, 83.0)), 1.95, 1.45), l: heroHead().add(V3(0, -0.2, 0)), fov: 60 })),   // he comes round the lens toward us and turns out through the door (the hatch camera used to be walked straight through: 1:18, Gemini review, Dec 23)
+  S('gallery_out', 83.0, 92.6, 'flash', (t) => { const k = K(t, 83.0, 92.6);
+    return { p: polar(HG + lerp(0.55, -0.15, k), lerp(5.4, 6.0, k), lerp(2.3, 2.9, k)), l: heroHead(), fov: 46 }; }),
   S('gallery_wide', 92.6, 99.6, 'wipe', (t) => { const k = K(t, 92.6, 99.6);   // the first beams cross the headland
     return { p: polar(HG + lerp(0.95, 0.75, k), 15, lerp(9, 10, k)), l: hero.position.clone().add(V3(0, 0.8, 0)), fov: 44 }; }),
   S('gallery_close', 99.6, 109.8, 'flash', (t) => ({ p: polar(HG + 0.28, 4.1, 1.75), l: heroHead(), fov: 40 })),
@@ -1204,18 +1263,17 @@ const SHOTS = [
     return { p: polar(HG2 + ca, lerp(5.2, 4.8, k), lerp(1.45, 1.6, k)), l: polar(HG2 + ca * 0.4, 2.4, lerp(1.9, 2.0, k)), fov: 54 }; }),
   S('under_gallery', 176.3, 185.0, 'flash', (t) => { const k = K(t, 176.3, 185.0);   // low under the gallery: the beam sweeps out over a calm sea
     return { p: polar(HG2 - lerp(0.55, 0.45, k), 5.8, -1.6), l: polar(HG2, 2.85, 1.1), fov: 62 }; }),
-  S('ship_beam', 185.0, 194.0, 'cont', (t) => { const sp = shipPos(t); const d = sp.clone().sub(hero.position).setY(0).normalize();   // behind him: the beam finds the ship, bar after bar
-    const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.7)).add(side.multiplyScalar(0.15)).add(V3(0, 1.62, 0)), l: V3(sp.x, SEA_Y + 6, sp.z), fov: 34 }; }, 2.5),
+  S('ship_beam', 185.0, 194.0, 'dip', (t) => { const sp = shipPos(t); const d = sp.clone().sub(hero.position).setY(0).normalize();   // behind him: the beam finds the ship, bar after bar
+    const side = V3(d.z, 0, -d.x); return { p: hero.position.clone().sub(d.clone().multiplyScalar(1.7)).add(side.multiplyScalar(0.15)).add(V3(0, 1.62, 0)), l: V3(sp.x, SEA_Y + 6, sp.z), fov: 34 }; }),
   S('lens_keeper', 194.0, 204.6, 'dip', (t) => { const k = K(t, 194.0, 204.6);   // the bridge, intimate: inside by the lens
-    const out = 1 - ease(seg(t, 194.0, 198.0));   // while he is still outside: higher and further in, so no mullion sits on the lens between us
-    return { p: polar(HB + lerp(-0.5, -0.36, k), lerp(2.1, 1.6, out), lerp(0.55, 0.7, k) + 0.6 * out), l: heroHead(), fov: 64 }; }),   // he comes in from the gallery to the lens: keep him framed
+    return { p: polar(HB + lerp(LKA, LKA - 0.12, k), 1.95, lerp(1.5, 1.42, k)), l: heroHead().add(V3(0, -0.2, 0)), fov: 58 }; }),   // he comes in from the gallery to the lens: keep him framed
   S('prism', 204.6, 214.8, 'flash', (t) => { const k = K(t, 204.6, 214.8);
     const p = hero.position.clone().add(V3(Math.sin(HB) * lerp(0.95, 0.75, k), 1.68, Math.cos(HB) * lerp(0.95, 0.75, k))).add(V3(Math.cos(HB), 0, -Math.sin(HB)).multiplyScalar(0.32));
     return { p, l: V3(0, 1.45, 0).lerp(heroHead(), 0.15), fov: 46 }; }),   // over his shoulder into the lens: his head against the light he keeps
   S('keeper_low', 214.8, 224.6, 'dip', (t) => { const k = K(t, 214.8, 224.6);   // "I can be wrong and still be whole"
-    return { p: polar(HB + lerp(0.62, 0.5, k), 1.85, lerp(0.45, 0.6, k)), l: heroHead().add(V3(0, -0.1, 0)), fov: 58 }; }),   // low beside him, up at his face in the lens light
-  S('pullback', 224.6, T_B, 'cont', (t) => { const e = Math.pow(K(t, 224.6, T_B), 1.6);   // out through the glass
-    return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; }, 2.5),
+    return { p: polar(HB + lerp(0.95, 0.85, k), 1.3, lerp(1.25, 1.3, k)), l: heroHead().add(V3(0, -0.08, 0)), fov: 50 }; }),   // low beside him, up at his face in the lens light
+  S('pullback', 224.6, T_B, 'dip', (t) => { const e = Math.pow(K(t, 224.6, T_B), 1.6);   // out through the glass
+    return { p: polar(Math.PI + 0.12, lerp(1.45, 4.1, e), lerp(1.5, 1.55, e)), l: V3(0, lerp(1.45, 1.25, e), 0), fov: lerp(44, 52, e) }; }),
   S('walk_round', T_B, T_FC, 'cont', (t) => { const u = t - T_B;   // the build: him walking round the lens
     return { p: polar(Math.PI - 0.05 - WR_END * ease(u / 12), lerp(4.1, 4.4, ease(u / 12)), 1.6), l: V3(0, 1.25, 0).lerp(heroBody().setY(1.3), 0.6), fov: 52 }; }),   // aim between the lens and him: on his walk outside the stairwell opening (r 1.8) he left the frame, Dec 16
   S('rise', T_FC, 258.0, 'flare', (t) => { const k = K(t, T_FC, 258.0), ha = 0.35;   // final chorus: the lamp lifts; low on the gallery up at him, then a crane up and out over the headland
@@ -1231,7 +1289,7 @@ const SHOTS = [
     return { p: polar(ha - 0.62 - 0.25 * k, 24 + 40 * k, 15 + 18 * k), l: polar(ha, 6, -3).lerp(V3(-3, -9, -26), k), fov: lerp(40, 46, k) }; }),
 ];
 function transitionAt(t) {
-  let wipe = 0, strike = 0, dip = t < 3.2 ? 1 - ease(t / 3.2) : 0;
+  let wipe = 0, strike = 0, dip = t < 3.2 ? 1 - ease(t / 3.2) : ease(seg(t, SONG_END - 3.4, SONG_END - 0.35));   // in from black, and out to black with the last note
   for (const sh of SHOTS) { const d = t - sh.t0;
     if (sh.into === 'wipe' || sh.into === 'flash') { const s = sh.into === 'wipe' ? 1 : 0.45; wipe = Math.max(wipe, s * (d < 0 ? ease((d + 0.3) / 0.3) : Math.exp(-d * 5))); }
     if (sh.into === 'dip') dip = Math.max(dip, 0.92 * (1 - ease(Math.abs(d) / 0.5)));
@@ -1261,6 +1319,9 @@ window.renderAt = (t, still) => {
   songShot(t);
   cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   world(t);
+  { const toC = cam.position.clone().sub(heroHead()).setY(0).normalize(), hd = hero.rotation.y - YAW0, fc = Math.sin(hd) * toC.x + Math.cos(hd) * toC.z;   // only when he is turned to us; stronger outside, where the lamp is behind him
+    FILL.value = (Math.hypot(hero.position.x, hero.position.z) < LR || hero.position.y < -1 ? 0.24 : 0.62) * (0.15 + 0.85 * ease(seg(fc, -0.55, 0.05))); }
+  FILL.value *= (1 - ease(seg(cam.position.distanceTo(heroHead()), 5.5, 11)));
   rimToward(lanternOn && t < T_TOP ? handLantern.position : lampCore.position);
   { const d = cam.position.distanceTo(heroHead()); dof.uniforms.focus.value = Math.min(d, 60); dof.uniforms.aperture.value = d < 12 ? 0.00018 : 0.00003; }
   composer.render();
@@ -1278,6 +1339,7 @@ window.META = { START: 0, END: SONG_END, LANDMARKS: { LIGHT: T_LIGHT, BUILD: T_B
     teleportOK: (a, b) => a < STAIR_CUT && b >= STAIR_CUT,   // the stair ellipsis: the cut at 68.8 s jumps him a turn and a half up   // footing diagnostics
     // Q12 passable: light, not matter (the lamp's beams are cones of light he may stand in)
     passable: (o) => o.name === 'light beam',
+    darkOK: [[SONG_END - 2.2, SONG_END + 1]],   // the closing fade to black, with the last note
     THREE, frame: (t) => { prepStrike(t); heroPose(t); songShot(t); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); world(t); },
     contacts: CONTACTS.filter((c) => c.qc !== false).map((c) => ({ name: c.name, t0: c.t0, t1: c.t1, bone: c.bone, target: c.target, max: c.max || 0.10 })),
     doors: [{ name: 'tower door', at: () => polar(DOOR_AZ, 3.42, G + 1.2), radius: 0.35, open: (t) => doorState(t).dOpen, min: 0.6 },
