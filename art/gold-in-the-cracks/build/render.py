@@ -177,6 +177,7 @@ def shot(t):
     if t < C3:                                             # 03 THE SEAM
         u = t - C2
         f = clip_frame(K3, u, 1.0, 0.15)
+        f = zoom(f, 1.0 + 0.13 * u / (C3 - C2), 0.5, 0.55)       # a steady push toward the pour, so the shot never sits still
         if u < 0.35: f = (f.astype(np.float32) * ease(u / 0.35)).astype(np.uint8); f = zoom(f, 1.06 - 0.06 * ease(u / 0.35), 0.5, 0.45)
         if C3 - t < 0.30:                                  # the gold catches fire with light
             q = 1 - (C3 - t) / 0.30; f = bloom(f, 2.5 * q, 120)
@@ -196,7 +197,8 @@ def shot(t):
         return f
     if t < C5 + 0.86:                                      # 05 THE RETURN (runs under the flood of light)
         u = t - C4
-        f = clip_frame(K5, u, 0.83)
+        p5 = (1.90 + u * 0.55) * FPS; n5 = int(p5)            # from 1.9 s his grip holds; before that the staff slides up through a closed fist
+        f = cv2.addWeighted(clip_frame(K5, 0, 1, n5 / FPS), 1 - (p5 - n5), clip_frame(K5, 0, 1, (n5 + 1) / FPS), p5 - n5, 0)
         if u < 0.5: f = zoom(f, 1.25 - 0.25 * ease(u / 0.5), 0.5, 0.25, blur=4 * (1 - u / 0.5))
         if t > C5:                                         # the seams flare and the light floods in
             q = ease((t - C5) / 0.86); f = bloom(f, 3.0 * q, 110)

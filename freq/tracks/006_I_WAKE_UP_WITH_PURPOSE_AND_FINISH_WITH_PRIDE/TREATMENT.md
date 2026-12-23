@@ -1,8 +1,12 @@
 # FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE: treatment (THE CIRCUIT, code only)
 
-**Status: plan for owner review. Waiting on the song (Suno `75396ca6`, 3:14, 119 BPM, warm bass-driven hip-hop) and
-its lyric sheet.** Estimated times (bar = 2.017 s) snap to the real downbeats once the song lands. Release Mon Dec 28, 2026,
-7:00 AM CT (moved Dec 22; it missed Fri Dec 18); render and QC due Sat Dec 26.
+**Status (Dec 22, 2026): story going ahead, song in, shot times locked to the song.** Song: Suno `75396ca6`,
+`songs/i_wake_up_with_purpose_75396ca6_3m14.flac`, 3:14.4. Measured timing: `TIMING.md` (120 BPM, not the 119 first
+listed; one bar = 2.000 s = 48 frames at 24 fps). Release Mon Dec 28, 2026, 7:00 AM CT; render and QC due Sat Dec 26.
+
+**Engine:** Blender (Cycles) for as much as the owner's PC can finish by Dec 26, decided by a speed test (about 14 s a
+frame covers both shapes in 36 h). Slower than that, Blender makes the hero shots (5, 9, 12) and the FREQ 005 engine
+makes the rest, matched in light and grade.
 
 ## The idea: ONE DAY, START LINE TO FINISH LINE
 
@@ -35,22 +39,22 @@ running gear, dark hood for the pre-dawn street, hood down in the stadium.
 
 ## Shots
 
-| # | Est. time | Section | Shot | Camera and motion | Transition in |
+| # | Time | Section | Shot | Camera and motion | Transition in |
 | --- | --- | --- | --- | --- | --- |
-| 1 | 0:00 | Intro / hook | He's already up: sits up and swings his feet to the floor in one motion, laces his shoes, out the door. Frame one bright and moving | Tight on his feet hitting the floorboards in the gold bars of streetlight, then a whip to the door as he goes | Loop seam from shot 15 |
-| 2 | 0:12 | Intro | Down the stairwell two steps at a time, out into the empty street | High angle down the stairwell spiral | Slide down with his descent |
-| 3 | 0:20 | Verse 1 | Running the streets under the floodlit Acropolis | Long side tracking, the Acropolis gliding past high in frame | Cut on the footfall |
-| 4 | 0:36 | Verse 1 | Through the stadium gates; the marble horseshoe opens up, empty, the sky going pale | From behind him, a crane up as the stadium reveals | Flare through the gate's light |
-| 5 | 0:52 | Hook 1 | Laps of the hairpin track at sunrise, cut on every bar, the sun line climbing the tiers | Low tracking on the track, a whip around the turn at the herms | Light match on the sun |
-| 6 | 1:08 | Verse 2 | Stair sprints up the marble tiers, one row per beat, down and up again | Steep from the top row looking down, he climbs toward the lens | Cut on the downbeat |
-| 7 | 1:24 | Verse 2 | Noon: he drives a sled push down the straight in the heat shimmer | Long lens head-on, heat haze, the camera kicking on the 808 | Shadow sweep as the light goes hard white |
-| 8 | 1:40 | Build | He stops at the top row, breathing hard, looking out over Athens to Lycabettus, then turns and goes back down | Behind him, slow push past his shoulder to the city | Push-dissolve |
-| 9 | 1:52 | Drop (psychedelic) | Gold rings ripple down the tiers with each footfall; the horseshoe folds into a gold kaleidoscope seen from straight above; he keeps running laps through it; palette turns every two bars | Overhead spin easing to a stop on the bars, impact frames on the biggest hits | Flare through |
-| 10 | 2:10 | Hook 3 | Late afternoon: the last hard lap, gold light low across the track | Side tracking, then close on his stride and the gold rim | Cut on the footfall |
-| 11 | 2:26 | Breakdown | Dusk: he sits on the marble steps lacing his spikes tight for the final effort | Slow push-in on his hands pulling the laces tight with one hard tug | Dip to near-black (15%) |
-| 12 | 2:38 | Final hook | Night, floodlights: the final sprint down the straight to the finish line | Low head-on, the line rushing toward the lens; he crosses it | Cut on the downbeat |
-| 13 | 2:52 | Final hook | Past the line he slows to a walk, chest working, and stands tall at the line; a gold ring rolls out from the line along the marble | Slow orbit at hip height | Shape match on the ring |
-| 14 | 3:02 | Outro | He walks out through the ancient tunnel, its far end glowing | From behind him down the tunnel axis | Iris close on the tunnel's far light |
+| 1 | 0:00 | Intro, sparse | He's already up: sits up and swings his feet to the floor in one motion, laces his shoes, out the door. Frame one bright and moving | Tight on his feet hitting the floorboards in the gold bars of streetlight, then a whip to the door as he goes | Loop seam from shot 15 |
+| 2 | 0:10 | Intro | Down the stairwell two steps at a time, out into the empty street | High angle down the stairwell spiral | Slide down with his descent |
+| 3 | 0:18 | Drums enter | Running the streets under the floodlit Acropolis | Long side tracking, the Acropolis gliding past high in frame | Cut on the footfall |
+| 4 | 0:34 | Build, bass drops out at 0:48 | Through the stadium gates; the marble horseshoe opens up, empty, the sky going pale | From behind him, a crane up as the stadium reveals | Flare through the gate's light |
+| 5 | 0:50 | Drop 1, full bass | Laps of the hairpin track at sunrise, cut on every bar, the sun line climbing the tiers | Low tracking on the track, a whip around the turn at the herms | Light match on the sun |
+| 6 | 1:06 | Drop 1, second half | Stair sprints up the marble tiers, one row per beat, down and up again | Steep from the top row looking down, he climbs toward the lens | Cut on the downbeat |
+| 7 | 1:22 | Third push | Noon: he drives a sled push down the straight in the heat shimmer | Long lens head-on, heat haze, the camera kicking on the 808 | Shadow sweep as the light goes hard white |
+| 8 | 1:38 | Quiet break | He stops at the top row, breathing hard, looking out over Athens to Lycabettus, then turns and goes back down | Behind him, slow push past his shoulder to the city | Push-dissolve |
+| 9 | 1:54 | Bass returns (psychedelic) | Gold rings ripple down the tiers with each footfall; the horseshoe folds into a gold kaleidoscope seen from straight above; he keeps running laps through it; palette turns every two bars | Overhead spin easing to a stop on the bars, impact frames on the biggest hits | Flare through |
+| 10 | 2:10 | Beat rebuilds | Late afternoon: the last hard lap, gold light low across the track | Side tracking, then close on his stride and the gold rim | Cut on the footfall |
+| 11 | 2:22 | Four-second dip | Dusk: he sits on the marble steps lacing his spikes tight for the final effort | Slow push-in on his hands pulling the laces tight with one hard tug | Dip to near-black (15%) |
+| 12 | 2:26 | Final hook, full | Night, floodlights: the final sprint down the straight to the finish line | Low head-on, the line rushing toward the lens; he crosses it | Cut on the downbeat |
+| 13 | 2:42 | Final hook, peak | Past the line he slows to a walk, chest working, and stands tall at the line; a gold ring rolls out from the line along the marble | Slow orbit at hip height | Shape match on the ring |
+| 14 | 2:58 | Outro, near silent | He walks out through the ancient tunnel, its far end glowing | From behind him down the tunnel axis | Iris close on the tunnel's far light |
 | 15 | 3:08 | Tail | The tunnel light opens into the gold bars of the streetlight in his room: shot 1's opening frame, so the last frame is the first | Shot 1's opening seconds | Loop: no fade |
 
 ## Captions and brand

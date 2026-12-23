@@ -3,7 +3,7 @@
 Let it pull you back.
 
 2
-00:00:02,630 --> 00:00:05,260
+00:00:02,490 --> 00:00:05,260
 Hold it where it hurts.
 
 3
@@ -15,7 +15,7 @@ One point.
 Everything else is weather.
 
 5
-00:00:09,400 --> 00:00:12,900
+00:00:09,400 --> 00:00:12,200
 Let go of everything but the aim.
 
 6

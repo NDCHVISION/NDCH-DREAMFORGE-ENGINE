@@ -521,7 +521,9 @@ const CRANK_R = Number(new URLSearchParams(location.search).get('cr') ?? 1.58); 
 const CRANK_DAZ = Number(new URLSearchParams(location.search).get('cdaz') ?? -0.2);   // his stance beside the crank, so it sits under his right hand
 const crank = new THREE.Group(); crank.position.set(0, 1.2, 0.22); clock.add(crank);   // chest-low, where a standing man's hand turns it
 { const arm = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.18, 0.04), brass); arm.position.y = 0.07; crank.add(arm);
-  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.14, 8), brass); knob.rotation.x = Math.PI / 2; knob.position.set(0, 0.14, 0.07); crank.add(knob); }
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.036, 20, 14), brass); knob.name = 'crank knob'; knob.position.set(0, 0.14, 0.12); crank.add(knob);   // children[1]: a round knob, the shape a palm closes over (the old bar ran through his wrist: Dec 22)
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.1, 10), brass); stem.rotation.x = Math.PI / 2; stem.position.set(0, 0.14, 0.06); crank.add(stem);
+  const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.16, 14), brass); axle.rotation.x = Math.PI / 2; axle.position.set(0, 0, -0.06); crank.add(axle); }   // the crank is joined to the case (it hung 12 cm in front of it)
 
 // Fresnel lens, lamp, beams (unchanged from the approved build)
 const lens = new THREE.Group(); lens.position.y = 0.6; scene.add(lens);
@@ -971,13 +973,33 @@ const leafNear = (side) => { doorLeaf.updateMatrixWorld(true); const lp = doorLe
   return doorLeaf.localToWorld(V3(THREE.MathUtils.clamp(lp.x, -0.4, 0.45), THREE.MathUtils.clamp(lp.y, -0.3, 0.3), Math.sign(lp.z || 1) * 0.1)); };
 const gNear = (side) => { gdoor.updateMatrixWorld(true); const lp = gdoor.worldToLocal(shoulderAt(side));   // nearest point of the gallery door's frame
   return gdoor.localToWorld(V3(THREE.MathUtils.clamp(lp.x, -0.36, 0.36), THREE.MathUtils.clamp(lp.y, -0.45, 0.3), Math.sign(lp.z || 1) * 0.07)); };
+// his right hand closed over the crank knob: palm on top, fingers over the far side, thumb round the near one
+const HAND_R = BONE(/RightHand$/), FING = ['Index', 'Middle', 'Ring', 'Pinky'].map((f) => [1, 2, 3].map((k) => BONE(new RegExp(`RightHand${f}${k}$`)))), THUMB = [1, 2, 3].map((k) => BONE(new RegExp(`RightHandThumb${k}$`)));
+const HAND_BONES = [...FING.flat(), ...THUMB].filter(Boolean);
+const PALM_L = (() => { hero.updateMatrixWorld(true); return HAND_R.getWorldPosition(V3(0, 0, 0)).distanceTo(FING[1][0].getWorldPosition(V3(0, 0, 0))); })();
+function gripFrame() { clock.updateMatrixWorld(true); const out = V3(0, 0, 1).transformDirection(clock.matrixWorld);   // out: from the case toward him
+  const d = out.clone().multiplyScalar(-0.94).add(V3(0, 0.34, 0)).normalize(), n = V3(0, -1, 0); n.sub(d.clone().multiplyScalar(n.dot(d))).normalize(); return { d, n }; }
+const crankWrist = () => { const { d, n } = gripFrame(); return knobPos().addScaledVector(n, -0.052).addScaledVector(d, -0.86 * PALM_L); };
+function closeHand(w) { if (w <= 0) return; hero.updateMatrixWorld(true); const HAND_REST = HAND_BONES.map((b) => b.quaternion.clone());   // the clip's own fingers for this frame
+  const { d, n } = gripFrame(), W = (b) => b.getWorldPosition(V3(0, 0, 0)), h0 = HAND_R.quaternion.clone();
+  const wr = W(HAND_R), I = W(FING[0][0]).sub(wr), P = W(FING[3][0]).sub(wr), d0 = W(FING[1][0]).sub(wr).normalize(), n0 = I.cross(P); n0.sub(d0.clone().multiplyScalar(n0.dot(d0))).normalize();
+  const basis = (a, b) => new THREE.Matrix4().makeBasis(a, b, a.clone().cross(b)); const q = new THREE.Quaternion().setFromRotationMatrix(basis(d, n).multiply(basis(d0, n0).transpose()));
+  const qp = HAND_R.parent.getWorldQuaternion(new THREE.Quaternion()), qw = HAND_R.getWorldQuaternion(new THREE.Quaternion()); HAND_R.quaternion.copy(qp.invert().multiply(q).multiply(qw)); hero.updateMatrixWorld(true);
+  const side = d.clone().cross(n), curl = (a) => d.clone().multiplyScalar(Math.cos(a)).addScaledVector(n, Math.sin(a));   // a = 0 straight on, 90 deg = pointing down round the knob
+  for (const f of FING) { const A = [0.45, 1.45, 2.2]; for (let k = 0; k < 2; k++) if (f[k] && f[k + 1]) { aimBone(f[k], W(f[k + 1]).sub(W(f[k])), curl(A[k])); hero.updateMatrixWorld(true); }
+    if (f[2]) { const u = W(f[2]).sub(W(f[1])); const qq = new THREE.Quaternion().setFromUnitVectors(u.normalize(), curl(A[2])); const pq = f[2].parent.getWorldQuaternion(new THREE.Quaternion()), wq = f[2].getWorldQuaternion(new THREE.Quaternion()); f[2].quaternion.copy(pq.invert().multiply(qq).multiply(wq)); } }
+  const toThumb = W(FING[0][0]).sub(W(FING[3][0])).normalize();
+  if (THUMB[0] && THUMB[1] && THUMB[2]) { aimBone(THUMB[0], W(THUMB[1]).sub(W(THUMB[0])), toThumb.clone().multiplyScalar(0.55).addScaledVector(n, 0.55).addScaledVector(d, 0.6)); hero.updateMatrixWorld(true); aimBone(THUMB[1], W(THUMB[2]).sub(W(THUMB[1])), n.clone().multiplyScalar(0.75).addScaledVector(d, 0.6).addScaledVector(toThumb, -0.1)); }
+  if (w < 1) { HAND_R.quaternion.copy(h0.slerp(HAND_R.quaternion.clone(), w)); HAND_BONES.forEach((b, i) => b.quaternion.copy(HAND_REST[i].clone().slerp(b.quaternion.clone(), w))); }
+  hero.updateMatrixWorld(true); }
 const railPoint = (az, dAz) => polar(az + dAz, 3.22, 1.1);
 const lensRing = (az, dAz) => polar(az + dAz, 0.86, 1.25);
 // what each hand holds, and when (also QC.contacts)
 const CONTACTS = [
   { name: 'tower door push', t0: T_DOOR + 2.35, t1: T_DOOR + 2.62, side: 'L', bone: 'LeftHand', target: () => leafNear('L') },   // left hand: the lantern is in his right
-  { name: 'crank reach', t0: 116.2, t1: 117.9, side: 'R', bone: 'RightHand', target: knobPos, qc: false },
-  { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: knobPos, max: 0.05 },   // his hand on the knob itself (10 cm let it hover beside the crank: owner, Dec 15)
+  { name: 'crank reach', t0: 115.9, t1: 117.9, side: 'R', bone: 'RightHand', target: (t) => crankWrist().addScaledVector(V3(0, 0, 1).transformDirection(clock.matrixWorld), 0.3 * (1 - ease(seg(t, 117.0, 117.85)))), qc: false, grip: true },
+  { name: 'crank', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHand', target: crankWrist, max: 0.05, grip: true },
+  { name: 'crank knuckles', t0: 117.9, t1: 135.5, side: 'R', bone: 'RightHandMiddle1', target: knobPos, max: 0.085, check: true },   // check only: the knob is inside the closed hand, not at the wrist   // his hand on the knob itself (10 cm let it hover beside the crank: owner, Dec 15)
   { name: 'gallery door push (out)', t0: P2 + 0.35, t1: P2 + 1.0, side: 'R', bone: 'RightHand', target: () => gNear('R') },
   { name: 'rail grip (chorus 1)', t0: 84.6, t1: 113.0, side: 'R', bone: 'RightHand', target: () => ringNear('R', 3.22, 1.14) },
   { name: 'rail grip (chorus 1, left)', t0: 84.6, t1: 113.0, side: 'L', bone: 'LeftHand', target: () => ringNear('L', 3.22, 1.14) },
@@ -992,7 +1014,8 @@ function heroFix(t) {
   const ds = doorState(t);
   crankAt(t);   // the crank where it is NOW: renderAt poses him before world(t), so the hand went to last frame's knob (a still at 126 s showed his hand down by his hip while the knob was up)
   const L = liftAt(t); if (L !== 0) { hero.position.y += L; hero.updateMatrixWorld(true); }
-  let wR = 0; for (const c of CONTACTS) { const w = win(t, c.t0 - 0.35, c.t1 + 0.35); if (w > 0) { reach(c.side, c.target(t), w); if (c.side === 'R') wR = Math.max(wR, w); } }
+  let wR = 0, wG = 0; for (const c of CONTACTS) { if (c.check) continue; const w = win(t, c.t0 - 0.35, c.t1 + 0.35); if (w > 0) { reach(c.side, c.target(t), w); if (c.side === 'R') wR = Math.max(wR, w); if (c.grip) wG = Math.max(wG, w); } }
+  closeHand(wG);
   const wd = Math.min(doorReach(t, ds), 1 - ds.gOpen * 0.85) * (1 - wR);   // a held contact owns his right hand
   if (wd > 0.02) reach('R', gKnob(), wd * 0.9);
   stepFeet(t);   // last: each foot onto its own tread
@@ -1008,7 +1031,8 @@ const pmrem = new THREE.PMREMGenerator(renderer); const envScene = new THREE.Sce
 function envAt(t) { const k = Math.round(t); if (k === envKey) return; envKey = k; if (envRT) envRT.dispose(); envRT = pmrem.fromScene(envScene, 0, 1, 2000); scene.environment = envRT.texture; }
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, cam));
-const gtao = new GTAOPass(scene, cam, W, H); gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 });
+const gtao = new GTAOPass(scene, cam, W, H); gtao.normalMaterial.side = THREE.DoubleSide;   // ambient occlusion must see both faces: it skipped the inside of the parapet and painted his legs and the rail posts onto the wood (1:20, Dec 22)
+ gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.4, thickness: 1.2, scale: 1.0, samples: 12 });
 gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }); gtao.blendIntensity = 0.8; composer.addPass(gtao);
 const dof = new BokehPass(scene, cam, { focus: 6, aperture: 0.00012, maxblur: 0.0055 }); composer.addPass(dof);
 // AO and focus see only solid things: glass, beams, rain and spray stay out of their depth and normal passes
