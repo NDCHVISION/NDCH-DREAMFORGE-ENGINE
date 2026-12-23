@@ -28,7 +28,7 @@ Each MOTICLIP's five slides go out again as a carousel (Instagram, Facebook) and
 | No. | Reel (Sat 11:00 AM CT) | Carousel (Tue 7:00 AM CT) | Target finish (10 days ahead, when TikTok's window opens) |
 | --- | --- | --- | --- |
 | 002 GOLD IN THE CRACKS | Dec 26 (YouTube Dec 27) | Jan 5 | Dec 16 |
-| 003 PULLED BACK | Jan 2 (YouTube Jan 1) | Jan 12 | Dec 23 |
+| 003 PULLED BACK | Jan 2 (YouTube Jan 7) | Jan 12 | Dec 23 |
 | 004 HUNGER WAITS | Jan 9 | Jan 19 | Dec 30 |
 | 005 NO OTHER SIDE | Jan 16 | Jan 26 | Jan 6 |
 | 006 THE SLOW ONES | Jan 23 | Feb 2 | Jan 13 |

@@ -1,7 +1,7 @@
-"""MOTICLIPS 003 PULLED BACK, v3 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
+"""MOTICLIPS 003 PULLED BACK, v4 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
 
-v3: the string runs in front of his face to his fingers, with the arrow nocked on it, in 01, 03 and 04
-(strings.py; v1 and v2 had it behind his head).
+v4, after Gemini's review: 01 and 04 use a true full draw (draw_fix.py); flight and strike are turned so the arrow
+travels left to right, the way he aims; steel head. v3 put the string of 03 in his hand (strings.py).
 
 Changes from v1: the first line is on screen from frame one; PULL and HOLD are one bar and five beats, so
 the voice never drops out for long before the release; the breath in HOLD is matted out properly (v1 left a
@@ -18,6 +18,7 @@ import subprocess
 import sys
 
 import cv2
+import draw_fix
 import strings
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -55,7 +56,7 @@ def load_plate(p):
     return sharpen(cv2.resize(im, (round(im.shape[1] * s), H), interpolation=cv2.INTER_LANCZOS4), 0.3)
 
 
-P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v4', 'pick_02_hold_v2', 'pick_03_aim_v3', 'pick_05_mark_v1'))
+P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v5', 'pick_02_hold_v2', 'pick_03_aim_v3', 'pick_05_mark_v1'))
 
 # 02: matte the breath out (it read as smoke). Everything right of his face and above the arrow goes to the
 # plate's own navy; the bowstring is kept; haze lying over the edge of his beard is pulled down to its shadow tone.
@@ -99,11 +100,11 @@ while True:
     CF.append(sharpen(f[:, x0:x0 + W], 0.45, 1.6))
 CLIP_FPS = 16.0
 LOOSE = 32                                                  # first clip frame with the arrow away
-for _i in range(LOOSE):                                     # the clip was made from 01 v3: put the string in his hand here too
-    _dx = -2.0 * min(1.0, _i / 14)                          # he drifts 2 px left over the first second (tracked)
-    CF[_i] = strings.fix_pull(CF[_i], lambda p, d=_dx: (1.01 * p[0] - 106 + d, 1.01 * p[1] - 6.4), 1.01, 0.7)
-for _pts in (strings.OLD_SKY, strings.OLD_FACE, [(604, 697), (628, 697)]):       # scraps the clip leaves by his face as it goes
-    CF[LOOSE] = strings.erase(CF[LOOSE], [(1.01 * a - 108, 1.01 * b - 6.4) for a, b in _pts], 7 if _pts is not strings.OLD_FACE else 3)
+for _i in range(LOOSE):                                     # the clip was made from 01 v3: give it the true draw too
+    CF[_i] = draw_fix.fix_clip(CF[_i], -2.0 * min(1.0, _i / 14))       # he drifts 2 px left over the first second (tracked)
+OLD_BITS = [(797, 180), (613, 641)], [(613.5, 641), (605, 661), (600, 676)], [(604, 697), (628, 697)]      # scraps of string and arrow the clip leaves by his face
+for _pts, _th in zip(OLD_BITS, (7, 4, 7)):
+    CF[LOOSE] = strings.erase(CF[LOOSE], [(1.01 * a - 108, 1.01 * b - 6.4) for a, b in _pts], _th)
 
 # ---------- rain ----------
 def rain_layer(seed, n, length, alpha):
@@ -188,10 +189,10 @@ def text_layer(txt, size=74, track=0.04, font=FONT_B, color=(235, 242, 245)):
 
 
 LINES = [('Let it pull you back.', 0.0, S2 - 0.05),
-         ('Hold it where it hurts.', S2 + 0.20, S3 - 0.20),
+         ('Hold it where it hurts.', S2 + 0.06, S3 - 0.20),
          ('One point.', S3 + 0.02, PUNCH),
          ('One point.|Everything else is weather.', PUNCH, S4 - 0.75),
-         ('Let go of everything|but the aim.', S4 - 0.75, FL - 0.25),
+         ('Let go of everything|but the aim.', S4 - 0.75, REL + 0.10),
          ('It only looked like retreat.', S5 + 0.25, END - 0.10)]
 LINE_Y = 262
 LAYERS = []
@@ -251,13 +252,13 @@ def lift_arrow():
     src, sa = rgb[:, 330:560].copy(), al[:, 330:560].copy()
     rgb[:, 100:330] = src; al[:, 100:330] = sa
     j = np.linspace(0, 1, 24)[None, :, None]
-    # gold head
+    # steel head, as on the bow
     head = np.zeros((300 * 4, 1080 * 4), np.float32)
     cv2.fillPoly(head, [np.array([(22, 150), (104, 127), (92, 146), (122, 146), (122, 154), (92, 154), (104, 173)], np.int32) * 4], 1.0)
     head = cv2.resize(head, sz, interpolation=cv2.INTER_AREA)
     yy = np.linspace(-1, 1, 300)[:, None] * 6.5
     shade = np.clip(1.05 - 0.55 * (yy > 0) + 0.25 * np.exp(-(yy * 3) ** 2), 0.3, 1.3)
-    gold = np.array([70, 160, 215], np.float32)[None, None] * shade[..., None]
+    gold = np.array([84, 86, 88], np.float32)[None, None] * shade[..., None]
     rgb = rgb * (1 - head[..., None]) + gold * head[..., None]
     al = np.maximum(al, head)
     return np.clip(rgb, 0, 255).astype(np.float32), al
@@ -386,6 +387,7 @@ def s3(t):                                     # AIM: rack focus to the disc
 
 def s4(t):                                     # RELEASE (the Wan shot)
     tc = (t - S4) * CLIP_FPS
+    if t >= REL: tc = LOOSE + (t - REL) * CLIP_FPS * 0.5              # half speed after the snap: the hand opens, it does not drop
     i = int(tc); fr = tc - i
     if i == LOOSE - 1: fr = 0.0                                       # the release is a snap, not a blend
     a, b = CF[min(i, len(CF) - 1)], CF[min(i + 1, len(CF) - 1)]
@@ -396,6 +398,10 @@ def s4(t):                                     # RELEASE (the Wan shot)
         img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
     if t < S4 + 0.12:                                                # out of the breath's dark
         img = (img * lerp(0.55, 1, (t - S4) / 0.12)).astype(np.uint8)
+    if t >= REL:                                                     # and closer, on the hand, his face and the bow
+        z = lerp(1.34, 1.40, (t - REL) / (FL - REL))
+        img = cam(img, 560, 800, z)
+        img = sharpen(img, 0.3, 1.4)
     img = flash(img, t, REL, 0.22, 0.22)
     return add_rain(img, t + 3.0, 0.7)
 
@@ -411,6 +417,10 @@ _r = np.linspace(0, 1, _ov)[None, :, None]
 _tile = _fp[:, _ov:].copy()
 _tile[:, -_ov:] = _tile[:, -_ov:] * (1 - _r) + _fp[:, :_ov] * _r
 FPLATE = np.clip(np.hstack([_tile] * 5) * 0.95, 0, 255).astype(np.uint8)
+
+
+def flip(img):                                 # he aims left to right, so the flight and the strike must too
+    return cv2.flip(img, 1)
 
 
 def flight(t):                                 # side-on tracking shot across the chasm
@@ -452,7 +462,7 @@ def s5(t):                                     # MARK
 
 
 def s5_last():
-    return s5(END - 1e-3)
+    return flip(s5(END - 1e-3))
 
 
 # ---------- end card (house layout) ----------
@@ -483,9 +493,9 @@ def endcard(t):
     z = lerp(1.0, 1.03, d / (T - END))
     img = cv2.warpAffine(LAST, cv2.getRotationMatrix2D((W / 2, H / 2), 0, z), (W, H), borderMode=cv2.BORDER_REFLECT)
     out = img.astype(np.float32)
-    scrim = ease(d / 0.6) * (1 - ease((d - 1.75) / 0.6))
+    scrim = ease(d / 0.6)                                             # stays down: the card dissolves straight into frame one
     yy = np.linspace(0, 1, H)[:, None, None]
-    grad = np.interp(yy, [0, 0.26, 0.5, 0.62, 0.74, 1], [0.97, 0.9, 0.82, 0.4, 0.0, 0.0])
+    grad = np.interp(yy, [0, 0.26, 0.5, 0.62, 0.74, 1], [0.97, 0.95, 0.94, 0.86, 0.72, 0.6])
     out = out * (1 - grad * scrim) + np.array([6, 8, 10], np.float32) * grad * scrim
     out_k = 1 - ease((d - 1.7) / 0.55)
     put(out, NO, 470, 0.85 * ease((d - 0.15) / 0.5) * out_k)
@@ -511,10 +521,10 @@ def endcard(t):
 def frame(t):
     if t < S2: img = s1(t)
     elif t < S3: img = s2(t)
-    elif t < S4: img = s3(t)
+    elif t < S4: img = flip(s3(t))
     elif t < FL: img = s4(t)
-    elif t < S5: img = flight(t)
-    elif t < END: img = s5(t)
+    elif t < S5: img = flip(flight(t))
+    elif t < END: img = flip(s5(t))
     else: return endcard(t)
     # short crossfades that hide the cuts the transitions do not already carry
     img = (img.astype(np.float32) * VIG).astype(np.uint8)

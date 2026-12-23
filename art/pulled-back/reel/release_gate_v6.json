@@ -1,6 +1,6 @@
 {
   "reelId": "MOTICLIPS_003",
-  "video": "/root/build/p/It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v3.mp4",
+  "video": "/root/build/p/It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v6.mp4",
   "status": "report-only",
   "results": [
     {
@@ -12,9 +12,9 @@
     {
       "check": "voice-gap",
       "ok": false,
-      "detail": "longest gap 1.89 s (max 1.50 s)",
+      "detail": "longest gap 2.59 s (max 1.50 s)",
       "problems": [
-        "1.89 s of dead air from 12.90 s to 14.79 s (before \"It only looked like retreat.\")"
+        "2.59 s of dead air from 12.20 s to 14.79 s (before \"It only looked like retreat.\")"
       ]
     },
     {
@@ -32,7 +32,7 @@
     {
       "check": "hold",
       "ok": true,
-      "detail": "20 compositions, longest 3.17 s before the last line (max 4.00 s)",
+      "detail": "21 compositions, longest 3.17 s before the last line (max 4.00 s)",
       "problems": []
     },
     {
@@ -42,5 +42,5 @@
       "problems": []
     }
   ],
-  "checkedAt": "2026-12-23T02:17:27.178Z"
+  "checkedAt": "2026-12-23T03:16:44.652Z"
 }
