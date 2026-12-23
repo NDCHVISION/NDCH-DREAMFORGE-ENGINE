@@ -13,10 +13,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] 031 · SAME IRON (scheduled): needs X copy and a date
 - [ ] 032 · FREE FALL (scheduled): needs X copy and a date
 - [ ] 033 · HEARTWOOD (scheduled): needs X copy and a date
-- [ ] 034 · ANECHOIC (draft): needs X copy and a date
-- [ ] 035 · BACKWASH (draft): needs X copy and a date
-- [ ] 036 · SOUNDING (draft): needs X copy and a date
-- [ ] 037 · MAYBE (draft): needs X copy and a date
 - [ ] FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS (draft): needs X copy and a date
 - [ ] FREQ 004 · I TAKE CARE OF MYSELF (draft): needs X copy and a date
 - [ ] FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE (draft): needs X copy and a date
@@ -114,6 +110,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | draft |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | draft |
+| Mon, Dec 28, 1:00 PM CT | X | 034 · ANECHOIC | draft |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
@@ -123,6 +120,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
+| Thu, Dec 31, 1:00 PM CT | X | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
@@ -146,6 +144,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
 | Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
 | Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
+| Tue, Jan 5, 1:00 PM CT | X | 036 · SOUNDING | draft |
 | Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | draft |
 | Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
@@ -159,6 +158,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 11:00 AM CT | YouTube | 037 · MAYBE | draft |
 | Fri, Jan 8, 1:00 PM CT | Instagram | 037 · MAYBE | draft |
+| Fri, Jan 8, 1:00 PM CT | X | 037 · MAYBE | draft |
 | Fri, Jan 8, 3:30 PM CT | TikTok | 037 · MAYBE | draft |
 | Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
@@ -2142,9 +2142,9 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 ## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT
+Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 1:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-22): 034_ANECHOIC_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2268,17 +2268,37 @@ A quiet season after a move, a role change or an exit can read as being forgotte
 #NDCH #Leadership #CareerGrowth
 ```
 
+### X
+
+**Post text**
+
+```text
+034 | ANECHOIC
+
+Your phone stopped lighting up. The room went quiet.
+
+Isolation isn't the absence of people. It's the presence of you. Unedited. Unapplauded.
+
+#Stoicism #Solitude
+```
+
+**First reply**
+
+```text
+What did the silence tell you that nobody else would?
+```
+
 ### Alt text
 
 ```text
-A man's face is lit from below by a phone screen as the light dies out. He walks along a narrow mesh walkway into an anechoic chamber, a room lined on every side with black sound-absorbing wedges and lit by one gold lamp. A gold point on the far wall pulses like a heartbeat, and the wedges repeat outward into a mirrored mandala. Seen from above, he stands still at the centre as the pattern blooms around him. He walks back out toward gold light. It ends on the title ANECHOIC.
+A man's face is lit from below by a phone screen as the light dies out. He walks along a narrow mesh walkway into an anechoic chamber, a room lined on every side with black sound-absorbing wedges and lit by one gold lamp. A gold point on the far wall pulses like a heartbeat, and the wedges repeat outward into a mirrored mandala. For a moment he looks down, his face lit blue by a phone. Seen from above, he stands still at the centre as the pattern blooms around him; then only his eyes, coming out of the dark. He walks out toward us with gold light behind him as the title ANECHOIC appears.
 ```
 
 ## 035 · BACKWASH
 
-Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT
+Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 1:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2408,17 +2428,39 @@ The person who won't sign off on the wrong call often stands alone in that meeti
 #NDCH #Leadership #Integrity
 ```
 
+### X
+
+**Post text**
+
+```text
+035 | BACKWASH
+
+The whole room turned. You didn't.
+
+A crowd needs agreement to feel real. Truth needs no one.
+
+#Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+When did you last hold a position the whole room was against?
+```
+
 ### Alt text
 
 ```text
-Spray blasts past the face of a man in his forties with warm brown skin and a grey-flecked beard, his eyes steady, as a dark wave rises behind him. The camera rises to show him small at the end of a stone breakwater as wave after wave of a storm sea comes at him, their crests repeating into mirrored, shimmering copies. A wave hits the wall, rebounds and smashes into the next one, and both burst into a tower of gold spray. Gold spray falls around him as the sea goes flat. He stands alone on calm water while new waves gather on the horizon. It ends on the title BACKWASH.
+A man in his forties with warm brown skin and a grey-flecked beard faces us, steady, as a dark wave rises behind him. Then he is small at the end of a stone breakwater in a wide sea at sunset, and foam breaks around him. Under storm clouds the water draws back from a jetty, hits it in a tall burst lit gold by the low sun, falls, and runs back out. He stands in profile against a gold sky. One wave closes around the pier. The title BACKWASH appears over a long pier where he stands with his back to us, and the camera closes in on him until his face returns.
 ```
 
 ## 036 · SOUNDING
 
-Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT
+Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 1:00 PM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Still to do: Gemini review of the finished cut, the owner's OK, and the cover (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+
+Covers: `assets/covers/036_SOUNDING_vertical.png`
 
 Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -2546,15 +2588,35 @@ Most plans wait for certainty that only shows up after the first move. Each step
 #NDCH #Leadership #DecisionMaking
 ```
 
+### X
+
+**Post text**
+
+```text
+036 | SOUNDING
+
+Clarity doesn't come first. Movement does.
+
+The map draws itself behind the one who moves.
+
+#Stoicism #Courage
+```
+
+**First reply**
+
+```text
+What are you still waiting to be sure about before you move?
+```
+
 ### Alt text
 
 ```text
-Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face, a warm light rises and dies. She stands small in a vast dark cavern, clicks her tongue, and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, small circles of light mark the path behind her. She walks toward a bright opening in the rock, then looks steadily at the camera. It ends on the title SOUNDING.
+A boot strikes shallow water in the dark and a ring of gold light runs out from it. Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face and then her eyes, a warm light rises and dies. She stands small in a vast dark cavern, then her boot strikes shallow water and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, glowing bootprints mark the path behind her. One more step, and the camera rises as the whole cavern lights gold, and she walks toward a bright opening until the light takes the frame. It ends on the title SOUNDING.
 ```
 
 ## 037 · MAYBE
 
-Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT
+Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
 Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
 
@@ -2684,6 +2746,26 @@ Don't name it yet. The story isn't done.
 The lost client, the failed launch, the role that went to someone else. Each one gets a verdict the same afternoon, and the next ten decisions get made from that verdict. Record what happened. Hold the label until you have seen what it leads to.
 
 #NDCH #Leadership #DecisionMaking
+```
+
+### X
+
+**Post text**
+
+```text
+037 | MAYBE
+
+His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+
+Then war came for every son who could walk.
+
+#Stoicism #Patience
+```
+
+**First reply**
+
+```text
+What did you call bad luck before you saw the rest of it?
 ```
 
 ### Alt text

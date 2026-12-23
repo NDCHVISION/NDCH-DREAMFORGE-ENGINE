@@ -15,7 +15,8 @@ import json, numpy as np, soundfile as sf, librosa
 
 SR = 48000
 tl = json.load(open('timeline.json'))
-N = int(tl['total'] * SR)
+N0 = int(tl['total'] * SR)
+N = N0 + int(0.8 * SR)                 # v2: a tail past the end, wrapped onto the start so the loop has no seam
 rng = np.random.default_rng(7)
 
 
@@ -122,8 +123,35 @@ w0 = tl['vo_at'][7] + tl['speech'][7][0]; w1 = tl['vo_at'][7] + tl['speech'][7][
 for k, f in enumerate(notes):
     place(fx, tick(f), w0 + (w1 - w0) * k / len(notes), 0.035)
 place(fx, noise_band(2.5, 200, 6000, 0.6, 0.9), tl['end_card'] - 0.3, 0.05)
+# v2.2 climax: sub drops where the storm breaks and where the web becomes the sky, a riser into the door
+# v2.3: the suck-out: the bed sinks 14 dB over the 0.6 s before each impact, so the hit lands on near-silence
+HITS = [S[6], S[8] - 1.75]          # v2.4: the storm breaks; "Then the whole sky"
+for h_ in HITS:
+    a = int((h_ - 0.6) * SR); b = int(h_ * SR)
+    bed[a:b] *= np.linspace(1, 10 ** (-14 / 20), b - a)[:, None]
+a = int(S[8] * SR); b = int((S[8] + D[8]) * SR)      # v2.4: the valley: "Remembering was never looking back" sits on a sunk bed
+bed[a:b] *= 10 ** (-8 / 20)
+place(fx, thump(34, 1.4), S[6], 0.62); place(fx, thump(36, 1.4), S[8] - 1.75, 0.66)
+place(fx, noise_band(1.6, 300, 9000, 1.5, 0.05), S[8] - 1.75 - 1.6, 0.11)
 
+DRONE = [0.6, 0.85, 0.7, 0.9, 0.55, 0.25, 1.0, 0.8, 0.6, 0.45]
+lvl = np.zeros(N, np.float32)
+for i in range(len(S)):
+    a = int(S[i] * SR); b = min(N, int((S[i] + D[i]) * SR)); lvl[a:b] = DRONE[i]
+lvl[int((S[-1] + D[-1]) * SR):] = DRONE[-1]
+lvl = np.convolve(lvl, np.ones(int(0.6 * SR)) / int(0.6 * SR), mode='same')
+tt = np.arange(N) / SR
+dr = (np.sin(2 * np.pi * 58.27 * tt) * 0.7 + np.sin(2 * np.pi * 29.135 * tt) * 0.5 + np.sin(2 * np.pi * 87.31 * tt) * 0.18)
+dr *= 0.85 + 0.15 * np.sin(2 * np.pi * 0.31 * tt)
+drone = (dr * lvl * 0.10).astype(np.float32)
+fx += np.stack([drone, drone], 1)
+for c in tl.get('subcuts', []):
+    place(fx, thump(52, 0.45), c, 0.26)
 mix = bed + vo + fx
+tail = mix[N0:].copy(); tail *= np.linspace(1, 0, len(tail))[:, None] ** 2
+mix = mix[:N0]; mix[:len(tail)] += tail
+fo = int(0.5 * SR); mix[-fo:] *= np.linspace(1, 0.35, fo)[:, None]       # the last note leans out, the wrapped tail carries it into frame one
+mix[:int(0.03 * SR)] *= np.linspace(0.6, 1, int(0.03 * SR))[:, None]
 mix /= max(1.0, abs(mix).max() / 0.95)
 sf.write('audio_raw.wav', mix.astype(np.float32), SR, subtype='FLOAT')
 print(f'audio_raw.wav {N / SR:.2f} s, join {tl["join_at"]:.2f} s -> take {join_to:.2f} s')
