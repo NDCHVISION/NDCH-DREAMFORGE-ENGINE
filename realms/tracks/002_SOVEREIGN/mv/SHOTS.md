@@ -112,6 +112,8 @@ Held back. Two faults were still in the finished file (and in the hook):
 | --- | --- | --- |
 | his legs and the rail posts showed through the solid parapet (1:20 to 1:24, 0:05 to 0:09 of the hook) | the ambient occlusion pass drew only front faces, so the inside of the parapet was missing from its depth and the shading of what stood behind was painted onto the wood | `gtao.normalMaterial.side = DoubleSide`. `realms_001.src.html` and `realms_003.src.html` build the pass the same way and have not been checked for it |
 | his hand hung open with the crank handle through his wrist (2:01 to 2:15) | Q8 measured the wrist bone against the knob, and passed | a round knob; the palm goes over it and the fingers close (`closeHand`); new contact "crank knuckles" checks the knuckles against the knob; the crank has an axle to the case |
+| a hard vertical edge in the cloud (0:14) | the cloud noise is laid out by azimuth and did not meet itself where the angle wraps | `fbmAz` fades it into the pattern on the other side of the join |
+| the lamp's spot burned the hillside and the cliff to a flat white patch (4:32, 5:16) | beam spot intensity 60000 | 13000: the light now picks out the trees and the path |
 
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 22)
 - [ ] full redraw on the PC, new cuts, Gemini review, upload and schedule

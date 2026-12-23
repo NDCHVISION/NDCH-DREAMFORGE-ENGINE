@@ -113,6 +113,10 @@ const SKY_GLSL = `
     float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
       return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
     float fbm(vec2 p){ float a=.5, s=0.; for(int i=0;i<6;i++){ s+=a*n2(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return s; }
+    // noise laid round the sky by azimuth does not meet itself where atan wraps (dead astern, +pi to -pi): a hard vertical
+    // edge in the cloud (0:14, Dec 22). Over the last 0.6 rad it fades into the pattern on the other side of the join.
+    float fbmAz(float az, float sx, vec2 off, float y){ float k = smoothstep(2.5416, 3.14159, az); float a = fbm(vec2(az*sx, y) + off);
+      return k > 0. ? mix(a, fbm(vec2((az - 6.2831853)*sx, y) + off), k) : a; }
     vec3 skyCol(vec3 D, bool stars){
       D = normalize(D); float y = D.y, az = atan(D.x, D.z);
       float md = dot(D, normalize(uMoonDir));
@@ -131,13 +135,12 @@ const SKY_GLSL = `
             float mag = (r - thr) / (1. - thr); float tw = .85 + .15*sin(uT*3. + r*90.);
             vec3 tint = mix(vec3(1.,.82,.65), vec3(.72,.82,1.), h3(cell+9.)); star += tint * smoothstep(.16, .0, d) * (k == 0 ? 2.2 : k == 1 ? 1.0 : .45) * mag * tw; } }
         vec3 G = normalize(vec3(.32, .55, -.77)); float band = exp(-pow(dot(D, G), 2.) * 22.);
-        float mw = fbm(vec2(az*3.5, y*7.)) * band; float lanes = smoothstep(.45, .7, fbm(vec2(az*9., y*16.) + 4.));
+        float mw = fbmAz(az, 3.5, vec2(0.), y*7.) * band; float lanes = smoothstep(.45, .7, fbmAz(az, 9., vec2(4.), y*16.));
         star += vec3(.020,.022,.030) * mw * (1. - .7*lanes) * 1.6;
         star *= smoothstep(.0, .12, y) * (1. - .85*uMoon*pow(max(md,0.), 3.));          // the moon washes out the faint ones near it
       }
       // cloud: broken, soft-edged, drifting; the squall closes it to a low ceiling
-      vec2 cp = vec2(az*2.2, 1./(y+.12)*.9) + vec2(uT*(.0025+.02*uStorm), 0.);
-      float cl = fbm(cp*1.3);
+      float cl = fbmAz(az, 2.2*1.3, vec2(uT*(.0025+.02*uStorm)*1.3, 0.), 1./(y+.12)*.9*1.3);
       float cover = mix(.66, .36, uStorm);
       float cloud = smoothstep(cover, cover + .22, cl) * smoothstep(.0, .08, y);
       float thick = smoothstep(cover, cover + .5, cl);
@@ -1072,7 +1075,8 @@ function lampGain(t) { if (t < T_LIGHT) return 0.0;
 function world(t) {
   const st = stormAt(t), g = lampGain(t), th = 2 * Math.PI * beatAt(t) / LENS_BEATS;
   lens.rotation.y = th; beams.rotation.y = th;
-  beamSpots.forEach((sl, k) => { const a = th + k * Math.PI / 2; sl.position.copy(polar(a, 3.6, 1.55)); sl.target.position.set(Math.sin(a) * 100, -9, Math.cos(a) * 100); sl.intensity = 60000 * g; });   // starts outside the gallery so it never floods the lamp room
+  beamSpots.forEach((sl, k) => { const a = th + k * Math.PI / 2; sl.position.copy(polar(a, 3.6, 1.55)); sl.target.position.set(Math.sin(a) * 100, -9, Math.cos(a) * 100); sl.intensity = 13000 * g; });   // 60000 burned the hillside and the cliff to a flat white patch (5:16, Dec 22)
+    // starts outside the gallery so it never floods the lamp room
   // lightning
   const { f: fl, cur } = lightningAt(t);
   let boltDir = V3(0, 0.3, 1);
