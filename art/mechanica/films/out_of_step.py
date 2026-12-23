@@ -94,3 +94,5 @@ def air(f,x):
     p,s,v=spray(f)
     if len(p): x.dust(p,p-v/30*.8,np.outer(s**1.5,[1.1,.95,.75])*1.2,.003+.007*s**2.5,foc=x.c['foc'] or 10,ap=.02 if x.c['foc'] else 0,bias=.05)
     x.dust(motes(f),motes(f-1),np.outer(.25+.5*MT[:,0],[1.,.70,.42])*.8,.008+.006*MT[:,1],foc=x.c['foc'] or float(np.linalg.norm(x.c['t']-x.c['p']))*.7,ap=.03,bias=.05,mind=1.6)
+CAPEND=[98, 196, 327, 429, 572, 689, 840]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

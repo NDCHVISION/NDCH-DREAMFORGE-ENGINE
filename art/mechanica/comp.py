@@ -93,7 +93,7 @@ if __name__=='__main__':
         if len(sys.argv)>7: H=int(sys.argv[7]); W=H*9//16
         stp=int(sys.argv[8]) if len(sys.argv)>8 else 1; STP=stp; nb0=getattr(F,'BLEND',0)
         st=F.start() if hasattr(F,'start') else None; g=-30; ff=enc(out+'.t.mp4'); nb=nb0 if stp==1 else 0
-        # the last BLEND frames dissolve into frames -BLEND..-1, which lead into frame 0
+        # the last BLEND frames dissolve into frames -BLEND..-1, which lead into frame 0; with LOOPCUT they are a straight cut (where the end is another shot, a dissolve reads as a ghost)
         pre={}
         if b==N and nb:
             for f in range(-nb,0):
@@ -101,7 +101,7 @@ if __name__=='__main__':
                 pre[f]=frame(F,f,ren,st)
         for f in range(a,b,stp):
             while st and g<f: g+=1; F.step(st,g)
-            o=frame(F,f,ren,st)
-            if f>=N-nb and nb: w=sm(N-nb-1,N,f); o=cv2.addWeighted(o,1-w,pre[f-N],w,0)
+            cut=getattr(F,'LOOPCUT',0) and pre and f>=N-nb; o=pre[f-N] if cut else frame(F,f,ren,st)
+            if f>=N-nb and nb and not cut: w=sm(N-nb-1,N,f); o=cv2.addWeighted(o,1-w,pre[f-N],w,0)
             ff.stdin.write(o.tobytes())
         ff.stdin.close(); assert ff.wait()==0; os.replace(out+'.t.mp4',out)

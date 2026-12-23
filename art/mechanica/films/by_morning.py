@@ -222,3 +222,5 @@ def air(f,x):
         q,sz=dew(_D,f); q0,_=dew(_D,f-1); k=np.arange(len(q)); tw=np.clip(np.sin(k*7.77+f*.06*(1+(k%5)*.3)+c['p'][0]*1.7),0,1)**4; from kitshape import EMB; import cv2
         h=np.array([[cv2.pointPolygonTest((EMB[0]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)>0 and cv2.pointPolygonTest((EMB[1]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)<0 for a,_,z in q]])[0]; mk=ss(752,815,f)*(1-ss(842,885,f)); q=q-[0,.05,0]; q0=q0-[0,.05,0]
         x.dust(q,q0,np.outer(((.10 if foc else .34)+2.4*tw)*(1-.75*mk*(~h))+mk*h*1.5,[1.,.60,.26])*d*(.8 if not foc else .30),sz*(.62 if not foc else .5)*(1+.35*mk*h),foc=foc or 10,ap=.05 if foc else 0,bias=.12)
+CAPEND=[84, 184, 288, 336, 430, 548, 669, 820]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

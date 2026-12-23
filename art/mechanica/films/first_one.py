@@ -1,6 +1,6 @@
 """FIRST ONE: fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed."""
 from clock import *
-TITLE='FIRST ONE'; BLEND=14; ZSOFT=dict(A=3,J=3)
+TITLE='FIRST ONE'; BLEND=14; LOOPCUT=1; ZSOFT=dict(A=3,J=3)
 R=1.5; ND=14; H=[.1*R**k for k in range(ND)]; TH=[.17*h for h in H]; WD=[.52*h for h in H]
 Y=[0.]
 for k in range(1,ND): Y.append(Y[-1]+.55*H[k-1]+TH[k])   # pivot = front bottom edge
@@ -48,11 +48,11 @@ def camera(f):
     if s=='B':
         e=.4*t+.6*ss(-.1,1.1,t); p=cr([(-.75,-.35,.55),(-1.25,.2,.95),(-2.0,.9,1.55)],e); q=cr([(0,1.1,.35),(0,1.9,.7),(0,3.2,1.15)],e); return C(p+w*.01,q,30,-.05*(1-e))
     if s=='C':   # in front, low, they fall at the lens
-        e=.5*t+.5*ss(0,1,t); p=cr([(4.6,9.6,.5),(5.6,11.6,.65),(6.6,14.2,.9)],e); q=cr([(-.3,3.6,1.35),(-.3,5.0,2.0),(-.3,7.4,3.0)],e); return C(p+w*.02,q+w*.02,27,.06)
+        e=.5*t+.5*ss(0,1,t); p=cr([(-4.6,9.6,.5),(-5.6,11.6,.65),(-6.6,14.2,.9)],e); q=cr([(.3,3.6,1.35),(.3,5.0,2.0),(.3,7.4,3.0)],e); return C(p+w*.02,q+w*.02,27,-.06)   # same side as B, D and F: the chain always runs one way
     if s=='D':   # high side, the whole curve
         e=.5*t+.5*ss(0,1,t); p=cr([(-15,-3,6.5),(-17.5,0,8.),(-21,4,9.6)],e); q=cr([(0,6.4,2.2),(0,8.6,3.2),(0,12,4.6)],e); return C(p+w*.05,q,30,.0)
     if s=='E':   # ground, walking up under the big ones
-        e=.5*t+.5*ss(0,1,t); p=cr([(9.5,9.0,.7),(11.5,11.5,.9),(14.0,14.5,1.2)],e); q=cr([(0,13.2,3.2),(0,16.0,4.6),(0,20.0,6.6)],e); return C(p+w*.04,q+w*.05,25,-.05)
+        e=.5*t+.5*ss(0,1,t); p=cr([(-9.5,9.0,.7),(-11.5,11.5,.9),(-14.0,14.5,1.2)],e); q=cr([(0,13.2,3.2),(0,16.0,4.6),(0,20.0,6.6)],e); return C(p+w*.04,q+w*.05,25,.05)
     if s=='F':   # at the foot of it
         e=.5*t+.5*ss(0,1,t); p=cr([(-9.5,45,1.1),(-7.5,47,1.3),(-4.5,50,1.7)],e); q=cr([(0,31.5,7.5),(0,31.5,9.),(0,32,11.)],e); return C(p+w*.05,q+w*.06,23,.05-.10*e)
     if 0:
@@ -137,3 +137,5 @@ def air(f,x):
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15
         col=np.array([1.,.52,.23])*(e*(.05+.55*u**4)*np.where(big,.9,1.1))[:,None]; x.dust(st['p'],st['pp'],col,h*(.0016+.0040*u**2),foc=x.c['foc'] or 10,ap=.004 if x.c['foc'] else 0,bias=.02*h.mean(),mind=.03)
+CAPEND=[78, 218, 310, 436, 565, 695, 868]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

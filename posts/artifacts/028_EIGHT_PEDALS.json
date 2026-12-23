@@ -4,16 +4,17 @@
   "series": "artifact",
   "status": "draft",
   "schedule": {
-    "youtube": "2027-02-07T11:00:00-06:00",
-    "instagram": "2027-02-07T11:00:00-06:00",
-    "tiktok": "2027-02-07T11:00:00-06:00",
-    "facebook": "2027-02-07T11:00:00-06:00"
+    "youtube": "2027-02-01T07:00:00-06:00",
+    "instagram": "2027-02-01T07:00:00-06:00",
+    "tiktok": "2027-02-01T07:00:00-06:00",
+    "facebook": "2027-02-01T07:00:00-06:00",
+    "x": "2027-02-01T07:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/EIGHT_PEDALS_cover_vertical.jpg"
   },
-  "note": "PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Eight_Pedals_NDCH_9x16.mp4 X (Twitter), same slot, post with the video: \"They built it for two legs. Stop shrinking to fit. #NDCH #Anansi #Stoicism\" First reply: \"Where have you been folding your legs? 💪\"",
-  "alt_text": "An engraved gold and black drawing of Anansi the spider riding a bicycle with webs for wheels and three sets of cranks, a pedal for every leg he needs, racing under a night sky. The NDCH mark is at the hubs. Lines: They built it for two legs. So it built one for eight. Stop shrinking to fit.",
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4",
+  "alt_text": "An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle with six legs folded away, and falls. Hanging on his own thread he spins a new machine with webs for wheels and a pedal for every leg, then rides it flat out, leaps, and crosses a rising moon that carries the NDCH mark. Lines: They built it for two legs. So he folded six away. And he fell. Every time. Then he built his own. Eight legs. Eight pedals. Nothing folded. Stop shrinking to fit.",
   "location": {
     "name": "Jamestown Lighthouse, Accra",
     "why": "It stands over the coast of Ghana, where the Anansi stories come from. They crossed an ocean and never got smaller.",
@@ -26,11 +27,11 @@
   "platforms": {
     "youtube": {
       "title": "They Built It for Two Legs 🕷️🚲 #philosophy #motivation",
-      "description": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nSo he built one for eight.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy #Motivation",
+      "description": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nHe tried folding six away. He fell every time.\n\nThen he built his own. Eight legs. Eight pedals. Nothing folded.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy #Motivation",
       "pinned_comment": "Where have you been folding your legs? 💪"
     },
     "instagram": {
-      "caption": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nSo he built one for eight.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy",
+      "caption": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nHe tried folding six away. He fell every time.\n\nThen he built his own. Eight legs. Eight pedals. Nothing folded.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy",
       "first_comment": "Where have you been folding your legs? 💪"
     },
     "tiktok": {
@@ -39,8 +40,12 @@
     },
     "facebook": {
       "title": "EIGHT PEDALS",
-      "description": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nSo he built one for eight.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism",
+      "description": "They built it for two legs.\n\nAnansi had eight. He did not cut six off to ride like everybody else.\n\nHe tried folding six away. He fell every time.\n\nThen he built his own. Eight legs. Eight pedals. Nothing folded.\n\nStop shrinking to fit.\n\n#NDCH #Anansi #Stoicism",
       "first_comment": "Where have you been folding your legs? 💪"
+    },
+    "x": {
+      "text": "They built it for two legs. Stop shrinking to fit. #NDCH #Anansi #Stoicism",
+      "first_reply": "Where have you been folding your legs? 💪"
     }
   }
 }

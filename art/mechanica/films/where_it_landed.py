@@ -161,3 +161,5 @@ def air(f,x):
             aa=rotg(g); q2=q+.35*np.sin(q[:,[1,2,0]]*2.1+g*.07+U[:,:3]*6); q2[:,2]-=ZC; return np.stack([q2[:,0]*cos(aa)+q2[:,2]*sin(aa),q2[:,1],-q2[:,0]*sin(aa)+q2[:,2]*cos(aa)+ZC],1)
         x.dust(at_(f)[ok],at_(f-1)[ok],np.outer(tw[ok],[1.,.56,.22])*.22*w,.016*(.6+.8*U[ok,3]),bias=.05)
     b=np.array([14,14,12.]) if not inn else np.array([7,7,8.]); m=U[:1100,:3]*b+np.array([.10,.05,-.09])*f/30*(1+U[:1100,3:4]); m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.10,.05,-.09])/30,np.outer(.2+.6*U[:1100,4]**2,[1.,.68,.40])*.5,.007*(.6+.8*U[:1100,2]),foc=foc or 9,ap=.03,bias=.05)
+CAPEND=[86, 186, 288, 364, 446, 552, 645, 799]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

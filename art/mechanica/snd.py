@@ -1,5 +1,5 @@
 """Scores for the seven films, synthesised in code around the hub's CC0 tuning fork recording. Every hit reads its frame from the film.
-  python3 snd.py <film>   -> <film>_raw.wav (30 s, loops)"""
+  python3 snd.py <film>   -> <film>_raw.wav (30 s, or SCORE_T seconds; loops)"""
 import sys,os,importlib,numpy as np
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,HERE+'/films']
 from scipy.io import wavfile
@@ -174,41 +174,96 @@ def dead_ends(F):
     pulse(404,I-8,18,.22,.44); pulse(I+18,720,18,.36,.26)
     chord([NOTE(s) for s in (24,30,31)],-30,215,.30); chord([NOTE(s) for s in (24,27,31)],225,330,.22); chord([NOTE(s) for s in (20,27,32,36)],312,440,.6); chord([NOTE(s) for s in (22,29,34,38,41)],425,I-6,.8); chord([NOTE(s) for s in (12,24,31,36,40,43,48,52)],I,800,1.25,14,60); chord([NOTE(s) for s in (24,31,36)],770,905,.4)
     extra=extra+drone(D1,[(0,.8),(210,.9),(216,.25),(304,.3),(404,.85),(I-7,1.),(I,1.),(760,.7),(900,.8)],[(0,.55),(210,.7),(218,.12),(304,.25),(I,1),(760,.6),(900,.55)])
-# ---------------------------------------------------------------- Living Line loops (art/living-line, SCORE_T=14, 420 frames)
+# ---------------------------------------------------------------- Living Line stories (art/living-line, SCORE_T=28, 840 frames). Times in seconds, as in the drawings.
 def eight_pedals(F):
-    global extra; E=420; q=np.random.default_rng(5); b=E/18
-    whoosh(292,1.3,220,3800,.6,0,.35); put(boom(110,36.7,3,.8),336,.95,0,.35); put(crack(.05,300,6000),336,.30,0,.5); put(pluck(NOTE(12),2.,.8),336,.5,0,.4); put(fork(NOTE(48),6,2.2),288,.22,.2,.6)
-    for k in range(18): put(boom(98,46,.9,.2,.9),k*b,.0 if k in (12,13,14) else .62 if k%2==0 else .34,0,.25) if 0 else put(boom(98,46,.9,.2,.9) if k not in (12,13,14) else tt(.1)*0,k*b,.62 if k%2==0 else .34,0,.25); put(knock(1700,.012),(k+.5)*b,.22,.3,.4); put(crack(.02,3500,11000),(k+.5)*b,.10,-.3,.4)
-    for k in range(126): put(knock(3600+500*(k%2),.005),k*E/126,.055,.5*sin(k*.35),.3)
-    A=[24,31,36,34,31,36,39,36, 20,27,32,36,32,39,36,32, 22,29,34,38,34,41,38,34, 24,31,36,39,43,39,36,31]; 
-    for k in range(72):
-        n=A[(k//1)%32 if k<64 else 24+k%8]; 
-        if k%4!=3 or k%8==7: put(mallet(NOTE(n+12),.34),k*b/4,.24+.10*(k%4==0),sin(k*.9)*.55,.45)
-        if k%4==0: put(pluck(NOTE(n if n<27 else n-12),.8,.85),k*b/4,.34,0,.3)
-    for k in (0,140,285): put(fork(NOTE((36,32,43)[k//140]),5,1.8),k,.22,0,.6)
-    chord([NOTE(s) for s in (24,31,36,39)],-30,150,.35); chord([NOTE(s) for s in (20,27,32,36)],110,240,.4); chord([NOTE(s) for s in (22,29,34,38)],200,320,.45); chord([NOTE(s) for s in (24,31,36,43)],285,450,.6)
-    extra=nz(300,1500)*(.05+.03*np.sin(2*pi*t/T*3))[:,None]
+    global extra; q=np.random.default_rng(5); S=30.; b=420/18
+    A=[24,31,36,34,31,36,39,36, 20,27,32,36,32,39,36,32, 22,29,34,38,34,41,38,34, 24,31,36,39,43,39,36,31]
+    # a two-legged tune: it limps
+    k=0; f=0.
+    while f<6.6*S:
+        lim=(0,.62)[k%2]; put(boom(98,50,.8,.18,.9),f,.50 if k%2==0 else .26,0,.25); n=A[k%8]; put(mallet(NOTE(n+12),.30),f,.26,sin(k)*.5,.45); put(mallet(NOTE(n+15),.2),f+b*.33,.12,-sin(k)*.5,.45); put(knock(1500+200*(k%2),.012),f+b*.5,.24,.3,.4)
+        f+=b*(1.18 if k%2 else .82); k+=1
+    for k in range(60): put(knock(3600+500*(k%2),.005),k*3.3,.05,.5*sin(k*.35),.3)
+    for k in range(6): put(pluck(NOTE(48-k*2),.25,.8),(3.3+k*.17)*S,.16,.2,.4)          # six legs fold
+    u=tt(1.2); put(edge(bp(r.normal(size=len(u)),180,900)*(1+.9*np.sin(2*pi*np.cumsum(20-8*u)/SR))*np.sin(pi*u/1.2)**2,1500),5.4*S,.30,0,.4)
+    put(pluck(NOTE(19),1.2,.95),6.75*S,.55,0,.4); put(crack(.05,300,6000),6.75*S,.35,0,.5); whoosh(6.95*S,1.5,160,2600,.55,0,.8)
+    for k,d in enumerate((7.35,7.62,7.8,8.02)): put(bell(1300*(1-.12*k),.9,.16),d*S,.10,(-.4,.4)[k%2],.6); put(knock(420-60*k,.05),d*S,.16,0,.5)
+    # caught by his own thread
+    put(pluck(NOTE(12),3.0,.7),8.3*S,.75,0,.5); put(boom(80,36.7,2.2,.6,.3),8.3*S,.45,0,.4); hush(7.9*S,8.28*S,.8)
+    for k,s in ((8.9,24),(9.55,31),(10.2,27)): put(fork(NOTE(s+12),6,2.4),k*S,.18,.2*(-1)**int(k*10),.7)
+    # the spinning: every thread a note, faster and higher as the plan fills in
+    f=10.9; k=0
+    while f<14.55: put(pluck(NOTE(36+[0,3,7,10,12,15,19,22][k%8]+(k//16)*[0,0,2,3,5,7][min(k//16,5)]//1),.45,.93),f*S,.13+.05*(k%8==0),.8*sin(k*.7),.55); f+=.16-.085*(f-10.9)/3.65; k+=1
+    put(boom(70,36.7,2.4,.6,.4),10.9*S,.45,0,.4)
+    for k in range(9): put(knock(2400-120*k,.014),(14.5+k*.15)*S,.18,-.8+k*.2,.4); put(bell(NOTE(36+[0,3,7,12,15,19,24,27,31][k]),3,.8),(14.5+k*.15)*S,.10,-.8+k*.2,.6)
+    # eight pedals: now the groove is even
+    g0=16.4*S
+    for k in range(18):
+        f=g0+k*b; air=20.3*S<f<22.2*S
+        if f>27.0*S: break
+        if not air: put(boom(98,46,.9,.2,.9),f,.66 if k%2==0 else .36,0,.25)
+        put(knock(1700,.012),f+b*.5,.22,.3,.4); put(crack(.02,3500,11000),f+b*.5,.10,-.3,.4)
+        for m in range(4):
+            n=A[(k*4+m)%32]; put(mallet(NOTE(n+12),.34),f+b*m/4,.25+.10*(m==0),sin((k*4+m)*.9)*.55,.45)
+        put(pluck(NOTE(A[(k*4)%32]-(0 if A[(k*4)%32]<27 else 12)),.8,.85),f,.36,0,.3)
+        for m in range(7): put(knock(3600+500*(m%2),.005),f+m*b/7,.05,.5*sin(m+k),.3)
+    whoosh(20.45*S,1.3,220,3800,.6,0,.35); put(fork(NOTE(48),6,2.2),20.35*S,.24,.2,.6); put(boom(110,36.7,3,.8),22.33*S,.95,0,.35); put(crack(.05,300,6000),22.33*S,.30,0,.5); put(pluck(NOTE(12),2.,.8),22.33*S,.5,0,.4)
+    for j,s in enumerate((24,31,36,40,48)): put(fork(NOTE(s+12),7,3.),24.1*S,.20/(1+.25*j),(-.4,.4,0,.5,-.5)[j],.6)
+    whoosh(27.0*S,1.6,120,1800,.5,0,.5)
+    chord([NOTE(s) for s in (24,27,31)],-20,200,.28); chord([NOTE(s) for s in (24,31)],8.4*S,11*S,.3); chord([NOTE(s) for s in (20,27,32,36)],10.8*S,13*S,.45); chord([NOTE(s) for s in (22,29,34,38)],12.8*S,16.3*S,.65); chord([NOTE(s) for s in (24,31,36,39)],16.3*S,20.4*S,.5); chord([NOTE(s) for s in (20,27,32,36,43)],20.2*S,22.4*S,.6); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],23.4*S,27.2*S,1.0,40,30); chord([NOTE(s) for s in (24,27,31)],27*S,845,.25)
+    extra=nz(300,1500)*(.05+.03*np.sin(2*pi*t/T*3))[:,None]+riser(14.4*S,16.3*S,147,587,.030)
 def keel(F):
-    global extra; E=420; w=sum(np.sin(2*pi*k*t/T+p)*a for k,a,p in ((2,.5,.3),(3,.35,1.7),(5,.2,.4))); extra=nz(140,900)*(.22+.14*w)[:,None]+nz(900,5200)*(.05+.045*np.clip(w,0,1))[:,None]+nz(4000,12000)*.022
-    for f,a in ((.03,1.),(.47,.9),(.86,.7)): put(crack(.10,200,7000),f*E+2,.50*a,.3,.7); put(boom(75,28,5,1.6),f*E+5,.95*a,-.2,.6)
-    for k in range(8): put(boom(72,36.7,1.8,.45,.5),k*E/8,.75 if k%2==0 else .42,0,.4)
-    whoosh(212,3.,110,2600,.9,0,.5); put(boom(85,30,4,1.3),214,1.,0,.4)
+    global extra; S=30.; P=lambda *a:env([(x*S,y) for x,y in a]); w=1+.45*np.sin(2*pi*cyc(.21)*t)+.3*np.sin(2*pi*cyc(.47)*t+1)
+    top=P((0,1),(7,1),(10,1.7),(11.2,1.2),(11.8,.03),(16.6,.03),(17.6,1),(18.6,1.),(21,.10),(25.5,.10),(28,1)); und=P((0,0),(11.4,0),(12,1),(16.8,1),(17.9,0),(30,0))
+    extra=nz(140,900)*(.24*w*top)[:,None]+nz(900,5200)*(.055*w*top)[:,None]+nz(4000,12000)*(.026*top)[:,None]+nz(35,170)*(.62*und*(1+.3*np.sin(2*pi*.4*t)))[:,None]
+    for f,a in ((.5,.9),(1.2,.45),(7.9,.6),(9.6,.8),(10.1,1.),(11.3,.8),(26.9,.7)): put(crack(.10,200,7000),f*S+2,.50*a,.3,.7); put(boom(75,28,5,1.6),f*S+5,.95*a,-.2,.6)
+    k=0
+    while k*.875<9.8: put(boom(72,36.7,1.8,.45,.5),k*.875*S,.75 if k%2==0 else .42,0,.4); k+=1
+    whoosh(9.6*S,4.2,80,2600,1.0,.2,.78); put(boom(110,28,6,2.),10.15*S,1.35,0,.5); put(crack(.35,150,6000),10.15*S,.9,0,.6)
     u=tt(1.5)
-    for k in (60,170,275,372): put(edge(bp(r.normal(size=len(u)),180,700)*(1+.95*np.sin(2*pi*np.cumsum(17-5*u)/SR))*np.sin(pi*u/1.5)**2,1500),k,.24,.4,.4)
-    for k,s in ((0,24),(52,27),(105,31),(140,24),(192,20),(245,27),(292,22),(330,29),(372,31)): put(pluck(NOTE(s),2.2,.8),k,.32,sin(k)*.4,.55)
-    for j,s in enumerate((24,31,36,43)): put(fork(NOTE(s+12),7,2.6),294,.24/(1+.3*j),(-.4,.4,0,.3)[j],.6)
-    chord([NOTE(s) for s in (24,27,31)],-30,150,.5); chord([NOTE(s) for s in (20,27,32)],120,300,.55); chord([NOTE(s) for s in (12,24,31,36,40)],290,455,.8); extra=extra+drone(D1,[(0,.9),(420,.9),(900,.9)],[(0,.5),(290,.6),(330,.9),(420,.5),(900,.5)])
+    for k in (1.8,4.4,6.2,9.0,11.0,15.4,16.7,17.3): put(edge(bp(r.normal(size=len(u)),180,700)*(1+.95*np.sin(2*pi*np.cumsum(17-5*u)/SR))*np.sin(pi*u/1.5)**2,1500),k*S,.28,.4*(-1)**int(k),.4)
+    for k in (12.5,13.6,14.7,15.8): put(boom(58,34,1.6,.35,.05),k*S,.75,0,.5); put(boom(54,33,1.2,.25,.05),(k+.28)*S,.45,0,.5)
+    q=np.random.default_rng(3)
+    for _ in range(46): f=11.8+q.random()*5; v=tt(.12); h=300+900*q.random(); put(edge(np.sin(2*pi*np.cumsum(h*(1+4*v))/SR)*np.exp(-v/.03),60),f*S,.05*q.random()+.02,q.uniform(-.7,.7),.6)
+    put(fork(NOTE(36),9,3.4),13.3*S,.34,0,.7); put(fork(NOTE(43),8,3.),15.0*S,.20,.3,.7)
+    put(boom(120,32,5,1.6),17.75*S,1.1,0,.4); put(crack(.25,300,8000),17.75*S,.7,0,.6); whoosh(17.6*S,2.0,160,4200,.8,-.2,.55)
+    for j,s in enumerate((12,24,31,36,40,48)): put(fork(NOTE(s+12),10,3.8),18.85*S,.28/(1+.22*j),(-.4,.4,0,.5,-.5,.2)[j],.6)
+    for k,s in ((0,24),(1.75,27),(3.5,31),(5.25,24),(7,20)): put(pluck(NOTE(s),2.2,.8),k*S,.32,sin(k)*.4,.55)
+    for k in range(20): put(bell(NOTE([48,55,60,64,67,60,55,52][k%8]),3,.9),(20.2+k*.29)*S,.055,.7*sin(k*1.3),.7)
+    chord([NOTE(s) for s in (24,27,31)],-20,5.4*S,.5); chord([NOTE(s) for s in (20,27,32)],5.2*S,8.6*S,.6); chord([NOTE(s) for s in (23,29,32)],8.3*S,10.3*S,.8); chord([NOTE(s) for s in (24,31)],13*S,17*S,.22); chord([NOTE(s) for s in (12,24,31,36,40,43,48,52)],18.4*S,26.6*S,1.15,30,50); chord([NOTE(s) for s in (24,27,31)],26.2*S,845,.45)
+    extra=extra+drone(D1,[(0,.9),(300,1.1),(345,.25),(490,.35),(530,1.),(780,.7),(840,.9),(900,.9)],[(0,.5),(300,.9),(345,.08),(490,.12),(530,.9),(780,.5),(900,.5)])+riser(7.2*S,10.1*S,73,220,.04)
 def haul_the_sun(F):
-    global extra; E=420; whoosh(404,1.5,90,1500,.6,0,.55); c=E/9; q=np.random.default_rng(9)
-    for k in range(9):
-        for j,o in enumerate((0.,.25,.5,.75)): put(boom(118-10*(j%2),50,.7,.13,1.3),(k+o)*c,.58 if j%2==0 else .40,(-.2,.2)[j%2],.25); put(crack(.03,250,2600),(k+o)*c,.18,(-.2,.2)[j%2],.3)
-        for m in range(3): put(bell(1900*(1+.12*q.normal()),.6,.10),(k+.08+.5*(m%2))*c+m*1.7,.07,-.4,.4)
-        u=tt(.8); put(edge(bp(r.normal(size=len(u)),350,1800)*np.sin(pi*u/.8)**2,1500),(k+.4)*c,.16,.5,.35)
-    M=[24,24,27,24,31,29,27,24,22]
-    for k in range(9): put(pluck(NOTE(M[k]-0),1.5,.82),k*c,.42,-.1,.45); put(mallet(NOTE(M[k]+12),.6),(k+.5)*c,.18,.3,.55)
-    for j,s in enumerate((12,24,31,36,40,48)): put(fork(NOTE(s+12),7,2.6),286,.26/(1+.25*j),(-.4,.4,0,.5,-.5,.2)[j],.6)
-    put(boom(120,36.7,4,1.1),286,.8,0,.4); chord([NOTE(s) for s in (24,27,31)],-40,150,.45); chord([NOTE(s) for s in (20,27,32,36)],125,215,.6); chord([NOTE(s) for s in (22,29,34,38)],195,286,.75); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],284,455,1.1,14,50)
-    extra=nz(60,420)*(.16+.05*np.sin(2*pi*t/T*9))[:,None]+drone(D1,[(0,.8),(280,1.),(420,.8),(900,.8)],[(0,.5),(286,1.),(420,.5),(900,.5)])+riser(200,286,147,294,.02)
+    global extra; S=30.; q=np.random.default_rng(9)
+    def tr(T,P):
+        x=P[0][1]
+        for (a,b),(c,d) in zip(P,P[1:]):
+            if T>=a: x=b+(d-b)*sm(a,c,min(T,c))
+        return x
+    W=np.array([tr(f/S,[(4.9,0),(8.7,2.5)]) if f<8.8*S else 2.5+(tr(f/S,[(14.4,0),(24.2,9.6)]) if f>14.4*S else 0) for f in range(841)])
+    for k in range(1,48):
+        f=np.searchsorted(W,k*.25); 
+        if 0<f<840 and W[f]>0:
+            j=k%4; put(boom(118-10*(j%2),50,.7,.13,1.3),f,.62 if j%2==0 else .44,(-.2,.2)[j%2],.25); put(crack(.03,250,2600),f,.20,(-.2,.2)[j%2],.3)
+            if j%2==0: put(bell(1900*(1+.12*q.normal()),.6,.10),f+3,.07,-.4,.4); put(bell(1700*(1+.12*q.normal()),.6,.10),f+5,.05,-.4,.4)
+    u=tt(1.3)
+    for k in (1.6,2.9,5.7,7.4,12.2,13.6,16.2,18.6): put(edge(bp(r.normal(size=len(u)),300,1500)*np.sin(pi*u/1.3)**2,2000),k*S,.20,.4,.35)      # breath
+    put(knock(150,.25),4.33*S,.9,0,.4); put(bell(NOTE(24),5,1.6),4.33*S,.40,0,.6); put(boom(100,36.7,3,.8),4.33*S,.8,0,.35); 
+    for k in range(9): put(bell(1500+500*q.random(),.7,.12),(4.6+k*.10)*S,.10,-.5+k*.05,.5)
+    v=tt(2.0); put(edge(bp(r.normal(size=len(v)),120,1400)*(1+.8*np.sin(2*pi*np.cumsum(26-9*v)/SR))*np.interp(v,[0,.12,1.5,2.],[0,1,.8,0]),800),8.75*S,.85,-.1,.4); put(boom(95,33,3,.9),10.6*S,.8,0,.4)
+    put(boom(130,34,4,1.2),11.35*S,1.25,0,.35); put(crack(.10,200,7000),11.35*S,.55,.2,.6); hush(10.95*S,11.33*S,.75)
+    f=11.9; g=.62
+    while f<14.5: put(boom(60,38,.7,.16,.1),f*S,.42,0,.3); put(boom(58,37,.6,.14,.1),(f+.2)*S,.28,0,.3); f+=g; g*=.90
+    M=[24,24,27,24,31,29,27,31,34,36]
+    for k in range(10):
+        f=np.searchsorted(W,2.5+k*.96+.02); put(pluck(NOTE(M[k]),1.5,.82),f,.42,-.1,.45); put(mallet(NOTE(M[k]+12),.6),f+8,.20,.3,.55)
+    for f in (0.,2.2): put(pluck(NOTE(12),2.6,.7),f*S,.4,0,.5)
+    put(crack(.06,600,9000),22.75*S,.6,-.3,.6); put(bell(2100,2,.4),22.75*S,.25,-.3,.6)
+    for j,s in enumerate((12,24,31,36,40,48,52)): put(fork(NOTE(s+12),9,3.4),22.8*S,.28/(1+.22*j),(-.4,.4,0,.5,-.5,.2,-.2)[j],.6)
+    put(boom(120,36.7,5,1.5),22.8*S,1.,0,.4)
+    for i in range(30): put(bell(NOTE(q.choice([60,64,67,72,76])),2,.5),(22.3+i*.09)*S,.032,.2+.7*i/30,.7)
+    whoosh(26.7*S,1.7,90,1500,.7,0,.5)
+    chord([NOTE(s) for s in (24,31)],-30,4.4*S,.25); chord([NOTE(s) for s in (24,27,31)],4.3*S,8.9*S,.5); chord([NOTE(s) for s in (23,26,32)],8.7*S,10.9*S,.7); chord([NOTE(s) for s in (20,27,32)],11.3*S,14.6*S,.4); chord([NOTE(s) for s in (24,31,36)],14.4*S,17*S,.55); chord([NOTE(s) for s in (20,27,32,36)],16.8*S,19.6*S,.75); chord([NOTE(s) for s in (22,29,34,38,41)],19.4*S,22.7*S,.95); chord([NOTE(s) for s in (12,24,31,36,40,43,48,52)],22.75*S,27*S,1.25,16,40)
+    extra=nz(60,420)*(env([(0,.14),(4.8*S,.14),(6*S,.20),(14.5*S,.12),(16*S,.22),(23*S,.2),(25*S,.1),(840,.14),(900,.14)]))[:,None]+drone(D1,[(0,.55),(130,.6),(260,.9),(330,.5),(430,.8),(680,1.1),(800,.7),(840,.55),(900,.55)],[(0,.2),(260,.6),(330,.2),(430,.45),(684,1.),(800,.6),(840,.2),(900,.2)])+riser(16*S,22.7*S,73,294,.028)
 if __name__=='__main__':
     n=sys.argv[1]; F=importlib.import_module(n) if T==30 else None; globals()[n](F); k=int(4.2*SR); u=np.arange(k)/SR; ir=np.stack([bp(r.normal(size=k),120,6500)*np.exp(-u/.9) for _ in (0,1)],1); ir/=np.sqrt((ir**2).sum(0)); W=wet+PAD*.9
     Wr=np.stack([np.fft.irfft(np.fft.rfft(W[:,c])*np.fft.rfft(np.r_[ir[:,c],np.zeros(NS-k)]),NS) for c in (0,1)],1); m=(dry+PAD+extra+.55*Wr)*duck[:,None]; m-=m.mean(0)

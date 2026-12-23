@@ -1,6 +1,6 @@
 """CUT TO FIT: a pin tumbler lock that really works. Every pin height comes from the key profile under it."""
 from clock import *
-TITLE='CUT TO FIT'; BLEND=14; SHUT=dict(A=.35,B=.35)
+TITLE='CUT TO FIT'; BLEND=14; LOOPCUT=1; SHUT=dict(A=.35,B=.35)
 PX=[1.25+1.36*i for i in range(5)]; TOP=.95; HC=[.18,.58,-.06,.42,.06]; SL=.85; FL=.17; SH=1.6; PR=.37; LEN=8.1; KP=[SH-h-0. for h in HC]
 def prof(x,cuts):
     """top edge of the key at distance x from the shoulder; cuts = how deep each notch is, 0..1"""
@@ -183,3 +183,5 @@ def air(f,x):
             x.glow(DV+(0,8,-2),7,np.array([.045,.020,.007])*o*(1-ss(800,850,f)),cut=4)
     c=x.c['p']; R=9. if s in 'ABCDEF' else 46.; b=np.array([R,R,R]); q=MP*b+np.array([.12,.05,.10])*f/30*R*.12+.02*R*np.sin(MQ+f/30); q=np.mod(q-c+b/2,b)+c-b/2; q0=q-np.array([.12,.05,.10])*R*.12/30
     x.dust(q,q0,np.outer(.15+.5*MP[:,0]**2,[1.,.66,.36])*(.34 if R<20 else .32),.0011*R*(.6+.7*MP[:,1]),foc=x.c['foc'] or R*.8,ap=.02 if R<20 else .05,bias=.03)
+CAPEND=[90, 166, 274, 372, 508, 604, 736, 847]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

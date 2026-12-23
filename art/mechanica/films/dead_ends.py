@@ -164,3 +164,5 @@ def air(f,x):
             if np.dot(p-c,fw)>-1.5: x.glow(p+[0,0,.1],.16,np.array([.42,.15,.035])*tw(p,f)*(1-sm(10,16,d)),cut=11)
     R=16 if c[2]<9 else 60+c[2]*.4; ctr=c if c[2]<9 else np.array([0,0,12.]); q=embers(f,ctr,R); q0=embers(f-1,ctr,R); k=(np.abs(q-q0).max(1)<1)&(q[:,2]>0); n=3600 if c[2]>9 else 900; k[n:]=False
     a=.35+.65*np.abs(np.sin(EQ[:,0]+f*.11)); x.dust(q[k],q0[k],np.outer(a[k]*(1.3 if c[2]<9 else .4+1.5*ignite(f)),[1.5,.55,.14]),(.006+.007*EP[k,0])*(1 if c[2]<9 else 3.0),foc=6,ap=.008 if c[2]<9 else 0,bias=.05,mind=1.6)
+CAPEND=[66, 150, 292, 364, 520, 621, 816]  # a caption never clears before the voice does, and does not hang long after it
+CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

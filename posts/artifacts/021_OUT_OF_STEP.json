@@ -4,15 +4,16 @@
   "series": "artifact",
   "status": "draft",
   "schedule": {
-    "youtube": "2027-01-22T11:00:00-06:00",
-    "instagram": "2027-01-22T11:00:00-06:00",
-    "tiktok": "2027-01-22T11:00:00-06:00",
-    "facebook": "2027-01-22T11:00:00-06:00"
+    "youtube": "2027-01-29T11:00:00-06:00",
+    "instagram": "2027-01-29T11:00:00-06:00",
+    "tiktok": "2027-01-29T11:00:00-06:00",
+    "facebook": "2027-01-29T11:00:00-06:00",
+    "x": "2027-01-29T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/OUT_OF_STEP_cover_vertical.jpg"
   },
-  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Out_Of_Step_NDCH_9x16.mp4 X (Twitter), same slot, post with the video: \"They'll say you fell out of step. Hold your count. #NDCH #Stoicism #Discipline\" First reply: \"Who told you that you were behind? 💪\"",
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4",
   "alt_text": "A long row of gold balls hangs on cables over black water inside a tunnel of glowing arches, and one ball burns white. They swing together, slip apart into a snake, look like chaos, split into two perfect lines, then fall back into one. Lines: They'll say you fell out of step. Every one of these keeps its own count. Up close, it looks like chaos. Keep watching. Nobody gave a signal. Nobody slowed down to match. Hold your count.",
   "location": {
     "name": "Griffith Observatory",
@@ -40,6 +41,10 @@
       "title": "OUT OF STEP",
       "description": "They'll say you fell out of step.\n\nEvery one of these keeps its own count. Up close, it looks like chaos.\n\nKeep watching. Nobody gave a signal. Nobody slowed down to match.\n\nHold your count.\n\n#NDCH #Stoicism #Discipline",
       "first_comment": "Who told you that you were behind? 💪"
+    },
+    "x": {
+      "text": "They'll say you fell out of step. Hold your count. #NDCH #Stoicism #Discipline",
+      "first_reply": "Who told you that you were behind? 💪"
     }
   }
 }

@@ -7,12 +7,13 @@
     "youtube": "2027-02-05T11:00:00-06:00",
     "instagram": "2027-02-05T11:00:00-06:00",
     "tiktok": "2027-02-05T11:00:00-06:00",
-    "facebook": "2027-02-05T11:00:00-06:00"
+    "facebook": "2027-02-05T11:00:00-06:00",
+    "x": "2027-02-05T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/DEAD_ENDS_cover_vertical.jpg"
   },
-  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Dead_Ends_NDCH_9x16.mp4 X (Twitter), same slot, post with the video: \"Another wall. Another wrong turn. Look what you've been drawing. #NDCH #Stoicism #Discipline\" First reply: \"Which dead end turned out to be part of the shape? 💪\"",
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Dead_Ends_NDCH_9x16.mp4",
   "alt_text": "A run through a dark stone maze, hitting wall after wall, past a wall of tally marks. The camera climbs straight up and the lit corridors turn out to draw the NDCH mark across the whole maze. Lines: Another wall. Another wrong turn. You counted every one as time lost. So climb. Every dead end drew a line. Look what you've been drawing. Keep walking.",
   "location": {
     "name": "Nazca Lines",
@@ -41,6 +42,10 @@
       "title": "DEAD ENDS",
       "description": "Another wall. Another wrong turn.\n\nYou counted every one as time lost. You kept the tally where you could see it.\n\nSo climb. Every dead end drew a line.\n\nLook what you've been drawing.\n\n#NDCH #Stoicism #Discipline",
       "first_comment": "Which dead end turned out to be part of the shape? 💪"
+    },
+    "x": {
+      "text": "Another wall. Another wrong turn. Look what you've been drawing. #NDCH #Stoicism #Discipline",
+      "first_reply": "Which dead end turned out to be part of the shape? 💪"
     }
   }
 }
