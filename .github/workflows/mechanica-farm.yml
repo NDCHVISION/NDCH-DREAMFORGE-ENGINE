@@ -1,0 +1,82 @@
+name: MECHANICA render farm (free, code only)
+
+# Renders the Blender films in art/mechanica on free runners. No secrets, no paid
+# generations, nothing published: silent parts and frames come back as artifacts.
+# Starts when art/mechanica/farm.json changes on a claude/mechanica-* branch.
+#   [{"film":"first_one","w":1080,"h":1920,"spp":12,"jobs":10}]          render, then finish
+#   [{"film":"first_one","jobs":4,"from_run":"123456"}]                  finish again from that run's frames
+on:
+  push:
+    branches: ['claude/mechanica-*']
+    paths: ['art/mechanica/farm.json']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 art/mechanica/farm.py >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.m) }}
+    env:
+      FILM: ${{ matrix.film }}
+      A: ${{ matrix.a }}
+      B: ${{ matrix.b }}
+      W: ${{ matrix.w }}
+      H: ${{ matrix.h }}
+      SPP: ${{ matrix.spp }}
+      STEP: ${{ matrix.step }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q -r art/resonance-blender/requirements.txt pillow
+          bash art/mechanica/setup.sh work
+      - name: Fetch earlier frames
+        if: matrix.from_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: exr-${{ matrix.film }}-*
+          merge-multiple: true
+          path: work/ren
+          run-id: ${{ matrix.from_run }}
+          github-token: ${{ github.token }}
+      - name: Render
+        if: matrix.from_run == ''
+        working-directory: work
+        run: python3 ../art/mechanica/render.py "$FILM" "$W" "$H" "$SPP" ren "[f for f in ([*range(-16,0)] if $B==900 and $STEP==1 else [])+[*range($A,$B)] if f%$STEP==0]" | grep -E "FRAME|rror"
+      - name: Finish
+        working-directory: work
+        run: python3 ../art/mechanica/comp.py "$FILM" range ren "$A" "$B" "part_${FILM}_$(printf %04d "$A").mp4" "$H" "$STEP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.film }}-${{ matrix.a }}
+          path: work/part_*.mp4
+          retention-days: 7
+          compression-level: 0
+      - if: matrix.from_run == '' && matrix.keep
+        uses: actions/upload-artifact@v4
+        with:
+          name: exr-${{ matrix.film }}-${{ matrix.a }}
+          path: work/ren/*.exr
+          retention-days: 5
+          compression-level: 0
