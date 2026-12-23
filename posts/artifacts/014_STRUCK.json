@@ -2,7 +2,7 @@
   "posting": "014",
   "title": "STRUCK",
   "series": "artifact",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2027-01-01T11:00:00-06:00",
     "instagram": "2027-01-01T11:00:00-06:00",
@@ -12,7 +12,7 @@
   "cover": {
     "vertical": "assets/covers/STRUCK_cover_vertical.jpg"
   },
-  "note": "NOT SCHEDULED YET: the time shown is the planned slot, checked open on the live Meta planner, YouTube Studio and TikTok Studio on Dec 22 (Dec 29 was passed over because YouTube already carries a FREQ 005 clip that day). 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).",
+  "note": "SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).",
   "alt_text": "A bronze tuning fork stands on polished black marble inside rings of crimson velvet, under five gold arches. It is struck: light rolls outward and gold sand forms three petal patterns. The sand lifts, the fork turns molten, opens into a Y, and an arch closes over it to make the gold NDCH emblem. Lines: You were never silent. You were waiting to be struck. Every strike left a pattern. Hold your note.",
   "location": {
     "name": "Gol Gumbaz",

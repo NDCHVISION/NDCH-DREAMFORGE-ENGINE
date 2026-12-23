@@ -6149,9 +6149,9 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 ## ARTIFACT 014 · STRUCK
 
-Status: draft · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
+Status: scheduled · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
 
-Note: NOT SCHEDULED YET: the time shown is the planned slot, checked open on the live Meta planner, YouTube Studio and TikTok Studio on Dec 22 (Dec 29 was passed over because YouTube already carries a FREQ 005 clip that day). 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
+Note: SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
 
 Covers: `assets/covers/STRUCK_cover_vertical.jpg`
 
