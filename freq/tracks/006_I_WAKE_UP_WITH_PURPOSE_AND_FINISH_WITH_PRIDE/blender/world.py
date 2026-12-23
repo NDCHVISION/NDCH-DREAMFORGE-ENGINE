@@ -3,7 +3,7 @@ import bpy, math, os, numpy as np
 from mathutils import Vector
 HERE=os.path.dirname(os.path.abspath(__file__)); C=70.; Y0=-117.4
 SUN={'dawn':(-.62,.70,.30),'noon':(-.25,-.45,.86),'gold':(.93,-.30,.20)}
-HAZE={'dawn':((.86,.60,.48),5200),'noon':((.62,.74,.86),7500),'gold':((.92,.62,.40),4800),'night':((.055,.055,.10),4200)}
+HAZE={'dawn':((.62,.40,.31),4300),'noon':((.62,.74,.86),7500),'gold':((.72,.45,.27),4200),'night':((.055,.055,.10),4200)}
 sc=None; HZ=None
 def reset():
     global sc
@@ -87,26 +87,43 @@ def terrain(x,y):
     bump=1.6*np.sin(x*.043+1)*np.cos(y*.051)+.9*np.sin(x*.11+y*.08)
     z=top+(ard+agr+bk)*np.clip((r-58)/45,0,1)+bump*np.clip((r-60)/20,0,1)-55*np.clip((r-230)/500,0,1)
     return np.where(r<58.6,-1.5,z)*np.clip((y-Y0+2)/12,0,1)+np.where(y<Y0+10,-.12,0)
-def blob_tree(kind,rg,mt,mb):
-    v=[];f=[]
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=3,radius=1); o=bpy.context.object; bv=np.array([q.co[:] for q in o.data.vertices]); bf=[tuple(p.vertices) for p in o.data.polygons]; bpy.data.objects.remove(o)
-    L=[((0,0,.50),(.115,.115,.50))] if kind=='cyp' else [((rg.uniform(-.27,.27),rg.uniform(-.27,.27),rg.uniform(.52,.86)),(rg.uniform(.16,.30),rg.uniform(.16,.30),rg.uniform(.09,.17))) for _ in range(11)]
-    for c,s in L:
-        ph=rg.uniform(0,9,6); d=1+.17*np.sin(bv[:,0]*7+ph[0])*np.sin(bv[:,1]*8+ph[1])*np.sin(bv[:,2]*7+ph[2])+rg.normal(0,.085,len(bv)); w=bv*d[:,None]
+_ICO={}
+def ico(n):
+    if n not in _ICO:
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=n,radius=1); o=bpy.context.object
+        _ICO[n]=(np.array([q.co[:] for q in o.data.vertices]),np.array([p.vertices[:] for p in o.data.polygons])); bpy.data.objects.remove(o)
+    return _ICO[n]
+def tree(kind,rg):
+    bv,bf=ico(3 if kind=='cyp' else 2); V=[];F=[];k=0
+    L=[((0,0,.50),(.115,.115,.50))] if kind=='cyp' else [((rg.uniform(-.27,.27),rg.uniform(-.27,.27),rg.uniform(.52,.86)),(rg.uniform(.14,.26),rg.uniform(.14,.26),rg.uniform(.07,.14))) for _ in range(13)]
+    for c,q in L:
+        d=1+.16*np.sin(bv[:,0]*7+rg.uniform(0,9))*np.sin(bv[:,1]*8+rg.uniform(0,9))*np.sin(bv[:,2]*7+rg.uniform(0,9))+rg.normal(0,.10 if kind!='cyp' else .06,len(bv)); w=bv*d[:,None]
         if kind=='cyp': w[:,:2]*=(1.05-.62*np.clip(w[:,2:3],-1,1))*np.clip((w[:,2:3]+1.12)*3,.3,1)
-        k=len(v); v+=(w*np.array(s)+np.array(c)).tolist(); f+=[tuple(i+k for i in q) for q in bf]
-    nt=len(f); k=len(v)
-    for z,r in((-.1,.022),(.62,.012)): v+=[(r*math.cos(a),r*math.sin(a),z) for a in np.linspace(0,2*math.pi,7)[:-1]]
-    f+=[(k+i,k+(i+1)%6,k+6+(i+1)%6,k+6+i) for i in range(6)]
-    o=mesh('tree_'+kind,v,f,None,mt); o.data.materials.append(mb); 
-    for p in o.data.polygons[nt:]: p.material_index=1
-    sc.collection.objects.unlink(o); return o.data
+        V.append(w*np.array(q)+np.array(c)); F.append(bf+k); k+=len(bv)
+    return np.concatenate(V),np.concatenate(F)
+class Forest:
+    # one merged mesh: overlapping instances made Cycles walk dozens of boxes per ray (24 s of a 42 s frame)
+    def __init__(s,rg): s.rg=rg; s.P=[tree('pine',rg) for _ in range(9)]; s.C=[tree('cyp',rg) for _ in range(4)]; s.B=[ico(2)]; s.V=[];s.F=[];s.T=[];s.n=0; s.K=Boxes()
+    def add(s,kind,loc,h,sq=(1,1)):
+        rg=s.rg; v,f=(s.P if kind=='pine' else s.C if kind=='cyp' else s.B)[rg.integers({'pine':9,'cyp':4,'blob':1}[kind])]; a=rg.uniform(0,6.28); c,q=math.cos(a),math.sin(a)
+        if kind=='blob': v=v*(1+rg.normal(0,.13,(len(v),1)))*.42+np.array([0,0,.35])
+        w=np.c_[(v[:,0]*c-v[:,1]*q)*sq[0],(v[:,0]*q+v[:,1]*c)*sq[1],v[:,2]]*h+np.array(loc); s.V.append(w); s.F.append(f+s.n); s.n+=len(w); s.T.append(np.full(len(w),rg.uniform(.62,1.35)*(.7 if kind=='cyp' else 1)))
+        if kind=='pine': s.K.add((loc[0],loc[1]),(1,0),.016*h,.016*h,loc[2]-.5,loc[2]+.62*h)
+    def done(s,n,m,bark):
+        V=np.concatenate(s.V).astype(np.float32); F=np.concatenate(s.F).astype(np.int32); me=bpy.data.meshes.new(n); me.vertices.add(len(V)); me.vertices.foreach_set('co',V.ravel()); me.loops.add(len(F)*3); me.loops.foreach_set('vertex_index',F.ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start',np.arange(0,len(F)*3,3,dtype=np.int32))
+        at=me.attributes.new('tone','FLOAT','POINT'); at.data.foreach_set('value',np.concatenate(s.T).astype(np.float32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(F),bool)); me.materials.append(m); o=bpy.data.objects.new(n,me); sc.collection.objects.link(o); s.K.done(n+'_trunks',bark); print(n,len(F),'faces')
+def leafmat():
+    m=mat('leaf',(.034,.055,.026),1); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new
+    g=N('ShaderNodeNewGeometry'); z=N('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=2.6; z.inputs['Detail'].default_value=3; nt.links.new(g.outputs['Position'],z.inputs['Vector'])
+    bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=1; bp.inputs['Distance'].default_value=.55; nt.links.new(z.outputs[0],bp.inputs['Height']); nt.links.new(bp.outputs[0],b.inputs['Normal'])
+    a=N('ShaderNodeAttribute'); a.attribute_name='tone'; r=N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[0].color=(.010,.018,.010,1); r.color_ramp.elements[1].position=.66; r.color_ramp.elements[1].color=(.060,.088,.036,1); nt.links.new(z.outputs[0],r.inputs[0])
+    x=N('ShaderNodeVectorMath'); x.operation='SCALE'; nt.links.new(r.outputs[0],x.inputs[0]); nt.links.new(a.outputs['Fac'],x.inputs['Scale']); nt.links.new(x.outputs[0],b.inputs['Base Color']); return m
 def inst(d,loc,s,rz=0):
     o=bpy.data.objects.new('i',d); o.location=loc; o.scale=s if hasattr(s,'__len__') else (s,)*3; o.rotation_euler=(0,0,rz); sc.collection.objects.link(o); return o
 def build(light,city=True):
     global HZ; HZ=HAZE[light]; rg=np.random.default_rng(11); night=light=='night'
     M=mat('marble',(.8,.76,.68),.62,'marble'); TR=mat('track',(.04,.04,.04),.7,'track',.5,bump=.6); SA=mat('sand',(.6,.5,.36),.95,'sand',.14); PV=mat('pave',(.7,.66,.6),.75,'pave',.12)
-    LN=mat('line',(.78,.76,.70),.6); MT=mat('metal',(.30,.31,.32),.45); HL=mat('hill',(.085,.09,.045),1); PT=mat('pine',(.034,.055,.026),1,rnd=.35); CY=mat('cyp',(.022,.040,.022),1,rnd=.3); BK=mat('bark',(.10,.075,.055),1)
+    LN=mat('line',(.78,.76,.70),.6); MT=mat('metal',(.30,.31,.32),.45); HL=mat('hill',(.085,.09,.045),1); BK=mat('bark',(.10,.075,.055),1)
     p,rows=profile(); sweep('stands',p,M,rows=rows,caps=True)
     # half steps on the aisles
     B=Boxes()
@@ -163,25 +180,30 @@ def build(light,city=True):
     X,Y=np.meshgrid(gx,gy); Z=terrain(X,Y); w=len(gx); r_=np.where(Y<C,np.abs(X),np.hypot(X,Y-C))
     f=[(j*w+i,j*w+i+1,(j+1)*w+i+1,(j+1)*w+i) for j in range(len(gy)-1) for i in range(w-1) if min(r_[j,i],r_[j,i+1],r_[j+1,i],r_[j+1,i+1])>57.2]
     mesh('hills',np.c_[X.ravel(),Y.ravel(),Z.ravel()].tolist(),f,None,HL,True)
-    pines=[blob_tree('pine',rg,PT,BK) for _ in range(6)]; cyps=[blob_tree('cyp',rg,CY,BK) for _ in range(3)]
+    LF=leafmat(); T=Forest(rg); n=0
+    while n<620:
+        x,yy=rg.uniform(-140,140),rg.uniform(-112,215); r=abs(x) if yy<C else math.hypot(x,yy-C)
+        if not 62.5<r<112 or (yy>C+10 and rg.random()>.45): continue
+        z=float(terrain(np.array(x),np.array(yy)))
+        if rg.random()<.2: T.add('cyp',(x,yy,z-.3),rg.uniform(8,15))
+        else: T.add('pine',(x,yy,z-.4),rg.uniform(6.5,13),(rg.uniform(.85,1.2),1))
+        n+=1
     n=0
     while n<1500:
         x,yy=rg.uniform(-330,330),rg.uniform(-112,400); r=abs(x) if yy<C else math.hypot(x,yy-C)
-        if r<62.5 or rg.random()>(np.exp(-(r-62)/95)+.12)*(.38 if yy>C+10 else 1): continue
-        z=float(terrain(np.array(x),np.array(yy))); 
-        if rg.random()<.2: h=rg.uniform(8,15); inst(cyps[rg.integers(3)],(x,yy,z-.3),(h,h,h),rg.uniform(0,6))
-        else: h=rg.uniform(6.5,13); inst(pines[rg.integers(6)],(x,yy,z-.4),(h*rg.uniform(.85,1.2),h,h),rg.uniform(0,6))
-        n+=1
-    if city: build_city(rg,night,mat,pines,cyps)
+        if r<108 or rg.random()>np.exp(-(r-108)/90)+.1: continue
+        T.add('blob',(x,yy,float(terrain(np.array(x),np.array(yy)))-1.2),rg.uniform(9,17)); n+=1
+    T.done('forest',LF,BK)
+    if city: build_city(rg,night,mat,LF,BK)
     # sky and sun
     wd=bpy.data.worlds.new('w'); sc.world=wd; wd.use_nodes=True; nt=wd.node_tree; e=nt.nodes.new('ShaderNodeTexEnvironment'); e.image=bpy.data.images.load(f'{HERE}/tex/sky_{light}.hdr'); nt.links.new(e.outputs[0],nt.nodes['Background'].inputs[0])
     nt.nodes['Background'].inputs[1].default_value={'dawn':.62,'noon':.75,'gold':.8,'night':.8}[light]; wd.cycles.sampling_method='MANUAL'; wd.cycles.sample_map_resolution=512
     if not night:
         d=Vector(SUN[light]).normalized(); l=bpy.data.lights.new('sun','SUN'); l.energy={'dawn':8.5,'noon':5.2,'gold':6.5}[light]; l.color={'dawn':(1,.52,.22),'noon':(1,.95,.86),'gold':(1,.57,.26)}[light]; l.angle=.014
         o=bpy.data.objects.new('sun',l); o.rotation_euler=d.to_track_quat('Z','Y').to_euler(); sc.collection.objects.link(o)
-def build_city(rg,night,mat,pines,cyps):
+def build_city(rg,night,mat,LF,BK):
     # low cream Athens blocks to the north-west, Acropolis, Lycabettus, mountains
-    ms=[mat(f'bld{i}',c,.9,rnd=.12) for i,c in enumerate([(.66,.60,.52),(.72,.68,.62),(.58,.50,.43)])]; WN=mat('win',(1,.62,.28),1,emit=2.2 if night else 0) if night else mat('win',(.09,.10,.12),.4)
+    ms=[mat(f'bld{i}',c,.9,rnd=.12) for i,c in enumerate([(.36,.30,.24),(.42,.37,.31),(.29,.24,.20)])]; WN=mat('win',(1,.62,.28),1,emit=2.2 if night else 0) if night else mat('win',(.09,.10,.12),.4)
     G=mat('plain',(.12,.12,.075),1); mesh('plain',[(-9000,-14000,-9),(9000,-14000,-9),(9000,-250,-9),(-9000,-250,-9)],[(0,1,2,3)],None,G)
     mesh('garden',[(-500,-420,-.2),(500,-420,-.2),(500,-119,-.15),(-500,-119,-.15)],[(0,1,2,3)],None,G)
     Bs=[Boxes() for _ in ms]; W=Boxes(); k=0
@@ -199,8 +221,9 @@ def build_city(rg,night,mat,pines,cyps):
         k+=1
     for b,m in zip(Bs,ms): b.done('city',m)
     W.done('windows',WN)
-    for _ in range(900):
-        x,y=rg.uniform(-420,420),rg.uniform(-520,-215); h=rg.uniform(6,11); d=cyps[rg.integers(3)] if rg.random()<.3 else pines[rg.integers(6)]; inst(d,(x,y,-.6),h,rg.uniform(0,6))
+    T=Forest(rg)
+    for _ in range(620): T.add('cyp' if rg.random()<.25 else 'pine',(rg.uniform(-420,420),rg.uniform(-470,-190),-.6),rg.uniform(6,11))
+    T.done('garden_trees',LF,BK)
     RK=mat('rock',(.34,.28,.21),1); 
     def hill(cx,cy,rx,ry,h,flat,m,a=0,nr=26,na=72,pw=1.5,z0=-9):
         v=[];f=[]
@@ -271,5 +294,5 @@ def camera(loc,tgt,fov,W,H,focus=None,fstop=4,roll=0):
     if focus: c.dof.use_dof=True; c.dof.focus_distance=focus; c.dof.aperture_fstop=fstop
     return o
 def render(out,W,H,S,ev=0):
-    r=sc.render; r.engine='CYCLES'; y=sc.cycles; y.device='CPU'; y.samples=S; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.max_bounces=3; y.diffuse_bounces=2; y.glossy_bounces=1; y.use_adaptive_sampling=False; y.sample_clamp_indirect=4; y.sample_clamp_direct=0; y.use_light_tree=True; y.caustics_reflective=False
+    r=sc.render; r.engine='CYCLES'; y=sc.cycles; y.device='CPU'; y.samples=S; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.denoising_prefilter='FAST'; y.denoising_quality='BALANCED'; y.max_bounces=2; y.diffuse_bounces=2; y.glossy_bounces=1; y.use_adaptive_sampling=False; y.sample_clamp_indirect=4; y.sample_clamp_direct=0; y.use_light_tree=True; y.caustics_reflective=False
     r.resolution_x=W; r.resolution_y=H; r.threads_mode='AUTO'; r.use_persistent_data=True; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=ev; r.filepath=out; r.image_settings.file_format='PNG'; bpy.ops.render.render(write_still=True)

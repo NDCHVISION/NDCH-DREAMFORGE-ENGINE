@@ -53,3 +53,9 @@ for n,(s,st,lit,sh,disc) in S.items():
         r=np.random.default_rng(5); k=1500; yy=(r.random(k)**1.3*SH*.42).astype(int); xx=r.integers(0,SW,k); c[yy,xx]+= (r.random(k)**4*.9)[:,None]*(1-m[yy,xx])[:,None]
     cv2.imwrite(f'tex/sky_{n}.hdr',c[:,::-1,::-1].astype(np.float32))
     print(n,c.min(),c.max())
+# wood boards 4 m x 4 m
+g=np.ones((1024,1024,3))*np.array([.27,.175,.115]); gr=noise(1024,1024,1.5,14,31)
+for i in range(26):
+    a,b=int(i*1024/26),int((i+1)*1024/26); g[a:b]*=1+rng.normal(0,.13); g[a:b]*=(1+.16*np.roll(gr,rng.integers(0,1024),1)[a:b])[...,None]; g[a:a+2]*=.25
+    j=rng.integers(0,1024); g[a:b,j:j+2]*=.3
+save('wood',g**(.8))
