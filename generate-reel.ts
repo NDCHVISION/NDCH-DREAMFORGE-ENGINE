@@ -43,7 +43,7 @@
  * Node ≥ 18 + ffmpeg on PATH required.
  */
 
-import { writeFileSync, readFileSync, existsSync, appendFileSync, copyFileSync, renameSync } from 'node:fs';
+import { writeFileSync, readFileSync, existsSync, appendFileSync, copyFileSync, renameSync, mkdirSync } from 'node:fs';
 import { execSync, execFileSync, spawnSync }                                                 from 'node:child_process';
 import { randomUUID }                                               from 'node:crypto';
 import { tmpdir }                                                   from 'node:os';
@@ -93,7 +93,7 @@ import { planSegmentAnchors, buildAnchorFilter, conformClipFilter, leadsForTrans
 import { resolveClipSource, CLIP_SOURCE_MAX_SLOW } from './lib/clip-source.ts';
 import { loopLightFilter } from './lib/loop-light.ts';
 import { resolveClipGrade, clipGradeFilter } from './lib/clip-grade.ts';
-import { applyVoiceHolds } from './lib/voice-holds.ts';
+import { applyVoiceHolds, type VoiceHold } from './lib/voice-holds.ts';
 import { resolveTransitions, resolveTransitionKinds, clipLengthsWithTransitions, buildTransitionGraph } from './lib/transitions.ts';
 import { outputScaleFilter, parseLoudnormJson, loudnormApplyFilter, AMBIENCE_TRIM_FILTER, ambienceLoopFilter, SAFE_ZONE_MAX_WORDS_PER_CUE } from './lib/finish.ts';
 import { clearOfLastWord, endTitleAss, keepOnScreen } from './lib/end-title.ts';
@@ -1472,6 +1472,7 @@ async function main(): Promise<void> {
   const voice = await generateVoiceover();
   if (plan.voiceHolds?.length) console.log('  [1b] Voice holds');
   const { audioPath, wordTimings } = applyVoiceHolds(voice.audioPath, voice.wordTimings, plan.voiceHolds ?? [], TMP);
+  if (plan.voiceHolds?.length) writeHeldVoiceBack(audioPath, voice.wordTimings, plan.voiceHolds);
   const durationSecs = getMediaDuration(audioPath);
 
   const { videoPath, sceneTimeline, selectionOnly } = await generateVideo(durationSecs);
@@ -1546,4 +1547,25 @@ if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import
     console.error('   See logs above for the failing step.');
     process.exit(1);
   });
+}
+
+/**
+ * The music mix (scripts/analyze-reel-music.ts) and voice fit read /tmp/voiceover.mp3 and
+ * /tmp/voiceover_clean.mp3 after this script ends. Voice holds used to change only the copy this
+ * script merged, while the captions took the held timings, so every reel with holds and a music mix
+ * published the voice without its pauses and the captions fell behind at each hold (031 to 035,
+ * up to 2.5 s; docs/CAPTION_SYNC_AUDIT_2026-12-22.md). Both files now carry the holds.
+ */
+export function writeHeldVoiceBack(heldPath: string, rawTimings: WordTiming[], holds: VoiceHold[]): void {
+  const voiceMp3 = join(TMP, 'voiceover.mp3');
+  if (heldPath !== voiceMp3) {
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', heldPath, '-ar', '44100', '-b:a', '192k', voiceMp3]);
+  }
+  const clean = join(TMP, 'voiceover_clean.mp3');
+  if (!existsSync(clean)) return;
+  const dir = join(TMP, 'held-clean');
+  mkdirSync(dir, { recursive: true });
+  const held = applyVoiceHolds(clean, rawTimings, holds, dir);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', held.audioPath, '-ar', '44100', '-b:a', '192k', clean]);
+  console.log('         holds written back to voiceover.mp3 and voiceover_clean.mp3 (the music mix reads these)');
 }
