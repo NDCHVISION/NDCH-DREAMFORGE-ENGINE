@@ -10,6 +10,9 @@
  *   caption-copy  captions follow lib/copy-lint.ts                     (no em dashes, invisibles, banned phrases)
  *   caption-sync  no caption shows a word before a held pause ends      (no pause of 0.6 s or more inside one cue;
  *                 needs the spoken word timings, --words; Gemini review of 037 MAYBE render 10: 'maybe' 1.8 s early)
+ *                 and every cue starts within 0.3 s of its first spoken word, late or early
+ *                 (Astra trial, 2026-12-19: 031 SAME IRON captions trailed the voice by up to 2 s; an audit of
+ *                 engine 037 to 043 found the same drift in every reel, docs/CAPTION_SYNC_AUDIT_2026-12-22.md)
  *
  * The Express workflow runs it before the upload, like the loop seam check, so a reel that fails is
  * never released. From reel RELEASE_GATE_FROM (engine number) it blocks; earlier reels are reported only.
@@ -30,6 +33,7 @@ export const HOLD_CORR_BREAK = 0.5;
 export const STALL_MOTION_MAX = 1.0;
 export const STALL_MIN_SECS = 2;
 export const WAIVER_MIN_CHARS = 20;
+export const CAPTION_START_MAX_OFF_SECS = 0.3;
 
 export const CHECKS = ['hook-text', 'voice-gap', 'hold', 'stall', 'caption-copy', 'caption-sync'] as const;
 export type Check = (typeof CHECKS)[number];
@@ -93,7 +97,40 @@ export function captionSyncCheck(cues: Cue[], words: SpokenWord[] | undefined): 
       }
     }
   }
-  return { check: 'caption-sync', ok: problems.length === 0, detail: problems.length ? `${problems.length} word(s) shown before they are spoken` : 'every captioned word appears with its line', problems };
+  problems.push(...cueStartProblems(cues, words));
+  return { check: 'caption-sync', ok: problems.length === 0, detail: problems.length ? `${problems.length} caption timing problem(s)` : 'every cue starts with its first spoken word and no word shows before a pause ends', problems };
+}
+
+const tok = (w: string) => w.toLowerCase().replace(/[\u2019]/g, "'").replace(/[^a-z0-9']/g, '');
+
+/** Aligns caption words to spoken words (longest common subsequence) and checks each cue's start
+ *  against the moment its first word is spoken. A cue whose first word isn't matched is skipped. */
+export function cueStartProblems(cues: Cue[], words: SpokenWord[]): string[] {
+  const cap: { t: string; cue: number; pos: number }[] = [];
+  cues.forEach((c, ci) => c.text.split(/\s+/).map(tok).filter(Boolean).forEach((t, pos) => cap.push({ t, cue: ci, pos })));
+  const sp = words.map(w => ({ t: tok(w.word), start: w.startSeconds })).filter(w => w.t);
+  const n = cap.length, m = sp.length;
+  const L: number[][] = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) {
+    L[i][j] = cap[i].t === sp[j].t ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  }
+  const match = new Map<number, number>();
+  for (let i = 0, j = 0; i < n && j < m;) {
+    if (cap[i].t === sp[j].t) { match.set(i, j); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) i++;
+    else j++;
+  }
+  const problems: string[] = [];
+  cap.forEach((c, i) => {
+    if (c.pos !== 0 || !match.has(i)) return;
+    const cue = cues[c.cue];
+    const spoken = sp[match.get(i)!].start;
+    const off = cue.start - spoken;
+    if (Math.abs(off) > CAPTION_START_MAX_OFF_SECS) {
+      problems.push(`"${cue.text.replace(/\n/g, ' ')}" is on screen from ${f(cue.start)} but spoken from ${f(spoken)} (${f(Math.abs(off))} ${off > 0 ? 'late' : 'early'})`);
+    }
+  });
+  return problems;
 }
 
 export function corr(a: ArrayLike<number>, b: ArrayLike<number>): number {

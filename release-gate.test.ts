@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   HOLD_MAX_SECS, HOOK_TEXT_MAX_START_SECS, RELEASE_GATE_FROM, STALL_MIN_SECS, STALL_MOTION_MAX, VOICE_GAP_MAX_SECS,
-  captionSyncCheck, compositions, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, voiceGapCheck,
+  captionSyncCheck, compositions, cueStartProblems, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, voiceGapCheck,
 } from './lib/release-gate.ts';
 
 const SRT = `1
@@ -116,4 +116,32 @@ test('caption-sync flags a word held back behind a pause inside one cue (037 MAY
   ], words);
   assert.equal(good.ok, true);
   assert.equal(captionSyncCheck([], undefined).ok, true);
+});
+
+test('caption-sync flags a cue that starts late or early against its first spoken word (031 SAME IRON, Astra trial)', () => {
+  // Real timings from the posted 031 SAME IRON (engine 037): the captions trail the voice.
+  const words = [
+    { word: 'You', startSeconds: 36.36, endSeconds: 36.5 }, { word: 'are', startSeconds: 36.5, endSeconds: 36.62 },
+    { word: 'not', startSeconds: 36.62, endSeconds: 36.8 }, { word: 'the', startSeconds: 36.8, endSeconds: 36.9 },
+    { word: 'metal.', startSeconds: 36.9, endSeconds: 37.5 },
+    { word: 'You', startSeconds: 37.78, endSeconds: 37.9 }, { word: 'are', startSeconds: 37.9, endSeconds: 38.0 },
+    { word: 'the', startSeconds: 38.0, endSeconds: 38.1 }, { word: 'hand.', startSeconds: 38.1, endSeconds: 38.6 },
+  ];
+  const late = [
+    { start: 37.56, end: 38.82, text: 'You are not the metal.' },
+    { start: 39.21, end: 40.41, text: 'You are the hand.' },
+  ];
+  const problems = cueStartProblems(late, words);
+  assert.equal(problems.length, 2);
+  assert.match(problems[1], /You are the hand.*1\.43 s late|You are the hand.*late/);
+  assert.equal(captionSyncCheck(late, words).ok, false);
+  const onTime = [
+    { start: 36.36, end: 37.6, text: 'You are not the metal.' },
+    { start: 37.8, end: 38.9, text: 'You are the hand.' },
+  ];
+  assert.deepEqual(cueStartProblems(onTime, words), []);
+  assert.equal(captionSyncCheck(onTime, words).ok, true);
+  // A single word put up a second before it is spoken (037 MAYBE, cue 'maybe.') is early.
+  const early = cueStartProblems([{ start: 6.78, end: 8.42, text: 'maybe.' }], [{ word: 'maybe.', startSeconds: 7.75, endSeconds: 8.3 }]);
+  assert.match(early[0], /early/);
 });

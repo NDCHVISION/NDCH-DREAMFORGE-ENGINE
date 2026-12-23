@@ -92,3 +92,4 @@ until the gates pass. When Astra (or Codex) finds a fault in one stretch of 6 s 
 - 2026-12-19: plan written; Review guidelines added to `AGENTS.md` for Codex code review.
 - 2026-12-19: trial kit written (`docs/ASTRA_REVIEW_TRIAL_KIT.md`), with the decision rule fixed before results.
 - 2026-12-19: trial round 1 (3 of 5 reels). Astra found a real, published caption-to-voice lag in 031 SAME IRON that Gemini missed; provisional pass on criterion 1.
+- 2026-12-22: Astra's SAME IRON finding became a gate check: `caption-sync` now also tests each cue's start against its first spoken word (0.3 s). Audit of posted 031 to 037: `docs/CAPTION_SYNC_AUDIT_2026-12-22.md`.
