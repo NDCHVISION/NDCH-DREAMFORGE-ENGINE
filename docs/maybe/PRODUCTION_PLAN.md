@@ -132,6 +132,11 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
   - 0:45.5-0:46.9 loop, major: **rejected, not in the file.** The last frame is the bright opening composition (horse in the dust, farmer left, no vignette, no title); the end card has faded by 46.0 s and the loop seam measured 0.91. Gemini's 1 fps sampling missed the fade.
   - 0:43.0-0:46.9 ending, minor: **rejected, hub design.** The 2 s end card (`lib/end-card.ts`) follows the reel's planned tail.
 
+## Render 18 (2026-12-22): show the stallion when it is named
+
+- [x] Owner: go. Clip 2's three shots re-ordered in the preset (no new footage): the wide shot runs to "stallion" (11.4 s), the two horses close up carry "stallion from the steppe. The village said: good luck.", and the farmer's back takes "The farmer said: maybe." into the hard cut at 18 s, as the clip_transitions note already describes. Farmer shot slowed 3.5% to fill the slot. The trot under clip 2 is one continuous sound event, so it is untouched.
+- [ ] Render 18 (voice_only, presets only), release gate, then Gemini again.
+
 ## Cover and post kit (2026-12-22)
 
 - [x] Cover `assets/covers/037_MAYBE_vertical.png` (Architecture V2.0). One horseshoe on one nail, hung sideways: neither up (luck kept) nor down (luck lost), half in dawn, half in storm. Drawn in ChatGPT, project NDCH COVERS, chat "Create MAYBE Cover". Graded 9.4 there; its one score under 8.5 was the approximated emblem (8.4), so the drawn stamp was replaced with the official mark. Geometry check PASS.
