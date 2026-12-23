@@ -50,3 +50,8 @@ Bonwire, Ghana (Ashanti Region), the kente-weaving village (threads, festivals, 
 
 - ARTIFACT 017 · THE RECALL S6 (carousel): Sun, Feb 21, 7:00 AM CT.
 - ARTIFACT 018 · THE RECALL S6 MOTION (reel): Sun, Feb 28, 11:00 AM CT.
+
+## Production status
+
+- **Dec 23, 2026:** ten textless masters `art/01..10_*.png` (grades and fixes in `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/017_THE_RECALL_S6_slide_NN_*.png` and `_tiktok_916.jpg`; VO request staged in `reel/vo_request.json` (ElevenLabs, waits on the owner's yes).
+- Next: owner confirms this tale over the bible's; cover; VO; reel.
