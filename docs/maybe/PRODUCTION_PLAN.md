@@ -135,7 +135,12 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 ## Render 18 (2026-12-22): show the stallion when it is named
 
 - [x] Owner: go. Clip 2's three shots re-ordered in the preset (no new footage): the wide shot runs to "stallion" (11.4 s), the two horses close up carry "stallion from the steppe. The village said: good luck.", and the farmer's back takes "The farmer said: maybe." into the hard cut at 18 s, as the clip_transitions note already describes. Farmer shot slowed 3.5% to fill the slot. The trot under clip 2 is one continuous sound event, so it is untouched.
-- [ ] Render 18 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 18 (voice_only, presets only): express run 51243913223 FAILED the release gate on one check, hold. The stallion now shows when named (checked on frames at 11.5 to 13.5 s) and caption-sync, hook, voice gap, copy and stall all passed, but the wide shot over the wall and the horses close up share the same light layout (bright sky over dark ground), so the gate read them as one composition held 6.29 s (8.13 to 14.42 s, max 4.0). Not released.
+
+## Render 19 (2026-12-22): break the 6.3 s hold
+
+- [x] Clip 2 re-cut again from the same three shots, no new footage: wide 1.6 s, farmer's back 2.0 s, the two horses 3.4 s (on screen from about 11.5 s, so still under "stallion from the steppe"), farmer's back 1.6 s, then the rest of the wide (the farmer in frame with both horses) under "The farmer said: maybe." The farmer cuts are what reset the gate's composition clock. Measured with the gate's own `measureCompositions` on clip 1 + clip 2 + clip 3: longest 3.42 s. A punch-in on the horses (1.35x and 1.6x) was tried first and did not break the composition.
+- [ ] Render 19 (voice_only, presets only), release gate, then Gemini again.
 
 ## Cover and post kit (2026-12-22)
 

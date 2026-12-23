@@ -12,6 +12,8 @@ How each post goes out:
 
 Status: ☐ not scheduled · ☑ scheduled · ✅ live
 
+New releases go on X the same day as Instagram and take that day's slot; the backlog post booked there moves to the next free day. Scheduled on X so far (Dec 23, 2026): MOTICLIPS 002 GOLD IN THE CRACKS, Sat Dec 26, 11:00 AM CT (it takes row 7's slot), and MOTICLIPS 003 PULLED BACK, Sat Jan 2, 11:00 AM CT.
+
 | # | When (CT) | Post | Source video | Status |
 | --- | --- | --- | --- | --- |
 | 1 | Sun Dec 20, 11:00 AM | 031 SAME IRON | Short 4N5sl5R8450 | ☐ |

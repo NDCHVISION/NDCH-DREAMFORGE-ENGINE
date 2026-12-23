@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   HOLD_MAX_SECS, HOOK_TEXT_MAX_START_SECS, RELEASE_GATE_FROM, STALL_MIN_SECS, STALL_MOTION_MAX, VOICE_GAP_MAX_SECS,
-  captionSyncCheck, compositions, cueStartProblems, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, voiceGapCheck,
+  captionSyncCheck, compositions, cueStartProblems, corr, gateApplies, holdCheck, hookTextCheck, parseSrt, resolveWaivers, stallCheck, verdict, verifyReport, voiceGapCheck,
 } from './lib/release-gate.ts';
 
 const SRT = `1
@@ -144,4 +144,13 @@ test('caption-sync flags a cue that starts late or early against its first spoke
   // A single word put up a second before it is spoken (037 MAYBE, cue 'maybe.') is early.
   const early = cueStartProblems([{ start: 6.78, end: 8.42, text: 'maybe.' }], [{ word: 'maybe.', startSeconds: 7.75, endSeconds: 8.3 }]);
   assert.match(early[0], /early/);
+});
+
+test('a gate pass belongs to one exact file', () => {
+  assert.deepEqual(verifyReport({ status: 'pass', sha256: 'a' }, 'a'), []);
+  assert.match(verifyReport({ status: 'pass', sha256: 'a' }, 'b').join(), /not the one/);
+  assert.match(verifyReport({ status: 'pass' }, 'a').join(), /no sha256/);
+  assert.deepEqual(verifyReport({ status: 'report-only', sha256: 'a', results: [{ ok: true }] }, 'a'), []);
+  assert.match(verifyReport({ status: 'report-only', sha256: 'a', results: [{ ok: false }] }, 'a').join(), /not pass/);
+  assert.match(verifyReport({ status: 'fail', sha256: 'a' }, 'a').join(), /not pass/);
 });

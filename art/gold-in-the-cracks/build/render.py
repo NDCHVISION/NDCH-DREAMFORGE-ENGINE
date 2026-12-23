@@ -11,6 +11,7 @@ import os
 import sys, math, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+import pour
 
 W, H, FPS = 1080, 1920, 30
 HUB = os.environ.get('HUB', os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
@@ -92,7 +93,6 @@ P4 = crop916(f'{ART}/slides/04_the_mend_v3.png')
 G4 = gold_mask(P4); G4[int(0.70 * H):] = 0                      # seams only, not the cloth under the stand
 G4_GLOW = cv2.resize(cv2.GaussianBlur(cv2.resize(cv2.bitwise_and(P4, P4, mask=G4), (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 6), (W, H))
 K1 = load_clip('clip_01_break_take2.mp4')
-K3 = load_clip('clip_03_seam_take1.mp4')
 K5 = load_clip('clip_05_return_take1.mp4')
 
 # lantern light on 02: a warm wash from the upper left whose strength flickers
@@ -176,8 +176,7 @@ def shot(t):
         return f
     if t < C3:                                             # 03 THE SEAM
         u = t - C2
-        f = clip_frame(K3, u, 1.0, 0.15)
-        f = zoom(f, 1.0 + 0.13 * u / (C3 - C2), 0.5, 0.55)       # a steady push toward the pour, so the shot never sits still
+        f = pour.shot(u)                                       # the gold runs down the crack and fills it (pour.py)
         if u < 0.35: f = (f.astype(np.float32) * ease(u / 0.35)).astype(np.uint8); f = zoom(f, 1.06 - 0.06 * ease(u / 0.35), 0.5, 0.45)
         if C3 - t < 0.30:                                  # the gold catches fire with light
             q = 1 - (C3 - t) / 0.30; f = bloom(f, 2.5 * q, 120)

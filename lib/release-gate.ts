@@ -201,6 +201,16 @@ export function gateApplies(reelId: string): boolean {
   return Number.isFinite(n) && n >= RELEASE_GATE_FROM;
 }
 
+/** A pass belongs to one file: any re-encode, trim or re-cut after the gate needs the gate again. */
+export function verifyReport(report: { status?: unknown; sha256?: unknown; results?: { ok?: unknown }[] }, sha256: string): string[] {
+  const out: string[] = [];
+  if (typeof report.sha256 !== 'string') out.push('the report has no sha256 (made before fingerprints); run the gate again');
+  else if (report.sha256 !== sha256) out.push('this file is not the one the gate checked; run the gate on it');
+  const cleanReport = report.status === 'report-only' && !!report.results?.length && report.results.every((r) => r.ok === true);
+  if (report.status !== 'pass' && !cleanReport) out.push(`the gate's status is ${String(report.status)}, not pass`);
+  return out;
+}
+
 export type GateStatus = 'pass' | 'fail' | 'report-only';
 export function verdict(results: CheckResult[], waivers: Partial<Record<Check, string>>, applies: boolean): { status: GateStatus; results: CheckResult[] } {
   const rs = results.map((r) => (!r.ok && waivers[r.check] ? { ...r, waived: waivers[r.check] } : r));

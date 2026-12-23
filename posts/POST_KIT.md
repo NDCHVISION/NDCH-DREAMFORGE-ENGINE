@@ -2,9 +2,59 @@
 
 Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts -- --write`. Edit the JSON, not this file.
 
+## Don't forget X
+
+Every post also goes on X (@ndch_vision). These have dates on other platforms but no X post yet. Add `platforms.x.text` and `schedule.x`, then schedule it on X. How: `docs/X_PLAYBOOK.md`.
+
+- [ ] 027 · BEARING (scheduled): needs X copy and a date
+- [ ] 028 · RUN (scheduled): needs X copy and a date
+- [ ] 029 · PRESENCE (scheduled): needs X copy and a date
+- [ ] 030 · RECEPTION (scheduled): needs X copy and a date
+- [ ] 031 · SAME IRON (scheduled): needs X copy and a date
+- [ ] 032 · FREE FALL (scheduled): needs X copy and a date
+- [ ] 033 · HEARTWOOD (scheduled): needs X copy and a date
+- [ ] 034 · ANECHOIC (draft): needs X copy and a date
+- [ ] 035 · BACKWASH (draft): needs X copy and a date
+- [ ] 036 · SOUNDING (draft): needs X copy and a date
+- [ ] 037 · MAYBE (draft): needs X copy and a date
+- [ ] FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS (draft): needs X copy and a date
+- [ ] FREQ 004 · I TAKE CARE OF MYSELF (draft): needs X copy and a date
+- [ ] FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE (draft): needs X copy and a date
+- [ ] FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO (draft): needs X copy and a date
+- [ ] FREQ 008 · MY VOICE MATTERS (draft): needs X copy and a date
+- [ ] FREQ 009 · CONNECT WITH EASE (draft): needs X copy and a date
+- [ ] FREQ 010 · I LOVE THE SKIN I'M IN (draft): needs X copy and a date
+- [ ] FREQ 011 · ALWAYS IN CONTROL (draft): needs X copy and a date
+- [ ] REALMS 001 · ABUNDANCE (draft): needs X copy and a date
+- [ ] REALMS 002B · SOVEREIGN (draft): needs X copy and a date
+- [ ] REALMS 003 · INFINITE MIND (draft): needs X copy and a date
+- [ ] ARTIFACT 003 · RESONANCE (draft): needs X copy and a date
+- [ ] ARTIFACT 005 · ASCENT MOTION (draft): needs X copy and a date
+- [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
+- [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
+- [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
+- [ ] ARTIFACT 009 · THE RECALL S2 (draft): needs X copy and a date
+- [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
+- [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
+- [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
+- [ ] ARTIFACT 013 · ASCENT SECOND VERSION (draft): needs X copy and a date
+- [ ] ARTIFACT 014 · STRUCK (scheduled): needs X copy and a date
+- [ ] ARTIFACT 015 · GOLD IN THE CRACKS (draft): needs X copy and a date
+- [ ] ARTIFACT 017 · PULLED BACK (draft): needs X copy and a date
+- [ ] ARTIFACT 019 · FIRST ONE (draft): needs X copy and a date
+- [ ] ARTIFACT 020 · CUT TO FIT (draft): needs X copy and a date
+- [ ] ARTIFACT 021 · OUT OF STEP (draft): needs X copy and a date
+- [ ] ARTIFACT 022 · KEEL (draft): needs X copy and a date
+- [ ] ARTIFACT 023 · BY MORNING (draft): needs X copy and a date
+- [ ] ARTIFACT 024 · WHERE IT LANDED (draft): needs X copy and a date
+- [ ] ARTIFACT 025 · HAUL THE SUN (draft): needs X copy and a date
+- [ ] ARTIFACT 026 · HOLD THE CENTER (draft): needs X copy and a date
+- [ ] ARTIFACT 027 · DEAD ENDS (draft): needs X copy and a date
+- [ ] ARTIFACT 028 · EIGHT PEDALS (draft): needs X copy and a date
+
 ## Release calendar
 
-Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.
+Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn, X) and fix the JSON when they differ.
 
 | When | Platform | Post | Status |
 | --- | --- | --- | --- |
@@ -60,13 +110,14 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
-| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | draft |
-| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | draft |
-| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | draft |
+| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
+| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
+| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
+| Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
-| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | draft |
+| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -87,9 +138,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | scheduled |
-| Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | draft |
-| Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | draft |
-| Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | draft |
+| Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
+| Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
+| Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
+| Sat, Jan 2, 11:00 AM CT | X | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -110,7 +162,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
-| Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | draft |
+| Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
@@ -2416,7 +2468,7 @@ Spray blasts past the face of a man in his forties with warm brown skin and a gr
 
 Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Not ready: all five clips are done, still to do are the song pick, narration, final render, review and cover. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Still to do: Gemini review of the finished cut, the owner's OK, and the cover (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -2437,7 +2489,7 @@ Why: The world's largest cave passage. In 1990 a local man sheltering from a sto
 ```text
 Clarity doesn't come first. Movement does.
 
-You've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.
+You've been standing in the dark, waiting for a light to come on. It doesn't come that way.
 
 Some people cross caves with no light at all. They make a sound, and the walls answer.
 
@@ -2547,7 +2599,7 @@ Most plans wait for certainty that only shows up after the first move. Each step
 ### Alt text
 
 ```text
-In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.
+Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face, a warm light rises and dies. She stands small in a vast dark cavern, clicks her tongue, and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, small circles of light mark the path behind her. She walks toward a bright opening in the rock, then looks steadily at the camera. It ends on the title SOUNDING.
 ```
 
 ## 037 · MAYBE
@@ -3328,7 +3380,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · undefined: Tue, Dec 22, 7:15 AM CT
+Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · X: Tue, Dec 22, 7:15 AM CT
 
 Note: Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
@@ -3447,6 +3499,32 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 What's one thing you're putting first for yourself this week? Say it here. 👑
+```
+
+### X
+
+**Post text**
+
+```text
+I prioritize myself. 👑
+
+Putting yourself first is how you keep showing up for everyone else.
+
+NDCH FREQ 005. Headphones on: 9 Hz binaural. Full track on YouTube: search NDCH FREQ 005.
+
+#NDCH #NDCHFREQ #affirmations #selfworth
+```
+
+**Video**
+
+```text
+short (0:58; X allows up to 2:20 without Premium)
+```
+
+**First reply**
+
+```text
+What's one thing you're putting first for yourself this week? 👑
 ```
 
 ### Alt text
@@ -4967,9 +5045,9 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [STRUCK](#artifact-014--struck) | scheduled | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
 | ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
-| ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | draft | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
+| ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | scheduled | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
-| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | draft | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | scheduled | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
 | ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Sat, Jan 16, 11:00 AM CT | Giant's Causeway |
 | ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Tue, Jan 19, 11:00 AM CT | Sacsayhuamán |
 | ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Jan 22, 11:00 AM CT | Griffith Observatory |
@@ -6305,9 +6383,9 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 ## ARTIFACT 016 · PULLED BACK MOTION
 
-Status: draft · YouTube: Thu, Jan 7, 11:00 AM CT · Instagram: Sat, Jan 2, 11:00 AM CT · TikTok: Sat, Jan 2, 11:00 AM CT · Facebook: Sat, Jan 2, 11:00 AM CT
+Status: scheduled · YouTube: Thu, Jan 7, 11:00 AM CT · Instagram: Sat, Jan 2, 11:00 AM CT · TikTok: Sat, Jan 2, 11:00 AM CT · Facebook: Sat, Jan 2, 11:00 AM CT · X: Sat, Jan 2, 11:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v7: 20.6 s, art/pulled-back/. YouTube is Thu Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it. AI label on.
+Note: Scheduled Dec 22, 2026 (v7, 20.6 s, art/pulled-back/): Instagram, Facebook and X Sat Jan 2, 11:00 AM CT; YouTube Thu Jan 7, 11:00 AM CT, https://youtube.com/shorts/HFM0ENAUyGM (playlist NDCH MOTICLIPS). TikTok (@ndchvision) Sat Jan 2, 11:00 AM CT. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. YouTube is Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it.
 
 Covers: `assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg`
 
@@ -6400,6 +6478,26 @@ Sound on. No arrow ever flew without going backward first.
 ```
 
 **First comment**
+
+```text
+What pulled you back before it sent you forward? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+MOTICLIPS 003 | PULLED BACK 🏹
+
+It Only Looked Like Retreat.
+
+Sound on. No arrow ever flew without going backward first.
+
+#Stoicism #Discipline
+```
+
+**First reply**
 
 ```text
 What pulled you back before it sent you forward? 💪
@@ -6521,9 +6619,9 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 ## ARTIFACT 018 · GOLD IN THE CRACKS MOTION
 
-Status: draft · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT
+Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 002, v3: 19.6 s, art/gold-in-the-cracks/. YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on.
+Note: Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
@@ -6616,6 +6714,26 @@ Sound on. The break is not the part you cover. It is the part that holds.
 ```
 
 **First comment**
+
+```text
+What did you keep that cut you to carry? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+MOTICLIPS 002 | GOLD IN THE CRACKS 🪙
+
+Where You Broke Is Where the Gold Goes.
+
+Sound on. The break is not the part you cover. It is the part that holds.
+
+#Stoicism #Discipline
+```
+
+**First reply**
 
 ```text
 What did you keep that cut you to carry? 💪

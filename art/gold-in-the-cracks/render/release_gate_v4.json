@@ -1,6 +1,6 @@
 {
   "reelId": "MOTICLIPS_002",
-  "video": "/root/build/g/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_002_9x16_v3.mp4",
+  "video": "/root/build/g/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_002_9x16_v4.mp4",
   "status": "pass",
   "results": [
     {
@@ -30,7 +30,7 @@
     {
       "check": "hold",
       "ok": true,
-      "detail": "16 compositions, longest 3.43 s before the last line (max 4.00 s)",
+      "detail": "18 compositions, longest 3.43 s before the last line (max 4.00 s)",
       "problems": []
     },
     {
@@ -40,5 +40,5 @@
       "problems": []
     }
   ],
-  "checkedAt": "2026-12-23T03:19:13.517Z"
+  "checkedAt": "2026-12-23T05:17:50.034Z"
 }

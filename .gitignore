@@ -56,3 +56,4 @@ freq/circuit/keeper2_rough.png
 .claude/skills/cpp-3d-styles/upstream/
 .whisper-models/
 __pycache__/
+docs/nano-video/**/build/

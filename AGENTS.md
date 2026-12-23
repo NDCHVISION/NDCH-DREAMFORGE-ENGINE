@@ -16,6 +16,8 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 - **Before every PR:** run the `hub-verify` skill (`.claude/skills/hub-verify/SKILL.md`): `npm test`, `npm run typecheck`, `npm run lint`, the secrets grep, and the diff check. Paste its report in the PR.
 - **Never commit an MP4 or WAV over 50 MB.** Finished renders go on GitHub releases (e.g. `realms-<NNN>`).
 - **Never commit a key.** Secrets live in `.env` (git-ignored) and repo secrets. This repo is public.
+- **Keep a run record** for any piece that takes more than one session: `runs/<slug>.json` (`runs/README.md`). Read it before you start (`npm run record -- show <slug>`). Update it before you stop: what is confirmed and the proof, what was rejected and why, what is next.
+- **Look before you retry anything outside the repo** (a post, an upload, a schedule). Log it `submitted` before you press the button. If it fails or times out, check the platform first; `npm run record` refuses a second send until someone has looked.
 - **Mark steps done** in the plan you worked from, with the date and proof (commit, release tag, live link), in the same PR.
 - **Lessons become rules.** What a reel taught goes into `docs/LESSONS_*.md` and, if it should bind later work, into `DIRECTION.md` with a number and a test where possible.
 
@@ -34,7 +36,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | One broken beat in a finished cut (pickups, rule 41) | `docs/PICKUP_LANE.md`, `npm run pickup` |
 | Raw footage to a finished cut, free; how a cut compares with our best reels | `docs/FREE_EDIT.md`, `npm run edit`, `npm run style` |
 | The reasoning standard for any model writing a reel | `docs/AMEA_v2.md` (DIRECTION.md rule 34) |
-| Skills (Gemini review, hook-lab, cinetic, code-3d-inserts, cpp-3d-styles, and more) | `.claude/skills/` |
+| Skills (Gemini review, hook-lab, cinetic, code-3d-inserts, cpp-3d-styles, nano-video on trial, and more) | `.claude/skills/` |
 
 ## 4. Owner rules that apply everywhere
 
@@ -43,6 +45,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why.
 - **Renders:** H.264 1080p at 10 Mbps+ (or CRF 18 or lower), audio -14 ±1 LUFS, true peak -1 dBTP or lower. Reels open on the strongest moment from frame one and loop the last frame into the first.
 - **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
+- **Every post also goes on X** (@ndch_vision), the same day as Instagram. Don't forget it: the kit needs `platforms.x` and `schedule.x`, and `posts/POST_KIT.md` opens with a list of posts still missing X. See `docs/X_PLAYBOOK.md`.
 - **Every post** gets hashtags where the platform allows, a landmark location tag, and its first comment within a minute of going live. Clips say where the full version is on YouTube, with the link.
 - **Every cover and thumbnail carries the NDCH logo.** No exceptions, on every channel.
 - **Every video file uploaded to YouTube gets a descriptive file name** (e.g. `031_SAME_IRON_ndch_reel.mp4`), never an id or `final_v2.mp4`.
@@ -68,7 +71,8 @@ npm run typecheck
 npm run lint
 npm run copy:lint      # wording rules on post copy
 npm run posts -- 031   # pull up one reel's copy on every platform
-npm run release:gate   # final-file checks before a reel is released
+npm run release:gate   # final-file checks before a reel is released (--verify <report.json>: is this the file that passed?)
+npm run record -- show 038_TITLE   # where a piece stands, what was rejected, what went out
 npm run review:plan   # Gemini reviews the plan before anything is made (rule 42)
 npm run review:gemini  # Gemini watches and grades a render (rule 36)
 ```

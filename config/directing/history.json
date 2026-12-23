@@ -1,8 +1,8 @@
 {
-  "note": "Rule 43. How each reel was directed after its clips existed. 034 and 035 describe the v3 re-cuts; 036 is the planned direction from the motion test. Add a line when a reel's cut is final. Earlier reels were not directed this way.",
+  "note": "Rule 43. How each reel was directed after its clips existed. 034 and 035 describe the v3 re-cuts; 036 describes the full cut of 2026-12-23. Add a line when a reel's cut is final. Earlier reels were not directed this way.",
   "reels": [
     { "posting_number": "034", "title": "ANECHOIC", "signature": "heartbeat", "moves": ["step_in", "creep", "pulse", "snap_wide", "flicker"] },
     { "posting_number": "035", "title": "BACKWASH", "signature": "impact", "moves": ["step_in", "creep", "snap_wide"] },
-    { "posting_number": "036", "title": "SOUNDING", "signature": "echo_light", "moves": ["echo_light", "weight", "reveal", "creep", "drift"] }
+    { "posting_number": "036", "title": "SOUNDING", "signature": "echo_light", "moves": ["echo_light", "weight", "reveal", "creep"] }
   ]
 }
