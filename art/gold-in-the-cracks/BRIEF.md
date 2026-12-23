@@ -1,4 +1,6 @@
-# MOTICLIPS 003: GOLD IN THE CRACKS (brief)
+# MOTICLIPS 002: GOLD IN THE CRACKS (brief)
+
+Releases as 002 (owner, Dec 22, 2026); written as 003, so older notes below say 003.
 
 Cover title **GOLD IN THE CRACKS**; hook title (YouTube and captions) **Where You Broke Is Where the Gold Goes 🪙**. Opening and wave: see docs/moticlips/SERIES_PLAN.md. Made in parallel with 002 PULLED BACK (Dec 15, 2026).
 
@@ -108,3 +110,15 @@ Next: the reel build (02 and 04 as code depth moves, sound bed from the Suno lib
 | Build | `build/render.py` and `build/audio.py` (run from a folder with the three 30 fps clips, `music/gold-frame.mp3` from `suno-archive`, `vo/01..05.wav` from `vo-gitc`). |
 
 Still to do: owner review, cover (MOTICLIPS cover chat, with the NDCH logo uploaded by the owner), post kit, scheduling for Sat Jan 2, 11:00 AM CT.
+
+## Reel v2 (Dec 22, 2026), MOTICLIPS 002
+
+`render/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_002_9x16_v2.mp4`: 1080x1920, 30 fps, 19.6 s, H.264 17.6 Mbps, -13.9 LUFS, -1.5 dBTP. Release gate: every check passes.
+
+Changes from v1: first line on frame one (was 0.7 s); the walk is one bar shorter so the reel ends on the last line (v1 ran about 1.5 s past it, after a 3 s silence); the MEND line sits below the mask, not across its brow; the card carries 002.
+
+- [x] Reel v2, release gate, carousel slides with lines, post kits 014 and 015
+- [ ] Gemini review (rule 36)
+- [ ] Cover
+- [ ] Owner approval
+- [ ] Schedule: reel Sat Dec 26, 11:00 AM CT (YouTube Sun Dec 27, REALMS 001 cut3m holds Dec 26); carousel Tue Jan 5, 7:00 AM CT

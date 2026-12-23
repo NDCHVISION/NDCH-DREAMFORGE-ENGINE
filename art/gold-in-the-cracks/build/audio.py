@@ -1,7 +1,7 @@
-"""MOTICLIPS 003 audio: Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
+"""MOTICLIPS 002 audio (v2): Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
 Writes audio_raw.wav (48 kHz stereo); loudness is set afterwards with ffmpeg (-14 LUFS, -1.5 dBTP)."""
 import os, subprocess, numpy as np
-from render import HIT, C1, C2, C3, C4, C5, EMB, TOTAL, LINES
+from render import ART, B, HIT, C1, C2, C3, C4, C5, EMB, TOTAL, LINES
 
 SR = 48000
 N = int(TOTAL * SR)
@@ -26,7 +26,10 @@ def db(x): return 10 ** (x / 20)
 mix = np.zeros((N, 2), np.float32)
 
 # music bed
-mus = load('music/gold-frame.mp3', 71.54, TOTAL + 0.1)[:N]
+mus = np.zeros((N, 2), np.float32)                       # four beats (one bar) come out at the C4 bar line
+xf = int(0.03 * SR); m1 = load('music/gold-frame.mp3', 71.54, C4 + 0.03); m2 = load('music/gold-frame.mp3', 71.54 + C4 + 4 * B, TOTAL - C4 + 0.1)
+m1[-xf:] *= np.linspace(1, 0, xf)[:, None]; m2[:xf] *= np.linspace(0, 1, xf)[:, None]
+place(mus, m1, 0); place(mus, m2, C4)
 env = np.ones(N, np.float32)
 fade_out = int(0.5 * SR); env[-fade_out:] = np.linspace(1, 0, fade_out)            # loop seam
 # duck under each narrator line (-7 dB, 80 ms attack, 250 ms release)
@@ -64,7 +67,7 @@ def synth_shatter():
 
 
 def foley(name, fallback):
-    p = f'foley/{name}.wav'
+    p = f'{ART}/build/foley/{name}.wav'
     if os.path.exists(p): return load(p)
     return fallback() if fallback else None
 

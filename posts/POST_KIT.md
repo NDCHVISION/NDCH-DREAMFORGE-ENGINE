@@ -64,9 +64,13 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
+| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 014 · GOLD IN THE CRACKS MOTION | draft |
+| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 014 · GOLD IN THE CRACKS MOTION | draft |
+| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 014 · GOLD IN THE CRACKS MOTION | draft |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
+| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 014 · GOLD IN THE CRACKS MOTION | draft |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -83,6 +87,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
+| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | draft |
+| Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | draft |
+| Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | draft |
+| Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -91,6 +99,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Tue, Jan 5, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
+| Tue, Jan 5, 7:00 AM CT | Facebook | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
+| Tue, Jan 5, 7:00 AM CT | TikTok | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
 | Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
 | Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
@@ -114,6 +125,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Tue, Jan 12, 7:00 AM CT | Instagram | ARTIFACT 017 · PULLED BACK | draft |
+| Tue, Jan 12, 7:00 AM CT | Facebook | ARTIFACT 017 · PULLED BACK | draft |
+| Tue, Jan 12, 7:00 AM CT | TikTok | ARTIFACT 017 · PULLED BACK | draft |
 | Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -4911,6 +4925,10 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
+| ARTIFACT 014 | [GOLD IN THE CRACKS MOTION](#artifact-014--gold-in-the-cracks-motion) | draft | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
+| ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | draft | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
+| ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6014,4 +6032,436 @@ Which line are you carrying right now? 💪
 
 ```text
 A man carries a gold-veined black monolith up a stone staircase; ore is refined to a gold column over an ember basin; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch. Lines: Make the weight part of your strength. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
+```
+
+## ARTIFACT 014 · GOLD IN THE CRACKS MOTION
+
+Status: draft · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 002, v2: 19.6 s, art/gold-in-the-cracks/. YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on.
+
+Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
+
+Location tag: `Kinkaku-ji` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Kinkaku-ji` → `Golden Pavilion Kyoto` → `Kinkakuji Temple`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt in 1955, re-covered in 1987 with gold leaf five times thicker.
+
+### YouTube
+
+**Title**
+
+```text
+Where You Broke Is Where the Gold Goes 🪙 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Where You Broke Is Where the Gold Goes.
+
+Sound on. Everything breaks. Keep every piece, even the sharp ones. Don't hide the crack. Fill it.
+
+The break is not the part you cover. It is the part that holds.
+
+NDCH MOTICLIPS 002 | GOLD IN THE CRACKS
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What did you keep that cut you to carry? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 002 | GOLD IN THE CRACKS 🪙
+
+Where You Broke Is Where the Gold Goes.
+
+Sound on. The break is not the part you cover. It is the part that holds.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you keep that cut you to carry? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Where You Broke Is Where the Gold Goes. Sound on. The break is not the part you cover. It is the part that holds.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you keep that cut you to carry? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+GOLD IN THE CRACKS
+```
+
+**Description**
+
+```text
+Where You Broke Is Where the Gold Goes.
+
+Sound on. The break is not the part you cover. It is the part that holds.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you keep that cut you to carry? 💪
+```
+
+### Alt text
+
+```text
+A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.
+```
+
+## ARTIFACT 015 · GOLD IN THE CRACKS
+
+Status: draft · Instagram: Tue, Jan 5, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (014). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+
+Covers: `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
+
+Location tag: `Kinkaku-ji` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Kinkaku-ji` → `Golden Pavilion Kyoto` → `Kinkakuji Temple`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt in 1955, re-covered in 1987 with gold leaf five times thicker.
+
+### Instagram
+
+**Caption**
+
+```text
+The mask was one piece before it fell. It was never this strong.
+
+Five frames. Read them in order.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 002
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+Which frame are you in right now? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The mask was one piece before it fell. It was never this strong. Watch it move on YouTube: search NDCH MOTICLIPS 002
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+Which frame are you in right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+GOLD IN THE CRACKS
+```
+
+**Description**
+
+```text
+The mask was one piece before it fell. It was never this strong.
+
+Five frames. Read them in order.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 002
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Which frame are you in right now? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
+2. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_02_the_pieces_4x5.jpg`
+3. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_03_the_seam_4x5.jpg`
+4. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_04_the_mend_4x5.jpg`
+5. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_05_the_return_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_tiktok_916.jpg`
+2. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_02_the_pieces_tiktok_916.jpg`
+3. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_03_the_seam_tiktok_916.jpg`
+4. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_04_the_mend_tiktok_916.jpg`
+5. `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_05_the_return_tiktok_916.jpg`
+
+### Sound: GOLD IN THE CRACKS (the reel's own sound)
+
+From: 014 GOLD IN THE CRACKS MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.
+```
+
+## ARTIFACT 016 · PULLED BACK MOTION
+
+Status: draft · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Sat, Jan 2, 11:00 AM CT · TikTok: Sat, Jan 2, 11:00 AM CT · Facebook: Sat, Jan 2, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v2: 20.6 s, art/pulled-back/. YouTube is a day earlier because REALMS 001 hook is booked there on Jan 2 and THE RECALL S2 motion is planned for Jan 3. AI label on.
+
+Covers: `assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg`
+
+Location tag: `Battle Abbey` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Battle Abbey` → `1066 Battle of Hastings, Abbey and Battlefield` → `Battle, East Sussex`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Built on the field of Hastings, 1066, where retreats that drew the shield wall down the hill decided the day.
+
+### YouTube
+
+**Title**
+
+```text
+It Only Looked Like Retreat 🏹 #philosophy #motivation
+```
+
+**Description**
+
+```text
+It Only Looked Like Retreat.
+
+Sound on. Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim.
+
+No arrow ever flew without going backward first.
+
+NDCH MOTICLIPS 003 | PULLED BACK
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What pulled you back before it sent you forward? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 003 | PULLED BACK 🏹
+
+It Only Looked Like Retreat.
+
+Sound on. No arrow ever flew without going backward first.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What pulled you back before it sent you forward? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+It Only Looked Like Retreat. Sound on. No arrow ever flew without going backward first.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What pulled you back before it sent you forward? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+PULLED BACK
+```
+
+**Description**
+
+```text
+It Only Looked Like Retreat.
+
+Sound on. No arrow ever flew without going backward first.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What pulled you back before it sent you forward? 💪
+```
+
+### Alt text
+
+```text
+An archer on a storm ridge draws a black horn bow; the string rests against his face; he aims across a chasm at a gold sun-disc; he releases; the arrow stands in the cracked disc. Lines: Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim. It only looked like retreat.
+```
+
+## ARTIFACT 017 · PULLED BACK
+
+Status: draft · Instagram: Tue, Jan 12, 7:00 AM CT · Facebook: Tue, Jan 12, 7:00 AM CT · TikTok: Tue, Jan 12, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (016). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+
+Covers: `assets/artifacts/003_PULLED_BACK_slide_01_pull_4x5.jpg`
+
+Location tag: `Battle Abbey` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Battle Abbey` → `1066 Battle of Hastings, Abbey and Battlefield` → `Battle, East Sussex`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Built on the field of Hastings, 1066, where retreats that drew the shield wall down the hill decided the day.
+
+### Instagram
+
+**Caption**
+
+```text
+From the outside, the draw looks like losing ground.
+
+Five frames. Read them in order.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 003
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+Pull, hold, aim or release: which one are you in? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+From the outside, the draw looks like losing ground. Watch it move on YouTube: search NDCH MOTICLIPS 003
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+Pull, hold, aim or release: which one are you in? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+PULLED BACK
+```
+
+**Description**
+
+```text
+From the outside, the draw looks like losing ground.
+
+Five frames. Read them in order.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 003
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Pull, hold, aim or release: which one are you in? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/003_PULLED_BACK_slide_01_pull_4x5.jpg`
+2. `assets/artifacts/003_PULLED_BACK_slide_02_hold_4x5.jpg`
+3. `assets/artifacts/003_PULLED_BACK_slide_03_aim_4x5.jpg`
+4. `assets/artifacts/003_PULLED_BACK_slide_04_release_4x5.jpg`
+5. `assets/artifacts/003_PULLED_BACK_slide_05_mark_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/003_PULLED_BACK_slide_01_pull_tiktok_916.jpg`
+2. `assets/artifacts/003_PULLED_BACK_slide_02_hold_tiktok_916.jpg`
+3. `assets/artifacts/003_PULLED_BACK_slide_03_aim_tiktok_916.jpg`
+4. `assets/artifacts/003_PULLED_BACK_slide_04_release_tiktok_916.jpg`
+5. `assets/artifacts/003_PULLED_BACK_slide_05_mark_tiktok_916.jpg`
+
+### Sound: PULLED BACK (the reel's own sound)
+
+From: 016 PULLED BACK MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+An archer on a storm ridge draws a black horn bow; the string rests against his face; he aims across a chasm at a gold sun-disc; he releases; the arrow stands in the cracked disc. Lines: Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim. It only looked like retreat.
 ```
