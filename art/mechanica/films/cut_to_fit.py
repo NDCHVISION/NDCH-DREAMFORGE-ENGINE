@@ -148,11 +148,11 @@ def pose(K,f):
     for o in K.KEY.children_recursive: o.hide_render=s=='C'
     for o in K.DSET: o.hide_render=f<528
     K.JAW.hide_render=lock
-    d=cutv(f)[3]; on=(0 if f>=168 else 1)*(1 if (f<CUT0+8 or 90<f<CUT1+6) else .0); K.GL.location=(cutv(f)[1],-.5,cutv(f)[2]+.1); K.GL.data.energy=on*17*(1+.4*sin(f*2.7)+.25*sin(f*4.9)); K.setv('hot',on*5)
+    d=cutv(f)[3]; on=(0 if f>=168 else 1)*(1 if (f<CUT0+8 or 85<f<CUT1+6) else .0); K.GL.location=(cutv(f)[1],-.5,cutv(f)[2]+.1); K.GL.data.energy=on*17*(1+.4*sin(f*2.7)+.25*sin(f*4.9)); K.setv('hot',on*5)
     K.setv('shear',26*ss(HOME-2,HOME+10,f)*(1-.6*sm(HOME+16,HOME+60,f)) if f>=342 else 0); K.BK.data.energy=26000*ss(OPEN[0]-10,OPEN[1],f)
 def start(): return dict(p=np.zeros((0,3)),pp=np.zeros((0,3)),v=np.zeros((0,3)),l=np.zeros(0),T=np.zeros(0),r=np.random.default_rng(8))
 def step(st,f):
-    r=st['r']; c,x,z,d=cutv(f); on=f<CUT0+4 or 90<f<CUT1+2; st['pp']=st['p'].copy(); st['p']=st['p']+st['v']/30; st['v'][:,2]-=13/30; st['v']*=.985; st['l']=st['l']+1/30
+    r=st['r']; c,x,z,d=cutv(f); on=f<CUT0+4 or 85<f<CUT1+2; st['pp']=st['p'].copy(); st['p']=st['p']+st['v']/30; st['v'][:,2]-=13/30; st['v']*=.985; st['l']=st['l']+1/30
     b=st['p'][:,2]<-1.15; hit=b&(np.abs(st['p'][:,1])<.5)&(st['p'][:,0]>-1)&(st['p'][:,0]<10); st['v'][hit,2]=np.abs(st['v'][hit,2])*.4
     k=(st['l']<st['T'])&(st['p'][:,2]>-9)
     for q in ('p','pp','v','l','T'): st[q]=st[q][k]
@@ -169,7 +169,7 @@ def look(f,x):
 def air(f,x):
     s=x.s; st=x.st
     if s in 'AB':
-        x.fog(.010,hfall=0.,far=40,noise=0.,base=(.03,.016,.010)); c,X,z,d=cutv(f); on=f<CUT0+4 or 90<f<CUT1+2
+        x.fog(.010,hfall=0.,far=40,noise=0.,base=(.03,.016,.010)); c,X,z,d=cutv(f); on=f<CUT0+4 or 85<f<CUT1+2
         if on: x.glow((X,-.2,z),.35,np.array([.26,.090,.018])*(1+.3*sin(f*2.7)),cut=9)
         l=st['l']/st['T']; e=(1-l)**.7*(.35+1.3*(np.sin(np.arange(len(l))*7.7)**2)); col=np.stack([e*1.15,e*(.52-.30*l),e*(.17-.15*l)],1); x.dust(st['p'],st['pp'],col,.007+.006*(1-l),foc=x.c['foc'],ap=.055,bias=.06,mind=.2)
     elif s in 'CDEF':

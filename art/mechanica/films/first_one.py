@@ -36,7 +36,7 @@ def ang(k,f):
     return a
 if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y],'h',[round(h,2) for h in H])
 IMP=[(LAND,1.)]
-SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+16),('H',LAND+16,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
+SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
 CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+26,LAND+146,dict(y=1560)),
       (['Tip the','*first one.*'],LAND+186,868,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
@@ -106,7 +106,7 @@ def pose(K,f):
     s,a,b=shot(SHOTS,f); c=camera(f); d=float(np.linalg.norm(c['t']-c['p'])); fw=(c['t']-c['p'])/d; side=np.array([fw[1],-fw[0],0])
     # a key and a cool fill that travel with the camera, scaled to what it is looking at
     k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(30 if s=='G' else 26 if s in 'DAE' else 5 if s in 'HI' else 14)*d*d
-    K.SN.visible_glossy=s not in 'HI'
+    K.SN.visible_glossy=s not in 'FGHI'; [setattr(o,'hide_render',s not in 'HIJ') for o in K.GATE.children]
     q=c['t']-side*d*1.1*(1 if s in 'ACEHJ' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
 def start(): return dict(p=np.zeros((0,3),'f4'),v=np.zeros((0,3),'f4'),l=np.zeros(0,'f4'),s=np.zeros(0,'f4'),r=np.random.default_rng(3))
 def step(st,f):
@@ -122,7 +122,7 @@ def step(st,f):
         st['p']=np.vstack([st['p'],q[0].astype('f4')]); st['pp']=np.vstack([st.get('pp',st['p'][:0]),q[0].astype('f4')]); st['v']=np.vstack([st['v'],q[1].astype('f4')]); st['s']=np.r_[st['s'],q[2].astype('f4')]; st['l']=np.r_[st['l'],np.zeros(len(q[0]),'f4')]
 def cl_(f): return int(cl(f,0,N-1))
 def look(f,x):
-    fl=flash(f,IMP,7); d=dict(ex={'D':1.55,'C':1.3,'A':1.3,'G':1.35,'H':.60,'I':.62,'J':.74}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
+    fl=flash(f,IMP,7); d=dict(ex={'D':1.95,'C':1.3,'A':1.3,'G':1.35,'H':.60,'I':.62,'J':.74}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
     if f>=LAND and f<LAND+30: dd=(f-LAND)/30; cx,cy,_=x.proj((0,40,2)); d['lens']=(cx,cy,[.04+1.5*dd],[.02*exp(-dd*3)])
     return d
 def air(f,x):

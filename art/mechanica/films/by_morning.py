@@ -1,6 +1,6 @@
 """BY MORNING: a gold spider loses its web to a storm and spins it again before the sun. Every thread is computed."""
 from clock import *
-TITLE='BY MORNING'; ZSHARP='ADTGI'; BLEND=14; CYC=dict(trans=3,bounces=4)
+TITLE='BY MORNING'; ZSHARP='ADTGI'; ZSOFT=dict(B=2.5,C=2.5,E=2.5,F=2.5,H=2.5); SHUT=dict(E=.25,T=.3); BLEND=14; CYC=dict(trans=3,bounces=4)
 HZ=7.6; RW=5.15; NR=26; NJ=27; _r=np.random.default_rng(15)
 TH=np.sort((np.arange(NR)+_r.uniform(-.22,.22,NR))/NR*2*pi); KEEP=int(np.argmin(np.abs(TH-3.72)))   # KEEP: the one thread that holds
 RL=np.where(np.sin(TH)<-.37,np.minimum((HZ-.05)/np.maximum(-np.sin(TH),1e-3),5.62/np.maximum(np.abs(np.cos(TH)),1e-3)),6.24)
@@ -18,8 +18,8 @@ def gust(f): return (1-ss(70,170,f))*1.+ss(800,890,f)*.8 if f>=0 else 1.
 def rprog(f): return 0. if f<250 else cl((f-256)/76)*NR if f<340 else NR
 def sprog(f):
     if f<344: return 0. if f>60 else 1.
-    if f<398: return .0145*cl((f-338)/60)
-    if f<462: return .0145+.8455*(cl((f-398)/64))**.9
+    if f<398: return .0062*cl((f-338)/60)
+    if f<462: return .0062+.8538*(cl((f-398)/64))**.9
     if f<552: return .86+.0058*cl((f-462)/90)
     return 1.
 NS_=NR*NJ
@@ -77,7 +77,7 @@ def track(f):
     if f<552:
         q=sprog(f)*NS_; j=int(q)//NR; i=int(q)%NR; u=q-int(q); r=RW*(1-.86*(q/NR)/NJ); a0=TH[i]; a1=TH[(i+1)%NR]+(2*pi if i==NR-1 else 0); a=a0+(a1-a0)*u; r-=.62; return np.r_[cos(a)*r,HZ+sin(a)*r,a+pi/2-.35]
     return np.r_[0.,HZ,pi/2]
-def period(f): return 15. if f<340 else 9. if f<398 else 1e9 if f<462 else 22. if f<552 else 40.
+def period(f): return 15. if f<340 else 13. if f<398 else 1e9 if f<462 else 22. if f<552 else 40.
 def basis(f):
     x,z,h=track(f); y=float(sway(np.array([[x,0.,z]]),f)[0,1]); lift=.27+.02*sin(f*.13); fw=np.array([cos(h),0,sin(h)]); up=np.array([0,-1.,0]); sd=np.cross(fw,up); return np.array([x,y-lift*SC,z]),fw,sd,up
 def foot(i,side,f):
