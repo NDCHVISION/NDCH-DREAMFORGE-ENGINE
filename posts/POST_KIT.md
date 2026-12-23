@@ -2088,7 +2088,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT
 
-Note: USE THE RE-CUT (2026-12-22): 034_ANECHOIC_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 034_ANECHOIC_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2222,7 +2222,7 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT
 
-Note: USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
