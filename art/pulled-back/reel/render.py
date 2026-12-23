@@ -1,4 +1,7 @@
-"""MOTICLIPS 003 PULLED BACK, v2 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
+"""MOTICLIPS 003 PULLED BACK, v3 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
+
+v3: the string runs in front of his face to his fingers, with the arrow nocked on it, in 01, 03 and 04
+(strings.py; v1 and v2 had it behind his head).
 
 Changes from v1: the first line is on screen from frame one; PULL and HOLD are one bar and five beats, so
 the voice never drops out for long before the release; the breath in HOLD is matted out properly (v1 left a
@@ -15,6 +18,7 @@ import subprocess
 import sys
 
 import cv2
+import strings
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -51,7 +55,7 @@ def load_plate(p):
     return sharpen(cv2.resize(im, (round(im.shape[1] * s), H), interpolation=cv2.INTER_LANCZOS4), 0.3)
 
 
-P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v3', 'pick_02_hold_v2', 'pick_03_aim_v2', 'pick_05_mark_v1'))
+P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v4', 'pick_02_hold_v2', 'pick_03_aim_v3', 'pick_05_mark_v1'))
 
 # 02: matte the breath out (it read as smoke). Everything right of his face and above the arrow goes to the
 # plate's own navy; the bowstring is kept; haze lying over the edge of his beard is pulled down to its shadow tone.
@@ -94,6 +98,12 @@ while True:
     x0 = (f.shape[1] - W) // 2
     CF.append(sharpen(f[:, x0:x0 + W], 0.45, 1.6))
 CLIP_FPS = 16.0
+LOOSE = 32                                                  # first clip frame with the arrow away
+for _i in range(LOOSE):                                     # the clip was made from 01 v3: put the string in his hand here too
+    _dx = -2.0 * min(1.0, _i / 14)                          # he drifts 2 px left over the first second (tracked)
+    CF[_i] = strings.fix_pull(CF[_i], lambda p, d=_dx: (1.01 * p[0] - 106 + d, 1.01 * p[1] - 6.4), 1.01, 0.7)
+for _pts in (strings.OLD_SKY, strings.OLD_FACE, [(604, 697), (628, 697)]):       # scraps the clip leaves by his face as it goes
+    CF[LOOSE] = strings.erase(CF[LOOSE], [(1.01 * a - 108, 1.01 * b - 6.4) for a, b in _pts], 7 if _pts is not strings.OLD_FACE else 3)
 
 # ---------- rain ----------
 def rain_layer(seed, n, length, alpha):
@@ -377,6 +387,7 @@ def s3(t):                                     # AIM: rack focus to the disc
 def s4(t):                                     # RELEASE (the Wan shot)
     tc = (t - S4) * CLIP_FPS
     i = int(tc); fr = tc - i
+    if i == LOOSE - 1: fr = 0.0                                       # the release is a snap, not a blend
     a, b = CF[min(i, len(CF) - 1)], CF[min(i + 1, len(CF) - 1)]
     img = cv2.addWeighted(a, 1 - fr, b, fr, 0)
     sx, sy = shake(t, REL, 14)

@@ -15,9 +15,9 @@ S=[('002_GOLD_IN_THE_CRACKS',i+1,n,rd(G+f),t,*a) for i,(n,f,t,a) in enumerate([
  ('the_mend','04_the_mend_v3.png','Stronger at the seams now.',(.5,.40,.885,.735)),
  ('the_return','05_the_return_v4.png','Where you broke\nis where the gold goes.',(.5,.35,.86,.80))])]
 S+=[('003_PULLED_BACK',i+1,n,im,t,*a) for i,(n,im,t,a) in enumerate([
- ('pull',rd(P+'pick_01_pull_v3.png'),'Let it pull you back.',(.5,.4,.09,.14)),
+ ('pull',rd(P+'pick_01_pull_v4.png'),'Let it pull you back.',(.5,.4,.09,.14)),
  ('hold',R.P2,'Hold it where it hurts.',(.45,.5,.09,.14)),
- ('aim',rd(P+'pick_03_aim_v2.png'),'One point.\nEverything else is weather.',(.5,.4,.10,.14)),
+ ('aim',rd(P+'pick_03_aim_v3.png'),'One point.\nEverything else is weather.',(.5,.4,.10,.14)),
  ('release',R.CF[36] if len(R.CF)>36 else R.CF[-8],'Let go of everything\nbut the aim.',(.5,.4,.10,.14)),
  ('mark',rd(P+'pick_05_mark_v1.png'),'It only looked like retreat.',(.62,.4,.09,.14))])]
 def make(im,W,H,cx,cy,ly,txt):

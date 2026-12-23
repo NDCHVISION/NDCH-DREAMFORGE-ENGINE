@@ -70,3 +70,7 @@ Lines are working drafts; each is rewritten and measured against 001 when its br
 5. Sound: bed from the Suno library (an unused take), foley, house narrator VO.
 6. QA: framing pass, contact sheet, loudness, loop seam, CRF 18 or better.
 7. Cover in the fixed chat, post kit in `posts/artifacts/`, schedule as early as each platform allows (see `posts/README.md`).
+
+## Blender for later MOTICLIPS (owner's idea, Dec 22, 2026)
+
+Blender is free and already made `art/resonance-blender/`. Consider it first where an object has to behave correctly from shot to shot: bows and strings, ropes, masks, blades, terrain. Keep generated stills for photoreal people. Candidate to weigh next: 004 HUNGER WAITS.

@@ -13,3 +13,5 @@ Chosen Dec 14, 2026 over the backlit-silhouette and hybrid fixes, after the Dec 
 | 05 MARK | Disc plates from Dec 9 (`free-pulled-back-qwen-3`), with the arrow composited in code. | |
 
 Free-lane releases: `free-pulled-back-pose-1`, `-2`, `-3` (results.json in each).
+
+**Dec 22: bowstring fix.** The reel now uses `pick_01_pull_v4.png` (from v3) and `pick_03_aim_v3.png` (from v2): the string runs in front of his face to his fingers and the arrow is nocked on it. Made by `../reel/strings.py`.
