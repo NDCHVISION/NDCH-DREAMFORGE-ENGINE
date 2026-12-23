@@ -37,7 +37,7 @@ Native windows (the scheduler's own date picker is the final word; check it, and
 | YouTube Studio | no practical limit | upload as Private with a publish time |
 | Meta Business Suite (Instagram, Facebook) | about 29 days for reels; Instagram's own app allows longer (sources disagree: 30 to 75 days) | |
 | X (x.com composer, calendar icon) | took a date 10 days out on Dec 22, 2026; limit not checked | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
-| TikTok Studio (desktop web) | 10 days (some 2026 accounts report 30) | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
+| TikTok Studio (desktop web) | 10 days (seen on our account Dec 23, 2026: Jan 2 was the last open day). Check the avatar first: it can be signed in as NDCH Golden Studios | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
 
 ## House format
 
