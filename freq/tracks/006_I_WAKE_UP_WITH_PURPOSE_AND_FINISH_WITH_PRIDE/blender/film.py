@@ -88,20 +88,23 @@ LL=math.pi*11.05
 Dn=[lapc('run',LL+14,4.1,-.9,.36,0,0,1.10,56),lapc('run',LL+34,.6,3.4,1.0,.4,0,.98,46,da=-.5),lapc('run',LL+70,1.5,4.2,6.2,.3,0,.6,44,da=-2.5),lapc('run',-34,-3.6,.8,.5,6,0,1.5,58),
     lapc('run',LL-16,3.0,1.3,.18,.0,0,.55,50,f=4),lapc('run',12,2.4,-3.2,2.2,0,0,1.0,50,da=-1.2),lapc('run',LL+6,-3.4,-1.5,2.4,3.2,-.35,.9,54,du=-1.2),lapc('run',LL+22,2.9,.55,1.15,0,0,1.28,42,da=.6)]
 AY=-6.5
-def climb(t,t0,row0,rate=4.):  # sprint the aisle: one row (two half steps) per eighth note, every foot planted on its own tread
-    n=(t-t0)*rate; h=CAST.get('sprint'); rad=lambda r:w.R1+(r+.5)*w.RUN; tz=lambda r:w.Z1+(r+1)*w.RISE
-    x=rad(row0+n)-.20; z=tz(row0+n)-.17; CAST.pose('sprint',(n/2+PH)%1,(x,AY,z),D(90)); h.e.location.z=z; bpy.context.view_layer.update(); ax(h,'Spine',10); ax(h,'Neck',-8)
+def climb(t,t0,row0,rate=2.):  # stair drill: one half step (19 cm) per eighth note, one row a beat, every foot on its own tread
+    n=(t-t0)*rate*2; CAST.get('stairs'); h0=2*row0
+    fx=lambda k:w.R1+(k//2)*w.RUN+(.10 if k%2==0 else .45); fz=lambda k:w.Z1+(k//2+1)*w.RISE+(0 if k%2==0 else w.RISE/2)
+    k0=math.floor(n); q=n-k0; e=S(0,1,q); gx=mix(fx(h0+k0),fx(h0+k0+1),q); gz=mix(fz(h0+k0),fz(h0+k0+1),q)
+    h=CAST.pose('stairs',(n/2+PH)%1,(0,AY,0),D(90)); ax(h,'Spine',7); ax(h,'Neck',-7)
+    hp=hd(h,'Hips'); T0=V((gx+.03,AY,gz+.905+.018*math.sin(2*math.pi*q))); h.e.location=h.e.location+(T0-hp); bpy.context.view_layer.update()
     for i,s in enumerate(('Left','Right')):
-        k=math.floor((n-i)/2)*2+i; q=(n-i)/2-math.floor((n-i)/2); st_=.46; a=V((rad(row0+k)-.25,AY+(.085 if s=='Left' else -.085),tz(row0+k)+.115)); b=V((rad(row0+k+2)-.25,a.y,tz(row0+k+2)+.115)); f0=flat(h,s) if s in FLAT else FLAT[s]
-        if q<st_: T=a; pt=26*S(.55,1,q/st_); T=T+V((0,0,.055*S(.55,1,q/st_)))
-        else: e=(q-st_)/(1-st_); m=S(0,1,e); T=a.lerp(b,m)+V((-.10*math.sin(math.pi*e),0,.055*(1-m)+.24*math.sin(math.pi*e)**1.1)); pt=mix(34,-4,S(0,.8,e))
-        leg(h,s,T,pt,f0)
-    return V((x,AY,z))
-PH=.0
-def E1(t,u): p=climb(t,66,5); q=w.seat(26); cam((q[0]+.4,AY-1.5,q[1]+2.2),p+V((.2,0,1.0)),36,None,8)
-def E2(t,u): p=climb(t,70,5); cam(p+V((-.6,-4.1,1.9)),p+V((.25,0,.95)),48)
-def E3(t,u): p=climb(t,74,1); cam(p+V((-2.7,.9,.55)),p+V((1.0,0,1.35)),54,2.9,4)
-def E4(t,u): p=climb(t,78,1); cam(p+V((2.9,-1.0,3.0)),p+V((0,0,1.05)),46,None,4)
+        k=math.floor((n-i)/2)*2+i; z=(n-i)/2-math.floor((n-i)/2); st_=.54; y=AY+(.09 if s=='Left' else -.09); a=V((fx(h0+k),y,fz(h0+k)+.115)); b=V((fx(h0+k+2),y,fz(h0+k+2)+.115))
+        if z<st_: r=S(.5,1,z/st_); T=a+V((.02*r,0,.06*r)); pt=30*r
+        else: m=(z-st_)/(1-st_); g=S(0,1,m); T=(a+V((.02,0,.06))).lerp(b,g); T.z+=.19*math.sin(math.pi*m)+.06*(1-m)*m*2; T.x-=.07*math.sin(math.pi*m); pt=mix(30,-3,S(0,.75,m))
+        leg(h,s,T,pt,FLAT[s])
+    return V((gx+.06,AY,gz))
+PH=.19
+def E1(t,u): p=climb(t,66,11); q=w.seat(26); cam((q[0]+.4,AY-1.5,q[1]+2.2),p+V((.2,0,1.0)),36,None,8)
+def E2(t,u): p=climb(t,70,6); cam(p+V((-.5,-3.4+.4*u,1.55)),p+V((.2,0,.98)),46)
+def E3(t,u): p=climb(t,74,4); cam(p+V((-2.7,.9,.55)),p+V((1.0,0,1.35)),54,2.9,4)
+def E4(t,u): p=climb(t,78,6); cam(p+V((2.9,-1.0,3.0)),p+V((0,0,1.05)),46,None,4)
 def F1(t,u): p,f,r=run(t,82,LL+4,'sprint'); cam(rel(V((11.05,C-34,0)),f,r,16,.4,.9),p+V((0,0,1.0)),mix(15,11,u),None,8)
 def F2(t,u): CAST.pose('box_idle',t/2.0,(0,12,0),D(20)); a=D(-62+58*u); cam((3.2*math.sin(a+D(20)),12-3.2*math.cos(a+D(20)),1.05),(0,12,1.22),42,None,4)
 def F3(t,u): p,f,r=run(t,90,-60,'sprint'); cam(rel(p,f,r,.9-1.2*u,3.6,.8),rel(p,f,r,.3,0,.95),44)
@@ -148,6 +151,32 @@ add('J1',142,146,'gold',J1,-.1)
 for i,g in enumerate(Ks): add(f'K{i+1}',146+2*i,148+2*i,'night',(lambda g,t0:lambda t,u:g(t,u,t0))(g,146+2*i),.35,'night')
 add('K8',160,162,'night',K8,.35,'night'); add('L1',162,166,'night',L1,.35,'night'); add('L2',166,172,'night',L2,.35,'night'); add('L3',172,178,'night',L3,.35,'night')
 add('M1',178,188,'tunnel',M1,.4,'night'); add('N1',188,194.4,'room',N1,.7,'night')
+MAIN=[b+s for s in('Left','Right') for b in()]
+def blur(fn,t,u,du,dt,shut=.38):
+    sc=w.sc; r=sc.render; r.use_motion_blur=True; r.motion_blur_shutter=shut; F=100
+    st=[]
+    for k in(-1,1):
+        fn(t+k*dt*shut/2,min(1,max(0,u+k*du*shut/2))); h=CAST.h[next(c for c,x in CAST.h.items() if not x.ms[0].hide_render)]; B=[b for b in h.arm.pose.bones if '.' not in b.name and not any(q in b.name for q in('Thumb','Index','Middle','Ring','Pinky','_End'))]
+        st.append(([b.matrix_basis.copy() for b in B],h.e.location.copy(),h.e.rotation_euler.copy(),CAM.location.copy(),CAM.rotation_euler.copy()))
+    for k,(M,l,e,cl,ce) in zip((-1,1),st):
+        f=F+k*shut/2
+        for b,m in zip(B,M): b.matrix_basis=m; [b.keyframe_insert(p,frame=f) for p in(('location','rotation_quaternion') if b.name.endswith('Hips') else ('rotation_quaternion',))]
+        h.e.location=l; h.e.rotation_euler=e; ce.make_compatible(st[0][4]); CAM.location=cl; CAM.rotation_euler=ce
+        for o in(h.e,CAM): o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_euler',frame=f)
+    for o in(h.arm,h.e,CAM):
+        for c in curves(o): 
+            for p in c.keyframe_points: p.interpolation='LINEAR'
+    sc.frame_set(F)
+    def clear():
+        for o in(h.arm,h.e,CAM):
+            ac=o.animation_data.action if o.animation_data else None; o.animation_data and setattr(o.animation_data,'action',None)
+            if ac: bpy.data.actions.remove(ac)
+        r.use_motion_blur=False
+    return clear
+def curves(o):
+    ac=o.animation_data.action
+    if hasattr(ac,'fcurves'): return list(ac.fcurves)
+    return [c for l in ac.layers for s_ in l.strips for b in s_.channelbags for c in b.fcurves]
 if __name__=='__main__':
     # film.py <world> <WxH> <spp> <fps> <outdir> [shot,shot] [mid]
     wd,sz,spp,fps,out=sys.argv[1:6]; W,H=map(int,sz.split('x')); spp=int(spp); fps=float(fps); only=sys.argv[6].split(',') if len(sys.argv)>6 and sys.argv[6]!='-' else None; mid=len(sys.argv)>7
@@ -164,5 +193,9 @@ if __name__=='__main__':
             p=f'{out}/{nm}.png'
             if os.path.exists(p): continue
             if RING: RING.hide_render=True
-            s['fn'](t,(t-s['a'])/(s['b']-s['a'])); w.render(p,W,H,spp,s['ev']); n+=1
+            u=(t-s['a'])/(s['b']-s['a']); done=None
+            if os.environ.get('BLUR'): done=blur(s['fn'],t,u,1/24/(s['b']-s['a']),1/24)
+            else: s['fn'](t,u)
+            w.render(p,W,H,spp,s['ev']); n+=1
+            if done: done()
         print('SHOT',s['n'],n,round(time.time()-t0),flush=True)

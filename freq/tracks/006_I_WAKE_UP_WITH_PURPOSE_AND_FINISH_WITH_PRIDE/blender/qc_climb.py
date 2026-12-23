@@ -9,7 +9,7 @@ def ground(x,y):
         if abs(y-AY)<=.55 and r-.35<=x<=r+.01: best=max(best,z-w.RISE/2)
     return best
 for k in range(24*4):
-    t=66+k/24; climb(t,66,5); h=CAST.get('sprint'); cur=[]
+    t=66+k/24; climb(t,66,5); h=CAST.get('stairs'); cur=[]
     for s in('Left','Right'):
         for b in('ToeBase','Foot'):
             q=hd(h,s+b); g=ground(q.x,q.y); d=q.z-(.02 if b=='ToeBase' else .10)-g; gap.append(d); n+=1

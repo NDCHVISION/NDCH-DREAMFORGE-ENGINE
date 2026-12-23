@@ -264,19 +264,35 @@ def build_city(rg,night,mat,LF,BK):
             for q in(-60,0,60):
                 l=bpy.data.lights.new('ac','SPOT'); l.energy=2.6e6; l.color=(1,.70,.36); l.spot_size=1.5; l.shadow_soft_size=3; o=bpy.data.objects.new('ac',l); p=P(q,s*150); o.location=(*p,30); t=P(q*.6,0); o.rotation_euler=(Vector((*t,86))-Vector((*p,30))).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o)
 # ---------------------------------------------------------------- hero
-def ink():
-    K=bpy.data.materials.new('ink'); K.use_nodes=True; nt=K.node_tree; b=nt.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.006,.0055,.006,1); b.inputs['Roughness'].default_value=.58; b.inputs['Specular IOR Level'].default_value=.35
-    lw=nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.18; pw=nt.nodes.new('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.6; mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=2.6
-    nt.links.new(lw.outputs['Facing'],pw.inputs[0]); nt.links.new(pw.outputs[0],mu.inputs[0]); nt.links.new(mu.outputs[0],b.inputs['Emission Strength']); b.inputs['Emission Color'].default_value=(1,.56,.14,1); K.cycles.emission_sampling='NONE'; return K
+def ink(part='',col=None,nrm=None):
+    K=bpy.data.materials.new('ink_'+part); K.use_nodes=True; nt=K.node_tree; N=nt.nodes.new; L=nt.links.new; b=nt.nodes['Principled BSDF']; skin=part in('Body','Hair','Eyelashes'); b.inputs['Base Color'].default_value=(.006,.0055,.006,1)
+    b.inputs['Roughness'].default_value=.50 if skin else .74 if part!='Sneakers' else .5; b.inputs['Specular IOR Level'].default_value=.45 if skin else .25
+    if not skin: b.inputs['Sheen Weight'].default_value=.22; b.inputs['Sheen Tint'].default_value=(1,.72,.42,1); b.inputs['Sheen Roughness'].default_value=.45
+    if col:  # the real texture, taken down to near-black so the silhouette holds
+        t=N('ShaderNodeTexImage'); t.image=col; m=N('ShaderNodeMix'); m.data_type='RGBA'; m.blend_type='MULTIPLY'; m.inputs[0].default_value=1; k=.24 if skin else .11 if part!='Sneakers' else .30; m.inputs[7].default_value=(k,k*.97,k*.95,1); L(t.outputs[0],m.inputs[6]); L(m.outputs[2],b.inputs['Base Color'])
+    lw=N('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.18
+    if nrm:
+        t=N('ShaderNodeTexImage'); t.image=nrm; nrm.colorspace_settings.name='Non-Color'; n=N('ShaderNodeNormalMap'); n.inputs[0].default_value=1.5 if not skin else 1.0; L(t.outputs[0],n.inputs[1]); out=n.outputs[0]
+        if part=='Body':  # pores
+            tc=N('ShaderNodeUVMap'); w1=N('ShaderNodeTexNoise'); w1.inputs['Scale'].default_value=620; w1.inputs['Detail'].default_value=2; L(tc.outputs[0],w1.inputs['Vector']); q=N('ShaderNodeBump'); q.inputs['Strength'].default_value=.30; q.inputs['Distance'].default_value=.0016; L(w1.outputs[0],q.inputs['Height']); L(out,q.inputs['Normal']); out=q.outputs[0]
+        if part in('Hoody','Pants'):  # knit weave, seen only in close shots
+            tc=N('ShaderNodeUVMap'); w1=N('ShaderNodeTexNoise'); w1.inputs['Scale'].default_value=420; w1.inputs['Detail'].default_value=1; L(tc.outputs[0],w1.inputs['Vector']); q=N('ShaderNodeBump'); q.inputs['Strength'].default_value=.22; q.inputs['Distance'].default_value=.002; L(w1.outputs[0],q.inputs['Height']); L(out,q.inputs['Normal']); out=q.outputs[0]
+        L(out,b.inputs['Normal'])
+    pw=N('ShaderNodeMath'); pw.operation='POWER'; pw.inputs[1].default_value=2.9; mu=N('ShaderNodeMath'); mu.operation='MULTIPLY'; mu.inputs[1].default_value=2.4
+    L(lw.outputs['Facing'],pw.inputs[0]); L(pw.outputs[0],mu.inputs[0]); ra=N('ShaderNodeAttribute'); ra.attribute_name='rim'; m2=N('ShaderNodeMath'); m2.operation='MULTIPLY'; L(mu.outputs[0],m2.inputs[0]); L(ra.outputs['Fac'],m2.inputs[1]); L(m2.outputs[0],b.inputs['Emission Strength']); b.inputs['Emission Color'].default_value=(1,.56,.14,1); K.cycles.emission_sampling='NONE'; return K
 class Hero:
     def __init__(s,clip,glb):
         old=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f'{glb}/david_{clip}.glb'); new=[o for o in bpy.data.objects if o not in old]
         s.ms=[o for o in new if o.type=='MESH' and o.find_armature()]; s.arm=s.ms[0].find_armature()
         for o in new:
             if o.type=='MESH' and o not in s.ms: o.hide_render=True
-        K=ink()
         for o in s.ms:
-            o.data.materials.clear(); o.data.materials.append(K); o.data.polygons.foreach_set('material_index',[0]*len(o.data.polygons))
+            im=[None,None]
+            for n in o.data.materials[0].node_tree.nodes:
+                if n.type=='TEX_IMAGE' and n.outputs[0].links: im[n.outputs[0].links[0].to_node.type=='NORMAL_MAP']=n.image
+            me=o.data; co=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',co); co=co.reshape(-1,3); part=o.name.split('.')[0].split('_')[-1]; ext=co.max(0)-co.min(0); up=int(np.argmax(ext)); mid=(co[:,0].max()+co[:,0].min())/2; hw=ext[0]/2
+            r=np.clip((np.abs(co[:,0]-mid)/hw-.30)/.35,0,1) if part=='Pants' else np.ones(len(co)); at=me.attributes.new('rim','FLOAT','POINT'); at.data.foreach_set('value',r.astype(np.float32))
+            K=ink(part,*im); o.data.materials.clear(); o.data.materials.append(K); o.data.polygons.foreach_set('material_index',[0]*len(o.data.polygons))
         a=s.arm.animation_data.action; s.f0,s.f1=a.frame_range; r=s.arm
         while r.parent: r=r.parent
         s.e=bpy.data.objects.new('hero',None); sc.collection.objects.link(s.e); r.parent=s.e; sc.frame_set(int(s.f0)); lo,hi=s.box(); s.k=1.83/178 if hi.z-lo.z>50 else 1.; s.e.scale=(s.k,)*3

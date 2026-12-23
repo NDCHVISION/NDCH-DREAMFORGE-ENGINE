@@ -3,7 +3,7 @@ import bpy,os,sys,time
 HERE=os.path.dirname(os.path.abspath(__file__)); LOG=os.path.join(HERE,'time_result.txt'); os.environ['GLB']=os.path.join(HERE,'glb')
 def log(m):
     print(m,flush=True); open(LOG,'a').write(m+'\n')
-open(LOG,'w').close(); log('Blender '+bpy.app.version_string)
+open(LOG,'w').close(); log('v2 with motion blur and fabric. Blender '+bpy.app.version_string)
 def gpu():
     try:
         if 'cycles' not in bpy.context.preferences.addons: bpy.ops.preferences.addon_enable(module='cycles')
@@ -27,7 +27,7 @@ for wd,ts in(('room',(2.5,)),('street',(20.5,)),('dawn',(55.0,72.0)),('noon',(91
             for t in ts:
                 s=next(s for s in g['SH'] if s['w']==wd and s['a']<=t<s['b']); r=[]
                 for k in range(3):
-                    q=t+k/24; a=time.time(); s['fn'](q,(q-s['a'])/(s['b']-s['a'])); w.render(os.path.join(HERE,f'test_{wd}_{dev}.png'),g['W'],g['H'],6,s['ev']); r.append(time.time()-a)
+                    q=t+k/24; a=time.time(); d=s['b']-s['a']; done=g['blur'](s['fn'],q,(q-s['a'])/d,1/24/d,1/24); w.render(os.path.join(HERE,f'test_{wd}_{dev}.png'),g['W'],g['H'],6,s['ev']); done(); r.append(time.time()-a)
                 log(f"{wd} {s['n']} {dev}: first {r[0]:.1f}s, then {(r[1]+r[2])/2:.1f}s a frame")
     except Exception as e: log(f'{wd}: FAILED {e!r}')
 log('DONE')

@@ -24,3 +24,9 @@ Render time, measured on 2 CPU cores at 1080x1920, 6 samples: first build 58 s a
 Changed from the treatment: the stairwell became two street shots and the sled push became noon sprints and a boxing guard, because no clip exists for either and a faked one would slide or cut through the set.
 
 Still open: captions checked by ear, 16:9 framing, final render, QC gate, Gemini review.
+
+## Owner notes on rough v1 (Dec 23)
+
+- Kaleidoscope: liked. Keep.
+- Stair sprint read as unrealistic. Fixed: half the speed, one 19 cm half step per eighth note, a foot on every step (`qc_climb.py`: 384 samples, 0 inside the marble, joint step 0.28 m a frame, was 0.41).
+- Asked for more quality. Added: the runner's own skin and fabric textures under the silhouette, knit and pore detail, and real motion blur (`BLUR=1`).
