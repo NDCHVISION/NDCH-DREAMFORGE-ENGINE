@@ -25,7 +25,7 @@ def tri(p,sc=.17):   # rock grain fixed to the 3D surface (triplanar), so it mov
     g=lambda a,b:cv2.remap(TX,((a*sc)%1*1023).astype(np.float32),((b*sc)%1*1023).astype(np.float32),1)
     nx=cv2.GaussianBlur(p,(0,0),1.2);dx=cv2.Sobel(nx,5,1,0);dy=cv2.Sobel(nx,5,0,1);n=np.cross(dx,dy);n=np.abs(n)/(np.linalg.norm(n,axis=2,keepdims=True)+1e-9);n=n**3;n/=n.sum(2,keepdims=True)+1e-6
     x,y,z=p[...,0],p[...,1],p[...,2];return n[...,0]*g(y,z)+n[...,1]*g(x,z)+n[...,2]*g(x,y)
-def shot(c,p,f,events,clip,W=1080,H=1920,speed=13.,amb=.012,raw=False):
+def shot(c,p,f,events,clip,W=1080,H=1920,speed=13.,amb=.012,raw=False,at=(1.5,1.15,.85)):
     q=f/30;src=np.float32([.35,.95*q+7.3,1.75]);D=np.linalg.norm(p-src,axis=2)*(1);bad=np.linalg.norm(p,axis=2)<1e-4;D[bad]=99
     c=np.minimum(c,np.percentile(c,99.7));lum=c.mean(2,keepdims=True);lq=np.log1p(lum[...,0]*(np.clip(D,3,60)/8)[...]**.75).astype(np.float32);lq=cv2.medianBlur(lq,3);lq=cv2.bilateralFilter(lq,5,.18,2);fl=np.clip((.45-p[...,2])/.35,0,1)*np.clip((14-D)/6,0,1);lq=lq*(1-fl)+cv2.GaussianBlur(cv2.medianBlur(lq,5),(0,0),2.4)*fl
     g=np.expm1(lq)[...,None];g=np.clip(g/5.,0,4)**1.12;g=g/(1+g*.55)*1.55;g=g*(1-.45*fl[...,None]);tx=tri(p);far=np.clip(1-D/75,.25,1);g=(g*np.clip(1-.30*tx*far,.25,1.7)[...,None])**1.28;g=cv2.GaussianBlur(g,(0,0),.7)[...,None]            # shaded rock, highlights held
@@ -37,7 +37,7 @@ def shot(c,p,f,events,clip,W=1080,H=1920,speed=13.,amb=.012,raw=False):
         b=np.exp(-((d-r)/w)**2);tr=np.exp(-np.clip(r-d,0,None)/(2.2+.28*r))*(d<r);fd=np.exp(-s/3.6)*gain
         E=np.maximum(E,b*fd);A=np.maximum(A,tr*fd)
     L=((1.75*E+.50*A)*(1-.5*fl*np.clip(D-2,0,1)));L=cv2.GaussianBlur(cv2.medianBlur(L.astype(np.float32),5),(0,0),.8)[...,None];gold=np.float32([.22,.62,1.0]);bone=np.float32([.78,.93,1.0]);k=np.clip(E*1.0,0,1)[...,None]
-    img=g*L*(gold*(1-.45*k)+bone*.45*k)+g*amb*np.float32([1.5,1.15,.85])
+    img=g*L*(gold*(1-.45*k)+bone*.45*k)+g*amb*np.float32(at)
     img=cv2.resize(img,(W,H),interpolation=cv2.INTER_CUBIC);img=np.clip(img,0,None)
     fog=cv2.GaussianBlur(cv2.resize(img,(W//4,H//4)),(0,0),14);img+=.22*cv2.resize(fog,(W,H))
     # her, 6.3 m ahead of the camera

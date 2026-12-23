@@ -2549,7 +2549,7 @@ Most plans wait for certainty that only shows up after the first move. Each step
 ### Alt text
 
 ```text
-Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face, a warm light rises and dies. She stands small in a vast dark cavern, clicks her tongue, and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, small circles of light mark the path behind her. She walks toward a bright opening in the rock, then looks steadily at the camera. It ends on the title SOUNDING.
+Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face, a warm light rises and dies. She stands small in a vast dark cavern, then her boot strikes shallow water and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, glowing bootprints mark the path behind her. One more step lights the whole cavern gold, and she walks toward a bright opening until the light takes the frame. It ends on the title SOUNDING.
 ```
 
 ## 037 · MAYBE

@@ -71,24 +71,27 @@ def steps(clip,T0,s0,rate,con,g,sp,life,lo=-9,hi=99):
         if lo<=t<=hi:o.append((t,clip.foot(c),g,sp,life));STEPS.append(round(t,3))
     return o
 ABC=[0,14,32,45,58,70]
-evA=steps(ab,0,3.,1.03,ABC,1.0,1.5,2.6,hi=3.85);evA=[(t,S,(1.5 if abs(t-2.55)<.12 else .95),(2.4 if abs(t-2.55)<.12 else 1.5),2.8) for t,S,g,sp,l in evA]
+evA=steps(ab,0,3.,1.19,ABC,1.0,1.5,2.6,hi=3.5);evA=[(t,S,(1.5 if abs(t-2.205)<.12 else .95),(2.4 if abs(t-2.205)<.12 else 1.5),2.8) for t,S,g,sp,l in evA]
 def A(t):
-    x,m=ab.at(3.+16*1.03*t);x=grade(x.astype(np.float32)/255);x=np.minimum(x,.62+.2*(x-.62));E,Af=rings(ab,evA,t);o=light(x,m,E,Af,.20,2.5,pw=1.)
-    q=sm((t-2.45)/1.1);z=1.85-.85*q+.05*t*(1-q);return cam(o,z,.5,.44+.06*q)
-def face(c,q,lev,warm,z,cx,cy,E=None,Af=None):
-    x,_=c.at(q);x=x.astype(np.float32)/255;l=x.mean(2,keepdims=True);b=grade(x,.55,(1.,.95,.92))*lev
-    if warm>0:b=b+x*np.float32([.55,.95,1.35])*warm
-    if E is not None:tex=np.clip(l*2.,0,1.2);b=b+(x*np.float32([.62,1.0,1.35])*1.05+tex*.10*GOLD)*(Af*.85+E*.75)[...,None]
-    return cam(b,z,cx,cy)
-def B1(t):u=t-3.85;return face(f1,42+u*10,1.02-.16*u/2.4,0,1.22+.05*u,.49,.565)
+    x,m=ab.at(3.+16*1.19*t);x=grade(x.astype(np.float32)/255);x=np.minimum(x,.62+.2*(x-.62));E,Af=rings(ab,evA,t);o=light(x,m,E,Af,.20,2.5,pw=1.)
+    q=sm((t-2.1)/1.0);z=1.85-.85*q+.05*t*(1-q);return cam(o,z,.5,.44+.06*q)
+from skin import Skin
+sk={'f1':Skin(f1,'f1'),'f2':Skin(f2,'f2')}
+def face(c,q,lev,warm,z,cx,cy):
+    x,_=c.at(q);w=480/z;h=832/z;a=np.clip(cx*480-w/2,0,480-w);b=np.clip(cy*832-h/2,0,832-h);s_=2.3077*z;M=np.float32([[s_,0,-a*s_],[0,s_,-b*s_]])
+    y=cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_LANCZOS4).astype(np.float32)/255;o=grade(y,.50,(1.,.96,.94))*lev
+    if warm>0:o=o+grade(y,.62,(.66,.95,1.14))*warm
+    return sk['f1' if c is f1 else 'f2'].apply(o,x,M)
+def B1(t):u=t-3.5;return face(f1,60+u*7,1.05-.16*u/2.4,0,1.22+.06*u+.006*np.sin(u*2.4),.49,.565+.004*np.sin(u*2.1))
 def B2(t):
-    u=t-6.25;w=.46*np.exp(-((t-7.55)/.42)**2)*(1+.12*np.sin(t*41))*(t<8.6);d=1-.62*sm((t-7.9)/1.5)
-    return face(f2,44+u*9,.80*d,w,1.62+.05*u,.48,.535)
-mth=f2.src(236,470);mth[2]-=.25;m1=f1.src(232,470);m1[2]-=.25
-def C2(t):
-    u=t-12.9;E,Af=rings(f2,[(CL[0],mth,1.3,2.6,1.6)],t);return face(f2,1+u*14.6,.62,0,1.32+.06*u,.47,.50,E,Af)
+    u=t-5.95;w=.66*np.exp(-((t-7.05)/.48)**2)*(1+.12*np.sin(t*41))*(t<8.3);d=1-.62*sm((t-7.6)/1.6)
+    q=24+u*13.5;k=np.clip((q-24)/53,0,1);return face(f2,q,.86*d,w,2.02-.02*u,.445-.035*k,.275+.018*k)
+evC2=[(CL[0],nar.foot(45),1.5,1.5,1.6)]
+evF=[(CL[1],way.src(257,740),1.4,1.6,1.6)]
+def C2(t):   # the sound is her boot in the water, not her mouth
+    q=24.8+16*1.03*(t-12.9);x,m=nar.at(q);x=grade(x.astype(np.float32)/255,.5);x=x*(1-.72*spot(.48,.10,.15,.17))[...,None];E,Af=rings(nar,evC2,t);return cam(light(x,m,E,Af,.36,2.7),2.05+.10*(t-12.9),.47,.80)
 def F(t):
-    u=t-23.;E,Af=rings(f1,[(CL[1],m1,1.3,2.6,1.6)],t);return face(f1,19.5+u*7,.66,0,1.40+.05*u,.47,.505,E,Af)
+    q=1.2+16*.97*(t-23.0);x,m=way.at(q);x=grade(x.astype(np.float32)/255,.6);E,Af=rings(way,evF,t);return cam(light(x,m,E,Af,.62,2.2),2.15+.08*(t-23.),.50,.86)
 evD=steps(nar,17.25,42.3,1.1,[45,75],1.25,1.9,2.2)
 def D(t):
     x,m=nar.at(42.3+16*1.1*(t-17.25));x=grade(x.astype(np.float32)/255,.55);x=x*(1-.72*spot(.48,.10,.15,.17))[...,None];E,Af=rings(nar,evD,t);return cam(light(x,m,E,Af,.30,2.7),1.14+.05*(t-17.25),.5,.62)
@@ -97,7 +100,7 @@ TR=[(c,*([None]*0)) for c in ABC]
 def footpx(c):
     m=ab.M[int(np.clip(round(c),0,80))];ys,xs=np.where(m>150);y=np.percentile(ys,98);return float(np.median(xs[ys>y-25])),float(y)
 _f=[(c,)+footpx(c) for c in ABC];_dx=(_f[0][1]-_f[2][1])/32;_dy=(_f[0][2]-_f[2][2])/32
-TRAIL=[(c,x+(17 if i%2 else -17),y) for i,(c,x,y) in enumerate(_f)]+[(-14.*k,_f[0][1]+_dx*14*k+(17 if k%2==0 else -17),_f[0][2]+_dy*14*k) for k in (1,2,3,4,5)]
+TRAIL=[(c,x+(17 if i%2 else -17),y) for i,(c,x,y) in enumerate(_f)]+[(-14.*k,_f[0][1]+_dx*14*k+(17 if k%2 else -17),_f[0][2]+_dy*14*k) for k in (1,2,3,4,5)]
 def Emap(t):
     q=11.9+16*.95*(t-19.4);x,m=ab.at(q);g8=cv2.cvtColor(x,6);bright=cv2.GaussianBlur(cv2.dilate((g8>120).astype(np.uint8)*255,np.ones((13,13),np.uint8)),(0,0),4).astype(np.float32)/255
     x=grade(x.astype(np.float32)/255);x=np.minimum(x,.50+.15*(x-.50));E,Af=rings(ab,evE,t);o=light(x,m,E,Af,.17,2.3,pw=1.)
@@ -108,18 +111,22 @@ def Emap(t):
         age=(q-c)/15.2
         if age<0:continue
         px,py=fx_,fy_+2.0*(q-c);per=.62+.38*(py/832);e=np.hypot((xx-px),(yy-py)/.62)/per
-        for j,R in enumerate((13,34,78)):
-            g=sm((age-.10-.16*j)/.18);K=np.maximum(K,np.exp(-((e-R*(.75+.25*g))/1.25)**2)*g*(1.,.42,.26)[j]*np.exp(-age/9))
-    fy=np.where(m>.5)[0];fy=fy.max() if len(fy) else 520;behind=1/(1+np.exp(-(yy-fy+40)/14));K=K*(.35+1.1*np.clip(x.mean(2)*2.4,0,1))*(1-m)*(.45+.55*sm((t-19.5)/1.0))+lines*.30*behind*(1-m)
-    K=K*1.45;o=o+K[...,None]*(GOLD*.95+BONE*.2);o=o+.75*cv2.GaussianBlur(K,(0,0),5)[...,None]*GOLD
-    return cam(o,1.20-.15*sm((t-19.4)/3.6),.5,.56-.05*sm((t-19.4)/3.6))
-evG=steps(way,24.45,.8,1.2,[21,48,72],1.0,2.6,2.2)
+        g=sm((age+.02)/.22);sx=1 if (px>TRAIL[0][1]) else -1;rx=(xx-px-sx*(yy-py)*.10)/per;ry=(yy-py)/per   # a boot print: sole and heel, toes out
+        sole=1/(1+np.exp(np.minimum((np.hypot(rx/7.2,(ry+5.5)/11.5)-1)/.16,50)));heel=1/(1+np.exp(np.minimum((np.hypot(rx/5.6,(ry-13.5)/5.2)-1)/.18,50)))
+        K=np.maximum(K,(np.maximum(sole,heel)*1.15+np.exp(-(e/21)**2)*.34+np.exp(-(e/70)**2)*.13)*g*np.exp(-age/8))
+    fy=np.where(m>.5)[0];fy=fy.max() if len(fy) else 520;behind=1/(1+np.exp(-(yy-fy+40)/14));K=K*(1-m)*(.45+.55*sm((t-19.5)/1.0))+lines*.30*behind*(1-m)
+    rock=np.clip(x.mean(2)*3.1,0,1.25)**1.25;o=o+(K*rock*1.55)[...,None]*(GOLD*.9+BONE*.22);o=o+.22*cv2.GaussianBlur(K*rock,(0,0),9)[...,None]*GOLD
+    v=sm((t-19.4)/2.6);return cam(o,2.05-.97*v,.5,.80-.27*v)
+evG=steps(way,26.35,44.4,.9,[48,72],1.1,2.6,2.2)
 def G(t):
-    x,m=way.at(.8+16*1.2*(t-24.45));x=grade(x.astype(np.float32)/255,.88,(1,1,1));ev=[(CL[1],way.foot(2),1.4,4.2,2.4)]+evG;E,Af=rings(way,ev,t);u=sm((t-24.5)/2.3);sky=cv2.GaussianBlur(np.clip((x[...,1]-.62)/.2,0,1),(0,0),5);E=E*(1-sky);Af=Af*(1-sky);am=(.40+.57*u);am=(am+(1-am)*.62*sky)[...,None]
-    return cam(light(x,m,E,Af,am,1.9,1,.5)*(1-.0*sky[...,None])*(1+sky[...,None]*(np.float32([.72,.95,1.06])-1)),1.02+.045*(t-24.45),.5,.46)
+    x,m=way.at(44.4+16*.9*(t-26.35));x=grade(x.astype(np.float32)/255,.88,(1,1,1));ev=evG;E,Af=rings(way,ev,t);u=.55+.45*sm((t-26.35)/1.2);sky=cv2.GaussianBlur(np.clip((x[...,1]-.62)/.2,0,1),(0,0),5);E=E*(1-sky);Af=Af*(1-sky);am=(.40+.57*u);am=(am+(1-am)*.62*sky)[...,None]
+    sw=sm((t-27.4)/1.15);dn=1-.97*sm((t-28.62)/.40)   # the light takes her, then the dark
+    o=light(x,m,E,Af,am,1.9,1,.5)*(1+sky[...,None]*(np.float32([.72,.95,1.06])-1));gl=cv2.GaussianBlur(np.clip(x.mean(2)-.22,0,1)+sky*.6,(0,0),34)
+    o=(o*(1+.55*sw)+gl[...,None]*np.float32([.50,.84,1.05])*1.5*sw)*dn
+    y=cam(o,1.02+.075*(t-26.35),.5,.46-.02*sw);q=sm((t-29.75)/.3);return y if q<=0 else y*(1-q)+A(t-END)*q
 def H_(t):
-    u=t-27.3;w=.42*sm(u/.5)*(1-.9*sm((t-29.0)/1.0));lev=.72*(1-.88*sm((t-28.9)/1.1));m=f1.src(120,500);m[2]-=.6
-    x=face(f1,50+u*8,lev,w,1.28+.035*u,.49,.56);q=sm((t-29.75)/.3)
+    u=t-27.3;w=.40*sm(u/.5)*(1-.94*sm((t-28.45)/.65));lev=.72*(1-.90*sm((t-28.45)/.65));m=f1.src(120,500);m[2]-=.6
+    x=face(f1,34+u*5.5,lev,w,1.30+.05*u+.006*np.sin(u*2.4),.50,.535+.004*np.sin(u*2.1));q=sm((t-29.75)/.3)
     return x if q<=0 else x*(1-q)+A(t-END)*q
 from comp import load,shot as cshot
 cc={}
@@ -142,18 +149,23 @@ def stepsC(T0,s0,lo,hi):
         if lo<=t<=hi:o.append(t);STEPS.append(round(t,3))
     return o
 def W0(t):   # she stands still; the last of her own light dies on the far rock
-    u=t-5.0;c,p=cave(3.);x=cshot(c,p,3.,[(-1.35-u*0,1.25*np.exp(-u/.75),12.5,1)] if False else [(-1.55-u,.62*(1-sm(u/1.3))+.02,12.5,1)],27.,amb=.040,raw=True);z=1.16+.10*u;M=np.float32([[z,0,540*(1-z)],[0,z,1010*(1-z)]]);return cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC)
+    u=t-4.72;c,p=cave(3.);x=cshot(c,p,3.,[(-1.35-u*0,1.25*np.exp(-u/.75),12.5,1)] if False else [(-1.55-u,.62*(1-sm(u/1.3))+.02,12.5,1)],27.,amb=.040,raw=True);z=1.16+.10*u;M=np.float32([[z,0,540*(1-z)],[0,z,1010*(1-z)]]);return cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC)
+def W1(t):   # close behind her: the light goes out around her
+    u=t-7.85;c,p=cave(3.+u*4);x=cshot(c,p,3.+u*4,[(-1.15-u*.35,1.7*(1-sm(u/1.6))+.03,12.5,1)],27.,amb=.046,raw=True);z=2.05-.10*u;M=np.float32([[z,0,548*(1-z)],[0,z,1020*(1-z)]]);return cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC)
+def G0(t):   # the payoff: one step and the whole cavern answers, and stays lit
+    u=t-24.45;q=44+u*30;c,p=cave(q);b=q/30-t;k=.42*sm(u/.9);return cshot(c,p,q,[(CL[1]+b,1.35,17.,1)]+[(a+b,.45,6.,0) for a in sG0],30+16*1.35*u,amb=.012+.40*k,raw=True,at=tuple(np.float32([1.5,1.15,.85])*(1-min(1,2.4*k))+np.float32([.24,.66,1.05])*min(1,2.4*k)))*(1+.25*k)
+sG0=[]
 sC1=stepsC(9.85,6,9.8,12.9);sC3=stepsC(14.25,6,14.2,17.2)
 def C1(t):
     q=(t-9.85)*30;c,p=cave(q);return cshot(c,p,q,[((a-9.85),.85,5.,0) for a in sC1],6+16*1.35*(t-9.85),amb=.046,raw=True)
 def C3(t):
     q=24+(t-14.25)*30;c,p=cave(q);b=24/30-14.25;return cshot(c,p,q,[(CL[0]+b,1.15,12.5,1)]+[(a+b,.42,6.,0) for a in sC3],6+16*1.35*(t-14.25),amb=.010,raw=True)
-SH=[(0,3.85,A),(3.85,5.0,B1),(5.0,6.25,W0),(6.25,9.85,B2),(9.85,12.9,C1),(12.9,14.25,C2),(14.25,17.25,C3),(17.25,19.4,D),(19.4,23.0,Emap),(23.0,24.45,F),(24.45,27.3,G),(27.3,END+1,H_)]
-STEPS=sorted(set(s for s in STEPS if -.3<=s<END and not (3.85<s<9.8) and not s>27.3 and not 18.6<s<18.65))
+SH=[(0,3.5,A),(3.5,4.72,B1),(4.72,5.95,W0),(5.95,7.85,B2),(7.85,9.85,W1),(9.85,12.9,C1),(12.9,14.25,C2),(14.25,17.25,C3),(17.25,19.4,D),(19.4,23.0,Emap),(23.0,24.45,F),(24.45,26.35,G0),(26.35,END+1,G)]
+STEPS=sorted(set(s for s in STEPS if -.3<=s<END and not (3.5<s<9.8) and not s>28.6 and not 18.6<s<18.65))
 json.dump(dict(steps=STEPS,clicks=CL,cuts=[a for a,_,_ in SH]),open('marks.json','w'))
 rng=np.random.default_rng(1);GR=[cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.8)*.016 for _ in range(6)]
 def frame(n):
-    t=n/FPS;fn=next(f for a,b,f in SH if a<=t<b);x=np.clip(fn(t),0,None)
+    t=n/FPS;fn=next(f for a,b,f in SH if a<=t<b);x=np.clip(fn(t),0,None);x[-7:]=x[-8:-7];x[:4]=x[4:5]
     # one glow and one tone curve for every shot, so the cave is one place
     s=cv2.resize(x,(W//4,H//4),interpolation=cv2.INTER_AREA);x=x+.16*cv2.resize(cv2.GaussianBlur(np.clip(s-.45,0,2),(0,0),12),(W,H))
     for a in STEPS+CL:      # weight: the frame drops a hair on each footfall
