@@ -1,8 +1,8 @@
 # FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE: treatment (THE CIRCUIT, code only)
 
 **Status: plan for owner review. Waiting on the song (Suno `75396ca6`, 3:14, 119 BPM, warm bass-driven hip-hop) and
-its lyric sheet.** Estimated times (bar = 2.017 s) snap to the real downbeats once the song lands. Release Fri Dec 18,
-7:00 AM CT; render and QC due Tue Dec 15.
+its lyric sheet.** Estimated times (bar = 2.017 s) snap to the real downbeats once the song lands. Release Mon Dec 28, 2026,
+7:00 AM CT (moved Dec 22; it missed Fri Dec 18); render and QC due Sat Dec 26.
 
 ## The idea: ONE DAY, START LINE TO FINISH LINE
 

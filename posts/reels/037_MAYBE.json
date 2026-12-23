@@ -4,7 +4,14 @@
   "engine_id": "NDCH_043_MAYBE",
   "emoji": "🐎",
   "status": "draft",
-  "note": "Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Posts after 036 SOUNDING, so no schedule yet.",
+  "schedule": {
+    "youtube": "2027-01-08T11:00:00-06:00",
+    "instagram": "2027-01-08T13:00:00-06:00",
+    "tiktok": "2027-01-08T15:30:00-06:00",
+    "linkedin": "2027-02-02T08:00:00-06:00",
+    "facebook": "2027-02-11T11:00:00-06:00"
+  },
+  "note": "PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.",
   "alt_text": "A horse smashes through a wooden gate and gallops for the hills while an old farmer watches. Two horses come over a ridge toward him, one of them a pale stallion he has never seen. The stallion rears, and the farmer's son is down in the dust beneath its hooves. At night, a column of soldiers marches past the farmhouse by torchlight while the farmer and his son, a wooden splint on his leg, stay by the wall. The farmer looks straight at the viewer, then turns back as the first horse hangs in the air over the broken gate. It ends on the title MAYBE and the line DON'T NAME IT YET.",
   "cover": {
     "vertical": "assets/covers/037_MAYBE_vertical.png"
