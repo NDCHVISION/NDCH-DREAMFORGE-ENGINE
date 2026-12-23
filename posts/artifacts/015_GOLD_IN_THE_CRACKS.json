@@ -1,0 +1,66 @@
+{
+  "posting": "015",
+  "title": "GOLD IN THE CRACKS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-05T07:00:00-06:00",
+    "facebook": "2027-01-05T07:00:00-06:00",
+    "tiktok": "2027-01-05T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_02_the_pieces_4x5.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_03_the_seam_4x5.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_04_the_mend_4x5.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_05_the_return_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_tiktok_916.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_02_the_pieces_tiktok_916.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_03_the_seam_tiktok_916.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_04_the_mend_tiktok_916.jpg",
+      "assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_05_the_return_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "GOLD IN THE CRACKS (the reel's own sound)",
+    "from_post": "014 GOLD IN THE CRACKS MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (014). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.",
+  "alt_text": "A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.",
+  "location": {
+    "name": "Kinkaku-ji",
+    "why": "The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt in 1955, re-covered in 1987 with gold leaf five times thicker.",
+    "search": [
+      "Kinkaku-ji",
+      "Golden Pavilion Kyoto",
+      "Kinkakuji Temple"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "Which frame are you in right now? 💪"
+    },
+    "facebook": {
+      "title": "GOLD IN THE CRACKS",
+      "description": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "Which frame are you in right now? 💪"
+    },
+    "tiktok": {
+      "caption": "The mask was one piece before it fell. It was never this strong. Watch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "Which frame are you in right now? 💪"
+    }
+  }
+}
