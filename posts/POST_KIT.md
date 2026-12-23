@@ -58,10 +58,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
-| Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | TikTok | REALMS 002 · SOVEREIGN | draft |
-| Wed, Dec 23, 7:00 AM CT | Facebook | REALMS 002 · SOVEREIGN | draft |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
 | Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | draft |
@@ -4177,7 +4173,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Jan 6, 7:00 AM CT | Fastnet Lighthouse |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft | Wed, Dec 23, 7:00 AM CT | Tower of Hercules |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
 | REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Dec 30, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
@@ -4485,7 +4481,7 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft · YouTube: Wed, Dec 23, 7:00 AM CT · Instagram: Wed, Dec 23, 7:00 AM CT · TikTok: Wed, Dec 23, 7:00 AM CT · Facebook: Wed, Dec 23, 7:00 AM CT
+Status: draft
 
 Note: HELD (2026-12-22): the Dec 23 full song and Short are set to private on YouTube; two render faults fixed in the scene, full redraw and re-upload to follow, new date to set. The Dec 31 cut3m and Jan 7 hook on YouTube are the earlier render and are to be replaced. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 22).
 
