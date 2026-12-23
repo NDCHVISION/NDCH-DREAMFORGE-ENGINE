@@ -2458,7 +2458,9 @@ A man in his forties with warm brown skin and a grey-flecked beard faces us, ste
 
 Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 1:00 PM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Still to do: the owner's OK and the cover (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+
+Covers: `assets/covers/036_SOUNDING_vertical.png`
 
 Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
 

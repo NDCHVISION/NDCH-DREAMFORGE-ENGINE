@@ -2,7 +2,7 @@
   "slug": "036_SOUNDING",
   "goal": "A 30 s reel: clarity comes from moving. Ready by Jan 4, posts Jan 5, 2027",
   "phase": "review",
-  "updated": "2026-12-23T18:30:00.000Z",
+  "updated": "2026-12-23T19:35:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -16,6 +16,14 @@
     {
       "fact": "Copy for every platform including X is written",
       "proof": "posts/reels/036_SOUNDING.json"
+    },
+    {
+      "fact": "Owner approved cut 6 on Dec 23, 2026",
+      "proof": "His message in the session of Dec 23, 12:55 PM CT"
+    },
+    {
+      "fact": "Vertical cover done: an old sounding lead touching black water; ChatGPT 9.44 before the official mark was cast in",
+      "proof": "assets/covers/036_SOUNDING_vertical.png (cover_geometry.py PASS)"
     }
   ],
   "rejected": [
@@ -34,12 +42,14 @@
     {
       "idea": "The six Suno takes",
       "why": "Suno's download allowance was at 0 until Dec 26; the code score lands on the footfalls"
+    },
+    {
+      "idea": "Cover with a wide, bell-shaped weight, then a tall faceted one",
+      "why": "They read as a bell and as an obelisk. The final is a rounded hand-cast lead with more rope above it"
     }
   ],
   "next": [
-    "Owner's OK on the cut",
-    "Cover with the NDCH logo",
-    "Schedule early: Jan 5, 2027, before 037"
+    "Owner uploads the reel and cover; slots start Jan 5, 2027 (036 before 037)"
   ],
   "unverified": [
     "The sound mix has not been heard by a person yet"
