@@ -4,7 +4,7 @@
   "series": "artifact",
   "status": "draft",
   "schedule": {
-    "youtube": "2027-01-01T11:00:00-06:00",
+    "youtube": "2027-01-07T11:00:00-06:00",
     "instagram": "2027-01-02T11:00:00-06:00",
     "tiktok": "2027-01-02T11:00:00-06:00",
     "facebook": "2027-01-02T11:00:00-06:00"
@@ -12,7 +12,7 @@
   "cover": {
     "vertical": "assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg"
   },
-  "note": "NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v2: 20.6 s, art/pulled-back/. YouTube is a day earlier because REALMS 001 hook is booked there on Jan 2 and THE RECALL S2 motion is planned for Jan 3. AI label on.",
+  "note": "NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v6: 20.6 s, art/pulled-back/. YouTube is Thu Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it. AI label on.",
   "alt_text": "An archer on a storm ridge draws a black horn bow; the string rests against his face; he aims across a chasm at a gold sun-disc; he releases; the arrow stands in the cracked disc. Lines: Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim. It only looked like retreat.",
   "location": {
     "name": "Battle Abbey",

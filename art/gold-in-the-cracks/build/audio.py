@@ -1,4 +1,4 @@
-"""MOTICLIPS 002 audio (v2): Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
+"""MOTICLIPS 002 audio (v3): Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
 Writes audio_raw.wav (48 kHz stereo); loudness is set afterwards with ffmpeg (-14 LUFS, -1.5 dBTP)."""
 import os, subprocess, numpy as np
 from render import ART, B, HIT, C1, C2, C3, C4, C5, EMB, TOTAL, LINES
@@ -66,6 +66,48 @@ def synth_shatter():
     y = y / np.max(np.abs(y)) * 0.8; return np.stack([y, y * 0.92], 1)
 
 
+def _norm(x, pan=0.0):
+    x = x / (np.max(np.abs(x)) + 1e-9); return np.stack([x * (1 - max(0, pan)), x * (1 + min(0, pan))], 1).astype(np.float32)
+
+
+def _band(n, lo, hi):
+    f = np.fft.rfftfreq(n, 1 / SR); X = np.fft.rfft(rng.normal(0, 1, n))
+    return np.fft.irfft(X * (1 / (1 + (lo / np.maximum(f, 1)) ** 6)) * (1 / (1 + (f / hi) ** 6)), n)
+
+
+def synth_shards():
+    """pieces set down on wood: fired-clay ticks, each a few inharmonic partials over a soft knock"""
+    n = int(2.6 * SR); o = np.zeros(n)
+    for at, g in ((0.05, 1.0), (0.32, 0.5), (0.95, 0.8), (1.55, 0.6), (2.0, 0.45)):
+        m = int(0.28 * SR); tt = np.arange(m) / SR; f0 = rng.uniform(1700, 2600)
+        s = sum(a * np.sin(2 * np.pi * f0 * r * tt) * np.exp(-tt * d) for r, a, d in ((1, .8, 38), (1.53, .5, 55), (2.31, .35, 80)))
+        s += 0.7 * np.sin(2 * np.pi * 190 * tt) * np.exp(-tt * 60); s[:int(.004 * SR)] += _band(m, 2500, 9000)[:int(.004 * SR)] * 2
+        i = int(at * SR); o[i:i + m] += (s * g)[:n - i]
+    return _norm(o, 0.25)
+
+
+def synth_gold():
+    """dry powder falling on clay"""
+    n = int((C3 - C2 - 0.3) * SR); tt = np.arange(n) / SR
+    grains = np.convolve((rng.random(n) < 0.02) * rng.normal(0, 1, n), np.exp(-np.arange(60) / 9), 'same')
+    x = _band(n, 3500, 11000) * 0.5 / 0.4 + grains * 0.8
+    return _norm(x * np.interp(tt, [0, .25, tt[-1] - .4, tt[-1]], [0, 1, .8, 0]))
+
+
+def synth_steps():
+    """low wind, with slow steps on grit"""
+    n = int((C5 + 0.8 - C4) * SR); tt = np.arange(n) / SR
+    o = _band(n, 90, 520); o = o / np.max(np.abs(o)) * (0.45 + 0.2 * np.sin(2 * np.pi * 0.4 * tt)) * np.interp(tt, [0, .3, tt[-1] - .5, tt[-1]], [0, 1, 1, 0])
+    for at in (0.35, 1.45, 2.5):
+        m = int(0.30 * SR); u = np.arange(m) / SR; i = int(at * SR)
+        s = np.sin(2 * np.pi * 70 * u) * np.exp(-u * 28) * 0.9 + _band(m, 700, 5000) / 0.3 * np.interp(u, [0, .02, .12, .3], [0, 1, .4, 0]) * 0.35
+        o[i:i + m] += s[:max(0, n - i)]
+    return _norm(o)
+
+
+SYNTH = {'sfx_shards': synth_shards, 'sfx_gold': synth_gold, 'sfx_steps': synth_steps}
+
+
 def foley(name, fallback):
     p = f'{ART}/build/foley/{name}.wav'
     if os.path.exists(p): return load(p)
@@ -74,9 +116,9 @@ def foley(name, fallback):
 
 shatter = foley('sfx_shatter', synth_shatter)
 place(mix, shatter, HIT - 0.02, db(-4))
-for name, tt, g in [('sfx_shards', C1 - 0.05, -14), ('sfx_rain', C1, -24), ('sfx_gold', C2 + 0.2, -16),
-                    ('sfx_steps', C4 + 0.1, -16), ('sfx_bell', EMB - 0.02, -10)]:
-    c = foley(name, None)
+for name, tt, g in [('sfx_shards', C1 + 0.02, -5), ('sfx_rain', C1, -24), ('sfx_gold', C2 + 0.2, -11),
+                    ('sfx_steps', C4 + 0.1, -6), ('sfx_bell', EMB - 0.02, -10)]:
+    c = foley(name, SYNTH.get(name))
     if c is not None:
         if name == 'sfx_rain': c = c[:int((C2 - C1) * SR)]
         if name == 'sfx_steps': c = c[:int((C5 + 0.8 - C4) * SR)]
