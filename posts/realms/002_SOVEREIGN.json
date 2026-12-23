@@ -5,7 +5,7 @@
   "emoji": "🗼",
   "status": "draft",
   "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_horizontal.jpg",
-  "note": "SCHEDULED (2026-12-15): the photoreal rebuild passed Q1-Q11 and a frame check of the PC render; the Dec 14 render was rejected and never released. Full song Wed Dec 23 7:00 AM CT, Short 12 PM, cut3m Thu Dec 31, hook Thu Jan 7 (all NDCH YouTube). Instagram, TikTok and Facebook still to schedule. realms/tracks/002_SOVEREIGN/mv/SHOTS.md.",
+  "note": "HELD (2026-12-22): the Dec 23 full song and Short are set to private on YouTube; two render faults fixed in the scene, full redraw and re-upload to follow, new date to set. The Dec 31 cut3m and Jan 7 hook on YouTube are the earlier render and are to be replaced. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 22).",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -58,27 +58,27 @@
     {
       "cut": "_vertical_youtube (full song, 9:16)",
       "when": "2026-12-23T07:00:00-06:00",
-      "state": "scheduled on YouTube (NDCH), Wed Dec 23 2026 7:00 AM CT: https://youtu.be/xKn9mAs9j_Q (horizontal cover, REALMS playlist, Tower of Hercules, AI disclosure)",
+      "state": "PRIVATE since Dec 22 2026 (earlier render, to be replaced): https://youtu.be/xKn9mAs9j_Q",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4"
     },
     {
       "cut": "_short (9:16)",
       "when": "2026-12-23T12:00:00-06:00",
-      "state": "scheduled on YouTube (NDCH), Wed Dec 23 2026 12:00 PM CT; description links the full song",
+      "state": "PRIVATE since Dec 22 2026 (earlier render, to be replaced): https://youtu.be/f7cdYb5gbj8",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_short.mp4",
       "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_vertical.jpg"
     },
     {
       "cut": "_cut3m (9:16)",
       "when": "2026-12-31T07:00:00-06:00",
-      "state": "scheduled on YouTube (NDCH), Thu Dec 31 2026 7:00 AM CT; description links the full song",
+      "state": "scheduled on YouTube (NDCH), Thu Dec 31 2026 7:00 AM CT; description links the full song (earlier render, to be replaced)",
       "file_note": "Thu Dec 31: 8 days after the full song (cadence rule 2), on a day with no other YouTube upload.",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_cut3m.mp4"
     },
     {
       "cut": "_hook (9:16)",
       "when": "2027-01-07T07:00:00-06:00",
-      "state": "scheduled on YouTube (NDCH), Thu Jan 7 2027 7:00 AM CT; description links the full song",
+      "state": "scheduled on YouTube (NDCH), Thu Jan 7 2027 7:00 AM CT; description links the full song (earlier render, to be replaced)",
       "file_note": "Thu Jan 7: 7 days after the cut3m, on a day with no other YouTube upload.",
       "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_hook.mp4"
     }
