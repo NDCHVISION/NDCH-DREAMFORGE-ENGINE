@@ -62,7 +62,7 @@ def build(K):
             K.mover(p,lambda f,i=i,v=v,al=al,R=R:K.M(C0+np.array(rot(i,f)@K.Vector(v*(R+.24))),rot(i,f)@al))
         for k in range(8):
             a=k*pi/4+pi/8; p=K.lathe('stud',[(.001,.05),(.045,.04),(.07,.0),(.07,-.36),(.045,-.40),(.001,-.41)],g,24,0); K.mover(p,lambda f,i=i,a=a,R=R:K.M(C0+np.array(rot(i,f)@K.Vector((cos(a)*(R-.02),-.18,sin(a)*(R-.02)))),rot(i,f)@base))
-    e=K.emblem('core',2.75,K.gold('cg',ro=.15,scale=1.6),depth=.16); e.location=C0
+    e=K.emblem('core',2.75,K.gold('cg',ro=.17,scale=.45,axis=(1,40,1)),depth=.16); e.location=C0
     # yoke and plinth
     R=RR[0]+1.35; y=K.ring('yoke',R,[(-.34,-.42),(.10,-.42),(.34,-.18),(.34,.18),(.10,.42),(-.34,.42)],st,200,a0=pi,a1=2*pi); y.rotation_euler=(pi/2,0,0); y.location=C0; y=K.ring('yk2',R+.02,K.rprof(.05,.46,.02),ga,200,a0=pi,a1=2*pi); y.rotation_euler=(pi/2,0,0); y.location=C0
     for s in (-1,1): o=K.lathe('hub',[(.001,-.55),(.52,-.55),(.60,-.45),(.60,.45),(.52,.55),(.001,.55)],ga,60,.03); o.rotation_euler=(0,pi/2,0); o.location=C0+(s*R,0,0)
@@ -83,7 +83,7 @@ def build(K):
         me=K.bpy.data.meshes.new('rk'); bm.to_mesh(me); bm.free(); K.sharp(me,22); me.materials.append(K.stone(f'rk{v}',a=(.014,.014,.016),b=(.080,.076,.076),ro=.6,scale=.35,bump=.7,vein=.35)); V.append(me)
     for k in RK:
         o=K.bpy.data.objects.new('rock',V[k['v']]); K.COL.objects.link(o)
-        def rf(f,k=k): p,a=rock(k,f); return K.M(p,K.ax(k['ax'],a+k['b']),k['s'])
+        def rf(f,k=k): p,a=rock(k,f); d=float(np.linalg.norm(p-camera(f)['p'])); return K.M(p,K.ax(k['ax'],a+k['b']),max(1e-3,k['s']*sm(k['s']*1.2+.8,k['s']*1.2+5.,d)))
         K.mover(o,rf)
     # lightning, four strokes, two of them into the outer ring
     K.BL=[]; bm_=K.emit('bolt',(.72,.82,1.),60)
@@ -100,7 +100,7 @@ def build(K):
     Wd=2048; az,el=np.meshgrid((np.arange(Wd)+.5)/Wd*2*pi-pi,(np.arange(Wd//2)+.5)/(Wd//2)*pi-pi/2); z=np.sin(el); sh=np.clip(z,0,1)
     n=K.fbm2(az.shape,21,1.75,3,3.6); n2=K.fbm2(az.shape,22,1.5,6,2.2); ro=(np.clip((az+pi)/(2*pi)+.55*sh**1.5,0,None)%1*Wd).astype(int)%Wd; row=np.arange(Wd//2)[:,None]; c=n[row,ro]*.65+n2[row,ro]*.35; c=np.clip((c-.32)/.42,0,1); c=c*c*(3-2*c); lit=(.30+.70*np.exp(-np.abs(z-.05)*3))[...,None]
     S1=(np.array([.018,.027,.034])+np.array([.120,.165,.185])*c[...,None]**1.4)*lit; eye=np.exp(-((1-sh)/.10)**1.3)[...,None]; S1=S1+eye*np.array([.10,.12,.12]); br=np.exp(-((1-sh)/.34)**1.6)[...,None]
-    S2=S1*np.array([.75,.62,.60])+br*np.array([1.7,1.02,.52])*(.5+.6*c[...,None])+np.exp(-np.abs(z-.03)*9)[...,None]*np.array([.62,.27,.10])*np.exp(-(az/1.5)**2)[...,None]
+    S2=S1*np.array([.75,.62,.60])+br*np.array([.95,.55,.27])*(.5+.6*c[...,None])+np.exp(-np.abs(z-.03)*9)[...,None]*np.array([.42,.17,.06])*np.exp(-(az/1.5)**2)[...,None]
     def img(nm,a): im=K.bpy.data.images.new(nm,Wd,Wd//2,float_buffer=True); im.colorspace_settings.name='Non-Color'; im.pixels.foreach_set(np.dstack([a,np.ones(az.shape)]).astype('f4').ravel()); im.pack(); return im
     I1,I2=img('s1',S1),img('s2',S2)
     def wf(t,x,y,z_):
@@ -113,7 +113,7 @@ def pose(K,f):
     for (k,n) in BOLT:
         v=boltv(f,k)
         for o in K.BL[n]: o.hide_render=v<.25
-    fl=sum(boltv(f,k) for k,_ in BOLT); K.setv('bolt',min(fl,1)*.55); K.setv('spin',-swirl(f)*.34); op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); K.setv('open',op); K.TOP.data.energy=5000+34000*op; K.TOP.data.color=tuple(lerp((.75,.88,1.),(1.,.78,.50),op)); K.FLS.data.energy=26000*fl; K.CR.data.energy=90+170*op
+    fl=sum(boltv(f,k) for k,_ in BOLT); K.setv('bolt',min(fl,1)*.55); K.setv('spin',-swirl(f)*.34); op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); K.setv('open',op); K.TOP.data.energy=5000+15000*op; K.TOP.data.color=tuple(lerp((.75,.88,1.),(1.,.78,.50),op)); K.FLS.data.energy=26000*fl; K.CR.data.energy=90+170*op
     for i,o in enumerate(K.RG):
         lk=(1-exp(-max(0,f-LOCK[i])/5.)) if f>=LOCK[i] else 0; lk*=(.40+.75*exp(-max(0,f-LOCK[i])/22.))*(1-ss(GO[i]-6,GO[i]+30,f)); h=.8*max((exp(-(f-k)/10.) for k in (262,299) if f>=k),default=0)*(i<2); o.color=(min(1,lk+h),RR[i],0,1)
 _q=np.random.default_rng(8); ND=11000; DR=10+_q.uniform(0,1,ND)**1.3*46; DA=_q.uniform(0,2*pi,ND); DH=_q.uniform(0,1,ND)**1.5*34; DS=_q.uniform(.8,1.3,ND); DB=_q.uniform(0,1,ND)
@@ -124,10 +124,10 @@ def look(f,x):
     return d
 def air(f,x):
     s=x.s; op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); st=storm(f); fl=sum(boltv(f,k) for k,_ in BOLT); foc=x.c['foc']
-    x.fog(.0062*(.55+.45*st),hfall=.05,far=170,noise=.0 if foc else 1.05,ns=.55,wind=(9*st+1,-.5),base=lerp((.050,.070,.080),(.120,.078,.050),op)*(1+1.6*fl),glow=np.array([.30,.17,.08])*op,dir=(0,1,.12),pw=4)
-    if s!='E': x.glow(C0,1.25,np.array([.075,.034,.010])*(1+1.8*op),cut=6)
+    x.fog(.0062*(.55+.45*st),hfall=.05,far=170,noise=.0 if foc else 1.05,ns=.55,wind=(9*st+1,-.5),base=lerp((.050,.070,.080),(.050,.031,.021),op)*(1+1.6*fl),glow=np.array([.13,.07,.03])*op,dir=(0,1,.12),pw=4)
+    if s!='E': x.glow(C0,1.25,np.array([.075,.034,.010])*(1+.2*op),cut=6)
     if op>.02 and s in 'HI':
-        x.shaft((0,3,62),(0,-.05,-1),62,5,12,np.array([.34,.215,.115])*op,.45); x.shaft((-13,16,60),(.14,-.12,-1),60,1.5,5,np.array([.17,.11,.06])*op,.4); x.shaft((15,22,60),(-.10,-.14,-1),60,1.2,4.6,np.array([.15,.10,.055])*op,.4)
+        x.shaft((0,3,62),(0,-.05,-1),62,5,12,np.array([.17,.105,.055])*op,.45); x.shaft((-13,16,60),(.14,-.12,-1),60,1.5,5,np.array([.17,.11,.06])*op,.4); x.shaft((15,22,60),(-.10,-.14,-1),60,1.2,4.6,np.array([.15,.10,.055])*op,.4)
     p,p0=cyc(f),cyc(f-1); x.dust(p,p0,np.outer((.15+DB**4*1.3),lerp((.55,.66,.74),(1.,.66,.34),max(op,.25)))*(.55+.8*fl),.018*(.5+DB)*(1+.0*DR),foc=foc or 22,ap=.03 if foc else 0,bias=.2,mind=.8)
     for k in (262,299):   # what the strike throws off the ring
         d=(f-k)/30
