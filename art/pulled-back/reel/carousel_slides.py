@@ -12,7 +12,7 @@ S=[('002_GOLD_IN_THE_CRACKS',i+1,n,rd(G+f),t,*a) for i,(n,f,t,a) in enumerate([
  ('the_break','01_the_break_v5.png','Everything breaks.',(.5,.5,.10,.13)),
  ('the_pieces','02_the_pieces_v4.png','Keep every piece.\nEven the sharp ones.',(.5,.62,.86,.80)),
  ('the_seam','03_the_seam_v4.png',"Don't hide the crack.\nFill it.",(.5,.5,.86,.80)),
- ('the_mend','04_the_mend_v3.png','Stronger at the seams now.',(.5,.40,.79,.735)),
+ ('the_mend','04_the_mend_v3.png','Stronger at the seams now.',(.5,.40,.885,.735)),
  ('the_return','05_the_return_v4.png','Where you broke\nis where the gold goes.',(.5,.35,.86,.80))])]
 S+=[('003_PULLED_BACK',i+1,n,im,t,*a) for i,(n,im,t,a) in enumerate([
  ('pull',rd(P+'pick_01_pull_v3.png'),'Let it pull you back.',(.5,.4,.09,.14)),
