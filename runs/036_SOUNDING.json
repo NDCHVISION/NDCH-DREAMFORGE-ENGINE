@@ -1,0 +1,49 @@
+{
+  "slug": "036_SOUNDING",
+  "goal": "A 30 s reel: clarity comes from moving. Ready by Jan 4, posts Jan 5, 2027",
+  "phase": "review",
+  "updated": "2026-12-23T09:06:40.249Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Cut 5 (30.4 s) is the current file; it passes the release gate, loop check and dark check",
+      "proof": "reels/express/recuts/036_SOUNDING/full_cut/README.md (SHA-256 there)"
+    },
+    {
+      "fact": "Gemini scored cuts 3 and 4 at 7.2 overall and read her face as real, not plastic",
+      "proof": "reels/express/recuts/036_SOUNDING/full_cut/README.md, Gemini reviews"
+    },
+    {
+      "fact": "Copy for every platform including X is written",
+      "proof": "posts/reels/036_SOUNDING.json"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Tongue-click shots with her mouth moving",
+      "why": "Owner, Dec 23: the mouth movements threw him off. Her boots make the sound now"
+    },
+    {
+      "idea": "Drawn circles for the map",
+      "why": "Gemini round 1: they read as flat graphics. Glowing bootprints instead"
+    },
+    {
+      "idea": "Ending on her face",
+      "why": "Gemini rounds 1 and 2: it repeats the opening face (6/10). The cavern lights up and she walks out instead"
+    },
+    {
+      "idea": "The six Suno takes",
+      "why": "Suno's download allowance was at 0 until Dec 26; the code score lands on the footfalls"
+    }
+  ],
+  "next": [
+    "Gemini round 3 on cut 5 (last round, cap 3)",
+    "Owner's OK on the cut",
+    "Cover with the NDCH logo",
+    "Schedule early: Jan 5, 2027, before 037"
+  ],
+  "unverified": [
+    "The sound mix has not been heard by a person yet"
+  ],
+  "actions": []
+}

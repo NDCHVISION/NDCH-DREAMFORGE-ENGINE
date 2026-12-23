@@ -9,7 +9,8 @@
     "instagram": "2026-12-31T13:00:00-06:00",
     "tiktok": "2026-12-31T15:30:00-06:00",
     "linkedin": "2027-01-19T08:00:00-06:00",
-    "facebook": "2027-01-28T11:00:00-06:00"
+    "facebook": "2027-01-28T11:00:00-06:00",
+    "x": "2026-12-31T13:00:00-06:00"
   },
   "note": "USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v3.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
   "alt_text": "Spray blasts past the face of a man in his forties with warm brown skin and a grey-flecked beard, his eyes steady, as a dark wave rises behind him. The camera rises to show him small at the end of a stone breakwater as wave after wave of a storm sea comes at him, their crests repeating into mirrored, shimmering copies. A wave hits the wall, rebounds and smashes into the next one, and both burst into a tower of gold spray. Gold spray falls around him as the sea goes flat. He stands alone on calm water while new waves gather on the horizon. It ends on the title BACKWASH.",
@@ -45,6 +46,10 @@
     "linkedin": {
       "title": "035 | BACKWASH",
       "post": "035 | BACKWASH\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nThe person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.\n\n#NDCH #Leadership #Integrity"
+    },
+    "x": {
+      "text": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\n#Stoicism #Integrity",
+      "first_reply": "When did you last hold a position the whole room was against?"
     }
   },
   "cover": {
