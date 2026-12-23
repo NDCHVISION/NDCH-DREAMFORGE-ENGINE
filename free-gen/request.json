@@ -1,22 +1,68 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "ndch-042-sounding-new-stills",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "sounding_narrows_1",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at waist height, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks forward through a tight passage of wet black limestone, one shoulder close to the rock, arms low. The passage opens into a larger dark chamber ahead. Soft cold ambient light just strong enough to read the rock texture, enclosed rock ceiling. Shallow water on the floor. Fine film grain.",
+      "seed": 3601,
+      "takes": 1
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "sounding_narrows_2",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at waist height, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks forward through a tight passage of wet black limestone, one shoulder close to the rock, arms low. The passage opens into a larger dark chamber ahead. Soft cold ambient light just strong enough to read the rock texture, enclosed rock ceiling. Shallow water on the floor. Fine film grain.",
+      "seed": 3602,
+      "takes": 1
+    },
+    {
+      "name": "sounding_narrows_3",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at waist height, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks forward through a tight passage of wet black limestone, one shoulder close to the rock, arms low. The passage opens into a larger dark chamber ahead. Soft cold ambient light just strong enough to read the rock texture, enclosed rock ceiling. Shallow water on the floor. Fine film grain.",
+      "seed": 3603,
+      "takes": 1
+    },
+    {
+      "name": "sounding_above_1",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. High overhead view straight down onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. A woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots, small in the centre, seen from directly above, walking toward the top of the frame. Low even cold light. Fine film grain.",
+      "seed": 3611,
+      "takes": 1
+    },
+    {
+      "name": "sounding_above_2",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. High overhead view straight down onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. A woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots, small in the centre, seen from directly above, walking toward the top of the frame. Low even cold light. Fine film grain.",
+      "seed": 3612,
+      "takes": 1
+    },
+    {
+      "name": "sounding_above_3",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. High overhead view straight down onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. A woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots, small in the centre, seen from directly above, walking toward the top of the frame. Low even cold light. Fine film grain.",
+      "seed": 3613,
+      "takes": 1
+    },
+    {
+      "name": "sounding_way_out_1",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at a low angle, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks out of a dark cave toward a natural rock mouth full of warm gold-white dawn haze. Wet black stone floor catching the warm light, dust in the air, rough real rock edges. Fine film grain.",
+      "seed": 3621,
+      "takes": 1
+    },
+    {
+      "name": "sounding_way_out_2",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at a low angle, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks out of a dark cave toward a natural rock mouth full of warm gold-white dawn haze. Wet black stone floor catching the warm light, dust in the air, rough real rock edges. Fine film grain.",
+      "seed": 3622,
+      "takes": 1
+    },
+    {
+      "name": "sounding_way_out_3",
+      "engine": "image-flux",
+      "prompt": "Photoreal vertical film still. Seen from behind at a low angle, a woman in her thirties with light-brown skin, close-cropped black hair, a fitted dark olive field jacket with the collar up, dark grey trousers and worn dark brown leather boots walks out of a dark cave toward a natural rock mouth full of warm gold-white dawn haze. Wet black stone floor catching the warm light, dust in the air, rough real rock edges. Fine film grain.",
+      "seed": 3623,
+      "takes": 1
     }
   ]
 }
