@@ -36,8 +36,8 @@ def ang(k,f):
     return a
 if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y],'h',[round(h,2) for h in H])
 IMP=[(LAND,1.)]
-SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
-CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+26,LAND+146,dict(y=1560)),
+SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,LAND+232),('J',LAND+232,900)]
+CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+12,LAND+146,dict(y=1560)),
       (['Tip the','*first one.*'],LAND+186,868,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
 SUN=np.array([0,900,95.])
@@ -53,7 +53,9 @@ def camera(f):
         e=.5*t+.5*ss(0,1,t); p=cr([(-15,-3,6.5),(-17.5,0,8.),(-21,4,9.6)],e); q=cr([(0,6.4,2.2),(0,8.6,3.2),(0,12,4.6)],e); return C(p+w*.05,q,30,.0)
     if s=='E':   # ground, walking up under the big ones
         e=.5*t+.5*ss(0,1,t); p=cr([(9.5,9.0,.7),(11.5,11.5,.9),(14.0,14.5,1.2)],e); q=cr([(0,13.2,3.2),(0,16.0,4.6),(0,20.0,6.6)],e); return C(p+w*.04,q+w*.05,25,-.05)
-    if s=='F':
+    if s=='F':   # at the foot of it
+        e=.5*t+.5*ss(0,1,t); p=cr([(-9.5,45,1.1),(-7.5,47,1.3),(-4.5,50,1.7)],e); q=cr([(0,31.5,7.5),(0,31.5,9.),(0,32,11.)],e); return C(p+w*.05,q+w*.06,23,.05-.10*e)
+    if 0:
         e=.5*t+.5*ss(0,1,t); p=cr([(-26,-2,3.0),(-23,-5,2.2),(-18,-9,1.6)],e); q=cr([(0,25,8.2),(0,27,8.8),(0,30,9.4)],e); return C(p+w*.06,q+w*.06,27,.03)
     k=kicks(f,IMP,12)*.9
     if s=='G':   # from the side, low: the whole fall and what it throws
@@ -62,7 +64,8 @@ def camera(f):
         e=1-(1-t)**2.4; p=cr([(-5.5,-4,9.5),(-4.2,-1.5,7.6),(-3.0,1.5,6.0)],e); q=cr([(0,40,9),(0,60,16),(0,75,20)],e); return C(p+k*.5+w*.04,q+k*.8,25,k[0]*.02)
     if s=='I':   # back down the line, over everything that fell, still facing the light
         e=.6*t+.4*ss(0,1,t); p=cr([(3.6,16,6.6),(2.5,8.0,3.6),(1.35,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
-    e=.5*t+.5*(1-(1-t)**2.4); p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
+    if a<LAND+200: e=.5*t+.5*ss(0,1,t); p=cr([(.17,-.25,.045),(.13,-.27,.055),(.07,-.29,.07)],e); return C(p+w*.0008,(0,-.01,.052),42,.05-.06*e,float(np.linalg.norm(p-np.array([0,-.02,.05]))),3.5)   # it stands itself back up
+    t=(f-LAND-168)/(900-LAND-168); e=.5*t+.5*(1-(1-t)**2.4); p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
 def build(K):
     fl=K.stone('floor',a=(.012,.011,.012),b=(.052,.045,.042),ro=.34,scale=.045,bump=.30,vein=.55,world=True,dist=.05,wet=.30)
     fl2=fl

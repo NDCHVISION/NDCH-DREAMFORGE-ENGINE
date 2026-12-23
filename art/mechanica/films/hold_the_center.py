@@ -18,7 +18,7 @@ def th(i,f):
 BOLT=[(262,0),(299,1),(20,2),(486,3)]
 HITS=[(262,.9),(299,1.1)]+[(l,.20) for l in LOCK]+[(652,1.2)]
 BREAK=652
-SHOTS=[('A',-14,68),('B',68,158),('C',158,246),('D',246,330),('E',330,428),('F',428,524),('G',524,646),('H',646,752),('I',752,900)]
+SHOTS=[('A',-14,68),('B',68,158),('C',158,246),('D',246,330),('E',330,428),('F',428,524),('G',524,646),('H',646,752),('I',752,812),('I',812,900)]
 CAPS=[(['Everything around you','is *turning.*'],0,86),(["You can't stop",'the *storm.*'],104,190),(['You can build','what *holds.*'],206,290),(['Let the rings','take the *hit.*'],304,378),(['The middle','does not *move.*'],398,506),(['Then, one by one,','they come into *line.*'],532,642,dict(y=1500)),(['Hold the','*center.*'],686,866,dict(y=1500))]
 C0=np.array([0,0,CZ])
 def storm(f): return 1-.86*ss(BREAK,BREAK+60,f)+.86*ss(800,880,f)
@@ -32,7 +32,8 @@ def camera(f):
     if s=='F': an=-.75+.9*e; return C(C0+np.array([13.5*sin(an),-13.5*cos(an),6.6-2.6*e])+w*.06+k,C0+(0,0,-.9),31,.14-.2*e)
     if s=='G': e=ss(-.1,1,t); return C(C0+cr([(-8.5,-14,-3.0),(-4.0,-17,-1.6),(0,-19.5,-.3)],e)+w*.05+k*.8,C0+np.array([0,0,-1.6*e]),32,-.08*(1-e))
     if s=='H': e=1-(1-t)**2.2; return C(C0+cr([(0,-19.5,-.3),(2.5,-27,-3.2),(4.5,-33,-5.0)],e)+w*.06+k,C0+cr([(0,0,-1.6),(0,2,.4),(0,4,1.4)],e),32-3*e,k[0]*.2)
-    u=ss(.42,1.0,t); c0=camera(-14); p=C0+np.array([-5.0+4.6*t,-24.5+2*t,-2.6]); q=C0+np.array([0,0,-1.9]); return C(p*(1-u)+c0['p']*u+w*.05*(1-u),q*(1-u)+c0['t']*u,31-7*u,c0['roll']*u)
+    if a==752: return C(C0+cr([(-1.7,-7.4,.6),(-.7,-6.9,.2),(.4,-6.3,-.3)],e)+w*.03,C0+np.array([0,0,-.35]),28,.05-.08*e)
+    t=(f-752)/148; u=ss(.42,1.0,t); c0=camera(-14); p=C0+np.array([-5.0+4.6*t,-24.5+2*t,-2.6]); q=C0+np.array([0,0,-1.9]); return C(p*(1-u)+c0['p']*u+w*.05*(1-u),q*(1-u)+c0['t']*u,31-7*u,c0['roll']*u)
 _r=np.random.default_rng(31); NK=230
 RK=[dict(r=float(_r.uniform(11,20) if i<60 else _r.uniform(18,62)),h=float(_r.uniform(.2,1)**1.2*30),a=float(_r.uniform(0,2*pi)),s=float(_r.gamma(2.0,.30)+.12),sp=float(_r.uniform(.8,1.25)),ax=_r.normal(size=3),w=float(_r.uniform(.03,.14)),v=int(_r.integers(0,6)),b=float(_r.uniform(0,6.28))) for i in range(NK)]
 _om=np.cumsum(np.r_[0,[storm(f)*.021 for f in range(-40,930)]])

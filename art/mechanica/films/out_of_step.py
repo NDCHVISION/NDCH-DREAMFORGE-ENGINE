@@ -13,13 +13,13 @@ CAPS=[(["They'll say you fell",'out of *step.*'],0,80),(['Every one of these','k
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,2)*sm(0,30,f)*(1-sm(860,900,f)); e=.5*t+.5*ss(0,1,t)
     if s=='A': e=ss(-.4,1,t)-ss(-.4,1,0); return C(np.array([0,-9.0+4.2*e,2.7-1.2*e])+w*.03,(0,9,-.9+1.0*e),29,.0)
-    if s=='B': return C(cr([(-4.3,-2.4,1.5),(-4.1,.2,2.0),(-3.9,2.6,2.6)],e)+w*.03,cr([(.7,4.2,.2),(.6,7,.2),(.3,10,.3)],e),25,.05)
+    if s=='B': return C(cr([(-4.7,-2.6,1.7),(-4.0,.2,1.5),(-3.4,2.6,1.7)],e)+w*.03,cr([(.4,2.2,.9),(.5,4.6,.8),(.5,7.0,.8)],e),23,.05-.10*e)   # from the side: one weight to a bay
     if s=='C': return C(cr([(-1.6,-9.2,6.4),(-.6,-7.6,7.4),(.8,-6.0,8.0)],e)+w*.05,cr([(.2,7.5,-.6),(0,8.5,-.7),(-.1,9.5,-.7)],e),30,.10-.2*e)   # high at the mouth of the hall: the snake
     if s=='D': p=cr([(-3.0,2.2,.95),(-2.9,5.0,1.1),(-2.85,7.6,.95)],t); return C(p+w*.02,p+np.array([1.35,2.3,-.16]),25,.05,3.0,1.6)
     if s=='E': return C(np.array([0,-3.0-4.2*e,1.3+1.9*e])+w*.03,(0,9,.3-1.0*e),28,0)
     if s=='F': y=YB[EM]; p=cr([(3.0,y-2.9,.40),(2.3,y-2.5,.50),(1.2,y-2.2,.72)],e); return C(p+w*.012,(0,y,.32),36,-.03,float(hypot(p[0]*.8,p[1]-y)),1.6)
     if s=='G': return C(cr([(8.6,-7.2,3.4),(7.6,-8.0,5.6),(4.4,-9.0,7.6)],e)+w*.05,cr([(0,6.4,.6),(0,7.6,.0),(0,8.6,-.6)],e),30,.08-.14*e)
-    if s=='H': return C(cr([(.35,-3.6,.34),(.1,-2.9,.42),(-.3,-2.2,.62)],e)+w*.02,cr([(0,9,1.1),(0,9,1.0),(0,9,.8)],e),23,.06-.12*e)
+    if s=='H': return C(cr([(.5,.6,.45),(.2,1.5,.5),(-.2,2.4,.6)],e)+w*.02,cr([(0,5.2,7.2),(0,6.6,6.2),(0,8.2,4.6)],e),21,.10-.2*e)   # on the water, looking up as they pass over
     e=1-(1-t)**2.6; return C(cr([(0,-2.4,1.2),(0,-6.2,1.9),(0,-9.0,2.7)],e)+w*.02,lerp((0,9,.5),(0,9,-.9),e),29,0)
 def build(K):
     gb=K.gold('ball',ro=.10,brush=.3,scale=1.); em=K.gold('ember',heat='heat',ro=.3,age=.8,scale=1.3); rod=K.gold('rod',ro=.25,scale=3)
@@ -92,4 +92,4 @@ def air(f,x):
     if x.s!='G': x.shaft((-5,9,14),(.35,0,-1),15,.8,2.2,(.09,.16,.20))
     p,s,v=spray(f)
     if len(p): x.dust(p,p-v/30*.8,np.outer(s**1.5,[1.1,.95,.75])*1.2,.003+.007*s**2.5,foc=x.c['foc'] or 10,ap=.02 if x.c['foc'] else 0,bias=.05)
-    x.dust(motes(f),motes(f-1),np.outer(.25+.5*MT[:,0],[1.,.70,.42])*.8,.008+.006*MT[:,1],foc=x.c['foc'] or float(np.linalg.norm(x.c['t']-x.c['p']))*.7,ap=.03,bias=.05)
+    x.dust(motes(f),motes(f-1),np.outer(.25+.5*MT[:,0],[1.,.70,.42])*.8,.008+.006*MT[:,1],foc=x.c['foc'] or float(np.linalg.norm(x.c['t']-x.c['p']))*.7,ap=.03,bias=.05,mind=1.6)

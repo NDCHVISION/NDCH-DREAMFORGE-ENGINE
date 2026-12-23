@@ -69,7 +69,7 @@ def camera(f):
     if s=='F': an=-.9+1.0*e; R=34-4*e; return C(np.array([R*sin(an),-R*cos(an),15+9*e])+w*.1,(3*sin(an),-3*cos(an),-3),27,.05)
     if s=='G': return C(np.array([0,-26*(1-ss(0,.8,t))-19*ss(0,.8,t),72+52*ss(0,.85,t)])+w*[0,.1,.1],(0,-16*ss(0,.8,t),0),30,.0)
     if s=='H': return C(cr([(-6,-44,30),(-2,-22,27),(4,2,25)],e)+w*.05,cr([(-3,-33,0),(0,-10,0),(3,15,0)],e),26,.10-.2*e)   # low along the lit stem
-    c0=camera(-14); u=ss(.50,1.06,t); hi=np.array([0,-14+2*t,124.-7*t])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u)
+    c0=camera(-14); u=ss(.46,1.06,t); hi=np.array([0,-14+4*t,134.-40*sm(0,.62,t)])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u+.16*(1-sm(0,.5,t)))
 def ignite(f): return sm(IGN,IGN+36,f)*(1-sm(838,886,f))
 def glowf(f): return .10+.22*sm(330,470,f)*(1-sm(838,890,f))+1.1*ignite(f)
 def _mask():

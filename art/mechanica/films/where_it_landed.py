@@ -1,10 +1,10 @@
 """WHERE IT LANDED: an hourglass, and what the sand was building at the bottom."""
 from clock import *
 from scipy.interpolate import PchipInterpolator
-TITLE='WHERE IT LANDED'; BLEND=14; ZC=10.
+TITLE='WHERE IT LANDED'; BLEND=14; ZSHARP='BCDHI'; ZC=10.
 _p=PchipInterpolator([0,.03,.08,.16,.26,.38,.52,.66,.80,.90,.96,.99,1.],[.25,.255,.33,.72,1.75,3.2,4.45,5.0,4.85,4.05,2.9,1.6,.02])
 def RAD(z): return float(_p(cl(abs(z-ZC)/9.4)))
-SHOTS=[('A',-14,78),('B',78,166),('C',166,262),('D',262,352),('E',352,440),('F',440,552),('G',552,660),('H',660,764),('I',764,900)]
+SHOTS=[('A',-14,78),('B',78,166),('C',166,262),('D',262,352),('E',352,440),('F',440,556),('G',556,642),('H',642,716),('H',716,760),('I',760,900)]
 CAPS=[(['You keep watching it','*run out.*'],0,86),(['Every hour','you call *gone.*'],100,186),(['Everybody','counts the *top.*'],204,288),(['Look *down.*'],304,364),(['It was','*landing.*'],384,446),(['Grain','on *grain.*'],470,552),(['Look what','it *built.*'],580,694,dict(y=1540)),(['Turn it','*over.*'],726,858,dict(y=1560))]
 T0,T1=786,848
 def rotg(f): return pi*ss(T0,T1,f)
@@ -13,7 +13,7 @@ def level(f):
     if f<0: return level(f+N)
     if f>=(T0+T1)/2: return 15.2
     return 15.2-4.2*cl(f/660)
-def heap(f): return 1.05+1.25*sm(0,420,f)          # top of the heap below
+def heap(f): return 1.05+1.25*sm(0,420,f)-.40*sm(505,560,f)          # top of the heap below
 def front(f): return .9+6.9*sm(446,632,f)-9*sm(T0-52,T0-4,f)   # how high the building stands
 HITS=[(T1,.5)]
 def camera(f):
@@ -26,7 +26,8 @@ def camera(f):
         z=cr([(13.4,0,0),(12.4,0,0),(9.2,0,0),(5.0,0,0),(2.9,0,0),(2.6,0,0)],.35*t+.65*ss(0,1,t))[0]; an=-.45+.75*e; return C(np.array([8.4*sin(an),-8.4*cos(an),z+.9])+w*.03,np.array([0,0,z-.5]),30,.12-.16*e)
     if s=='E': p=cr([(2.9,-3.0,1.75),(2.2,-2.7,1.95),(1.2,-2.7,2.45)],e); q=np.array([0,0,heap(f)+.25+.35*e]); return C(p+w*.02,q,34,-.05+.07*e,float(np.linalg.norm(p-q)),3.)
     if s=='F': an=.62-.8*e; r=5.2+.3*e; return C(np.array([r*sin(an),-r*cos(an),1.9+.6*e])+w*.03,cr([(0,0,3.35),(0,0,3.5),(0,0,3.8)],e),21,-.03)
-    if s=='G': an=-.62+.62*e; r=5.6+1.1*e; return C(np.array([r*sin(an),-r*cos(an),3.0+.5*e])+w*.03,cr([(0,0,4.0),(0,0,3.8),(0,0,3.2)],e),22,.05-.05*e)
+    if s=='G': return C(cr([(-.55,-1.75,2.5),(-.15,-1.95,2.45),(.35,-2.05,2.5)],e)+w*.02,cr([(.25,0,4.5),(.05,0,4.6),(-.1,0,4.4)],e),17,.12-.2*e)   # standing inside it, looking up
+    if s=='H' and a==716: an=.62-.5*e; r=5.0-.7*e; return C(np.array([r*sin(an),-r*cos(an),5.6-.9*e])+w*.03,(0,0,4.9-1.5*e),25,-.05+.08*e)   # it goes back to grains
     if s=='H': return C(cr([(4.8,-10.5,3.0),(2.6,-14.5,3.7),(0,-22,5.6)],e)+w*.04,cr([(0,0,4.4),(0,0,5.0),(0,0,7.6)],e),32,.0)
     k=kicks(f,HITS,8)*.06; u=ss(.52,1.0,t); c0=camera(-14); p=np.array([0,-27.5+1.5*t,8.4])+w*.04*(1-u); q=np.array([0,0,9.4]); return C(p*(1-u)+c0['p']*u+k,q*(1-u)+c0['t']*u+k,lerp(33,38,u)[()],c0['roll']*u)
 def _noise(X,Y,s,sc):
