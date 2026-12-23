@@ -286,3 +286,15 @@ enforced by `scripts/express-build.ts` before any clip is made. Method: `docs/PL
 4. **Build around the notes, inside the house rules.** Triage every note: used, or rejected with the hub rule that
    overrides it. Hub rules and the owner's idea win over Gemini.
 5. **The finished file is still reviewed** (rules 36 and 37). A 9 on the plan is a better start, not a 9 on the reel.
+
+## Rule 43: direct the cut, and never the same way twice in a row
+
+Owner asked 2026-12-22, after the 034 and 035 re-cuts: "I don't want this Reels to look the exact same, but I think the
+strategy is intelligent ... diversity in that relevant strategy is, I think, the key here." Binding from engine 044
+(posted 038). Method and menu: `docs/DIRECTING.md`. Code: `lib/directing.ts`, `scripts/direct.py`.
+
+1. **One directing idea per reel, taken from its script** (`directing.signature`, with `because`).
+2. **It can't repeat within four reels**, and neighbours share at most two moves. The build checks both.
+3. **It lands on named words, one to three times.** `echo_light` may land more often: there the light is the camera.
+4. **Run the darkness check on the clips first.** Three of 036's five clips were too dark to see on a phone, and nobody had caught it.
+5. **Open the original takes before calling footage weak** or paying for more.

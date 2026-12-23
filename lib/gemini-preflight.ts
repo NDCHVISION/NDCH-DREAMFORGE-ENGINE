@@ -32,6 +32,7 @@ interface PlanSeed {
   segments?: Record<string, { text: string; visual: string }>;
   section_boundaries?: readonly number[];
   clip_transitions?: { after_clip: number; type: string; note?: string }[];
+  directing?: { signature?: string; because?: string; moments?: { on?: string; what?: string }[] };
   gemini_preflight?: unknown;
   gemini_preflight_waiver?: unknown;
 }
@@ -98,7 +99,7 @@ ${HOUSE}
 
 IDEA: ${seed.concept ?? ''}
 WHAT IT SAYS: ${seed.theme ?? ''}
-PERSON ON SCREEN: ${seed.character ?? 'none'}${typeof seed.story_shape === 'string' ? `\nSTORY SHAPE: ${seed.story_shape}` : ''}
+PERSON ON SCREEN: ${seed.character ?? 'none'}${typeof seed.story_shape === 'string' ? `\nSTORY SHAPE: ${seed.story_shape}` : ''}${seed.directing?.signature ? `\nDIRECTING IDEA: ${seed.directing.signature}, because ${seed.directing.because}. It lands on: ${(seed.directing.moments ?? []).map((m) => `"${m.on}" (${m.what})`).join('; ')}. Say if this idea fits the script, and name a stronger one if there is one.` : ''}
 
 ${shotList(seed)}
 
