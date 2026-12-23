@@ -47,9 +47,9 @@ Dialogue: 0,0:00:24.52,0:00:25.81,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H00000
 Dialogue: 1,0:00:24.52,0:00:25.81,Reel,,0,0,0,,{\blur2}Take the next step.
 Dialogue: 0,0:00:26.47,0:00:27.25,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}You'll learn what
 Dialogue: 1,0:00:26.47,0:00:27.25,Reel,,0,0,0,,{\blur2}You'll learn what
-Dialogue: 0,0:00:27.25,0:00:28.92,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}everyone in the dark learns...
-Dialogue: 1,0:00:27.25,0:00:28.92,Reel,,0,0,0,,{\blur2}everyone in the dark learns...
-Dialogue: 2,0:00:29.08,0:00:30.30,U,,0,0,0,,{\pos(360,332)\fad(260,200)\blur1}036
-Dialogue: 2,0:00:29.08,0:00:30.30,T,,0,0,0,,{\pos(360,392)\fad(260,200)\blur1}SOUNDING
-Dialogue: 2,0:00:29.08,0:00:30.30,U,,0,0,0,,{\pos(360,484)\fad(260,200)\blur1}MOVE. THEN SEE.
-Dialogue: 2,0:00:29.08,0:00:30.30,U,,0,0,0,,{\pos(240,440)\an7\fad(260,200)\bord0\1c&H4FA9C6&\p1}m 0 0 l 240 0 240 2 0 2{\p0}
+Dialogue: 0,0:00:27.25,0:00:28.95,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}everyone in the dark learns...
+Dialogue: 1,0:00:27.25,0:00:28.95,Reel,,0,0,0,,{\blur2}everyone in the dark learns...
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(360,332)\fad(320,260)\blur1}036
+Dialogue: 2,0:00:29.12,0:00:31.20,T,,0,0,0,,{\pos(360,392)\fad(320,260)\blur1}SOUNDING
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(360,484)\fad(320,260)\blur1}MOVE. THEN SEE.
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(240,440)\an7\fad(320,260)\bord0\1c&H4FA9C6&\p1}m 0 0 l 240 0 240 2 0 2{\p0}

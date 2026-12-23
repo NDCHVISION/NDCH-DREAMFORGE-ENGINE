@@ -6,9 +6,29 @@ record: paths at the top point at the machine they ran on, so set them before a 
 
 | Reel | File | SHA-256 | What changed |
 | --- | --- | --- | --- |
-| 034 ANECHOIC | `034_ANECHOIC_ndch_reel_v3.mp4` | `5dbce14b9ba446f7d8ca1c51f06cdc3dc6d5507f336b61c0989fb5fcdf57f349` | Corridor man given the same hair and dark trousers as his other shots; captions 0 to 37 s re-set; punch-ins on the spoken words; phone-light flicker in the opening; ghost title under the end card removed. |
-| 035 BACKWASH | `035_BACKWASH_ndch_reel_v3.mp4` | `a5ec956613a70ddc2ecaf1b6a8309afc041025b2b3971e6dd6dfa95d4819c6d4` | 14 to 25 s rebuilt from saved takes (`clip03_wan_take2` gold burst, `collision_wan_take2`), which removes a frozen stretch at 23.6 to 25 s; punch-ins; drip under his chin removed; orange object painted off the pier; quiet surf added under the breaks. |
-| 036 SOUNDING | `036_SOUNDING_ndch_reel.mp4` | `abfaf68134aacd28fa856f9075c78d5d7f550430557618f542208bb50549d342` | Full 30 s cut: Blender cavern, rings lit in 3D on real footfalls, code score, free voice. See `036_SOUNDING/full_cut/README.md`. |
+| 034 ANECHOIC | `034_ANECHOIC_ndch_reel_v4.mp4` (43.8 s) | `caee1c0ff73a9cb7d5f37a70c18e56257a97fdf2ed34a9fd4fa52fb4901a7d8b` | On top of v3: music leaves completely on "The room went quiet" and under "people don't hear silence", with a dry heartbeat alone; the corridor camera only moves in; captions clear of faces and of the gold wedges; phone-lit insert on "the screen for permission"; his eyes on "the presence of you"; the last walk rebuilt from clean frames at half speed with the title inside it, so "when..." cuts back to line one. |
+| 035 BACKWASH | `035_BACKWASH_ndch_reel_v4.mp4` (45.6 s) | `2ab578e9ff870c3a16708aad6681556ff277de170af91fe5f3390a44df8d3262` | On top of v3: the synthetic water spout is gone (13 to 25 s is now `clip03_wan_take1` and `take2`, played back and forward: the sea draws back, hits, falls, runs out); a wave closes on him on "home"; title moved into the silence after that line; ending is one push into his back that dissolves to his face; face shine and orange spray held back; music lower under the voice. |
+| 036 SOUNDING | `036_SOUNDING_ndch_reel.mp4` (31.4 s) | `382100f38ced82b86469ae81e3ad2400d3d306aee0248d87bab954d0dd87611f` | Full cut, cut 6: Blender cavern, rings lit in 3D on real footfalls, code score, free voice. See `036_SOUNDING/full_cut/README.md`. |
+
+## Gemini reviews of 034 and 035 (Gemini app, Neon, Dec 23)
+
+| Reel | Cut | Hook | Picture | Pace | Story | Sound | Captions | Ending | Overall |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 034 | v3 | 7 | 7 | 6 | 8.5 | 6 | 6.5 | 7 | **6.8** |
+| 034 | v4, first pass | 8 | 7.5 | 7 | 8.5 | 6.5 | 7.5 | 7 | **7.5** |
+| 034 | v4, final file | | | | | | | | not scored: Gemini returned an error twice |
+| 035 | v3 | 6 | 5 | 6 | 7 | 7 | 7 | 5 | **6** |
+| 035 | v4, first pass | 7.5 | 6 | 6.5 | 8 | 7 | 6.5 | 7 | **6.8** |
+
+Every blocker from each round was fixed in the next. The release gate only reports on reels before 042. 034 still shows one voice gap (1.7 s) and one
+4.6 s opening hold; 035 shows its long pauses, which are where the sea and the title play.
+
+Lessons:
+
+- A title card that stops the picture kills the loop. Put the title inside a moving shot, or in a silence earlier in the reel, and let the last word cut to the first.
+- When the script says silence, take the music to zero. A dip reads as a constant bed.
+- Before regenerating a bad AI shot, play its saved takes backward and forward. A burst played back is the sea drawing in.
+- Captions over a bright pattern need the picture darkened behind the line, not a heavier outline.
 
 **v3 also fixes caption drift** (`docs/CAPTION_SYNC_AUDIT_2026-12-22.md`, PR #618): the published audio had lost its voice pauses, so
 captions trailed by up to 2 s. `mix_held_voice.py` puts each spoken line on its own caption, over the same song, from the clean narration on the

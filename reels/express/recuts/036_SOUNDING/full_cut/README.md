@@ -1,8 +1,8 @@
-# 036 SOUNDING, full cut (30.4 s)
+# 036 SOUNDING, full cut (31.4 s, cut 6)
 
 Built Dec 22 to 23, 2026 on free routes, 0 credits. The owner asked for the fixes, "consider use of Blender", and left the picks to the agent.
 
-File: `036_SOUNDING_ndch_reel.mp4`, SHA-256 `abfaf68134aacd28fa856f9075c78d5d7f550430557618f542208bb50549d342` (over 50 MB, not committed).
+File: `036_SOUNDING_ndch_reel.mp4`, SHA-256 `382100f38ced82b86469ae81e3ad2400d3d306aee0248d87bab954d0dd87611f` (over 50 MB, not committed).
 
 ## Script
 
@@ -34,7 +34,7 @@ Opens on the overhead ring; ends on her walking into the light; passage used onc
 
 ## Checks
 
-Release gate: pass. Loop check: pass (picture 0.76). Dark check: pass. -13.9 LUFS, true peak -3.2 dBTP, 14.4 Mbps.
+Release gate: pass. Loop check: pass (picture 0.84). Dark check: pass. -13.9 LUFS, true peak -3.0 dBTP, 14.3 Mbps.
 The gate first failed on hook text, voice gap, hold and stall, and the cut was fixed, not waived.
 Gemini review: see the end of this file.
 
@@ -58,8 +58,9 @@ still lips, and skin detail is added.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1 | 3 | 7.5 | 7.0 | 7.0 | 8.0 | 7.5 | 6.0 | 7.2 |
 | 2 | 4 | 7.5 | 7.5 | 7.0 | 7.5 | 7.0 | 6.0 | 7.2 |
+| 3 | 5 | 7.5 | 7.0 | 6.5 | 8.0 | 8.5 | 7.0 | 7.4 |
 
-Round 3, on cut 5, was sent on Dec 23 and never answered; retry pending. Both answered rounds: her face reads as real, not plastic, but too still.
+Three rounds is the cap, so cut 6 was not sent; it answers round 3. All rounds: her face reads as real, not plastic, but still.
 
 | Finding | Decision |
 | --- | --- |
@@ -69,4 +70,8 @@ Round 3, on cut 5, was sent on Dec 23 and never answered; retry pending. Both an
 | Strikes swallowed by the low boom | Fixed in cut 4: a sharp slap with a slapback, about 11 dB over the bed |
 | Eye close-up frozen, 6 to 9 s | Cut 4 plays the real source motion, with a blink; cut 5 ends it at 7.9 s and goes to a wide of the light dying |
 | Same face at the end, no change | Cut 5: the step lights the whole cavern, then she walks into the glow; no face at the end |
-
+| Open on a dynamic footstep, not the overhead | Cut 6: a boot strikes water in the first frame, then the overhead |
+| Eye close-up at 6 s slightly plastic | Cut 6: half as long, one side in shadow |
+| The same cave wide comes back too often | Cut 6: two new Blender cameras, low to the floor and rising (`cave.py ... low` / `crane`) |
+| Nothing happens on "draws" | Cut 6: the bootprints flare on the word |
+| The title needs a longer tail | Cut 6: 2.1 s of title |

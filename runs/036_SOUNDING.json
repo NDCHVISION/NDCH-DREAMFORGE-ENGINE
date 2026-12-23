@@ -2,15 +2,15 @@
   "slug": "036_SOUNDING",
   "goal": "A 30 s reel: clarity comes from moving. Ready by Jan 4, posts Jan 5, 2027",
   "phase": "review",
-  "updated": "2026-12-23T09:06:40.249Z",
+  "updated": "2026-12-23T18:30:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "Cut 5 (30.4 s) is the current file; it passes the release gate, loop check and dark check",
+      "fact": "Cut 6 (31.4 s) is the current file; it passes the release gate, loop check and dark check",
       "proof": "reels/express/recuts/036_SOUNDING/full_cut/README.md (SHA-256 there)"
     },
     {
-      "fact": "Gemini scored cuts 3 and 4 at 7.2 overall and read her face as real, not plastic",
+      "fact": "Gemini scored cuts 3, 4 and 5 at 7.2, 7.2 and 7.4 and read her face as real. Three rounds is the cap; cut 6 answers the last notes",
       "proof": "reels/express/recuts/036_SOUNDING/full_cut/README.md, Gemini reviews"
     },
     {
@@ -37,7 +37,6 @@
     }
   ],
   "next": [
-    "Gemini round 3 on cut 5 (last round, cap 3)",
     "Owner's OK on the cut",
     "Cover with the NDCH logo",
     "Schedule early: Jan 5, 2027, before 037"

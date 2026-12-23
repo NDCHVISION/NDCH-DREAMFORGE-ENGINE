@@ -2,7 +2,7 @@
 import numpy as np,json,subprocess
 from scipy.signal import butter,sosfilt,fftconvolve
 import voice
-SR=48000;END=30.4;TAIL=6;N=int((END+TAIL)*SR);rng=np.random.default_rng(3);mk=json.load(open('marks.json'));T=np.arange(N)/SR
+SR=48000;END=31.4;TAIL=6;N=int((END+TAIL)*SR);rng=np.random.default_rng(3);mk=json.load(open('marks.json'));T=np.arange(N)/SR
 def bp(x,lo,hi,o=2):return sosfilt(butter(o,[lo,hi],'band',fs=SR,output='sos'),x)
 def lp(x,f,o=2):return sosfilt(butter(o,f,'low',fs=SR,output='sos'),x)
 def hp(x,f,o=2):return sosfilt(butter(o,f,'high',fs=SR,output='sos'),x)
@@ -36,18 +36,18 @@ def strike(t,v,water):   # one deliberate boot: heel, stone, then the far walls
 def drip(t,f,v,p):L=int(.09*SR);u=np.arange(L)/SR;put(np.sin(2*np.pi*(f*u+f*1.6*u*u))*np.exp(-u/.02)*v*.10,t,1,p,2.4)
 def boom(t,v):L=int(2.6*SR);u=np.arange(L)/SR;put((np.sin(2*np.pi*(34.6*u+30*.09*(1-np.exp(-u/.09))))*np.exp(-u/.8)+.35*np.sin(2*np.pi*69.3*u)*np.exp(-u/.6))*v*.6,t,1,0,.5)
 S=mk['steps'];K=mk['clicks']
-notes=['C3','G3','B3',None,'D4','C3','E3','C3','G3',None,'C3','G3','E3','B3','G3','C4','E3','C3','E3']
+notes=['C3','B3',None,'D4','C3','E3','C3','G3',None,'C3','G3','E3','B3','G3','C4','E3','C3','E3']
 for i,t in enumerate(S):
     if t<0:t+=END                                # the loop step: lands just before the replay
     if 19.5<t<19.6:pass
     w=1. if 17.25<=t<19.4 else 0;step(t,1.0 if t>9 else .9,w,(-.12 if i%2 else .12))
     if i<len(notes) and notes[i]:hand(notes[i],t,.85,(-.25 if i%2 else .25))
-boom(0,.5);boom(2.205,.95);hand('C3',2.205,1.05);hand('E4',2.26,.55,.3)
+strike(-.182+END,1.0,1.);boom(0,.5);boom(2.205,.95);hand('C3',2.205,1.05);hand('E4',2.26,.55,.3)
 for n,t,v in (('A3',4.72,.42),('G3',5.95,.40),('C4',6.75,.36),('E4',7.2,.46),('G3',10.9,.38),('B2',12.35,.42),('E4',18.45,.36),('D4',20.15,.34),('E4',21.15,.36),('G4',22.0,.34),('E4',22.75,.30)):hand(n,t,v,rng.uniform(-.4,.4))
 strike(K[0],1.25,1.);boom(14.28,.75);hand('C3',14.30,.9)
 for n,t,v in (('C4',14.55,.50),('E4',14.95,.48),('G4',15.4,.44),('B4',15.95,.36),('G4',16.6,.30),('C4',17.05,.34)):hand(n,t,v,rng.uniform(-.7,.7))
-strike(K[1],1.2,0.);boom(24.43,.85);boom(28.95,.8);hand('C3',24.45,.9)
-for n,t,v in (('C4',24.75,.5),('E4',25.05,.5),('G4',25.4,.5),('B4',25.8,.42),('G3',26.35,.5),('E4',27.1,.42),('G4',27.55,.42),('B4',27.95,.42),('C5',28.35,.42),('C3',28.98,1.0),('C2',28.98,.8),('C4',29.75,.34)):hand(n,t,v,rng.uniform(-.5,.5))
+strike(K[1],1.2,0.);boom(24.43,.85);boom(29.2,.8);hand('C3',24.45,.9)
+for n,t,v in (('C4',24.75,.5),('E4',25.05,.5),('G4',25.4,.5),('B4',25.8,.42),('G3',26.35,.5),('E4',27.1,.42),('G4',27.55,.42),('B4',27.95,.42),('C5',28.35,.42),('E4',28.75,.40),('C3',29.2,1.0),('C2',29.2,.8),('G3',30.1,.34),('C4',30.6,.24)):hand(n,t,v,rng.uniform(-.5,.5))
 for t,f,v,p in ((4.2,1500,1,.7),(5.6,1150,.8,-.8),(7.0,1700,.6,.4),(8.75,1300,1.2,-.6),(9.5,1600,.7,.8),(11.1,1250,.6,.7),(13.3,1450,.9,-.7),(16.9,1350,.6,.6),(23.6,1500,.8,.7)):drip(t,f,v,p)
 # drone, breath of the cave, bowed bass
 env=lambda p:np.interp(T%END if False else T,*zip(*p))
@@ -55,7 +55,7 @@ dr=sum(a*np.sin(2*np.pi*f*T+p+.6*np.sin(2*np.pi*w*T)) for f,a,p,w in ((34.65,.55
 de=env([(0,.8),(3.5,.75),(4.2,.5),(7.1,.75),(7.9,.35),(9.9,.28),(12.6,.6),(13.9,.75),(14.05,.05),(14.2,1.05),(17.5,.75),(19.4,.8),(22.8,1.0),(23.1,.45),(23.9,.45),(24.18,.08),(24.4,.9),(28.5,1.0),(END,.8),(END+.02,0),(END+TAIL,0)])
 wind=np.stack([lp(bp(rng.normal(0,1,N),90,700,1),420)*(1+.4*np.sin(2*np.pi*.13*T+k)) for k in (0,1.7)],1)*.020*np.where(T<END,1,0)[:,None]
 bow=sum(np.sin(2*np.pi*nt[n]*k*T+.35*np.sin(2*np.pi*4.6*T)*(k**.5)+k)/k**1.35*a for n,a in (('C2',1),('G2',.55),('E3',.28)) for k in range(1,9));bow=lp(bow,900)*(1+.12*lp(rng.normal(0,1,N),9)*30)
-be=env([(0,0),(19.4,0),(22.8,.35),(23.2,.05),(24.3,.10),(26.3,.7),(28.55,1.15),(28.75,.5),(END-.05,.55),(END,0),(END+TAIL,0)])
+be=env([(0,0),(19.4,0),(22.8,.35),(23.2,.05),(24.3,.10),(26.3,.7),(28.8,1.2),(29.3,.5),(END-.05,.40),(END,0),(END+TAIL,0)])
 bed=(dr*de*.115+bow*be*.045)[:,None]*np.ones(2)+wind;dry+=bed;wet+=bed*np.float32([.12,.12])
 # the cave: dense, dark, 5 s, with a clear first wall
 L=int(5.2*SR);u=np.arange(L)/SR
