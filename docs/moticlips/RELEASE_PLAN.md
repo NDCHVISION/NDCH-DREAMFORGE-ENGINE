@@ -27,8 +27,8 @@ Each MOTICLIP's five slides go out again as a carousel (Instagram, Facebook) and
 
 | No. | Reel (Sat 11:00 AM CT) | Carousel (Tue 7:00 AM CT) | Target finish (10 days ahead, when TikTok's window opens) |
 | --- | --- | --- | --- |
-| 002 PULLED BACK | Dec 26 | Jan 5 | Dec 16 |
-| 003 GOLD IN THE CRACKS | Jan 2 | Jan 12 | Dec 23 |
+| 002 GOLD IN THE CRACKS | Dec 26 (YouTube Dec 27) | Jan 5 | Dec 16 |
+| 003 PULLED BACK | Jan 2 (YouTube Jan 7) | Jan 12 | Dec 23 |
 | 004 HUNGER WAITS | Jan 9 | Jan 19 | Dec 30 |
 | 005 NO OTHER SIDE | Jan 16 | Jan 26 | Jan 6 |
 | 006 THE SLOW ONES | Jan 23 | Feb 2 | Jan 13 |
@@ -37,6 +37,8 @@ Each MOTICLIP's five slides go out again as a carousel (Instagram, Facebook) and
 | 009 BEFORE THE THIRST | Feb 13 | Feb 23 | Feb 3 |
 | 010 TRAINED TO RETURN | Feb 20 | Mar 2 | Feb 10 |
 | 011 HANDED DOWN | Feb 27 | Mar 9 | Feb 17 |
+
+Dec 22: 002 and 003 swapped (owner), and their YouTube uploads moved a day because REALMS 001 cuts hold Dec 26 and Jan 2 there.
 
 The run spans ten weeks. The hard deadline for each reel is the Thursday before its Saturday, since posts are never scheduled on the day they go out; 002 will land close to that, and the lead grows from there. Production runs ahead of release: the aim is to stay two or more reels ahead, so each one is scheduled on every platform the day it passes QA.
 

@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "tsx --test env.test.ts reel-plan.test.ts ai-enrichment.test.ts subtitles-timing.test.ts reel-validation.test.ts music-analysis.test.ts express-build.test.ts clip-selection.test.ts stills-plan.test.ts i2v-plan.test.ts voice-tail.test.ts opening-audio.test.ts segment-anchor.test.ts transitions.test.ts loop-seam.test.ts caption-law.test.ts end-tail.test.ts voice-fit.test.ts finish.test.ts end-title-sfx.test.ts end-card.test.ts post-kit.test.ts production-rules.test.ts suno.test.ts clip-source.test.ts loop-light.test.ts mix-master.test.ts voice-holds.test.ts clip-grade.test.ts binaural.test.ts freq-video.test.ts freq-qc.test.ts songmap.test.ts realms-ai-plan.test.ts direction-rules.test.ts credit-fallback.test.ts circuit-quality.test.ts gemini-review.test.ts release-gate.test.ts copy-lint.test.ts story-shapes.test.ts pickup.test.ts style-profile.test.ts free-edit.test.ts",
+    "test": "tsx --test env.test.ts reel-plan.test.ts ai-enrichment.test.ts subtitles-timing.test.ts reel-validation.test.ts music-analysis.test.ts express-build.test.ts clip-selection.test.ts stills-plan.test.ts i2v-plan.test.ts voice-tail.test.ts opening-audio.test.ts segment-anchor.test.ts transitions.test.ts loop-seam.test.ts caption-law.test.ts end-tail.test.ts voice-fit.test.ts finish.test.ts end-title-sfx.test.ts end-card.test.ts post-kit.test.ts production-rules.test.ts suno.test.ts clip-source.test.ts loop-light.test.ts mix-master.test.ts voice-holds.test.ts clip-grade.test.ts binaural.test.ts freq-video.test.ts freq-qc.test.ts songmap.test.ts realms-ai-plan.test.ts direction-rules.test.ts credit-fallback.test.ts circuit-quality.test.ts gemini-review.test.ts release-gate.test.ts copy-lint.test.ts story-shapes.test.ts pickup.test.ts style-profile.test.ts free-edit.test.ts gemini-preflight.test.ts directing.test.ts",
     "music:analyze": "sh -c 'if [ -f .env ]; then exec tsx --env-file=.env scripts/analyze-reel-music.ts; else exec tsx scripts/analyze-reel-music.ts; fi'",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
@@ -27,6 +27,7 @@
     "v2:qc": "python3 engine-v2/realms/realms_v2.py qc",
     "posts:page": "tsx scripts/post-kit-page.ts",
     "release:gate": "tsx scripts/release-gate.ts",
+    "review:plan": "tsx scripts/gemini-preflight.ts",
     "review:gemini": "sh -c 'if [ -f .env ]; then exec tsx --env-file=.env scripts/gemini-review.ts \"$@\"; else exec tsx scripts/gemini-review.ts \"$@\"; fi' --",
     "realms:songmap": "python3 -I scripts/songmap/songmap.py",
     "copy:lint": "tsx scripts/copy-lint.ts",

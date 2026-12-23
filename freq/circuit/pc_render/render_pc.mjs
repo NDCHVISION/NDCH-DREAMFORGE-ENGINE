@@ -27,11 +27,12 @@ const FINAL = join(JOB.out, JOB.final), AUDIO = join(JOB.out, JOB.audio);
 // (<final>_patch_<from>-<to>.mp4) for splicing into the finished master. The full video is left alone.
 const PATCH = (process.env.PATCH || '').split(',').filter(Boolean).map((r) => r.split('-').map(Number));
 if (!PATCH.length && existsSync(FINAL) && statSync(FINAL).size > 1e6) { console.log('already finished:', FINAL); process.exit(0); }
-const FRAMES = join(HERE, JOB.frames + (PATCH.length ? '_patch' : '')); mkdirSync(FRAMES, { recursive: true });
+// frames are kept per scene version: after a scene fix the redraw starts clean instead of resuming on frames of the old scene (Dec 22)
+const sha = createHash('sha256').update(readFileSync(join(HERE, JOB.scene))).digest('hex');
+const FRAMES = join(HERE, `${JOB.frames}_${sha.slice(0, 8)}${PATCH.length ? '_patch' : ''}`); mkdirSync(FRAMES, { recursive: true });
 // the hub's pre-render gate: only a scene that passed qc_circuit.mjs as it is now renders full size
 const qcFile = join(HERE, 'qc', JOB.scene.replace('.html', '.qc.json'));
 const qc = existsSync(qcFile) ? JSON.parse(readFileSync(qcFile, 'utf8')) : { pass: false };
-const sha = createHash('sha256').update(readFileSync(join(HERE, JOB.scene))).digest('hex');
 if (!qc.pass || qc.sha256 !== sha) { console.error(`REFUSED: ${JOB.scene} has no passing quality check for its current contents.`); process.exit(3); }
 // and the report must come from the current checker: Q7-Q11 (bodies, contacts, doors, exposure, lens) were added after the
 // owner caught feet in the treads, a wall and door walked through and a crank wound in mid-air in 002's first render
