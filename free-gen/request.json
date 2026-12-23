@@ -1,49 +1,13 @@
 {
-  "id": "ndch-042-sounding-new-clips",
+  "id": "ndch-042-sounding-above-clip",
   "jobs": [
     {
-      "name": "sounding_above_b1",
-      "engine": "image-flux",
-      "prompt": "Photoreal vertical film still. High overhead drone view looking steeply down from far above and behind, onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. Only the back of her head and shoulders visible: a woman in her thirties, close-cropped black hair, fitted dark olive field jacket, dark grey trousers and worn dark brown leather boots, very small in the centre of the frame, walking away toward the top of the frame. Low even cold light, deep shadow at the edges. Fine film grain.",
-      "seed": 3631,
-      "takes": 1
-    },
-    {
-      "name": "sounding_above_b2",
-      "engine": "image-flux",
-      "prompt": "Photoreal vertical film still. High overhead drone view looking steeply down from far above and behind, onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. Only the back of her head and shoulders visible: a woman in her thirties, close-cropped black hair, fitted dark olive field jacket, dark grey trousers and worn dark brown leather boots, very small in the centre of the frame, walking away toward the top of the frame. Low even cold light, deep shadow at the edges. Fine film grain.",
-      "seed": 3632,
-      "takes": 1
-    },
-    {
-      "name": "sounding_above_b3",
-      "engine": "image-flux",
-      "prompt": "Photoreal vertical film still. High overhead drone view looking steeply down from far above and behind, onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. Only the back of her head and shoulders visible: a woman in her thirties, close-cropped black hair, fitted dark olive field jacket, dark grey trousers and worn dark brown leather boots, very small in the centre of the frame, walking away toward the top of the frame. Low even cold light, deep shadow at the edges. Fine film grain.",
-      "seed": 3633,
-      "takes": 1
-    },
-    {
-      "name": "sounding_above_b4",
-      "engine": "image-flux",
-      "prompt": "Photoreal vertical film still. High overhead drone view looking steeply down from far above and behind, onto the floor of a vast dark cave: wet black stone, shallow pools, real rock texture. Only the back of her head and shoulders visible: a woman in her thirties, close-cropped black hair, fitted dark olive field jacket, dark grey trousers and worn dark brown leather boots, very small in the centre of the frame, walking away toward the top of the frame. Low even cold light, deep shadow at the edges. Fine film grain.",
-      "seed": 3634,
-      "takes": 1
-    },
-    {
-      "name": "sounding_narrows_clip",
+      "name": "sounding_above_clip",
       "engine": "video-wan",
       "takes": 2,
-      "image": "free-gen/ref/sounding_narrows_3.jpg",
+      "image": "free-gen/ref/sounding_above_b3.jpg",
       "seconds": 5.0,
-      "prompt": "The camera follows slowly behind her at her pace. She walks forward away from the camera through the narrow rock passage, three steady deliberate steps, arms low, never stopping or turning. The shallow water ripples a beat after each step. The rock walls keep their exact shape. Dark cave, soft cold light."
-    },
-    {
-      "name": "sounding_way_out_clip",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "free-gen/ref/sounding_way_out_3.jpg",
-      "seconds": 5.0,
-      "prompt": "Slow push in behind her. She walks forward away from the camera with steady deliberate steps toward the cave mouth full of warm golden dawn light, arms low, never stopping or turning. Haze and dust drift through the light a beat after she passes. The rock keeps its exact shape."
+      "prompt": "Locked overhead camera, completely still. The small woman seen from behind and above walks away toward the top of the frame with four steady deliberate steps, arms low, never stopping or turning. Soft ripples spread in the pools behind her. The stone floor keeps its exact shape. Dark cave, low cold light."
     }
   ]
 }
