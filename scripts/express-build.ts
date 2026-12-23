@@ -50,6 +50,7 @@ import { preflightProblems } from '../lib/gemini-preflight.ts';
 import { isStoryShape, recentShapes, shapeRotationProblems, storyShapeProblems, type ShapeHistoryEntry } from '../lib/story-shapes.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
+import { storyCraftProblems } from '../lib/story-shapes.ts';
 import { resolveWaivers as resolveReleaseGateWaivers } from '../lib/release-gate.ts';
 
 const ROOT = resolve('.');
@@ -378,6 +379,9 @@ export function assertSeed(seed: ExpressSeed, source: string): void {
   const shapeSeed = seed as ExpressSeed & { story_shape?: unknown; beat_map?: unknown; dark_end_reason?: unknown; posting_number?: string };
   const shapes = storyShapeProblems(shapeSeed);
   if (shapes.length) throw new Error(`${source}: story shape: ${shapes.join('; ')}`);
+  // Rule 39, points 6 to 8, from engine 044 on: the obstacle, the turn, and any danger the viewer sees first.
+  const craft = storyCraftProblems(shapeSeed);
+  if (craft.length) throw new Error(`${source}: story: ${craft.join('; ')}`);
   if (isStoryShape(shapeSeed.story_shape) && typeof shapeSeed.posting_number === 'string') {
     const history = (JSON.parse(readFileSync(join(ROOT, 'config', 'story-shapes', 'history.json'), 'utf8')) as { reels: ShapeHistoryEntry[] }).reels;
     const others = seedPaths()

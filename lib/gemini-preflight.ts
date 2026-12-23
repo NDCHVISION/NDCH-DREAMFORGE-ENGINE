@@ -1,3 +1,5 @@
+import { storyCraftNotes, type StoryCraft } from './story-shapes.ts';
+
 /**
  * Rule 42 (DIRECTION.md): Gemini sees the plan before anything is built.
  *
@@ -20,7 +22,7 @@ export interface PreflightEntry { score: number; round: number; report: string; 
 
 const SEGMENTS = ['hook', 'build', 'pivot', 'resolution', 'mobius_close'] as const;
 
-interface PlanSeed {
+interface PlanSeed extends StoryCraft {
   reel_id: string;
   posting_number?: string | null;
   episode_name?: string;
@@ -71,7 +73,7 @@ function shotList(seed: PlanSeed): string {
     const s = seed.segments?.[id];
     const t = seed.clip_transitions?.find((x) => x.after_clip === i + 1);
     return `SHOT ${i + 1} (${b[i]}-${b[i + 1]} s, ${b[i + 1] - b[i]} s)\n  Voice: "${s?.text ?? ''}"\n  Picture: ${s?.visual ?? ''}${t ? `\n  Into the next shot: ${t.type}${t.note ? ` (${t.note})` : ''}` : ''}`;
-  }).join('\n');
+  }).join('\n') + storyCraftNotes(seed);
 }
 
 const HOUSE = `Fixed by the brand, do not argue with these: dark, gritty, motivational, never bright or cheery; people move with purpose, never dance or pose softly; diverse casting; no promises, emoji or em dashes; it opens on its strongest image already moving; the last line runs back into the first; it ends on a title card.`;
