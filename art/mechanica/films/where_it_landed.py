@@ -129,6 +129,10 @@ def rain(f):
     return np.stack([tx*sp+k,ty*sp+k*np.cos(U[:,2]*9),z],1),t
 def splash(f):
     T=.42; t=(U[:,0]+f/30/T)%1*T; a=U[:,1]*6.283; v=.5+2.6*U[:,2]**2; H=heap(f); r=.06+v*t; z=H-.03+(1.1+1.7*U[:,3])*t-.5*11*t*t; g=H-r*.16; return np.stack([r*np.cos(a),r*np.sin(a),np.maximum(z,g)],1),t/T
+_ri=U[:,4]**.5*(NR-NR//2-2); _ra=U[:,1]*NA; _rl=(.10+1.1*U[:,3]**5)*(1-np.clip((U[:,4]**.5-.72)/.26,0,1)**1.5)
+def rest(f):
+    X,Y,Z=surf('low',max(f,0)); i=_ri.astype(int); j=_ra.astype(int)%NA; k=(j+1)%NA; u=(_ri-i)[:,None]; v=(_ra-_ra.astype(int))[:,None]; P=np.stack([X,Y,Z],-1)
+    return P[i,j]*(1-u)*(1-v)+P[i+1,j]*u*(1-v)+P[i,k]*(1-u)*v+P[i+1,k]*u*v+[0,0,.006],_rl
 def slide(f):
     """grains sliding down the crater, faster as it narrows"""
     L=level(f); T=1.5+1.5*U[:,3]; t=(U[:,0]+f/30/T)%1; r=4.2*U[:,4]**.5*(1-t)**.75+.10; a=U[:,1]*6.283+1.1*np.log(1/(r+.05)); z=crater(r,L)+.02+.04*U[:,2]*np.sin(t*40+U[:,1]*9)**2; return np.stack([r*np.cos(a),r*np.sin(a),z],1),t
@@ -146,6 +150,8 @@ def air(f,x):
         if f<T1: age=t*sqrt(2*(10.6-heap(max(f,0)))/14.)*30; k&=(f-age)<598   # the last of it lands before the reveal
         if s in 'FG': k&=p[:,2]>max(front(f),0)+.1
         x.dust(p[k],p0[k],np.outer(tw[k],[1.,.60,.26])*({'A':.20,'B':.26,'E':.13,'D':.16}.get(s,.16)),(.0065 if s in 'ABE' else .011)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03,mind=.05)
+    if s in 'DEF' and f<560:   # single grains catching the light on the heap: without them it is a smooth brown hill
+        p,l=rest(f); p0,_=rest(f-1); x.dust(p,p0,np.outer(l*(1-sm(500,552,f)),[1.,.66,.34])*{'D':.19,'E':.34,'F':.17}[s],(.0045+.0065*U[:,2]**2)*(1.1 if s!='E' else 1.),foc=foc or 10,ap=.05 if foc else 0,bias=.05,mind=.3)
     if s in 'DE' : p,t=splash(f); p0,_=splash(f-1); k=(np.hypot(*(p-p0)[:,:2].T)<.4)&(U[:,3]<.5); x.dust(p[k],p0[k],np.outer(tw[k]*(1-t[k])*.35,[1.,.58,.24]),(.008 if s=='E' else .014)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03)
     if s in 'FGH' and 446<f<700:
         p,t=rain(f); p0,t0=rain(f-1); k=(t>t0)&(U[:,2]<1.05*(1-ss(622,655,f))); x.dust(p[k],p0[k],np.outer(tw[k]*(.35+.9*t[k]),[1.,.56,.21])*.22,.0085*(.6+.8*U[k,2]),bias=.04)
