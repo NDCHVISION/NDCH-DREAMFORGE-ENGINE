@@ -8,7 +8,7 @@ def ball(n,f): x=bx(n,f); return np.array([x,YB[n],Z0+LN[n]-sqrt(LN[n]**2-x*x)])
 def crossings(n):   # frames at which ball n skims the water, with direction
     T=N/SW[n]; return [((k+.5)*T/2,-1 if k%2==0 else 1) for k in range(2*SW[n])]
 CR=[crossings(n) for n in range(NB)]
-SHOTS=[('A',0,82),('B',82,176),('C',176,272),('D',272,362),('E',362,468),('F',468,566),('G',566,668),('H',668,772),('I',772,900)]
+SHOTS=[('A',0,82),('B',82,176),('C',176,272),('D',272,362),('E',362,432),('E',432,468),('F',468,566),('G',566,668),('H',668,772),('I',772,900)]
 CAPS=[(["They'll say you fell",'out of *step.*'],0,80),(['Every one of these','keeps its *own* count.'],100,196),(['Up close, it looks','like *chaos.*'],228,350),(['Keep','*watching.*'],376,456),(['Nobody gave','a *signal.*'],486,572),(['Nobody slowed down','to *match.*'],600,722),(['Hold your','*count.*'],756,872)]
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,2)*sm(0,30,f)*(1-sm(860,900,f)); e=.5*t+.5*ss(0,1,t)
@@ -16,7 +16,8 @@ def camera(f):
     if s=='B': return C(cr([(-4.7,-2.6,1.7),(-4.0,.2,1.5),(-3.4,2.6,1.7)],e)+w*.03,cr([(.4,2.2,.9),(.5,4.6,.8),(.5,7.0,.8)],e),23,.05-.10*e)   # from the side: one weight to a bay
     if s=='C': return C(cr([(-1.6,-9.2,6.4),(-.6,-7.6,7.4),(.8,-6.0,8.0)],e)+w*.05,cr([(.2,7.5,-.6),(0,8.5,-.7),(-.1,9.5,-.7)],e),30,.10-.2*e)   # high at the mouth of the hall: the snake
     if s=='D': p=cr([(-3.0,2.2,.95),(-2.9,5.0,1.1),(-2.85,7.6,.95)],t); return C(p+w*.02,p+np.array([1.35,2.3,-.16]),25,.05,3.0,1.6)
-    if s=='E': return C(np.array([0,-3.0-4.2*e,1.3+1.9*e])+w*.03,(0,9,.3-1.0*e),28,0)
+    if a==432: return C(cr([(-3.3,-5.6,8.3),(-2.6,-6.0,8.7),(-1.9,-6.4,9.0)],t)+w*.04,cr([(-.2,4.6,-.2),(0,5.2,-.2),(.1,5.8,-.2)],t),35,.22-.10*t)   # halfway home: from above, two clean rows
+    if s=='E': e=.5*(f-362)/106+.5*ss(0,1,(f-362)/106); return C(np.array([0,-3.0-4.2*e,1.3+1.9*e])+w*.03,(0,9,.3-1.0*e),28,0)
     if s=='F': y=YB[EM]; p=cr([(3.0,y-2.9,.40),(2.3,y-2.5,.50),(1.2,y-2.2,.72)],e); return C(p+w*.012,(0,y,.32),36,-.03,float(hypot(p[0]*.8,p[1]-y)),1.6)
     if s=='G': return C(cr([(8.6,-7.2,3.4),(7.6,-8.0,5.6),(4.4,-9.0,7.6)],e)+w*.05,cr([(0,6.4,.6),(0,7.6,.0),(0,8.6,-.6)],e),30,.08-.14*e)
     if s=='H': return C(cr([(.5,.6,.45),(.2,1.5,.5),(-.2,2.4,.6)],e)+w*.02,cr([(0,5.2,7.2),(0,6.6,6.2),(0,8.2,4.6)],e),21,.10-.2*e)   # on the water, looking up as they pass over

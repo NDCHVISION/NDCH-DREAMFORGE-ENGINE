@@ -5,7 +5,7 @@ HZ=7.6; RW=5.15; NR=26; NJ=27; _r=np.random.default_rng(15)
 TH=np.sort((np.arange(NR)+_r.uniform(-.22,.22,NR))/NR*2*pi); KEEP=int(np.argmin(np.abs(TH-3.72)))   # KEEP: the one thread that holds
 RL=np.where(np.sin(TH)<-.37,np.minimum((HZ-.05)/np.maximum(-np.sin(TH),1e-3),5.62/np.maximum(np.abs(np.cos(TH)),1e-3)),6.24)
 def rad_pt(i,r): return np.stack([np.cos(TH[i])*r,np.zeros_like(r*1.),HZ+np.sin(TH[i])*r],-1)
-SHOTS=[('A',-14,76),('B',76,160),('C',160,250),('D',250,340),('E',340,398),('T',398,462),('F',462,552),('G',552,664),('H',664,752),('I',752,900)]
+SHOTS=[('A',-14,76),('B',76,160),('C',160,210),('C',210,250),('D',250,340),('E',340,398),('T',398,462),('F',462,552),('G',552,664),('H',664,752),('I',752,900)]
 CAPS=[(['The wind took','*all* of it.'],0,84),(["A spider doesn't",'*count* the loss.'],100,184),(['It finds the thread','still *holding.*'],200,276),(['Ties *one.*'],290,336),(['Then the *next.*'],352,430),(['Nobody is','*watching.*'],472,548),(['By morning,','it holds *light.*'],580,700),(['Tie the','*first thread.*'],742,862)]
 FL=[(27,.62),(58,.55),(884,.4)]     # lightning
 def night(f):
@@ -41,7 +41,9 @@ def web(f):
     def flap(A,L,s,k,age):
         d=np.array([.92,.22,-.18-.25*min(age,2.)]); w=np.stack([.10*np.sin(s*5+t*15+k),.28*np.sin(s*4-t*17+k*2),.20*np.sin(s*6-t*13+k*3)],-1)*s[:,None]*gust(max(f,0)); return A+(s*L)[:,None]*d+w*L*.7
     for i in range(NR):
-        e=RL[i]; r=.14+(e-.14)*_S; p=rad_pt(i,r); w=np.full(M,.0125)
+        e=RL[i]; r=.14+(e-.14)*_S; w=np.full(M,.0125)
+        if i==KEEP and 60<=f<250: o=RL[int(np.argmin(np.abs(np.cos(TH-TH[KEEP]-pi)-1)))]; r=-o+(e+o)*_S   # the thread that holds runs arch to arch
+        p=rad_pt(i,r)
         if torn and i!=KEEP:
             b=tb(p[5,0],p[5,2],_br[i])
             if f>b: age=(f-b)/30; L=(1.1+2.0*_br[i])*(1-.55*sm(100,240,f)); p=flap(rad_pt(i,np.array([e]))[0],L*min(1,.6+age),_S,i*1.7,age); w*=.9
@@ -103,7 +105,8 @@ def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,7); e=.5*t+.5*ss(0,1,t); g=gust(f)
     if s=='A': j=np.array([sin(f*1.9),cos(f*2.3),sin(f*2.9)])*.035*g; return C(cr([(1.8,-10.5,5.6),(.4,-9.4,6.0),(-2.2,-8.0,5.7)],(f+14)/90)+w*.05+j,cr([(.2,0,7.4),(-.6,0,7.0),(-2.9,0,5.75)],(f+14)/90)+j*1.4,30,.07-.12*t)
     if s=='B': q=np.r_[onkeep(4.65),0][[0,2,1]]; p=q+cr([(1.5,-2.6,-.9),(1.0,-2.7,-.45),(.45,-2.6,.1)],e); return C(p+w*.02,q+np.array([.10,-.2,.10]),36,-.10+.12*e,2.75,1.6)
-    if s=='C': x,z,h=track(f); q=np.array([x+.55,-.15,z+.35]); return C(q+np.array([1.5-1.5*e,-4.3,-1.3+1.1*e])+w*.02,q,31,.12-.10*e,4.3,2.)
+    if a==210: return C(cr([(-1.9,-13.4,4.2),(-1.3,-12.8,4.6),(-.7,-12.2,5.0)],t)+w*.04,cr([(-1.0,0,6.7),(-.8,0,6.8),(-.6,0,6.9)],t),28,.05-.05*t)   # the empty arch, one thread, one spider
+    if s=='C': t=(f-160)/90; e=.5*t+.5*ss(0,1,t); x,z,h=track(f); q=np.array([x+.55,-.15,z+.35]); return C(q+np.array([1.5-1.5*e,-4.3,-1.3+1.1*e])+w*.02,q,31,.12-.10*e,4.3,2.)
     if s=='D': return C(cr([(1.5,-6.2,5.6),(.6,-6.8,6.4),(-.5,-8.0,6.9)],e)+w*.03,(0,0,7.45),32,.10-.16*e)
     if s=='E': x,z,h=track(f); q=np.array([x,-.1,z]); return C(q+cr([(-1.5,-3.9,-.6),(-.5,-3.8,.1),(.8,-3.9,.7)],e)+w*.015,q+np.array([.15,0,.05]),33,.12-.16*e,3.9,4.5)   # laying the first turn
     if s=='T': return C(cr([(-1.6,-13.2,3.4),(-.5,-13.8,3.9),(.7,-14.6,4.6)],e)+w*.04,cr([(0,0,7.0),(0,0,6.9),(0,0,6.8)],e),27,.0)
