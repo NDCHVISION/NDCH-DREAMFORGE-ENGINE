@@ -19,6 +19,7 @@ record: paths at the top point at the machine they ran on, so set them before a 
 | 034 | v4, final file | | | | | | | | not scored: Gemini returned an error twice |
 | 035 | v3 | 6 | 5 | 6 | 7 | 7 | 7 | 5 | **6** |
 | 035 | v4, first pass | 7.5 | 6 | 6.5 | 8 | 7 | 6.5 | 7 | **6.8** |
+| 035 | v4, final file | | | | | | | | not scored: Gemini declined to answer |
 
 Every blocker from each round was fixed in the next. The release gate only reports on reels before 042. 034 still shows one voice gap (1.7 s) and one
 4.6 s opening hold; 035 shows its long pauses, which are where the sea and the title play.
