@@ -2,17 +2,18 @@
   "posting": "016",
   "title": "PULLED BACK MOTION",
   "series": "artifact",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2027-01-07T11:00:00-06:00",
     "instagram": "2027-01-02T11:00:00-06:00",
     "tiktok": "2027-01-02T11:00:00-06:00",
-    "facebook": "2027-01-02T11:00:00-06:00"
+    "facebook": "2027-01-02T11:00:00-06:00",
+    "x": "2027-01-02T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg"
   },
-  "note": "NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v7: 20.6 s, art/pulled-back/. YouTube is Thu Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it. AI label on.",
+  "note": "Scheduled Dec 22, 2026 (v7, 20.6 s, art/pulled-back/): Instagram, Facebook and X Sat Jan 2, 11:00 AM CT; YouTube Thu Jan 7, 11:00 AM CT, https://youtube.com/shorts/HFM0ENAUyGM (playlist NDCH MOTICLIPS). TIKTOK IS NOT SCHEDULED YET: TikTok Studio was signed in as NDCH Golden Studios, so it waits for the main NDCH account; its date here is the planned slot. AI label on for YouTube and X; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. YouTube is Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it.",
   "alt_text": "An archer on a storm ridge draws a black horn bow; the string rests against his face; he aims across a chasm at a gold sun-disc; he releases; the arrow stands in the cracked disc. Lines: Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim. It only looked like retreat.",
   "location": {
     "name": "Battle Abbey",
@@ -41,6 +42,10 @@
       "title": "PULLED BACK",
       "description": "It Only Looked Like Retreat.\n\nSound on. No arrow ever flew without going backward first.\n\n#NDCH #Stoicism #Discipline",
       "first_comment": "What pulled you back before it sent you forward? 💪"
+    },
+    "x": {
+      "text": "MOTICLIPS 003 | PULLED BACK 🏹\n\nIt Only Looked Like Retreat.\n\nSound on. No arrow ever flew without going backward first.\n\n#Stoicism #Discipline",
+      "first_reply": "What pulled you back before it sent you forward? 💪"
     }
   }
 }

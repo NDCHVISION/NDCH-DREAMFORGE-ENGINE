@@ -7,7 +7,8 @@
     "youtube": "2026-12-27T11:00:00-06:00",
     "instagram": "2026-12-26T11:00:00-06:00",
     "tiktok": "2026-12-26T11:00:00-06:00",
-    "facebook": "2026-12-26T11:00:00-06:00"
+    "facebook": "2026-12-26T11:00:00-06:00",
+    "x": "2026-12-26T11:00:00-06:00"
   },
   "cover": {
     "vertical": "assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg"
@@ -41,6 +42,10 @@
       "title": "GOLD IN THE CRACKS",
       "description": "Where You Broke Is Where the Gold Goes.\n\nSound on. The break is not the part you cover. It is the part that holds.\n\n#NDCH #Stoicism #Discipline",
       "first_comment": "What did you keep that cut you to carry? 💪"
+    },
+    "x": {
+      "text": "MOTICLIPS 002 | GOLD IN THE CRACKS 🪙\n\nWhere You Broke Is Where the Gold Goes.\n\nSound on. The break is not the part you cover. It is the part that holds.\n\n#Stoicism #Discipline",
+      "first_reply": "What did you keep that cut you to carry? 💪"
     }
   }
 }

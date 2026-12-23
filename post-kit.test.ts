@@ -1,3 +1,4 @@
+import { missingX } from './lib/post-kit.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -223,4 +224,11 @@ test('loadPostedIG: a missing log is empty, a corrupt log fails loudly', () => {
     process.chdir(cwd);
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('a dated post without X copy or an X date is on the reminder list (owner rule: do not forget X)', () => {
+  const base = { posting: '001', title: 'A', status: 'draft', schedule: { instagram: '2027-01-02T11:00:00-06:00' }, platforms: { x: { text: 'a' } } } as unknown as ReelPost;
+  assert.equal(missingX([base]).length, 1);
+  assert.equal(missingX([{ ...base, schedule: { ...base.schedule, x: '2027-01-02T11:00:00-06:00' } }]).length, 0);
+  assert.equal(missingX([{ ...base, status: 'posted' }]).length, 0);
 });
