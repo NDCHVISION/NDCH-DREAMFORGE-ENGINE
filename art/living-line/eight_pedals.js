@@ -1,5 +1,7 @@
 // EIGHT PEDALS: a spider does not shrink to fit a bicycle. It builds one with web wheels, three cranks and handlebars for two.
 const DUR=14,CAPS=[[['They built it','for *two* legs.'],0,.24],[['So it built one','for *eight.*'],.30,.62],[['Stop shrinking','to *fit.*'],.68,.965]];
+// camera: from u, to u, then x, y, zoom at the start and at the end. Vector drawing, so a close-up is as sharp as the wide.
+const CAM=[[0,.215,540,960,1,540,1000,1.07],[.215,.43,330,1180,1.75,620,1190,1.9],[.43,.635,500,850,1.72,700,850,1.95],[.635,.825,540,960,1,540,900,1.05],[.825,.925,790,1230,1.95,640,1210,1.8],[.925,1,540,960,1.04,540,960,1]];
 const SKY=[];{const r=rng(4);for(let i=0;i<240;i++)SKY.push([r()*W,r()*980,r()*r()*2.4+.5,r()*6.28,1+floor(r()*3)])}
 const city=(seed,n,w0,w1,h0,h1)=>{const r=rng(seed),o=[];for(let i=0;i<n;i++)o.push({x:(i+r()*.7)/n,w:lerp(w0,w1,r()),h:lerp(h0,h1,r()**1.6),k:floor(r()*4),s:r()});return o},C1=city(11,15,70,130,150,420),C2=city(23,9,120,210,260,640);
 const ropeY=x=>1392+30*exp(-(((x-540)/430)**2))-(abs(x-540)/540)**2*26;
@@ -76,5 +78,5 @@ function draw(u){const th=u*TAU*9,wr=u*TAU*(9*32/24/1),wrot=u*TAU*(2*6);const bo
  save(()=>{c.globalCompositeOperation='lighter';c.beginPath();c.moveTo(900,1000+bob);c.lineTo(1200,900);c.lineTo(1200,1330);c.closePath();c.fillStyle=lg(900,0,1140,0,['rgba(255,200,110,.34)','rgba(255,170,70,0)']);c.fill()});
  const r=rng(77);save(()=>{c.globalCompositeOperation='lighter';for(let i=0;i<170;i++){const sp=2+floor(r()*4),x=((r()-u*sp)%1+1)%1*1200-60,y=560+r()*1050+18*sin(u*TAU*2+i),s=r();c.strokeStyle=`rgba(255,${170+s*60},${80+s*70},${.15+.6*s*s})`;c.lineWidth=1+2.4*s;c.beginPath();c.moveTo(x,y);c.lineTo(x+10+26*s*sp/3,y-1);c.stroke()}});
  cloud(1770,u,3,1.9,.85,29,5);
- for(const[,a,b]of CAPS){const k=(a<=0?1:sm(a-.01,a+.02,u))*(1-sm(b-.02,b,u));if(k>0)save(()=>{c.globalAlpha=k*.62;c.translate(540,1560);c.scale(1,.34);c.fillStyle=rg(0,0,40,520,['rgba(4,1,2,1)','rgba(4,1,2,.8)','rgba(4,1,2,0)']);c.fillRect(-540,-540,1080,1080)})}}
+ for(const[,a,b]of CAPS){const k=(a<=0?1:sm(a-.01,a+.02,u))*(1-sm(b-.02,b,u));if(k>0)save(()=>{c.setTransform(1,0,0,1,0,0);c.globalAlpha=k*.62;c.translate(540,1560);c.scale(1,.34);c.fillStyle=rg(0,0,40,520,['rgba(4,1,2,1)','rgba(4,1,2,.8)','rgba(4,1,2,0)']);c.fillRect(-540,-540,1080,1080)})}}
 const DASH=15*15; // chain travel per crank turn: 15 whole links, so the chain loops too

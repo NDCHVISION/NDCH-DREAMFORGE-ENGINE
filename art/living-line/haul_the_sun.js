@@ -1,5 +1,7 @@
 // HAUL THE SUN: a black ox in a gold yoke drags the morning over the ridge.
 const DUR=14,CAPS=[[['Nobody hands you','a *morning.*'],0,.27],[['You put your neck','in the *yoke.*'],.33,.62],[['And you','*haul* it up.'],.68,.965]];
+// camera: from u, to u, then x, y, zoom at the start and at the end. Vector drawing, so a close-up is as sharp as the wide.
+const CAM=[[0,.235,540,960,1,560,980,1.07],[.235,.42,470,1210,1.85,660,1190,1.75],[.42,.60,900,1010,2.0,800,990,1.75],[.60,.755,330,760,1.6,540,960,1],[.755,.88,430,1270,2.15,640,1240,1.95],[.88,1,540,960,1.03,540,960,1]];
 const SL=-.17,STEP=9,ST=[];{const r=rng(12);for(let i=0;i<420;i++)ST.push([r()*W,r()*1150,r()*r()*2.6+.5,r()*6.28,1+floor(r()*3)])}
 const ground=(x)=>1385+(x-540)*Math.tan(SL);
 const rough=(x,u,k)=>5*sin((x+u*k)*TAU/1080*7)+3*sin((x+u*k)*TAU/1080*17+1)+2*sin((x+u*k)*TAU/1080*31+2);

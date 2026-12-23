@@ -1,5 +1,7 @@
 // KEEL: a ship rigged with the NDCH mark on a sea made of sound. What holds it up is under the line.
 const DUR=14,CAPY=1650,CAPS=[[['Nobody gets','a *quiet* sea.'],0,.27],[['What holds you up','is *under* the line.'],.33,.64],[['Build the','*keel.*'],.70,.965]];
+// camera: from u, to u, then x, y, zoom at the start and at the end. Vector drawing, so a close-up is as sharp as the wide.
+const CAM=[[0,.21,540,960,1,540,900,1.07],[.21,.325,620,560,1.7,480,600,1.6],[.325,.455,430,1180,1.62,560,1230,1.75],[.455,.70,540,900,1,540,860,1.08],[.70,.885,470,1190,1.8,560,1180,1.62],[.885,1,540,960,1.05,540,960,1]];
 const BASE=885,AM=[[2,62,2,.3],[3,34,3,1.7],[5,15,5,.4],[9,6,8,2.2]]; // whole waves per 2160 px, whole cycles per loop
 const sea=(x,u,k=1)=>(.70+.62*exp(-(((u-.50)/.085)**2)))*AM.reduce((s,[n,a,w,p])=>s+a*k*sin(x/2160*n*TAU+u*TAU*w+p),0);
 const seaX=(x,u)=>(sea(x+6,u)-sea(x-6,u))/12;
