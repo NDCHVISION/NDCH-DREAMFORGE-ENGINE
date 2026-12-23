@@ -1,0 +1,46 @@
+{
+  "posting": "014",
+  "title": "STRUCK",
+  "series": "artifact",
+  "status": "scheduled",
+  "schedule": {
+    "youtube": "2027-01-01T11:00:00-06:00",
+    "instagram": "2027-01-01T11:00:00-06:00",
+    "tiktok": "2027-01-01T11:00:00-06:00",
+    "facebook": "2027-01-01T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/STRUCK_cover_vertical.jpg"
+  },
+  "note": "SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).",
+  "alt_text": "A bronze tuning fork stands on polished black marble inside rings of crimson velvet, under five gold arches. It is struck: light rolls outward and gold sand forms three petal patterns. The sand lifts, the fork turns molten, opens into a Y, and an arch closes over it to make the gold NDCH emblem. Lines: You were never silent. You were waiting to be struck. Every strike left a pattern. Hold your note.",
+  "location": {
+    "name": "Gol Gumbaz",
+    "why": "A mausoleum whose whispering gallery carries one sound around the dome and gives it back again and again. A single strike, answered by the whole room.",
+    "search": [
+      "Gol Gumbaz",
+      "Gol Gumbaz, Bijapur",
+      "Vijayapura, Karnataka"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "You Were Never Silent 🎧 #philosophy #motivation",
+      "description": "Sound on. The ring you hear is a real tuning fork.\n\nIt stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.\n\nYou were never silent. You were waiting to be struck. Every strike left a pattern.\n\nHold your note.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What did the last strike leave in you? 💪"
+    },
+    "instagram": {
+      "caption": "You were never silent. You were waiting to be struck.\n\nA tuning fork stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.\n\nSound on. The ring is a real fork.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What did the last strike leave in you? 💪"
+    },
+    "tiktok": {
+      "caption": "You were never silent. You were waiting to be struck. Sound on, the ring is a real tuning fork.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What did the last strike leave in you? 💪"
+    },
+    "facebook": {
+      "title": "STRUCK",
+      "description": "You were never silent. You were waiting to be struck.\n\nA tuning fork stands in the dark and says nothing. Then something hits it, and the whole room finds out what it was carrying.\n\nSound on.\n\n#NDCH #Stoicism #Resilience",
+      "first_comment": "What did the last strike leave in you? 💪"
+    }
+  }
+}

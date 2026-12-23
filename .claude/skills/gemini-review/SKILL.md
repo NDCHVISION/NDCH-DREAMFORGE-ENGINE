@@ -52,5 +52,5 @@ About $0.10 to $0.30 per round for a 50 s reel at 4 fps (gemini-4-neon: $3 per 1
 ## What Gemini is not
 
 - Not the judge of whether NDCH's niche will respond. Seven-day views, hook-lab's outlier scan and the owner's eye decide that.
-- Not a check on casting or concept; those are decided in planning.
+- Not the first look at the concept. That happens before clips are made: rule 42, `docs/PLAN_REVIEW.md`, `npm run review:plan`.
 - Not a replacement for the owner's final approval before anything is posted.

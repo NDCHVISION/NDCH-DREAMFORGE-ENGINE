@@ -10,8 +10,8 @@ Each MOTICLIP has a short **cover title** (thumbnail, 2 to 4 words) and a **hook
 
 | No. | Cover title | Hook title | World | Idea |
 | --- | --- | --- | --- | --- |
-| 002 | PULLED BACK | It Only Looked Like Retreat | Storm ridge, black horn bow inlaid with gold | The setback is the draw: being pulled back is stored power |
-| 003 | GOLD IN THE CRACKS | Where You Broke Is Where the Gold Goes | A warrior's black war mask shattered and mended with gold | Your breaks are where the gold goes |
+| 003 | PULLED BACK | It Only Looked Like Retreat | Storm ridge, black horn bow inlaid with gold | The setback is the draw: being pulled back is stored power |
+| 002 | GOLD IN THE CRACKS | Where You Broke Is Where the Gold Goes | A warrior's black war mask shattered and mended with gold | Your breaks are where the gold goes |
 | 004 | HUNGER WAITS | Hunger Knows How to Wait | Night snow forest, a lone wolf, no people | Patience is a weapon; the strike is one second of a long wait |
 | 005 | NO OTHER SIDE | Nobody Hands You the Other Side | Mist chasm, a man laying his own planks as he crosses | Build the way while you walk it |
 | 006 | THE SLOW ONES | The Slow Ones Carve the Valleys | Glacier and ice cathedral, blue against a low gold sun | The slowest force carves the deepest valleys |
@@ -27,8 +27,8 @@ Every MOTICLIP opens already in motion on its strongest image, with the cover ti
 
 | No. | 0 to 2 s (the hook) | Wave | Loop seam |
 | --- | --- | --- | --- |
-| 002 PULLED BACK | Mid-draw in a gale: limbs creak, the cloak rips sideways, VO "Let it pull you back." First hit as the string reaches his face. | Peak the draw; valley the hold (breath, rain, near silence); rise the aim (wind drops, heartbeat); peak the release (string crack, arrow flexing in slow motion); peak the strike (gold burst). | He reaches for the next arrow, which becomes the opening draw. |
-| 003 GOLD IN THE CRACKS | The mask is already falling and shatters on black stone at 0.3 s. | Peak the shatter; valley hands gathering shards in the dark; rise gold powder tapped onto the lacquered seams (real kintsugi, no molten pour; see art/gold-in-the-cracks/BRIEF.md); peak the mended mask blazing; valley he puts it on, eyes open behind it. | Light in the seams flares white, then the mask falls again. |
+| 003 PULLED BACK | Mid-draw in a gale: limbs creak, the cloak rips sideways, VO "Let it pull you back." First hit as the string reaches his face. | Peak the draw; valley the hold (breath, rain, near silence); rise the aim (wind drops, heartbeat); peak the release (string crack, arrow flexing in slow motion); peak the strike (gold burst). | He reaches for the next arrow, which becomes the opening draw. |
+| 002 GOLD IN THE CRACKS | The mask is already falling and shatters on black stone at 0.3 s. | Peak the shatter; valley hands gathering shards in the dark; rise gold powder tapped onto the lacquered seams (real kintsugi, no molten pour; see art/gold-in-the-cracks/BRIEF.md); peak the mended mask blazing; valley he puts it on, eyes open behind it. | Light in the seams flares white, then the mask falls again. |
 | 004 HUNGER WAITS | Snow-covered wolf's eyes snap open, snow sliding off its brow, a branch cracks. | Tense open; long valley of stillness in falling snow (the point of the piece); rise ears turn, muscles load; peak the burst from the snow; release the wolf on a moonlit ridge. | Snow settles over it, the eyes close, and open again. |
 | 005 NO OTHER SIDE | A plank drops into the mist at frame one, his boot already on the swaying rope. | Peak the fall and sway; valley the hammer rhythm as he lays plank after plank; rise the wind, a rope fraying; peak the leap to the last plank; release the bridge he built, seen from the far side. | He turns to the next chasm and the first plank drops. |
 | 006 THE SLOW ONES | Glacier calving: a wall of ice splits across the frame with a boom. | Peak the calving; valley a slow timelapse of ice creeping; rise a man walking the ice, his pick dragging a line; peak the pull-back revealing the valley it carved; release sunrise in the valley. | Meltwater runs back into a crack in the ice. |
@@ -70,3 +70,7 @@ Lines are working drafts; each is rewritten and measured against 001 when its br
 5. Sound: bed from the Suno library (an unused take), foley, house narrator VO.
 6. QA: framing pass, contact sheet, loudness, loop seam, CRF 18 or better.
 7. Cover in the fixed chat, post kit in `posts/artifacts/`, schedule as early as each platform allows (see `posts/README.md`).
+
+## Blender for later MOTICLIPS (owner's idea, Dec 22, 2026)
+
+Blender is free and already made `art/resonance-blender/`. Consider it first where an object has to behave correctly from shot to shot: bows and strings, ropes, masks, blades, terrain. Keep generated stills for photoreal people. Candidate to weigh next: 004 HUNGER WAITS.

@@ -7,6 +7,10 @@ Cover system (from 001): the RESONANCE art-reel cover layout. Small tracked gold
 Process: generated and graded in the ChatGPT project NDCH_SYMBOLS_REALITY until it rates 9.5 or higher (001: V1 8.2, V2 9.0, V3 9.24, V4 9.53). The logo ChatGPT draws is always replaced in code with the exact official file (`ndch_emblem_gold_rgba.png`), same size and place, with a soft shadow.
 
 - 001 THE ASCENT: idea "the burden becomes the foundation" (the stone on his back turns into the steps he climbs). Raw: `MOTICLIPS_001_THE_ASCENT_cover_chatgpt_v4_raw.png`; final: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`.
+- 002 GOLD IN THE CRACKS: idea "the break becomes the only road" (a shattered basalt plain, its fractures inlaid with gold, a man walking the widest seam). V1 9.1, V2 9.43, V3 9.57. Final: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`.
+- 003 PULLED BACK: idea "being driven back is loading the bow" (a man hauls a gold bar whose string bends a stone spire). V1 9.55 rejected: the cable ran behind his neck, and a rope at a Black man's neck is an image NDCH never publishes. V2 9.66. Final: `assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg`.
+
+Both finals were rebuilt from native-size captures of the chat image (Dec 22, 2026), trimmed a few percent at the edges, with the exact emblem set in code.
 
 ## Where MOTICLIPS covers are made (fixed home)
 

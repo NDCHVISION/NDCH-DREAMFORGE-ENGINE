@@ -1,0 +1,66 @@
+{
+  "posting": "017",
+  "title": "PULLED BACK",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-12T07:00:00-06:00",
+    "facebook": "2027-01-12T07:00:00-06:00",
+    "tiktok": "2027-01-12T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/003_PULLED_BACK_slide_01_pull_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/003_PULLED_BACK_slide_01_pull_4x5.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_02_hold_4x5.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_03_aim_4x5.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_04_release_4x5.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_05_mark_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/003_PULLED_BACK_slide_01_pull_tiktok_916.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_02_hold_tiktok_916.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_03_aim_tiktok_916.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_04_release_tiktok_916.jpg",
+      "assets/artifacts/003_PULLED_BACK_slide_05_mark_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "PULLED BACK (the reel's own sound)",
+    "from_post": "016 PULLED BACK MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (016). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.",
+  "alt_text": "An archer on a storm ridge draws a black horn bow; the string rests against his face; he aims across a chasm at a gold sun-disc; he releases; the arrow stands in the cracked disc. Lines: Let it pull you back. Hold it where it hurts. One point. Everything else is weather. Let go of everything but the aim. It only looked like retreat.",
+  "location": {
+    "name": "Battle Abbey",
+    "why": "Built on the field of Hastings, 1066, where retreats that drew the shield wall down the hill decided the day.",
+    "search": [
+      "Battle Abbey",
+      "1066 Battle of Hastings, Abbey and Battlefield",
+      "Battle, East Sussex"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "From the outside, the draw looks like losing ground.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 003\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "Pull, hold, aim or release: which one are you in? 💪"
+    },
+    "facebook": {
+      "title": "PULLED BACK",
+      "description": "From the outside, the draw looks like losing ground.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 003\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "Pull, hold, aim or release: which one are you in? 💪"
+    },
+    "tiktok": {
+      "caption": "From the outside, the draw looks like losing ground. Watch it move on YouTube: search NDCH MOTICLIPS 003\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "Pull, hold, aim or release: which one are you in? 💪"
+    }
+  }
+}
