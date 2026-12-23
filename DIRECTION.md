@@ -272,3 +272,17 @@ Code: `lib/pickup.ts`, `scripts/pickup.ts` (`npm run pickup`), tested in `pickup
    runs steps 1 to 5 on its own when a finding points at one stretch, and tells the owner after, in one
    line: the window, the route, the cost, the join scores. The owner is asked only before a paid route.
    The playbook, with the report format, is in `docs/PICKUP_LANE.md` under "For agents".
+
+## Rule 42: Gemini sees the plan before anything is built
+
+Owner asked 2026-12-22: "present the concept to gemini first then create around its suggestions ... because after
+that creation its too late." 034, 035 and 037 scored 7.0, 7.5 and 7.5 as finished files. Story was 8.5 to 9 on all
+three; picture and pace cost them, and those are set once clips exist. Binding from engine 044 (posted 038),
+enforced by `scripts/express-build.ts` before any clip is made. Method: `docs/PLAN_REVIEW.md`.
+
+1. **Concept first.** The written plan goes to Gemini before stills: hook, shots, timing, story, picture risks.
+2. **Board second.** The approved stills, timed as an animatic, go to Gemini before clips.
+3. **9 or better, no open blocker, 3 rounds at most** at each stage. After round 3 the owner decides.
+4. **Build around the notes, inside the house rules.** Triage every note: used, or rejected with the hub rule that
+   overrides it. Hub rules and the owner's idea win over Gemini.
+5. **The finished file is still reviewed** (rules 36 and 37). A 9 on the plan is a better start, not a 9 on the reel.

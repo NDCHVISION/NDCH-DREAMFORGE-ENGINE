@@ -23,7 +23,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 | Area | File |
 | --- | --- |
-| Reel direction, numbered rules 4 to 41 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups) | `DIRECTION.md` |
+| Reel direction, numbered rules 4 to 42 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
@@ -69,6 +69,7 @@ npm run lint
 npm run copy:lint      # wording rules on post copy
 npm run posts -- 031   # pull up one reel's copy on every platform
 npm run release:gate   # final-file checks before a reel is released
+npm run review:plan   # Gemini reviews the plan before anything is made (rule 42)
 npm run review:gemini  # Gemini watches and grades a render (rule 36)
 ```
 
