@@ -7,14 +7,17 @@ RL=np.where(np.sin(TH)<-.37,np.minimum((HZ-.05)/np.maximum(-np.sin(TH),1e-3),5.6
 def rad_pt(i,r): return np.stack([np.cos(TH[i])*r,np.zeros_like(r*1.),HZ+np.sin(TH[i])*r],-1)
 SHOTS=[('A',-14,76),('B',76,160),('C',160,210),('C',210,250),('D',250,340),('E',340,398),('T',398,462),('F',462,552),('G',552,664),('H',664,752),('I',752,900)]
 CAPS=[(['The wind took','*all* of it.'],0,84),(["A spider doesn't",'*count* the loss.'],100,184),(['It finds the thread','still *holding.*'],200,276),(['Ties *one.*'],290,336),(['Then the *next.*'],352,430),(['Nobody is','*watching.*'],472,548),(['By morning,','it holds *light.*'],580,700),(['Tie the','*first thread.*'],742,862)]
-FL=[(27,.62),(58,.55),(884,.4)]     # lightning
+FL=[(27,.62),(58,.55)]     # lightning
 def night(f):
     """0 storm night, 1 clear night, 2 dawn"""
     if f<120: return 0.
     if f<300: return sm(120,300,f)
     if f<800: return 1+ss(452,640,f)
     return 2-2*ss(806,890,f)
-def gust(f): return (1-ss(70,170,f))*1.+ss(800,890,f)*.8 if f>=0 else 1.
+# the way back: dawn sinks straight into the storm (no clear night on the way), and the last shot lands on the opening frame
+def nc(f): return cl(night(f)) if f<790 else 1-ss(790,820,f)
+def nd(f): return cl(night(f)-1) if f<790 else 1-ss(800,874,f)
+def gust(f): return (1-ss(70,170,f))*1.+ss(800,884,f) if f>=0 else 1.
 def rprog(f): return 0. if f<250 else cl((f-256)/76)*NR if f<340 else NR
 def sprog(f):
     if f<344: return 0. if f>60 else 1.
@@ -28,8 +31,8 @@ def spr(i,j):
     u=(j+i/NR)/NJ; return RW*(1-.86*u)
 def sway(P,f):
     """gale and breath: pushes the web like a sail"""
-    g=gust(f); r=np.hypot(P[...,0],P[...,2]-HZ); s=np.clip(1-(r/6.1)**2,0,1); t=f/30; a=g*(.62+.35*sin(t*7.3)+.3*sin(t*11.9+1))+.05*sin(t*1.6)
-    Q=P.copy(); Q[...,1]+=s*a+g*.10*s*np.sin(P[...,0]*2.3+t*19)*np.cos(P[...,2]*1.9-t*15); Q[...,0]+=g*.10*s*np.sin(P[...,2]*2+t*16); return Q
+    g=gust(f); r=np.hypot(P[...,0],P[...,2]-HZ); s=np.clip(1-(r/6.1)**2,0,1); t=f/30; o=2*pi/30; a=g*(.62+.35*sin(t*o*35)+.3*sin(t*o*57+1))+.05*sin(t*o*8)
+    Q=P.copy(); Q[...,1]+=s*a+g*.10*s*np.sin(P[...,0]*2.3+t*o*91)*np.cos(P[...,2]*1.9-t*o*72); Q[...,0]+=g*.10*s*np.sin(P[...,2]*2+t*o*76); return Q
 M=9; _S=np.linspace(0,1,M)
 ORD=None
 _bn=_r.uniform(0,1,(NJ,NR)); _br=_r.uniform(0,1,NR)
@@ -102,7 +105,8 @@ def spider(f):
             an=F+up*.26*SC-out*.20*SC; v=an-h; D=min(np.linalg.norm(v),(FEM+TIB)*SC*.995); vh=v/np.linalg.norm(v); a=(FEM**2*SC*SC-TIB**2*SC*SC+D*D)/(2*D); hh=sqrt(max((FEM*SC)**2-a*a,1e-6)); pr=up-vh*np.dot(up,vh); pr/=np.linalg.norm(pr); kn=h+vh*a+pr*hh; legs.append((h,kn,h+vh*D,F))
     _pc[k]=(c,fw,sd,up,legs); return _pc[k]
 def camera(f):
-    s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,7); e=.5*t+.5*ss(0,1,t); g=gust(f)
+    if f>=886: return camera(f-900)
+    s,a,b=shot(SHOTS,f); t=(f-a)/((886 if a==752 else b)-a); w=wob(f,7); e=.5*t+.5*ss(0,1,t); g=gust(f)
     if s=='A': j=np.array([sin(f*1.9),cos(f*2.3),sin(f*2.9)])*.035*g; return C(cr([(1.8,-10.5,5.6),(.4,-9.4,6.0),(-2.2,-8.0,5.7)],(f+14)/90)+w*.05+j,cr([(.2,0,7.4),(-.6,0,7.0),(-2.9,0,5.75)],(f+14)/90)+j*1.4,30,.07-.12*t)
     if s=='B': q=np.r_[onkeep(4.65),0][[0,2,1]]; p=q+cr([(1.5,-2.6,-.9),(1.0,-2.7,-.45),(.45,-2.6,.1)],e); return C(p+w*.02,q+np.array([.10,-.2,.10]),36,-.10+.12*e,2.75,1.6)
     if a==210: return C(cr([(-.5,-20.4,5.3),(-.4,-19.8,5.5),(-.3,-19.2,5.7)],t)+w*.04,(-.3,0,6.2),28,.02)   # the empty arch, one thread, one spider
@@ -196,9 +200,9 @@ def pose(K,f):
     c=camera(f); sc=1. if c['foc'] else 1.25; V=P[:,:,None]+(R*sc)[:,:,None,None]*(u[:,:,None]*np.cos(a)[None,None,:,None]+v[:,:,None]*np.sin(a)[None,None,:,None]); K.WEB.vertices.foreach_set('co',V.astype('f4').ravel()); K.WEB.update()
     K.DO.hide_render=not 664<=f<752      # glass drops only up close; from afar dew is light
     if not K.DO.hide_render: q,s=dew(K.D,f); K.DEW.vertices.foreach_set('co',(q[:,None]+K.BV[None]*(s[:,None,None])*np.array([1,1,1.12])).astype('f4').ravel()); K.DEW.update()
-    n=night(f); bolt=sum(a*(exp(-(f-k)/3.)+.7*exp(-abs(f-k-7)/1.5)) for k,a in FL if f>=k); K.setv('n1',cl(n)); K.setv('n2',cl(n-1)); K.setv('star',cl(n)*(1-cl((n-1)*1.4))); K.setv('spin',.16*ss(340,470,f)+.0002*f); K.setv('drift',-f*.0006); K.setv('bolt',min(bolt,1.4)*.8)
-    K.SUN.data.energy=5.2*cl(n-1)**1.5; K.MOON.data.energy=.55*cl(n)*(1-cl(n-1))+.35*(1-cl(n))+5.5*bolt; mac=1 if c['foc'] else 0; x,z,_=track(f); q=np.array([x,-.2,z]); K.aim(K.KY,q+np.array([-3.4,-4.8,3.4]) if mac else np.array([-6,-11,12.]),q); K.KY.data.size=1.6 if mac else 4; K.KY.data.energy=(125 if mac else 620)*(1-.35*cl(n-1)); K.aim(K.RM,q+np.array([2.6,2.6,2.8]) if mac else np.array([5.5,5,12.]),q); K.RM.data.energy=(190 if mac else 620); K.RM.data.color=tuple(lerp((.55,.70,1.),(1.,.56,.26),cl(n-1)))
-    K.setv('mark',3.2*ss(752,815,f)*(1-ss(868,893,f))); K.setv('silk',.05+.05*cl(n-1)+.25*(250<=f<340)+.10*(340<=f<552))
+    n=night(f); bolt=sum(a*(exp(-(f-k)/3.)+.7*exp(-abs(f-k-7)/1.5)) for k,a in FL if f>=k); K.setv('n1',nc(f)); K.setv('n2',nd(f)); K.setv('star',cl(n)*(1-cl((n-1)*1.4)) if f<790 else 0.); K.setv('spin',.16*ss(340,470,f)+.0002*f); K.setv('drift',-(f-900 if f>800 else f)*.0006); K.setv('bolt',min(bolt,1.4)*.8)
+    K.SUN.data.energy=5.2*nd(f)**1.5; K.MOON.data.energy=.55*nc(f)*(1-nd(f))+.35*(1-nc(f))+5.5*bolt; mac=1 if c['foc'] else 0; x,z,_=track(f); q=np.array([x,-.2,z]); K.aim(K.KY,q+np.array([-3.4,-4.8,3.4]) if mac else np.array([-6,-11,12.]),q); K.KY.data.size=1.6 if mac else 4; K.KY.data.energy=(125 if mac else 620)*(1-.35*nd(f)); K.aim(K.RM,q+np.array([2.6,2.6,2.8]) if mac else np.array([5.5,5,12.]),q); K.RM.data.energy=(190 if mac else 620); K.RM.data.color=tuple(lerp((.55,.70,1.),(1.,.56,.26),nd(f)))
+    K.setv('mark',3.2*ss(752,815,f)*(1-ss(836,878,f))); K.setv('silk',.05+.05*nd(f)+.25*(250<=f<340)+.10*(340<=f<552))
 def dewlist():
     r2=np.random.default_rng(3); n=int(NJ*NR*1.05); return [(int(r2.integers(NR)),int(r2.integers(NJ)),float(r2.random()),float(r2.uniform(.40,1.)**2.0)) for _ in range(n)]
 def dew(D,f):
@@ -206,11 +210,11 @@ def dew(D,f):
 _u=np.random.default_rng(2); RN=2600; RP=_u.uniform(0,1,(RN,3)); RQ=_u.uniform(0,6.28,(RN,3))
 _D=None
 def look(f,x):
-    n=night(f); fl=flash(f,FL,4); return dict(ex=1.45-.40*cl(n-1)+.30*fl,bloom=.6,thr=.9,tint=(1,.84,.68),streak=.30*cl(n-1)+.05)
+    n=night(f); fl=flash(f,FL,4); return dict(ex=1.45-.40*nd(f)+.30*fl,bloom=.6,thr=.9,tint=(1,.84,.68),streak=.30*nd(f)+.05)
 def air(f,x):
     global _D
-    n=night(f); d=cl(n-1); s=x.s; c=x.c; foc=c['foc']; st=1-cl(n)
-    x.fog(.0022 if not foc else .00001,hfall=.17,h0=-2.5,far=900,noise=.0 if foc else .9,ns=.12,wind=(3+9*st,-.3),base=lerp(lerp((.050,.056,.075),(.030,.040,.062),cl(n)),(.20,.10,.085),d),glow=np.array([1.5,.62,.22])*d,dir=(0,1,.04),pw=7)
+    n=night(f); d=nd(f); s=x.s; c=x.c; foc=c['foc']; st=1-nc(f)
+    x.fog(.0022 if not foc else .00001,hfall=.17,h0=-2.5,far=900,noise=.0 if foc else .9,ns=.12,wind=(3+9*st,-.3),base=lerp(lerp((.050,.056,.075),(.030,.040,.062),nc(f)),(.20,.10,.085),d),glow=np.array([1.5,.62,.22])*d,dir=(0,1,.04),pw=7)
     if d>0 and s in 'GI': x.glow((0,120,8),9,np.array([.16,.075,.026])*d,cut=8)
     if gust(f)>.02:   # rain on the gale
         v=np.array([15.,3.,-17.]); b=np.array([15,15,13.]) if not foc else np.array([6,6,6.]); q=np.mod(RP*b+v*f/30*(1+.2*RP[:,:1])-c['p']+b/2,b)+c['p']-b/2; x.dust(q,q-v/30*.62*(1+.2*RP[:,:1]),np.outer(.5+.5*RP[:,1],[.62,.72,.95])*.55*gust(f)*(1+1.5*flash(f,FL,4)),np.full(RN,.0065 if not foc else .0035),foc=foc or 9,ap=.02 if foc else 0,bias=.02,mind=1.0 if not foc else .5)
@@ -222,5 +226,5 @@ def air(f,x):
         q,sz=dew(_D,f); q0,_=dew(_D,f-1); k=np.arange(len(q)); tw=np.clip(np.sin(k*7.77+f*.06*(1+(k%5)*.3)+c['p'][0]*1.7),0,1)**4; from kitshape import EMB; import cv2
         h=np.array([[cv2.pointPolygonTest((EMB[0]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)>0 and cv2.pointPolygonTest((EMB[1]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)<0 for a,_,z in q]])[0]; mk=ss(752,815,f)*(1-ss(842,885,f)); q=q-[0,.05,0]; q0=q0-[0,.05,0]
         x.dust(q,q0,np.outer(((.10 if foc else .34)+2.4*tw)*(1-.75*mk*(~h))+mk*h*1.5,[1.,.60,.26])*d*(.8 if not foc else .30),sz*(.62 if not foc else .5)*(1+.35*mk*h),foc=foc or 10,ap=.05 if foc else 0,bias=.12)
-CAPEND=[84, 184, 288, 336, 430, 548, 669, 820]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[84, 184, 288, 336, 430, 548, 700, 820]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

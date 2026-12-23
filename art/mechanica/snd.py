@@ -68,7 +68,7 @@ def first_one(F):
 def cut_to_fit(F):
     global extra
     g=np.zeros(NS)
-    for a,b in ((-14,F.CUT0+4),(85,F.CUT1+3)): g=np.maximum(g,np.clip((F_-a)/5,0,1)*np.clip((b-F_)/4,0,1)); g=np.maximum(g,np.clip((F_-900-a)/12,0,1)) if a<0 else g
+    for a,b in ((-14,F.CUT0+4),(85,F.CUT1+3)): g=np.maximum(g,np.clip((F_-a)/5,0,1)*np.clip((b-F_)/4,0,1)); g=np.maximum(g,np.clip((F_-900+28)/16,0,1)) if a<0 else g   # the grind leads the picture into the restart
     am=.72+.28*np.sin(2*pi*28.5*t); gr=nz(2200,11000)*.20+nz(700,1500)*.10; ton=sum(np.sin(2*pi*h*t*(1)+.8*np.sin(2*pi*28.5*t))*a for h,a in ((742,.05),(1484,.035),(2226,.03),(3710,.016))); extra=(gr+ton[:,None])*(g*am)[:,None]*.42
     for f,a in F.JAM: put(knock(150,.09),f,.55*a,0,.35); put(crack(.02,900,4000),f,.22*a,0,.4); put(boom(80,49,.8,.18),f,.35*a,0,.3)
     for j,f in enumerate(F.CLICK[:-1]): put(knock(3100-180*j,.010),f,.40,.4-.2*j,.35); put(knock(900,.03),f+1,.25,.4-.2*j,.3); put(bell(NOTE([36,39,43,46,48][j]),4,1.2),f,.20,.4-.2*j,.6); put(mallet(NOTE([24,27,31,34,36][j]),.6),f,.30,.3-.15*j,.5)

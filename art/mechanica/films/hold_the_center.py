@@ -137,5 +137,5 @@ def air(f,x):
             q=np.random.default_rng(k); n=1500; o=C0+np.array([-4.6,0,3.9]) if k==262 else C0+np.array([3.0,-.5,5.3]); v=q.normal(size=(n,3))*[3.2,3.2,2.6]*q.gamma(2,.6,(n,1))+[0,-1.5,2.]; pp=lambda u:o+v*(1-np.exp(-1.6*u))/1.6+np.array([0,0,-4.6])*u*u; L=.25+.8*q.random(n); m=d<L; x.dust(pp(d)[m],pp(max(d-1/30,0))[m],np.outer((1-d/L[m])*1.8,[1.,.52,.18]),np.full(m.sum(),.020),foc=foc or 18,bias=.1)
     if BREAK<=f<BREAK+70:   # the wave that clears the air
         d=(f-BREAK)/30; q=np.random.default_rng(5); n=9000; a=q.uniform(0,2*pi,n); r=lambda u:(3+34*(1-np.exp(-.95*u)))*(1+.10*q2); q2=q.normal(size=n); h=q.normal(size=n)*.4; fp=lambda u:np.stack([np.cos(a)*r(u),h*(1+u),np.sin(a)*r(u)+CZ],1); m=fp(d)[:,2]>.2; x.dust(fp(d)[m],fp(max(d-1/30,0))[m],np.outer((.3+.9*q.random(n)[m])*exp(-d*1.15),[1.,.60,.24])*1.6,np.full(m.sum(),.030),bias=.2)
-CAPEND=[86, 190, 290, 396, 481, 642, 759]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[86, 190, 290, 396, 506, 642, 759]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

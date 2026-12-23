@@ -54,6 +54,7 @@ def run(n,f,a,hit):
     return C(p3+k*.10,t3+k*.22,21,-.30*turn*g+.022*g*sin(st/2)+k[0]*.03)
 END=xy(RUN[2][-1])
 def camera(f):
+    if f>=886: return camera(f-900)   # the dive has already become the opening shot
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,3); e=.5*t+.5*ss(0,1,t)
     if s=='A':   # dropped into it from above, then the wall
         c=run(0,max(f,-14),a,62); h=1-ss(-34,34,f)
@@ -69,7 +70,7 @@ def camera(f):
     if s=='F': an=-.9+1.0*e; R=34-4*e; return C(np.array([R*sin(an),-R*cos(an),15+9*e])+w*.1,(3*sin(an),-3*cos(an),-3),27,.05)
     if s=='G': return C(np.array([0,-26*(1-ss(0,.8,t))-19*ss(0,.8,t),72+52*ss(0,.85,t)])+w*[0,.1,.1],(0,-16*ss(0,.8,t),0),30,.0)
     if s=='H': return C(cr([(-6,-44,30),(-2,-22,27),(4,2,25)],e)+w*.05,cr([(-3,-33,0),(0,-10,0),(3,15,0)],e),26,.10-.2*e)   # low along the lit stem
-    c0=camera(-14); u=ss(.46,1.06,t); hi=np.array([0,-14+4*t,134.-40*sm(0,.62,t)])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u+.16*(1-sm(0,.5,t)))
+    c0=camera(-14); u=ss(.42,170/184,t); hi=np.array([0,-14+4*t,134.-40*sm(0,.62,t)])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u+.16*(1-sm(0,.5,t)))
 def ignite(f): return sm(IGN,IGN+36,f)*(1-sm(838,886,f))
 def glowf(f): return .10+.22*sm(330,470,f)*(1-sm(838,890,f))+1.1*ignite(f)
 def _mask():
@@ -164,5 +165,5 @@ def air(f,x):
             if np.dot(p-c,fw)>-1.5: x.glow(p+[0,0,.1],.16,np.array([.42,.15,.035])*tw(p,f)*(1-sm(10,16,d)),cut=11)
     R=16 if c[2]<9 else 60+c[2]*.4; ctr=c if c[2]<9 else np.array([0,0,12.]); q=embers(f,ctr,R); q0=embers(f-1,ctr,R); k=(np.abs(q-q0).max(1)<1)&(q[:,2]>0); n=3600 if c[2]>9 else 900; k[n:]=False
     a=.35+.65*np.abs(np.sin(EQ[:,0]+f*.11)); x.dust(q[k],q0[k],np.outer(a[k]*(1.3 if c[2]<9 else .4+1.5*ignite(f)),[1.5,.55,.14]),(.006+.007*EP[k,0])*(1 if c[2]<9 else 3.0),foc=6,ap=.008 if c[2]<9 else 0,bias=.05,mind=1.6)
-CAPEND=[66, 150, 292, 364, 520, 621, 816]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[66, 150, 292, 396, 520, 690, 816]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

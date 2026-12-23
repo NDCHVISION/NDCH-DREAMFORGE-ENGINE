@@ -137,5 +137,5 @@ def air(f,x):
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15
         col=np.array([1.,.52,.23])*(e*(.05+.55*u**4)*np.where(big,.9,1.1))[:,None]; x.dust(st['p'],st['pp'],col,h*(.0016+.0040*u**2),foc=x.c['foc'] or 10,ap=.004 if x.c['foc'] else 0,bias=.02*h.mean(),mind=.03)
-CAPEND=[78, 218, 310, 436, 565, 695, 868]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[78, 218, 310, 436, 565, 741, 868]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]
