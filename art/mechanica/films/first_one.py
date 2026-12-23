@@ -36,7 +36,7 @@ def ang(k,f):
     return a
 if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y],'h',[round(h,2) for h in H])
 IMP=[(LAND,1.)]
-SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-60),('G',LAND-60,LAND+5),('H',LAND+5,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
+SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-60),('G',LAND-60,LAND-15),('H',LAND-15,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
 CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+26,LAND+146),
       (['Tip the','*first one.*'],LAND+186,868,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
@@ -44,11 +44,11 @@ SUN=np.array([0,900,95.])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,1)
     if s=='A':
-        e=ss(-.25,1,t); p=cr([(.20,-.34,.105),(.26,-.12,.12),(.42,.10,.20),(.66,.34,.36)],e); q=cr([(0,.0,.055),(0,.10,.07),(0,.32,.12),(0,.62,.22)],e); return C(p+w*.0015,q+w*.001,34,.03,float(np.linalg.norm(p-q)),.5)
+        e=ss(-.25,1,t); p=cr([(.27,-.36,.115),(.33,-.20,.13),(.50,.02,.20),(.78,.24,.36)],e); q=cr([(.01,.03,.052),(0,.11,.072),(0,.32,.13),(0,.62,.22)],e); k=front(f); fo=np.array([.03,Y[k]-.02,H[k]*.6]); return C(p+w*.0012,q+w*.0008,33,.03,float(np.dot(fo-p,(q-p)/np.linalg.norm(q-p))),3.2)
     if s=='B':
         e=.4*t+.6*ss(-.1,1.1,t); p=cr([(-.75,-.35,.55),(-1.25,.2,.95),(-2.0,.9,1.55)],e); q=cr([(0,1.1,.35),(0,1.9,.7),(0,3.2,1.15)],e); return C(p+w*.01,q,30,-.05*(1-e))
     if s=='C':   # in front, low, they fall at the lens
-        e=.5*t+.5*ss(0,1,t); p=cr([(1.9,7.4,.35),(2.4,8.3,.5),(3.3,10.2,.8)],e); q=cr([(-.1,3.2,1.0),(-.1,4.6,1.7),(0,6.6,2.7)],e); return C(p+w*.02,q+w*.02,27,.06)
+        e=.5*t+.5*ss(0,1,t); p=cr([(4.6,9.6,.5),(5.6,11.6,.65),(6.6,14.2,.9)],e); q=cr([(-.3,3.6,1.35),(-.3,5.0,2.0),(-.3,7.4,3.0)],e); return C(p+w*.02,q+w*.02,27,.06)
     if s=='D':   # high side, the whole curve
         e=.5*t+.5*ss(0,1,t); p=cr([(-15,-3,6.5),(-17.5,0,8.),(-21,4,9.6)],e); q=cr([(0,6.4,2.2),(0,8.6,3.2),(0,12,4.6)],e); return C(p+w*.05,q,30,.0)
     if s=='E':   # ground, walking up under the big ones
@@ -60,8 +60,8 @@ def camera(f):
     k=kicks(f,IMP,12)*.9
     if s=='H':
         e=1-(1-t)**2.4; p=cr([(-5.5,-4,9.5),(-4.2,-1.5,7.6),(-3.0,1.5,6.0)],e); q=cr([(0,40,9),(0,60,16),(0,75,20)],e); return C(p+k*.5+w*.04,q+k*.8,25,k[0]*.02)
-    if s=='I':   # skim over the fallen slabs, back down the line
-        e=.6*t+.4*ss(0,1,t); p=cr([(7.6,24,7.2),(5.0,13,4.6),(2.6,6.5,2.4)],e); q=cr([(0,15,2.6),(0,6,1.2),(0,1.6,.3)],e); return C(p+w*.02,q,26,.05-.1*e)
+    if s=='I':   # back down the line, over everything that fell, still facing the light
+        e=.6*t+.4*ss(0,1,t); p=cr([(3.6,16,6.6),(2.5,8.0,3.6),(1.35,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
     e=1-(1-cl(t*1.05))**2.8; p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
 def build(K):
     fl=K.stone('floor',a=(.012,.011,.012),b=(.052,.045,.042),ro=.34,scale=.045,bump=.30,vein=.55,world=True,dist=.05,wet=.30)
@@ -103,13 +103,13 @@ def front(f):
 def pose(K,f):
     s,a,b=shot(SHOTS,f); c=camera(f); d=float(np.linalg.norm(c['t']-c['p'])); fw=(c['t']-c['p'])/d; side=np.array([fw[1],-fw[0],0])
     # a key and a cool fill that travel with the camera, scaled to what it is looking at
-    k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(26 if s=='G' else 14)*d*d
-    q=c['t']-side*d*1.1*(1 if s in 'ACEHJ' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=6*d*d
+    k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(70 if s=='G' else 22 if s in 'DA' else 14)*d*d
+    q=c['t']-side*d*1.1*(1 if s in 'ACEHJ' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
 def start(): return dict(p=np.zeros((0,3),'f4'),v=np.zeros((0,3),'f4'),l=np.zeros(0,'f4'),s=np.zeros(0,'f4'),r=np.random.default_rng(3))
 def step(st,f):
     r=st['r']; new=[]
     for k in range(ND):
-        if A_[cl_(f),k]>=1.33 and A_[cl_(f-1),k]<1.33 and f>0 or (k==ND-1 and f==LAND):
+        if k<ND-1 and A_[cl_(f),k]>=1.33 and A_[cl_(f-1),k]<1.33 and f>0 or (k==ND-1 and f==LAND):
             n=26000 if k==ND-1 else int(260+90*k*k*.35); h=H[k]; x=r.uniform(-WD[k]*.55,WD[k]*.55,n); y=Y[k]+h*r.uniform(.05,1.02,n); sd=np.sign(x)
             big=k==ND-1; p=np.stack([x*1.05,y,np.full(n,.01*h)],1); v=np.stack([sd*r.gamma(1.6,.34,n)*h**.5*(2.0 if big else .8),(r.normal(size=n)*.5+(r.random(n)**2)*(2.6 if big else .5))*h**.5,r.gamma(1.5,.30,n)*h**.5*(1.4 if big else .8)],1); new.append((p,v,np.full(n,h),))
     st['pp']=st['p'].copy(); p,v=st['p'],st['v']
@@ -119,14 +119,14 @@ def step(st,f):
         st['p']=np.vstack([st['p'],q[0].astype('f4')]); st['pp']=np.vstack([st.get('pp',st['p'][:0]),q[0].astype('f4')]); st['v']=np.vstack([st['v'],q[1].astype('f4')]); st['s']=np.r_[st['s'],q[2].astype('f4')]; st['l']=np.r_[st['l'],np.zeros(len(q[0]),'f4')]
 def cl_(f): return int(cl(f,0,N-1))
 def look(f,x):
-    fl=flash(f,IMP,7); d=dict(ex=1.12+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
+    fl=flash(f,IMP,7); d=dict(ex={'D':1.55,'C':1.3,'A':1.3,'H':.98,'I':1.0,'J':.92}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
     if f>=LAND and f<LAND+30: dd=(f-LAND)/30; cx,cy,_=x.proj((0,40,2)); d['lens']=(cx,cy,[.04+1.5*dd],[.02*exp(-dd*3)])
     return d
 def air(f,x):
     s=x.s; op=ss(LAND+2,LAND+45,f)
     sc={'A':.05,'B':.03,'C':.016,'D':.009,'E':.010,'F':.0065,'G':.006,'H':.0050}.get(s,.005)
-    x.fog({'A':.015,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0046,'I':.006,'J':.010}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=(1.25,.50,.17),dir=SUN,pw=9)
-    if s in 'FGHJ': x.glow((0,300,62 if s=='H' else 40),42,np.array([.42,.17,.055])*(.25+.75*op),cut=7)
+    x.fog({'A':.0012,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0046,'I':.006,'J':.0014}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=(.95,.36,.115),dir=SUN,pw=9)
+    if s in 'FGHIJ': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op),cut=7)
     st=x.st
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15

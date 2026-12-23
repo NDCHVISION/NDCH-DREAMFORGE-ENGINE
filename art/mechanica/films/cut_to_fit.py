@@ -26,7 +26,7 @@ HOME=S1; TURN=(556,604); OPEN=(650,800)
 CLICK=[S0+(S1-S0)*q for q in (.30,.46,.60,.73,.86,1.)]
 HITS=[(HOME,.35),(TURN[1],.8),(TURN[1]+26,1.)]
 SHOTS=[('A',-14,84),('B',84,168),('C',168,250),('D',250,342),('E',342,440),('F',440,528),('G',528,612),('H',612,716),('I',716,900)]
-CAPS=[(['Every cut took','something *off* you.'],0,90),(['It never told you','*why.*'],108,166),(['But a smooth key','turns *nothing.*'],180,262),(['Watch where','the cuts *go.*'],290,372),(['Every one of them','finds its *pin.*'],398,508),(['*Turn* it.'],540,604),(['The door was cut','to the same *shape.*'],634,736),(['Cut to','*fit.*'],770,868)]
+CAPS=[(['Every cut took','something *off* you.'],0,90),(['It never told you','*why.*'],108,166),(['But a smooth key','turns *nothing.*'],180,250),(['Watch where','the cuts *go.*'],290,372),(['Every one of them','finds its *pin.*'],398,508),(['*Turn* it.'],540,604),(['The door was cut','to the same *shape.*'],634,736),(['Cut to','*fit.*'],770,868)]
 DV=np.array([0,200.,0])
 def cutv(f):
     """notch depths and wheel position in the grinding shots"""
@@ -102,6 +102,7 @@ def build(K):
     jaw=K.box('jaw',(11,.9,.5),steel,.06); K.JAW=jaw; jaw.location=(4.5,0,-1.45)
     K.mover(K.KEY,lambda f:K.M((-off(f),0,0) if f>=250 else (0,0,0))); K.mover(K.BL,lambda f:K.M((0,0,0),K.ax((1,0,0),(kicks(f,JAM,5)[0])*.05)))
     # ---- the vault door, and what is behind it
+    n0=set(o.name for o in K.S.objects)
     D=K.bpy.data.objects.new('door',None); K.COL.objects.link(D); hx=-9.9; K.mover(D,lambda f:K.M(DV+(hx,0,0),K.ax((0,0,1),-door(f))))
     dst=K.stone('dstone',a=(.012,.011,.012),b=(.055,.048,.045),ro=.34,scale=.06,bump=.35,vein=.5); dg=K.gold('dgold',ro=.22,scale=.35,axis=(8,1,8),age=.25)
     def dl(name,pr,m,n=200,r=.05): o=K.lathe(name,pr,m,n,r); o.parent=D; o.location=(-hx,0,0); o.rotation_euler=(pi/2,0,0); return o
@@ -120,6 +121,7 @@ def build(K):
     fl=K.stone('dfloor',a=(.010,.009,.010),b=(.05,.042,.038),ro=.25,scale=.05,bump=.2,vein=.4,wet=.2); o=K.mesh('df',[(-60,-70,-12.4),(60,-70,-12.4),(60,160,-12.4),(-60,160,-12.4)],[(0,1,2,3)],fl); o.location=DV
     e=K.emblem('beyond',26,K.gold('bg',scale=.1,ro=.25),depth=.2); e.location=DV+(0,70,1.5)
     for i,R_ in enumerate((17,21,25.5)): o=K.ring('halo',R_,K.rprof(.22,.3,.05),K.HALO if hasattr(K,'HALO') else setattr(K,'HALO',K.emit('halo',(1.,.52,.18),5.)) or K.HALO); o.rotation_euler=(pi/2,0,0); o.location=DV+(0,74+i*3,1.5)
+    K.DSET=[o for o in K.S.objects if o.name not in n0 and o.type in('MESH','CURVE')]+[o for o in K.DKEY.children_recursive]
     # ---- light
     def sky(az,el):
         z=np.sin(el)[...,None]; s=np.exp(-((np.abs(az)-1.9)/.16)**2)[...,None]*np.clip(1-np.abs(z-.3)/.55,0,1); t=np.exp(-((z-.80)/.07)**2); return np.array([.006,.005,.006])+s*np.array([1.1,.72,.42])+t*np.array([.75,.52,.34])
@@ -139,6 +141,7 @@ def pose(K,f):
         if n in('house','houseb','plug','plugb','back','screw','kp','dr','sp','ln') and o.parent is None: o.hide_render=not lock
     for o in K.BL.children_recursive: o.hide_render=s!='C'
     for o in K.KEY.children_recursive: o.hide_render=s=='C'
+    for o in K.DSET: o.hide_render=f<528
     K.JAW.hide_render=lock
     d=cutv(f)[3]; on=(0 if f>=168 else 1)*(1 if (f<CUT0+8 or 90<f<CUT1+6) else .0); K.GL.location=(cutv(f)[1],-.5,cutv(f)[2]+.1); K.GL.data.energy=on*17*(1+.4*sin(f*2.7)+.25*sin(f*4.9)); K.setv('hot',on*5)
     K.setv('shear',26*ss(HOME-2,HOME+10,f)*(1-.6*sm(HOME+16,HOME+60,f)) if f>=342 else 0); K.BK.data.energy=26000*ss(OPEN[0]-10,OPEN[1],f)
@@ -168,9 +171,9 @@ def air(f,x):
         for X in (1,3.7,6.6): 
             if g>.02 and s in 'EF': x.glow((X,-.1,SH),.5,np.array([.34,.14,.03])*g,cut=8)
     else:
-        o=ss(OPEN[0]-4,OPEN[1],f); x.fog(.0014,hfall=.02,h0=-12,far=170,noise=.8,ns=.6,base=np.array([.030,.018,.014])*(1+2.2*o),glow=np.array([.75,.33,.10])*o,dir=(0,1,.02),pw=5)
+        o=ss(OPEN[0]-4,OPEN[1],f); x.fog(.0014,hfall=.02,h0=-12,far=170,noise=.8,ns=.6,base=np.array([.030,.018,.014])*(1+2.2*o),glow=np.array([.36,.15,.045])*o,dir=(0,1,.02),pw=5)
         if o>.01:
-            x.glow(DV+(0,66,1.5),16,np.array([.085,.036,.011])*o,cut=5)
-            for a in (-.5,-.2,.12,.42): x.shaft(DV+(a*14,34,4),(a*.55,-1,-.13),85,5,13,np.array([.24,.115,.04])*o,.5)
+            x.glow(DV+(0,66,1.5),16,np.array([.075,.030,.009])*o,cut=5)
+            x.glow(DV+(0,8,-2),7,np.array([.045,.020,.007])*o*(1-ss(800,850,f)),cut=4)
     c=x.c['p']; R=9. if s in 'ABCDEF' else 46.; b=np.array([R,R,R]); q=MP*b+np.array([.12,.05,.10])*f/30*R*.12+.02*R*np.sin(MQ+f/30); q=np.mod(q-c+b/2,b)+c-b/2; q0=q-np.array([.12,.05,.10])*R*.12/30
-    x.dust(q,q0,np.outer(.15+.5*MP[:,0]**2,[1.,.66,.36])*(.38 if R<20 else .6),.0011*R*(.6+.7*MP[:,1]),foc=x.c['foc'] or R*.8,ap=.02 if R<20 else .05,bias=.03)
+    x.dust(q,q0,np.outer(.15+.5*MP[:,0]**2,[1.,.66,.36])*(.34 if R<20 else .32),.0011*R*(.6+.7*MP[:,1]),foc=x.c['foc'] or R*.8,ap=.02 if R<20 else .05,bias=.03)

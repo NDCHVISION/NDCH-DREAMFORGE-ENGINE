@@ -87,7 +87,7 @@ def foot(i,side,f):
     q=np.array([p[0],0.,p[1]]); q[1]=float(sway(q[None],f)[0,1])-(0 if still else sw)-.01; return q
 _pc={}
 def spider(f):
-    k=round(f*64)
+    k=float(f)
     if k in _pc: return _pc[k]
     if len(_pc)>12: _pc.clear()
     c,fw,sd,up=basis(f); legs=[]
@@ -145,11 +145,7 @@ def build(K):
     K.obj('web',me,K.mat('silk',lambda t:dict(col=(.95,.80,.56),met=.55,ro=.26,em=(1.,.62,.28),es=t.add(K.val(t,'silk',.06),t.mul(t.a('Attribute',attribute_name='mk').outputs['Fac'],K.val(t,'mark'))))))
     import cv2; from kitshape import EMB; pc=P.reshape(-1,3); ins=lambda L_,a,z: cv2.pointPolygonTest((L_*100).astype('i4').astype('f4'),(float(a*106),float((z-HZ)*106)),False)>0; mk=np.array([ins(EMB[0],a,z) and not ins(EMB[1],a,z) for a,_,z in pc]).reshape(len(P),M); mk=np.concatenate([mk,np.zeros((len(E),M),bool)]); at=me.attributes.new('mk','FLOAT','POINT'); at.data.foreach_set('value',np.repeat(mk.ravel(),K5).astype('f4'))
     # dew: a drop where threads cross, more along the mark
-    r2=np.random.default_rng(3); D=[]
-    for j in range(NJ):
-        for i in range(NR):
-            for u in (0.,.33,.66):
-                if r2.random()<(.55 if u==0 else .34): D.append((i,j,u,r2.uniform(.45,1.)**1.6))
+    D=dewlist()
     K.D=D; K.bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); o=K.bpy.context.object; bv=np.array([v.co for v in o.data.vertices]); bf=np.array([p.vertices for p in o.data.polygons]); o.hide_render=True; o.location=(0,0,-90); nv=len(bv); K.BV=bv; me=K.bpy.data.meshes.new('dew'); F=(bf[None]+np.arange(len(D))[:,None,None]*nv).reshape(-1,3); me.vertices.add(nv*len(D)); me.loops.add(F.size); me.polygons.add(len(F)); me.loops.foreach_set('vertex_index',F.ravel().astype('i4')); me.polygons.foreach_set('loop_start',np.arange(0,F.size,3,dtype='i4')); me.vertices.foreach_set('co',np.zeros(nv*len(D)*3,'f4')); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(F),bool)); K.DEW=me; K.DO=K.obj('dew',me,K.mat('dewm',col=(1,1,1),tr=1.,ro=0.,ior=1.33,em=(1.,.7,.4),es=.02))
     # the broken gate it hangs in
     st=K.stone('gate',a=(.010,.010,.012),b=(.060,.052,.050),ro=.52,scale=.11,bump=.8,vein=.55,dist=.10); r3=np.random.default_rng(9); nb=25
@@ -185,6 +181,8 @@ def pose(K,f):
     n=night(f); bolt=sum(a*(exp(-(f-k)/3.)+.7*exp(-abs(f-k-7)/1.5)) for k,a in FL if f>=k); K.setv('n1',cl(n)); K.setv('n2',cl(n-1)); K.setv('star',cl(n)*(1-cl((n-1)*1.4))); K.setv('spin',.16*ss(340,470,f)+.0002*f); K.setv('drift',-f*.0006); K.setv('bolt',min(bolt,1.4)*.8)
     K.SUN.data.energy=5.2*cl(n-1)**1.5; K.MOON.data.energy=.55*cl(n)*(1-cl(n-1))+.35*(1-cl(n))+5.5*bolt; mac=1 if c['foc'] else 0; x,z,_=track(f); q=np.array([x,-.2,z]); K.aim(K.KY,q+np.array([-3.4,-4.8,3.4]) if mac else np.array([-6,-11,12.]),q); K.KY.data.size=1.6 if mac else 4; K.KY.data.energy=(125 if mac else 620)*(1-.35*cl(n-1)); K.aim(K.RM,q+np.array([2.6,2.6,2.8]) if mac else np.array([5.5,5,12.]),q); K.RM.data.energy=(190 if mac else 620); K.RM.data.color=tuple(lerp((.55,.70,1.),(1.,.56,.26),cl(n-1)))
     K.setv('mark',3.2*ss(752,815,f)*(1-ss(868,893,f))); K.setv('silk',.05+.05*cl(n-1)+.25*(250<=f<340)+.10*(340<=f<552))
+def dewlist():
+    r2=np.random.default_rng(3); n=int(NJ*NR*1.05); return [(int(r2.integers(NR)),int(r2.integers(NJ)),float(r2.random()),float(r2.uniform(.40,1.)**2.0)) for _ in range(n)]
 def dew(D,f):
     i,j,u,s=np.array(D).T; i=i.astype(int); r0=spr(i,j); i1=(i+1)%NR; r1=np.where(i+1<NR,spr(i+1,j),spr(0,j+1)); A=np.stack([np.cos(TH[i])*r0,0*r0,HZ+np.sin(TH[i])*r0],-1); B=np.stack([np.cos(TH[i1])*r1,0*r1,HZ+np.sin(TH[i1])*r1],-1); L=np.linalg.norm(B-A,axis=1); q=A*(1-u[:,None])+B*u[:,None]; d=-q+[0,0,HZ]; d/=np.linalg.norm(d,axis=1)[:,None]; g=4*u*(1-u)*L*.085; q=q+d*g[:,None]; q[:,2]-=g*.3+.01; fs=ss(552,640,f) if f>=552 else 1.; return sway(q,f),(.017+.030*s)*fs*(1-.6*ss(830,880,f) if f>800 else 1)
 _u=np.random.default_rng(2); RN=2600; RP=_u.uniform(0,1,(RN,3)); RQ=_u.uniform(0,6.28,(RN,3))
@@ -199,14 +197,10 @@ def air(f,x):
     if gust(f)>.02:   # rain on the gale
         v=np.array([15.,3.,-17.]); b=np.array([15,15,13.]) if not foc else np.array([6,6,6.]); q=np.mod(RP*b+v*f/30*(1+.2*RP[:,:1])-c['p']+b/2,b)+c['p']-b/2; x.dust(q,q-v/30*.62*(1+.2*RP[:,:1]),np.outer(.5+.5*RP[:,1],[.62,.72,.95])*.55*gust(f)*(1+1.5*flash(f,FL,4)),np.full(RN,.0065 if not foc else .0035),foc=foc or 9,ap=.02 if foc else 0,bias=.02,mind=1.0 if not foc else .5)
     else:
-        b=np.array([16,14,12.]); m=RP[:700]*b+np.array([.16,.05,.07])*f/30; m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.16,.05,.07])/30,np.outer(.2+.8*RP[:700,0]**3,lerp((.5,.6,.9),(1.,.62,.30),d))*(.35+.9*d),.009*(.5+RP[:700,1]),foc=foc or 9,ap=.03,bias=.05)
+        b=np.array([16,14,12.]); m=RP[:700]*b+np.array([.16,.05,.07])*f/30; m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.16,.05,.07])/30,np.outer(.2+.8*RP[:700,0]**3,lerp((.5,.6,.9),(1.,.62,.30),d))*(.35+.9*d),.009*(.5+RP[:700,1]),foc=foc or 9,ap=.03,bias=.05,mind=.9 if foc else 4.)
     if f>=552 and d>.1:   # sun caught in the dew
         if _D is None:
-            r2=np.random.default_rng(3); _D=[]
-            for j in range(NJ):
-                for i in range(NR):
-                    for u in (0.,.33,.66):
-                        if r2.random()<(.55 if u==0 else .34): _D.append((i,j,u,r2.uniform(.45,1.)**1.6))
+            _D=dewlist()
         q,sz=dew(_D,f); q0,_=dew(_D,f-1); k=np.arange(len(q)); tw=np.clip(np.sin(k*7.77+f*.06*(1+(k%5)*.3)+c['p'][0]*1.7),0,1)**4; from kitshape import EMB; import cv2
         h=np.array([[cv2.pointPolygonTest((EMB[0]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)>0 and cv2.pointPolygonTest((EMB[1]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)<0 for a,_,z in q]])[0]; mk=ss(752,815,f)*(1-ss(842,885,f)); q=q-[0,.05,0]; q0=q0-[0,.05,0]
         x.dust(q,q0,np.outer((.10+2.4*tw)*(1-.75*mk*(~h))+mk*h*1.5,[1.,.60,.26])*d*(.8 if not foc else .30),sz*(.62 if not foc else .5)*(1+.35*mk*h),foc=foc or 10,ap=.05 if foc else 0,bias=.12)

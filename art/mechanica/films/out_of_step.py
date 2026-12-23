@@ -18,7 +18,7 @@ def camera(f):
     if s=='D': p=cr([(-3.0,2.2,.95),(-2.9,5.0,1.1),(-2.85,7.6,.95)],t); return C(p+w*.02,p+np.array([1.35,2.3,-.16]),25,.05,3.0,1.6)
     if s=='E': return C(np.array([0,-3.0-4.2*e,1.3+1.9*e])+w*.03,(0,9,.3-1.0*e),28,0)
     if s=='F': y=YB[EM]; p=cr([(3.0,y-2.9,.40),(2.3,y-2.5,.50),(1.2,y-2.2,.72)],e); return C(p+w*.012,(0,y,.32),36,-.03,float(hypot(p[0]*.8,p[1]-y)),1.6)
-    if s=='G': return C(cr([(9.5,-5,9.0),(8.0,.5,12.2),(3.0,6.4,16.5)],e)+w*.05,cr([(0,7.0,-.6),(0,9.0,-.4),(0,9.8,0)],e),30,.10-.2*e)
+    if s=='G': return C(cr([(6.4,-3.5,9.4),(5.8,1.5,12.4),(2.4,6.8,16.5)],e)+w*.05,cr([(0,7.0,-.6),(0,9.0,-.4),(0,9.8,0)],e),30,.10-.2*e)
     if s=='H': return C(cr([(.35,-3.6,.34),(.1,-2.9,.42),(-.3,-2.2,.62)],e)+w*.02,cr([(0,9,1.1),(0,9,1.0),(0,9,.8)],e),23,.06-.12*e)
     e=1-(1-t)**2.6; return C(cr([(0,-2.4,1.2),(0,-6.2,1.9),(0,-9.0,2.7)],e)+w*.02,lerp((0,9,.5),(0,9,-.9),e),29,0)
 def build(K):
@@ -52,7 +52,8 @@ def build(K):
     def sky(az,el):
         z=np.sin(el)[...,None]; b=np.array([.006,.012,.018])+np.array([.030,.075,.095])*np.exp(-np.abs(z-.05)*4); s=np.clip(np.sin(az*7)*3-2,0,1)[...,None]*np.clip(z*2,0,1)*(z<.85); return b+s*np.array([.55,.38,.20])+np.exp(-((1-z)/.055)**1.5)*np.array([.62,.43,.24])
     K.bakeworld(sky)
-    K.area('top',(0,9,19),(0,9,0),7,2600,(1,.80,.55),24,glossy=False); K.area('front',(5,-13,8),(0,2,1),4,900,(1,.74,.48),9,glossy=False); K.area('cool',(-13,8,7),(0,8,1.5),5,1300,(.36,.66,.95),26,glossy=False); K.area('back',(3,32,9),(0,22,1),5,1500,(1,.62,.30),8)
+    K.area('top',(0,9,19),(0,9,0),7,2600,(1,.80,.55),24); K.area('front',(5,-13,8),(0,2,1),4,900,(1,.74,.48),9); K.area('cool',(-13,8,7),(0,8,1.5),5,1300,(.36,.66,.95),26); K.area('back',(3,32,9),(0,22,1),5,1500,(1,.62,.30),8)
+    dc=K.bpy.data.collections.new('dry'); K.COL.children.link(dc); [dc.objects.link(o) for o in list(K.COL.objects) if o.type in('MESH','CURVE') and o.name!='water']; [setattr(o.light_linking,'receiver_collection',dc) for o in list(K.COL.objects) if o.type=='LIGHT']; K.COLS=[o for o in K.COL.objects if o.name.split('.')[0]=='col']; K.PV=[o for o in K.COL.objects if o.name.split('.')[0]=='piv']
     K.PT=K.point('ember',(0,0,0),60,(1,.26,.06),.4)
 def ripples(X,Y,f):
     z=.006*np.sin(X*1.7+Y*.9+2*pi*f/N*9)+.005*np.sin(Y*1.3-X*.8-2*pi*f/N*7)
@@ -68,6 +69,8 @@ def pulse(n,f): return max(exp(-((f-t0)%N)/9.) for t0,_ in CR[n])
 def pose(K,f):
     K.WC[:,2]=ripples(K.WX,K.WY,f).ravel(); K.WM.vertices.foreach_set('co',K.WC.ravel()); K.WM.update()
     f_top=shot(SHOTS,f)[0] in 'CG'
+    for o in K.PV: o.hide_render=shot(SHOTS,f)[0]=='C'
+    for o in K.COLS: o.hide_render=f_top
     for n,o in enumerate(K.AR): g=.05+.95*pulse(n,f); o.color=(g,0,0,1); o.hide_render=f_top
     K.PT.location=ball(EM,f)+np.array([0,0,.1]); K.PT.data.energy=70
 _r=np.random.default_rng(5); ND=26
