@@ -1,4 +1,1 @@
-[
-{"film": "by_morning", "w": 1080, "h": 1920, "spp": 10, "jobs": 5, "range": [210, 250], "keep": false},
-{"film": "out_of_step", "w": 1080, "h": 1920, "spp": 10, "jobs": 6, "range": [432, 468], "keep": false}
-]
+[{"film": "by_morning", "w": 1080, "h": 1920, "spp": 10, "jobs": 10, "range": [210, 250], "keep": false}]
