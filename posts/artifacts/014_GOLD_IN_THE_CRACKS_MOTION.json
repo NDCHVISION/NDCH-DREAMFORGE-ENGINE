@@ -1,0 +1,46 @@
+{
+  "posting": "014",
+  "title": "GOLD IN THE CRACKS MOTION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2026-12-27T11:00:00-06:00",
+    "instagram": "2026-12-26T11:00:00-06:00",
+    "tiktok": "2026-12-26T11:00:00-06:00",
+    "facebook": "2026-12-26T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg"
+  },
+  "note": "NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 002, v2: 19.6 s, art/gold-in-the-cracks/. YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on.",
+  "alt_text": "A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.",
+  "location": {
+    "name": "Kinkaku-ji",
+    "why": "The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt in 1955, re-covered in 1987 with gold leaf five times thicker.",
+    "search": [
+      "Kinkaku-ji",
+      "Golden Pavilion Kyoto",
+      "Kinkakuji Temple"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Where You Broke Is Where the Gold Goes 🪙 #philosophy #motivation",
+      "description": "Where You Broke Is Where the Gold Goes.\n\nSound on. Everything breaks. Keep every piece, even the sharp ones. Don't hide the crack. Fill it.\n\nThe break is not the part you cover. It is the part that holds.\n\nNDCH MOTICLIPS 002 | GOLD IN THE CRACKS\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
+      "pinned_comment": "What did you keep that cut you to carry? 💪"
+    },
+    "instagram": {
+      "caption": "MOTICLIPS 002 | GOLD IN THE CRACKS 🪙\n\nWhere You Broke Is Where the Gold Goes.\n\nSound on. The break is not the part you cover. It is the part that holds.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you keep that cut you to carry? 💪"
+    },
+    "tiktok": {
+      "caption": "Where You Broke Is Where the Gold Goes. Sound on. The break is not the part you cover. It is the part that holds.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you keep that cut you to carry? 💪"
+    },
+    "facebook": {
+      "title": "GOLD IN THE CRACKS",
+      "description": "Where You Broke Is Where the Gold Goes.\n\nSound on. The break is not the part you cover. It is the part that holds.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you keep that cut you to carry? 💪"
+    }
+  }
+}

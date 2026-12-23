@@ -1,34 +1,36 @@
-"""MOTICLIPS 003 GOLD IN THE CRACKS: 9:16 reel renderer (1080x1920, 30 fps).
+"""MOTICLIPS 002 GOLD IN THE CRACKS, v2 (Dec 22, 2026): 9:16 reel renderer (1080x1920, 30 fps, 19.6 s).
 
-Cuts sit on Gold Frame's beat grid (69.84 BPM, beat 0.8591 s; music starts at 71.54 s so the
-71.84 s hit lands on the shatter at 0.30 s). Shots: 01 Wan clip, 02 still with a push-in and lantern
-flicker, 03 Wan clip, 04 still with a pull-back and the seams' glow building, 05 Wan clip, then the
-NDCH emblem and title, and a dissolve into the opening frame for the loop.
+Changes from v1: the first line is on screen from frame one; the walk is four beats shorter so the reel ends on
+the last line; no gap over 1.5 s between lines; the MEND line sits clear of the mask; the card carries 002.
+Cuts sit on Gold Frame's beat grid (69.84 BPM, beat 0.8591 s; music starts at 71.54 s so the 71.84 s hit lands
+on the shatter at 0.30 s). Run from a build folder with the three clips at 30 fps, music/ and vo/.
 
 usage: python3 render.py out.mp4 [t_from t_to]   (stills: python3 render.py --stills t1 t2 ...)
 """
+import os
 import sys, math, subprocess
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-ART = '/home/claude/ndch-dreamforge-engine/art/gold-in-the-cracks'
-ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
+HUB = os.environ.get('HUB', os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
+ART, ASSETS = HUB + '/art/gold-in-the-cracks', HUB + '/assets'
 B = 0.8591
 HIT = 0.30
 C1, C2 = HIT + 4 * B, HIT + 8 * B            # 3.737, 7.173
 C3, C4 = C2 + 4 * B, HIT + 16 * B           # 10.609, 14.046
-C5, EMB = HIT + 23 * B, HIT + 24 * B        # 20.06 (light floods), 20.92 (emblem lands)
-LOOP_AT, TOTAL = 21.95, 22.45               # dissolve into the opening frame
+C5, EMB = HIT + 19 * B, HIT + 20 * B        # 16.62 (light floods), 17.48 (emblem lands)
+LOOP_AT, TOTAL = 19.08, 19.60               # dissolve into the opening frame
 GOLD = np.array([79, 169, 198], np.float32)  # BGR of #C6A94F
 BONE = (245, 242, 235)
 
 # narrator lines (start time, text): the on-screen line fades in just before the voice
-LINES = [(0.85, 'Everything breaks.', 0), (3.95, 'Keep every piece.\nEven the sharp ones.', 1),
-         (7.60, "Don't hide the crack.\nFill it.", 2), (11.15, 'Stronger at the seams now.', 3),
-         (16.30, 'Where you broke\nis where the gold goes.', 4)]
-LINE_END = [C1 - 0.12, C2 - 0.12, C3 - 0.12, C4 - 0.12, C5 - 0.05]
-LINE_Y = [0.20, 0.80, 0.80, 0.17, 0.80]      # set per shot in its darkest band; same size everywhere
+LINES = [(0.42, 'Everything breaks.', 0), (3.36, 'Keep every piece.\nEven the sharp ones.', 1),
+         (7.36, "Don't hide the crack.\nFill it.", 2), (10.80, 'Stronger at the seams now.', 3),
+         (13.80, 'Where you broke\nis where the gold goes.', 4)]
+LINE_START = [0.0] + [t - 0.12 for t, _, _ in LINES[1:]]
+LINE_END = [3.16, C2 - 0.12, C3 - 0.12, 13.55, 16.92]
+LINE_Y = [0.20, 0.80, 0.80, 0.735, 0.80]     # set per shot in its darkest band; same size everywhere
 
 
 def ease(x):
@@ -125,9 +127,9 @@ def line_layer(i):
 def draw_lines(img, t):
     out = img.astype(np.float32)
     for i, (t0, _, _) in enumerate(LINES):
-        a0, a1 = t0 - 0.15, LINE_END[i]
+        a0, a1 = LINE_START[i], LINE_END[i]
         if not (a0 <= t <= a1): continue
-        op = ease((t - a0) / 0.30) * (1 - ease((t - (a1 - 0.25)) / 0.25))
+        op = (1.0 if i == 0 else ease((t - a0) / 0.20)) * (1 - ease((t - (a1 - 0.20)) / 0.20))
         a, sh = line_layer(i)
         out = out * (1 - sh * 0.75 * op)                                  # soft dark halo for contrast
         out = out * (1 - a * op) + np.array(BONE[::-1], np.float32) * a * op
@@ -140,7 +142,9 @@ def end_card():
     size = 300; em = em.resize((size, round(em.height * size / em.width)), Image.LANCZOS)
     c = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ey0 = int(H * 0.34); c.alpha_composite(em, (W // 2 - size // 2, ey0))
     d = ImageDraw.Draw(c); f = ImageFont.truetype(f'{ASSETS}/fonts/CormorantGaramond-Bold.ttf', 92)
-    ttl = 'GOLD IN THE CRACKS'; tw = d.textlength(ttl, font=f); ty = ey0 + em.height + 70
+    fn = ImageFont.truetype(f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf', 44); no = '0 0 2'
+    d.text(((W - d.textlength(no, font=fn)) / 2, ey0 + em.height + 34), no, font=fn, fill=BONE + (230,))
+    ttl = 'GOLD IN THE CRACKS'; tw = d.textlength(ttl, font=f); ty = ey0 + em.height + 100
     d.text(((W - tw) / 2, ty), ttl, font=f, fill=BONE + (255,))
     a = np.asarray(c).astype(np.float32); bgr = a[..., [2, 1, 0]]; al = a[..., 3:4] / 255
     base = np.zeros((H, W, 3), np.float32) + 6
