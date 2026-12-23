@@ -6,6 +6,21 @@ CX, FONT = 1588, 'assets/fonts/CormorantGaramond-Bold.ttf'
 bg = Image.open('docs/x-banner/x_banner_bg.png').convert('RGB')
 s = max(W / bg.width, H / bg.height); bg = bg.resize((round(bg.width * s), round(bg.height * s)), Image.LANCZOS)
 x = (bg.width - W) // 2; y = (bg.height - H) // 2; im = bg.crop((x, y, x + W, y + H)).filter(ImageFilter.UnsharpMask(2, 60, 2))
+def lift_man(im):                                           # Astra's fix: rim light and sash, so he survives phone size
+    x0, y0, x1, y1 = 830, 455, 1110, 745
+    c = np.asarray(im.crop((x0, y0, x1, y1))).astype('float32'); r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    soft = lambda m, k: np.asarray(Image.fromarray((np.clip(m, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(k))).astype('float32') / 255
+    man = soft((r - b + 4) / 10, 1.6); man[262:] *= np.linspace(1, 0, man.shape[0] - 262)[:, None]
+    yy, xx = np.mgrid[0:c.shape[0], 0:c.shape[1]]
+    halo = np.exp(-(((xx - 180) / 105) ** 2 + ((yy - 140) / 135) ** 2) * 1.6) * (yy < 262) * (1 - man)
+    win = np.clip(np.minimum.reduce([xx, c.shape[1] - 1 - xx, yy]) / 75, 0, 1); win = win * win * (3 - 2 * win)
+    c += (win * halo * np.minimum(1, (262 - np.minimum(yy, 262)) / 40))[..., None] * np.array([27, 36, 45])   # cold mist behind him
+    rim = np.clip((r - b - 28) / 60, 0, 1) * (r - g > 8) * (g > b)                                     # the gold already on his edges
+    red = soft(np.clip((r - np.maximum(g, b) * 1.45 - 12) / 30, 0, 1), 1.0)                              # the sash
+    c = c * (1 + .55 * (rim * (1 - red)))[..., None]
+    c[..., 0] += red * r * .75; c[..., 1] *= 1 - red * .12; c[..., 2] *= 1 - red * .10
+    im = im.copy(); im.paste(Image.fromarray(np.clip(c, 0, 255).astype('uint8')), (x0, y0)); return im
+im = lift_man(im)
 def gold(mask):                                             # burnished gold, lighter at the top
     g = np.linspace(0, 1, H)[:, None]; ys = np.where(np.asarray(mask).max(1) > 0)[0]
     t = np.clip((np.arange(H) - ys[0]) / max(1, ys[-1] - ys[0]), 0, 1)[:, None, None]
@@ -27,9 +42,10 @@ r = np.zeros((H, W), 'uint8'); r[597:600] = a.astype('uint8'); rule = Image.from
 ema = Image.new('L', (W, H), 0); ex = CX - em.width // 2; ey = 105; ema.paste(em.getchannel('A'), (ex, ey))
 allm = ImageChops.lighter(ImageChops.lighter(t1, t2), ImageChops.lighter(rule, ema))
 im = Image.composite(Image.new('RGB', (W, H), (3, 7, 11)), im, allm.filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(min(255, v * 1.5) * .75)))
-im = ImageChops.screen(im, Image.composite(Image.new('RGB', (W, H), (92, 58, 16)), Image.new('RGB', (W, H)), allm.filter(ImageFilter.GaussianBlur(20))))
+im = ImageChops.screen(im, Image.composite(Image.new('RGB', (W, H), (92, 58, 16)), Image.new('RGB', (W, H)), ImageChops.lighter(ImageChops.lighter(t1, rule).filter(ImageFilter.GaussianBlur(20)), ema.filter(ImageFilter.GaussianBlur(9)).point(lambda v: v // 3))))
 im.paste(gold(t1), (0, 0), t1); im.paste(gold(rule), (0, 0), rule)
 im.paste(Image.new('RGB', (W, H), (232, 224, 206)), (0, 0), t2)
-im.paste(em.convert('RGB'), (ex, ey), em.getchannel('A'))
+e = em.convert('RGB').filter(ImageFilter.UnsharpMask(3, 130, 2)); e = Image.fromarray(np.clip((np.asarray(e).astype('float32') - 118) * 1.18 + 122, 0, 255).astype('uint8'))
+im.paste(e, (ex, ey), em.getchannel('A'))
 im.save('docs/x-banner/ndch_x_banner.jpg', quality=93, subsampling=0)
 print(w1, w2, CX - w1 / 2, CX + w1 / 2)
