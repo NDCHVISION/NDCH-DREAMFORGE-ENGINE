@@ -34,7 +34,7 @@ def room():
             g.append((x+.02*math.sin(v*11),y+.02*math.sin(u*13),z))
     f=[(i*n+j,(i+1)*n+j,(i+1)*n+j+1,i*n+j+1) for i in range(n-1) for j in range(n-1)]; w.mesh('cover',g,f,None,SH,True)
     # shoes by the bed, door, frame with a gold edge
-    B=w.Boxes(); B.add((.9,Y1-.02),(1,0),.45,.03,0,2.08); B.done('door',WD); B=w.Boxes(); B.add((.55,Y1-.07),(1,0),.02,.02,1.0,1.04); B.done('knob',GD)
+    B=w.Boxes(); B.add((-.60,Y0+.02),(1,0),.45,.03,0,2.08); B.done('door',WD); B=w.Boxes(); B.add((-.26,Y0+.07),(1,0),.02,.02,1.0,1.04); B.done('knob',GD)
     lamp('SPOT',(-6.2,-1.0,4.0),(-.1,.15,.0),5200,(1,.56,.20),spot_size=.95,spot_blend=.2,shadow_soft_size=.05)
     lamp('AREA',(1.2,-2.2,2.5),(.2,.6,.3),16,(.35,.45,1.0),size=1.6)
 def street(y1=170):
@@ -90,3 +90,13 @@ def bend(arm,turns):
     if arm.animation_data: arm.animation_data.action=None
     for n,(ax,deg) in turns:
         b=next(p for p in arm.pose.bones if p.name.endswith(n) or p.name.endswith('10'+n)); M=arm.matrix_world@b.matrix; q=Quaternion(Vector(ax),math.radians(deg)).to_matrix().to_4x4(); T=Matrix.Translation(M.translation); b.matrix=arm.matrix_world.inverted()@(T@q@T.inverted()@M); bpy.context.view_layer.update()
+
+def tunnel():
+    w.HZ=((.10,.055,.02),60); sky('night',.02); ST=w.mat('vault',(.42,.36,.29),.85,'marble',1.,bump=.5); PV=w.mat('tfloor',(.3,.27,.23),.5,'pave',.3,bump=.6); EN=w.mat('end',(1,.60,.24),1,haze=False,emit=9)
+    n=20; L=46.; R=1.9; v=[];f=[];uv=[]; ys=np.linspace(-4,L,40); pr=[(-R,0),(-R,1.5)]+[(-R*math.cos(a),1.5+R*.95*math.sin(a)) for a in np.linspace(0,math.pi,n)[1:-1]]+[(R,1.5),(R,0)]
+    k=len(pr)
+    for y in ys: v+=[(x,y,z) for x,z in pr]
+    for i in range(len(ys)-1):
+        for j in range(k-1): f.append((i*k+j,i*k+j+1,(i+1)*k+j+1,(i+1)*k+j)); u0,u1=ys[i]/16,ys[i+1]/16; r=(j*3)%8/8; uv+=[(u0,r),(u0,r+.12),(u1,r+.12),(u1,r)]
+    w.mesh('vault',v,f,uv,ST); w.mesh('tf',[(-R,-4,0),(R,-4,0),(R,L,0),(-R,L,0)],[(0,1,2,3)],[(-R,-4),(R,-4),(R,L),(-R,L)],PV)
+    w.mesh('glow',[(-R,L,0),(R,L,0),(R,L,3.4),(-R,L,3.4)],[(0,1,2,3)],None,EN); lamp('AREA',(0,L-.5,1.6),(0,0,1.0),2600,(1,.60,.26),size=3.2); lamp('POINT',(0,-3.5,2.6),None,14,(.35,.45,1),shadow_soft_size=.4)

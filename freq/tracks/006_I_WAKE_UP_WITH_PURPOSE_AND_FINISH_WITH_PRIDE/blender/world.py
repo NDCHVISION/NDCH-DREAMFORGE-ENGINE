@@ -95,7 +95,7 @@ def ico(n):
     return _ICO[n]
 def tree(kind,rg):
     bv,bf=ico(3 if kind=='cyp' else 2); V=[];F=[];k=0
-    L=[((0,0,.50),(.115,.115,.50))] if kind=='cyp' else [((rg.uniform(-.27,.27),rg.uniform(-.27,.27),rg.uniform(.52,.86)),(rg.uniform(.14,.26),rg.uniform(.14,.26),rg.uniform(.07,.14))) for _ in range(13)]
+    L=[((0,0,.50),(.115,.115,.50))] if kind=='cyp' else [((rg.uniform(-.27,.27),rg.uniform(-.27,.27),rg.uniform(.52,.86)),(rg.uniform(.16,.29),rg.uniform(.16,.29),rg.uniform(.08,.15))) for _ in range(10)]
     for c,q in L:
         d=1+.16*np.sin(bv[:,0]*7+rg.uniform(0,9))*np.sin(bv[:,1]*8+rg.uniform(0,9))*np.sin(bv[:,2]*7+rg.uniform(0,9))+rg.normal(0,.10 if kind!='cyp' else .06,len(bv)); w=bv*d[:,None]
         if kind=='cyp': w[:,:2]*=(1.05-.62*np.clip(w[:,2:3],-1,1))*np.clip((w[:,2:3]+1.12)*3,.3,1)
@@ -181,7 +181,7 @@ def build(light,city=True):
     f=[(j*w+i,j*w+i+1,(j+1)*w+i+1,(j+1)*w+i) for j in range(len(gy)-1) for i in range(w-1) if min(r_[j,i],r_[j,i+1],r_[j+1,i],r_[j+1,i+1])>57.2]
     mesh('hills',np.c_[X.ravel(),Y.ravel(),Z.ravel()].tolist(),f,None,HL,True)
     LF=leafmat(); T=Forest(rg); n=0
-    while n<620:
+    while n<460:
         x,yy=rg.uniform(-140,140),rg.uniform(-112,215); r=abs(x) if yy<C else math.hypot(x,yy-C)
         if not 62.5<r<112 or (yy>C+10 and rg.random()>.45): continue
         z=float(terrain(np.array(x),np.array(yy)))
@@ -189,10 +189,10 @@ def build(light,city=True):
         else: T.add('pine',(x,yy,z-.4),rg.uniform(6.5,13),(rg.uniform(.85,1.2),1))
         n+=1
     n=0
-    while n<1500:
+    while n<900:
         x,yy=rg.uniform(-330,330),rg.uniform(-112,400); r=abs(x) if yy<C else math.hypot(x,yy-C)
         if r<108 or rg.random()>np.exp(-(r-108)/90)+.1: continue
-        T.add('blob',(x,yy,float(terrain(np.array(x),np.array(yy)))-1.2),rg.uniform(9,17)); n+=1
+        T.add('blob',(x,yy,float(terrain(np.array(x),np.array(yy)))-1.2),rg.uniform(11,20)); n+=1
     T.done('forest',LF,BK)
     if city: build_city(rg,night,mat,LF,BK)
     # sky and sun
@@ -207,11 +207,11 @@ def build_city(rg,night,mat,LF,BK):
     G=mat('plain',(.12,.12,.075),1); mesh('plain',[(-9000,-14000,-9),(9000,-14000,-9),(9000,-250,-9),(-9000,-250,-9)],[(0,1,2,3)],None,G)
     mesh('garden',[(-500,-420,-.2),(500,-420,-.2),(500,-119,-.15),(-500,-119,-.15)],[(0,1,2,3)],None,G)
     Bs=[Boxes() for _ in ms]; W=Boxes(); k=0
-    while k<4200:
+    while k<3000:
         y=-520-rg.exponential(900); x=rg.uniform(-1,1)*(450-y*.75)
         if y<-5200 or math.hypot(x-798,y+1148)<270 or math.hypot(x+1080,y+1035)<430: continue
         d=(math.cos(a:=rg.choice([.3,.5,.75])+rg.normal(0,.04)),math.sin(a)); hx,hy=rg.uniform(7,17),rg.uniform(7,15); g0=min(60,max(0,(math.hypot(x,y)-600)*.022)); h=rg.uniform(13,27)-9+g0; Bs[rg.integers(3)].add((x,y),d,hx,hy,-12,h)
-        if y>-2600:
+        if y>-1700:
             fl=int((h+9-g0)/3.2)
             for q in range(1,fl):
                 if night:
@@ -222,7 +222,7 @@ def build_city(rg,night,mat,LF,BK):
     for b,m in zip(Bs,ms): b.done('city',m)
     W.done('windows',WN)
     T=Forest(rg)
-    for _ in range(620): T.add('cyp' if rg.random()<.25 else 'pine',(rg.uniform(-420,420),rg.uniform(-470,-190),-.6),rg.uniform(6,11))
+    for _ in range(300): T.add('cyp' if rg.random()<.25 else 'pine',(rg.uniform(-420,420),rg.uniform(-470,-190),-.6),rg.uniform(7,12))
     T.done('garden_trees',LF,BK)
     RK=mat('rock',(.34,.28,.21),1); 
     def hill(cx,cy,rx,ry,h,flat,m,a=0,nr=26,na=72,pw=1.5,z0=-9):
@@ -294,5 +294,5 @@ def camera(loc,tgt,fov,W,H,focus=None,fstop=4,roll=0):
     if focus: c.dof.use_dof=True; c.dof.focus_distance=focus; c.dof.aperture_fstop=fstop
     return o
 def render(out,W,H,S,ev=0):
-    r=sc.render; r.engine='CYCLES'; y=sc.cycles; y.device='CPU'; y.samples=S; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.denoising_prefilter='FAST'; y.denoising_quality='BALANCED'; y.max_bounces=2; y.diffuse_bounces=2; y.glossy_bounces=1; y.use_adaptive_sampling=False; y.sample_clamp_indirect=4; y.sample_clamp_direct=0; y.use_light_tree=True; y.caustics_reflective=False
+    r=sc.render; r.engine='CYCLES'; y=sc.cycles; y.device=os.environ.get('CYDEV','CPU'); y.samples=S; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.denoising_prefilter='FAST'; y.denoising_quality='BALANCED'; y.max_bounces=2; y.diffuse_bounces=2; y.glossy_bounces=1; y.use_adaptive_sampling=False; y.sample_clamp_indirect=4; y.sample_clamp_direct=0; y.use_light_tree=True; y.caustics_reflective=False
     r.resolution_x=W; r.resolution_y=H; r.threads_mode='AUTO'; r.use_persistent_data=True; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=ev; r.filepath=out; r.image_settings.file_format='PNG'; bpy.ops.render.render(write_still=True)
