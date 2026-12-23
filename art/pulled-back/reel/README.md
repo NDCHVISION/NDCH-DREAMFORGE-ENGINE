@@ -12,6 +12,6 @@ Steps
 - [x] VO, music edit, foley, master, render v2, release gate
 - [x] Carousel slides with lines, post kits 016 and 017
 - [ ] Gemini review (rule 36)
-- [ ] Cover
+- [x] Cover (Dec 22)
 - [ ] Owner approval
 - [ ] Schedule

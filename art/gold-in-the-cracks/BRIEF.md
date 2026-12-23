@@ -119,6 +119,6 @@ Changes from v1: first line on frame one (was 0.7 s); the walk is one bar shorte
 
 - [x] Reel v2, release gate, carousel slides with lines, post kits 014 and 015
 - [ ] Gemini review (rule 36)
-- [ ] Cover
+- [x] Cover (Dec 22)
 - [ ] Owner approval
 - [ ] Schedule: reel Sat Dec 26, 11:00 AM CT (YouTube Sun Dec 27, REALMS 001 cut3m holds Dec 26); carousel Tue Jan 5, 7:00 AM CT
