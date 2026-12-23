@@ -1,11 +1,282 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
-  "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
-  ]
+ "id": "mechanica",
+ "note": "MECHANICA films and LIVING LINE drawings (artifacts 019 to 028): the on-screen lines, house narrator.",
+ "lines": [
+  {
+   "name": "first_one_00",
+   "text": "Smaller than your thumb."
+  },
+  {
+   "name": "first_one_01",
+   "text": "It can drop one half again its size."
+  },
+  {
+   "name": "first_one_02",
+   "text": "That one drops the next."
+  },
+  {
+   "name": "first_one_03",
+   "text": "Nobody watched the first one fall."
+  },
+  {
+   "name": "first_one_04",
+   "text": "Everybody looks up for the last."
+  },
+  {
+   "name": "first_one_05",
+   "text": "It opened on a tap."
+  },
+  {
+   "name": "first_one_06",
+   "text": "Tip the first one."
+  },
+  {
+   "name": "cut_to_fit_00",
+   "text": "Every cut took something off you."
+  },
+  {
+   "name": "cut_to_fit_01",
+   "text": "It never told you why."
+  },
+  {
+   "name": "cut_to_fit_02",
+   "text": "But a smooth key turns nothing."
+  },
+  {
+   "name": "cut_to_fit_03",
+   "text": "Watch where the cuts go."
+  },
+  {
+   "name": "cut_to_fit_04",
+   "text": "Every one of them finds its pin."
+  },
+  {
+   "name": "cut_to_fit_05",
+   "text": "Turn it."
+  },
+  {
+   "name": "cut_to_fit_06",
+   "text": "The door was waiting on that shape."
+  },
+  {
+   "name": "cut_to_fit_07",
+   "text": "Cut to fit."
+  },
+  {
+   "name": "out_of_step_00",
+   "text": "They'll say you fell out of step."
+  },
+  {
+   "name": "out_of_step_01",
+   "text": "Every one of these keeps its own count."
+  },
+  {
+   "name": "out_of_step_02",
+   "text": "Up close, it looks like chaos."
+  },
+  {
+   "name": "out_of_step_03",
+   "text": "Keep watching."
+  },
+  {
+   "name": "out_of_step_04",
+   "text": "Nobody gave a signal."
+  },
+  {
+   "name": "out_of_step_05",
+   "text": "Nobody slowed down to match."
+  },
+  {
+   "name": "out_of_step_06",
+   "text": "Hold your count."
+  },
+  {
+   "name": "by_morning_00",
+   "text": "The wind took all of it."
+  },
+  {
+   "name": "by_morning_01",
+   "text": "A spider doesn't count the loss."
+  },
+  {
+   "name": "by_morning_02",
+   "text": "It finds the thread still holding."
+  },
+  {
+   "name": "by_morning_03",
+   "text": "Ties one."
+  },
+  {
+   "name": "by_morning_04",
+   "text": "Then the next."
+  },
+  {
+   "name": "by_morning_05",
+   "text": "Nobody is watching."
+  },
+  {
+   "name": "by_morning_06",
+   "text": "By morning, it holds light."
+  },
+  {
+   "name": "by_morning_07",
+   "text": "Tie the first thread."
+  },
+  {
+   "name": "where_it_landed_00",
+   "text": "You keep watching it run out."
+  },
+  {
+   "name": "where_it_landed_01",
+   "text": "Every hour you call gone."
+  },
+  {
+   "name": "where_it_landed_02",
+   "text": "Everybody counts the top."
+  },
+  {
+   "name": "where_it_landed_03",
+   "text": "Look down."
+  },
+  {
+   "name": "where_it_landed_04",
+   "text": "It was landing."
+  },
+  {
+   "name": "where_it_landed_05",
+   "text": "Grain on grain."
+  },
+  {
+   "name": "where_it_landed_06",
+   "text": "Look what it built."
+  },
+  {
+   "name": "where_it_landed_07",
+   "text": "Turn it over."
+  },
+  {
+   "name": "hold_the_center_00",
+   "text": "Everything around you is turning."
+  },
+  {
+   "name": "hold_the_center_01",
+   "text": "You can't stop the storm."
+  },
+  {
+   "name": "hold_the_center_02",
+   "text": "You can build what holds."
+  },
+  {
+   "name": "hold_the_center_03",
+   "text": "Let the rings take the hit."
+  },
+  {
+   "name": "hold_the_center_04",
+   "text": "The middle does not move."
+  },
+  {
+   "name": "hold_the_center_05",
+   "text": "Then, one by one, they come into line."
+  },
+  {
+   "name": "hold_the_center_06",
+   "text": "Hold the center."
+  },
+  {
+   "name": "dead_ends_00",
+   "text": "Another wall."
+  },
+  {
+   "name": "dead_ends_01",
+   "text": "Another wrong turn."
+  },
+  {
+   "name": "dead_ends_02",
+   "text": "You counted every one as time lost."
+  },
+  {
+   "name": "dead_ends_03",
+   "text": "So climb."
+  },
+  {
+   "name": "dead_ends_04",
+   "text": "Every dead end drew a line."
+  },
+  {
+   "name": "dead_ends_05",
+   "text": "Look what you've been drawing."
+  },
+  {
+   "name": "dead_ends_06",
+   "text": "Keep walking."
+  },
+  {
+   "name": "keel_00",
+   "text": "Nobody gets a quiet sea."
+  },
+  {
+   "name": "keel_01",
+   "text": "They'll only ever see the sail."
+  },
+  {
+   "name": "keel_02",
+   "text": "Then one night, it goes over."
+  },
+  {
+   "name": "keel_03",
+   "text": "What rights you is under the line."
+  },
+  {
+   "name": "keel_04",
+   "text": "Build the keel."
+  },
+  {
+   "name": "eight_pedals_00",
+   "text": "They built it for two legs."
+  },
+  {
+   "name": "eight_pedals_01",
+   "text": "So he folded six away."
+  },
+  {
+   "name": "eight_pedals_02",
+   "text": "And he fell. Every time."
+  },
+  {
+   "name": "eight_pedals_03",
+   "text": "Then he built his own."
+  },
+  {
+   "name": "eight_pedals_04",
+   "text": "Eight legs. Eight pedals."
+  },
+  {
+   "name": "eight_pedals_05",
+   "text": "Stop shrinking to fit."
+  },
+  {
+   "name": "haul_the_sun_00",
+   "text": "Nobody hands you a morning."
+  },
+  {
+   "name": "haul_the_sun_01",
+   "text": "You put your neck in the yoke."
+  },
+  {
+   "name": "haul_the_sun_02",
+   "text": "It drags you back down."
+  },
+  {
+   "name": "haul_the_sun_03",
+   "text": "So you dig in."
+  },
+  {
+   "name": "haul_the_sun_04",
+   "text": "And you haul it up."
+  },
+  {
+   "name": "haul_the_sun_05",
+   "text": "They'll call it dawn."
+  }
+ ]
 }
