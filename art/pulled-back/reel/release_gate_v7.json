@@ -1,6 +1,6 @@
 {
   "reelId": "MOTICLIPS_003",
-  "video": "/root/build/p/It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v6.mp4",
+  "video": "/root/build/p/It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v7.mp4",
   "status": "report-only",
   "results": [
     {
@@ -32,7 +32,7 @@
     {
       "check": "hold",
       "ok": true,
-      "detail": "21 compositions, longest 3.17 s before the last line (max 4.00 s)",
+      "detail": "22 compositions, longest 3.17 s before the last line (max 4.00 s)",
       "problems": []
     },
     {
@@ -42,5 +42,5 @@
       "problems": []
     }
   ],
-  "checkedAt": "2026-12-23T03:16:44.652Z"
+  "checkedAt": "2026-12-23T04:04:32.147Z"
 }

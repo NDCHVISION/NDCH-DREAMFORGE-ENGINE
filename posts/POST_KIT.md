@@ -6257,7 +6257,7 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 Status: draft · YouTube: Thu, Jan 7, 11:00 AM CT · Instagram: Sat, Jan 2, 11:00 AM CT · TikTok: Sat, Jan 2, 11:00 AM CT · Facebook: Sat, Jan 2, 11:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v6: 20.6 s, art/pulled-back/. YouTube is Thu Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it. AI label on.
+Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 003, v7: 20.6 s, art/pulled-back/. YouTube is Thu Jan 7 because STRUCK (Jan 1), REALMS 001 hook (Jan 2) and THE RECALL S2 motion (Jan 3) hold the days around it. AI label on.
 
 Covers: `assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg`
 
