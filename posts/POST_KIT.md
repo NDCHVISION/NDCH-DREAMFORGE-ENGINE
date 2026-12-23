@@ -6473,7 +6473,7 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 Status: draft · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 002, v3: 19.6 s, art/gold-in-the-cracks/. YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on.
+Note: NOT SCHEDULED: waits on the owner's approval; the times are the planned slots. MOTICLIPS 002, v4: 19.6 s, art/gold-in-the-cracks/. YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
