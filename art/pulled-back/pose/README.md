@@ -15,3 +15,5 @@ Chosen Dec 14, 2026 over the backlit-silhouette and hybrid fixes, after the Dec 
 Free-lane releases: `free-pulled-back-pose-1`, `-2`, `-3` (results.json in each).
 
 **Dec 22: bowstring fix.** The reel now uses `pick_01_pull_v4.png` (from v3) and `pick_03_aim_v3.png` (from v2): the string runs in front of his face to his fingers and the arrow is nocked on it. Made by `../reel/strings.py`.
+
+**Dec 22, later: the true draw.** Current picks: `pick_01_pull_v5.png` (the draw redrawn by Gemini, `01_draw_gemini.png`), `pick_03_aim_v4.png` and `pick_05_mark_v2.png` (turned, so everything runs left to right).

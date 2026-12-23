@@ -1,4 +1,4 @@
-"""MOTICLIPS 003 PULLED BACK, v2 sound bed (timeline in render.py's docstring).
+"""MOTICLIPS 003 PULLED BACK, v4 sound bed (timeline in render.py's docstring).
 
 Music: Gravitas Field (99.4 BPM). The open is its hit at 50.34 s, one bar; HOLD enters on 55.19 s; the AIM sits in
 the valley (81-86 s); release on the drop at 87.91 s, strike on 90.35 s, end card on the bar hit at 95.20 s.
@@ -69,6 +69,9 @@ t = np.arange(N) / SR
 breath = (t > 11.301) & (t < REL)
 g[breath] = np.interp(t[breath], [11.301, 11.601, REL - 0.02, REL], [1, 0.05, 0.05, 1])
 music *= g
+for at, dip in ((REL, 0.8), (S5, 0.65)):                 # the beat steps back so the string and the stone cut through
+    d = t - at
+    music *= np.where((d >= 0) & (d < 0.45), 1 - dip * np.clip(1 - d / 0.45, 0, 1), 1)
 
 # voice
 vo = np.zeros((2, N))
@@ -94,7 +97,8 @@ wenv = np.interp(t, [0, 0.3, 5.1, 6.1, REL, REL + 0.3, END, T], [0.0, 1, 1, 0.0,
 wind = w * swell * wenv * 0.22
 fx += np.stack([wind, np.roll(wind, 900)])
 # bow creak at the open and as he settles into the hold
-for at, gain in ((0.05, 0.5), (S2 + 0.15, 0.25)):
+# and tension under the hold and the aim, loudest in the breath before he lets go
+for at, gain in ((0.05, 0.6), (S2 + 0.15, 0.45), (S2 + 1.7, 0.4), (S3 + 2.6, 0.45), (REL - 0.78, 0.7)):
     n = int(0.9 * SR)
     tt = np.arange(n) / SR
     grain = bp(rng.standard_normal(n), 300, 1600) * (np.sin(2 * np.pi * 9 * tt) > 0.2) * np.exp(-tt * 2.5)
@@ -104,21 +108,21 @@ for at, gain in ((0.05, 0.5), (S2 + 0.15, 0.25)):
 # string crack at the release
 n = int(0.35 * SR); tt = np.arange(n) / SR
 crack = bp(rng.standard_normal(n), 1500, 9000) * np.exp(-tt * 60) * 1.2 + np.sin(2 * np.pi * 110 * tt) * np.exp(-tt * 18) * 0.9
-place(fx, np.stack([crack, crack]), REL)
+place(fx, np.stack([crack, crack]) * 3.2, REL)
 # arrow hiss across the chasm: a band sweep panning left to right
 n = int((S5 - REL - 0.05) * SR); tt = np.arange(n) / SR
 noise = rng.standard_normal(n)
 hiss = np.concatenate([bp(noise[i:i + 4800], 2500 + 3000 * (i / n), 6000 + 3000 * (i / n)) for i in range(0, n, 4800)])[:n]
-henv = np.interp(tt, [0, 0.15, tt[-1] - 0.25, tt[-1]], [0, 0.35, 0.6, 0])
+henv = np.interp(tt, [0, 0.15, tt[-1] - 0.25, tt[-1]], [0, 0.6, 0.95, 0])
 pan = np.linspace(0, 1, n)
 place(fx, np.stack([hiss * henv * (1 - pan), hiss * henv * pan]), REL + 0.05)
 # stone impact at the strike: sub thump, rock crack, then the shaft's buzz
 n = int(1.6 * SR); tt = np.arange(n) / SR
 thump = np.sin(2 * np.pi * (55 + 40 * np.exp(-tt * 20)) * tt) * np.exp(-tt * 6) * 1.1
-rock = bp(rng.standard_normal(n), 400, 5000) * np.exp(-tt * 25) * 0.9
+rock = bp(rng.standard_normal(n), 400, 5000) * np.exp(-tt * 25) * 2.4
 buzz = np.sin(2 * np.pi * 82 * tt) * (0.5 + 0.5 * np.sin(2 * np.pi * 21 * tt)) * np.exp(-tt * 4) * 0.25
 imp = thump + rock + buzz
-place(fx, np.stack([imp, imp]), S5)
+place(fx, np.stack([imp, imp]) * 1.35, S5)
 # the tuning fork, retuned to E4 by playback speed, struck as the end card lands; an octave below, softer
 fork, fsr = librosa.load(HUB + '/assets/sound/tuning_fork_A440_cc0.ogg', sr=None, mono=True)
 for f0, gain in ((329.63, 0.55), (164.81, 0.35)):
@@ -129,8 +133,11 @@ for f0, gain in ((329.63, 0.55), (164.81, 0.35)):
     place(fx, np.stack([src, src]), END)
 
 mix = music * 0.9 + vo + fx
-# the loop: the last 80 ms fade so the jump back to the opening hit is clean
-mix[:, -int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR))
+# the loop: the opening hit, reversed, swells through the dissolve and lands on frame one
+n = int(0.75 * SR)
+rev = load(M, 50.341, 0.75)[:, :n][:, ::-1] * np.linspace(0, 1, n) ** 2.2 * 0.7
+mix[:, -rev.shape[1]:] += rev
+mix[:, -int(0.012 * SR):] *= np.linspace(1, 0, int(0.012 * SR))
 mix /= np.abs(mix).max() / 0.89
 sf.write('audio_raw.wav', mix.T, SR, subtype='PCM_24')
 print('wrote audio_raw.wav', mix.shape[1] / SR, 's')
