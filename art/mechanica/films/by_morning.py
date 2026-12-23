@@ -1,13 +1,13 @@
 """BY MORNING: a gold spider loses its web to a storm and spins it again before the sun. Every thread is computed."""
 from clock import *
-TITLE='BY MORNING'; ZSHARP='ADEGI'; BLEND=14; CYC=dict(trans=3,bounces=4)
+TITLE='BY MORNING'; ZSHARP='ADTGI'; BLEND=14; CYC=dict(trans=3,bounces=4)
 HZ=7.6; RW=5.15; NR=26; NJ=27; _r=np.random.default_rng(15)
 TH=np.sort((np.arange(NR)+_r.uniform(-.22,.22,NR))/NR*2*pi); KEEP=int(np.argmin(np.abs(TH-3.72)))   # KEEP: the one thread that holds
-RL=6.15+.0*TH
+RL=np.where(np.sin(TH)<-.37,np.minimum((HZ-.05)/np.maximum(-np.sin(TH),1e-3),5.62/np.maximum(np.abs(np.cos(TH)),1e-3)),6.24)
 def rad_pt(i,r): return np.stack([np.cos(TH[i])*r,np.zeros_like(r*1.),HZ+np.sin(TH[i])*r],-1)
-SHOTS=[('A',-14,76),('B',76,160),('C',160,250),('D',250,340),('E',340,462),('F',462,552),('G',552,664),('H',664,752),('I',752,900)]
+SHOTS=[('A',-14,76),('B',76,160),('C',160,250),('D',250,340),('E',340,398),('T',398,462),('F',462,552),('G',552,664),('H',664,752),('I',752,900)]
 CAPS=[(['The wind took','*all* of it.'],0,84),(["A spider doesn't",'*count* the loss.'],100,184),(['It finds the thread','still *holding.*'],200,276),(['Ties *one.*'],290,336),(['Then the *next.*'],352,430),(['Nobody is','*watching.*'],472,548),(['By morning,','it holds *light.*'],580,700),(['Tie the','*first thread.*'],742,862)]
-FL=[(4,.42),(30,.6),(58,.9),(884,.7)]     # lightning
+FL=[(27,.62),(58,.55),(884,.4)]     # lightning
 def night(f):
     """0 storm night, 1 clear night, 2 dawn"""
     if f<120: return 0.
@@ -18,7 +18,8 @@ def gust(f): return (1-ss(70,170,f))*1.+ss(800,890,f)*.8 if f>=0 else 1.
 def rprog(f): return 0. if f<250 else cl((f-256)/76)*NR if f<340 else NR
 def sprog(f):
     if f<344: return 0. if f>60 else 1.
-    if f<462: return .86*(cl((f-344)/118))**.9
+    if f<398: return .0145*cl((f-338)/60)
+    if f<462: return .0145+.8455*(cl((f-398)/64))**.9
     if f<552: return .86+.0058*cl((f-462)/90)
     return 1.
 NS_=NR*NJ
@@ -71,10 +72,12 @@ def track(f):
     if f<160: return np.r_[onkeep(4.75-.10*sm(120,160,f)),ka+pi-2*pi]
     if f<250: return np.r_[onkeep(4.6-3.3*cl((f-164)/86)),ka+pi-2*pi]
     if f<340: u=cl((f-250)/90); return np.r_[0.,HZ,(ka+pi-2*pi)*(1-u)+(pi/2)*u] 
+    if 398<=f<462:   # hours in two seconds: held poses, not a smear
+        g=floor((f+.5)/5.)*5; q=sprog(g+2)*NS_; a=1.9*floor((f+.5)/5.)+.6; r=RW*(1-.86*(q/NR)/NJ)-.62; return np.r_[cos(a)*r,HZ+sin(a)*r,a+pi/2-.35]
     if f<552:
         q=sprog(f)*NS_; j=int(q)//NR; i=int(q)%NR; u=q-int(q); r=RW*(1-.86*(q/NR)/NJ); a0=TH[i]; a1=TH[(i+1)%NR]+(2*pi if i==NR-1 else 0); a=a0+(a1-a0)*u; r-=.62; return np.r_[cos(a)*r,HZ+sin(a)*r,a+pi/2-.35]
     return np.r_[0.,HZ,pi/2]
-def period(f): return 15. if f<340 else 5. if f<462 else 22. if f<552 else 40.
+def period(f): return 15. if f<340 else 9. if f<398 else 1e9 if f<462 else 22. if f<552 else 40.
 def basis(f):
     x,z,h=track(f); y=float(sway(np.array([[x,0.,z]]),f)[0,1]); lift=.27+.02*sin(f*.13); fw=np.array([cos(h),0,sin(h)]); up=np.array([0,-1.,0]); sd=np.cross(fw,up); return np.array([x,y-lift*SC,z]),fw,sd,up
 def foot(i,side,f):
@@ -102,7 +105,8 @@ def camera(f):
     if s=='B': q=np.r_[onkeep(4.65),0][[0,2,1]]; p=q+cr([(1.5,-2.6,-.9),(1.0,-2.7,-.45),(.45,-2.6,.1)],e); return C(p+w*.02,q+np.array([.10,-.2,.10]),36,-.10+.12*e,2.75,1.6)
     if s=='C': x,z,h=track(f); q=np.array([x+.55,-.15,z+.35]); return C(q+np.array([1.5-1.5*e,-4.3,-1.3+1.1*e])+w*.02,q,31,.12-.10*e,4.3,2.)
     if s=='D': return C(cr([(1.5,-6.2,5.6),(.6,-6.8,6.4),(-.5,-8.0,6.9)],e)+w*.03,(0,0,7.45),32,.10-.16*e)
-    if s=='E': return C(cr([(-1.6,-13.2,3.4),(-.5,-13.8,3.9),(.7,-14.6,4.6)],e)+w*.04,cr([(0,0,7.0),(0,0,6.9),(0,0,6.8)],e),27,.0)
+    if s=='E': x,z,h=track(f); q=np.array([x,-.1,z]); return C(q+cr([(-1.5,-3.9,-.6),(-.5,-3.8,.1),(.8,-3.9,.7)],e)+w*.015,q+np.array([.15,0,.05]),33,.12-.16*e,3.9,4.5)   # laying the first turn
+    if s=='T': return C(cr([(-1.6,-13.2,3.4),(-.5,-13.8,3.9),(.7,-14.6,4.6)],e)+w*.04,cr([(0,0,7.0),(0,0,6.9),(0,0,6.8)],e),27,.0)
     if s=='F': x,z,h=track(f); q=np.array([x,-.1,z]); return C(q+cr([(-.9,-2.7,.8),(-.3,-2.8,.35),(.4,-2.7,-.2)],e)+w*.015,q+np.array([.05,0,-.05]),37,.08-.1*e,2.8,1.6)
     if s=='G': return C(cr([(3.8,-10.5,3.2),(1.9,-12.0,4.2),(0,-13.0,5.0)],e)+w*.04,cr([(.3,0,6.6),(0,0,6.9),(0,0,7.0)],e),28,.03-.03*e)
     if s=='H': return C(cr([(2.6,-2.8,9.3),(1.7,-2.9,8.8),(.6,-3.3,8.1)],e)+w*.015,cr([(1.7,0,8.75),(.9,0,8.2),(0,0,7.6)],e),40,-.06+.08*e,3.0,1.8)
@@ -110,15 +114,21 @@ def camera(f):
 def build(K):
     g=K.gold('sp',ro=.15,scale=2.6,brush=.4,axis=(1,1,9)); g2=K.gold('sp2',tone=(.92,.50,.16),dark=(.42,.19,.045),ro=.22,scale=3.,axis=(1,1,14)); bk=K.mat('enamel',col=(.006,.005,.006),ro=.12,coat=1.,cr=.05)
     def seg(name,r0,r1,m):   # unit-length limb along +z with a waist and collars
-        z=np.linspace(0,1,40); rr=r0+(r1-r0)*z+.22*r0*np.exp(-((z-.05)/.05)**2)+.35*r1*np.exp(-((z-.97)/.03)**2)+.12*r0*np.sin(pi*z)+.05*r0*np.sin(z*46)*(z>.12)*(z<.88); return K.lathe(name,[(.001,-.02)]+list(zip(rr,z))+[(.001,1.02)],m,28,0,60)
+        z=np.linspace(0,1,40); rr=r0+(r1-r0)*z+.22*r0*np.exp(-((z-.05)/.05)**2)+.35*r1*np.exp(-((z-.97)/.03)**2)+.12*r0*np.sin(pi*z)+.10*r0*np.exp(-((z-.16)/.012)**2)+.10*r0*np.exp(-((z-.84)/.012)**2); return K.lathe(name,[(.001,-.02)]+list(zip(rr,z))+[(.001,1.02)],m,28,0,60)
     def seat(o,fn): K.mover(o,fn)
     from mathutils import Matrix,Vector
     def along(A,B,L):
         d=Vector(B-A); q=d.to_track_quat('Z','Y'); return K.M(A,q,(SC,SC,d.length))
+    def bristle(name,r0,r1,m,n,seed,L):   # stiff hairs, leaning toward the foot
+        q=np.random.default_rng(seed); v=[];fc=[]
+        for i in range(n):
+            z=q.uniform(.08,.93); a=q.uniform(0,2*pi); r=(r0+(r1-r0)*z)*.9; l=L*q.uniform(.6,1.2); b_=.0055; d=np.array([cos(a),sin(a),0]); s_=np.array([-sin(a),cos(a),0]); c=d*r+[0,0,z]; t=c+d*l*.75+[0,0,l*.95]; e0=len(v); v+=[tuple(c+s_*b_),tuple(c-s_*b_*.5+[0,0,b_]),tuple(c-s_*b_*.5-[0,0,b_]),tuple(t)]; fc+=[(e0,e0+1,e0+3),(e0+1,e0+2,e0+3),(e0+2,e0,e0+3)]
+        return K.mesh(name,v,fc,m)
     for n in range(8):
-        for k,(r0,r1,m) in enumerate(((.066,.050,g),(.050,.030,g2),(.030,.008,g))): seat(seg(f'l{n}{k}',r0,r1,m),lambda f,n=n,k=k:along(spider(f)[4][n][k],spider(f)[4][n][k+1],1))
-        for k,r_ in ((0,.082),(1,.068),(2,.042)):
-            K.bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=16,radius=r_); o=K.bpy.context.object; o.data.materials.append(bk if k else g); K.sharp(o.data,60); seat(o,lambda f,n=n,k=k:K.M(spider(f)[4][n][k],None,SC))
+        for k,(nh,rr) in enumerate(((46,(.074,.046)),(54,(.046,.027)),(18,(.026,.010)))): seat(bristle(f'h{n}{k}',rr[0],rr[1],bk,nh,n*9+k,.10 if k<2 else .05),lambda f,n=n,k=k:along(spider(f)[4][n][k],spider(f)[4][n][k+1],1))
+        for k,(r0,r1,m) in enumerate(((.074,.046,g),(.046,.027,g2),(.026,.007,g2))): seat(seg(f'l{n}{k}',r0,r1,m),lambda f,n=n,k=k:along(spider(f)[4][n][k],spider(f)[4][n][k+1],1))
+        for k,r_ in ((0,.074),(1,.050),(2,.030)):
+            K.bpy.ops.mesh.primitive_uv_sphere_add(segments=28,ring_count=16,radius=r_); o=K.bpy.context.object; o.data.materials.append(g2 if k else g); K.sharp(o.data,60); seat(o,lambda f,n=n,k=k:K.M(spider(f)[4][n][k],None,SC))
     def bq(f):
         c,fw,sd,up,_=spider(f); return Matrix((sd,fw,up)).transposed().to_quaternion(),c,fw,sd,up
     def bodypart(name,prof,off,tilt,sc,m,wob_=0.):
@@ -128,8 +138,12 @@ def build(K):
         seat(o,fn); return o,fn
     z=np.linspace(0,1,120); r=.56*np.sin(pi*z**.80)**.72*(1-.10*z); r=r*(1+.020*np.sign(np.sin(z*58))*(z>.15)*(z<.9)); r[0]=r[-1]=.001
     ab,abf=bodypart('abd',list(zip(r,-z*1.42)),(-.30,.10),.20,(1,.86,1),g,.02); K.lathe
-    o,_=bodypart('cph',list(zip(.33*np.sin(pi*np.linspace(0,1,50)**.9)**.62+.001,np.linspace(-.36,.40,50))),(.12,.02),.0,(1,.62,1),g2); o,_=bodypart('head',list(zip(.20*np.sin(pi*np.linspace(0,1,40))**.55+.001,np.linspace(-.18,.20,40))),(.50,.07),-.05,(1,.80,1),g); o,_=bodypart('waist',[(.001,-.12),(.09,-.1),(.075,0),(.09,.1),(.001,.12)],(-.26,.04),0,(1,1,1),bk)
-    e=K.emblem('sig',.56,bk,depth=.05,ridge=False); 
+    q=np.random.default_rng(77); v=[];fc=[]
+    for i in range(420):
+        z_=q.uniform(.12,.97); a=q.uniform(0,2*pi); r_=float(np.interp(z_,z,r)); l=.10*q.uniform(.6,1.2); d=np.array([cos(a),sin(a),0]); s_=np.array([-sin(a),cos(a),0]); c=d*r_*.985+[0,0,-z_*1.42]; t=c+d*l*.7-[0,0,l*.8]; e0=len(v); v+=[tuple(c+s_*.006),tuple(c-s_*.006),tuple(c-[0,0,.008]),tuple(t)]; fc+=[(e0,e0+1,e0+3),(e0+1,e0+2,e0+3),(e0+2,e0,e0+3)]
+    seat(K.mesh('abh',v,fc,bk),abf)
+    o,_=bodypart('cph',list(zip(.33*np.sin(pi*np.linspace(0,1,50)**.9)**.62*(1-.05*np.exp(-((np.linspace(0,1,50)-.62)/.035)**2)-.03*np.exp(-((np.linspace(0,1,50)-.40)/.02)**2))+.001,np.linspace(-.36,.40,50))),(.12,.02),.0,(1,.62,1),g2); o,_=bodypart('head',list(zip(.20*np.sin(pi*np.linspace(0,1,40))**.55+.001,np.linspace(-.18,.20,40))),(.50,.07),-.05,(1,.80,1),g); o,_=bodypart('waist',[(.001,-.12),(.09,-.1),(.075,0),(.09,.1),(.001,.12)],(-.26,.04),0,(1,1,1),bk)
+    e=K.emblem('sig',.60,K.gold('sigm',ro=.12,scale=3.),depth=.10); 
     def sigf(f): q,c,fw,sd,up=bq(f); return K.M(c+(-fw*.96+up*(.10+.470))*SC,q@K.ax((1,0,0),-pi/2-.02)@K.ax((0,0,1),0) if False else q@K.ax((1,0,0),-pi/2+.0),SC)
     K.mover(e,sigf)
     for sx,fy,uz,rr in ((-.07,.655,.13,.042),(.07,.655,.13,.042),(-.135,.61,.10,.030),(.135,.61,.10,.030),(-.05,.60,.205,.026),(.05,.60,.205,.026)):
@@ -154,6 +168,7 @@ def build(K):
         v=[(rr*cos(a),y,rr*sin(a)) for y in (-yy,yy) for a,rr in ((a0+g_,ri),(a1-g_,ri),(a1-g_,ro_),(a0+g_,ro_))]; o=K.mesh('vs',v,[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)],st); o.location=(0,0,HZ); bm=K.bmesh.new(); bm.from_mesh(o.data); K.bmesh.ops.recalc_face_normals(bm,faces=bm.faces); K.bmesh.ops.subdivide_edges(bm,edges=bm.edges[:],cuts=3,use_grid_fill=True)
         for q_ in bm.verts: q_.co+=K.Vector(r3.normal(size=3)*.012)
         K.bmesh.ops.bevel(bm,geom=[e_ for e_ in bm.edges if len(e_.link_faces)==2 and e_.calc_face_angle(0)>.7],offset=.045,segments=2,affect='EDGES'); bm.to_mesh(o.data); bm.free(); K.sharp(o.data,40)
+    fr_=K.ring('core',6.82,[(-.52,-.70),(.52,-.70),(.52,.70),(-.52,.70)],st,200,a0=-.42,a1=pi+.42); fr_.rotation_euler=(pi/2,0,0); fr_.location=(0,0,HZ)   # no daylight between the stones
     gm=K.gold('inl',ro=.25,scale=.6,age=.5)
     for y in (-.93,): o=K.ring('inl',6.84,K.rprof(.05,.04,.015),gm,200,a0=-.40,a1=pi+.40); o.rotation_euler=(pi/2,0,0); o.location=(0,y,HZ)
     for s in (-1,1):
@@ -197,7 +212,7 @@ def air(f,x):
     if gust(f)>.02:   # rain on the gale
         v=np.array([15.,3.,-17.]); b=np.array([15,15,13.]) if not foc else np.array([6,6,6.]); q=np.mod(RP*b+v*f/30*(1+.2*RP[:,:1])-c['p']+b/2,b)+c['p']-b/2; x.dust(q,q-v/30*.62*(1+.2*RP[:,:1]),np.outer(.5+.5*RP[:,1],[.62,.72,.95])*.55*gust(f)*(1+1.5*flash(f,FL,4)),np.full(RN,.0065 if not foc else .0035),foc=foc or 9,ap=.02 if foc else 0,bias=.02,mind=1.0 if not foc else .5)
     else:
-        b=np.array([16,14,12.]); m=RP[:700]*b+np.array([.16,.05,.07])*f/30; m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.16,.05,.07])/30,np.outer(.2+.8*RP[:700,0]**3,lerp((.5,.6,.9),(1.,.62,.30),d))*(.35+.9*d),.009*(.5+RP[:700,1]),foc=foc or 9,ap=.03,bias=.05,mind=.9 if foc else 4.)
+        b=np.array([16,14,12.]); m=RP[:700]*b+np.array([.16,.05,.07])*f/30; m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.16,.05,.07])/30,np.outer(.2+.8*RP[:700,0]**3,lerp((.5,.6,.9),(1.,.62,.30),d))*(.10+1.15*d),.009*(.5+RP[:700,1]),foc=foc or 9,ap=.03,bias=.05,mind=.9 if foc else 4.)
     if (f>=552 and d>.1):   # sun caught in the dew
         if _D is None:
             _D=dewlist()

@@ -5,7 +5,7 @@ TITLE='WHERE IT LANDED'; BLEND=14; ZC=10.
 _p=PchipInterpolator([0,.03,.08,.16,.26,.38,.52,.66,.80,.90,.96,.99,1.],[.25,.255,.33,.72,1.75,3.2,4.45,5.0,4.85,4.05,2.9,1.6,.02])
 def RAD(z): return float(_p(cl(abs(z-ZC)/9.4)))
 SHOTS=[('A',-14,78),('B',78,166),('C',166,262),('D',262,352),('E',352,440),('F',440,552),('G',552,660),('H',660,764),('I',764,900)]
-CAPS=[(['You keep watching it','*run out.*'],0,86),(['Every hour','you call *gone.*'],100,186),(['Everybody','counts the *top.*'],204,288),(['Look *down.*'],304,364),(['It was','*landing.*'],384,446),(['Grain','on *grain.*'],470,552),(['Look what','it *built.*'],580,694),(['Turn it','*over.*'],726,858)]
+CAPS=[(['You keep watching it','*run out.*'],0,86),(['Every hour','you call *gone.*'],100,186),(['Everybody','counts the *top.*'],204,288),(['Look *down.*'],304,364),(['It was','*landing.*'],384,446),(['Grain','on *grain.*'],470,552),(['Look what','it *built.*'],580,694,dict(y=1540)),(['Turn it','*over.*'],726,858,dict(y=1560))]
 T0,T1=786,848
 def rotg(f): return pi*ss(T0,T1,f)
 def level(f):
@@ -14,17 +14,16 @@ def level(f):
     if f>=(T0+T1)/2: return 15.2
     return 15.2-4.2*cl(f/660)
 def heap(f): return 1.05+1.25*sm(0,420,f)          # top of the heap below
-def front(f): return .9+6.9*sm(446,632,f)-9*sm(T0-24,T0-3,f)   # how high the building stands
+def front(f): return .9+6.9*sm(446,632,f)-9*sm(T0-52,T0-4,f)   # how high the building stands
 HITS=[(T1,.5)]
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,5); e=.5*t+.5*ss(0,1,t)
     if s=='A':
-        g=(f+14)/92; p=cr([(-1.35,-3.0,10.75),(-.75,-3.0,10.1),(.25,-2.9,9.35)],g); q=cr([(0,0,10.35),(0,0,9.9),(0,0,9.25)],g); return C(p+w*.012,q+w*.008,38,.05-.09*g,float(np.linalg.norm(p-q)),2.0)
+        g=(f+14)/92; p=cr([(-2.1,-5.0,11.5),(-1.1,-4.3,10.5),(.25,-3.1,9.35)],g); q=cr([(0,0,10.35),(0,0,9.9),(0,0,9.25)],g); return C(p+w*.012,q+w*.008,38,.05-.09*g,float(np.linalg.norm(p-q)),2.0)
     if s=='B': an=-.5+1.1*e; r=1.5-.25*e; return C(np.array([r*sin(an),-r*cos(an),3.1+1.5*e])+w*.02,cr([(0,0,9.2),(0,0,9.8),(0,0,10.4)],e),48,.25-.5*e)   # under it, looking up
     if s=='C': return C(cr([(-13,-24,1.6),(-7.5,-26,2.8),(-1.5,-27,4.6)],e)+w*.05,cr([(0,0,11.2),(0,0,10.6),(0,0,10.2)],e),34,.02)
-    if s=='D':
-        z=lerp(15.6,10.,0)[()] if False else 0; u=t; z=cr([(16.4,0,0),(14.4,0,0),(11.6,0,0),(10.0,0,0),(8.6,0,0),(7.0,0,0)],.25*u+.75*ss(0,1,u))[0]; o=.95*sm(11.4,15.,z)+1.1*sm(9.3,7.,z)
-        return C(np.array([o*.6,-o,z]),np.array([.12*sin(f*.06),.06,z-3.2]),19,.9*u+.2)
+    if s=='D':   # follow it down, outside the glass, all the way to where it lands
+        z=cr([(13.4,0,0),(12.4,0,0),(9.2,0,0),(5.0,0,0),(2.9,0,0),(2.6,0,0)],.35*t+.65*ss(0,1,t))[0]; an=-.45+.75*e; return C(np.array([8.4*sin(an),-8.4*cos(an),z+.9])+w*.03,np.array([0,0,z-.5]),30,.12-.16*e)
     if s=='E': p=cr([(2.9,-3.0,1.75),(2.2,-2.7,1.95),(1.2,-2.7,2.45)],e); q=np.array([0,0,heap(f)+.25+.35*e]); return C(p+w*.02,q,34,-.05+.07*e,float(np.linalg.norm(p-q)),3.)
     if s=='F': an=.62-.8*e; r=5.2+.3*e; return C(np.array([r*sin(an),-r*cos(an),1.9+.6*e])+w*.03,cr([(0,0,3.35),(0,0,3.5),(0,0,3.8)],e),21,-.03)
     if s=='G': an=-.62+.62*e; r=5.6+1.1*e; return C(np.array([r*sin(an),-r*cos(an),3.0+.5*e])+w*.03,cr([(0,0,4.0),(0,0,3.8),(0,0,3.2)],e),22,.05-.05*e)
@@ -112,20 +111,20 @@ def pose(K,f):
         for n,o in K.SD.items(): o.rotation_euler=(0,(a if n=='low' else a-pi),0); th=o.rotation_euler[1]; o.location=(-ZC*sin(th),0,ZC-ZC*cos(th)); o.hide_render=(n=='low')==up
     else:
         for n,o in K.SD.items(): o.rotation_euler=(0,0,0); o.location=(0,0,0); o.hide_render=(n=='low' and f>=T1)
-    run=not(T0-22<f<T1+4); K.STR.hide_render=True; q=f*.42%(2*pi/3.1*1.0); K.STR.location=(0,0,0); K.STR.rotation_euler=(0,0,f*.9)
-    for l,e in zip(K.LB,(3000,5200)): l.data.energy=e*(.3 if s=='D' else 1)
+    run=not(T0-22<f<T1+4); K.STR.hide_render=True; K.SD['top'].hide_render=K.SD['top'].hide_render or 640<f<T0; q=f*.42%(2*pi/3.1*1.0); K.STR.location=(0,0,0); K.STR.rotation_euler=(0,0,f*.9)
+    for l,e in zip(K.LB,(3000,5200)): l.data.energy=e*1
     K.setv('front',front(f)); fin=ss(610,650,f); K.setv('gild',fin); K.setv('hot',(1-ss(628,650,f))*sm(2.0,2.5,front(f)) if f<700 else 0.)
     for o in K.B: o.hide_render=f<440 or f>=T0-3
     for k,o in enumerate(K.STEP): o.location=(0,0,-.30*(1-sm(452+k*9,500+k*9,f)))
-    K.GLASS.hide_render=s in 'DEFG'; [setattr(o,'hide_render',s in 'FG') for o in K.PIL+K.CUPS]; K.NK.hide_render=s in 'D'
-    ins=s in 'DEFG'; lo=1. if s in 'BEFGH' else .6 if s=='D' else 0; K.IN.data.energy=1050*lo*(1 if f<T0 else 0); K.IP.data.energy=(105 if s in 'FG' else 90 if s=='E' else 120 if s=='H' else 0)*(1+.5*fin); K.IU.location=(3.0,2.6,level(max(f,0))+.35); K.IU.data.energy=26 if s=='D' else 0; K.MG.data.energy=420*fin if s in 'GH' else 0; K.IC.data.energy=130 if s in 'EFG' else 0
+    K.GLASS.hide_render=s in 'EFG'; [setattr(o,'hide_render',s in 'FG' or (s=='D' and o in K.PIL)) for o in K.PIL+K.CUPS]
+    lo=1. if s in 'BDEFGH' else 0; K.IN.data.energy=1050*lo*(1 if f<T0 else 0); K.IP.data.energy=(105 if s in 'FG' else 90 if s=='E' else 120 if s=='H' else 0)*(1+.5*fin); K.IU.location=(3.0,2.6,level(max(f,0))+.35); K.IU.data.energy=0; K.MG.data.energy=420*fin if s in 'GH' else 0; K.IC.data.energy=130 if s in 'EFG' else 0
 _r=np.random.default_rng(12); NS=52000; U=_r.uniform(0,1,(NS,5)); G=_r.normal(size=(NS,3))
 def stream(f):
     """grains in free fall from the neck: position is a pure function of time"""
     ZT=10.6; low=heap(max(f,0)); T=sqrt(2*(ZT-low)/14.); t=(U[:,0]+f/30/T)%1*T; v=1.1; z=ZT-v*t-.5*14*t*t*.88; r=(.050+.055*np.abs(G[:,0])+.05*t*np.abs(G[:,1])); a=U[:,1]*6.283+t*(U[:,2]-.5)*5; return np.stack([r*np.cos(a),r*np.sin(a),z],1),t/T
 def rain(f):
     """grains leaving the neck for the wall that is being built"""
-    T=1.05; t=(U[:,0]+f/30/T)%1; tz=max(front(f),heap(f))+.0; ring=U[:,3]<.45; R=np.where(ring,2.32+.16*G[:,0]*.6,np.abs(U[:,4])**.6*2.2); a=np.floor(U[:,1]*999)*2.399; tx=np.where(ring,R*np.cos(a),(U[:,1]*2-1)*2.6); ty=np.where(ring,R*np.sin(a),.22*G[:,1]); sp=t**1.15; z=10.1-(10.1-tz)*(t*.35+.65*t*t); k=.05*np.sin(t*9+U[:,2]*6.28)
+    T=1.05; t=(U[:,0]+f/30/T)%1; tz=min(max(front(f),heap(f)),5.4); ring=U[:,3]<.45; R=np.where(ring,2.32+.16*G[:,0]*.6,np.abs(U[:,4])**.6*2.2); a=np.floor(U[:,1]*999)*2.399; tx=np.where(ring,R*np.cos(a),(U[:,1]*2-1)*2.6); ty=np.where(ring,R*np.sin(a),.22*G[:,1]); sp=t**1.15; z=10.1-(10.1-tz)*(t*.35+.65*t*t); k=.05*np.sin(t*9+U[:,2]*6.28)
     return np.stack([tx*sp+k,ty*sp+k*np.cos(U[:,2]*9),z],1),t
 def splash(f):
     T=.42; t=(U[:,0]+f/30/T)%1*T; a=U[:,1]*6.283; v=.5+2.6*U[:,2]**2; H=heap(f); r=.06+v*t; z=H-.03+(1.1+1.7*U[:,3])*t-.5*11*t*t; g=H-r*.16; return np.stack([r*np.cos(a),r*np.sin(a),np.maximum(z,g)],1),t/T
@@ -135,19 +134,18 @@ def slide(f):
 def look(f,x):
     s=x.s; return dict(ex={'B':1.1,'C':1.75,'E':1.0,'F':1.0,'G':1.0,'I':1.4}.get(s,1.2)+.5*exp(-abs(f-648)/7.),bloom=.55,thr=.95,tint=(1,.82,.60),streak=.2)
 def air(f,x):
-    s=x.s; c=x.c; foc=c['foc']; inn=s in 'DEFG'; tw=(.25+1.6*(U[:,4]**5))
+    s=x.s; c=x.c; foc=c['foc']; inn=s in 'EFG'; tw=(.25+1.6*(U[:,4]**5))
     x.fog(.010 if inn else .0045,hfall=.10,far=60,noise=0. if foc else .8,ns=2.4 if inn else .9,wind=(.5,-.2),base=(.055,.030,.016) if inn else (.030,.012,.010),glow=(.03,.015,.006),dir=(0,1,0),pw=3)
-    if s in 'CHI': x.shaft((0,0,40),(0,0,-1),40,3.0,8.5,(.105,.066,.036),.45)
+    if s in 'CHI': x.shaft((0,0,40),(0,0,-1),40,3.0,8.5,np.array([.105,.066,.036])*(1-ss(830,886,f)),.45)
     if inn: x.shaft((0,0,10.2),(0,0,-1),10,.22,3.6,(.20,.115,.048),.3)
     if s in 'H': x.glow((0,0,4.6),1.8,np.array([.10,.045,.012]),cut=4)
     run=f<T0-20 or f>T1+2; hid=T0-20<=f<T1+2
     if not hid:
-        p,t=stream(f); p0,t0=stream(f-1); k=(np.abs(p[:,2]-p0[:,2])<2)&((t<ss(T1,T1+34,f) if f>T1 else True)); n={'A':1.,'E':1.}.get(s,.7 if s!='D' else .5); k&=U[:,3]<n
+        p,t=stream(f); p0,t0=stream(f-1); k=(np.abs(p[:,2]-p0[:,2])<2)&((t<ss(T1,T1+34,f) if f>T1 else True)); n={'A':1.,'E':1.}.get(s,.7); k&=U[:,3]<n
+        if f<T1: age=t*sqrt(2*(10.6-heap(max(f,0)))/14.)*30; k&=(f-age)<598   # the last of it lands before the reveal
         if s in 'FG': k&=p[:,2]>max(front(f),0)+.1
-        x.dust(p[k],p0[k],np.outer(tw[k],[1.,.60,.26])*({'A':.20,'B':.26,'E':.13,'D':.10}.get(s,.16)),(.0065 if s in 'ABED' else .011)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03,mind=.9 if s=='D' else .05)
-    if s in 'D':
-        p,t=slide(f); p0,t0=slide(f-1); k=(t>t0)&(p[:,2]<c['p'][2]-.4); x.dust(p[k],p0[k],np.outer(tw[k]*np.minimum(t[k]*4,1),[1.,.60,.26])*.15,.011*(.6+.8*U[k,2]),bias=.12,mind=.7)
-    if s=='E' : p,t=splash(f); p0,_=splash(f-1); k=(np.hypot(*(p-p0)[:,:2].T)<.4)&(U[:,3]<.5); x.dust(p[k],p0[k],np.outer(tw[k]*(1-t[k])*.35,[1.,.58,.24]),.008*(.6+.8*U[k,2]),foc=foc,ap=.05,bias=.03)
+        x.dust(p[k],p0[k],np.outer(tw[k],[1.,.60,.26])*({'A':.20,'B':.26,'E':.13,'D':.16}.get(s,.16)),(.0065 if s in 'ABE' else .011)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03,mind=.05)
+    if s in 'DE' : p,t=splash(f); p0,_=splash(f-1); k=(np.hypot(*(p-p0)[:,:2].T)<.4)&(U[:,3]<.5); x.dust(p[k],p0[k],np.outer(tw[k]*(1-t[k])*.35,[1.,.58,.24]),(.008 if s=='E' else .014)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03)
     if s in 'FGH' and 446<f<700:
         p,t=rain(f); p0,t0=rain(f-1); k=(t>t0)&(U[:,2]<1.05*(1-ss(622,655,f))); x.dust(p[k],p0[k],np.outer(tw[k]*(.35+.9*t[k]),[1.,.56,.21])*.22,.0085*(.6+.8*U[k,2]),bias=.04)
     if s=='I' and f>T0-20:   # it comes down as dust when the glass turns

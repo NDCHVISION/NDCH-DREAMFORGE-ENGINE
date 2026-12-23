@@ -1,6 +1,6 @@
 """DEAD ENDS: a real maze (depth-first), three real dead ends, and the NDCH mark laid in gold under all of it."""
 from clock import *
-TITLE='DEAD ENDS'; BLEND=14; ZSOFT=dict(A=5,B=5,C=5,H=4); SHUT=dict(A=.28,B=.28,C=.28)
+TITLE='DEAD ENDS'; BLEND=14; ZSOFT=dict(A=2,B=2,C=2,H=1.2); SHUT=dict(A=.17,B=.17,C=.17)
 NC=75; CS=2.4; HW=NC*CS/2; WH=4.3; WT=.42
 def _maze():
     r=np.random.default_rng(21); vis=np.zeros((NC,NC),bool); link=set(); st=[(37,0)]; vis[37,0]=True
@@ -26,7 +26,7 @@ def _runs():
         for a in d[::-1]:
             if a==d[-1]: last+=1
             else: break
-        out.append((-abs(turns-7)-abs(last-3)*1.5,p))
+        out.append((-abs(turns-3)*1.5-abs(last-3)*1.5,p))
     out.sort(key=lambda q:-q[0]); sel=[]
     for s,p in out:
         if all(len(set(p)&set(q))<4 for q in sel): sel.append(p)
@@ -55,7 +55,10 @@ def run(n,f,a,hit):
 END=xy(RUN[2][-1])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,3); e=.5*t+.5*ss(0,1,t)
-    if s=='A': return run(0,f,a,62)
+    if s=='A':   # dropped into it from above, then the wall
+        c=run(0,max(f,-14),a,62); h=1-ss(-34,34,f)
+        if h<=0: return c
+        fw=c['t']-c['p']; fw/=np.linalg.norm(fw); p=c['p']+np.array([-fw[0]*14,-fw[1]*14,74.])*h; d=fw*(1-h)**1.5+np.array([fw[0]*.25,fw[1]*.25,-1.])*min(1,h*1.6); return C(p,p+d*4,21+4*h,c['roll']*(1-h))
     if s=='B': return run(1,f,a,136)
     if s=='C': return run(2,f,a,210)
     dr=at(2,PATH[2][1])-at(2,PATH[2][1]-1.); dr/=np.hypot(*dr)
@@ -65,12 +68,10 @@ def camera(f):
         e=t**2.3; z=1.7+46*e; p=np.r_[END-dr*(1.55-1.85*sm(0,.4,t)),z]; h=np.r_[dr*(.42+.0*t),1.]*(1-ss(.0,.42,t))+np.r_[dr*.9,-1.]*ss(.0,.42,t); h=h+np.r_[0,0,-1.2]*ss(.45,1,t); q=p+h*4; return C(p+w*.02,q,21+5*t,.3*t)
     if s=='F': an=-.9+1.0*e; R=34-4*e; return C(np.array([R*sin(an),-R*cos(an),15+9*e])+w*.1,(3*sin(an),-3*cos(an),-3),27,.05)
     if s=='G': return C(np.array([0,-26*(1-ss(0,.8,t))-19*ss(0,.8,t),72+52*ss(0,.85,t)])+w*[0,.1,.1],(0,-16*ss(0,.8,t),0),30,.0)
-    if s=='H': y=-30+58*e; return C(cr([(-9,-34,8.5),(-5,-12,6.2),(3,8,6.0),(9,22,8.5)],e)+w*.05,cr([(-3,-16,0),(1,4,0),(7,22,1),(10,42,3)],e),24,.16*sin(t*pi))
-    P0=at(0,PATH[0][1]-.62-13.5*(62+14)/30); c0=run(0,-14,0,62); u=ss(.38,.955,t); hi=np.array([0,-14,124.])+w*.1; p=hi*(1-u)+c0['p']*u; z=124*(1-u)**1.0+c0['p'][2]*u; xyk=ss(.25,.82,t); p=np.r_[hi[:2]*(1-xyk)+c0['p'][:2]*xyk,z]
-    g=ss(.80,1.0,t); fw=c0['t']-c0['p']; q=p+(np.array([0.,.02,-1.])*(1-g)+fw/np.linalg.norm(fw)*g)*4
-    return C(p,q,30-9*u,.0)
-def ignite(f): return sm(IGN,IGN+36,f)*(1-.55*sm(850,900,f))
-def glowf(f): return .10+.22*sm(330,470,f)+1.1*ignite(f)
+    if s=='H': return C(cr([(-6,-44,30),(-2,-22,27),(4,2,25)],e)+w*.05,cr([(-3,-33,0),(0,-10,0),(3,15,0)],e),26,.10-.2*e)   # low along the lit stem
+    c0=camera(-14); u=ss(.50,1.06,t); hi=np.array([0,-14+2*t,124.-7*t])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u)
+def ignite(f): return sm(IGN,IGN+36,f)*(1-sm(838,886,f))
+def glowf(f): return .10+.22*sm(330,470,f)*(1-sm(838,890,f))+1.1*ignite(f)
 def _mask():
     import cv2,os,importlib
     n=2048; s=NC*CS; k=66/8.
@@ -126,7 +127,7 @@ def build(K):
         for q in bm.verts[e0:]: q.co=(q.co.x*s[0]+c[0],q.co.y*s[1]+c[1],(q.co.z+.5)*s[2])
     K.bmesh.ops.bevel(bm,geom=[e for e in bm.edges if e.calc_length()>0],offset=.045,segments=2,affect='EDGES'); me=K.bpy.data.meshes.new('walls'); bm.to_mesh(me); bm.free(); K.sharp(me,30); K.obj('walls',me,wm)
     # someone has been counting: tally marks cut into the third dead end
-    ch=K.mat('chalk',col=(.62,.56,.46),ro=.9); r=np.random.default_rng(2); d=(at(2,PATH[2][1])-at(2,PATH[2][1]-1.)); d/=np.hypot(*d); sd=np.array([-d[1],d[0]]); w0=END+d*(CS/2-WT/2-.004)
+    ch=K.mat('chalk',col=(.62,.56,.46),ro=.9); r=np.random.default_rng(2); d=(at(2,PATH[2][1])-at(2,PATH[2][1]-1.)); d/=np.hypot(*d); sd=np.array([-d[1],d[0]]); w0=END+d*(CS/2-WT/2+.003)
     for row in range(5):
         for g in range(4):
             if row*4+g>17: break
@@ -134,14 +135,14 @@ def build(K):
                 u=(g-1.5)*.46+(m-1.5)*.075; z=2.72-row*.36
                 if m<4: a=(u+r.normal()*.008,z+.12+r.normal()*.012); b=(u+r.normal()*.012,z-.12+r.normal()*.015)
                 else: a=((g-1.5)*.46-.17,z-.07+r.normal()*.02); b=((g-1.5)*.46+.17,z+.08+r.normal()*.02)
-                n=7; P=[np.r_[w0+sd*(a[0]+(b[0]-a[0])*i/n+r.normal()*.003),a[1]+(b[1]-a[1])*i/n] for i in range(n+1)]; K.tube('tally',P,.011,ch,res=1,rad=r.uniform(.5,1.1,n+1))
+                n=7; P=[np.r_[w0+sd*(a[0]+(b[0]-a[0])*i/n+r.normal()*.003),a[1]+(b[1]-a[1])*i/n] for i in range(n+1)]; K.tube('tally',P,.0085,ch,res=1,rad=r.uniform(.25,1.15,n+1))
     ir=K.mat('iron',col=(.02,.017,.015),met=1.,ro=.42); fl=K.emit('flame',(1.,.40,.08),26.); cup=[(.001,-.34),(.02,-.33),(.03,-.1),(.10,-.02),(.115,.03),(.095,.03),(.08,-.01),(.001,-.01)]
     a=K.lathe('cup',cup,ir,20,0); b=K.lathe('flame',[(.001,-.02),(.052,.02),(.060,.07),(.040,.15),(.014,.23),(.001,.27)],fl,12,0); near=[t for t in TOR if min(np.hypot(*(PATH[n][0]-t[0][:2]).T).min() for n in range(3))<9]; K.FL=[]
     for i,(p,q) in enumerate(near):
         for src in (a,b): o=src.copy(); K.COL.objects.link(o); o.location=p; src is b and K.FL.append((o,i))
     a.location=b.location=(0,0,-50); K.TL=[K.point(f't{i}',(0,0,0),0,(1,.40,.12),.10) for i in range(9)]
     def sky(az,el):
-        c=K.fbm2(az.shape,8,1.9,3,2.4)[...,None]; z=np.sin(el)[...,None]; return (np.array([.020,.010,.018])+np.array([.26,.045,.030])*np.exp(-np.abs(z)*3.2))*(.35+1.3*c)
+        c=K.fbm2(az.shape,8,1.9,3,2.4)[...,None]; z=np.sin(el)[...,None]; pl=np.clip((np.abs(z)-.72)/.22,0,1); c=c*(1-pl)+.42*pl; return (np.array([.020,.010,.018])+np.array([.26,.045,.030])*np.exp(-np.abs(z)*3.2))*(.35+1.3*c)
     K.bakeworld(sky); K.sun('moon',(.45,.55,-.62),1.3,(.70,.52,.80),3.)
 def tw(p,f): h=float((p[0]*12.9+p[1]*78.2)%6.28); return 1+.16*sin(f*.61+h)+.12*sin(f*1.13+h*2)+.08*sin(f*2.07+h*3)
 def pose(K,f):
@@ -153,7 +154,7 @@ def embers(f,c,R):
     """drifting embers in a box that wraps around the camera"""
     b=np.array([R,R,R*.6]); q=EP*b+np.array([.6,.3,1.1])*f/30*(.5+EP[:,:1])+.25*np.sin(EQ+f/30*np.array([1.7,1.3,.9])); return np.mod(q-c+b/2,b)+c-b/2
 def look(f,x):
-    fl=flash(f,HITS,4); ig=exp(-abs(f-IGN-10)/9.) if f>IGN else 0; lo=1-sm(5,16,x.c['p'][2]); return dict(ex=((1.75 if x.s=='F' else 1.4 if x.s in 'EH' else 1.25)+.75*lo*(x.s!='F'))*(1-.35*fl)+.35*ig,bloom=.6+.3*ig,thr=.9,ca=.0013+.005*min(fl,1),streak=.2)
+    fl=flash(f,HITS,4); ig=exp(-abs(f-IGN-10)/9.) if f>IGN else 0; lo=1-sm(5,16,x.c['p'][2]); return dict(ex=((1.75 if x.s=='F' else 1.4 if x.s in 'EH' else 1.25)+.75*lo*(x.s!='F'))*(1-.35*fl)+.35*ig+(1.1*(1-lo)*(1-ignite(f)) if x.s in 'AI' else 0),bloom=.6+.3*ig,thr=.9,ca=.0013+.005*min(fl,1),streak=.2)
 def air(f,x):
     c=x.c['p']; hi=sm(5,30,c[2]); g=glowf(f)
     x.fog(.026*(1-hi)+.0035*hi,hfall=.22*(1-hi)+.10*hi,far=260,noise=.9,ns=2.2*(1-hi)+.5*hi,wind=(1.4,-.2),base=np.array([.052,.022,.018])*(1-hi)+np.array([.060,.024,.020])*hi,glow=(.10,.03,.02),dir=(0,1,.1),pw=2)
@@ -162,4 +163,4 @@ def air(f,x):
             d=np.linalg.norm(p-c); fw=(x.c['t']-c); 
             if np.dot(p-c,fw)>-1.5: x.glow(p+[0,0,.1],.16,np.array([.42,.15,.035])*tw(p,f)*(1-sm(10,16,d)),cut=11)
     R=16 if c[2]<9 else 60+c[2]*.4; ctr=c if c[2]<9 else np.array([0,0,12.]); q=embers(f,ctr,R); q0=embers(f-1,ctr,R); k=(np.abs(q-q0).max(1)<1)&(q[:,2]>0); n=3600 if c[2]>9 else 900; k[n:]=False
-    a=.35+.65*np.abs(np.sin(EQ[:,0]+f*.11)); x.dust(q[k],q0[k],np.outer(a[k]*(1.3 if c[2]<9 else .4+1.5*ignite(f)),[1.5,.55,.14]),(.006+.007*EP[k,0])*(1 if c[2]<9 else 3.0),foc=6,ap=.012 if c[2]<9 else 0,bias=.05)
+    a=.35+.65*np.abs(np.sin(EQ[:,0]+f*.11)); x.dust(q[k],q0[k],np.outer(a[k]*(1.3 if c[2]<9 else .4+1.5*ignite(f)),[1.5,.55,.14]),(.006+.007*EP[k,0])*(1 if c[2]<9 else 3.0),foc=6,ap=.008 if c[2]<9 else 0,bias=.05,mind=1.6)

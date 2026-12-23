@@ -1,6 +1,6 @@
 """FIRST ONE: fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed."""
 from clock import *
-TITLE='FIRST ONE'; BLEND=14
+TITLE='FIRST ONE'; BLEND=14; ZSOFT=dict(A=3,J=3)
 R=1.5; ND=14; H=[.1*R**k for k in range(ND)]; TH=[.17*h for h in H]; WD=[.52*h for h in H]
 Y=[0.]
 for k in range(1,ND): Y.append(Y[-1]+.55*H[k-1]+TH[k])   # pivot = front bottom edge
@@ -27,7 +27,7 @@ def _sim():
                         if not on[k+1]: on[k+1]=True; hit[k+1]=f; w[k+1]=.42*w[k]*H[k]*cos(a[k])/(H[k]*cos(a[k]))*H[k]/H[k+1]
                         a[k]=l; w[k]=min(w[k],w[k+1]*H[k+1]/H[k]*.6)
         out.append(a.copy())
-    land=next(i for i,o in enumerate(out) if o[-1]>=pi/2-1e-3)
+    land=next(i for i,o in enumerate(out) if o[-1]>=pi/2-.03)
     return np.array(out),hit,land
 A_,HIT,LAND=_sim()
 def ang(k,f):
@@ -36,8 +36,8 @@ def ang(k,f):
     return a
 if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y],'h',[round(h,2) for h in H])
 IMP=[(LAND,1.)]
-SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-60),('G',LAND-60,LAND-15),('H',LAND-15,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
-CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+26,LAND+146),
+SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+16),('H',LAND+16,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,900)]
+CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+26,LAND+146,dict(y=1560)),
       (['Tip the','*first one.*'],LAND+186,868,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
 SUN=np.array([0,900,95.])
@@ -52,17 +52,17 @@ def camera(f):
     if s=='D':   # high side, the whole curve
         e=.5*t+.5*ss(0,1,t); p=cr([(-15,-3,6.5),(-17.5,0,8.),(-21,4,9.6)],e); q=cr([(0,6.4,2.2),(0,8.6,3.2),(0,12,4.6)],e); return C(p+w*.05,q,30,.0)
     if s=='E':   # ground, walking up under the big ones
-        e=.5*t+.5*ss(0,1,t); p=cr([(3.0,8.2,.5),(4.4,10.0,.7),(6.4,12.0,1.0)],e); q=cr([(0,13.7,4.6),(0,16.5,6.0),(0,20.0,8.2)],e); return C(p+w*.04,q+w*.05,25,-.05)
+        e=.5*t+.5*ss(0,1,t); p=cr([(9.5,9.0,.7),(11.5,11.5,.9),(14.0,14.5,1.2)],e); q=cr([(0,13.2,3.2),(0,16.0,4.6),(0,20.0,6.6)],e); return C(p+w*.04,q+w*.05,25,-.05)
     if s=='F':
         e=.5*t+.5*ss(0,1,t); p=cr([(-26,-2,3.0),(-23,-5,2.2),(-18,-9,1.6)],e); q=cr([(0,25,8.2),(0,27,8.8),(0,30,9.4)],e); return C(p+w*.06,q+w*.06,27,.03)
-    if s=='G':   # under it
-        e=ss(0,1,t); p=np.array([3.0-.8*e,45.5+1.5*e,1.1]); q=np.array([0,31.5+2*e,13-3.5*e]); return C(p+w*.05,q,21,.08*(1-e))
     k=kicks(f,IMP,12)*.9
+    if s=='G':   # from the side, low: the whole fall and what it throws
+        e=.55*t+.45*ss(0,1,t); p=cr([(-27,15,2.6),(-25,17,2.0),(-23,19.5,1.6)],e); q=cr([(1,34,11.5),(1,37,9.),(0,41,5.6)],e); return C(p+k*.5+w*.05,q+k*.9,24,-.03+k[0]*.02)
     if s=='H':
         e=1-(1-t)**2.4; p=cr([(-5.5,-4,9.5),(-4.2,-1.5,7.6),(-3.0,1.5,6.0)],e); q=cr([(0,40,9),(0,60,16),(0,75,20)],e); return C(p+k*.5+w*.04,q+k*.8,25,k[0]*.02)
     if s=='I':   # back down the line, over everything that fell, still facing the light
         e=.6*t+.4*ss(0,1,t); p=cr([(3.6,16,6.6),(2.5,8.0,3.6),(1.35,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
-    e=1-(1-cl(t*1.05))**2.8; p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
+    e=.5*t+.5*(1-(1-t)**2.4); p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
 def build(K):
     fl=K.stone('floor',a=(.012,.011,.012),b=(.052,.045,.042),ro=.34,scale=.045,bump=.30,vein=.55,world=True,dist=.05,wet=.30)
     fl2=fl
@@ -77,8 +77,10 @@ def build(K):
                 r=K.mesh('fr',*_frame(w*.86,h*.93,.016*h,y_,.006*h),gm); r.parent=o; r.location=(0,0,h/2)
                 e=K.emblem('mk',h*.30,gm,depth=.05,ridge=False); e.parent=o; e.location=(0,y_,h*.60)
         ge.append(o)
+    coin=K.gold('coin',scale=22,ro=.20,age=.45); c_=K.lathe('coin',[(.001,0),(.041,0),(.0425,.0012),(.0425,.0050),(.041,.0062),(.0385,.0062),(.0375,.0048),(.001,.0048)],coin,96,.0006); c_.location=(.115,-.055,.0005); e=K.emblem('cm',.030,coin,depth=.10,ridge=False); e.rotation_euler=(-pi/2,0,.5); e.location=(.115,-.055,.0055)
+    wd=K.stone('mw',a=(.30,.17,.07),b=(.52,.33,.16),ro=.6,scale=9.,bump=.3,vein=0.,dist=.01); m_=K.box('match',(.0085,.17,.0085),wd,bev=.0008,seg=2); m_.location=(-.095,-.02,.0045); m_.rotation_euler=(0,0,.42); hd=K.stone('mh',a=(.16,.008,.006),b=(.42,.025,.015),ro=.7,scale=30.,bump=.8,vein=0.,dist=.004); import mathutils; K.bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,radius=1); h_=K.bpy.context.object; h_.scale=(.0082,.0165,.0080); h_.location=(-.095+.085*sin(.42)*-1,-.02+.085*cos(.42),.0075); h_.rotation_euler=(0,0,.42); h_.data.materials.append(hd); K.sharp(h_.data,60)
     # the gate the last one was blocking
-    G_=K.gold('gate',scale=.05,ro=.3,age=.5); K.GATE=K.emblem('gate',74,G_,depth=.35); K.GATE.location=(0,330,37)
+    G_=K.emit('gate',(1.,.50,.13),5.5); K.GATE=K.emblem('gate',74,G_,depth=.35); K.GATE.location=(0,330,37)
     st=K.stone('rock',a=(.012,.010,.011),b=(.05,.035,.030),scale=.006,bump=.8,dist=1.2)
     r=np.random.default_rng(4)
     for i in range(46):   # broken standing stones out to the horizon, for scale
@@ -87,7 +89,7 @@ def build(K):
         cl_=K.fbm2(az.shape,3,1.9,3,3.2); cl_=np.clip((cl_-.42)/.34,0,1); cl_=(cl_*cl_*(3-2*cl_))[...,None]; z=np.sin(el); hz=np.exp(-np.abs(z)*7)[...,None]; sd=np.exp(-(az**2*1.+(z-.10)**2)*5.5)[...,None]
         base=np.array([.010,.007,.012])*(1-hz)+np.array([.36,.075,.035])*hz; base=base*(1-sd)+np.array([1.9,.78,.26])*sd; lit=np.array([.012,.008,.012])*(1-sd)+np.array([.62,.16,.06])*sd; return base*(1-.72*cl_)+lit*.72*cl_
     K.bakeworld(sky)
-    K.sun('sun',(-.05,-1,-.16),4.2,(1,.55,.26),1.2)
+    K.SN=K.sun('sun',(-.012,-1,-.13),4.2,(1,.55,.26),11.)
     K.LK=K.area('key',(0,0,0),(0,0,1),1,1,(1,.74,.48),glossy=True); K.LF=K.area('fill',(0,0,0),(0,0,1),1,1,(.62,.55,.9),glossy=True)
 def _frame(w,h,b,y,d):
     a=[(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]; c=[(-w/2+b,-h/2+b),(w/2-b,-h/2+b),(w/2-b,h/2-b),(-w/2+b,h/2-b)]; s=1 if y>0 else -1
@@ -103,7 +105,8 @@ def front(f):
 def pose(K,f):
     s,a,b=shot(SHOTS,f); c=camera(f); d=float(np.linalg.norm(c['t']-c['p'])); fw=(c['t']-c['p'])/d; side=np.array([fw[1],-fw[0],0])
     # a key and a cool fill that travel with the camera, scaled to what it is looking at
-    k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(70 if s=='G' else 22 if s in 'DA' else 14)*d*d
+    k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(30 if s=='G' else 26 if s in 'DAE' else 5 if s in 'HI' else 14)*d*d
+    K.SN.visible_glossy=s not in 'HI'
     q=c['t']-side*d*1.1*(1 if s in 'ACEHJ' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
 def start(): return dict(p=np.zeros((0,3),'f4'),v=np.zeros((0,3),'f4'),l=np.zeros(0,'f4'),s=np.zeros(0,'f4'),r=np.random.default_rng(3))
 def step(st,f):
@@ -111,7 +114,7 @@ def step(st,f):
     for k in range(ND):
         if k<ND-1 and A_[cl_(f),k]>=1.33 and A_[cl_(f-1),k]<1.33 and f>0 or (k==ND-1 and f==LAND):
             n=26000 if k==ND-1 else int(260+90*k*k*.35); h=H[k]; x=r.uniform(-WD[k]*.55,WD[k]*.55,n); y=Y[k]+h*r.uniform(.05,1.02,n); sd=np.sign(x)
-            big=k==ND-1; p=np.stack([x*1.05,y,np.full(n,.01*h)],1); v=np.stack([sd*r.gamma(1.6,.34,n)*h**.5*(2.0 if big else .8),(r.normal(size=n)*.5+(r.random(n)**2)*(2.6 if big else .5))*h**.5,r.gamma(1.5,.30,n)*h**.5*(1.4 if big else .8)],1); new.append((p,v,np.full(n,h),))
+            big=k==ND-1; p=np.stack([x*1.05,y,np.full(n,.01*h)],1); v=np.stack([sd*r.gamma(1.6,.34,n)*h**.5*(2.0 if big else .8),(r.normal(size=n)*.5+(r.random(n)**2)*(2.6 if big else .5))*h**.5,r.gamma(1.5,.30,n)*h**.5*(2.3 if big else .8)],1); new.append((p,v,np.full(n,h),))
     st['pp']=st['p'].copy(); p,v=st['p'],st['v']
     if len(p):
         h=st['s']; t=f/30; dr=.045; wn=np.stack([np.sin(p[:,1]/h*2+t+p[:,2]),np.cos(p[:,0]/h*2.3-t),np.sin(p[:,0]/h*1.7+t*.7)],1)*(h**.5*.12)[:,None]; v+=(wn-v)*dr; v[:,2]-=.0035*h**.5; p+=v/30; lo=p[:,2]<.004*h; p[lo,2]=(.004*h)[lo]; v[lo,2]*=-.2; st['l']+=1/30
@@ -119,14 +122,14 @@ def step(st,f):
         st['p']=np.vstack([st['p'],q[0].astype('f4')]); st['pp']=np.vstack([st.get('pp',st['p'][:0]),q[0].astype('f4')]); st['v']=np.vstack([st['v'],q[1].astype('f4')]); st['s']=np.r_[st['s'],q[2].astype('f4')]; st['l']=np.r_[st['l'],np.zeros(len(q[0]),'f4')]
 def cl_(f): return int(cl(f,0,N-1))
 def look(f,x):
-    fl=flash(f,IMP,7); d=dict(ex={'D':1.55,'C':1.3,'A':1.3,'H':.98,'I':1.0,'J':.92}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
+    fl=flash(f,IMP,7); d=dict(ex={'D':1.55,'C':1.3,'A':1.3,'G':1.35,'H':.60,'I':.62,'J':.74}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
     if f>=LAND and f<LAND+30: dd=(f-LAND)/30; cx,cy,_=x.proj((0,40,2)); d['lens']=(cx,cy,[.04+1.5*dd],[.02*exp(-dd*3)])
     return d
 def air(f,x):
     s=x.s; op=ss(LAND+2,LAND+45,f)
     sc={'A':.05,'B':.03,'C':.016,'D':.009,'E':.010,'F':.0065,'G':.006,'H':.0050}.get(s,.005)
-    x.fog({'A':.0012,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0046,'I':.006,'J':.0014}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=(.95,.36,.115),dir=SUN,pw=9)
-    if s in 'FGHIJ': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op),cut=7)
+    x.fog({'A':.0012,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0030,'I':.0042,'J':.0014}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=np.array([.95,.36,.115])*(.42 if s in 'HIJ' else 1),dir=SUN,pw=9)
+    if s in 'FGHIJ': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op)*(.5 if s in 'HIJ' else 1),cut=7)
     st=x.st
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15

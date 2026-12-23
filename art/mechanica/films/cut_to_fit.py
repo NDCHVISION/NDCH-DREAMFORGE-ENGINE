@@ -13,7 +13,7 @@ def pinz(i,off,cuts):
     """bottom of pin i when the key has slid off units short of home"""
     x=PX[i]+off+_dx; z=np.where(x>LEN,-9,prof(x,cuts))-np.maximum(np.abs(_dx)-.10,0)*.8; return max(float(z.max()),-.55)
 ON=[1]*5; NO=[0]*5
-CUT0,CUT1=58,140   # when the 3rd and 4th cuts bottom out
+CUT0,CUT1=74,150   # when the 3rd and 4th cuts bottom out
 JAM=[(196,.6),(214,.8),(232,.5)]
 S0,S1=262,448   # the slide
 def off(f):
@@ -26,12 +26,12 @@ HOME=S1; TURN=(556,604); OPEN=(650,800)
 CLICK=[S0+(S1-S0)*q for q in (.30,.46,.60,.73,.86,1.)]
 HITS=[(HOME,.35),(TURN[1],.8),(TURN[1]+26,1.)]
 SHOTS=[('A',-14,84),('B',84,168),('C',168,250),('D',250,342),('E',342,440),('F',440,528),('G',528,612),('H',612,716),('I',716,900)]
-CAPS=[(['Every cut took','something *off* you.'],0,90),(['It never told you','*why.*'],108,166),(['But a smooth key','turns *nothing.*'],180,250),(['Watch where','the cuts *go.*'],290,372),(['Every one of them','finds its *pin.*'],398,508),(['*Turn* it.'],540,604),(['The door was cut','to the same *shape.*'],634,736),(['Cut to','*fit.*'],770,868)]
+CAPS=[(['Every cut took','something *off* you.'],0,90),(['It never told you','*why.*'],108,166),(['But a smooth key','turns *nothing.*'],180,250),(['Watch where','the cuts *go.*'],290,372,dict(y=1590)),(['Every one of them','finds its *pin.*'],398,508,dict(y=1590)),(['*Turn* it.'],540,604),(['The door was waiting','on that *shape.*'],634,736,dict(y=1500)),(['Cut to','*fit.*'],770,868,dict(y=1560))]
 DV=np.array([0,200.,0])
 def cutv(f):
     """notch depths and wheel position in the grinding shots"""
     if f<84: c=[1,1,ss(-26,CUT0,f)*.98+.02,0,0]; i=2; d=c[2]
-    else: d=ss(88,CUT1,f); c=[1,1,1,d,0]; i=3
+    else: d=ss(86,CUT1,f); c=[1,1,1,d,0]; i=3
     lift=2.4*sm(CUT1+6,CUT1+26,f) if f>=84 else 0
     return c,PX[i],TOP-(TOP-HC[i])*d+lift,d
 def camera(f):
@@ -39,7 +39,7 @@ def camera(f):
     if s=='A': p=cr([(PX[2]-2.6,-4.4,.35),(PX[2]-1.7,-4.0,.75),(PX[2]-.5,-3.7,1.25)],e); q=np.array([PX[2]+.15,0,.78]); return C(p+w*.025,q+w*.01,40,.08-.1*e,float(np.linalg.norm(p-q)),1.1)
     if s=='B': p=cr([(PX[3]+3.4,-3.2,2.5),(PX[3]+2.6,-3.6,1.9),(PX[3]+1.0,-4.4,1.35)],e); q=np.array([PX[3]-.2-.5*e,0,.75]); return C(p+w*.025,q,36,-.08+.1*e,float(np.linalg.norm(p-q)),1.3)
     if s=='C': j=kicks(f,JAM,4)*.05; return C(cr([(2.0,-11.5,2.6),(3.2,-10.4,2.4),(4.2,-9.4,2.3)],e)+j,np.array([3.6+.3*e,0,1.55])+j*2,36,.02)
-    if s=='D': x=-off(f); p=cr([(3.4,-5.6,.5),(4.4,-5.5,1.0),(5.6,-6.2,1.7)],e); return C(p+w*.02,cr([(-.6,0,.0),(1.6,0,.5),(3.6,0,1.1)],e),33,-.06+.08*e,6.4,3.)
+    if s=='D': tx=-.5+3.3*e; return C(np.array([tx-2.6+1.4*e,-4.3,1.9-.3*e])+w*.02,np.array([tx+.35,0,.75+.2*e]),30,-.05+.07*e,5.4,3.)
     if s=='E': tx=min(LEN-off(342+(f-342)*.96)-1.3,5.9); q=np.array([tx-1.2*e,0,1.05+.25*e]); return C(q+np.array([1.7-2.2*e,-5.6-.9*e,1.5])+w*.02,q,34,.05-.08*e)
     if s=='F': return C(cr([(2.2,-6.4,2.2),(3.4,-8.0,2.5),(3.9,-10.8,2.6)],e)+k*.05,(3.7,0,1.35),36,.0)
     if s=='G': return C(DV+cr([(-10.5,-11.5,3.4),(-9.0,-13.0,2.6),(-6.6,-15.2,1.6)],e)+k*.08,DV+(-.2,-2.6,-.5),36,.0)
@@ -87,8 +87,8 @@ def build(K):
     for i,x in enumerate(PX):
         L=KP[i]; a=K.lathe('kp',[(.001,0),(.10,.0),(PR,.27*1.),(PR,L-.03),(PR-.04,L),(.001,L)],pg,64,.02); K.mover(a,lambda f,i=i,x=x:K.M((x,0,pstate(i,f))))
         D=1.05; d=K.lathe('dr',[(.001,.0),(PR-.04,0),(PR,.04),(PR,.36),(PR-.07,.42),(PR-.07,.62),(PR,.68),(PR,D-.04),(PR-.04,D),(.001,D)],red,64,.01); K.mover(d,lambda f,i=i,x=x:K.M((x,0,pstate(i,f)+KP[i]+.012)))
-        th=np.linspace(0,2*pi*7.5,300); q=K.tube('sp',np.c_[.27*np.cos(th),.27*np.sin(th),th/th[-1]],.035,sp,res=3); q.data.bevel_depth=.04
-        def sm_(f,i=i,x=x,D=D): z=pstate(i,f)+KP[i]+D; return K.M((x,0,z),None,(1,1,6.03-z))
+        th=np.linspace(0,2*pi*9,420); q=K.tube('sp',np.c_[.275*np.cos(th),.275*np.sin(th),3.*th/th[-1]],.030,sp,res=3); q.data.bevel_depth=.030
+        def sm_(f,i=i,x=x,D=D): z=pstate(i,f)+KP[i]+D; return K.M((x,0,z),None,(1,1,(6.03-z)/3.))
         K.mover(q,sm_)
     for i in range(6):
         a=X0 if i==0 else PX[i-1]+w; b=X1 if i==5 else PX[i]-w; o=K.box('ln',(b-a,.03,.05),shear,0); o.location=((a+b)/2,-.03,SH)
@@ -113,6 +113,11 @@ def build(K):
         a=2*pi*(j+.5)/8; o=K.box('bolt',(4.2,.95,.95),dg,.10,3); o.parent=D; O=np.array([-hx,-.62,0]); o.rotation_mode='QUATERNION'
         K.mover(o,lambda f,a=a:K.M(O+np.array([cos(a),0,sin(a)])*(8.1-1.35*ss(TURN[1]-6,TURN[1]+26,f)),K.ax((0,1,0),-a)))
         o=K.box('guide',(1.5,1.3,1.4),dst,.12,3); o.parent=D; o.location=O+np.array([cos(a),0,sin(a)])*6.6; o.rotation_euler=(0,-a,0)
+    for R_ in (8.6,5.6,2.4): o=K.ring('bk',R_,K.rprof(.22,.16,.04),dg); o.parent=D; o.rotation_euler=(pi/2,0,0); o.location=(-hx,1.66,0)
+    for j in range(8):   # the working side of the door: ribs, bolts, a hub
+        a=2*pi*j/8; o=K.box('rib',(5.9,.5,.8),dst,.08,3); o.parent=D; o.location=(-hx+5.5*cos(a),1.72,5.5*sin(a)); o.rotation_euler=(0,-a,0)
+        for r_ in (4.0,7.0): q=K.lathe('rv2',[(.001,.22),(.16,.20),(.24,.08),(.25,-.05)],dg,32,.01); q.parent=D; q.rotation_euler=(-pi/2,0,0); q.location=(-hx+r_*cos(a+.39),1.62,r_*sin(a+.39))
+    o=dl('hub2',[(.001,.0),(1.5,.0),(1.9,-.2),(1.9,-.9)],dg,120,.05); o.rotation_euler=(-pi/2,0,0); o.location=(-hx,2.2,0)
     plug=dl('plug',[(.001,1.18),(1.25,1.18),(1.40,1.08),(1.40,.9)],dg,120,.04); slot=K.box('slot',(.44,.1,2.6),K.DK,.03); slot.parent=D; K.mover(slot,lambda f:K.M((-hx,-1.16,0),K.ax((0,1,0),-turn(f))))
     K.DKEY.parent=D; K.mover(K.DKEY,lambda f:K.M((-hx,-1.55,0),K.ax((0,1,0),-turn(f))@K.ax((0,0,1),pi/2)))
     wl=K.stone('wall',a=(.012,.011,.012),b=(.045,.038,.036),ro=.5,scale=.035,bump=.6,vein=.3)
@@ -157,6 +162,7 @@ def step(st,f):
 _r=np.random.default_rng(4); MP=_r.uniform(0,1,(1500,3)); MQ=_r.uniform(0,6.28,(1500,3))
 def look(f,x):
     s=x.s; w=ss(842,899,f); d=dict(ex=1.15,bloom=.6,thr=.95,tint=(1,.78,.55),streak=.25)
+    if s=='D': d['ex']=1.55
     if s=='I': d['ex']=1.05+2.6*w; d['bloom']=.6+.8*w
     if s=='A': d['ex']=1.15+1.6*(1-ss(-14,4,f))*(f<4)
     return d

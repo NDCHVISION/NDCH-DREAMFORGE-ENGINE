@@ -6326,7 +6326,7 @@ A smooth key turns nothing. It slides in, it looks right, and the lock does not 
 
 Watch where the cuts go. Every one of them finds its pin.
 
-The door was cut to the same shape.
+The door was waiting on that shape.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
 ```
@@ -6348,7 +6348,7 @@ A smooth key turns nothing. It slides in, it looks right, and the lock does not 
 
 Watch where the cuts go. Every one of them finds its pin.
 
-The door was cut to the same shape.
+The door was waiting on that shape.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
 ```
@@ -6364,7 +6364,7 @@ Which cut opened a door you could not see yet? 💪
 **Caption**
 
 ```text
-Every cut took something off you. It never told you why. The door was cut to the same shape.
+Every cut took something off you. It never told you why. The door was waiting on that shape.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
 ```
@@ -6392,7 +6392,7 @@ A smooth key turns nothing. It slides in, it looks right, and the lock does not 
 
 Watch where the cuts go. Every one of them finds its pin.
 
-The door was cut to the same shape.
+The door was waiting on that shape.
 
 #NDCH #Stoicism #Discipline
 ```
@@ -6406,7 +6406,7 @@ Which cut opened a door you could not see yet? 💪
 ### Alt text
 
 ```text
-A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock, five red and gold pins drop onto the cuts and line up, a line of light runs along them, and the key turns. A vault door swings open on gold arches and the NDCH mark. Lines: Every cut took something off you. It never told you why. But a smooth key turns nothing. Watch where the cuts go. Every one of them finds its pin. Turn it. The door was cut to the same shape. Cut to fit.
+A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock, five red and gold pins drop onto the cuts and line up, a line of light runs along them, and the key turns. A vault door swings open on gold arches and the NDCH mark. Lines: Every cut took something off you. It never told you why. But a smooth key turns nothing. Watch where the cuts go. Every one of them finds its pin. Turn it. The door was waiting on that shape. Cut to fit.
 ```
 
 ## ARTIFACT 017 · OUT OF STEP

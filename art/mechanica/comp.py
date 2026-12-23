@@ -42,7 +42,7 @@ def caption(F,f):
         ln,a,b=c[:3]; o=c[3] if len(c)>3 else {}
         if a<=f<b:
             if i not in _cap: _cap[i]=capimg(ln,o.get('size',108),o.get('y',1385),o.get('track',0.))
-            return _cap[i],(1 if a<=0 and f<4 else cl((f-a+1)/7))*cl((b-f)/7)
+            return _cap[i],(1 if a<=0 else cl((f-a+1)/7))*cl((b-f)/7)
     return None,0.
 class Ctx: pass
 def frame(F,f,ren,st):

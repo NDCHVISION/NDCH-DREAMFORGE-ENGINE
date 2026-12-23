@@ -14,11 +14,11 @@ def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,2)*sm(0,30,f)*(1-sm(860,900,f)); e=.5*t+.5*ss(0,1,t)
     if s=='A': e=ss(-.4,1,t)-ss(-.4,1,0); return C(np.array([0,-9.0+4.2*e,2.7-1.2*e])+w*.03,(0,9,-.9+1.0*e),29,.0)
     if s=='B': return C(cr([(-4.3,-2.4,1.5),(-4.1,.2,2.0),(-3.9,2.6,2.6)],e)+w*.03,cr([(.7,4.2,.2),(.6,7,.2),(.3,10,.3)],e),25,.05)
-    if s=='C': a_=.35-.7*e; return C(np.array([.6,9.6,20.5-3.2*e])+w*.05,(0,10.0,0),33,a_)
+    if s=='C': return C(cr([(-1.6,-9.2,6.4),(-.6,-7.6,7.4),(.8,-6.0,8.0)],e)+w*.05,cr([(.2,7.5,-.6),(0,8.5,-.7),(-.1,9.5,-.7)],e),30,.10-.2*e)   # high at the mouth of the hall: the snake
     if s=='D': p=cr([(-3.0,2.2,.95),(-2.9,5.0,1.1),(-2.85,7.6,.95)],t); return C(p+w*.02,p+np.array([1.35,2.3,-.16]),25,.05,3.0,1.6)
     if s=='E': return C(np.array([0,-3.0-4.2*e,1.3+1.9*e])+w*.03,(0,9,.3-1.0*e),28,0)
     if s=='F': y=YB[EM]; p=cr([(3.0,y-2.9,.40),(2.3,y-2.5,.50),(1.2,y-2.2,.72)],e); return C(p+w*.012,(0,y,.32),36,-.03,float(hypot(p[0]*.8,p[1]-y)),1.6)
-    if s=='G': return C(cr([(6.4,-3.5,9.4),(5.8,1.5,12.4),(2.4,6.8,16.5)],e)+w*.05,cr([(0,7.0,-.6),(0,9.0,-.4),(0,9.8,0)],e),30,.10-.2*e)
+    if s=='G': return C(cr([(8.6,-7.2,3.4),(7.6,-8.0,5.6),(4.4,-9.0,7.6)],e)+w*.05,cr([(0,6.4,.6),(0,7.6,.0),(0,8.6,-.6)],e),30,.08-.14*e)
     if s=='H': return C(cr([(.35,-3.6,.34),(.1,-2.9,.42),(-.3,-2.2,.62)],e)+w*.02,cr([(0,9,1.1),(0,9,1.0),(0,9,.8)],e),23,.06-.12*e)
     e=1-(1-t)**2.6; return C(cr([(0,-2.4,1.2),(0,-6.2,1.9),(0,-9.0,2.7)],e)+w*.02,lerp((0,9,.5),(0,9,-.9),e),29,0)
 def build(K):
@@ -35,9 +35,8 @@ def build(K):
         v=[(x+nx*(p+wd),q_,z+nz*(p+wd)) for x,z,nx,nz in path for p,q_ in P]; fs=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(len(path)-1) for j in range(k)]
         o=K.mesh(f'arch{n}',v,fs,am,30); at=o.data.attributes.new('inl','FLOAT','POINT'); at.data.foreach_set('value',np.tile(inl,len(path)).astype('f4')); o.location=(0,YB[n]+.0,0); K.AR.append(o)
         pv=K.bpy.data.objects.new(f'pv{n}',None); K.COL.objects.link(pv); K.mover(pv,lambda f,n=n,top=top:K.M((0,YB[n],top),(0,-asin(bx(n,f)/LN[n]),0)))
-        K.bpy.ops.mesh.primitive_uv_sphere_add(segments=96,ring_count=48,radius=RB,location=(0,0,-LN[n])); b=K.bpy.context.object; b.data.materials.append(em if n==EM else gb); b.parent=pv; K.sharp(b.data,60)
-        c=K.lathe('cap',[(.001,RB+.16),(.07,RB+.15),(.09,RB+.05),(.15,RB-.03),(.15,RB-.08)],rod,48,.01); c.parent=pv; c.location=(0,0,-LN[n])
-        c=K.lathe('rod',[(.013,0),(.013,LN[n]-RB)],rod,12,0); c.parent=pv; c.location=(0,0,-LN[n]+RB)
+        b=K.lathe('bob',[(.001,.66),(.085,.66),(.095,.64),(.095,.52),(.15,.49),(.155,.42),(.11,.385),(.13,.36),(.30,.29),(.45,.17),(.52,.05),(.535,.02),(.535,-.02),(.505,-.035),(.505,-.075),(.535,-.09),(.53,-.13),(.47,-.25),(.47,-.265),(.45,-.275),(.43,-.31),(.27,-.45),(.12,-.525),(.035,-.555),(.001,-.56)],em if n==EM else gb,112,.006); b.parent=pv; b.location=(0,0,-LN[n])   # a turned plumb weight
+        c=K.lathe('rod',[(.016,0),(.016,LN[n]-RB)],rod,12,0); c.parent=pv; c.location=(0,0,-LN[n]+RB)
         K.lathe('piv',[(.001,.12),(.14,.12),(.16,.10),(.16,-.10),(.14,-.12),(.001,-.12)],rod,40,.01).location=(0,YB[n],top)
     e=K.emblem('mark',5.4,K.gold('mk',scale=.6,ro=.2),depth=.12); e.location=(0,27.5,3.0)
     # the hall
@@ -68,29 +67,29 @@ def ripples(X,Y,f):
 def pulse(n,f): return max(exp(-((f-t0)%N)/9.) for t0,_ in CR[n])
 def pose(K,f):
     K.WC[:,2]=ripples(K.WX,K.WY,f).ravel(); K.WM.vertices.foreach_set('co',K.WC.ravel()); K.WM.update()
-    f_top=shot(SHOTS,f)[0] in 'CG'
-    for o in K.PV: o.hide_render=shot(SHOTS,f)[0]=='C'
-    for o in K.COLS: o.hide_render=f_top
+    f_top=False
+    for o in K.PV: o.hide_render=False
+    for o in K.COLS: o.hide_render=shot(SHOTS,f)[0]=='G' and o.location[0]>0 and o.location[1]<3
     for n,o in enumerate(K.AR): g=.05+.95*pulse(n,f); o.color=(g,0,0,1); o.hide_render=f_top
-    K.PT.location=ball(EM,f)+np.array([0,0,.1]); K.PT.data.energy=70
-_r=np.random.default_rng(5); ND=26
+    K.PT.location=ball(EM,f)+np.array([0,0,.1]); K.PT.data.energy=70; K.setv('heat',.55 if shot(SHOTS,f)[0]=='F' else .95)
+_r=np.random.default_rng(5); ND=60
 DR=[[( _r.normal(size=(ND,3))*[.55,.7,.5]+[0,0,1.5],_r.uniform(.4,1,ND)) for _ in CR[n]] for n in range(NB)]
 MT=_r.uniform(0,1,(900,3)); MP=_r.uniform(0,6.28,(900,3))
 def spray(f):
-    P=[];S=[]
+    P=[];S=[];V=[]
     for n in range(NB):
         for (t0,d),(v,s) in zip(CR[n],DR[n]):
             dt=((f-t0)%N)/30
             if dt<.55:
-                q=v*dt+[d*1.9*dt,0,-.5*7.5*dt*dt]; q=q+[0,YB[n],.02]; k=q[:,2]>0; P.append(q[k]); S.append((s*(1-dt/.55)+.05)[k])
-    return (np.vstack(P),np.concatenate(S)) if P else (np.zeros((0,3)),np.zeros(0))
+                q=v*dt+[d*1.9*dt,0,-.5*7.5*dt*dt]; q=q+[0,YB[n],.02]; k=q[:,2]>0; P.append(q[k]); V.append((v+[d*1.9,0,-7.5*dt])[k]); S.append((s*(1-dt/.55)+.05)[k])
+    return (np.vstack(P),np.concatenate(S),np.vstack(V)) if P else (np.zeros((0,3)),np.zeros(0),np.zeros((0,3)))
 def motes(f): b=np.array([14,40,9.]); return MT*b+[-7,-10,.1]+.35*np.sin(MP+2*pi*f/N*np.array([3,2,4]))
 def look(f,x): return dict(ex=1.15,bloom=.6,thr=.9,tint=(1,.84,.66))
 def air(f,x):
     x.fog(.016,hfall=.16,far=60,noise=0 if x.c['foc'] else .8,ns=1.6,wind=(0,0),base=(.016,.034,.044),glow=(.30,.17,.07),dir=(0,1,.05),pw=5)
     b=ball(EM,f); x.glow(b,.34,(.15,.035,.007),cut=9); x.glow((0,27.2,3),2.2,(.10,.055,.02),cut=5)
     x.shaft((0,27,15),(0,-.10,-1),15,1.6,4.0,(.34,.24,.13)); 
-    if x.s!='C': x.shaft((-5,9,14),(.35,0,-1),15,.8,2.2,(.09,.16,.20))
-    p,s=spray(f); q,_=spray(f-1)
-    if len(p): x.dust(p,p-np.array([0,0,.02]),np.outer(s,[1.1,.95,.75]),.010+.006*s,foc=x.c['foc'] or 10,ap=.02 if x.c['foc'] else 0,bias=.05)
+    if x.s!='G': x.shaft((-5,9,14),(.35,0,-1),15,.8,2.2,(.09,.16,.20))
+    p,s,v=spray(f)
+    if len(p): x.dust(p,p-v/30*.8,np.outer(s**1.5,[1.1,.95,.75])*1.2,.003+.007*s**2.5,foc=x.c['foc'] or 10,ap=.02 if x.c['foc'] else 0,bias=.05)
     x.dust(motes(f),motes(f-1),np.outer(.25+.5*MT[:,0],[1.,.70,.42])*.8,.008+.006*MT[:,1],foc=x.c['foc'] or float(np.linalg.norm(x.c['t']-x.c['p']))*.7,ap=.03,bias=.05)

@@ -19,17 +19,17 @@ BOLT=[(262,0),(299,1),(20,2),(486,3)]
 HITS=[(262,.9),(299,1.1)]+[(l,.20) for l in LOCK]+[(652,1.2)]
 BREAK=652
 SHOTS=[('A',-14,68),('B',68,158),('C',158,246),('D',246,330),('E',330,428),('F',428,524),('G',524,646),('H',646,752),('I',752,900)]
-CAPS=[(['Everything around you','is *turning.*'],0,86),(["You can't stop",'the *storm.*'],104,190),(['You can build','what *holds.*'],206,290),(['Let the rings','take the *hit.*'],304,378),(['The middle','does not *move.*'],398,506),(['Then, one by one,','they come into *line.*'],532,642),(['Hold the','*center.*'],686,866)]
+CAPS=[(['Everything around you','is *turning.*'],0,86),(["You can't stop",'the *storm.*'],104,190),(['You can build','what *holds.*'],206,290),(['Let the rings','take the *hit.*'],304,378),(['The middle','does not *move.*'],398,506),(['Then, one by one,','they come into *line.*'],532,642,dict(y=1500)),(['Hold the','*center.*'],686,866,dict(y=1500))]
 C0=np.array([0,0,CZ])
 def storm(f): return 1-.86*ss(BREAK,BREAK+60,f)+.86*ss(800,880,f)
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,9); e=.5*t+.5*ss(0,1,t); k=kicks(f,HITS,7)*.09
     if s=='A': g=(f+14)/82; g=.6*g+.4*ss(0,1,g); return C(C0+cr([(1.2,-9.0,-3.4),(.6,-6.3,-1.9),(-.7,-4.6,.1)],g)+w*.05,C0+np.array([.1,0,-.55*(1-g)-.35]),24,.22-.34*g)
     if s=='B': return C(cr([(-15,-28,1.7),(-9,-30,2.6),(-3,-31,4.0)],e)+w*.10+k,C0+cr([(0,0,-.6),(0,0,-.9),(0,0,-1.4)],e),29,.06-.08*e)
-    if s=='C': an=1.0-.8*e; p=C0+np.array([7.4*sin(an),-7.4*cos(an),2.3-1.6*e]); return C(p+w*.03,C0+np.array([3.4-.9*e,-1.0,.6]),36,-.10+.12*e,float(5.8-.4*e),2.4)
+    if s=='C': an=-.95+1.0*e; R=7.6-.7*e; p=C0+np.array([R*sin(an),-R*cos(an),2.7-2.4*e]); return C(p+w*.03,C0+np.array([0,0,-.45]),27,-.10+.14*e,float(R),2.0)   # inside the rings, the mark held dead centre
     if s=='D': return C(cr([(9.5,-16,3.6),(6.4,-17.5,4.4),(3.4,-18.6,5.6)],e)+w*.08+k,C0+(0,0,.8-1.2*e),30,-.10+.1*e+k[0]*.1)
-    if s=='E': an=.5+1.35*e; return C(C0+np.array([1.9*sin(an+pi),-1.9*cos(an+pi),-.95+.5*e])+w*.02,C0+np.array([5*sin(an),-5*cos(an),1.7-.7*e]),17,.10*sin(t*3))
-    if s=='F': an=-.5+1.2*e; return C(C0+np.array([5.2*sin(an),-5.2*cos(an)-1.5,13.5-3.5*e])+w*.06+k,C0+(0,0,-.5),30,.25-.35*e)
+    if s=='E': an=.62-.95*e; R=5.3-.9*e; return C(C0+np.array([R*sin(an),-R*cos(an),-1.7+1.3*e])+w*.02,C0+np.array([0,0,-.35]),30,.06*sin(t*3))
+    if s=='F': an=-.75+.9*e; return C(C0+np.array([13.5*sin(an),-13.5*cos(an),6.6-2.6*e])+w*.06+k,C0+(0,0,-.9),31,.14-.2*e)
     if s=='G': e=ss(-.1,1,t); return C(C0+cr([(-8.5,-14,-3.0),(-4.0,-17,-1.6),(0,-19.5,-.3)],e)+w*.05+k*.8,C0+np.array([0,0,-1.6*e]),32,-.08*(1-e))
     if s=='H': e=1-(1-t)**2.2; return C(C0+cr([(0,-19.5,-.3),(2.5,-27,-3.2),(4.5,-33,-5.0)],e)+w*.06+k,C0+cr([(0,0,-1.6),(0,2,.4),(0,4,1.4)],e),32-3*e,k[0]*.2)
     u=ss(.42,1.0,t); c0=camera(-14); p=C0+np.array([-5.0+4.6*t,-24.5+2*t,-2.6]); q=C0+np.array([0,0,-1.9]); return C(p*(1-u)+c0['p']*u+w*.05*(1-u),q*(1-u)+c0['t']*u,31-7*u,c0['roll']*u)
@@ -37,7 +37,7 @@ _r=np.random.default_rng(31); NK=230
 RK=[dict(r=float(_r.uniform(11,20) if i<60 else _r.uniform(18,62)),h=float(_r.uniform(.2,1)**1.2*30),a=float(_r.uniform(0,2*pi)),s=float(_r.gamma(2.0,.30)+.12),sp=float(_r.uniform(.8,1.25)),ax=_r.normal(size=3),w=float(_r.uniform(.03,.14)),v=int(_r.integers(0,6)),b=float(_r.uniform(0,6.28))) for i in range(NK)]
 _om=np.cumsum(np.r_[0,[storm(f)*.021 for f in range(-40,930)]])
 def swirl(f): x=f+40; i=int(x); return float(_om[i]*(1-(x-i))+_om[min(i+1,len(_om)-1)]*(x-i))
-def rock(k,f): s=swirl(f)*k['sp']*(15/k['r'])**.62; a=k['a']+s; return np.array([k['r']*cos(a),k['r']*sin(a)+2,k['h']+1.2*sin(f*.02+k['b'])]),s*9*k['w']/.021*.25
+def rock(k,f): s=swirl(f)*k['sp']*(15/k['r'])**.62; a=k['a']+s; R=k['r']+30*(1-exp(-max(0,f-BREAK)/16.))*(1-sm(800,884,f)); return np.array([R*cos(a),R*sin(a)+2,k['h']+1.2*sin(f*.02+k['b'])]),s*9*k['w']/.021*.25
 def build(K):
     def ring(t):   # black enamel, gold edges, engraved degree marks that can light up
         p=t.xyz(t.pos()); a=t.mul(t.m('ARCTAN2',p[1],p[0]),180/pi); q=t.tex(t.pos(),.35); fine=t.tex(t.pos(),1.7); R=t.m('SQRT',t.add(t.mul(p[0],p[0]),t.mul(p[1],p[1]))); u=t.m('SUBTRACT',R,t.a('SeparateColor',{'Color':t.a('ObjectInfo').outputs['Color']}).outputs[1])
@@ -83,7 +83,7 @@ def build(K):
         me=K.bpy.data.meshes.new('rk'); bm.to_mesh(me); bm.free(); K.sharp(me,22); me.materials.append(K.stone(f'rk{v}',a=(.014,.014,.016),b=(.080,.076,.076),ro=.6,scale=.35,bump=.7,vein=.35)); V.append(me)
     for k in RK:
         o=K.bpy.data.objects.new('rock',V[k['v']]); K.COL.objects.link(o)
-        def rf(f,k=k): p,a=rock(k,f); d=float(np.linalg.norm(p-camera(f)['p'])); return K.M(p,K.ax(k['ax'],a+k['b']),max(1e-3,k['s']*sm(k['s']*1.2+.8,k['s']*1.2+5.,d)))
+        def rf(f,k=k): p,a=rock(k,f); cp=camera(f)['p']; d=float(np.linalg.norm(p-cp)); v=C0-cp; u=float(np.dot(p-cp,v)/np.dot(v,v)); off=float(np.linalg.norm(p-cp-v*u)); cn=sm(6.5,9.5,off/max(u,.05)-k['s']) if 0<u<1 and f>=524 else 1.; return K.M(p,K.ax(k['ax'],a+k['b']),max(1e-3,k['s']*cn*sm(k['s']*1.2+.8,k['s']*1.2+5.,d)))   # nothing crosses the mark once the rings start to lock
         K.mover(o,rf)
     # lightning, four strokes, two of them into the outer ring
     K.BL=[]; bm_=K.emit('bolt',(.72,.82,1.),60)
@@ -100,7 +100,7 @@ def build(K):
     Wd=2048; az,el=np.meshgrid((np.arange(Wd)+.5)/Wd*2*pi-pi,(np.arange(Wd//2)+.5)/(Wd//2)*pi-pi/2); z=np.sin(el); sh=np.clip(z,0,1)
     n=K.fbm2(az.shape,21,1.75,3,3.6); n2=K.fbm2(az.shape,22,1.5,6,2.2); ro=(np.clip((az+pi)/(2*pi)+.55*sh**1.5,0,None)%1*Wd).astype(int)%Wd; row=np.arange(Wd//2)[:,None]; c=n[row,ro]*.65+n2[row,ro]*.35; c=np.clip((c-.32)/.42,0,1); c=c*c*(3-2*c); lit=(.30+.70*np.exp(-np.abs(z-.05)*3))[...,None]
     S1=(np.array([.018,.027,.034])+np.array([.120,.165,.185])*c[...,None]**1.4)*lit; eye=np.exp(-((1-sh)/.10)**1.3)[...,None]; S1=S1+eye*np.array([.10,.12,.12]); br=np.exp(-((1-sh)/.34)**1.6)[...,None]
-    S2=S1*np.array([.75,.62,.60])+br*np.array([.95,.55,.27])*(.5+.6*c[...,None])+np.exp(-np.abs(z-.03)*9)[...,None]*np.array([.42,.17,.06])*np.exp(-(az/1.5)**2)[...,None]
+    S2=S1*np.array([.75,.62,.60])+br*np.array([.95,.50,.22])*(.18+.95*c[...,None]**1.5)+np.exp(-np.abs(z-.03)*9)[...,None]*np.array([.42,.17,.06])*np.exp(-(az/1.5)**2)[...,None]
     def img(nm,a): im=K.bpy.data.images.new(nm,Wd,Wd//2,float_buffer=True); im.colorspace_settings.name='Non-Color'; im.pixels.foreach_set(np.dstack([a,np.ones(az.shape)]).astype('f4').ravel()); im.pack(); return im
     I1,I2=img('s1',S1),img('s2',S2)
     def wf(t,x,y,z_):
@@ -113,13 +113,13 @@ def pose(K,f):
     for (k,n) in BOLT:
         v=boltv(f,k)
         for o in K.BL[n]: o.hide_render=v<.25
-    fl=sum(boltv(f,k) for k,_ in BOLT); K.setv('bolt',min(fl,1)*.55); K.setv('spin',-swirl(f)*.34); op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); K.setv('open',op); K.TOP.data.energy=5000+15000*op; K.TOP.data.color=tuple(lerp((.75,.88,1.),(1.,.78,.50),op)); K.FLS.data.energy=26000*fl; K.CR.data.energy=90+170*op
+    s_=shot(SHOTS,f)[0]; fl=sum(boltv(f,k) for k,_ in BOLT); K.setv('bolt',min(fl,1)*.55); K.setv('spin',-swirl(f)*.34); op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); K.setv('open',op); K.TOP.data.energy=5000+15000*op; K.TOP.data.color=tuple(lerp((.75,.88,1.),(1.,.78,.50),op)); K.FLS.data.energy=26000*fl; K.CR.data.energy=(170 if s_ in 'CF' else 90)+210*op
     for i,o in enumerate(K.RG):
         lk=(1-exp(-max(0,f-LOCK[i])/5.)) if f>=LOCK[i] else 0; lk*=(.40+.75*exp(-max(0,f-LOCK[i])/22.))*(1-ss(GO[i]-6,GO[i]+30,f)); h=.8*max((exp(-(f-k)/10.) for k in (262,299) if f>=k),default=0)*(i<2); o.color=(min(1,lk+h),RR[i],0,1)
 _q=np.random.default_rng(8); ND=11000; DR=10+_q.uniform(0,1,ND)**1.3*46; DA=_q.uniform(0,2*pi,ND); DH=_q.uniform(0,1,ND)**1.5*34; DS=_q.uniform(.8,1.3,ND); DB=_q.uniform(0,1,ND)
 def cyc(f): a=DA+swirl(f)*DS*(15/DR)**.62*1.5; return np.stack([DR*np.cos(a),DR*np.sin(a)+2,DH+.6*np.sin(a*3+DB*6)],1)
 def look(f,x):
-    fl=sum(boltv(f,k) for k,_ in BOLT); b=exp(-(f-BREAK)/8.) if f>=BREAK else 0; d=dict(ex=1.35+.35*fl+.5*b,bloom=.6+.3*b,thr=.95,tint=(1,.88,.76),streak=.28)
+    fl=sum(boltv(f,k) for k,_ in BOLT); b=exp(-(f-BREAK)/8.) if f>=BREAK else 0; d=dict(ex=1.35-.50*ss(BREAK+10,BREAK+70,f)*(1-ss(806,884,f))+.35*fl+.5*b,bloom=.6+.3*b,thr=.95,tint=(1,.88,.76),streak=.28)
     if BREAK<=f<BREAK+40: r=(f-BREAK)/30; cx,cy,_=x.proj(C0); d['lens']=(cx,cy,[.03+1.35*r],[.024*exp(-r*2.6)])
     return d
 def air(f,x):
@@ -134,4 +134,4 @@ def air(f,x):
         if 0<=d<1.1:
             q=np.random.default_rng(k); n=1500; o=C0+np.array([-4.6,0,3.9]) if k==262 else C0+np.array([3.0,-.5,5.3]); v=q.normal(size=(n,3))*[3.2,3.2,2.6]*q.gamma(2,.6,(n,1))+[0,-1.5,2.]; pp=lambda u:o+v*(1-np.exp(-1.6*u))/1.6+np.array([0,0,-4.6])*u*u; L=.25+.8*q.random(n); m=d<L; x.dust(pp(d)[m],pp(max(d-1/30,0))[m],np.outer((1-d/L[m])*1.8,[1.,.52,.18]),np.full(m.sum(),.020),foc=foc or 18,bias=.1)
     if BREAK<=f<BREAK+70:   # the wave that clears the air
-        d=(f-BREAK)/30; q=np.random.default_rng(5); n=9000; a=q.uniform(0,2*pi,n); r=lambda u:(3+34*(1-np.exp(-1.5*u)))*(1+.10*q2); q2=q.normal(size=n); h=q.normal(size=n)*.4; fp=lambda u:np.stack([np.cos(a)*r(u),h*(1+u),np.sin(a)*r(u)+CZ],1); m=fp(d)[:,2]>.2; x.dust(fp(d)[m],fp(max(d-1/30,0))[m],np.outer((.3+.9*q.random(n)[m])*exp(-d*1.7),[1.,.60,.24])*1.4,np.full(m.sum(),.030),bias=.2)
+        d=(f-BREAK)/30; q=np.random.default_rng(5); n=9000; a=q.uniform(0,2*pi,n); r=lambda u:(3+34*(1-np.exp(-.95*u)))*(1+.10*q2); q2=q.normal(size=n); h=q.normal(size=n)*.4; fp=lambda u:np.stack([np.cos(a)*r(u),h*(1+u),np.sin(a)*r(u)+CZ],1); m=fp(d)[:,2]>.2; x.dust(fp(d)[m],fp(max(d-1/30,0))[m],np.outer((.3+.9*q.random(n)[m])*exp(-d*1.15),[1.,.60,.24])*1.6,np.full(m.sum(),.030),bias=.2)
