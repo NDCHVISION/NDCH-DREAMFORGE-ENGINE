@@ -2376,7 +2376,7 @@ Spray blasts past the face of a man in his forties with warm brown skin and a gr
 
 Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Not ready: all five clips are done, still to do are the song pick, narration, final render, review and cover. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Draft copy for the seed in reels/express/drafts/NDCH_042_SOUNDING.json (rule 34, AMEA). Cover still to make (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. Set the alt text against the final cut. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Still to do: Gemini review of the finished cut, the owner's OK, and the cover (Master Cover Architecture V2.0, NDCH logo); symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Location tag: `Hang Son Doong` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -2397,7 +2397,7 @@ Why: The world's largest cave passage. In 1990 a local man sheltering from a sto
 ```text
 Clarity doesn't come first. Movement does.
 
-You've been standing in the dark, waiting for a light to come on. Waiting to be sure. It doesn't come that way.
+You've been standing in the dark, waiting for a light to come on. It doesn't come that way.
 
 Some people cross caves with no light at all. They make a sound, and the walls answer.
 
@@ -2507,7 +2507,7 @@ Most plans wait for certainty that only shows up after the first move. Each step
 ### Alt text
 
 ```text
-In total darkness, a woman with light-brown skin and close-cropped hair clicks her tongue, and a thin ring of gold light ripples out across her face and the rock. She stands small in a vast black cave. As she walks, each footstep sends rings of light rolling across the floor and walls, showing columns, a pool and a drop. From above, her path glows behind her like a map while the way ahead stays dark. She walks toward a crack of dawn as a ring of light washes over the camera. It ends on the title SOUNDING.
+Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face, a warm light rises and dies. She stands small in a vast dark cavern, clicks her tongue, and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, small circles of light mark the path behind her. She walks toward a bright opening in the rock, then looks steadily at the camera. It ends on the title SOUNDING.
 ```
 
 ## 037 · MAYBE
