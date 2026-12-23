@@ -38,7 +38,7 @@ First comment: "What price have you decided is too high? 💪"
 ## Character locks (one sheet each, before slides)
 
 - **Anansi**: the S2 lock, unchanged (eight legs, eight eyes, nothing on his head).
-- **Nyame**: a colossal seated figure of polished antique gold and black obsidian, robed, wearing a carved gold mask with no human expression, sky and light behind him; enormous scale against Anansi. Majestic, never menacing. No real-world royal regalia copied.
+- **Nyame**: a colossal seated figure, his face a flat, elongated, geometric gold mask in Akan goldwork style (slit eyes, high incised forehead), robed in kente-like gold-and-black woven bands, seated on a huge carved Akan stool-throne, sky and light behind him; enormous scale against Anansi. Majestic, never menacing. Never a serene meditating statue face (slide I V1/V2 read as a Buddha statue and were re-made: lesson for every deity prompt).
 - **Onini, the python**: very long, obsidian-black scales each edged in gold, gold eyes, thick as a tree limb.
 - **Osebo, the leopard**: sculpted dark bronze with gold rosettes, gold eyes, heavy and real, never cartoon.
 - **The Mmoboro hornets**: small gold hornets with obsidian bands, as a swarm.
@@ -53,3 +53,8 @@ Kumasi, Ghana (Manhyia Palace Museum, Ashanti Region), the home of the Akan cour
 
 - ARTIFACT 015 · THE RECALL S5 (carousel): Sun, Feb 7, 7:00 AM CT.
 - ARTIFACT 016 · THE RECALL S5 MOTION (reel): Sun, Feb 14, 11:00 AM CT. Upload name: `What_Price_Is_Too_High_NDCH_The_Recall_S5_9x16_vN.mp4`.
+
+## Production status
+
+- **Dec 23, 2026:** cast lock `lock/RECALL_S5_cast_lock_MASTER.png` (9.2); ten textless masters `art/01..10_*.png` (9.4 to 9.6; I, II, IV re-made, see `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/015_THE_RECALL_S5_slide_NN_*.png` and `_tiktok_916.jpg`.
+- Next: owner confirms THE PRICE over the bible's SKY COURT; cover; VO (`reel/vo_request.json` style, ElevenLabs, owner yes); reel.
