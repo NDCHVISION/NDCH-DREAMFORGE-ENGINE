@@ -4,13 +4,13 @@ The STRUCK recipe (`art/resonance-blender/`), taken wider: one physical machine 
 
 | Film | The machine | Post kit |
 | --- | --- | --- |
-| FIRST ONE | Fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed. | `posts/artifacts/015` |
-| CUT TO FIT | A pin tumbler lock that works: every pin height is read from the key under it. | `016` |
-| OUT OF STEP | A pendulum wave, 12 to 26 swings in 30 s, so the loop is exact by physics. | `017` |
-| BY MORNING | A gold spider loses its web and spins it again. Every thread is computed. | `019` |
-| WHERE IT LANDED | An hourglass, and the temple the sand was building at the bottom. | `020` |
-| HOLD THE CENTER | Five gimbal rings in a storm around a mark that never moves. | `022` |
-| DEAD ENDS | A real 75 by 75 maze with the mark laid under it. | `023` |
+| FIRST ONE | Fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed. | `posts/artifacts/019` |
+| CUT TO FIT | A pin tumbler lock that works: every pin height is read from the key under it. | `020` |
+| OUT OF STEP | A pendulum wave, 12 to 26 swings in 30 s, so the loop is exact by physics. | `021` |
+| BY MORNING | A gold spider loses its web and spins it again. Every thread is computed. | `023` |
+| WHERE IT LANDED | An hourglass, and the temple the sand was building at the bottom. | `024` |
+| HOLD THE CENTER | Five gimbal rings in a storm around a mark that never moves. | `026` |
+| DEAD ENDS | A real 75 by 75 maze with the mark laid under it. | `027` |
 
 ## Files
 

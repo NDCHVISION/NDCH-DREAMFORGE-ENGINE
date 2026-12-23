@@ -2,9 +2,9 @@
 
 Gold-leaf engraving drawn with canvas code. No images, no libraries: every line is computed from one number, `u`, from 0 to 1, so each piece loops exactly. 14 s, 1080x1920.
 
-- `eight_pedals.js`: Anansi on a bicycle built for eight legs (`posts/artifacts/024`).
-- `keel.js`: a ship rigged with the NDCH mark, and the keel that rights it (`018`).
-- `haul_the_sun.js`: an ox hauling the sun uphill (`021`).
+- `eight_pedals.js`: Anansi on a bicycle built for eight legs (`posts/artifacts/028`).
+- `keel.js`: a ship rigged with the NDCH mark, and the keel that rights it (`022`).
+- `haul_the_sun.js`: an ox hauling the sun uphill (`025`).
 - `ink.js`: the engraver's tools they share (hatching, limbs, tubes, the mark, captions).
 
 ```sh
