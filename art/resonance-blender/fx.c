@@ -39,7 +39,7 @@ void sim(int n,float*p,float*v,float*en,int f,const float*mapv,const float*mapx,
     float nx=sinf(P[1]*1.7f+t*2+h*3)*.5f,ny=cosf(P[0]*1.6f-t*1.7f+h*4)*.5f,nz=sinf(P[0]*1.3f+P[1]*1.1f+t)*.5f;
     float gx=tx*vt+P[0]/r*vr+nx,gy=ty*vt+P[1]/r*vr+ny,gz=vz+nz;
     if(i&1){ // arch builders
-      float a=h2*PI*.5f; float tm=a/(PI*.5f); // reached when ag passes tm
+      float a=h2*PI*.5f; float tm=fabsf(a-.44f)/(PI*.5f-.44f); // reached when ag passes tm
       float go=ag>.004f?(ag-tm+.03f)/.16f:0; if(go>0){go=go>1?1:go; float R=3.53f+.8f*h3,s=(i&2)?1:-1; float A=a;
         float T[3]={s*R*cosf(A),(h-.5f)*.8f,3.67f+R*sinf(A)}; float q=6+10*go; gx=gx*(1-go)+(T[0]-P[0])*q;gy=gy*(1-go)+(T[1]-P[1])*q;gz=gz*(1-go)+(T[2]-P[2])*q;}}
     float c=.10f*k+.04f;V[0]+=(gx-V[0])*c;V[1]+=(gy-V[1])*c;V[2]+=(gz-V[2])*c;

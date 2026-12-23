@@ -2,6 +2,7 @@
 plus word timings the engine reads in place of ElevenLabs (seed `voice.file` / `voice.timings`).
 
   python3 scripts/assemble-free-voice.py <seed.json> <takes_dir> <out_dir> [--take N] [--pick name=take ...]
+  python3 scripts/assemble-free-voice.py --retime <out_dir>   (re-time an existing words.json from its narration.wav)
 
 Sentence files are named v_<segment>_<NN>_take<T>.wav (the free-gen job names). Each take is trimmed to
 its spoken words (faster-whisper word timestamps), joined with a short pause inside a section and a longer
@@ -28,6 +29,59 @@ def load16(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def _key(w):
+    return re.sub(r"[^a-z0-9']", '', w.lower().replace('\u2019', "'"))
+
+
+def align_spans(tokens, heard):
+    """Times for each script token from the recognised words (word, start, end).
+
+    Tokens are matched to heard words in order (difflib); a token with no match is placed in the gap
+    between its matched neighbours, split by length. (Before Dec 22 a count mismatch spread every word
+    over the sentence by length, which put 037 MAYBE's 'maybe.' about 1 s before it is spoken.)
+    """
+    import difflib
+    a = [_key(t) for t in tokens]
+    b = [_key(w[0]) for w in heard]
+    if a == b:
+        return [(w[1], w[2]) for w in heard]
+    match = {}
+    for blk in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size):
+            match[blk.a + k] = blk.b + k
+    out = [None] * len(tokens)
+    for i, bi in match.items():
+        out[i] = (heard[bi][1], heard[bi][2])
+    i = 0
+    while i < len(tokens):
+        if out[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(tokens) and out[j] is None:
+            j += 1
+        b0 = match[i - 1] + 1 if i > 0 else 0
+        b1 = match[j] if j < len(tokens) else len(heard)
+        if b1 - b0 == j - i:  # same number of unmatched words on both sides ('rode' heard as 'road'): pair them
+            for k in range(i, j):
+                w = heard[b0 + k - i]
+                out[k] = (w[1], w[2])
+            i = j
+            continue
+        lo = out[i - 1][1] if i > 0 else heard[0][1]
+        hi = out[j][0] if j < len(tokens) else heard[-1][2]
+        if hi < lo:
+            hi = lo
+        total = sum(len(t) for t in tokens[i:j]) or 1
+        pos = lo
+        for k in range(i, j):
+            d = (hi - lo) * len(tokens[k]) / total
+            out[k] = (pos, pos + d)
+            pos += d
+        i = j
+    return out
 
 
 def main():
@@ -64,12 +118,7 @@ def main():
                 g = min(g, 0.89 / max(1e-6, float(np.max(np.abs(clip)))))
                 clip = clip * g
             tokens = sent.split()
-            if len(ws) == len(tokens):
-                spans = [(w.start - start, w.end - start) for w in ws]
-            else:  # spread the script's words over the spoken span by length
-                total = sum(len(x) for x in tokens); pos = ws[0].start - start; dur = ws[-1].end - ws[0].start; spans = []
-                for x in tokens:
-                    d = dur * len(x) / total; spans.append((pos, pos + d)); pos += d
+            spans = [(s0 - start, s1 - start) for s0, s1 in align_spans(tokens, [(w.word, w.start, w.end) for w in ws])]
             for tok, (s0, s1) in zip(tokens, spans):
                 words.append({'word': tok, 'startSeconds': round(t + s0, 3), 'endSeconds': round(t + s1, 3)})
             # The recogniser ends a word at its vowel; a trailing sibilant ('loss') runs on. The engine trims the
@@ -89,5 +138,32 @@ def main():
     print(f'narration {t:.2f}s, {len(words)} words -> {out_dir}')
 
 
+def retime(out_dir):
+    """Re-times words.json against the finished narration.wav with the aligner above. Sentence-final words keep
+    their end (they run to the end of their clip on purpose); every start comes from what is heard."""
+    path = os.path.join(out_dir, 'words.json')
+    words = json.load(open(path))
+    model = WhisperModel('base.en', device='cpu', compute_type='int8')
+    heard = [(w.word, w.start, w.end) for s in model.transcribe(load16(os.path.join(out_dir, 'narration.wav')),
+                                                                  word_timestamps=True, language='en')[0] for w in s.words]
+    spans = align_spans([w['word'] for w in words], heard)
+    moved = 0
+    for w, (s0, s1) in zip(words, spans):
+        if abs(w['startSeconds'] - s0) > 0.3:
+            print(f"  {w['word']!r}: {w['startSeconds']:.2f}s -> {s0:.2f}s")
+            moved += 1
+        w['startSeconds'] = round(s0, 3)
+        if not re.search(r'[.!?]["\')\]]*$', w['word']) or w['endSeconds'] <= s0:
+            w['endSeconds'] = round(max(s1, s0 + 0.05), 3)
+    for a, b in zip(words, words[1:]):  # keep words in order without overlaps
+        if a['endSeconds'] > b['startSeconds']:
+            a['endSeconds'] = b['startSeconds']
+    json.dump(words, open(path, 'w'), indent=1)
+    print(f'{moved} word(s) moved more than 0.3 s -> {path}')
+
+
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:2] == ['--retime']:
+        retime(sys.argv[2])
+    else:
+        main()

@@ -35,7 +35,7 @@ N=300000
 class Sand:
     def __init__(s):
         r=np.random.default_rng(3); R=np.sqrt(r.uniform(.55**2,4.95**2,N)); T=r.uniform(0,2*pi,N)
-        s.p=np.stack([R*np.cos(T),R*np.sin(T),np.full(N,.01)],1).astype('f4').copy(); s.v=np.zeros((N,3),'f4'); s.en=np.full(N,.05,'f4'); s.pp=s.p.copy(); s.f=-17
+        s.p=np.stack([R*np.cos(T),R*np.sin(T),np.full(N,.01)],1).astype('f4').copy(); s.v=np.zeros((N,3),'f4'); s.en=np.full(N,.05,'f4'); s.pp=s.p.copy(); s.f=-35
     def step(s):
         s.f+=1; f=s.f; s.pp[:]=s.p; kick=sum(a for k,a in STR if k==f)
         m=FLAT
@@ -61,7 +61,7 @@ from fontTools.ttLib import TTFont
 if not os.path.exists('/root/.fonts/CG7.ttf'):
     os.makedirs('/root/.fonts',exist_ok=True); t=TTFont('package/files/cormorant-garamond-latin-700-normal.woff2'); t.flavor=None; t.save('/root/.fonts/CG7.ttf'); subprocess.run(['fc-cache','-f'])
 CREAM=(.961,.949,.921); GOLD=(.914,.769,.416)
-def capimg(lines,size,bottom):
+def capimg(lines,size,bottom,scrim=0):
     """lines: list of [(word,gold?)...]; bottom = px from top of the lowest baseline"""
     def layer(col,out=0):
         s=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); c=cairo.Context(s); c.select_font_face('NDCHCG',cairo.FONT_SLANT_NORMAL,cairo.FONT_WEIGHT_BOLD); c.set_font_size(size)
@@ -73,16 +73,20 @@ def capimg(lines,size,bottom):
                 else: c.fill()
                 x+=c.text_extents(w+' ')[4]
         a=np.frombuffer(bytes(s.get_data()),'u1').reshape(H,W,4).astype('f4'); return a[...,[2,1,0,3]]
-    sh=layer(0,6); sh=cv2.GaussianBlur(sh,(0,0),3.2)*1.1+cv2.GaussianBlur(sh,(0,0),26)*.9; al=np.clip(sh[...,3:],0,225); tx=layer(1); a=tx[...,3:]/255
+    sh=layer(0,6); sh=cv2.GaussianBlur(sh,(0,0),3.2)*1.1+cv2.GaussianBlur(sh,(0,0),26)*.9; al=np.clip(sh[...,3:],0,225)
+    if scrim:   # soft dark pool behind the words, for shots with bright gold under them
+        yy,xx=np.mgrid[0:H,0:W].astype('f4'); cy=bottom-(len(lines)-1)*size*.51-size*.25; hh=size*(1.05+.62*(len(lines)-1))
+        al=np.maximum(al,255*scrim*np.exp(-(((yy-cy)/hh)**2*1.1+((xx-W/2)/430)**4))[...,None])
+    tx=layer(1); a=tx[...,3:]/255
     o=np.dstack([tx[...,:3],tx[...,3:]+al*(1-a)]); return np.clip(o,0,255).astype('u1').copy()
 CB=H-537-22
-CAPS=[(capimg([[('You',0),('were',0),('never',0)],[('silent.',1)]],108,CB),3,85),
-      (capimg([[('You',0),('were',0),('waiting',0)],[('to',0),('be',0),('struck.',1)]],108,CB+110),128,263),
-      (capimg([[('Every',0),('strike',0)],[('left',0),('a',0),('pattern.',1)]],108,CB+150),306,476),
+CAPS=[(capimg([[('You',0),('were',0),('never',0)],[('silent.',1)]],108,CB,.38),-2,78),
+      (capimg([[('You',0),('were',0),('waiting',0)],[('to',0),('be',0),('struck.',1)]],108,CB+110,.22),120,263),
+      (capimg([[('Every',0),('strike',0)],[('left',0),('a',0),('pattern.',1)]],108,CB+190,.55),306,476),
       (capimg([[('Hold',0),('your',0),('note.',1)]],116,1570),738,872)]
 def caption(f):
     for im,a,b in CAPS:
-        if a<=f<b: return im,min(1,(f-a+1)/ (4 if a<10 else 9))*min(1,(b-f)/9)
+        if a<=f<b: return im,min(1,(f-a+1)/(3 if a<0 else 9))*min(1,(b-f)/(9 if b==872 else 4))   # lines land on the loop point and clear fast before a cut
     return None,0
 # ---- frames
 def path(f): return f'ren/{f+100:04d}.exr'
@@ -105,11 +109,11 @@ def render(f,S):
     if s=='G': img=img*.52/(1+.16*img.max(2,keepdims=True)); img=np.ascontiguousarray(img.astype('f4'))   # keep the gold from glaring this close
     fl=sum(A*exp(-(f-q)/8.) for q,A in STR if f>=q); gl=sum(A*exp(-(f-q)/26.) for q,A in STR if f>=q)
     if s in 'FG': gl+=.15
-    L.atmos(P(img),P(Z),ct.byref(k),I(W),I(H),P(NZ),I(512),F(f/30),F(gl*.8),F(((.05 if s=='A' else .09)+.09*min(gl,1.4)+(.05 if s in 'EF' else 0))*(0. if s=='B' else .55 if s=='D' else 1.)),F({'B':.5,'D':.8,'F':1.0,'G':.45}.get(s,1.45)))
+    L.atmos(P(img),P(Z),ct.byref(k),I(W),I(H),P(NZ),I(512),F(f/30),F(gl*.8),F(((.05 if s=='A' else .09)+.09*min(gl,1.4)+(.05 if s in 'EF' else 0))*(0. if s=='B' else .55 if s=='D' else 1.)),F({'B':.5,'K':.8,'D':.8,'F':1.0,'G':.45}.get(s,1.45)))
     sp=np.zeros((H,W,3),'f4')
     foc=float(np.linalg.norm(np.array(k.p[:])-[0,0,3.])); 
     if s=='B': foc=3.4
-    dg={'A':.5,'B':.6,'C':.55,'D':.34,'E':.30-.10*sm(560,640,f),'F':.42,'G':.30}[s]*(1. if f>=285 else .32)
+    dg={'K':.55,'A':.5,'B':.6,'C':.55,'D':.34,'E':.30-.10*sm(560,640,f),'F':.42,'G':.30}[s]*(1. if f>=285 else .32)
     L.splat(I(N),P(S.p),P(S.pp),P(S.en),None,ct.byref(k),ct.byref(k0),P(Z),I(W),I(H),F(dg),F(.0085),F(foc),F(.05 if s!='B' else .08),I(1),I(f),P(sp))
     m,m0=motes(f),motes(f-1)
     L.splat(I(NM),P(m),P(m0),P(men),P(msz),ct.byref(k),ct.byref(k0),P(Z),I(W),I(H),F(1.5),F(.013),F(foc),F(.16),I(0),I(f),P(sp))
@@ -122,6 +126,7 @@ def render(f,S):
     d=f-702
     if d>=0: ex*=1+.8*exp(-d/2.4)
     ex*=1-.55*sm(684,700,f)*(f<702)
+    if f>=846: ex*=1-.72*sm(850,884,f)
     sr=[];sa=[]
     for q_,A in STR:
         dd=(f-q_)/30.
@@ -134,7 +139,7 @@ if __name__=='__main__':
     mode_=sys.argv[1]
     if mode_=='still':
         want=sorted(eval(sys.argv[2])); S=Sand(); ims=[]
-        for f in range(-16,want[-1]+1):
+        for f in range(-34,want[-1]+1):
             S.step()
             if f in want: t=time.time(); o=render(f,S); print(f,round(time.time()-t,2),flush=True); cv2.imwrite(f'st_{f:04d}.jpg',o[...,::-1],[1,95])
     else:
@@ -148,8 +153,8 @@ if __name__=='__main__':
             S.step()
             if f<a: continue
             o=render(f,S)
-            if f>=884:
-                w=sm(883,900,f); o=cv2.addWeighted(o,1-w,pre[f-900],w,0)
+            if f>=866:   # the mark goes dark, then dissolves into the lead-in of the opening dive
+                w=sm(866,896,f); o=cv2.addWeighted(o,1-w,pre[f-900],w,0)
             ff.stdin.write(o.tobytes())
             if f%25==0: print(f,flush=True)
         ff.stdin.close(); assert ff.wait()==0; os.replace(out+'.tmp.mp4',out)
