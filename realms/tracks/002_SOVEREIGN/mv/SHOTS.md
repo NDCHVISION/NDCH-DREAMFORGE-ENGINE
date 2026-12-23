@@ -103,3 +103,4 @@ had passed the gate, so the gate was wrong as well as the scene.
 
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 16)
 - [ ] Full re-render on the PC, then re-cut, re-upload the four YouTube videos with the same titles and times, and remove the four scheduled from the flawed render (owner's OK first)
+- [x] The four flawed YouTube uploads set to private (Dec 22, 2026): full song and Short, then the 3-minute cut and hook. The Wed Dec 23 slot is given up; the new date waits for the corrected render
