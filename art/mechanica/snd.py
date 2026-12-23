@@ -5,7 +5,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[HERE,HERE+'/films
 from scipy.io import wavfile
 from scipy.signal import butter,sosfilt
 from clock import *
-SR=48000; T=30; NS=SR*T; t=np.arange(NS)/SR; F_=t*30; r=np.random.default_rng(2)
+SR=48000; T=int(os.environ.get('SCORE_T',30)); NS=SR*T; t=np.arange(NS)/SR; F_=t*30; r=np.random.default_rng(2)
 sr,fk=wavfile.read('fork.wav'); fk=fk.astype(float); fk=fk if fk.ndim==1 else fk.mean(1); fk/=abs(fk).max(); e=np.convolve(abs(fk),np.ones(240)/240,'same'); fk=fk[max(0,np.argmax(e>.25*e.max())-600):]
 def bp(x,lo=None,hi=None,o=2): return sosfilt(butter(o,[lo,hi] if lo and hi else (lo or hi),'band' if lo and hi else 'high' if lo else 'low',fs=SR,output='sos'),x)
 dry=np.zeros((NS,2)); wet=np.zeros((NS,2))
@@ -174,7 +174,40 @@ def dead_ends(F):
     pulse(404,I-8,18,.22,.44); pulse(I+18,720,18,.36,.26)
     chord([NOTE(s) for s in (24,30,31)],-30,215,.30); chord([NOTE(s) for s in (24,27,31)],225,330,.22); chord([NOTE(s) for s in (20,27,32,36)],312,440,.6); chord([NOTE(s) for s in (22,29,34,38,41)],425,I-6,.8); chord([NOTE(s) for s in (12,24,31,36,40,43,48,52)],I,800,1.25,14,60); chord([NOTE(s) for s in (24,31,36)],770,905,.4)
     extra=extra+drone(D1,[(0,.8),(210,.9),(216,.25),(304,.3),(404,.85),(I-7,1.),(I,1.),(760,.7),(900,.8)],[(0,.55),(210,.7),(218,.12),(304,.25),(I,1),(760,.6),(900,.55)])
+# ---------------------------------------------------------------- Living Line loops (art/living-line, SCORE_T=14, 420 frames)
+def eight_pedals(F):
+    global extra; E=420; q=np.random.default_rng(5); b=E/18
+    for k in range(18): put(boom(98,46,.9,.2,.9),k*b,.62 if k%2==0 else .34,0,.25); put(knock(1700,.012),(k+.5)*b,.22,.3,.4); put(crack(.02,3500,11000),(k+.5)*b,.10,-.3,.4)
+    for k in range(126): put(knock(3600+500*(k%2),.005),k*E/126,.055,.5*sin(k*.35),.3)
+    A=[24,31,36,34,31,36,39,36, 20,27,32,36,32,39,36,32, 22,29,34,38,34,41,38,34, 24,31,36,39,43,39,36,31]; 
+    for k in range(72):
+        n=A[(k//1)%32 if k<64 else 24+k%8]; 
+        if k%4!=3 or k%8==7: put(mallet(NOTE(n+12),.34),k*b/4,.24+.10*(k%4==0),sin(k*.9)*.55,.45)
+        if k%4==0: put(pluck(NOTE(n if n<27 else n-12),.8,.85),k*b/4,.34,0,.3)
+    for k in (0,140,285): put(fork(NOTE((36,32,43)[k//140]),5,1.8),k,.22,0,.6)
+    chord([NOTE(s) for s in (24,31,36,39)],-30,150,.35); chord([NOTE(s) for s in (20,27,32,36)],110,240,.4); chord([NOTE(s) for s in (22,29,34,38)],200,320,.45); chord([NOTE(s) for s in (24,31,36,43)],285,450,.6)
+    extra=nz(300,1500)*(.05+.03*np.sin(2*pi*t/T*3))[:,None]
+def keel(F):
+    global extra; E=420; w=sum(np.sin(2*pi*k*t/T+p)*a for k,a,p in ((2,.5,.3),(3,.35,1.7),(5,.2,.4))); extra=nz(140,900)*(.22+.14*w)[:,None]+nz(900,5200)*(.05+.045*np.clip(w,0,1))[:,None]+nz(4000,12000)*.022
+    for f,a in ((.03,1.),(.47,.9),(.86,.7)): put(crack(.10,200,7000),f*E+2,.50*a,.3,.7); put(boom(75,28,5,1.6),f*E+5,.95*a,-.2,.6)
+    for k in range(8): put(boom(72,36.7,1.8,.45,.5),k*E/8,.75 if k%2==0 else .42,0,.4)
+    u=tt(1.5)
+    for k in (60,170,275,372): put(edge(bp(r.normal(size=len(u)),180,700)*(1+.95*np.sin(2*pi*np.cumsum(17-5*u)/SR))*np.sin(pi*u/1.5)**2,1500),k,.24,.4,.4)
+    for k,s in ((0,24),(52,27),(105,31),(140,24),(192,20),(245,27),(292,22),(330,29),(372,31)): put(pluck(NOTE(s),2.2,.8),k,.32,sin(k)*.4,.55)
+    for j,s in enumerate((24,31,36,43)): put(fork(NOTE(s+12),7,2.6),294,.24/(1+.3*j),(-.4,.4,0,.3)[j],.6)
+    chord([NOTE(s) for s in (24,27,31)],-30,150,.5); chord([NOTE(s) for s in (20,27,32)],120,300,.55); chord([NOTE(s) for s in (12,24,31,36,40)],290,455,.8); extra=extra+drone(D1,[(0,.9),(420,.9),(900,.9)],[(0,.5),(290,.6),(330,.9),(420,.5),(900,.5)])
+def haul_the_sun(F):
+    global extra; E=420; c=E/9; q=np.random.default_rng(9)
+    for k in range(9):
+        for j,o in enumerate((0.,.25,.5,.75)): put(boom(118-10*(j%2),50,.7,.13,1.3),(k+o)*c,.58 if j%2==0 else .40,(-.2,.2)[j%2],.25); put(crack(.03,250,2600),(k+o)*c,.18,(-.2,.2)[j%2],.3)
+        for m in range(3): put(bell(1900*(1+.12*q.normal()),.6,.10),(k+.08+.5*(m%2))*c+m*1.7,.07,-.4,.4)
+        u=tt(.8); put(edge(bp(r.normal(size=len(u)),350,1800)*np.sin(pi*u/.8)**2,1500),(k+.4)*c,.16,.5,.35)
+    M=[24,24,27,24,31,29,27,24,22]
+    for k in range(9): put(pluck(NOTE(M[k]-0),1.5,.82),k*c,.42,-.1,.45); put(mallet(NOTE(M[k]+12),.6),(k+.5)*c,.18,.3,.55)
+    for j,s in enumerate((12,24,31,36,40,48)): put(fork(NOTE(s+12),7,2.6),286,.26/(1+.25*j),(-.4,.4,0,.5,-.5,.2)[j],.6)
+    put(boom(120,36.7,4,1.1),286,.8,0,.4); chord([NOTE(s) for s in (24,27,31)],-40,150,.45); chord([NOTE(s) for s in (20,27,32,36)],125,215,.6); chord([NOTE(s) for s in (22,29,34,38)],195,286,.75); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],284,455,1.1,14,50)
+    extra=nz(60,420)*(.16+.05*np.sin(2*pi*t/T*9))[:,None]+drone(D1,[(0,.8),(280,1.),(420,.8),(900,.8)],[(0,.5),(286,1.),(420,.5),(900,.5)])+riser(200,286,147,294,.02)
 if __name__=='__main__':
-    n=sys.argv[1]; F=importlib.import_module(n); globals()[n](F); k=int(4.2*SR); u=np.arange(k)/SR; ir=np.stack([bp(r.normal(size=k),120,6500)*np.exp(-u/.9) for _ in (0,1)],1); ir/=np.sqrt((ir**2).sum(0)); W=wet+PAD*.9
+    n=sys.argv[1]; F=importlib.import_module(n) if T==30 else None; globals()[n](F); k=int(4.2*SR); u=np.arange(k)/SR; ir=np.stack([bp(r.normal(size=k),120,6500)*np.exp(-u/.9) for _ in (0,1)],1); ir/=np.sqrt((ir**2).sum(0)); W=wet+PAD*.9
     Wr=np.stack([np.fft.irfft(np.fft.rfft(W[:,c])*np.fft.rfft(np.r_[ir[:,c],np.zeros(NS-k)]),NS) for c in (0,1)],1); m=(dry+PAD+extra+.55*Wr)*duck[:,None]; m-=m.mean(0)
-    w=np.sqrt(np.convolve((m**2).mean(1),np.ones(SR//4)/(SR//4),'same')); q=np.quantile(w,.9); w2=np.sqrt(np.convolve(np.tile((m**2).mean(1)[::40],3),np.hanning(2*SR//40)/np.hanning(2*SR//40).sum(),'same'))[NS//40:2*NS//40]; g=np.interp(np.arange(NS),np.arange(NS//40)*40,np.clip((np.quantile(w2,.8)/np.maximum(w2,1e-6))**.38,.8,2.)); m=np.tanh(m*g[:,None]/q*.42); wavfile.write(n+'_raw.wav',SR,(m/np.abs(m).max()*.9).astype('f4')); print(n,'peak/rms',round(float(np.abs(m).max()),2),[round(float(x),2) for x in np.sqrt((m**2).mean(1)).reshape(30,-1).mean(1)])
+    w=np.sqrt(np.convolve((m**2).mean(1),np.ones(SR//4)/(SR//4),'same')); q=np.quantile(w,.9); w2=np.sqrt(np.convolve(np.tile((m**2).mean(1)[::40],3),np.hanning(2*SR//40)/np.hanning(2*SR//40).sum(),'same'))[NS//40:2*NS//40]; g=np.interp(np.arange(NS),np.arange(NS//40)*40,np.clip((np.quantile(w2,.8)/np.maximum(w2,1e-6))**.38,.8,2.)); m=np.tanh(m*g[:,None]/q*.42); wavfile.write(n+'_raw.wav',SR,(m/np.abs(m).max()*.9).astype('f4')); print(n,'peak/rms',round(float(np.abs(m).max()),2),[round(float(x),2) for x in np.sqrt((m**2).mean(1)).reshape(T,-1).mean(1)])
