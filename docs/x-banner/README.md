@@ -6,6 +6,8 @@ For @ndch_vision. The owner didn't like the old one (gold dust, small text). Sam
 - `x_banner_bg.png`: the background, ChatGPT GPT-6.3 Astra, third of three versions.
 - `make_x_banner.py`: run from the repo root to change the words.
 
+Scores from GPT-6.3 Astra, a fresh chat each time: 9.18, 9.21, 9.18 (below the 9.3 bar). After three passes the notes contradicted each other (sharpen the emblem, then soften it), so it stopped there for the owner to judge.
+
 - [x] Background made and the title set
 - [ ] Owner has seen it
 - [ ] Live on X
