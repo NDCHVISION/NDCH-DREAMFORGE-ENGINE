@@ -103,3 +103,16 @@ had passed the gate, so the gate was wrong as well as the scene.
 
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 16)
 - [ ] Full re-render on the PC, then re-cut, re-upload the four YouTube videos with the same titles and times, and remove the four scheduled from the flawed render (owner's OK first)
+
+## Dec 22: the Dec 16 render, checked before the re-upload
+
+Held back. Two faults were still in the finished file (and in the hook):
+
+| Fault | Cause | Fix |
+| --- | --- | --- |
+| his legs and the rail posts showed through the solid parapet (1:20 to 1:24, 0:05 to 0:09 of the hook) | the ambient occlusion pass drew only front faces, so the inside of the parapet was missing from its depth and the shading of what stood behind was painted onto the wood | `gtao.normalMaterial.side = DoubleSide`. `realms_001.src.html` and `realms_003.src.html` build the pass the same way and have not been checked for it |
+| his hand hung open with the crank handle through his wrist (2:01 to 2:15) | Q8 measured the wrist bone against the knob, and passed | a round knob; the palm goes over it and the fingers close (`closeHand`); new contact "crank knuckles" checks the knuckles against the knob; the crank has an axle to the case |
+
+- [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 22)
+- [ ] full redraw on the PC, new cuts, Gemini review, upload and schedule
+- YouTube, Dec 22: the full song (`xKn9mAs9j_Q`) and the Short (`f7cdYb5gbj8`) from the earlier render are set to private. The cut3m (`WUe9UfNgGZA`, Dec 31) and hook (`fX_UuhqZ9xk`, Jan 7) are still scheduled and are to be replaced.
