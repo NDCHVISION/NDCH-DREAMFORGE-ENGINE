@@ -36,6 +36,7 @@ NS = 10
 GRID_T0 = 0.19
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 LINES = json.load(open(os.path.join(HERE, 'lines.json')))
+NFIRST = 7          # words in the hook line's first sentence (on screen from frame one)
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 
 
@@ -131,9 +132,36 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
         sh = 16 * (1 - 0.6 * tau)
         cx += sh * smooth_noise(1, t, 3.1); cy += sh * smooth_noise(2, t, 2.7)
     if i == 8:                                                     # BREAK: the impact shakes, then settles
-        sh = 22 * math.exp(-tau * D[8] / 0.6)
+        sh = 44 * math.exp(-tau * D[8] / 0.9)
         cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
+    # v2 template: a new framing every three beats (wide, tight on the subject, mid), cut on the beat
+    k = sum(1 for c in SUBCUTS if S[i] - 1e-6 < c <= t)
+    if k:                                                           # v2.2: each re-frame is a fast eased push (0.28 s), not a jump
+        last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t)
+        g = ease((t - last) / 0.28)
+        za_, pa_ = (1.0 + 0.10 * (k - 1), min(0.9, 0.3 * (k - 1)))   # v2.3: a step-in on each re-frame, never back out
+        zb_, pb_ = (1.0 + 0.10 * k, min(0.9, 0.3 * k))
+        za_, zb_ = min(za_, 1.42), min(zb_, 1.42)
+        zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
+        fx, fy = A(*FOCUS[i])
+        z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
+    if k and i == 4:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
+        last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t); p_ = ease((t - last) / 0.9)
+        cy += 120 * (p_ if k % 2 else 1 - p_)
+    if k and i == 3:                                         # each re-frame lands with a jolt: up on the climb, down on the fall
+        last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t)
+        cy += (-1 if i == 3 else 1) * 26 * math.exp(-(t - last) / 0.12) * math.sin(min(1.0, (t - last) / 0.05) * math.pi / 2)
+    if i == 8: z *= 1 + 0.08 * math.exp(-(t - S[8]) / 0.12)        # the break: a snap from 1.08 back to the frame
+    
+    if i != 5: z *= 1 + 0.014 * pulse(t, 0.16)                     # a small punch on every beat
+    cx = min(max(cx, W / (2 * z)), PW - W / (2 * z)); cy = min(max(cy, H / (2 * z)), PH - H / (2 * z))
     return Cam(cx, cy, z), e, amp
+
+
+SUBCUTS = tl.get('subcuts', [])
+SHOTS = [(1.40, 0.95), (1.12, 0.25)]            # v2.1: distinct hard cuts: tight on the subject, then wide
+# the subject of each slide in art px (what the tight shot frames)
+FOCUS = [(512, 748), (512, 735), (512, 330), (512, 600), (640, 720), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
 
 
 RIGGED = {4: 'CLIMB', 5: 'FALL', 7: 'WORDS'}
@@ -342,7 +370,7 @@ def burst(img, cam, t, tau):
     cx, cy = cam.f(*A(*BURST))
     age = t - S[8]
     flash = math.exp(-age / 0.18)
-    img = img + flash * 210 * np.array([0.75, 0.92, 1.0], np.float32)
+    img = img + flash * 80 * np.array([0.75, 0.92, 1.0], np.float32)
     LB = np.zeros((H, W), np.float32)
     for a, s, p, q in _burst:
         ang = a * 2 * math.pi
@@ -433,14 +461,18 @@ def effects(img, cam, i, tau):
 SERIF = f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf'
 SERIF_B = f'{ASSETS}/fonts/CormorantGaramond-Bold.ttf'
 EMB = cv2.imread(f'{ASSETS}/brand/ndch_emblem_gold_rgba.png', cv2.IMREAD_UNCHANGED)
-LINE_Y, LINE_PX, LEFT = 1440, 52, 64
+LINE_Y, LINE_PX, LEFT = 1270, 60, 64      # v2.1: raised out of the platforms' caption zone, larger
 _tcache = {}
 
 
 def _word_masks(i):
     """each word of slide i's line as its own mask, plus the header and the wordmark"""
     if i in _tcache: return _tcache[i]
-    f_line = ImageFont.truetype(SERIF, LINE_PX); f_hdr = ImageFont.truetype(SERIF_B, 30); f_mk = ImageFont.truetype(SERIF_B, 30)
+    px = LINE_PX
+    _d = ImageDraw.Draw(Image.new('L', (8, 8)))
+    while px > 40 and max(_d.textlength(ln, font=ImageFont.truetype(SERIF, px)) for ln in LINES[str(i + 1)]) > W - 2 * LEFT:
+        px -= 2                                                   # a line too wide is set smaller, never off the edge
+    f_line = ImageFont.truetype(SERIF, px); f_hdr = ImageFont.truetype(SERIF_B, 36); f_mk = ImageFont.truetype(SERIF_B, 32)
     words = []
     y = LINE_Y
     for ln in LINES[str(i + 1)]:
@@ -451,18 +483,19 @@ def _word_masks(i):
             dr.text((x, y), wd, font=f_line, fill=255)
             words.append(np.array(im, np.float32) / 255)
             x += dr0.textlength(wd + ' ', font=f_line)
-        y += int(LINE_PX * 1.14)
+        y += int(px * 1.16)
     hdr = 'THE RECALL  ·  SEASON 2' if i == 0 else f'THE RECALL  ·  {ROMAN[i]}'
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_hdr) for c in hdr]; tw = sum(ws) + 9 * (len(hdr) - 1); x = (W - tw) / 2
-    for c, w_ in zip(hdr, ws): dr.text((x, 160), c, font=f_hdr, fill=255); x += w_ + 9
+    for c, w_ in zip(hdr, ws): dr.text((x, 250), c, font=f_hdr, fill=255); x += w_ + 9
     hm = np.array(im, np.float32) / 255
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_mk) for c in 'NDCH']; tw = sum(ws) + 18; x = 900 - tw
-    for c, w_ in zip('NDCH', ws): dr.text((x, y + 30), c, font=f_mk, fill=255); x += w_ + 6
+    x = (W - tw) / 2 + 22
+    for c, w_ in zip('NDCH', ws): dr.text((x, 302), c, font=f_mk, fill=255); x += w_ + 6
     mk = np.array(im, np.float32) / 255
     e = cv2.resize(EMB, (int(34 * EMB.shape[1] / EMB.shape[0]), 34), interpolation=cv2.INTER_AREA)
-    ex, ey = int(900 - tw - e.shape[1] - 10), int(y + 34)
+    ex, ey = int((W - tw) / 2 - e.shape[1] + 12), 305
     em = np.zeros((H, W, 4), np.float32); em[ey:ey + e.shape[0], ex:ex + e.shape[1]] = e
     shadow_src = np.clip(sum(words) + hm + mk, 0, 1)
     sh = cv2.GaussianBlur(shadow_src, (0, 0), 7)
@@ -477,13 +510,14 @@ def type_layer(img, i, t, fade=1.0):
     text = ' '.join(LINES[str(i + 1)]).split(' ')
     lens = np.cumsum([len(w) + 1 for w in text]); lens = lens / lens[-1]
     # the dark under the line, so it reads over any art
-    g = np.clip((YY[:, :1] - 1200) / 260, 0, 1) ** 1.3 * 0.62 * fade
+    g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.62 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
     img = img * (1 - g[..., None])
-    hk = ease((t - S[i] + 0.05) / 0.35) * fade
+    hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
+    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     for k, m in enumerate(words):
         wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
-        a = ease((t - wt) / 0.28) * fade
+        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
     shk = sh * max(vis.max(), hk * 0.5)
@@ -493,7 +527,32 @@ def type_layer(img, i, t, fade=1.0):
     hv = hm * hk; img = img * (1 - hv[..., None]) + hv[..., None] * gold
     mv = mk * hk; img = img * (1 - mv[..., None]) + mv[..., None] * gold
     ea = em[..., 3:4] / 255 * hk
-    return img * (1 - ea) + em[..., :3] * ea
+    img = img * (1 - ea) + em[..., :3] * ea
+    if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
+        nm, k1 = _namecard(i)
+        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
+        if a > 0:
+            img = img * (1 - 0.6 * k1[..., None] * a)
+            img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
+    return img
+
+
+NAMECARDS = {0: ('KWAKU ANANSI', 'the spider who owned every story'), 5: ('NTIKUMA', 'his son')}
+_nc = {}
+
+
+def _namecard(i):
+    if i not in _nc:
+        big, small = NAMECARDS[i]
+        im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
+        f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 32)
+        y1 = 1080
+        ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
+        for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
+        tw2 = dr.textlength(small, font=f2); dr.text(((W - tw2) / 2, y1 + 64), small, font=f2, fill=255)
+        nm = np.array(im, np.float32) / 255
+        _nc[i] = (nm, cv2.GaussianBlur(nm, (0, 0), 9) * 1.6)
+    return _nc[i]
 
 
 # ------------------------------------------------------------------ end card
@@ -534,8 +593,11 @@ _GOLD = np.array([0.42, 0.78, 1.0], np.float32)
 _grain = np.stack([cv2.GaussianBlur(g, (0, 0), 0.9) * 2.2 for g in np.random.default_rng(11).normal(0, 1, (8, H // 3, W // 3)).astype(np.float32)])
 
 
+_EDGE = (1 - np.clip((YY[:, :1] - 1500) / 260, 0, 1) ** 1.1 * 0.97)[..., None]     # v2.1: the plate's bottom edge sinks to black
+
+
 def lens(img, t):
-    x = np.clip(img, 0, 255)
+    x = np.clip(img, 0, 255) * _EDGE
     sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     hsv = cv2.cvtColor(sm.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     v = hsv[..., 2] / 255.0; sat = hsv[..., 1] / 255.0
@@ -588,8 +650,8 @@ def join(P, i, img, f, out):
         if out:
             cam, _, _ = cam_for(0, 1.0); mx, my = cam.f(*A(*POT_MOUTH))
             M = cv2.getRotationMatrix2D((mx, my), 0, 1 + 0.35 * ease(f) ** 2); img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-            return img + ease(f) ** 2 * 230 * np.array([0.6, 0.88, 1.0], np.float32)
-        return img + (1 - ease(f)) ** 2 * 230 * np.array([0.6, 0.88, 1.0], np.float32)
+            return img + ease(f) ** 2 * 70 * np.array([0.6, 0.88, 1.0], np.float32)
+        return img + (1 - ease(f)) ** 2 * 70 * np.array([0.6, 0.88, 1.0], np.float32)
     if i == 1:                 # a breath, then the tilt up: from the secret to the tree
         return img * (1 - 0.85 * (ease(f) if out else 1 - ease(f)))
     if i in (2, 6):            # a whip up the trunk / up the son's line of light
@@ -608,8 +670,8 @@ def join(P, i, img, f, out):
         k = math.sin(math.pi * g)
         return cv2.GaussianBlur(img, (0, 0), 1 + 9 * k) * (1 - 0.15 * k)
     if i == 8:                 # the burst of light settles into the dawn
-        if out: return img + ease(f) * 160 * np.array([0.65, 0.88, 1.0], np.float32)
-        return img + (1 - ease(f)) * 160 * np.array([0.65, 0.88, 1.0], np.float32)
+        if out: return img + ease(f) * 60 * np.array([0.65, 0.88, 1.0], np.float32)
+        return img + (1 - ease(f)) * 60 * np.array([0.65, 0.88, 1.0], np.float32)
     return img
 
 
@@ -632,6 +694,15 @@ def _frame_at(P, t):
 
 
 def end_frame(P, t):
+    tout = 1 - ease((t - (TOTAL - 0.85)) / 0.25)                    # the last line leaves before the pictures cross
+    last = type_layer(slide_frame(P, NS - 1, 1.0 + (t - ENDC) / D[NS - 1]), NS - 1, t, fade=tout)
+    back = ease((t - (TOTAL - 0.6)) / 0.45)
+    if back <= 0: return last
+    first = type_layer(slide_frame(P, 0, 0.0), 0, 0.0)                    # exactly frame one (its line is still at zero alpha there)
+    return last * (1 - back) + first * back
+
+
+def end_frame_v4(P, t):
     f = (t - ENDC) / (TOTAL - ENDC)
     card = end_card(min(1.0, f / 0.62))
     if f < 0.14:
@@ -642,7 +713,7 @@ def end_frame(P, t):
         return flood * (1 - k) + card * k
     back = (t - (TOTAL - 0.7)) / 0.7
     if back > 0:
-        first = slide_frame(P, 0, 0.0)
+        first = type_layer(slide_frame(P, 0, 0.0), 0, 0.0)
         first = type_layer(first, 0, 0.0, fade=1.0)     # exactly frame one, so the loop is seamless
         return card * (1 - ease(back)) + first * ease(back)
     return card
