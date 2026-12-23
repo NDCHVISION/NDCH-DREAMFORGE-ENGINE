@@ -15,16 +15,18 @@ def th(i,f):
     q0=round(w*-52/pi)*pi; t1=886
     if f<t1: return _herm(GO[i],q0,0,t1,w*(t1-900),w,f)
     return w*(f-900)
-BOLT=[(262,0),(299,1),(20,2),(486,3)]
-HITS=[(262,.9),(299,1.1)]+[(l,.20) for l in LOCK]+[(652,1.2)]
+STRIKE=(1,262,299)   # it opens on a hit
+BOLT=[(1,0),(262,0),(299,1),(486,3)]
+HITS=[(1,1.),(262,.9),(299,1.1)]+[(l,.20) for l in LOCK]+[(652,1.2)]
 BREAK=652
 SHOTS=[('A',-14,68),('B',68,158),('C',158,246),('D',246,330),('E',330,428),('F',428,524),('G',524,646),('H',646,686),('H',686,752),('I',752,812),('I',812,900)]
-CAPS=[(['Everything around you','is *turning.*'],0,86),(["You can't stop",'the *storm.*'],104,190),(['You can build','what *holds.*'],206,290),(['Let the rings','take the *hit.*'],304,378),(['The middle','does not *move.*'],398,506),(['Then, one by one,','they come into *line.*'],532,642,dict(y=1500)),(['Hold the','*center.*'],686,866,dict(y=1500))]
+CAPS=[(['Everything around you','is *turning.*'],0,84),(["You can't stop",'the *storm.*'],90,176),(['You can build','what *holds.*'],182,264),(['Let the rings','take the *hit.*'],270,362),(['The middle','does not *move.*'],394,470),(['Then, one by one,','they come into *line.*'],512,630,dict(y=1500)),(['Hold the','*center.*'],672,750,dict(y=1500))]   # quick into the storm, then room to breathe
 C0=np.array([0,0,CZ])
 def storm(f): return 1-.86*ss(BREAK,BREAK+60,f)+.86*ss(800,880,f)
 def camera(f):
+    if f>=886: return camera(f-900)   # the push has already become the opening shot
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,9); e=.5*t+.5*ss(0,1,t); k=kicks(f,HITS,7)*.09
-    if s=='A': g=(f+14)/82; g=.6*g+.4*ss(0,1,g); return C(C0+cr([(1.2,-9.0,-3.4),(.6,-6.3,-1.9),(-.7,-4.6,.1)],g)+w*.05,C0+np.array([.1,0,-.55*(1-g)-.35]),24,.22-.34*g)
+    if s=='A': g=(f+14)/82; g=.6*g+.4*ss(0,1,g); return C(C0+cr([(1.2,-9.0,-3.4),(.6,-6.3,-1.9),(-.7,-4.6,.1)],g)+w*.05+k*1.3,C0+np.array([.1,0,-.55*(1-g)-.35]),24,.22-.34*g)
     if s=='B': return C(cr([(-15,-28,1.7),(-9,-30,2.6),(-3,-31,4.0)],e)+w*.10+k,C0+cr([(0,0,-.6),(0,0,-.9),(0,0,-1.4)],e),29,.06-.08*e)
     if s=='C': an=-.95+1.0*e; R=7.6-.7*e; p=C0+np.array([R*sin(an),-R*cos(an),2.7-2.4*e]); return C(p+w*.03,C0+np.array([0,0,-.45]),27,-.10+.14*e,float(R),2.0)   # inside the rings, the mark held dead centre
     if s=='D': return C(cr([(9.5,-16,3.6),(6.4,-17.5,4.4),(3.4,-18.6,5.6)],e)+w*.08+k,C0+(0,0,.8-1.2*e),30,-.10+.1*e+k[0]*.1)
@@ -34,7 +36,7 @@ def camera(f):
     if a==686: return C(C0+cr([(-11.5,-8.6,-6.2),(-10.0,-9.6,-5.4),(-8.2,-10.6,-4.4)],e)+w*.05,C0+cr([(.9,0,1.5),(.7,0,1.0),(.5,0,.5)],e),27,.10-.08*e)   # low beside the plinth, the locked rings overhead
     if s=='H': t=(f-646)/106; e=1-(1-t)**2.2; return C(C0+cr([(0,-19.5,-.3),(2.5,-27,-3.2),(4.5,-33,-5.0)],e)+w*.06+k,C0+cr([(0,0,-1.6),(0,2,.4),(0,4,1.4)],e),32-3*e,k[0]*.2)
     if a==752: return C(C0+cr([(-1.7,-7.4,.6),(-.7,-6.9,.2),(.4,-6.3,-.3)],e)+w*.03,C0+np.array([0,0,-.35]),28,.05-.08*e)
-    t=(f-752)/148; u=ss(.42,1.0,t); c0=camera(-14); p=C0+np.array([-5.0+4.6*t,-24.5+2*t,-2.6]); q=C0+np.array([0,0,-1.9]); return C(p*(1-u)+c0['p']*u+w*.05*(1-u),q*(1-u)+c0['t']*u,31-7*u,c0['roll']*u)
+    t=(f-752)/148; u=ss(.42,134/148,t); c0=camera(-14); p=C0+np.array([-5.0+4.6*t,-24.5+2*t,-2.6]); q=C0+np.array([0,0,-1.9]); return C(p*(1-u)+c0['p']*u+w*.05*(1-u),q*(1-u)+c0['t']*u,31-7*u,c0['roll']*u)
 _r=np.random.default_rng(31); NK=230
 RK=[dict(r=float(_r.uniform(11,20) if i<60 else _r.uniform(18,62)),h=float(_r.uniform(.2,1)**1.2*30),a=float(_r.uniform(0,2*pi)),s=float(_r.gamma(2.0,.30)+.12),sp=float(_r.uniform(.8,1.25)),ax=_r.normal(size=3),w=float(_r.uniform(.03,.14)),v=int(_r.integers(0,6)),b=float(_r.uniform(0,6.28))) for i in range(NK)]
 _om=np.cumsum(np.r_[0,[storm(f)*.021 for f in range(-40,930)]])
@@ -112,12 +114,12 @@ def build(K):
     K.area('key',(-9,-14,17),C0,5,2700,(1,.77,.50),9); K.area('rim',(12,11,14),C0,6,2600,(.62,.80,1.),12); K.area('front',(8,-20,6),C0,4,650,(1,.70,.42),14); K.TOP=K.area('eye',(0,0,46),(0,0,0),16,5000,(.75,.88,1.),glossy=False); K.CR=K.point('cr',C0+(0,-1.1,-.2),90,(1,.62,.28),.4); K.FLS=K.point('fl',(-10,8,24),0,(.70,.82,1.),1.)
 def boltv(f,k): d=f-k; return 0. if d<0 or d>9 else (1.,.55,.05,.85,.5,.3,.15,.08,.04,.02)[int(d)]
 def pose(K,f):
-    for (k,n) in BOLT:
-        v=boltv(f,k)
+    for n in range(4):
+        v=max([boltv(f,k) for k,m in BOLT if m==n] or [0])
         for o in K.BL[n]: o.hide_render=v<.25
     s_=shot(SHOTS,f)[0]; fl=sum(boltv(f,k) for k,_ in BOLT); K.setv('bolt',min(fl,1)*.55); K.setv('spin',-swirl(f)*.34); op=ss(BREAK,BREAK+70,f)*(1-ss(806,884,f)); K.setv('open',op); K.TOP.data.energy=5000+15000*op; K.TOP.data.color=tuple(lerp((.75,.88,1.),(1.,.78,.50),op)); K.FLS.data.energy=26000*fl; K.CR.data.energy=(170 if s_ in 'CF' else 90)+210*op
     for i,o in enumerate(K.RG):
-        lk=(1-exp(-max(0,f-LOCK[i])/5.)) if f>=LOCK[i] else 0; lk*=(.40+.75*exp(-max(0,f-LOCK[i])/22.))*(1-ss(GO[i]-6,GO[i]+30,f)); h=.8*max((exp(-(f-k)/10.) for k in (262,299) if f>=k),default=0)*(i<2); o.color=(min(1,lk+h),RR[i],0,1)
+        lk=(1-exp(-max(0,f-LOCK[i])/5.)) if f>=LOCK[i] else 0; lk*=(.40+.75*exp(-max(0,f-LOCK[i])/22.))*(1-ss(GO[i]-6,GO[i]+30,f)); h=.8*max((exp(-(f-k)/10.) for k in STRIKE if f>=k),default=0)*(i<2); o.color=(min(1,lk+h),RR[i],0,1)
 _q=np.random.default_rng(8); ND=11000; DR=10+_q.uniform(0,1,ND)**1.3*46; DA=_q.uniform(0,2*pi,ND); DH=_q.uniform(0,1,ND)**1.5*34; DS=_q.uniform(.8,1.3,ND); DB=_q.uniform(0,1,ND)
 def cyc(f): a=DA+swirl(f)*DS*(15/DR)**.62*1.5; return np.stack([DR*np.cos(a),DR*np.sin(a)+2,DH+.6*np.sin(a*3+DB*6)],1)
 def look(f,x):
@@ -131,11 +133,9 @@ def air(f,x):
     if op>.02 and s in 'HI':
         x.shaft((0,3,62),(0,-.05,-1),62,5,12,np.array([.17,.105,.055])*op,.45); x.shaft((-13,16,60),(.14,-.12,-1),60,1.5,5,np.array([.17,.11,.06])*op,.4); x.shaft((15,22,60),(-.10,-.14,-1),60,1.2,4.6,np.array([.15,.10,.055])*op,.4)
     p,p0=cyc(f),cyc(f-1); x.dust(p,p0,np.outer((.15+DB**4*1.3),lerp((.55,.66,.74),(1.,.66,.34),max(op,.25)))*(.55+.8*fl),.018*(.5+DB)*(1+.0*DR),foc=foc or 22,ap=.03 if foc else 0,bias=.2,mind=.8)
-    for k in (262,299):   # what the strike throws off the ring
+    for k in STRIKE:   # what the strike throws off the ring
         d=(f-k)/30
         if 0<=d<1.1:
-            q=np.random.default_rng(k); n=1500; o=C0+np.array([-4.6,0,3.9]) if k==262 else C0+np.array([3.0,-.5,5.3]); v=q.normal(size=(n,3))*[3.2,3.2,2.6]*q.gamma(2,.6,(n,1))+[0,-1.5,2.]; pp=lambda u:o+v*(1-np.exp(-1.6*u))/1.6+np.array([0,0,-4.6])*u*u; L=.25+.8*q.random(n); m=d<L; x.dust(pp(d)[m],pp(max(d-1/30,0))[m],np.outer((1-d/L[m])*1.8,[1.,.52,.18]),np.full(m.sum(),.020),foc=foc or 18,bias=.1)
+            q=np.random.default_rng(k); n=1500; o=C0+np.array([-4.6,0,3.9]) if k!=299 else C0+np.array([3.0,-.5,5.3]); v=q.normal(size=(n,3))*[3.2,3.2,2.6]*q.gamma(2,.6,(n,1))+[0,-1.5,2.]; pp=lambda u:o+v*(1-np.exp(-1.6*u))/1.6+np.array([0,0,-4.6])*u*u; L=.25+.8*q.random(n); m=d<L; x.dust(pp(d)[m],pp(max(d-1/30,0))[m],np.outer((1-d/L[m])*1.8,[1.,.52,.18]),np.full(m.sum(),.020),foc=foc or 18,bias=.1)
     if BREAK<=f<BREAK+70:   # the wave that clears the air
         d=(f-BREAK)/30; q=np.random.default_rng(5); n=9000; a=q.uniform(0,2*pi,n); r=lambda u:(3+34*(1-np.exp(-.95*u)))*(1+.10*q2); q2=q.normal(size=n); h=q.normal(size=n)*.4; fp=lambda u:np.stack([np.cos(a)*r(u),h*(1+u),np.sin(a)*r(u)+CZ],1); m=fp(d)[:,2]>.2; x.dust(fp(d)[m],fp(max(d-1/30,0))[m],np.outer((.3+.9*q.random(n)[m])*exp(-d*1.15),[1.,.60,.24])*1.6,np.full(m.sum(),.030),bias=.2)
-CAPEND=[86, 190, 290, 396, 506, 642, 759]  # a caption never clears before the voice does, and does not hang long after it
-CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]
