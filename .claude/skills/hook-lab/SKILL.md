@@ -25,6 +25,8 @@ Run on the plan (seed / `pacing_map`) and again on the render. An opening ships 
 7. **It is about the viewer's life**, a moment they have lived or a plain claim, never the creator's story or an announcement (universal viewer rule).
 8. **No abstract-only opening.** A gradient, tunnel, starfield or fog with nothing happening in it is the most common flop frame. Atmosphere is fine once a subject acts inside it.
 
+**Guess test (after the 8 checks).** Show only the first line and frame to someone or some model that has not seen the plan, and ask what it is about. Half a guess is right. No guess: add one piece of context. Certain: hold something back. A number in a hook must be real and ours.
+
 Report it like this:
 
 ```

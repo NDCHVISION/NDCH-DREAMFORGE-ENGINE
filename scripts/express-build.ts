@@ -46,7 +46,7 @@ import { checkUniversalViewer } from '../lib/universal-viewer.ts';
 import { CAPTION_LAW_FROM, captionColourProblems } from '../lib/caption-law.ts';
 import { cameraProblems, directionProblems, postingNumberProblems } from '../lib/production-rules.ts';
 import { directingProblems, type DirectedReel } from '../lib/directing.ts';
-import { preflightProblems } from '../lib/gemini-preflight.ts';
+import { preflightProblems, viewerProblems } from '../lib/gemini-preflight.ts';
 import { isStoryShape, recentShapes, shapeRotationProblems, storyShapeProblems, type ShapeHistoryEntry } from '../lib/story-shapes.ts';
 import { END_RULE_FROM, END_TAIL_SECS, resolveEndTail } from '../lib/end-tail.ts';
 import { resolveLoopAudio, resolveLoopSeamWaiver } from '../lib/loop-seam.ts';
@@ -694,6 +694,9 @@ export function buildOne(seedPath: string): string {
   const directed = (JSON.parse(readFileSync(join(ROOT, 'config', 'directing', 'history.json'), 'utf8')) as { reels: DirectedReel[] }).reels;
   const directing = directingProblems(seed as unknown as Parameters<typeof directingProblems>[0], directed);
   if (directing.length) throw new Error(`${seedPath}: ${directing.join('; ')}`);
+  // Rule 42: the feeling, the want and the stake are written before the plan is reviewed.
+  const viewer = viewerProblems(seed as unknown as Parameters<typeof viewerProblems>[0]);
+  if (viewer.length) throw new Error(`${seedPath}: ${viewer.join('; ')}`);
   // Rule 42: Gemini passes the plan (concept, then stills board) before clips are made, from engine 044 on.
   const preflight = preflightProblems(seed as unknown as Parameters<typeof preflightProblems>[0], (p) => existsSync(join(ROOT, p)));
   if (preflight.length) throw new Error(`${seedPath}: plan review: ${preflight.join('; ')}`);

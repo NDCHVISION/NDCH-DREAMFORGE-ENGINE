@@ -9,6 +9,20 @@ finished clip is not.
 | 2. Board | Approved stills as a timed animatic | Weak frames, a person who changes between shots, dull order | A new still |
 | 3. Finished file | The exact upload (rules 36, 37) | Glitches, sound, captions | A pickup or a re-render |
 
+## Before the first round
+
+Write these in the seed. `review:plan` will not run without them (engine 044 on):
+
+```json
+"viewer": {
+  "feel":  "the one thing a stranger should feel, e.g. defiance",
+  "want":  "what the figure on screen wants, in one line",
+  "stake": "what they lose if they fail"
+}
+```
+
+They are for us and the reviewer. They never go on screen or in a caption.
+
 ## Run it
 
 ```bash
@@ -23,10 +37,15 @@ writes to `output/`. Save the reply as `reviews/<SLUG>/plan-<stage>-round-<N>.md
 
 ```json
 "gemini_preflight": {
-  "concept": { "score": 9.2, "round": 2, "open_blockers": 0, "report": "reviews/038_X/plan-concept-round-2.md" },
-  "board":   { "score": 9.0, "round": 1, "open_blockers": 0, "report": "reviews/038_X/plan-board-round-1.md" }
+  "concept": { "score": 9.2, "round": 2, "open_blockers": 0, "plan_sha256": "<printed by review:plan>", "report": "reviews/038_X/plan-concept-round-2.md" },
+  "board":   { "score": 9.0, "round": 1, "open_blockers": 0, "plan_sha256": "<printed by review:plan>", "report": "reviews/038_X/plan-board-round-1.md" }
 }
 ```
+
+`plan_sha256` ties the pass to the version Gemini read (idea, person, lines, pictures, timing, transitions,
+directing, viewer). Change any of those later and the build stops: run the stage again, or, for a small fix Gemini
+asked for, add `"changed_since": "what changed and why it is safe"` to that stage. It does not cover the still
+images themselves, so a swapped still needs the board stage again.
 
 The build refuses a reel from engine 044 on without both. If the owner lets one through, write why in
 `gemini_preflight_waiver`.
