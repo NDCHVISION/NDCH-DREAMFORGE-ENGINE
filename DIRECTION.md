@@ -240,6 +240,17 @@ its plan. Enforced in `lib/story-shapes.ts`, checked by `scripts/express-build.t
    The back-reading of 023 to 036 found 10 of 14 were man_in_hole, so 037 may not be one.
 5. **Start in the viewer's life, end above the hook.** Dark-ending shapes give `dark_end_reason`.
 
+Added 2026-12-23, binding from engine 044 (posted 038):
+
+6. **Name the obstacle.** `obstacle` says what stands between the figure and what they want. It has to be
+   something the camera can see.
+7. **Turn once, in one instant.** `turn_moment` names the segment and the moment something changes. The other
+   shots exist to set it up or pay it off. It is the viewer's kind of moment, never the creator's story.
+8. **Let the viewer know first (optional).** `viewer_knows_first` shows a danger before the figure meets it, to
+   hold a valley. Use it when the story has a danger, never as a formula.
+9. **Cut what the picture already says.** Before the script goes to Gemini, run the iceberg cut
+   (`.claude/skills/hook-lab/` section 12). Rule 38 still wins: a cold viewer must be able to follow.
+
 Run `npm run story:shapes` to see every reel's shape and which shapes are open next.
 
 ## Rule 40: a second check on everything that ships

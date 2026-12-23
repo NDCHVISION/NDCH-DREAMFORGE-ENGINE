@@ -52,6 +52,8 @@ For each reel, write three openings that pull different levers, not one line rew
 - **Count up front:** when the argument has parts, the first line names how many and when they are needed ("On your worst day, remember these three things."). The count must be the real number of beats in the reel. Seen in 3 outliers across 3 channels in the same scan.
 - **Strike:** open on a physical hit already landing: a hammer on a glowing billet, a match flaring, a stick on a wet snare (free, coded: `cpp-3d-styles` #7, #78, #571).
 
+- **Danger seen first:** the viewer sees what the figure has not (the rope fraying behind him). The strike still opens the reel; the danger holds the valley after it (`viewer_knows_first`, rule 39).
+
 For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
 
 ## 3. A/B pair for Trial Reels
@@ -156,3 +158,14 @@ The written half of the polish check. `npm run copy:lint` reads every draft post
 Finish this sentence for the post: *someone sends this to ___ because ___.* Name a person, not an audience ("his brother who quit the gym in March", not "people who need motivation"). If it can't be finished, the post is only quotable; rewrite the opening line or the caption's first line until it can. Shares and sends weigh far more than likes on X, Instagram and TikTok (GROWTH_PLAYBOOK "Made to be sent"). Same voice rules as section 9: the viewer's moment, never the creator's story.
 
 Source: Max Levoshin's X Article (Dec 2026), see `docs/X_PLAYBOOK.md`.
+
+## 12. Iceberg cut (every script, before it goes to Gemini)
+
+If the picture already says it, the voice doesn't. From DIRECTION.md rule 39, point 9.
+
+1. Put each spoken line beside its shot's `visual`.
+2. Mark every line that only describes the shot, and every line that explains what the viewer should feel or learn.
+3. Cut it, or replace it with what the picture can't show: the thought, the cost, the time that passed.
+4. Read what is left to someone who has never seen the series. If they can't follow it, put back the plainest line. Rule 38 (cold viewer) wins over a clever gap.
+
+e.g. over a man laying planks across a chasm: "He builds the bridge one plank at a time" repeats the shot. "Nobody is waiting on the other side" doesn't.

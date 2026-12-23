@@ -145,6 +145,66 @@ export function storyShapeProblems(seed: {
   return problems;
 }
 
+/** From engine 044 (posted 038): 043 MAYBE was planned before these fields. */
+export const STORY_CRAFT_FROM = 44;
+
+export interface StoryCraft {
+  /** Sorkin: what stands between the figure and what they want (rule 42's viewer.want). */
+  obstacle?: unknown;
+  /** Dicks: the one instant something changes, and the segment it happens in. */
+  turn_moment?: unknown;
+  /** Hitchcock, optional: a danger the viewer sees in one segment and the figure meets in a later one. */
+  viewer_knows_first?: unknown;
+}
+
+export function storyCraftApplies(reelId: string): boolean {
+  const m = reelId.match(/^NDCH_(\d+)/);
+  return m !== null && Number(m[1]) >= STORY_CRAFT_FROM;
+}
+
+const filled = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
+const segmentIndex = (v: unknown): number => (BEAT_SEGMENTS as readonly unknown[]).indexOf(v);
+const fields = (v: unknown): Record<string, unknown> => (v && typeof v === 'object' ? (v as Record<string, unknown>) : {});
+
+/** Rule 39, points 6 to 8: the obstacle, the turn, and (only if used) the danger seen first. */
+export function storyCraftProblems(seed: StoryCraft & { reel_id: string; beat_map?: unknown }): string[] {
+  if (!storyCraftApplies(seed.reel_id)) return [];
+  const problems: string[] = [];
+  if (!filled(seed.obstacle)) problems.push('obstacle is required: what stands between the figure and what they want');
+
+  const turn = fields(seed.turn_moment);
+  if (!filled(turn.moment) || segmentIndex(turn.segment) < 1) {
+    problems.push(`turn_moment is required: { segment, moment }, the one instant something changes, in ${BEAT_SEGMENTS.slice(1).join(', ')} (never the hook)`);
+  } else {
+    const reframe = BEAT_SEGMENTS.find((id) => fields(fields(seed.beat_map)[id]).reframe === true);
+    if (reframe && reframe !== turn.segment) problems.push(`turn_moment is in ${String(turn.segment)} but beat_map marks the reframe in ${reframe}: a reel turns once`);
+  }
+
+  if (seed.viewer_knows_first !== undefined) {
+    const k = fields(seed.viewer_knows_first);
+    const shown = segmentIndex(k.shown_in);
+    const lands = segmentIndex(k.lands_in);
+    if (!filled(k.danger) || shown < 0 || lands < 0) problems.push('viewer_knows_first needs danger, shown_in and lands_in (segment names), or leave it out');
+    else if (lands <= shown) problems.push('viewer_knows_first: the danger lands in a later segment than the one that shows it, or it is a surprise, not suspense');
+  }
+  return problems;
+}
+
+/** The same fields as lines for the Gemini plan review (rule 42), with the iceberg question. */
+export function storyCraftNotes(seed: StoryCraft & { reel_id: string }): string {
+  if (!storyCraftApplies(seed.reel_id)) return '';
+  const turn = fields(seed.turn_moment);
+  const k = fields(seed.viewer_knows_first);
+  return [
+    '',
+    '',
+    `WHAT STANDS IN THE WAY: ${filled(seed.obstacle) ? seed.obstacle : 'not written yet; propose one'}`,
+    `THE INSTANT IT TURNS: ${filled(turn.moment) ? `${turn.moment} (${String(turn.segment)})` : 'not written yet; propose one'}`,
+    ...(filled(k.danger) ? [`DANGER THE VIEWER SEES FIRST: ${k.danger} (shown in ${String(k.shown_in)}, lands in ${String(k.lands_in)})`] : []),
+    'Under STORY, also say: is the obstacle visible on screen, is the turn one clear instant, and which spoken lines only repeat what the picture already shows (quote each one to cut).',
+  ].join('\n');
+}
+
 /**
  * Rule 39, rotation. `recent` is the shapes of the reels posted just before this one,
  * most recent first. The same shape twice in a row reads as the same reel; and no shape
