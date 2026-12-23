@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,72,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,4,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:02.26,0:00:03.46,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}You didn't.
+Dialogue: 1,0:00:02.26,0:00:03.46,Reel,,0,0,0,,{\blur2}You didn't.
+Dialogue: 0,0:00:08.33,0:00:09.53,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}leaning on the next.
+Dialogue: 1,0:00:08.33,0:00:09.53,Reel,,0,0,0,,{\blur2}leaning on the next.
+Dialogue: 0,0:00:09.88,0:00:11.25,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}That isn't certainty.
+Dialogue: 1,0:00:09.88,0:00:11.25,Reel,,0,0,0,,{\blur2}That isn't certainty.
+Dialogue: 0,0:00:15.01,0:00:16.21,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Watch the sea.
+Dialogue: 1,0:00:15.01,0:00:16.21,Reel,,0,0,0,,{\blur2}Watch the sea.
+Dialogue: 0,0:00:16.58,0:00:17.84,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}A wave that hits
+Dialogue: 1,0:00:16.58,0:00:17.84,Reel,,0,0,0,,{\blur2}A wave that hits
+Dialogue: 0,0:00:17.88,0:00:19.80,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}what holds doesn't win.
+Dialogue: 1,0:00:17.88,0:00:19.80,Reel,,0,0,0,,{\blur2}what holds doesn't win.
+Dialogue: 0,0:00:20.75,0:00:22.05,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}It turns around and
+Dialogue: 1,0:00:20.75,0:00:22.05,Reel,,0,0,0,,{\blur2}It turns around and
+Dialogue: 0,0:00:22.13,0:00:23.65,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}breaks the wave behind it.
+Dialogue: 1,0:00:22.13,0:00:23.65,Reel,,0,0,0,,{\blur2}breaks the wave behind it.
+Dialogue: 0,0:00:28.92,0:00:30.32,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Truth needs no one.
+Dialogue: 1,0:00:28.92,0:00:30.32,Reel,,0,0,0,,{\blur2}Truth needs no one.
+Dialogue: 0,0:00:33.58,0:00:35.36,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}and the force comes home.
+Dialogue: 1,0:00:33.58,0:00:35.36,Reel,,0,0,0,,{\blur2}and the force comes {\1c&H6AC4E9&}home.
+Dialogue: 0,0:00:39.03,0:00:40.23,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}So hold.
+Dialogue: 1,0:00:39.03,0:00:40.23,Reel,,0,0,0,,{\blur2}So hold.
+Dialogue: 0,0:00:40.60,0:00:41.80,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Don't strike back.
+Dialogue: 1,0:00:40.60,0:00:41.80,Reel,,0,0,0,,{\blur2}Don't strike back.
+Dialogue: 0,0:00:01.43,0:00:01.57,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}The whole room turned.
+Dialogue: 1,0:00:01.43,0:00:01.57,Reel,,0,0,0,,{\blur2}The whole room turned.

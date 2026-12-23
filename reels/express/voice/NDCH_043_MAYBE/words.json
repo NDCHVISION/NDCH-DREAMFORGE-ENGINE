@@ -2,131 +2,131 @@
  {
   "word": "A",
   "startSeconds": 0.0,
-  "endSeconds": 0.16
+  "endSeconds": 0.18
  },
  {
   "word": "farmer's",
-  "startSeconds": 0.16,
+  "startSeconds": 0.18,
   "endSeconds": 0.66
  },
  {
   "word": "only",
   "startSeconds": 0.66,
-  "endSeconds": 0.96
+  "endSeconds": 0.9
  },
  {
   "word": "horse",
-  "startSeconds": 0.96,
-  "endSeconds": 1.34
+  "startSeconds": 0.9,
+  "endSeconds": 1.36
  },
  {
   "word": "bolted",
-  "startSeconds": 1.34,
-  "endSeconds": 1.96
+  "startSeconds": 1.36,
+  "endSeconds": 1.98
  },
  {
   "word": "north.",
-  "startSeconds": 1.96,
+  "startSeconds": 1.98,
   "endSeconds": 2.67
  },
  {
   "word": "The",
-  "startSeconds": 2.82,
-  "endSeconds": 3.0
+  "startSeconds": 2.96,
+  "endSeconds": 2.98
  },
  {
   "word": "village",
-  "startSeconds": 3.0,
-  "endSeconds": 3.18
+  "startSeconds": 2.98,
+  "endSeconds": 3.22
  },
  {
   "word": "said:",
-  "startSeconds": 3.18,
+  "startSeconds": 3.22,
   "endSeconds": 3.64
  },
  {
   "word": "bad",
-  "startSeconds": 3.64,
-  "endSeconds": 4.3
+  "startSeconds": 4.06,
+  "endSeconds": 4.32
  },
  {
   "word": "luck.",
-  "startSeconds": 4.3,
+  "startSeconds": 4.32,
   "endSeconds": 4.93
  },
  {
   "word": "The",
-  "startSeconds": 5.08,
-  "endSeconds": 5.28
+  "startSeconds": 5.18,
+  "endSeconds": 5.26
  },
  {
   "word": "farmer",
-  "startSeconds": 5.28,
+  "startSeconds": 5.26,
   "endSeconds": 5.5
  },
  {
   "word": "said:",
   "startSeconds": 5.5,
-  "endSeconds": 5.9
+  "endSeconds": 5.92
  },
  {
   "word": "maybe.",
-  "startSeconds": 6.78,
+  "startSeconds": 7.44,
   "endSeconds": 8.42
  },
  {
   "word": "Months",
-  "startSeconds": 8.92,
-  "endSeconds": 9.14
+  "startSeconds": 8.8,
+  "endSeconds": 9.06
  },
  {
   "word": "later,",
-  "startSeconds": 9.14,
-  "endSeconds": 9.52
+  "startSeconds": 9.06,
+  "endSeconds": 9.44
  },
  {
   "word": "the",
-  "startSeconds": 9.88,
+  "startSeconds": 9.86,
   "endSeconds": 10.0
  },
  {
   "word": "horse",
   "startSeconds": 10.0,
-  "endSeconds": 10.18
+  "endSeconds": 10.2
  },
  {
   "word": "came",
-  "startSeconds": 10.18,
-  "endSeconds": 10.44
+  "startSeconds": 10.2,
+  "endSeconds": 10.46
  },
  {
   "word": "back",
-  "startSeconds": 10.44,
+  "startSeconds": 10.46,
   "endSeconds": 10.74
  },
  {
   "word": "leading",
   "startSeconds": 10.74,
-  "endSeconds": 11.04
+  "endSeconds": 11.08
  },
  {
   "word": "a",
-  "startSeconds": 11.04,
-  "endSeconds": 11.22
+  "startSeconds": 11.08,
+  "endSeconds": 11.24
  },
  {
   "word": "stallion",
-  "startSeconds": 11.22,
+  "startSeconds": 11.24,
   "endSeconds": 11.68
  },
  {
   "word": "from",
   "startSeconds": 11.68,
-  "endSeconds": 11.88
+  "endSeconds": 11.86
  },
  {
   "word": "the",
-  "startSeconds": 11.88,
+  "startSeconds": 11.86,
   "endSeconds": 12.02
  },
  {
@@ -136,327 +136,327 @@
  },
  {
   "word": "The",
-  "startSeconds": 12.58,
-  "endSeconds": 12.76
+  "startSeconds": 12.62,
+  "endSeconds": 12.74
  },
  {
   "word": "village",
-  "startSeconds": 12.76,
+  "startSeconds": 12.74,
   "endSeconds": 12.96
  },
  {
   "word": "said:",
   "startSeconds": 12.96,
-  "endSeconds": 13.36
+  "endSeconds": 13.38
  },
  {
   "word": "good",
-  "startSeconds": 13.66,
-  "endSeconds": 13.78
+  "startSeconds": 13.68,
+  "endSeconds": 13.76
  },
  {
   "word": "luck.",
-  "startSeconds": 13.78,
+  "startSeconds": 13.76,
   "endSeconds": 14.38
  },
  {
   "word": "The",
-  "startSeconds": 14.53,
-  "endSeconds": 14.73
+  "startSeconds": 14.6,
+  "endSeconds": 14.7
  },
  {
   "word": "farmer",
-  "startSeconds": 14.73,
-  "endSeconds": 14.95
+  "startSeconds": 14.7,
+  "endSeconds": 14.96
  },
  {
   "word": "said:",
-  "startSeconds": 14.95,
-  "endSeconds": 15.35
+  "startSeconds": 14.96,
+  "endSeconds": 15.38
  },
  {
   "word": "maybe.",
-  "startSeconds": 16.23,
+  "startSeconds": 17.26,
   "endSeconds": 17.87
  },
  {
   "word": "The",
-  "startSeconds": 18.37,
-  "endSeconds": 18.57
+  "startSeconds": 17.9,
+  "endSeconds": 18.54
  },
  {
   "word": "farmer's",
-  "startSeconds": 18.57,
-  "endSeconds": 19.13
+  "startSeconds": 18.54,
+  "endSeconds": 19.12
  },
  {
   "word": "son",
-  "startSeconds": 19.13,
-  "endSeconds": 19.45
+  "startSeconds": 19.12,
+  "endSeconds": 19.42
  },
  {
   "word": "rode",
-  "startSeconds": 19.45,
-  "endSeconds": 19.79
+  "startSeconds": 19.42,
+  "endSeconds": 19.78
  },
  {
   "word": "the",
-  "startSeconds": 19.79,
-  "endSeconds": 20.07
+  "startSeconds": 19.78,
+  "endSeconds": 20.06
  },
  {
   "word": "stallion,",
-  "startSeconds": 20.07,
-  "endSeconds": 20.63
+  "startSeconds": 20.06,
+  "endSeconds": 20.66
  },
  {
   "word": "fell,",
-  "startSeconds": 20.99,
-  "endSeconds": 21.27
+  "startSeconds": 20.96,
+  "endSeconds": 21.26
  },
  {
   "word": "and",
-  "startSeconds": 21.73,
-  "endSeconds": 21.97
+  "startSeconds": 21.92,
+  "endSeconds": 21.98
  },
  {
   "word": "broke",
-  "startSeconds": 21.97,
-  "endSeconds": 22.19
+  "startSeconds": 21.98,
+  "endSeconds": 22.2
  },
  {
   "word": "his",
-  "startSeconds": 22.19,
-  "endSeconds": 22.45
+  "startSeconds": 22.2,
+  "endSeconds": 22.48
  },
  {
   "word": "leg.",
-  "startSeconds": 22.45,
+  "startSeconds": 22.48,
   "endSeconds": 23.0
  },
  {
   "word": "Bad",
-  "startSeconds": 23.15,
-  "endSeconds": 23.45
+  "startSeconds": 23.16,
+  "endSeconds": 23.38
  },
  {
   "word": "luck.",
-  "startSeconds": 23.45,
+  "startSeconds": 23.38,
   "endSeconds": 24.01
  },
  {
   "word": "Maybe.",
-  "startSeconds": 24.16,
+  "startSeconds": 24.04,
   "endSeconds": 24.74
  },
  {
   "word": "But",
-  "startSeconds": 25.24,
-  "endSeconds": 25.42
+  "startSeconds": 25.08,
+  "endSeconds": 25.38
  },
  {
   "word": "war",
-  "startSeconds": 25.42,
-  "endSeconds": 25.74
+  "startSeconds": 25.38,
+  "endSeconds": 25.72
  },
  {
   "word": "came.",
-  "startSeconds": 25.74,
+  "startSeconds": 25.72,
   "endSeconds": 26.48
  },
  {
   "word": "Every",
-  "startSeconds": 26.63,
-  "endSeconds": 26.95
+  "startSeconds": 26.9,
+  "endSeconds": 26.92
  },
  {
   "word": "able",
-  "startSeconds": 26.95,
-  "endSeconds": 27.23
+  "startSeconds": 26.92,
+  "endSeconds": 27.24
  },
  {
   "word": "young",
-  "startSeconds": 27.23,
-  "endSeconds": 27.53
+  "startSeconds": 27.24,
+  "endSeconds": 27.54
  },
  {
   "word": "man",
-  "startSeconds": 27.53,
-  "endSeconds": 27.93
+  "startSeconds": 27.54,
+  "endSeconds": 27.92
  },
  {
   "word": "was",
-  "startSeconds": 27.93,
-  "endSeconds": 28.23
+  "startSeconds": 27.92,
+  "endSeconds": 28.22
  },
  {
   "word": "sent",
-  "startSeconds": 28.23,
-  "endSeconds": 28.49
+  "startSeconds": 28.22,
+  "endSeconds": 28.5
  },
  {
   "word": "to",
-  "startSeconds": 28.49,
-  "endSeconds": 28.69
+  "startSeconds": 28.5,
+  "endSeconds": 28.68
  },
  {
   "word": "fight,",
-  "startSeconds": 28.69,
-  "endSeconds": 28.95
+  "startSeconds": 28.68,
+  "endSeconds": 28.94
  },
  {
   "word": "and",
-  "startSeconds": 28.95,
-  "endSeconds": 29.55
+  "startSeconds": 29.38,
+  "endSeconds": 29.56
  },
  {
   "word": "nine",
-  "startSeconds": 29.55,
-  "endSeconds": 29.85
+  "startSeconds": 29.56,
+  "endSeconds": 29.88
  },
  {
   "word": "in",
-  "startSeconds": 29.85,
-  "endSeconds": 30.07
+  "startSeconds": 29.88,
+  "endSeconds": 30.06
  },
  {
   "word": "ten",
-  "startSeconds": 30.07,
-  "endSeconds": 30.39
+  "startSeconds": 30.06,
+  "endSeconds": 30.34
  },
  {
   "word": "never",
-  "startSeconds": 30.39,
-  "endSeconds": 30.93
+  "startSeconds": 30.34,
+  "endSeconds": 30.94
  },
  {
   "word": "came",
-  "startSeconds": 30.93,
-  "endSeconds": 31.21
+  "startSeconds": 30.94,
+  "endSeconds": 31.2
  },
  {
   "word": "back.",
-  "startSeconds": 31.21,
+  "startSeconds": 31.2,
   "endSeconds": 31.78
  },
  {
   "word": "The",
-  "startSeconds": 31.93,
-  "endSeconds": 32.13
+  "startSeconds": 32.04,
+  "endSeconds": 32.12
  },
  {
   "word": "farmer's",
-  "startSeconds": 32.13,
-  "endSeconds": 32.69
+  "startSeconds": 32.12,
+  "endSeconds": 32.68
  },
  {
   "word": "son,",
-  "startSeconds": 32.69,
-  "endSeconds": 32.99
+  "startSeconds": 32.68,
+  "endSeconds": 32.98
  },
  {
   "word": "with",
-  "startSeconds": 33.37,
-  "endSeconds": 33.81
+  "startSeconds": 33.48,
+  "endSeconds": 33.82
  },
  {
   "word": "his",
-  "startSeconds": 33.81,
-  "endSeconds": 33.95
+  "startSeconds": 33.82,
+  "endSeconds": 33.96
  },
  {
   "word": "broken",
-  "startSeconds": 33.95,
-  "endSeconds": 34.19
+  "startSeconds": 33.96,
+  "endSeconds": 34.2
  },
  {
   "word": "leg,",
-  "startSeconds": 34.19,
-  "endSeconds": 34.79
+  "startSeconds": 34.2,
+  "endSeconds": 34.7
  },
  {
   "word": "stayed",
-  "startSeconds": 35.01,
-  "endSeconds": 35.35
+  "startSeconds": 35.08,
+  "endSeconds": 35.36
  },
  {
   "word": "home.",
-  "startSeconds": 35.35,
+  "startSeconds": 35.36,
   "endSeconds": 36.04
  },
  {
   "word": "Don't",
-  "startSeconds": 36.54,
+  "startSeconds": 36.64,
   "endSeconds": 36.94
  },
  {
   "word": "name",
   "startSeconds": 36.94,
-  "endSeconds": 37.16
+  "endSeconds": 37.2
  },
  {
   "word": "it",
-  "startSeconds": 37.16,
-  "endSeconds": 37.36
+  "startSeconds": 37.2,
+  "endSeconds": 37.38
  },
  {
   "word": "yet.",
-  "startSeconds": 37.36,
+  "startSeconds": 37.38,
   "endSeconds": 37.92
  },
  {
   "word": "The",
-  "startSeconds": 38.07,
-  "endSeconds": 38.25
+  "startSeconds": 38.14,
+  "endSeconds": 38.24
  },
  {
   "word": "story",
-  "startSeconds": 38.25,
-  "endSeconds": 38.63
+  "startSeconds": 38.24,
+  "endSeconds": 38.6
  },
  {
   "word": "isn't",
-  "startSeconds": 38.63,
-  "endSeconds": 39.15
+  "startSeconds": 38.6,
+  "endSeconds": 39.08
  },
  {
   "word": "done.",
-  "startSeconds": 39.15,
+  "startSeconds": 39.08,
   "endSeconds": 39.58
  },
  {
   "word": "What",
-  "startSeconds": 39.73,
-  "endSeconds": 40.01
+  "startSeconds": 39.92,
+  "endSeconds": 40.0
  },
  {
   "word": "are",
-  "startSeconds": 40.01,
-  "endSeconds": 40.11
+  "startSeconds": 40.0,
+  "endSeconds": 40.1
  },
  {
   "word": "you",
-  "startSeconds": 40.11,
-  "endSeconds": 40.25
+  "startSeconds": 40.1,
+  "endSeconds": 40.26
  },
  {
   "word": "still",
-  "startSeconds": 40.25,
-  "endSeconds": 40.49
+  "startSeconds": 40.26,
+  "endSeconds": 40.48
  },
  {
   "word": "calling",
-  "startSeconds": 40.49,
-  "endSeconds": 40.95
+  "startSeconds": 40.48,
+  "endSeconds": 40.92
  },
  {
   "word": "a",
-  "startSeconds": 40.95,
-  "endSeconds": 41.41
+  "startSeconds": 40.92,
+  "endSeconds": 41.44
  },
  {
   "word": "loss...",
-  "startSeconds": 41.41,
+  "startSeconds": 41.44,
   "endSeconds": 41.97
  }
 ]

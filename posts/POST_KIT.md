@@ -53,23 +53,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 15, 8:00 AM CT | LinkedIn | 030 · RECEPTION | scheduled |
 | Thu, Dec 17, 7:00 AM CT | TikTok | ARTIFACT 003 · RESONANCE | draft |
 | Thu, Dec 17, 11:00 AM CT | Facebook | 029 · PRESENCE | scheduled |
-| Fri, Dec 18, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Dec 18, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Dec 18, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Dec 18, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Sun, Dec 20, 11:00 AM CT | YouTube | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
-| Mon, Dec 21, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Dec 21, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Dec 21, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Mon, Dec 21, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Tue, Dec 22, 7:00 AM CT | YouTube | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | Instagram | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | TikTok | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | Facebook | FREQ 005 · I PRIORITIZE MYSELF | draft |
-| Tue, Dec 22, 7:15 AM CT | undefined | FREQ 005 · I PRIORITIZE MYSELF | draft |
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Wed, Dec 23, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | draft |
 | Wed, Dec 23, 7:00 AM CT | Instagram | REALMS 002 · SOVEREIGN | draft |
@@ -80,10 +67,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
-| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
-| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
+| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | draft |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | draft |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
@@ -96,14 +83,18 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
+| Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | draft |
+| Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | draft |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Facebook | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
-| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
-| Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
 | Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
 | Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
@@ -113,26 +104,34 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
-| Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
+| Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
+| Fri, Jan 8, 7:00 AM CT | TikTok | FREQ 008 · MY VOICE MATTERS | draft |
+| Fri, Jan 8, 7:00 AM CT | Facebook | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 11:00 AM CT | YouTube | 037 · MAYBE | draft |
 | Fri, Jan 8, 1:00 PM CT | Instagram | 037 · MAYBE | draft |
 | Fri, Jan 8, 3:30 PM CT | TikTok | 037 · MAYBE | draft |
 | Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | TikTok | ARTIFACT 011 · THE RECALL S3 | draft |
-| Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 11, 7:00 AM CT | YouTube | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 11, 7:00 AM CT | Instagram | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
+| Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
 | Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
+| Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Fri, Jan 15, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Facebook | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
+| Mon, Jan 18, 7:00 AM CT | YouTube | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | draft |
 | Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | draft |
 | Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | draft |
@@ -2093,7 +2092,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 034_ANECHOIC_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2227,7 +2226,7 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: USE THE RE-CUT (2026-12-22): 035_BACKWASH_ndch_reel_v2.mp4, sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2687,13 +2686,13 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 002 | [MASTER MY FOCUS](#freq-002--master-my-focus) | posted | Tue, Dec 1, 7:00 AM CT | Shaolin Temple |
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
-| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | draft | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
-| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Dec 18, 7:00 AM CT | Panathenaic Stadium |
-| FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Dec 21, 7:00 AM CT | Brooklyn Bridge |
-| FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Mon, Dec 28, 7:00 AM CT | Lincoln Memorial |
-| FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 4, 7:00 AM CT | Golden Gate Bridge |
-| FREQ 010 | [I LOVE THE SKIN I'M IN](#freq-010--i-love-the-skin-i'm-in) | draft | Fri, Jan 8, 7:00 AM CT | Black Star Square |
-| FREQ 011 | [ALWAYS IN CONTROL](#freq-011--always-in-control) | draft | Mon, Jan 11, 7:00 AM CT | Johnson Space Center |
+| FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | posted | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
+| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Mon, Dec 28, 7:00 AM CT | Panathenaic Stadium |
+| FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Jan 4, 7:00 AM CT | Brooklyn Bridge |
+| FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Fri, Jan 8, 7:00 AM CT | Lincoln Memorial |
+| FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 11, 7:00 AM CT | Golden Gate Bridge |
+| FREQ 010 | [I LOVE THE SKIN I'M IN](#freq-010--i-love-the-skin-i'm-in) | draft | Fri, Jan 15, 7:00 AM CT | Black Star Square |
+| FREQ 011 | [ALWAYS IN CONTROL](#freq-011--always-in-control) | draft | Mon, Jan 18, 7:00 AM CT | Johnson Space Center |
 
 ## FREQ 001 · I LOVE MYSELF
 
@@ -3279,9 +3278,9 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 005 · I PRIORITIZE MYSELF
 
-Status: draft · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · undefined: Tue, Dec 22, 7:15 AM CT
+Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · undefined: Tue, Dec 22, 7:15 AM CT
 
-Note: Status stays draft only because the live YouTube, Instagram, Facebook and TikTok captions went out without the FREQ signature the kit requires of posted tracks; set it to posted once those captions are fixed here and live. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Still to upload to YouTube: hook Tue Dec 29, 12:00 PM; cut3m Tue Jan 5, 12:00 PM (cadence rule 2). Instagram dropped the location tag set in Meta; add it on the post. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
+Note: Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
@@ -3304,13 +3303,11 @@ FREQ 005 | I PRIORITIZE MYSELF 👑 #affirmations #selfworth
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I prioritize myself.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-005 | I PRIORITIZE MYSELF
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 005 · I Prioritize Myself
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3331,13 +3328,11 @@ Headphones on. What's one thing you're putting first for yourself this week? �
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I prioritize myself.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I prioritize myself.
 
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
 
@@ -3360,7 +3355,8 @@ What's one thing you're putting first for yourself this week? Say it here. 👑
 ```text
 FREQ 005| I PRIORITIZE MYSELF
 
-Putting yourself first is how you keep showing up for everyone else. Full track on YouTube: search NDCH FREQ 005. 🎧
+Today's frequency: I prioritize myself. Full track on YouTube: search NDCH FREQ 005.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #selfworth #dailyaffirmations
 ```
@@ -3382,13 +3378,11 @@ I PRIORITIZE MYSELF · NDCH FREQ 005
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I prioritize myself.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I prioritize myself.
 
 Putting yourself first is how you keep showing up for everyone else.
+
+🎧 Headphones on. Say it back.
 
 This is most of the track. Finish it on YouTube: search NDCH FREQ 005.
 
@@ -3413,7 +3407,7 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Status: draft · YouTube: Fri, Dec 18, 7:00 AM CT · Instagram: Fri, Dec 18, 7:00 AM CT · TikTok: Fri, Dec 18, 7:00 AM CT · Facebook: Fri, Dec 18, 7:00 AM CT
+Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:00 AM CT · TikTok: Mon, Dec 28, 7:00 AM CT · Facebook: Mon, Dec 28, 7:00 AM CT
 
 Note: Not released. Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, 119 BPM), Suno take 75396ca6. 3:14: a 14 s trim gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I WAKE UP|WITH PURPOSE. Calendar: freq/CALENDAR.md.
 
@@ -3438,13 +3432,11 @@ FREQ 006 | I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE 🌅 #affirmations #morn
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I wake up with purpose and finish with pride.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-006 | I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 Start the day on purpose. End it proud of what you did.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 006 · I Wake Up with Purpose and Finish with Pride
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3465,13 +3457,11 @@ Headphones on. What will you finish this week that you'll be proud of? 🌅
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I wake up with purpose and finish with pride.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I wake up with purpose and finish with pride.
 
 Start the day on purpose. End it proud of what you did.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 006
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
@@ -3492,7 +3482,8 @@ What will you finish this week that you'll be proud of? Say it here. 🌅
 ```text
 FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Start the day on purpose. End it proud of what you did. 🎧
+Today's frequency: I wake up with purpose and finish with pride.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations
 ```
@@ -3514,13 +3505,11 @@ I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE · NDCH FREQ 006
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I wake up with purpose and finish with pride.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I wake up with purpose and finish with pride.
 
 Start the day on purpose. End it proud of what you did.
+
+🎧 Headphones on. Say it back.
 
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -3543,7 +3532,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO
 
-Status: draft · YouTube: Mon, Dec 21, 7:00 AM CT · Instagram: Mon, Dec 21, 7:00 AM CT · TikTok: Mon, Dec 21, 7:00 AM CT · Facebook: Mon, Dec 21, 7:00 AM CT
+Status: draft · YouTube: Mon, Jan 4, 7:00 AM CT · Instagram: Mon, Jan 4, 7:00 AM CT · TikTok: Mon, Jan 4, 7:00 AM CT · Facebook: Mon, Jan 4, 7:00 AM CT
 
 Note: Not released. Song: I Follow Through on What I Commit To (3:30, Arabesque electronic, 124 BPM), Suno take 13eb52cb. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I FOLLOW|THROUGH. Calendar: freq/CALENDAR.md.
 
@@ -3568,13 +3557,11 @@ FREQ 007 | I FOLLOW THROUGH ON WHAT I COMMIT TO 🤝 #affirmations #discipline
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I follow through on what I commit to.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-007 | I FOLLOW THROUGH ON WHAT I COMMIT TO
 Say it, then do it. That's the whole promise.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 007 · I Follow Through on What I Commit To
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3595,13 +3582,11 @@ Headphones on. What's one promise to yourself you're keeping this week? 🤝
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I follow through on what I commit to.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I follow through on what I commit to.
 
 Say it, then do it. That's the whole promise.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 007
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
@@ -3622,7 +3607,8 @@ What's one promise to yourself you're keeping this week? Say it here. 🤝
 ```text
 FREQ 007| I FOLLOW THROUGH ON WHAT I COMMIT TO
 
-Say it, then do it. That's the whole promise. 🎧
+Today's frequency: I follow through on what I commit to.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #discipline #dailyaffirmations
 ```
@@ -3644,13 +3630,11 @@ I FOLLOW THROUGH ON WHAT I COMMIT TO · NDCH FREQ 007
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I follow through on what I commit to.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I follow through on what I commit to.
 
 Say it, then do it. That's the whole promise.
+
+🎧 Headphones on. Say it back.
 
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -3673,7 +3657,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 008 · MY VOICE MATTERS
 
-Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:00 AM CT · TikTok: Mon, Dec 28, 7:00 AM CT · Facebook: Mon, Dec 28, 7:00 AM CT
+Status: draft · YouTube: Fri, Jan 8, 7:00 AM CT · Instagram: Fri, Jan 8, 7:00 AM CT · TikTok: Fri, Jan 8, 7:00 AM CT · Facebook: Fri, Jan 8, 7:00 AM CT
 
 Note: Not released. Song: My Voice Matters, and I Use It with Confidence (3:32, hip-hop with soft house shimmer, 127 BPM), Suno take f5c14352. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines MY VOICE|MATTERS. Calendar: freq/CALENDAR.md.
 
@@ -3698,13 +3682,11 @@ FREQ 008 | MY VOICE MATTERS 🎤 #affirmations #confidence
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: My voice matters, and I use it with confidence.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-008 | MY VOICE MATTERS
 Say what you mean, clearly, and let it be heard.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 008 · My Voice Matters, and I Use It with Confidence
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3725,13 +3707,11 @@ Headphones on. Where will you speak up this week? 🎤
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-My voice matters, and I use it with confidence.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: My voice matters, and I use it with confidence.
 
 Say what you mean, clearly, and let it be heard.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 008
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
@@ -3752,7 +3732,8 @@ Where will you speak up this week? Say it here. 🎤
 ```text
 FREQ 008| MY VOICE MATTERS
 
-Say what you mean, clearly, and let it be heard. 🎧
+Today's frequency: My voice matters, and I use it with confidence.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #confidence #dailyaffirmations
 ```
@@ -3774,13 +3755,11 @@ MY VOICE MATTERS · NDCH FREQ 008
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-My voice matters, and I use it with confidence.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: My voice matters, and I use it with confidence.
 
 Say what you mean, clearly, and let it be heard.
+
+🎧 Headphones on. Say it back.
 
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -3803,7 +3782,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 009 · CONNECT WITH EASE
 
-Status: draft · YouTube: Mon, Jan 4, 7:00 AM CT · Instagram: Mon, Jan 4, 7:00 AM CT · TikTok: Mon, Jan 4, 7:00 AM CT · Facebook: Mon, Jan 4, 7:00 AM CT
+Status: draft · YouTube: Mon, Jan 11, 7:00 AM CT · Instagram: Mon, Jan 11, 7:00 AM CT · TikTok: Mon, Jan 11, 7:00 AM CT · Facebook: Mon, Jan 11, 7:00 AM CT
 
 Note: Not released. Song: Connect with Ease (3:34, deep house and hip-hop, 112 BPM), Suno take 4fe4e2af. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines CONNECT|WITH EASE. Calendar: freq/CALENDAR.md.
 
@@ -3828,13 +3807,11 @@ FREQ 009 | CONNECT WITH EASE 🌉 #affirmations #connection
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I connect with confidence and ease.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-009 | CONNECT WITH EASE
 Show up as yourself, and the right people meet you there.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 009 · Connect with Ease
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3855,13 +3832,11 @@ Headphones on. Who's one person you'll reach out to this week? 🌉
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I connect with confidence and ease.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I connect with confidence and ease.
 
 Show up as yourself, and the right people meet you there.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 009
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
@@ -3882,7 +3857,8 @@ Who's one person you'll reach out to this week? Say it here. 🌉
 ```text
 FREQ 009| CONNECT WITH EASE
 
-Show up as yourself, and the right people meet you there. 🎧
+Today's frequency: I connect with confidence and ease.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #connection #dailyaffirmations
 ```
@@ -3904,13 +3880,11 @@ CONNECT WITH EASE · NDCH FREQ 009
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I connect with confidence and ease.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I connect with confidence and ease.
 
 Show up as yourself, and the right people meet you there.
+
+🎧 Headphones on. Say it back.
 
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -3933,7 +3907,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 010 · I LOVE THE SKIN I'M IN
 
-Status: draft · YouTube: Fri, Jan 8, 7:00 AM CT · Instagram: Fri, Jan 8, 7:00 AM CT · TikTok: Fri, Jan 8, 7:00 AM CT · Facebook: Fri, Jan 8, 7:00 AM CT
+Status: draft · YouTube: Fri, Jan 15, 7:00 AM CT · Instagram: Fri, Jan 15, 7:00 AM CT · TikTok: Fri, Jan 15, 7:00 AM CT · Facebook: Fri, Jan 15, 7:00 AM CT
 
 Note: Not released. Song: I Love the Skin I'm In (3:31, Ghanaian highlife x warehouse techno), Suno take 22876c64. Over 3:00: the vertical cut needs --cut3m-start. Covers: make in ChatGPT from the FREQ 001 cover, lines I LOVE THE|SKIN I'M IN. Calendar: freq/CALENDAR.md.
 
@@ -3958,13 +3932,11 @@ FREQ 010 | I LOVE THE SKIN I'M IN ✨ #affirmations #selflove
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: I love the skin I'm in.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-010 | I LOVE THE SKIN I'M IN
 Look good in the light. Feel good in the dark.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 010 · I Love the Skin I'm In
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -3985,13 +3957,11 @@ Headphones on. What do you love about the skin you're in? ✨
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-I love the skin I'm in.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I love the skin I'm in.
 
 Look good in the light. Feel good in the dark.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 010
 Best with headphones: a 9 Hz binaural beat, one tone in each ear.
@@ -4012,7 +3982,8 @@ What do you love about the skin you're in? Say it here. ✨
 ```text
 FREQ 010| I LOVE THE SKIN I'M IN
 
-Look good in the light. Feel good in the dark. 🎧
+Today's frequency: I love the skin I'm in.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #blackhistorymonth #dailyaffirmations
 ```
@@ -4034,13 +4005,11 @@ I LOVE THE SKIN I'M IN · NDCH FREQ 010
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-I love the skin I'm in.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: I love the skin I'm in.
 
 Look good in the light. Feel good in the dark.
+
+🎧 Headphones on. Say it back.
 
 Set over a 9 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -4063,7 +4032,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 ## FREQ 011 · ALWAYS IN CONTROL
 
-Status: draft · YouTube: Mon, Jan 11, 7:00 AM CT · Instagram: Mon, Jan 11, 7:00 AM CT · TikTok: Mon, Jan 11, 7:00 AM CT · Facebook: Mon, Jan 11, 7:00 AM CT
+Status: draft · YouTube: Mon, Jan 18, 7:00 AM CT · Instagram: Mon, Jan 18, 7:00 AM CT · TikTok: Mon, Jan 18, 7:00 AM CT · Facebook: Mon, Jan 18, 7:00 AM CT
 
 Note: Not released. Song: Always In Control (3:58, dark electronic hip-hop), Suno take e03746ff. Nearly 4:00: the vertical cut needs --cut3m-start, and the Short should start on a hook. Covers: make in ChatGPT from the FREQ 001 cover, lines ALWAYS IN|CONTROL. Calendar: freq/CALENDAR.md. The take opens on "I've always been a billionaire"; captions and the Short leave that line out.
 
@@ -4088,13 +4057,11 @@ FREQ 011 | ALWAYS IN CONTROL 🕹️ #affirmations #discipline
 **Description**
 
 ```text
-🎧 Best with headphones.
+Today's frequency: Calm, calculating, and always in control.
 
-The reels change how you see.
-The frequencies change what you tell yourself.
-
-011 | ALWAYS IN CONTROL
 Steady hands, clear head, your call.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 011 · Always In Control
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so it needs headphones; phone speakers blend them.
@@ -4115,13 +4082,11 @@ Headphones on. What's fully in your hands this week? 🕹️
 **Caption**
 
 ```text
-🎧 Headphones on.
-
-Calm, calculating, and always in control.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: Calm, calculating, and always in control.
 
 Steady hands, clear head, your call.
+
+🎧 Headphones on. Say it back.
 
 NDCH FREQ · 011
 Best with headphones: a 14.5 Hz binaural beat, one tone in each ear.
@@ -4142,7 +4107,8 @@ What's fully in your hands this week? Say it here. 🕹️
 ```text
 FREQ 011| ALWAYS IN CONTROL
 
-Steady hands, clear head, your call. 🎧
+Today's frequency: Calm, calculating, and always in control.
+Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #composure #dailyaffirmations
 ```
@@ -4164,13 +4130,11 @@ ALWAYS IN CONTROL · NDCH FREQ 011
 **Description**
 
 ```text
-🎧 Best with headphones.
-
-Calm, calculating, and always in control.
-
-The reels change how you see. The frequencies change what you tell yourself.
+Today's frequency: Calm, calculating, and always in control.
 
 Steady hands, clear head, your call.
+
+🎧 Headphones on. Say it back.
 
 Set over a 14.5 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
@@ -4951,6 +4915,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
+| ARTIFACT 014 | [STRUCK](#artifact-014--struck) | draft | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6054,4 +6019,114 @@ Which line are you carrying right now? 💪
 
 ```text
 A man carries a gold-veined black monolith up a stone staircase; ore is refined to a gold column over an ember basin; a black mountain made of countless steps rises above the clouds; the man, his burden gone, walks past a gold arch. Lines: Make the weight part of your strength. Choose what the fire takes. Every step becomes part of the mountain. Stand beneath no borrowed authority.
+```
+
+## ARTIFACT 014 · STRUCK
+
+Status: draft · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
+
+Note: NOT SCHEDULED YET: the time shown is the planned slot, checked open on the live Meta planner, YouTube Studio and TikTok Studio on Dec 22 (Dec 29 was passed over because YouTube already carries a FREQ 005 clip that day). 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
+
+Covers: `assets/covers/STRUCK_cover_vertical.jpg`
+
+Location tag: `Gol Gumbaz` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Gol Gumbaz` → `Gol Gumbaz, Bijapur` → `Vijayapura, Karnataka`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A mausoleum whose whispering gallery carries one sound around the dome and gives it back again and again. A single strike, answered by the whole room.
+
+### YouTube
+
+**Title**
+
+```text
+You Were Never Silent 🎧 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on. The ring you hear is a real tuning fork.
+
+It stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.
+
+You were never silent. You were waiting to be struck. Every strike left a pattern.
+
+Hold your note.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+You were never silent. You were waiting to be struck.
+
+A tuning fork stands in the dark and says nothing. People walk past it for years. Then something hits it, and the whole room finds out what it was carrying.
+
+Sound on. The ring is a real fork.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+You were never silent. You were waiting to be struck. Sound on, the ring is a real tuning fork.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+STRUCK
+```
+
+**Description**
+
+```text
+You were never silent. You were waiting to be struck.
+
+A tuning fork stands in the dark and says nothing. Then something hits it, and the whole room finds out what it was carrying.
+
+Sound on.
+
+#NDCH #Stoicism #Resilience
+```
+
+**First comment**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### Alt text
+
+```text
+A bronze tuning fork stands on polished black marble inside rings of crimson velvet, under five gold arches. It is struck: light rolls outward and gold sand forms three petal patterns. The sand lifts, the fork turns molten, opens into a Y, and an arch closes over it to make the gold NDCH emblem. Lines: You were never silent. You were waiting to be struck. Every strike left a pattern. Hold your note.
 ```

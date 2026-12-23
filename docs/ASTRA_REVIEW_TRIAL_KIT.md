@@ -108,6 +108,8 @@ finding), so the false-finding comparison is still open.
 **Separate from the trial:** the caption lag is a pipeline fault, not only a SAME IRON fault. Cues drift
 behind the voice in the second half, so later reels need checking, and a `caption-sync` check (SRT cue
 starts against voice onsets, fail over 0.3 s) belongs in the rule 37 release gate.
+**Done 2026-12-22:** the gate's `caption-sync` now fails any cue more than 0.3 s off its first spoken word, and
+an audit found the same drift in posted 031 to 035; see `docs/CAPTION_SYNC_AUDIT_2026-12-22.md`.
 
 ## Decision rule (fixed before the results, so they can't bend it)
 

@@ -11,8 +11,8 @@ if [ ! -d package ]; then npm pack @fontsource/cormorant-garamond@5.3.1 >/dev/nu
 
 # 1. Blender frames: every frame in the fast shots, every second one in the slow shots (comp.py fills the rest).
 #    FULL=1 renders all of them.
-if [ "${FULL:-0}" = 1 ]; then FR='range(-16,900)'
-else FR='[f for f in range(-16,900) if f<120 or 576<=f<702 or 758<=f<839 or f%2==0 or f in (285,509,899)]'; fi
+if [ "${FULL:-0}" = 1 ]; then FR='range(-34,900)'
+else FR='[f for f in range(-34,900) if f<120 or 570<=f<702 or 758<=f<839 or f%2==0 or f in (207,285,509,899)]'; fi
 python3 "$SRC/scene.py" 1080 1920 3 ren "$FR"
 
 # 2. Finish and join.
@@ -31,5 +31,5 @@ ffmpeg -y -loglevel error -i mix_raw.wav -af "$COMP,volume=${GAIN}dB,aresample=1
 # 4. Delivery file.
 ffmpeg -y -loglevel error -i master_v.mp4 -i score.wav -map 0:v -map 1:a -c:v libx264 -preset medium -b:v 26M -maxrate 34M -bufsize 52M \
   -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -ar 48000 -t 30 \
-  -movflags +faststart NDCH_RESONANCE_Hold_Your_Note_1080x1920.mp4
-echo "done: $OUT/NDCH_RESONANCE_Hold_Your_Note_1080x1920.mp4"
+  -movflags +faststart You_Were_Never_Silent_Struck_NDCH_9x16.mp4
+echo "done: $OUT/You_Were_Never_Silent_Struck_NDCH_9x16.mp4"

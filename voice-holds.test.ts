@@ -47,3 +47,18 @@ test('applyVoiceHolds lengthens the audio by the pause and the stretch', { skip:
   assert.ok(Math.abs(dur - expected) < 0.05, `duration ${dur} vs ${expected}`);
   assert.ok(r.wordTimings[3].startSeconds > words[3].startSeconds);
 });
+
+test('the held voice replaces the files the music mix reads (031 to 035 caption lag)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync('generate-reel.ts', 'utf8');
+  const call = src.indexOf('applyVoiceHolds(voice.audioPath');
+  const back = src.indexOf('writeHeldVoiceBack(audioPath', call);
+  assert.ok(call > 0 && back > call, 'writeHeldVoiceBack runs right after the holds are applied');
+  const fn = src.slice(src.indexOf('export function writeHeldVoiceBack'));
+  assert.match(fn, /voiceover\.mp3/);
+  assert.match(fn, /voiceover_clean\.mp3/);
+  // The workflow's music mix must keep reading those two files.
+  const wf = readFileSync('.github/workflows/express-reel.yml', 'utf8');
+  assert.match(wf, /--voice \/tmp\/voiceover\.mp3/);
+  assert.match(wf, /--narration \/tmp\/voiceover_clean\.mp3/);
+});
