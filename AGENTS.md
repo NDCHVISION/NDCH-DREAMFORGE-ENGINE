@@ -45,6 +45,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why.
 - **Renders:** H.264 1080p at 10 Mbps+ (or CRF 18 or lower), audio -14 ±1 LUFS, true peak -1 dBTP or lower. Reels open on the strongest moment from frame one and loop the last frame into the first.
 - **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
+- **Every post also goes on X** (@ndch_vision), the same day as Instagram. Don't forget it: the kit needs `platforms.x` and `schedule.x`, and `posts/POST_KIT.md` opens with a list of posts still missing X. See `docs/X_PLAYBOOK.md`.
 - **Every post** gets hashtags where the platform allows, a landmark location tag, and its first comment within a minute of going live. Clips say where the full version is on YouTube, with the link.
 - **Every cover and thumbnail carries the NDCH logo.** No exceptions, on every channel.
 - **Every video file uploaded to YouTube gets a descriptive file name** (e.g. `031_SAME_IRON_ndch_reel.mp4`), never an id or `final_v2.mp4`.
