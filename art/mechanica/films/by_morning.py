@@ -207,7 +207,7 @@ def look(f,x):
 def air(f,x):
     global _D
     n=night(f); d=cl(n-1); s=x.s; c=x.c; foc=c['foc']; st=1-cl(n)
-    x.fog(.0022 if not foc else .001,hfall=.17,h0=-2.5,far=900,noise=.0 if foc else .9,ns=.12,wind=(3+9*st,-.3),base=lerp(lerp((.050,.056,.075),(.030,.040,.062),cl(n)),(.20,.10,.085),d),glow=np.array([1.5,.62,.22])*d,dir=(0,1,.04),pw=7)
+    x.fog(.0022 if not foc else .00001,hfall=.17,h0=-2.5,far=900,noise=.0 if foc else .9,ns=.12,wind=(3+9*st,-.3),base=lerp(lerp((.050,.056,.075),(.030,.040,.062),cl(n)),(.20,.10,.085),d),glow=np.array([1.5,.62,.22])*d,dir=(0,1,.04),pw=7)
     if d>0 and s in 'GI': x.glow((0,120,8),9,np.array([.16,.075,.026])*d,cut=8)
     if gust(f)>.02:   # rain on the gale
         v=np.array([15.,3.,-17.]); b=np.array([15,15,13.]) if not foc else np.array([6,6,6.]); q=np.mod(RP*b+v*f/30*(1+.2*RP[:,:1])-c['p']+b/2,b)+c['p']-b/2; x.dust(q,q-v/30*.62*(1+.2*RP[:,:1]),np.outer(.5+.5*RP[:,1],[.62,.72,.95])*.55*gust(f)*(1+1.5*flash(f,FL,4)),np.full(RN,.0065 if not foc else .0035),foc=foc or 9,ap=.02 if foc else 0,bias=.02,mind=1.0 if not foc else .5)

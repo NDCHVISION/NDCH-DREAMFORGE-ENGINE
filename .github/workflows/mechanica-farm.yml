@@ -10,6 +10,11 @@ on:
     branches: ['claude/mechanica-*']
     paths: ['art/mechanica/farm.json']
 
+# a newer push replaces the render before it
+concurrency:
+  group: mechanica-farm-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   actions: read

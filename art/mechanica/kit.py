@@ -183,7 +183,7 @@ def ax(a,ang): return Quaternion(Vector(a).normalized(),ang)
 CD=bpy.data.cameras.new('cam'); CAM=bpy.data.objects.new('cam',CD); COL.objects.link(CAM); S.camera=CAM; CD.sensor_fit='VERTICAL'; CD.sensor_height=36; CD.clip_end=2000; CD.clip_start=.002; CAM.rotation_mode='QUATERNION'
 def camq(c): return ((Vector(c['t'])-Vector(c['p'])).to_track_quat('-Z','Y').to_matrix()@Matrix.Rotation(c['roll'],3,'Z')).to_quaternion()
 def setframe(F,f):
-    s,a,b=shot(F.SHOTS,f); S.render.motion_blur_shutter=getattr(F,'SHUT',{}).get(s,.5); g=[max(a,f-1),f,min(b-1e-3,f+1)]
+    s,a,b=shot(F.SHOTS,f); S.render.motion_blur_shutter=getattr(F,'SHUT',{}).get(s,.38); g=[max(a,f-1),f,min(b-1e-3,f+1)]
     prev=None
     if CAM.animation_data: CAM.animation_data_clear()
     for k,h in zip((99,100,101),g):

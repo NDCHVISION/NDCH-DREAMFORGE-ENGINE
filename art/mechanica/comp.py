@@ -53,9 +53,15 @@ def frame(F,f,ren,st):
     x.st=st; x.proj=lambda q:projp(x.k,q)
     lk=dict(ex=1.1,bloom=.6,thr=.8,tint=(1.,.80,.62),ca=.0011,streak=.25,lens=None,sharp=.12); lk.update(F.look(f,x))
     # soft or motion-blurred edges carry a mix of depths, so the air is laid over a softened depth
-    q=cv2.resize(1/np.clip(cv2.medianBlur(np.minimum(Z,1e5),5),1e-3,1e5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/cv2.resize(cv2.GaussianBlur(q,(0,0),(getattr(F,'ZSOFT',{}).get(s,7 if x.c['foc'] else 1.2))*H/1920),(W,H),interpolation=cv2.INTER_LINEAR))
-    if s in getattr(F,'ZSHARP',''): k_=np.ones((max(3,round(9*H/1920)),)*2,'u1'); x.Zf=fa(1/cv2.GaussianBlur(1/cv2.erode(cv2.dilate(np.clip(Z,1e-3,1e5).astype('f4'),k_),k_),(0,0),1.6*H/1920+.3))   # thin threads: no soft depth, or they wear dark halos
-    def fog(dens,hfall=.05,h0=0,far=300,noise=.6,ns=1.,wind=(.9,-.3),base=(.02,.02,.025),glow=(0,0,0),dir=(0,1,0),pw=6): L.fog(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(NZ),I(512),Fl(t),P(fa([dens,hfall,h0,far,noise,ns,*wind,*base,*glow,*dir,pw])))
+    def soften(far):
+        """clipped at the fog's own reach first: past it every depth looks the same, and a kink there draws a second outline round things"""
+        z=np.clip(Z,1e-3,far).astype('f4')
+        if s in getattr(F,'ZSHARP',''): k_=np.ones((max(3,round(13*H/1920)),)*2,'u1'); x.Zf=fa(1/cv2.GaussianBlur(1/cv2.erode(cv2.dilate(z,k_),k_),(0,0),1.6*H/1920+.3)); return   # thin threads: no soft depth, or they wear dark halos
+        sg=getattr(F,'ZSOFT',{}).get(s,7 if x.c['foc'] else 1.2)
+        if sg<2: x.Zf=fa(1/cv2.GaussianBlur(1/cv2.medianBlur(z,5),(0,0),max(1.6*sg*H/1920,.4))); return
+        q=cv2.resize(1/cv2.medianBlur(z,5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/cv2.resize(cv2.GaussianBlur(q,(0,0),sg*H/1920),(W,H),interpolation=cv2.INTER_CUBIC))
+    soften(1e4)
+    def fog(dens,hfall=.05,h0=0,far=300,noise=.6,ns=1.,wind=(.9,-.3),base=(.02,.02,.025),glow=(0,0,0),dir=(0,1,0),pw=6): soften(far); L.fog(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(NZ),I(512),Fl(t),P(fa([dens,hfall,h0,far,noise,ns,*wind,*base,*glow,*dir,pw])))
     def glow(p,r,col,cut=14): L.glow(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(fa(p)),Fl(r),P(fa(col)),Fl(cut))
     def shaft(p,d,ln,r0,r1,col,stripe=.3): d=np.array(d,float); L.shaft(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(fa(p)),P(fa(d/np.linalg.norm(d))),Fl(ln),Fl(r0),Fl(r1),P(fa(col)),P(NZ),I(512),Fl(t),Fl(stripe))
     def dust(p,pp,col,rad,foc=None,ap=.0,bias=.02,mind=.05): L.dust(I(len(p)),P(fa(p)),P(fa(pp)),P(fa(col)),P(fa(rad)),ct.byref(x.k),ct.byref(x.k0),P(Z),I(W),I(H),Fl(foc or 10),Fl(ap),Fl(bias),Fl(mind),P(x.sp))

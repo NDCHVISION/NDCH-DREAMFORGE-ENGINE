@@ -1,6 +1,6 @@
 """OUT OF STEP: a pendulum wave. Ball n makes exactly 12+n swings in 30 s, so the film loops by physics."""
 from clock import *
-TITLE='OUT OF STEP'; BLEND=0
+TITLE='OUT OF STEP'; BLEND=0; ZSHARP='ABCEGHI'
 NB=15; SW=[12+n for n in range(NB)]; X0=1.6; L0=9.5; LN=[L0*(SW[0]/s)**2 for s in SW]; DY=1.45; YB=[n*DY for n in range(NB)]; RB=.56; Z0=RB-.05; EM=6
 def ph(n,f): return 2*pi*SW[n]*f/N
 def bx(n,f): return X0*cos(ph(n,f))

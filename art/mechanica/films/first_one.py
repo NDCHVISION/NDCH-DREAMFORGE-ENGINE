@@ -128,8 +128,8 @@ def look(f,x):
 def air(f,x):
     s=x.s; op=ss(LAND+2,LAND+45,f)
     sc={'A':.05,'B':.03,'C':.016,'D':.009,'E':.010,'F':.0065,'G':.006,'H':.0050}.get(s,.005)
-    x.fog({'A':.0012,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0030,'I':.0042,'J':.0014}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=np.array([.95,.36,.115])*(.42 if s in 'HIJ' else 1),dir=SUN,pw=9)
-    if s in 'FGHIJ': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op)*(.5 if s in 'HIJ' else 1),cut=7)
+    x.fog({'A':.00002,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0030,'I':.0042,'J':.00002}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=np.array([.95,.36,.115])*(.42 if s in 'HIJ' else 1),dir=SUN,pw=9)
+    if s in 'FGHI': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op)*(.5 if s in 'HIJ' else 1),cut=7)
     st=x.st
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15
