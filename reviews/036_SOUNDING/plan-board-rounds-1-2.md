@@ -38,3 +38,27 @@ dark grey trousers and worn dark brown leather boots.
 3. **The way out** (replaces the blue crack). Photoreal vertical film still. Seen from behind at a low angle, [her] walks out of a dark cave toward a natural
    rock mouth full of warm gold-white dawn haze. Wet black stone floor catching the warm light, dust in the air, rough real rock edges. Fine film grain.
    Motion: slow push in behind her; she keeps walking until the warm light surrounds her; haze drifts a beat after she passes.
+
+# Round 3 (test 4, 30 s, with the three new shots, 2026-12-22)
+
+The owner approved the three prompts. FLUX stills and Wan 2.2 clips on the free lane, 0 credits. Overhead redone from behind and above
+because the first set showed a different-looking face. Clips: `reels/express/recuts/036_SOUNDING/new_shots/`.
+
+| Hook | Picture | Pace | Story | Ending | Overall |
+| --- | --- | --- | --- | --- | --- |
+| 4 | 6.5 | 5.5 | 6.5 | 5 | 5.5 |
+
+Gemini stopped part way through its list of five changes. Findings used next:
+
+| Finding | Decision |
+| --- | --- |
+| Open on the footstep or the overhead ring, not the mouth | Use. The overhead is its favourite shot |
+| Lips tuck in on the last close-up | Use. End on steady eyes |
+| Same corridor shot twice, 7 s | Use. Keep one, 3 s |
+| Overhead 5 s, exit 4 s | Use. Cut each to about 2.5 to 3 s |
+| Ring faces the lens in the wide cave | Use. Draw it along the floor and walls (`scripts/sound_rings.py` has the depth method) |
+| Short boots in close-ups, tall boots in wides | Use. Drop or crop the short-boot close-ups |
+| Lake, passage, rock floor and tunnel look like different places | Rejected in part. She is crossing a cave; one grade ties them together |
+
+Three rounds is the cap (rule 42). The three tests scored 5.8, 5.5 and 5.5 while the cut changed a lot, and all were silent, so the overall
+number is not a useful guide at this stage; the notes are. Next check: with voice, music and captions.
