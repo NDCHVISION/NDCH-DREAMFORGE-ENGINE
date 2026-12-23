@@ -1,0 +1,2 @@
+python3 cut34.py; ffmpeg -v error -y -i plate34.mp4 -i 034_ANECHOIC_ndch_reel.mp4 -vf "ass=c34.ass:fontsdir=fonts" -map 0:v -map 1:a -c:v libx264 -preset slow -b:v 13M -maxrate 17M -bufsize 26M -pix_fmt yuv420p -c:a copy v34a.mp4; ffprobe -v error -show_entries stream=nb_frames,duration -of csv=p=0 v34a.mp4
+ffmpeg -v error -y -i v34a.mp4 -vf "fps=1.5,scale=180:-2,tile=12x6" -frames:v 1 v34.jpg; ffmpeg -v error -y -ss 42 -i v34a.mp4 -frames:v 1 -vf "crop=1080:900:0:0,eq=gamma=2.6,scale=540:-2" g2.png
