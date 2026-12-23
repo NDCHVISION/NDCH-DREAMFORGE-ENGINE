@@ -1,0 +1,45 @@
+{
+  "posting": "020",
+  "title": "WHERE IT LANDED",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-29T11:00:00-06:00",
+    "instagram": "2027-01-29T11:00:00-06:00",
+    "tiktok": "2027-01-29T11:00:00-06:00",
+    "facebook": "2027-01-29T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/WHERE_IT_LANDED_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Where_It_Landed_NDCH_9x16.mp4",
+  "alt_text": "Sand pours through the neck of a giant hourglass in a hall of crimson velvet. The camera dives through the neck and finds the sand building a round temple, column by column, with the NDCH mark standing in gold at its center. Then the glass turns over. Lines: You keep watching it run out. Every hour you call gone. Everybody counts the top. Look down. It was landing. Grain on grain. Look what it built. Turn it over.",
+  "location": {
+    "name": "Great Mosque of Djenné",
+    "why": "The largest mud building in the world. A whole town puts it back by hand, one handful of earth at a time.",
+    "search": [
+      "Great Mosque of Djenné",
+      "Djenné, Mali"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "You Keep Watching It Run Out ⌛ #philosophy #motivation",
+      "description": "You keep watching it run out.\n\nEvery hour you call gone. Everybody counts the top of the glass.\n\nLook down. It was landing. Grain on grain, it was building something the whole time.\n\nLook what it built.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What did the last ten years build under you? 💪"
+    },
+    "instagram": {
+      "caption": "You keep watching it run out.\n\nEvery hour you call gone. Everybody counts the top of the glass.\n\nLook down. It was landing. Grain on grain, it was building something the whole time.\n\nLook what it built.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What did the last ten years build under you? 💪"
+    },
+    "tiktok": {
+      "caption": "You keep watching it run out. Look what it built.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What did the last ten years build under you? 💪"
+    },
+    "facebook": {
+      "title": "WHERE IT LANDED",
+      "description": "You keep watching it run out.\n\nEvery hour you call gone. Everybody counts the top of the glass.\n\nLook down. It was landing. Grain on grain, it was building something the whole time.\n\nLook what it built.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did the last ten years build under you? 💪"
+    }
+  }
+}

@@ -20,13 +20,13 @@ def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,5); e=.5*t+.5*ss(0,1,t)
     if s=='A':
         g=(f+14)/92; p=cr([(-1.35,-3.0,10.75),(-.75,-3.0,10.1),(.25,-2.9,9.35)],g); q=cr([(0,0,10.35),(0,0,9.9),(0,0,9.25)],g); return C(p+w*.012,q+w*.008,38,.05-.09*g,float(np.linalg.norm(p-q)),2.0)
-    if s=='B': an=-.6+.9*e; an=-.9+.7*e; L=level(f); r=4.35-.9*e; return C(np.array([r*sin(an),-r*cos(an),L+.55+.35*e])+w*.03,(.3,.4,L-1.75-.7*e),21,.16-.20*e)
+    if s=='B': an=-.5+1.1*e; r=1.5-.25*e; return C(np.array([r*sin(an),-r*cos(an),3.1+1.5*e])+w*.02,cr([(0,0,9.2),(0,0,9.8),(0,0,10.4)],e),48,.25-.5*e)   # under it, looking up
     if s=='C': return C(cr([(-13,-24,1.6),(-7.5,-26,2.8),(-1.5,-27,4.6)],e)+w*.05,cr([(0,0,11.2),(0,0,10.6),(0,0,10.2)],e),34,.02)
     if s=='D':
         z=lerp(15.6,10.,0)[()] if False else 0; u=t; z=cr([(16.4,0,0),(14.4,0,0),(11.6,0,0),(10.0,0,0),(8.6,0,0),(7.0,0,0)],.25*u+.75*ss(0,1,u))[0]; o=.95*sm(11.4,15.,z)+1.1*sm(9.3,7.,z)
         return C(np.array([o*.6,-o,z]),np.array([.12*sin(f*.06),.06,z-3.2]),19,.9*u+.2)
     if s=='E': p=cr([(2.9,-3.0,1.75),(2.2,-2.7,1.95),(1.2,-2.7,2.45)],e); q=np.array([0,0,heap(f)+.25+.35*e]); return C(p+w*.02,q,34,-.05+.07*e,float(np.linalg.norm(p-q)),3.)
-    if s=='F': an=.62-.8*e; r=5.2+.3*e; return C(np.array([r*sin(an),-r*cos(an),1.9+.6*e])+w*.03,cr([(0,0,2.7),(0,0,3.2),(0,0,3.7)],e),21,-.03)
+    if s=='F': an=.62-.8*e; r=5.2+.3*e; return C(np.array([r*sin(an),-r*cos(an),1.9+.6*e])+w*.03,cr([(0,0,3.35),(0,0,3.5),(0,0,3.8)],e),21,-.03)
     if s=='G': an=-.62+.62*e; r=5.6+1.1*e; return C(np.array([r*sin(an),-r*cos(an),3.0+.5*e])+w*.03,cr([(0,0,4.0),(0,0,3.8),(0,0,3.2)],e),22,.05-.05*e)
     if s=='H': return C(cr([(4.8,-10.5,3.0),(2.6,-14.5,3.7),(0,-22,5.6)],e)+w*.04,cr([(0,0,4.4),(0,0,5.0),(0,0,7.6)],e),32,.0)
     k=kicks(f,HITS,8)*.06; u=ss(.52,1.0,t); c0=camera(-14); p=np.array([0,-27.5+1.5*t,8.4])+w*.04*(1-u); q=np.array([0,0,9.4]); return C(p*(1-u)+c0['p']*u+k,q*(1-u)+c0['t']*u+k,lerp(33,38,u)[()],c0['roll']*u)
@@ -46,17 +46,18 @@ def surf(kind,f):
         RR,TT=np.meshgrid(R,th,indexing='ij'); X,Y=RR*np.cos(TT),RR*np.sin(TT); ZZ=np.repeat(Z[:,None],NA,1); amt=np.r_[np.zeros(NR-m),np.sin(np.linspace(0,pi,m))**.5*.10*np.clip((r-.35)/1.2,0,1)][:,None]; ZZ=ZZ+amt*(1.1*_noise(X,Y,3,2.2)+.42*np.abs(np.sin(RR*8.5+1.6*_noise(X,Y,9,1.4)+(L*6 if L<15.1 else 0)))+.30*_noise(X,Y,11,6.5)); return X,Y,ZZ
     H=heap(f); z0=.85; r=np.linspace(0,1,NR-m)**.8; rw=RAD(H-.0); R=r*4.35; ZF=lambda r:np.maximum(H-np.sqrt(r*r+.10)*.16-.02*r*r,.7); zz=ZF(R); 
     for _ in range(3): R=np.minimum(R,r*np.array([RAD(v) for v in zz])*.985)
-    zz=ZF(R); zb=np.linspace(zz[-1],.62,m); Rb=np.array([RAD(v)*.985 for v in zb]); Rr=np.r_[R,Rb]; Z=np.r_[zz,zb]; RR,TT=np.meshgrid(Rr,th,indexing='ij'); X,Y=RR*np.cos(TT),RR*np.sin(TT); a=np.r_[np.clip(R*1.2,0,1)*np.clip((R[-1]-R)*2,0,1),np.zeros(m)][:,None]; return X,Y,np.repeat(Z[:,None],NA,1)+a*(.055*_noise(X,Y,5,2.6)+.018*np.sin(np.hypot(X,Y)*9+1.2*_noise(X,Y,8,1.5)))
+    zz=ZF(R); zb=np.linspace(zz[-1],.62,m); Rb=np.array([RAD(v)*.985 for v in zb]); Rr=np.r_[R,Rb]; Z=np.r_[zz,zb]; RR,TT=np.meshgrid(Rr,th,indexing='ij'); X,Y=RR*np.cos(TT),RR*np.sin(TT); a=np.r_[np.clip(R*1.2,0,1)*np.clip((R[-1]-R)*2,0,1),np.zeros(m)][:,None]; return X,Y,np.repeat(Z[:,None],NA,1)+a*(.055*_noise(X,Y,5,2.6)+.030*np.sin(np.hypot(X,Y)*9+1.6*_noise(X,Y,8,1.5)))
 def build(K):
     def sand(t):
-        p=t.pos(); a=t.tex(p,.35); b=t.tex(p,2.1,(.3,.6,.1)); g=t.tex(p,9.,(.7,.2,.4)); c=t.mix(t.add(t.mul(a[1],.5),t.mul(b[1],.5)),(.42,.22,.075),(.86,.56,.24)); sp=t.ramp(g[2],.70,.80)
-        return dict(col=c,ro=t.m('SUBTRACT',.72,t.mul(sp,.45)),met=t.mul(sp,.6),nor=t.bump(t.add(t.mul(g[1],.7),t.mul(b[2],.5)),.5,.012),ss=0.)
+        p=t.pos(); a=t.tex(p,.35); b=t.tex(p,2.1,(.3,.6,.1)); g=t.tex(p,9.,(.7,.2,.4)); c=t.mix(t.add(t.mul(a[1],.5),t.mul(b[1],.5)),(.36,.19,.065),(.80,.53,.24)); c=t.mix(t.ramp(g[1],.38,.62),t.mix(.55,c,(.16,.07,.02)),c); sp=t.ramp(g[2],.70,.80)
+        return dict(col=c,ro=t.m('SUBTRACT',.72,t.mul(sp,.45)),met=t.mul(sp,.6),nor=t.bump(t.add(t.mul(g[1],.7),t.mul(b[2],.5)),.9,.014),ss=0.)
     sm_=K.mat('sand',sand)
-    def built(t):   # sandstone that only exists below the building line, gold once it is finished
-        p=t.pos(True); x=t.xyz(p); a=t.tex(p,.5); b=t.tex(p,2.4,(.3,.6,.1)); g=t.tex(p,8.,(.7,.2,.4)); F=K.val(t,'front'); Gd=K.val(t,'gild'); st=t.m('SINE',t.add(t.mul(x[2],38.),t.mul(a[1],7.)))
+    def built(t,full=False):   # sandstone that only exists below the building line, gold once it is finished
+        p=t.pos(True); x=t.xyz(p); a=t.tex(p,.5); b=t.tex(p,2.4,(.3,.6,.1)); g=t.tex(p,8.,(.7,.2,.4)); F=99. if full else K.val(t,'front'); Gd=K.val(t,'gild'); st=t.m('SINE',t.add(t.mul(x[2],38.),t.mul(a[1],7.)))
         h=t.add(t.m('SUBTRACT',F,x[2]),t.mul(t.m('SUBTRACT',a[2],.5),.55)); al=t.m('GREATER_THAN',h,0.); edge=t.mul(t.m('EXPONENT',t.mul(h,-9.)),K.val(t,'hot'))
         c=t.mix(t.add(t.mul(b[1],.6),t.mul(st,.12)),(.44,.24,.085),(.84,.55,.24)); gd=t.mul(Gd,K.val(t,'one',1.)); c=t.mix(gd,c,(1.,.62,.23)); return dict(col=c,met=t.mul(gd,1.),ro=t.m('SUBTRACT',.70,t.mul(gd,t.m('SUBTRACT',.52,t.mul(b[1],.14)))),al=al,em=(1.,.50,.14),es=t.mul(edge,5.),nor=t.bump(t.add(t.mul(g[1],.5),t.add(t.mul(b[2],.5),t.mul(st,.10))),t.m('SUBTRACT',.5,t.mul(gd,.38)),.014))
     bm=K.mat('built',built)
+    bf=K.mat('builtstep',lambda t:built(t,True))
     def ston(t): d=built(t); return d
     bs=K.mat('builtstone',ston)
     for nd in K.VAL['one'][1:]: nd.outputs[0].default_value=.12   # the temple keeps its stone, only the mark is gilded
@@ -88,12 +89,12 @@ def build(K):
     K.STR=K.lathe('stream',[(.055+.02*sin(z*3.1)+.012*sin(z*7.7),z) for z in np.linspace(1.4,10.4,240)],sm_,24,0)
     # what it built
     B=[]; e=K.emblem('mk',4.0,bm,depth=.17); e.location=(0,0,4.0); e.scale=(1,1,1); B+=list(e.children)
-    for r_,z in ((3.35,1.55),(3.0,1.78),(2.65,2.01)): B.append(K.lathe('step',[(r_-.6,z-1),(r_,z-1),(r_,z),(.001,z)],bs,180,.03))
+    for r_,z in ((3.35,1.55),(3.0,1.78),(2.65,2.01)): B.append(K.lathe('step',[(r_-.6,z-1),(r_,z-1),(r_,z),(.001,z)],bf,180,.03))
     for i in range(14):
         a=2*pi*(i+.5)/14
         if abs(((a+pi/2+pi)%(2*pi))-pi)<.35: continue
         o=K.lathe('pil',[(.17,2.0),(.17,2.10),(.125,2.16),(.110,3.55),(.105,3.62),(.16,3.70),(.18,3.82)],bs,28,.012); o.location=(2.32*cos(a),2.32*sin(a),0); B.append(o)
-    a0=-pi/2+.42; o=K.ring('ent',2.32,K.rprof(.21,.11,.03),bs,200,a0=a0,a1=a0+2*pi-.84); o.location=(0,0,3.93); B.append(o); o=K.ring('ent2',2.32,K.rprof(.26,.035,.01),bs,200,a0=a0,a1=a0+2*pi-.84); o.location=(0,0,4.07); B.append(o); K.B=B; mc=K.bpy.data.collections.new('mg'); K.COL.children.link(mc); [mc.objects.link(o) for o in B]; K.MC=mc
+    a0=-pi/2+.42; o=K.ring('ent',2.32,K.rprof(.21,.11,.03),bs,200,a0=a0,a1=a0+2*pi-.84); o.location=(0,0,3.93); B.append(o); o=K.ring('ent2',2.32,K.rprof(.26,.035,.01),bs,200,a0=a0,a1=a0+2*pi-.84); o.location=(0,0,4.07); B.append(o); K.B=B; K.STEP=[o for o in B if o.name.startswith('step')]; mc=K.bpy.data.collections.new('mg'); K.COL.children.link(mc); [mc.objects.link(o) for o in B]; K.MC=mc
     # the hall: velvet folds and dark marble
     n=1800; hh=60; xs=np.linspace(-150,150,n); ys=22+1.15*np.sin(xs*1.15+.9*np.sin(xs*.31))+.5*np.sin(xs*2.6+1)+.0012*xs**2; lv=12; v=[(x+.25*sin(k*1.1+x),y+.35*sin(x*.8+k*.35),-1+hh*k/(lv-1)) for k in range(lv) for x,y in zip(xs,ys)]; K.mesh('velvet',v,[(k*n+i,k*n+i+1,(k+1)*n+i+1,(k+1)*n+i) for k in range(lv-1) for i in range(n-1)],K.mat('velvet',lambda t:(lambda q:dict(col=t.mix(q[1],(.022,.0006,.002),(.115,.004,.010)),ro=.8,sh=1.,sr=.3,st=(.8,.05,.07),nor=t.bump(q[1],.3,.08)))(t.tex(t.pos(),.12))),180)
     K.mesh('fl',[(-90,-90,0),(90,-90,0),(90,90,0),(-90,90,0)],[(0,1,2,3)],K.marble('flm',ro=.07,scale=.055,base=(.007,.006,.007)))
@@ -112,11 +113,12 @@ def pose(K,f):
     else:
         for n,o in K.SD.items(): o.rotation_euler=(0,0,0); o.location=(0,0,0); o.hide_render=(n=='low' and f>=T1)
     run=not(T0-22<f<T1+4); K.STR.hide_render=True; q=f*.42%(2*pi/3.1*1.0); K.STR.location=(0,0,0); K.STR.rotation_euler=(0,0,f*.9)
-    for l,e in zip(K.LB,(3000,5200)): l.data.energy=e*(.10 if s=='B' else .3 if s=='D' else 1)
+    for l,e in zip(K.LB,(3000,5200)): l.data.energy=e*(.3 if s=='D' else 1)
     K.setv('front',front(f)); fin=ss(610,650,f); K.setv('gild',fin); K.setv('hot',(1-ss(628,650,f))*sm(2.0,2.5,front(f)) if f<700 else 0.)
     for o in K.B: o.hide_render=f<440 or f>=T0-3
-    [setattr(o,'hide_render',s=='B') for o in K.TOPP]; K.GLASS.hide_render=s in 'BDEFG'; [setattr(o,'hide_render',s in 'FG') for o in K.PIL+K.CUPS]; K.NK.hide_render=s in 'D'
-    ins=s in 'DEFG'; lo=1. if s in 'EFGH' else .6 if s=='D' else 0; K.IN.data.energy=1050*lo*(1 if f<T0 else 0); K.IP.data.energy=(105 if s in 'FG' else 90 if s=='E' else 120 if s=='H' else 0)*(1+.5*fin); K.IU.location=(3.0,2.6,level(max(f,0))+.35); K.IU.data.energy=(15 if s=='B' else 26) if s in 'BD' else 0; K.MG.data.energy=420*fin if s in 'GH' else 0; K.IC.data.energy=130 if s in 'EFG' else 0
+    for k,o in enumerate(K.STEP): o.location=(0,0,-.30*(1-sm(452+k*9,500+k*9,f)))
+    K.GLASS.hide_render=s in 'DEFG'; [setattr(o,'hide_render',s in 'FG') for o in K.PIL+K.CUPS]; K.NK.hide_render=s in 'D'
+    ins=s in 'DEFG'; lo=1. if s in 'BEFGH' else .6 if s=='D' else 0; K.IN.data.energy=1050*lo*(1 if f<T0 else 0); K.IP.data.energy=(105 if s in 'FG' else 90 if s=='E' else 120 if s=='H' else 0)*(1+.5*fin); K.IU.location=(3.0,2.6,level(max(f,0))+.35); K.IU.data.energy=26 if s=='D' else 0; K.MG.data.energy=420*fin if s in 'GH' else 0; K.IC.data.energy=130 if s in 'EFG' else 0
 _r=np.random.default_rng(12); NS=52000; U=_r.uniform(0,1,(NS,5)); G=_r.normal(size=(NS,3))
 def stream(f):
     """grains in free fall from the neck: position is a pure function of time"""
@@ -139,11 +141,11 @@ def air(f,x):
     if inn: x.shaft((0,0,10.2),(0,0,-1),10,.22,3.6,(.20,.115,.048),.3)
     if s in 'H': x.glow((0,0,4.6),1.8,np.array([.10,.045,.012]),cut=4)
     run=f<T0-20 or f>T1+2; hid=T0-20<=f<T1+2
-    if not hid and s!='B':
+    if not hid:
         p,t=stream(f); p0,t0=stream(f-1); k=(np.abs(p[:,2]-p0[:,2])<2)&((t<ss(T1,T1+34,f) if f>T1 else True)); n={'A':1.,'E':1.}.get(s,.7 if s!='D' else .5); k&=U[:,3]<n
         if s in 'FG': k&=p[:,2]>max(front(f),0)+.1
-        x.dust(p[k],p0[k],np.outer(tw[k],[1.,.60,.26])*({'A':.20,'E':.13,'D':.10}.get(s,.16)),(.0065 if s in 'AED' else .011)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03,mind=.9 if s=='D' else .05)
-    if s in 'BD':
+        x.dust(p[k],p0[k],np.outer(tw[k],[1.,.60,.26])*({'A':.20,'B':.26,'E':.13,'D':.10}.get(s,.16)),(.0065 if s in 'ABED' else .011)*(.6+.8*U[k,2]),foc=foc or 10,ap=.05 if foc else 0,bias=.03,mind=.9 if s=='D' else .05)
+    if s in 'D':
         p,t=slide(f); p0,t0=slide(f-1); k=(t>t0)&(p[:,2]<c['p'][2]-.4); x.dust(p[k],p0[k],np.outer(tw[k]*np.minimum(t[k]*4,1),[1.,.60,.26])*.15,.011*(.6+.8*U[k,2]),bias=.12,mind=.7)
     if s=='E' : p,t=splash(f); p0,_=splash(f-1); k=(np.hypot(*(p-p0)[:,:2].T)<.4)&(U[:,3]<.5); x.dust(p[k],p0[k],np.outer(tw[k]*(1-t[k])*.35,[1.,.58,.24]),.008*(.6+.8*U[k,2]),foc=foc,ap=.05,bias=.03)
     if s in 'FGH' and 446<f<700:

@@ -1,0 +1,46 @@
+{
+  "posting": "018",
+  "title": "KEEL",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-24T11:00:00-06:00",
+    "instagram": "2027-01-24T11:00:00-06:00",
+    "tiktok": "2027-01-24T11:00:00-06:00",
+    "facebook": "2027-01-24T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/KEEL_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Keel_NDCH_9x16.mp4",
+  "alt_text": "An engraved gold and black drawing of a tall ship with the NDCH mark on its sail, climbing storm waves. Below the waterline its deep keel glows like a root in the dark. Lines: Nobody gets a quiet sea. What holds you up is under the line. Build the keel.",
+  "location": {
+    "name": "Cape Horn",
+    "why": "The hardest water on Earth for a sailing ship. The ones that came around it came around on ballast and keel.",
+    "search": [
+      "Cape Horn",
+      "Cabo de Hornos",
+      "Cape Horn, Chile"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "What Holds You Up Is Under the Line ⚓ #philosophy #motivation",
+      "description": "Nobody gets a quiet sea.\n\nThe sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.\n\nTake it off and the first wave rolls you.\n\nBuild the keel.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What is holding you up that nobody sees? 💪"
+    },
+    "instagram": {
+      "caption": "Nobody gets a quiet sea.\n\nThe sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.\n\nTake it off and the first wave rolls you.\n\nBuild the keel.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is holding you up that nobody sees? 💪"
+    },
+    "tiktok": {
+      "caption": "Nobody gets a quiet sea. Build the keel.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What is holding you up that nobody sees? 💪"
+    },
+    "facebook": {
+      "title": "KEEL",
+      "description": "Nobody gets a quiet sea.\n\nThe sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.\n\nTake it off and the first wave rolls you.\n\nBuild the keel.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What is holding you up that nobody sees? 💪"
+    }
+  }
+}

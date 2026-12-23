@@ -1,0 +1,45 @@
+{
+  "posting": "017",
+  "title": "OUT OF STEP",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-22T11:00:00-06:00",
+    "instagram": "2027-01-22T11:00:00-06:00",
+    "tiktok": "2027-01-22T11:00:00-06:00",
+    "facebook": "2027-01-22T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/OUT_OF_STEP_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Out_Of_Step_NDCH_9x16.mp4",
+  "alt_text": "A long row of gold balls hangs on cables over black water inside a tunnel of glowing arches, and one ball burns white. They swing together, slip apart into a snake, look like chaos, split into two perfect lines, then fall back into one. Lines: They'll say you fell out of step. Every one of these keeps its own count. Up close, it looks like chaos. Keep watching. Nobody gave a signal. Nobody slowed down to match. Hold your count.",
+  "location": {
+    "name": "Griffith Observatory",
+    "why": "A 240-pound brass ball has swung in its rotunda since 1935, knocking down pegs one at a time as the planet turns under it. It keeps its own count.",
+    "search": [
+      "Griffith Observatory",
+      "Los Angeles, California"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "They'll Say You Fell Out of Step ⏳ #philosophy #motivation",
+      "description": "They'll say you fell out of step.\n\nEvery one of these keeps its own count. Up close, it looks like chaos.\n\nKeep watching. Nobody gave a signal. Nobody slowed down to match.\n\nHold your count.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who told you that you were behind? 💪"
+    },
+    "instagram": {
+      "caption": "They'll say you fell out of step.\n\nEvery one of these keeps its own count. Up close, it looks like chaos.\n\nKeep watching. Nobody gave a signal. Nobody slowed down to match.\n\nHold your count.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "Who told you that you were behind? 💪"
+    },
+    "tiktok": {
+      "caption": "They'll say you fell out of step. Hold your count.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "Who told you that you were behind? 💪"
+    },
+    "facebook": {
+      "title": "OUT OF STEP",
+      "description": "They'll say you fell out of step.\n\nEvery one of these keeps its own count. Up close, it looks like chaos.\n\nKeep watching. Nobody gave a signal. Nobody slowed down to match.\n\nHold your count.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "Who told you that you were behind? 💪"
+    }
+  }
+}

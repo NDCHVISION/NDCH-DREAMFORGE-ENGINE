@@ -119,6 +119,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 11, 7:00 AM CT | TikTok | FREQ 009 · CONNECT WITH EASE | draft |
 | Mon, Jan 11, 7:00 AM CT | Facebook | FREQ 009 · CONNECT WITH EASE | draft |
 | Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
+| Tue, Jan 12, 11:00 AM CT | YouTube | ARTIFACT 015 · FIRST ONE | draft |
+| Tue, Jan 12, 11:00 AM CT | Instagram | ARTIFACT 015 · FIRST ONE | draft |
+| Tue, Jan 12, 11:00 AM CT | TikTok | ARTIFACT 015 · FIRST ONE | draft |
+| Tue, Jan 12, 11:00 AM CT | Facebook | ARTIFACT 015 · FIRST ONE | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -133,11 +137,47 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | draft |
+| Tue, Jan 19, 11:00 AM CT | YouTube | ARTIFACT 016 · CUT TO FIT | draft |
+| Tue, Jan 19, 11:00 AM CT | Instagram | ARTIFACT 016 · CUT TO FIT | draft |
+| Tue, Jan 19, 11:00 AM CT | TikTok | ARTIFACT 016 · CUT TO FIT | draft |
+| Tue, Jan 19, 11:00 AM CT | Facebook | ARTIFACT 016 · CUT TO FIT | draft |
 | Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | draft |
+| Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 017 · OUT OF STEP | draft |
+| Fri, Jan 22, 11:00 AM CT | Instagram | ARTIFACT 017 · OUT OF STEP | draft |
+| Fri, Jan 22, 11:00 AM CT | TikTok | ARTIFACT 017 · OUT OF STEP | draft |
+| Fri, Jan 22, 11:00 AM CT | Facebook | ARTIFACT 017 · OUT OF STEP | draft |
+| Sun, Jan 24, 11:00 AM CT | YouTube | ARTIFACT 018 · KEEL | draft |
+| Sun, Jan 24, 11:00 AM CT | Instagram | ARTIFACT 018 · KEEL | draft |
+| Sun, Jan 24, 11:00 AM CT | TikTok | ARTIFACT 018 · KEEL | draft |
+| Sun, Jan 24, 11:00 AM CT | Facebook | ARTIFACT 018 · KEEL | draft |
 | Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | draft |
+| Tue, Jan 26, 11:00 AM CT | YouTube | ARTIFACT 019 · BY MORNING | draft |
+| Tue, Jan 26, 11:00 AM CT | Instagram | ARTIFACT 019 · BY MORNING | draft |
+| Tue, Jan 26, 11:00 AM CT | TikTok | ARTIFACT 019 · BY MORNING | draft |
+| Tue, Jan 26, 11:00 AM CT | Facebook | ARTIFACT 019 · BY MORNING | draft |
 | Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | draft |
+| Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 020 · WHERE IT LANDED | draft |
+| Fri, Jan 29, 11:00 AM CT | Instagram | ARTIFACT 020 · WHERE IT LANDED | draft |
+| Fri, Jan 29, 11:00 AM CT | TikTok | ARTIFACT 020 · WHERE IT LANDED | draft |
+| Fri, Jan 29, 11:00 AM CT | Facebook | ARTIFACT 020 · WHERE IT LANDED | draft |
+| Sun, Jan 31, 11:00 AM CT | YouTube | ARTIFACT 021 · HAUL THE SUN | draft |
+| Sun, Jan 31, 11:00 AM CT | Instagram | ARTIFACT 021 · HAUL THE SUN | draft |
+| Sun, Jan 31, 11:00 AM CT | TikTok | ARTIFACT 021 · HAUL THE SUN | draft |
+| Sun, Jan 31, 11:00 AM CT | Facebook | ARTIFACT 021 · HAUL THE SUN | draft |
 | Tue, Feb 2, 8:00 AM CT | LinkedIn | 037 · MAYBE | draft |
+| Tue, Feb 2, 11:00 AM CT | YouTube | ARTIFACT 022 · HOLD THE CENTER | draft |
+| Tue, Feb 2, 11:00 AM CT | Instagram | ARTIFACT 022 · HOLD THE CENTER | draft |
+| Tue, Feb 2, 11:00 AM CT | TikTok | ARTIFACT 022 · HOLD THE CENTER | draft |
+| Tue, Feb 2, 11:00 AM CT | Facebook | ARTIFACT 022 · HOLD THE CENTER | draft |
 | Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | draft |
+| Fri, Feb 5, 11:00 AM CT | YouTube | ARTIFACT 023 · DEAD ENDS | draft |
+| Fri, Feb 5, 11:00 AM CT | Instagram | ARTIFACT 023 · DEAD ENDS | draft |
+| Fri, Feb 5, 11:00 AM CT | TikTok | ARTIFACT 023 · DEAD ENDS | draft |
+| Fri, Feb 5, 11:00 AM CT | Facebook | ARTIFACT 023 · DEAD ENDS | draft |
+| Sun, Feb 7, 11:00 AM CT | YouTube | ARTIFACT 024 · EIGHT PEDALS | draft |
+| Sun, Feb 7, 11:00 AM CT | Instagram | ARTIFACT 024 · EIGHT PEDALS | draft |
+| Sun, Feb 7, 11:00 AM CT | TikTok | ARTIFACT 024 · EIGHT PEDALS | draft |
+| Sun, Feb 7, 11:00 AM CT | Facebook | ARTIFACT 024 · EIGHT PEDALS | draft |
 | Thu, Feb 11, 11:00 AM CT | Facebook | 037 · MAYBE | draft |
 
 ### Series copy
@@ -4916,6 +4956,16 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [STRUCK](#artifact-014--struck) | draft | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
+| ARTIFACT 015 | [FIRST ONE](#artifact-015--first-one) | draft | Tue, Jan 12, 11:00 AM CT | Giant's Causeway |
+| ARTIFACT 016 | [CUT TO FIT](#artifact-016--cut-to-fit) | draft | Tue, Jan 19, 11:00 AM CT | Sacsayhuamán |
+| ARTIFACT 017 | [OUT OF STEP](#artifact-017--out-of-step) | draft | Fri, Jan 22, 11:00 AM CT | Griffith Observatory |
+| ARTIFACT 018 | [KEEL](#artifact-018--keel) | draft | Sun, Jan 24, 11:00 AM CT | Cape Horn |
+| ARTIFACT 019 | [BY MORNING](#artifact-019--by-morning) | draft | Tue, Jan 26, 11:00 AM CT | Ise Grand Shrine |
+| ARTIFACT 020 | [WHERE IT LANDED](#artifact-020--where-it-landed) | draft | Fri, Jan 29, 11:00 AM CT | Great Mosque of Djenné |
+| ARTIFACT 021 | [HAUL THE SUN](#artifact-021--haul-the-sun) | draft | Sun, Jan 31, 11:00 AM CT | Konark Sun Temple |
+| ARTIFACT 022 | [HOLD THE CENTER](#artifact-022--hold-the-center) | draft | Tue, Feb 2, 11:00 AM CT | Jantar Mantar, Jaipur |
+| ARTIFACT 023 | [DEAD ENDS](#artifact-023--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
+| ARTIFACT 024 | [EIGHT PEDALS](#artifact-024--eight-pedals) | draft | Sun, Feb 7, 11:00 AM CT | Jamestown Lighthouse, Accra |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6129,4 +6179,1138 @@ What did the last strike leave in you? 💪
 
 ```text
 A bronze tuning fork stands on polished black marble inside rings of crimson velvet, under five gold arches. It is struck: light rolls outward and gold sand forms three petal patterns. The sand lifts, the fork turns molten, opens into a Y, and an arch closes over it to make the gold NDCH emblem. Lines: You were never silent. You were waiting to be struck. Every strike left a pattern. Hold your note.
+```
+
+## ARTIFACT 015 · FIRST ONE
+
+Status: draft · YouTube: Tue, Jan 12, 11:00 AM CT · Instagram: Tue, Jan 12, 11:00 AM CT · TikTok: Tue, Jan 12, 11:00 AM CT · Facebook: Tue, Jan 12, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: First_One_NDCH_9x16.mp4
+
+Covers: `assets/covers/FIRST_ONE_cover_vertical.jpg`
+
+Location tag: `Giant's Causeway` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Giant's Causeway` → `Bushmills, Northern Ireland`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Some 40,000 stone columns standing in steps that lead down into the sea. Legend says a giant laid them one at a time.
+
+### YouTube
+
+**Title**
+
+```text
+The First One Is Smaller Than Your Thumb 🌅 #philosophy #motivation
+```
+
+**Description**
+
+```text
+It starts smaller than your thumb.
+
+A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+
+Nobody watched the first one. Everybody looked up for the last.
+
+Tip the first one.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What is the first one for you? Say it plain. 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+It starts smaller than your thumb.
+
+A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+
+Nobody watched the first one. Everybody looked up for the last.
+
+Tip the first one.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is the first one for you? Say it plain. 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+It starts smaller than your thumb. Tip the first one.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is the first one for you? Say it plain. 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+FIRST ONE
+```
+
+**Description**
+
+```text
+It starts smaller than your thumb.
+
+A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+
+Nobody watched the first one. Everybody looked up for the last.
+
+Tip the first one.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What is the first one for you? Say it plain. 💪
+```
+
+### Alt text
+
+```text
+A domino smaller than a thumb tips on dark wet rock and knocks over one half again its size, then the next, each stamped with the gold NDCH mark, until one the height of a tower falls into a red sea. The storm wall opens on a gold sunrise with the mark standing in it. Lines: Smaller than your thumb. It can drop one half again its size. That one drops the next. Nobody watched the first one fall. Everybody looks up for the last. It opened on a tap. Tip the first one.
+```
+
+## ARTIFACT 016 · CUT TO FIT
+
+Status: draft · YouTube: Tue, Jan 19, 11:00 AM CT · Instagram: Tue, Jan 19, 11:00 AM CT · TikTok: Tue, Jan 19, 11:00 AM CT · Facebook: Tue, Jan 19, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Cut_To_Fit_NDCH_9x16.mp4
+
+Covers: `assets/covers/CUT_TO_FIT_cover_vertical.jpg`
+
+Location tag: `Sacsayhuamán` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Sacsayhuamán` → `Sacsayhuaman` → `Cusco, Peru`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Inca walls of giant stones, cut again and again until each one locked against its neighbors with no mortar. Five hundred years of earthquakes have not moved them.
+
+### YouTube
+
+**Title**
+
+```text
+Every Cut Took Something Off You 🔑 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Every cut took something off you. It never told you why.
+
+A smooth key turns nothing. It slides in, it looks right, and the lock does not care.
+
+Watch where the cuts go. Every one of them finds its pin.
+
+The door was cut to the same shape.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Which cut opened a door you could not see yet? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Every cut took something off you. It never told you why.
+
+A smooth key turns nothing. It slides in, it looks right, and the lock does not care.
+
+Watch where the cuts go. Every one of them finds its pin.
+
+The door was cut to the same shape.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Which cut opened a door you could not see yet? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Every cut took something off you. It never told you why. The door was cut to the same shape.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Which cut opened a door you could not see yet? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+CUT TO FIT
+```
+
+**Description**
+
+```text
+Every cut took something off you. It never told you why.
+
+A smooth key turns nothing. It slides in, it looks right, and the lock does not care.
+
+Watch where the cuts go. Every one of them finds its pin.
+
+The door was cut to the same shape.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Which cut opened a door you could not see yet? 💪
+```
+
+### Alt text
+
+```text
+A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock, five red and gold pins drop onto the cuts and line up, a line of light runs along them, and the key turns. A vault door swings open on gold arches and the NDCH mark. Lines: Every cut took something off you. It never told you why. But a smooth key turns nothing. Watch where the cuts go. Every one of them finds its pin. Turn it. The door was cut to the same shape. Cut to fit.
+```
+
+## ARTIFACT 017 · OUT OF STEP
+
+Status: draft · YouTube: Fri, Jan 22, 11:00 AM CT · Instagram: Fri, Jan 22, 11:00 AM CT · TikTok: Fri, Jan 22, 11:00 AM CT · Facebook: Fri, Jan 22, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Out_Of_Step_NDCH_9x16.mp4
+
+Covers: `assets/covers/OUT_OF_STEP_cover_vertical.jpg`
+
+Location tag: `Griffith Observatory` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Griffith Observatory` → `Los Angeles, California`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A 240-pound brass ball has swung in its rotunda since 1935, knocking down pegs one at a time as the planet turns under it. It keeps its own count.
+
+### YouTube
+
+**Title**
+
+```text
+They'll Say You Fell Out of Step ⏳ #philosophy #motivation
+```
+
+**Description**
+
+```text
+They'll say you fell out of step.
+
+Every one of these keeps its own count. Up close, it looks like chaos.
+
+Keep watching. Nobody gave a signal. Nobody slowed down to match.
+
+Hold your count.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who told you that you were behind? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They'll say you fell out of step.
+
+Every one of these keeps its own count. Up close, it looks like chaos.
+
+Keep watching. Nobody gave a signal. Nobody slowed down to match.
+
+Hold your count.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Who told you that you were behind? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They'll say you fell out of step. Hold your count.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Who told you that you were behind? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+OUT OF STEP
+```
+
+**Description**
+
+```text
+They'll say you fell out of step.
+
+Every one of these keeps its own count. Up close, it looks like chaos.
+
+Keep watching. Nobody gave a signal. Nobody slowed down to match.
+
+Hold your count.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Who told you that you were behind? 💪
+```
+
+### Alt text
+
+```text
+A long row of gold balls hangs on cables over black water inside a tunnel of glowing arches, and one ball burns white. They swing together, slip apart into a snake, look like chaos, split into two perfect lines, then fall back into one. Lines: They'll say you fell out of step. Every one of these keeps its own count. Up close, it looks like chaos. Keep watching. Nobody gave a signal. Nobody slowed down to match. Hold your count.
+```
+
+## ARTIFACT 018 · KEEL
+
+Status: draft · YouTube: Sun, Jan 24, 11:00 AM CT · Instagram: Sun, Jan 24, 11:00 AM CT · TikTok: Sun, Jan 24, 11:00 AM CT · Facebook: Sun, Jan 24, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Keel_NDCH_9x16.mp4
+
+Covers: `assets/covers/KEEL_cover_vertical.jpg`
+
+Location tag: `Cape Horn` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Cape Horn` → `Cabo de Hornos` → `Cape Horn, Chile`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The hardest water on Earth for a sailing ship. The ones that came around it came around on ballast and keel.
+
+### YouTube
+
+**Title**
+
+```text
+What Holds You Up Is Under the Line ⚓ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Nobody gets a quiet sea.
+
+The sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.
+
+Take it off and the first wave rolls you.
+
+Build the keel.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What is holding you up that nobody sees? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Nobody gets a quiet sea.
+
+The sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.
+
+Take it off and the first wave rolls you.
+
+Build the keel.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is holding you up that nobody sees? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Nobody gets a quiet sea. Build the keel.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is holding you up that nobody sees? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+KEEL
+```
+
+**Description**
+
+```text
+Nobody gets a quiet sea.
+
+The sail gets the photograph. The keel gets the weight. It sits in the dark under the waterline and nobody claps for it.
+
+Take it off and the first wave rolls you.
+
+Build the keel.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What is holding you up that nobody sees? 💪
+```
+
+### Alt text
+
+```text
+An engraved gold and black drawing of a tall ship with the NDCH mark on its sail, climbing storm waves. Below the waterline its deep keel glows like a root in the dark. Lines: Nobody gets a quiet sea. What holds you up is under the line. Build the keel.
+```
+
+## ARTIFACT 019 · BY MORNING
+
+Status: draft · YouTube: Tue, Jan 26, 11:00 AM CT · Instagram: Tue, Jan 26, 11:00 AM CT · TikTok: Tue, Jan 26, 11:00 AM CT · Facebook: Tue, Jan 26, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: By_Morning_NDCH_9x16.mp4
+
+Covers: `assets/covers/BY_MORNING_cover_vertical.jpg`
+
+Location tag: `Ise Grand Shrine` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Ise Grand Shrine` → `Ise Jingu` → `Ise, Mie`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Torn down and built again from new wood about every twenty years for some thirteen centuries. It lasts because it is rebuilt.
+
+### YouTube
+
+**Title**
+
+```text
+The Wind Took All of It 🕷️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+The wind took all of it.
+
+A spider does not count the loss. It finds the one thread still holding and ties the next one to that.
+
+Nobody is watching. By morning, it holds light.
+
+Tie the first thread.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What is the one thread still holding? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The wind took all of it.
+
+A spider does not count the loss. It finds the one thread still holding and ties the next one to that.
+
+Nobody is watching. By morning, it holds light.
+
+Tie the first thread.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is the one thread still holding? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The wind took all of it. Tie the first thread.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What is the one thread still holding? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+BY MORNING
+```
+
+**Description**
+
+```text
+The wind took all of it.
+
+A spider does not count the loss. It finds the one thread still holding and ties the next one to that.
+
+Nobody is watching. By morning, it holds light.
+
+Tie the first thread.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What is the one thread still holding? 💪
+```
+
+### Alt text
+
+```text
+A gold spider rides out a storm that tears its web off a ruined stone arch. It walks the one thread that held, ties new spokes under the stars, and spins the whole web again. At sunrise the threads catch the light and the NDCH mark glows in them. Lines: The wind took all of it. A spider doesn't count the loss. It finds the thread still holding. Ties one. Then the next. Nobody is watching. By morning, it holds light. Tie the first thread.
+```
+
+## ARTIFACT 020 · WHERE IT LANDED
+
+Status: draft · YouTube: Fri, Jan 29, 11:00 AM CT · Instagram: Fri, Jan 29, 11:00 AM CT · TikTok: Fri, Jan 29, 11:00 AM CT · Facebook: Fri, Jan 29, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Where_It_Landed_NDCH_9x16.mp4
+
+Covers: `assets/covers/WHERE_IT_LANDED_cover_vertical.jpg`
+
+Location tag: `Great Mosque of Djenné` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Great Mosque of Djenné` → `Djenné, Mali`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The largest mud building in the world. A whole town puts it back by hand, one handful of earth at a time.
+
+### YouTube
+
+**Title**
+
+```text
+You Keep Watching It Run Out ⌛ #philosophy #motivation
+```
+
+**Description**
+
+```text
+You keep watching it run out.
+
+Every hour you call gone. Everybody counts the top of the glass.
+
+Look down. It was landing. Grain on grain, it was building something the whole time.
+
+Look what it built.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did the last ten years build under you? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+You keep watching it run out.
+
+Every hour you call gone. Everybody counts the top of the glass.
+
+Look down. It was landing. Grain on grain, it was building something the whole time.
+
+Look what it built.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last ten years build under you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+You keep watching it run out. Look what it built.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What did the last ten years build under you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+WHERE IT LANDED
+```
+
+**Description**
+
+```text
+You keep watching it run out.
+
+Every hour you call gone. Everybody counts the top of the glass.
+
+Look down. It was landing. Grain on grain, it was building something the whole time.
+
+Look what it built.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did the last ten years build under you? 💪
+```
+
+### Alt text
+
+```text
+Sand pours through the neck of a giant hourglass in a hall of crimson velvet. The camera dives through the neck and finds the sand building a round temple, column by column, with the NDCH mark standing in gold at its center. Then the glass turns over. Lines: You keep watching it run out. Every hour you call gone. Everybody counts the top. Look down. It was landing. Grain on grain. Look what it built. Turn it over.
+```
+
+## ARTIFACT 021 · HAUL THE SUN
+
+Status: draft · YouTube: Sun, Jan 31, 11:00 AM CT · Instagram: Sun, Jan 31, 11:00 AM CT · TikTok: Sun, Jan 31, 11:00 AM CT · Facebook: Sun, Jan 31, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Haul_The_Sun_NDCH_9x16.mp4
+
+Covers: `assets/covers/HAUL_THE_SUN_cover_vertical.jpg`
+
+Location tag: `Konark Sun Temple` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Konark Sun Temple` → `Konark, Odisha`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A temple carved in the 1200s as the chariot of the sun, with twenty-four stone wheels and seven horses straining to pull the light up out of the sea.
+
+### YouTube
+
+**Title**
+
+```text
+Nobody Hands You a Morning 🐂 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Nobody hands you a morning.
+
+You put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.
+
+And you haul it up.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What are you dragging uphill right now? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Nobody hands you a morning.
+
+You put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.
+
+And you haul it up.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What are you dragging uphill right now? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Nobody hands you a morning. And you haul it up.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What are you dragging uphill right now? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HAUL THE SUN
+```
+
+**Description**
+
+```text
+Nobody hands you a morning.
+
+You put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.
+
+And you haul it up.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What are you dragging uphill right now? 💪
+```
+
+### Alt text
+
+```text
+An engraved drawing in ink and gold of an ox in a yoke, leaning uphill and hauling an enormous sun behind it. The NDCH mark sits at the center of the sun and on the yoke. Lines: Nobody hands you a morning. You put your neck in the yoke. And you haul it up.
+```
+
+## ARTIFACT 022 · HOLD THE CENTER
+
+Status: draft · YouTube: Tue, Feb 2, 11:00 AM CT · Instagram: Tue, Feb 2, 11:00 AM CT · TikTok: Tue, Feb 2, 11:00 AM CT · Facebook: Tue, Feb 2, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Hold_The_Center_NDCH_9x16.mp4
+
+Covers: `assets/covers/HOLD_THE_CENTER_cover_vertical.jpg`
+
+Location tag: `Jantar Mantar, Jaipur` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Jantar Mantar` → `Jantar Mantar, Jaipur` → `Jaipur, Rajasthan`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Giant stone and metal instruments built to read a moving sky. The sky turns. They stand still, and that is why they work.
+
+### YouTube
+
+**Title**
+
+```text
+You Can't Stop the Storm 🌪️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Everything around you is turning.
+
+You can't stop the storm. You can build what holds. Let the rings take the hit.
+
+The middle does not move. Then, one by one, they come into line.
+
+Hold the center.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What stays still in you when everything else moves? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Everything around you is turning.
+
+You can't stop the storm. You can build what holds. Let the rings take the hit.
+
+The middle does not move. Then, one by one, they come into line.
+
+Hold the center.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What stays still in you when everything else moves? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Everything around you is turning. Hold the center.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+What stays still in you when everything else moves? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HOLD THE CENTER
+```
+
+**Description**
+
+```text
+Everything around you is turning.
+
+You can't stop the storm. You can build what holds. Let the rings take the hit.
+
+The middle does not move. Then, one by one, they come into line.
+
+Hold the center.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What stays still in you when everything else moves? 💪
+```
+
+### Alt text
+
+```text
+Five gold rings spin on each other in a storm of flying rock while the NDCH mark at their center never moves. A boulder strikes the outer ring and shatters. The rings slow, come into line one at a time, and the storm clears. Lines: Everything around you is turning. You can't stop the storm. You can build what holds. Let the rings take the hit. The middle does not move. Then, one by one, they come into line. Hold the center.
+```
+
+## ARTIFACT 023 · DEAD ENDS
+
+Status: draft · YouTube: Fri, Feb 5, 11:00 AM CT · Instagram: Fri, Feb 5, 11:00 AM CT · TikTok: Fri, Feb 5, 11:00 AM CT · Facebook: Fri, Feb 5, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Dead_Ends_NDCH_9x16.mp4
+
+Covers: `assets/covers/DEAD_ENDS_cover_vertical.jpg`
+
+Location tag: `Nazca Lines` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Nazca Lines` → `Nasca Lines` → `Nazca, Peru`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Lines scraped into a desert two thousand years ago. From the ground they are ditches. From the air they are a hummingbird, a monkey, a hand.
+
+### YouTube
+
+**Title**
+
+```text
+Every Dead End Drew a Line 🧱 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Another wall. Another wrong turn.
+
+You counted every one as time lost. You kept the tally where you could see it.
+
+So climb. Every dead end drew a line.
+
+Look what you've been drawing.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Which dead end turned out to be part of the shape? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Another wall. Another wrong turn.
+
+You counted every one as time lost. You kept the tally where you could see it.
+
+So climb. Every dead end drew a line.
+
+Look what you've been drawing.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Which dead end turned out to be part of the shape? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Another wall. Another wrong turn. Look what you've been drawing.
+
+#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Which dead end turned out to be part of the shape? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+DEAD ENDS
+```
+
+**Description**
+
+```text
+Another wall. Another wrong turn.
+
+You counted every one as time lost. You kept the tally where you could see it.
+
+So climb. Every dead end drew a line.
+
+Look what you've been drawing.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+Which dead end turned out to be part of the shape? 💪
+```
+
+### Alt text
+
+```text
+A run through a dark stone maze, hitting wall after wall, past a wall of tally marks. The camera climbs straight up and the lit corridors turn out to draw the NDCH mark across the whole maze. Lines: Another wall. Another wrong turn. You counted every one as time lost. So climb. Every dead end drew a line. Look what you've been drawing. Keep walking.
+```
+
+## ARTIFACT 024 · EIGHT PEDALS
+
+Status: draft · YouTube: Sun, Feb 7, 11:00 AM CT · Instagram: Sun, Feb 7, 11:00 AM CT · TikTok: Sun, Feb 7, 11:00 AM CT · Facebook: Sun, Feb 7, 11:00 AM CT
+
+Note: PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Eight_Pedals_NDCH_9x16.mp4
+
+Covers: `assets/covers/EIGHT_PEDALS_cover_vertical.jpg`
+
+Location tag: `Jamestown Lighthouse, Accra` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Jamestown Lighthouse` → `James Town Lighthouse` → `Jamestown, Accra`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: It stands over the coast of Ghana, where the Anansi stories come from. They crossed an ocean and never got smaller.
+
+### YouTube
+
+**Title**
+
+```text
+They Built It for Two Legs 🕷️🚲 #philosophy #motivation
+```
+
+**Description**
+
+```text
+They built it for two legs.
+
+Anansi had eight. He did not cut six off to ride like everybody else.
+
+So he built one for eight.
+
+Stop shrinking to fit.
+
+#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Where have you been folding your legs? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They built it for two legs.
+
+Anansi had eight. He did not cut six off to ride like everybody else.
+
+So he built one for eight.
+
+Stop shrinking to fit.
+
+#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Where have you been folding your legs? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They built it for two legs. Stop shrinking to fit.
+
+#NDCH #Anansi #Stoicism #Resilience #VisualPhilosophy
+```
+
+**First comment (pin it)**
+
+```text
+Where have you been folding your legs? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+EIGHT PEDALS
+```
+
+**Description**
+
+```text
+They built it for two legs.
+
+Anansi had eight. He did not cut six off to ride like everybody else.
+
+So he built one for eight.
+
+Stop shrinking to fit.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+Where have you been folding your legs? 💪
+```
+
+### Alt text
+
+```text
+An engraved gold and black drawing of Anansi the spider riding a bicycle with webs for wheels and three sets of cranks, a pedal for every leg he needs, racing under a night sky. The NDCH mark is at the hubs. Lines: They built it for two legs. So it built one for eight. Stop shrinking to fit.
 ```

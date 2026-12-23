@@ -1,0 +1,45 @@
+{
+  "posting": "021",
+  "title": "HAUL THE SUN",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-31T11:00:00-06:00",
+    "instagram": "2027-01-31T11:00:00-06:00",
+    "tiktok": "2027-01-31T11:00:00-06:00",
+    "facebook": "2027-01-31T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/HAUL_THE_SUN_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 14 s loop drawn entirely in code (canvas, no 3D package), art/living-line/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Haul_The_Sun_NDCH_9x16.mp4",
+  "alt_text": "An engraved drawing in ink and gold of an ox in a yoke, leaning uphill and hauling an enormous sun behind it. The NDCH mark sits at the center of the sun and on the yoke. Lines: Nobody hands you a morning. You put your neck in the yoke. And you haul it up.",
+  "location": {
+    "name": "Konark Sun Temple",
+    "why": "A temple carved in the 1200s as the chariot of the sun, with twenty-four stone wheels and seven horses straining to pull the light up out of the sea.",
+    "search": [
+      "Konark Sun Temple",
+      "Konark, Odisha"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Nobody Hands You a Morning 🐂 #philosophy #motivation",
+      "description": "Nobody hands you a morning.\n\nYou put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What are you dragging uphill right now? 💪"
+    },
+    "instagram": {
+      "caption": "Nobody hands you a morning.\n\nYou put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    },
+    "tiktok": {
+      "caption": "Nobody hands you a morning. And you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    },
+    "facebook": {
+      "title": "HAUL THE SUN",
+      "description": "Nobody hands you a morning.\n\nYou put your neck in the yoke. The hill does not get flatter. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    }
+  }
+}

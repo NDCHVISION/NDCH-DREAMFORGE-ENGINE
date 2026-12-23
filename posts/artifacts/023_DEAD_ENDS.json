@@ -1,0 +1,46 @@
+{
+  "posting": "023",
+  "title": "DEAD ENDS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-02-05T11:00:00-06:00",
+    "instagram": "2027-02-05T11:00:00-06:00",
+    "tiktok": "2027-02-05T11:00:00-06:00",
+    "facebook": "2027-02-05T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/DEAD_ENDS_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Dead_Ends_NDCH_9x16.mp4",
+  "alt_text": "A run through a dark stone maze, hitting wall after wall, past a wall of tally marks. The camera climbs straight up and the lit corridors turn out to draw the NDCH mark across the whole maze. Lines: Another wall. Another wrong turn. You counted every one as time lost. So climb. Every dead end drew a line. Look what you've been drawing. Keep walking.",
+  "location": {
+    "name": "Nazca Lines",
+    "why": "Lines scraped into a desert two thousand years ago. From the ground they are ditches. From the air they are a hummingbird, a monkey, a hand.",
+    "search": [
+      "Nazca Lines",
+      "Nasca Lines",
+      "Nazca, Peru"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Every Dead End Drew a Line 🧱 #philosophy #motivation",
+      "description": "Another wall. Another wrong turn.\n\nYou counted every one as time lost. You kept the tally where you could see it.\n\nSo climb. Every dead end drew a line.\n\nLook what you've been drawing.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "Which dead end turned out to be part of the shape? 💪"
+    },
+    "instagram": {
+      "caption": "Another wall. Another wrong turn.\n\nYou counted every one as time lost. You kept the tally where you could see it.\n\nSo climb. Every dead end drew a line.\n\nLook what you've been drawing.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "Which dead end turned out to be part of the shape? 💪"
+    },
+    "tiktok": {
+      "caption": "Another wall. Another wrong turn. Look what you've been drawing.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "Which dead end turned out to be part of the shape? 💪"
+    },
+    "facebook": {
+      "title": "DEAD ENDS",
+      "description": "Another wall. Another wrong turn.\n\nYou counted every one as time lost. You kept the tally where you could see it.\n\nSo climb. Every dead end drew a line.\n\nLook what you've been drawing.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "Which dead end turned out to be part of the shape? 💪"
+    }
+  }
+}

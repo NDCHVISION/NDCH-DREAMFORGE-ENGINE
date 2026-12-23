@@ -1,6 +1,6 @@
 """BY MORNING: a gold spider loses its web to a storm and spins it again before the sun. Every thread is computed."""
 from clock import *
-TITLE='BY MORNING'; BLEND=14; CYC=dict(trans=3,bounces=4)
+TITLE='BY MORNING'; ZSHARP='ADEGI'; BLEND=14; CYC=dict(trans=3,bounces=4)
 HZ=7.6; RW=5.15; NR=26; NJ=27; _r=np.random.default_rng(15)
 TH=np.sort((np.arange(NR)+_r.uniform(-.22,.22,NR))/NR*2*pi); KEEP=int(np.argmin(np.abs(TH-3.72)))   # KEEP: the one thread that holds
 RL=6.15+.0*TH
@@ -176,7 +176,7 @@ def build(K):
 def pose(K,f):
     P,R=web(f); E,ER=extra(f); P=np.concatenate([P,E]); R=np.concatenate([R,ER]); d=np.gradient(P,axis=1); d/=np.linalg.norm(d,axis=2,keepdims=True)+1e-9; u=np.cross(d,[0,1.,.02]); u/=np.linalg.norm(u,axis=2,keepdims=True)+1e-9; v=np.cross(d,u); a=np.arange(5)/5*2*pi
     c=camera(f); sc=1. if c['foc'] else 1.25; V=P[:,:,None]+(R*sc)[:,:,None,None]*(u[:,:,None]*np.cos(a)[None,None,:,None]+v[:,:,None]*np.sin(a)[None,None,:,None]); K.WEB.vertices.foreach_set('co',V.astype('f4').ravel()); K.WEB.update()
-    K.DO.hide_render=not(f>=552 or f<8)
+    K.DO.hide_render=not 664<=f<752      # glass drops only up close; from afar dew is light
     if not K.DO.hide_render: q,s=dew(K.D,f); K.DEW.vertices.foreach_set('co',(q[:,None]+K.BV[None]*(s[:,None,None])*np.array([1,1,1.12])).astype('f4').ravel()); K.DEW.update()
     n=night(f); bolt=sum(a*(exp(-(f-k)/3.)+.7*exp(-abs(f-k-7)/1.5)) for k,a in FL if f>=k); K.setv('n1',cl(n)); K.setv('n2',cl(n-1)); K.setv('star',cl(n)*(1-cl((n-1)*1.4))); K.setv('spin',.16*ss(340,470,f)+.0002*f); K.setv('drift',-f*.0006); K.setv('bolt',min(bolt,1.4)*.8)
     K.SUN.data.energy=5.2*cl(n-1)**1.5; K.MOON.data.energy=.55*cl(n)*(1-cl(n-1))+.35*(1-cl(n))+5.5*bolt; mac=1 if c['foc'] else 0; x,z,_=track(f); q=np.array([x,-.2,z]); K.aim(K.KY,q+np.array([-3.4,-4.8,3.4]) if mac else np.array([-6,-11,12.]),q); K.KY.data.size=1.6 if mac else 4; K.KY.data.energy=(125 if mac else 620)*(1-.35*cl(n-1)); K.aim(K.RM,q+np.array([2.6,2.6,2.8]) if mac else np.array([5.5,5,12.]),q); K.RM.data.energy=(190 if mac else 620); K.RM.data.color=tuple(lerp((.55,.70,1.),(1.,.56,.26),cl(n-1)))
@@ -198,9 +198,9 @@ def air(f,x):
         v=np.array([15.,3.,-17.]); b=np.array([15,15,13.]) if not foc else np.array([6,6,6.]); q=np.mod(RP*b+v*f/30*(1+.2*RP[:,:1])-c['p']+b/2,b)+c['p']-b/2; x.dust(q,q-v/30*.62*(1+.2*RP[:,:1]),np.outer(.5+.5*RP[:,1],[.62,.72,.95])*.55*gust(f)*(1+1.5*flash(f,FL,4)),np.full(RN,.0065 if not foc else .0035),foc=foc or 9,ap=.02 if foc else 0,bias=.02,mind=1.0 if not foc else .5)
     else:
         b=np.array([16,14,12.]); m=RP[:700]*b+np.array([.16,.05,.07])*f/30; m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.16,.05,.07])/30,np.outer(.2+.8*RP[:700,0]**3,lerp((.5,.6,.9),(1.,.62,.30),d))*(.35+.9*d),.009*(.5+RP[:700,1]),foc=foc or 9,ap=.03,bias=.05,mind=.9 if foc else 4.)
-    if f>=552 and d>.1:   # sun caught in the dew
+    if (f>=552 and d>.1):   # sun caught in the dew
         if _D is None:
             _D=dewlist()
         q,sz=dew(_D,f); q0,_=dew(_D,f-1); k=np.arange(len(q)); tw=np.clip(np.sin(k*7.77+f*.06*(1+(k%5)*.3)+c['p'][0]*1.7),0,1)**4; from kitshape import EMB; import cv2
         h=np.array([[cv2.pointPolygonTest((EMB[0]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)>0 and cv2.pointPolygonTest((EMB[1]*100).astype('i4'),(float(a*108),float((z-HZ)*108-5)),False)<0 for a,_,z in q]])[0]; mk=ss(752,815,f)*(1-ss(842,885,f)); q=q-[0,.05,0]; q0=q0-[0,.05,0]
-        x.dust(q,q0,np.outer((.10+2.4*tw)*(1-.75*mk*(~h))+mk*h*1.5,[1.,.60,.26])*d*(.8 if not foc else .30),sz*(.62 if not foc else .5)*(1+.35*mk*h),foc=foc or 10,ap=.05 if foc else 0,bias=.12)
+        x.dust(q,q0,np.outer(((.10 if foc else .34)+2.4*tw)*(1-.75*mk*(~h))+mk*h*1.5,[1.,.60,.26])*d*(.8 if not foc else .30),sz*(.62 if not foc else .5)*(1+.35*mk*h),foc=foc or 10,ap=.05 if foc else 0,bias=.12)

@@ -1,0 +1,46 @@
+{
+  "posting": "022",
+  "title": "HOLD THE CENTER",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-02-02T11:00:00-06:00",
+    "instagram": "2027-02-02T11:00:00-06:00",
+    "tiktok": "2027-02-02T11:00:00-06:00",
+    "facebook": "2027-02-02T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/HOLD_THE_CENTER_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler. 30 s Blender film built in code, art/mechanica/. No voice; the score is code-made. Gemini review NOT run yet, so it stays private until it passes. LinkedIn left out: NDCH art posts do not go there. AI label on. Upload file: Hold_The_Center_NDCH_9x16.mp4",
+  "alt_text": "Five gold rings spin on each other in a storm of flying rock while the NDCH mark at their center never moves. A boulder strikes the outer ring and shatters. The rings slow, come into line one at a time, and the storm clears. Lines: Everything around you is turning. You can't stop the storm. You can build what holds. Let the rings take the hit. The middle does not move. Then, one by one, they come into line. Hold the center.",
+  "location": {
+    "name": "Jantar Mantar, Jaipur",
+    "why": "Giant stone and metal instruments built to read a moving sky. The sky turns. They stand still, and that is why they work.",
+    "search": [
+      "Jantar Mantar",
+      "Jantar Mantar, Jaipur",
+      "Jaipur, Rajasthan"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "You Can't Stop the Storm 🌪️ #philosophy #motivation",
+      "description": "Everything around you is turning.\n\nYou can't stop the storm. You can build what holds. Let the rings take the hit.\n\nThe middle does not move. Then, one by one, they come into line.\n\nHold the center.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What stays still in you when everything else moves? 💪"
+    },
+    "instagram": {
+      "caption": "Everything around you is turning.\n\nYou can't stop the storm. You can build what holds. Let the rings take the hit.\n\nThe middle does not move. Then, one by one, they come into line.\n\nHold the center.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What stays still in you when everything else moves? 💪"
+    },
+    "tiktok": {
+      "caption": "Everything around you is turning. Hold the center.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What stays still in you when everything else moves? 💪"
+    },
+    "facebook": {
+      "title": "HOLD THE CENTER",
+      "description": "Everything around you is turning.\n\nYou can't stop the storm. You can build what holds. Let the rings take the hit.\n\nThe middle does not move. Then, one by one, they come into line.\n\nHold the center.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What stays still in you when everything else moves? 💪"
+    }
+  }
+}
