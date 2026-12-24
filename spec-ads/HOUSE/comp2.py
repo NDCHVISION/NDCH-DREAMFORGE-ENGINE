@@ -16,7 +16,7 @@ LAB=box(shadowed(layer(label),.85,8,2))
 caps=[]
 import json; L=json.load(open(f'vo/lips_{ad}.json')); ks=list(T.VO)
 for n,k in enumerate(ks):
-    s=T.VO[k]-.04; e=T.VO[k]+L[k]['dur']+.30; e=min(e,T.VO[ks[n+1]]-.06) if n+1<len(ks) else e
+    s=T.VO[k]-.04; e=T.VO[k]+L[k]['dur']+.30; e=min(e,T.VO[ks[n+1]]-.06) if n+1<len(ks) else e; e=min([e]+[c-.02 for c in T.CUT.values() if c>s+.3])
     cs=CS
     while F(CF,cs).getlength(T.TX[k])>890: cs-=2
     caps.append((s,e,box(shadowed(layer(lambda d:d.text((W/2,CAPY),T.TX[k],font=F(CF,cs),fill=(255,250,236,255),anchor='mm',stroke_width=3,stroke_fill=(20,12,6,255))),.8))))

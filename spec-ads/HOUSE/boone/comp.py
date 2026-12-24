@@ -3,6 +3,9 @@ import cv2,numpy as np,sys,subprocess,glob,os,json
 from PIL import Image,ImageDraw,ImageFont
 W,H=1080,1920; src,out=sys.argv[1:3]; clean='--clean' in sys.argv
 from film_times import *
+CUTS=[6.4,8.6,10.7,15.0,16.92]
+CAPS=[(n,s,min([e]+[c-.02 for c in CUTS if c>s+.2]),t) for n,s,e,t in CAPS]; CARDT=20.12
+HOLD={i:[117,116,115,116][(i-118)%4] for i in range(118,129)}   # the can stays on the drum: no hand lifts it before the cart shot
 def F(f,s,wg=None):
     x=ImageFont.truetype('fonts/'+f,s)
     if wg: x.set_variation_by_axes([wg])
@@ -17,7 +20,11 @@ def _lab(d):
     t="AI-generated. No human performer is depicted."; f=F('BarlowCondensed-Bold.ttf',42); w=f.getlength(t); d.rounded_rectangle((W/2-w/2-26,1558,W/2+w/2+26,1626),16,fill=(14,9,6,150)); d.text((W/2,1592),t,font=f,fill=(*CREAM,255),anchor='mm')
 LAB=shadowed(layer(_lab),.8,7,2)
 caps={}
-for n,s,e,t in CAPS: caps[(s,e)]=shadowed(layer(lambda d:d.text((W/2,CAPY),t,font=F('BarlowCondensed-Bold.ttf',82),fill=(*CREAM,255),anchor='mm')),.85)
+def _cap(d,n,t):
+    f=F('BarlowCondensed-Bold.ttf',82); w=f.getlength(t)
+    if n in('b1','b3','b4'): d.rounded_rectangle((W/2-w/2-34,CAPY-56,W/2+w/2+34,CAPY+58),18,fill=(14,9,6,165))
+    d.text((W/2,CAPY),t,font=f,fill=(*CREAM,255),anchor='mm')
+for n,s,e,t in CAPS: caps[(s,e)]=shadowed(layer(lambda d:_cap(d,n,t)),.85)
 def card(d):
     f=F('Anton-Regular.ttf',250); d.text((W/2,300),"GANTRY",font=f,fill=(*CREAM,255),anchor='mm'); g=F('BarlowCondensed-Bold.ttf',74); s="COLD BREW"; x=W/2-sum(g.getlength(c)+22 for c in s)/2+11
     for c in s: d.text((x,474),c,font=g,fill=(*CREAM,255),anchor='lm'); x+=g.getlength(c)+22
@@ -34,11 +41,11 @@ if __name__=='__main__':
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-c:v','libx264','-b:v','16M','-minrate','12M','-maxrate','22M','-bufsize','30M','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-movflags','+faststart',out],stdin=subprocess.PIPE)
     fs=sorted(glob.glob(src+'/f*.png'))
     for f in fs:
-        i=int(f[-8:-4]); t=i/12; im=cv2.imread(f); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4) if im.shape[1]!=W else im; x=grade(im,i,t)
+        i=int(f[-8:-4]); t=i/12; im=cv2.imread(f if i not in HOLD else src+'/f%04d.png'%HOLD[i]); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LANCZOS4) if im.shape[1]!=W else im; x=grade(im,i,t)
         for k in (0,1):
             tt=t+k/24; y=x
             if not clean:
-                if tt>=CARDT: o=min(1,(tt-CARDT)/.16); y=y*(1-.52*o*TOP); y=put(y,CARD,o)
+                if tt>=CARDT: o=max(0,min(1,(tt-CARDT)/.30,(END-.02-tt)/.30)); y=y*(1-.52*o*TOP); y=put(y,CARD,o)
                 for (s,e),L in caps.items():
                     if s<=tt<e: y=put(y,L)
                 y=put(y,LAB)

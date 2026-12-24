@@ -45,7 +45,7 @@ if ad=='mara':
     put(fx,boom(150,85,.35,.05),4.62,.22,-.2,.15); put(fx,knock(300,.03),4.62,.16,-.2,.2); put(fx,boom(150,85,.35,.05),6.05,.20,.1,.15); put(fx,knock(1500,.012),5.44,.16,.2,.3); put(fx,swell(.22,400,4200,.7,.12),5.24,1,.1,.2)
     for s in(9.70,14.78): put(fx,swell(.22,300,2500,.6,.06),s-.10,1,0,.2)
     # the water: enamel creak, stream, drops on canvas, drips after
-    put(fx,bell(620,1.2,.35),7.36,.05,.4,.4); a,b=T.POUR; d=b-a+.25; u=tt(d); en=np.interp(u,[0,.28,.5,d-.45,d],[0,.0,1,.9,0]); st=(bp(r.normal(size=len(u)),350,2600)*.8+bp(r.normal(size=len(u)),2600,9000)*.35)*(1+.5*bp(r.normal(size=len(u)),None,14)*12)*en; put(fx,edge(st),a,.085,.05,.3)
+    put(fx,bell(620,1.2,.35),7.36,.05,.4,.4); a,b=T.POUR; d=b-a+.25; u=tt(d); en=np.interp(u,[0,.16,.36,d-.45,d],[0,.0,1,.9,0]); st=(bp(r.normal(size=len(u)),350,2600)*.8+bp(r.normal(size=len(u)),2600,9000)*.35)*(1+.5*bp(r.normal(size=len(u)),None,14)*12)*en; put(fx,edge(st),a,.085,.05,.3)
     for k in range(120): s=a+.5+(b-a-.35)*r.random(); hz=r.uniform(500,1900); u=tt(.06); put(fx,edge(np.sin(2*np.pi*np.cumsum(hz*(1+.9*u/.06))/SR)*np.exp(-u/.014),20,200),s,.045*r.uniform(.3,1),r.uniform(-.7,.7),.3)
     for k in range(60): put(fx,knock(r.uniform(180,420),.012),a+.5+(b-a-.35)*r.random(),.06*r.uniform(.3,1),r.uniform(-.5,.5),.1)
     for s,h in((9.78,900),(9.98,1250),(11.05,1050),(11.52,1400),(13.2,980)): u=tt(.09); put(fx,edge(np.sin(2*np.pi*np.cumsum(h*(1+1.1*u/.09))/SR)*np.exp(-u/.022),20,300),s,.10,r.uniform(-.5,.5),.7)
