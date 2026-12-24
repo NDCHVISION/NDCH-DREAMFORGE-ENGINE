@@ -28,4 +28,4 @@ void dust(int n,const float*p,const float*pp,const float*col,const float*rad,con
   if(x<-80||y<-80||x>W+80||y>H+80)continue;int xi=x,yi=y;if(xi>=0&&yi>=0&&xi<W&&yi<H&&Z[yi*W+xi]<z-bias)continue;
   float r=rad[i]*c->f/z,coc=ap*c->f*fabsf(1/focus-1/z),s=sqrtf(r*r+.42f);float dx=(x-x0)*.5f,dy=(y-y0)*.5f,l=sqrtf(dx*dx+dy*dy);if(l>160)continue;
   if(coc>3){float R=coc>64?64:coc,a=r*r*1.6f/(R*R);if(a>.0008f){float C[3]={K[0]*a,K[1]*a,K[2]*a};disk(o,W,H,x,y,R,C);}continue;}
-  s=sqrtf(s*s+coc*coc*.3f);if(s>15)s=15;int ns=1+(int)(l/(s*1.1f));if(ns>28)ns=28;float a=(r*r+.03f)/(s*s)/ns;float C[3]={K[0]*a,K[1]*a,K[2]*a};for(int k=0;k<ns;k++){float u=ns>1?k/(float)(ns-1):0;blob(o,W,H,x-dx*u,y-dy*u,s,C);}}}
+  s=sqrtf(s*s+coc*coc*.3f);if(s>15)s=15;int ns=1+(int)(l/(s*1.1f));if(ns>28)ns=28;float q=r<s?r:s,a=(q*q+.03f)/(s*s)/ns;if(r>15)a*=225/(r*r); /* a speck on the lens is a haze, not a lamp */ float C[3]={K[0]*a,K[1]*a,K[2]*a};for(int k=0;k<ns;k++){float u=ns>1?k/(float)(ns-1):0;blob(o,W,H,x-dx*u,y-dy*u,s,C);}}}

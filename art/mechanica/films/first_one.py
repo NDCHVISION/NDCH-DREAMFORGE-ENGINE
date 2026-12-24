@@ -1,6 +1,6 @@
 """FIRST ONE: fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed."""
 from clock import *
-TITLE='FIRST ONE'; BLEND=14; LOOPCUT=1; ZSOFT=dict(A=3,J=3)
+TITLE='FIRST ONE'; BLEND=14; LOOPCUT=1; FLIP='AJ'; ZSOFT=dict(A=3,J=3)
 R=1.5; ND=14; H=[.1*R**k for k in range(ND)]; TH=[.17*h for h in H]; WD=[.52*h for h in H]
 Y=[0.]
 for k in range(1,ND): Y.append(Y[-1]+.55*H[k-1]+TH[k])   # pivot = front bottom edge
@@ -38,13 +38,13 @@ if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y
 IMP=[(LAND,1.)]
 SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,LAND+232),('J',LAND+232,900)]
 CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+12,LAND+146,dict(y=1560)),
-      (['Tip the','*first one.*'],LAND+186,868,dict(y=1500))]
+      (['Tip the','*first one.*'],744,836,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
 SUN=np.array([0,900,95.])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,1)
     if s=='A':
-        e=ss(-.25,1,t); p=cr([(.27,-.36,.115),(.33,-.20,.13),(.50,.02,.20),(.78,.24,.36)],e); q=cr([(.01,.03,.052),(0,.11,.072),(0,.32,.13),(0,.62,.22)],e); k=front(f); fo=np.array([.03,Y[k]-.02,H[k]*.6]); return C(p+w*.0012,q+w*.0008,33,.03,float(np.dot(fo-p,(q-p)/np.linalg.norm(q-p))),3.2)
+        e=ss(-.25,1,t); p=cr([(.27,-.36,.115),(.33,-.20,.13),(.50,.02,.20),(.78,.24,.36)],e); q=cr([(.01,.03,.052),(0,.11,.072),(0,.32,.13),(0,.62,.22)],e); k=front(f); fo=np.array([.03,Y[k]-.02,H[k]*.6]); return C(p+w*.0012,q+w*.0008,33,.03,float(np.dot(fo-p,(q-p)/np.linalg.norm(q-p))),7.)
     if s=='B':
         e=.4*t+.6*ss(-.1,1.1,t); p=cr([(-.75,-.35,.55),(-1.25,.2,.95),(-2.0,.9,1.55)],e); q=cr([(0,1.1,.35),(0,1.9,.7),(0,3.2,1.15)],e); return C(p+w*.01,q,30,-.05*(1-e))
     if s=='C':   # in front, low, they fall at the lens
@@ -137,5 +137,5 @@ def air(f,x):
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15
         col=np.array([1.,.52,.23])*(e*(.05+.55*u**4)*np.where(big,.9,1.1))[:,None]; x.dust(st['p'],st['pp'],col,h*(.0016+.0040*u**2),foc=x.c['foc'] or 10,ap=.004 if x.c['foc'] else 0,bias=.02*h.mean(),mind=.03)
-CAPEND=[78, 218, 310, 436, 565, 741, 868]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[78, 218, 310, 436, 565, 701, 836]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

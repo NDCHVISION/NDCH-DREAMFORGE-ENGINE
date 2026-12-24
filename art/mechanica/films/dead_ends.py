@@ -69,7 +69,7 @@ def camera(f):
         e=t**2.3; z=1.7+46*e; p=np.r_[END-dr*(1.55-1.85*sm(0,.4,t)),z]; h=np.r_[dr*(.42+.0*t),1.]*(1-ss(.0,.42,t))+np.r_[dr*.9,-1.]*ss(.0,.42,t); h=h+np.r_[0,0,-1.2]*ss(.45,1,t); q=p+h*4; return C(p+w*.02,q,21+5*t,.3*t)
     if s=='F': an=-.9+1.0*e; R=34-4*e; return C(np.array([R*sin(an),-R*cos(an),15+9*e])+w*.1,(3*sin(an),-3*cos(an),-3),27,.05)
     if s=='G': return C(np.array([0,-26*(1-ss(0,.8,t))-19*ss(0,.8,t),72+52*ss(0,.85,t)])+w*[0,.1,.1],(0,-16*ss(0,.8,t),0),30,.0)
-    if s=='H': an=-.62+.75*e; R=86-10*e; return C(np.array([R*sin(an),-R*cos(an)-6,62+16*e])+w*.08,(0,-3-3*e,0),30,.05-.08*e)   # walk around the whole drawing, never away from it
+    if s=='H': an=-.66+.40*e; R=88-5*e; return C(np.array([R*sin(an),-R*cos(an)-6,62+16*e])+w*.08,(0,-3-3*e,0),30,.05-.08*e)   # walk around the whole drawing, never away from it
     c0=camera(-14); u=ss(.42,170/184,t); hi=np.array([0,-14+4*t,134.-40*sm(0,.62,t)])+w*.1; p=hi*(1-u)+c0['p']*u; d0=(c0['t']-c0['p'])/4; d=np.array([0.,.02,-1.])*(1-u)+d0*u; return C(p,p+d*4,30-(30-c0['lens'])*u,c0['roll']*u+.16*(1-sm(0,.5,t)))
 def ignite(f): return sm(IGN,IGN+36,f)*(1-sm(838,886,f))
 def glowf(f): return .10+.22*sm(330,470,f)*(1-sm(838,890,f))+1.1*ignite(f)
