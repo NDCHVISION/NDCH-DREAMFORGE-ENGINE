@@ -25,7 +25,14 @@ for FLUX). The converter refuses a prompt that shows a person but lost its casti
 |---|---|---|
 | Runway `gen4.5` | 12 credits a second | The house standard: 1080p, 10 s clips |
 | **Wan 2.2 I2V, free lane** (`video-wan`) | Free (same ZeroGPU quota) | 5 s, up to 832 px, 16 fps. Upscale to 1080x1920 and interpolate to 30 fps before the build. Used for THE ASCENT figure moves. Best on slow, simple motion; a 10 s slot needs two 5 s takes joined by a transition |
+| Wan 2.1 I2V, free lane (`video-wan21`) | Free (same ZeroGPU quota) | Automatic fallback when `video-wan`'s Space errors. 480p, Apache-2.0 |
+| LTX-Video distilled, free lane (`video-ltx`) | Free (same ZeroGPU quota) | Second fallback. Up to 8 s, fast; LTXV open-weights license, free for companies under $10M a year in revenue |
+| Veo in the Gemini app (Pro plan) | Included in the Pro plan's allowance | Strong character motion. Turn off the visible mark in Gemini: Settings, Media Watermark, Off (applies to new videos; SynthID and C2PA stay embedded). Not automated: done in the browser, prompt shown to the owner first |
+| Pika Basic (free plan) | Free, 80 credits a month | Pika's pricing page lists watermark-free downloads and commercial use on the free plan, 480p. Browser route; check the page before relying on it |
+| Blender shots (`art/recall-reel-v3/blender_shot.py`) | Free (owner's PC) | Real 3D camera, particles and volume light on the approved stills; not character motion. Render with `--gpu-backend opengl` |
 | No generation | Free | Camera moves over the approved stills (Remotion, `remotion/`); last resort for a clip, never for a whole reel |
+
+**The ZeroGPU quota is per Hugging Face account, across every Space.** The free-lane fallbacks protect against a broken Space, not a spent quota (40 Wan takes in one request ran it out after 26 on Dec 23, 2026). Split big batches over days, or switch to a route outside Hugging Face (Veo, Pika). Free tiers of Kling, Luma and Hailuo are watermarked or non-commercial: not for NDCH posts.
 
 **One beat wrong, the rest right?** Don't regenerate the clip: make a pickup for just that stretch
 (`docs/PICKUP_LANE.md`, DIRECTION.md rule 41). It costs a few seconds of generation, often none.

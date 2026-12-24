@@ -38,6 +38,11 @@ SPACES = {
     "image-flux": "black-forest-labs/FLUX.1-schnell",
     "image-outpaint": "fffiloni/diffusers-image-outpaint",
     "video-wan": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
+    # Backups (Dec 24, 2026). They share the account's ZeroGPU quota, so they cover a broken Space, not a spent quota.
+    "video-wan21": "multimodalart/wan2-1-fast",          # Wan 2.1 I2V 480p, Apache-2.0
+    "video-ltx": "Lightricks/ltx-video-distilled",       # LTX-Video distilled, LTXV open weights (free under $10M revenue)
+    "image-zimage": "Tongyi-MAI/Z-Image-Turbo",          # Z-Image-Turbo 6B, Apache-2.0
+    "image-qwen": "Qwen/Qwen-Image",                     # Qwen-Image, Apache-2.0
     # Chatterbox TTS (Resemble AI, MIT): narration in the voice of a short reference clip (`ref`, a repo path).
     "tts-chatterbox": "ResembleAI/Chatterbox",
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
@@ -45,7 +50,8 @@ SPACES = {
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
-FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
+FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api", "image-flux-api": "image-zimage",
+            "image-zimage": "image-qwen", "video-wan": "video-wan21", "video-wan21": "video-ltx"}
 
 
 def first_path(result):
@@ -97,6 +103,28 @@ def run_job(client, job):
                                                      "morphing, extra limbs, text, watermark, blurry, low quality"),
                              duration_seconds=job.get("seconds", 5.0), guidance_scale=1, guidance_scale_2=1,
                              seed=int(seed or 42) + 1000 * (int(job.get('_take', 1)) - 1), randomize_seed=False, api_name="/generate_video")
+    elif engine == "video-wan21":
+        res = client.predict(input_image=handle_file(job["image"]), prompt=job["prompt"], height=job.get("height", 832),
+                             width=job.get("width", 480), negative_prompt=job.get("negative", "camera movement, zoom, dancing, "
+                             "warping, morphing, extra limbs, text, watermark, blurry"), duration_seconds=job.get("seconds", 5.0),
+                             guidance_scale=1, steps=job.get("steps", 4), seed=int(seed or 42) + 1000 * (int(job.get('_take', 1)) - 1),
+                             randomize_seed=False, api_name="/generate_video")
+    elif engine == "video-ltx":
+        res = client.predict(prompt=job["prompt"], negative_prompt=job.get("negative", "worst quality, inconsistent motion, blurry, "
+                             "jittery, distorted, extra limbs, morphing"), input_image_filepath=handle_file(job["image"]),
+                             input_video_filepath=None, height_ui=job.get("height", 1024), width_ui=job.get("width", 576),
+                             mode="image-to-video", duration_ui=min(float(job.get("seconds", 5.0)), 8.0), ui_frames_to_use=9,
+                             seed_ui=int(seed or 42) + 1000 * (int(job.get('_take', 1)) - 1), randomize_seed=False,
+                             ui_guidance_scale=1, improve_texture_flag=True, api_name="/image_to_video")
+    elif engine == "image-zimage":
+        res = client.predict(prompt=job["prompt"], resolution=job.get("resolution", "864x1536 ( 9:16 )"), seed=int(seed or 42),
+                             steps=job.get("steps", 8), shift=3.0, random_seed=False, gallery_images=[], api_name="/generate")
+        g = res[0] if isinstance(res, (list, tuple)) else res
+        return first_path(g[0]["image"] if isinstance(g, list) and g and isinstance(g[0], dict) and "image" in g[0] else g)
+    elif engine == "image-qwen":
+        res = client.predict(prompt=job["prompt"], seed=int(seed or 42), randomize_seed=False, aspect_ratio=job.get("aspect", "9:16"),
+                             guidance_scale=job.get("guidance", 4.0), num_inference_steps=job.get("steps", 30),
+                             prompt_enhance=False, api_name="/infer")
     else:
         raise ValueError(f"unknown engine {engine}")
     return first_path(res)
