@@ -1,5 +1,7 @@
 # REALMS 002B · SOVEREIGN: render inputs
 
+> **2026-12-24:** the Dec 7 render's files were never attached: there is no `realms-002B` release and they are not in the REALMS channel's files, so the picture still has to be made. The owner moved REALMS to Blender (photoreal and other looks): see `../blender_look/LOOKTEST.md`.
+
 **Rendered 2026-12-07 (production pass, PR #407).** Plates: 1920×1080 and 1080×1920, 24 fps, 10,194 frames each, from
 `realms_002B.html` after `qc_circuit.mjs` passed (`freq/circuit/qc/realms_002B.qc.json`). RealmsMV masters at CRF 12,
 muxed with the mix below (SHA-256 `c16677e8…`). `npm run realms:qc`: every video and audio check passes; NOT READY only
