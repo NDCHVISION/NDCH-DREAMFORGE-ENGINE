@@ -1,6 +1,6 @@
 # Renders the house sample ads (spec-ads/HOUSE) on free runners. No secrets, no paid generations,
 # nothing published: frames come back as artifacts. Starts when farm.json changes on a claude/house-* branch.
-#   {"films":["mara.py","peppr.py"],"w":1080,"spp":40,"jobs":10}   optional "a","b" (pose range) or "list":"1,2,3"
+#   {"sets":[{"f":"mara.py","n":"mara","a":0,"b":240,"w":1080,"spp":30,"jobs":16}]}   f: mara.py, peppr.py or boone
 name: House ads render farm (free, code only)
 on:
   push:
@@ -18,10 +18,10 @@ jobs:
         run: |
           python3 - <<'P' >> "$GITHUB_OUTPUT"
           import json
-          c=json.load(open('spec-ads/HOUSE/farm.json')); N={'mara.py':240,'peppr.py':186}; j=c['jobs']; m=[]
-          for f in c['films']:
-              L=[int(x) for x in c['list'].split(',')] if c.get('list') else list(range(c.get('a',0),min(c.get('b',9999),N[f])))
-              m+=[dict(f=f,n=f[:4],k=k,w=c['w'],spp=c['spp'],l=','.join(map(str,L[k::j]))+',') for k in range(min(j,len(L)))]
+          c=json.load(open('spec-ads/HOUSE/farm.json')); m=[]
+          for q in c['sets']:
+              L=list(range(q['a'],q['b'])); j=q['jobs']
+              m+=[dict(f=q['f'],n=q['n'],k=k,w=q['w'],spp=q['spp'],l=','.join(map(str,L[k::j]))+',') for k in range(min(j,len(L)))]
           print('m='+json.dumps(m))
           P
   render:
@@ -40,7 +40,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
           pip install -q bpy==5.3.1 numpy scipy scikit-image opencv-python-headless
       - working-directory: spec-ads/HOUSE
-        run: python3 ${{ matrix.f }} ren ${{ matrix.w }} ${{ matrix.spp }} "${{ matrix.l }}" | grep -E "FRAME|rror"
+        env: { F: '${{ matrix.f }}', W: '${{ matrix.w }}', S: '${{ matrix.spp }}', L: '${{ matrix.l }}' }
+        run: |
+          if [ "$F" = boone ]; then cd boone; python3 film.py ../ren "$W" "$S" 0 0 1 "${L%,}" | grep -E "FRAME|rror"; else python3 "$F" ren "$W" "$S" "$L" | grep -E "FRAME|rror"; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

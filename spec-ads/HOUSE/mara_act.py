@@ -1,21 +1,32 @@
 from kit2 import *; import bag, mara_times as T
 LP=Lips('vo/lips_mara.json',T.VO); CUT=T.CUT; G=9.0
+def jug(s,t):
+    """jug placement and the world position of its spout"""
+    f=lambda *k:float(K(t,*k)); P=T.POUR
+    u=f((P[0]-.70,0),(P[0]-.05,1),(P[1]+.05,1),(P[1]+.5,0)); tl=f((P[0]-.15,0),(P[0]+.22,1),(P[1]-.20,1),(P[1]+.08,.1)); loc=V([.62+1.6*(1-u),-.12,2.60+.10*tl+.5*(1-u)]); rot=(0,-1.72*tl,0); return loc,rot,loc+V(Euler(rot).to_matrix()@Vector((-.262,0,.632)))
+TOPZ=1.735
 def water(s,t):
-    """clear glass beads: a stream out of the jug, bounces off the pack, some stay put"""
-    W=T.POUR; U,F=blob_unit(12,8); vv=[];ff=[];n=0; rg=np.random.default_rng(3); S=s.R['surf']; N=430
-    t0s=np.sort(rg.uniform(W[0]+.14,W[1]-.12,N))
+    """clear water: one wavering stream from the spout to the crown of the pack, small drops thrown off it, some that stay"""
+    W=T.POUR; U,F=blob_unit(12,8); vv=[];ff=[];n=0; rg=np.random.default_rng(3); S=s.R['surf']; on,off=W[0]+.16,W[1]-.10; vx,vz=-.30,-.55
+    fall=lambda z0:(vz+math.sqrt(vz*vz+2*G*max(z0-TOPZ,.05)))/G
+    for u0 in(np.linspace(0,1,26),):
+        P=[];Rr=[]
+        for q in u0:
+            sp=jug(s,min(max(t,on),off))[2]; th=fall(sp[2]); a=q*th; e=t-a
+            if e<on or e>off: continue
+            j=np.random.default_rng(int(e*60)+7); P.append(sp+V([vx*a,-.06*a,vz*a-.5*G*a*a])+j.normal(0,.006,3)); Rr.append((.062-.026*q)*(1+.22*math.sin(e*47+q*5)+.10*j.normal()))
+        s.D['stream'].hide_render=len(P)<=3
+        if len(P)>3: v,f=tube(V(P),np.clip(V(Rr),.016,.09),14); remesh(s.D['stream'],v,f)
+    N=560; t0s=np.sort(rg.uniform(on+.12,off+.10,N))
     for k in range(N):
-        a=t-t0s[k]; r1,r2,r3,r4,r5=rg.uniform(-1,1,5); sz=.020+.022*abs(r5)
-        if a<0: continue
-        p0=V([.10+.05*r1,-.10+.05*r2,2.74]); v0=V([-.42+.12*r3,-.10+.10*r4,-.6]); th=(-.6+math.sqrt(.36+2*G*(2.74-1.72)))/G
-        if a<th: p=p0+v0*a+V([0,0,-.5*G*a*a]); st=1+2.4*a
-        else:
-            b=a-th; h=p0+v0*th+V([0,0,-.5*G*th*th]); ang=r1*3.1; sp=.55+.75*abs(r3); v=V([math.sin(ang)*sp,-abs(math.cos(ang))*sp*1.1-.1,1.1+1.2*abs(r4)]); p=h+v*b+V([0,0,-.5*G*b*b]); st=1+.8*b
-            if p[2]<.02:
-                q=(v[2]+math.sqrt(v[2]**2+2*G*max(h[2]-.02,0)))/G; p=h+v*q; p[2]=.012; p=p+V([v[0],v[1],0])*.05*min(1,(b-q)*4); 
-                if p[1]<-1.28 or t>CUT['s3']: continue
-                M=V([sz*1.5,sz*1.5,sz*.45]); vv.append(U[:,[1,2,0]]*M+p); ff+=[tuple(i+n for i in f) for f in F]; n+=len(U); continue
-            if abs(p[0])<.6 and p[1]>-.40 and p[2]<1.70: continue
+        b=t-t0s[k]; r1,r2,r3,r4,r5=rg.uniform(-1,1,5); sz=.0085+.013*abs(r5)**2
+        if b<0: continue
+        sp=jug(s,min(max(t0s[k],on),off))[2]; h=V([sp[0]+vx*fall(sp[2])+.10*r1,-.18+.12*r2,TOPZ+.01]); ang=r1*3.1; q=.45+.75*abs(r3); v=V([math.sin(ang)*q,-abs(math.cos(ang))*q*1.15-.25,.45+.95*abs(r4)]); p=h+v*b+V([0,0,-.5*G*b*b]); st=1+.9*min(b,.8)
+        if p[2]<.02:
+            g=(v[2]+math.sqrt(v[2]**2+2*G*max(h[2]-.02,0)))/G; p=h+v*g; p[2]=.010; p=p+V([v[0],v[1],0])*.05*min(1,(b-g)*4)
+            if p[1]<-1.28 or t>CUT['s3']: continue
+            vv.append(U[:,[1,2,0]]*V([sz*1.7,sz*1.7,sz*.45])+p); ff+=[tuple(i+n for i in f) for f in F]; n+=len(U); continue
+        if abs(p[0])<.6 and p[1]>-.47 and p[2]<1.70: continue
         vv.append(U[:,[1,2,0]]*V([sz/math.sqrt(st),sz/math.sqrt(st),sz*st])+p); ff+=[tuple(i+n for i in f) for f in F]; n+=len(U)
     if vv: remesh(s.D['water'],np.concatenate(vv),ff); s.D['water'].hide_render=False
     else: s.D['water'].hide_render=True
@@ -51,7 +62,7 @@ def act(s,i):
     if uP: q=f((14.8,0),(15.15,1),(16.9,1)); tr=f((15.1,-.30),(16.7,.26)); hL=((tr+.10,-.86-.25*(1-q),.34),(.15,.62,.12)); st['elbow']=0
     st.update(handL=hL,handR=hR); bag.pose(s.R,st)
     if T.POUR[0]-.75<t<T.POUR[1]+.6:
-        u=f((T.POUR[0]-.70,0),(T.POUR[0]-.05,1),(T.POUR[1]+.05,1),(T.POUR[1]+.5,0)); tl=f((T.POUR[0]-.15,0),(T.POUR[0]+.30,1),(T.POUR[1]-.25,1),(T.POUR[1]+.05,.1)); j=s.D['jug']; j.location=(.62+1.6*(1-u),-.05,2.42+.10*tl+.5*(1-u)); j.rotation_euler=(0,-1.62*tl,0)
+        loc,rot,_=jug(s,t); j=s.D['jug']; j.location=loc; j.rotation_euler=rot
     fr=s.D.get('front')
     if shot in('s1','s5'):
         a=0 if shot=='s5' else f((0,0),(3.9,1)); s.camera((0,-6.4+.55*a,1.36),(0,-.1,1.345),72+4*a,(0,-.46,1.3),4.2)

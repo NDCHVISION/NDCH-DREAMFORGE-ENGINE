@@ -17,6 +17,9 @@ def f_shoe(p):
     d=smin(ell(p,(0,-.05,.055),(.105,.165,.075)),sph(p,(0,.02,.10),.07),.04); d=smax(d,-p[...,2],.01); return clay(p,d,43,.45,6,.7)
 def f_lid(p): r=np.linalg.norm(p,axis=-1); d=np.maximum(r-.150,.129-r); return clay(p,smax(d,-p[...,2],.012),47,.2,3,.5)
 def f_brow(p): d=smin(cap(p,(-.10,0,0),(0,-.012,.022),.030,.042),cap(p,(0,-.012,.022),(.10,0,0),.042,.028),.02); return clay(p,d,53,.4,4,.6)
+def f_splat(p): # sauce lying on the yolk: a skin that follows its dome, with runs down the sides
+    th=np.arctan2(p[...,1],p[...,0]); y=ell(p,(0,0,0),(.42,.41,.30)); r=np.hypot(p[...,0],p[...,1]); R=.215+.055*np.sin(3*th+.6)+.035*np.sin(5*th+2)+.10*np.clip(np.cos(3*(th+1.75)),0,1)**6
+    return smax(smax(y-.030,-(y+.03),.01),(r-R)*.8,.035)
 def f_puff(p):
     rg=np.random.default_rng(4); d=sph(p,(0,0,0),.24)
     for k in range(11): a=rg.uniform(0,6.3); z=rg.uniform(-.8,.9); r=math.sqrt(1-z*z)*.25; d=smin(d,sph(p,(r*math.cos(a),r*math.sin(a),z*.21),rg.uniform(.10,.17)),.035)
@@ -68,7 +71,7 @@ class Pip(Base):
         # ---- milk
         gl=thin('glass')
         mk=D['milk']=empty('MILK',None,(9,0,0)); gs=lathe('mglass',[(0,.0),(.64,.0),(.68,.05),(.78,2.70)],gl,mk,seg=80); import bmesh; bm=bmesh.new(); bm.from_mesh(gs.data); bm.faces.ensure_lookup_table(); bmesh.ops.delete(bm,geom=[bm.faces[-1]],context='FACES_ONLY'); bm.to_mesh(gs.data); bm.free(); a=np.linspace(0,2*np.pi,81)[:-1]; v,f=tube(np.stack([.78*np.cos(a),.78*np.sin(a),0*a+2.70],1),.022,10,True); obj('mrim',v,f,M['plateglass'],mk); lathe('mmilk',[(0,.05),(.60,.05),(.665,.12),(.738,2.20),(.725,2.235),(0,2.225)],M['milk'],mk,seg=80)
-        D['drop']=lathe('drop',[(0,-.16),(.10,-.12),(.145,-.02),(.125,.08),(.06,.20),(0,.32)],M['sauce'],None,(9,0,0),seg=32); D['splat']=part('splat',lambda p:np.minimum(smax(np.hypot(p[...,0],p[...,1])-(.26+.07*np.sin(5*np.arctan2(p[...,1],p[...,0]))+.05*np.sin(3*np.arctan2(p[...,1],p[...,0])+1)),np.abs(p[...,2])-.030,.03),np.minimum(sph(p,(.42,.10,-.01),.05),sph(p,(-.34,-.22,-.01),.042))),(-.5,-.45,-.08),(.55,.45,.08),M['sauce'],D['egg'],(.1,0,.41),.012)
+        D['drop']=lathe('drop',[(0,-.16),(.10,-.12),(.145,-.02),(.125,.08),(.06,.20),(0,.32)],M['sauce'],None,(9,0,0),seg=32); D['splat']=part('splat',f_splat,(-.55,-.55,-.12),(.55,.55,.42),M['sauce'],D['yolk'],step=.0105)
         D['sweat']=lathe('sweat',[(0,-.045),(.030,-.036),(.042,-.008),(.034,.022),(.014,.062),(0,.085)],liquid('sweatm',(.42,.72,.90),.06,.15),R['body'],(9,0,0),seg=24)
         fc=f_puff
         R['puff']=[part('puffp',fc,(-.62,)*3,(.62,)*3,M['cot'],None,step=.022) for _ in range(9)]

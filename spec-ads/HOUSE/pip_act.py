@@ -32,7 +32,7 @@ def act(s,i):
         if t<E[0]: g=f((6.15,0),(E[0],1)); D['drop'].location=(nz.x,nz.y,nz.z-.10*g); D['drop'].scale=(g,g,.7*g) if g>0 else (0,0,0)
         elif h<0: u=(t-E[0])/(E[1]-E[0]); p=V([nz.x,nz.y,nz.z-.12]); p=p*(1-u)+land*u; p[2]=(nz.z-.12)*(1-u*u)+land[2]*u*u; D['drop'].location=p; D['drop'].scale=(.9,.9,1.25)
         else:
-            k=min(1,h/.17); D['splat'].scale=(k*1.0,k,1); j=math.exp(-h*3.0)*math.sin(h*34)*.16; run=max(0,h-.55)
+            k=min(1,.35+h/.20); D['splat'].scale=(k,k,1); j=math.exp(-h*3.0)*math.sin(h*34)*.16; run=max(0,h-.55)
             D['yolk'].scale=(1-j,1-j,1+j*1.4); jp=max(0,math.sin(min(1,run/.42)*math.pi))*1.0 if run<.42 else 0; far=min(1,run/.42); esc=max(0,run-.42)
             sh=.05*math.sin(h*46)*(h<.6); D['egg'].location=(.10+sh-.25*far-3.4*esc*esc*3,-.35-.1*far,.13+1.15*jp+.25*(esc>0)); D['egg'].rotation_euler=(.25*jp,-.35*jp-.25*(esc>0),1.2*esc); D['egg'].scale=(1+.18*jp-.08*(h<.17),1,1); steam(s,t,E[1]+.02,(-1.85,1.5,.6),9,1.0,1.9,1.15,1.15)
         up=f((5.0,0),(5.3,1),(5.95,1),(6.2,0)); wat=f((5.0,0),(5.95,0),(6.2,1),(7.95,1),(8.15,0),(99,0))
