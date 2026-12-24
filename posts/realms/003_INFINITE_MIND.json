@@ -9,7 +9,7 @@
     "horizontal": "assets/covers/REALMS_003_INFINITE_MIND_horizontal.jpg",
     "note": "REALMS title-card template (logo, NDCH REALMS · 003, title, gold rule, hook line, binaural lines) over photoreal frames: 16:9 the library and spiral stair at 1:00; 9:16 the dome slit and constellation at 3:35. Title is the song name; the hook line 'Every answer opens a sky' sits under the rule because the sung hook is the song name."
   },
-  "note": "Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30.",
+  "note": "Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded.",
   "alt_text": "A round stone library at night. A man climbs a spiral stair past shelves of books, fits two brass pieces together at a table, turns a crank that opens the dome, and looks up through a telescope at a constellation. NDCH REALMS 003, INFINITE MIND.",
   "location": {
     "name": "Radcliffe Camera, Oxford",
@@ -26,7 +26,7 @@
   "youtube_uploads": [
     {
       "cut": "_vertical_youtube (full 4:37, 9:16)",
-      "when": "2026-12-30T07:00:00-06:00",
+      "when": "2027-01-06T07:00:00-06:00",
       "state": "to schedule",
       "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_vertical_youtube.mp4",
       "title": "REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #InfiniteMind",
@@ -38,7 +38,7 @@
     },
     {
       "cut": "_short (3:31.0 for 50.0 s, opens on 'Infinite mind')",
-      "when": "2026-12-30T12:00:00-06:00",
+      "when": "2027-01-06T12:00:00-06:00",
       "state": "to schedule",
       "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_short.mp4",
       "title": "Infinite Mind 🔭 REALMS 003 #NDCHRealms #InfiniteMind #binauralbeats",
@@ -51,7 +51,7 @@
     },
     {
       "cut": "_cut3m (2:07.6 to end, 2:29.5)",
-      "when": "2027-01-12T07:00:00-06:00",
+      "when": "2027-01-14T07:00:00-06:00",
       "state": "to schedule",
       "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_cut3m.mp4",
       "title": "REALMS 003 | INFINITE MIND (2:30 cut) 🔭 #NDCHRealms #InfiniteMind",
@@ -59,11 +59,11 @@
       "description": "🎧 Headphones on.\n\nOne more question, one more door.\n\nFull song on YouTube: REALMS 003 | INFINITE MIND (link added once the full video is up).\n\nBinaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.\n\n#NDCHRealms #InfiniteMind #binauralbeats",
       "related_video": "the full INFINITE MIND upload",
       "playlist": "NDCH REALMS",
-      "file_note": "Opens on the second chorus hook ('Infinite mind', 2:07.6) and runs to the final note. 12.4 Mbps, -14.0 LUFS, -1.0 dBTP. Tuesday: 13 days after the full song (rule 2), and keeps Wednesdays free for 004 GENESIS."
+      "file_note": "Opens on the second chorus hook ('Infinite mind', 2:07.6) and runs to the final note. 12.4 Mbps, -14.0 LUFS, -1.0 dBTP. Thu Jan 14: 8 days after the full song (rule 2), on a day with no other YouTube upload."
     },
     {
       "cut": "_hook (3:31.0 for 16.2 s)",
-      "when": "2027-01-19T07:00:00-06:00",
+      "when": "2027-01-21T07:00:00-06:00",
       "state": "to schedule",
       "file": "REALMS_003_INFINITE_MIND_photoreal_LucidCommander_L340-R354.5Hz_14.5Hz-beta_binaural_hook.mp4",
       "title": "Every Answer Opens a Sky 🔭 REALMS 003 #binauralbeats #NDCHRealms #InfiniteMind",
@@ -95,9 +95,9 @@
     }
   },
   "schedule": {
-    "youtube": "2026-12-30T07:00:00-06:00",
-    "instagram": "2026-12-30T07:00:00-06:00",
-    "tiktok": "2026-12-30T07:00:00-06:00",
-    "facebook": "2026-12-30T07:00:00-06:00"
+    "youtube": "2027-01-06T07:00:00-06:00",
+    "instagram": "2027-01-06T07:00:00-06:00",
+    "tiktok": "2027-01-06T07:00:00-06:00",
+    "facebook": "2027-01-06T07:00:00-06:00"
   }
 }

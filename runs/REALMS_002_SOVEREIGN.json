@@ -1,13 +1,13 @@
 {
   "slug": "REALMS_002_SOVEREIGN",
   "goal": "Replace the four flawed YouTube uploads of REALMS 002 with a corrected render that passes Gemini",
-  "phase": "review",
+  "phase": "scheduled",
   "updated": "2026-12-23T21:01:59.641Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "The four uploads from the Dec 15 render are private on YouTube: xKn9mAs9j_Q, f7cdYb5gbj8, WUe9UfNgGZA, fX_UuhqZ9xk",
-      "proof": "Checked in Studio Dec 23, about 1 AM CT"
+      "fact": "The four uploads from the Dec 15 render were deleted from YouTube on Dec 23 with the owner's yes: xKn9mAs9j_Q, f7cdYb5gbj8, WUe9UfNgGZA, fX_UuhqZ9xk",
+      "proof": "YouTube Studio, NDCH channel, Dec 23"
     },
     {
       "fact": "Gemini round 1 on the Dec 22 render: not passed",
@@ -16,6 +16,10 @@
     {
       "fact": "The fixed scene passes Q1 to Q13",
       "proof": "freq/circuit/qc/realms_002.qc.json"
+    },
+    {
+      "fact": "Render of the fixed scene finished Dec 23, 4:57 PM CT: 7752 frames, 323.04 s; stills across the film show every fix",
+      "proof": "PC: REALMS_RELEASES/002_SOVEREIGN; SHOTS.md, section Dec 23"
     }
   ],
   "rejected": [
@@ -29,13 +33,41 @@
     }
   ],
   "next": [
-    "Owner starts RUN_002.bat on the PC (full redraw)",
-    "Check the render, cut the four files, Gemini round 2 on 41 s clips",
-    "Owner picks the four files in YouTube's upload window; fill in, schedule, then delete each old upload once its replacement is scheduled",
-    "Dates proposed to the owner Dec 23, not answered yet: full and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16; 003 Wed Jan 6; 002B Wed Jan 13 at the earliest"
+    "Gemini round 2 on the eight 41 s clips; if not passed by Dec 29, set the uploads back to private",
+    "Dec 30 after 7:00 AM CT: pinned comment, and Related video on the Short, cut3m and hook (YouTube only offers public videos)",
+    "003: check for the see-through wall fault, then upload for Jan 6"
   ],
   "unverified": [
     "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall"
   ],
-  "actions": []
+  "actions": [
+    {
+      "key": "youtube:full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/N0PiXpFIbBQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/YuZ4owoFwTo",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/o_2ruJJzOQ0",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    }
+  ]
 }

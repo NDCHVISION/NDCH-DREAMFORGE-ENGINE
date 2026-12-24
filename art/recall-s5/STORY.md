@@ -58,3 +58,7 @@ Kumasi, Ghana (Manhyia Palace Museum, Ashanti Region), the home of the Akan cour
 
 - **Dec 23, 2026:** cast lock `lock/RECALL_S5_cast_lock_MASTER.png` (9.2); ten textless masters `art/01..10_*.png` (9.4 to 9.6; I, II, IV re-made, see `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/015_THE_RECALL_S5_slide_NN_*.png` and `_tiktok_916.jpg`.
 - Next: owner confirms THE PRICE over the bible's SKY COURT; cover; VO (`reel/vo_request.json` style, ElevenLabs, owner yes); reel.
+
+### Reel (Dec 23, 2026)
+- **Done:** narration on the free Chatterbox clone of the S1 narrator (ElevenLabs credits spent), checked line by line by speech-to-text: `reel/vo/` (`00_hook.wav` is the cold-open hook in `reel/hook_s5.json`). Reel built on the v3 template `art/recall-reel-v3/` from `reel/reel_cfg.json` and `reel/timeline.json`. Render kept off the repo (over 30 MB).
+- **Open:** Gemini review to 7+ before release; nothing posted.

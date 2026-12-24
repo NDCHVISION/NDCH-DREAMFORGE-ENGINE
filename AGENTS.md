@@ -6,6 +6,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 ## 1. Before you suggest or start anything
 
+- **Read `brain/` first.** Six short files: who NDCH is, who watches, what we offer, the voice, what we believe and what has failed. Start at `brain/start-here.md`. Suggest changes by pull request only.
 - **Check it isn't already done.** Read the relevant plan, log or post kit first (`posts/`, `freq/CALENDAR.md`, `docs/moticlips/RELEASE_PLAN.md`, `docs/PIPELINE_CHANGELOG.md`, the series' own folder). Don't propose work that has already shipped.
 - **Facts come from files, never memory.** Style ids, numbering, durations, voices and schedules are read from the hub (`engine/viral-reel-engine.json`, `docs/NUMBERING.md`, `docs/EXPRESS.md`, `posts/`).
 - **Two numbers per reel.** The posted number (public) and the engine number (file names, `reel_id`) differ. `docs/NUMBERING.md` maps them. Say the posted number to the owner.
@@ -28,6 +29,8 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Reel direction, numbered rules 4 to 43 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
+| Brand summary for any assistant | `brain/` |
+| What to make next (70/20/10 mix), spacing, weekly check | `docs/CADENCE_AND_TREND_RULES.md` |
 | Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
 | FREQ and REALMS | `FREQ_AUDIO.md`, `FREQ_COVERS.md`, `CIRCUIT_QUALITY.md`, `freq/`, `realms/` |
 | Post copy for every platform, scheduling, hashtags, location tags | `posts/README.md` (source of truth) |
