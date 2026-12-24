@@ -142,5 +142,7 @@ Scores by clip: 6.5, 7.5, 7, 5.5, 7, 7, 6.5, 6.5. No audio faults. Every finding
 Rejected: "no captions" (this film has none by design); the cottage cropped at the edge of the last shot (the pull-back settles on it); lantern light changing on his legs as it swings (that is what a carried lantern does).
 
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q13, Dec 23)
-- [ ] full redraw on the PC, new cuts, Gemini round 2, upload and schedule
-- YouTube, Dec 23: all four uploads from the earlier render are private (`xKn9mAs9j_Q`, `f7cdYb5gbj8`, `WUe9UfNgGZA`, `fX_UuhqZ9xk`). Each is deleted only after its replacement is scheduled.
+- [x] full redraw on the PC (Dec 23, 7,752 frames, scene `4bc88819`) and new cuts: full -14.0 LUFS, cut3m -13.6, short -13.1, hook -13.0, peaks -1.6 dBFS or lower, about 16 Mbps
+- [x] uploaded and scheduled on YouTube, Dec 23: full `N0PiXpFIbBQ` Dec 30 7:00 AM, Short `YuZ4owoFwTo` Dec 30 12:00 PM, cut3m `o_2ruJJzOQ0` Jan 9, hook `ptJj_JGrrYQ` Jan 16
+- [ ] Gemini round 2 (three tries on Dec 23 got an error or no answer). Not passed by Dec 29: back to private
+- YouTube, Dec 23: all four uploads from the earlier render are private (`xKn9mAs9j_Q`, `f7cdYb5gbj8`, `WUe9UfNgGZA`, `fX_UuhqZ9xk`). All four were deleted that evening, once their replacements were scheduled.
