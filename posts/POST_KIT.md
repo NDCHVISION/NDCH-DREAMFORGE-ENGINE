@@ -29,12 +29,11 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
 - [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
 - [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
-- [ ] ARTIFACT 009 · THE RECALL S2 (draft): needs X copy and a date
+- [ ] ARTIFACT 009 · THE RECALL S2 (scheduled): needs X copy and a date
 - [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
 - [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 013 · ASCENT SECOND VERSION (draft): needs X copy and a date
-- [ ] ARTIFACT 014 · STRUCK (scheduled): needs X copy and a date
 - [ ] ARTIFACT 015 · GOLD IN THE CRACKS (draft): needs X copy and a date
 - [ ] ARTIFACT 017 · PULLED BACK (draft): needs X copy and a date
 
@@ -100,9 +99,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | draft |
-| Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | draft |
-| Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | draft |
+| Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
+| Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
+| Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -122,6 +121,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Facebook | ARTIFACT 014 · STRUCK | scheduled |
+| Fri, Jan 1, 11:00 AM CT | X | ARTIFACT 014 · STRUCK | scheduled |
 | Sat, Jan 2, 11:00 AM CT | Instagram | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
@@ -5120,7 +5120,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 006 | [ASCENT](#artifact-006--ascent) | draft | Tue, Dec 15, 7:00 AM CT | Mount Tai |
 | ARTIFACT 007 | [THE RECALL S1](#artifact-007--the-recall-s1) | draft | Thu, Dec 10, 7:00 AM CT | Manhyia Palace |
 | ARTIFACT 008 | [THE RECALL S1 MOTION](#artifact-008--the-recall-s1-motion) | draft | Sun, Dec 20, 11:00 AM CT | Manhyia Palace |
-| ARTIFACT 009 | [THE RECALL S2](#artifact-009--the-recall-s2) | draft | Sun, Dec 27, 7:00 AM CT | Kakum National Park |
+| ARTIFACT 009 | [THE RECALL S2](#artifact-009--the-recall-s2) | scheduled | Sun, Dec 27, 7:00 AM CT | Kakum National Park |
 | ARTIFACT 010 | [THE RECALL S2 MOTION](#artifact-010--the-recall-s2-motion) | draft | Sun, Jan 3, 11:00 AM CT | Kakum National Park |
 | ARTIFACT 011 | [THE RECALL S3](#artifact-011--the-recall-s3) | draft | Sun, Jan 10, 7:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
@@ -5767,9 +5767,9 @@ A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes 
 
 ## ARTIFACT 009 · THE RECALL S2
 
-Status: draft · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT
+Status: scheduled · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT
 
-Note: THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
+Note: SCHEDULED for Sun Dec 27, 2026, 7:00 AM CT on Instagram, Facebook and TikTok (seen in each scheduler's list Dec 23). TikTok photo post: ten slides in order, AI label on, tagged Cape Coast, Ghana (TikTok has no Kakum National Park), no sound, because the Season 1 sound carries the narrator. THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
 
 Covers: `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png`
 
@@ -6247,9 +6247,9 @@ A man carries a gold-veined black monolith up a stone staircase; ore is refined 
 
 ## ARTIFACT 014 · STRUCK
 
-Status: scheduled · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT
+Status: scheduled · YouTube: Fri, Jan 1, 11:00 AM CT · Instagram: Fri, Jan 1, 11:00 AM CT · TikTok: Fri, Jan 1, 11:00 AM CT · Facebook: Fri, Jan 1, 11:00 AM CT · X: Fri, Jan 1, 11:00 AM CT
 
-Note: SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
+Note: X (@ndch_vision) scheduled Dec 23, 2026 for Fri Jan 1, 2027, 11:00 AM CT, AI label on, seen in X's scheduled list; X had no location field available. SCHEDULED Dec 22, 2026 for Fri Jan 1, 2027, 11:00 AM CT on YouTube, TikTok, Instagram and Facebook (seen in each scheduler's list). TikTok's location search has no Gol Gumbaz, so TikTok is tagged St. Paul's Cathedral, London (its Whispering Gallery tells the same story). Meta's reel composer showed no AI label switch and no Facebook title field: add the AI label in the app once live. First comments within a minute of going live. 30 s Blender film built in code, art/resonance-blender/ (working title RESONANCE: Hold Your Note; posted as STRUCK because RESONANCE MOTION, Dec 6, already used 'Hold your note' in its title). Upload file: You_Were_Never_Silent_Struck_NDCH_9x16.mp4. LinkedIn left out: NDCH art posts do not go there. AI label on for YouTube and TikTok. Gemini PASS 9.3 (reviews/STRUCK/rounds.md).
 
 Covers: `assets/covers/STRUCK_cover_vertical.jpg`
 
@@ -6344,6 +6344,24 @@ Sound on.
 ```
 
 **First comment**
+
+```text
+What did the last strike leave in you? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+You were never silent. You were waiting to be struck.
+
+Sound on. The ring is a real tuning fork.
+
+#Stoicism #Resilience
+```
+
+**First reply**
 
 ```text
 What did the last strike leave in you? 💪
