@@ -1,6 +1,8 @@
 """BOONE sound, all synthesised (no samples, no licences) + voice. -> out/mix.wav"""
 import numpy as np, soundfile as sf, scipy.signal as ss
 from film_times import VO,END
+import os,json
+if os.environ.get('SNDVO'): VO=json.loads(os.environ['SNDVO'])
 SR=48000; N=int(END*SR); rg=np.random.default_rng(8)
 def bp(x,a,b,o=2): return ss.sosfilt(ss.butter(o,[a,b],'band',fs=SR,output='sos'),x)
 def lp(x,a,o=2): return ss.sosfilt(ss.butter(o,a,'low',fs=SR,output='sos'),x)
@@ -56,13 +58,19 @@ add(breath(.6),17.55,.09); add(clack(350,.08),19.30,.12,.35); add(bp(nz(.35),300
 # end sting: two low notes on struck steel, then air; leaves room for the loop
 def bell(f,d=2.6): return modal(d,[f,f*2.01,f*2.98,f*4.2,f*5.43],[1.3,2.0,3.1,5,8],[1,.5,.28,.14,.07])
 add(bell(73.4),20.05,.20); add(bell(110),20.05,.10,.2); add(bell(146.8),20.42,.09,-.2); 
+if os.environ.get('SNDSIP'):  # the sip: same room, trucks a little further off, can to lip, two swallows, breath out
+    Lb*=0; add(amb,0,1); add(hum,0,.017,.05); add(diesel(END),0,.05,-.1)
+    def gulp(d,f): tt=T(d); f0=np.interp(tt,[0,d*.35,d],[f,f*2.1,f*.8]); return np.sin(2*np.pi*np.cumsum(f0)/SR)*np.sin(np.pi*tt/d)**2+lp(nz(d),420)*np.sin(np.pi*tt/d)**3*1.6
+    add(clack(1500,.05),.10,.07,.3); add(gulp(.17,150),.30,.30); add(gulp(.15,135),.68,.26); add(breath(.55),1.0,.13)
 fx=Lb.copy()
 # room: short concrete bay
 ir=nz(1.1)*np.exp(-T(1.1)*6.5); ir=bp(ir,160,5200); ir2=np.roll(ir,311); wet=np.stack([ss.fftconvolve(fx.mean(1),ir)[:N],ss.fftconvolve(fx.mean(1),ir2)[:N]],1); wet/=np.abs(wet).max()+1e-9
+def crisp(x):  # lift consonants so 'truck' never reads as anything else on a phone speaker
+    p=hp(x,2300); e=np.abs(p); fa=lp(e,60); sl=lp(e,7); tr=np.clip(fa/(sl+1e-4)-1,0,2.5); y=x+p*(1.0+.9*tr)-lp(x,150)*.35; return y/np.abs(y).max()*np.abs(x).max()
 vo=np.zeros((N,2))
-for n,s in VO.items(): x,_=sf.read(f'vo/{PRE}_{n}.wav') if (PRE:='B') else 0; add(x,s,.80 if n!='c1' else .86,0,vo)
+for n,s in VO.items(): x,_=sf.read(f'vo/{PRE}_{n}.wav') if (PRE:='B') else 0; x=crisp(x); add(x,s,.80 if n!='c1' else .86,0,vo)
 vw=np.stack([ss.fftconvolve(vo.mean(1),ir)[:N],ss.fftconvolve(vo.mean(1),ir2)[:N]],1); vw/=np.abs(vw).max()+1e-9
-env=lp(np.abs(vo.mean(1)),9); duck=1-.55*np.clip(env*7,0,1)
+env=lp(np.abs(vo.mean(1)),9); duck=1-.72*np.clip(env*8,0,1)
 mix=(fx+wet*.13)*duck[:,None]+vo+vw*.055
 fd=int(.03*SR); mix[-fd:]*=np.linspace(1,.3,fd)[:,None]
-sf.write('out/raw.wav',mix/np.abs(mix).max()*.9,SR)
+print('peak',np.abs(mix).max()); sf.write(os.environ.get('SNDOUT','out/raw.wav'),mix*.5,SR,subtype='FLOAT')

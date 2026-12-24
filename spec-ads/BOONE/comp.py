@@ -1,7 +1,7 @@
 """grade + optics + type: python3 comp.py frames_dir out.mp4 [--clean] (poses at 12/s, doubled to 24 fps)"""
 import cv2,numpy as np,sys,subprocess,glob,os,json
 from PIL import Image,ImageDraw,ImageFont
-W,H=1080,1920; src,out=sys.argv[1:3]; clean='--clean' in sys.argv
+W,H=1080,1920; src,out=(sys.argv+['',''])[1:3]; clean='--clean' in sys.argv
 from film_times import *
 def F(f,s,wg=None):
     x=ImageFont.truetype('fonts/'+f,s)
@@ -16,10 +16,19 @@ LAB=shadowed(layer(lambda d:d.text((W/2,1748),"AI-generated. No human performer 
 caps={}
 for n,s,e,t in CAPS: caps[(s,e)]=shadowed(layer(lambda d:d.text((W/2,CAPY),t,font=F('BarlowCondensed-Bold.ttf',82),fill=(*CREAM,255),anchor='mm')),.85)
 def card(d):
-    f=F('Anton-Regular.ttf',250); d.text((W/2,300),"GANTRY",font=f,fill=(*CREAM,255),anchor='mm'); g=F('BarlowCondensed-Bold.ttf',74); s="COLD BREW"; x=W/2-sum(g.getlength(c)+22 for c in s)/2+11
-    for c in s: d.text((x,474),c,font=g,fill=(*CREAM,255),anchor='lm'); x+=g.getlength(c)+22
-    d.rectangle((150,542,W-150,548),fill=(214,62,44,255)); d.text((W/2,602),"Still on the clock.",font=F('BarlowCondensed-SemiBold.ttf',78),fill=(*CREAM,255),anchor='mm')
+    f=F('Anton-Regular.ttf',226); d.text((W/2,300),"GANTRY",font=f,fill=(*CREAM,255),anchor='mm'); g=F('BarlowCondensed-Bold.ttf',66); s="COLD BREW"; x=W/2-sum(g.getlength(c)+20 for c in s)/2+10
+    for c in s: d.text((x,450),c,font=g,fill=(*CREAM,255),anchor='lm'); x+=g.getlength(c)+20
+    d.text((W/2,534),"Still on the clock.",font=F('BarlowCondensed-Bold.ttf',80),fill=(*CREAM,255),anchor='mm')
 CARD=shadowed(layer(card),.8,26,6)
+def titles(H):
+    """text plan per format; 9x16 keeps every word clear of the app buttons and caption strip"""
+    P={1920:dict(cap=1420,lab=1508,cy=28,cs=82,ls=37),1350:dict(cap=1190,lab=1290,cy=-120,cs=76,ls=36),1080:dict(cap=930,lab=1030,cy=-175,cs=70,ls=34)}[H]
+    def lay(draw):
+        im=Image.new('RGBA',(W,H),(0,0,0,0)); draw(ImageDraw.Draw(im)); a=np.asarray(im).astype(np.float32); return a[...,:3][...,::-1]*(a[...,3:]/255),a[...,3:]/255
+    def cap(t,y=None): return shadowed(lay(lambda d:d.multiline_text((W/2,(y or P['cap'])-(P['cs']*.5 if '\n' in t else 0)),t,align='center',spacing=14,font=F('BarlowCondensed-Bold.ttf',P['cs']),fill=(*CREAM,255),anchor='mm')),1.0,15,3)
+    w=F('BarlowCondensed-SemiBold.ttf',P['ls']).getlength('AI-generated. No human performer is depicted.')/2+26; pl=Image.new('L',(W*2,H*2),0); ImageDraw.Draw(pl).rounded_rectangle((W-2*w,2*P['lab']-56,W+2*w,2*P['lab']+60),16,fill=255); strip=(np.asarray(pl.resize((W,H),Image.LANCZOS)).astype(np.float32)/255*.74)[...,None]
+    c,a,sh=CARD; k=P['cy']; mv=lambda z:np.roll(z,k,0)[:H]
+    return dict(cap=cap,lab=shadowed(lay(lambda d:d.text((W/2,P['lab']),"AI-generated. No human performer is depicted.",font=F('BarlowCondensed-SemiBold.ttf',P['ls']),fill=(*CREAM,240),anchor='mm')),.95,8,2),card=tuple(map(mv,(c,a,sh))),top=(lambda z:z*z*(3-2*z))(np.clip(1-(np.mgrid[0:H,0:1][0].astype(np.float32)-k-430)/330,0,1))[...,None],strip=strip)
 def put(im,L,o=1): c,a,sh=L; im=im*(1-sh*o*(1-a)); return im*(1-a*o)+c*o
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32); VIG=(1-.34*np.clip(((xx/W-.5)**2*1.1+(yy/H-.47)**2*1.15)*2.1,0,1))[...,None]; TOP=np.clip(1-yy/980,0,1)[...,None]
 def grade(im,i,t):

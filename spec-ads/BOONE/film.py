@@ -116,7 +116,7 @@ if __name__=='__main__':
     F=Film()
     if sys.argv[1]=='save':
         # a working file: the character, the dock, every pose keyed and held, all three shots
-        import types; D=F.D; vis=[o for n in('stack','stackR','drum','can','cart','cab','rear') for o in D[n].children_recursive]; mv=[D[n] for n in('door','lamp','drum','can','tabo','cart','cab','rear','hh','mh','key','fill','eye','kick')]+D['wheels']+F.R['puff']+[F.co]; li=[D[n].data for n in('key','fill','eye','strip','moon','dawn','kick')]+[D['sodium']]+D['hl']; last={}
+        import types; D=F.D; vis=[o for n in('stack','stackR','drum','can','cart','cab','rear') for o in D[n].children_recursive]; mv=[D[n] for n in('door','lamp','drum','can','tabo','cart','cab','rear','hh','mh','key','fill','eye','kick')]+D['wheels']+F.R['puff']+[F.co]; li=[D['clk']]+[D[n].data for n in('key','fill','eye','strip','moon','dawn','kick')]+[D['sodium']]+D['hl']; last={}
         for i in range(N):
             F.sc.frame_set(i+1); real=char.pose; char.pose=lambda R,st,frame=None: real(R,st,i+1); F.set(i); char.pose=real
             for o in mv:

@@ -2,7 +2,7 @@
 import numpy as np, soundfile as sf, subprocess, json, scipy.signal as ss
 from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin'); on=k.get_voice_style('am_onyx'); fe=k.get_voice_style('am_fenrir'); st=on*.85+fe*.15
-L=dict(a1="Twelve trucks.",a2="One of me.",a3="I've done worse math.",b1="You want a speech?",b2="It's cold brew.",b3="Steeped eighteen hours.",b4="Nobody clapped.",c1="Next truck.",x1="You're early. Good.",x2="Alarms are for people who need one.")
+L=dict(a1="Twelve trucks.",a2="One of me.",a3="I've done worse math.",b1="You want a speech?",b2="It's cold brew.",b3="Steeped eighteen hours.",b4="Nobody clapped.",c1="Next one.",x1="You're early. Good.",x2="Alarms are for people who need one.")
 SP=dict(a1=.92,a2=.86,a3=.90,b1=.98,b2=.88,b3=.94,b4=.84,c1=.82,x1=.88,x2=.92)
 out={}
 for n,t in L.items():
