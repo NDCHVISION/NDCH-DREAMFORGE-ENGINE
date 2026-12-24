@@ -80,10 +80,10 @@ class Film:
             m=R['head'].matrix_world@Vector((.09,-.80,-.27)); dr=Vector((.60,-.62,.10+.34*up)).normalized(); 
             if up<1: m=m+Vector((.10,-.16,-.22))*(1-up)
             q=(-dr).to_track_quat('Z','Y'); q=q@__import__('mathutils').Quaternion((0,0,1),SPIN); eu=q.to_euler(); c0=m+dr*.69; hp=c0+q@Vector((0,.17,.20)); ca['can']=tuple(c0); ca['tilt']=tuple(eu)
-            st=dict(base,**{**j,'jaw':.16*up},handL=(tuple(hp),tuple(eu)),elbowL=(1,.1,-.6),head=hd,chest=(-.10*up,0,.05),lid=.50+.42*float(K(t,(.05,0),(.22,1),(.92,1),(1.08,0),(9,0))),brow=float(K(t,(0,0),(.25,.75),(.9,.6),(1.1,-.1),(9,-.1))),earL=.30*gl,earR=-.30*gl,breath=gl*2)
+            st=dict(base,**{**j,'jaw':.16*up},handL=(tuple(hp),tuple(eu)),elbowL=(1,.1,-.6),head=hd,chest=(-.10*up,0,.05),lid=.50+.42*float(K(t,(.05,0),(.22,1),(.92,1),(1.08,0),(9,0))),brow=float(K(t,(0,-.2),(.25,-.95),(.9,-.95),(1.1,-.3),(9,-.3))),earL=.30*gl,earR=-.30*gl,breath=gl*2)
             char.pose(R,st); D['eye'].data.energy=30; s.camera((-.55,-6.6,2.0),(.36,-.5,2.03),74,(.1,-.8,2.0),2.6)
         elif shot=='s2b':
-            tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)) if i!=121 else .18; lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,.36)
+            tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)) if i!=121 else .60; lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,.36)
             hz=1.23+lift; ff=np.array([1.12,-.20,1.35])*(1-g)+np.array([.62,-.68,hz])*g; st=dict(base,**j,handL=(tuple(ff),(-.12*lift,0,float(-.7*(1-g)))),chest=(.10,0,-.10),head=(.10,0,.10),look=(.1,.2),lid=.5)
             char.pose(R,st); D['tabo'].rotation_euler=(float(K(tt,(.16,0),(.25,-.95),(.42,-.95),(.52,-.1))),0,0)
             D['strip'].data.energy=20; D['fill'].data.energy=190; D['kick'].data.energy=620; s.camera((1.62-.06*tt,-2.78+.05*tt,1.52-.02*tt),(.60,-.85,1.455),66,(.64,-.95,1.5),3.2)

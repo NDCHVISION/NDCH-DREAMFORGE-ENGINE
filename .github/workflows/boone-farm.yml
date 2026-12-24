@@ -27,7 +27,7 @@ jobs:
           import json
           c=json.load(open('spec-ads/BOONE/farm.json')); a,b,j=c.get('a',0),c.get('b',270),c['jobs']
           P=[i for r in c.get('ranges',[[a,b]]) for i in range(*r)]; m=[dict(k=k,w=c['w'],spp=c['spp'],alt=0,l=','.join(map(str,P[k::j]))) for k in range(min(j,len(P)))]
-          for alt,n in c.get('alts',{}).items(): m+=[dict(k=f'alt{alt}-{q}',w=c['w'],spp=c['spp'],alt=int(alt),l=','.join(map(str,range(q,n,3)))) for q in range(3)]
+          for alt,n in c.get('alts',{}).items(): m+=[dict(k=f'alt{alt}-{q}',w=c['w'],spp=c['spp'],alt=int(alt),l=','.join(map(str,range(q,n,c.get('altjobs',3))))) for q in range(c.get('altjobs',3))]
           print('m='+json.dumps(m))
           P
   render:
