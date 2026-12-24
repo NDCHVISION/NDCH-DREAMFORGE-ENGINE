@@ -9,5 +9,5 @@ For @ndch_vision. The owner didn't like the old one (gold dust, small text). Sam
 Scores from GPT-6.3 Astra, a fresh chat each time: 9.18, 9.21, 9.18 (below the 9.3 bar). After three passes the notes contradicted each other (sharpen the emblem, then soften it), so it stopped there for the owner to judge.
 
 - [x] Background made and the title set
-- [ ] Owner has seen it
-- [ ] Live on X
+- [x] Owner has seen it
+- [x] Live on X (seen Dec 23, 2026)
