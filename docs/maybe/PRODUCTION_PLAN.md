@@ -154,7 +154,17 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Shot 3 into shot 4: the 0.6 s dissolve is now a hard cut on the hoof impact (`clip_transitions` after clip 3). Length is unchanged: blends borrow from both sides of the boundary.
 - [x] Clip 5: slow push-in on the seated pair, 1.00 to 1.10 eased over clip frames 80 to 166, easing back to 1.00 through the dissolve into the opening shot so the loop frame is untouched.
 - Left as is: the road shot over "bad luck" and "The farmer said: maybe." (0:03 to 0:07.5). The gate passes it and the camera move carries it; a farmer insert would need footage that is not in clip 1.
-- [ ] Render 20 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 20 (2026-12-23): express run 51448565874 on main after #643. Release gate PASS on all six checks (hold: 28 compositions, longest 3.71 s; caption-sync PASS), loop seam PASS (SSIM 0.87), master 1080p 11.7 Mbps. Frames checked: the whip over the gate at 0:01 (no morph readable), the hard cut at 0:23, the push-in from 0:37.
+- [x] Gemini r20 (Neon, Roman account, chat "Reel Review Report", 2026-12-24 UTC; two earlier attempts errored): **8/10** (r19 was 7). The gate morph and the 0:23 dissolve are no longer flagged; hook rated strong. Triage against frames:
+  - 0:02 to 0:07.5, major, rhythm: **partly real, same as r19.** One road shot over two lines; the gate passes it. A punch-in split at about 0:04.5 is a free option for render 21.
+  - 0:23.0, minor, captions: **real, small.** "and broke his leg." stays up about 0.25 s past the hard cut into the night march.
+  - 0:30 to 0:33, minor, framing: **rejected.** Frames show the son framed bottom left with the column behind; no stray sliver of the farmer.
+  - 0:37 to 0:40.8, major, rhythm: **already addressed.** The push-in it asks for is in render 20 (1.00 to 1.10); Gemini did not register it, so a stronger push (to 1.15) is the free option if wanted.
+  - 0:40.7, minor, captions: **partly real.** "What are you" shows about 0.4 s before "still calling a loss..."; caption-sync passes because it follows the words.
+  - 0:41.2, minor, framing: **rejected.** That is the opening composition coming back for the loop; the farmer's face is fully in frame.
+  - 0:46.8, major, loop: **rejected.** The last frame and frame 0 show the same horse pose (checked side by side); the seam check passed.
+  - 0:46.8, minor, audio: **rejected.** The seamless loop mode has no fade-out by design; the seam check measured the bed level across the join.
+- Verdict: releasable at 8/10. Optional render 21 (free): punch-in split on the road shot, stronger close push-in, trim the 0:23 caption tail.
 
 ## Cover and post kit (2026-12-22)
 
