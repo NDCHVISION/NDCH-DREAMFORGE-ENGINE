@@ -6,7 +6,7 @@ light. Writes one H.264 MP4 per slide at 1080x1920, 30 fps, no text (type is set
 
 P = {plate, depth, seq (optional: folder of JPG frames, f_0001.jpg..), seq_frames, disp, frames,
      cam0: [x, y, dist_mul], cam1: [x, y, dist_mul], fx: [names], tint: [r, g, b], out}
-fx names: bubbles, bubbles_up (dense, fast), motes (gold dust), embers, rain, haze, smoke
+fx names: water (needs P['water'] bands), bubbles, bubbles_up (dense, fast), motes (gold dust), embers, rain, haze, smoke
 """
 import bpy, bmesh, math, os, random
 
@@ -36,6 +36,7 @@ sc.world.use_nodes = True
 sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
 TINT = tuple(P.get('tint', [1.0, 0.82, 0.52]))
 rng = random.Random(7)
+FX_EARLY = P.get('fx', [])
 
 
 def obj_from_bm(name, build):
@@ -99,6 +100,56 @@ else:
     ti.image = bpy.data.images.load(P['plate'])
 em = nt.nodes.new('ShaderNodeEmission'); out = nt.nodes.new('ShaderNodeOutputMaterial')
 nt.links.new(ti.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], out.inputs[0])
+
+# --- moving water: P['water'] = [[v_lo, v_hi], ...] bands of the plate (0 bottom, 1 top) that are open water.
+# Inside a band the image is pulled by a slow, horizontally stretched 4D noise (ripples drifting), with a faint
+# glint shimmer; outside it the plate is untouched, so figures on the bank or in the water keep their shape.
+if 'water' in FX_EARLY and P.get('water'):
+    amp = P.get('water_amp', 0.0035)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['UV'], sep.inputs[0])
+    mask = None
+    for lo, hi in P['water']:
+        a = nt.nodes.new('ShaderNodeMapRange'); a.inputs['From Min'].default_value = lo - 0.02
+        a.inputs['From Max'].default_value = lo + 0.02; nt.links.new(sep.outputs['Y'], a.inputs['Value'])
+        b = nt.nodes.new('ShaderNodeMapRange'); b.inputs['From Min'].default_value = hi + 0.02
+        b.inputs['From Max'].default_value = hi - 0.02; nt.links.new(sep.outputs['Y'], b.inputs['Value'])
+        m = nt.nodes.new('ShaderNodeMath'); m.operation = 'MULTIPLY'
+        nt.links.new(a.outputs[0], m.inputs[0]); nt.links.new(b.outputs[0], m.inputs[1])
+        if mask is not None:
+            s = nt.nodes.new('ShaderNodeMath'); s.operation = 'MAXIMUM'
+            nt.links.new(mask, s.inputs[0]); nt.links.new(m.outputs[0], s.inputs[1]); mask = s.outputs[0]
+        else:
+            mask = m.outputs[0]
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (7.0, 55.0, 1.0)
+    nt.links.new(tc.outputs['UV'], mp.inputs[0])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'; nz.inputs['Scale'].default_value = 1.0
+    nz.inputs['Detail'].default_value = 3.0; nt.links.new(mp.outputs[0], nz.inputs['Vector'])
+    w = nz.inputs['W']; w.default_value = 0.0; w.keyframe_insert('default_value', frame=1)
+    w.default_value = P['frames'] / 30 * 0.55; w.keyframe_insert('default_value', frame=int(P['frames']))
+    try:
+        for fc in mat.node_tree.animation_data.action.fcurves:
+            for kp in fc.keyframe_points:
+                kp.interpolation = 'LINEAR'
+    except Exception:
+        pass
+    off = nt.nodes.new('ShaderNodeVectorMath'); off.operation = 'SUBTRACT'
+    nt.links.new(nz.outputs['Color'], off.inputs[0]); off.inputs[1].default_value = (0.5, 0.5, 0.0)
+    sc_ = nt.nodes.new('ShaderNodeVectorMath'); sc_.operation = 'MULTIPLY'
+    nt.links.new(off.outputs[0], sc_.inputs[0]); sc_.inputs[1].default_value = (amp * 0.6, amp, 0.0)
+    mv = nt.nodes.new('ShaderNodeVectorMath'); mv.operation = 'SCALE'
+    nt.links.new(sc_.outputs[0], mv.inputs[0]); nt.links.new(mask, mv.inputs['Scale'])
+    ad = nt.nodes.new('ShaderNodeVectorMath'); ad.operation = 'ADD'
+    nt.links.new(tc.outputs['UV'], ad.inputs[0]); nt.links.new(mv.outputs[0], ad.inputs[1])
+    nt.links.new(ad.outputs[0], ti.inputs['Vector'])
+    # glint: brighten where the noise peaks, only in the water and only on what is already lit
+    g = nt.nodes.new('ShaderNodeMapRange'); g.inputs['From Min'].default_value = 0.55; g.inputs['From Max'].default_value = 0.75
+    g.inputs['To Min'].default_value = 1.0; g.inputs['To Max'].default_value = 1.0 + P.get('water_glint', 0.35)
+    nt.links.new(nz.outputs['Fac'], g.inputs['Value'])
+    gm = nt.nodes.new('ShaderNodeMix'); gm.data_type = 'FLOAT'; gm.inputs['A'].default_value = 1.0
+    nt.links.new(mask, gm.inputs['Factor']); nt.links.new(g.outputs[0], gm.inputs['B'])
+    em_strength = gm.outputs['Result']
+    nt.links.new(em_strength, em.inputs['Strength'])
 pl.data.materials.append(mat)
 
 # --- the camera (plate units; dist_mul 1.0 frames the full 1.92 height)
