@@ -1,4 +1,5 @@
 import { missingX } from './lib/post-kit.ts';
+import { lintCopy } from './lib/copy-lint.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -231,4 +232,11 @@ test('a dated post without X copy or an X date is on the reminder list (owner ru
   assert.equal(missingX([base]).length, 1);
   assert.equal(missingX([{ ...base, schedule: { ...base.schedule, x: '2027-01-02T11:00:00-06:00' } }]).length, 0);
   assert.equal(missingX([{ ...base, status: 'posted' }]).length, 0);
+});
+
+test('series blurbs in posts/series.json follow the copy rules', () => {
+  const series = JSON.parse(readFileSync('posts/series.json', 'utf8')) as Record<string, { facebook_blurb: string }>;
+  for (const [id, s] of Object.entries(series)) {
+    assert.deepEqual(lintCopy(s.facebook_blurb).errors, [], `${id} blurb`);
+  }
 });
