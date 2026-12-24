@@ -43,6 +43,8 @@ SPACES = {
     # Same model through Hugging Face Inference Providers: billed against the account's free monthly
     # inference credits, not the ZeroGPU daily quota, so it still works after the Spaces quota runs out.
     "image-flux-api": "black-forest-labs/FLUX.1-schnell (Inference Providers)",
+    # A second opinion from an open-weights chat model, same free monthly inference credits (`model`, a Hub id).
+    "text-chat": "Inference Providers chat",
 }
 # If an engine's Space errors, try the next engine in this map before giving up.
 FALLBACK = {"music-sao": "music-sao2", "image-flux": "image-flux-api"}
@@ -118,6 +120,14 @@ def main():
             errors, eng = [], engine
             while eng:
                 try:
+                    if eng == "text-chat":
+                        from huggingface_hub import InferenceClient
+                        r = InferenceClient(provider="auto", api_key=token, timeout=240).chat_completion(
+                            [{"role": "user", "content": job["prompt"]}], model=job["model"], max_tokens=6000)
+                        dest = os.path.join(out_dir, label + ".txt")
+                        open(dest, "w").write(r.choices[0].message.content or "")
+                        entry.update(ok=True, file=os.path.basename(dest), space=job["model"])
+                        break
                     if eng == "image-flux-api":
                         from huggingface_hub import InferenceClient
                         img = InferenceClient(provider="auto", api_key=token).text_to_image(
