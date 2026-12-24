@@ -112,6 +112,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 1:00 PM CT | X | 034 · ANECHOIC | draft |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
 | Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Tue, Dec 29, 11:00 AM CT | YouTube | ARTIFACT 029 · AXIOM SECOND VERSION | draft |
+| Tue, Dec 29, 11:00 AM CT | Instagram | ARTIFACT 029 · AXIOM SECOND VERSION | draft |
+| Tue, Dec 29, 11:00 AM CT | TikTok | ARTIFACT 029 · AXIOM SECOND VERSION | draft |
+| Tue, Dec 29, 11:00 AM CT | Facebook | ARTIFACT 029 · AXIOM SECOND VERSION | draft |
+| Tue, Dec 29, 11:00 AM CT | X | ARTIFACT 029 · AXIOM SECOND VERSION | draft |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
@@ -5140,6 +5145,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 026 | [HOLD THE CENTER](#artifact-026--hold-the-center) | draft | Fri, Feb 26, 11:00 AM CT | Jantar Mantar, Jaipur |
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
+| ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | draft | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -8123,4 +8129,134 @@ Where have you been folding your legs? 💪
 
 ```text
 An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle with six legs folded away, and falls. Hanging on his own thread he spins a new machine with webs for wheels and a pedal for every leg, then rides it flat out, leaps, and crosses a rising moon that carries the NDCH mark. Lines: They built it for two legs. So he folded six away. And he fell. Every time. Then he built his own. Eight legs. Eight pedals. Nothing folded. Stop shrinking to fit.
+```
+
+## ARTIFACT 029 · AXIOM SECOND VERSION
+
+Status: draft · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner's yes, and on a Gemini review (the app errored, then refused, Dec 23, 2026). Planned slot is an open Tuesday on every account. 15 s second version of 023 AXIOM (rule 9), the best reel on the Facebook page (254 views). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. On YouTube set Related video to the full AXIOM and file it in The NVS Series. AI label on where offered.
+
+Covers: `assets/covers/023_AXIOM_vertical.png`
+
+Location tag: `Leaning Tower of Pisa` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Leaning Tower of Pisa` → `Torre di Pisa` → `Pisa, Italy`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The tower leans; a plumb line dropped beside it still hangs true.
+
+### YouTube
+
+**Title**
+
+```text
+When the Whole Room Leans, Straight Looks Wrong ⚖️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. Disagreement does not make it false. The line never moved.
+
+The full film, AXIOM, is on this channel.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What line have you held while the room moved? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. The line never moved.
+
+Send this to the one who held it alone.
+
+Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What line have you held while the room moved? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+When the whole room leans, standing straight looks wrong. Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What line have you held while the room moved? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+AXIOM
+```
+
+**Description**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. The line never moved.
+
+Send this to the one who held it alone.
+
+Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction
+```
+
+**First comment**
+
+```text
+What line have you held while the room moved? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+The line never moved.
+
+#Stoicism #Conviction
+```
+
+**First reply**
+
+```text
+What line have you held while the room moved? 💪 Full film on YouTube: search NDCH AXIOM.
+```
+
+### Alt text
+
+```text
+A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
 ```

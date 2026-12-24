@@ -1,0 +1,45 @@
+{
+  "reelId": "",
+  "video": "/home/claude/work/axiom/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4",
+  "sha256": "d25b749a8c8e221f9fd0188c3cf97acb3488de6b3db6cd4d82c613e749b073d2",
+  "status": "pass",
+  "results": [
+    {
+      "check": "hook-text",
+      "ok": true,
+      "detail": "first caption at 0.00 s (max 0.10 s)",
+      "problems": []
+    },
+    {
+      "check": "voice-gap",
+      "ok": true,
+      "detail": "longest gap 0.72 s (max 1.50 s)",
+      "problems": []
+    },
+    {
+      "check": "caption-copy",
+      "ok": true,
+      "detail": "captions follow the copy rules",
+      "problems": []
+    },
+    {
+      "check": "caption-sync",
+      "ok": true,
+      "detail": "skipped (no word timings given)",
+      "problems": []
+    },
+    {
+      "check": "hold",
+      "ok": true,
+      "detail": "15 compositions, longest 2.96 s before the last line (max 4.00 s)",
+      "problems": []
+    },
+    {
+      "check": "stall",
+      "ok": true,
+      "detail": "quietest second 1.6 (stall = under 1 for 2+ s)",
+      "problems": []
+    }
+  ],
+  "checkedAt": "2026-12-24T05:31:58.284Z"
+}
