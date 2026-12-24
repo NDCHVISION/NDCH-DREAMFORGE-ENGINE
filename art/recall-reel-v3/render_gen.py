@@ -66,7 +66,51 @@ def cam(i, t):
     return cx, cy, z + zk, c.get('par', 10), tau
 
 
+class Shot:
+    """a Blender-rendered slide (shots/tNN.mp4): starts 0.5 s before the slide's cut, 30 fps, 1080x1920"""
+    def __init__(self, path):
+        self.cap = cv2.VideoCapture(path); self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT)); self.last = -1; self.img = None
+
+    def get(self, k):
+        k = int(min(max(k, 0), self.n - 1))
+        if k == self.last: return self.img
+        if k != self.last + 1: self.cap.set(cv2.CAP_PROP_POS_FRAMES, k)
+        ok, im = self.cap.read()
+        if ok: self.img, self.last = im, k
+        return self.img
+
+
+SHOTS = {i: Shot(f'shots/t{i:02d}.mp4') for i in range(NS) if os.path.exists(f'shots/t{i:02d}.mp4')}
+
+
+def shot_frame(i, t, dx, dy, zmul):
+    """the Blender frame, with the beat re-frames (zoom toward the slide's focus) and join offsets laid on top"""
+    base = SHOTS[i].get(round((t - S[i] + 0.5) * FPS))
+    c = CAMS[i]
+    foci = c.get('foci', [c.get('focus', [640, 960])])
+    subs = [s for s in SUB if S[i] < s < S[i] + D[i]]
+    j = sum(1 for s in subs if t >= s - 0.02)
+    def shot(k):
+        zk, wk = PATTERN[k % len(PATTERN)] if k else (0.0, 0.0)
+        f = foci[(k - 1) % len(foci)] if k else foci[0]
+        return zk * c.get('step', 1.0) * 0.8, wk, (f[0] * W / PW, f[1] * H / PH)
+    z1, w1, f1 = shot(j)
+    if j:
+        z0, w0, f0 = shot(j - 1); e = ease((t - subs[j - 1]) / 0.06)
+        zk = z0 + (z1 - z0) * e; wk = w0 + (w1 - w0) * e; fx = f0[0] + (f1[0] - f0[0]) * e; fy = f0[1] + (f1[1] - f0[1]) * e
+    else:
+        zk, wk, (fx, fy) = z1, w1, f1
+    z = (1 + zk) * zmul
+    cx = W / 2 + (fx - W / 2) * wk * 0.5; cy = H / 2 + (fy - H / 2) * wk * 0.5
+    hw, hh = W / 2 / z, H / 2 / z
+    cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
+    M = np.float32([[z, 0, W / 2 - z * (cx + dx / 1.2)], [0, z, H / 2 - z * (cy + dy / 1.2)]])
+    return cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+
 def frame_of(i, t, dx=0.0, dy=0.0, zmul=1.0):
+    if i in SHOTS:
+        return shot_frame(i, t, dx, dy, zmul)
     cx, cy, z, par, tau = cam(i, t)
     z *= zmul
     hw, hh = W / 2 / z, H / 2 / z

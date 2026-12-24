@@ -16,6 +16,10 @@
     {
       "fact": "Built: S4 v3 60.3 s -14.5 LUFS; S5 v1 75.9 s -14.5 LUFS; S6 v1 61.6 s -14.2 LUFS; S7 v1 70.7 s -14.4 LUFS; all peaks -1.8 dBFS or lower; H.264 CRF 17 1080x1920; picture changes every 1.4 to 1.6 s on average",
       "proof": "art/recall-reel-v3/build.sh outputs, measured with ebur128 and a frame-difference count"
+    },
+    {
+      "fact": "v4 cuts (S4 v4, S5-S7 v2): every slide a Blender 3D shot, 14 free Wan clips on action beats; S4 60.3 s -14.5 LUFS, S5 75.9 s -14.5, S6 61.6 s -14.2, S7 70.7 s -14.4",
+      "proof": "art/recall-reel-v3/blender_shot.py, process_clips.py, jobs_all.json; free-gen release free-recall-s4-s7-motion; delivered to owner Dec 24, 2026"
     }
   ],
   "rejected": [
@@ -33,9 +37,10 @@
     }
   ],
   "next": [
-    "Gemini review of S4 v3, S5, S6, S7 (Gemini hung or refused 4 times on Dec 23; retry)",
-    "S4 slide IX: Anansi must wear the cloak when the tortoise says nobody eats in a cloak (ChatGPT re-make)",
-    "Owner: release decisions and posting; nothing posted"
+    "S6 IX and S7 clips when the free quota resets (retry scheduled)",
+    "Gemini review of the v4 cuts",
+    "S4 slide IX cloak fix (ChatGPT re-make)",
+    "Owner: release decisions; nothing posted"
   ],
   "unverified": [
     "Narration naturalness by ear (only speech-to-text checked)",
