@@ -58,8 +58,8 @@ def frame(F,f,ren,st):
         z=np.clip(Z,1e-3,far).astype('f4')
         if s in getattr(F,'ZSHARP',''): k_=np.ones((max(3,round(13*H/1920)),)*2,'u1'); x.Zf=fa(1/cv2.GaussianBlur(1/cv2.erode(cv2.dilate(z,k_),k_),(0,0),1.6*H/1920+.3)); return   # thin threads: no soft depth, or they wear dark halos
         sg=getattr(F,'ZSOFT',{}).get(s,7 if x.c['foc'] else 1.2)
-        if sg<2: x.Zf=fa(1/cv2.GaussianBlur(1/cv2.medianBlur(z,5),(0,0),max(1.6*sg*H/1920,.4))); return
-        q=cv2.resize(1/cv2.medianBlur(z,5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/cv2.resize(cv2.GaussianBlur(q,(0,0),sg*H/1920),(W,H),interpolation=cv2.INTER_CUBIC))
+        if sg<2: x.Zf=fa(1/np.maximum(cv2.GaussianBlur(1/cv2.medianBlur(z,5),(0,0),max(1.6*sg*H/1920,.4)),1e-6)); return
+        q=cv2.resize(1/cv2.medianBlur(z,5),(W//4,H//4),interpolation=cv2.INTER_AREA); x.Zf=fa(1/np.maximum(cv2.resize(cv2.GaussianBlur(q,(0,0),sg*H/1920),(W,H),interpolation=cv2.INTER_CUBIC),1e-6))   # cubic overshoot at the sky line can dip below zero: that is a depth of minus a lot, and the fog explodes
     soften(1e4)
     def fog(dens,hfall=.05,h0=0,far=300,noise=.6,ns=1.,wind=(.9,-.3),base=(.02,.02,.025),glow=(0,0,0),dir=(0,1,0),pw=6): soften(far); L.fog(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(NZ),I(512),Fl(t),P(fa([dens,hfall,h0,far,noise,ns,*wind,*base,*glow,*dir,pw])))
     def glow(p,r,col,cut=14): L.glow(P(img),P(x.Zf),ct.byref(x.k),I(W),I(H),P(fa(p)),Fl(r),P(fa(col)),Fl(cut))
@@ -67,6 +67,8 @@ def frame(F,f,ren,st):
     def dust(p,pp,col,rad,foc=None,ap=.0,bias=.02,mind=.05): L.dust(I(len(p)),P(fa(p)),P(fa(pp)),P(fa(col)),P(fa(rad)),ct.byref(x.k),ct.byref(x.k0),P(Z),I(W),I(H),Fl(foc or 10),Fl(ap),Fl(bias),Fl(mind),P(x.sp))
     x.fog,x.glow,x.shaft,x.dust,x.st,x.proj=fog,glow,shaft,dust,st,lambda q:projp(x.k,q)
     F.air(f,x); img+=x.sp/(1+.18*x.sp.max(2,keepdims=True))
+    bad=~np.isfinite(img).all(2)   # one bad pixel here becomes a white block in the glow: heal it from its neighbours
+    if bad.any(): img[bad]=0; g=(~bad).astype('f4'); img[bad]=(cv2.blur(img,(5,5))/np.maximum(cv2.blur(g,(5,5)),.04)[...,None])[bad]
     q=cv2.resize(img,(W//4,H//4),interpolation=cv2.INTER_AREA); hi=np.maximum(q-lk['thr'],0)/(1+.12*q); u=H/1920
     bl=.55*cv2.GaussianBlur(hi,(0,0),3*u)+.55*cv2.GaussianBlur(hi,(0,0),11*u)+.5*cv2.GaussianBlur(hi,(0,0),34*u)+.05*cv2.GaussianBlur(q,(0,0),20*u)
     sk=cv2.GaussianBlur(np.maximum(q-3.,0),(0,0),sigmaX=42*u,sigmaY=1.1)*np.array([.9,.6,.4],'f4')*lk['streak']; bl=fa((bl+sk)*np.array(lk['tint'],'f4'))
@@ -74,8 +76,13 @@ def frame(F,f,ren,st):
     cx,cy,sr,sa=W/2,H/2,[],[]
     if lk['lens']: cx,cy,sr,sa=lk['lens']
     cap,ca=caption(F,f); o=np.empty((H,W,3),'u1')
+    flip=x.s in getattr(F,'FLIP','') and (cap,ca)
+    if flip: cap,ca=None,0.   # a mirrored shot gets its caption after the mirror
     L.finish(P(img),P(bl),I(W//4),I(H//4),I(W),I(H),Fl(lk['ex']),Fl(cx),Fl(cy),I(len(sr)),P(fa(list(sr)+[0])),P(fa(list(sa)+[0])),Fl(lk['ca']),Fl(lk['bloom']),Fl(lk['sharp']),ct.c_uint32(f+5000),cap.ctypes.data_as(ct.c_void_p) if cap is not None else None,Fl(ca),o.ctypes.data_as(ct.c_void_p))
     if hasattr(F,'over'): o=F.over(f,o,x)
+    if flip:
+        o=np.ascontiguousarray(o[:,::-1])
+        if flip[0] is not None and flip[1]>0: k=flip[1]; al=(flip[0][...,3:].astype('f4')/255)*k; o=np.clip(o*(1-al)+flip[0][...,:3].astype('f4')*k+.5,0,255).astype('u1')
     return o
 STP=1
 def enc(out): return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(30//STP),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','13','-g','30','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out],stdin=subprocess.PIPE)

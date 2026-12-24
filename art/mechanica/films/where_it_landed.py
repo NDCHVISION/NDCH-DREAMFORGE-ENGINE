@@ -11,15 +11,17 @@ def rotg(f): return pi*ss(T0,T1,f)
 def level(f):
     """height of the sand left on top"""
     if f<0: return level(f+N)
-    if f>=(T0+T1)/2: return 15.2
+    if f>=(T0+T1)/2: return ZC+.30+(14.9-ZC)*(.06*sm((T0+T1)/2,(T0+T1)/2+4,f)+.94*cl((f-(T0+T1)/2)/45.)**.62)   # it pours in: fills from the neck up
     return 15.2-4.2*cl(f/660)
 def heap(f): return 1.05+1.25*sm(0,420,f)-.40*sm(505,560,f)          # top of the heap below
 def front(f): return .9+6.9*sm(446,632,f)-9*sm(T0-52,T0-4,f)   # how high the building stands
 HITS=[(T1,.5)]
 def camera(f):
+    if f>=886: return camera(f-900)   # the dive has already become the opening shot, at its speed
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,5); e=.5*t+.5*ss(0,1,t)
     if s=='A':
-        g=(f+14)/92; p=cr([(-2.1,-5.0,11.5),(-1.1,-4.3,10.5),(.25,-3.1,9.35)],g); q=cr([(0,0,10.35),(0,0,9.9),(0,0,9.25)],g); return C(p+w*.012,q+w*.008,38,.05-.09*g,float(np.linalg.norm(p-q)),2.0)
+        g=(f+14)/92; g=1-(1-g)**1.9   # already falling toward the neck
+        p=cr([(-3.0,-7.4,12.7),(-1.3,-4.6,10.7),(.25,-3.1,9.35)],g); q=cr([(0,0,10.35),(0,0,9.9),(0,0,9.25)],g); return C(p+w*.012,q+w*.008,38,.05-.09*g,float(np.linalg.norm(p-q)),2.0)
     if s=='B': an=-.5+1.1*e; r=1.5-.25*e; return C(np.array([r*sin(an),-r*cos(an),3.1+1.5*e])+w*.02,cr([(0,0,9.2),(0,0,9.8),(0,0,10.4)],e),48,.25-.5*e)   # under it, looking up
     if s=='C': return C(cr([(-13,-24,1.6),(-7.5,-26,2.8),(-1.5,-27,4.6)],e)+w*.05,cr([(0,0,11.2),(0,0,10.6),(0,0,10.2)],e),34,.02)
     if s=='D':   # follow it down, outside the glass, all the way to where it lands
@@ -29,7 +31,7 @@ def camera(f):
     if s=='G': return C(cr([(-.55,-1.75,2.5),(-.15,-1.95,2.45),(.35,-2.05,2.5)],e)+w*.02,cr([(.25,0,4.5),(.05,0,4.6),(-.1,0,4.4)],e),17,.12-.2*e)   # standing inside it, looking up
     if s=='H' and a==716: an=.62-.5*e; r=5.0-.7*e; return C(np.array([r*sin(an),-r*cos(an),5.6-.9*e])+w*.03,(0,0,4.9-1.5*e),25,-.05+.08*e)   # it goes back to grains
     if s=='H': return C(cr([(4.8,-10.5,3.0),(2.6,-14.5,3.7),(0,-22,5.6)],e)+w*.04,cr([(0,0,4.4),(0,0,5.0),(0,0,7.6)],e),32,.0)
-    k=kicks(f,HITS,8)*.06; u=ss(.52,1.0,t); c0=camera(-14); p=np.array([0,-27.5+1.5*t,8.4])+w*.04*(1-u); q=np.array([0,0,9.4]); return C(p*(1-u)+c0['p']*u+k,q*(1-u)+c0['t']*u+k,lerp(33,38,u)[()],c0['roll']*u)
+    k=kicks(f,HITS,8)*.06; u=ss(.50,126/140,t); c0,c1=camera(-14),camera(-13); c0={**c0,'p':c0['p']+(c1['p']-c0['p'])*(f-886),'t':c0['t']+(c1['t']-c0['t'])*(f-886)}; p=np.array([0,-27.5+1.5*t,8.4])+w*.04*(1-u); q=np.array([0,0,9.4]); return C(p*(1-u)+c0['p']*u+k,q*(1-u)+c0['t']*u+k,lerp(33,38,u)[()],c0['roll']*u)
 def _noise(X,Y,s,sc):
     r=np.random.default_rng(s); o=0
     for k in range(9): a=r.uniform(0,6.28); fr=sc*r.uniform(.6,2.2); o=o+np.sin((X*cos(a)+Y*sin(a))*fr+r.uniform(0,6.28))*r.uniform(.4,1)/fr*sc
@@ -112,7 +114,7 @@ def pose(K,f):
         for n,o in K.SD.items(): o.rotation_euler=(0,(a if n=='low' else a-pi),0); th=o.rotation_euler[1]; o.location=(-ZC*sin(th),0,ZC-ZC*cos(th)); o.hide_render=(n=='low')==up
     else:
         for n,o in K.SD.items(): o.rotation_euler=(0,0,0); o.location=(0,0,0); o.hide_render=(n=='low' and f>=T1)
-    run=not(T0-22<f<T1+4); K.STR.hide_render=True; K.SD['top'].hide_render=K.SD['top'].hide_render or 640<f<T0; q=f*.42%(2*pi/3.1*1.0); K.STR.location=(0,0,0); K.STR.rotation_euler=(0,0,f*.9)
+    run=not(T0-22<f<T1+4); K.STR.hide_render=True; K.SD['top'].hide_render=K.SD['top'].hide_render or 640<f<=T0; q=f*.42%(2*pi/3.1*1.0); K.STR.location=(0,0,0); K.STR.rotation_euler=(0,0,f*.9)
     for l,e in zip(K.LB,(3000,5200)): l.data.energy=e*1
     K.setv('front',front(f)); fin=ss(610,650,f); K.setv('gild',fin); K.setv('hot',(1-ss(628,650,f))*sm(2.0,2.5,front(f)) if f<700 else 0.)
     for o in K.B: o.hide_render=f<440 or f>=T0-3
@@ -156,10 +158,12 @@ def air(f,x):
     if s in 'FGH' and 446<f<700:
         p,t=rain(f); p0,t0=rain(f-1); k=(t>t0)&(U[:,2]<1.05*(1-ss(622,655,f))); x.dust(p[k],p0[k],np.outer(tw[k]*(.35+.9*t[k]),[1.,.56,.21])*.22,.0085*(.6+.8*U[k,2]),bias=.04)
     if s=='I' and f>T0-20:   # it comes down as dust when the glass turns
-        w=sm(T0-14,T0+16,f)*(1-sm(T1-10,T1+24,f)); a=rotg(f); q=np.stack([(U[:,0]*2-1)*3.6,(U[:,1]*2-1)*3.6,U[:,2]*7.5+1.2],1); rr=np.hypot(q[:,0],q[:,1]); ok=np.array(rr<np.interp(q[:,2],np.linspace(.6,10,60),[RAD(v)*.95 for v in np.linspace(.6,10,60)])); 
+        w=sm(T0-14,T0+16,f)*(1-sm(T1-4,T1+16,f)); a=rotg(f); q=np.stack([(U[:,0]*2-1)*3.6,(U[:,1]*2-1)*3.6,U[:,2]*7.5+1.2],1); rr=np.hypot(q[:,0],q[:,1]); ok=np.array(rr<np.interp(q[:,2],np.linspace(.6,10,60),[RAD(v)*.95 for v in np.linspace(.6,10,60)])); 
         def at_(g):
-            aa=rotg(g); q2=q+.35*np.sin(q[:,[1,2,0]]*2.1+g*.07+U[:,:3]*6); q2[:,2]-=ZC; return np.stack([q2[:,0]*cos(aa)+q2[:,2]*sin(aa),q2[:,1],-q2[:,0]*sin(aa)+q2[:,2]*cos(aa)+ZC],1)
-        x.dust(at_(f)[ok],at_(f-1)[ok],np.outer(tw[ok],[1.,.56,.22])*.22*w,.016*(.6+.8*U[ok,3]),bias=.05)
+            aa=rotg(g); q2=q+.35*np.sin(q[:,[1,2,0]]*2.1+g*.07+U[:,:3]*6); dn=max(g-(T0+T1)/2,0)/30.; q2[:,2]+=(2.2+2.6*U[:,3])*dn+1.6*dn*dn; q2[:,2]=np.maximum(q2[:,2],.7); wl=np.interp(np.minimum(q2[:,2],ZC-.02),np.linspace(.6,ZC,80),[RAD(v)*.93-.05 for v in np.linspace(.6,ZC,80)]); h_=np.hypot(q2[:,0],q2[:,1])+1e-6; k_=np.minimum(1,wl/h_)[:,None]; q2[:,:2]*=k_; q2[:,2]-=ZC; return np.stack([q2[:,0]*cos(aa)+q2[:,2]*sin(aa),q2[:,1],-q2[:,0]*sin(aa)+q2[:,2]*cos(aa)+ZC],1)
+        P_=at_(f); lim=2*ZC-level(f) if f>=(T0+T1)/2 else ZC
+        dn=max(f-(T0+T1)/2,0)/30.; zb=q[:,2]+(2.2+2.6*U[:,3])*dn+1.6*dn*dn; ok&=zb<lim-.05   # a grain that reaches the pile becomes part of it
+        x.dust(P_[ok],at_(f-1)[ok],np.outer(tw[ok],[1.,.56,.22])*.22*w,.016*(.6+.8*U[ok,3]),bias=.05)
     b=np.array([14,14,12.]) if not inn else np.array([7,7,8.]); m=U[:1100,:3]*b+np.array([.10,.05,-.09])*f/30*(1+U[:1100,3:4]); m=np.mod(m-c['p']+b/2,b)+c['p']-b/2; x.dust(m,m-np.array([.10,.05,-.09])/30,np.outer(.2+.6*U[:1100,4]**2,[1.,.68,.40])*.5,.007*(.6+.8*U[:1100,2]),foc=foc or 9,ap=.03,bias=.05)
-CAPEND=[86, 186, 288, 364, 446, 552, 694, 799]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[86, 186, 288, 364, 446, 537, 682, 799]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

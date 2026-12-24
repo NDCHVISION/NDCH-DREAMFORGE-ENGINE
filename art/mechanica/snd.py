@@ -142,8 +142,8 @@ def hold_the_center(F):
         w=np.gradient([F.th(i,f) for f in fr])*30; W=np.abs(np.interp(F_,fr,w)); ph=np.cumsum(W)/SR; am=np.abs(np.sin(np.interp(F_,fr,[F.th(i,f) for f in fr])))**6
         hz=NOTE([12,19,24,31,36][i]); x=np.sin(2*pi*hz*t+1.2*np.sin(ph*2))*(.25+am)*np.clip(W/2,0,1.2); n=bp(r.normal(size=NS),hz*3,hz*9)*am*np.clip(W/2,0,1.2); pn=.5+.4*np.sin(ph); whir[:,0]+=(x*.05+n*.10)*pn; whir[:,1]+=(x*.05+n*.10)*(1-pn)
     for f,n in F.BOLT:
-        a=1. if f in (262,299) else .45; put(crack(.09,300,9000),f,.75*a,(-.4,.4)[n%2],.6); put(boom(90,28,5,1.6),f+1,1.0*a,0,.5)
-        if a==1.: put(bell(NOTE(43 if n else 36),5,1.8),f,.30,(-.3,.3)[n%2],.6); put(knock(520,.2),f,.4,0,.5)
+        a=.8 if f==1 else 1. if f in F.STRIKE else .45; put(crack(.09,300,9000),f,.75*a,(-.4,.4)[n%2],.6); put(boom(90,28,5,1.6),f+1,1.0*a,0,.5)
+        if f in F.STRIKE: put(bell(NOTE(43 if n else 36),5,1.8),f,.30,(-.3,.3)[n%2],.6); put(knock(520,.2),f,.4,0,.5)
     put(fork(NOTE(36),8,3.),334,.45,0,.6); put(fork(NOTE(43),8,3.),376,.25,.3,.6)
     for j,f in enumerate(F.LOCK): put(knock(230+40*j,.12),f,.60,(-.4,.4,-.2,.2,0)[j],.35); put(bell(NOTE([24,31,36,40,43][j]),6,2.),f,.34,(-.4,.4,-.2,.2,0)[j],.6); put(boom(85,41,1.4,.35),f,.45,0,.3); put(knock(2600,.012),f,.25,0,.4)
     b=F.BREAK; hush(b-8,b-.4,.85); put(boom(130,30,6,1.9),b,1.2,0,.4); put(crack(.15,200,7000),b,.5,0,.7)
