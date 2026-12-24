@@ -6831,7 +6831,7 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 Status: draft · YouTube: Fri, Jan 22, 11:00 AM CT · Instagram: Fri, Jan 22, 11:00 AM CT · TikTok: Fri, Jan 22, 11:00 AM CT · Facebook: Fri, Jan 22, 11:00 AM CT · X: Fri, Jan 22, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.2 after round 3, under the 9.0 bar, owner decides (reviews/FIRST_ONE/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4
 
 Covers: `assets/covers/FIRST_ONE_cover_vertical.jpg`
 
@@ -6959,7 +6959,7 @@ A domino smaller than a thumb tips on dark wet rock and knocks over one half aga
 
 Status: draft · YouTube: Fri, Feb 12, 11:00 AM CT · Instagram: Fri, Feb 12, 11:00 AM CT · TikTok: Fri, Feb 12, 11:00 AM CT · Facebook: Fri, Feb 12, 11:00 AM CT · X: Fri, Feb 12, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Cut_To_Fit_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.0 after round 2, PASS (reviews/CUT_TO_FIT/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Cut_To_Fit_NDCH_9x16.mp4
 
 Covers: `assets/covers/CUT_TO_FIT_cover_vertical.jpg`
 
@@ -7087,7 +7087,7 @@ A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock,
 
 Status: draft · YouTube: Fri, Jan 29, 11:00 AM CT · Instagram: Fri, Jan 29, 11:00 AM CT · TikTok: Fri, Jan 29, 11:00 AM CT · Facebook: Fri, Jan 29, 11:00 AM CT · X: Fri, Jan 29, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/OUT_OF_STEP/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4
 
 Covers: `assets/covers/OUT_OF_STEP_cover_vertical.jpg`
 
@@ -7215,7 +7215,7 @@ A long row of gold balls hangs on cables over black water inside a tunnel of glo
 
 Status: draft · YouTube: Mon, Feb 8, 7:00 AM CT · Instagram: Mon, Feb 8, 7:00 AM CT · TikTok: Mon, Feb 8, 7:00 AM CT · Facebook: Mon, Feb 8, 7:00 AM CT · X: Mon, Feb 8, 7:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Keel_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.8 after round 3, under the 9.0 bar, owner decides (reviews/KEEL/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Keel_NDCH_9x16.mp4
 
 Covers: `assets/covers/KEEL_cover_vertical.jpg`
 
@@ -7343,7 +7343,7 @@ An engraved gold and black drawing. A tall ship with the NDCH mark on its sail c
 
 Status: draft · YouTube: Fri, Feb 19, 11:00 AM CT · Instagram: Fri, Feb 19, 11:00 AM CT · TikTok: Fri, Feb 19, 11:00 AM CT · Facebook: Fri, Feb 19, 11:00 AM CT · X: Fri, Feb 19, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: By_Morning_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 2, under the 9.0 bar, owner decides (reviews/BY_MORNING/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: By_Morning_NDCH_9x16.mp4
 
 Covers: `assets/covers/BY_MORNING_cover_vertical.jpg`
 
@@ -7471,7 +7471,7 @@ A gold spider rides out a storm that tears its web off a ruined stone arch. It w
 
 Status: draft · YouTube: Fri, Mar 5, 11:00 AM CT · Instagram: Fri, Mar 5, 11:00 AM CT · TikTok: Fri, Mar 5, 11:00 AM CT · Facebook: Fri, Mar 5, 11:00 AM CT · X: Fri, Mar 5, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Where_It_Landed_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/WHERE_IT_LANDED/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Where_It_Landed_NDCH_9x16.mp4
 
 Covers: `assets/covers/WHERE_IT_LANDED_cover_vertical.jpg`
 
@@ -7599,7 +7599,7 @@ Sand pours through the neck of a giant hourglass in a hall of crimson velvet. Th
 
 Status: draft · YouTube: Mon, Jan 25, 7:00 AM CT · Instagram: Mon, Jan 25, 7:00 AM CT · TikTok: Mon, Jan 25, 7:00 AM CT · Facebook: Mon, Jan 25, 7:00 AM CT · X: Mon, Jan 25, 7:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.2 after round 2, PASS (reviews/HAUL_THE_SUN/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4
 
 Covers: `assets/covers/HAUL_THE_SUN_cover_vertical.jpg`
 
@@ -7721,7 +7721,7 @@ An engraved drawing in ink and gold. A huge sun lies buried in a dark valley. An
 
 Status: draft · YouTube: Fri, Feb 26, 11:00 AM CT · Instagram: Fri, Feb 26, 11:00 AM CT · TikTok: Fri, Feb 26, 11:00 AM CT · Facebook: Fri, Feb 26, 11:00 AM CT · X: Fri, Feb 26, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Hold_The_Center_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/HOLD_THE_CENTER/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Hold_The_Center_NDCH_9x16.mp4
 
 Covers: `assets/covers/HOLD_THE_CENTER_cover_vertical.jpg`
 
@@ -7849,7 +7849,7 @@ Five gold rings spin on each other in a storm of flying rock while the NDCH mark
 
 Status: draft · YouTube: Fri, Feb 5, 11:00 AM CT · Instagram: Fri, Feb 5, 11:00 AM CT · TikTok: Fri, Feb 5, 11:00 AM CT · Facebook: Fri, Feb 5, 11:00 AM CT · X: Fri, Feb 5, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Dead_Ends_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.3 after round 2, under the 9.0 bar, owner decides (reviews/DEAD_ENDS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Dead_Ends_NDCH_9x16.mp4
 
 Covers: `assets/covers/DEAD_ENDS_cover_vertical.jpg`
 
@@ -7977,7 +7977,7 @@ A run through a dark stone maze, hitting wall after wall, past a wall of tally m
 
 Status: draft · YouTube: Mon, Feb 1, 7:00 AM CT · Instagram: Mon, Feb 1, 7:00 AM CT · TikTok: Mon, Feb 1, 7:00 AM CT · Facebook: Mon, Feb 1, 7:00 AM CT · X: Mon, Feb 1, 7:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/EIGHT_PEDALS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4
 
 Covers: `assets/covers/EIGHT_PEDALS_cover_vertical.jpg`
 

@@ -1,0 +1,866 @@
+{
+ "by_morning_00": {
+  "text": "The wind took all of it.",
+  "take": 8,
+  "words": [
+   0.0,
+   1.3
+  ],
+  "use": [
+   0.03,
+   2.48
+  ]
+ },
+ "by_morning_01": {
+  "text": "A spider doesn't count the loss.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.82
+  ],
+  "use": [
+   0.04,
+   2.08
+  ]
+ },
+ "by_morning_02": {
+  "text": "It finds the thread still holding.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.56
+  ],
+  "use": [
+   0.04,
+   2.39
+  ]
+ },
+ "by_morning_03": {
+  "text": "Ties one.",
+  "take": 8,
+  "words": [
+   0.0,
+   0.58
+  ],
+  "use": [
+   0.02,
+   0.8
+  ]
+ },
+ "by_morning_04": {
+  "text": "Then the next.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.16
+  ],
+  "use": [
+   0.03,
+   1.31
+  ]
+ },
+ "by_morning_05": {
+  "text": "Nobody is watching.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.52
+  ],
+  "use": [
+   0.03,
+   1.84
+  ]
+ },
+ "by_morning_06": {
+  "text": "By morning, it holds light.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.88
+  ],
+  "use": [
+   0.03,
+   2.03
+  ]
+ },
+ "by_morning_07": {
+  "text": "Tie the first thread.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.44
+  ],
+  "use": [
+   0.02,
+   1.62
+  ]
+ },
+ "cut_to_fit_00": {
+  "text": "Every cut took something off you.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.88
+  ],
+  "use": [
+   0.04,
+   1.84
+  ]
+ },
+ "cut_to_fit_01": {
+  "text": "It never told you why.",
+  "take": 11,
+  "words": [
+   0.0,
+   1.22
+  ],
+  "use": [
+   0.02,
+   1.37
+  ]
+ },
+ "cut_to_fit_02": {
+  "text": "But a smooth key turns nothing.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.2
+  ],
+  "use": [
+   0.03,
+   2.45
+  ]
+ },
+ "cut_to_fit_03": {
+  "text": "Watch where the cuts go.",
+  "take": 11,
+  "words": [
+   0.0,
+   1.4
+  ],
+  "use": [
+   0.03,
+   1.95
+  ]
+ },
+ "cut_to_fit_04": {
+  "text": "Every one of them finds its pin.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.9
+  ],
+  "use": [
+   0.02,
+   2.39
+  ]
+ },
+ "cut_to_fit_05": {
+  "text": "Turn it.",
+  "take": 11,
+  "words": [
+   0.0,
+   0.6
+  ],
+  "use": [
+   0.02,
+   1.8
+  ]
+ },
+ "cut_to_fit_06": {
+  "text": "The door was waiting on that shape.",
+  "take": 12,
+  "words": [
+   0.7,
+   3.0
+  ],
+  "use": [
+   0.03,
+   3.11
+  ]
+ },
+ "cut_to_fit_07": {
+  "text": "Cut to fit.",
+  "take": 3,
+  "words": [
+   0.0,
+   0.72
+  ],
+  "use": [
+   0.02,
+   1.28
+  ]
+ },
+ "dead_ends_00": {
+  "text": "Another wall.",
+  "take": 3,
+  "words": [
+   0.0,
+   0.72
+  ],
+  "use": [
+   0.03,
+   1.28
+  ]
+ },
+ "dead_ends_01": {
+  "text": "Another wrong turn.",
+  "take": 11,
+  "words": [
+   0.0,
+   1.22
+  ],
+  "use": [
+   0.02,
+   2.32
+  ]
+ },
+ "dead_ends_02": {
+  "text": "You counted every one as time lost.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.6
+  ],
+  "use": [
+   0.03,
+   3.16
+  ]
+ },
+ "dead_ends_03": {
+  "text": "So climb.",
+  "take": 11,
+  "words": [
+   0.0,
+   0.6
+  ],
+  "use": [
+   0.03,
+   1.12
+  ]
+ },
+ "dead_ends_04": {
+  "text": "Every dead end drew a line.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.76
+  ],
+  "use": [
+   0.03,
+   1.84
+  ]
+ },
+ "dead_ends_05": {
+  "text": "Look what you've been drawing.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.26
+  ],
+  "use": [
+   0.03,
+   1.6
+  ]
+ },
+ "dead_ends_06": {
+  "text": "Keep walking.",
+  "take": 10,
+  "words": [
+   0.0,
+   0.64
+  ],
+  "use": [
+   0.02,
+   1.41
+  ]
+ },
+ "eight_pedals_00": {
+  "text": "They built it for two legs.",
+  "take": 8,
+  "words": [
+   1.04,
+   2.6
+  ],
+  "use": [
+   0.03,
+   2.82
+  ]
+ },
+ "eight_pedals_01": {
+  "text": "So he folded six away.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.18
+  ],
+  "use": [
+   0.08,
+   2.83
+  ]
+ },
+ "eight_pedals_02": {
+  "text": "And he fell. Every time.",
+  "take": 3,
+  "words": [
+   0.0,
+   2.44
+  ],
+  "use": [
+   0.05,
+   2.64
+  ]
+ },
+ "eight_pedals_03": {
+  "text": "Then he built his own.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.54
+  ],
+  "use": [
+   0.03,
+   1.53
+  ]
+ },
+ "eight_pedals_04": {
+  "text": "Eight legs. Eight pedals.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.98
+  ],
+  "use": [
+   0.02,
+   2.38
+  ]
+ },
+ "eight_pedals_04b": {
+  "text": "Nothing folded.",
+  "take": 3,
+  "words": [
+   0.0,
+   0.6
+  ],
+  "use": [
+   0.03,
+   1.96
+  ]
+ },
+ "eight_pedals_05": {
+  "text": "Stop shrinking to fit.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.22
+  ],
+  "use": [
+   0.04,
+   2.49
+  ]
+ },
+ "first_one_00": {
+  "text": "Smaller than your thumb.",
+  "take": 8,
+  "words": [
+   0.0,
+   1.36
+  ],
+  "use": [
+   0.03,
+   1.6
+  ]
+ },
+ "first_one_01": {
+  "text": "It can drop one half again its size.",
+  "take": 3,
+  "words": [
+   0.0,
+   2.08
+  ],
+  "use": [
+   0.02,
+   2.19
+  ]
+ },
+ "first_one_02": {
+  "text": "That one drops the next.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.36
+  ],
+  "use": [
+   0.02,
+   1.66
+  ]
+ },
+ "first_one_03": {
+  "text": "Nobody watched the first one fall.",
+  "take": 10,
+  "words": [
+   0.0,
+   2.02
+  ],
+  "use": [
+   0.03,
+   2.19
+  ]
+ },
+ "first_one_04": {
+  "text": "Everybody looks up for the last.",
+  "take": 8,
+  "words": [
+   0.0,
+   1.64
+  ],
+  "use": [
+   0.03,
+   1.97
+  ]
+ },
+ "first_one_05": {
+  "text": "It opened on a tap.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.24
+  ],
+  "use": [
+   0.02,
+   2.41
+  ]
+ },
+ "first_one_06": {
+  "text": "Tip the first one.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.02
+  ],
+  "use": [
+   0.02,
+   1.24
+  ]
+ },
+ "haul_the_sun_00": {
+  "text": "Nobody hands you a morning.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.98
+  ],
+  "use": [
+   0.03,
+   2.07
+  ]
+ },
+ "haul_the_sun_01": {
+  "text": "You put your neck in the yoke.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.28
+  ],
+  "use": [
+   0.03,
+   3.07
+  ]
+ },
+ "haul_the_sun_02": {
+  "text": "It drags you back down.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.88
+  ],
+  "use": [
+   0.03,
+   3.05
+  ]
+ },
+ "haul_the_sun_03": {
+  "text": "So you dig in.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.08
+  ],
+  "use": [
+   0.04,
+   2.47
+  ]
+ },
+ "haul_the_sun_04": {
+  "text": "And you haul it up.",
+  "take": 11,
+  "words": [
+   0.0,
+   0.9
+  ],
+  "use": [
+   0.02,
+   1.24
+  ]
+ },
+ "haul_the_sun_04b": {
+  "text": "Step. By step.",
+  "take": 11,
+  "words": [
+   0.0,
+   2.04
+  ],
+  "use": [
+   0.02,
+   2.05
+  ]
+ },
+ "haul_the_sun_05": {
+  "text": "They'll call it dawn.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.08
+  ],
+  "use": [
+   0.02,
+   1.21
+  ]
+ },
+ "hold_the_center_00": {
+  "text": "Everything around you is turning.",
+  "take": 3,
+  "words": [
+   0.0,
+   2.12
+  ],
+  "use": [
+   0.02,
+   2.24
+  ]
+ },
+ "hold_the_center_01": {
+  "text": "You can't stop the storm.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.52
+  ],
+  "use": [
+   0.03,
+   1.88
+  ]
+ },
+ "hold_the_center_02": {
+  "text": "You can build what holds.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.86
+  ],
+  "use": [
+   0.03,
+   2.13
+  ]
+ },
+ "hold_the_center_03": {
+  "text": "Let the rings take the hit.",
+  "take": 9,
+  "words": [
+   0.58,
+   2.18
+  ],
+  "use": [
+   0.04,
+   2.27
+  ]
+ },
+ "hold_the_center_04": {
+  "text": "The middle does not move.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.88
+  ],
+  "use": [
+   0.03,
+   2.12
+  ]
+ },
+ "hold_the_center_05": {
+  "text": "Then, one by one, they come into line.",
+  "take": 9,
+  "words": [
+   0.0,
+   3.52
+  ],
+  "use": [
+   0.02,
+   3.62
+  ]
+ },
+ "hold_the_center_06": {
+  "text": "Hold the center.",
+  "take": 8,
+  "words": [
+   0.0,
+   0.68
+  ],
+  "use": [
+   0.03,
+   1.41
+  ]
+ },
+ "keel_00": {
+  "text": "Nobody gets a quiet sea.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.76
+  ],
+  "use": [
+   0.03,
+   2.11
+  ]
+ },
+ "keel_01": {
+  "text": "They'll only ever see the sail.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.72
+  ],
+  "use": [
+   0.03,
+   2.58
+  ]
+ },
+ "keel_02": {
+  "text": "Then one night, it goes over.",
+  "take": 10,
+  "words": [
+   0.0,
+   1.64
+  ],
+  "use": [
+   0.03,
+   1.95
+  ]
+ },
+ "keel_03": {
+  "text": "What rights you is under the line.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.96
+  ],
+  "use": [
+   0.03,
+   2.19
+  ]
+ },
+ "keel_03b": {
+  "text": "It comes back.",
+  "take": 10,
+  "words": [
+   0.0,
+   0.66
+  ],
+  "use": [
+   0.04,
+   1.3
+  ]
+ },
+ "keel_04": {
+  "text": "Build the keel.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.02
+  ],
+  "use": [
+   0.03,
+   1.24
+  ]
+ },
+ "out_of_step_00": {
+  "text": "They'll say you fell out of step.",
+  "take": 3,
+  "words": [
+   0.72,
+   2.48
+  ],
+  "use": [
+   0.03,
+   2.6
+  ]
+ },
+ "out_of_step_01": {
+  "text": "Every one of these keeps its own count.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.06
+  ],
+  "use": [
+   0.02,
+   2.25
+  ]
+ },
+ "out_of_step_02": {
+  "text": "Up close, it looks like chaos.",
+  "take": 11,
+  "words": [
+   0.0,
+   1.94
+  ],
+  "use": [
+   0.03,
+   2.36
+  ]
+ },
+ "out_of_step_03": {
+  "text": "Keep watching.",
+  "take": 11,
+  "words": [
+   0.0,
+   0.6
+  ],
+  "use": [
+   0.03,
+   0.9
+  ]
+ },
+ "out_of_step_04": {
+  "text": "Nobody gave a signal.",
+  "take": 9,
+  "words": [
+   0.0,
+   1.14
+  ],
+  "use": [
+   0.02,
+   1.72
+  ]
+ },
+ "out_of_step_05": {
+  "text": "Nobody slowed down to match.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.52
+  ],
+  "use": [
+   0.39,
+   2.74
+  ]
+ },
+ "out_of_step_06": {
+  "text": "Hold your count.",
+  "take": 10,
+  "words": [
+   0.0,
+   0.86
+  ],
+  "use": [
+   0.03,
+   1.85
+  ]
+ },
+ "where_it_landed_00": {
+  "text": "You keep watching it run out.",
+  "take": 8,
+  "words": [
+   0.0,
+   1.34
+  ],
+  "use": [
+   0.03,
+   2.04
+  ]
+ },
+ "where_it_landed_01": {
+  "text": "Every hour you call gone.",
+  "take": 12,
+  "words": [
+   0.0,
+   2.12
+  ],
+  "use": [
+   0.03,
+   2.26
+  ]
+ },
+ "where_it_landed_02": {
+  "text": "Everybody counts the top.",
+  "take": 8,
+  "words": [
+   0.0,
+   1.32
+  ],
+  "use": [
+   0.03,
+   1.33
+  ]
+ },
+ "where_it_landed_03": {
+  "text": "Look down.",
+  "take": 3,
+  "words": [
+   0.0,
+   0.46
+  ],
+  "use": [
+   0.02,
+   1.08
+  ]
+ },
+ "where_it_landed_04": {
+  "text": "It was landing.",
+  "take": 12,
+  "words": [
+   0.0,
+   0.62
+  ],
+  "use": [
+   0.02,
+   1.03
+  ]
+ },
+ "where_it_landed_05": {
+  "text": "Grain on grain.",
+  "take": 3,
+  "words": [
+   0.0,
+   1.32
+  ],
+  "use": [
+   0.03,
+   1.56
+  ]
+ },
+ "where_it_landed_06": {
+  "text": "Look what it built.",
+  "take": 12,
+  "words": [
+   0.0,
+   1.06
+  ],
+  "use": [
+   0.02,
+   1.54
+  ]
+ },
+ "where_it_landed_07": {
+  "text": "Turn it over.",
+  "take": 12,
+  "words": [
+   0.0,
+   0.62
+  ],
+  "use": [
+   0.02,
+   1.73
+  ]
+ }
+}

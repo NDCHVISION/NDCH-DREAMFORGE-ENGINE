@@ -1,0 +1,45 @@
+{
+  "slug": "MECHANICA",
+  "goal": "Seven Blender films and three drawings (art posts 019 to 028), voiced, reviewed and given slots from Jan 22 to Mar 5, 2027",
+  "phase": "review",
+  "updated": "2026-12-24T02:30:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "All ten finals carry the narrator and pass the release gate: 1080p, over 20 Mbps, -14 LUFS, peak under -2 dB",
+      "proof": "reviews/<TITLE>/rounds.md, sha256 there"
+    },
+    {
+      "fact": "Gemini watched all ten: FIRST ONE 8.2, CUT TO FIT 9.0, OUT OF STEP 8.5, KEEL 8.8, BY MORNING 8.5, WHERE IT LANDED 8.5, HAUL THE SUN 9.2, HOLD THE CENTER 8.5, DEAD ENDS 8.3, EIGHT PEDALS 8.5",
+      "proof": "reviews/<TITLE>/rounds.md"
+    },
+    {
+      "fact": "Copy for YouTube, Instagram, TikTok, Facebook and X is written, with covers and slots",
+      "proof": "posts/artifacts/019 to 028"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Drawings on Sundays and films on Tuesdays",
+      "why": "Clashed with THE RECALL and MOTICLIPS. Fridays 11 AM and Mondays 7 AM CT use slots FREQ leaves after Jan 18"
+    },
+    {
+      "idea": "More expressive voice takes",
+      "why": "They sounded acted. The steadier, weightier setting won a blind test in Gemini"
+    },
+    {
+      "idea": "Captions that clear the moment the voice stops",
+      "why": "Gemini asks for it on most films, but the release gate fails more than 1.5 s without a caption"
+    }
+  ],
+  "next": [
+    "Owner listens to the ten finals and says yes or no to each",
+    "On a yes: schedule on all five platforms at the slots in posts/artifacts",
+    "STRUCK posts Jan 1 as the pilot. Read it at 7 days before the first film goes out"
+  ],
+  "unverified": [
+    "No person has heard the voices yet",
+    "Gemini has not seen the last fixes on WHERE IT LANDED (sand) and EIGHT PEDALS (voice start), because three rounds were used"
+  ],
+  "actions": []
+}
