@@ -2,7 +2,7 @@
   "slug": "MECHANICA",
   "goal": "Seven Blender films and three drawings (art posts 019 to 028), voiced, reviewed and given slots from Jan 22 to Mar 5, 2027",
   "phase": "review",
-  "updated": "2026-12-24T02:30:00.000Z",
+  "updated": "2026-12-24T04:10:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -16,6 +16,10 @@
     {
       "fact": "Copy for YouTube, Instagram, TikTok, Facebook and X is written, with covers and slots",
       "proof": "posts/artifacts/019 to 028"
+    },
+    {
+      "fact": "Owner, Dec 23: KEEL was the weakest because nothing showed how it flipped; the others are strong. KEEL redrawn the same night",
+      "proof": "reviews/KEEL/rounds.md"
     }
   ],
   "rejected": [
@@ -33,12 +37,11 @@
     }
   ],
   "next": [
-    "Owner listens to the ten finals and says yes or no to each",
+    "Owner watches the new KEEL and says yes or no to scheduling the ten",
     "On a yes: schedule on all five platforms at the slots in posts/artifacts",
     "STRUCK posts Jan 1 as the pilot. Read it at 7 days before the first film goes out"
   ],
   "unverified": [
-    "No person has heard the voices yet",
     "Gemini has not seen the last fixes on WHERE IT LANDED (sand) and EIGHT PEDALS (voice start), because three rounds were used"
   ],
   "actions": []
