@@ -1,6 +1,6 @@
 {
  "season": 7,
- "nfirst": 5,
+ "nfirst": 6,
  "namecards": {
   "0": [
    "THE CROWS",
@@ -235,8 +235,8 @@
  "cold": {
   "slide": 4,
   "lines": [
-   "He stole from the crows.",
-   "Then he fell to the crocodiles."
+   "He broke his word to the crows.",
+   "Then he broke it to the crocodiles."
   ],
   "join": [
    "dip",

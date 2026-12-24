@@ -53,3 +53,6 @@ Paga Crocodile Pond, Paga, Ghana (Upper East Region), where crocodiles and peopl
 ### Reel (Dec 23, 2026)
 - **Done:** narration on the free Chatterbox clone of the S1 narrator (ElevenLabs credits spent), checked line by line by speech-to-text: `reel/vo/` (`00_hook.wav` is the cold-open hook in `reel/hook_s7.json`). Reel built on the v3 template `art/recall-reel-v3/` from `reel/reel_cfg.json` and `reel/timeline.json`. Render kept off the repo (over 30 MB).
 - **Open:** Gemini review to 7+ before release; nothing posted.
+
+### One thread: broken promises (Dec 24, 2026)
+- Owner: the tale had two morals (betray the crows and fall; lie to the crocodiles and escape). Chose one thread: every promise he broke is still waiting for him. Lines II, VI, VIII, IX, X and the cold-open hook rewritten (slides unchanged), narration re-made on the free clone and checked by speech-to-text, carousel slides II, VI, VIII, IX, X re-set to match.
