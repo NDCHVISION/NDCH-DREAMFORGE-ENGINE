@@ -20,10 +20,12 @@ Content monetization: "Notify me" turned on Dec 23. The program is invite only.
 ## What to do, in order
 
 - [ ] Owner: rename the page to NDCH (Meta locks a name for 60 days) and set the username
-- [ ] Owner: invite Facebook friends to follow the page. At 12 followers this is the largest free source there is
-- [ ] Pin 023 AXIOM and 024 FRAMES (Featured)
+- [ ] Invite Facebook friends, only after the rename clears, so the invite says NDCH. At 12 followers this is the largest free source there is
+- [x] Pin: THE ASCENT pinned Dec 24, 2026 (Facebook only offers the last seven posts, so 023 and 024 could not be pinned). Second slot is for the new AXIOM
 - [ ] Post 029 AXIOM SECOND VERSION in the open slot, Tue Dec 29, 11:00 AM CT, after the owner's yes and a Gemini review
 - [ ] First comment within a minute on every booked post: Dec 24 (030), Dec 26, Dec 27, Dec 31, Jan 1, Jan 2
+- [ ] 024 FRAMES second version (`art/frames/second-version/`): after AXIOM, one at a time
+- [ ] Reddit and group posts: `posts/offsite_reddit_and_groups.md` (drafts)
 - [ ] Read the page again Sun Jan 3
 
 No extra posts beyond Dec 29: volume has not lifted views per post (CADENCE_AND_TREND_RULES.md).
