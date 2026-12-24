@@ -31,9 +31,9 @@ Product photos used for the match cut: `promo/source/`.
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Etsy_Video (1:1, silent) | Live on Etsy listing 4642106130 (Dec 20, 2026) |
 | NDCH_Legacy_Custom_Family_Name_Tee_Pinterest_Pin (2:3) | Live on Pinterest (NDCH Golden Studios, board Heritage Apparel), links to Etsy 4641514276, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_Pinterest_Pin (2:3) | Live on Pinterest (board Heritage Apparel), links to Etsy 4642106130, AI-modified label on, cover = NDCH logo + shirt frame (Dec 20, 2026) |
-| NDCH_Legacy_Custom_Family_Name_Tee_TikTok_Voiced (9:16, voice + music) | Scheduled on TikTok @ndchgoldencoast, Tue Dec 22, 2026, 7:00 PM CT (Your brand + AI labels, logo cover) |
+| NDCH_Legacy_Custom_Family_Name_Tee_TikTok_Voiced (9:16, voice + music) | Not posted. The Dec 22 slot was deleted Dec 21, 2026 and given to Seeds; a new voice mix is waiting on the owner |
 | NDCH_Legacy_Custom_Family_Name_Tee_TikTok (9:16, music only) | Scheduled on @ndchgoldencoast, Mon Dec 28, 2026, 7:00 PM CT, own caption |
-| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok_Voiced (9:16, voice + music) | Scheduled on @ndchgoldencoast, Sat Dec 26, 2026, 7:00 PM CT |
+| NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok_Voiced (9:16, voice + music) | Live on @ndchgoldencoast since Tue Dec 22, 2026, 7:00 PM CT, with the owner's own recorded voice (Your brand + AI labels, logo cover). The Dec 26 slot was deleted |
 | NDCH_The_Seeds_Were_Never_Just_Seeds_Tee_TikTok (9:16, music only) | Scheduled on @ndchgoldencoast, Wed Dec 30, 2026, 7:00 PM CT, own caption |
 
 Pinterest covers: Pinterest picks the first frame unless told otherwise, and a cover cannot be changed after publishing. Always pick the late frame with the NDCH logo (owner rule: every cover carries the logo).
@@ -61,6 +61,22 @@ Read: no A/B verdict yet. Only Leaving A was shown to strangers; the three discl
 
 Leaving A lost a third of viewers in the first second and two thirds by 3 s. The floor plan reads slowly at thumbnail size; the next opening has to be legible in frame one.
 
+### Re-read, Dec 23, 2026, 7:40 PM CT
+
+Public view counts only. Chrome was signed in to another account, so average watch and 3 s hold were not read; at 1 to 9 views they would not mean anything.
+
+| Post | Views Dec 20 | Views Dec 23 | Disclosure |
+| --- | --- | --- | --- |
+| Leaving Early A, Dec 17 | 278 | 278 | Off (web edit allowed) |
+| Memories A, Dec 18 | 8 | 8 | On (Your brand) |
+| Leaving Early B, Dec 19 | 8 | 9 | On (Your brand) |
+| Memories B, Dec 20 | 0 | 1 | On (Your brand) |
+| Comparison: Seeds tee, @ndchgoldencoast, Dec 22 | n/a | 84 after one day | On (Your brand + AI) |
+
+Read: the three disclosed SONNARA posts got no distribution, and the openings are still untested. Disclosure by itself does not block reach: the Seeds tee post has the same label, plus the AI label, and got 84 views in a day. More likely causes, not proven: a new account with 2 followers, the same caption used twice per shirt, and four near-identical looks in four days. Disclosure stays on.
+
+Next opening: one new video, not a repost. Person or shirt on screen from frame one, one plain line readable at thumbnail size, a caption not used before. The worn cut (`SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_Worn_v3`) is the closest, but it has not passed its Gemini review.
+
 ## Next
 - [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
 - [x] TikTok Shop affiliate open collaboration for both SONNARA tees: already on at 14.5% standard commission, auto-add new products on (checked Dec 20, 2026). Free samples not offered yet (each costs a printed shirt plus shipping)
@@ -72,4 +88,5 @@ Leaving A lost a third of viewers in the first second and two thirds by 3 s. The
 
 Voiceovers (Dec 20, 2026): ElevenLabs credits were out, so the lines were made free with Chatterbox (Resemble AI, MIT licence, commercial use allowed), cloning the owner's NDCH Legacy voice from his existing narration clips (kept privately in the B line). Checks: Whisper transcript matches every word; voice match 0.86 to 0.90 against the real clips (real vs real 0.95 to 0.98); each sentence placed on its beat; voice about 10 dB over the bed; -14 LUFS, true peak -1.5. Scripts written with ChatGPT 6.3 Astra. Legacy: "That name carries weight. Every letter holds a story. Every generation gets to decide what comes next." Seeds: "Some never saw the harvest. They planted anyway. You carry their memory close to your heart." Scripts in `remotion/scripts/heritage-vo-chatterbox.py` and `heritage-vo-mix.py`.
 - [x] First read of results (Dec 20, 2026; table above)
-- [ ] Re-read Memories A, Leaving B and Memories B on Dec 23; if they stay under 100 views, test a new opening with its own caption
+- [x] Re-read Memories A, Leaving B and Memories B (Dec 23, 2026: 8, 9 and 1 views; table above)
+- [ ] Test a new SONNARA opening with its own caption: person or shirt in frame one
