@@ -61,4 +61,8 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 | 014 | AUDIT | L04: A small fee, a $101,744 difference | Sat Jan 9, 9:00 PM |
 | 015 | LEDGER LINE | L05: 6 money rules beyond the basics | Tue Jan 12, 7:00 PM |
 
-011 to 015 are scheduled in Supermetrics (scheduled_id 103640 to 103644), not Business Suite. Slide JPEGs in `slides/` are the public media URLs; delete after Jan 12.
+011 to 015 moved from Supermetrics to Business Suite on Dec 23, 2026, because the Supermetrics trial ends Dec 31. All five are in Meta's scheduled list (Instagram only, location tags set in the composer), and their Supermetrics copies (149506 to 149510) are cancelled.
+
+- First comments for 011 to 015: the reminders set earlier point at Supermetrics. After the trial, post the comment in the Instagram app (text in `kit/entries_011_015_post_kits.json`).
+- Meta's composer showed no collaborator field, so the @ndchvision collab is not set. Add it from the Instagram app if wanted.
+- Slide JPEGs in `slides/` are no longer needed as public URLs once 015 is live (Jan 12).
