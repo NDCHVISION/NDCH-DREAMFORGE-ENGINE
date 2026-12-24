@@ -199,9 +199,9 @@ def build(col):
         # leg
         R['th'+n]=part('thigh'+n,f_thigh,(-.28,-.28,-.52),(.28,.28,.28),M['pants'],None,mirror=s<0); R['sn'+n]=part('shin'+n,f_shin,(-.25,-.25,-.40),(.25,.25,.22),M['pants'],None,mirror=s<0); R['bo'+n]=part('boot'+n,f_boot,(-.25,-.45,-.17),(.25,.25,.32),M['boot'],None,mirror=s<0)
     part('seat',lambda p: f_thigh(p),(-.28,-.28,-.52),(.28,.28,.28),M['pants'],R['hips'],(0,0,.02)).scale=(1.95,1.65,.75)
-    cot=clay_mat('cotton',(.80,.82,.86),.95,.5,.5,.03,3,.1); fc=lambda p:sph(p,(0,0,0),.075)+.030*noise(p,20,1)+.012*noise(p,46,2)
+    cot=clay_mat('cotton',(.80,.82,.86),.95,.5,.5,.03,3,.1); fc=lambda p:smin(smin(sph(p,(0,0,0),.070),sph(p,(.055,.01,.03),.050),.03),sph(p,(-.05,-.01,.035),.045),.03)+.010*noise(p,20,1)+.007*noise(p,46,2)
     R['puff']=[]
-    for i in range(8): o=part('puff',fc,(-.14,)*3,(.14,)*3,cot,None,step=.009); o.scale=(0,0,0); R['puff'].append(o)
+    for i in range(8): o=part('puff',fc,(-.19,)*3,(.19,)*3,cot,None,step=.009); o.scale=(0,0,0); R['puff'].append(o)
     R['M']=M; return R
 # ---------- posing ----------
 def aim(o,a,b,pole=(0,1,0)):

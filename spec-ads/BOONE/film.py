@@ -6,6 +6,8 @@ from sdf import noise
 FPS=12; END=22.5; N=int(END*FPS)
 CUT=dict(s1=0,s2a=6.4,s2b=8.6,s2c=10.7,s3a=15.0,s3b=16.92,card=19.9)
 VO=dict(a1=1.05,a2=2.75,a3=4.35,b1=6.95,b2=9.05,b3=10.95,b4=13.05,c1=18.15)
+ALT=int(os.environ.get('BOONE_ALT') or 0)  # 1, 2: the alternate openings
+if ALT: VO={'x%d'%ALT:1.05}
 LIPS=json.load(open('vo/lips.json'))
 def K(t,*k):
     if t<=k[0][0]: return np.array(k[0][1],float)
@@ -70,7 +72,7 @@ class Film:
             char.pose(R,st); swing=.03*math.sin(t*2); rig=y; D['key'].data.energy=310
             y0=y+(5.2*ram*ram*2.6 if shot=='s2c' else 0)
             if shot=='s2a': s.camera((.55-.1*tt,y0-1.45-6.6,1.62+.012*math.sin(ph*2)),(.02,y0-.7,1.42),60,(0,y0-.8,1.7),2.4)
-            else: s.camera((-.42+.10*tt,y0-1.45-4.75+.12*tt,1.50+.010*math.sin(ph*2)),(-.02,y0-.7,1.55),58,(0,y0-.75,1.75),2.2)
+            else: rk=min(1,ram/.36); rk=rk*rk*(3-2*rk); cz=1.50*(1-rk)+.985*rk; s.camera((-.42+.10*tt+.13*rk,y0-1.45-4.75+.12*tt,cz+.010*math.sin(ph*2)),(-.02,y0-.7,1.55*(1-rk)+.985*rk),58,(0,y0-.75,1.75) if rk<.5 else (0,y-1.9,1.),2.2)
         elif shot=='s2b':
             tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)); lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,0)
             hz=1.23+lift; ff=np.array([1.12,-.20,1.35])*(1-g)+np.array([.62,-.68,hz])*g; st=dict(base,**j,handL=(tuple(ff),(-.12*lift,0,float(-.7*(1-g)))),chest=(.10,0,-.10),head=(.10,0,.10),look=(.1,.2),lid=.5)
@@ -78,7 +80,7 @@ class Film:
             for q in range(8): # the crack: a cough of cotton mist
                 o=R['puff'][q]; u=(ck-.02*q)/.7; a=q*2.4
                 if 0<u<1: o.location=(.62+.10*u*math.cos(a)*1.2,-.86+.05*math.sin(a)*u,1.06+.70+.05+.26*u+.015*q); k=(.16+.55*u)*(1 if u<.45 else max(0,1-(u-.45)/.55)); o.scale=(k,)*3; o.rotation_euler=(q,u*2,q)
-            D['strip'].data.energy=9; s.camera((.50+.07*tt,-2.95+.10*tt,1.60-.02*tt),(.62,-.85,1.455),66,(.62,-.97,1.5),4.0)
+            D['strip'].data.energy=9; s.camera((1.62-.06*tt,-2.78+.05*tt,1.52-.02*tt),(.60,-.85,1.455),66,(.64,-.95,1.5),3.2)
         elif shot=='s3a':
             tt=t-15.0; dr=float(K(tt,(0,0),(.35,.15),(1.9,7.0))); s.show(D['cab'],False); s.show(D['rear'],True); D['rear'].location=(0,5.1+dr,-.5+.01*(i%2)); dock.clock(D,6,58)
             a=np.clip((tt-.98)/.55,0,1); doorz=2.93*(1-a*a)+(.012*wob(i,5,1) if 0<a<1 else 0); hit=max(0,tt-1.55); b=math.exp(-hit*9)*math.cos(hit*50)*(tt>=1.55); doorz=max(0,doorz)+.02*abs(b); dk=float(a**1.5); dock.light(D,1,0,dk); D['key'].data.energy=130; D['sodium'].energy=240; D['fill'].data.energy=45; D['eye'].data.energy=0
@@ -88,11 +90,11 @@ class Film:
             char.pose(R,st); s.camera((0,-8.05,2.02),(.07,0,1.99),77,(0,.2,2.0),2.8)
             if tt>1.55: s.co.location.z+=.02*b
         else:
-            tt=t-CUT['s3b']; on=1 if tt>.08 and not(.16<tt<.25) else .05; a=np.clip((tt-.30)/.62,0,1); doorz=2.93*(a**.8)+(.014*wob(i,6,1) if 0<a<1 else 0); o=float(np.clip(a*1.25,0,1)); dock.light(D,0,o,1-o); D['sodium'].energy=520*on; D['bulbm'].inputs['Emission Strength'].default_value=26*on; D['key'].data.energy=(170+260*o)*on; D['fill'].data.energy=30+65*o; D['eye'].data.energy=26*on; swing=.10*math.exp(-tt*.8)*math.sin(tt*4.3+2)
+            tt=t-CUT['s3b']; on=1 if tt>.08 and not(.16<tt<.25) else .05; a=np.clip((tt-.30)/.62,0,1); doorz=2.93*(a**.8)+(.014*wob(i,6,1) if 0<a<1 else 0); o=float(np.clip(a*1.25,0,1)); dock.light(D,0,o*(1+2.2*math.exp(-max(0,tt-.55)*3.2)*(a>.2)),1-o); D['sodium'].energy=520*on; D['bulbm'].inputs['Emission Strength'].default_value=26*on; D['key'].data.energy=(170+260*o)*on; D['fill'].data.energy=30+65*o; D['eye'].data.energy=26*on; swing=.10*math.exp(-tt*.8)*math.sin(tt*4.3+2)
             up=float(K(t,(19.32,0),(19.45,-.0),(19.62,.30),(19.80,.50),(19.95,.46),(99,.46))); g=float(K(t,(19.02,0),(19.28,1),(99,1))); ca['can']=(.62+.13*up,-.85,1.06+up); ca['tilt']=(-.35*up,.25*up,0)
             f0=np.array([.70,-.42,1.06]); f1=np.array([.62+.13*up,-.68,1.23+up]); ff=f0*(1-g)+f1*g+np.array([0,0,.10*math.sin(math.pi*g)])
             nod=K(t,(16.9,.16),(17.7,.16),(17.95,-.02),(18.12,.0),(18.3,.07),(18.7,0),(19.3,.03),(19.8,-.10),(99,-.10)); turn=K(t,(16.9,0),(19.2,0),(19.6,.10),(99,.10)); lid=float(K(t,(16.9,1.12),(17.78,1.12),(17.95,.50),(99,.50)))
-            st=dict(base,**j,handL=(tuple(ff),(-.35*up,.25*up,float(-.35*(1-g)))),chest=(.05-.13*up*2,0,.04+.03*up),head=(float(nod),float(K(t,(17,0),(18.1,.05),(19.3,.05),(19.8,0),(99,0))),float(turn)),look=(float(K(t,(19.3,0),(19.7,.1),(20.0,.0),(99,0))),float(K(t,(17,0),(99,0)))),lid=max(lid,1.15*blink(t,18.95,21.1)),brow=float(K(t,(17,-.5),(17.8,-.5),(18.0,.3),(18.8,.1),(19.8,-.4),(99,-.4))),breath=math.sin(t*1.9)*.6)
+            st=dict(base,**j,handL=(tuple(ff),(-.35*up,.25*up,float(-.35*(1-g)))),chest=(.05-.13*up*2,0,.04+.03*up),head=(float(nod),float(K(t,(17,0),(18.1,.05),(19.3,.05),(19.8,0),(99,0))),float(turn)),look=(float(K(t,(19.3,0),(19.7,.1),(20.0,.0),(20.92,0),(21.02,.42),(21.45,.42),(21.55,0),(99,0))),float(K(t,(20.92,0),(21.02,.05),(21.45,.05),(21.55,0),(99,0)))),lid=max(lid,1.15*blink(t,18.95,21.52)),brow=float(K(t,(17,-.5),(17.8,-.5),(18.0,.3),(18.8,.1),(19.8,-.4),(20.95,-.4),(21.1,.35),(21.45,.35),(21.6,-.45),(99,-.45))),breath=math.sin(t*2.4)*1.2,earL=.30*blink(t,20.6,21.9),earR=-.30*blink(t,21.62))
             char.pose(R,st); d=8.05; s.camera((0,-d,2.02),(.07,0,1.99),77,(0,-.75,2.0),2.4)
         D['can'].location=ca['can']; D['can'].rotation_euler=ca['tilt']
         D['door'].location.z=doorz

@@ -20,6 +20,17 @@ def text(name,s,size,mat,parent=None,loc=(0,0,0),rot=(math.pi/2,0,0),ext=.004,f=
     o=bpy.data.objects.new(name,me); char.COL.objects.link(o); me.materials.clear(); me.materials.append(mat); o.location=loc; o.rotation_euler=(0,0,0) if wrap else rot
     if parent: o.parent=parent
     return o
+def stencil(name,s,size,mat,parent,xz,target,track,f='Anton-Regular.ttf'):
+    """paint that follows the wood: flat letters dropped onto the crate front"""
+    import bmesh; from mathutils.bvhtree import BVHTree
+    o=text(name,s,size,mat,parent,ext=0,f=f,track=track,rot=(0,0,0)); me=o.data; bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.triangulate(bm,faces=bm.faces[:])
+    for _ in range(4):
+        E=[e for e in bm.edges if e.calc_length()>.022]
+        if E: bmesh.ops.subdivide_edges(bm,edges=E,cuts=1); bmesh.ops.triangulate(bm,faces=[q for q in bm.faces if len(q.verts)>3])
+    tb=bmesh.new(); tb.from_mesh(target.data); bv=BVHTree.FromBMesh(tb)
+    for v in bm.verts:
+        x,z=v.co.x+xz[0],v.co.y+xz[1]; h=bv.ray_cast(Vector((x,-2,z)),Vector((0,1,0)))[0]; v.co=Vector((x,(h.y if h else -.45)-.0035,z))
+    bm.to_mesh(me); bm.free(); tb.free(); return o
 def lathe(name,prof,mat,parent=None,loc=(0,0,0),seg=72,wob=.0,smooth=True):
     v=[];f=[]; n=len(prof)
     for r,z in prof:
@@ -69,8 +80,8 @@ def crate(name,M,parent,loc,s=(.62,.45,.27),seed=1,logo=True):
         for q in(-1,1):
             d=np.minimum(d,box(p,(q*(s[0]-.06),-s[1]-.008,0),(.055,.022,s[2]+.004),.012)); d=np.minimum(d,box(p,(q*(s[0]-.06),s[1]+.008,0),(.055,.022,s[2]+.004),.012))
         return clay(p,d,seed,.55,22)
-    part('crate%s_%d'%(''.join('%d'%int(x*100) for x in s),seed),fc,tuple(-s-.08),tuple(s+.08),M['wood'],e,step=.016)
-    if logo: text(name+'_t','GANTRY',s[2]*1.02,M['stencil'],e,(.03,-s[1]-.014,.035),ext=.009,track=1.05); text(name+'_t2','COLD BREW  /  24 CANS',s[2]*.25,M['stencil'],e,(.03,-s[1]-.012,-s[2]*.64),ext=.007,f='BarlowCondensed-Bold.ttf',track=1.12)
+    box_=part('crate%s_%d'%(''.join('%d'%int(x*100) for x in s),seed),fc,tuple(-s-.08),tuple(s+.08),M['wood'],e,step=.016)
+    if logo: stencil(name+'_t','GANTRY',s[2]*1.50,M['stencil'],e,(.0,s[2]*.16),box_,1.06); stencil(name+'_t2','COLD BREW  /  24 CANS',s[2]*.30,M['stencil'],e,(.0,-s[2]*.70),box_,1.15,'BarlowCondensed-Bold.ttf')
     return e
 def build(col):
     char.COL=col; sc=bpy.context.scene; D={}
