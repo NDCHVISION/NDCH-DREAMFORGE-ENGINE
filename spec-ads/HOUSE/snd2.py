@@ -42,6 +42,7 @@ if ad=='mara':
     zipper(T.ZIPO,.52,True); zipper(T.ZIPC,.48,False)
     for s,p in((T.ZIPO+.75,.4),(T.ZIPO+1.0,.4),(2.62,.4),(T.ZIPC+.72,-.4),(T.ZIPC+.98,-.4)): put(fx,bell(4300+r.uniform(-300,300),.4,.06),s,.022,p,.4)
     for s,p in((4.45,-.4),(7.2,.5),(7.24,-.5),(13.6,.4),(13.66,-.4),(15.1,.1)): put(fx,knock(1700+r.uniform(-300,300),.02),s,.10,p,.3); put(fx,swell(.28,500,3500,.4,.05),s-.18,1,p,.1) # buckle and webbing
+    put(fx,boom(150,85,.35,.05),4.62,.22,-.2,.15); put(fx,knock(300,.03),4.62,.16,-.2,.2); put(fx,boom(150,85,.35,.05),6.05,.20,.1,.15); put(fx,knock(1500,.012),5.44,.16,.2,.3); put(fx,swell(.22,400,4200,.7,.12),5.24,1,.1,.2)
     for s in(9.70,14.78): put(fx,swell(.22,300,2500,.6,.06),s-.10,1,0,.2)
     # the water: enamel creak, stream, drops on canvas, drips after
     put(fx,bell(620,1.2,.35),7.36,.05,.4,.4); a,b=T.POUR; d=b-a+.25; u=tt(d); en=np.interp(u,[0,.28,.5,d-.45,d],[0,.0,1,.9,0]); st=(bp(r.normal(size=len(u)),350,2600)*.8+bp(r.normal(size=len(u)),2600,9000)*.35)*(1+.5*bp(r.normal(size=len(u)),None,14)*12)*en; put(fx,edge(st),a,.085,.05,.3)
