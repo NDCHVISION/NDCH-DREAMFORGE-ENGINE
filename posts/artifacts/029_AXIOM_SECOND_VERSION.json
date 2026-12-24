@@ -1,0 +1,51 @@
+{
+  "posting": "029",
+  "title": "AXIOM SECOND VERSION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2026-12-29T11:00:00-06:00",
+    "instagram": "2026-12-29T11:00:00-06:00",
+    "tiktok": "2026-12-29T11:00:00-06:00",
+    "facebook": "2026-12-29T11:00:00-06:00",
+    "x": "2026-12-29T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/023_AXIOM_vertical.png"
+  },
+  "note": "NOT SCHEDULED: waits on the owner's yes, and on a Gemini review (the app errored, then refused, Dec 23, 2026). Planned slot is an open Tuesday on every account. 15 s second version of 023 AXIOM (rule 9), the best reel on the Facebook page (254 views). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. On YouTube set Related video to the full AXIOM and file it in The NVS Series. AI label on where offered.",
+  "alt_text": "A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.",
+  "location": {
+    "name": "Leaning Tower of Pisa",
+    "why": "The tower leans; a plumb line dropped beside it still hangs true.",
+    "search": [
+      "Leaning Tower of Pisa",
+      "Torre di Pisa",
+      "Pisa, Italy"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "When the Whole Room Leans, Straight Looks Wrong ⚖️ #philosophy #motivation",
+      "description": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. Disagreement does not make it false. The line never moved.\n\nThe full film, AXIOM, is on this channel.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "pinned_comment": "What line have you held while the room moved? 💪"
+    },
+    "instagram": {
+      "caption": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. The line never moved.\n\nSend this to the one who held it alone.\n\nFull film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "first_comment": "What line have you held while the room moved? 💪"
+    },
+    "tiktok": {
+      "caption": "When the whole room leans, standing straight looks wrong. Full film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "first_comment": "What line have you held while the room moved? 💪"
+    },
+    "facebook": {
+      "title": "AXIOM",
+      "description": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. The line never moved.\n\nSend this to the one who held it alone.\n\nFull film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction",
+      "first_comment": "What line have you held while the room moved? 💪"
+    },
+    "x": {
+      "text": "When the whole room leans, standing straight looks wrong.\n\nThe line never moved.\n\n#Stoicism #Conviction",
+      "first_reply": "What line have you held while the room moved? 💪 Full film on YouTube: search NDCH AXIOM."
+    }
+  }
+}
