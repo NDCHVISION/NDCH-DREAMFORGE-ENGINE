@@ -33,6 +33,20 @@ Outside research (correlational, treat as rough): a predictable schedule beats r
 10. **Shape before topic.** A "shape" is the repeatable form of a post (MOTICLIPS motion reel, THE RECALL carousel, a symbol carousel, a FREQ hook clip). When a shape that was working goes quiet, change the topic first and keep the shape. Only if three new topics in that shape also miss does the shape change. Never change both at once (rule 6).
 11. **Batch read every 30 posts.** Each series gets a batch read once it has 30 new posts on an account: take its top 5 at 7 days, hide the topics, and name what they share (shape, length, opening, first line). If 3 of 5 share it, propose making more of that shape. Single posts are not judged on their own (rule 5).
 
+12. **The 70/20/10 mix (Dec 23, 2026).** Label every new concept before it is made. **70: proven**, a shape that has had an outlier (5x its account's median) or beaten that account's median on 3 posts running, read at 7 days. **20: close to proven**, a proven shape with one thing changed, or a core series still looking for its opening. **10: new**, a shape we have never posted. Aim for 7, 2 and 1 in every ten new concepts, across series. The label steers what gets made next. It never moves a post already scheduled, adds volume (rule 1) or changes shape and topic together (rule 10). Re-read which shapes are proven at each batch read (rule 11). Source: Pierre François, "How To Get Insanely Good At YouTube Video Ideation" (X, Dec 22, 2026); the thresholds are ours.
+
+### Where the mix stands (Dec 23, 2026)
+
+The next ten new pieces on the calendar, Dec 26 to Jan 5. Second cuts and carousels of pieces already out are not counted.
+
+| Label | Pieces | Count | Aim |
+| --- | --- | --- | --- |
+| Proven | MOTICLIPS 002 GOLD IN THE CRACKS, MOTICLIPS 003 PULLED BACK, FREQ 006, FREQ 007 | 4 | 7 |
+| Close to proven | 034 ANECHOIC, 035 BACKWASH, 036 SOUNDING, REALMS 002, THE RECALL S2 motion | 5 | 2 |
+| New | STRUCK | 1 | 1 |
+
+"Proven" rests on one Instagram outlier each: THE ASCENT (8.9x) for MOTICLIPS and FREQ 003 (6.6x) for FREQ. That is thin, so these are the best bets we have, not a settled answer. These ten keep their dates. The mix starts with the next new concepts.
+
 ## Weekly trend check (every Monday)
 
 Read each account's numbers for posts aged 7 to 14 days and compare them with the 4 weeks before. Save the result to `docs/trend_checks/YYYY-MM-DD.md`.
@@ -59,4 +73,4 @@ Sources: YouTube Studio content lists and analytics, Instagram and Facebook insi
 | Dec 12, 2026 | YouTube | handle @NDCH-v9b to @ndchvision; description now opens "NDCH \| Affirmations & Stoicism" then the series line; "Physician-led" line removed (NDCH kept apart from MD credentials) | Jan 2 |
 | Dec 19, 2026 | all, X | rules 9 to 11 (second version, shape before topic, 30-post batch read); X playbook adopted (`docs/X_PLAYBOOK.md`) | Jan 9 |
 | Dec 23, 2026 | all, X | PLANNED, not queued: ten art pieces (artifacts 019 to 028) take the slots FREQ leaves open after Jan 18, so the number of posts a week does not rise. Films: Fridays 11:00 AM CT, Jan 22 to Mar 5 (STRUCK, Fri Jan 1, is the pilot). Drawings: Mondays 7:00 AM CT, Jan 25, Feb 1, Feb 8. The first plan (Sundays and Tuesdays) clashed with THE RECALL and MOTICLIPS. If FREQ comes back to those days, the art moves, not FREQ | Feb 12 |
-| Dec 23, 2026 | all (REALMS) | 002 SOVEREIGN takes Wed Dec 30 (corrected render), 003 INFINITE MIND moves to Jan 6 (cut3m Jan 14, hook Jan 21), 002B to Jan 13 at the earliest. Same slots, new order | Jan 27 |
+| Dec 23, 2026 | all | rule 12 adopted (70/20/10 mix for new concepts); `brain/` folder added for every assistant to read first | Jan 13 |

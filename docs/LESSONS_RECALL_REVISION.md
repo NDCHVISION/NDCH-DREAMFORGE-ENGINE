@@ -35,3 +35,10 @@ All three: H.264 1080x1920, 11.5 to 12.9 Mbps, -14.1 to -14.4 LUFS, true peak -1
 - A `pgrep -f` waiter matches its own command line; wait on a PID instead.
 - ChatGPT downloads: fetch the newest 1024x1536 image only after a score appears below the newest "ChatGPT said"; some replies write "9.2/10" without the word "score", and a verification crop can be the last image on the page.
 - Deity figures: "a carved gold mask with calm closed features" produced a Buddha-like statue. Describe Nyame as an Akan goldwork mask, kente-banded robe and stool-throne.
+
+## S4 to S7 reels, Dec 23, 2026 (template v3, `art/recall-reel-v3/`)
+- Gemini on S4: v1 4.5 (opened on a calm road, 6 s shots, breezy bed, no foley, hard loop) -> v2 6.0. What moved it: a cold open on the payoff with its own spoken hook (the last slide, so the loop matches frame one), a new framing every two beats, the bed's top end rolled off, a drop to near-silence before the closing question, synthesised foley on the beats (dirt, splash, bubbles).
+- Eased drifts don't read as cuts: v3 re-frames are hard (0.06 s), alternating wide and tight.
+- Name cards collide with the line at y 1080: now y 880, gone 2.6 s into the slide.
+- Free narration: Chatterbox clone from an 8 s reference of the series narrator. Check every line by speech-to-text and retake with new seeds; "pull", "figs" and "Anansi's" misread on first takes. Never run it beside a render (8 GB: the model was killed twice).
+- Gemini hung or refused 4 times in a row the same evening (another session was reviewing on the same account); space reviews out.
