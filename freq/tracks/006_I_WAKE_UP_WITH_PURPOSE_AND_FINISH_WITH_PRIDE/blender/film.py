@@ -124,7 +124,7 @@ def J1(t,u):
     for s,dy,dx in(('Left',-.13,.40),('Right',.13,.50)): leg(h,s,V((r0+dx,y+dy,z0+.115)),0,FLAT[s])
     cam((r0-1.9+.35*u,y-1.5,z0+.75),(r1+.0,y,z1+.45),42,None,4)
 Ks=[lapc('sprint',LL+6,4.0,-.7,.34,0,0,1.08,52),lapc('sprint',LL+22,.7,3.2,.9,.3,0,.98,46,da=-.8),lapc('sprint',LL-14,-3.4,.9,.45,6,0,1.6,58),lapc('sprint',LL+30,2.7,.5,1.35,0,0,1.42,34,da=.5,f=4),
-    lapc('sprint',-20,3.6,-1.2,2.6,0,0,.9,50,da=-1.6),lapc('sprint',LL+26,2.6,1.4,.16,0,0,.55,48,f=4),lapc('sprint',LL+34,-3.6,-.9,1.5,5,-.3,1.1,56)]
+    lapc('sprint',-20,3.6,-1.2,2.6,0,0,.9,50,da=-1.6),lapc('sprint',LL+26,2.9,1.4,.18,0,0,.80,52,f=4),lapc('sprint',LL+34,-3.6,-.9,1.5,5,-.3,1.1,56)]
 def K8(t,u): y=2.8+SP*(161.75-t); CAST.pose('sprint',t*2,(11.0,y,0),0); cam((10.2,.55-1.3*S(.7,1,u),.34),(10.85,min(y,4.6),1.10),52,max(1.2,y-.55),4)
 RING=None
 def ring(r,on=True):
@@ -183,7 +183,7 @@ if __name__=='__main__':
     os.makedirs(out,exist_ok=True); w.reset(); {'room':sn.room,'street':sn.street,'tunnel':sn.tunnel}.get(wd,lambda:w.build(wd))(); CAST=Cast(); flat(None,'Left'); w.sc.render.fps=24
     sh=[s for s in SH if s['w']==wd and (not only or s['n'] in only)]; t0=time.time(); n=0
     for s in sh:
-        fs=[(s['a']+(s['b']-s['a'])*q,f"{s['n']}_{int(q*100)}") for q in(.12,.5,.88)] if mid else [(k/fps,f'f_{k:05d}') for k in range(math.ceil(s['a']*fps-1e-6),math.ceil(s['b']*fps-1e-6))]
+        fs=[(s['a']+(s['b']-s['a'])*q,f"{s['n']}_{int(q*100)}") for q in map(float,sys.argv[7].split('+'))] if mid else [(k/fps,f'f_{k:05d}') for k in range(math.ceil(s['a']*fps-1e-6),math.ceil(s['b']*fps-1e-6))]
         far=[o for o in w.sc.objects if o.name.startswith(('garden_trees','city','windows','hill.','hill','parthenon','chapel','mtn','plain')) and not o.name.startswith('hills')]
         see=False
         for q in(0,.5,1):

@@ -30,3 +30,7 @@ Still open: captions checked by ear, 16:9 framing, final render, QC gate, Gemini
 - Kaleidoscope: liked. Keep.
 - Stair sprint read as unrealistic. Fixed: half the speed, one 19 cm half step per eighth note, a foot on every step (`qc_climb.py`: 384 samples, 0 inside the marble, joint step 0.28 m a frame, was 0.41).
 - Asked for more quality. Added: the runner's own skin and fabric textures under the silhouette, knit and pore detail, and real motion blur (`BLUR=1`).
+
+## Final render (Dec 23)
+
+Timed on the owner's PC with blur and fabric, 6 samples: 9 to 15 s a frame (`time_result.txt`). `START_RENDER.bat` runs `render_final.py` for 96 jobs (48 shots, vertical then wide) at 10 samples, about 36 hours. It resumes, keeps the PC awake, pauses under 1 GB free, and packs each finished shot to an MP4 in `shots/` before deleting that shot's frames. The kaleidoscope (1:54 to 2:10) is made in the edit.

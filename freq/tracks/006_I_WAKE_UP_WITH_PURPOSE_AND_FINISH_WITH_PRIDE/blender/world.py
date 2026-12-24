@@ -95,7 +95,13 @@ def ico(n):
     return _ICO[n]
 def tree(kind,rg):
     bv,bf=ico(3 if kind=='cyp' else 2); V=[];F=[];k=0
-    L=[((0,0,.50),(.115,.115,.50))] if kind=='cyp' else [((rg.uniform(-.27,.27),rg.uniform(-.27,.27),rg.uniform(.52,.86)),(rg.uniform(.16,.29),rg.uniform(.16,.29),rg.uniform(.08,.15))) for _ in range(10)]
+    if kind=='cyp': L=[((0,0,.50),(.115,.115,.50))]
+    else:
+        bv,bf=ico(1); L=[]
+        for _ in range(9):
+            c0=(rg.uniform(-.24,.24),rg.uniform(-.24,.24),rg.uniform(.50,.88)); R=rg.uniform(.12,.21)
+            for _ in range(15):
+                a_,r_=rg.uniform(0,6.28),R*rg.random()**.5; L.append(((c0[0]+r_*math.cos(a_),c0[1]+r_*math.sin(a_),c0[2]+rg.uniform(-.028,.045)*(1.3-r_/R)),(rg.uniform(.034,.062),rg.uniform(.034,.062),rg.uniform(.020,.036))))
     for c,q in L:
         d=1+.16*np.sin(bv[:,0]*7+rg.uniform(0,9))*np.sin(bv[:,1]*8+rg.uniform(0,9))*np.sin(bv[:,2]*7+rg.uniform(0,9))+rg.normal(0,.10 if kind!='cyp' else .06,len(bv)); w=bv*d[:,None]
         if kind=='cyp': w[:,:2]*=(1.05-.62*np.clip(w[:,2:3],-1,1))*np.clip((w[:,2:3]+1.12)*3,.3,1)
@@ -114,7 +120,7 @@ class Forest:
         at=me.attributes.new('tone','FLOAT','POINT'); at.data.foreach_set('value',np.concatenate(s.T).astype(np.float32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(F),bool)); me.materials.append(m); o=bpy.data.objects.new(n,me); sc.collection.objects.link(o); s.K.done(n+'_trunks',bark); print(n,len(F),'faces')
 def leafmat():
     m=mat('leaf',(.034,.055,.026),1); nt=m.node_tree; b=nt.nodes['Principled BSDF']; N=nt.nodes.new
-    g=N('ShaderNodeNewGeometry'); z=N('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=2.6; z.inputs['Detail'].default_value=3; nt.links.new(g.outputs['Position'],z.inputs['Vector'])
+    g=N('ShaderNodeNewGeometry'); z=N('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=4.2; z.inputs['Detail'].default_value=3; nt.links.new(g.outputs['Position'],z.inputs['Vector'])
     bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=1; bp.inputs['Distance'].default_value=.55; nt.links.new(z.outputs[0],bp.inputs['Height']); nt.links.new(bp.outputs[0],b.inputs['Normal'])
     a=N('ShaderNodeAttribute'); a.attribute_name='tone'; r=N('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.36; r.color_ramp.elements[0].color=(.010,.018,.010,1); r.color_ramp.elements[1].position=.66; r.color_ramp.elements[1].color=(.060,.088,.036,1); nt.links.new(z.outputs[0],r.inputs[0])
     x=N('ShaderNodeVectorMath'); x.operation='SCALE'; nt.links.new(r.outputs[0],x.inputs[0]); nt.links.new(a.outputs['Fac'],x.inputs['Scale']); nt.links.new(x.outputs[0],b.inputs['Base Color']); return m
@@ -311,4 +317,4 @@ def camera(loc,tgt,fov,W,H,focus=None,fstop=4,roll=0):
     return o
 def render(out,W,H,S,ev=0):
     r=sc.render; r.engine='CYCLES'; y=sc.cycles; y.device=os.environ.get('CYDEV','CPU'); y.samples=S; y.use_denoising=True; y.denoiser='OPENIMAGEDENOISE'; y.denoising_prefilter='FAST'; y.denoising_quality='BALANCED'; y.max_bounces=2; y.diffuse_bounces=2; y.glossy_bounces=1; y.use_adaptive_sampling=False; y.sample_clamp_indirect=4; y.sample_clamp_direct=0; y.use_light_tree=True; y.caustics_reflective=False
-    r.resolution_x=W; r.resolution_y=H; r.threads_mode='AUTO'; r.use_persistent_data=True; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=ev; r.filepath=out; r.image_settings.file_format='PNG'; bpy.ops.render.render(write_still=True)
+    r.resolution_x=W; r.resolution_y=H; r.threads_mode='AUTO'; r.use_persistent_data=True; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=ev; r.filepath=out; r.image_settings.file_format=os.environ.get('FMT','PNG'); r.image_settings.quality=97; bpy.ops.render.render(write_still=True)
