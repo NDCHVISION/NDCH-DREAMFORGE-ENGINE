@@ -1,0 +1,181 @@
+"""THE RECALL S4-S7: 9:16 motion reel from the ten textless 2:3 masters (template v2.x, as S1 v10).
+
+Each 1024x1536 master is scaled to 1280x1920 and lifted into 2.5D with its Depth Anything V2 map; every slide gets
+its own camera (cfg), step-in re-frames on the beat grid (+0.11 zoom eased 0.28 s toward the slide's focus), type in
+frame space (recall_type), and a join made for its moment (cfg 'joins'). The last 0.8 s sinks to 8% and the loop
+rises back into frame one, which already carries its whole first sentence.
+
+usage: python3 render_gen.py out.mp4 [t0 t1] | python3 render_gen.py --stills t1 t2 ...
+Run inside the season's work folder (timeline.json, reel_cfg.json, lines.json, art/, plates/)."""
+import json, math, os, subprocess, sys
+import numpy as np, cv2
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recall_type as RT
+
+W, H, FPS = 1080, 1920, 30
+PW, PH = 1280, 1920
+tl = json.load(open('timeline.json')); cfg = json.load(open('reel_cfg.json'))
+S, D, TOTAL = tl['starts'], tl['durs'], tl['total']
+NS = len(S)
+OFF = 1 if 'cold' in cfg else 0
+nc = {int(k) + OFF: tuple(v) for k, v in cfg['namecards'].items()}
+_L = json.load(open('lines.json'))
+if OFF:
+    _L = {str(int(k) + 1): v for k, v in _L.items()}; _L['1'] = cfg['cold']['lines']
+RT.setup(_L, tl, cfg['season'], cfg['nfirst'], nc, OFF)
+CAMS = ([dict(cfg['cams'][cfg['cold']['slide']], **cfg['cold'].get('cam', {}))] if OFF else []) + cfg['cams']
+JOINS = ([cfg['cold']['join']] if OFF else []) + cfg['joins']
+U = np.arange(W, dtype=np.float32)[None, :].repeat(H, 0); V = np.arange(H, dtype=np.float32)[:, None].repeat(W, 1)
+SUB = tl.get('subcuts', [])
+
+
+def ease(x):
+    x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+
+
+PL, DP = [], []
+_src = ([cfg['cold']['slide']] if OFF else []) + list(range(10))
+for k in _src:
+    PL.append(cv2.imread(f'plates/plate{k+1:02d}.png')); DP.append(np.load(f'plates/pdepth{k+1:02d}.npy').astype(np.float16))
+
+
+PATTERN = [(0.0, 0.0), (0.30, 0.9), (0.08, 0.35), (0.42, 1.0), (0.16, 0.6)]   # v3: real changes of framing   # (extra zoom, pull toward focus)
+
+
+def cam(i, t):
+    """frame window for slide i at time t: centre (cx, cy) in plate px, zoom z, parallax px"""
+    c = CAMS[i]
+    tau = ease((t - S[i]) / D[i]) * 0.6 + 0.4 * min(max((t - S[i]) / D[i], 0), 1)
+    x = c['x'][0] + (c['x'][1] - c['x'][0]) * tau
+    y = c.get('y', [0, 0]); y = y[0] + (y[1] - y[0]) * tau
+    z = c['z'][0] + (c['z'][1] - c['z'][0]) * tau
+    foci = c.get('foci', [c.get('focus', [640, 960])])
+    subs = [s for s in SUB if S[i] < s < S[i] + D[i]]
+    j = sum(1 for s in subs if t >= s - 0.02)
+    def shot(k):
+        zk, wk = PATTERN[k % len(PATTERN)] if k else (0.0, 0.0)
+        return zk * c.get('step', 1.0), wk, foci[(k - 1) % len(foci)] if k else foci[0]
+    z1, w1, f1 = shot(j)
+    if j:
+        z0, w0, f0 = shot(j - 1); e = ease((t - subs[j - 1]) / 0.06)   # v3: a cut, not a drift
+        zk = z0 + (z1 - z0) * e; wk = w0 + (w1 - w0) * e; fx = f0[0] + (f1[0] - f0[0]) * e; fy = f0[1] + (f1[1] - f0[1]) * e
+    else:
+        zk, wk, (fx, fy) = z1, w1, f1
+    cx = PW / 2 + x; cy = PH / 2 + y
+    cx = cx + (fx - cx) * wk * 0.6; cy = cy + (fy - cy) * wk * 0.6
+    return cx, cy, z + zk, c.get('par', 10), tau
+
+
+def frame_of(i, t, dx=0.0, dy=0.0, zmul=1.0):
+    cx, cy, z, par, tau = cam(i, t)
+    z *= zmul
+    hw, hh = W / 2 / z, H / 2 / z
+    cx = min(max(cx, hw), PW - hw); cy = min(max(cy, hh), PH - hh)
+    mx = cx + (U - W / 2) / z + dx; my = cy + (V - H / 2) / z + dy
+    d = cv2.remap(DP[i].astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    off = (d - 0.5) * par * (tau - 0.5) * 2
+    img = cv2.remap(PL[i], mx - off, my - off * 0.35, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    return img
+
+
+def dirblur(img, k, horiz):
+    if k < 3: return img
+    k = int(k) | 1
+    return cv2.blur(img, (k, 1) if horiz else (1, k))
+
+
+def join(i, t):
+    """frame for time t near the cut into slide i (i>=1), or None"""
+    kind, dur = JOINS[i - 1]
+    c = S[i]; a = c - dur / 2; b = c + dur / 2
+    if not (a <= t < b): return None
+    u = (t - a) / dur
+    if kind in ('whip_up', 'whip_down', 'whip_left', 'whip_right'):
+        sgn = {'whip_up': (0, 1), 'whip_down': (0, -1), 'whip_left': (1, 0), 'whip_right': (-1, 0)}[kind]
+        span = 150.0
+        if u < 0.5:
+            e = ease(u * 2) ** 1.6; img = frame_of(i - 1, t, -sgn[0] * e * span, -sgn[1] * e * span, zmul=1 + 0.06 * e)
+        else:
+            e = 1 - ease((u - 0.5) * 2) ** 0.6; img = frame_of(i, t, sgn[0] * e * span, sgn[1] * e * span, zmul=1 + 0.06 * e)
+        bl = math.sin(math.pi * u) ** 1.5 * 140
+        return dirblur(img, bl, sgn[0] != 0).astype(np.float32), i if u >= 0.5 else i - 1
+    if kind == 'dip':
+        if u < 0.5: img = frame_of(i - 1, t).astype(np.float32) * (1 - 0.92 * ease(u * 2)); return img, i - 1
+        img = frame_of(i, t).astype(np.float32) * (0.08 + 0.92 * ease((u - 0.5) * 2)); return img, i
+    if kind == 'flash':
+        g = math.exp(-((u - 0.5) / 0.18) ** 2)
+        img = (frame_of(i - 1, t) if u < 0.5 else frame_of(i, t)).astype(np.float32)
+        img = img + (np.array([150, 215, 255], np.float32) - img * 0.3) * g * 0.85
+        return np.clip(img, 0, 255), i if u >= 0.5 else i - 1
+    if kind == 'push':          # the outgoing frame pushes through into the incoming one
+        e = ease(u)
+        A = frame_of(i - 1, t, zmul=1 + 0.18 * e).astype(np.float32); B = frame_of(i, t, zmul=1.12 - 0.12 * e).astype(np.float32)
+        return A * (1 - e) + B * e, i if u >= 0.5 else i - 1
+    if kind == 'drop':          # the frame falls: outgoing slides up out, incoming drops in from above with a jolt
+        if u < 0.5:
+            e = ease(u * 2) ** 2; img = frame_of(i - 1, t, 0, -e * 170)
+            return dirblur(img, e * 120, False).astype(np.float32), i - 1
+        e = (1 - ease((u - 0.5) * 2)); img = frame_of(i, t, 0, e * 170)
+        return dirblur(img, e * 110, False).astype(np.float32), i
+    if kind == 'iris':
+        r = np.hypot(U - W / 2, V - H * 0.42)
+        if u < 0.5:
+            R = (1 - ease(u * 2)) * 1300; m = np.clip((R - r) / 30, 0, 1)
+            return frame_of(i - 1, t).astype(np.float32) * m[..., None], i - 1
+        R = ease((u - 0.5) * 2) * 1300; m = np.clip((R - r) / 30, 0, 1)
+        return frame_of(i, t).astype(np.float32) * m[..., None], i
+    if kind == 'ripple':        # water: the outgoing frame wobbles and dissolves into the incoming one
+        e = ease(u); amp = math.sin(math.pi * u) * 14
+        A = frame_of(i - 1, t).astype(np.float32); B = frame_of(i, t).astype(np.float32)
+        mix = A * (1 - e) + B * e
+        mx = U + amp * np.sin(V / 38 + t * 9); my = V + amp * 0.6 * np.sin(U / 44 + t * 7)
+        return cv2.remap(mix, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT), i if u >= 0.5 else i - 1
+    return None
+
+
+def slide_at(t):
+    for i in range(NS - 1, -1, -1):
+        if t >= S[i]: return i
+    return 0
+
+
+def render_t(t):
+    out = None
+    for i in range(1, NS):
+        r = join(i, t)
+        if r is not None: out = r; break
+    if out is None:
+        i = slide_at(t); img = frame_of(i, t).astype(np.float32); out = (img, i)
+    img, i = out
+    # type: the outgoing slide's line fades as its join begins
+    fade = 1.0
+    if i + 1 < NS:
+        kind, dur = JOINS[i]
+        fade = 1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2)
+    img = RT.type_layer(img, i, t, fade)
+    # grain and vignette, the house finish
+    vg = cfg.get('vignette', 0.22)
+    r = ((U - W / 2) / (W / 2)) ** 2 + ((V - H / 2) / (H / 2)) ** 2
+    img = img * (1 - vg * np.clip(r - 0.35, 0, 1))[..., None]
+    # the loop: the last 0.8 s sinks to 8%
+    if t > TOTAL - 0.8:
+        img = img * (1 - 0.92 * ease((t - (TOTAL - 0.8)) / 0.8))
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--stills':
+        ts = [float(x) for x in sys.argv[2:]]
+        ims = [cv2.resize(render_t(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts]
+        rows = [np.hstack(ims[k:k + 6] + [np.zeros_like(ims[0])] * (6 - len(ims[k:k + 6]))) for k in range(0, len(ims), 6)]
+        cv2.imwrite('stills.jpg', np.vstack(rows)); print('stills.jpg'); sys.exit()
+    out = sys.argv[1]
+    t0, t1 = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (0, TOTAL)
+    n0, n1 = int(round(t0 * FPS)), int(round(t1 * FPS))
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-pix_fmt', 'yuv420p', '-color_primaries', 'bt709',
+                          '-color_trc', 'bt709', '-colorspace', 'bt709', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    for n in range(n0, n1):
+        p.stdin.write(render_t(n / FPS)[:, :, ::-1].tobytes())
+        if n % 150 == 0: print(f'{n / FPS:.1f}s', flush=True)
+    p.stdin.close(); p.wait(); print('done', out)

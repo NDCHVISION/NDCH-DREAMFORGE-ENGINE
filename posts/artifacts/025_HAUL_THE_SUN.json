@@ -1,0 +1,50 @@
+{
+  "posting": "025",
+  "title": "HAUL THE SUN",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-25T07:00:00-06:00",
+    "instagram": "2027-01-25T07:00:00-06:00",
+    "tiktok": "2027-01-25T07:00:00-06:00",
+    "facebook": "2027-01-25T07:00:00-06:00",
+    "x": "2027-01-25T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/HAUL_THE_SUN_cover_vertical.jpg"
+  },
+  "note": "PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). GEMINI LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4",
+  "alt_text": "An engraved drawing in ink and gold. A huge sun lies buried in a dark valley. An ox takes the yoke, pulls, and is dragged back down the hill. It digs in, the ground cracks under its hoof, and it hauls the sun up to the summit until light fills the valley. The NDCH mark sits at the center of the sun. Lines: Nobody hands you a morning. You put your neck in the yoke. It drags you back down. So you dig in. And you haul it up. Step. By step. They'll call it dawn.",
+  "location": {
+    "name": "Konark Sun Temple",
+    "why": "A temple carved in the 1200s as the chariot of the sun, with twenty-four stone wheels and seven horses straining to pull the light up out of the sea.",
+    "search": [
+      "Konark Sun Temple",
+      "Konark, Odisha"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Nobody Hands You a Morning 🐂 #philosophy #motivation",
+      "description": "Nobody hands you a morning.\n\nYou put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation",
+      "pinned_comment": "What are you dragging uphill right now? 💪"
+    },
+    "instagram": {
+      "caption": "Nobody hands you a morning.\n\nYou put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    },
+    "tiktok": {
+      "caption": "Nobody hands you a morning. And you haul it up.\n\n#NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    },
+    "facebook": {
+      "title": "HAUL THE SUN",
+      "description": "Nobody hands you a morning.\n\nYou put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.\n\nAnd you haul it up.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What are you dragging uphill right now? 💪"
+    },
+    "x": {
+      "text": "Nobody hands you a morning. And you haul it up. #NDCH #Stoicism #Discipline",
+      "first_reply": "What are you dragging uphill right now? 💪"
+    }
+  }
+}

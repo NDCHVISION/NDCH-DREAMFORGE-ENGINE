@@ -140,7 +140,21 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 ## Render 19 (2026-12-22): break the 6.3 s hold
 
 - [x] Clip 2 re-cut again from the same three shots, no new footage: wide 1.6 s, farmer's back 2.0 s, the two horses 3.4 s (on screen from about 11.5 s, so still under "stallion from the steppe"), farmer's back 1.6 s, then the rest of the wide (the farmer in frame with both horses) under "The farmer said: maybe." The farmer cuts are what reset the gate's composition clock. Measured with the gate's own `measureCompositions` on clip 1 + clip 2 + clip 3: longest 3.42 s. A punch-in on the horses (1.35x and 1.6x) was tried first and did not break the composition.
-- [ ] Render 19 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 19 (2026-12-23): express run 51278143380 on main after #635. Release gate PASS on all six checks (hold: 34 compositions, longest 3.96 s; caption-sync PASS), loop seam PASS (SSIM 0.91), master 1080x1920, 11.7 Mbps, -14.1 LUFS, -1.4 dBTP. Frames checked: horses under "stallion from the steppe" (12 to 13.5 s), the farmer's back under "The farmer said:", and the wide with the farmer and both horses under "maybe."
+- [x] Gemini r19 (Neon, Roman account, 720p review copy, chat "Reel Quality Review"): **7/10**. The r17 stallion finding is gone. Triage against frames:
+  - 0:01.0 to 0:01.8, blocker, artifacts: **real.** In clip 1 the bolting horse dissolves into the gate slats instead of clearing them (checked at 12 fps). It was in every earlier render; r17 missed it. Fix: trim the morph and cut from the horse mid-leap to the road wide, or regenerate the fence exit (paid, needs the owner's yes with the prompt shown).
+  - 0:03.0 to 0:07.5, major, rhythm: **partly real.** One moving road shot carries both "bad luck" and "The farmer said: maybe." The gate passes it (the camera move splits it at 3.6 s), but a cut to the farmer on "The farmer said:" would mirror the clip 2 pattern.
+  - 0:23.0, minor, transitions: **real.** The cross-dissolve from the stallion's legs to the torch march reads as a muddy double exposure. Fix: hard cut on the hoof impact.
+  - 0:23.5 to 0:40.5, major, rhythm: **partly real, overstated.** The march cutaways at about 31 to 33 s are there, but the seated pair repeats in near-identical angles; a slow push-in from 37 s would carry the closing lines.
+  - 0:37.0, minor, presence: **rejected.** The son is seated because his leg is broken; that is the story.
+
+## Render 20 (2026-12-23): free pickups from Gemini r19
+
+- [x] Clip 1: the horse melting into the gate slats (clip frames 30 to 59) is now a 6-frame whip: the 30 frames run at 5x with a 5-frame motion blend, so the gate pass reads as a speed ramp and the morph is not readable. The road that follows runs at 0.83x (frame blend) to keep the clip at 180 frames. Checked on stills; the gate's composition measure on the new clip: longest 3.13 s.
+- [x] Shot 3 into shot 4: the 0.6 s dissolve is now a hard cut on the hoof impact (`clip_transitions` after clip 3). Length is unchanged: blends borrow from both sides of the boundary.
+- [x] Clip 5: slow push-in on the seated pair, 1.00 to 1.10 eased over clip frames 80 to 166, easing back to 1.00 through the dissolve into the opening shot so the loop frame is untouched.
+- Left as is: the road shot over "bad luck" and "The farmer said: maybe." (0:03 to 0:07.5). The gate passes it and the camera move carries it; a farmer insert would need footage that is not in clip 1.
+- [ ] Render 20 (voice_only, presets only), release gate, then Gemini again.
 
 ## Cover and post kit (2026-12-22)
 

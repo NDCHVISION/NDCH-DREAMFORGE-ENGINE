@@ -57,7 +57,11 @@ Ada Foah, Ghana: where the Volta River meets the sea, the beaches where sea turt
 ## Production order
 
 1. Tortoise character lock in ChatGPT (NDCH _IMAGE_AESTHETIC), with the S2 Anansi lock attached as the scale and finish reference: to 9.5, legs and eyes counted by hand at full size. Lock the cloaked Anansi as a second sheet before slide VIII. Prompts: [PROMPTS.md](PROMPTS.md).
-2. Ten textless 2:3 masters, graded to 9.5 (9.3 floor only with a named reason, as S2), fixes in code where safe.
-3. Type and emblem in code (`layout.py`, from `art/recall-s3/`), 4:5 and TikTok 9:16.
+2. Ten textless 2:3 masters, graded to 9.5 (9.3 floor only with a named reason, as S2), fixes in code where safe. **Done Dec 23, 2026:** `art/01..10_*.png`, grades and fixes in `art/grades.json` (all 9.2 to 9.55; II, VII, IX re-made). Cloak lock: `lock/RECALL_S4_cloak_lock_MASTER.png` (9.3).
+3. Type and emblem in code (`layout.py`, from `art/recall-s3/`), 4:5 and TikTok 9:16. **Done Dec 23, 2026:** `assets/artifacts/013_THE_RECALL_S4_slide_NN_*.png` and `_tiktok_916.jpg`.
 4. Cover in "Design Recall Cover System" (metaphor, not a slide frame).
 5. Reel: clip prompts written to `reel/CLIP_PROMPTS.md` and shown to the owner before any generation. Planned cold open: Anansi shooting up through the water and breaking the surface (X), then the loop closes on it. Lessons from S3 to carry: open on motion (rule 35.6, `scripts/motion_profile.py`), keep the reel nearer S2's length (S3 ran 78 s; target 60 to 66 s), Gemini review before PR.
+
+### Reel (Dec 23, 2026)
+- **Done:** narration on the free Chatterbox clone of the S1 narrator (ElevenLabs credits spent), checked line by line by speech-to-text: `reel/vo/` (`00_hook.wav` is the cold-open hook in `reel/hook_s4.json`). Reel built on the v3 template `art/recall-reel-v3/` from `reel/reel_cfg.json` and `reel/timeline.json`. Render kept off the repo (over 30 MB).
+- **Open:** Gemini review to 7+ before release; nothing posted.

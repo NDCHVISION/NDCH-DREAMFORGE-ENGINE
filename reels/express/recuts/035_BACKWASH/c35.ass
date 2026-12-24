@@ -37,3 +37,16 @@ Dialogue: 0,0:00:40.60,0:00:41.80,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H00000
 Dialogue: 1,0:00:40.60,0:00:41.80,Reel,,0,0,0,,{\blur2}Don't strike back.
 Dialogue: 0,0:00:01.43,0:00:01.57,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}The whole room turned.
 Dialogue: 1,0:00:01.43,0:00:01.57,Reel,,0,0,0,,{\blur2}The whole room turned.
+Dialogue: 0,0:00:42.13,0:00:43.20,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Let it break on itself,
+Dialogue: 1,0:00:42.13,0:00:43.20,Reel,,0,0,0,,{\blur2}Let it break on itself,
+Dialogue: 0,0:00:43.24,0:00:44.75,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}like it did the day...
+Dialogue: 1,0:00:43.24,0:00:44.75,Reel,,0,0,0,,{\blur2}like it did the day...
+Dialogue: 2,0:00:37.28,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,150)\fs26\fsp5\1c&HEBF2F5&\bord34\blur38\1a&HFF&\3c&H000000&\3a&H38&}035
+Dialogue: 3,0:00:37.28,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,150)\fs26\fsp5\1c&HEBF2F5&}035
+Dialogue: 2,0:00:37.20,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,203)\fs88\fsp12\1c&H6AC4E9&\bord34\blur38\1a&HFF&\3c&H000000&\3a&H38&}BACKWASH
+Dialogue: 3,0:00:37.20,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,203)\fs88\fsp12\1c&H8AD8FA&}BACKWASH
+Dialogue: 2,0:00:37.45,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,281)\fs28\fsp6\1c&HEBF2F5&\bord34\blur38\1a&HFF&\3c&H000000&\3a&H38&}THE FORCE COMES HOME
+Dialogue: 3,0:00:37.45,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,281)\fs28\fsp6\1c&HEBF2F5&}THE FORCE COMES HOME
+Dialogue: 3,0:00:37.45,0:00:38.86,Reel,,0,0,0,,{\an5\bord0\shad0\blur0.4\fad(300,220)\pos(360,245)\1c&H6AC4E9&\p1}m 0 0 l 190 0 190 1 0 1
+Dialogue: 0,0:00:06.87,0:00:08.26,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}a hundred, each one
+Dialogue: 1,0:00:06.87,0:00:08.26,Reel,,0,0,0,,{\blur2}a hundred, each one

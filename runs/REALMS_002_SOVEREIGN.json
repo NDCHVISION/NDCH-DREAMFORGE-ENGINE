@@ -1,0 +1,73 @@
+{
+  "slug": "REALMS_002_SOVEREIGN",
+  "goal": "Replace the four flawed YouTube uploads of REALMS 002 with a corrected render that passes Gemini",
+  "phase": "scheduled",
+  "updated": "2026-12-23T21:01:59.641Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "The four uploads from the Dec 15 render were deleted from YouTube on Dec 23 with the owner's yes: xKn9mAs9j_Q, f7cdYb5gbj8, WUe9UfNgGZA, fX_UuhqZ9xk",
+      "proof": "YouTube Studio, NDCH channel, Dec 23"
+    },
+    {
+      "fact": "Gemini round 1 on the Dec 22 render: not passed",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "The fixed scene passes Q1 to Q13",
+      "proof": "freq/circuit/qc/realms_002.qc.json"
+    },
+    {
+      "fact": "Render of the fixed scene finished Dec 23, 4:57 PM CT: 7752 frames, 323.04 s; stills across the film show every fix",
+      "proof": "PC: REALMS_RELEASES/002_SOVEREIGN; SHOTS.md, section Dec 23"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Uploading the Dec 22 render (finished Dec 23, 12:14 AM CT)",
+      "why": "His arm goes through his chest at 2:34, the lantern vanishes at 1:16, the camera goes through him at 1:18"
+    },
+    {
+      "idea": "Sending Gemini clips of 1:48 or longer in the app",
+      "why": "It accepted them and never answered; 41 s clips work"
+    }
+  ],
+  "next": [
+    "Gemini round 2 on the eight 41 s clips; if not passed by Dec 29, set the uploads back to private",
+    "Dec 30 after 7:00 AM CT: pinned comment, and Related video on the Short, cut3m and hook (YouTube only offers public videos)",
+    "003: check for the see-through wall fault, then upload for Jan 6"
+  ],
+  "unverified": [
+    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall"
+  ],
+  "actions": [
+    {
+      "key": "youtube:full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/N0PiXpFIbBQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/YuZ4owoFwTo",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/o_2ruJJzOQ0",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    }
+  ]
+}

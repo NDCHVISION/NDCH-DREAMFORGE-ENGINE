@@ -104,8 +104,8 @@
     {
       "from": "pivot",
       "to": "resolution",
-      "strategy": "Texture match",
-      "how": "The dust over the son rises toward the upper right and becomes torch smoke over the marching column; the marching tramp starts under the dissolve."
+      "strategy": "Hard cut on a beat",
+      "how": "Cut on the hoof impact from the fall into the torch march; the marching tramp starts on the cut."
     },
     {
       "from": "resolution",
@@ -134,9 +134,8 @@
     },
     {
       "after_clip": 3,
-      "type": "dissolve",
-      "seconds": 0.6,
-      "note": "eye: the dust over the son rises toward the upper right and becomes the torch smoke trailing across the upper right of the night road; ear: the marching tramp starts under the dissolve and becomes the drum pulse (sound_events 3)"
+      "type": "cut",
+      "note": "hard cut on the hoof impact into the torch march (render 20: the 0.6 s dissolve read as a muddy double exposure of horse legs over the soldiers, Gemini r19); ear: the marching tramp starts on the cut and becomes the drum pulse (sound_events 3)"
     },
     {
       "after_clip": 4,

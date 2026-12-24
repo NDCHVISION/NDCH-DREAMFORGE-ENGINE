@@ -2,7 +2,7 @@
 # afterwards from the position pass, so the wavefront runs along floor, columns and vault in true 3D.
 import bpy,sys,numpy as np,math,time
 a=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
-F0,F1,STEP,W,H,SPP=int(a[0]),int(a[1]),int(a[2]),int(a[3]),int(a[4]),int(a[5])
+F0,F1,STEP,W,H,SPP=int(a[0]),int(a[1]),int(a[2]),int(a[3]),int(a[4]),int(a[5]);CAM=a[6] if len(a)>6 else ''
 bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene
 rng=np.random.default_rng(7)
 def vnoise(p,seed):   # smooth value noise on (n,3)
@@ -65,5 +65,8 @@ vl=S.view_layers[0];vl.use_pass_position=True
 S.render.image_settings.media_type='MULTI_LAYER_IMAGE' if hasattr(S.render.image_settings,'media_type') else S.render.image_settings.media_type
 S.render.image_settings.file_format='OPEN_EXR_MULTILAYER';S.render.image_settings.color_depth='16';S.render.image_settings.exr_codec='ZIP'
 for f in range(F0,F1,STEP):
-    q=f/30;cy=.95*q;co.location=(.10*math.sin(q*.7),cy,1.35+.10*q);lo.location=(.35,cy+7.3,1.75);t0=time.time()
-    S.render.filepath=f'/home/claude/work/s36/cave/f{f:04d}.exr';bpy.ops.render.render(write_still=True);print('FR',f,round(time.time()-t0,1),flush=True)
+    q=f/30;cy=.95*q;co.location=(.10*math.sin(q*.7),cy,1.35+.10*q)
+    if CAM=='low':co.location=(1.25-.28*q,cy+3.35,.42);co.rotation_euler=(math.radians(100),0,math.radians(9-2*q))
+    if CAM=='crane':k=min(1,q/2.0);k=k*k*(3-2*k);co.location=(-.9*k,cy-.6-1.4*k,1.7+4.3*k);co.rotation_euler=(math.radians(92-13*k),0,math.radians(-3.5*k))
+    pass;lo.location=(.35,cy+7.3,1.75);t0=time.time()
+    S.render.filepath=f'/home/claude/work/s36/cave/{CAM+chr(47) if CAM else str()}f{f:04d}.exr';bpy.ops.render.render(write_still=True);print('FR',f,round(time.time()-t0,1),flush=True)

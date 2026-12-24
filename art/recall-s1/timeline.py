@@ -19,7 +19,7 @@ CHORD = 189.17                # the outro's resolving note (the ritardando settl
 STEADY_END = 184.5            # the 12/8 grid holds steady until here, then the outro slows
 SILENT = set()                 # v5: every line voiced (the creator wants all ten read)
 SILENT_BEATS = 4               # 2.6 s: long enough to read the line
-END_CARD = 4.4                # the chord's bloom and decay, over the end card and the dissolve back to the opening
+END_CARD = 0.6                # v2 template: no end card; the last line breathes 1 s on the chord and dissolves into frame one
 
 vo = sorted(glob.glob('vo/*.wav'))
 speech = []
@@ -58,8 +58,15 @@ k = round((end_card - (CHORD - join_to) - GRID0) / BEAT); join_at_grid = GRID0 +
 end_card = join_at_grid + (CHORD - join_to)
 durs[-1] = round(end_card - starts[-1], 4)
 total = end_card + END_CARD
+# v2 template: a new framing every three beats inside each slide (pattern break about every 2 s)
+subcuts = []
+STEP = {0: 2, 1: 2, 3: 2, 6: 2}                # beats between re-frames: every two on the hook, the climb, the fall, the break
+for i in range(len(starts)):
+    st = STEP.get(i, 3); k = st
+    while starts[i] + k * BEAT < starts[i] + durs[i] - 1.2 * BEAT:
+        subcuts.append(round(starts[i] + k * BEAT, 4)); k += st
 tl = dict(beat=BEAT, starts=starts, durs=durs, vo_at=vo_at, vo=[f for f in vo],
           speech=[[round(a, 3), round(b, 3)] for a, b in speech], end_card=round(end_card, 4),
-          join_at=round(join_at_grid, 4), join_to=round(join_to, 4), head_start=HEAD_START, chord=CHORD, total=round(total, 4))
+          join_at=round(join_at_grid, 4), join_to=round(join_to, 4), head_start=HEAD_START, chord=CHORD, total=round(total, 4), subcuts=subcuts)
 json.dump(tl, open('timeline.json', 'w'), indent=1)
 print(json.dumps({k: v for k, v in tl.items() if k not in ('vo', 'speech')}, indent=None))

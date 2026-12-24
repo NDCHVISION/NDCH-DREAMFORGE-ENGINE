@@ -122,6 +122,7 @@ Rule 35 step 5 starts here: before tearing anything down, pick what to tear down
 
    It writes `peers.outliers.csv` with each row's ratio to its channel median and its percentile in the sheet.
 3. **Tear down each outlier with section 5**, and add one line the reel called out: **where viewers leave**. For our own reels, read it off the retention graph (YouTube Studio, Instagram insights); for a peer, name the second where the energy dips. Then name the **template underneath**: the structure that would still work with a different subject.
+   **Read them side by side, 5 or 6 at once, most from outside our niche but watched by the same kind of person.** One hit has some parts that mattered and some that were luck; only a row of them shows which parts they share. For each, note the topic, the angle, who it was made for, the title and cover, and the opening. (Pierre François, X, Dec 22, 2026.)
 4. **Keep only what repeats.** A move that shows up in three or more outliers becomes a candidate rule (DIRECTION.md / LESSONS file, per the owner's standing ask). A move seen once is a note in the reel's research, not a rule.
 5. **Feed the hooks to section 7.** The outliers' opening lines, with their real view counts, are the CSV `mine_hooks.py` wants.
 

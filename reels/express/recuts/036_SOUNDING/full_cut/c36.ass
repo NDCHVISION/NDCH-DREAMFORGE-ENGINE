@@ -13,20 +13,20 @@ Style: U,Cormorant Garamond,29,&H00EBF2F5,&H000000FF,&H60000000,&H00000000,-1,0,
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:02.34,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Clarity doesn't come first.
-Dialogue: 1,0:00:00.00,0:00:02.34,Reel,,0,0,0,,{\blur2}Clarity doesn't come first.
-Dialogue: 0,0:00:02.57,0:00:03.64,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Movement does.
-Dialogue: 1,0:00:02.57,0:00:03.64,Reel,,0,0,0,,{\blur2}{\1c&H6AC4E9&}Movement{\1c&HEBF2F5&} does.
-Dialogue: 0,0:00:04.37,0:00:05.07,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}You've been standing
-Dialogue: 1,0:00:04.37,0:00:05.07,Reel,,0,0,0,,{\blur2}You've been standing
-Dialogue: 0,0:00:05.07,0:00:06.03,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}in the dark,
-Dialogue: 1,0:00:05.07,0:00:06.03,Reel,,0,0,0,,{\blur2}in the dark,
-Dialogue: 0,0:00:06.03,0:00:06.95,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}waiting for a light
-Dialogue: 1,0:00:06.03,0:00:06.95,Reel,,0,0,0,,{\blur2}waiting for a light
-Dialogue: 0,0:00:06.95,0:00:07.65,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}to come on.
-Dialogue: 1,0:00:06.95,0:00:07.65,Reel,,0,0,0,,{\blur2}to come on.
-Dialogue: 0,0:00:08.17,0:00:09.59,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}It doesn't come that way.
-Dialogue: 1,0:00:08.17,0:00:09.59,Reel,,0,0,0,,{\blur2}It doesn't come that way.
+Dialogue: 0,0:00:00.00,0:00:02.22,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Clarity doesn't come first.
+Dialogue: 1,0:00:00.00,0:00:02.22,Reel,,0,0,0,,{\blur2}Clarity doesn't come first.
+Dialogue: 0,0:00:02.22,0:00:03.29,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Movement does.
+Dialogue: 1,0:00:02.22,0:00:03.29,Reel,,0,0,0,,{\blur2}{\1c&H6AC4E9&}Movement{\1c&HEBF2F5&} does.
+Dialogue: 0,0:00:04.04,0:00:04.74,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}You've been standing
+Dialogue: 1,0:00:04.04,0:00:04.74,Reel,,0,0,0,,{\blur2}You've been standing
+Dialogue: 0,0:00:04.74,0:00:05.70,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}in the dark,
+Dialogue: 1,0:00:04.74,0:00:05.70,Reel,,0,0,0,,{\blur2}in the dark,
+Dialogue: 0,0:00:05.70,0:00:06.62,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}waiting for a light
+Dialogue: 1,0:00:05.70,0:00:06.62,Reel,,0,0,0,,{\blur2}waiting for a light
+Dialogue: 0,0:00:06.62,0:00:07.32,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}to come on.
+Dialogue: 1,0:00:06.62,0:00:07.32,Reel,,0,0,0,,{\blur2}to come on.
+Dialogue: 0,0:00:07.92,0:00:09.34,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}It doesn't come that way.
+Dialogue: 1,0:00:07.92,0:00:09.34,Reel,,0,0,0,,{\blur2}It doesn't come that way.
 Dialogue: 0,0:00:10.17,0:00:11.55,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}Some people cross caves
 Dialogue: 1,0:00:10.17,0:00:11.55,Reel,,0,0,0,,{\blur2}Some people cross caves
 Dialogue: 0,0:00:11.55,0:00:12.81,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}with no light at all.
@@ -47,9 +47,9 @@ Dialogue: 0,0:00:24.52,0:00:25.81,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H00000
 Dialogue: 1,0:00:24.52,0:00:25.81,Reel,,0,0,0,,{\blur2}Take the next step.
 Dialogue: 0,0:00:26.47,0:00:27.25,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}You'll learn what
 Dialogue: 1,0:00:26.47,0:00:27.25,Reel,,0,0,0,,{\blur2}You'll learn what
-Dialogue: 0,0:00:27.25,0:00:29.70,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}everyone in the dark learns...
-Dialogue: 1,0:00:27.25,0:00:29.70,Reel,,0,0,0,,{\blur2}everyone in the dark learns...
-Dialogue: 2,0:00:28.85,0:00:30.28,U,,0,0,0,,{\pos(360,332)\fad(400,220)\blur1}036
-Dialogue: 2,0:00:28.85,0:00:30.28,T,,0,0,0,,{\pos(360,392)\fad(400,220)\blur1}SOUNDING
-Dialogue: 2,0:00:28.85,0:00:30.28,U,,0,0,0,,{\pos(360,484)\fad(400,220)\blur1}MOVE. THEN SEE.
-Dialogue: 2,0:00:28.85,0:00:30.28,U,,0,0,0,,{\pos(240,440)\an7\fad(400,220)\bord0\1c&H4FA9C6&\p1}m 0 0 l 240 0 240 2 0 2{\p0}
+Dialogue: 0,0:00:27.25,0:00:28.95,Reel,,0,0,0,,{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H50&\shad0}everyone in the dark learns...
+Dialogue: 1,0:00:27.25,0:00:28.95,Reel,,0,0,0,,{\blur2}everyone in the dark learns...
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(360,332)\fad(320,260)\blur1}036
+Dialogue: 2,0:00:29.12,0:00:31.20,T,,0,0,0,,{\pos(360,392)\fad(320,260)\blur1}SOUNDING
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(360,484)\fad(320,260)\blur1}MOVE. THEN SEE.
+Dialogue: 2,0:00:29.12,0:00:31.20,U,,0,0,0,,{\pos(240,440)\an7\fad(320,260)\bord0\1c&H4FA9C6&\p1}m 0 0 l 240 0 240 2 0 2{\p0}

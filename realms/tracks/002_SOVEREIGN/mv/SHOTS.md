@@ -116,5 +116,33 @@ Held back. Two faults were still in the finished file (and in the hook):
 | the lamp's spot burned the hillside and the cliff to a flat white patch (4:32, 5:16) | beam spot intensity 60000 | 13000: the light now picks out the trees and the path |
 
 - [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q12, Dec 22)
-- [ ] full redraw on the PC, new cuts, Gemini review, upload and schedule
+- [x] full redraw on the PC and new cuts (Dec 23, 12:14 AM CT); Gemini review done the same day and **not passed**: see Dec 23 below
 - YouTube, Dec 22: the full song (`xKn9mAs9j_Q`) and the Short (`f7cdYb5gbj8`) from the earlier render are set to private. The cut3m (`WUe9UfNgGZA`, Dec 31) and hook (`fX_UuhqZ9xk`, Jan 7) are still scheduled and are to be replaced.
+
+## Dec 23: Gemini review of the Dec 22 render (round 1, not passed)
+
+Reviewed in the Gemini app (Neon) as eight 41 to 44 s clips covering the whole film, because longer clips got no answer.
+Scores by clip: 6.5, 7.5, 7, 5.5, 7, 7, 6.5, 6.5. No audio faults. Every finding was checked against the frames.
+
+| Found | Fix |
+| --- | --- |
+| **2:34 his right arm goes through his chest**, then he snaps round into the push | he reaches for the handle only when it is on his right and ahead of him; he looks, walks, turns to face the door, then pushes. New check Q13 |
+| **1:16 the hand lantern vanishes** (it jumped to the floor) | he sets it on a ledge under the glass and it stays lit there |
+| **1:18 the camera goes through him**; 1:23 and 3:05 blended moves cross him and the rail | new shot `lamp_lit` from 1:17; `gallery_out`, `ship_beam` and `pullback` now cut in. Q13 checks the lens too |
+| 3:14 to 3:44 his head is hidden behind his shoulder; his hands are in the path of the turning lens | both cameras moved to see his face; a fixed brass rail to hold, and he stands 22 cm further back |
+| his face near black in the close shots (1:39, 2:46, 4:18) | a soft key from the camera's side, on him only, and only when he is turned to us |
+| hard yellow discs on the hill and trees (4:12, 4:55 on) | beam spots: soft edge, even with distance |
+| chimney smoke reads as a second beam; white birds and a hot spot on the roof read as glitches | smoke curls and thins; birds dark and further out; matt roof |
+| 0:31 too much empty sky; 1:09 the stair goes black | camera aimed lower; the stair fill follows him up |
+| the boat is a plain box and seems to float (2:27, 4:30) | shaped hull, bridge, rails, bow wave and wake |
+| the headland is a flat black block (0:09) | broken rock faces, and sky light on them |
+| rain beads in a grid on the glass (2:20); saw-tooth seams and speckle on the coat (3:06) | beads scattered; `run/keeper2_seams.py` cleans the texture (run it once after `keeper2_look.py`) |
+| the picture stops dead while the last note rings | fades to black over the last 3 s |
+
+Rejected: "no captions" (this film has none by design); the cottage cropped at the edge of the last shot (the pull-back settles on it); lantern light changing on his legs as it swings (that is what a carried lantern does).
+
+- [x] `qc_circuit.mjs realms_002.html` PASS (Q1 to Q13, Dec 23)
+- [x] full redraw on the PC (Dec 23, 7,752 frames, scene `4bc88819`) and new cuts: full -14.0 LUFS, cut3m -13.6, short -13.1, hook -13.0, peaks -1.6 dBFS or lower, about 16 Mbps
+- [x] uploaded and scheduled on YouTube, Dec 23: full `N0PiXpFIbBQ` Dec 30 7:00 AM, Short `YuZ4owoFwTo` Dec 30 12:00 PM, cut3m `o_2ruJJzOQ0` Jan 9, hook `ptJj_JGrrYQ` Jan 16
+- [ ] Gemini round 2 (three tries on Dec 23 got an error or no answer). Not passed by Dec 29: back to private
+- YouTube, Dec 23: all four uploads from the earlier render are private (`xKn9mAs9j_Q`, `f7cdYb5gbj8`, `WUe9UfNgGZA`, `fX_UuhqZ9xk`). All four were deleted that evening, once their replacements were scheduled.

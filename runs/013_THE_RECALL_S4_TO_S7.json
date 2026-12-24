@@ -1,0 +1,45 @@
+{
+  "slug": "013_THE_RECALL_S4_TO_S7",
+  "goal": "THE RECALL S4 to S7 motion reels (posted 013, 015, 017, 019): free cloned narration, v3 reel template, Gemini 7+ before release",
+  "phase": "review",
+  "updated": "2026-12-23T23:30:49.050Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Narration for S4 to S7 (40 lines plus 4 cold-open hooks) made free on Chatterbox, a clone of the S1 narrator (8 s reference), every line checked by faster-whisper small.en; retakes for misreads",
+      "proof": "art/recall-s4..7/reel/vo/, scripts in art/recall-reel-v3/ (gen.py, gen_hooks.py, check.py, retake.py), 2026-12-23"
+    },
+    {
+      "fact": "S4 Gemini: v1 4.5/10, v2 6/10 (cold open + hook, beat re-frames, darker bed, foley, matched loop)",
+      "proof": "Gemini Neon, Roman account, chats 'Reel Critique & Fixes' and 'Reel Content Critique', 2026-12-23"
+    },
+    {
+      "fact": "Built: S4 v3 60.3 s -14.5 LUFS; S5 v1 75.9 s -14.5 LUFS; S6 v1 61.6 s -14.2 LUFS; S7 v1 70.7 s -14.4 LUFS; all peaks -1.8 dBFS or lower; H.264 CRF 17 1080x1920; picture changes every 1.4 to 1.6 s on average",
+      "proof": "art/recall-reel-v3/build.sh outputs, measured with ebur128 and a frame-difference count"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "ElevenLabs for S4 to S7 narration",
+      "why": "credits spent (owner, Dec 23); free Chatterbox clone used instead"
+    },
+    {
+      "idea": "Long whip pans with mirrored borders",
+      "why": "stills showed mirrored ghost copies at mid-swing; whips now short shifts with motion blur"
+    },
+    {
+      "idea": "Eased drifts as the beat re-frames",
+      "why": "Gemini still read 5-6 s shots; v3 uses hard re-frames"
+    }
+  ],
+  "next": [
+    "Gemini review of S4 v3, S5, S6, S7 (Gemini hung or refused 4 times on Dec 23; retry)",
+    "S4 slide IX: Anansi must wear the cloak when the tortoise says nobody eats in a cloak (ChatGPT re-make)",
+    "Owner: release decisions and posting; nothing posted"
+  ],
+  "unverified": [
+    "Narration naturalness by ear (only speech-to-text checked)",
+    "Gemini score of S4 v3 and S5 to S7"
+  ],
+  "actions": []
+}
