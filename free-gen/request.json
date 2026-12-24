@@ -1,22 +1,166 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s4-s7-motion",
+  "note": "THE RECALL S4 to S7: five action beats per season (owner saw the prompts Dec 23, 2026; art/recall-reel-v3/CLIP_PROMPTS_S4_S7.md). Wan 2.2 I2V, free lane.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "recall_s4_01",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/recall-reel-v3/clip_src/s4_01.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The great dark-shelled tortoise walks slowly along the dusty savanna road toward the horizon, one heavy deliberate step after another, dust lifting softly at each foot. Grass sways in a light wind. No camera movement."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "recall_s4_04",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/recall-reel-v3/clip_src/s4_04.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The tortoise dips both front feet into the dark river and scrubs them clean, ripples spreading out in rings of reflected gold light. Slow and patient. No camera movement."
+    },
+    {
+      "name": "recall_s4_05",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s4_05.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The tortoise's clean wet foot presses down into the dry dust and the dust bursts up around it in a slow golden cloud, grains drifting in the light. No camera movement."
+    },
+    {
+      "name": "recall_s4_08",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s4_08.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Underwater: the gold spider in his heavy stone-filled cloak sinks slowly down through the dark water, legs spread, small bubbles rising past him toward the light above. Keep eight legs and eight eyes. No camera movement."
+    },
+    {
+      "name": "recall_s4_10",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s4_10.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Underwater: the gold spider shoots upward toward the bright surface, a trail of bubbles streaming behind him, light rays shifting; the tortoise below keeps eating calmly. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s5_03",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s5_03.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The great python stretches its full length slowly along the palm branch, muscles rippling down its body, while the gold spider watches from the end of the branch. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s5_05",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s5_05.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The leopard steps forward onto the hidden pit and drops into it, leaves and earth falling in after him; the gold spider watches from the edge above. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s5_07",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s5_07.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Water pours from the spider's gourd over the hornets' nest and the hornets swarm out and stream down into the open calabash below. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s5_08",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s5_08.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The fairy reaches for the bowl of yams held by the gum-covered wooden doll, then slaps the doll and her hand sticks fast to it; the spider watches from the branch above. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s5_10",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s5_10.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The Sky God's great hand lifts the lid of the golden box and streams of gold light pour out across the land, forming small glowing figures and trees as they fly; the spider stands in the light. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s6_01",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s6_01.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Cooking smoke rises slowly from two distant villages on either side, fires flickering, while the small gold spider walks forward on the dark ridge between them. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s6_05",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s6_05.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Beside the cooking pot and fire, the gold son spider grips the rope and hauls it back hard with all his legs, the rope snapping taut. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s6_06",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s6_06.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. On the other side, the second son spider braces and pulls the rope back hard toward the fire and drums, the rope going tight. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s6_07",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s6_07.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The gold spider stands on the path as the rope around his middle is pulled tight from both sides at once; he strains and his legs scrape the ground, light flickering. Keep eight legs and eight eyes. No camera movement."
+    },
+    {
+      "name": "recall_s6_09",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s6_09.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The two ropes go slack and fall to the ground between the two sons, the village fires far behind dying down to embers. Keep eight legs each. No camera movement."
+    },
+    {
+      "name": "recall_s7_01",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s7_01.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. Crows circle slowly over the lone fig tree standing in the wide river, the water shimmering gold under a dark sky, the cracked earth still in front. No camera movement."
+    },
+    {
+      "name": "recall_s7_04",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s7_04.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The crow plucks the last black feather from the gold spider's back and flies away into the dark with the others, the spider left alone on the branch. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s7_05",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s7_05.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The gold spider falls through the dark toward the river, legs spread, and the crocodiles below lift their heads out of the water toward him. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s7_07",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s7_07.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The crocodile tips the clay pot and mud soup pours out; the spider holds his pot up and the soup drains straight out through the hole in its bottom. Keep eight legs. No camera movement."
+    },
+    {
+      "name": "recall_s7_09",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-reel-v3/clip_src/s7_09.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The crocodile swims steadily across the dark river carrying the gold spider on its back, water folding along its sides, toward the reeds on the far bank. Keep eight legs. No camera movement."
     }
   ]
 }
