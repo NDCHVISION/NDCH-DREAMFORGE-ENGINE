@@ -1,13 +1,14 @@
 """BOONE, "Still on the clock". 12 poses a second (stop-motion on twos), one function per shot.
 python3 film.py out_dir width samples start stop [step]   |   python3 film.py save boone.blend"""
-import bpy,sys,time,math,json,os; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
+import bpy,sys,time,math,json,os; SPIN=float(os.environ.get('SPIN',1.3)); HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
 import numpy as np, char, dock; from mathutils import Vector, Euler
 from sdf import noise
 FPS=12; END=22.5; N=int(END*FPS)
 CUT=dict(s1=0,s2a=6.4,s2b=8.6,s2c=10.7,s3a=15.0,s3b=16.92,card=19.9)
 VO=dict(a1=1.05,a2=2.75,a3=4.35,b1=6.95,b2=9.05,b3=10.95,b4=13.05,c1=18.15)
 ALT=int(os.environ.get('BOONE_ALT') or 0)  # 1, 2: the alternate openings
-if ALT: VO={'x%d'%ALT:1.05}
+if ALT==3: VO={}; SIP=1.25
+elif ALT: VO={'x%d'%ALT:1.05}
 LIPS=json.load(open('vo/lips.json'))
 def K(t,*k):
     if t<=k[0][0]: return np.array(k[0][1],float)
@@ -40,7 +41,7 @@ class Film:
         t=i/FPS; R,D=s.R,s.D; i0=i
         for k,m in enumerate(s.boil): r=np.random.default_rng((i//2)*31+k); m.inputs['Location'].default_value=tuple(r.normal(0,.006,3))
         for o in R['puff']: o.scale=(0,0,0)
-        shot=[k for k,v in CUT.items() if t>=v-1e-6][-1]
+        shot='sip' if ALT==3 else [k for k,v in CUT.items() if t>=v-1e-6][-1]
         jaw,wide=lips(t); j=dict(jaw=jaw,wide=wide,jawz=wob(i,1,.012)*jaw)
         dock.clock(D,4,40); swing=0; doorz=2.93; ca=dict(can=(.62,-.85,1.06),tilt=(0,0,0)); D['drum'].location=(.72,-.95,0); 
         for n in('stack','stackR','drum','can','cart','cab','rear'): s.show(D[{'can':'can'}.get(n,n)],n not in('cart','rear'))
@@ -53,13 +54,13 @@ class Film:
             turn=K(t,(0,.10),(.5,.12),(.85,0),(3.72,0),(3.95,-.30),(4.2,-.30),(4.42,0),(6.4,0)); tilt=K(t,(0,0),(2.7,0),(2.95,.09),(3.7,.07),(4.4,-.05),(5.2,-.07),(6.4,-.04))
             look=(float(K(t,(0,.1),(.55,.15),(.72,0),(3.66,0),(3.78,-.40),(4.2,-.40),(4.34,0),(9,0))),float(K(t,(0,.25),(.6,.25),(.72,0),(3.66,0),(3.78,-.30),(4.2,-.30),(4.34,0),(9,0))))
             bl=blink(t,.62,2.35,4.28,6.15); st=dict(base,**j,handL=((.62+.13*z,-.68,1.23+z),(-.35*float(h),.25*float(h),0)),chest=(.05+float(K(t,(0,-.08),(.17,.10),(.6,.02),(9,0))),0,.04+.4*float(turn)*.3),head=(float(nod),float(tilt),float(turn)),look=look,lid=max(.50-.12*(3.7<t<4.3)-float(K(t,(4.35,0),(4.5,.08),(5.9,0))),bl*1.15),brow=float(K(t,(0,-.6),(.6,-.4),(.9,-.2),(2.7,-.2),(2.9,.45),(3.5,.3),(3.8,.7),(4.3,.1),(4.5,-.3),(5.2,.25),(6,-.2))),breath=math.sin(t*1.9)*.8,earL=.25*math.exp(-hit*3)*math.sin(hit*18)*(t>.17),earR=-.25*blink(t,2.40))
-            char.pose(R,st); puffs(R,t,5.62,R['head'].matrix_world)
+            char.pose(R,st)
             d=float(K(t,(0,8.05),(6.6,7.25))); s.camera((0,-d,2.02+.02*math.sin(t)),(.07,0,1.99),77,(0,-.75,2.0),2.4)
             if .17<=t<.55: s.co.location.z+=.022*sh; s.co.rotation_euler.x+=.0045*sh
         elif shot in('s2a','s2c'):
             tt=t-6.4 if shot=='s2a' else t-10.7; v=.72; y=(1.1 if shot=='s2a' else .25)-v*tt; ram=max(0,t-14.42); y-=5.2*ram*ram*2.6 if shot=='s2c' else 0
             dist=v*tt+(5.2*ram*ram*2.6 if shot=='s2c' else 0)+(.0 if shot=='s2a' else 2.0); ph=dist/1.0*2*math.pi; bob=abs(math.sin(ph))*.05; sway=math.sin(ph)
-            s.show(D['cart'],True); s.show(D['drum'],False); s.show(D['can'],False); s.show(D['stackR'],True); D['cart'].location=(.012*sway,y-1.45,.006*(i%2)); D['cart'].rotation_euler=(0,0,.014*sway)
+            s.show(D['cart'],True); s.show(D['drum'],False); s.show(D['can'],False); s.show(D['stackR'],True); D['cart'].location=(.012*sway,y-1.45,.006*(i%2)); D['cart'].rotation_euler=(0,0,.014*sway); s.show(D['can'],True); ca['can']=(.43+.012*sway,y-1.47,1.172+.006*(i%2)); ca['tilt']=(0,.012*math.sin(i*2.1),-.05)
             for w in D['wheels']: w.rotation_euler=(0,math.pi/2,0); w.rotation_euler.rotate_axis('Z',-dist/.125)
             def foot(o,sd):
                 q=(dist+o)%1.0
@@ -72,15 +73,20 @@ class Film:
             char.pose(R,st); swing=.03*math.sin(t*2); rig=y; D['key'].data.energy=310
             y0=y+(5.2*ram*ram*2.6 if shot=='s2c' else 0)
             if shot=='s2a': s.camera((.55-.1*tt,y0-1.45-6.6,1.62+.012*math.sin(ph*2)),(.02,y0-.7,1.42),60,(0,y0-.8,1.7),2.4)
-            else: rk=min(1,ram/.36); rk=rk*rk*(3-2*rk); cz=1.50*(1-rk)+.985*rk; s.camera((-.42+.10*tt+.13*rk,y0-1.45-4.75+.12*tt,cz+.010*math.sin(ph*2)),(-.02,y0-.7,1.55*(1-rk)+.985*rk),58,(0,y0-.75,1.75) if rk<.5 else (0,y-1.9,1.),2.2)
+            else: rk=min(1,ram/.36); rk=rk*rk*(3-2*rk); cz=1.50*(1-rk)+.985*rk; s.camera((-.42+.10*tt+.10*rk,y0-1.45-4.75+.12*tt,cz+.010*math.sin(ph*2)),(-.02-.03*rk,y0-.7,1.55*(1-rk)+.985*rk),58,(0,y0-.75,1.75) if rk<.5 else (0,y-1.9,1.),2.2)
+        elif shot=='sip': # he drinks it: head back, two swallows, the smallest nod of approval
+            s.show(D['stackR'],False); s.show(D['drum'],False); up=float(K(t,(0,.55),(.17,1),(.88,1),(1.08,.35),(1.25,.15))); gl=max(0,math.sin((t-.25)/.30*math.pi))*(.25<t<.85)
+            hd=(.05-.34*up-.03*gl,.04+.10*up,.05+.34*up); char.pose(R,dict(base,**j,head=hd,chest=(-.10*up,0,.05),handL=((.62,-.68,1.6),(0,0,0))))
+            m=R['head'].matrix_world@Vector((.09,-.80,-.27)); dr=Vector((.60,-.62,.10+.34*up)).normalized(); 
+            if up<1: m=m+Vector((.10,-.16,-.22))*(1-up)
+            q=(-dr).to_track_quat('Z','Y'); q=q@__import__('mathutils').Quaternion((0,0,1),SPIN); eu=q.to_euler(); c0=m+dr*.69; hp=c0+q@Vector((0,.17,.20)); ca['can']=tuple(c0); ca['tilt']=tuple(eu)
+            st=dict(base,**{**j,'jaw':.16*up},handL=(tuple(hp),tuple(eu)),elbowL=(1,.1,-.6),head=hd,chest=(-.10*up,0,.05),lid=.50+.42*float(K(t,(.05,0),(.22,1),(.92,1),(1.08,0),(9,0))),brow=float(K(t,(0,0),(.25,.75),(.9,.6),(1.1,-.1),(9,-.1))),earL=.30*gl,earR=-.30*gl,breath=gl*2)
+            char.pose(R,st); D['eye'].data.energy=30; s.camera((-.55,-6.6,2.0),(.36,-.5,2.03),74,(.1,-.8,2.0),2.6)
         elif shot=='s2b':
-            tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)); lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,0)
+            tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)) if i!=121 else .18; lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,.36)
             hz=1.23+lift; ff=np.array([1.12,-.20,1.35])*(1-g)+np.array([.62,-.68,hz])*g; st=dict(base,**j,handL=(tuple(ff),(-.12*lift,0,float(-.7*(1-g)))),chest=(.10,0,-.10),head=(.10,0,.10),look=(.1,.2),lid=.5)
             char.pose(R,st); D['tabo'].rotation_euler=(float(K(tt,(.16,0),(.25,-.95),(.42,-.95),(.52,-.1))),0,0)
-            for q in range(8): # the crack: a cough of cotton mist
-                o=R['puff'][q]; u=(ck-.02*q)/.7; a=q*2.4
-                if 0<u<1: o.location=(.62+.10*u*math.cos(a)*1.2,-.86+.05*math.sin(a)*u,1.06+.70+.05+.26*u+.015*q); k=(.16+.55*u)*(1 if u<.45 else max(0,1-(u-.45)/.55)); o.scale=(k,)*3; o.rotation_euler=(q,u*2,q)
-            D['strip'].data.energy=9; s.camera((1.62-.06*tt,-2.78+.05*tt,1.52-.02*tt),(.60,-.85,1.455),66,(.64,-.95,1.5),3.2)
+            D['strip'].data.energy=20; D['fill'].data.energy=190; D['kick'].data.energy=620; s.camera((1.62-.06*tt,-2.78+.05*tt,1.52-.02*tt),(.60,-.85,1.455),66,(.64,-.95,1.5),3.2)
         elif shot=='s3a':
             tt=t-15.0; dr=float(K(tt,(0,0),(.35,.15),(1.9,7.0))); s.show(D['cab'],False); s.show(D['rear'],True); D['rear'].location=(0,5.1+dr,-.5+.01*(i%2)); dock.clock(D,6,58)
             a=np.clip((tt-.98)/.55,0,1); doorz=2.93*(1-a*a)+(.012*wob(i,5,1) if 0<a<1 else 0); hit=max(0,tt-1.55); b=math.exp(-hit*9)*math.cos(hit*50)*(tt>=1.55); doorz=max(0,doorz)+.02*abs(b); dk=float(a**1.5); dock.light(D,1,0,dk); D['key'].data.energy=130; D['sodium'].energy=240; D['fill'].data.energy=45; D['eye'].data.energy=0
@@ -96,6 +102,9 @@ class Film:
             nod=K(t,(16.9,.16),(17.7,.16),(17.95,-.02),(18.12,.0),(18.3,.07),(18.7,0),(19.3,.03),(19.8,-.10),(99,-.10)); turn=K(t,(16.9,0),(19.2,0),(19.6,.10),(99,.10)); lid=float(K(t,(16.9,1.12),(17.78,1.12),(17.95,.50),(99,.50)))
             st=dict(base,**j,handL=(tuple(ff),(-.35*up,.25*up,float(-.35*(1-g)))),chest=(.05-.13*up*2,0,.04+.03*up),head=(float(nod),float(K(t,(17,0),(18.1,.05),(19.3,.05),(19.8,0),(99,0))),float(turn)),look=(float(K(t,(19.3,0),(19.7,.1),(20.0,.0),(20.92,0),(21.02,.42),(21.45,.42),(21.55,0),(99,0))),float(K(t,(20.92,0),(21.02,.05),(21.45,.05),(21.55,0),(99,0)))),lid=max(lid,1.15*blink(t,18.95,21.52)),brow=float(K(t,(17,-.5),(17.8,-.5),(18.0,.3),(18.8,.1),(19.8,-.4),(20.95,-.4),(21.1,.35),(21.45,.35),(21.6,-.45),(99,-.45))),breath=math.sin(t*2.4)*1.2,earL=.30*blink(t,20.6,21.9),earR=-.30*blink(t,21.62))
             char.pose(R,st); d=8.05; s.camera((0,-d,2.02),(.07,0,1.99),77,(0,-.75,2.0),2.4)
+        if 199<=i<=206 and not ALT: # 6:58 to 4:40 the next night, eased
+            u=(i-199)/7; u=u*u*(3-2*u); mn=418+u*(1720-418); D['mh'].rotation_euler=(0,mn%60*2*math.pi/60,0); D['hh'].rotation_euler=(0,mn/60*2*math.pi/12,0); D['clk'].energy=[0,150,260,260,260,200,60,0][i-199]
+        else: D['clk'].energy=0
         D['can'].location=ca['can']; D['can'].rotation_euler=ca['tilt']
         D['door'].location.z=doorz
         for n,yy in(('key',-4.0),('fill',-4.4),('eye',-5.4),('kick',1.6)): D[n].location.y=yy+rig
@@ -106,7 +115,31 @@ class Film:
 if __name__=='__main__':
     F=Film()
     if sys.argv[1]=='save':
-        for i in range(N): F.sc.frame_set(i+1); F.set(i)
+        # a working file: the character, the dock, every pose keyed and held, all three shots
+        import types; D=F.D; vis=[o for n in('stack','stackR','drum','can','cart','cab','rear') for o in D[n].children_recursive]; mv=[D[n] for n in('door','lamp','drum','can','tabo','cart','cab','rear','hh','mh','key','fill','eye','kick')]+D['wheels']+F.R['puff']+[F.co]; li=[D[n].data for n in('key','fill','eye','strip','moon','dawn','kick')]+[D['sodium']]+D['hl']; last={}
+        for i in range(N):
+            F.sc.frame_set(i+1); real=char.pose; char.pose=lambda R,st,frame=None: real(R,st,i+1); F.set(i); char.pose=real
+            for o in mv:
+                for c in('location','rotation_euler','scale'): o.keyframe_insert(c,frame=i+1)
+            for l in li: l.keyframe_insert('energy',frame=i+1)
+            for q in(D['sky'].inputs[0],D['skye'].inputs[1],D['hlm'].node_tree.nodes['Principled BSDF'].inputs['Emission Strength'],D['bulbm'].inputs['Emission Strength'],*[m.inputs['Location'] for m in F.boil]): q.keyframe_insert('default_value',frame=i+1)
+            for c in('lens','dof.focus_distance','dof.aperture_fstop'): F.cam.keyframe_insert(c,frame=i+1)
+            for o in vis:
+                if last.get(o.name)!=o.hide_render: o.keyframe_insert('hide_render',frame=i+1); o.keyframe_insert('hide_viewport',frame=i+1); last[o.name]=o.hide_render
+        def curves(a):
+            for L in a.layers:
+                for s in L.strips:
+                    for b in s.channelbags: yield from b.fcurves
+        for a in bpy.data.actions:
+            for c in curves(a):
+                for k in c.keyframe_points: k.interpolation='CONSTANT'
+        for n,t in CUT.items(): m=F.sc.timeline_markers.new(n,frame=int(t*12+1.001))
+        F.setup(1080,40); F.sc.render.fps=12; F.sc.frame_start=1; F.sc.frame_end=N; F.sc.frame_set(1)
+        s=F.sc.sequence_editor_create(); 
+        for f_ in bpy.data.fonts: 
+            if f_.filepath!='<builtin>': f_.pack()
+        for im in bpy.data.images: im.pack()
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(sys.argv[2]),compress=True)
     else:
         out,W,spp,a,b=sys.argv[1],*map(int,sys.argv[2:6]); step=int(sys.argv[6]) if len(sys.argv)>6 else 1; os.makedirs(out,exist_ok=True); F.setup(W,spp); L=[int(x) for x in sys.argv[7].split(',')] if len(sys.argv)>7 else range(a,min(b,N),step)
         for i in L:
