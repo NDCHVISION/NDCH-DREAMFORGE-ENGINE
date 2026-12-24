@@ -1,22 +1,36 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "boone-stills-1",
+  "note": "BOONE, original clay bison for a fictional cold brew sample ad. Character stills only.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "name": "boone_a_can",
+      "engine": "image-flux-dev",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "guidance": 3.2,
+      "steps": 28,
+      "prompt": "Vertical 9:16 still from a handmade stop-motion film, tabletop miniature photography. An original character: a heavy-shouldered bison standing upright like a man, sculpted from modeling clay with visible thumbprints and tool marks, dark umber wool pressed in with a wire tool, short blunt horns with one tip chipped, small tired amber glass eyes, thick heavy brow, deadpan expression. He wears a faded plain crimson canvas work vest and a canvas tool belt. His thick clay fist rests on a steel drum, holding a plain matte black drink can. He faces the camera, framed from the waist up. Miniature loading dock set: corrugated roll-up steel door, concrete floor with a painted black and gold hazard edge, one sodium lamp overhead throwing warm amber light, cold blue night outside. Shallow depth of field, practical lighting, fine film grain. No text, no lettering, no logos."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "name": "boone_b_stand",
+      "engine": "image-flux-dev",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "guidance": 3.2,
+      "steps": 28,
+      "prompt": "Vertical 9:16 still from a handmade stop-motion film, tabletop miniature photography. An original character: a heavy-shouldered bison standing upright like a man, sculpted from modeling clay with visible thumbprints and tool marks, dark umber wool pressed in with a wire tool, short blunt horns with one tip chipped, small tired amber glass eyes, thick heavy brow, deadpan expression. He wears a faded plain crimson canvas work vest and a canvas tool belt. He stands square to the camera in front of the roll-up door, arms at his sides, a plain matte black drink can in one clay fist, full figure in frame, seen slightly from below. Miniature loading dock set: corrugated roll-up steel door, concrete floor with a painted black and gold hazard edge, one sodium lamp overhead throwing warm amber light, cold blue night outside. Shallow depth of field, practical lighting, fine film grain. No text, no lettering, no logos."
+    },
+    {
+      "name": "boone_c_close",
+      "engine": "image-flux-dev",
+      "takes": 3,
+      "width": 768,
+      "height": 1344,
+      "guidance": 3.2,
+      "steps": 28,
+      "prompt": "Vertical 9:16 still from a handmade stop-motion film, tabletop miniature photography. An original character: a heavy-shouldered bison standing upright like a man, sculpted from modeling clay with visible thumbprints and tool marks, dark umber wool pressed in with a wire tool, short blunt horns with one tip chipped, small tired amber glass eyes, thick heavy brow, deadpan expression. He wears a faded plain crimson canvas work vest and a canvas tool belt. Chest-up portrait, looking straight into the lens, a plain matte black drink can on the steel drum beside him, his breath faintly visible in the cold. Miniature loading dock set: corrugated roll-up steel door, concrete floor with a painted black and gold hazard edge, one sodium lamp overhead throwing warm amber light, cold blue night outside. Shallow depth of field, practical lighting, fine film grain. No text, no lettering, no logos."
     }
   ]
 }

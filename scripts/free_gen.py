@@ -36,6 +36,7 @@ SPACES = {
     "music-sao": "artificialguybr/Stable-Audio-Open-Zero",
     "music-sao2": "ameerazam08/stableaudio-open-1.0",
     "image-flux": "black-forest-labs/FLUX.1-schnell",
+    "image-flux-dev": "black-forest-labs/FLUX.1-dev",
     "image-outpaint": "fffiloni/diffusers-image-outpaint",
     "video-wan": "zerogpu-aoti/wan2-2-fp8da-aoti-faster",
     # Chatterbox TTS (Resemble AI, MIT): narration in the voice of a short reference clip (`ref`, a repo path).
@@ -80,6 +81,10 @@ def run_job(client, job):
         res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
                              width=job.get("width", 768), height=job.get("height", 1344),
                              num_inference_steps=job.get("steps", 4), api_name="/infer")
+    elif engine == "image-flux-dev":
+        res = client.predict(prompt=job["prompt"], seed=seed or 0, randomize_seed=seed is None,
+                             width=job.get("width", 768), height=job.get("height", 1344),
+                             guidance_scale=job.get("guidance", 3.0), num_inference_steps=job.get("steps", 28), api_name="/infer")
     elif engine == "image-outpaint":
         # job["image"]: repo path of the source; it is fitted at full width and kept, only the new area is generated
         res = client.predict(image=handle_file(job["image"]), width=job.get("width", 864), height=job.get("height", 1536),
