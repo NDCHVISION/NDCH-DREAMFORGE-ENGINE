@@ -38,6 +38,7 @@ A whole film: put `{"film":"first_one","w":1080,"h":1920,"spp":10,"jobs":14,"kee
 - **Check a voice take for what comes before and after the words.** Free Chatterbox takes can murmur for up to a second on either side. Speech to text hides it, because it writes only the words. Cut each take to its word timestamps. Gemini heard it twice before we believed it (EIGHT PEDALS).
 - **One bad pixel becomes a white block.** Softened depth can dip below zero at the sky line, the fog returns "not a number", and the glow spreads it. `comp.py` now clamps the depth and heals any bad pixel.
 - **Let the last sound ring into frame one.** A score that ends on time still leaves a hole at the loop. Carry the reverb of the last second over the seam.
+- **Show the cause touch the thing it moves.** KEEL's wave passed over the ship and the ship turned anyway. Gemini scored it 8.8 and never said so; the owner asked at once. Ask a cold viewer "what made that happen?", not only for a score.
 - **Never swap loose sand for solid sand.** Let it pour and fill from the bottom, even when the shot lasts a second.
 - **When a splice is built from parts, assert that no frame is missing.** A gap kept an old caption on screen for half a second.
 
