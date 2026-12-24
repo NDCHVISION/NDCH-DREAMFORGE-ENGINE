@@ -3,7 +3,7 @@ LP=Lips('vo/lips_mara.json',T.VO); CUT=T.CUT; G=9.0
 def water(s,t):
     """clear glass beads: a stream out of the jug, bounces off the pack, some stay put"""
     W=T.POUR; U,F=blob_unit(12,8); vv=[];ff=[];n=0; rg=np.random.default_rng(3); S=s.R['surf']; N=430
-    t0s=np.sort(rg.uniform(W[0]+.28,W[1]-.12,N))
+    t0s=np.sort(rg.uniform(W[0]+.14,W[1]-.12,N))
     for k in range(N):
         a=t-t0s[k]; r1,r2,r3,r4,r5=rg.uniform(-1,1,5); sz=.020+.022*abs(r5)
         if a<0: continue
@@ -55,6 +55,6 @@ def act(s,i):
     fr=s.D.get('front')
     if shot in('s1','s5'):
         a=0 if shot=='s5' else f((0,0),(3.9,1)); s.camera((0,-6.4+.55*a,1.36),(0,-.1,1.345),72+4*a,(0,-.46,1.3),4.2)
-    elif shot=='s2': a=f((3.9,0),(9.7,1)); s.camera((.55-.25*a,-7.4+.35*a,1.62),(.02,-.1,1.40),56,(0,-.45,1.3),4.5)
+    elif shot=='s2': a=f((3.9,0),(9.7,1)); s.camera((.55-.25*a,-7.4+.35*a,1.62),(.02,-.1,1.43),60,(0,-.45,1.3),4.5)
     elif shot=='s3': a=f((9.7,0),(14.8,1)); s.camera((-1.15+.10*a,-5.0+.45*a,1.46),(-.02,-.1,1.24),74,(-.05,-.46,1.32),4.0)
     else: a=f((14.8,0),(17,1)); s.camera((-.55+.5*a,-2.75,.60),(-.10+.16*a,-.55,.44),62,(0+.1*a,-.56,.42),5.0)

@@ -6,7 +6,7 @@ class Mara(Base):
     def setd(s):
         col=s.col; D=s.D={}; W=dict(wood=wood_mat('wood_bench',(.42,.235,.10)),dark=wood_mat('wood_dark',(.20,.105,.050)),wall=paint('paint_plaster',(.44,.36,.255),rough=.8,var=.10,fp=.5),steel=paint('paint_iron',(.05,.055,.06),rough=.4),enamel=paint('paint_enamel',(.045,.13,.17),rough=.18,bump=.15,var=.05),cream=paint('paint_rim',(.75,.68,.52),rough=.3,bump=.2,var=.04)); D['M']=W
         for i in range(5): bx('plank%d'%i,(0,-1.02+.62*i,-.05),(3.4,.300,.05),W['wood'],None,1,0,.012,.03)
-        bx('apron',(0,-1.36,-.62),(3.4,.05,.50),W['dark'],None,1,0,.012,.03); bx('apron2',(0,-1.36,-1.70),(3.4,.05,.55),W['dark'],None,2,0,.012,.03)
+        bx('apron',(0,-1.355,-.575),(3.4,.05,.50),W['dark'],None,1,0,.012,.03); bx('apron2',(0,-1.36,-1.70),(3.4,.05,.55),W['dark'],None,2,0,.012,.03)
         bx('wall',(0,3.0,2.2),(6,.1,3.4),W['wall'],None,2,0,.01,.1)
         for z in(1.05,2.05,3.05): bx('shelf',(0,2.62,z),(3.6,.34,.040),W['dark'],None,3,0,.01,.03)
         rg=np.random.default_rng(8); cols=[(.105,.098,.040),(.27,.185,.085),(.30,.075,.030),(.045,.075,.095),(.42,.31,.17),(.055,.052,.045),(.50,.20,.035)]; mats=[canvas_mat('cloth_roll%d'%i,c,.75,3,.15,.8,.2) for i,c in enumerate(cols)]

@@ -2,10 +2,10 @@
 import sys; from kit2 import *; from char import aim, ik
 from mathutils.bvhtree import BVHTree
 from scipy.interpolate import PchipInterpolator
-PR=PchipInterpolator([0,.05,.16,.34,.55,.74,.88,1],[.02,.075,.175,.305,.405,.445,.405,.25])
+PR=PchipInterpolator([0,.05,.16,.34,.55,.74,.88,1],[.018,.060,.150,.275,.375,.420,.385,.22])
 def core(p):
     q=p-V([0,0,.62]); th=np.arctan2(q[...,0],-q[...,1]); z=q[...,2]; t=np.clip((z+.62)/1.1,0,1)
-    prof=PR(t); lob=1+(.075*np.cos(4*th+.8+z*1.1)+.030*np.cos(7*th+2-z*2.3))*np.clip(t*2.4-.2,0,1)*(1-.75*np.clip(np.cos(th),0,1)**2)
+    prof=PR(t); lob=1+(.085*np.cos(4*th+.8+z*1.1)+.040*np.cos(7*th+2-z*2.3))*np.clip(t*2.4-.2,0,1)*(1-.60*np.clip(np.cos(th),0,1)**2)
     k=np.clip((.30-t)/.30,0,1)**2; q=np.stack([q[...,0]-.10*k,q[...,1],q[...,2]],-1); r=np.hypot(q[...,0],q[...,1]*1.08); d=(r-prof*lob)*.80; return np.maximum(smax(d,z-.47,.16),-z-.62)
 def f_body(p):
     d=core(p); d=d+.020*noise(p,2.6,2)+.010*noise(p,6,1); return clay(p,d,17,.45,20,1.0)
@@ -31,7 +31,7 @@ class Pip(Base):
     N=186
     def build(s):
         col=s.col; R=s.R={}; D=s.D={}
-        M=s.M=dict(skin=clay_mat('clay_pepper',(.62,.030,.004),.34,.16,.7,.10,2.0,.55),stem=clay_mat('clay_stem',(.075,.19,.030),.5,.06,1.0,.14,2.6),shoe=clay_mat('clay_shoe',(.035,.03,.035),.35,.02,.7,.08,2.6,.5),limb=clay_mat('clay_limb',(.50,.022,.004),.42,.1,.8,.10,2.6),lip=clay_mat('clay_lip',(.22,.008,.006),.32,.12,.5,.08,3),teeth=clay_mat('clay_teeth2',(.86,.80,.66),.3,.12,.35,.04,3),mouth=simple('mouth2',(.045,.004,.006),.5),tongue=clay_mat('clay_tongue',(.72,.17,.17),.3,.2,.4,.06,3),brow=clay_mat('clay_browg',(.055,.14,.022),.55,.04,.9,.12,3),
+        M=s.M=dict(skin=clay_mat('clay_pepper',(.74,.105,.004),.34,.16,.7,.10,2.0,.55),stem=clay_mat('clay_stem',(.075,.19,.030),.5,.06,1.0,.14,2.6),shoe=clay_mat('clay_shoe',(.035,.03,.035),.35,.02,.7,.08,2.6,.5),limb=clay_mat('clay_limb',(.62,.075,.004),.42,.1,.8,.10,2.6),lip=clay_mat('clay_lip',(.30,.014,.005),.32,.12,.5,.08,3),teeth=clay_mat('clay_teeth2',(.86,.80,.66),.3,.12,.35,.04,3),mouth=simple('mouth2',(.045,.004,.006),.5),tongue=clay_mat('clay_tongue',(.72,.17,.17),.3,.2,.4,.06,3),brow=clay_mat('clay_browg',(.055,.14,.022),.55,.04,.9,.12,3),
             table=paint('paint_table',(.66,.55,.40),rough=.22,bump=.25,var=.05),wall=paint('paint_teal',(.010,.17,.20),rough=.45,bump=.4,var=.10),pink=paint('paint_pink',(.62,.070,.10),rough=.35,bump=.5,var=.1),plate=paint('paint_plate',(.030,.085,.30),rough=.16,bump=.25,var=.06),plateglass=liquid('rimglass',(.62,.80,.80),.05,0),white=liquid('eggwhite',(.88,.86,.80),.22,.35),yolk=liquid('yolk',(.95,.40,.015),.10,.35),sauce=liquid('sauce',(.55,.075,.004),.08,.25),milk=liquid('milk',(.90,.89,.85),.18,.4),steel=simple('steel',(.70,.69,.67),.22,1),ink=paint('paint_ink',(.012,.010,.012),rough=.5,bump=.2),cream=paint('paint_label',(.90,.80,.58),rough=.55,bump=.35,var=.04),red=paint('paint_labelred',(.70,.045,.015),rough=.5,bump=.35,var=.06),blk=paint('paint_cap',(.018,.016,.018),rough=.32,bump=.4),cot=clay_mat('cotton2',(.86,.86,.88),.95,.5,.5,.03,3,.1),bacon=clay_mat('clay_bacon',(.42,.060,.030),.35,.1,1,.2,3))
         r=R['root']=empty('PIP'); b=R['body']=empty('PBODY',r,(0,0,.0))
         v,f=mesh('pbody',f_body,(-.68,-.68,-.05),(.68,.68,1.22),.0115); obj('pbody',v,f,M['skin'],b); s.bvh=BVHTree.FromPolygons([Vector(map(float,x)) for x in v],[tuple(map(int,x)) for x in f])
@@ -90,7 +90,7 @@ class Pip(Base):
         for k,n in((1,'L'),(-1,'R')):
             R['eye'+n].rotation_euler=(lk[1],0,lk[0]-k*.10); bl=g('lid'+n,g('lid',.3)); R['lidU'+n].rotation_euler=(-1.25+1.95*bl+.35*lk[1],k*g('lidtilt',.10),0); R['lidD'+n].rotation_euler=(math.pi+.72-.8*g('squint',.1),0,0)
             bw=g('brow'+n,g('brow',0)); p=s.on(k*.17,.985,.035); R['brow'+n].location=(p[0],p[1]-.03,p[2]+.05*bw); R['brow'+n].rotation_euler=(0,-k*g('anger',0),k*.20)
-            bpy.context.view_layer.update(); W=B.matrix_basis; ar=V(W@Vector((k*.44,-.05,.62))); h,eu=g('hand'+n,((k*.66,-.10,.62),(0,k*-.3,0))); h=V(h,float); wr=h+V(Euler(eu).to_matrix()@Vector((0,0,.02))); el,w2=ik(ar,wr,.27,.25,g('elbow'+n,(k*1.0,.45,-.35))); s.limb(R['ua'+n],ar,V(el),wr,.068,.052); R['fa'+n].scale=(0,0,0); R['ha'+n].location=h; R['ha'+n].rotation_euler=eu
+            bpy.context.view_layer.update(); W=B.matrix_basis; ar=V(W@Vector((k*.40,-.05,.62))); h,eu=g('hand'+n,((k*.66,-.10,.62),(0,k*-.3,0))); h=V(h,float); wr=h+V(Euler(eu).to_matrix()@Vector((0,0,.02))); el,w2=ik(ar,wr,.27,.25,g('elbow'+n,(k*1.0,.45,-.35))); s.limb(R['ua'+n],ar,V(el),wr,.068,.052); R['fa'+n].scale=(0,0,0); R['ha'+n].location=h; R['ha'+n].rotation_euler=eu
             ft,fe=g('foot'+n,((k*.17,-.02,0),(0,0,k*.25))); hj=V(W@Vector((k*.13,0,.13))); an=V(ft)+V(Euler(fe).to_matrix()@Vector((0,.02,.12))); kn,_=ik(hj,an,.16,.16,(k*.3,-1,0)); s.limb(R['th'+n],hj,V(kn),an,.085,.062); R['sn'+n].scale=(0,0,0); R['sh'+n].location=ft; R['sh'+n].rotation_euler=fe
         s.mouth(g('open',0),g('wide',0),g('smile',.3),g('mx',0))
     def mouth(s,o,w,sm,mx):
