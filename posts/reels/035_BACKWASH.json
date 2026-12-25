@@ -3,16 +3,16 @@
   "title": "BACKWASH",
   "engine_id": "NDCH_041_BACKWASH",
   "emoji": "🌊",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2026-12-31T11:00:00-06:00",
     "instagram": "2026-12-31T13:00:00-06:00",
     "tiktok": "2026-12-31T15:30:00-06:00",
     "linkedin": "2027-01-19T08:00:00-06:00",
     "facebook": "2027-01-28T11:00:00-06:00",
-    "x": "2026-12-31T13:00:00-06:00"
+    "x": "2026-12-31T15:00:00-06:00"
   },
-  "note": "USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
+  "note": "SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
   "alt_text": "A man in his forties with warm brown skin and a grey-flecked beard faces us, steady, as a dark wave rises behind him. Then he is small at the end of a stone breakwater in a wide sea at sunset, and foam breaks around him. Under storm clouds the water draws back from a jetty, hits it in a tall burst lit gold by the low sun, falls, and runs back out. He stands in profile against a gold sky. One wave closes around the pier. The title BACKWASH appears over a long pier where he stands with his back to us, and the camera closes in on him until his face returns.",
   "location": {
     "name": "Fastnet Rock Lighthouse",

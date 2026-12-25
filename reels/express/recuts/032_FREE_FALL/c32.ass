@@ -1,0 +1,60 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,86,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,4,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.03,0:00:01.12,Reel,,0,0,0,,{\pos(360,1022)}{\fad(0,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Faith feels exactly
+Dialogue: 1,0:00:00.03,0:00:01.12,Reel,,0,0,0,,{\pos(360,1022)}{\fad(0,60)\blur1.5}Faith feels exactly
+Dialogue: 0,0:00:01.12,0:00:02.25,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}like falling.
+Dialogue: 1,0:00:01.12,0:00:02.25,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}like {\1c&H6AC4E9&}falling.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:02.40,0:00:03.71,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Nobody warns you.
+Dialogue: 1,0:00:02.40,0:00:03.71,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Nobody warns you.
+Dialogue: 0,0:00:04.10,0:00:05.57,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The old plan is gone.
+Dialogue: 1,0:00:04.10,0:00:05.57,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}The old plan is {\1c&H6AC4E9&}gone.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:05.73,0:00:07.52,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The ground is a rumor.
+Dialogue: 1,0:00:05.73,0:00:07.52,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}The ground is a {\1c&H6AC4E9&}rumor.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:08.12,0:00:09.18,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Every instinct says
+Dialogue: 1,0:00:08.12,0:00:09.18,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Every instinct says
+Dialogue: 0,0:00:09.18,0:00:10.37,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}grab something.
+Dialogue: 1,0:00:09.18,0:00:10.37,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}{\1c&H6AC4E9&}grab something.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:10.95,0:00:11.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}But you packed this
+Dialogue: 1,0:00:10.95,0:00:11.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}But you packed this
+Dialogue: 0,0:00:11.99,0:00:13.16,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}in the dark.
+Dialogue: 1,0:00:11.99,0:00:13.16,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}in the {\1c&H6AC4E9&}dark.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:13.26,0:00:14.69,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Every early alarm.
+Dialogue: 1,0:00:13.26,0:00:14.69,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Every early alarm.
+Dialogue: 0,0:00:15.04,0:00:16.40,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Every promise kept
+Dialogue: 1,0:00:15.04,0:00:16.40,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Every promise kept
+Dialogue: 0,0:00:16.40,0:00:17.85,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}with no one counting.
+Dialogue: 1,0:00:16.40,0:00:17.85,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}with {\1c&H6AC4E9&}no one{\1c&HEBF2F5&} counting.
+Dialogue: 0,0:00:18.63,0:00:20.42,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Free fall isn't failure.
+Dialogue: 1,0:00:18.63,0:00:20.42,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Free fall isn't failure.
+Dialogue: 0,0:00:21.01,0:00:22.13,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}It's the sky between
+Dialogue: 1,0:00:21.01,0:00:22.13,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}It's the sky between
+Dialogue: 0,0:00:22.13,0:00:23.01,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}who you were
+Dialogue: 1,0:00:22.13,0:00:23.01,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}who you {\1c&H6AC4E9&}were{\1c&HEBF2F5&}
+Dialogue: 0,0:00:23.01,0:00:24.66,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}and who you're becoming.
+Dialogue: 1,0:00:23.01,0:00:24.66,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}and who you're {\1c&H6AC4E9&}becoming.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:25.52,0:00:26.35,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Heart loud.
+Dialogue: 1,0:00:25.52,0:00:26.35,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Heart loud.
+Dialogue: 0,0:00:26.76,0:00:27.83,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Nothing to hold.
+Dialogue: 1,0:00:26.76,0:00:27.83,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Nothing to hold.
+Dialogue: 0,0:00:28.07,0:00:29.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Wondering if it was enough.
+Dialogue: 1,0:00:28.07,0:00:29.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Wondering if it was enough.
+Dialogue: 0,0:00:30.73,0:00:31.49,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}It was.
+Dialogue: 1,0:00:30.73,0:00:31.49,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}{\1c&H6AC4E9&}It was.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:32.19,0:00:34.04,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Stop clawing at the air.
+Dialogue: 1,0:00:32.19,0:00:34.04,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Stop clawing at the air.
+Dialogue: 0,0:00:34.30,0:00:35.48,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You packed it.
+Dialogue: 1,0:00:34.30,0:00:35.48,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}You packed it.
+Dialogue: 0,0:00:35.90,0:00:37.08,Reel,,0,0,0,,{\pos(360,770)\fs104}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Now pull...
+Dialogue: 1,0:00:35.90,0:00:37.08,Reel,,0,0,0,,{\pos(360,770)\fs104}{\fad(60,60)\blur1.5}Now {\1c&H6AC4E9&}pull...{\1c&HEBF2F5&}
+Dialogue: 1,0:00:37.15,0:00:38.36,Reel,,0,0,0,,{\pos(360,770)\fad(180,60)\fs58\fsp14\blur1.5}FREE FALL

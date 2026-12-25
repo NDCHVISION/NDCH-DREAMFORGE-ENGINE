@@ -3,16 +3,16 @@
   "title": "SOUNDING",
   "engine_id": "NDCH_042_SOUNDING",
   "emoji": "🦇",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2027-01-05T11:00:00-06:00",
     "instagram": "2027-01-05T13:00:00-06:00",
     "tiktok": "2027-01-05T15:30:00-06:00",
     "linkedin": "2027-01-26T08:00:00-06:00",
     "facebook": "2027-02-04T11:00:00-06:00",
-    "x": "2027-01-05T13:00:00-06:00"
+    "x": "2027-01-05T15:00:00-06:00"
   },
-  "note": "SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.",
+  "note": "SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn and Facebook are NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.",
   "alt_text": "A boot strikes shallow water in the dark and a ring of gold light runs out from it. Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face and then her eyes, a warm light rises and dies. She stands small in a vast dark cavern, then her boot strikes shallow water and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, glowing bootprints mark the path behind her. One more step, and the camera rises as the whole cavern lights gold, and she walks toward a bright opening until the light takes the frame. It ends on the title SOUNDING.",
   "cover": {
     "vertical": "assets/covers/036_SOUNDING_vertical.png"
