@@ -181,5 +181,12 @@ The owner asked for it as good as it can be, so render 21 takes the free fixes f
 - [x] Clip 5: the close push-in is stronger (1.00 to 1.15, was 1.10), so the move reads; it still eases back to 1.00 before the loop frame.
 - Kept: "and broke his leg." finishing about 0.3 s over the hard cut into the march. The cut lands on the hoof impact and the word finishes over it (a J-cut); moving the cut past the word would need clip 3 to run longer than its 5.375 s preset, and the caption follows the voice by rule.
 - Kept: "What are you" at about 0.35 s. It is the voice's own phrasing and caption-sync passes; merging the cues would break the word timing law.
-- [ ] Render 21 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 21 (2026-12-25): express run 51702041673. Release gate PASS on all six checks (longest hold 3.71 s, caption-sync PASS), loop seam PASS (SSIM 0.91, best yet). Frames confirm the punch-in at 0:05.2 and the 1.15 push-in from 0:37.
+- [x] Gemini r21 (Neon, Roman account, chat "Reel Review Error", run twice in one chat): **7.8 and 7.6** (r20: 8). Within Gemini's run-to-run spread; two of its three majors are wrong on the frames:
+  - 0:02 to 0:07.5 "no cut or framing change": **rejected.** The 1.25 punch-in at 0:05.2 is on the frames; Gemini samples about 1 frame a second and missed it.
+  - 0:46.9 loop "brightness pop": **rejected.** The end card darkens before the last frame; the last frame is the bright opening shot (checked side by side) and the seam check passed at 0.91.
+  - 0:17 "maybe." missing: **rejected.** The caption is on screen from 0:17.46.
+  - 0:23 the war march arrives before "But war came" (0:25.7): **real, new.** Fixing it means moving the shot 3/4 boundary to about 25.6 s, which needs clip 3 slowed to about 0.7x and re-anchored narration; a structural change, not a pickup.
+  - Caption tails over cuts and the low-mid music under the voice at 0:24 to 0:35: minor, noted.
+- Verdict: render 21 is the best cut so far on the measurable checks. Releasable; the war-beat move is the one change left that could lift it.
 
