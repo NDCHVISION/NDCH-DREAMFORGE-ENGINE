@@ -43,7 +43,7 @@ writes to `output/`. Save the reply as `reviews/<SLUG>/plan-<stage>-round-<N>.md
 ```
 
 `plan_sha256` ties the pass to the version Gemini read (idea, person, lines, pictures, timing, transitions,
-directing, viewer). Change any of those later and the build stops: run the stage again, or, for a small fix Gemini
+directing, viewer, obstacle, turn moment, danger seen first). Change any of those later and the build stops: run the stage again, or, for a small fix Gemini
 asked for, add `"changed_since": "what changed and why it is safe"` to that stage. It does not cover the still
 images themselves, so a swapped still needs the board stage again.
 
