@@ -198,5 +198,10 @@ The owner's goal is the best version, so render 22 takes the one real structural
 - [x] Shot 3 (the stallion's fall) is used whole and slowed to fill its 8 s slot (`clip_source_seconds` 3: [0, 5.375], about 1.49x slow motion, under the 2.5x limit). "Bad luck. Maybe." now plays over the fall, not the army. Composition measure on the slowed clip: longest 2.2 s.
 - [x] Shot 4 re-cut from its own footage to fit the shorter 8 s slot and follow the lines: the torch column wide (2.6 s) under "But war came", the son watching the march go (3.5 s) under "sent to fight, and nine in ten never came back", then the farmer and son on the step under "The farmer's son, with his broken leg". Composition measure: longest 3.17 s.
 - [x] The march and torch sound beds start at 26 s, shortened by 3 s so they still end where they did.
-- [ ] Render 22 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 22 (2026-12-25): express run 51719044536. Release gate PASS (longest hold 3.42 s, voice-gap 1.46 s, caption-sync PASS), loop seam SSIM 0.91. Frames confirm the war march now cuts in on "But war came" (26.2 s) and "Bad luck. Maybe." plays over the slow-motion fall. Found on frames before Gemini: a 0.33 s flash of the seated pair at about 28.6 s, because shot 4's second piece started at 7.0 s, just before the source's own cut at 7.375 s.
+
+## Render 23 (2026-12-25): remove the flash frame
+
+- [x] Shot 4's son-and-march piece now starts at 7.42 s in the source, after its cut, so the flash of the pair is gone. Composition measure: 2.63, 3.5 and 2.5 s.
+- [ ] Render 23 (voice_only, presets only), release gate, then Gemini again.
 
