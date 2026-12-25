@@ -3,7 +3,7 @@
 Replaces the three.js version, which did not pass Gemini on Dec 23 (average 5.3). 53 shots, 5:23, 1080x1920, 24 fps.
 Rendered with Cycles on two CPU cores in the cloud workspace, not on the owner's PC (its memory is too small).
 
-**State: finished and self-checked. Not reviewed by Gemini. Not released.** Master (1 GB): sent to the owner in chat on Dec 25; not on a GitHub release yet.
+**State: finished and self-checked. Not reviewed by Gemini. Not released.** The owner got the upload file (11.6 Mbps) in chat on Dec 25. The 25 Mbps master (1 GB) is only in the cloud workspace that rendered it.
 
 | File | Does |
 | --- | --- |
