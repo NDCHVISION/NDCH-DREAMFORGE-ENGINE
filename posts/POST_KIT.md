@@ -258,11 +258,11 @@ The NVS Series: Cinematic Stoicism & Visual Philosophy
 **Facebook blurb**
 
 ```text
-Short films about the stories we inherit, the frames we copy, and the line that stays true when the room tilts.
+Short films for the nights you cut the engine and just sit there.
 
-Each film is one idea, set at one landmark, told in light and silence. No lecture. No applause. Watch it once, then ask what it was asking you.
+Each film takes a Stoic look at the things you keep turning over in your head.
 
-From NDCH.
+How much of today are you taking inside?
 ```
 
 **Cover image prompt**
