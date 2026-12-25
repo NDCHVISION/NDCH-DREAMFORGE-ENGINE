@@ -56,11 +56,10 @@ Rules not found. No link, no video, no mention of a channel.
 
 # Facebook groups (post as the NDCH page)
 
-Status: DRAFT, nothing joined or posted. Rules read on each group's own About page on Dec 24, 2026, signed in as the NDCH page. Member counts are from the same day.
+Status: joined nine of ten as the NDCH page on Dec 24, 2026. Nothing posted. AI Video Creators (group 5) is pending: it asks for an account on an outside website, so it was left there; use a spare if it isn't approved. Rules read on each group's own About page on Dec 24, 2026, signed in as the NDCH page. Member counts are from the same day.
 
 **How to run it**
 
-- Join all ten first. Some need an admin's approval.
 - Two groups a day at most, from Dec 29. Never the same text twice.
 - Upload the video file to the group. Don't share the page's post.
 - Comment on two other people's posts in the group before posting. Answer every reply.

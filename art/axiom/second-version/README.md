@@ -10,6 +10,6 @@ Rule 9 second version. No generation, no spend: original clips, original narrati
 - Four lines of the original narration, house captions, title inside the moving shot, the hall settles back into frame one for the loop.
 
 **Checks (Dec 23, 2026):** 1080x1920, 24 fps, H.264 about 20 Mbps, -14.3 LUFS, -1.8 dBTP. Release gate PASS (`render/release_gate.json`). Hook frames: moving.
-**Gemini review: NOT DONE.** The Gemini app has failed on every try (four by Dec 24: errors and one refusal; FRAMES failed the same evening). Not cleared for posting until it is reviewed or the owner waives it.
+**Gemini review: NOT DONE.** The Gemini app has failed on every try (four by Dec 24: errors and one refusal; FRAMES failed the same evening). The owner waived it for this reel on Dec 24, 2026.
 
 **Rebuild:** put the release `express-NDCH_029_AXIOM` stems and FINAL, plus `NDCH_029_AXIOM__unresolved-a-minor-1.mp3` (`suno-archive`), in `src/`; run `ffmpeg -i src/NDCH_029_AXIOM_FINAL.mp4 -ac 1 -ar 48000 src/vo.wav`, then `plate.py`, `sep.py`, `build.sh`. Needs opencv, cairocffi, scipy, soundfile, and the hub's Cormorant Garamond Bold installed.
