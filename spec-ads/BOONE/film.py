@@ -8,6 +8,7 @@ CUT=dict(s1=0,s2a=6.4,s2b=8.6,s2c=10.7,s3a=15.0,s3b=16.92,card=19.9)
 VO=dict(a1=1.05,a2=2.75,a3=4.35,b1=6.95,b2=9.05,b3=10.95,b4=13.05,c1=18.15)
 ALT=int(os.environ.get('BOONE_ALT') or 0)  # 1, 2: the alternate openings
 if ALT==3: VO={}; SIP=1.25
+elif ALT==4: VO={}
 elif ALT: VO={'x%d'%ALT:1.05}
 LIPS=json.load(open('vo/lips.json'))
 def K(t,*k):
@@ -41,7 +42,7 @@ class Film:
         t=i/FPS; R,D=s.R,s.D; i0=i
         for k,m in enumerate(s.boil): r=np.random.default_rng((i//2)*31+k); m.inputs['Location'].default_value=tuple(r.normal(0,.006,3))
         for o in R['puff']: o.scale=(0,0,0)
-        shot='sip' if ALT==3 else [k for k,v in CUT.items() if t>=v-1e-6][-1]
+        shot='sip' if ALT==3 else 'sip2' if ALT==4 else [k for k,v in CUT.items() if t>=v-1e-6][-1]
         jaw,wide=lips(t); j=dict(jaw=jaw,wide=wide,jawz=wob(i,1,.012)*jaw)
         dock.clock(D,4,40); swing=0; doorz=2.93; ca=dict(can=(.62,-.85,1.06),tilt=(0,0,0)); D['drum'].location=(.72,-.95,0); 
         for n in('stack','stackR','drum','can','cart','cab','rear'): s.show(D[{'can':'can'}.get(n,n)],n not in('cart','rear'))
@@ -82,6 +83,18 @@ class Film:
             q=(-dr).to_track_quat('Z','Y'); q=q@__import__('mathutils').Quaternion((0,0,1),SPIN); eu=q.to_euler(); c0=m+dr*.69; hp=c0+q@Vector((0,.17,.20)); ca['can']=tuple(c0); ca['tilt']=tuple(eu)
             st=dict(base,**{**j,'jaw':.16*up},handL=(tuple(hp),tuple(eu)),elbowL=(1,.1,-.6),head=hd,chest=(-.10*up,0,.05),lid=.50+.42*float(K(t,(.05,0),(.22,1),(.92,1),(1.08,0),(9,0))),brow=float(K(t,(0,-.2),(.25,-.95),(.9,-.95),(1.1,-.3),(9,-.3))),earL=.30*gl,earR=-.30*gl,breath=gl*2)
             char.pose(R,st); D['eye'].data.energy=30; s.camera((-.55,-6.6,2.0),(.36,-.5,2.03),74,(.1,-.8,2.0),2.6)
+        elif shot=='sip2': # the whole ad in one beat: bliss, the horn at 2.0, he looks straight at the driver, and drinks again anyway
+            s.show(D['stackR'],False); s.show(D['drum'],False); k=lambda *a: float(K(t,*a))
+            U=k((0,.35),(.22,1),(1.0,1),(1.5,.28),(2.75,.28),(3.17,.86),(3.75,.86),(4,.80)); B=k((0,.2),(.22,1),(1.0,1),(1.5,.16),(1.95,.22),(2.08,-.10),(2.75,-.06),(3.17,.26),(4,.26)); Y=k((0,.10),(.22,.39),(1.0,.39),(1.5,.24),(1.95,.27),(2.08,-.07),(2.75,-.07),(3.17,.14),(4,.12))
+            gl=max(0,1-abs(t-.50)/.14)+max(0,1-abs(t-3.50)/.14); R2=k((0,.06),(1.0,.14),(1.6,-.10),(1.95,-.13),(2.08,0),(2.75,.03),(3.17,.10),(4,.10)); drop=k((0,0),(1.05,0),(1.6,1),(1.97,1),(2.08,-.4),(2.3,0),(9,0))
+            hd=(.05-.34*B-.03*gl,R2,Y); C=dict(chest=(-.08*B+.05*drop,0,.05),hips=(0,0,-.045*drop),hd=0); C.pop('hd'); char.pose(R,dict(base,**j,**C,head=hd,handL=((.62,-.68,1.6),(0,0,0))))
+            m=R['head'].matrix_world@Vector((.09,-.80,-.27)); dr=Vector((.60,-.62,.10+.34*U)).normalized()
+            if U<1: m=m+Vector((.10,-.16,-.22))*(1-U)*1.15
+            q=(-dr).to_track_quat('Z','Y'); q=q@__import__('mathutils').Quaternion((0,0,1),SPIN); eu=q.to_euler(); c0=m+dr*.69; hp=c0+q@Vector((0,.17,.20)); ca['can']=tuple(c0); ca['tilt']=tuple(eu); hot=t>=2.0
+            lid=k((0,.5),(.2,.92),(1.99,.93)) if not hot else k((2.0,.12),(2.17,.14),(2.34,.40),(2.52,.40),(2.60,.92),(2.67,.92),(2.78,.44),(3.2,.52),(4,.52))
+            br=k((0,-.3),(.25,-.9),(1.0,-.7),(1.5,.55),(1.97,.65)) if not hot else k((2.0,.9),(2.15,.9),(2.36,-.65),(9,-.65)); up1=k((0,0),(2.75,0),(3.0,1.1),(9,1.1)); an=k((0,.10),(1.0,.05),(1.5,-.22),(1.98,-.22),(2.02,.0),(2.36,.26),(9,.22))
+            st=dict(base,**{**j,'jaw':.13*max(0,U-.6)/.4+.10*gl},**C,handL=(tuple(hp),tuple(eu)),elbowL=(1,.1,-.6),head=hd,lid=lid,browR=br,browL=br+up1,anger=an,squint=.25+.35*(hot and t>2.3),look=(-Y-.08 if hot else 0,.34*B if hot else 0),earL=.30*gl+.45*k((1.98,0),(2.02,1),(2.3,.2),(9,0)),earR=-.30*gl+.45*k((1.98,0),(2.02,1),(2.3,.2),(9,0)),breath=gl*2+1.6*k((1.05,0),(1.35,1),(1.95,0)))
+            char.pose(R,st); D['eye'].data.energy=30; s.camera((-.55,-6.6,2.0),(.36-.10*k((0,0),(4,1)),-.5,2.03),74+8*k((0,0),(4,1)),(.1,-.8,2.0),2.6)
         elif shot=='s2b':
             tt=t-8.6; ck=max(0,tt-.25); s.show(D['stackR'],False); g=K(tt,(0,0),(1.25,0),(1.55,1),(1.63,1),(2.1,1)) if i!=121 else .60; lift=float(K(tt,(1.62,0),(1.72,.03),(2.1,.62))); ca['can']=(.62,-.85,1.06+lift); ca['tilt']=(-.12*lift,0,.36)
             hz=1.23+lift; ff=np.array([1.12,-.20,1.35])*(1-g)+np.array([.62,-.68,hz])*g; st=dict(base,**j,handL=(tuple(ff),(-.12*lift,0,float(-.7*(1-g)))),chest=(.10,0,-.10),head=(.10,0,.10),look=(.1,.2),lid=.5)
