@@ -190,3 +190,13 @@ The owner asked for it as good as it can be, so render 21 takes the free fixes f
   - Caption tails over cuts and the low-mid music under the voice at 0:24 to 0:35: minor, noted.
 - Verdict: render 21 is the best cut so far on the measurable checks. Releasable; the war-beat move is the one change left that could lift it.
 
+## Render 22 (2026-12-25): the war arrives on its line
+
+The owner's goal is the best version, so render 22 takes the one real structural note from Gemini r21: the torch march came in at 23 s, about 2.7 s before "But war came", giving the next beat away.
+
+- [x] Shot 3/4 boundary moved from 23 to 26 s (boundaries are whole seconds), so the march cuts in as the resolution line starts; the narration is anchored, so "But war came" now begins on the cut.
+- [x] Shot 3 (the stallion's fall) is used whole and slowed to fill its 8 s slot (`clip_source_seconds` 3: [0, 5.375], about 1.49x slow motion, under the 2.5x limit). "Bad luck. Maybe." now plays over the fall, not the army. Composition measure on the slowed clip: longest 2.2 s.
+- [x] Shot 4 re-cut from its own footage to fit the shorter 8 s slot and follow the lines: the torch column wide (2.6 s) under "But war came", the son watching the march go (3.5 s) under "sent to fight, and nine in ten never came back", then the farmer and son on the step under "The farmer's son, with his broken leg". Composition measure: longest 3.17 s.
+- [x] The march and torch sound beds start at 26 s, shortened by 3 s so they still end where they did.
+- [ ] Render 22 (voice_only, presets only), release gate, then Gemini again.
+

@@ -1,7 +1,7 @@
 {
   "slug": "037_MAYBE",
   "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
-  "phase": "review",
+  "phase": "edit",
   "updated": "2026-12-23T08:07:42.753Z",
   "by": "Claude",
   "confirmed": [
@@ -40,6 +40,10 @@
     {
       "fact": "Render 21 passes the release gate (longest hold 3.71 s) and loop seam (SSIM 0.91); Gemini r21 7.8 and 7.6, within its spread of r20's 8; its punch-in, loop and missing-caption findings are wrong on the frames",
       "proof": "run 51702041673; Gemini chat 'Reel Review Error' (Roman account) 2026-12-25 UTC; docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Render 22 built: war march moved onto 'But war came' (boundary 23 to 26 s), stallion fall slowed to fill, shot 4 re-cut",
+      "proof": "branch maybe-r22; docs/maybe/PRODUCTION_PLAN.md render 22 section"
     }
   ],
   "rejected": [
@@ -73,7 +77,7 @@
     }
   ],
   "next": [
-    "Owner decides: post render 21, or a structural render 22 moving the war march to 'But war came' (clip 3 slowed to about 0.7x, boundary 23 to about 25.6, narration re-anchored)",
+    "Render 22: check the release gate (voice-gap, hold, caption-sync), loop seam and frames at 23 to 27 s, then Gemini; pick the best of renders 21 and 22 to post",
     "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
   ],
   "unverified": [],
