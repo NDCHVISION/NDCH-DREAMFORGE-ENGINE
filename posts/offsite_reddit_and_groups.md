@@ -13,7 +13,7 @@ Reported rules: over 10 seconds, no loops, one video a day, name and tool in the
 **Title:** AXIOM: when the whole room leans, standing straight looks wrong [Runway, Suno, ElevenLabs]
 **Video:** `art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4`
 **First comment:**
-> The plumb line never moves in this one. At 10 seconds the camera rolls and you find out the hall was what tilted. Clips made with AI tools, then cut and scored by hand and code. The longer film is on our channel: https://www.youtube.com/@ndchvision
+> The plumb line never moves in this one. At 10 seconds the camera rolls and you find out the hall was what tilted. Clips made with AI tools, then edited in code. The longer film is on our channel: https://www.youtube.com/@ndchvision
 
 ## Reddit 2: r/aivideos · FRAMES
 
@@ -56,16 +56,124 @@ Rules not found. No link, no video, no mention of a channel.
 
 # Facebook groups (post as the NDCH page)
 
-Only two groups found so far whose published rules allow this. Most motivation groups that showed their rules ban promotion.
+Status: DRAFT, nothing joined or posted. Rules read on each group's own About page on Dec 24, 2026, signed in as the NDCH page. Member counts are from the same day.
 
-## Made With AI (27 members, private)
+**How to run it**
 
-https://www.facebook.com/groups/2177517222649343 · Rules: show work any time, credit your tools; links to pages only in the Friday thread.
+- Join all ten first. Some need an admin's approval.
+- Two groups a day at most, from Dec 29. Never the same text twice.
+- Upload the video file to the group. Don't share the page's post.
+- Comment on two other people's posts in the group before posting. Answer every reply.
+- Check the rules again on the day. Stop in any group that removes a post.
+- Nothing goes out until the owner has approved the text and the reel.
 
-> A plumb line hangs in a hall. It starts to look crooked. Then the camera rolls, and you see it was the hall. 15 seconds, sound on. Clips from Runway, music from Suno, voice from ElevenLabs, edit in code.
+## Group 1: AI Filmmakers Hub (Gumvue Studio) · AXIOM · Tue Dec 29
 
-## Entrepreneurs Success Hub
+https://www.facebook.com/groups/gumvue · 175K, public
 
-https://www.facebook.com/groups/osghub · Rules: share what you're building, but answer questions and take part, don't drop and leave.
+Rules: Short films and cinematic scenes made with AI. Rules cover respect and privacy only.
 
-> Anyone here had someone copy what they built, and caught themselves watching the copy instead of building? We made a 15 second film about it. The part that got us: the longer you watch them, the harder it is to remember what you were looking at in the first place. What pulled you back to your own thing?
+> The brief was a plumb line that looks crooked and isn't.
+>
+> The hall is what leans. The camera rolls at 10 seconds, so you find out late. Did you catch it before the roll?
+
+## Group 2: Discipline & Mindset · AXIOM · Tue Dec 29
+
+https://www.facebook.com/groups/480870911111902 · 143K, public
+
+Rules: Messages about motivation, mindset and discipline. No posted ban on video.
+
+> When everyone around you leans, standing straight looks like the mistake.
+>
+> They'll tell you that you changed. Check the line first. Then check the room.
+
+## Group 3: AI Video (Runway, Veo, Kling and more) · FRAMES · Wed Dec 30
+
+https://www.facebook.com/groups/xkalibervideo · 135K, public
+
+Rules: Upload the video itself. Links and promotion go in the comments only. No ads, no nudity, nothing disturbing, no shared posts.
+
+> One man gets copied until you can't find the original. Keep your eyes on the first one and tell me the second you lose him.
+>
+> Sound on. 14 seconds.
+
+## Group 4: Mindset Motivation 💪 · FRAMES · Wed Dec 30
+
+https://www.facebook.com/groups/1914496026147238 · 13K, public
+
+Rules: Uplifting and motivating mindset posts only.
+
+> They can copy the coat, the walk, the words. They can't copy the years it took you to see it.
+>
+> Stop watching the copy. Go build the next thing. 💪
+
+## Group 5: AI Video Creators · AXIOM · Thu Dec 31
+
+https://www.facebook.com/groups/veoaivideo · 107K, private, Pages allowed
+
+Rules: Real effort only: no slideshows, no single-clip posts. English. Upload the video, no link-only posts.
+
+> Tried to make tilt carry a whole story with no dialogue on screen.
+>
+> The plumb line looks wrong for the first ten seconds. Then the camera rolls and the hall turns out to be the thing that leaned. AI clips, new edit. Where did you work it out?
+
+## Group 6: Motivational Videos · AXIOM · Thu Dec 31
+
+https://www.facebook.com/groups/2901455436807243 · 8.8K, public
+
+Rules: Motivational video that helps people reach a goal. One rule, about privacy.
+
+> Some seasons the floor tilts and you start to think it's you.
+>
+> It might not be. Same line. Different room. What have you held onto while everything around you shifted?
+
+## Group 7: AI Filmmakers & Creators (ShowCrew) · FRAMES · Fri Jan 1
+
+https://www.facebook.com/groups/aicontentcreatorscommunity · 52K, public
+
+Rules: English. At most 3 posts a day. Links in comments only. Wants posts that teach or start a discussion.
+
+> One thing that helped us make 14 seconds feel like a story: change something on the word that names it.
+>
+> When the voice says color, the copy takes his color. Same for weight, same for angle. The eye follows without being told where to look. How do you time picture to voice?
+
+## Group 8: The Art of AI Filmmaking · AXIOM · Fri Jan 1
+
+https://www.facebook.com/groups/552641937595740 · 7.6K, public
+
+Rules: Self-promotion welcome if you don't spam, help others and give feedback. Upload directly.
+
+> We went back to an older reel and recut it from the original clips. Same idea, new edit.
+>
+> This one holds the answer until 10 seconds. I'd like to hear where it drags for you, and I'll give notes on yours in return.
+
+## Group 9: AI Short Film and music · FRAMES · Sat Jan 2
+
+https://www.facebook.com/groups/aishortstories · 8.1K, public
+
+Rules: Film and short video only. English. No link-only posts.
+
+> FRAMES. A short film about being imitated.
+>
+> 14 seconds. Watch it once for the picture, then once with your eyes closed.
+
+## Group 10: Motivational videos (New York) · FRAMES · Sat Jan 2
+
+https://www.facebook.com/groups/695982537179457 · 11K, public
+
+Rules: Kindness, no hate speech, respect privacy.
+
+> The view was never blocked. You were looking at it through someone else's opinion of you.
+>
+> Take that off and look again. Same life. What do you see first?
+
+## Spares
+
+- Made With AI (27 members, https://www.facebook.com/groups/2177517222649343): credit your tools; page links only in the Friday thread.
+- Entrepreneurs Success Hub (https://www.facebook.com/groups/osghub): share what you build, but take part.
+
+## Left out on purpose
+
+- Follow-for-follow and "engagement" groups. Those followers don't watch, and a page nobody watches gets shown less.
+- Discipline Over Motivation, FOCUS, and AI Media & Filmmaking Community: their rules ban self-promotion.
+- Groups with hundreds of posts a day and no rules. A post there is gone in minutes.
