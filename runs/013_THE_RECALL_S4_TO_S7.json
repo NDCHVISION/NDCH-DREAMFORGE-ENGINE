@@ -20,6 +20,11 @@
     {
       "fact": "v4 cuts (S4 v4, S5-S7 v2): every slide a Blender 3D shot, 14 free Wan clips on action beats; S4 60.3 s -14.5 LUFS, S5 75.9 s -14.5, S6 61.6 s -14.2, S7 70.7 s -14.4",
       "proof": "art/recall-reel-v3/blender_shot.py, process_clips.py, jobs_all.json; free-gen release free-recall-s4-s7-motion; delivered to owner Dec 24, 2026"
+    },
+    {
+      "fact": "S7 v4: Blender 'water' fx (masked 4D-noise ripple and glint on open-water bands only) on S7 cold open, I, IV, V, VII; owner had flagged S7 as having no motion. 72.6 s, -14.3 LUFS.",
+      "proof": "art/recall-reel-v3/blender_shot.py, jobs_water_s7.json",
+      "date": "2026-12-24"
     }
   ],
   "rejected": [
@@ -40,7 +45,8 @@
     "S6 IX and S7 clips when the free quota resets (retry scheduled)",
     "Gemini review of the v4 cuts",
     "S4 slide IX cloak fix (ChatGPT re-make)",
-    "Owner: release decisions; nothing posted"
+    "Owner: release decisions; nothing posted",
+    "Collect s7_t09w/t10w water renders from the PC and re-cut S7; free clips for S6 IX and S7 after the HF quota resets (scheduled 8:45 PM CT Dec 24)."
   ],
   "unverified": [
     "Narration naturalness by ear (only speech-to-text checked)",
