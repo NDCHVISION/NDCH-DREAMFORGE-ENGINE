@@ -10,15 +10,16 @@
   },
   "schedule": {
     "youtube": "2026-12-28T07:00:00-06:00",
-    "instagram": "2026-12-28T07:00:00-06:00",
-    "tiktok": "2026-12-28T07:00:00-06:00",
-    "facebook": "2026-12-28T07:00:00-06:00"
+    "instagram": "2026-12-28T07:15:00-06:00",
+    "tiktok": "2026-12-28T07:15:00-06:00",
+    "facebook": "2026-12-28T07:15:00-06:00",
+    "x": "2026-12-28T07:15:00-06:00"
   },
-  "note": "Not released. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. 3:14: a 14 s trim gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I WAKE UP|WITH PURPOSE. Calendar: freq/CALENDAR.md.",
-  "alt_text": "A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, NDCH FREQ 006. The picture pushes in slowly and the gold breathes brighter while one line repeats: I wake up with purpose and finish with pride.",
+  "note": "Not released. Final render was running on the owner's PC on Dec 24; no finished file is in the hub yet. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap \"search NDCH FREQ 006\" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the older marble ones; large-text covers in the FREQ 005 affirmations style are still to make. Calendar: freq/CALENDAR.md.",
+  "alt_text": "An animated runner, drawn as a black silhouette edged in gold, wakes before dawn, runs the streets of Athens under the lit Acropolis and trains through the day in the marble Panathenaic Stadium. The stadium folds into a gold kaleidoscope, then he sprints across the finish line at night. The caption repeats: I wake up with purpose and finish with pride.",
   "location": {
     "name": "Panathenaic Stadium",
-    "why": "The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. First Monday of the year.",
+    "why": "The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. Last Monday of the year.",
     "search": [
       "Kallimarmaro",
       "Panathenaic Stadium, Athens",
@@ -32,17 +33,22 @@
       "pinned_comment": "Headphones on. What will you finish this week that you'll be proud of? 🌅"
     },
     "instagram": {
-      "caption": "Today's frequency: I wake up with purpose and finish with pride.\n\nStart the day on purpose. End it proud of what you did.\n\n🎧 Headphones on. Say it back.\n\nNDCH FREQ · 006\nBest with headphones: a 16 Hz binaural beat, one tone in each ear.\n\n#NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations",
+      "caption": "Today's frequency: I wake up with purpose and finish with pride.\n\nStart the day on purpose. End it proud of what you did.\n\n🎧 Headphones on. Say it back.\n\nThis is the short cut. The full track is on YouTube: search NDCH FREQ 006.\n\nNDCH FREQ · 006\nBest with headphones: a 16 Hz binaural beat, one tone in each ear.\n\n#NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations",
       "first_comment": "What will you finish this week that you'll be proud of? Say it here. 🌅"
     },
     "tiktok": {
-      "caption": "FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE\n\nToday's frequency: I wake up with purpose and finish with pride.\nHeadphones on. Say it back. 🎧\n\n#NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations",
+      "caption": "FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE\n\nToday's frequency: I wake up with purpose and finish with pride. Full track on YouTube: search NDCH FREQ 006.\nHeadphones on. Say it back. 🎧\n\n#NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations",
       "first_comment": "Headphones on for this one. What will you finish this week that you'll be proud of? 🌅"
     },
     "facebook": {
       "title": "I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE · NDCH FREQ 006",
-      "description": "Today's frequency: I wake up with purpose and finish with pride.\n\nStart the day on purpose. End it proud of what you did.\n\n🎧 Headphones on. Say it back.\n\nSet over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.\n\n#NDCH #NDCHFREQ #NewYear",
+      "description": "Today's frequency: I wake up with purpose and finish with pride.\n\nStart the day on purpose. End it proud of what you did.\n\n🎧 Headphones on. Say it back.\n\nThis is most of the track. Finish it on YouTube: search NDCH FREQ 006.\n\nSet over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.\n\nMixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.\n\n#NDCH #NDCHFREQ #NewYear",
       "first_comment": "What will you finish this week that you'll be proud of? Say it here. 🌅"
+    },
+    "x": {
+      "text": "I wake up with purpose and finish with pride. 🌅\n\nStart the day on purpose. End it proud of what you did.\n\nNDCH FREQ 006. Headphones on: 16 Hz binaural. Full track on YouTube: search NDCH FREQ 006.\n\n#NDCH #NDCHFREQ #affirmations",
+      "video": "short (60 s or less; X allows up to 2:20 without Premium)",
+      "first_reply": "What will you finish this week that you'll be proud of? 🌅"
     }
   },
   "binaural": {

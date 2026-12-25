@@ -36,7 +36,7 @@ Each post kit has the copy for every platform, the location tag with search fall
 - **003 I TRUST MY JUDGMENT AND MY INSTINCTS:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I TRUST MY|JUDGMENT`.
 - **004 I TAKE CARE OF MYSELF:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I TAKE CARE|OF MYSELF`.
 - **005 I PRIORITIZE MYSELF:** 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Cover lines `I PRIORITIZE|MYSELF`.
-- **006 I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE:** 3:14: a 14 s trim gives one cut for every platform. Cover lines `I WAKE UP|WITH PURPOSE`.
+- **006 I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE:** Instagram, TikTok and X get the Short (60 s or less, opens on the sung hook, loops); YouTube gets the full song and its Short; Facebook gets the cut3m. Prompt: `freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md`. Cover lines `I WAKE UP|WITH PURPOSE`.
 - **007 I FOLLOW THROUGH ON WHAT I COMMIT TO:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I FOLLOW|THROUGH`.
 - **008 MY VOICE MATTERS:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `MY VOICE|MATTERS`.
 - **009 CONNECT WITH EASE:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `CONNECT|WITH EASE`.
