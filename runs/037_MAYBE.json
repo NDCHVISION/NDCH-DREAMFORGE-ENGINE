@@ -1,7 +1,7 @@
 {
   "slug": "037_MAYBE",
   "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
-  "phase": "review",
+  "phase": "edit",
   "updated": "2026-12-23T08:07:42.753Z",
   "by": "Claude",
   "confirmed": [
@@ -32,6 +32,10 @@
     {
       "fact": "Render 20 passes the release gate (longest hold 3.71 s, caption-sync PASS) and loop seam (SSIM 0.87); Gemini r20 8/10, gate morph and 0:23 dissolve no longer flagged",
       "proof": "express-reel run 51448565874; Gemini chat 'Reel Review Report' (Roman account) 2026-12-24 UTC; triage in docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Owner chose to push for the best version rather than post render 20 (2026-12-24)",
+      "proof": "owner message in chat, 2026-12-24 19:07 CT"
     }
   ],
   "rejected": [
@@ -58,14 +62,16 @@
     {
       "idea": "Gemini r20 loop jump and audio cut-off at 0:46.8",
       "why": "last frame and frame 0 show the same horse pose; seamless loop mode has no fade-out by design and the seam check passed"
+    },
+    {
+      "idea": "Move the shot 3/4 cut past 'leg' or merge the 'What are you' cue (Gemini r20 caption notes)",
+      "why": "clip 3 preset is 5.375 s and cannot fill a later cut; captions follow the voice by rule and caption-sync passes"
     }
   ],
   "next": [
-    "Owner decides: post render 20 at 8/10, or a free render 21 (road-shot punch-in split, stronger close push-in to 1.15, trim the 0:23 caption tail)",
+    "Render 21 (branch maybe-r21): check the release gate, loop seam and frames, then Gemini again; aim 9",
     "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
   ],
-  "unverified": [
-    "Whether the owner wants render 21 or to post render 20"
-  ],
+  "unverified": [],
   "actions": []
 }

@@ -172,3 +172,14 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - The assembler flags a 4.8% stretch. That is a correction, not a distortion: ChatGPT returned the 9:16 cover at 916x1717, too narrow, and the template restores it.
 - [x] Post kit `posts/reels/037_MAYBE.json`, all five platforms. Location: Vasa Museum, the ship that survives because she sank.
 - [ ] Schedule after 036 SOUNDING. Slots held 2026-12-22: YouTube, Instagram and TikTok Fri Jan 8, LinkedIn Feb 2, Facebook Feb 11.
+
+## Render 21 (2026-12-24): push for a 9
+
+The owner asked for it as good as it can be, so render 21 takes the free fixes from Gemini r20.
+
+- [x] Clip 1: hard punch-in to 1.25 on the horse at 0:05.2, the moment "The farmer said:" starts, drifting to 1.32 into the dissolve. That splits the 0:02 to 0:07.5 road shot on a line change. Gate composition measure on the new clip: longest 2.21 s.
+- [x] Clip 5: the close push-in is stronger (1.00 to 1.15, was 1.10), so the move reads; it still eases back to 1.00 before the loop frame.
+- Kept: "and broke his leg." finishing about 0.3 s over the hard cut into the march. The cut lands on the hoof impact and the word finishes over it (a J-cut); moving the cut past the word would need clip 3 to run longer than its 5.375 s preset, and the caption follows the voice by rule.
+- Kept: "What are you" at about 0.35 s. It is the voice's own phrasing and caption-sync passes; merging the cues would break the word timing law.
+- [ ] Render 21 (voice_only, presets only), release gate, then Gemini again.
+
