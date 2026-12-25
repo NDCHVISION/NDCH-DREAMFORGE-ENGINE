@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 21 (2026-12-24): free pickups from Gemini r20: punch-in on the road shot on 'The farmer said:' (0:05.2), stronger close push-in (to 1.15); voice_only=1, no Runway
+render note: 037 MAYBE render 22 (2026-12-25): the war march now arrives on "But war came" (shot 3/4 boundary 23 to 26 s, the stallion's fall slowed to fill, clip 4 re-ordered wide, son and march, the pair); voice_only=1, no Runway
