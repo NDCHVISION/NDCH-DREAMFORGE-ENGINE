@@ -107,21 +107,20 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 1:00 PM CT | X | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
-| Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | scheduled |
 | Tue, Dec 29, 11:00 AM CT | YouTube | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | Instagram | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | TikTok | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | Facebook | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | X | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
-| Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
-| Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
-| Thu, Dec 31, 1:00 PM CT | X | 035 · BACKWASH | draft |
-| Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
+| Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | scheduled |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
@@ -143,15 +142,16 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 5, 7:00 AM CT | Facebook | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | TikTok | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
-| Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
-| Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
-| Tue, Jan 5, 1:00 PM CT | X | 036 · SOUNDING | draft |
-| Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | draft |
+| Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 3:00 PM CT | X | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | scheduled |
 | Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
+| Thu, Jan 7, 11:00 AM CT | X | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
@@ -171,12 +171,13 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 12, 7:00 AM CT | Instagram | ARTIFACT 017 · PULLED BACK | draft |
 | Tue, Jan 12, 7:00 AM CT | Facebook | ARTIFACT 017 · PULLED BACK | draft |
 | Tue, Jan 12, 7:00 AM CT | TikTok | ARTIFACT 017 · PULLED BACK | draft |
-| Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
+| Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | scheduled |
 | Wed, Jan 13, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
+| Thu, Jan 14, 11:00 AM CT | X | 033 · HEARTWOOD | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -189,8 +190,8 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | draft |
-| Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | draft |
+| Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | scheduled |
+| Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | scheduled |
 | Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Jan 22, 11:00 AM CT | Instagram | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Jan 22, 11:00 AM CT | TikTok | ARTIFACT 019 · FIRST ONE | draft |
@@ -201,8 +202,8 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 25, 7:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | Facebook | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | X | ARTIFACT 025 · HAUL THE SUN | draft |
-| Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | draft |
-| Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | draft |
+| Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | scheduled |
+| Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | scheduled |
 | Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 021 · OUT OF STEP | draft |
 | Fri, Jan 29, 11:00 AM CT | Instagram | ARTIFACT 021 · OUT OF STEP | draft |
 | Fri, Jan 29, 11:00 AM CT | TikTok | ARTIFACT 021 · OUT OF STEP | draft |
@@ -214,7 +215,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Feb 1, 7:00 AM CT | Facebook | ARTIFACT 028 · EIGHT PEDALS | draft |
 | Mon, Feb 1, 7:00 AM CT | X | ARTIFACT 028 · EIGHT PEDALS | draft |
 | Tue, Feb 2, 8:00 AM CT | LinkedIn | 037 · MAYBE | draft |
-| Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | draft |
+| Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | scheduled |
 | Fri, Feb 5, 11:00 AM CT | YouTube | ARTIFACT 027 · DEAD ENDS | draft |
 | Fri, Feb 5, 11:00 AM CT | Instagram | ARTIFACT 027 · DEAD ENDS | draft |
 | Fri, Feb 5, 11:00 AM CT | TikTok | ARTIFACT 027 · DEAD ENDS | draft |
@@ -296,9 +297,9 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
-| 034 | [ANECHOIC](#034--anechoic) | draft | Mon, Dec 28, 11:00 AM CT | Meteora |
-| 035 | [BACKWASH](#035--backwash) | draft | Thu, Dec 31, 11:00 AM CT | Fastnet Rock Lighthouse |
-| 036 | [SOUNDING](#036--sounding) | draft | Tue, Jan 5, 11:00 AM CT | Hang Son Doong |
+| 034 | [ANECHOIC](#034--anechoic) | scheduled | Mon, Dec 28, 11:00 AM CT | Meteora |
+| 035 | [BACKWASH](#035--backwash) | scheduled | Thu, Dec 31, 11:00 AM CT | Fastnet Rock Lighthouse |
+| 036 | [SOUNDING](#036--sounding) | scheduled | Tue, Jan 5, 11:00 AM CT | Hang Son Doong |
 | 037 | [MAYBE](#037--maybe) | draft | Fri, Jan 8, 11:00 AM CT | Vasa Museum |
 
 ## 021 · FAITH
@@ -1917,9 +1918,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
+Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · Facebook: Thu, Jan 7, 11:00 AM CT · X: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
+Note: UPDATE Dec 24, 2026: re-cut v2 (38.6 s, owner approved, scripts in reels/express/recuts/032_FREE_FALL) replaces the old cut for what is still to come: Facebook Thu Jan 7, 11:00 AM CT and X (@ndch_vision) Thu Jan 7, 11:00 AM CT, both queued. LinkedIn was never booked (page and personal lists both checked) and the owner chose to skip it. Older record: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
 
 Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
@@ -2057,9 +2058,9 @@ A man with deep brown skin falls through a dusk sky, wind tearing at his face. T
 
 ## 033 · HEARTWOOD
 
-Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT
+Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT · X: Thu, Jan 14, 11:00 AM CT
 
-Note: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
+Note: UPDATE Dec 24, 2026: X moved from Dec 27 to Thu Jan 14, 11:00 AM CT, still the OLD video; a re-cut is planned after Dec 26, swap it in before then. The Facebook Jan 14 slot is NOT queued yet. Older record: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
 
 Covers: `assets/covers/033_HEARTWOOD_vertical.png`
 
@@ -2197,9 +2198,9 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 ## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 1:00 PM CT
+Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2351,9 +2352,9 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 ## 035 · BACKWASH
 
-Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 1:00 PM CT
+Status: scheduled · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 3:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2511,9 +2512,9 @@ A man in his forties with warm brown skin and a grey-flecked beard faces us, ste
 
 ## 036 · SOUNDING
 
-Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 1:00 PM CT
+Status: scheduled · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 3:00 PM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn and Facebook are NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Covers: `assets/covers/036_SOUNDING_vertical.png`
 
