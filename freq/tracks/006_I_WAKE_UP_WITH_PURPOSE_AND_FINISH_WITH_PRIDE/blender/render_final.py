@@ -1,15 +1,22 @@
 # FREQ 006 final render. One job = one shot in one shape. Resumable: finished shots are skipped, half-done shots continue.
 import bpy,os,sys,time,math,shutil,glob
-HERE=os.path.dirname(os.path.abspath(__file__)); J=int(sys.argv[sys.argv.index('--')+1]); T=os.environ.get('TINY'); SPP=2 if T else 10; FPS=24
+HERE=os.path.dirname(os.path.abspath(__file__)); J=int(sys.argv[sys.argv.index('--')+1]); T=os.environ.get('TINY'); FPS=24
 os.environ['GLB']=os.path.join(HERE,'glb'); os.environ['FMT']='JPEG'
 OUT=os.path.join(HERE,'shots'); os.makedirs(OUT,exist_ok=True); LOG=os.path.join(HERE,'render_log.txt')
 def log(m):
     m=time.strftime('%b %d %H:%M:%S ')+m; print(m,flush=True); open(LOG,'a').write(m+'\n')
+BEAT=[time.time()]; LIMIT=float(os.environ.get('LIMIT','600'))
+def watch():  # a sleep can leave the graphics driver hung: quit, and START_RENDER.bat comes back to this shot
+    while True:
+        time.sleep(5)
+        if time.time()-BEAT[0]>LIMIT:
+            log(f'job {J+1}: no new frame for {LIMIT/60:.0f} minutes (sleep or a hang), restarting it'); os._exit(3)
 def main():
+    import threading; threading.Thread(target=watch,daemon=True).start()
     g={'__file__':os.path.join(HERE,'film.py'),'__name__':'film'}; sys.argv=['film.py']; exec(compile(open(os.path.join(HERE,'film.py')).read().split("if __name__=='__main__'")[0],'film.py','exec'),g)
     SH=g['SH']; jobs=[(sh,s) for sh in('vertical','wide') for s in SH]
     if J>=len(jobs): return
-    shape,s=jobs[J]; W,H=(1080,1920) if shape=='vertical' else (1920,1080)
+    shape,s=jobs[J]; SPP=2 if T else 10 if shape=='vertical' else 6; W,H=(1080,1920) if shape=='vertical' else (1920,1080)
     if T: W,H=W//10//2*2,H//10//2*2
     ks=list(range(math.ceil(s['a']*FPS-1e-6),math.ceil(s['b']*FPS-1e-6)))
     if T: ks=ks[:3]
@@ -32,11 +39,12 @@ def main():
     for o in far: o.hide_render=not see
     todo=[k for k in ks if not(os.path.exists(P(k)) and os.path.getsize(P(k))>2000)]; t0=time.time(); log(f"job {J+1}/{len(jobs)} {shape} {s['n']}: {len(todo)} of {len(ks)} frames to go")
     for i,k in enumerate(todo):
-        while shutil.disk_usage(HERE).free<1.0e9: log('PAUSED: less than 1 GB free on this drive. Free some space and it carries on by itself.'); time.sleep(60)
+        while shutil.disk_usage(HERE).free<1.0e9: log('PAUSED: less than 1 GB free on this drive. Free some space and it carries on by itself.'); BEAT[0]=time.time(); time.sleep(60)
         t=k/FPS
         if g['RING']: g['RING'].hide_render=True
-        done=g['blur'](s['fn'],t,(t-s['a'])/d,1/FPS/d,1/FPS); tmp=os.path.join(fd,'_tmp.jpg'); w.render(tmp,W,H,SPP,s['ev']); done(); os.replace(tmp,P(k))
+        done=g['blur'](s['fn'],t,(t-s['a'])/d,1/FPS/d,1/FPS); tmp=os.path.join(fd,'_tmp.jpg'); w.render(tmp,W,H,SPP,s['ev']); done(); os.replace(tmp,P(k)); BEAT[0]=time.time()
         if i%24==23: log(f"   {i+1}/{len(todo)} frames, {(time.time()-t0)/(i+1):.1f}s each")
+    BEAT[0]=time.time()
     # pack the shot, check the count, then drop its frames
     sc=bpy.data.scenes.new('pack'); r=sc.render; r.resolution_x,r.resolution_y=W,H; r.resolution_percentage=100; r.fps=FPS; sc.frame_start=1; sc.frame_end=len(ks); sc.view_settings.view_transform='Standard'
     se=sc.sequence_editor_create(); st=(se.strips if hasattr(se,'strips') else se.sequences).new_image('s',P(ks[0]),1,1)

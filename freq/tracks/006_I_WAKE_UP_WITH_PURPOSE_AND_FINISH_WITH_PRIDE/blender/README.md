@@ -34,3 +34,5 @@ Still open: captions checked by ear, 16:9 framing, final render, QC gate, Gemini
 ## Final render (Dec 23)
 
 Timed on the owner's PC with blur and fabric, 6 samples: 9 to 15 s a frame (`time_result.txt`). `START_RENDER.bat` runs `render_final.py` for 96 jobs (48 shots, vertical then wide) at 10 samples, about 36 hours. It resumes, keeps the PC awake, pauses under 1 GB free, and packs each finished shot to an MP4 in `shots/` before deleting that shot's frames. The kaleidoscope (1:54 to 2:10) is made in the edit.
+
+Dec 25: the PC slept twice (2:08 to 10 AM both nights) and the render hung after waking. `render_final.py` now quits a job with no new frame for 10 minutes and `RESTART_RENDER.bat` comes back to it. Widescreen lowered from 10 to 6 samples to protect the Dec 28 release.
