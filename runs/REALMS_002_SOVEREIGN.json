@@ -1,8 +1,8 @@
 {
   "slug": "REALMS_002_SOVEREIGN",
-  "goal": "Replace the four flawed YouTube uploads of REALMS 002 with a corrected render that passes Gemini",
-  "phase": "scheduled",
-  "updated": "2026-12-23T21:01:59.641Z",
+  "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
+  "phase": "review",
+  "updated": "2026-12-25T12:30:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -20,6 +20,14 @@
     {
       "fact": "Render of the fixed scene finished Dec 23, 4:57 PM CT: 7752 frames, 323.04 s; stills across the film show every fix",
       "proof": "PC: REALMS_RELEASES/002_SOVEREIGN; SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "Gemini round 2 on the corrected three.js render (the one scheduled on YouTube): not passed, average 5.3 over eight clips",
+      "proof": "Gemini app, Dec 23 evening; main faults: stiff keeper, looped head turns, long holds, bar across his face near 4:02, continuity jump near 0:50"
+    },
+    {
+      "fact": "The film was rebuilt in Blender: 7752 frames, 323.0 s, 1080x1920, H.264 25 Mbps, -14.0 LUFS, peak -1.6 dBFS; no frozen frames, odd/even shimmer 1.7 % or less",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/blender/README.md; qa.py on the finished file, Dec 25"
     }
   ],
   "rejected": [
@@ -30,15 +38,22 @@
     {
       "idea": "Sending Gemini clips of 1:48 or longer in the app",
       "why": "It accepted them and never answered; 41 s clips work"
+    },
+    {
+      "idea": "Rendering Blender on the owner's PC",
+      "why": "16 GB with a shared-memory GPU: EEVEE and Cycles both ran it out of memory"
     }
   ],
   "next": [
-    "Gemini round 2 on the eight 41 s clips; if not passed by Dec 29, set the uploads back to private",
-    "Dec 30 after 7:00 AM CT: pinned comment, and Related video on the Short, cut3m and hook (YouTube only offers public videos)",
+    "Owner: watch the Blender film; keep Dec 30 or move it",
+    "Gemini review of the Blender film (free app route, 41 s clips under 3.8 MB)",
+    "The four scheduled uploads are the three.js version that did not pass: replace them or set them private by Dec 29",
+    "If approved: new cuts (full, Short, cut3m, hook), covers with the logo, then Instagram, TikTok, Facebook and X",
     "003: check for the see-through wall fault, then upload for Jan 6"
   ],
   "unverified": [
-    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall"
+    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
+    "The Blender film has not been watched with sound in real time by anyone; it was checked by frames, strips and measurements"
   ],
   "actions": [
     {
