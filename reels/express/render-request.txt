@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 22 (2026-12-25): the war march now arrives on "But war came" (shot 3/4 boundary 23 to 26 s, the stallion's fall slowed to fill, clip 4 re-ordered wide, son and march, the pair); voice_only=1, no Runway
+render note: 037 MAYBE render 23 (2026-12-25): render 22 plus a fix for a 0.33 s flash of the seated pair at 28.6 s (shot 4 piece now starts after the source cut); voice_only=1, no Runway

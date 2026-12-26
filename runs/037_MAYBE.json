@@ -44,6 +44,10 @@
     {
       "fact": "Render 22 built: war march moved onto 'But war came' (boundary 23 to 26 s), stallion fall slowed to fill, shot 4 re-cut",
       "proof": "branch maybe-r22; docs/maybe/PRODUCTION_PLAN.md render 22 section"
+    },
+    {
+      "fact": "Render 22 passes the release gate (hold 3.42 s, voice-gap 1.46 s) and loop seam 0.91; the war march lands on 'But war came' (26.2 s); a 0.33 s flash frame at 28.6 s found on frames",
+      "proof": "run 51719044536; frames 22 to 30 s"
     }
   ],
   "rejected": [
@@ -77,7 +81,7 @@
     }
   ],
   "next": [
-    "Render 22: check the release gate (voice-gap, hold, caption-sync), loop seam and frames at 23 to 27 s, then Gemini; pick the best of renders 21 and 22 to post",
+    "Render 23 (flash fixed): check the gate and frames at 26 to 32 s, then Gemini; pick the best of renders 21 and 23 to post",
     "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
   ],
   "unverified": [],
