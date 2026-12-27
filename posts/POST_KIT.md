@@ -2235,7 +2235,7 @@ ANECHOIC · 034 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Instagram
@@ -2259,7 +2259,7 @@ ANECHOIC · 034 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### TikTok
@@ -2277,7 +2277,7 @@ Isolation isn't the absence of people. It's the presence of you.
 **First comment (pin it)**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Facebook
@@ -2301,7 +2301,7 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 **First comment**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### LinkedIn
@@ -2341,7 +2341,7 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 **First reply**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Alt text
@@ -2391,7 +2391,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-When did you last hold a position the whole room was against?
+Who turned on you, then needed your help?
 ```
 
 ### Instagram
@@ -2417,7 +2417,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-When did you last hold a position the whole room was against?
+Who turned on you, then needed your help?
 ```
 
 ### TikTok
@@ -2435,7 +2435,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First comment (pin it)**
 
 ```text
-When did you last hold a position the whole room was against?
+Who turned on you, then needed your help?
 ```
 
 ### Facebook
@@ -2461,7 +2461,7 @@ Push hard against what holds, and the force comes home.
 **First comment**
 
 ```text
-When did you last hold a position the whole room was against?
+Who turned on you, then needed your help?
 ```
 
 ### LinkedIn
@@ -2501,7 +2501,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First reply**
 
 ```text
-When did you last hold a position the whole room was against?
+Who turned on you, then needed your help?
 ```
 
 ### Alt text
@@ -2551,7 +2551,7 @@ SOUNDING · 036 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Instagram
@@ -2577,7 +2577,7 @@ SOUNDING · 036 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### TikTok
@@ -2595,7 +2595,7 @@ The map draws itself behind the one who moves.
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Facebook
@@ -2621,7 +2621,7 @@ The map draws itself behind the one who moves.
 **First comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### LinkedIn
@@ -2661,7 +2661,7 @@ The map draws itself behind the one who moves.
 **First reply**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Alt text
@@ -2711,7 +2711,7 @@ MAYBE · 037 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Instagram
@@ -2737,7 +2737,7 @@ MAYBE · 037 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### TikTok
@@ -2755,7 +2755,7 @@ Don't name it yet. The story isn't done.
 **First comment (pin it)**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Facebook
@@ -2781,7 +2781,7 @@ Then war came for every son who could walk.
 **First comment**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### LinkedIn
@@ -2821,7 +2821,7 @@ Then war came for every son who could walk.
 **First reply**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Alt text
@@ -6321,7 +6321,7 @@ Hold your note.
 **Pinned comment**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Instagram
@@ -6341,7 +6341,7 @@ Sound on. The ring is a real fork.
 **First comment (pin it)**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### TikTok
@@ -6357,7 +6357,7 @@ You were never silent. You were waiting to be struck. Sound on, the ring is a re
 **First comment (pin it)**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Facebook
@@ -6383,7 +6383,7 @@ Sound on.
 **First comment**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### X
@@ -6401,7 +6401,7 @@ Sound on. The ring is a real tuning fork.
 **First reply**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Alt text
@@ -6557,7 +6557,7 @@ NDCH MOTICLIPS 003 | PULLED BACK
 **Pinned comment**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Instagram
@@ -6577,7 +6577,7 @@ Sound on. No arrow ever flew without going backward first.
 **First comment (pin it)**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### TikTok
@@ -6593,7 +6593,7 @@ It Only Looked Like Retreat. Sound on. No arrow ever flew without going backward
 **First comment (pin it)**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Facebook
@@ -6617,7 +6617,7 @@ Sound on. No arrow ever flew without going backward first.
 **First comment**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### X
@@ -6637,7 +6637,7 @@ Sound on. No arrow ever flew without going backward first.
 **First reply**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Alt text
@@ -6758,7 +6758,7 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
+Note: First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
@@ -6793,7 +6793,7 @@ NDCH MOTICLIPS 002 | GOLD IN THE CRACKS
 **Pinned comment**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Instagram
@@ -6813,7 +6813,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First comment (pin it)**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### TikTok
@@ -6829,7 +6829,7 @@ Where You Broke Is Where the Gold Goes. Sound on. The break is not the part you 
 **First comment (pin it)**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Facebook
@@ -6853,7 +6853,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First comment**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### X
@@ -6873,7 +6873,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First reply**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Alt text
@@ -8199,7 +8199,7 @@ The full film, AXIOM, is on this channel.
 **Pinned comment**
 
 ```text
-What line have you held while the room moved? 💪
+What lie did you refuse to go along with? 💪
 ```
 
 ### Instagram
@@ -8221,7 +8221,7 @@ Full film on YouTube: search NDCH AXIOM.
 **First comment (pin it)**
 
 ```text
-What line have you held while the room moved? 💪
+What lie did you refuse to go along with? 💪
 ```
 
 ### TikTok
@@ -8237,7 +8237,7 @@ When the whole room leans, standing straight looks wrong. Full film on YouTube: 
 **First comment (pin it)**
 
 ```text
-What line have you held while the room moved? 💪
+What lie did you refuse to go along with? 💪
 ```
 
 ### Facebook
@@ -8265,7 +8265,7 @@ Full film on YouTube: search NDCH AXIOM.
 **First comment**
 
 ```text
-What line have you held while the room moved? 💪
+What lie did you refuse to go along with? 💪
 ```
 
 ### X
@@ -8283,7 +8283,7 @@ The line never moved.
 **First reply**
 
 ```text
-What line have you held while the room moved? 💪 Full film on YouTube: search NDCH AXIOM.
+What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH AXIOM.
 ```
 
 ### Alt text
