@@ -28,7 +28,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
 - [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
 - [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
-- [ ] ARTIFACT 009 · THE RECALL S2 (scheduled): needs X copy and a date
 - [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
 - [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
@@ -101,6 +100,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
+| Sun, Dec 27, 7:00 AM CT | X | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
@@ -5804,9 +5804,9 @@ A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes 
 
 ## ARTIFACT 009 · THE RECALL S2
 
-Status: scheduled · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT
+Status: scheduled · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT · X: Sun, Dec 27, 7:00 AM CT
 
-Note: SCHEDULED for Sun Dec 27, 2026, 7:00 AM CT on Instagram, Facebook and TikTok (seen in each scheduler's list Dec 23). TikTok photo post: ten slides in order, AI label on, tagged Cape Coast, Ghana (TikTok has no Kakum National Park), no sound, because the Season 1 sound carries the narrator. THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
+Note: SCHEDULED for Sun Dec 27, 2026, 7:00 AM CT on Instagram, Facebook and TikTok (seen in each scheduler's list Dec 23). TikTok photo post: ten slides in order, AI label on, tagged Cape Coast, Ghana (TikTok has no Kakum National Park), no sound, because the Season 1 sound carries the narrator. THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order. X: scheduled Dec 26 for Sun Dec 27, 7:00 AM CT (four slides: 01 the gathering, 04 the climb, 09 the break, 10 the question; 2 hashtags), seen in X's Scheduled list.
 
 Covers: `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png`
 
@@ -5873,6 +5873,24 @@ Ten chapters. Read them in order.
 ```
 
 **First comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.
+
+THE RECALL · Season 2
+
+#Stoicism #Humility
+```
+
+**First reply**
 
 ```text
 What are you still holding alone? 💪
