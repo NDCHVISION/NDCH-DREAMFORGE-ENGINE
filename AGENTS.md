@@ -50,6 +50,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
 - **Every post also goes on X** (@ndch_vision), the same day as Instagram. Don't forget it: the kit needs `platforms.x` and `schedule.x`, and `posts/POST_KIT.md` opens with a list of posts still missing X. See `docs/X_PLAYBOOK.md`.
 - **Every post** gets hashtags where the platform allows, a landmark location tag, and its first comment within a minute of going live. Clips say where the full version is on YouTube, with the link.
+- **First comments** (owner, Dec 26, 2026: the old ones read like riddles): one question, about 10 words, understood in one read, that someone can answer in one line from their own life. No riddles, no repeating the video's metaphor. Run a batch through ChatGPT Astra 6.3 before it goes in the kits. Good: "What bad luck saved you?" Weak: "What did you keep that cut you to carry?"
 - **Every cover and thumbnail carries the NDCH logo.** No exceptions, on every channel.
 - **Every video file uploaded to YouTube gets a descriptive file name** (e.g. `031_SAME_IRON_ndch_reel.mp4`), never an id or `final_v2.mp4`.
 - **On screen:** diverse casting; people move with purpose (walking, running, training), never dancing or soft poses (rule 5).
