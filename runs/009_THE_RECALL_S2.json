@@ -1,0 +1,20 @@
+{
+  "slug": "009_THE_RECALL_S2",
+  "goal": "Post THE RECALL S2 carousel on every platform, incl. X",
+  "phase": "plan",
+  "updated": "2026-12-27T04:01:46.456Z",
+  "by": "Claude",
+  "confirmed": [],
+  "rejected": [],
+  "next": [],
+  "unverified": [],
+  "actions": [
+    {
+      "key": "x:schedule",
+      "state": "confirmed",
+      "ref": "X Scheduled list: Sun Dec 27 2026 7:00 AM CT",
+      "by": "Claude",
+      "at": "2026-12-27T04:01:46.456Z"
+    }
+  ]
+}
