@@ -22,7 +22,7 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 ## Status
 | Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
 | --- | --- | --- |
-| 1 Brief + Gemini concept | done: brief, Gemini 5.5 then 8.5 BUILD IT, its 2 blockers fixed (reviews/MOTICLIPS_004/) | brief drafted |
+| 1 Brief + Gemini concept | done: Gemini 5.5, then 8.5 BUILD IT, its 2 blockers fixed (reviews/MOTICLIPS_004/) | done: Gemini 6.5, 8.0, then 8.5 BUILD IT, no open blocker (reviews/MOTICLIPS_005/) |
 | 2 Slides | open | open |
 | 3 Reel | open | open |
 | 4 Gemini review | open | open |
@@ -31,10 +31,15 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 | 7 Approval + schedule | open | open |
 
 ## Log
-- Dec 27: Blender snow layer (art/hunger-waits/blender/snow_blender.py, bpy 5.3.1) rendering 240 frames to /home/claude/hw/snow.
+- Dec 27: Blender bridge (art/no-other-side/blender/bridge_blender.py): shots wide5, void1, side2, sway4; BRIDGE_ONLY=1 renders a transparent bridge with haze, 3 s a frame at 360x640.
+- Dec 27: music candidates downloaded: 004 mineral-stillness / basalt-tides; 005 concrete-clockwork / drum-tick-crucible (all unused library takes).
+- Dec 27: Blender snow layer done (240 frames). Blender snow layer (art/hunger-waits/blender/snow_blender.py, bpy 5.3.1) rendering 240 frames to /home/claude/hw/snow.
 - Dec 27: branch claude/moticlips-004-005 from main. Earlier this chat, a PULLED BACK v1 was pushed to branch free-gen/pulled-back-pose (superseded by v7 on main; ignore it).
 
 ## Failed / tried
+- Gemini image generation failed all afternoon Dec 27 (empty replies, "I encountered an error", hangs over 5 min) on Neon and Auto. Not usable for slides today.
+- Free lane stills (Z-Image Turbo, releases free-hunger-waits-slides and -2): generic stock wolves, front-lit, a moon in the sky, poses not followed; Qwen-Image failed. Below the 9.5 bar; only 02 THE MOUND round 2 is usable as a reference.
+- Blender full gorge (rocks and volume fog) read blocky and dark; switched to bridge-only mode (BRIDGE_ONLY=1, transparent, distance haze in the materials) to composite over photoreal plates.
 - Claude in Chrome side panel stopped answering (owner away). Working in the desktop app's built-in browser: Gemini is signed in (Roman Banks, Pro), ChatGPT is NOT signed in there. So slides are made in Gemini (Images, Neon) instead of ChatGPT; ChatGPT-only steps (MOTICLIPS cover chat, Astra 6.3 wording pass) wait for the owner.
 - Background tabs in the built-in browser don't send: front the tab (tabs_select) before clicking Send.
 - Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).

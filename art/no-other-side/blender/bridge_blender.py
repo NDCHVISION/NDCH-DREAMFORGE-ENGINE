@@ -21,6 +21,10 @@ W = int(sys.argv[4]) if len(sys.argv) > 4 else 540
 H = int(sys.argv[5]) if len(sys.argv) > 5 else 960
 SAMPLES = int(sys.argv[6]) if len(sys.argv) > 6 else 48
 random.seed(5)
+import os
+BRIDGE_ONLY = os.environ.get('BRIDGE_ONLY') == '1'
+HAZE = tuple(float(v) for v in os.environ.get('HAZE', '0.80,0.80,0.80').split(','))   # mist colour of the plate
+HAZE_K = float(os.environ.get('HAZE_K', '0.09'))   # how fast the bridge fades into it, per metre
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -32,8 +36,16 @@ sc.cycles.volume_step_rate = 4.0
 
 def mat(name, color, rough=0.8, emit=None):
     m = bpy.data.materials.new(name); m.use_nodes = True
-    b = m.node_tree.nodes['Principled BSDF']
+    t = m.node_tree; b = t.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (*color, 1); b.inputs['Roughness'].default_value = rough
+    if BRIDGE_ONLY:   # fade to the plate's mist colour with distance from the camera
+        lp = t.nodes.new('ShaderNodeLightPath'); mt = t.nodes.new('ShaderNodeMath'); mt.operation = 'MULTIPLY'; mt.inputs[1].default_value = -HAZE_K
+        ex = t.nodes.new('ShaderNodeMath'); ex.operation = 'EXPONENT'
+        inv = t.nodes.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0
+        em = t.nodes.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (*HAZE, 1); em.inputs['Strength'].default_value = 1.0
+        mx = t.nodes.new('ShaderNodeMixShader'); out = t.nodes['Material Output']
+        t.links.new(lp.outputs['Ray Length'], mt.inputs[0]); t.links.new(mt.outputs[0], ex.inputs[0]); t.links.new(ex.outputs[0], inv.inputs[1])
+        t.links.new(inv.outputs[0], mx.inputs[0]); t.links.new(b.outputs[0], mx.inputs[1]); t.links.new(em.outputs[0], mx.inputs[2]); t.links.new(mx.outputs[0], out.inputs['Surface'])
     return m
 
 M_ROPE = mat('rope', (0.16, 0.12, 0.08), 0.95)
@@ -97,36 +109,45 @@ def rock(loc, size, name):
     ob.data.materials.append(M_ROCK)
     return ob
 # near rim (where he started) and far rim (where he arrives), dropping deep into the mist
-rock((0, -6.0, -18.7), (16, 12, 36), 'near_rim')
-rock((0, SPAN + 6.0, -18.7), (16, 12, 36), 'far_rim')
-# gorge side walls far off to the sides, lost in mist
-rock((-14, SPAN / 2, -20), (8, SPAN + 30, 40), 'wall_l')
-rock((14, SPAN / 2, -20), (8, SPAN + 30, 40), 'wall_r')
+if not BRIDGE_ONLY:
+    rock((0, -6.0, -18.7), (16, 12, 36), 'near_rim')
+    rock((0, SPAN + 6.0, -18.7), (16, 12, 36), 'far_rim')
+    # gorge side walls far off to the sides, lost in mist
+    rock((-11, SPAN / 2, -14), (8, SPAN + 30, 44), 'wall_l')
+    rock((11, SPAN / 2, -14), (8, SPAN + 30, 44), 'wall_r')
+    # far crags beyond the near rim, lost in haze
+    for k in range(5):
+        rock((random.uniform(-12, 12), random.uniform(-40, -18), random.uniform(-10, 2)), (random.uniform(6, 12), 6, random.uniform(20, 34)), f'crag{k}')
 
-# mist: world volume (thin) plus a dense bank below the deck
-world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
-wn = world.node_tree; bg = wn.nodes['Background']; bg.inputs['Color'].default_value = (0.62, 0.64, 0.66, 1); bg.inputs['Strength'].default_value = 0.6
-# thin air haze in a big box (a world volume would black out the infinite sky)
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, SPAN / 2, 0))
-haze = bpy.context.active_object; haze.scale = (90, 120, 70)
-hm = bpy.data.materials.new('haze'); hm.use_nodes = True; hn = hm.node_tree
-for n in list(hn.nodes): hn.nodes.remove(n)
-hv = hn.nodes.new('ShaderNodeVolumeScatter'); hv.inputs['Density'].default_value = 0.035
-ho = hn.nodes.new('ShaderNodeOutputMaterial'); hn.links.new(hv.outputs[0], ho.inputs['Volume'])
-haze.data.materials.append(hm)
-bpy.ops.mesh.primitive_cube_add(size=1, location=(0, SPAN / 2, -9.5))
-fog = bpy.context.active_object; fog.scale = (40, SPAN + 6, 14)
-fm = bpy.data.materials.new('fog'); fm.use_nodes = True; fn = fm.node_tree
-for n in list(fn.nodes): fn.nodes.remove(n)
-pv = fn.nodes.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = 0.22; pv.inputs['Color'].default_value = (0.9, 0.9, 0.92, 1)
-noise = fn.nodes.new('ShaderNodeTexNoise'); noise.inputs['Scale'].default_value = 0.08; noise.inputs['Detail'].default_value = 4
-ramp = fn.nodes.new('ShaderNodeMapRange'); ramp.inputs['From Min'].default_value = 0.35; ramp.inputs['From Max'].default_value = 0.7; ramp.inputs['To Min'].default_value = 0.05; ramp.inputs['To Max'].default_value = 0.4
-fn.links.new(noise.outputs['Fac'], ramp.inputs['Value']); fn.links.new(ramp.outputs['Result'], pv.inputs['Density'])
-o = fn.nodes.new('ShaderNodeOutputMaterial'); fn.links.new(pv.outputs[0], o.inputs['Volume'])
-fog.data.materials.append(fm)
+    # mist: world volume (thin) plus a dense bank below the deck
+    world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
+    wn = world.node_tree; bg = wn.nodes['Background']; bg.inputs['Color'].default_value = (0.62, 0.64, 0.66, 1); bg.inputs['Strength'].default_value = 1.0
+    # thin air haze in a big box (a world volume would black out the infinite sky)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, SPAN / 2, 0))
+    haze = bpy.context.active_object; haze.scale = (90, 120, 70)
+    hm = bpy.data.materials.new('haze'); hm.use_nodes = True; hn = hm.node_tree
+    for n in list(hn.nodes): hn.nodes.remove(n)
+    hv = hn.nodes.new('ShaderNodeVolumeScatter'); hv.inputs['Density'].default_value = 0.035
+    ho = hn.nodes.new('ShaderNodeOutputMaterial'); hn.links.new(hv.outputs[0], ho.inputs['Volume'])
+    haze.data.materials.append(hm)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, SPAN / 2 - 10, -8.0))
+    fog = bpy.context.active_object; fog.scale = (30, SPAN + 60, 11)
+    fm = bpy.data.materials.new('fog'); fm.use_nodes = True; fn = fm.node_tree
+    for n in list(fn.nodes): fn.nodes.remove(n)
+    pv = fn.nodes.new('ShaderNodeVolumePrincipled'); pv.inputs['Density'].default_value = 0.22; pv.inputs['Color'].default_value = (1.0, 0.97, 0.93, 1); pv.inputs['Emission Strength'].default_value = 0.0
+    noise = fn.nodes.new('ShaderNodeTexNoise'); noise.inputs['Scale'].default_value = 0.08; noise.inputs['Detail'].default_value = 4
+    ramp = fn.nodes.new('ShaderNodeMapRange'); ramp.inputs['From Min'].default_value = 0.35; ramp.inputs['From Max'].default_value = 0.7; ramp.inputs['To Min'].default_value = 0.05; ramp.inputs['To Max'].default_value = 0.4
+    fn.links.new(noise.outputs['Fac'], ramp.inputs['Value']); fn.links.new(ramp.outputs['Result'], pv.inputs['Density'])
+    o = fn.nodes.new('ShaderNodeOutputMaterial'); fn.links.new(pv.outputs[0], o.inputs['Volume'])
+    fog.data.materials.append(fm)
 
+
+else:
+    sc.render.film_transparent = True
+    world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
+    world.node_tree.nodes['Background'].inputs['Color'].default_value = (*HAZE, 1); world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.8
 # low sun beyond the far rim (from the builder's view), so it back-lights the mist in shots 1-4
-sun_d = bpy.data.lights.new('sun', 'SUN'); sun_d.energy = 4.0; sun_d.color = (1.0, 0.72, 0.42); sun_d.angle = math.radians(2)
+sun_d = bpy.data.lights.new('sun', 'SUN'); sun_d.energy = 7.0; sun_d.color = (1.0, 0.72, 0.42); sun_d.angle = math.radians(2)
 sun = bpy.data.objects.new('sun', sun_d); sc.collection.objects.link(sun)
 sun.rotation_euler = (math.radians(84), 0, math.radians(180))   # low, shining from +Y toward -Y
 
