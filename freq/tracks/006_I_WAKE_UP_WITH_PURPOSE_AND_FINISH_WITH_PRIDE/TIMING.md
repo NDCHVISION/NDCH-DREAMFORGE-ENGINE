@@ -27,3 +27,12 @@ Measured Dec 22, 2026 from the owner's WAV (48 kHz stereo, 194.4 s, -14.3 LUFS, 
 **Lyrics:** one title line per bar in most of the song; "purpose" lands about 0.1 s before the bar. The first machine
 transcript missed 1:03 to 1:33 and one stretch at 0:23 to 0:31, and `lyrics.txt` has more lines than the song sings in the
 opening. Run `scripts/songmap` and check by ear before captions are made.
+
+## What is sung, bar by bar (checked Dec 28, 2026)
+
+Vocal isolated with demucs, each bar compared with clearly sung bars, then words aligned with Whisper medium.en. This replaces the earlier guess and the note above about 1:03 to 1:33.
+
+- **Title line** on bars 0:02, 0:06, 0:10, 0:14, 0:18 to 0:22, 0:26 to 0:46, 0:50 to 1:02, 1:06 to 1:18, 1:22 to 1:52, 1:56 to 2:06, 2:10 to 2:22, 2:26 to 2:38, then every other bar: 2:42, 2:46, 2:50, 2:54, 3:02, 3:06, 3:10.
+- **Tag lines:** 0:24 Wake, rise / Purpose on. 0:48 Finish proud / Start, end. 1:04 Start, end / Wake, rise. 1:20 Wake, rise / Purpose on. 1:54 Wake, rise. 2:08, 2:24, 2:40 and 3:12 Finish proud / Start, end. 2:56 Finish proud / Wake, rise (quiet; least certain, check by ear).
+- `lyrics.txt` is what is sung. `lyrics_sheet_as_written.txt` is the Suno sheet.
+- **Cuts (24 fps frames):** Short 2907, 1248 frames, 52.0 s, opening on the 2:02 line inside the kaleidoscope and ending after the finish line. It replaces the 1:55 start in UPLOAD_PROMPT_006: that line is quiet and hard to hear. cut3m from frame 411.
