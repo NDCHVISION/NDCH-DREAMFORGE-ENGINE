@@ -1,22 +1,46 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "hunger-waits-slides",
+  "note": "MOTICLIPS 004 HUNGER WAITS: backup slide stills (Z-Image Turbo), in case Gemini images stall.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
-      "engine": "video-wan",
+      "name": "hw_01_burst",
+      "engine": "image-zimage",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Tight shot of a big grey wolf, male, thick buff and grey winter coat, dark saddle along the back, pale mask round the muzzle, amber eyes, small notch in the top edge of its left ear bursting out of a deep snow drift mid-lunge, only head neck and chest visible, driving toward frame left, ears forward, jaws closed, legs hidden in an exploding wall of back-lit powder snow. Night, deep powder snow, dark pine forest, full moon behind and to camera left giving cold blue rim light, falling snowflakes. Photoreal wildlife cinema still, dark and gritty, near-black shadows, moon blue and bone white, gold only in the eyes. Real wolf anatomy. No text, no watermark."
     },
     {
-      "name": "ascent_04_climber",
-      "engine": "video-wan",
+      "name": "hw_02_mound",
+      "engine": "image-zimage",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
-      "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Wide shot of a forest edge under a heavy snow-laden pine at night: a low smooth snow mound under the pine with only a dark wolf nose and brow ridge barely showing, wind scraping powder across it, a big grey wolf, male, thick buff and grey winter coat, dark saddle along the back, pale mask round the muzzle, amber eyes, small notch in the top edge of its left ear almost fully buried. Night, deep powder snow, dark pine forest, full moon behind and to camera left giving cold blue rim light, falling snowflakes. Photoreal wildlife cinema still, dark and gritty, near-black shadows, moon blue and bone white, gold only in the eyes. Real wolf anatomy. No text, no watermark."
+    },
+    {
+      "name": "hw_03_ear",
+      "engine": "image-zimage",
+      "takes": 2,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Extreme close-up of a big grey wolf, male, thick buff and grey winter coat, dark saddle along the back, pale mask round the muzzle, amber eyes, small notch in the top edge of its left ear lying buried in snow: the notched left ear rising out of the snow and turned toward frame left, one amber eye open under snow-heavy fur, snow crystals on the whiskers. Night, deep powder snow, dark pine forest, full moon behind and to camera left giving cold blue rim light, falling snowflakes. Photoreal wildlife cinema still, dark and gritty, near-black shadows, moon blue and bone white, gold only in the eyes. Real wolf anatomy. No text, no watermark."
+    },
+    {
+      "name": "hw_04_load",
+      "engine": "image-zimage",
+      "takes": 2,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Low side profile of a big grey wolf, male, thick buff and grey winter coat, dark saddle along the back, pale mask round the muzzle, amber eyes, small notch in the top edge of its left ear facing frame left, half out of a snow drift in a heavy crouch, head dropped low, shoulders loaded, eyes fixed ahead. Night, deep powder snow, dark pine forest, full moon behind and to camera left giving cold blue rim light, falling snowflakes. Photoreal wildlife cinema still, dark and gritty, near-black shadows, moon blue and bone white, gold only in the eyes. Real wolf anatomy. No text, no watermark."
+    },
+    {
+      "name": "hw_05_return",
+      "engine": "image-zimage",
+      "takes": 2,
+      "width": 1024,
+      "height": 1536,
+      "prompt": "a big grey wolf, male, thick buff and grey winter coat, dark saddle along the back, pale mask round the muzzle, amber eyes, small notch in the top edge of its left ear under the same snow-laden pine lowering its chest back into a fresh snow drift, head dropping toward its front paws, snow settling on its back, eyes open, facing frame left. Night, deep powder snow, dark pine forest, full moon behind and to camera left giving cold blue rim light, falling snowflakes. Photoreal wildlife cinema still, dark and gritty, near-black shadows, moon blue and bone white, gold only in the eyes. Real wolf anatomy. No text, no watermark."
     }
   ]
 }
