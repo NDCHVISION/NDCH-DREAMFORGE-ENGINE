@@ -1,0 +1,126 @@
+"""People: pose, reach, grasp, dress. Joints rotate in rest-space axes (x to her left, -y ahead, z up). Fingers close until they touch what they hold."""
+import numpy as np,os
+from math import *
+D=os.path.dirname(os.path.abspath(__file__))+'/people/'
+RG=np.load(D+'rig.npz'); PAR=RG['par']; BN=[str(x) for x in RG['names']]; BI={n:i for i,n in enumerate(BN)}; FN=[str(x) for x in RG['fn']]; FACES=RG['faces']; NB=len(BN)
+def nrm(v): v=np.array(v,float); return v/(np.linalg.norm(v)+1e-12)
+def rot(ax,a):
+    x,y,z=nrm(ax); c,s=cos(a),sin(a); C=1-c; return np.array([[c+x*x*C,x*y*C-z*s,x*z*C+y*s],[y*x*C+z*s,c+y*y*C,y*z*C-x*s],[z*x*C-y*s,z*y*C+x*s,c+z*z*C]])
+def frm(a,b):
+    """orthonormal frame, first axis a, second near b"""
+    a=nrm(a); b=np.array(b,float); b=nrm(b-a*a.dot(b)); return np.stack([a,b,np.cross(a,b)],1)
+def eul(x=0,y=0,z=0): return rot((0,0,1),radians(z))@rot((0,1,0),radians(y))@rot((1,0,0),radians(x))
+class Body:
+    def __init__(s,name,height=None):
+        d=np.load(D+name+'.npz'); s.name=name; s.v0=d['v'].astype(float); s.h=d['h'].astype(float); s.f=d['face']; q=(height or s.v0[:,2].max())/s.v0[:,2].max(); s.v0*=q; s.h*=q; s.f=s.f*q; s.bi=RG['bi'].astype(int); s.bw=RG['bw'].astype(float); s.reset(); s.H=s.v0[:,2].max()
+    def reset(s,loc=(0,0,0),R=None):
+        s.R=np.repeat(np.eye(3)[None],NB,0); s.loc=np.array(loc,float); s.Rw=np.eye(3) if R is None else R; s.fw={}; return s
+    def set(s,**k):
+        """set(spine03=(x,y,z), head=...) degrees"""
+        for n,e in k.items(): s.R[BI[n.replace('_L','.L').replace('_R','.R')]]=eul(*e) if np.ndim(e)<2 else e
+        return s
+    def fk(s):
+        G=np.zeros((NB,3,3)); P=np.zeros((NB,3))
+        for i in range(NB):
+            p=PAR[i]
+            if p<0: G[i]=s.Rw@s.R[i]; P[i]=s.loc+s.Rw@s.h[i]
+            else: G[i]=G[p]@s.R[i]; P[i]=P[p]+G[p]@(s.h[i]-s.h[p])
+        s.G,s.P=G,P; return s
+    def j(s,n): return s.P[BI[n]]
+    def pt(s,n,off):
+        """a rest-space point carried by bone n"""
+        i=BI[n]; return s.P[i]+s.G[i]@(np.array(off,float)-s.h[i])
+    def _limb(s,A,B,Cj,tgt,pole):
+        ia,ib,ic=BI[A],BI[B],BI[Cj]; S=s.P[ia]; d1,d2=s.h[ib]-s.h[ia],s.h[ic]-s.h[ib]; a,b=np.linalg.norm(d1),np.linalg.norm(d2); T=np.array(tgt,float)-S; d=min(np.linalg.norm(T),(a+b)*.9995); t=nrm(T); p=np.array(pole,float); p=nrm(p-t*t.dot(p))
+        ca=(a*a+d*d-b*b)/(2*a*d); ca=max(-1,min(1,ca)); (np.linalg.norm(T)>(a+b)*1.002) and print('OUT OF REACH',s.name,Cj,'by %.3f m'%(np.linalg.norm(T)-a-b)); E=S+t*a*ca+p*a*sqrt(1-ca*ca); W=S+t*d; D1,D2=E-S,W-E; n0=np.cross(d1,d2); 
+        N=np.cross(D1,D2); N=nrm(N) if np.linalg.norm(N)>1e-6 else nrm(np.cross(t,p))*-1
+        return frm(D1,N)@frm(d1,n0).T,frm(D2,N)@frm(d2,n0).T,d2
+    def _setg(s,n,Gw): i=BI[n]; s.R[i]=s.G[PAR[i]].T@Gw
+    def arm(s,k,tgt,pole=(0,.6,-1),hand=None,tw=.55):
+        """wrist to tgt; hand = world rotation of the hand relative to rest, or (palm normal, finger direction)"""
+        s.fk(); ga,gb,d2=s._limb('upperarm01.'+k,'lowerarm01.'+k,'wrist.'+k,tgt,pole); s._setg('upperarm01.'+k,ga); s.R[BI['upperarm02.'+k]]=np.eye(3); s.fk(); s._setg('lowerarm01.'+k,gb); s.R[BI['lowerarm02.'+k]]=np.eye(3); s.fk()
+        if hand is not None:
+            if np.ndim(hand)==2 and np.shape(hand)==(2,3): hand=s.handrot(k,*hand)
+            rel=gb.T@hand; ax=nrm(d2); q=np.array([rel[2,1]-rel[1,2],rel[0,2]-rel[2,0],rel[1,0]-rel[0,1]]); an=atan2(q.dot(ax),1+np.trace(rel))*2; an=(an+pi)%(2*pi)-pi
+            s.R[BI['lowerarm02.'+k]]=rot(ax,an*tw); s.fk(); s._setg('wrist.'+k,hand); s.fk()
+        return s
+    def leg(s,k,tgt,pole=(0,-1,.1),foot=None):
+        s.fk(); ga,gb,_=s._limb('upperleg01.'+k,'lowerleg01.'+k,'foot.'+k,tgt,pole); s._setg('upperleg01.'+k,ga); s.fk(); s._setg('lowerleg01.'+k,gb); s.fk(); s._setg('foot.'+k,np.eye(3) if foot is None else foot); s.fk(); return s
+    # ---- hands
+    def palm(s,k):
+        """rest-space (palm normal, finger direction)"""
+        w=s.h[BI['wrist.'+k]]; a,b,m=(s.h[BI[f'finger{i}-1.{k}']] for i in (2,5,3)); n=nrm(np.cross(a-w,b-w))*(1 if k=='R' else -1); f=nrm(m-w)
+        t=s.h[BI['finger1-3.'+k]]-w
+        return (n if n.dot(t)>0 or 1 else -n),f
+    def handrot(s,k,normal,fingers): n,f=s.palm(k); return frm(fingers,normal)@frm(f,n).T
+    def curl(s,k,c,spread=0.,thumb=None):
+        """c: (index..little) each a number or 3 joint angles in degrees"""
+        n,f=s.palm(k)
+        for i in range(2,6):
+            q=c[i-2] if np.ndim(c) else c; q=(q,q*1.1,q*.75) if np.ndim(q)<1 else q
+            for jn in range(3):
+                b=BI[f'finger{i}-{jn+1}.{k}']; d=s.h[BI[f'finger{i}-{min(3,jn+2)}.{k}']]-s.h[BI[f'finger{i}-{min(3,jn+2)-1}.{k}']]; A=rot(np.cross(d,n),radians(q[jn]))
+                if jn==0 and spread: A=A@rot(n,radians(spread*(3.4-i))*(1 if k=='R' else -1))
+                s.R[b]=A
+        if thumb is not None:
+            d=s.h[BI['finger1-2.'+k]]-s.h[BI['finger1-1.'+k]]; ax=nrm(np.cross(d,n)); x,y=thumb[0],thumb[1]; s.R[BI['finger1-1.'+k]]=rot(ax,radians(x))@rot(f,radians(y)*(1 if k=='R' else -1)); z=thumb[2] if len(thumb)>2 else x*.6
+            side=nrm(np.cross(f,n))*(1 if k=='R' else -1); a2=nrm(np.cross(d,-side*1.+n*.4))
+            s.R[BI['finger1-2.'+k]]=rot(a2,radians(z)); s.R[BI['finger1-3.'+k]]=rot(a2,radians(z*.8))
+        return s
+    def _fr(s): return .0082*s.H/1.7
+    def grasp(s,k,sdf,fingers=(2,3,4,5),pad=0.,mx=(88,100,62),thumb=True,start=0.):
+        """close each finger joint by joint until its underside meets the surface sdf(point)=0"""
+        n,f=s.palm(k); s.fk(); r0=s._fr()+pad
+        def tipoff(i): a,b=s.h[BI[f'finger{i}-2.{k}']],s.h[BI[f'finger{i}-3.{k}']]; return b+(b-a)*.92
+        for i in fingers:
+            r=r0*(1.12 if i==1 else .86 if i==5 else 1.); B=[BI[f'finger{i}-{q}.{k}'] for q in(1,2,3)]; rest=[s.h[B[0]],s.h[B[1]],s.h[B[2]],tipoff(i)]
+            if i==1: continue
+            for q in range(3):
+                d=rest[q+1]-rest[q]; ax=np.cross(d,n); base=s.R[B[q]].copy(); best=start
+                def hit(a):
+                    s.R[B[q]]=rot(ax,radians(a))@base; s.fk(); m=1e9
+                    for u in range(q,q+1 if q<2 else 3):
+                        A=s.P[B[u]]; E=s.P[B[u+1]] if u<2 else s.pt(BN[B[2]],rest[3]); 
+                        for z in (.45,.75,1.): m=min(m,sdf(A+(E-A)*z)-r)
+                    return m
+                a=start
+                while a<mx[q] and hit(a)>0: a+=2.
+                lo,hi=max(start,a-2),a
+                for _ in range(6):
+                    m=(lo+hi)/2
+                    if hit(m)>0: lo=m
+                    else: hi=m
+                hit(lo)
+        if thumb:
+            best=(1e9,None); B=[BI[f'finger1-{q}.{k}'] for q in(1,2,3)]; tp=tipoff(1); r=r0*1.15
+            for x in range(-10,70,8):
+                for y in range(-60,70,10):
+                    for z in (-5,8,20,32,44):
+                        s.curl_thumb(k,x,y,z); s.fk(); T=s.pt(BN[B[2]],tp); M=s.P[B[2]]; K0=s.P[B[1]]; md=(T+M)/2
+                        e=abs(sdf(T-0*T)-r)*3+abs(sdf(md)-r)*1.5+max(0,r-sdf(M))*8+max(0,r-sdf(K0))*8+max(0,r-sdf(T))*14+.0002*(abs(x)*.4+abs(y)*.5+abs(z)*.5)
+                        if e<best[0]: best=(e,(x,y,z))
+            s.curl_thumb(k,*best[1]); s.fk(); s.thumb=best
+        return s
+    def curl_thumb(s,k,x,y,z):
+        n,f=s.palm(k); d=s.h[BI['finger1-2.'+k]]-s.h[BI['finger1-1.'+k]]; ax=nrm(np.cross(d,n)); s.R[BI['finger1-1.'+k]]=rot(ax,radians(x))@rot(f,radians(y)*(1 if k=='R' else -1)); side=nrm(np.cross(f,n))*(1 if k=='R' else -1); a2=nrm(np.cross(d,n-side*.6))
+        s.R[BI['finger1-2.'+k]]=rot(a2,radians(z)); s.R[BI['finger1-3.'+k]]=rot(a2,radians(z*.8))
+    def snap(s): return s.R.copy(),s.loc.copy(),s.Rw.copy(),dict(s.fw)
+    def load(s,q): s.R,s.loc,s.Rw,s.fw=q[0].copy(),q[1].copy(),q[2].copy(),dict(q[3]); return s.fk()
+    def verts(s,v=None,bi=None,bw=None):
+        s.fk(); 
+        if v is None:
+            v=s.v0.copy(); bi,bw=s.bi,s.bw
+            for n,a in s.fw.items():
+                for q in ([n] if n in FN else [n+'Left',n+'Right']): v=v+s.f[FN.index(q)].astype(float)*a
+        o=np.zeros_like(v)
+        for c in range(bi.shape[1]):
+            b=bi[:,c]; o+=bw[:,c,None]*(s.P[b]+np.einsum('nij,nj->ni',s.G[b],v-s.h[b]))
+        return o
+    def unskin(s,w,bi,bw):
+        """inverse of the skinning: posed points back to rest space"""
+        s.fk(); M=np.einsum('nc,ncij->nij',bw,s.G[bi]); t=np.einsum('nc,nci->ni',bw,s.P[bi]-np.einsum('ncij,ncj->nci',s.G[bi],s.h[bi])); return np.linalg.solve(M,(w-t)[...,None])[...,0]
+def mixpose(a,b,t):
+    """blend two snapshots joint by joint"""
+    from scipy.spatial.transform import Rotation as Q
+    d=Q.from_matrix(np.einsum('nji,njk->nik',a[0],b[0])).as_rotvec(); R=np.einsum('nij,njk->nik',a[0],Q.from_rotvec(d*t).as_matrix()); dw=Q.from_matrix(a[2].T@b[2]).as_rotvec(); fw={k:a[3].get(k,0)*(1-t)+b[3].get(k,0)*t for k in {*a[3],*b[3]}}
+    return R,a[1]*(1-t)+b[1]*t,a[2]@Q.from_rotvec(dw*t).as_matrix(),fw
