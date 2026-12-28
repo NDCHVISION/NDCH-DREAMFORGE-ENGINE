@@ -102,11 +102,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
@@ -121,6 +116,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | scheduled |
+| Fri, Jan 1, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
@@ -2877,7 +2877,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
 | FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | posted | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
-| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Mon, Dec 28, 7:00 AM CT | Panathenaic Stadium |
+| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Jan 1, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Jan 4, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Fri, Jan 8, 7:00 AM CT | Lincoln Memorial |
 | FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 11, 7:00 AM CT | Golden Gate Bridge |
@@ -3623,9 +3623,9 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:15 AM CT · TikTok: Mon, Dec 28, 7:15 AM CT · Facebook: Mon, Dec 28, 7:15 AM CT · X: Mon, Dec 28, 7:15 AM CT
+Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
 
-Note: Not released. Final render was running on the owner's PC on Dec 24; no finished file is in the hub yet. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the older marble ones; large-text covers in the FREQ 005 affirmations style are still to make. Calendar: freq/CALENDAR.md.
+Note: Not released. Moved Dec 27 from Mon Dec 28, 2026 to Fri Jan 1, 2027 (owner's yes): the final render stopped on Dec 25 and restarted, 28 of 96 shots done on Dec 27 at 8:55 PM CT; no finished file is in the hub yet. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the older marble ones; large-text covers in the FREQ 005 affirmations style are still to make. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
@@ -3635,7 +3635,7 @@ Location tag: `Panathenaic Stadium` (Instagram, TikTok, Facebook, YouTube (Video
 
 If it isn't listed, search: `Kallimarmaro` → `Panathenaic Stadium, Athens` → `Athens, Greece`. If none of these show, leave it blank; never tag a look-alike.
 
-Why: The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. Last Monday of the year.
+Why: The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. First morning of the year.
 
 ### YouTube
 
@@ -3665,7 +3665,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **Pinned comment**
 
 ```text
-Headphones on. What will you finish this week that you'll be proud of? 🌅
+Headphones on. What will you finish this year that you'll be proud of? 🌅
 ```
 
 ### Instagram
@@ -3690,7 +3690,7 @@ Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 **First comment (pin it)**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What will you finish this year that you'll be proud of? Say it here. 🌅
 ```
 
 ### TikTok
@@ -3709,7 +3709,7 @@ Headphones on. Say it back. 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on for this one. What will you finish this week that you'll be proud of? 🌅
+Headphones on for this one. What will you finish this year that you'll be proud of? 🌅
 ```
 
 ### Facebook
@@ -3741,7 +3741,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **First comment**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What will you finish this year that you'll be proud of? Say it here. 🌅
 ```
 
 ### X
@@ -3767,7 +3767,7 @@ short (60 s or less; X allows up to 2:20 without Premium)
 **First reply**
 
 ```text
-What will you finish this week that you'll be proud of? 🌅
+What will you finish this year that you'll be proud of? 🌅
 ```
 
 ### Alt text

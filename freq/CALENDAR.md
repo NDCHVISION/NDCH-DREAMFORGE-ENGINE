@@ -8,6 +8,8 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 
 **Moved Dec 22, 2026 (owner's yes):** 005 went out Tue Dec 22, and 006 and 007 missed their dates, so 006 to 011 each move back in order: Dec 28, Jan 4, 8, 11, 15 and 18. New Year's Day stays empty. An episode that isn't ready takes the next open slot rather than going out unpolished.
 
+**Moved Dec 27, 2026 (owner's yes):** 006 moves from Mon Dec 28 to New Year's Day, Fri Jan 1, 7:00 AM CT, because its final render needed more time. The slot was being kept empty; this is the one exception. 007 to 011 keep their dates. ARTIFACT 014 STRUCK stays at 11:00 AM the same day: a one-time exception to the one-upload-a-day rule (`docs/CADENCE_AND_TREND_RULES.md`, rule 4). If the owner would rather keep the rule, STRUCK moves to Wed Jan 20, 11:00 AM CT, the next day no post kit uses.
+
 **Every cut goes to YouTube (owner rule, Dec 8, 2026):** the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover, each in a slot no other YouTube post uses.
 
 **Midweek clip: retired.** With three releases a week, a Thursday repost of the same week's song would only compete with them. Thursdays stay with the Dreamforge film backlog on Facebook at 11:00 AM.
@@ -19,7 +21,7 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 | 003 | Mon Dec 7, 2026 | [I TRUST MY JUDGMENT AND MY INSTINCTS](../posts/freq/003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS.json) | I Trust My Judgment and My Instincts (`914ea1c7`) | 3:21 | DreamForge · 9 Hz | Walden Pond State Reservation |
 | 004 | Fri Dec 11, 2026 | [I TAKE CARE OF MYSELF](../posts/freq/004_I_TAKE_CARE_OF_MYSELF.json) | I Take Care of Myself (`ce3b7230`) | 3:45 | Core Reboot · 7.83 Hz | Roman Baths, Bath |
 | 005 | Released Tue Dec 22, 2026 (missed Mon Dec 14); YouTube hook Tue Dec 29 and cut3m Tue Jan 5, 12:00 PM, scheduled | [I PRIORITIZE MYSELF](../posts/freq/005_I_PRIORITIZE_MYSELF.json) | I Prioritize Myself (`ed6bb245`) | 3:13 | DreamForge · 9 Hz | Machu Picchu |
-| 006 | Mon Dec 28, 2026 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
+| 006 | Fri Jan 1, 2027 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
 | 007 | Mon Jan 4, 2027 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](../posts/freq/007_I_FOLLOW_THROUGH_ON_WHAT_I_COMMIT_TO.json) | I Follow Through on What I Commit To (`13eb52cb`) | 3:30 | Lucid Commander · 14.5 Hz | Brooklyn Bridge |
 | 008 | Fri Jan 8, 2027 | [MY VOICE MATTERS](../posts/freq/008_MY_VOICE_MATTERS.json) | My Voice Matters, and I Use It with Confidence (`f5c14352`) | 3:32 | NeuroBlade · 16 Hz | Lincoln Memorial |
 | 009 | Mon Jan 11, 2027 | [CONNECT WITH EASE](../posts/freq/009_CONNECT_WITH_EASE.json) | Connect with Ease (`4fe4e2af`) | 3:34 | DreamForge · 9 Hz | Golden Gate Bridge |

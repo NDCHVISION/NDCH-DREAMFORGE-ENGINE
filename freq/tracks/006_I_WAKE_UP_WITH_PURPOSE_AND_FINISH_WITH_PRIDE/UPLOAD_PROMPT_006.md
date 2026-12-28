@@ -3,12 +3,12 @@
 Written Dec 24, 2026. It replaces the Dec 23 prompt, which put the 3-minute cut on Instagram and TikTok. Paste the block into Claude desktop on the PC that holds the render, once the final render has finished.
 
 ```text
-Get NDCH FREQ 006, I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, ready for Mon Dec 28, 2026 (Central time) unless I give you a new date. This replaces the Dec 23 prompt: Instagram and TikTok get the Short, not the 3-minute cut.
+Get NDCH FREQ 006, I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, ready for Fri Jan 1, 2027 (Central time) unless I give you a new date. This replaces the Dec 23 prompt: Instagram and TikTok get the Short, not the 3-minute cut.
 
 STOP and tell me if any of these is missing. Never use the rough preview.
 - The four files below, cut from the final render over the 16 Hz binaural mix, with a passing FREQ QC and Gemini review.
 - The large-text covers, vertical and horizontal, with the NDCH logo. The hub only has the older marble ones.
-- A clear slot: if reel 034 ANECHOIC is still set for Dec 28 on any account, ask me before you schedule.
+- A clear slot: ARTIFACT 014 STRUCK is set for Jan 1, 11:00 AM on every account and stays there. If anything else is set within two hours of a FREQ 006 post, ask me before you schedule.
 
 FILES (keep these exact names, never an id or "final_v2"):
 - FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4: full song, 16:9
@@ -40,7 +40,7 @@ On 3 to 6:
 - Location tag: Panathenaic Stadium. If it isn't listed, Kallimarmaro. If neither shows, leave it blank and tell me. Check Instagram's tag on the live post, because Meta dropped it on 005.
 - Within a minute of going live, post the first comment, then a second one with the full song's link.
 
-Leave the _cut3m and _hook files off YouTube for now. One song gets at most 2 YouTube uploads in 7 days, so the next one waits until after Mon Jan 4, on a day with no other YouTube upload. Ask me for the date.
+Leave the _cut3m and _hook files off YouTube for now. One song gets at most 2 YouTube uploads in 7 days, so the next one waits until after Fri Jan 8, on a day with no other YouTube upload. Ask me for the date.
 
 Show me each post for my OK before you confirm it, then list the exact times and links.
 ```
