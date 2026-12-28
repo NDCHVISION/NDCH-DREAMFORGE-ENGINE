@@ -35,17 +35,17 @@ def camera(f):
     if s=='climb': return C((LP[0]-2.75+.2*t+w[0],-2.75,1.25+1.6*sm(0,1,t)+w[2]),(LP[0]-.05,-.45,1.75+1.75*sm(0,1,t)),27)
     if s=='fix': return C((LP[0]-1.12+.10*t+w[0]*.5,.92,4.86-.10*t+w[2]*.5),(LP[0]+.03,-.24,4.40),31)
     if s=='over':
-        e=ss(324,470,f); h=7.5*(255/7.5)**e; tx,ty=lerp([LP[0]-.1,-.2],[-70,-112],e**1.6); return C((tx+1.5*(1-e),ty-.55*h*(1-e)**2-.06*h,h),(tx,ty,4.2*(1-e)),lerp([26],[30],e)[0])
+        e=ss(324,470,f); h=7.5*(300/7.5)**e; tx,ty=lerp([LP[0]-.1,-.2],[-72,-116],e**1.6); return C((tx+1.5*(1-e),ty-.55*h*(1-e)**2-.06*h,h),(tx,ty,4.2*(1-e)),lerp([26],[30],e)[0])
     if s=='bus':
         p,u=smoothway(busd(f)+6); q,_=smoothway(busd(f)+22); g=(p*.6+q*.4); return C((g[0]+16-10*t,g[1]-24+4*t,44+8*t),(g[0],g[1],0),30)
     if s=='seat': return C((IX-.62+.05*t+w[0]*.8,1.95-.10*t,1.50+w[2]*.8+.008*sin(f*.9)*moving(f)),(IX+.62,.02,1.10),31)
-    return C((IX-.30+.05*t+w[0]*.4,1.52-.08*t,1.36+w[2]*.4+.006*sin(f*.9)*moving(f)),(IX+.80,.0,1.08),36+5*t)
+    return C((IX-.30+.05*t+w[0]*.4,1.52-.08*t,1.36+w[2]*.4+.006*sin(f*.9)*moving(f)),(IX+.46,.0,1.10),32+3*t)
 IX=600.; STOPF=846
 def moving(f): return 1-sm(790,STOPF,f)
 def ext(f):
     """how far the street outside the bus still has to go before it stands still"""
     v=.36; f=min(f,STOPF); return sum(v*(1-sm(790,STOPF,g)) for g in range(int(f),STOPF))
-ST=dict(ground=(.013,.024,.060),S=8.4,ex=1.55,gam=.74,c1=.76,x0=.52,fill=.075,bloom=.75,bt=.42,wav=.004,vig=.30)
+ST=dict(ground=(.017,.032,.080),S=8.4,ex=1.55,gam=.60,c1=.76,x0=.52,fill=.11,bloom=.75,bt=.42,wav=.004,vig=.30)
 def start(): return None
 def air(f,x): pass
 def lit(f):
@@ -57,9 +57,9 @@ def engrave(f,path,W,H,cap,ca):
     import cv2
     o=ll.load(path); st=dict(ST); s=shot(SHOTS,f)[0]
     if o['Z'].shape[0]!=H: o={k:cv2.resize(v,(W,H),interpolation=cv2.INTER_NEAREST if k in('ph','Z') else cv2.INTER_LINEAR) for k,v in o.items()}
-    if s in('over','bus'): st.update(olg=1.15,ex=1.9); 
+    st.update(ex=dict(out=2.5,climb=2.8,fix=2.5,over=3.6,bus=3.4,seat=3.0,coat=1.9)[s],olg=1.9 if s in('over','bus') else 2.4)   # bright enough for a phone in daylight
     if s=='over': e=ss(324,470,f); st.update(S=lerp([8.4],[6.2],e)[0],bloom=.75+.35*e)
-    st['sky']=(.017,.032,.078); rgb,v,_=ll.draw(o,W,H,st)
+    st['sky']=(.022,.042,.100); rgb,v,_=ll.draw(o,W,H,st)
     if s in('out','climb','fix'):   # a few stars, pinned to the sky
         c=camera(f); r=np.random.default_rng(2); d=c['t']-c['p']; d/=np.linalg.norm(d); R=np.cross(d,[0,0,1.]); R/=np.linalg.norm(R); U=np.cross(R,d); k=c['lens']/36*H
         for q in r.normal(size=(420,3)):
