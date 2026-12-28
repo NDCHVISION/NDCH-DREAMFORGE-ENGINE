@@ -1,0 +1,39 @@
+# Job: MOTICLIPS 004 HUNGER WAITS and 005 NO OTHER SIDE
+
+## Request (Dec 26, 2026, 10:12 PM CT, word for word)
+"/persist I believe we finished this one , added a few tools start incorporated blender   see where we are in the overall preocess and finish up the next 2 needed."
+
+Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my OK" (YouTube, Instagram, Facebook, X once the owner approves; TikTok when its 10-day window opens).
+
+## Where the process stood
+- 002 GOLD IN THE CRACKS: v4, scheduled for Sat Dec 26 (YouTube Sun Dec 27).
+- 003 PULLED BACK: v7 (Blender arrow), scheduled for Sat Jan 2 (YouTube Thu Jan 7), kits 016 and 017.
+- Next two: 004 HUNGER WAITS (reel Sat Jan 9, carousel Tue Jan 19, should be done by Dec 30) and 005 NO OTHER SIDE (reel Sat Jan 16, carousel Tue Jan 26, should be done by Jan 6).
+
+## Finish line (each reel)
+1. [ ] Brief in art/<slug>/BRIEF.md, Gemini concept check, built around its notes
+2. [ ] Five textless slides (ChatGPT, NDCH_SYMBOLS_REALITY), anatomy and physics checked, 9.5+ or a stated reason; 4:5 carousel and 9:16 versions with lines
+3. [ ] Reel: 1080x1920, 10+ Mbps, -14 ±1 LUFS, true peak -1 dBTP or lower, hook on frame one, loops, physical-error check, release gate; Blender for props that cross shots
+4. [ ] Gemini video review and fixes
+5. [ ] Cover with the NDCH logo in the fixed MOTICLIPS cover chat
+6. [ ] Post kit in posts/artifacts (X, location tag, first comment, hashtags), all in the hub through a PR
+7. [ ] Owner approval, then scheduling (YouTube, Instagram, Facebook, X; TikTok when its window opens)
+
+## Status
+| Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
+| --- | --- | --- |
+| 1 Brief + Gemini concept | open | open |
+| 2 Slides | open | open |
+| 3 Reel | open | open |
+| 4 Gemini review | open | open |
+| 5 Cover | open | open |
+| 6 Kit + PR | open | open |
+| 7 Approval + schedule | open | open |
+
+## Log
+- Dec 27: branch claude/moticlips-004-005 from main. Earlier this chat, a PULLED BACK v1 was pushed to branch free-gen/pulled-back-pose (superseded by v7 on main; ignore it).
+
+## Failed / tried
+
+## Next step
+Write art/hunger-waits/BRIEF.md, then take the concept to Gemini.
