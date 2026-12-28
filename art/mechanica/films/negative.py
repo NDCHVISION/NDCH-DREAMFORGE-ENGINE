@@ -9,8 +9,8 @@ EX=(EYE['L'][0]+EYE['R'][0])/2; EY=EYE['L'][1]; EZ=3.25
 MW,MH=5.2,6.5; PW,PH=.44,.55; WT=.34; ROOM_=2.15; YB=WT+.05+ROOM_   # mural, print, wall thickness, back wall
 CP=np.array([0,-6.2,EZ]); L0=62.; L1=L0*(MW/PW)*((YB-.035+6.2)/6.2)   # the lens that puts one pair of eyes on the other
 HR=.69; HIT=6
-SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,604),('eyes',604,900)]
-CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1335}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
+SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,636),('eyes',636,900)]
+CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1555}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
 SHUT={'hit':.55,'hang':.4}; BLEND=0
 CYC=dict(bounces=5,diffuse=3)
 SD=np.array([-.055,1.,-.012]); SD/=np.linalg.norm(SD)   # low sun, nearly square to the wall
@@ -27,7 +27,7 @@ def ball(f):
         if f>=128: d=8.2-2.6*(1-cos((f-128)*2*pi/230.))*.5
         return np.array([u[0]*d,u[1]*d,EZ+lz(d)])
     # hauled back along the line of the sun: its shadow crosses the photograph long before it arrives
-    P=np.array([-.0,YB,EZ+.02]); D=11.6; q=P-SD*D; e=sm(720,920,f); e2=sm(872,900,f); return q+np.array([1.5*(1-e)-.0*e2,1.3*e2*0,.25*(1-e)])
+    P=np.array([-.0,YB,EZ+.02]); D=11.6; q=P-SD*D; o=np.interp(f,[600,680,740,800,850,890,900],[1.5,.62,.47,.35,.22,.02,.0])+.030*sin(2*pi*(f-690)/118.)*sm(690,730,f)*(1-sm(850,890,f)); return q+np.array([o,0,.12*o])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.004
     if s in('hit','through','eyes'):
@@ -40,7 +40,7 @@ def camera(f):
 def sway(f):
     """the photograph hears about it late"""
     o=0.
-    for t0,a in ((HIT+9,.030),(500,.026)):
+    for t0,a in ((HIT+9,.030),(500,.026),(712,.0045),(806,.007)):
         t=f-t0
         if t>0: o+=a*(1-exp(-t/5.))*exp(-t/34.)*sin(t*2*pi/25.)
     return o
