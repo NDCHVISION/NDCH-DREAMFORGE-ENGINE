@@ -40,6 +40,8 @@ def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,**k):
                 if w not in seen: seen[w]=1;st.append(w)
         isl.append(g)
     isl.sort(key=len); bmesh.ops.delete(bm,geom=[v for g in isl[:-1] for v in g],context='VERTS'); bm.normal_update()
+    if kind!='pants':   # the body's own small rings on the chest would pucker the cloth: merge them out of the pattern
+        zc=b.h[BI['upperarm01.L']][2]; ch=[v for v in bm.verts if v.co.y<b.h[BI['spine02']][1]-.03*u and zc-.26*u<v.co.z<zc-.02*u and .03*u<abs(v.co.x)<.16*u and not v.is_boundary]; bmesh.ops.remove_doubles(bm,verts=ch,dist=.017*u); bm.normal_update()
     if skirt:
         zm=min(v.co.z for v in bm.verts); low=[e for e in bm.edges if e.is_boundary and max(v.co.z for v in e.verts)<zm+.16*u and abs(e.verts[0].co.x)<.32*u]
         zl=np.mean([v.co.z for e in low for v in e.verts]); n=max(3,int(skirt/.035)); cur=low
@@ -61,10 +63,10 @@ def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,**k):
     V=np.array([v.co[:] for v in bm.verts]); N=np.array([v.normal[:] for v in bm.verts]); FF=[tuple(v.index for v in f.verts) for f in bm.faces]; bd=np.array([v.is_boundary for v in bm.verts]); bm.free()
     if np.mean(((V-V.mean(0))*N).sum(1))<0: N=-N; FF=[f[::-1] for f in FF]
     t=cKDTree(b.v0); d,i=t.query(V); V=V+N*ease*u
-    # stay outside the skin
+    form=torso(b); t=cKDTree(form)   # stay outside the form
     for _ in range(3):
-        d,i=t.query(V); out=((V-b.v0[i])*norms(b)[i]).sum(1); push=np.maximum(0,.010*u-out)*(d<.08*u); V+=norms(b)[i]*push[:,None]
-    d,i=t.query(V,k=6); w=1/(d+.004); w/=w.sum(1,keepdims=True); full=np.zeros((len(V),F.NB)); 
+        d,i=t.query(V); out=((V-form[i])*norms(b)[i]).sum(1); push=np.maximum(0,.010*u-out)*(d<.08*u); V+=norms(b)[i]*push[:,None]
+    t=cKDTree(b.v0); d,i=t.query(V,k=6); w=1/(d+.004); w/=w.sum(1,keepdims=True); full=np.zeros((len(V),F.NB)); 
     for q in range(6): np.add.at(full,(np.arange(len(V))[:,None],B0[i[:,q]]),W0[i[:,q]]*w[:,q,None])
     if skirt:
         lz=b.h[BI['upperleg01.L']][2]; s=np.clip((lz-V[:,2])/(.45*u),0,1); r=np.clip(.5+V[:,0]/(.16*u),0,1); leg=np.zeros(F.NB); G=np.zeros_like(full); sl=.95 if slit else .8; G[:,BI['upperleg01.L']]=r*s*sl; G[:,BI['upperleg01.R']]=(1-r)*s*sl; G[:,BI['root']]=1-s*sl; k=V[:,2]<lz; full[k]=G[k]*np.clip((lz-V[k,2])/(.05*u),0,1)[:,None]+full[k]*(1-np.clip((lz-V[k,2])/(.05*u),0,1))[:,None]
@@ -74,11 +76,26 @@ def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,**k):
     import scipy.sparse as sp
     I=np.concatenate([np.full(len(a),n) for n,a in enumerate(adj)]); J=np.concatenate([np.array(a,int) for a in adj]); A=sp.csr_matrix((np.ones(len(I)),(I,J)),(len(V),)*2); A=sp.diags(1/np.maximum(1,A.sum(1).A1 if hasattr(A.sum(1),'A1') else np.asarray(A.sum(1)).ravel()))@A
     for _ in range(12): full=.5*full+.5*(A@full)
-    bi=np.argsort(-full,1)[:,:8]; bw=np.take_along_axis(full,bi,1); bw/=bw.sum(1,keepdims=True); return dict(v=V,f=FF,bi=bi,bw=bw,bd=bd)
+    if kind!='pants':
+        mv=(~bd)[:,None]
+        for _ in range(14): V=V+mv*.5*(A@V-V)
+        V=V+N*.004*u
+        if kind=='shirt':   # tucked: the hem goes in under the waistband
+            z0=np.percentile(V[bd&(abs(V[:,0])<.2*u)&(V[:,2]<b.h[BI['spine02']][2]),2],50); tk=np.clip((z0+.055*u-V[:,2])/(.045*u),0,1)*(abs(V[:,0])<.24*u); near=np.linalg.norm(V-form[t.query(V)[1]],axis=1)<.06*u; V=V-N*(tk*near)[:,None]*(ease*.85*u+.004*u)
+    bi=np.argsort(-full,1)[:,:8]; bw=np.take_along_axis(full,bi,1); bw/=bw.sum(1,keepdims=True); return dict(v=V,f=FF,bi=bi,bw=bw,bd=bd,tuck=tk*near if kind=='shirt' else None)
 _n={}
 def norms(b):
     if b.name in _n: return _n[b.name]
     me=bpy.data.meshes.new('t'); me.from_pydata(b.v0.tolist(),[],FACES.tolist()); me.update(); n=np.empty(len(b.v0)*3); me.vertices.foreach_get('normal',n) if hasattr(me.vertices[0],'normal') else 0; _n[b.name]=n.reshape(-1,3); bpy.data.meshes.remove(me); return _n[b.name]
+_t={}
+def torso(b):
+    """the body as a tailor's form: chest and back smoothed flat, a little fuller, so cloth hangs instead of clinging"""
+    if b.name in _t: return _t[b.name]
+    import scipy.sparse as sp
+    e=np.vstack([FACES[:,[i,(i+1)%4]] for i in range(4)]); e=np.vstack([e,e[:,::-1]]); n=len(b.v0); A=sp.csr_matrix((np.ones(len(e)),(e[:,0],e[:,1])),(n,n)); A.data[:]=1; d=np.maximum(1,np.asarray(A.sum(1)).ravel()); A=sp.diags(1/d)@A
+    m=np.clip((wsum(['spine','clavicle','breast','pelvis'])-.35)/.4,0,1)[:,None]; V=b.v0.copy()
+    for _ in range(90): V=V+m*.6*(A@V-V)
+    V=V+norms(b)*m*.012*b.H/1.7; _t[b.name]=V; return V
 def drape(b,g,frames=40,stiff=8.,mass=.35,shrink=0.,pins=None,col=(),grav=1.,key='',body=True,thick=.006,wind=None):
     """drop garment g on the body as posed now; returns world verts. Cached by content."""
     b.fk(); hs=hashlib.md5(b''.join([np.round(x,3).astype('f4').tobytes() for x in (g['v'],b.R,b.loc,b.Rw,b.h)])+repr((frames,stiff,mass,shrink,grav,thick,wind,key)).encode()).hexdigest()[:12]; os.makedirs(CACHE,exist_ok=True); p=f'{CACHE}/{b.name}_{hs}.npz'
@@ -91,10 +108,11 @@ def drape(b,g,frames=40,stiff=8.,mass=.35,shrink=0.,pins=None,col=(),grav=1.,key
         z=g['v'][:,2]; u=b.H/1.7; top=np.linalg.norm(g['v']-b.h[BI['neck01']],axis=1); pn=np.clip(1-(top-.10*u)/(.06*u),0,1) if g.get('kind','coat')=='coat' else np.clip((z-(z.max()-.05*u))/(.03*u),0,1)
     if g.get('kind','coat')=='coat' and g.get('cuffs',True):
         for k in 'LR': a,c=b.h[BI['lowerarm01.'+k]],b.h[BI['wrist.'+k]]; f=(g['v']-a)@(c-a)/((c-a)@(c-a)); s_=(g['v'][:,0]>0)==(k=='L'); near=np.linalg.norm(g['v']-(a+np.outer(f,c-a)),axis=1)<.12*b.H; pn=np.maximum(pn,np.where(s_&near&(f>0)&(abs(g['v'][:,0])>.5*abs(a[0])),np.clip((f-.86)/.08,0,1),0))
+    if g.get('tuck') is not None: pn=np.maximum(pn,np.clip(g['tuck']*1.6,0,1))
     for i in np.where(pn>0)[0]: vg.add([int(i)],float(pn[i]),'REPLACE')
     tmp=[o]
     if body:
-        bv=b.verts(); bm=bpy.data.meshes.new('b'); bm.from_pydata(bv.tolist(),[],FACES.tolist()); bo=bpy.data.objects.new('b',bm); coll.objects.link(bo); bo.modifiers.new('c','COLLISION'); bo.collision.thickness_outer=thick; bo.collision.thickness_inner=.05; bo.collision.cloth_friction=12; bo.collision.damping=.8; tmp.append(bo)
+        bv=b.verts(torso(b),b.bi,b.bw); bm=bpy.data.meshes.new('b'); bm.from_pydata(bv.tolist(),[],FACES.tolist()); bo=bpy.data.objects.new('b',bm); coll.objects.link(bo); bo.modifiers.new('c','COLLISION'); bo.collision.thickness_outer=thick; bo.collision.thickness_inner=.05; bo.collision.cloth_friction=12; bo.collision.damping=.8; tmp.append(bo)
     for V,Fc in col: cm=bpy.data.meshes.new('c'); cm.from_pydata([tuple(map(float,x)) for x in V],[],Fc); co=bpy.data.objects.new('c',cm); coll.objects.link(co); co.modifiers.new('c','COLLISION'); co.collision.thickness_outer=thick; tmp.append(co)
     m=o.modifiers.new('cl','CLOTH'); s=m.settings; s.quality=8; s.mass=mass; s.tension_stiffness=s.compression_stiffness=25; s.shear_stiffness=12; s.bending_stiffness=stiff; s.tension_damping=s.compression_damping=12; s.bending_damping=.8; s.air_damping=2.; s.vertex_group_mass='pin'; s.pin_stiffness=2.; s.rest_shape_key=rk; s.effector_weights.gravity=grav
     c=m.collision_settings; c.collision_quality=4; c.distance_min=thick; c.use_self_collision=False; m.point_cache.frame_start=1; m.point_cache.frame_end=frames
