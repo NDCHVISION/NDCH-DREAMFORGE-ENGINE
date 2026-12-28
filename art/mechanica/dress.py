@@ -178,10 +178,13 @@ def s_carry(b,i,V): return b.P[i]+(np.array(V)-b.h[i])@b.G[i].T
 def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,browm=None):
     """give the eyeballs already in mesh o an iris, a pupil and a wet surface; add brows and upper lashes. look = degrees (to her left, up). Call before any vertices are dropped."""
     u=b.H/1.7; out=[]; R=.0152*u
-    P=np.zeros((len(b.v0),3)); on=np.zeros(len(b.v0),bool)
+    P=np.zeros((len(b.v0),3)); on=np.zeros(len(b.v0),bool); ew=(W0*np.isin(B0,[BI['eye.L']])).sum(1)>.5; ue=u   # a small child's eyes are nearly full size in a small face: measure them
+    if ew.any():
+        rr_=np.percentile(np.linalg.norm(b.v0[ew]-b.h[BI['eye.L']],axis=1),60)
+        if rr_>R*1.10: R=rr_; ue=R/.0152
     for k in 'LR':
         c=b.h[BI['eye.'+k]]; near=np.linalg.norm(b.v0-c,axis=1); q=(near<R*1.035)&((W0*np.isin(B0,[BI['eye.'+k]])).sum(1)>.5 if ((W0*np.isin(B0,[BI['eye.'+k]])).sum(1)>.5).any() else (near<R*1.01)); on|=q; T=(F.rot((0,0,1),radians(look[0]))@F.rot((1,0,0),radians(-look[1]))).T; P[q]=(b.v0[q]-c)@T.T
-    at=o.data.attributes.new('eyep','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',(P/u).astype('f4').ravel())
+    at=o.data.attributes.new('eyep','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',(P/ue).astype('f4').ravel())
     def em(t):
         p=t.a('Attribute',attribute_name='eyep').outputs['Vector']; x=t.xyz(p); r=t.m('SQRT',t.add(t.mul(x[0],x[0]),t.mul(x[2],x[2]))); an=t.m('ARCTAN2',x[0],x[2]); fi=t.noise(t.a('CombineXYZ',{'X':t.mul(an,5.),'Y':t.mul(r,260.),'Z':0.}).outputs[0],1.6,4); ir=t.mix(fi,tuple(c*.4 for c in iris),tuple(min(1,c*2.4) for c in iris)); ir=t.mix(t.ramp(r,.0052,.0062),ir,tuple(c*.15 for c in iris))
         c=t.mix(t.ramp(r,.0067,.0061),t.mix(t.ramp(t.noise(p,500.,3),.45,.85),(.56,.50,.46),(.50,.30,.25)),t.mix(t.ramp(r,.0029,.0025),ir,(.002,.002,.002))); return dict(col=c,ro=.22,coat=1.,cr=.02,spec=.5)
@@ -193,10 +196,10 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
         dd,q=t_.query(p); q0=p-N[q]*N[q].dot(p-v[q])+N[q]*.0009*u; a=q0; e=a+d*L+N[q]*L*.28; sd=nrm_(np.cross(d,N[q]))*w; n=len(VV); VV.extend([a-sd,a+sd,e]); FF.append((n,n+1,n+2))
     for s in(1,-1):
         for _ in range(380):
-            t=rng.random(); x=s*(.013+.040*t)*u; z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*u+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
+            t=rng.random(); x=s*(.013+.040*t)*u if ue==u else s*abs(b.h[BI['eye.L']][0])*(.52+1.0*t); z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*ue+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
         if lash:
             c=b.h[BI['eye.'+('L' if s>0 else 'R')]]
-            for _ in range(44): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*u; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0038*u,.00013*u)
+            for _ in range(44): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*ue; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0038*u,.00013*u)
     VV=np.array(VV); base=np.zeros_like(VV); 
     dq,iq=t_.query(VV); w=b.verts(VV,b.bi[iq],b.bw[iq]); 
     if b.fw:

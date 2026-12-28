@@ -4,7 +4,7 @@ import torch,anny,numpy as np,os,sys
 D=os.path.dirname(os.path.abspath(__file__))+'/people'; os.makedirs(D,exist_ok=True)
 FACE=['eyeBlinkLeft','eyeBlinkRight','jawOpen','mouthSmileLeft','mouthSmileRight','browInnerUp','browDownLeft','browDownRight','eyeLookDownLeft','eyeLookDownRight','eyeSquintLeft','eyeSquintRight','mouthPressLeft','mouthPressRight','mouthFrownLeft','mouthFrownRight','eyeWideLeft','eyeWideRight']
 #          gender age muscle weight height proportions african asian caucasian
-CAST=dict(keeper=(0.,.86,.62,.50,.62,.55,1.,0,0), novice=(0.,.66,.50,.42,.55,.6,0,.7,.3), mason=(0.,.74,.80,.58,.58,.5,.5,0,.5), woman=(1.,.70,.45,.42,.55,.65,.8,.2,0), elder=(1.,.95,.42,.50,.45,.45,.2,.8,0), girl=(1.,.36,.42,.42,.45,.6,.9,.1,0),
+CAST=dict(keeper=(0.,.86,.62,.50,.62,.55,1.,0,0), novice=(0.,.66,.50,.42,.55,.6,0,.7,.3), mason=(0.,.74,.80,.58,.58,.5,.5,0,.5), woman=(1.,.70,.45,.42,.55,.65,.8,.2,0), elder=(1.,.95,.42,.50,.45,.45,.2,.8,0), girl=(1.,.245,.42,.46,.50,.55,.9,.1,0),
  worker=(0.,.72,.70,.55,.60,.55,0,.2,.8), player=(1.,.74,.45,.45,.55,.6,0,0,1.), player2=(0.,.80,.50,.52,.60,.55,1.,0,0), printer=(0.,.78,.60,.55,.60,.55,.6,.4,0))
 m=anny.Anny(topology="anny-quads",facial_actions="all",phenotypes="all").to(dtype=torch.float32); LB=m.phenotype_labels; print(LB)
 I=torch.eye(4)[None,None].repeat(1,m.bone_count,1,1); key=['gender','age','muscle','weight','height','proportions','african','asian','caucasian']
