@@ -23,8 +23,8 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 | Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
 | --- | --- | --- |
 | 1 Brief + Gemini concept | done: Gemini 5.5, then 8.5 BUILD IT, its 2 blockers fixed (reviews/MOTICLIPS_004/) | done: Gemini 6.5, 8.0, then 8.5 BUILD IT, no open blocker (reviews/MOTICLIPS_005/) |
-| 2 Slides | done Dec 27: five slides locked in ChatGPT NDCH_SYMBOLS_REALITY, chat "Wolf Image Grading" (c/6b31e85a-7e24-83e9-aab7-812b3481f90f), 6.3 Astra grades 01 9.46, 02 9.48, 03 9.62, 04 9.52 (V2), 05 9.61; 4:5 and 9:16 versions still to cut | slide 01 prompt possibly sent in a new chat when the side panel dropped; check before resending |
-| 3 Reel | open | open |
+| 2 Slides | done Dec 27: five slides locked in ChatGPT NDCH_SYMBOLS_REALITY, chat "Wolf Image Grading" (c/6b31e85a-7e24-83e9-aab7-812b3481f90f), 6.3 Astra grades 01 9.46, 02 9.48, 03 9.62, 04 9.52 (V2), 05 9.61; 4:5 and 9:16 versions still to cut | slide 01 in chat c/6b31f571-e268-83ea-97c8-db2f57a01269: V1 8.34 (arm from trouser leg), V2 8.87, V3 8.92 (legs read as a second person); V4 asked with the camera behind his right shoulder, boot soles to camera (may or may not have sent when the panel dropped) |
+| 3 Reel | clips generated Dec 28 (owner said go): release free-hunger-waits-clips; picks burst take2, ear take1, load take1 (frames 0-48; later frames turn the head to camera), return take1; ear take2 and load take2 rejected (snow explosion, head turns). Picture build art/hunger-waits/reel/render.py, first contact sheet OK; VO and music wait on Astra | open |
 | 4 Gemini review | open | open |
 | 5 Cover | open | open |
 | 6 Kit + PR | open | open |
@@ -45,5 +45,6 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 - Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).
 
 ## Next step
+- Astra wording check for both reels not yet sent (the second tab failed); send it in the main tab after the 005 slides.
 - Video prompts for 004 shown to the owner Dec 27 (art/hunger-waits/ai/clips.json); waiting for "go" before generating.
 004 slides in Gemini (tab-1), download each via JS anchor to C:\Users\nkrum\Downloads as hw_0N_*.png, stage, check.
