@@ -196,7 +196,7 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
             t=rng.random(); x=s*(.013+.040*t)*u; z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*u+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
         if lash:
             c=b.h[BI['eye.'+('L' if s>0 else 'R')]]
-            for _ in range(70): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*u; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0062*u,.00016*u)
+            for _ in range(44): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*u; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0038*u,.00013*u)
     VV=np.array(VV); base=np.zeros_like(VV); 
     dq,iq=t_.query(VV); w=b.verts(VV,b.bi[iq],b.bw[iq]); 
     if b.fw:

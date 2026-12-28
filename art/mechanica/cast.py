@@ -18,8 +18,11 @@ class Actor:
         """weights for loose pieces: those of the closest skin"""
         from scipy.spatial import cKDTree
         d,i=cKDTree(s.b.verts()).query(W); return s.b.bi[i],s.b.bw[i]
-    def garment(s,kind,m,sub=1,thick=.004,frames=40,stiff=6.,mass=.35,cuffs=True,col=(),key='',**k):
-        g=D.cut(s.b,kind,**k); g['kind']='pants' if kind=='pants' else 'coat'; g['cuffs']=cuffs; w=D.drape(s.b,g,frames,stiff=stiff,mass=mass,col=col,key=key); o=D.cloth_obj(s.K,kind,w,g,m,thick,sub); s._add(o,w,g['bi'],g['bw']); s.last=(g,w); return o
+    def garment(s,kind,m,sub=1,thick=.004,frames=40,stiff=6.,mass=.35,cuffs=True,col=(),key='',arms=False,**k):
+        g=D.cut(s.b,kind,**k); g['kind']='pants' if kind=='pants' else 'coat'; g['cuffs']=cuffs; w=D.drape(s.b,g,frames,stiff=stiff,mass=mass,col=col,key=key)
+        if arms:   # only the sleeves are ever in frame
+            ids=[i for i,n in enumerate(F.BN) if any(n.startswith(q) for q in ('upperarm','lowerarm','wrist'))]; q=(g['bw']*np.isin(g['bi'],ids)).sum(1)>.55; mp=np.cumsum(q)-1; g=dict(v=g['v'][q],f=[tuple(int(mp[i]) for i in f) for f in g['f'] if all(q[i] for i in f)],bi=g['bi'][q],bw=g['bw'][q],bd=g['bd'][q]); w=w[q]
+        o=D.cloth_obj(s.K,kind,w,g,m,thick,sub); s._add(o,w,g['bi'],g['bw']); s.last=(g,w); return o
     def collar(s,m,**k): o=D.collar(s.K,s.b,*s.last,m,**k); W=s._coords(o); n=len(W); j=BI['neck01']; i=BI['spine01']; s._add(o,W,np.tile([i,j],(n,1)),np.tile([.6,.4],(n,1))); return o
     def belt(s,m,**k): o=D.belt(s.K,s.b,*s.last,m,**k); W=s._coords(o); bi,bw=s._near(W); s._add(o,W,bi,bw); return o
     def rigid(s,objs,bone):
