@@ -247,6 +247,15 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Mar 5, 11:00 AM CT | TikTok | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Facebook | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | X | ARTIFACT 024 · WHERE IT LANDED | draft |
+| Sun, Mar 7, 7:00 AM CT | Instagram | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | Facebook | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | TikTok | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | X | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 14, 12:00 PM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
 
 ### Series copy
 
@@ -5177,6 +5186,8 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
 | ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | scheduled | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 030 | [THE RECALL S7](#artifact-030--the-recall-s7) | draft | Sun, Mar 7, 7:00 AM CT | Paga Crocodile Pond |
+| ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 12:00 PM CT | Paga Crocodile Pond |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -8308,4 +8319,258 @@ What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH
 
 ```text
 A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
+```
+
+## ARTIFACT 030 · THE RECALL S7
+
+Status: draft · Instagram: Sun, Mar 7, 7:00 AM CT · Facebook: Sun, Mar 7, 7:00 AM CT · TikTok: Sun, Mar 7, 7:00 AM CT · X: Sun, Mar 7, 7:00 AM CT
+
+Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3 before scheduling. THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
+
+Covers: `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+THE RECALL · Season 7
+
+#Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers.png`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree.png`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark.png`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall.png`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie.png`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup.png`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den.png`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride.png`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine_tiktok_916.jpg`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers_tiktok_916.jpg`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree_tiktok_916.jpg`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark_tiktok_916.jpg`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall_tiktok_916.jpg`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie_tiktok_916.jpg`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup_tiktok_916.jpg`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den_tiktok_916.jpg`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride_tiktok_916.jpg`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: undefined · undefined
+
+- **TikTok:** Photo mode, no sound (the series sound carries the narrator), as S2.
+- **Instagram:** Optional: YNDCH's original audio from the RECALL S1 reel from the start, else none. Never a library track.
+- **Facebook:** None.
+
+### Alt text
+
+```text
+Slide 1: A famine came. Only the crows had food: figs from one tree in the middle of a wide river.,Slide 2: Anansi swore to share the figs. Each crow lent him a feather.,Slide 3: At the tree, Anansi claimed every fig for himself. The crows ate nothing.,Slide 4: At dark, the crows took back their feathers and flew home. Anansi jumped anyway.,Slide 5: Anansi fell into the river, right among the crocodiles.,Slide 6: To save his life, Anansi swore he was the crocodiles' long-lost relative.,Slide 7: The oldest crocodile made him drink mud soup to prove it. Anansi's pot had a hole in it.,Slide 8: They gave him shelter in their den. He swore to tell them his life story at dawn.,Slide 9: Before dawn, he begged a ride across. He jumped off and ran. Two promises, broken.,Slide 10: Every promise he broke is still waiting at the river. Who is still waiting on a promise you made?
+```
+
+## ARTIFACT 031 · THE RECALL S7 MOTION
+
+Status: draft · YouTube: Sun, Mar 14, 12:00 PM CT · Instagram: Sun, Mar 14, 12:00 PM CT · Facebook: Sun, Mar 14, 12:00 PM CT · TikTok: Sun, Mar 14, 12:00 PM CT · X: Sun, Mar 14, 12:00 PM CT
+
+Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3, the render on the Gemini review (rule 36), the YouTube cover on the NDCH-logo cover pass. Render: S7 v9 (72.6 s, 11.6 Mbps, -14.3 LUFS), release gate PASS on every check.
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### YouTube
+
+**Title**
+
+```text
+He Broke Every Promise He Made 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+The crows lent him their feathers. The crocodiles gave him shelter. He swore to both and kept his word to neither. Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7
+
+#NDCH #Stoicism #Integrity #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 7, in motion.
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+Sound on.
+
+He swore to the crows and to the crocodiles, and kept his word to neither. Every promise he broke is still waiting at the river.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7 #Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Alt text
+
+```text
+An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them and escapes. A crocodile's eye waits at the river.
 ```
