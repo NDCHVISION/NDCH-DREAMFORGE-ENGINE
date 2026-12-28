@@ -2,6 +2,9 @@
 moves (motion mask against the take's first frame). Writes clips_out/s{S}_{NN}.mp4 (CRF 14) for Blender's plate."""
 import json, subprocess, os, numpy as np, cv2
 IN = '/home/claude/work/recall-rev/clips_in'; OUT = '/home/claude/work/recall-rev/clips_out'; os.makedirs(OUT, exist_ok=True)
+# A pick may add a 4th item, 'mci': invent in-between frames for a bigger slow-down. Use it only for slow, smooth
+# motion (a swim, a pour). Wings, legs and fast turns smear into ghosts under it (S7 IV and I, Dec 27, 2026), so the
+# default repeats real frames and caps the slow-down at 1.3x, then holds the last frame.
 PICK = {  # (season, slide): (take, span start, span end) as fractions of the take
     (4, 1): (1, 0.0, 1.0), (4, 4): (1, 0.0, 1.0), (4, 5): (1, 0.0, 0.6), (4, 8): (1, 0.0, 0.6), (4, 10): (1, 0.0, 0.9),
     (5, 3): (1, 0.0, 0.7), (5, 5): (2, 0.0, 0.8), (5, 7): (2, 0.0, 1.0), (5, 8): (1, 0.0, 0.5), (5, 10): (2, 0.0, 1.0),
@@ -32,9 +35,11 @@ for (s, n), (take, a, b) in PICK.items():
         p.stdin.write(np.clip(plate * (1 - m) + u * m, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); p.wait()
     span = len(frames) / fps; want = need[(s, n)] / 30.0
-    slow = min(want / span, 2.6)
+    mci = len(PICK[(s, n)]) > 3 and PICK[(s, n)][3] == 'mci'
+    slow = min(want / span, 2.6 if mci else 1.3)
+    interp = 'minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1' if mci else 'fps=30'
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-vf',
-                    f"setpts={slow:.4f}*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,tpad=stop_mode=clone:stop_duration={max(0, want - span * slow) + 0.5:.2f}",
+                    f"setpts={slow:.4f}*PTS,{interp},tpad=stop_mode=clone:stop_duration={max(0, want - span * slow) + 0.5:.2f}",
                     '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-an', f'{OUT}/s{s}_{n:02d}.mp4'], check=True)
     os.remove(tmp)
     print(s, n, f'span {span:.2f}s slow {slow:.2f} want {want:.2f}s', flush=True)
