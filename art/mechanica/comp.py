@@ -47,6 +47,7 @@ def caption(F,f):
     return None,0.
 class Ctx: pass
 def frame(F,f,ren,st):
+    if hasattr(F,'engrave'): return F.engrave(f,f'{ren}/{f+100:04d}.exr',W,H,*caption(F,f))   # drawn, not graded: see ll.py
     x=Ctx(); x.f=f; x.k=cam(F,f); s,a,b=shot(F.SHOTS,f); x.s=s; x.a=a; x.b=b; x.k0=cam(F,f-1) if f-1>=a else x.k; x.c=F.camera(f)
     img,Z=load(f'{ren}/{f+100:04d}.exr'); img=np.nan_to_num(img,posinf=20,neginf=0)
     if img.shape[0]!=H: img=cv2.resize(img,(W,H),interpolation=cv2.INTER_LINEAR); Z=cv2.resize(Z,(W,H),interpolation=cv2.INTER_NEAREST)
