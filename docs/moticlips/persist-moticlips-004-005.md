@@ -23,7 +23,7 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 | Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
 | --- | --- | --- |
 | 1 Brief + Gemini concept | done: Gemini 5.5, then 8.5 BUILD IT, its 2 blockers fixed (reviews/MOTICLIPS_004/) | done: Gemini 6.5, 8.0, then 8.5 BUILD IT, no open blocker (reviews/MOTICLIPS_005/) |
-| 2 Slides | open | open |
+| 2 Slides | done Dec 27: five slides locked in ChatGPT NDCH_SYMBOLS_REALITY, chat "Wolf Image Grading" (c/6b31e85a-7e24-83e9-aab7-812b3481f90f), 6.3 Astra grades 01 9.46, 02 9.48, 03 9.62, 04 9.52 (V2), 05 9.61; 4:5 and 9:16 versions still to cut | slide 01 prompt possibly sent in a new chat when the side panel dropped; check before resending |
 | 3 Reel | open | open |
 | 4 Gemini review | open | open |
 | 5 Cover | open | open |
@@ -45,4 +45,5 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 - Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).
 
 ## Next step
+- Video prompts for 004 shown to the owner Dec 27 (art/hunger-waits/ai/clips.json); waiting for "go" before generating.
 004 slides in Gemini (tab-1), download each via JS anchor to C:\Users\nkrum\Downloads as hw_0N_*.png, stage, check.
