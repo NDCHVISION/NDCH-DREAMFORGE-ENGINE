@@ -5,7 +5,7 @@ from math import *
 from clock import *
 RI=1.56; RO=2.10; SPR=2.45; DY=.62; NV=13; LAG=.045   # intrados, extrados, springing height, half depth, stones, boards
 SHOTS=[('post',0,106),('stone',106,204),('gap',204,322),('strike',322,488),('alone',488,632),('under',632,770),('wedge',770,900)]
-CAPS=[(['It looked like','the *end.*'],6,98),(['The last stone','was already *in.*'],118,200,{'y':1700}),(['The wood could','come *down.*'],336,470),(['You hold *yourself*','up now.'],650,862)]
+CAPS=[(['It looked like','the *end.*'],6,98),(['The last stone','was already *in.*'],118,200,{'y':1555}),(['The wood could','come *down.*'],336,470),(['You hold *yourself*','up now.'],650,862)]
 SHUT={'post':.45,'strike':.45,'wedge':.45}; BLEND=0; ZSOFT={}
 HITS=[356,392,428,464]; SPLIT=6; LAND=868
 def drop(f):

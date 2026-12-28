@@ -7,7 +7,7 @@ from clock import *
 import ll
 RP=.82; SX=.58; STG=.40; DY_=9.6; DX=0.; SEAT=.45; DH=.80   # rows, places, stage, drum, seat, drum skin above the boards
 SHOTS=[('rise',0,112),('side',112,232),('pov',232,560),('her',560,690),('taps',690,812),('sit',812,900)]
-CAPS=[(['She stood up','to *see.*'],4,46,{'y':470}),(['So did','*everybody.*'],54,108,{'y':470}),(['Same show.','*Better* seat.'],466,554,{'y':1600})]
+CAPS=[(['She stood up','to *see.*'],4,46,{'y':470}),(['So did','*everybody.*'],54,108,{'y':470}),(['Same show.','*Better* seat.'],466,554,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
 HITS=[14,34,44,54,74,94,104,114,134,154,164,174,194,214,224,234,254,274,284,294,314,334,344,354,374,394,404,414,434,444,454,464,474,494,504,514,534,554,564,574,594,614,624,634,644,654,664]
 LAST=664

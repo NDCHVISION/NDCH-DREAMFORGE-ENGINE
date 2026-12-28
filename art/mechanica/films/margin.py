@@ -9,7 +9,7 @@ SC=.34; PW,PH,CUT=1.86,2.10,.36; ZT=.50           # spider, whole sheet, width o
 FX=6.2; S8=.34; BED=.25; SPY=-.20; NS=9; TH=.078    # frame centre, mark scale, bed, plane of the spines, signatures, thickness of each
 AZ=BED+3.67*S8; RI=3.53*S8; TX=(-.80,.80); BX=11.
 SHOTS=[('cut',0,92),('stand',92,190),('walk',190,318),('sew',318,520),('tight',520,640),('open',640,812),('again',812,900)]
-CAPS=[(['They cut him','off the *edge.*'],10,86,{'y':1600}),(['He kept','the *pieces.*'],204,306,{'y':520}),(['Look what holds it','*together.*'],532,632,{'y':1640})]
+CAPS=[(['They cut him','off the *edge.*'],10,86,{'y':1555}),(['He kept','the *pieces.*'],204,306,{'y':520}),(['Look what holds it','*together.*'],532,632,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=2)
 ST=dict(dark=False,ground=(.930,.875,.760),ink=(.085,.060,.055),S=8.2,ex=1.05,knee=.10,gam=.80,c1=.62,x0=.46,c2=.62,wash=1.,bloom=.10,bt=.9,wav=.003,vig=.34,grain=.012,ol=.9)
 def camera(f):

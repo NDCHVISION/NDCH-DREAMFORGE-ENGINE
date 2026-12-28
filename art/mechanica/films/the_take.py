@@ -6,7 +6,7 @@ from math import *
 from clock import *
 BT=18; SNAP=25
 SHOTS=[('snap',0,58),('feet',58,150),('take',150,300),('hand',300,404),('two',404,622),('back',622,760),('both',760,900)]
-CAPS=[(['The string','*went.*'],30,57,{'y':1640}),(['The *time*','didn\'t.'],74,146,{'y':1640}),(['He already had','the next *note.*'],172,292,{'y':1640}),(['Learn each other\'s','*parts.*'],640,752,{'y':1640})]
+CAPS=[(['The string','*went.*'],30,57,{'y':1555}),(['The *time*','didn\'t.'],74,146,{'y':1555}),(['He already had','the next *note.*'],172,292,{'y':1555}),(['Learn each other\'s','*parts.*'],640,752,{'y':1555})]
 SHUT={'snap':.5,'feet':.5}; BLEND=0
 # beat, length, midi, player. E minor, original. Hers until the string goes; his; then both, hers on the strings she still has.
 M_=[(-1,1,79,'A'),(0,1,81,'A'),(1,(SNAP-18)/18.,83,'A'),

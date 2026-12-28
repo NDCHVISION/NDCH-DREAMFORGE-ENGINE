@@ -9,7 +9,7 @@ BSX,BSY,RD=46.,38.,9.        # street grid pitch, road width
 LP=np.array([RD/2+.55,0.,0.]); LZ=4.10; S8=.155; GZ=LZ+3.42*S8      # her lamp, top of the post, mark scale, centre of the globe
 OUT_=13; FIX=296
 SHOTS=[('out',0,104),('climb',104,206),('fix',206,324),('over',324,508),('bus',508,640),('seat',640,768),('coat',768,900)]
-CAPS=[(['Her shift','was *over.*'],22,98,{'y':1640}),(['She went','*up* anyway.'],118,202,{'y':1640}),(['This is how you','get *home.*'],372,500,{'y':1660})]
+CAPS=[(['Her shift','was *over.*'],22,98,{'y':1555}),(['She went','*up* anyway.'],118,202,{'y':1555}),(['This is how you','get *home.*'],372,500,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
 # the way home, corner by corner, from the lamp back to the window
 NODE=[(0,0),(0,-2*BSY),(-2*BSX,-2*BSY),(-2*BSX,-3*BSY),(-BSX,-3*BSY),(-BSX,-5*BSY),(-3*BSX,-5*BSY),(-3*BSX,-6*BSY)]

@@ -7,7 +7,7 @@ from clock import *
 ZW=.52; HP=.150; TW_=.0085; FR=.41; S8=FR/4.33; FZ=.115      # wheel head, pot height, wall, flywheel radius, mark scale, flywheel height
 X2=-1.72                                                       # the next wheel along
 SHOTS=[('fight',0,108),('leave',108,212),('foot',212,300),('wet',300,366),('true',366,640),('next',640,900)]
-CAPS=[(['Too many','*hands.*'],14,104,{'y':1660}),(['He took *his*','away.'],124,206,{'y':1660}),(['She slowed it','*down.*'],222,296,{'y':470}),(['He was already','at the *next* one.'],742,872,{'y':470})]
+CAPS=[(['Too many','*hands.*'],14,104,{'y':1555}),(['He took *his*','away.'],124,206,{'y':1555}),(['She slowed it','*down.*'],222,296,{'y':470}),(['He was already','at the *next* one.'],742,872,{'y':470})]
 SHUT={'fight':.5,'foot':.5}; BLEND=0
 def om(f):
     """radians a frame"""

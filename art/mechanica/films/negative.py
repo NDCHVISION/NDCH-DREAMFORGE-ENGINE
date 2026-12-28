@@ -10,7 +10,7 @@ MW,MH=5.2,6.5; PW,PH=.44,.55; WT=.34; ROOM_=2.15; YB=WT+.05+ROOM_   # mural, pri
 CP=np.array([0,-6.2,EZ]); L0=62.; L1=L0*(MW/PW)*((YB-.035+6.2)/6.2)   # the lens that puts one pair of eyes on the other
 HR=.69; HIT=6
 SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,604),('eyes',604,900)]
-CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1660}),(['Somebody hung it','*level.*'],492,596,{'y':1335}),(['Go get it','off the *wall.*'],700,850,{'y':1560})]
+CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1335}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
 SHUT={'hit':.55,'hang':.4}; BLEND=0
 CYC=dict(bounces=5,diffuse=3)
 SD=np.array([-.055,1.,-.012]); SD/=np.linalg.norm(SD)   # low sun, nearly square to the wall
