@@ -5,7 +5,7 @@ from math import *
 from clock import *
 T=75; A=radians(58); PZ=3.36; LIP=1.86; RL=.74; GAP=.115; FY=RL+GAP   # FY: where the nose is
 SHOTS=[('front',0,112),('side',112,218),('floor',218,345),('swap',345,515),('yoke',515,590),('teach',590,712),('side2',712,790),('close',790,900)]
-CAPS=[(['It has *never*','touched him.'],0,84),(['Nobody is born','that *calm.*'],120,212),(['Somebody wore','this place *first.*'],236,340),(['Show someone','where to *stand.*'],718,872)]
+CAPS=[(['It has *never*','touched him.'],0,84),(['Nobody is born','that *calm.*'],120,212),(['Someone stood here','*before* him.'],236,340),(['Show someone','where to *stand.*'],718,872)]
 SHUT={'front':.5,'close':.5}; BLEND=0; ZSOFT={}
 def th(f): 
     """large-angle pendulum, close enough to the elliptic solution"""

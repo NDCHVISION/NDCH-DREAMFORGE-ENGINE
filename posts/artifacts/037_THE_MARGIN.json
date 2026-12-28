@@ -1,0 +1,50 @@
+{
+  "posting": "037",
+  "title": "THE MARGIN",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-16T11:00:00-05:00",
+    "instagram": "2027-04-16T11:00:00-05:00",
+    "tiktok": "2027-04-16T11:00:00-05:00",
+    "facebook": "2027-04-16T11:00:00-05:00",
+    "x": "2027-04-16T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/THE_MARGIN_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4",
+  "alt_text": "Black ink on cream paper. A knife trims a gold spider off the edge of a printed page. He gets up off the fallen strip, takes it by the loose end and sews the trimmings into the spine of a book. When the book opens he is in the fold, at the center. An original vignette.",
+  "location": {
+    "name": "Plantin-Moretus Museum",
+    "why": "A printing house in Antwerp that still has its presses. Old binders lined their books with whatever had been cut away.",
+    "search": [
+      "Museum Plantin-Moretus",
+      "Antwerp, Belgium"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "They Cut Him Off the Page 🕷️ #art #motivation",
+      "description": "They cut him off the edge of the page.\n\nHe kept the pieces.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "What did you make from something thrown away? 💪"
+    },
+    "instagram": {
+      "caption": "They cut him off the edge of the page.\n\nHe kept the pieces.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you make from something thrown away? 💪"
+    },
+    "tiktok": {
+      "caption": "They cut him off the edge of the page. He kept the pieces.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you make from something thrown away? 💪"
+    },
+    "facebook": {
+      "title": "THE MARGIN",
+      "description": "They cut him off the edge of the page.\n\nHe kept the pieces.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "What did you make from something thrown away? 💪"
+    },
+    "x": {
+      "text": "They cut him off the edge of the page. He kept the pieces. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "What did you make from something thrown away? 💪"
+    }
+  }
+}

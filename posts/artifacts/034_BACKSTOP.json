@@ -1,0 +1,51 @@
+{
+  "posting": "034",
+  "title": "BACKSTOP",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-02T11:00:00-05:00",
+    "instagram": "2027-04-02T11:00:00-05:00",
+    "tiktok": "2027-04-02T11:00:00-05:00",
+    "facebook": "2027-04-02T11:00:00-05:00",
+    "x": "2027-04-02T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/BACKSTOP_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.9, post 9.3, question 9.2. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Backstop_NDCH_9x16.mp4",
+  "alt_text": "A heavily loaded lift drops, and a small steel catch stops it on the next tooth. A worker stands underneath. Before the worn catch comes out, a hand fits a new one on the other side.",
+  "location": {
+    "name": "E. V. Haughwout Building",
+    "why": "Otis put a passenger elevator with a safety catch in here in 1857. People got in because of the catch.",
+    "search": [
+      "Haughwout Building",
+      "SoHo, New York",
+      "New York, New York"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Nothing Happened. Somebody Made Sure ⚙️ #art #motivation",
+      "description": "Nothing happened. That was the job.\n\nLook after what catches you.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who keeps things from going wrong at your house? 💪"
+    },
+    "instagram": {
+      "caption": "Nothing happened. That was the job.\n\nLook after what catches you.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who keeps things from going wrong at your house? 💪"
+    },
+    "tiktok": {
+      "caption": "Nothing happened. Somebody made sure.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who keeps things from going wrong at your house? 💪"
+    },
+    "facebook": {
+      "title": "BACKSTOP",
+      "description": "Nothing happened. That was the job.\n\nLook after what catches you.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "Who keeps things from going wrong at your house? 💪"
+    },
+    "x": {
+      "text": "Nothing happened. Somebody made sure. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "Who keeps things from going wrong at your house? 💪"
+    }
+  }
+}

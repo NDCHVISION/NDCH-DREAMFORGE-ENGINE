@@ -1,0 +1,50 @@
+{
+  "posting": "039",
+  "title": "THE TAKE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-30T11:00:00-05:00",
+    "instagram": "2027-04-30T11:00:00-05:00",
+    "tiktok": "2027-04-30T11:00:00-05:00",
+    "facebook": "2027-04-30T11:00:00-05:00",
+    "x": "2027-04-30T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/THE_TAKE_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.1, post fixed to its wording, question 9.9. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Take_NDCH_9x16.mp4",
+  "alt_text": "A violin string snaps under a moving bow. Below the chairs a second player's foot has been keeping the same time. He takes the next note on his viola. Later she comes back in on the strings she still has, and both of them play from one stand.",
+  "location": {
+    "name": "Carnegie Hall",
+    "why": "People have been covering for each other on that stage since 1891.",
+    "search": [
+      "Carnegie Hall",
+      "New York, New York"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Her String Snapped in the Middle of the Tune 🎻 #art #motivation",
+      "description": "The string went in the middle of the tune.\n\nThe time didn't.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who could cover for you without being asked? 💪"
+    },
+    "instagram": {
+      "caption": "The string went in the middle of the tune.\n\nThe time didn't.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who could cover for you without being asked? 💪"
+    },
+    "tiktok": {
+      "caption": "The string went in the middle of the tune. The time didn't.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who could cover for you without being asked? 💪"
+    },
+    "facebook": {
+      "title": "THE TAKE",
+      "description": "The string went in the middle of the tune.\n\nThe time didn't.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "Who could cover for you without being asked? 💪"
+    },
+    "x": {
+      "text": "The string went in the middle of the tune. The time didn't. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "Who could cover for you without being asked? 💪"
+    }
+  }
+}

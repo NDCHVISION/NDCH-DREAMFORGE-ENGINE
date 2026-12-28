@@ -1,0 +1,50 @@
+{
+  "posting": "038",
+  "title": "OVERBURDEN",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-23T11:00:00-05:00",
+    "instagram": "2027-04-23T11:00:00-05:00",
+    "tiktok": "2027-04-23T11:00:00-05:00",
+    "facebook": "2027-04-23T11:00:00-05:00",
+    "x": "2027-04-23T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/OVERBURDEN_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title and question replaced with its own, post 9.5. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Overburden_NDCH_9x16.mp4",
+  "alt_text": "A timber post splits under a stone ceiling and it looks like a collapse. Workers knock the wedges out and lower the wooden frame. The stone arch stands by itself with daylight coming through. The last wedge drops off a ledge and hits the ground.",
+  "location": {
+    "name": "Pont du Gard",
+    "why": "Its big lower arches stand without mortar. The timber that held them went home about two thousand years ago.",
+    "search": [
+      "Pont du Gard",
+      "Vers-Pont-du-Gard, France"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The Timber Split Right Down the Middle 🧱 #art #motivation",
+      "description": "The post split right down the middle.\n\nIt looked like the end.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who helped you get back on your feet? 💪"
+    },
+    "instagram": {
+      "caption": "The post split right down the middle.\n\nIt looked like the end.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who helped you get back on your feet? 💪"
+    },
+    "tiktok": {
+      "caption": "The post split right down the middle. It looked like the end.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who helped you get back on your feet? 💪"
+    },
+    "facebook": {
+      "title": "OVERBURDEN",
+      "description": "The post split right down the middle.\n\nIt looked like the end.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "Who helped you get back on your feet? 💪"
+    },
+    "x": {
+      "text": "The post split right down the middle. It looked like the end. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "Who helped you get back on your feet? 💪"
+    }
+  }
+}

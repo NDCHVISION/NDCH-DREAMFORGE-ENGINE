@@ -7,7 +7,7 @@ from clock import *
 PIT=.090; PX=.246; L=.128; A0=1.12; DEP=.030; RX=PX+L*cos(A0)+.0015; Z0=2.55
 OVER=L*(sin(acos((RX-DEP-PX)/L))-sin(A0))   # how far past a tooth the lift must rise before the catch can swing over it   # pitch, pin, pawl length, tooth root, tooth depth, pin height
 SHOTS=[('catch',0,104),('wide',104,232),('hold',232,356),('under',356,470),('fit',470,662),('out',662,790),('pull',790,900)]
-CAPS=[(['Nothing','*happened.*'],16,98),(['Somebody','made *sure.*'],122,226,{'y':1720}),(['Between every pull,','it *holds.*'],246,350),(['Look after what','*catches* you.'],800,892)]
+CAPS=[(['Nothing','*happened.*'],16,98),(['Somebody','made *sure.*'],122,226,{'y':1720}),(['It has to hold','*every* time.'],246,350),(['Look after what','*catches* you.'],800,892)]
 SHUT={'catch':.55,'fit':.4}; BLEND=0
 PULLS=[232,272,312,356,396,436,790,830]
 UP=1+(OVER+.004)/PIT

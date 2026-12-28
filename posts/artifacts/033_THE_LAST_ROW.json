@@ -1,0 +1,50 @@
+{
+  "posting": "033",
+  "title": "THE LAST ROW",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-03-26T11:00:00-05:00",
+    "instagram": "2027-03-26T11:00:00-05:00",
+    "tiktok": "2027-03-26T11:00:00-05:00",
+    "facebook": "2027-03-26T11:00:00-05:00",
+    "x": "2027-03-26T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/THE_LAST_ROW_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.5, post 9.8, question 8.7. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Last_Row_NDCH_9x16.mp4",
+  "alt_text": "Gold line engraving on black. A small girl in the back row stands on her chair to see a drummer, and everyone ahead stands up too. She lies back over the seat with her head hanging down. Under all their shoes, in the polished floor, the drummer is right there.",
+  "location": {
+    "name": "Ryman Auditorium",
+    "why": "Wooden pews, a balcony, and more than a century of people leaning to see around somebody.",
+    "search": [
+      "Ryman Auditorium",
+      "Nashville, Tennessee"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Everybody in Front of Her Stood Up 🥁 #art #motivation",
+      "description": "She stood up to see.\n\nSo did everybody else.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "When did you have to find another way? 💪"
+    },
+    "instagram": {
+      "caption": "She stood up to see.\n\nSo did everybody else.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "When did you have to find another way? 💪"
+    },
+    "tiktok": {
+      "caption": "She stood up to see. So did everybody else.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "When did you have to find another way? 💪"
+    },
+    "facebook": {
+      "title": "THE LAST ROW",
+      "description": "She stood up to see.\n\nSo did everybody else.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "When did you have to find another way? 💪"
+    },
+    "x": {
+      "text": "She stood up to see. So did everybody else. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "When did you have to find another way? 💪"
+    }
+  }
+}
