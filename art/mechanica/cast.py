@@ -24,7 +24,10 @@ class Actor:
             ids=[i for i,n in enumerate(F.BN) if any(n.startswith(q) for q in ('upperarm','lowerarm','wrist'))]; q=(g['bw']*np.isin(g['bi'],ids)).sum(1)>.55; mp=np.cumsum(q)-1; g=dict(v=g['v'][q],f=[tuple(int(mp[i]) for i in f) for f in g['f'] if all(q[i] for i in f)],bi=g['bi'][q],bw=g['bw'][q],bd=g['bd'][q]); w=w[q]
         o=D.cloth_obj(s.K,kind,w,g,m,thick,sub); s._add(o,w,g['bi'],g['bw']); s.last=(g,w); return o
     def collar(s,m,**k): o=D.collar(s.K,s.b,*s.last,m,**k); W=s._coords(o); n=len(W); j=BI['neck01']; i=BI['spine01']; s._add(o,W,np.tile([i,j],(n,1)),np.tile([.6,.4],(n,1))); return o
-    def belt(s,m,**k): o=D.belt(s.K,s.b,*s.last,m,**k); W=s._coords(o); bi,bw=s._near(W); s._add(o,W,bi,bw); return o
+    def belt(s,m,**k):
+        # hands hang beside the hips when people are dressed: a belt must never take its weights from them
+        from scipy.spatial import cKDTree
+        o=D.belt(s.K,s.b,*s.last,m,**k); W=s._coords(o); no=np.array([any(q in n for q in ('arm','wrist','finger','metacarpal','hand')) for n in F.BN]); ok=np.where((s.b.bw*no[s.b.bi]).sum(1)<.02)[0]; d,i=cKDTree(s.b.verts()[ok]).query(W); i=ok[i]; s._add(o,W,s.b.bi[i],s.b.bw[i]); return o
     def rigid(s,objs,bone):
         for o in (objs if isinstance(objs,list) else [objs]):
             if o.type=='CURVE': continue
