@@ -5,8 +5,8 @@ import numpy as np,os
 from math import *
 from clock import *
 BT=18; SNAP=25
-SHOTS=[('snap',0,54),('feet',54,122),('two',122,262),('take',262,368),('hand',368,432),('count',432,530),('back',530,712),('both',712,900)]
-CAPS=[(['The string','*went.*'],28,53,{'y':1555}),(['The *time*','didn\'t.'],62,119,{'y':1555}),(['He already had','the next *note.*'],132,256,{'y':1555}),(['Learn each other\'s','*parts.*'],622,708,{'y':1555})]
+SHOTS=[('snap',0,54),('feet',54,122),('two',122,232),('take',232,396),('count',396,530),('back',530,712),('both',712,900)]
+CAPS=[(['The string','*went.*'],28,53,{'y':1555}),(['The *time*','didn\'t.'],62,119,{'y':1555}),(['He already had','the next *note.*'],130,228,{'y':1555}),(['Learn each other\'s','*parts.*'],622,708,{'y':1555})]
 SHUT={'snap':.5,'feet':.5}; BLEND=0
 # beat, length, midi, player. E minor, original. Hers until the string goes; his; then both, hers on the strings she still has.
 M_=[(-1,1,79,'A'),(0,1,81,'A'),(1,(SNAP-18)/18.,83,'A'),
@@ -56,7 +56,7 @@ def camera(f):
     fids()
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.003
     if s=='snap': F=FA; k=kicks(f,[(SNAP,.0035)],4.); return C(F.p(.235-.02*t,-.205,.150)+w*.4+k,F.p(.098+.020*t,-.004,.036)+k*.6,41,.10,None if 0 else float(np.linalg.norm(F.p(.235,-.205,.150)-F.p(.05,0,.03))),4.5)
-    if s=='feet': return C((-.62+.10*t+w[0],-1.42+.06*t,.225+w[2]),(-.47+.02*t,.0,.160),36,0,1.36,4.)
+    if s=='feet': return C((-1.52+.06*t+w[0],-1.02+.05*t,.30+w[2]),(-.56,-.10,.17),38,0,1.36,4.)
     if s=='take': e=sm(0,1,t); return C(FB.p(.44-.10*e,-.42,.22-.03*e)+w*.6,FB.p(.030,.0,.055),35-2*e,.05,float(np.linalg.norm(FB.p(.44-.10*e,-.42,.22)-FB.p(.07,0,.03))),4.)
     if s=='hand': return C(FB.p(.395-.03*t,-.150+.03*t,.300)+w*.4,FB.p(.232-.012*t,.0,.022),40,.05,float(np.linalg.norm(FB.p(.385,-.140,.300)-FB.p(.235,0,.02))),4.)
     if s=='two': return C((.16-.22*t+w[0],-2.12+.16*t,1.36+w[2]),(.02,.05,1.08),36,0,2.25,4.)
@@ -134,14 +134,14 @@ def build(K):
         return E,S
     def bow():
         E=bpy.data.objects.new('bow',None); K.COL.objects.link(E); E.rotation_mode='QUATERNION'; P=lambda o:(setattr(o,'parent',E),o)[1]; n=40; u=np.linspace(-.022,BOWL,n)   # frame: x to the tip, z up off the hair; hair at z=0
-        P(K.tube('stick',[(x,0,.0195-.0125*sin(pi*cl(x/BOWL))**1.2+(.0015 if x>.70 else 0)) for x in u],.0041,pern,rad=[1.-.32*cl(x/BOWL) for x in u])); P(K.box('frog',(.046,.0105,.0165),ebo,.0025,3)).location=(.022,0,.0088); P(K.lathe('scrw',[(0,0),(.0044,0),(.0046,.012),(0,.013)],silv,16,.0008)).__setattr__('rotation_euler',(0,-pi/2,0)); E.children[-1].location=(-.020,0,.0195); P(K.tube('wrap',[(.052,0,.0168),(.100,0,.0148)],.0050,silv)); P(K.box('tip',(.026,.0095,.027),pern,.003,3)).location=(BOWL-.004,0,.0110); h=K.box('hr',(BOWL-.060,.0092,.0010),hairm,0); h.location=(.040+(BOWL-.060)/2,0,-.0004); P(h); P(K.box('fer',(.012,.0112,.0040),silv,.001,2)).location=(.043,0,.0004); return E
+        P(K.tube('stick',[(x,0,.0195-.0125*sin(pi*cl(x/BOWL))**1.2+(.0015 if x>.70 else 0)) for x in u],.0041,pern,rad=[1.-.32*cl(x/BOWL) for x in u])); P(K.box('frog',(.046,.0105,.0165),ebo,.0025,3)).location=(.022,0,.0088); P(K.lathe('scrw',[(0,0),(.0044,0),(.0046,.012),(0,.013)],silv,16,.0008)).__setattr__('rotation_euler',(0,-pi/2,0)); [setattr(o,'location',(-.020,0,.0195)) for o in E.children if o.name.startswith('scrw')]; P(K.tube('wrap',[(.052,0,.0168),(.100,0,.0148)],.0050,silv)); P(K.box('tip',(.026,.0095,.027),pern,.003,3)).location=(BOWL-.004,0,.0110); h=K.box('hr',(BOWL-.060,.0092,.0010),hairm,0); h.location=(.040+(BOWL-.060)/2,0,-.0004); P(h); P(K.box('fer',(.012,.0112,.0040),silv,.001,2)).location=(.043,0,.0004); return E
     BOW={'A':bow(),'B':bow()}
     # ---- the two of them
     ink=clothmat(K,'ink',(.030,.045,.050),(.062,.085,.092),.95,.3); plum=clothmat(K,'plum',(.20,.040,.055),(.31,.075,.090),.95,.25); shw=clothmat(K,'shw',(.50,.48,.44),(.66,.63,.58)); chr_=clothmat(K,'chr',(.028,.028,.032),(.060,.060,.066)); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.018,.013,.011),(.050,.034,.024)),ro=.32,coat=.3,cr=.2)); lea2=K.mat('lea2',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.13,.055,.022),(.24,.11,.05)),ro=.38,coat=.25,cr=.2)); hb=K.mat('hb',lambda t:dict(col=(.010,.008,.007),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003))); hg=K.mat('hg',lambda t:dict(col=t.mix(t.noise(t.pos(),60.,4),(.07,.066,.062),(.22,.21,.20)),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003)))
     ch1=K.mat('ch1',col=(.011,.008,.007),ro=.45); ch2=K.mat('ch2',col=(.17,.16,.155),ro=.5)
     A1=Actor(K,'player',1.68,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.garment('shirt',plum,ease=.024,smooth=30,hem=.03,sleeve=.93,stiff=3.); A1.collar(plum,h=.028,flare=.10,fall=.3); A1.garment('pants',chr_,ease=.026,leg=.95,top=.10); A1.belt(lea); A1.boots(lea2,shaft=.85); A1.b.browlen=.7; A1.b.browfine=1; A1.body(); A1.coils(ch1,N=26000,L=.046,r=.0026,line=-.022,wire=.00016,seed=2)
     A2=Actor(K,'player2',1.80,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.garment('shirt',ink,ease=.026,smooth=30,hem=.03,sleeve=.95,stiff=3.); A2.collar(shw,h=.032,flare=.10,fall=.4); A2.garment('pants',chr_,ease=.028,leg=.95,top=.10); A2.belt(lea); A2.boots(lea,shaft=.85); A2.b.browlen=.7; A2.b.browfine=1; A2.body(); A2.coils(ch2,N=26000,L=.011,r=.0013,line=-.012,wire=.00016,seed=3)
-    seatpose(A1.b,A0['x'],-14); FA=fid(A1.b,'A',1.); seatpose(A2.b,B0['x'],10); FB=fid(A2.b,'B',1.13); np.save('take_fid.npy',[np.r_[F.o,F.R[:,0],F.R[:,2],F.sc] for F in (FA,FB)]); EA,SA=fiddle('A',FA,varn); EB,SB=fiddle('B',FB,varb if 0 else varn); STR={'A':SA,'B':SB}; ESTR=SA[3]; ESTR.data=ESTR.data; ESTR.data.materials[0]=K.mat('strE',lambda t:dict(col=(.85,.83,.78),met=.6,ro=.3,em=(1.,.93,.80),es=.16)); ESTR.data.bevel_depth=.00040
+    seatpose(A1.b,A0['x'],-14); FA=fid(A1.b,'A',1.); seatpose(A2.b,B0['x'],10); FB=fid(A2.b,'B',1.13); np.save('take_fid.npy',[np.r_[F.o,F.R[:,0],F.R[:,2],F.sc] for F in (FA,FB)]); EA,SA=fiddle('A',FA,varn); EB,SB=fiddle('B',FB,varb if 0 else varn); STR={'A':SA,'B':SB}; ESTR=SA[3]; ESTR.data=ESTR.data; ESTR.data.materials[0]=K.mat('strE',lambda t:dict(col=(.85,.83,.78),met=.6,ro=.3,em=(1.,.93,.80),es=.16)); ESTR.data.bevel_depth=.00034; ESTR.data.splines[0].type='NURBS'; ESTR.data.splines[0].order_u=4; ESTR.data.splines[0].use_endpoint_u=True; ESTR.data.splines[0].resolution_u=5
     QA=solve(A1.b,FA,'A'); QB=solve(A2.b,FB,'B')
     # ---- chairs, the stand they share, a hall after everyone has gone
     wood=K.mat('wood',lambda t:dict(col=t.mix(t.noise(t.a('Mapping',{'Vector':t.pos(True),'Scale':(9.,1.2,9.)}).outputs[0],2.2,6,.65,.8),(.085,.042,.020),(.22,.115,.055)),ro=t.add(.28,t.mul(t.noise(t.pos(True),6.,5),.25)),coat=.2,cr=.2,nor=t.bump(t.noise(t.pos(True),14.,6),.25,.002))); iron=K.mat('iron',lambda t:dict(col=(.045,.043,.042),met=.8,ro=.36,nor=t.bump(t.noise(t.pos(),60.,4),.25,.002)))
@@ -200,6 +200,25 @@ def setf(b,i,a):
         if jn==0: A=A@rot(n,radians(float(a[3])))
         b.R[BI[f'finger{i}-{jn+1}.L']]=A
 FING={0:0,1:2,2:2,3:3,4:3,5:4,6:4,7:5}
+def restbow(b,Q):
+    """the bow at rest: frog over the right knee, tip up. The roll and lean are searched for, so that the hand carries straight on from the forearm"""
+    from figure import nrm,BI
+    if 'rest' not in Q:
+        keep=b.snap(); best=(1e9,None); hip=np.array([b.j('upperleg01.R')[0],b.j('upperleg01.R')[1],0]); inv=b.Rw.T
+        for z in(.80,.86,.92):
+            for sx in(-.10,-.02,.06):
+                fr1=hip+b.Rw@np.array([sx,-.30,0])+np.array([0,0,z])
+                for lx in(-.45,-.25,-.05,.15,.35):
+                    for ly in(-.55,-.30,-.05):
+                        d1=nrm(b.Rw@np.array([lx,ly,0])+np.array([0,0,.95])); a0=nrm(np.cross(d1,b.Rw@np.array([1.,0,0]))); b0=np.cross(d1,a0)
+                        for ph in np.arange(0,2*pi,pi/12):
+                            u1=a0*cos(ph)+b0*sin(ph); sg=nrm(np.cross(d1,u1)); B=np.c_[d1,sg,u1]; w=fr1+d1*.030+u1*.014+B@Q['rw']; b.arm('R',w,Q['rp'],B@Q['rh']); b.fk(); fa=nrm(b.j('wrist.R')-b.j('lowerarm01.R')); hd=nrm(b.j('finger3-1.R')-b.j('wrist.R')); c=degrees(acos(cl(fa@hd,-1,1)))+300*float(np.linalg.norm(b.j('wrist.R')-w))+18*abs(lx-.05)+10*abs(ly+.2)+ (60 if b.j('wrist.R')[2]<.74 else 0)
+                            # the back of the hand faces out and up, never under
+                            n,_=b.palm('R') if hasattr(b,'palm') else (None,None); 
+                            if n is not None: nn=b.G[BI['wrist.R']]@n; c+=25*max(0,nn[2]-.2)
+                            if c<best[0]: best=(c,(inv@(fr1-hip),inv@d1,inv@u1))
+        b.load(keep); print('bow at rest, wrist bend and penalties %.1f'%best[0],[np.round(q,2).tolist() for q in best[1]]); Q['rest']=best[1]
+    hip=np.array([b.j('upperleg01.R')[0],b.j('upperleg01.R')[1],0]); f_,d_,u_=Q['rest']; return hip+b.Rw@f_,b.Rw@d_,b.Rw@u_
 def play(b,F,Q,p,f,head=None):
     """one player, one frame"""
     from figure import nrm,BI
@@ -215,7 +234,7 @@ def play(b,F,Q,p,f,head=None):
     b.curl_thumb('L',*Q['thumb']); b.fk()
     fr,d,c=bowline(F,p,f); rest=1-P; up=nrm(F.v(0,0,1)-d*(F.v(0,0,1)@d))
     if rest>0:   # bow off the string: the arm comes down in front, tip up
-        o=b.Rw@np.array([-.16,-.34,0]); fr1=np.array([b.j('upperleg01.R')[0],b.j('upperleg01.R')[1],0])+b.Rw@np.array([-.06,-.36,0])+np.array([0,0,.735]); d1=nrm(b.Rw@np.array([-.05,-.24,0])+np.array([0,0,.95])); fr=fr*(1-rest)+fr1*rest+np.array([0,0,.04*sin(pi*rest)]); d=nrm(d*(1-rest)+d1*rest); u1=nrm(b.Rw@np.array([-.2,-1.,0])); up=up*(1-rest)+u1*rest; up=nrm(up-d*(up@d))
+        fr1,d1,u1=restbow(b,Q); fr=fr*(1-rest)+fr1*rest+np.array([0,0,.04*sin(pi*rest)]); d=nrm(d*(1-rest)+d1*rest); up=up*(1-rest)+u1*rest; up=nrm(up-d*(up@d))
     sg=nrm(np.cross(d,up)); B=np.c_[d,sg,up]; grip=fr+d*.030+up*.014; b.arm('R',grip+B@Q['rw'],Q['rp'],B@Q['rh']); from mathutils import Matrix; q=Matrix(np.c_[d,np.cross(up,d),up].tolist()).to_quaternion(); return tuple(fr),q
 def headto(b,F,tuck,yaw=0.,nod=0.):
     b.set(neck01=(5*tuck+nod*.3,0,11*tuck+yaw*.3),neck02=(6*tuck+nod*.3,3*tuck,12*tuck+yaw*.3),head=(9*tuck+nod*.4,7*tuck,14*tuck+yaw*.4))

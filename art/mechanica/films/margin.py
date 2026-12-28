@@ -167,7 +167,11 @@ def pose(K,f):
         def fr(q): return np.array([BX,1.18-q,.10]),np.array([0,-1.,0]),np.array([0,0,1.])
         D=1.18*d; T=gait(D,fr,.30,SC*1.35,lift=.16) if f<793 else gait(1.18,fr,.30,SC*1.35,lift=.0); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(q[0]-BX,q[1])]) for q in T]; SP.sc=SC*1.35*(1-.24*sm(812,890,f)); hz=zt(.10,0)+.015+.12*fl; P_=(BX,1.18-D,hz); Fw=(0,-1,0)
         if s=='again':   # out of the gutter to the edge, where he was; and he lies down in it
-            u_=ss(814,868,f); an=(-pi/2+pi/2*sm(812,822,f))+(pi/2)*sm(862,880,f); Fw=(cos(an),sin(an),0); T=gait(1.42*u_,lambda D_:(np.array([BX+D_,.05*D_/1.42,.10]),np.array(Fw),np.array([0,0,1.])),.30,SP.sc,lift=.16); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(min(q[0]-BX,1.44),q[1])]) for q in T]; P_=(BX+1.42*u_,.05*u_,zt(1.42*u_,0)+.015+.11*fl)
+            u_=ss(834,872,f); tn=sm(812,834,f); an=(-pi/2+pi/2*tn)+(pi/2)*sm(866,882,f); T0=T; Fw=(cos(an),sin(an),0); T=gait(1.42*u_,lambda D_:(np.array([BX+D_,.05*D_/1.42,.10]),np.array(Fw),np.array([0,0,1.])),.30,SP.sc,lift=.16); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(min(q[0]-BX,1.44),q[1])]) for q in T]
+            if f<834:   # he turns on the spot: four feet step round while four hold, then the other four
+                fe=lambda F__:gait(0,lambda D_:(np.array([BX+D_,0,.10]),np.array(F__),np.array([0,0,1.])),.30,SP.sc,lift=.0); N=[np.array([q[0],q[1],zt(q[0]-BX,q[1])]) for q in fe((1.,0,0))]
+                T=[T0[i]*(1-w)+N[i]*w+np.array([0,0,.13*SP.sc*sin(pi*w)]) for i in range(8) for w in [sm(812,823,f) if ((i%4)+(i>=4))%2==0 else sm(822,833,f)]]
+            P_=(BX+1.42*u_,.05*u_,max(zt(.10,0),zt(1.42*u_,0))+.015+.11*fl)
         SP.pose(P_,Fw,(0,0,1),T,flat=fl,lift=.44); SP.show(f>=728)
     if s not in('open','again'): SP.sc=SC
     for k,q in enumerate(LV):
