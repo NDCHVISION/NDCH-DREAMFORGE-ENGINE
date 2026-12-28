@@ -208,4 +208,5 @@ The owner's goal is the best version, so render 22 takes the one real structural
 ## Version 24 (2026-12-27): the stallion has two ears
 
 - [x] Third ear on the rearing stallion, 0:19.7 to 0:22.3, removed in code on the finished frames (`reels/express/recuts/037_MAYBE/`). Release gate PASS.
-- [ ] Gemini on version 24.
+- [x] Own frame check of version 24 at 6 fps (2026-12-28): two ears, four legs, end card reads 037; release gate PASS on a rebuild from the scripts.
+- [ ] Gemini on version 24. The Gemini app errored twice on 2026-12-28; needs the file on the release (owner upload) or a session with GEMINI_API_KEY.
