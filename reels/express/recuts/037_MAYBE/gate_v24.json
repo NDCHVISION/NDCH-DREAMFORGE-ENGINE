@@ -1,0 +1,45 @@
+{
+  "reelId": "NDCH_043_MAYBE",
+  "video": "/home/claude/persist-work/037_MAYBE_ndch_reel_v24.mp4",
+  "sha256": "0450af8f7ec870303e86572d764399ebeabefa4bf800c115db251d01d6e9937e",
+  "status": "pass",
+  "results": [
+    {
+      "check": "hook-text",
+      "ok": true,
+      "detail": "first caption at 0.00 s (max 0.10 s)",
+      "problems": []
+    },
+    {
+      "check": "voice-gap",
+      "ok": true,
+      "detail": "longest gap 1.46 s (max 1.50 s)",
+      "problems": []
+    },
+    {
+      "check": "caption-copy",
+      "ok": true,
+      "detail": "captions follow the copy rules",
+      "problems": []
+    },
+    {
+      "check": "caption-sync",
+      "ok": true,
+      "detail": "skipped (no word timings given)",
+      "problems": []
+    },
+    {
+      "check": "hold",
+      "ok": true,
+      "detail": "28 compositions, longest 3.50 s before the last line (max 4.00 s)",
+      "problems": []
+    },
+    {
+      "check": "stall",
+      "ok": true,
+      "detail": "quietest second 1.1 (stall = under 1 for 2+ s)",
+      "problems": []
+    }
+  ],
+  "checkedAt": "2026-12-28T01:55:12.532Z"
+}

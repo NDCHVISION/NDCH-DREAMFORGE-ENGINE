@@ -205,3 +205,7 @@ The owner's goal is the best version, so render 22 takes the one real structural
 - [x] Shot 4's son-and-march piece now starts at 7.42 s in the source, after its cut, so the flash of the pair is gone. Composition measure: 2.63, 3.5 and 2.5 s.
 - [ ] Render 23 (voice_only, presets only), release gate, then Gemini again.
 
+## Version 24 (2026-12-27): the stallion has two ears
+
+- [x] Third ear on the rearing stallion, 0:19.7 to 0:22.3, removed in code on the finished frames (`reels/express/recuts/037_MAYBE/`). Release gate PASS.
+- [ ] Gemini on version 24.
