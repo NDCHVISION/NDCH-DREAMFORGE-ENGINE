@@ -59,6 +59,7 @@ jobs:
         run: |
           python3 ../art/mechanica/render.py "$NAME" "$W" "$H" "$SPP" ren "[f for f in ([*range(-16,0)] if $B==900 and $STEP==1 else [])+[*range($A,$B)] if f%$STEP==0]" | grep -E "FRAME|rror|REACH"
           python3 ../art/mechanica/comp.py "$NAME" range ren "$A" "$B" "out/part_${NAME}_$(printf %04d "$A").mp4" "$H" "$STEP"
+          if [ "$STEP" = 1 ]; then NOCAP=1 python3 ../art/mechanica/comp.py "$NAME" range ren "$A" "$B" "out/clean_${NAME}_$(printf %04d "$A").mp4" "$H" "$STEP"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.kind }}-${{ matrix.name }}-${{ matrix.view }}-${{ matrix.a }}

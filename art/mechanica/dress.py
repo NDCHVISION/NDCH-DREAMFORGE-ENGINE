@@ -174,8 +174,8 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
     def stick(p,d,L,w):
         dd,q=t_.query(p); q0=p-N[q]*N[q].dot(p-v[q])+N[q]*.0009*u; a=q0; e=a+d*L+N[q]*L*.28; sd=nrm_(np.cross(d,N[q]))*w; n=len(VV); VV.extend([a-sd,a+sd,e]); FF.append((n,n+1,n+2))
     for s in(1,-1):
-        for _ in range(520):
-            t=rng.random(); x=s*(.013+.040*t)*u; z=ez[2]+(.0205+.0070*sin(pi*min(1,t*.9+.05))-.004*t)*u+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
+        for _ in range(380):
+            t=rng.random(); x=s*(.013+.040*t)*u; z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*u+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
         if lash:
             c=b.h[BI['eye.'+('L' if s>0 else 'R')]]
             for _ in range(70): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*u; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0062*u,.00016*u)
@@ -194,3 +194,10 @@ def collar(K,b,g,w,m,h=.045,flare=.10,fall=0.,thick=.004,gap=.0):
     H=[(-.12,-.02),(.35,-.05),(.75,.0),(1.,flare)]; 
     if fall: H+=[(1.02,flare+.18),(.75,flare+.42),(1-fall,flare+.55)]
     V=np.vstack([L+ax_*h*z*u+rad*h*q*u for z,q in H]); k=len(H); ob=K.mesh('collar',V,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(k-1) for j in range(n if not gap else n-1)],m,180); md=ob.modifiers.new('s','SOLIDIFY'); md.thickness=thick; sd=ob.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=2; return ob
+
+def belt(K,b,g,w,m,h=.036,out=.006,buckle=None):
+    """a waistband on the trousers' own top edge, so shirt and trousers meet behind it"""
+    u=b.H/1.7; idx=np.where(g['bd']&(g['v'][:,2]>g['v'][:,2].max()-.10*u))[0]; c0=g['v'][idx].mean(0); r=g['v'][idx]-c0; a=np.arctan2(r[:,0],-r[:,1]); o=np.argsort(a); a=a[o]; L=w[idx][o]; t=np.linspace(-pi,pi,72,endpoint=False); L=np.stack([np.interp(t,np.r_[a-2*pi,a,a+2*pi],np.tile(L[:,i],3)) for i in range(3)],1)
+    for _ in range(8): L=(np.roll(L,1,0)+2*L+np.roll(L,-1,0))/4
+    ax_=nrm_(b.G[BI['spine05']]@np.array([0,0,1.])); c=L.mean(0); rad=L-c; rad-=np.outer(rad@ax_,ax_); rad/=np.linalg.norm(rad,axis=1)[:,None]; n=72
+    V=np.vstack([L+rad*q*u+ax_*z*h*u for q,z in ((.002,-.75),(out,-.70),(out+.001,-.1),(out,.45),(.001,.50),(-.006,.4))]); o=K.mesh('belt',V,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(5) for j in range(n)],m,50); return o

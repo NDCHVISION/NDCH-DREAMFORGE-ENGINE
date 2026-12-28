@@ -3,6 +3,7 @@ import numpy as np,os
 from math import *
 D=os.path.dirname(os.path.abspath(__file__))+'/people/'
 RG=np.load(D+'rig.npz'); PAR=RG['par']; BN=[str(x) for x in RG['names']]; BI={n:i for i,n in enumerate(BN)}; FN=[str(x) for x in RG['fn']]; FACES=RG['faces']; NB=len(BN)
+_told=set()
 def nrm(v): v=np.array(v,float); return v/(np.linalg.norm(v)+1e-12)
 def rot(ax,a):
     x,y,z=nrm(ax); c,s=cos(a),sin(a); C=1-c; return np.array([[c+x*x*C,x*y*C-z*s,x*z*C+y*s],[y*x*C+z*s,c+y*y*C,y*z*C-x*s],[z*x*C-y*s,z*y*C+x*s,c+z*z*C]])
@@ -32,7 +33,7 @@ class Body:
         i=BI[n]; return s.P[i]+s.G[i]@(np.array(off,float)-s.h[i])
     def _limb(s,A,B,Cj,tgt,pole):
         ia,ib,ic=BI[A],BI[B],BI[Cj]; S=s.P[ia]; d1,d2=s.h[ib]-s.h[ia],s.h[ic]-s.h[ib]; a,b=np.linalg.norm(d1),np.linalg.norm(d2); T=np.array(tgt,float)-S; d=min(np.linalg.norm(T),(a+b)*.9995); t=nrm(T); p=np.array(pole,float); p=nrm(p-t*t.dot(p))
-        ca=(a*a+d*d-b*b)/(2*a*d); ca=max(-1,min(1,ca)); (np.linalg.norm(T)>(a+b)*1.002) and print('OUT OF REACH',s.name,Cj,'by %.3f m'%(np.linalg.norm(T)-a-b)); E=S+t*a*ca+p*a*sqrt(1-ca*ca); W=S+t*d; D1,D2=E-S,W-E; n0=np.cross(d1,d2); 
+        ca=(a*a+d*d-b*b)/(2*a*d); ca=max(-1,min(1,ca)); (np.linalg.norm(T)>(a+b)*1.03) and (s.name,Cj) not in _told and (_told.add((s.name,Cj)),print('OUT OF REACH',s.name,Cj,'by %.3f m'%(np.linalg.norm(T)-a-b))); E=S+t*a*ca+p*a*sqrt(1-ca*ca); W=S+t*d; D1,D2=E-S,W-E; n0=np.cross(d1,d2); 
         N=np.cross(D1,D2); N=nrm(N) if np.linalg.norm(N)>1e-6 else nrm(np.cross(t,p))*-1
         return frm(D1,N)@frm(d1,n0).T,frm(D2,N)@frm(d2,n0).T,d2
     def _setg(s,n,Gw): i=BI[n]; s.R[i]=s.G[PAR[i]].T@Gw

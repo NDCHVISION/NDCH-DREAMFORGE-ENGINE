@@ -38,6 +38,7 @@ def capimg(lines,size,base,track=0.):
     return np.ascontiguousarray(np.clip(np.dstack([rgb,(al+sh*(1-al))*255]),0,255).astype('u1'))
 _cap={}
 def caption(F,f):
+    if os.environ.get('NOCAP'): return None,0.   # clean master
     for i,c in enumerate(F.CAPS):
         ln,a,b=c[:3]; o=c[3] if len(c)>3 else {}
         if a<=f<b:
