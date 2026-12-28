@@ -22,31 +22,37 @@ A northern pine forest at night under a high moon, deep powder snow, snow fallin
 
 **Casting.** No people. The wolf is one animal across all five slides: a big grey male, buff and grey winter coat, a dark saddle, a pale mask round the muzzle, a small notch in the left ear (the continuity mark the slides keep).
 
-## Five slides (textless art; lines set in code)
+## Five slides (textless art; lines set in code), after Gemini's concept review
 
-| Slide | Picture | Line | Beat |
-| --- | --- | --- | --- |
-| 01 THE EYES | Tight on the wolf's face low in a drift, snow heaped on its brow and muzzle, amber eyes wide open, moonlight across the fur, flakes falling. | Everyone sees the leap. | Hook (eyes snap open, snow slides off the brow) |
-| 02 THE STILL | Wide: the moonlit forest edge, the wolf a low snow-covered shape under a heavy pine, only its eyes and nose dark; far across the clearing, out of focus, the legs of a deer stepping out of the trees. | Nobody sees the night before it. | Long valley (snow falls, nothing moves but the ears) |
-| 03 THE LOAD | Low side profile: the ears locked forward, the shoulders bunching, a crust of snow cracking and sliding off its back, breath held. | Still is not the same as stopped. | Rise |
-| 04 THE BURST | The wolf explodes out of the drift in full leap toward frame left, a wall of powder spraying behind it, back-lit by the moon. | (no line: sound only) | Peak |
-| 05 THE RIDGE | Later: the wolf stands alone on a moonlit ridge above the forest, breath steaming, snow beginning to settle on its back again. | Hunger knows how to wait. | Release into the loop |
+Gemini concept review (rule 42): round 1 5.5 (CHANGE FIRST), round 2 8.5 (BUILD IT once two blockers were fixed); both fixed for round 3. Reports: `reviews/MOTICLIPS_004/`.
 
-## Motion and sound plan
+| Slide | Picture | Used in |
+| --- | --- | --- |
+| 01 THE BURST | Tight: the wolf already mid-lunge out of a drift, chest and head driving toward frame left, a wall of powder back-lit by the moon behind it (moon camera-left and behind). Legs hidden in powder. | Shot 1 (take A) and shot 5 (take B, same side, slightly wider) |
+| 02 THE MOUND | The forest edge under a heavy pine: what reads as a plain snow mound, the dark nose and brow ridge barely legible, wind scraping powder across it. | Shot 2 |
+| 03 THE EAR | Tight on the notched left ear rising out of the snow, turned toward frame left, one amber eye open under snow-heavy fur. | Shot 3 |
+| 04 THE LOAD | Low side profile facing frame left: half out of the drift in a heavy crouch, head dropped low, shoulders loaded. | Shot 4 |
+| 05 THE RETURN | Same pine, later: the wolf lowering its chest back into a fresh drift, head dropping toward its paws, snow settling on its back, eyes open, facing left. | Shot 6 |
 
-- **Opening (frame one in motion):** snow already sliding off the brow as the eyes snap open, a branch cracks off screen. Line 1 on frame one.
-- **01 to 02:** the camera pulls straight back from the eyes through falling snow until the wolf is a shape under the pine (the scale reveal: the hook face becomes a speck in the wait).
-- **02 (valley):** the longest beat. Slow push in, snow drifting, the faint creak of the pine, one ear turning toward the deer. The sound the viewer leans in to hear: snow ticking on fur.
-- **02 to 03:** the deer's hoof snaps a twig; hard cut to the profile on the sound.
-- **03 to 04:** a held breath, the music drops out, then the burst on the hit: powder fills the frame.
-- **04 to 05:** the powder cloud clears into the ridge (match on the white).
-- **05 to end and loop:** snow settles on its back, the end card lands, the frame dims to the drift, and the eyes open again (slate loop seam).
-- **Blender:** the snow (falling flakes in three depths, the powder burst, the settling snow in 05) and the moon are built once in Blender and laid over every shot, so it snows the same way in every picture (the 003 lesson: an element that crosses shots is made once). The wolf comes from the slides and the free-lane video, not Blender.
-- **Sound:** an unused library take, cold and patient, cut so the burst lands on its biggest hit; foley: wind in pines, snow ticking on fur, a branch cracking, a twig snap, a held breath, the explosion of powder, paws in snow; the house narrator for the four lines.
+## Shot list (16.5 s)
+
+| Shot | Time | Line | Picture | Into the next |
+| --- | --- | --- | --- | --- |
+| 1 | 0 to 1.3 | They only see the strike. | 01 take A, mid-lunge | Hard cut to near silence |
+| 2 | 1.3 to 4.3 | Not the hours buried in the drift. | 02, slow push, a composited breath plume from the snout (Blender) | The steam drifts across into the close-up |
+| 3 | 4.3 to 7.0 | (none) | 03, the ear rises and turns left; a twig snaps off screen (no deer shown) | Cut on the twig snap |
+| 4 | 7.0 to 10.0 | Not frozen. Aiming. | 04, the crouch loads; the music drops out at 9.4 s for one held breath | The hit |
+| 5 | 10.0 to 11.5 | (none) | 01 take B, the wolf clears frame left | The powder settles |
+| 6 | 11.5 to 14.5 | Hunger knows how to wait. | 05, it missed, it lowers back into the drift and waits again | Snow fills the frame white |
+| End | 14.5 to 16.5 | | Title 004 / HUNGER WAITS over the white; the white is the opening powder (loop) | Shot 1 |
+
+Locks: moon rim-light camera-left and behind in every slide; the wolf always faces and leaps frame left; one wolf from one reference (slide 01 is attached to every later prompt); the ear notch only on close-ups from the left.
+
+Lines go through ChatGPT Astra 6.3 before the voice is made (AGENTS.md).
 
 ## Video shots (prompts go to the owner before anything is generated)
 
-01 (eyes open, snow slides), 03 (shoulders load, crust cracks) and 04 (the burst) are image-to-video on the free Wan lane. 02 and 05 are depth moves in code with the Blender snow.
+01 (two takes of the burst), 03 (the ear), 04 (the crouch) and 05 (lowering into the drift) are image-to-video on the free Wan lane. 02 is a depth move in code with the Blender snow and breath.
 
 ## Progress
 

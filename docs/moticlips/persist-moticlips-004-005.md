@@ -22,7 +22,7 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 ## Status
 | Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
 | --- | --- | --- |
-| 1 Brief + Gemini concept | open | open |
+| 1 Brief + Gemini concept | done: brief, Gemini 5.5 then 8.5 BUILD IT, its 2 blockers fixed (reviews/MOTICLIPS_004/) | brief drafted |
 | 2 Slides | open | open |
 | 3 Reel | open | open |
 | 4 Gemini review | open | open |
@@ -31,9 +31,13 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 | 7 Approval + schedule | open | open |
 
 ## Log
+- Dec 27: Blender snow layer (art/hunger-waits/blender/snow_blender.py, bpy 5.3.1) rendering 240 frames to /home/claude/hw/snow.
 - Dec 27: branch claude/moticlips-004-005 from main. Earlier this chat, a PULLED BACK v1 was pushed to branch free-gen/pulled-back-pose (superseded by v7 on main; ignore it).
 
 ## Failed / tried
+- Claude in Chrome side panel stopped answering (owner away). Working in the desktop app's built-in browser: Gemini is signed in (Roman Banks, Pro), ChatGPT is NOT signed in there. So slides are made in Gemini (Images, Neon) instead of ChatGPT; ChatGPT-only steps (MOTICLIPS cover chat, Astra 6.3 wording pass) wait for the owner.
+- Background tabs in the built-in browser don't send: front the tab (tabs_select) before clicking Send.
+- Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).
 
 ## Next step
-Write art/hunger-waits/BRIEF.md, then take the concept to Gemini.
+004 slides in Gemini (tab-1), download each via JS anchor to C:\Users\nkrum\Downloads as hw_0N_*.png, stage, check.
