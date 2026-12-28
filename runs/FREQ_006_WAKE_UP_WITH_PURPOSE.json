@@ -2,7 +2,7 @@
   "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
   "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
   "phase": "clips",
-  "updated": "2026-12-28T02:45:00.000Z",
+  "updated": "2026-12-28T14:50:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -20,6 +20,22 @@
     {
       "fact": "All 19 shots after F4 that are not rendered yet were previewed small, three frames or more each, and look right",
       "proof": "preview pass, Dec 27"
+    },
+    {
+      "fact": "54 of 96 shots done at 8:37 AM CT on Dec 28. Every vertical shot is in except A1 and I2, which come on the second pass. The new ones, I3 to N1, were looked at and kept",
+      "proof": "FREQ_006_RENDER/render_log.txt and contact sheets checked Dec 28"
+    },
+    {
+      "fact": "The remade opening shot is right in widescreen: the shoe keeps its length through all 72 frames",
+      "proof": "wide_00000_A1.mp4, 12 frames looked at in order"
+    },
+    {
+      "fact": "The edit is built and tested on 1:06 to 2:14. Captions follow what is sung, bar by bar",
+      "proof": "blender/edit_final.py and TIMING.md on branch claude/freq-006-build"
+    },
+    {
+      "fact": "Covers are made in the FREQ 005 large-text style",
+      "proof": "assets/covers/FREQ_006_*_affirmations_vertical.jpg and _horizontal.jpg on branch claude/freq-006-build"
     }
   ],
   "rejected": [
@@ -33,12 +49,13 @@
     }
   ],
   "next": [
-    "Let RESTART_RENDER.bat run to the end. It makes A1 again by itself on its second pass",
-    "Look at the wide shots as they land, stepping through in order",
-    "Edit, large-text covers in the FREQ 005 style, npm run freq:qc, Gemini review, then upload"
+    "Let the render finish, about 10:30 PM CT on Dec 28 if the PC stays awake",
+    "Rate the covers in ChatGPT and confirm the first comment in Astra 6.3",
+    "Build the full, 3-minute, Short and hook cuts, then npm run freq:qc and the Gemini review, then upload"
   ],
   "unverified": [
-    "The new A1 at full size",
+    "A1 and I2 in vertical, and the wide shots after B4",
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
     "C2 holds an almost empty stadium for 6 seconds with the runner tiny; decide in the edit whether to shorten it"
   ],
   "actions": []
