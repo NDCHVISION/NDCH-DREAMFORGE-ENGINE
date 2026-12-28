@@ -41,6 +41,7 @@ class Actor:
         if sub: sd=o.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=sub
         if eyes:
             n0=set(bpy.data.objects); D.eyes(K,b,o,look=s.look,iris=s.iris,brow=s.browc); bo=[x for x in bpy.data.objects if x not in n0 and x.name.startswith('brows')][0]; W=s._coords(bo); bi,bw=s._near(W); s._add(bo,W,bi,bw); s.brows=bo
+        if 'head' in hide: hide=tuple(hide)+('eye','neck')
         hid=D.wsum(list(hide))>.7
         if more is not None: hid|=more(b)
         if hid.any():
