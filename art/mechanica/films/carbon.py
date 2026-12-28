@@ -5,7 +5,7 @@ from math import *
 from clock import *
 SHOTS=[('rub',0,112),('fibre',112,214),('slip',214,352),('name',352,486),('take',486,640),('keep',640,900)]
 CAPS=[(['They rubbed out','*her* name.'],0,92),(['Down to the','*threads.*'],122,206),(['It had already','gone *through.*'],366,484),(['Somebody','*kept* it.'],668,846,{'y':330})]
-SHUT={'rub':.55,'fibre':.5,'keep':.45}; BLEND=0
+SHUT={'rub':.12,'fibre':.12,'keep':.45}; BLEND=0
 SW,SH=.152,.200; NY=.012   # sheet, and where the name sits
 P=8.4   # frames a stroke
 def stroke(f):
@@ -97,10 +97,10 @@ def build(K):
         """wrist follows the eraser: same grip, every frame"""
         b.R[:]=E0[0]; b.loc=E0[1].copy(); b.Rw=E0[2]; c=np.array([p[0],p[1],.0066+lift]); b.arm('R',c+EW,pole=(.55,-.55,.9),hand=EH_,tw=.5); return c
     def setup(b):
-        b.reset((.23,-.66,-.93)); b.set(spine03=(18,0,0),spine02=(12,0,0)); b.Rw=rot((0,0,1),pi+radians(16)); b.fk(); b.loc=b.loc+np.array([.27,-.33,.27])-b.j('upperarm01.R'); b.fk(); g=np.array([0,0,.0066]); up=ER0@np.array([0,0,1.]); hold=g+up*.034; b.pinch('R',hold,nrm((-.42,.28,-.72)),nrm((-.62,.62,-.46)),pole=(.55,-.55,.9),curl=((40,44,14),(44,46,16),(50,52,22),(56,56,28)),gap=.0165)
+        b.reset((.23,-.66,-.93)); b.set(spine03=(18,0,0),spine02=(12,0,0)); b.Rw=rot((0,0,1),pi+radians(16)); b.fk(); b.loc=b.loc+np.array([.27,-.33,.27])-b.j('upperarm01.R'); b.fk(); g=np.array([0,0,.0066]); up=ER0@np.array([0,0,1.]); hold=g+up*.034; b.pinch('R',hold,nrm((-.42,.28,-.72)),nrm((-.62,.62,-.46)),pole=(.55,-.55,.9),curl=((40,44,14),(44,46,16),(50,52,22),(56,56,28)),gap=.0240); ax_=ER0.T@(b.tip('R',1)-b.tip('R',2)); global ERZ; ERZ=rot((0,0,1),atan2(-ax_[0],ax_[1]))   # the thin way of the block lies between thumb and finger
     A1=Actor(K,'worker',1.80,'fair',setup); b=A1.b; print('eraser grip miss mm',round(b.miss*1000,2)); EW=b.j('wrist.R')-np.array([0,0,.0066]); EH_=b.G[BI['wrist.R']].copy(); E0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); A1.garment('coat',blk,ease=.016,sleeve=.96,smooth=20,stiff=6.,frames=26,arms=True); A1.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); A1.eh=ehand
     ERS.rotation_mode='QUATERNION'; from mathutils import Matrix
-    er_q=Matrix(ER0.tolist()).to_quaternion(); K.mover(ERS,lambda f:K.M(tuple(epos(f)),er_q))
+    er_q=Matrix((ER0@ERZ).tolist()).to_quaternion(); K.mover(ERS,lambda f:K.M(tuple(epos(f)),er_q))
     # ---- the hand that keeps
     def setup2(b): b.reset((-.36,-.62,-.86)); b.Rw=rot((0,0,1),pi-radians(30)); b.set(spine03=(16,0,0),spine02=(10,0,0)); b.fk(); b.loc=b.loc+np.array([-.30,-.40,.26])-b.j('upperarm01.L'); b.fk(); b.pinch('L',np.array([-.062,-.088,.006]),nrm((.30,.30,-.90)),nrm((.42,.84,-.28)),pole=(-.6,-.5,.6),curl=((34,36,14),(38,40,16),(46,46,22),(52,50,26)),gap=.007)
     A2=Actor(K,'woman',1.68,'deep',setup2); b=A2.b; print('taking grip miss mm',round(b.miss*1000,2)); A2.TW=b.j('wrist.L')-np.array([-.062,-.088,.006]); A2.TH=b.G[BI['wrist.L']].copy(); A2.T0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); b.reset((0,0,0)); b.Rw=rot((0,0,1),pi-radians(20)); b.fk(); b.loc=np.array([-.36,-.60,-.10])-b.j('upperarm01.L'); g=np.array([-.070,-.325,.075]); b.pinch('L',g,nrm((.30,-.86,.25)),nrm((.80,.25,.52)),pole=(-.5,-.3,-1.),curl=((30,34,14),(34,38,16),(40,42,20),(46,46,24)),gap=.008); print('keeping grip miss mm',round(b.miss*1000,2)); A2.K0=b.snap(); A2.KW=b.j('wrist.L')-g; A2.KH=b.G[BI['wrist.L']].copy(); b.R[:]=A2.T0[0]; b.loc=A2.T0[1].copy(); b.Rw=A2.T0[2]; b.fk(); A2.garment('coat',lin,ease=.016,sleeve=.96,smooth=20,stiff=4.,frames=26,arms=True); A2.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2)
@@ -162,7 +162,7 @@ def pose(K,f):
         if keep:
             h=(cop[int(cop.shape[0]*.40),3]+cop[int(cop.shape[0]*.40),4])/2; b.load(A2.K0); b.arm('L',h+A2.KW,pole=(-.5,-.3,-1.),hand=A2.KH)
         else:
-            i=(3,3); corner=cop[4,4]; appr=1-sm(500,552,f); b.arm('L',corner+A2.TW+np.array([-.16,-.12,.10])*appr+np.array([0,0,.012*sin(pi*sm(500,552,f))]),pole=(-.6,-.5,.6),hand=A2.TH)
+            i=(3,3); corner=cop[4,4]; appr=1-sm(482,534,f); b.arm('L',corner+A2.TW+np.array([-.16,-.12,.10])*appr+np.array([0,0,.012*sin(pi*sm(482,534,f))]),pole=(-.6,-.5,.6),hand=A2.TH)
         A2.pose()
 def rotx(a): return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
 def ERpts(p,f): return ERC(p[:,0],p[:,1],f)/14.
