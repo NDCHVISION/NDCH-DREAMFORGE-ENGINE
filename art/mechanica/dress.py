@@ -22,7 +22,7 @@ def region(b,kind,sleeve=1.,hem=None,neck=.0,leg=1.,top=.115):
         m&=(v[:,2]<hipz+top*b.H/1.7)&(al<.2)
         for k,s in(('L',v[:,0]>0),('R',v[:,0]<=0)): m&=~(s&(frac(b,k,'lowerleg01','foot',v)>leg)&(lg>.5))
     return m
-def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,**k):
+def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,level=False,**k):
     """returns rest verts, faces, skin indices, skin weights, boundary flags"""
     m=region(b,kind,**k); fc=FACES[m[FACES].all(1)]; u=b.H/1.7; bm=bmesh.new(); ids=np.unique(fc); mp={i:bm.verts.new(b.v0[i]) for i in ids}
     for f in fc:
@@ -80,6 +80,13 @@ def cut(b,kind,ease=.02,smooth=14,skirt=0.,flare=.25,sub=1,slit=0.,**k):
         mv=(~bd)[:,None]
         for _ in range(14): V=V+mv*.5*(A@V-V)
         V=V+N*.004*u
+        if level:   # an even hem: the cut follows the body's own mesh, which leaves teeth
+            from collections import Counter
+            ec=Counter(tuple(sorted(e)) for f in FF for e in zip(f,f[1:]+f[:1])); zb=V[bd&(abs(V[:,0])<.26*u)][:,2].min(); on=bd&(V[:,2]<zb+.13*u)&(abs(V[:,0])<.30*u); E_=np.array([e for e,c_ in ec.items() if c_==1 and on[e[0]] and on[e[1]]]); B_=sp.csr_matrix((np.ones(len(E_)*2),(np.r_[E_[:,0],E_[:,1]],np.r_[E_[:,1],E_[:,0]])),(len(V),)*2); dg_=np.asarray(B_.sum(1)).ravel(); ok=dg_>=2; B_=sp.diags(1/np.maximum(1,dg_))@B_
+            for _ in range(60): V=V+(ok[:,None]*.5)*(B_@V-V); full=full+(ok[:,None]*.3)*(B_@full-full)
+            V[on,2]=V[on,2]*.25+np.median(V[on,2])*.75
+            band=(~bd&(V[:,2]<zb+.18*u))[:,None]
+            for _ in range(30): V=V+band*.5*(A@V-V)
         if kind=='shirt':   # tucked: the hem goes in under the waistband
             z0=np.percentile(V[bd&(abs(V[:,0])<.2*u)&(V[:,2]<b.h[BI['spine02']][2]),2],50); tk=np.clip((z0+.055*u-V[:,2])/(.045*u),0,1)*(abs(V[:,0])<.24*u); near=np.linalg.norm(V-form[t.query(V)[1]],axis=1)<.06*u; V=V-N*(tk*near)[:,None]*(ease*.85*u+.004*u)
     bi=np.argsort(-full,1)[:,:8]; bw=np.take_along_axis(full,bi,1); bw/=bw.sum(1,keepdims=True); return dict(v=V,f=FF,bi=bi,bw=bw,bd=bd,tuck=tk*near if kind=='shirt' else None)

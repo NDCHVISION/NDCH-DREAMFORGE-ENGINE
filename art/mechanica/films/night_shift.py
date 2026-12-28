@@ -107,7 +107,7 @@ def build(K):
     for k in range(1,int(L/.29)+1): q=a+(b-a)*(k*.29/L); K.tube('rung',[tuple(LP+q-[.21,0,0]),tuple(LP+q+[.21,0,0])],.015,lad)
     # ---- the woman
     kn=lambda n,cc,s=1.25,t=.7:m(n,col=cc,a=(.05,.20,.98),b=(.92,-.35,.25),scale=s,rest=True,tone=t); coat=kn('coat',(.58,.76,1.),1.5,.95); tr=kn('tr',c(.75),1.3,.5); hr=m('hair',col=c(.6),a=(.9,.35,.45),b=(.2,.9,.4),scale=3.2,tone=.12); lea=m('lea',col=c(.75),a=(.25,.92,.42),b=(.9,.1,.5),scale=2.4,tone=.4); sk=m('sk',col=(.55,.74,1.),a=(.30,.35,.88),b=(.80,-.45,.35),scale=2.8,rest=True,tone=.55)
-    WO=Actor(K,'woman',1.68,'deep',lambda b:stand(b,0,0,0,0,w=.12)); WO.skin=sk; WO.garment('coat',coat,ease=.030,skirt=.05,flare=.10,smooth=30,stiff=6.); WO.collar(coat,h=.022,flare=.04,fall=.3); WO.garment('pants',tr,ease=.024,leg=.95,top=-.02); WO.boots(lea,shaft=.6); WO.hair(hr,vol=.022,noise=.005,scale=50,line=-.030); WO.body()
+    WO=Actor(K,'woman',1.68,'deep',lambda b:stand(b,0,0,0,0,w=.12)); WO.skin=sk; WO.garment('coat',coat,ease=.030,skirt=.05,flare=.10,level=True,smooth=30,stiff=6.); WO.collar(coat,h=.022,flare=.04,fall=.3); WO.garment('pants',tr,ease=.024,leg=.95,top=-.02); WO.boots(lea,shaft=.6); WO.hair(hr,vol=.022,noise=.005,scale=50,line=-.030); WO.body()
     b=WO.b; u=b.H/1.7; hh=b.h[__import__('figure').BI['head']]; tp=b.v0[:,2].max(); V=[(.050*u*(1+.05*sin(5*a+4*p_))*sin(p_)*cos(a),hh[1]+.130*u+.050*u*sin(p_)*sin(a),tp-.055*u+.050*u*cos(p_)) for p_ in np.linspace(0,pi,15) for a in np.arange(24)*2*pi/24]; BUN=K.mesh('bun',b.verts() [:len(V)]*0+np.array(V),[(i*24+j,(i+1)*24+j,(i+1)*24+(j+1)%24,i*24+(j+1)%24) for i in range(14) for j in range(24)],hr,180); BUNV=np.array(V)
     for sl in WO.bo.material_slots:
         if sl.material.name.startswith('eye_'):
