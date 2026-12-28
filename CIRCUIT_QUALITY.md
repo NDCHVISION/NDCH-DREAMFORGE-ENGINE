@@ -41,6 +41,7 @@ preview, and each render's PR says how they were met.
 | M5 | Moves with root travel are either **detrended** (first-to-last hips drift removed along the track's own axes; never zero an axis) or **kept**, in which case the next phase starts exactly where the clip leaves him (computed from the clip, like `push2End`). |
 | M6 | Cameras aim at his **hips** (`heroBody`/`heroHead`), not his root: the body can be a metre from the root mid-move. |
 | M7 | The cast stays purposeful (`DIRECTION.md`, hub rule 5): walk, climb, push, brace, kneel, work. No dancing or soft poses. |
+| M8 | **Reset the whole pose before every frame** when Blender code turns bones by setting `pose_bone.matrix` (IK, sitting, climbing). A clip keys only rotation and position, so the tiny scale that `matrix` leaves behind is never cleared and compounds: `for b in arm.pose.bones: b.matrix_basis = Matrix.Identity(4)` before `frame_set`. FREQ 006's opening shot rendered with a shoe stretched to 4.8 times its length by frame 71. Before a long render, step every shot **in frame order** and fail on any bone scale outside 0.95 to 1.05. Spot stills miss it, because a still starts from a clean pose. |
 
 ## L. Look
 
