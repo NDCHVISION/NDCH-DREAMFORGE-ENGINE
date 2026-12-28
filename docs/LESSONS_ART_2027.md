@@ -20,6 +20,15 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 11. Check what is behind and in front of the mark along the whole path, not at one frame.
 12. No sit, stand or turn in one frame. Pose changes need 30 to 45 frames and a foot path.
 
+## Added after the second round of blind reviews
+
+- **Hair is strands, not a cap.** `Actor.coils` in `cast.py` grows coiled hair from the scalp and thins it at the hairline. The sculpted cap was the first thing every reviewer called fake.
+- **Show the cause before the effect.** THE LAST ROW showed the upside-down view ten seconds before it showed her upside down. Reviewers read it as a glitch. Swapping the two shots fixed it.
+- **A hand at rest is a pose too.** Check it for fingers inside the thigh (SECOND HAND) and for a wrist bent the wrong way (THE TAKE: the resting bow is now searched for so the hand follows the forearm).
+- **Never splice new frames onto old ones inside a shot whose length changed.** The camera runs on shot time, so the join jumps (THE NEGATIVE, frame 600).
+- **Do not position a child object by `children[-1]`.** Blender sorts by name. That line moved the bow stick 2 cm off the bow. Address the object itself.
+- **If a close-up's job is to prove skill and the model cannot carry it, cut the close-up.**
+
 ## Finish
 
 13. Captions stay 358 px above the bottom edge (`finish2027.py` now refuses otherwise) and off faces.
@@ -30,4 +39,4 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 
 ## Known limits, still true
 
-Hair is a sculpted cap with a visible gap at the temple. Skin is smooth. Fingertips can miss a string by up to 5 mm, and the violinists' thumbs sit about 20 mm off the neck.
+Hair is still the sculpted cap in OVERBURDEN (seen from behind) and BACKSTOP (under a hard hat). Skin is smooth. Fingertips can miss a string by up to 5 mm, and the violinists' thumbs sit about 20 mm off the neck.
