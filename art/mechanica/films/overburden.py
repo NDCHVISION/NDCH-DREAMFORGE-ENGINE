@@ -4,16 +4,16 @@ import numpy as np,os
 from math import *
 from clock import *
 RI=1.56; RO=2.10; SPR=2.45; DY=.62; NV=13; LAG=.045   # intrados, extrados, springing height, half depth, stones, boards
-SHOTS=[('post',0,98),('stone',98,170),('gap',170,300),('strike',300,500),('alone',500,696),('under',696,768),('wedge',768,900)]
+SHOTS=[('post',0,98),('stone',98,170),('gap',170,262),('strike',262,500),('alone',500,696),('under',696,768),('wedge',768,900)]
 OUT=500   # the cut after which the timber is on its cart and on its way out
-CAPS=[(['It looked like','the *end.*'],6,92),(['The last stone','was already *in.*'],106,196,{'y':1555}),(['The wood could','come *down.*'],316,450,{'y':330}),(['You hold *yourself*','up now.'],626,850,{'y':1555})]
+CAPS=[(['It looked like','the *end.*'],6,92),(['The last stone','was already *in.*'],106,196,{'y':1555}),(['The wood could','come *down.*'],290,440,{'y':330}),(['You hold *yourself*','up now.'],626,850,{'y':1555})]
 SHUT={'post':.45,'strike':.45,'wedge':.45}; BLEND=0; ZSOFT={}
-HITS=[340,380,420,460]; SPLIT=6; LAND=868
+HITS=[302,340,380,420,460]; SPLIT=6; LAND=868
 def drop(f):
     """how far the timber has come down"""
     if f<0: f=0
     d=.030*(1-exp(-max(0,f-SPLIT)/7.))*(1+.25*exp(-max(0,f-SPLIT)/6.)*sin(max(0,f-SPLIT)*1.1)); d+=.115*sm(182,280,f)
-    for h in HITS: t=f-h; d+=.085*(1-exp(-max(0,t)/2.6)*cos(max(0,t)*.9)) if t>0 else 0
+    for h in HITS: t=f-h; d+=.068*(1-exp(-max(0,t)/2.6)*cos(max(0,t)*.9)) if t>0 else 0
     return d
 def settle(f): return -.004*sm(180,216,f)
 def opened(f): return .010+.004*f/6. if f<=SPLIT else .014+.090*(1-exp(-(f-SPLIT)/5.))
@@ -22,7 +22,7 @@ def camera(f):
     if s=='post': return C((-.78+.12*t+w[0]+k[0],-1.55+.10*t,.30+.05*t+w[2]+k[2]),(.0,-.05,1.02+.06*t),24,k[1]*.5,1.75,3.6)
     if s=='stone': e=ss(0,1,t); p=np.array([-.62+.42*e+w[0]*.4,-DY-2.30+1.45*e,SPR+RI-.62+.46*e+w[2]*.4]); q=np.array([.012,-DY,SPR+RI+.055]); return C(tuple(p),tuple(q),40+8*e,0,float(np.linalg.norm(q-p)),5.6)
     if s=='gap': return C((-.46+.20*t+w[0]*.5,-2.05+.15*t,SPR+RI-.075-.045*t+w[2]*.3),(.02,.30,SPR+RI-.035-.02*t),33,0,1.6,5.6)
-    if s=='strike': return C((.55-.35*t+w[0]+k[0],-6.5+.25*t,1.05+w[2]+k[2]),(-.42,0,1.94),24.5,0,6.0,5.6)
+    if s=='strike': return C((.20-.25*t+w[0]+k[0],-6.55+.20*t,1.05+w[2]+k[2]),(-.62,0,1.88),23.5,0,6.0,5.6)
     if s=='alone': return C((.35-.25*t+w[0],-6.6+.9*sm(0,1,t),1.05+w[2]),(0,0,2.20),26,0,6.2,5.6)
     if s=='under': return C((.16-.08*t+w[0]*.4,-1.10+.10*t,3.12+.30*t+w[2]*.4),(.016,-DY-.01,SPR+RI+.012),44+8*t,0,1.02-.29*t,4.5)
     q=sm(LAND-26,LAND-4,f); return C((-1.18+w[0]*.5+k[0],-3.0,.42+w[2]*.5+k[2]*.6),(-1.72,-.62,lerp([1.55],[.55],q)[0]),32,0,2.4,4.)
@@ -145,15 +145,17 @@ def build(K):
     K.mover(LW,last)
     # ---- two people who have done this before
     lin=clothmat(K,'lin',(.30,.25,.18),(.44,.38,.29),.95,.15); vest=clothmat(K,'vest',(.075,.050,.034),(.13,.090,.062),.9,.2); tr=clothmat(K,'tr',(.060,.055,.050),(.12,.11,.10)); tr2=clothmat(K,'tr2',(.10,.080,.055),(.18,.145,.10)); red=clothmat(K,'red',(.24,.060,.030),(.34,.10,.055),.95,.2); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.040,.022,.012),(.12,.070,.040)),ro=.6)); blk=K.mat('hair1',lambda t:dict(col=(.010,.008,.007),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003)))
-    hx=RI-.15; tgt=np.array([-hx-.01,-DY-.09,.075]); PHI=radians(128); F_=np.array([sin(PHI),-cos(PHI),0]); S_=np.array([cos(PHI),sin(PHI),0]); HP=tgt*[1,1,0]-F_*.50-S_*.42
+    hx=RI-.15; tgt=np.array([-hx-.01,-DY-.09,.075]); PHI=radians(122); F_=np.array([sin(PHI),-cos(PHI),0]); S_=np.array([cos(PHI),sin(PHI),0]); HP=tgt*[1,1,0]-F_*.50-S_*.42
+    LH=.92; hd0=nrm(F_*.78+[0,0,-.62]); HP=(tgt+np.array([0,0,.055])-hd0*LH)*[1,1,0]-F_*.24
     def ham(b,u):
-        """u=0 at the strike, 1 at the top. The mallet is locked in the fist; the arm carries it."""
-        b.reset((0,0,0),rot((0,0,1),PHI)); b.fk(); b.loc=HP+[0,0,.47]-b.j('pelvis.L')*[1,1,1]; b.set(root=(10,0,0),spine05=(12-6*u,0,0),spine04=(8-5*u,0,0),spine03=(9-5*u,0,-10*u),spine02=(6,0,-10*u),neck01=(6,0,4),neck02=(6,0,6*u),head=(10,0,6*u)); b.fk(); an=b.h[BI['foot.L']][2]+D.SOLE*b.H/1.7; hp=HP
-        b.leg('L',hp+F_*.36+S_*.14+[0,0,an],pole=F_+S_*.2+[0,0,.8],foot=rot((0,0,1),PHI)@eul(0,0,8)); b.leg('R',hp-F_*.36-S_*.12+[0,0,.10],pole=F_-[0,0,.35],foot=rot((0,0,1),PHI)@eul(62,0,0))
-        a=radians(8)+u*radians(104); hd=np.array([cos(a),-.10*u,sin(a)]); hd=nrm((F_+[0,0,-.42])*(1-u)+(-F_*.18-S_*.30+[0,0,.93])*u)   # from fist to head
-        fist0=tgt-nrm(F_+[0,0,-.42])*.55-F_*.035+[0,0,.045]; fist1=b.j('upperarm01.R')+F_*.20-S_*.16+np.array([0,0,.12]); fist=fist0*(1-u)+fist1*u+np.array([0,0,.10*sin(pi*u)]); pn=nrm(np.cross(hd,[0,0,1.]) if 0 else S_*.96+np.array([0,0,-.15])); fg=nrm(np.cross(hd,pn)); fg=fg if fg[2]<0 or u>.5 else -fg; fg=nrm(np.cross(pn,hd)) if np.cross(pn,hd)@(F_*.2+[0,0,-1.])>0 else nrm(np.cross(hd,pn)); w=fist-pn*.036-fg*.082; b.arm('R',w,pole=-F_*.55-S_*.35+[0,0,-.75],hand=(pn,fg)); b.curl('R',(68,72,74,76),thumb=(34,-10,34)); kn=b.j('lowerleg01.L'); b.arm('L',kn+np.array([-.02,.02,.075])-F_*.09,pole=-F_*.6+S_*.9+[0,0,-.2],hand=((0,0,-1.),F_*.95+np.array([0,0,-.25]))); b.curl('L',(16,18,22,26),thumb=(6,-10,8)); b.fk(); b.handle=(fist-hd*.07,fist+hd*.55); return b
+        """u=0 at the strike, 1 at the top. A long sledge in both hands, swung in one upright plane, so every joint only ever turns one way"""
+        stand(b,HP[0],HP[1],0,122,w=.17,step=.30,crouch=.17-.14*u,lean=40-37*u,toe=12,look=(0,-14+10*u)); b.set(spine05=b.R[BI['spine05']]@eul(9-9*u,0,0),spine03=b.R[BI['spine03']]@eul(12-14*u,0,-6*u)); b.fk()
+        a=radians(lerp([-38.5],[122],u)[0]); hd=F_*cos(a)+np.array([0,0,sin(a)]); fg=F_*sin(a)-np.array([0,0,cos(a)])
+        g0=tgt+np.array([0,0,.055])-hd0*LH; g1=HP+F_*.27+np.array([0,0,1.37]); butt=g0*(1-u)+g1*u+F_*.20*sin(pi*u)
+        for k,at,pn,sg in(('R',.25-.07*u,S_,-1),('L',.09,-S_,1)): b.arm(k,butt+hd*at-pn*.036-fg*.082,pole=S_*sg*.8-F_*.25+[0,0,-.7],hand=(pn,fg)); b.curl(k,(68,72,74,76),thumb=(34,-10,34))
+        b.fk(); b.handle=(butt,butt+hd*LH); return b
     M1=Actor(K,'mason',1.82,'brown',lambda b:stand(b,0,0,0,0,w=.13)); M1.garment('shirt',lin,ease=.026,smooth=34,hem=.095,sleeve=.42,stiff=2.5,mass=.25,cuffs=False); M1.collar(lin,h=.03,flare=.12,fall=.3); M1.garment('pants',tr,ease=.030,leg=.95,top=.16); M1.belt(lea); M1.boots(lea,shaft=.7); M1.hair(blk,vol=.008,noise=.0018,line=-.01); M1.body(); M1.ham=ham
-    SL=bpy.data.objects.new('sledge',None); K.COL.objects.link(SL); o=K.tube('hnd',[(0,0,-.075),(0,0,.57)],.0145,oak); o.parent=SL; o=K.box('hd',(.085,.15,.085),oak,.012,3); o.location=(0,0,.55); [K.ring('band',.0,[(.044,.0),(.046,.0),(.046,.01),(.044,.01)],iron,8) for _ in ()]; o.parent=SL
+    SL=bpy.data.objects.new('sledge',None); K.COL.objects.link(SL); o=K.tube('hnd',[(0,0,0),(0,0,LH+.02)],.0165,oak); o.parent=SL; o=K.box('hd',(.115,.19,.115),oak,.014,3); o.location=(0,0,LH); [K.ring('band',.0,[(.044,.0),(.046,.0),(.046,.01),(.044,.01)],iron,8) for _ in ()]; o.parent=SL
     def steady(b): 
         stand(b,.62,-DY-.78,0,180,w=.15,step=.22,crouch=.05,lean=10,toe=10,look=(4,-20)); b.fk()
         for k,sg in(('L',-1),('R',1)): c=np.array([.055*sg*1.0+.0,-DY+.045,1.50-.10*(k=='L')]); b.arm(k,c+np.array([sg*.02+.03,-.115,-.075]),pole=(sg*.8,-.3,-.7),hand=((0,1,.0),(-.15*sg,.05,1.))); b.curl(k,(10,12,14,18),spread=6,thumb=(4,-16,6))
@@ -194,9 +196,9 @@ def pose(K,f):
             if f<HITS[0]-30: u=0
             M1.ham(M1.b,u); M1.b.fw=dict(eyeSquint=.3,browDown=.3); g,hd=M1.b.handle
             from mathutils import Vector
-            v=Vector(tuple(hd-g)).normalized(); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','X'); SL.location=tuple(np.array(hd)-np.array(v)*.55); M1.pose()
+            v=Vector(tuple(hd-g)).normalized(); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','Y'); SL.location=tuple(g); M1.pose()
             dd=max(0,d-.14); M2.st(M2.b,.0,.06+.62*dd,13+22*dd+3*max([exp(-(f-h)/5.) if f>=h else 0 for h in HITS])); q=M2.b; off=np.array([0,0,-min(.30,d-.14)*1.0]); 
-            for k,sg in(('L',-1),('R',1)): c=np.array([.15*sg,-DY+.022,1.62])+off; q.arm(k,c+np.array([sg*.02,-.045,-.105]),pole=(sg*.8,-.3,-.7),hand=((0,1,.12),(-.10*sg,-.10,1.)))
+            for k,sg in(('L',-1),('R',1)): c=np.array([.15*sg,-DY+.022,1.585])+off; q.arm(k,c+np.array([sg*.02,-.045,-.105]),pole=(sg*.8,-.3,-.7),hand=((0,1,.12),(-.10*sg,-.10,1.)))
             M2.pose()
         else:
             from cast import stand
