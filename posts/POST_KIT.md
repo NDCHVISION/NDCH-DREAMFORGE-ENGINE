@@ -2674,7 +2674,7 @@ A boot strikes shallow water in the dark and a ring of gold light runs out from 
 
 Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
+Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 

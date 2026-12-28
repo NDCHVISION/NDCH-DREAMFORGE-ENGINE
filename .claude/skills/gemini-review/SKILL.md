@@ -34,6 +34,7 @@ Output: `reviews/<SLUG>/round-<N>.json` (file SHA-256, model, cost, every findin
 ## The loop
 
 1. **Machine gates first.** Fix what they fail before spending a Gemini round.
+   Then look at the frames yourself: for every shot with a person or an animal, step through at 6 frames a second or more, at a size where you can count. Count ears, eyes, arms, hands, fingers, legs and tails at the start, the middle and the end of each head or body turn. 037 MAYBE went through six Gemini rounds with a three-eared stallion (Dec 2026).
 2. **Round 1.** Run the review on the exact file that will be uploaded.
 3. **Triage every finding** in the `round-N.md` triage table: *fixed* or *rejected*, with one line why. Reject when:
    - it conflicts with a hub rule (DIRECTION.md, CAPTIONS.md, LOOPING.md, TRANSITIONS.md, CAMERA.md win over Gemini);
