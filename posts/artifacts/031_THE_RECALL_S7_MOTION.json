@@ -1,0 +1,45 @@
+{
+ "posting": "031",
+ "title": "THE RECALL S7 MOTION",
+ "series": "artifact",
+ "status": "draft",
+ "schedule": {
+  "youtube": "2027-03-14T11:00:00-06:00",
+  "instagram": "2027-03-14T11:00:00-06:00",
+  "facebook": "2027-03-14T11:00:00-06:00",
+  "tiktok": "2027-03-14T11:00:00-06:00",
+  "x": "2027-03-14T11:00:00-06:00"
+ },
+ "location": {
+  "name": "Paga Crocodile Pond",
+  "city": "Paga, Ghana",
+  "why": "Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered."
+ },
+ "upload_file": "031_THE_RECALL_S7_MOTION_ndch_reel.mp4",
+ "note": "DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3, the render on the Gemini review (rule 36), the YouTube cover on the NDCH-logo cover pass. Render: S7 v9 (72.6 s, 11.6 Mbps, -14.3 LUFS), release gate PASS on every check.",
+ "alt_text": "An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them and escapes. A crocodile's eye waits at the river.",
+ "platforms": {
+  "youtube": {
+   "title": "He Broke Every Promise He Made 🕸️ #philosophy #motivation",
+   "description": "Sound on.\n\nThe crows lent him their feathers. The crocodiles gave him shelter. He swore to both and kept his word to neither. Every promise he broke is still waiting at the river.\n\nTHE RECALL · Season 7\n\n#NDCH #Stoicism #Integrity #Anansi #VisualPhilosophy #Motivation",
+   "pinned_comment": "What promise are you still putting off? 💪"
+  },
+  "instagram": {
+   "caption": "Sound on.\n\nTHE RECALL · Season 7, in motion.\n\nEvery promise he broke is still waiting at the river.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "tiktok": {
+   "caption": "Sound on. He broke his word to the crows. Then he broke it to the crocodiles.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "facebook": {
+   "title": "THE RECALL · Season 7",
+   "description": "Sound on.\n\nHe swore to the crows and to the crocodiles, and kept his word to neither. Every promise he broke is still waiting at the river.\n\n#NDCH #Anansi #Stoicism",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "x": {
+   "text": "He broke his word to the crows. Then he broke it to the crocodiles.\n\nEvery promise he broke is still waiting at the river.\n\nTHE RECALL · Season 7 #Stoicism #Integrity",
+   "first_reply": "What promise are you still putting off? 💪"
+  }
+ }
+}
