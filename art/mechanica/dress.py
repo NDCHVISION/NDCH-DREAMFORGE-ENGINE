@@ -17,7 +17,7 @@ def region(b,kind,sleeve=1.,hem=None,neck=.0,leg=1.,top=.115):
         for k,s in(('L',v[:,0]>0),('R',v[:,0]<=0)):
             f=frac(b,k,'lowerarm01','wrist',v); fu=frac(b,k,'upperarm01','lowerarm01',v); on=s&(al>.5)
             m&=~(on&((f>sleeve*1.02-0) if sleeve>.0 else (fu>1+sleeve))); m&=~(on&(hn>.55)&(sleeve<1.01))
-        m&=v[:,2]>hipz-.055*b.H/1.7
+        m&=v[:,2]>hipz+(-.055 if hem is None else hem)*b.H/1.7
     else:
         m&=(v[:,2]<hipz+top*b.H/1.7)&(al<.2)
         for k,s in(('L',v[:,0]>0),('R',v[:,0]<=0)): m&=~(s&(frac(b,k,'lowerleg01','foot',v)>leg)&(lg>.5))
@@ -131,7 +131,7 @@ def boots(K,b,m,sole=None,shaft=.55,name='boot',laces=None):
             yy=y-(.022*u*t if t>.5 else 0)+(.008*u if t<.05 else 0); C_=np.cos(q);S_=np.sin(q); S.append(np.c_[cx+w*np.sign(C_)*abs(C_)**.75,np.full(28,yy),np.maximum(.0,(zt*.5)+(zt*.5)*np.sign(S_)*abs(S_)**.8)]); top.append((cx,yy,zt,w))
         A,Fa=loft(S); R=b.v0[lg]; fr=f[lg]; T=[]; h0,h1=b.h[BI['lowerleg01.'+k]],b.h[BI['foot.'+k]]
         for t in np.linspace(shaft,1.02,9):
-            s=R[abs(fr-t)<.05]; c=s.mean(0); r=np.percentile(np.linalg.norm((s-c)[:,:2],axis=1),70)+.010*u; T.append(np.c_[c[0]+r*np.cos(q),c[1]+r*1.06*np.sin(q),np.full(28,c[2])])
+            s=R[abs(fr-t)<.05]; s=s if len(s)>7 else R[np.argsort(abs(fr-t))[:14]]; c=s.mean(0); r=np.percentile(np.linalg.norm((s-c)[:,:2],axis=1),70)+.010*u; T.append(np.c_[c[0]+r*np.cos(q),c[1]+r*1.06*np.sin(q),np.full(28,c[2])])
         c=T[-1].mean(0); T.append(np.c_[c[0]+.040*u*np.cos(q),c[1]-.012*u+.052*u*np.sin(q),np.full(28,.035*u)]); B,Fb=loft(T); V,Fc=voxel(np.vstack([A,B]),Fa+[tuple(i+len(A) for i in g) for g in Fb],.0055*u,7)
         crease=np.exp(-((V[:,1]-(y0+.32*(y1-y0)))/(.016*u))**2)*np.clip((V[:,2]-.03*u)/(.02*u),0,1); V[:,2]-=crease*.003*u*(1+np.sin(V[:,0]*300/u)*.4)
         an=np.exp(-((V[:,2]-.125*u)/(.012*u))**2)+.8*np.exp(-((V[:,2]-.155*u)/(.010*u))**2); c=np.array([h1[0],h1[1]+.01*u]); d=V[:,:2]-c; V[:,:2]+=d*(an*.10*(1+.5*np.sin(V[:,0]*160/u+V[:,1]*90/u)))[:,None]

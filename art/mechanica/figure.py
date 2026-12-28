@@ -101,6 +101,18 @@ class Body:
                         if e<best[0]: best=(e,(x,y,z))
             s.curl_thumb(k,*best[1]); s.fk(); s.thumb=best
         return s
+    def tip(s,k,i): a,b=s.h[BI[f'finger{i}-2.{k}']],s.h[BI[f'finger{i}-3.{k}']]; return s.pt(f'finger{i}-3.{k}',b+(b-a)*.80)
+    def pinch(s,k,tgt,normal,fingers,pole=(0,.6,-1),curl=((46,46,16),(50,50,20),(56,54,26),(62,56,30)),gap=.012,it=5):
+        """bring thumb and first finger together on a point"""
+        s.curl(k,curl); hand=s.handrot(k,normal,fingers); w=np.array(tgt,float)-nrm(fingers)*.13; s.arm(k,w,pole,hand); best=(9,None)
+        for x in range(0,66,6):
+            for y in range(-60,61,10):
+                for z in (0,12,24,36,48):
+                    s.curl_thumb(k,x,y,z); s.fk(); d=abs(np.linalg.norm(s.tip(k,1)-s.tip(k,2))-gap)+.00002*(abs(x)+abs(y))
+                    if d<best[0]: best=(d,(x,y,z))
+        s.curl_thumb(k,*best[1])
+        for _ in range(it): s.fk(); w=w+np.array(tgt,float)-(s.tip(k,1)+s.tip(k,2))/2; s.arm(k,w,pole,hand)
+        s.fk(); s.miss=np.linalg.norm((s.tip(k,1)+s.tip(k,2))/2-tgt); return s
     def curl_thumb(s,k,x,y,z):
         n,f=s.palm(k); d=s.h[BI['finger1-2.'+k]]-s.h[BI['finger1-1.'+k]]; ax=nrm(np.cross(d,n)); s.R[BI['finger1-1.'+k]]=rot(ax,radians(x))@rot(f,radians(y)*(1 if k=='R' else -1)); side=nrm(np.cross(f,n))*(1 if k=='R' else -1); a2=nrm(np.cross(d,n-side*.6))
         s.R[BI['finger1-2.'+k]]=rot(a2,radians(z)); s.R[BI['finger1-3.'+k]]=rot(a2,radians(z*.8))
