@@ -5,8 +5,8 @@ import numpy as np,os
 from math import *
 from clock import *
 BT=18; SNAP=25
-SHOTS=[('snap',0,58),('feet',58,150),('take',150,300),('hand',300,404),('two',404,622),('back',622,760),('both',760,900)]
-CAPS=[(['The string','*went.*'],30,57,{'y':1555}),(['The *time*','didn\'t.'],74,146,{'y':1555}),(['He already had','the next *note.*'],172,292,{'y':1555}),(['Learn each other\'s','*parts.*'],640,752,{'y':1555})]
+SHOTS=[('snap',0,54),('feet',54,122),('two',122,262),('take',262,368),('hand',368,432),('count',432,530),('back',530,712),('both',712,900)]
+CAPS=[(['The string','*went.*'],28,53,{'y':1555}),(['The *time*','didn\'t.'],62,119,{'y':1555}),(['He already had','the next *note.*'],132,256,{'y':1555}),(['Learn each other\'s','*parts.*'],622,708,{'y':1555})]
 SHUT={'snap':.5,'feet':.5}; BLEND=0
 # beat, length, midi, player. E minor, original. Hers until the string goes; his; then both, hers on the strings she still has.
 M_=[(-1,1,79,'A'),(0,1,81,'A'),(1,(SNAP-18)/18.,83,'A'),
@@ -36,11 +36,11 @@ def bowu(p,f):
     v=cl((b-s)/d); e=.5-.5*cos(pi*(.06+.88*v)); e=(e-(.5-.5*cos(pi*.06)))/(cos(pi*.06)); return a+(nx-a)*cl(e)
 def playing(p,f):
     if p=='B': return sm(26,34,f) if f<60 else 1.
-    return 1.-sm(57,60,f) if f<586 else sm(586,610,f)
+    return 1.-sm(128,168,f) if f<586 else sm(586,610,f)
 def beat(f,j=0): 
     """his foot: up between beats, down on them"""
     x=(f/BT)%1.; return sm(.42,.86,x)*(1-sm(.90,1.,x)) if x>.42 else 0.
-def beatA(f): return beat(f) if f>560 else 0.
+def beatA(f): return beat(f)*sm(440,470,f) if f>440 else 0.
 # ---- the instrument, in its own frame: x from the bridge to the scroll, y across toward the low string, z off the belly
 NUT,BB=.325,(-.163,.194)
 def strz(x,k): return .0345+(.0125-.0345)*x/NUT+(.0032 if k in(1,2) else 0.)*(1-.5*x/NUT)
@@ -56,24 +56,25 @@ def camera(f):
     fids()
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.003
     if s=='snap': F=FA; k=kicks(f,[(SNAP,.0035)],4.); return C(F.p(.235-.02*t,-.205,.150)+w*.4+k,F.p(.098+.020*t,-.004,.036)+k*.6,41,.10,None if 0 else float(np.linalg.norm(F.p(.235,-.205,.150)-F.p(.05,0,.03))),4.5)
-    if s=='feet': return C((-.16+.10*t+w[0],-1.42+.06*t,.205+w[2]),(-.13+.02*t,.0,.150),36,0,1.36,4.)
+    if s=='feet': return C((-.62+.10*t+w[0],-1.42+.06*t,.225+w[2]),(-.47+.02*t,.0,.160),36,0,1.36,4.)
     if s=='take': e=sm(0,1,t); return C(FB.p(.44-.10*e,-.42,.22-.03*e)+w*.6,FB.p(.030,.0,.055),35-2*e,.05,float(np.linalg.norm(FB.p(.44-.10*e,-.42,.22)-FB.p(.07,0,.03))),4.)
     if s=='hand': return C(FB.p(.395-.03*t,-.150+.03*t,.300)+w*.4,FB.p(.232-.012*t,.0,.022),40,.05,float(np.linalg.norm(FB.p(.385,-.140,.300)-FB.p(.235,0,.02))),4.)
-    if s=='two': return C((.10-.20*t+w[0],-2.65+.15*t,1.30+w[2]),(.0,.05,.92),36,0,2.75,4.)
+    if s=='two': return C((.16-.22*t+w[0],-2.12+.16*t,1.36+w[2]),(.02,.05,1.08),36,0,2.25,4.)
+    if s=='count': return C((.36-.10*t+w[0],-2.05,.62+w[2]),(.14,.05,.74),34,0,2.2,4.)
     if s=='back': e=sm(0,1,t); return C((.98-.20*e+w[0],-1.10-.10*e,1.36+w[2]),(.40-.12*e,.06,1.13),38,0,1.25,4.)
     return C((-.03+w[0],-2.52-.30*sm(0,1,t),1.02+.05*t+w[2]),(.0,.05,.80),35,0,2.65,4.)
-def look(f,x): return dict(ex={'feet':1.25,'two':1.05,'both':1.10,'back':1.02}.get(x.s,.92),bloom=.36,thr=1.1,tint=(1.,.90,.72),ca=.0006,streak=.04,grade=(1.02,1.,.96),sharp=.22)
+def look(f,x): return dict(ex={'feet':1.25,'two':1.05,'both':1.10,'count':1.10,'back':1.02}.get(x.s,.92),bloom=.36,thr=1.1,tint=(1.,.90,.72),ca=.0006,streak=.04,grade=(1.02,1.,.96),sharp=.22)
 def fids():
     global FA,FB
     if FA is None: q=np.load('take_fid.npy'); FA,FB=(Fiddle(a[:3],a[3:6],a[6:9],a[9]) for a in q)   # the drawing step has no Blender: it reads where the instruments ended up
 def air(f,x):
     s=x.s; x.fog(.014,.10,0,12,.7,.8,(.03,.01),(.010,.018,.020),(.16,.12,.07),(.3,.8,.4),5)
-    if s in('two','feet','both','back'): x.shaft((.25,-.55,2.35),(-.03,.32,-1.),2.6,.10,.75,(.070,.054,.032),.3)
+    if s in('two','feet','both','back','count'): x.shaft((.25,-.55,2.35),(-.03,.32,-1.),2.6,.10,.75,(.070,.054,.032),.3)
     r=np.random.default_rng(6); n=380; p=r.uniform([-1.3,-1.6,.05],[1.3,1.0,2.0],(n,3)); v=r.normal(0,.0005,(n,3)); q=p+v*f; x.dust(q,q-v,np.tile([1.,.88,.66],(n,1))*r.uniform(.02,.14,(n,1)),np.full(n,.0007),x.c['foc'],.006,.02,.12)
     t=f-SNAP
     if 0<t<34 and s=='snap':   # rosin off a string that is no longer there
         m=420; u=r.uniform(-.01,.30,m); P0=np.array([FA.p(q,stry(q,3),strz(q,3)) for q in u]); V=r.normal(size=(m,3))*.0016+FA.R[:,2]*.0012; k=6*(1-np.exp(-t/6.)); P=P0+V*k; P[:,2]-=.00006*t*t; x.dust(P,P-V*.3,np.tile([1.,.93,.78],(m,1))*.55*exp(-t/14.),r.uniform(.00012,.00045,m),x.c['foc'],.0012,.0004,.01)
-A0=dict(x=.40,y=.30); B0=dict(x=-.42,y=.30); HZ=.485
+A0=dict(x=.49,y=.30); B0=dict(x=-.49,y=.30); HZ=.485
 FA=FB=None
 def seatpose(b,x,face,lean=6,foot=0.,out=.0):
     from figure import eul,rot
@@ -81,7 +82,7 @@ def seatpose(b,x,face,lean=6,foot=0.,out=.0):
     from figure import BI
     R=rot((0,0,1),radians(face)); b.reset((0,0,0),R); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([x,.30,HZ+.09])-hip; b.set(spine05=(lean*.4,0,0),spine03=(lean*.3,0,0),spine02=(lean*.3,0,0)); b.fk(); fw=R@np.array([0,-1.,0]); sd=R@np.array([1.,0,0]); an=b.h[BI['foot.L']][2]+D.SOLE*b.H/1.7; o=np.array([x,.30,0.])
     for k,s in(('L',1),('R',-1)): 
-        up=foot if k=='R' else 0.; b.leg(k,o+fw*(.44-(.10 if k=='L' else 0))+sd*s*.13+[0,0,an+.018*up]-fw*.012*up,pole=fw+sd*s*.15+np.array([0,0,.5]),foot=R@eul(0,0,s*8)@eul(-21*up,0,0))
+        up=foot if k=='R' else 0.; b.leg(k,o+fw*(.44-(.10 if k=='L' else 0))+sd*s*.13+[0,0,an+.030*up]-fw*.014*up,pole=fw+sd*s*.15+np.array([0,0,.5]),foot=R@eul(0,0,s*8)@eul(-29*up,0,0))
     b.fk(); return b
 def fid(b,k_,sc):
     """where the instrument sits: chin end on the left collar bone, scroll out over the left foot, belly tipped toward the bow"""
@@ -133,13 +134,13 @@ def build(K):
         return E,S
     def bow():
         E=bpy.data.objects.new('bow',None); K.COL.objects.link(E); E.rotation_mode='QUATERNION'; P=lambda o:(setattr(o,'parent',E),o)[1]; n=40; u=np.linspace(-.022,BOWL,n)   # frame: x to the tip, z up off the hair; hair at z=0
-        P(K.tube('stick',[(x,0,.0195-.0125*sin(pi*cl(x/BOWL))**1.2+(.0015 if x>.70 else 0)) for x in u],.0041,pern,rad=[1.-.32*cl(x/BOWL) for x in u])); P(K.box('frog',(.046,.0105,.0165),ebo,.0025,3)).location=(.022,0,.0088); P(K.lathe('scrw',[(0,0),(.0044,0),(.0046,.012),(0,.013)],silv,16,.0008)).__setattr__('rotation_euler',(0,-pi/2,0)); E.children[-1].location=(-.020,0,.0195); P(K.tube('wrap',[(.052,0,.0168),(.100,0,.0148)],.0050,silv)); P(K.box('tip',(.022,.0095,.018),pern,.003,3)).location=(BOWL-.006,0,.0085); h=K.box('hr',(BOWL-.060,.0092,.0010),hairm,0); h.location=(.040+(BOWL-.060)/2,0,-.0004); P(h); P(K.box('fer',(.012,.0112,.0040),silv,.001,2)).location=(.043,0,.0004); return E
+        P(K.tube('stick',[(x,0,.0195-.0125*sin(pi*cl(x/BOWL))**1.2+(.0015 if x>.70 else 0)) for x in u],.0041,pern,rad=[1.-.32*cl(x/BOWL) for x in u])); P(K.box('frog',(.046,.0105,.0165),ebo,.0025,3)).location=(.022,0,.0088); P(K.lathe('scrw',[(0,0),(.0044,0),(.0046,.012),(0,.013)],silv,16,.0008)).__setattr__('rotation_euler',(0,-pi/2,0)); E.children[-1].location=(-.020,0,.0195); P(K.tube('wrap',[(.052,0,.0168),(.100,0,.0148)],.0050,silv)); P(K.box('tip',(.026,.0095,.027),pern,.003,3)).location=(BOWL-.004,0,.0110); h=K.box('hr',(BOWL-.060,.0092,.0010),hairm,0); h.location=(.040+(BOWL-.060)/2,0,-.0004); P(h); P(K.box('fer',(.012,.0112,.0040),silv,.001,2)).location=(.043,0,.0004); return E
     BOW={'A':bow(),'B':bow()}
     # ---- the two of them
     ink=clothmat(K,'ink',(.030,.045,.050),(.062,.085,.092),.95,.3); plum=clothmat(K,'plum',(.20,.040,.055),(.31,.075,.090),.95,.25); shw=clothmat(K,'shw',(.50,.48,.44),(.66,.63,.58)); chr_=clothmat(K,'chr',(.028,.028,.032),(.060,.060,.066)); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.018,.013,.011),(.050,.034,.024)),ro=.32,coat=.3,cr=.2)); lea2=K.mat('lea2',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.13,.055,.022),(.24,.11,.05)),ro=.38,coat=.25,cr=.2)); hb=K.mat('hb',lambda t:dict(col=(.010,.008,.007),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003))); hg=K.mat('hg',lambda t:dict(col=t.mix(t.noise(t.pos(),60.,4),(.07,.066,.062),(.22,.21,.20)),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003)))
     A1=Actor(K,'player',1.68,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.garment('shirt',plum,ease=.024,smooth=30,hem=.03,sleeve=.93,stiff=3.); A1.collar(plum,h=.028,flare=.10,fall=.3); A1.garment('pants',chr_,ease=.026,leg=.95,top=.10); A1.belt(lea); A1.boots(lea2,shaft=.85); A1.hair(hb,vol=.034,noise=.007,scale=46); A1.body()
     A2=Actor(K,'player2',1.80,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.garment('shirt',ink,ease=.026,smooth=30,hem=.03,sleeve=.95,stiff=3.); A2.collar(shw,h=.032,flare=.10,fall=.4); A2.garment('pants',chr_,ease=.028,leg=.95,top=.10); A2.belt(lea); A2.boots(lea,shaft=.85); A2.hair(hg,vol=.010,noise=.002); A2.body()
-    seatpose(A1.b,A0['x'],-14); FA=fid(A1.b,'A',1.); seatpose(A2.b,B0['x'],10); FB=fid(A2.b,'B',1.13); np.save('take_fid.npy',[np.r_[F.o,F.R[:,0],F.R[:,2],F.sc] for F in (FA,FB)]); EA,SA=fiddle('A',FA,varn); EB,SB=fiddle('B',FB,varb if 0 else varn); STR={'A':SA,'B':SB}; ESTR=SA[3]; ESTR.data=ESTR.data; ESTR.data.materials[0]=K.mat('strE',lambda t:dict(col=(.85,.83,.78),met=.6,ro=.3,em=(1.,.93,.80),es=.35)); ESTR.data.bevel_depth=.00055
+    seatpose(A1.b,A0['x'],-14); FA=fid(A1.b,'A',1.); seatpose(A2.b,B0['x'],10); FB=fid(A2.b,'B',1.13); np.save('take_fid.npy',[np.r_[F.o,F.R[:,0],F.R[:,2],F.sc] for F in (FA,FB)]); EA,SA=fiddle('A',FA,varn); EB,SB=fiddle('B',FB,varb if 0 else varn); STR={'A':SA,'B':SB}; ESTR=SA[3]; ESTR.data=ESTR.data; ESTR.data.materials[0]=K.mat('strE',lambda t:dict(col=(.85,.83,.78),met=.6,ro=.3,em=(1.,.93,.80),es=.16)); ESTR.data.bevel_depth=.00040
     QA=solve(A1.b,FA,'A'); QB=solve(A2.b,FB,'B')
     # ---- chairs, the stand they share, a hall after everyone has gone
     wood=K.mat('wood',lambda t:dict(col=t.mix(t.noise(t.a('Mapping',{'Vector':t.pos(True),'Scale':(9.,1.2,9.)}).outputs[0],2.2,6,.65,.8),(.085,.042,.020),(.22,.115,.055)),ro=t.add(.28,t.mul(t.noise(t.pos(True),6.,5),.25)),coat=.2,cr=.2,nor=t.bump(t.noise(t.pos(True),14.,6),.25,.002))); iron=K.mat('iron',lambda t:dict(col=(.045,.043,.042),met=.8,ro=.36,nor=t.bump(t.noise(t.pos(),60.,4),.25,.002)))
@@ -150,7 +151,7 @@ def build(K):
         for sx in(-1,1):
             P(K.tube('lf',[(sx*.185,-.175,HZ-.04),(sx*.195,-.19,0)],.0135,wood)); P(K.tube('lb',[(sx*.18,.185,.92),(sx*.182,.18,HZ),(sx*.195,.215,0)],.0135,wood)); P(K.tube('rs',[(sx*.19,-.185,.20),(sx*.19,.198,.20)],.0085,wood))
         P(K.tube('rf',[(-.19,-.185,.24),(.19,-.185,.24)],.0085,wood)); P(K.box('bk',(.36,.018,.10),wood,.006,3)).location=(0,.186,.86); P(K.box('bk2',(.36,.016,.06),wood,.005,3)).location=(0,.184,.70)
-    n9=set(bpy.data.objects); gm=K.gold('mark',tone=(.86,.55,.21),dark=(.36,.19,.07),ro=.26,scale=9.,brush=.5,age=.12); SY=-.50; s8=.205/8; bz=.60   # the bracket: stem in the post, arch under the desk
+    n9=set(bpy.data.objects); gm=K.gold('mark',tone=(.86,.55,.21),dark=(.36,.19,.07),ro=.26,scale=9.,brush=.5,age=.12); SY=-.50; s8=.205/8; bz=.46   # the bracket: stem in the post, arch under the desk
     e=K.emblem('mark',8*s8,gm,.014,ridge=False); e.location=(0,SY,bz+4*s8); K.tube('post',[(0,SY,.09),(0,SY,.42)],.0125,iron); K.tube('post2',[(0,SY,.38),(0,SY,bz+.030)],.0085,K.S and iron); K.lathe('clmp',[(0,0),(.018,0),(.018,.035),(0,.035)],gm,24,.004).location=(0,SY,.41); K.lathe('sock',[(0,0),(.015,0),(.015,.040),(0,.040)],iron,24,.003).location=(0,SY,bz-.006)
     for k in range(3): a=k*2*pi/3+pi/2+pi/3*0; K.tube('leg',[(0,SY,.17),(.13*cos(a),SY+.13*sin(a),.105),(.27*cos(a),SY+.27*sin(a),.008)],.0085,iron)
     ti=radians(19); dk=bpy.data.objects.new('desk',None); K.COL.objects.link(dk); dk.location=(0,SY+.012,bz+8*s8*.995-.004); dk.rotation_euler=(-ti,0,0)
@@ -213,17 +214,17 @@ def play(b,F,Q,p,f,head=None):
     b.curl_thumb('L',*Q['thumb']); b.fk()
     fr,d,c=bowline(F,p,f); rest=1-P; up=nrm(F.v(0,0,1)-d*(F.v(0,0,1)@d))
     if rest>0:   # bow off the string: the arm comes down in front, tip up
-        o=b.Rw@np.array([-.16,-.34,0]); fr1=np.array([b.j('upperleg01.R')[0],b.j('upperleg01.R')[1],0])+b.Rw@np.array([-.06,-.36,0])+np.array([0,0,.735]); d1=nrm(b.Rw@np.array([.30,-.22,0])+np.array([0,0,.92])); fr=fr*(1-rest)+fr1*rest+np.array([0,0,.04*sin(pi*rest)]); d=nrm(d*(1-rest)+d1*rest); u1=nrm(b.Rw@np.array([-.2,-1.,0])); up=up*(1-rest)+u1*rest; up=nrm(up-d*(up@d))
+        o=b.Rw@np.array([-.16,-.34,0]); fr1=np.array([b.j('upperleg01.R')[0],b.j('upperleg01.R')[1],0])+b.Rw@np.array([-.06,-.36,0])+np.array([0,0,.735]); d1=nrm(b.Rw@np.array([-.05,-.24,0])+np.array([0,0,.95])); fr=fr*(1-rest)+fr1*rest+np.array([0,0,.04*sin(pi*rest)]); d=nrm(d*(1-rest)+d1*rest); u1=nrm(b.Rw@np.array([-.2,-1.,0])); up=up*(1-rest)+u1*rest; up=nrm(up-d*(up@d))
     sg=nrm(np.cross(d,up)); B=np.c_[d,sg,up]; grip=fr+d*.030+up*.014; b.arm('R',grip+B@Q['rw'],Q['rp'],B@Q['rh']); from mathutils import Matrix; q=Matrix(np.c_[d,np.cross(up,d),up].tolist()).to_quaternion(); return tuple(fr),q
 def headto(b,F,tuck,yaw=0.,nod=0.):
     b.set(neck01=(5*tuck+nod*.3,0,11*tuck+yaw*.3),neck02=(6*tuck+nod*.3,3*tuck,12*tuck+yaw*.3),head=(9*tuck+nod*.4,7*tuck,14*tuck+yaw*.4))
 def pose(K,f):
     from mathutils import Vector
     s,a,b=shot(SHOTS,f); sw=.8*sin(f*2*pi/72); [setattr(o,'hide_render',s in('take','hand')) for o in STD]
-    b1=A1.b; PA=playing('A',f); seatpose(b1,A0['x'],-14,lean=6+sw*PA,foot=beatA(f)); lk=sm(60,84,f)*(1-sm(560,600,f)); headto(b1,FA,PA if f>400 else 1.-.95*sm(44,64,f),yaw=-34*lk,nod=2+3*lk*sin(f*2*pi/36)*.4)
+    b1=A1.b; PA=playing('A',f); seatpose(b1,A0['x'],-14,lean=6+sw*PA,foot=beatA(f)); lk=sm(126,146,f)*(1-sm(566,600,f)); headto(b1,FA,PA if f>400 else 1.-.95*sm(124,146,f),yaw=-34*lk,nod=2+3*lk*sin(f*2*pi/36)*.4)
     b2=A2.b; seatpose(b2,B0['x'],10,lean=6+.9*sin(f*2*pi/72+1),foot=beat(f)); headto(b2,FB,1.,yaw=16*sm(650,676,f)*(1-sm(716,742,f)))
     for b_,F,Q,p in((b1,FA,QA,'A'),(b2,FB,QB,'B')):
-        loc,q=play(b_,F,Q,p,f); BOW[p].location=loc; BOW[p].rotation_quaternion=q
+        loc,q=play(b_,F,Q,p,f); BOW[p].location=loc; BOW[p].rotation_quaternion=q; [setattr(o,'hide_render',p=='A' and s in('take','hand')) for o in BOW[p].children]
     b1.fw=dict(browInnerUp=.7*exp(-max(0,f-SNAP)/18.)*(f>=SNAP),eyeWide=.6*exp(-max(0,f-SNAP)/12.)*(f>=SNAP),mouthSmile=.30*sm(180,240,f)); b2.fw=dict(mouthSmile=.32*sm(652,676,f)*(1-sm(724,748,f)),eyeSquint=.2)
     A1.pose(); A2.pose()
     # the string: under the bow it swells into a spindle; then it is two loose ends

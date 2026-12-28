@@ -7,8 +7,8 @@ from clock import *
 import ll
 SC=.34; PW,PH,CUT=1.86,2.10,.36; ZT=.50           # spider, whole sheet, width of the trimming, height of the pile
 FX=6.2; S8=.34; BED=.25; SPY=-.20; NS=9; TH=.078    # frame centre, mark scale, bed, plane of the spines, signatures, thickness of each
-AZ=BED+3.67*S8; RI=3.53*S8; TX=(-.80,.80); BX=11.
-SHOTS=[('cut',0,92),('stand',92,190),('walk',190,318),('sew',318,520),('tight',520,640),('open',640,812),('again',812,900)]
+AZ=BED+3.67*S8; RI=3.53*S8; YM=-.66; TX=(-.80,.80); BX=11.
+SHOTS=[('cut',0,92),('stand',92,170),('walk',170,318),('sew',318,410),('near',410,520),('tight',520,640),('open',640,812),('again',812,900)]
 CAPS=[(['They cut him','off the *edge.*'],10,86,{'y':1555}),(['He kept','the *pieces.*'],204,306,{'y':520}),(['Look what holds it','*together.*'],532,632,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=2)
 ST=dict(dark=False,ground=(.930,.875,.760),ink=(.085,.060,.055),S=8.2,ex=1.05,knee=.10,gam=.80,c1=.62,x0=.46,c2=.62,wash=1.,bloom=.10,bt=.9,wav=.003,vig=.34,grain=.012,ol=.9)
@@ -17,17 +17,18 @@ def camera(f):
     if s=='cut': e=sm(40,70,f); return C((.55+.35*e+w[0],-1.15-.35*e,ZT+1.55+w[2]),(.10+.55*e,.08,ZT-.30*e),36)
     if s=='stand': return C((3.50+.12*t+w[0],-1.55+.10*t,.72-.16*t+w[2]*.6),(3.68,-.33,.10),56)
     if s=='walk': return C((3.72+.66*sm(.05,.95,t)+w[0],-2.15,.72+w[2]),(3.98+.66*sm(.05,.95,t),-.33,.17+.13*t),50)
-    if s=='sew': e=sm(.12,.85,t); return C((FX+.95-.45*t+w[0],-4.45+.35*e,1.45-.25*e+w[2]),(FX+.02,-.2,1.50-.50*e),26.5+7*e)
+    if s=='near': return C((FX+1.30-.35*t+w[0],-1.95+.10*t,1.22-.10*t+w[2]),(FX+.52,SPY,.80),36)
+    if s=='sew': e=sm(.05,.95,t); return C((FX+.95-.45*t+w[0],-4.45+.35*e,1.45-.25*e+w[2]),(FX+.02,-.2,1.50-.50*e),26.5+7*e)
     if s=='tight': return C((FX+1.45-.45*t+w[0],-1.75+.05*t,.98-.06*t+w[2]),(FX+.68,SPY,.60),42)
     if s=='open': return C((BX+.10*sin(t*2)+w[0],-2.7+.35*t,3.05-.20*t+w[2]),(BX,.0,.20),30+4*t)
-    e=sm(0,1,t); return C((BX+.10+.55*e,-2.35+.35*e,2.85-.35*e),(BX+.52*e,.0+.05*e,.20+.05*e),34+2*e)
+    e=sm(0,1,t); return C((BX+.10+1.69*e,-2.35+1.20*e,2.85-1.0*e),(BX+1.34*e,.08*e,.20+.09*e),34+2*e)
 def blade(f):
     """y of the edge along the cut"""
-    return -.33+f*.0405 if f<450 else 1.55-(f-838)*.030
+    return -.33+f*.0405 if f<450 else -1.50+1.13*ss(838,900,f)
 def g_walk(d):
     """along the strip that lies from the table up onto the bed of the frame"""
-    x=3.05+d; zz=lambda x:.012+(BED+.004)*sm(3.98,4.56,x); return np.array([x,-.35,zz(x)]),np.array([.02,0,zz(x+.01)-zz(x-.01)]),np.array([0,0,1.])
-def dwalk(f): return .62 if f<204 else .62+.98*ss(196,296,f)
+    x=3.05+d; zz=lambda x:.012+(BED+.004)*sm(3.70,4.34,x); return np.array([x,-.35,zz(x)]),np.array([.02,0,zz(x+.01)-zz(x-.01)]),np.array([0,0,1.])
+def dwalk(f): return .62+.98*ss(176,296,f)
 ROWS=[318+36*k for k in range(6)]   # five passes, one per signature, the lower four are done
 def rowz(k,f=0): return BED+(k+.5)*TH
 def serp(f):
@@ -87,9 +88,9 @@ def build(K):
     ST0=Strip(K,sm_); STW=Strip(K,sm_); STS=[Strip(K,sm_,w=.20,x0=PW-CUT,x1=PW-CUT+.20,n=60) for _ in TX]
     # trimmings that fell before his
     for k in range(9):
-        q=Strip(K,sm_,n=40); a=r.uniform(-.9,.9)+ (0 if k%2 else pi/2); L=np.linspace(-.5,.5,41)[:,None]*PH; c=np.array([r.uniform(.75,1.9),r.uniform(-1.2,1.3),.012+.010*k]) if k<6 else np.array([r.uniform(2.6,3.6),r.uniform(.25,1.0),.012+.008*k]); dr=np.array([cos(a),sin(a),0]); P=c+L*dr+np.c_[np.zeros((41,2)),(.05+.10*r.random())*(np.abs(L[:,0])*1.0)**2.2]; q.set(P,np.tile([-sin(a),cos(a),0],(41,1)),np.full(41,.012))
+        q=Strip(K,sm_,n=40); a=r.uniform(-.9,.9)+ (0 if k%2 else pi/2); L=np.linspace(-.5,.5,41)[:,None]*PH; c=np.array([r.uniform(.75,1.9),r.uniform(-1.2,1.3),.012+.010*k]) if k<6 else np.array([r.uniform(2.6,3.6),r.uniform(.70,1.35),.012+.008*k]); dr=np.array([cos(a),sin(a),0]); P=c+L*dr+np.c_[np.zeros((41,2)),(.05+.10*r.random())*(np.abs(L[:,0])*1.0)**2.2]; q.set(P,np.tile([-sin(a),cos(a),0],(41,1)),np.full(41,.012))
     # ---- the frame: bed, mark, folded signatures
-    K.box('bed',(3.5,2.5,BED),bedm,.02,2).location=(FX,.85,BED/2); e=K.emblem('mark',8*S8,mk,.10,ridge=True); e.location=(FX,-.33,BED+4*S8); K.box('sh',(.62,.20,.07),bedm,.01,2).location=(FX,-.33,BED+.035)
+    K.box('bed',(3.5,2.7,BED),bedm,.02,2).location=(FX,.45,BED/2); e=K.emblem('mark',8*S8,mk,.10,ridge=True); e.location=(FX,YM,BED+4*S8); K.box('sh',(.62,.20,.07),bedm,.01,2).location=(FX,YM,BED+.035)
     SIG=[]
     for k in range(NS):   # four sheets nested in each fold, thickness and gutter as they really fall
         V=[];F=[]; n0=0
@@ -100,7 +101,7 @@ def build(K):
     STI=[]
     for k in range(NS):
         for x in TX: a=np.linspace(0,pi,14); o=K.tube('st',[(x-.118*cos(t),-.030*sin(t)-.004,0) for t in a],.0085,thr); STI.append((o,k,x))
-        for sg in(-1,1): a=np.linspace(0,pi,10); o=K.tube('kt',[(sg*.97+.010*sin(3*t),-.016*sin(t)-.002,-TH*(1-t/pi)) for t in a],.0080,thr); STI.append((o,k,sg*.97))
+        for sg in(-1,1): a=np.linspace(0,pi,10); o=K.tube('kt',[(sg*.97+.003*sin(3*t),-.016*sin(t)-.002,-TH*(1-t/pi)) for t in a],.0080,thr); STI.append((o,k,sg*.97))
     LIVE=K.tube('live',[(0,0,i) for i in range(24)],.0072,thr)
     SP=Spider(K,gold,gdk,eyem,SC)
     # ---- the finished book, open: two swells of leaves, a few still turning
@@ -122,7 +123,7 @@ def pose(K,f):
     from anansi import gait,REST
     s,a,b=shot(SHOTS,f); n=90; u=np.linspace(0,1,n+1); r=np.random.default_rng(5)
     hide=lambda o,h:setattr(o,'hide_render',bool(h))
-    hide(ST0.o,s!='cut'); hide(STW.o,s not in('stand','walk')); [hide(q.o,s not in('sew','tight')) for q in STS]; hide(LIVE,s not in('sew','tight'))
+    hide(ST0.o,s!='cut'); hide(STW.o,s not in('stand','walk')); [hide(q.o,s not in('sew','near','tight')) for q in STS]; hide(LIVE,s not in('sew','near','tight'))
     # knife
     yb=blade(f); KN.location=(0,yb,ZT-.02) if s in('cut',) else (BX+1.24,yb,.27) if s=='again' else (0,0,-60); 
     tips=None; fl=1.; SP.show(True)
@@ -134,7 +135,7 @@ def pose(K,f):
             for o in REST: j=i+o[0]*SC*.98/PH*n; j0=int(cl(j,0,n-1)); T.append(P[j0]+(P[j0+1]-P[j0])*(j-j0)-W[j0]*k*o[1]*SC*.93+np.cross(W[j0],t)*.007)
         SP.pose(pc+up*.010,t,up,T,flat=0.)
     elif s in('stand','walk'):
-        d=dwalk(f); fl=sm(112,152,f); xs=3.05+d; x=3.05+2.10*u; G=np.array([g_walk(q)[0] for q in x-3.05]); sag=-.060*np.exp(-((x-xs)/.26)**2)*sm(3.95,4.10,xs)*(1-sm(4.42,4.60,xs))*(x>3.95); hook=sm(286,316,f); L=np.clip((x-4.72)/.43,0,1); curl=.34*L**1.7; G[:,2]+=sag+curl*(1+.25*hook)+.004; G[:,0]-=(.16+.20*hook)*L**2.2; W=np.tile([0,1.,0],(n+1,1)); STW.set(G,W,np.full(n+1,.006))
+        d=dwalk(f); fl=sm(112,152,f); xs=3.05+d; x=3.05+2.10*u; G=np.array([g_walk(q)[0] for q in x-3.05]); sag=-.022*np.exp(-((x-xs)/.26)**2)*sm(3.95,4.10,xs)*(1-sm(4.42,4.60,xs))*(x>3.95); hook=sm(286,316,f); L=np.clip((x-4.72)/.43,0,1); curl=.34*L**1.7; G[:,2]=np.maximum(G[:,2]+sag,.010)+curl*(1+.25*hook)+.004; G[:,0]-=(.16+.20*hook)*L**2.2; W=np.tile([0,1.,0],(n+1,1)); STW.set(G,W,np.full(n+1,.006))
         def fr(q): p,fw,up=g_walk(q); p=p+np.array([0,0,.012+float(np.interp(p[0],x,sag))]); return p,fw,up
         p,fw,up=fr(d); bob=.010*sin(d/.30*2*pi*2)*(s=='walk'); T=gait(d,fr,.30,SC,lift=.16)
         if fl<1:   # the drawing gathers itself: legs draw in, the back comes up off the paper
@@ -142,29 +143,32 @@ def pose(K,f):
         h=.030+(.105+.02*sin((f-150)*.25)*exp(-max(0,f-150)/14.))*fl; pit=.10*(1-fl)
         if hook>0: tip=G[-1]; T[0]=T[0]*(1-hook)+(tip+np.array([-.01,.05,-.02]))*hook; T[4]=T[4]*(1-hook)+(tip+np.array([-.01,-.05,-.02]))*hook
         SP.pose(p+np.array([0,0,h+bob-.02]),fw+np.array([0,0,.10*hook]),up,T,flat=max(fl,.0),lift=.46)
-    elif s in('sew','tight'):
+    elif s in('sew','near','tight'):
         sq=squeeze(f); th=TH*(1-.17*sq); Z=[]; z=BED
         for k,(o,j) in enumerate(SIG):
             tk=tightk(k,f); gap=.030*(1-tk)*(1 if k>3 else 0)+.006*(1-sq); zc=z+th*.5+gap; z=zc+th*.5; Z.append(zc); o.location=(FX+.030*j[0]*(1-tk)+.006*j[0]*(1-sq),SPY+.020*(1-tk)*abs(j[1])+.10*(1-tk)*(k>3)+.008*(1-sq)*j[1]**2,zc); o.scale=(1,1,1-.17*sq); o.rotation_euler=(0,0,.030*j[2]*(1-tk))
         for q,x in zip(STS,TX):
-            m_=61; uu=np.linspace(0,1,m_); top=AZ+sqrt(RI*RI-x*x)-.0; zz=BED+(top-BED)*uu; sw=.018*sin(f*.21+x*3)*(1-sq)*np.sin(pi*uu)*(uu>.32); y=np.where(zz<Z[-1]+th,SPY-.012,SPY-.012-(.33-.20-.0)*np.clip((zz-Z[-1]-th)/(top-Z[-1]-th),0,1)); P=np.c_[np.full(m_,FX+x),y+sw,zz]; q.set(P,np.tile([1.,0,0],(m_,1)),np.full(m_,.004))
-        sx,sz,ang=serp(f) if s=='sew' else (FX+.10,Z[-1],0.); k_=(f-318)/36.
+            m_=61; uu=np.linspace(0,1,m_); top=AZ+sqrt(RI*RI-x*x)-.0; zz=BED+(top-BED)*uu; sw=.018*sin(f*.21+x*3)*(1-sq)*np.sin(pi*uu)*(uu>.32); y=np.where(zz<Z[-1]+th,SPY-.012,SPY-.012-(abs(YM)-.20)*np.clip((zz-Z[-1]-th)/(top-Z[-1]-th),0,1)); P=np.c_[np.full(m_,FX+x),y+sw,zz]; q.set(P,np.tile([1.,0,0],(m_,1)),np.full(m_,.004))
+        sx,sz,ang=serp(f) if s in('sew','near') else (FX+.10,Z[-1],0.); k_=(f-318)/36.
         for o,k,x in STI:
             if k<4: on=True
             else: t0=318+36*(k-4); sg=1 if (k-4)%2==0 else -1; xn=-.98+1.96*sm(0,.80,cl((f-t0)/36.)); on=f>=t0 and xn>sg*x+.10
-            hide(o,not on or s not in('sew','tight')); o.location=(FX+(x if abs(x)<.9 else 0)*0,SPY-.016,Z[k])
-        if s=='sew':
+            hide(o,not on or s not in('sew','near','tight')); o.location=(FX+(x if abs(x)<.9 else 0)*0,SPY-.016,Z[k])
+        if s in('sew','near'):
             U=np.array([0,-1.,0]); F_=np.array([cos(ang),0,sin(ang)*1.]); z0=np.interp(sz,[rowz(k) for k in range(NS)],Z) if sz<rowz(NS-1) else Z[-1]; p=np.array([sx,SPY-.135,z0]); dist=(f-318)*1.0; R_=lambda g:(lambda q:(np.array([q[0],SPY-.016-(.016 if min(abs(q[0]-FX-x) for x in TX)<.12 else 0),np.interp(q[1],[rowz(k) for k in range(NS)],Z)]),np.array([cos(q[2]),0,sin(q[2])]),U))(serp(cl(g,318,498)))
             # feet: stepped in time rather than distance, because the turns are made on the spot
             T=gait((f-318)/9.,lambda d:R_(318+d*9.),1.,SC,lift=.16); T=[np.array([q[0],min(q[1],SPY-.016),max(q[2],BED+.012)]) for q in T]; SP.pose(p,F_,U,T,lift=.44); tail=p-F_*.50*SC-U*(-.045)*SC
-            k=int(cl(floor(k_),0,4)); sg=1 if k%2==0 else -1; done=[x for o,kk,x in STI if kk==k+4 and not o.hide_render]; x0=(max(done,key=lambda x:sg*x)+sg*.118) if done else -sg*.97; A=np.array([FX+x0,SPY-.012,Z[min(k+4,NS-1)]]); w=np.linspace(0,1,24)[:,None]; setcurve(LIVE,A*(1-w)+tail*w+np.array([0,-.05,-.05])*np.sin(pi*w)*np.linalg.norm(tail-A)*.8)
+            k=int(cl(floor(k_),0,4)); sg=1 if k%2==0 else -1; done=[x for o,kk,x in STI if kk==k+4 and not o.hide_render]; x0=(max(done,key=lambda x:sg*x)+sg*.118) if done else -sg*.97; A=np.array([FX+x0,SPY-.012,Z[min(k+4,NS-1)]]); w=np.linspace(0,1,24)[:,None]; setcurve(LIVE,np.r_[[A+[0,.09,0]],[A+[0,.02,0]],A*(1-w)+tail*w+np.array([0,-.05,-.05])*np.sin(pi*w)*np.linalg.norm(tail-A)*.8])
         else:   # he sets his feet on the bed of the spine and leans back until everything closes up
             pull=sm(536,PULL[1],f); A=np.array([FX+.97,SPY-.012,Z[-1]]); p=np.array([FX+.46-.05*pull,SPY-.16-.10*pull,Z[-2]+.02]); U=np.array([0,-1.,.12*pull]); F_=np.array([-1.,-.16*pull,.05]); trm=.006*sin(f*1.9)*sm(545,560,f)*(1-sm(588,598,f)); p=p+[trm,0,0]
-            sd=np.cross(U/np.linalg.norm(U),F_/np.linalg.norm(F_)); T=[np.array([FX+.46-(o[0]*1.05)*SC,SPY-.016,Z[-2]+.02])+np.array([0,0,1.])*k*np.sign(sd[2])*o[1]*SC*1.05 for k in(1,-1) for o in REST]; T=[np.array([q[0],q[1],min(max(q[2],BED+.02),9)]) for q in T]; T=[q if q[2]<Z[-1]+th*.5 else np.array([q[0],SPY+.05,Z[-1]+th*.55]) for q in T]; SP.pose(p,F_,U,T,lift=.42+.10*pull); tail=p-F_/np.linalg.norm(F_)*.50*SC; w=np.linspace(0,1,24)[:,None]; setcurve(LIVE,A*(1-w)+tail*w+np.array([0,-.06,-.10])*np.sin(pi*w)*(1-pull))
+            sd=np.cross(U/np.linalg.norm(U),F_/np.linalg.norm(F_)); T=[np.array([FX+.46-(o[0]*1.05)*SC,SPY-.016,Z[-2]+.02])+np.array([0,0,1.])*k*np.sign(sd[2])*o[1]*SC*1.05 for k in(1,-1) for o in REST]; T=[np.array([q[0],q[1],min(max(q[2],BED+.02),9)]) for q in T]; T=[q if q[2]<Z[-1]+th*.5 else np.array([q[0],SPY+.05,Z[-1]+th*.55]) for q in T]; SP.pose(p,F_,U,T,lift=.42+.10*pull); tail=p-F_/np.linalg.norm(F_)*.50*SC; w=np.linspace(0,1,24)[:,None]; setcurve(LIVE,np.r_[[A+[0,.09,0]],[A+[0,.02,0]],A*(1-w)+tail*w+np.array([0,-.06,-.10])*np.sin(pi*w)*(1-pull)])
     else:
-        d=sm(690,772,f); y=1.18-1.18*d-.0; fl=1-sm(776,808,f) if f<812 else 0.; zt=lambda x,yy:.03+float(np.interp(abs(x),BOOK(1,.26)[:,0],BOOK(1,.26)[:,1]))+.006
+        d=sm(728,792,f); y=1.18-1.18*d-.0; fl=1-sm(872,896,f); zt=lambda x,yy:.03+float(np.interp(abs(x),BOOK(1,.26)[:,0],BOOK(1,.26)[:,1]))+.006
         def fr(q): return np.array([BX,1.18-q,.10]),np.array([0,-1.,0]),np.array([0,0,1.])
-        D=1.18*d; T=gait(D,fr,.30,SC*1.35,lift=.16) if f<776 else gait(1.18,fr,.30,SC*1.35,lift=.0); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(q[0]-BX,q[1])]) for q in T]; SP.sc=SC*1.35; hz=zt(.10,0)+.015+.12*fl; SP.pose((BX,1.18-D,hz),(0,-1,0),(0,0,1),T,flat=fl,lift=.44); SP.show(f>=690)
+        D=1.18*d; T=gait(D,fr,.30,SC*1.35,lift=.16) if f<793 else gait(1.18,fr,.30,SC*1.35,lift=.0); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(q[0]-BX,q[1])]) for q in T]; SP.sc=SC*1.35*(1-.24*sm(812,890,f)); hz=zt(.10,0)+.015+.12*fl; P_=(BX,1.18-D,hz); Fw=(0,-1,0)
+        if s=='again':   # out of the gutter to the edge, where he was; and he lies down in it
+            u_=ss(814,868,f); an=(-pi/2+pi/2*sm(812,822,f))+(pi/2)*sm(862,880,f); Fw=(cos(an),sin(an),0); T=gait(1.42*u_,lambda D_:(np.array([BX+D_,.05*D_/1.42,.10]),np.array(Fw),np.array([0,0,1.])),.30,SP.sc,lift=.16); T=[np.array([q[0],q[1],max(q[2]-.10,0)+zt(min(q[0]-BX,1.44),q[1])]) for q in T]; P_=(BX+1.42*u_,.05*u_,zt(1.42*u_,0)+.015+.11*fl)
+        SP.pose(P_,Fw,(0,0,1),T,flat=fl,lift=.44); SP.show(f>=728)
     if s not in('open','again'): SP.sc=SC
     for k,q in enumerate(LV):
         t=sm(642+7*k,676+8*k,f) if s=='open' else 1.; hide(q.o,s not in('open',) or t>=1); 
