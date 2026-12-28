@@ -3,7 +3,7 @@
 Replaces the three.js version, which did not pass Gemini on Dec 23 (average 5.3). 53 shots, 5:23, 1080x1920, 24 fps.
 Rendered with Cycles on two CPU cores in the cloud workspace, not on the owner's PC (its memory is too small).
 
-**State: finished and self-checked. Not reviewed by Gemini. Not released.** The owner got the upload file (about 10 Mbps, 394 MB) in chat on Dec 25. The 25 Mbps master (1 GB) is only in the cloud workspace that rendered it.
+**State: second version finished Dec 28 and self-checked. Not released.** The Dec 25 version did not pass Gemini (5.8 to 6.8 on 1:15 to the end); 33 shots were rendered again for the walk, the stairs, the keeper at the rail, the ship and the beams. Gemini has not seen the new version yet. Both upload files are in the owner's chat.
 
 | File | Does |
 | --- | --- |
