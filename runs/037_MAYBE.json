@@ -2,7 +2,7 @@
   "slug": "037_MAYBE",
   "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
   "phase": "edit",
-  "updated": "2026-12-23T08:07:42.753Z",
+  "updated": "2026-12-28T02:05:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -48,6 +48,10 @@
     {
       "fact": "Render 22 passes the release gate (hold 3.42 s, voice-gap 1.46 s) and loop seam 0.91; the war march lands on 'But war came' (26.2 s); a 0.33 s flash frame at 28.6 s found on frames",
       "proof": "run 51719044536; frames 22 to 30 s"
+    },
+    {
+      "fact": "Render 23 showed a third ear on the stallion, 0:19.7 to 0:22.3; removed in version 24, release gate PASS",
+      "proof": "reels/express/recuts/037_MAYBE; 037_MAYBE_ndch_reel_v24.mp4 in the owner's Downloads, not on the release yet"
     }
   ],
   "rejected": [
@@ -81,7 +85,7 @@
     }
   ],
   "next": [
-    "Render 23 (flash fixed): check the gate and frames at 26 to 32 s, then Gemini; pick the best of renders 21 and 23 to post",
+    "Gemini on version 24 (037_MAYBE_ndch_reel_v24.mp4), then schedule that file, not NDCH_043_MAYBE_FINAL.mp4",
     "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
   ],
   "unverified": [],
