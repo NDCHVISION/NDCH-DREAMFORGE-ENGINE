@@ -30,6 +30,11 @@
       "fact": "S7 v6: free-lane clips (run free-recall-s4-s7-motion-4) on cold open, I, IV, V, VII, IX under Blender camera moves and water fx; every frame checked (no extra legs, grips hold). 72.6 s, -14.3 LUFS, no luminance jumps.",
       "proof": "art/recall-reel-v3/jobs_clipw_s7.json",
       "date": "2026-12-27"
+    },
+    {
+      "fact": "S7 v7: slide IV re-made from take 2 (one feather plucked, drifts free; hold on the grip, crow leaves at slide end), slide I crows re-processed without invented frames. 72.6 s, -14.3 LUFS, 0 luminance jumps.",
+      "proof": "process_clips.py frame-repeat default; docs/PICKUP_LANE.md trial log",
+      "date": "2026-12-27"
     }
   ],
   "rejected": [
@@ -48,6 +53,10 @@
     {
       "idea": "S6 slide IX free-lane takes (both)",
       "why": "spiders melt into blobs as the rope whips; slide keeps its Blender shot"
+    },
+    {
+      "idea": "S7 IV take 1 and minterpolate slow-downs on fast wings",
+      "why": "take 1 stretched the feather into a ribbon (owner caught it); mci in-betweens smeared the crows into ghosts"
     }
   ],
   "next": [
