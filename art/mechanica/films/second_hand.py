@@ -116,15 +116,16 @@ def build(K):
     hidehead=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast')
     # her
     fL={'R':(np.array([-.215,.275,FZ+.032+.105]),eul(4,0,-10))}
+    cb=K.mat('cb',col=(.011,.008,.007),ro=.45); cg=K.mat('cg',col=(.20,.19,.185),ro=.5)
     A1=Actor(K,'woman',1.66,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.skin=wetskin('sk1','brown',abs(A1.b.h[BI['wrist.L']][0])); b=A1.b
     def her(b,lean=30): return seat(b,0,.575,0,lean,feet=fL)
-    A1.garment('shirt',rust,ease=.026,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A1.collar(rust,h=.030,flare=.12,fall=.3); A1.garment('pants',den,ease=.030,leg=.94,top=.10); A1.belt(lea); A1.boots(lea,shaft=.5); A1.hair(hrb,vol=.030,noise=.006,scale=50); A1.body(sub=1)
+    A1.garment('shirt',rust,ease=.026,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A1.collar(rust,h=.030,flare=.12,fall=.3); A1.garment('pants',den,ease=.030,leg=.94,top=.10); A1.belt(lea); A1.boots(lea,shaft=.5); A1.b.browlen=.7; A1.b.browfine=1; A1.body(sub=1); A1.coils(cb,N=24000,L=.030,r=.0022,line=-.022,wire=.00016,seed=2)
     her(b); g1=cup(b,'R',0,radians(163),.078,.18,(-.9,.5,.1),fw=1.); g2=cup(b,'L',0,radians(8),.070,.18,(.9,.5,.1),fw=-1.); PH_['two']=(b.snap(),[g1,g2])
     # the lip between a wet thumb and one finger, the other hand steadying the wall outside
     her(b,40); g2=cup(b,'L',0,radians(-4),.082,.10,(.9,.5,.1),fw=-1.); La=radians(196); Rl=float(Rz(HP))-TW_/2; LIPP=np.array([Rl*cos(La),Rl*sin(La),ZW+HP-.010]); b.pinch('R',LIPP,nrm((.80,.10,-.58)),nrm((.34,-.62,-.72)),pole=(-.9,.6,.1),curl=((44,40,16),(56,52,26),(62,58,34),(66,62,36)),gap=TW_+.0165); print('lip pinch miss mm',round(b.miss*1000,2)); PH_['lip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),n=np.array([cos(La),sin(La),0]),ang=La,h=HP*.97,pole=(-.9,.6,.1),R=b.R.copy()),g2])
     her(b,38); g2=cup(b,'L',0,radians(8),.070,.18,(.9,.5,.1),fw=-1.); b.pinch('R',np.array([-.285,.028,ZW+.016]),nrm((.55,-.10,-.80)),nrm((.10,-.42,-.90)),pole=(-.9,.6,.2),curl=((30,30,12),(50,48,24),(60,56,30),(64,60,34)),gap=.030); PH_['dip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),pole=(-.9,.6,.2),R=b.R.copy()),g2])
     # him
-    A2=Actor(K,'elder',1.74,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.skin=wetskin('sk2','deep',abs(A2.b.h[BI['wrist.L']][0])); b=A2.b; A2.garment('shirt',indi,ease=.030,smooth=30,hem=.03,sleeve=.62,stiff=3.,cuffs=True); A2.collar(indi,h=.034,flare=.12,fall=.3); A2.garment('pants',den,ease=.030,leg=.94,top=.10); A2.belt(lea); A2.boots(lea,shaft=.5); A2.hair(hrg,vol=.012,noise=.003); A2.body(sub=1)
+    A2=Actor(K,'elder',1.74,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.skin=wetskin('sk2','deep',abs(A2.b.h[BI['wrist.L']][0])); b=A2.b; A2.garment('shirt',indi,ease=.030,smooth=30,hem=.03,sleeve=.62,stiff=3.,cuffs=True); A2.collar(indi,h=.034,flare=.12,fall=.3); A2.garment('pants',den,ease=.030,leg=.94,top=.10); A2.belt(lea); A2.boots(lea,shaft=.5); A2.b.browlen=.7; A2.b.browfine=1; A2.body(sub=1); A2.coils(cg,N=24000,L=.012,r=.0013,line=-.012,wire=.00016,seed=3)
     def him(b,x,face,lean=26,y=.34): return seat(b,x,y,face,lean,spread=.20,fwd=.09)
     def knee(b,k): q=b.j('lowerleg01.'+k); fw=b.Rw@np.array([0,-1.,0]); b.arm(k,q-fw*.10+np.array([0,0,.085]),pole=(b.Rw@np.array([1. if k=='L' else -1.,.5,0])),hand=((0,0,-1.),fw+np.array([0,0,-.2]))); b.curl(k,(14,18,22,26),thumb=(6,-6,10))
     him(b,-.62,78,30); knee(b,'L'); g=cup(b,'R',0,radians(236),.088,.12,(-.5,-.8,.3),fw=1.); PH_['old']=(b.snap(),[g])
@@ -132,7 +133,7 @@ def build(K):
     him(b,X2+.62,-78,16); knee(b,'L'); knee(b,'R'); PH_['sat']=(b.snap(),[])
     him(b,X2+.62,-78,30); knee(b,'R'); g=cup(b,'L',X2,radians(-56),.088,.12,(.5,-.8,.3),fw=-1.); PH_['old2']=(b.snap(),[g])
     # and the next one, who is having the same day she was
-    A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.hair(hrb,vol=.022,noise=.005); A3.body(sub=1)
+    A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
     f3={'R':(np.array([X2-.215,.275,FZ+.032+.105]),eul(4,0,-10))}; seat(b,X2,.60,0,31,feet=f3); g1=cup(b,'R',X2,radians(163),.078,.18,(-.9,.5,.1),fw=1.); g2=cup(b,'L',X2,radians(8),.070,.18,(.9,.5,.1),fw=-1.); PH_['two2']=(b.snap(),[g1,g2])
     # ---- north light through a high window, a work lamp low on the right
     K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.95,.75,1.15),(.05,.05,.60),.20,34,(1.,.66,.36)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
