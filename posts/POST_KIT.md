@@ -4728,7 +4728,7 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 Status: draft
 
-Note: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
+Note: Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -6443,7 +6443,7 @@ A bronze tuning fork stands on polished black marble inside rings of crimson vel
 
 Status: draft · Instagram: Tue, Jan 5, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+Note: PARTLY SCHEDULED Dec 28, 2026: Instagram (@ndchvision) and Facebook, Tue Jan 5, 7:00 AM CT, five 4:5 slides, Kinkaku-ji tagged, both seen in Meta's scheduled list. TikTok is NOT scheduled: it needs @ndchvision signed in, and this browser is on another account. Caption and first comment: Astra 6.3, Dec 28, 2026, comment 9.6. Meta's composer has no AI switch: set the AI label in the Instagram app once live. Add the reel link in the Facebook first comment: https://youtube.com/shorts/0CBy4Sz5v2M. Older record: Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
 
 Covers: `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
 
@@ -6460,7 +6460,7 @@ Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt i
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6470,7 +6470,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### TikTok
@@ -6486,7 +6486,7 @@ The mask was one piece before it fell. It was never this strong. Watch it move o
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Facebook
@@ -6502,7 +6502,7 @@ GOLD IN THE CRACKS
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6512,7 +6512,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Carousel (in order)

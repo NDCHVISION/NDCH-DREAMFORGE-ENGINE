@@ -40,6 +40,10 @@
     {
       "fact": "33 shots rendered again and the film reassembled: boots pinned (slide 0.02 mm a frame, 1.9 in the profile shot), one boot per tread, hands closed on the rail (under 3 mm a frame), breathing and weight shifts, ship rides the drawn waves, softer beams. 7752 frames, 323.0 s, no frozen frames, odd/even within 7 %, -14.1 LUFS, peak -1.6 dBTP",
       "proof": "gt.py, el.py, qa.py and loudnorm on the finished file, Dec 28"
+    },
+    {
+      "fact": "The four scheduled YouTube uploads were set to Private on Dec 28, before the Dec 30 release",
+      "proof": "YouTube Studio: each video's page reads Private and none is left in the scheduled Shorts list, Dec 28"
     }
   ],
   "rejected": [
@@ -61,8 +65,8 @@
     }
   ],
   "next": [
-    "Gemini on the Dec 28 film: eight clips are cut and ready. The Gemini app now asks the owner to agree to an upload notice first",
-    "Owner decides on the Dec 28 film: publish it, or set the four scheduled uploads to Private before Dec 30, 7:00 AM CT",
+    "Owner presses Agree on Gemini's upload notice, then Gemini reviews the Dec 28 film (eight clips are cut)",
+    "Owner decides on the Dec 28 film: a release date, now that the old uploads are Private",
     "The Dec 28 film is in the chat that made it, not on the PC or on release realms-002",
     "If approved: new cuts (full, Short, cut3m, hook), covers with the logo, then Instagram, TikTok, Facebook and X",
     "003: check for the see-through wall fault, then upload for Jan 6"
