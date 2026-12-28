@@ -103,8 +103,8 @@ def build(K,view):
     # ---- her
     from cast import Actor,stand
     y3,z3=ST(4); y5,z5=ST(6); A=Actor(K,'woman',1.69,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin; b=A.b; s_=D.SOLE*b.H/1.7
-    A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.032,flare=.12,fall=.35); A.garment('pants',trou,ease=.018,leg=.95,top=-.03); A.boots(lea,shaft=.5); A.hair(hairm,vol=.021,noise=.004,scale=60)
-    A.look=(10,2); A.body(sub=2)
+    A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.022,flare=.12,fall=.35,wide=.60); A.garment('pants',trou,ease=.018,leg=.95,top=-.03); A.boots(lea,shaft=.5);
+    A.look=(10,2); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
     b.reset((.30,1.36,0),rotz(pi)); b.set(spine05=(5,0,4),spine03=(4,0,7),spine02=(2,-2,8),spine01=(0,0,6),neck01=(-3,0,17),neck02=(-3,0,17),head=(-3,5,33)); b.fk()
     hip=.765; b.loc[2]=z3+s_+hip-b.h[F.BI['upperleg01.L']][2]+.055; b.loc[1]=1.36
     an=b.h[F.BI['foot.L']][2]; b.leg('L',[.20,y3+.10,z3+s_+an+.035],pole=(0,1,.15),foot=rotz(pi)@eul(14,0,4)); b.leg('R',[.42,y5+.17,z5+s_+an],pole=(.06,1,.2),foot=rotz(pi)@eul(0,0,-7))
@@ -116,7 +116,7 @@ def build(K,view):
     b.arm('L',wr,pole=(-.25,.35,-.9),hand=(nrmP,fd)); b.curl('L',(0,0,0,0)); b.grasp('L',sdf)
     b.arm('R',[.60,1.62,1.20],pole=(.8,-.5,-.5),hand=((-1,.1,0),(.0,.75,-.55))); b.curl('R',(26,)*4,thumb=(5,0,15)); b.fw=dict(browInnerUp=.35,mouthPress=.25,eyeWide=.1); b.fk()
     print('grip gap mm',[round(1000*(sdf(b.pt(f'finger{i}-3.L',b.h[F.BI[f'finger{i}-3.L']]*1.9-b.h[F.BI[f'finger{i}-2.L']]*.9))-b._fr()),1) for i in range(2,6)])
-    A.pose(); bun(K,b,hairm)
+    A.pose(); hv=b.v0; hu=b.H/1.7; hc=b.h[F.BI['head']]; ht=hv[:,2].max(); D.coils(K,b,K.mat('coil',col=(.010,.0075,.006),ro=.40),N=30000 if fast else 60000,L=.016,r=.0017,line=-.026,wire=.00008,seed=6,puffs=[((0,hc[1]+BUNY*hu,ht-BUNZ*hu),.047*hu)])
     # ---- glass and the sea in it
     gl=bpy.data.materials.new('glass'); gl.use_nodes=True; t=K.NT(gl); t.n.clear(); out=t.a('OutputMaterial'); g1=t.a('BsdfGlass',{'Color':(.985,.995,.992,1),'Roughness':.0,'IOR':1.50}); tr=t.a('BsdfTransparent',{'Color':(.90,.93,.93,1)}); mx=t.a('MixShader'); t.l.new(t.a('LightPath').outputs['Is Shadow Ray'],mx.inputs[0]); t.l.new(g1.outputs[0],mx.inputs[1]); t.l.new(tr.outputs[0],mx.inputs[2]); t.l.new(mx.outputs[0],out.inputs[0])
     prof=[(0,.0),(GR0-.004,.0),(GR0-.0008,.0012),(GR0,.004)]+[(GR0+(GR1-GR0)*z/GH,z) for z in np.linspace(.01,GH-.002,10)]+[(GR1-.0004,GH-.0004),(GR1-.0011,GH),(GR1-.0018,GH-.0006)]+[(GR0+(GR1-GR0)*z/GH-.0022,z) for z in np.linspace(GH-.003,.013,10)]+[(GR0-.0045,.0098),(0,.0092)]
@@ -159,6 +159,7 @@ def boat(K,m,loc,yaw,L,tilt=0.,simple=False):
     a=L/2; h=L*.27; w=L*.17; V=[(-a*1.12,0,h*1.12),(a*1.12,0,h*1.12),(-a*.62,0,0),(a*.62,0,0),(-a*.0,-w,h*.62),(-a*.0,w,h*.62),(-a*.62,-w*.35,h*.05),(a*.62,-w*.35,h*.05),(-a*.62,w*.35,h*.05),(a*.62,w*.35,h*.05),(0,-w*.30,0),(0,w*.30,0),(0,0,h*2.25),(-a*.52,0,h*.42),(a*.52,0,h*.42),(0,-w*.42,h*.3),(0,w*.42,h*.3)]
     f=[(0,6,10,4),(1,4,10,7),(0,5,11,8),(1,9,11,5),(6,8,11,10),(7,10,11,9),(0,8,6),(1,7,9),(12,13,15),(12,15,14),(12,16,13),(12,14,16)]
     o=K.mesh('boat',V,f,m,1); md=o.modifiers.new('s','SOLIDIFY'); md.thickness=L*.006; o.location=loc; o.rotation_euler=(tilt,radians(-3),yaw); return o
+BUNY,BUNZ=.112,.105
 def bun(K,b,m):
     u=b.H/1.7; h=b.h[F.BI['head']]; top=b.v0[:,2].max(); c=np.array([0,h[1]+.112*u,top-.105*u]); q=[]; n=40
     from mathutils import Vector

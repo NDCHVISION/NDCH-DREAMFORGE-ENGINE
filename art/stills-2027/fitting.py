@@ -56,7 +56,7 @@ def build(K,view):
     cloth=wool('midnight',(.0075,.011,.034),(.022,.032,.080)); lap=wool('lapel',(.006,.008,.020),(.012,.017,.042),1.); lining=K.mat('lining',col=(.34,.035,.030),ro=.32,sh=.5)
     goldm=K.gold('g',tone=(1.,.66,.25),dark=(.66,.35,.09),ro=.19,scale=14,brush=.3); gdark=K.gold('gd',tone=(.72,.38,.12),dark=(.22,.10,.03),ro=.30,scale=14,brush=.3); brass=K.gold('brass',tone=(.98,.70,.30),dark=(.62,.38,.13),ro=.17,scale=9,brush=.5)
     eye=K.mat('eye',col=(.004,.003,.003),ro=.03,coat=1.); steel=K.mat('steel',lambda t:dict(col=t.mix(t.tex(t.pos(),.5)[1],(.42,.42,.44),(.72,.72,.74)),met=1.,ro=t.add(.16,t.mul(t.tex(t.pos(),.9)[2],.22)),nor=t.bump(t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(1.,40.,1.)}).outputs[0],3.,2),.12,.01)))
-    bright=K.mat('needle',col=(.96,.95,.92),met=1.,ro=.09,em=(1.,.93,.8),es=.35); black=K.mat('blk',col=(.012,.011,.012),ro=.28,coat=.6); silk=K.mat('silk',col=(1.,.80,.42),em=(1.,.66,.26),es=.42,ro=.35); reel=K.mat('reel',col=(.72,.52,.24),ro=.5,sh=.4); chalk=K.mat('chalk',col=(.82,.82,.80),ro=1.); baste=K.mat('baste',col=(.86,.80,.66),ro=.8,em=(.9,.8,.6),es=.018)
+    bright=K.mat('needle',col=(.88,.87,.85),met=1.,ro=.24,em=(1.,.93,.8),es=.05); black=K.mat('blk',col=(.012,.011,.012),ro=.28,coat=.6); silk=K.mat('silk',col=(1.,.80,.42),em=(1.,.66,.26),es=.42,ro=.35); reel=K.mat('reel',col=(.72,.52,.24),ro=.5,sh=.4); chalk=K.mat('chalk',col=(.82,.82,.80),ro=1.); baste=K.mat('baste',col=(.86,.80,.66),ro=.8,em=(.9,.8,.6),es=.018)
     # room
     K.box('wall',(60,1,40),plaster,0,org=(0,.5,18)); 
     for i in range(7): K.box(f'pl{i}',(40,1.38,.5),wood,.025,3,org=(0,-.70-i*1.40,-.25))
@@ -149,7 +149,7 @@ def build(K,view):
         a=np.array(uv(u,v,.02)); t=np.array([.16*rng.normal(),-1,.45+.15*rng.normal()]); t/=np.linalg.norm(t); seg(K,'pin',a,a+t*.36,.009,.009,steel,0,8); ell(K,'pinh',a+t*.37,(.034,)*3,goldm if i%3 else K.mat('red',col=(.6,.03,.02),ro=.2,coat=1),seg_=16)
     # ---- the needle in the shadow's own grip, and the long thread
     tip=np.array(LEGS[(1,1)][-1]); nd=np.array([-.55,.0,.0]); a=np.array(uv(tip[0]-.62,tip[1]+.02,.42)); b=np.array(uv(tip[0]+.80,tip[1]+.42,.62)); seg(K,'ndl',b,a,.007,.036,bright,0,16); dn=(b-a)/np.linalg.norm(b-a)
-    K.tube('eye_',[tuple(a+dn*(.07+.11*cos(q))+np.array([.0,-.02,.034*sin(q)])) for q in np.linspace(0,2*pi,30)],.013,bright,True); a=a+dn*.08
+    K.tube('eye_',[tuple(a+dn*(.07+.11*cos(q))+np.array([.0,-.02,.034*sin(q)])) for q in np.linspace(0,2*pi,30)],.013,bright,True); ell(K,'eyeh',tuple(a+dn*.075+np.array([0,-.034,0])),(.062,.008,.015),black); a=a+dn*.08
     eyep=a; hole=np.array(uv(X0+.46,9.12,.03)); 
     # thread leaves the eye, dives into the dark of the head, runs under it, comes out at the far shoulder and drops to the spider
     def hang(p,q,sag,n=80): p=np.array(p,float);q=np.array(q,float); t=np.linspace(0,1,n)[:,None]; o=p*(1-t)+q*t; o[:,2]-=sag*4*(t*(1-t))[:,0]; o[:,1]-=.25*sag*4*(t*(1-t))[:,0]; return o
@@ -163,7 +163,7 @@ def build(K,view):
     lift=np.array([G[0]-.02,G[1]-.03,.50])
     tips=[F(.10,.80),F(-.50,.62),F(-.82,.05),F(-.76,-.58),tuple(lift),F(.80,.05),F(.62,-.46),F(.02,-.80)]
     W,LL=spider(K,SP,yaw,1.62,goldm,gdark,eye,tips,lift=.40,hairs=110,pitch=.16)
-    sp=W(-.53,0,.03); K.tube('th2',hang(out,np.array([X0-3.2,-.42,4.2]),.2),.0082,silk) if False else None
+    sp=W(-.505,0,.062); K.tube('th2',hang(out,np.array([X0-3.2,-.42,4.2]),.2),.0082,silk) if False else None
     GD=np.array([-1.95,-3.30,.075]); gs=1.06/8; e=K.emblem('mark',1.06,brass,.040); e.location=(GD[0],GD[1],GD[2]+4*gs); e.rotation_euler=(0,0,radians(-14)); K.lathe('gbase',[(0,0),(.27,0),(.285,.018),(.275,.045),(.12,.062),(.085,.085),(0,.085)],brass,96,.006).location=(GD[0],GD[1],0)
     # the mark is the thread guide: the long thread comes down off the wall, bears in its fork, and is kept clear of the flame on its way back to him
     fk=np.array([GD[0]+.004,GD[1],GD[2]+3.30*gs]); K.tube('th2',np.vstack([hang(out,fk,.55,140),hang(fk,sp,.05,40)[1:]]),.0082,silk)

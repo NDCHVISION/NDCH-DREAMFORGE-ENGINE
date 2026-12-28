@@ -89,7 +89,7 @@ def build(K,view):
     nu,ns=110,420; ss=np.linspace(PS[0],PS[-1],ns); V=[];U=[]; from_=__import__('scipy.ndimage',fromlist=['x']).gaussian_filter1d; ed=[(lambda n1,n2:.020*n1/n1.std()+.011*n2/n2.std())(from_(rng.normal(size=ns),5),from_(rng.normal(size=ns),1.1)) for q in(0,1)]; en=from_(rng.normal(size=nu),2.2); en=en/en.std()+.5*rng.normal(size=nu)
     for i,s in enumerate(ss):
         for j in range(nu):
-            w=-1+2*j/(nu-1); u=w*(PW+(ed[int(w>0)][i] if abs(w)>.0 else 0)*abs(w)**20); s_=min(PS[-1]-.004,s-(.018*(en[j]+1) if i==ns-1 else 0)); V.append(page(u,s_)); U.append((u,s_))
+            w=-1+2*j/(nu-1); u=w*(PW+(ed[int(w>0)][i] if abs(w)>.0 else 0)*abs(w)**20); s_=min(PS[-1]-.004,s-(.0075*(en[j]+1) if i==ns-1 else 0)); V.append(page(u,s_)); U.append((u,s_))
     o=K.mesh('page',V,[(i*nu+j,i*nu+j+1,(i+1)*nu+j+1,(i+1)*nu+j) for i in range(ns-1) for j in range(nu-1)],paper,180); l=o.data.uv_layers.new(name='UVMap'); vi=np.empty(len(o.data.loops),int); o.data.loops.foreach_get('vertex_index',vi); l.data.foreach_set('uv',np.array(U,'f4')[vi].ravel()); md=o.modifiers.new('s','SOLIDIFY'); md.thickness=.020; md.offset=1. if sgn<0 else -1.; o.data.materials.append(back); md.material_offset_rim=1
     # torn fibres along the deckle
     fib=[]; 
@@ -162,12 +162,12 @@ def build(K,view):
     shirt=fabric('shirt',(.42,.39,.33),(.56,.52,.45)); trous=fabric('trous',(.035,.033,.034),(.075,.070,.068)); lea=K.mat('lea',col=(.045,.022,.012),ro=.4,coat=.3); apr=fabric('apron',(.060,.040,.026),(.13,.085,.052),.6)
     from cast import Actor,stand
     cL,cR=page(PW-.04,PS[-1]-.05),page(-PW+.04,PS[-1]-.05); yb=HAND[1]-.115
-    A=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,0,w=.12)); jk=fabric('jacket',(.50,.40,.24),(.66,.55,.36)); A.garment('shirt',jk,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); A.collar(jk,h=.034,flare=.14,fall=.3); A.garment('pants',trous,ease=.030,leg=.95,top=.16); A.belt(lea); A.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); A.hair(hr,vol=.012,noise=.003); A.body(sub=2)
+    A=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,0,w=.12)); jk=fabric('jacket',(.50,.40,.24),(.66,.55,.36)); A.garment('shirt',jk,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); A.collar(jk,h=.034,flare=.14,fall=.3); A.garment('pants',trous,ease=.030,leg=.95,top=.16); A.belt(lea); A.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
     b=A.b; Rf=F.rot((0,0,1),pi); an=b.h[F.BI['foot.L']][2]+D.SOLE*b.H/1.7; b.reset((0,0,0),Rf); b.set(spine05=(-9,0,0),spine04=(-4,0,0),spine03=(-3,0,0),spine02=(2,0,0),neck01=(-7,0,-3),neck02=(-6,0,-3),head=(-12,0,-7)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2
     b.loc=np.array([0,yb-.095,.925])-hip   # he has his weight against it: heels in, hips back, arms long
     b.leg('L',[-.17,yb+.21,an],pole=(-.10,1,.35),foot=Rf@eul(0,0,8)); b.leg('R',[.16,yb-.16,an],pole=(.10,1,.35),foot=Rf@eul(0,0,-12))
     for k,c,sg in (('R',cL,1),('L',cR,-1)): fd=nrm(np.array([-sg*.18,.80,.42])); b.pinch(k,c,nrm(np.array([-sg*.85,.10,-.55])),fd,pole=(sg*.9,-.3,-1.)); print('pinch miss mm',round(b.miss*1000,1))
-    b.fw=dict(eyeSquint=.3,mouthPress=.3); A.pose()
+    b.fw=dict(eyeSquint=.3,mouthPress=.3); A.pose(); D.coils(K,b,hr,N=40000,L=.008,r=.0012,line=-.016,wire=.0001,seed=7)
     # ---- light: one work lamp on the parapet, the lamps under the press, and a very little sky
     LP=np.array([-3.30,3.55,2.35])
     K.spot('work',(-5.6,-3.4,3.2),(.3,3.4,5.0),1900,(1.,.72,.45),70,.12,.8); K.spot('work2',tuple(LP+[.05,.05,.0]),(-3.1,6.7,6.4),420,(1.,.66,.36),80,.08,.7); K.area('up',(-7.2,3.0,3.6),(-3.0,6.7,6.2),1.0,520,(1.,.60,.30),glossy=False); K.area('page',(-5.5,-6.5,9.5),(0,1.5,4.2),2.6,170,(1.,.86,.70),glossy=False); K.area('moon',(9,-9,17),(0,5,8),4,1500,(.50,.64,1.),glossy=False); K.area('skyl',(-16,-3,18),(-3,8,9),6,1300,(.46,.60,1.),glossy=False)

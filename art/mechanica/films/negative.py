@@ -10,7 +10,7 @@ MW,MH=5.2,6.5; PW,PH=.44,.55; WT=.34; ROOM_=2.15; YB=WT+.05+ROOM_   # mural, pri
 CP=np.array([0,-6.2,EZ]); L0=62.; L1=L0*(MW/PW)*((YB-.035+6.2)/6.2)   # the lens that puts one pair of eyes on the other
 HR=.69; HIT=6
 SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,636),('eyes',636,900)]
-CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1555}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
+CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1400}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
 SHUT={'hit':.55,'hang':.4}; BLEND=0
 CYC=dict(bounces=5,diffuse=3)
 SD=np.array([-.055,1.,-.012]); SD/=np.linalg.norm(SD)   # low sun, nearly square to the wall
@@ -33,10 +33,10 @@ def camera(f):
     if s in('hit','through','eyes'):
         l=L0
         if s=='through': l=L0*(L1/L0)**ss(262,472,f)
-        if s=='eyes': l=L1
+        if s=='eyes': l=L1*(.90+.10*sm(640,880,f))
         k=kicks(f,[(HIT,.030)],4.5) if s=='hit' else np.zeros(3); return C(CP,(k[0],0,EZ+k[2]-.0),l,k[1]*.25,None,8.)
     if s=='wide': e=sm(0,1,t); return C((3.4-.35*e+w[0],-13.6+.5*e,1.7+w[2]),(.25,0,4.75),28,0,None,8.)
-    e=t; return C((-.62+.10*e+w[0]*.5,YB-.60-.03*e,EZ+.33-.03*e+w[2]*.5),(-.005,YB-.03,EZ+.425-.04*e),42,0,.80,5.6)
+    e=t; return C((-.24+.10*e+w[0]*.5,YB-.60-.03*e,EZ+.33-.03*e+w[2]*.5),(-.005,YB-.03,EZ+.425-.04*e),42,0,.80,5.6)
 def sway(f):
     """the photograph hears about it late"""
     o=0.
@@ -160,7 +160,7 @@ def build(K):
     o=K.mesh('frame',V,[(i*m_+j,((i+1)%4)*m_+j,((i+1)%4)*m_+(j+1)%m_,i*m_+(j+1)%m_) for i in range(4) for j in range(m_)],gilt,40); o.location=PC-[0,0,SAD]; o.parent=FR
     brass=K.gold('hook',tone=(.80,.50,.18),dark=(.34,.18,.06),ro=.26,scale=22.,brush=.4,age=.25); hh=.150; s8=hh/8; HX=PC[0]; e=K.emblem('mark',hh,brass,.020,ridge=False); e.location=(HX,YB-.018,SAD-(3.67-4)*s8); HOOKO=e
     # the arch is a grooved saddle: wire round it from tangent to tangent, down to the eyes on the frame
-    R=4.33*s8+.0014; ex_=w_+.012; ez_=TOP-SAD-.004; dd=hypot(ex_,ez_); a0=atan2(ez_,ex_)+acos(R/dd); a1=pi-a0; P=[(ex_,-.026,ez_)]+[(R*cos(a),-.018,R*sin(a)) for a in np.linspace(a0,a1,40)]+[(-ex_,-.026,ez_)]; wr=K.mat('wire',lambda t:dict(col=(.34,.27,.18),met=1.,ro=.35,nor=t.bump(t.m('SINE',t.mul(t.add(t.xyz(t.pos())[0],t.mul(t.xyz(t.pos())[2],1.)),2600.)),.6,.0004))); o=K.tube('wire',P,.0011,wr); o.location=(0,YB,0); o.parent=FR
+    R=4.33*s8+.0014; ex_=w_+.012; ez_=TOP-SAD-.004; dd=hypot(ex_,ez_); a0=atan2(ez_,ex_)+acos(R/dd); a1=pi-a0; P=[(ex_,-.026,ez_)]+[(R*cos(a),-.018,R*sin(a)) for a in np.linspace(a0,a1,40)]+[(-ex_,-.026,ez_)]; wr=K.mat('wire',lambda t:dict(col=(.34,.27,.18),met=1.,ro=.35,nor=t.bump(t.m('SINE',t.mul(t.add(t.xyz(t.pos())[0],t.mul(t.xyz(t.pos())[2],1.)),2600.)),.10,.0004))); o=K.tube('wire',P,.0011,wr); o.location=(0,YB,0); o.parent=FR
     for sg in(-1,1): o=K.ring('eye',.0060,[(.0014*cos(a),.0014*sin(a)) for a in np.linspace(0,2*pi,8,endpoint=False)],brass,20); o.rotation_euler=(0,pi/2,0); o.location=(sg*ex_,YB-.026,ez_-.004); o.parent=FR
     for z in(-3.3*s8,): b=K.lathe('scr',[(0,.0035),(.0040,.0030),(.0052,.0010),(.0052,0)],brass,24,0); b.rotation_euler=(pi/2,0,0); b.location=(HX,YB-.030,SAD-(3.67-4)*s8+z)
     K.mover(FR,lambda f:K.M((HX,0,SAD),K.ax((0,1,0),sway(f))))

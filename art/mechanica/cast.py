@@ -7,6 +7,7 @@ from clock import *
 def skinmat(K,name,a,b,ro=.42,ss=.05): return K.mat(name,lambda t:(lambda p,n:dict(col=t.mix(t.ramp(n,.35,.7),a,b),ro=t.add(ro-.08,t.mul(t.noise(p,40.,3),.18)),ss=ss,coat=.06,cr=.3,nor=t.bump(t.add(t.noise(p,380.,2),t.mul(t.noise(p,90.,3),.6)),.20,.0012)))(t.a('Attribute',attribute_name='rest').outputs['Vector'],t.noise(t.a('Attribute',attribute_name='rest').outputs['Vector'],13.,4)))
 SKIN=dict(deep=((.105,.048,.028),(.175,.085,.050)),brown=((.20,.10,.060),(.32,.17,.105)),olive=((.33,.19,.12),(.46,.28,.19)),fair=((.48,.29,.21),(.60,.38,.29)))
 def clothmat(K,name,a,b,ro=.9,sh=.3,weave=1500.,st=(.7,.75,.9),bump=.35): return K.mat(name,lambda t:(lambda q:dict(col=t.mix(t.noise(q,11.,5),a,b),ro=ro,sh=sh,sr=.45,st=st,nor=t.bump(t.add(t.noise(q,70.,4),t.mul(t.m('SINE',t.mul(t.add(t.xyz(q)[0],t.xyz(q)[2]),weave)),.12)),bump,.003)))(t.a('Attribute',attribute_name='rest').outputs['Vector']))
+from mathutils import Matrix
 class Actor:
     def __init__(s,K,name,height,skin='brown',pose=None,look=(0,0),iris=(.09,.045,.02),brow=(.012,.008,.006)):
         s.K=K; s.b=Body(name,height); s.P=[]; s.look=look; s.iris=iris; s.browc=brow; s.off=np.zeros(3); s.skin=skinmat(K,'skin_'+name+skin,*SKIN[skin]); s.hid=np.zeros(len(s.b.v0),bool); s._last=None
@@ -39,6 +40,9 @@ class Actor:
             if o.name.startswith('boot'): h=s.b.h[BI['foot.'+k]][2]; Z=((W-s.b.P[BI['foot.'+k]])@s.b.G[BI['foot.'+k]]+s.b.h[BI['foot.'+k]])[:,2]; w=np.clip((Z-h*.75)/(.055*s.b.H/1.7),0,1); s._add(o,W,np.tile([BI['foot.'+k],BI['lowerleg02.'+k]],(len(W),1)),np.c_[1-w,w])
             else: s.rigid(o,'foot.'+k)
     def hair(s,m,**k): o=D.hair(s.K,s.b,m,**k); s.rigid(o,'head'); return o
+    def coils(s,m,**k):
+        # strand hair on a moving head: grown once around the rest head, then carried as one rigid object
+        o=D.coils(s.K,s.b,m,rest=True,**k); s.heads=getattr(s,'heads',[])+[o]; s._last=None; return o
     def body(s,hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast'),sub=1,eyes=True,more=None):
         K=s.K; b=s.b; o=K.mesh('body_'+b.name,b.verts(),FACES,s.skin,180); a=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',b.v0.astype('f4').ravel())
         if sub: sd=o.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=sub
@@ -57,8 +61,9 @@ class Actor:
         if k==s._last: return
         s._last=k; V=b.verts(); s.bo.data.vertices.foreach_set('co',V[s.keep].astype('f4').ravel()); s.bo.data.update()
         for o,R,bi,bw in s.P: o.data.vertices.foreach_set('co',b.verts(R,bi,bw).astype('f4').ravel()); o.data.update()
+        for o in getattr(s,'heads',[]): M=np.eye(4); M[:3,:3]=b.G[BI['head']]; M[:3,3]=b.P[BI['head']]; o.matrix_world=Matrix(M.tolist())
     def show(s,on):
-        for o in [s.bo]+[p[0] for p in s.P]: o.hide_render=not on
+        for o in getattr(s,'heads',[])+[s.bo]+[p[0] for p in s.P]: o.hide_render=not on
 class Clip:
     """poses at frames, blended joint by joint with ease"""
     def __init__(s,keys): s.k=sorted(keys,key=lambda q:q[0])

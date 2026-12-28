@@ -162,7 +162,7 @@ def build(K):
     # ---- his arms at the carrier, seen from the front
     def fitp(b):
         b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=np.array([-.50,-.46,Z0+rise(396)-.20])-b.j('upperarm01.L'); b.fk(); b.arm('R',b.j('upperarm01.R')+np.array([.05,-.12,-.46])); g=np.array([-PX+.010,-.040,Z0+rise(396)+.036]); b.pinch('L',g,nrm((.30,.55,-.72)),nrm((.62,.72,.18)),pole=(-.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); return b
-    HND=Actor(K,'mason',1.78,'fair',fitp); b=HND.b; print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+rise(396)+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.018,sleeve=.42,smooth=22,stiff=3.,frames=26,arms=True); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap()
+    HND=Actor(K,'mason',1.78,'fair',fitp); b=HND.b; print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+rise(396)+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.018,sleeve=.42,smooth=22,stiff=3.,frames=26,arms=True); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap(); b.curl('L',((12,16,10),(18,22,14),(24,28,18),(30,32,20)),spread=5); b.curl_thumb('L',8,-20,6); HND.O=b.snap(); b.load(HND.K)
     b.fk(); b.loc=b.loc+np.array([.46,-.50,Z0+rise(396)-.24])-b.j('upperarm01.R'); b.fk(); b.arm('L',b.j('upperarm01.L')+np.array([-.05,-.12,-.46])); gr=np.array([PX-.010,-.040,Z0+rise(396)+.036]); b.pinch('R',gr,nrm((-.30,.55,-.72)),nrm((-.62,.72,.18)),pole=(.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); print('take grip miss mm',round(b.miss*1000,2)); HND.R=b.snap(); HND.offR=(b.j('wrist.R')-gr,b.G[BI['wrist.R']].copy()); b.load(HND.K)
     # ---- light: a caged lamp above, spill from the shaft, the lamp he works by
     K.area('shaft',(1.0,1.6,5.4),(0,.2,1.5),.9,520,(.80,.95,.90)); K.area('keyc',(-1.5,-1.7,Z0+.95),(0,0,Z0+.2),.45,40,(1.,.84,.60),.9); K.area('kick',(1.6,-.9,Z0-.7),(.1,0,Z0),.5,26,(.50,.80,.86)); K.area('kick2',(-.2,-1.3,Z0+.75),(0,0,Z0+.3),.8,12,(1.,.80,.55)); lp=(.62,-.16,.42); K.point('work',lp,34,(1.,.70,.38),.05,True); bl=K.lathe('bulb',[(0,-.04),(.028,-.02),(.030,.02),(.012,.05),(0,.055)],K.emit('bulb',(1.,.72,.40),14.),20,0); bl.location=lp; bl.visible_shadow=False
@@ -179,9 +179,16 @@ def pose(K,f):
     if h:
         q=HND.b; z=Z0+H(f)
         if s=='fit':
-            e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-6,SWAP['drop']+2,f); q.load(HND.K); q.arm('L',g+HND.off[0]+np.array([0,-.012,.006])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1])
+            e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-5,SWAP['drop']+1,f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([0,-.012,.006])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1])
             if rel: q.set(**{'finger2-1_L':q.R[BI_('finger2-1.L')]@rot(axf(q,'L'),-.25*rel)}) if 0 else None
         HND.pose()
+def letgo(q,k):
+    # the fingers open first, and only then does the pawl fall
+    if k<=0: return
+    from scipy.spatial.transform import Rotation as Ro,Slerp
+    for i in range(1,6):
+        for j in range(1,4):
+            n=BI_(f'finger{i}-{j}.L'); q.R[n]=Slerp([0,1],Ro.from_matrix([HND.K[0][n],HND.O[0][n]]))(k).as_matrix()
 def BI_(n):
     from figure import BI
     return BI[n]

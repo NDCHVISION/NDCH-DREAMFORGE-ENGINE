@@ -174,6 +174,18 @@ def hair(K,b,m,vol=.014,line=.0,back=.0,sub=2,noise=.006,scale=90,bun=None,seed=
         t=bpy.data.textures.new('hn','CLOUDS'); t.noise_scale=1/scale; t.noise_depth=3; q=o.modifiers.new('n','DISPLACE'); q.texture=t; q.strength=noise*2*u; q.mid_level=.5; q.texture_coords='GLOBAL'
         t2=bpy.data.textures.new('hf','VORONOI'); t2.noise_scale=.0055*u; q=o.modifiers.new('n2','DISPLACE'); q.texture=t2; q.strength=-fine*2*u; q.mid_level=.3; q.texture_coords='GLOBAL'
     return o
+def coils(K,b,m,N=26000,L=.022,r=.0022,line=.0,seed=1,wire=.00009,puffs=(),skip=None,rest=False):
+    """tight coiled hair, strand by strand, thinning out at the hairline. For portraits: still people only. puffs = [(centre in rest space, radius)]"""
+    v=b.v0; u=b.H/1.7; n=norms(b); rg=np.random.default_rng(seed); hd=wsum(['head'])>.5; hc=b.h[BI['head']]; top=v[hd][:,2].max(); c=np.array([0,hc[1],top-.105*u]); T=np.vstack([FACES[:,[0,1,2]],FACES[:,[0,2,3]]]) if FACES.shape[1]==4 else FACES; T=T[hd[T].all(1)]; A=v[T]; ar=np.linalg.norm(np.cross(A[:,1]-A[:,0],A[:,2]-A[:,0]),axis=1); k=rg.choice(len(T),N*3,p=ar/ar.sum()); w=rg.dirichlet((1,1,1),N*3); P=(A[k]*w[...,None]).sum(1); Q=(n[T[k]]*w[...,None]).sum(1); Q/=np.linalg.norm(Q,axis=1)[:,None]
+    d=(P-c)/u; s=d[:,2]*.80+d[:,1]*.62-(.020+line)+np.where(d[:,1]>.03,.055,0)*np.clip((d[:,1]-.0)/.05,0,1); ear=(abs(d[:,0])>.058)&(abs(d[:,1]-.012)<.026)&(d[:,2]<-.005); s=s+.0035*np.sin(d[:,0]*160)+rg.normal(size=len(P))*.0035; e=np.clip(s/.020,0,1); on=(rg.uniform(size=len(P))<e**.6)&(s>0)&~ear
+    if skip is not None: on&=~skip(P)
+    P,Q,e=P[on][:N],Q[on][:N],e[on][:N]
+    g=np.eye(3) if rest else b.G[BI['head']]; hp=np.zeros(3) if rest else b.P[BI['head']]; W=hp+(P-hc)@g.T; D_=Q@g.T; S=[(W,D_,L*u*(.35+.65*e))]
+    for cc,R in puffs:
+        q=rg.normal(size=(int(N*.55),3)); q/=np.linalg.norm(q,axis=1)[:,None]; rr=R*(1+.05*np.sin(q[:,0]*9+q[:,2]*7)); S.append((hp+(np.asarray(cc)+q*(rr*.70)[:,None]-hc)@g.T,q@g.T,R*.42*np.ones(len(q))))
+    W=np.vstack([x[0] for x in S]); D_=np.vstack([x[1] for x in S]); LL=np.concatenate([x[2] for x in S]); M_=len(W); K_=30; LL=LL*rg.uniform(.7,1.1,M_); D_=D_+rg.normal(size=(M_,3))*.28; D_/=np.linalg.norm(D_,axis=1)[:,None]; a=np.cross(D_,rg.normal(size=(M_,3))); a/=np.linalg.norm(a,axis=1)[:,None]; bb=np.cross(D_,a); t=np.linspace(0,1,K_); ph=rg.uniform(0,2*pi,M_)[:,None]+t[None]*2*pi*rg.uniform(2.6,3.8,M_)[:,None]*rg.choice([-1,1],M_)[:,None]; ra=(r*u*rg.uniform(.6,1.3,M_))[:,None]*np.clip(t*5,0,1)[None]
+    X=W[:,None]+D_[:,None]*(LL[:,None]*t[None])[...,None]+a[:,None]*(ra*np.cos(ph))[...,None]+bb[:,None]*(ra*np.sin(ph))[...,None]
+    cu=bpy.data.hair_curves.new('coils'); cu.add_curves([K_]*M_); cu.points.foreach_set('position',X.astype('f4').ravel()); cu.points.foreach_set('radius',np.tile(np.linspace(1.,.45,K_)*wire*u,M_).astype('f4')); o=bpy.data.objects.new('coils',cu); cu.materials.append(m); bpy.context.scene.collection.objects.link(o); return o
 def s_carry(b,i,V): return b.P[i]+(np.array(V)-b.h[i])@b.G[i].T
 def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,browm=None):
     """give the eyeballs already in mesh o an iris, a pupil and a wet surface; add brows and upper lashes. look = degrees (to her left, up). Call before any vertices are dropped."""
@@ -191,12 +203,13 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
     o.data.materials.append(K.mat('eye_'+b.name,em)); mi=np.zeros(len(o.data.polygons),int); mi[on[FACES].all(1)]=len(o.data.materials)-1; o.data.polygons.foreach_set('material_index',mi)
     v=b.v0
     bm=browm or K.mat('brow',col=brow,ro=.6,sh=.2); rng=np.random.default_rng(4); t_=cKDTree(v); N=norms(b); VV=[];FF=[]
-    ez=(b.h[BI['eye.L']]+b.h[BI['eye.R']])/2; hf=v+0
+    ez=(b.h[BI['eye.L']]+b.h[BI['eye.R']])/2; hf=v+0; bl=getattr(b,'browlen',1)   # shorter hair, lying flat, for close stills
     def stick(p,d,L,w):
-        dd,q=t_.query(p); q0=p-N[q]*N[q].dot(p-v[q])+N[q]*.0009*u; a=q0; e=a+d*L+N[q]*L*.28; sd=nrm_(np.cross(d,N[q]))*w; n=len(VV); VV.extend([a-sd,a+sd,e]); FF.append((n,n+1,n+2))
+        dd,q=t_.query(p); q0=p-N[q]*N[q].dot(p-v[q])+N[q]*.0009*u; a=q0; L=L*bl; e=a+d*L+N[q]*L*(.28 if bl==1 else .07); sd=nrm_(np.cross(d,N[q]))*w; n=len(VV); VV.extend([a-sd,a+sd,e]); FF.append((n,n+1,n+2))
     for s in(1,-1):
-        for _ in range(380):
-            t=rng.random(); x=s*(.013+.040*t)*u if ue==u else s*abs(b.h[BI['eye.L']][0])*(.52+1.0*t); z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*ue+rng.normal()*.0017*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),.00042*u)
+        fine=getattr(b,'browfine',0)
+        for _ in range(1100 if fine else 380):
+            t=rng.random(); x=s*(.013+.040*t)*u if ue==u else s*abs(b.h[BI['eye.L']][0])*(.52+1.0*t); z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*ue+rng.normal()*(.0021 if fine else .0017)*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),(.00013 if fine else .00042)*u)
         if lash:
             c=b.h[BI['eye.'+('L' if s>0 else 'R')]]
             for _ in range(44): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*ue; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0038*u,.00013*u)
@@ -206,7 +219,7 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
         off=sum((b.f[F.FN.index(q)].astype(float)*a for n_,a in b.fw.items() for q in ([n_] if n_ in F.FN else [n_+'Left',n_+'Right'])),np.zeros_like(v)); w=w+np.einsum('ij,nj->ni',b.G[BI['head']],off[iq])
     out.append(K.mesh('brows',w,FF,bm)); return out
 def nrm_(v): v=np.array(v,float); return v/(np.linalg.norm(v)+1e-12)
-def collar(K,b,g,w,m,h=.045,flare=.10,fall=0.,thick=.004,gap=.0):
+def collar(K,b,g,w,m,h=.045,flare=.10,fall=0.,thick=.004,gap=.0,wide=0.):
     """a collar grown from the garment's own neck edge, so it always sits where the cloth ends"""
     u=b.H/1.7; n0=b.h[BI['neck01']]; idx=np.where(g['bd']&(np.linalg.norm(g['v']-n0,axis=1)<.16*u))[0]; r=g['v'][idx]-n0; a=np.arctan2(r[:,0],-r[:,1]); o=np.argsort(a); L=w[idx][o]; a=a[o]; n=len(L); ax_=nrm_(b.j('head')-b.j('neck01')); c=L.mean(0)
     for _ in range(3): L=(np.roll(L,1,0)+2*L+np.roll(L,-1,0))/4
@@ -214,6 +227,7 @@ def collar(K,b,g,w,m,h=.045,flare=.10,fall=0.,thick=.004,gap=.0):
     rad=L-c; rad-=np.outer(rad@ax_,ax_); rad/=np.linalg.norm(rad,axis=1)[:,None]; R=[L-ax_*.006*u,L+ax_*h*.35*u/1.]; 
     H=[(-.12,-.02),(.35,-.05),(.75,.0),(1.,flare)]; 
     if fall: H+=[(1.02,flare+.18),(.75,flare+.42),(1-fall,flare+.55)]
+    H=[(z,q+wide*min(1.,max(0,z+.12)/.4)) for z,q in H]   # stands off a turned neck
     V=np.vstack([L+ax_*h*z*u+rad*h*q*u for z,q in H]); k=len(H); ob=K.mesh('collar',V,[(i*n+j,i*n+(j+1)%n,(i+1)*n+(j+1)%n,(i+1)*n+j) for i in range(k-1) for j in range(n if not gap else n-1)],m,180); md=ob.modifiers.new('s','SOLIDIFY'); md.thickness=thick; sd=ob.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=2; return ob
 
 def belt(K,b,g,w,m,h=.036,out=.006,buckle=None):
