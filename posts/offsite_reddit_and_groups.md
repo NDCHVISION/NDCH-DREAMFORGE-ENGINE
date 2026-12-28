@@ -58,6 +58,8 @@ Rules not found. No link, no video, no mention of a channel.
 
 Status: joined nine of ten as the NDCH page on Dec 24, 2026. Nothing posted. AI Video Creators (group 5) is pending: it asks for an account on an outside website, so it was left there; use a spare if it isn't approved. Rules read on each group's own About page on Dec 24, 2026, signed in as the NDCH page. Member counts are from the same day.
 
+Wording: Astra 6.3, Dec 27, 2026. Each text below is its smoother version; the score in brackets is what the earlier draft got. FRAMES is kept at 14 seconds, its real length.
+
 **How to run it**
 
 - Two groups a day at most, from Dec 29. Never the same text twice.
@@ -72,9 +74,11 @@ https://www.facebook.com/groups/gumvue · 175K, public
 
 Rules: Short films and cinematic scenes made with AI. Rules cover respect and privacy only.
 
-> The brief was a plumb line that looks crooked and isn't.
+> The brief was simple. Make a straight plumb line look crooked.
 >
-> The hall is what leans. The camera rolls at 10 seconds, so you find out late. Did you catch it before the roll?
+> Ten seconds in, the camera rolls and you see the hall is leaning. Did you catch it before the roll?
+
+(Earlier draft: 8.5)
 
 ## Group 2: Discipline & Mindset · AXIOM · Tue Dec 29
 
@@ -82,9 +86,11 @@ https://www.facebook.com/groups/480870911111902 · 143K, public
 
 Rules: Messages about motivation, mindset and discipline. No posted ban on video.
 
-> When everyone around you leans, standing straight looks like the mistake.
+> When everyone around you leans, standing straight looks like a mistake.
 >
-> They'll tell you that you changed. Check the line first. Then check the room.
+> They'll swear you're the one who changed. Check the line first. Then check the room.
+
+(Earlier draft: 9.3)
 
 ## Group 3: AI Video (Runway, Veo, Kling and more) · FRAMES · Wed Dec 30
 
@@ -92,9 +98,11 @@ https://www.facebook.com/groups/xkalibervideo · 135K, public
 
 Rules: Upload the video itself. Links and promotion go in the comments only. No ads, no nudity, nothing disturbing, no shared posts.
 
-> One man gets copied until you can't find the original. Keep your eyes on the first one and tell me the second you lose him.
+> One man gets copied until you can't tell which one's the original. Keep your eyes on him. How many seconds before you lose him?
 >
 > Sound on. 14 seconds.
+
+(Earlier draft: 9.1)
 
 ## Group 4: Mindset Motivation 💪 · FRAMES · Wed Dec 30
 
@@ -102,9 +110,11 @@ https://www.facebook.com/groups/1914496026147238 · 13K, public
 
 Rules: Uplifting and motivating mindset posts only.
 
-> They can copy the coat, the walk, the words. They can't copy the years it took you to see it.
+> They can copy the coat, the walk, the words. They can't copy the years it took to become you.
 >
 > Stop watching the copy. Go build the next thing. 💪
+
+(Earlier draft: 8.2)
 
 ## Group 5: AI Video Creators · AXIOM · Thu Dec 31
 
@@ -112,9 +122,11 @@ https://www.facebook.com/groups/veoaivideo · 107K, private, Pages allowed
 
 Rules: Real effort only: no slideshows, no single-clip posts. English. Upload the video, no link-only posts.
 
-> Tried to make tilt carry a whole story with no dialogue on screen.
+> The plumb line looks crooked for the first ten seconds. Then the camera rolls and you realize the whole hall is leaning.
 >
-> The plumb line looks wrong for the first ten seconds. Then the camera rolls and the hall turns out to be the thing that leaned. AI clips, new edit. Where did you work it out?
+> AI clips, fresh edit. When did you figure it out?
+
+(Earlier draft: 7.8)
 
 ## Group 6: Motivational Videos · AXIOM · Thu Dec 31
 
@@ -122,9 +134,11 @@ https://www.facebook.com/groups/2901455436807243 · 8.8K, public
 
 Rules: Motivational video that helps people reach a goal. One rule, about privacy.
 
-> Some seasons the floor tilts and you start to think it's you.
+> Sometimes the floor tilts and you start to think you're the problem. You might be standing perfectly straight.
 >
-> It might not be. Same line. Different room. What have you held onto while everything around you shifted?
+> What have you held onto while everything around you shifted?
+
+(Earlier draft: 8.7)
 
 ## Group 7: AI Filmmakers & Creators (ShowCrew) · FRAMES · Fri Jan 1
 
@@ -132,9 +146,11 @@ https://www.facebook.com/groups/aicontentcreatorscommunity · 52K, public
 
 Rules: English. At most 3 posts a day. Links in comments only. Wants posts that teach or start a discussion.
 
-> One thing that helped us make 14 seconds feel like a story: change something on the word that names it.
+> One trick that helped us tell a story in 14 seconds was timing each change to the voiceover.
 >
-> When the voice says color, the copy takes his color. Same for weight, same for angle. The eye follows without being told where to look. How do you time picture to voice?
+> When the voice says color, the copy takes his color. Same for weight and angle. How do you sync your visuals to narration?
+
+(Earlier draft: 8.8)
 
 ## Group 8: The Art of AI Filmmaking · AXIOM · Fri Jan 1
 
@@ -142,9 +158,11 @@ https://www.facebook.com/groups/552641937595740 · 7.6K, public
 
 Rules: Self-promotion welcome if you don't spam, help others and give feedback. Upload directly.
 
-> We went back to an older reel and recut it from the original clips. Same idea, new edit.
+> We went back to an older reel and rebuilt it from the original clips. Same idea, different cut.
 >
-> This one holds the answer until 10 seconds. I'd like to hear where it drags for you, and I'll give notes on yours in return.
+> We held the reveal until the ten-second mark. Tell us where it drags.
+
+(Earlier draft: 8.6)
 
 ## Group 9: AI Short Film and music · FRAMES · Sat Jan 2
 
@@ -152,9 +170,11 @@ https://www.facebook.com/groups/aishortstories · 8.1K, public
 
 Rules: Film and short video only. English. No link-only posts.
 
-> FRAMES. A short film about being imitated.
+> FRAMES. A 14-second film about being imitated.
 >
-> 14 seconds. Watch it once for the picture, then once with your eyes closed.
+> Watch it once with your eyes open. Then close them and listen.
+
+(Earlier draft: 9.4)
 
 ## Group 10: Motivational videos (New York) · FRAMES · Sat Jan 2
 
@@ -162,9 +182,11 @@ https://www.facebook.com/groups/695982537179457 · 11K, public
 
 Rules: Kindness, no hate speech, respect privacy.
 
-> The view was never blocked. You were looking at it through someone else's opinion of you.
+> Spend enough time seeing yourself through someone else's eyes and you forget what you saw in the first place.
 >
-> Take that off and look again. Same life. What do you see first?
+> Strip away their opinion. What do you see now?
+
+(Earlier draft: 7.6)
 
 ## Spares
 
