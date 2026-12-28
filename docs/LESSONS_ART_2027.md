@@ -1,0 +1,33 @@
+# Lessons from the 2027 art run (ten coded films, three stills)
+
+Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first version was shown to a reviewer who knew nothing about it, before anyone defended it.
+
+## Story
+
+1. **The new thing must do its job on screen.** BACKSTOP fitted a new catch that never caught anything; CLEARANCE, THE TAKE and OVERBURDEN explained in a caption what the picture never showed. If the caption is the only proof, stage the proof.
+2. **Show the change of hands in one frame.** Two people in one shot, one stops, the other carries on. Cutting between close-ups of each reads as two unrelated people.
+3. **People who leave at a cut leave the story.** Keep the same crew, the broken part and the removed parts in the next wide shot.
+4. **A hold needs one thing moving in it.** A photo held for eight seconds dies; the same photo with a shadow arriving over six seconds is the best shot in the film.
+5. **Close the loop with the situation, not only the shape.** The last frame should be the first frame's situation starting again.
+
+## Physics that reviewers catch every time
+
+6. Anything resting on a sheet that moves must move with that sheet. Never let it sink through.
+7. A planted boot stays where it was put. Give ankles in world space and let the body follow; never blend two standing poses.
+8. Nothing exits through a wall. Give it wheels, a rope and a door.
+9. Wheels, hubs and spokes must touch. An emblem used as a wheel needs a plate at its hub.
+10. Two plates in one plane flicker black. Offset one.
+11. Check what is behind and in front of the mark along the whole path, not at one frame.
+12. No sit, stand or turn in one frame. Pose changes need 30 to 45 frames and a foot path.
+
+## Finish
+
+13. Captions stay 358 px above the bottom edge (`finish2027.py` now refuses otherwise) and off faces.
+14. Mix to a ceiling of 0.72 before AAC; encoding added more than 1 dB of peak.
+15. Night scenes: judge them at phone size. The first NIGHT SHIFT was unreadable.
+16. Captions are a separate pass over the clean picture, so a wording change never costs a render.
+17. Send low-resolution frames (one every 12) for a blind look before the full render. It would have saved a full second render of nearly every film.
+
+## Known limits, still true
+
+Hair is a sculpted cap with a visible gap at the temple. Skin is smooth. Fingertips can miss a string by up to 5 mm, and the violinists' thumbs sit about 20 mm off the neck.

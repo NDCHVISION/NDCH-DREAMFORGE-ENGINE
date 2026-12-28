@@ -247,6 +247,68 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Mar 5, 11:00 AM CT | TikTok | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Facebook | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | X | ARTIFACT 024 · WHERE IT LANDED | draft |
+| Fri, Mar 12, 11:00 AM CT | YouTube | ARTIFACT 030 · CLEARANCE | draft |
+| Fri, Mar 12, 11:00 AM CT | Instagram | ARTIFACT 030 · CLEARANCE | draft |
+| Fri, Mar 12, 11:00 AM CT | TikTok | ARTIFACT 030 · CLEARANCE | draft |
+| Fri, Mar 12, 11:00 AM CT | Facebook | ARTIFACT 030 · CLEARANCE | draft |
+| Fri, Mar 12, 11:00 AM CT | X | ARTIFACT 030 · CLEARANCE | draft |
+| Fri, Mar 19, 11:00 AM CT | YouTube | ARTIFACT 031 · CARBON | draft |
+| Fri, Mar 19, 11:00 AM CT | Instagram | ARTIFACT 031 · CARBON | draft |
+| Fri, Mar 19, 11:00 AM CT | TikTok | ARTIFACT 031 · CARBON | draft |
+| Fri, Mar 19, 11:00 AM CT | Facebook | ARTIFACT 031 · CARBON | draft |
+| Fri, Mar 19, 11:00 AM CT | X | ARTIFACT 031 · CARBON | draft |
+| Tue, Mar 23, 7:00 AM CT | Instagram | ARTIFACT 032 · THE FITTING | draft |
+| Tue, Mar 23, 7:00 AM CT | TikTok | ARTIFACT 032 · THE FITTING | draft |
+| Tue, Mar 23, 7:00 AM CT | Facebook | ARTIFACT 032 · THE FITTING | draft |
+| Tue, Mar 23, 7:00 AM CT | X | ARTIFACT 032 · THE FITTING | draft |
+| Fri, Mar 26, 11:00 AM CT | YouTube | ARTIFACT 033 · THE LAST ROW | draft |
+| Fri, Mar 26, 11:00 AM CT | Instagram | ARTIFACT 033 · THE LAST ROW | draft |
+| Fri, Mar 26, 11:00 AM CT | TikTok | ARTIFACT 033 · THE LAST ROW | draft |
+| Fri, Mar 26, 11:00 AM CT | Facebook | ARTIFACT 033 · THE LAST ROW | draft |
+| Fri, Mar 26, 11:00 AM CT | X | ARTIFACT 033 · THE LAST ROW | draft |
+| Fri, Apr 2, 11:00 AM CT | YouTube | ARTIFACT 034 · BACKSTOP | draft |
+| Fri, Apr 2, 11:00 AM CT | Instagram | ARTIFACT 034 · BACKSTOP | draft |
+| Fri, Apr 2, 11:00 AM CT | TikTok | ARTIFACT 034 · BACKSTOP | draft |
+| Fri, Apr 2, 11:00 AM CT | Facebook | ARTIFACT 034 · BACKSTOP | draft |
+| Fri, Apr 2, 11:00 AM CT | X | ARTIFACT 034 · BACKSTOP | draft |
+| Fri, Apr 9, 11:00 AM CT | YouTube | ARTIFACT 035 · SECOND HAND | draft |
+| Fri, Apr 9, 11:00 AM CT | Instagram | ARTIFACT 035 · SECOND HAND | draft |
+| Fri, Apr 9, 11:00 AM CT | TikTok | ARTIFACT 035 · SECOND HAND | draft |
+| Fri, Apr 9, 11:00 AM CT | Facebook | ARTIFACT 035 · SECOND HAND | draft |
+| Fri, Apr 9, 11:00 AM CT | X | ARTIFACT 035 · SECOND HAND | draft |
+| Tue, Apr 13, 7:00 AM CT | Instagram | ARTIFACT 036 · HIGH WATER | draft |
+| Tue, Apr 13, 7:00 AM CT | TikTok | ARTIFACT 036 · HIGH WATER | draft |
+| Tue, Apr 13, 7:00 AM CT | Facebook | ARTIFACT 036 · HIGH WATER | draft |
+| Tue, Apr 13, 7:00 AM CT | X | ARTIFACT 036 · HIGH WATER | draft |
+| Fri, Apr 16, 11:00 AM CT | YouTube | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Apr 16, 11:00 AM CT | Instagram | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Apr 16, 11:00 AM CT | TikTok | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Apr 16, 11:00 AM CT | Facebook | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Apr 16, 11:00 AM CT | X | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Apr 23, 11:00 AM CT | YouTube | ARTIFACT 038 · OVERBURDEN | draft |
+| Fri, Apr 23, 11:00 AM CT | Instagram | ARTIFACT 038 · OVERBURDEN | draft |
+| Fri, Apr 23, 11:00 AM CT | TikTok | ARTIFACT 038 · OVERBURDEN | draft |
+| Fri, Apr 23, 11:00 AM CT | Facebook | ARTIFACT 038 · OVERBURDEN | draft |
+| Fri, Apr 23, 11:00 AM CT | X | ARTIFACT 038 · OVERBURDEN | draft |
+| Fri, Apr 30, 11:00 AM CT | YouTube | ARTIFACT 039 · THE TAKE | draft |
+| Fri, Apr 30, 11:00 AM CT | Instagram | ARTIFACT 039 · THE TAKE | draft |
+| Fri, Apr 30, 11:00 AM CT | TikTok | ARTIFACT 039 · THE TAKE | draft |
+| Fri, Apr 30, 11:00 AM CT | Facebook | ARTIFACT 039 · THE TAKE | draft |
+| Fri, Apr 30, 11:00 AM CT | X | ARTIFACT 039 · THE TAKE | draft |
+| Tue, May 4, 7:00 AM CT | Instagram | ARTIFACT 040 · THE NIGHT PRESS | draft |
+| Tue, May 4, 7:00 AM CT | TikTok | ARTIFACT 040 · THE NIGHT PRESS | draft |
+| Tue, May 4, 7:00 AM CT | Facebook | ARTIFACT 040 · THE NIGHT PRESS | draft |
+| Tue, May 4, 7:00 AM CT | X | ARTIFACT 040 · THE NIGHT PRESS | draft |
+| Fri, May 7, 11:00 AM CT | YouTube | ARTIFACT 041 · NIGHT SHIFT | draft |
+| Fri, May 7, 11:00 AM CT | Instagram | ARTIFACT 041 · NIGHT SHIFT | draft |
+| Fri, May 7, 11:00 AM CT | TikTok | ARTIFACT 041 · NIGHT SHIFT | draft |
+| Fri, May 7, 11:00 AM CT | Facebook | ARTIFACT 041 · NIGHT SHIFT | draft |
+| Fri, May 7, 11:00 AM CT | X | ARTIFACT 041 · NIGHT SHIFT | draft |
+| Fri, May 14, 11:00 AM CT | YouTube | ARTIFACT 042 · THE NEGATIVE | draft |
+| Fri, May 14, 11:00 AM CT | Instagram | ARTIFACT 042 · THE NEGATIVE | draft |
+| Fri, May 14, 11:00 AM CT | TikTok | ARTIFACT 042 · THE NEGATIVE | draft |
+| Fri, May 14, 11:00 AM CT | Facebook | ARTIFACT 042 · THE NEGATIVE | draft |
+| Fri, May 14, 11:00 AM CT | X | ARTIFACT 042 · THE NEGATIVE | draft |
 
 ### Series copy
 
@@ -5177,6 +5239,19 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
 | ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | scheduled | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 030 | [CLEARANCE](#artifact-030--clearance) | draft | Fri, Mar 12, 11:00 AM CT | Old North Church |
+| ARTIFACT 031 | [CARBON](#artifact-031--carbon) | draft | Fri, Mar 19, 11:00 AM CT | National Archives Museum |
+| ARTIFACT 032 | [THE FITTING](#artifact-032--the-fitting) | draft | Tue, Mar 23, 7:00 AM CT | Savile Row |
+| ARTIFACT 033 | [THE LAST ROW](#artifact-033--the-last-row) | draft | Fri, Mar 26, 11:00 AM CT | Ryman Auditorium |
+| ARTIFACT 034 | [BACKSTOP](#artifact-034--backstop) | draft | Fri, Apr 2, 11:00 AM CT | E. V. Haughwout Building |
+| ARTIFACT 035 | [SECOND HAND](#artifact-035--second-hand) | draft | Fri, Apr 9, 11:00 AM CT | Penland School of Craft |
+| ARTIFACT 036 | [HIGH WATER](#artifact-036--high-water) | draft | Tue, Apr 13, 7:00 AM CT | Galveston Seawall |
+| ARTIFACT 037 | [THE MARGIN](#artifact-037--the-margin) | draft | Fri, Apr 16, 11:00 AM CT | Plantin-Moretus Museum |
+| ARTIFACT 038 | [OVERBURDEN](#artifact-038--overburden) | draft | Fri, Apr 23, 11:00 AM CT | Pont du Gard |
+| ARTIFACT 039 | [THE TAKE](#artifact-039--the-take) | draft | Fri, Apr 30, 11:00 AM CT | Carnegie Hall |
+| ARTIFACT 040 | [THE NIGHT PRESS](#artifact-040--the-night-press) | draft | Tue, May 4, 7:00 AM CT | McDonald Observatory |
+| ARTIFACT 041 | [NIGHT SHIFT](#artifact-041--night-shift) | draft | Fri, May 7, 11:00 AM CT | St James's Park |
+| ARTIFACT 042 | [THE NEGATIVE](#artifact-042--the-negative) | draft | Fri, May 14, 11:00 AM CT | Tenement Museum |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -8308,4 +8383,1430 @@ What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH
 
 ```text
 A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
+```
+
+## ARTIFACT 030 · CLEARANCE
+
+Status: draft · YouTube: Fri, Mar 12, 11:00 AM CT · Instagram: Fri, Mar 12, 11:00 AM CT · TikTok: Fri, Mar 12, 11:00 AM CT · Facebook: Fri, Mar 12, 11:00 AM CT · X: Fri, Mar 12, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.4, post 9.7, question 9.5. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Clearance_NDCH_9x16.mp4
+
+Covers: `assets/covers/CLEARANCE_cover_vertical.jpg`
+
+Location tag: `Old North Church` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Old North Church` → `Boston, Massachusetts`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Eight bells hung in 1745. Boys were taught to ring them by the people who rang before, Paul Revere among them.
+
+### YouTube
+
+**Title**
+
+```text
+A Bell This Close and He Never Blinked 🔔 #art #motivation
+```
+
+**Description**
+
+```text
+The bell has never touched him.
+
+Nobody is born that calm.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who taught you how to stay calm? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The bell has never touched him.
+
+Nobody is born that calm.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who taught you how to stay calm? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The bell has never touched him. Nobody is born that calm.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who taught you how to stay calm? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+CLEARANCE
+```
+
+**Description**
+
+```text
+The bell has never touched him.
+
+Nobody is born that calm.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who taught you how to stay calm? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The bell has never touched him. Nobody is born that calm. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who taught you how to stay calm? 💪
+```
+
+### Alt text
+
+```text
+A bronze bell sweeps past a man's face by the width of a hand. He does not blink. His boots stand in two hollows worn into the stone. He steps out and guides a younger man's feet into the same two places. The bell comes back.
+```
+
+## ARTIFACT 031 · CARBON
+
+Status: draft · YouTube: Fri, Mar 19, 11:00 AM CT · Instagram: Fri, Mar 19, 11:00 AM CT · TikTok: Fri, Mar 19, 11:00 AM CT · Facebook: Fri, Mar 19, 11:00 AM CT · X: Fri, Mar 19, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.8, question 9.6. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Carbon_NDCH_9x16.mp4
+
+Covers: `assets/covers/CARBON_cover_vertical.jpg`
+
+Location tag: `National Archives Museum` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `National Archives Museum` → `Washington, District of Columbia`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A building whose whole job is keeping the copy.
+
+### YouTube
+
+**Title**
+
+```text
+They Rubbed Out Her Name 📄 #art #motivation
+```
+
+**Description**
+
+```text
+They rubbed out her name until the paper gave.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Whose name does your family still say out loud? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They rubbed out her name until the paper gave.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Whose name does your family still say out loud? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They rubbed out her name until the paper gave.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Whose name does your family still say out loud? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+CARBON
+```
+
+**Description**
+
+```text
+They rubbed out her name until the paper gave.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Whose name does your family still say out loud? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+They rubbed out her name until the paper gave. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Whose name does your family still say out loud? 💪
+```
+
+### Alt text
+
+```text
+A hand rubs a woman's name off a form until the paper wears down to loose threads. The desk shifts and a blue carbon copy slides out from under it with the name whole. Another hand takes it before the eraser comes back.
+```
+
+## ARTIFACT 032 · THE FITTING
+
+Status: draft · Instagram: Tue, Mar 23, 7:00 AM CT · TikTok: Tue, Mar 23, 7:00 AM CT · Facebook: Tue, Mar 23, 7:00 AM CT · X: Tue, Mar 23, 7:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.3, spare 8.8, question 9.4. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The suit fits the shadow. He never needed one. Upload file: The_Fitting_NDCH_4x5.jpg
+
+Covers: `assets/covers/THE_FITTING_cover_vertical.jpg`
+
+Location tag: `Savile Row` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Savile Row` → `Mayfair` → `London, United Kingdom`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A street known for cutting cloth to one body at a time.
+
+### Instagram
+
+**Caption**
+
+```text
+He is three inches tall.
+
+The lamp told everybody something else. So he took the measurements off the wall.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did people expect you to become? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+He is three inches tall. The lamp told everybody something else.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did people expect you to become? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE FITTING
+```
+
+**Description**
+
+```text
+He is three inches tall.
+
+The lamp told everybody something else. So he took the measurements off the wall.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did people expect you to become? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He is three inches tall. The lamp told everybody something else. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did people expect you to become? 💪
+```
+
+### Alt text
+
+```text
+A small gold spider on a table beside an oil lamp throws an enormous shadow up the wall. A blue eight-sleeved suit is being pinned and stitched to fit the shadow. One sleeve is still only chalk lines. The shadow's right hand holds the needle, and its thread runs through a brass guide back to the spider.
+```
+
+## ARTIFACT 033 · THE LAST ROW
+
+Status: draft · YouTube: Fri, Mar 26, 11:00 AM CT · Instagram: Fri, Mar 26, 11:00 AM CT · TikTok: Fri, Mar 26, 11:00 AM CT · Facebook: Fri, Mar 26, 11:00 AM CT · X: Fri, Mar 26, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.5, post 9.8, question 8.7. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Last_Row_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_LAST_ROW_cover_vertical.jpg`
+
+Location tag: `Ryman Auditorium` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Ryman Auditorium` → `Nashville, Tennessee`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Wooden pews, a balcony, and more than a century of people leaning to see around somebody.
+
+### YouTube
+
+**Title**
+
+```text
+Everybody in Front of Her Stood Up 🥁 #art #motivation
+```
+
+**Description**
+
+```text
+She stood up to see.
+
+So did everybody else.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+When did you have to find another way? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+She stood up to see.
+
+So did everybody else.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+When did you have to find another way? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+She stood up to see. So did everybody else.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+When did you have to find another way? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE LAST ROW
+```
+
+**Description**
+
+```text
+She stood up to see.
+
+So did everybody else.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+When did you have to find another way? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+She stood up to see. So did everybody else. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+When did you have to find another way? 💪
+```
+
+### Alt text
+
+```text
+Gold line engraving on black. A small girl in the back row stands on her chair to see a drummer, and everyone ahead stands up too. She lies back over the seat with her head hanging down. Under all their shoes, in the polished floor, the drummer is right there.
+```
+
+## ARTIFACT 034 · BACKSTOP
+
+Status: draft · YouTube: Fri, Apr 2, 11:00 AM CT · Instagram: Fri, Apr 2, 11:00 AM CT · TikTok: Fri, Apr 2, 11:00 AM CT · Facebook: Fri, Apr 2, 11:00 AM CT · X: Fri, Apr 2, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.9, post 9.3, question 9.2. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Backstop_NDCH_9x16.mp4
+
+Covers: `assets/covers/BACKSTOP_cover_vertical.jpg`
+
+Location tag: `E. V. Haughwout Building` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Haughwout Building` → `SoHo, New York` → `New York, New York`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Otis put a passenger elevator with a safety catch in here in 1857. People got in because of the catch.
+
+### YouTube
+
+**Title**
+
+```text
+Nothing Happened. Somebody Made Sure ⚙️ #art #motivation
+```
+
+**Description**
+
+```text
+Nothing happened. That was the job.
+
+Look after what catches you.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who keeps things from going wrong at your house? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Nothing happened. That was the job.
+
+Look after what catches you.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who keeps things from going wrong at your house? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Nothing happened. Somebody made sure.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who keeps things from going wrong at your house? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+BACKSTOP
+```
+
+**Description**
+
+```text
+Nothing happened. That was the job.
+
+Look after what catches you.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who keeps things from going wrong at your house? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Nothing happened. Somebody made sure. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who keeps things from going wrong at your house? 💪
+```
+
+### Alt text
+
+```text
+A heavily loaded lift drops, and a small steel catch stops it on the next tooth. A worker stands underneath. A hand fits a new catch on the empty pin across from the worn one. He goes back to work, the lift slips again, and both of them hold.
+```
+
+## ARTIFACT 035 · SECOND HAND
+
+Status: draft · YouTube: Fri, Apr 9, 11:00 AM CT · Instagram: Fri, Apr 9, 11:00 AM CT · TikTok: Fri, Apr 9, 11:00 AM CT · Facebook: Fri, Apr 9, 11:00 AM CT · X: Fri, Apr 9, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.3, post 9.7, question 9.8. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Second_Hand_NDCH_9x16.mp4
+
+Covers: `assets/covers/SECOND_HAND_cover_vertical.jpg`
+
+Location tag: `Penland School of Craft` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Penland School of Craft` → `Penland, North Carolina`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: People have come up this mountain to learn with their hands since the 1920s.
+
+### YouTube
+
+**Title**
+
+```text
+He Took His Hand Away 🏺 #art #motivation
+```
+
+**Description**
+
+```text
+Too many hands on one pot.
+
+He took his away.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who let you do it yourself? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Too many hands on one pot.
+
+He took his away.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who let you do it yourself? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Too many hands on one pot. He took his away.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who let you do it yourself? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+SECOND HAND
+```
+
+**Description**
+
+```text
+Too many hands on one pot.
+
+He took his away.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who let you do it yourself? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Too many hands on one pot. He took his away. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who let you do it yourself? 💪
+```
+
+### Alt text
+
+```text
+Two people push at the same spinning pot and it buckles. The older man takes his hand off. The young woman slows the wheel with her foot, wets her thumb and trues the lip. By the time it runs level he is on the next stool, beside somebody else.
+```
+
+## ARTIFACT 036 · HIGH WATER
+
+Status: draft · Instagram: Tue, Apr 13, 7:00 AM CT · TikTok: Tue, Apr 13, 7:00 AM CT · Facebook: Tue, Apr 13, 7:00 AM CT · X: Tue, Apr 13, 7:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 8.8, question replaced with its own. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The water got as high as the line on the wall. She has what is left of it in one hand. Upload file: High_Water_NDCH_4x5.jpg
+
+Covers: `assets/covers/HIGH_WATER_cover_vertical.jpg`
+
+Location tag: `Galveston Seawall` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Galveston Seawall` → `Galveston, Texas`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Built after the 1900 storm, by people who had carried what they could upstairs.
+
+### Instagram
+
+**Caption**
+
+```text
+Everyone asks about the flood.
+
+Nobody asks about the stairs.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you have to handle alone? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Everyone asks about the flood. Nobody asks about the stairs.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you have to handle alone? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HIGH WATER
+```
+
+**Description**
+
+```text
+Everyone asks about the flood.
+
+Nobody asks about the stairs.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you have to handle alone? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Everyone asks about the flood. Nobody asks about the stairs. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you have to handle alone? 💪
+```
+
+### Alt text
+
+```text
+A woman in a long dark coat climbs the stairs of a house that has flooded. In one hand she holds up a drinking glass with a whole breaking wave inside it and a tiny sailboat at the crest. A waterline runs along the wallpaper. A paper boat sits stranded on a step.
+```
+
+## ARTIFACT 037 · THE MARGIN
+
+Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_MARGIN_cover_vertical.jpg`
+
+Location tag: `Plantin-Moretus Museum` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Museum Plantin-Moretus` → `Antwerp, Belgium`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A printing house in Antwerp that still has its presses. Old binders lined their books with whatever had been cut away.
+
+### YouTube
+
+**Title**
+
+```text
+They Cut Him Off the Page 🕷️ #art #motivation
+```
+
+**Description**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They cut him off the edge of the page. He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE MARGIN
+```
+
+**Description**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+They cut him off the edge of the page. He kept the pieces. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Alt text
+
+```text
+Black ink on cream paper. A knife trims a gold spider off the edge of a printed page. He gets up off the fallen strip, takes it by the loose end and sews the trimmings into the spine of a book. When the book opens he is in the fold, at the center. An original vignette.
+```
+
+## ARTIFACT 038 · OVERBURDEN
+
+Status: draft · YouTube: Fri, Apr 23, 11:00 AM CT · Instagram: Fri, Apr 23, 11:00 AM CT · TikTok: Fri, Apr 23, 11:00 AM CT · Facebook: Fri, Apr 23, 11:00 AM CT · X: Fri, Apr 23, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title and question replaced with its own, post 9.5. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Overburden_NDCH_9x16.mp4
+
+Covers: `assets/covers/OVERBURDEN_cover_vertical.jpg`
+
+Location tag: `Pont du Gard` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Pont du Gard` → `Vers-Pont-du-Gard, France`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Its big lower arches stand without mortar. The timber that held them went home about two thousand years ago.
+
+### YouTube
+
+**Title**
+
+```text
+The Timber Split Right Down the Middle 🧱 #art #motivation
+```
+
+**Description**
+
+```text
+The post split right down the middle.
+
+It looked like the end.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who helped you get back on your feet? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The post split right down the middle.
+
+It looked like the end.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who helped you get back on your feet? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The post split right down the middle. It looked like the end.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who helped you get back on your feet? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+OVERBURDEN
+```
+
+**Description**
+
+```text
+The post split right down the middle.
+
+It looked like the end.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who helped you get back on your feet? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The post split right down the middle. It looked like the end. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who helped you get back on your feet? 💪
+```
+
+### Alt text
+
+```text
+A timber post splits under a stone ceiling and it looks like a collapse. Workers knock the wedges out and lower the wooden frame. The stone arch stands by itself with daylight coming through. The last wedge drops off a ledge and hits the ground.
+```
+
+## ARTIFACT 039 · THE TAKE
+
+Status: draft · YouTube: Fri, Apr 30, 11:00 AM CT · Instagram: Fri, Apr 30, 11:00 AM CT · TikTok: Fri, Apr 30, 11:00 AM CT · Facebook: Fri, Apr 30, 11:00 AM CT · X: Fri, Apr 30, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.1, post fixed to its wording, question 9.9. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Take_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_TAKE_cover_vertical.jpg`
+
+Location tag: `Carnegie Hall` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Carnegie Hall` → `New York, New York`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: People have been covering for each other on that stage since 1891.
+
+### YouTube
+
+**Title**
+
+```text
+Her String Snapped in the Middle of the Tune 🎻 #art #motivation
+```
+
+**Description**
+
+```text
+The string went in the middle of the tune.
+
+The time didn't.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who could cover for you without being asked? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The string went in the middle of the tune.
+
+The time didn't.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who could cover for you without being asked? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The string went in the middle of the tune. The time didn't.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who could cover for you without being asked? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE TAKE
+```
+
+**Description**
+
+```text
+The string went in the middle of the tune.
+
+The time didn't.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who could cover for you without being asked? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The string went in the middle of the tune. The time didn't. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who could cover for you without being asked? 💪
+```
+
+### Alt text
+
+```text
+A violin string snaps under a moving bow. Below the chairs a second player's foot has been keeping the same time. He takes the next note on his viola. Later she comes back in on the strings she still has, and both of them play from one stand.
+```
+
+## ARTIFACT 040 · THE NIGHT PRESS
+
+Status: draft · Instagram: Tue, May 4, 7:00 AM CT · TikTok: Tue, May 4, 7:00 AM CT · Facebook: Tue, May 4, 7:00 AM CT · X: Tue, May 4, 7:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 9.3, question 9.7. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: You slept. He got the whole thing out by morning. Upload file: The_Night_Press_NDCH_4x5.jpg
+
+Covers: `assets/covers/THE_NIGHT_PRESS_cover_vertical.jpg`
+
+Location tag: `McDonald Observatory` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `McDonald Observatory` → `Fort Davis, Texas`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Some of the darkest sky in the country, and people up all night with it.
+
+### Instagram
+
+**Caption**
+
+```text
+Somebody has to pull tonight off the roller before it dries.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who is still up when you go to bed? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Somebody has to pull tonight off the roller before it dries.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who is still up when you go to bed? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE NIGHT PRESS
+```
+
+**Description**
+
+```text
+Somebody has to pull tonight off the roller before it dries.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who is still up when you go to bed? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Somebody has to pull tonight off the roller before it dries. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who is still up when you go to bed? 💪
+```
+
+### Alt text
+
+```text
+Over dark rooftops a giant brass-framed roller peels a strip off the night sky, leaving bare cloth behind it. The strip comes down as a printed page with the missing stars on it. One man on the roof leans back and pulls it by the corners.
+```
+
+## ARTIFACT 041 · NIGHT SHIFT
+
+Status: draft · YouTube: Fri, May 7, 11:00 AM CT · Instagram: Fri, May 7, 11:00 AM CT · TikTok: Fri, May 7, 11:00 AM CT · Facebook: Fri, May 7, 11:00 AM CT · X: Fri, May 7, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.8, post 9.9, question 9.9. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Night_Shift_NDCH_9x16.mp4
+
+Covers: `assets/covers/NIGHT_SHIFT_cover_vertical.jpg`
+
+Location tag: `St James's Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `St James's Park` → `Westminster` → `London, United Kingdom`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Some of the gas lamps around here are still looked after by hand.
+
+### YouTube
+
+**Title**
+
+```text
+Her Shift Was Over. The Light Went Out 🌃 #art #motivation
+```
+
+**Description**
+
+```text
+Her shift was over when the light went out.
+
+She went up anyway.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who worked nights so you could sleep? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Her shift was over when the light went out.
+
+She went up anyway.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who worked nights so you could sleep? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Her shift was over when the light went out. She went up anyway.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who worked nights so you could sleep? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+NIGHT SHIFT
+```
+
+**Description**
+
+```text
+Her shift was over when the light went out.
+
+She went up anyway.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who worked nights so you could sleep? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Her shift was over when the light went out. She went up anyway. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who worked nights so you could sleep? 💪
+```
+
+### Alt text
+
+```text
+Blue line engraving. A streetlamp dies as a woman reaches it at the end of her shift. She climbs the ladder and fixes it. From above, the lamps behind her light one road through a dark city. The first bus follows it with her asleep in the back, and the lamp's shadow settles on her coat beside one warm window.
+```
+
+## ARTIFACT 042 · THE NEGATIVE
+
+Status: draft · YouTube: Fri, May 14, 11:00 AM CT · Instagram: Fri, May 14, 11:00 AM CT · TikTok: Fri, May 14, 11:00 AM CT · Facebook: Fri, May 14, 11:00 AM CT · X: Fri, May 14, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 8.7 (its louder option was not used), post 9.8, question 9.7. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Negative_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_NEGATIVE_cover_vertical.jpg`
+
+Location tag: `Tenement Museum` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Tenement Museum` → `Lower East Side, New York` → `New York, New York`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Apartments shut behind these walls for about fifty years, wallpaper still up.
+
+### YouTube
+
+**Title**
+
+```text
+They Knocked Down Her Face 🖼️ #art #motivation
+```
+
+**Description**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Which photograph would you go back in for? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Which photograph would you go back in for? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The whole street knew her face. Nobody asked who she was.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Which photograph would you go back in for? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE NEGATIVE
+```
+
+**Description**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Which photograph would you go back in for? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The whole street knew her face. Nobody asked who she was. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Which photograph would you go back in for? 💪
+```
+
+### Alt text
+
+```text
+A wrecking ball goes through a child's face in a family mural painted five metres wide on a brick wall. Through the hole, in the room behind, hangs the old photograph it was painted from. The same child's eyes land in the same place on the screen. The ball's shadow comes back across her.
 ```
