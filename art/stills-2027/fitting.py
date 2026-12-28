@@ -65,7 +65,7 @@ def build(K,view):
     K.tube('handle',[(lx-.36+.0-.26*sin(a),ly,.24+.17*cos(a)) for a in np.linspace(.1,pi-.1,24)],.028,brass)
     fl=K.emit('flame',(1.,.50,.13),26.); core=K.emit('fcore',(1.,.76,.36),60.)
     for nm,m,s in (('fl',fl,1.),('fc',core,.52)):
-        o=K.lathe(nm,[(0.001,0),(.030*s,.03*s),(.047*s,.085*s),(.042*s,.15*s),(.022*s,.23*s),(.007*s,.29*s),(.001,.32*s)],m,32,0); o.location=(lx,ly,.505); o.visible_shadow=False; o.visible_diffuse=False
+        o=K.lathe(nm,[(.0008+.050*s*sin(pi*q**.62)**1.15*(1-.30*q),.335*s*q) for q in np.linspace(0,1,60)],m,96,0); o.location=(lx,ly,.505); o.visible_shadow=False; o.visible_diffuse=False
     K.tube('wick',[(lx,ly,.45),(lx+.004,ly,.54)],.013,black).visible_shadow=False
     key=K.point('lamp',tuple(LAMP),900,(1.,.56,.22),.034); 
     d=key.data; d.use_nodes=True; nt=d.node_tree; em=[n for n in nt.nodes if n.type=='EMISSION'][0]; fo=nt.nodes.new('ShaderNodeLightFalloff'); fo.inputs['Strength'].default_value=.235; nt.links.new(fo.outputs['Linear'],em.inputs['Strength'])
@@ -155,14 +155,18 @@ def build(K,view):
     def hang(p,q,sag,n=80): p=np.array(p,float);q=np.array(q,float); t=np.linspace(0,1,n)[:,None]; o=p*(1-t)+q*t; o[:,2]-=sag*4*(t*(1-t))[:,0]; o[:,1]-=.25*sag*4*(t*(1-t))[:,0]; return o
     K.tube('th1',hang(eyep,hole,.75),.0082,silk); K.tube('pucker',[tuple(hole+np.array([.09*cos(q),-.012,.055*sin(q)])) for q in np.linspace(0,2*pi,24)],.012,inv)
     out=np.array(uv(X0-.46,9.02,.03)); st=[hole]; 
-    for i,z in enumerate(np.linspace(0,1,7)[1:-1]): p=hole*(1-z)+out*z; K.tube('st',[tuple(p+np.array([-.05,-.02,.0])),tuple(p+np.array([0,-.05,.02])),tuple(p+np.array([.05,-.02,0]))],.0082,silk)
+    Z=[hole]; q_=np.random.default_rng(12)   # one thread all the way: a hand whip-stitch, no two alike, from the first hole to the last
+    for i,z in enumerate(np.linspace(0,1,17)[1:-1]): p=hole*(1-z)+out*z; Z.append(p+np.array([q_.normal()*.012,-.020-.030*(i%2==0),(.052 if i%2==0 else -.050)*q_.uniform(.65,1.25)+.035*sin(pi*z)*-1]))
+    Z=np.array(Z+[out]); K.tube('st',[tuple(p) for a,b in zip(Z,Z[1:]) for p in (a,a*.5+b*.5+np.array([0,-.010,0]))]+[tuple(out)],.0082,silk)
     # ---- Anansi
     z0=SP[2]; F=lambda x,y,z=0.012:(SP[0]+x,SP[1]+y,z); yaw=radians(24)
     lift=np.array([G[0]-.02,G[1]-.03,.50])
     tips=[F(.10,.80),F(-.50,.62),F(-.82,.05),F(-.76,-.58),tuple(lift),F(.80,.05),F(.62,-.46),F(.02,-.80)]
     W,LL=spider(K,SP,yaw,1.62,goldm,gdark,eye,tips,lift=.40,hairs=110,pitch=.16)
     sp=W(-.53,0,.03); K.tube('th2',hang(out,np.array([X0-3.2,-.42,4.2]),.2),.0082,silk) if False else None
-    K.tube('th2',np.vstack([hang(out,sp,1.15,140)]),.0082,silk)
+    GD=np.array([-1.95,-3.30,.075]); gs=1.06/8; e=K.emblem('mark',1.06,brass,.040); e.location=(GD[0],GD[1],GD[2]+4*gs); e.rotation_euler=(0,0,radians(-14)); K.lathe('gbase',[(0,0),(.27,0),(.285,.018),(.275,.045),(.12,.062),(.085,.085),(0,.085)],brass,96,.006).location=(GD[0],GD[1],0)
+    # the mark is the thread guide: the long thread comes down off the wall, bears in its fork, and is kept clear of the flame on its way back to him
+    fk=np.array([GD[0]+.004,GD[1],GD[2]+3.30*gs]); K.tube('th2',np.vstack([hang(out,fk,.55,140),hang(fk,sp,.05,40)[1:]]),.0082,silk)
     # shears, open, for scale
     def blade(k):
         import bpy
@@ -171,20 +175,9 @@ def build(K,view):
     for k,ang,z in ((1,.17,.075),(-1,-.17,.15)):
         o=blade(k); o.rotation_euler=(0,0,radians(196)+ang); o.location=(2.55,-2.75,z)
     ell(K,'screw',(2.55,-2.75,.20),(.10,.10,.05),brass,seg_=32)
-    # the measuring tape, buckled with the mark
-    tp=K.mat('tape',lambda t:(lambda x:dict(col=t.mix(t.mul(t.m('LESS_THAN',t.m('FRACT',t.mul(x[0],1.)),.10),t.m('LESS_THAN',x[1],t.add(.30,t.mul(t.m('LESS_THAN',t.m('FRACT',t.mul(x[0],.2)),.021),.4)))),t.mix(t.tex(t.pos(),.3)[2],(.74,.60,.33),(.86,.74,.47)),(.03,.02,.02)),ro=.5,nor=t.bump(t.tex(t.pos(),.9)[1],.15,.01)))(t.xyz(t.a('UVMap').outputs[0])))
-    Pp=spl([(6.4,-3.6,.0),(4.3,-2.9,.0),(3.0,-3.9,.0),(2.0,-4.6,.0),(1.35,-4.9,.0),(.72,-5.50,.0)],400); d=np.gradient(Pp,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]; N=np.c_[-d[:,1],d[:,0],0*d[:,0]]; al=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Pp,axis=0),axis=1))]
-    V=[];U=[]
-    for i in range(400):
-        zz=.02+.06*abs(sin(al[i]*1.4))*sm01(al[i],al[-1])
-        for j in range(5): V.append(Pp[i]+N[i]*(j/4-.5)*.34+np.array([0,0,zz+.012*sin(al[i]*3)*(j-2)*.5])); U.append((al[i]/.1/ .5,j/4))
-    o=K.mesh('tape',V,[(i*5+j,i*5+j+1,(i+1)*5+j+1,(i+1)*5+j) for i in range(399) for j in range(4)],tp,180); l=o.data.uv_layers.new(name='UVMap'); vi=np.empty(len(o.data.loops),int); o.data.loops.foreach_get('vertex_index',vi); l.data.foreach_set('uv',np.array(U,'f4')[vi].ravel()); o.modifiers.new('s','SOLIDIFY').thickness=.014
-    e=K.emblem('buckle',1.02,brass,.032); e.location=(.62,-5.72,.505); e.rotation_euler=(radians(-13),0,radians(-26))
-    K.tube('bar',[(.40,-5.42,.10),(.98,-5.70,.10)],.035,brass)
     # chalk, spool, snips of cloth
-    K.box('chk',(.34,.22,.07),chalk,.03,3).location=(1.75,-5.9,.05); 
-    o=K.lathe('spool',[(0,0),(.20,0),(.20,.05),(.11,.09),(.11,.47),(.20,.51),(.20,.56),(0,.56)],wood,48,.01); o.location=(-2.35,-3.3,0)
-    o=K.lathe('wind',[(.11,.095),(.17,.12),(.175,.28),(.17,.44),(.11,.465)],reel,48,0); o.location=(-2.35,-3.3,0)
+    o=K.lathe('spool',[(0,0),(.20,0),(.20,.05),(.11,.09),(.11,.47),(.20,.51),(.20,.56),(0,.56)],wood,48,.01); o.location=(1.30,-5.55,0)
+    o=K.lathe('wind',[(.11,.095),(.17,.12),(.175,.28),(.17,.44),(.11,.465)],reel,48,0); o.location=(1.30,-5.55,0)
     # shadow linking: the lamp ignores the gold spider's own body, the drawn shadow takes its place from the feet out
     col=bpy.data.collections.new('noblock')
     for o in K.COL.objects:

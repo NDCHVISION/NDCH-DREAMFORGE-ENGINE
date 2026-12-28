@@ -49,7 +49,7 @@ def build(K,view):
             for j in range(nx+1):
                 x=x0+(x1-x0)*j/nx; z=z0+(z1-z0)*i/nz; d=min(abs(x-x0),abs(x1-x)) if lip else 1; V.append((x+(.006*sin(z*23)+.004*sin(z*61+1) if lip and ((j==0 and lip>0) or (j==nx and lip<0)) else 0),y-.05*exp(-(( (x-x0) if lip and lip>0 else (x1-x) )/.035)**2)*(1 if lip else 0)+.05*sin(x*.55)*sin(z*.4+x*.2),z))
         return K.mesh('sky',V,[(i*(nx+1)+j,i*(nx+1)+j+1,(i+1)*(nx+1)+j+1,(i+1)*(nx+1)+j) for i in range(nz) for j in range(nx)],m,180)
-    sheet(-34,-HW,-6,42,night,lip=-1); sheet(HW,34,-6,42,night,lip=1); sheet(-HW,HW,-6,ZC,night); sheet(-HW-.02,HW+.02,ZC,42,bare,y=SK+.035)
+    sheet(-34,-HW,-6,42,night,lip=-1); sheet(HW,130,-6,60,night,lip=1); sheet(-HW,HW,-6,ZC,night); sheet(-HW-.02,HW+.02,ZC,42,bare,y=SK+.035)
     # ---- stars. The ones over the strip are gone from the sky and sit on the page, the same distance from the roller.
     def disc(lst,m,name):
         V=[];Fc=[]
@@ -62,13 +62,13 @@ def build(K,view):
     sk=lambda u,s:np.array([u,SK-.012+.05*sin(u*.55)*sin((ZC+s)*.4+u*.2),ZC+s]); pn=lambda u,s:nrm(np.cross(page(u+.02,s)-page(u-.02,s),page(u,s+.02)-page(u,s-.02)))
     sgn=1 if pn(0,1.)@np.array([0,0,1])>0 else -1
     S1=[];S2=[];G=[]
-    for i in range(1500):
-        u,s=rng.uniform(-26,26),rng.uniform(-7,20); r=.011+.040*rng.random()**7
+    for i in range(2500):
+        u,s=(rng.uniform(-26,26) if i<1500 else rng.uniform(24,120)),rng.uniform(-7,20 if i<1500 else 46); r=.011+.040*rng.random()**7
         if min(hypot(u-a,s-b) for a,b in CON)<.42: continue
         if abs(u)<HW-.03 and s>0:
             G.append((np.array([u,SK+.028,ZC+s]),(0,-1,0),r*1.2)); 
             if s<SMAX-.05: S2.append((page(u,s,.004),sgn*pn(u,s),r*.95))
-        elif abs(abs(u)-HW)>.05: S1.append((sk(u,s),(0,-1,0),r))
+        elif abs(abs(u)-HW)>.05: S1.append((sk(u,s)+[0,-.03,0],nrm(VIEWS['final']['cam']['p']-sk(u,s)),r*(1 if u<24 else 1.25)))
     for (u,s),r in zip(CON,BIG):
         if abs(u)<HW: S2.append((page(u,s,.004),sgn*pn(u,s),r)); G.append((np.array([u,SK+.026,ZC+s]),(0,-1,0),r*1.05))
         else: S1.append((sk(u,s),(0,-1,0),r))
@@ -93,7 +93,7 @@ def build(K,view):
     o=K.mesh('page',V,[(i*nu+j,i*nu+j+1,(i+1)*nu+j+1,(i+1)*nu+j) for i in range(ns-1) for j in range(nu-1)],paper,180); l=o.data.uv_layers.new(name='UVMap'); vi=np.empty(len(o.data.loops),int); o.data.loops.foreach_get('vertex_index',vi); l.data.foreach_set('uv',np.array(U,'f4')[vi].ravel()); md=o.modifiers.new('s','SOLIDIFY'); md.thickness=.020; md.offset=1. if sgn<0 else -1.; o.data.materials.append(back); md.material_offset_rim=1
     # torn fibres along the deckle
     fib=[]; 
-    for _ in range(1500): s=rng.uniform(1.,PS[-1]-.05); k=rng.choice([-1,1]); e=PW+np.interp(s,ss,ed[int(k>0)]); a=page(k*(e-.01),s); b=page(k*(e+rng.uniform(.006,.035)),s+rng.normal()*.02); fib.append((a,b+rng.normal(size=3)*.005))
+    for _ in range(520): s=rng.uniform(1.,PS[-1]-.05); k=rng.choice([-1,1]); e=PW+np.interp(s,ss,ed[int(k>0)]); a=page(k*(e-.01),s); b=page(k*(e+rng.uniform(.002,.013)),s+rng.normal()*.02); fib.append((a,b+rng.normal(size=3)*.005))
     V=[];Fc=[]
     for a,b in fib: n=len(V); V+=[a+[0,0,.0016],a-[0,0,.0016],a+[0,.002,0],b]; Fc+=[(n,n+1,n+3),(n+1,n+2,n+3),(n+2,n,n+3)]
     K.mesh('fib',V,Fc,back)
@@ -117,7 +117,7 @@ def build(K,view):
     foot=bz-4*s8
     def tower(x):
         for sx in(-.42,.42):
-            for sy in(-.75,.75): K.tube('leg',[(x+sx*1.5,RY+sy*1.5,-.3),(x+sx,RY+sy,foot-.1)],.085,iron)
+            for sy in(-.75,.75): K.tube('leg',[(x+sx*1.5,RY+sy*1.5,-7.),(x+sx,RY+sy,foot-.1)],.085,iron)
         n=4
         for i in range(n):
             for (ax,ay),(cx,cy) in (((-1,-1),(1,-1)),((-1,1),(1,1)),((-1,-1),(-1,1)),((1,-1),(1,1))):
@@ -160,21 +160,20 @@ def build(K,view):
     skin=K.mat('skin',lambda t:(lambda p,a:dict(col=t.mix(t.ramp(a,.35,.7),(.23,.115,.070),(.36,.195,.125)),ro=.42,ss=.06,nor=t.bump(t.noise(p,300.,3),.2,.001)))(t.pos(True),t.noise(t.pos(True),14.,4)))
     fabric=lambda nm,a,b_,r=.9:K.mat(nm,lambda t:(lambda q:dict(col=t.mix(t.noise(q,14.,5),a,b_),ro=r,sh=.25,nor=t.bump(t.add(t.noise(q,60.,4),t.mul(t.m('SINE',t.mul(t.add(t.xyz(q)[0],t.xyz(q)[2]),1800.)),.15)),.35,.003)))(t.a('Attribute',attribute_name='rest').outputs['Vector']))
     shirt=fabric('shirt',(.42,.39,.33),(.56,.52,.45)); trous=fabric('trous',(.035,.033,.034),(.075,.070,.068)); lea=K.mat('lea',col=(.045,.022,.012),ro=.4,coat=.3); apr=fabric('apron',(.060,.040,.026),(.13,.085,.052),.6)
-    b=Body('printer',1.76); cL,cR=page(PW-.04,PS[-1]-.05),page(-PW+.04,PS[-1]-.05); yb=HAND[1]-.115
-    b.reset((0,yb,0),F.rot((0,0,1),pi)); b.set(spine05=(-3,0,0),spine03=(-6,0,3),spine02=(-5,0,3),neck01=(-6,0,0),neck02=(-8,0,-4),head=(-16,3,-8)); s_=D.SOLE; an=b.h[F.BI['foot.L']][2]; b.loc[2]=s_-.045
-    b.leg('L',[-.20,yb+.26,s_+an],pole=(-.05,1,.1),foot=F.rot((0,0,1),pi)@eul(0,0,8)); b.leg('R',[.17,yb-.30,s_+an+.012],pole=(.05,1,.1),foot=F.rot((0,0,1),pi)@eul(7,0,-14))
-    print('corners',cL,cR)
-    for k,c,sg in (('R',cL,1),('L',cR,-1)):
-        fd=nrm(np.array([-sg*.18,.80,.42])); b.pinch(k,c,nrm(np.array([-sg*.85,.10,-.55])),fd,pole=(sg*.9,-.3,-1.)); print('pinch miss mm',round(b.miss*1000,1))
-    b.fk(); hid=D.wsum(['spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast'])>.7; o=K.mesh('body',b.verts(),FACES,skin,180); sd=o.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=1; D.eyes(K,b,o,look=(0,14))
-    from highwater import drop_hidden; drop_hidden(o,b,hid)
-    g=D.cut(b,'shirt',ease=.022,smooth=16,sleeve=.42,hem=.095); g['cuffs']=False; w=D.drape(b,g,45,stiff=2.,mass=.25); D.cloth_obj(K,'shirt',w,g,shirt,.004,1); D.collar(K,b,g,w,shirt,h=.036,flare=.10,fall=.3)
-    p=D.cut(b,'pants',ease=.030,leg=.95,top=.135); p['kind']='pants'; pw=D.drape(b,p,35); D.cloth_obj(K,'trousers',pw,p,trous,.004,1); D.boots(K,b,lea,laces=trous,shaft=.72); D.hair(K,b,K.mat('hair',col=(.008,.006,.005),ro=.6,sh=.1),vol=.007,noise=.0015)
+    from cast import Actor,stand
+    cL,cR=page(PW-.04,PS[-1]-.05),page(-PW+.04,PS[-1]-.05); yb=HAND[1]-.115
+    A=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,0,w=.12)); jk=fabric('jacket',(.50,.40,.24),(.66,.55,.36)); A.garment('shirt',jk,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); A.collar(jk,h=.034,flare=.14,fall=.3); A.garment('pants',trous,ease=.030,leg=.95,top=.16); A.belt(lea); A.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); A.hair(hr,vol=.012,noise=.003); A.body(sub=2)
+    b=A.b; Rf=F.rot((0,0,1),pi); an=b.h[F.BI['foot.L']][2]+D.SOLE*b.H/1.7; b.reset((0,0,0),Rf); b.set(spine05=(-9,0,0),spine04=(-4,0,0),spine03=(-3,0,0),spine02=(2,0,0),neck01=(-7,0,-3),neck02=(-6,0,-3),head=(-12,0,-7)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2
+    b.loc=np.array([0,yb-.095,.925])-hip   # he has his weight against it: heels in, hips back, arms long
+    b.leg('L',[-.17,yb+.21,an],pole=(-.10,1,.35),foot=Rf@eul(0,0,8)); b.leg('R',[.16,yb-.16,an],pole=(.10,1,.35),foot=Rf@eul(0,0,-12))
+    for k,c,sg in (('R',cL,1),('L',cR,-1)): fd=nrm(np.array([-sg*.18,.80,.42])); b.pinch(k,c,nrm(np.array([-sg*.85,.10,-.55])),fd,pole=(sg*.9,-.3,-1.)); print('pinch miss mm',round(b.miss*1000,1))
+    b.fw=dict(eyeSquint=.3,mouthPress=.3); A.pose()
     # ---- light: one work lamp on the parapet, the lamps under the press, and a very little sky
-    lamp=K.lathe('shade',[(.02,.20),(.05,.20),(.20,.02),(.205,.0),(.19,.01),(.04,.18)],iron,48,.0); LP=np.array([-3.30,3.55,2.35]); lamp.location=tuple(LP); lamp.rotation_euler=(radians(18),radians(-52),0); K.tube('lpole',[(-3.6,3.75,.3),(-3.6,3.75,2.5),(-3.30,3.55,2.58)],.03,iron); bl=K.lathe('bulb',[(0,-.05),(.05,-.02),(.055,.03),(.03,.09),(0,.10)],K.emit('bulb',(1.,.66,.32),40.),24,0); bl.location=tuple(LP+[.02,0,.0])
-    K.spot('work',(-5.6,-3.4,3.2),(.3,3.4,5.0),1900,(1.,.72,.45),70,.12,.8); K.spot('work2',tuple(LP+[.05,.05,.0]),(-3.1,6.7,6.4),700,(1.,.66,.36),80,.08,.7); K.area('up',(-7.2,3.0,3.6),(-3.0,6.7,6.2),1.0,520,(1.,.60,.30),glossy=False); K.area('page',(-5.5,-6.5,9.5),(0,1.5,4.2),2.6,170,(1.,.86,.70),glossy=False); K.area('moon',(9,-9,17),(0,5,8),4,1500,(.50,.64,1.),glossy=False); K.area('skyl',(-16,-3,18),(-3,8,9),6,1300,(.46,.60,1.),glossy=False)
+    LP=np.array([-3.30,3.55,2.35])
+    K.spot('work',(-5.6,-3.4,3.2),(.3,3.4,5.0),1900,(1.,.72,.45),70,.12,.8); K.spot('work2',tuple(LP+[.05,.05,.0]),(-3.1,6.7,6.4),420,(1.,.66,.36),80,.08,.7); K.area('up',(-7.2,3.0,3.6),(-3.0,6.7,6.2),1.0,520,(1.,.60,.30),glossy=False); K.area('page',(-5.5,-6.5,9.5),(0,1.5,4.2),2.6,170,(1.,.86,.70),glossy=False); K.area('moon',(9,-9,17),(0,5,8),4,1500,(.50,.64,1.),glossy=False); K.area('skyl',(-16,-3,18),(-3,8,9),6,1300,(.46,.60,1.),glossy=False)
     card=K.area('card',(-9.5,1.0,8.5),(-3.1,6.7,6.2),3.2,900,(1.,.74,.44)); rc=bpy.data.collections.new('mk')
     for o in list(K.COL.objects):
         if o.name.startswith(('mark','bush','cap','hub','axle','bolt','spoke','bgrease','greasering','gdrip')): rc.objects.link(o)
     card.light_linking.receiver_collection=rc
+    K.spot('man',(-6.5,-3.6,4.4),(0,-1.0,1.0),360,(1.,.80,.56),16,.10,.6)
     K.world(lambda t,x,y,z:((.010,.013,.022,1),(.004,.005,.010,1)))

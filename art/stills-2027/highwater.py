@@ -97,54 +97,44 @@ def build(K,view):
     rail=spl(arc[::4]+[arc[-1]]+mid+up[::6]+[up[-1]],420); K.tube('rail',rail,.0185,brass); K.ell=None
     for a in (.12,pi/2,pi-.12): p=W(Ro*s8*cos(a),(zc+Ro*sin(a))*s8); q=W((Ro+.62)*s8*cos(a),(zc+(Ro+.62)*sin(a))*s8); K.tube('stud',[p,q],.006,brass)
     for y in (2.7,3.6,4.5): z=(y-.2)*RISE/RUN+.52; K.tube('brk',[(-.97,y,z-.07),(-.90,y,z-.075),(-.848,y,z-.018)],.008,iron)
-    # weed left hanging on the rail
-    wd=K.mat('weed',col=(.020,.034,.012),ro=.12,coat=.8,sh=.1)
-    for j in range(5):
-        p=rail[int(200+j*9)]; L=rng.uniform(.10,.26); x0=rng.uniform(-.012,.012); V=[];n=26
-        for i in range(n):
-            t=i/(n-1); w=.008*(1-t)**.4*(1+.5*sin(t*30+j)); V+=[(p[0]-.021+x0+.012*sin(t*5+j)-w,p[1]+.01*j*t+.006*sin(t*17),p[2]+.016-t*L),(p[0]-.021+x0+.012*sin(t*5+j)+w,p[1]+.01*j*t+.006*sin(t*17+1.),p[2]+.016-t*L)]
-        K.mesh('weed',V,[(2*i,2*i+1,2*i+3,2*i+2) for i in range(n-1)],wd,180)
     # ---- the stranded boat
-    pap=K.mat('pap',lambda t:(lambda p,z:dict(col=t.mix(t.ramp(z,.030,.004),(.80,.80,.74),(.46,.47,.43)),ro=.75,nor=t.bump(t.noise(p,60.,4),.35,.002),ss=.0))(t.pos(),t.xyz(t.pos())[2]))
+    pap=K.mat('pap',lambda t:(lambda p,z:dict(col=t.mix(t.ramp(z,.030,.004),(.80,.80,.74),(.46,.47,.43)),ro=.75,nor=t.bump(t.noise(p,60.,4),.35,.002),ss=.15,em=(.75,.80,.85),es=.05))(t.pos(),t.xyz(t.pos())[2]))
     boat(K,pap,(-.36,ST(6)[0]+.125,ST(6)[1]+.004),radians(20),.21,tilt=radians(13))
     # ---- her
-    b=Body('woman',1.69); s_=D.SOLE; y3,z3=ST(4); y5,z5=ST(6); b.reset((.30,1.36,0),rotz(pi)); b.set(root=(0,0,0),spine05=(4,0,6),spine03=(5,0,9),spine02=(4,-3,9),spine01=(3,0,7),neck01=(0,0,15),neck02=(0,0,15),head=(10,0,30))
+    from cast import Actor,stand
+    y3,z3=ST(4); y5,z5=ST(6); A=Actor(K,'woman',1.69,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin; b=A.b; s_=D.SOLE*b.H/1.7
+    A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.032,flare=.12,fall=.35); A.garment('pants',trou,ease=.018,leg=.95,top=-.03); A.boots(lea,shaft=.5); A.hair(hairm,vol=.021,noise=.004,scale=60)
+    A.look=(10,2); A.body(sub=2)
+    b.reset((.30,1.36,0),rotz(pi)); b.set(spine05=(5,0,4),spine03=(4,0,7),spine02=(2,-2,8),spine01=(0,0,6),neck01=(-3,0,17),neck02=(-3,0,17),head=(-3,5,33)); b.fk()
     hip=.765; b.loc[2]=z3+s_+hip-b.h[F.BI['upperleg01.L']][2]+.055; b.loc[1]=1.36
     an=b.h[F.BI['foot.L']][2]; b.leg('L',[.20,y3+.10,z3+s_+an+.035],pole=(0,1,.15),foot=rotz(pi)@eul(14,0,4)); b.leg('R',[.42,y5+.17,z5+s_+an],pole=(.06,1,.2),foot=rotz(pi)@eul(0,0,-7))
     # left hand: palm to the glass, thumb up, fingers round the front of it
-    ax_=np.array([0,0,1.]); R=lambda z:np.interp(z,[0,GH],[GR0,GR1])
+    R=lambda z:np.interp(z,[0,GH],[GR0,GR1])
     def sdf(p): d=p-G; r=hypot(d[0],d[1])-R(d[2]); return max(r,-d[2],d[2]-GH) if not(0<d[2]<GH) else r
     nrmP=nrm((-.96,.20,.0)); fd=nrm((-.20,-.96,-.06)); hz=.050; ph=.0215*b.H/1.7
     wr=G+np.array([0,0,hz])-nrmP*(R(hz)+ph)-fd*.094*b.H/1.7+np.array([0,0,.012])
-    b.set(**{'clavicle_L':(0,0,0)}); b.arm('L',wr,pole=(-.25,.35,-.9),hand=(nrmP,fd)); b.curl('L',0); b.grasp('L',sdf)
-    b.arm('R',[.60,1.62,1.20],pole=(.8,-.5,-.5),hand=((-1,.1,0),(.0,.75,-.55))); b.curl('R',26,thumb=(5,0,15)); b.fw=dict(eyeBlink=.18,browInnerUp=.25,mouthPress=.2); b.fk()
-    print('grip gap mm',[round(1000*(sdf(b.pt(f'finger{i}-3.L',b.h[F.BI[f'finger{i}-3.L']]*1.9-b.h[F.BI[f'finger{i}-2.L']]*.9))-b._fr()),1) for i in range(2,6)],b.thumb if hasattr(b,'thumb') else '')
-    o=K.mesh('body',b.verts(),FACES,skin,180); sd=o.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=2
-    # body under the clothes is never seen: drop it so nothing can poke through
-    hid=(D.wsum(['spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','upperarm','root','breast'])>.7); me=o.data; vis=~hid
-    g=D.cut(b,'coat',ease=.026,smooth=24,skirt=.60,flare=.30,slit=.10,sleeve=1.0); stc=[(np.array([(-.97,y-.018,z),(.97,y-.018,z),(.97,y+RUN,z),(-.97,y+RUN,z),(-.97,y,z-.18),(.97,y,z-.18)]),[(0,1,2,3),(4,5,1,0)]) for y,z in (ST(i) for i in range(2,9))]
-    w=D.drape(b,g,55,stiff=5.,mass=.5,col=stc); D.cloth_obj(K,'coat',w,g,wool_,.0045,1 if fast else 2)
-    p=D.cut(b,'pants',ease=.016,leg=.95,top=-.03); p['kind']='pants'; D.cloth_obj(K,'trousers',D.drape(b,p,30),p,trou,.003,1); D.boots(K,b,lea,laces=trou)
-    D.collar(K,b,g,w,wool_,h=.052,flare=.12); D.hair(K,b,hairm,vol=.019,noise=.0035,scale=60); bun(K,b,hairm); D.eyes(K,b,o,look=(14,-6))
-    drop_hidden(o,b,hid)
+    b.arm('L',wr,pole=(-.25,.35,-.9),hand=(nrmP,fd)); b.curl('L',(0,0,0,0)); b.grasp('L',sdf)
+    b.arm('R',[.60,1.62,1.20],pole=(.8,-.5,-.5),hand=((-1,.1,0),(.0,.75,-.55))); b.curl('R',(26,)*4,thumb=(5,0,15)); b.fw=dict(browInnerUp=.35,mouthPress=.25,eyeWide=.1); b.fk()
+    print('grip gap mm',[round(1000*(sdf(b.pt(f'finger{i}-3.L',b.h[F.BI[f'finger{i}-3.L']]*1.9-b.h[F.BI[f'finger{i}-2.L']]*.9))-b._fr()),1) for i in range(2,6)])
+    A.pose(); bun(K,b,hairm)
     # ---- glass and the sea in it
     gl=bpy.data.materials.new('glass'); gl.use_nodes=True; t=K.NT(gl); t.n.clear(); out=t.a('OutputMaterial'); g1=t.a('BsdfGlass',{'Color':(.985,.995,.992,1),'Roughness':.0,'IOR':1.50}); tr=t.a('BsdfTransparent',{'Color':(.90,.93,.93,1)}); mx=t.a('MixShader'); t.l.new(t.a('LightPath').outputs['Is Shadow Ray'],mx.inputs[0]); t.l.new(g1.outputs[0],mx.inputs[1]); t.l.new(tr.outputs[0],mx.inputs[2]); t.l.new(mx.outputs[0],out.inputs[0])
     prof=[(0,.0),(GR0-.004,.0),(GR0-.0008,.0012),(GR0,.004)]+[(GR0+(GR1-GR0)*z/GH,z) for z in np.linspace(.01,GH-.002,10)]+[(GR1-.0004,GH-.0004),(GR1-.0011,GH),(GR1-.0018,GH-.0006)]+[(GR0+(GR1-GR0)*z/GH-.0022,z) for z in np.linspace(GH-.003,.013,10)]+[(GR0-.0045,.0098),(0,.0092)]
     K.lathe('tumbler',prof,gl,160,0).location=tuple(G)
     def seam(t):
         p=t.pos(); z=t.xyz(p)[2]; return dict(col=t.mix(t.ramp(z,.03,.16),(.62,.80,.78),(.80,.93,.90)),tr=1.,ior=1.333,ro=.0)
-    sea=bpy.data.materials.new('sea'); sea.use_nodes=True; t=K.NT(sea); t.n.clear(); out=t.a('OutputMaterial'); foamv=t.a('Attribute',attribute_name='foam').outputs['Fac']; up_=t.a('Attribute',attribute_name='up').outputs['Fac']; p_=t.pos(); st=t.a('Attribute',attribute_name='flow').outputs['Vector']; nn=t.noise(p_,900.,4,.65); n2=t.noise(st,1.,5,.62,.5); fm=t.ramp(t.add(foamv,t.mul(t.m('SUBTRACT',n2,.5),1.7)),.40,.52)
+    sea=bpy.data.materials.new('sea'); sea.use_nodes=True; t=K.NT(sea); t.n.clear(); out=t.a('OutputMaterial'); foamv=t.a('Attribute',attribute_name='foam').outputs['Fac']; up_=t.a('Attribute',attribute_name='up').outputs['Fac']; p_=t.pos(); st=t.a('Attribute',attribute_name='flow').outputs['Vector']; nn=t.noise(p_,900.,4,.65); n2=t.noise(st,1.,5,.62,.5); fm=t.ramp(t.add(foamv,t.mul(t.m('SUBTRACT',n2,.5),1.35)),.30,.64)
     nb=t.bump(t.add(t.noise(st,.7,4),t.mul(nn,.12)),.28,.0016); g1=t.a('BsdfGlass',{'Color':t.mix(up_,(.80,.92,.91),(.62,.86,.83)),'Roughness':.0,'IOR':1.333,'Normal':nb})
     bo=t.a('BsdfPrincipled',{'Base Color':t.mix(t.ramp(up_,.25,1.),(.003,.014,.020),(.014,.052,.056)),'Roughness':.06,'IOR':1.333,'Normal':nb,'Subsurface Weight':.0}); tl=t.a('BsdfTranslucent',{'Color':t.mix(t.ramp(up_,.2,1.),(.010,.050,.062),(.20,.36,.34))}); mb=t.a('MixShader'); mb.inputs[0].default_value=.62; t.l.new(bo.outputs[0],mb.inputs[1]); t.l.new(tl.outputs[0],mb.inputs[2])
     m1=t.a('MixShader'); t.l.new(t.mul(t.ramp(up_,.02,.30),.80),m1.inputs[0]); t.l.new(g1.outputs[0],m1.inputs[1]); t.l.new(mb.outputs[0],m1.inputs[2])
-    fo=t.a('BsdfPrincipled',{'Base Color':(.90,.94,.95,1),'Roughness':.6,'Normal':t.bump(nn,.9,.0010)}); fo.inputs['Emission Color'].default_value=(.85,.93,1.,1); fo.inputs['Emission Strength'].default_value=.30; ft=t.a('BsdfTranslucent',{'Color':(.92,.97,.98,1)}); f2=t.a('MixShader'); f2.inputs[0].default_value=.4; t.l.new(fo.outputs[0],f2.inputs[1]); t.l.new(ft.outputs[0],f2.inputs[2])
+    fo=t.a('BsdfPrincipled',{'Base Color':(.90,.94,.95,1),'Roughness':.6,'Normal':t.bump(nn,.9,.0010)}); fo.inputs['Emission Color'].default_value=(.85,.93,1.,1); fo.inputs['Emission Strength'].default_value=.10; ft=t.a('BsdfTranslucent',{'Color':(.92,.97,.98,1)}); f2=t.a('MixShader'); f2.inputs[0].default_value=.4; t.l.new(fo.outputs[0],f2.inputs[1]); t.l.new(ft.outputs[0],f2.inputs[2])
     mx=t.a('MixShader'); t.l.new(fm,mx.inputs[0]); t.l.new(m1.outputs[0],mx.inputs[1]); t.l.new(f2.outputs[0],mx.inputs[2]); tr=t.a('BsdfTransparent',{'Color':(.74,.86,.86,1)}); m2=t.a('MixShader'); t.l.new(t.a('LightPath').outputs['Is Shadow Ray'],m2.inputs[0]); t.l.new(mx.outputs[0],m2.inputs[1]); t.l.new(tr.outputs[0],m2.inputs[2]); t.l.new(m2.outputs[0],out.inputs[0])
     va=t.a('VolumeAbsorption',{'Color':(.50,.66,.67,1),'Density':5.}); t.l.new(va.outputs[0],out.inputs['Volume'])
     V,Fc,top=wave_mesh(.0011 if fast else .00062); Rz=rotz(WA); 
     # close the water: wall down the inside of the glass and a floor
     import trimesh
     tm=trimesh.Trimesh(V,Fc,process=True); ed=tm.edges_sorted; from collections import Counter
-    th=np.degrees(np.arctan2(V[:,2]-.058,V[:,0]-.030)); foam=np.clip((86-th)/74,0,1)*np.clip((V[:,0]-.036)/.01,0,1)*np.clip((V[:,2]-.040)/.012,0,1)*1.12+.55*np.exp(-((V[:,2]-.104)/.012)**2)*np.clip((V[:,0]+.004)/.03,0,1)+.55*np.exp(-((V[:,2]-.006)/.0045)**2)*np.clip((V[:,0]-.006)/.012,0,1)+.18*np.clip(1-abs(V[:,2]-.0)/.003,0,1)
+    th=np.degrees(np.arctan2(V[:,2]-.058,V[:,0]-.030)); foam=np.clip((92-th)/84,0,1)*np.clip((V[:,0]-.022)/.040,0,1)**.8*np.clip((V[:,2]-.040)/.018,0,1)*1.08+.10*np.sin(V[:,1]*310+V[:,0]*90)*np.clip((V[:,0]-.015)/.02,0,1)+.55*np.exp(-((V[:,2]-.104)/.012)**2)*np.clip((V[:,0]+.004)/.03,0,1)+.55*np.exp(-((V[:,2]-.006)/.0045)**2)*np.clip((V[:,0]-.006)/.012,0,1)+.18*np.clip(1-abs(V[:,2]-.0)/.003,0,1)
     o=K.mesh('sea',(V+[0,0,top])@Rz.T+G,Fc,sea,180); a=o.data.attributes.new('foam','FLOAT','POINT'); a.data.foreach_set('value',foam.astype('f4')); a=o.data.attributes.new('up','FLOAT','POINT'); a.data.foreach_set('value',np.clip((V[:,2]-.004)/.095,0,1).astype('f4'))
     fl=np.c_[(V[:,0]*.35+V[:,2]*.6)*60,V[:,1]*430,V[:,0]*60]; a=o.data.attributes.new('flow','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',fl.astype('f4').ravel())
     zs=np.linspace(top-.0092,.0100,8); K.lathe('seabody',[(0,zs[0])]+[(GR0+(GR1-GR0)*z/GH-.0024,z) for z in zs]+[(GR0-.0052,.0096),(0,.0096)],sea,128,0).location=tuple(G)
@@ -153,6 +143,7 @@ def build(K,view):
     for _ in range(130):   # spray off the lip
         a=rng.normal([.070,0,.092],[.010,.017,.016]); r=.00022+.00085*rng.random()**3; 
         o=K.lathe('spray',[(0,-r),(r*.7,-r*.7),(r,0),(r*.7,r*.7),(0,r)],sea,10,0); o.location=tuple(np.array([a[0],a[1],a[2]+top])@Rz.T+G)
+    K.area('gface',tuple(G+np.array([.05,.10,.30])),(.24,1.33,1.80),.16,.95,(.72,.95,1.))   # what the wave gives back to her face
     # light thrown by the water: the pool's net on the walls, the glass's own streak on her sleeve
     cs=K.spot('caus',(.15,.1,.25),(-.95,1.35,1.45),26,(.80,.95,1.),70,.004,.6); caus(cs,7.)
     c2=K.spot('caus2',tuple(G+np.array([-.06,-.05,.16])),(.02,1.22,1.36),.55,(.9,1.,1.),46,.001,.7); caus(c2,10.)
