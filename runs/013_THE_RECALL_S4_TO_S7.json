@@ -25,6 +25,11 @@
       "fact": "S7 v4: Blender 'water' fx (masked 4D-noise ripple and glint on open-water bands only) on S7 cold open, I, IV, V, VII; owner had flagged S7 as having no motion. 72.6 s, -14.3 LUFS.",
       "proof": "art/recall-reel-v3/blender_shot.py, jobs_water_s7.json",
       "date": "2026-12-24"
+    },
+    {
+      "fact": "S7 v6: free-lane clips (run free-recall-s4-s7-motion-4) on cold open, I, IV, V, VII, IX under Blender camera moves and water fx; every frame checked (no extra legs, grips hold). 72.6 s, -14.3 LUFS, no luminance jumps.",
+      "proof": "art/recall-reel-v3/jobs_clipw_s7.json",
+      "date": "2026-12-27"
     }
   ],
   "rejected": [
@@ -39,14 +44,17 @@
     {
       "idea": "Eased drifts as the beat re-frames",
       "why": "Gemini still read 5-6 s shots; v3 uses hard re-frames"
+    },
+    {
+      "idea": "S6 slide IX free-lane takes (both)",
+      "why": "spiders melt into blobs as the rope whips; slide keeps its Blender shot"
     }
   ],
   "next": [
-    "S6 IX and S7 clips when the free quota resets (retry scheduled)",
     "Gemini review of the v4 cuts",
     "S4 slide IX cloak fix (ChatGPT re-make)",
     "Owner: release decisions; nothing posted",
-    "Collect s7_t09w/t10w water renders from the PC and re-cut S7; free clips for S6 IX and S7 after the HF quota resets (scheduled 8:45 PM CT Dec 24)."
+    "Gemini review of S4 to S7 finals before any scheduling (rule 36)."
   ],
   "unverified": [
     "Narration naturalness by ear (only speech-to-text checked)",
