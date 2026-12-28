@@ -2,7 +2,7 @@
 import sys,os,math,time,json,numpy as np; HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import bpy, world as w, scenes as sn
 from mathutils import Vector as V, Quaternion, Matrix
-D=math.radians; G=os.environ.get('GLB',''); X=V((1,0,0)); C=w.C
+D=math.radians; G=os.environ.get('GLB','/home/claude/machu/glb'); X=V((1,0,0)); C=w.C
 S=lambda a,b,x:(lambda q:q*q*(3-2*q))(min(1,max(0,(x-a)/(b-a)))); mix=lambda a,b,q:a+(b-a)*q
 DUR=dict(idle=8.333,box_idle=2.2,walk=1.2333,run=.7,sprint=.5333,stairs=.6); VEL=dict(run=4.3,sprint=5.25,walk=1.12)
 class Cast:
@@ -17,7 +17,7 @@ class Cast:
             h.arm.hide_viewport=(k!=c)
         return s.h[c]
     def pose(s,c,phase,pos,head):  # phase in cycles; root on the ground plane of the clip
-        h=s.get(c); a=h.arm; a.animation_data.action=h.act; f=h.f0+(h.f1-h.f0)*(phase%1); h.e.location=(0,0,0); h.e.rotation_euler=(0,0,0); w.sc.frame_set(int(f),subframe=f%1); a.animation_data.action=None
+        h=s.get(c); a=h.arm; a.animation_data.action=h.act; f=h.f0+(h.f1-h.f0)*(phase%1); [setattr(b,'matrix_basis',Matrix.Identity(4)) for b in a.pose.bones]; h.e.location=(0,0,0); h.e.rotation_euler=(0,0,0); w.sc.frame_set(int(f),subframe=f%1); a.animation_data.action=None
         h.e.rotation_euler=(0,0,head); h.e.location=(pos[0],pos[1],pos[2]-(.012 if c=='walk' else .003)); bpy.context.view_layer.update(); return h
 CAST=None
 def hd(h,b): return h.arm.matrix_world@h.B[b].head
