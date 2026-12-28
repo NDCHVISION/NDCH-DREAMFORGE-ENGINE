@@ -1,0 +1,45 @@
+{
+  "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
+  "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
+  "phase": "clips",
+  "updated": "2026-12-28T02:45:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "The render runs on the owner's PC: 96 jobs, 48 shots in vertical then wide. Vertical shot 29 (F4) was rendering at 8:30 PM CT on Dec 27",
+      "proof": "FREQ_006_RENDER/render_log.txt on that PC"
+    },
+    {
+      "fact": "The first shot (A1, vertical) had a shoe stretched to 4.8 times its length. The pose is now reset every frame, and every bone in all 48 shots stays at scale 1.000",
+      "proof": "FREQ_006_RENDER/film.py, sha256 dc9167837cb0; CIRCUIT_QUALITY.md rule M8"
+    },
+    {
+      "fact": "The 27 other finished vertical shots were looked at and kept",
+      "proof": "contact sheets in FREQ_006_RENDER/_qc"
+    },
+    {
+      "fact": "All 19 shots after F4 that are not rendered yet were previewed small, three frames or more each, and look right",
+      "proof": "preview pass, Dec 27"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Re-rendering the stair shots E1 to E3",
+      "why": "The same fault reached 20 percent on one fast-moving foot in their last frame only, and it cannot be seen"
+    },
+    {
+      "idea": "Starting a second copy of the render",
+      "why": "The two would write over each other's frames"
+    }
+  ],
+  "next": [
+    "Let RESTART_RENDER.bat run to the end. It makes A1 again by itself on its second pass",
+    "Look at the wide shots as they land, stepping through in order",
+    "Edit, large-text covers in the FREQ 005 style, npm run freq:qc, Gemini review, then upload"
+  ],
+  "unverified": [
+    "The new A1 at full size",
+    "C2 holds an almost empty stadium for 6 seconds with the runner tiny; decide in the edit whether to shorten it"
+  ],
+  "actions": []
+}
