@@ -2,7 +2,7 @@
   "slug": "REALMS_002_SOVEREIGN",
   "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
   "phase": "review",
-  "updated": "2026-12-25T12:30:00.000Z",
+  "updated": "2026-12-28T01:45:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -45,7 +45,8 @@
     }
   ],
   "next": [
-    "Owner: watch the Blender film; keep Dec 30 or move it",
+    "Owner decided Dec 27: Gemini reviews the Blender film. Pass (9.0+, no blocker or major): it replaces the four uploads. No pass: the four go to Private before Dec 30, 7:00 AM CT",
+    "The Blender film (about 394 MB) is only in the chat that made it. It is not on the PC or on release realms-002; get it from the owner first",
     "Gemini review of the Blender film (free app route, 41 s clips under 3.8 MB)",
     "The four scheduled uploads are the three.js version that did not pass: replace them or set them private by Dec 29",
     "If approved: new cuts (full, Short, cut3m, hook), covers with the logo, then Instagram, TikTok, Facebook and X",
