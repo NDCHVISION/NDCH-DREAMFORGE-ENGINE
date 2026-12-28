@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { resolveBinaural, validateBinaural, type TrackBinaural } from './binaural.ts';
 import { describe, lintCopy } from './copy-lint.ts';
 
-export const PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook', 'linkedin'] as const;
+export const PLATFORMS = ['youtube', 'instagram', 'tiktok', 'facebook', 'linkedin', 'x'] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
 /** Field order per platform, with labels and hard limits where the platform has one. */
@@ -36,6 +36,11 @@ export const FIELDS: Record<Platform, { key: string; label: string; required: bo
   linkedin: [
     { key: 'title', label: 'Video title', required: true },
     { key: 'post', label: 'Post text', required: true, max: 3000 },
+  ],
+  x: [
+    { key: 'text', label: 'Post text', required: true, max: 280 },
+    { key: 'video', label: 'Video', required: false },
+    { key: 'first_reply', label: 'First reply', required: false },
   ],
 };
 
@@ -101,7 +106,8 @@ export interface ReelPost {
 export const label = (p: ReelPost) => (p.series === 'freq' ? `FREQ ${p.posting}` : p.series === 'realms' ? `REALMS ${p.posting}` : p.series === 'artifact' ? `ARTIFACT ${p.posting}` : p.posting);
 /** FREQ posts to YouTube and Instagram for now; REALMS also cuts for TikTok and Facebook; LinkedIn is optional for both. */
 const REQUIRED: Record<'reel' | 'freq' | 'realms' | 'artifact', readonly Platform[]> = {
-  reel: PLATFORMS,
+  /** X is every post's sixth platform (owner's rule, Dec 22, 2026); posts still missing it are listed at the top of POST_KIT.md. */
+  reel: PLATFORMS.filter((k) => k !== 'x'),
   freq: ['youtube', 'instagram'],
   realms: ['youtube', 'instagram', 'tiktok', 'facebook'],
   /** Art posts (internal series 'artifact'): stills or carousels; the posting number is an internal id, never posted. */
@@ -438,7 +444,7 @@ function fmtWhen(iso: string): string {
   return d.toLocaleString('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' CT';
 }
 
-const LABEL: Record<Platform, string> = { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', linkedin: 'LinkedIn' };
+const LABEL: Record<Platform, string> = { youtube: 'YouTube', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', linkedin: 'LinkedIn', x: 'X' };
 
 /** Markdown for one reel, optionally one platform. Text sits in fenced blocks so it copies exactly. */
 export function renderPost(p: ReelPost, only?: Platform): string {
@@ -509,6 +515,23 @@ export function renderSeries(s?: SeriesInfo): string[] {
   return out;
 }
 
+/** The X reminder: every post not yet out that has no X copy, or no X date (owner's rule, Dec 22, 2026: don't forget X). */
+export const missingX = (all: ReelPost[]) =>
+  all.filter((p) => p.status !== 'posted' && Object.keys(p.schedule ?? {}).length > 0 && !(p.platforms?.x?.text && p.schedule?.x));
+
+export function renderXReminder(all: ReelPost[]): string[] {
+  const miss = missingX(all);
+  if (!miss.length) return [];
+  return [
+    "## Don't forget X",
+    '',
+    'Every post also goes on X (@ndch_vision). These have dates on other platforms but no X post yet. Add `platforms.x.text` and `schedule.x`, then schedule it on X. How: `docs/X_PLAYBOOK.md`.',
+    '',
+    ...miss.map((p) => `- [ ] ${label(p)} · ${p.title} (${p.status}): ${p.platforms?.x?.text ? 'has copy, needs an X date' : 'needs X copy and a date'}`),
+    '',
+  ];
+}
+
 /**
  * One calendar across every series and platform: each dated `schedule` entry from now on, in order.
  * Release dates live only here and in the JSON; they are never posted (no cadence promises).
@@ -523,7 +546,7 @@ export function renderCalendar(all: ReelPost[]): string[] {
   return [
     '## Release calendar',
     '',
-    'Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn) and fix the JSON when they differ.',
+    'Every date in the JSON `schedule` fields of posts not yet marked `posted`, all series and platforms, Central time. Once a post is live everywhere, set its `status` to `posted` and it drops off. Check this against the live schedulers (Meta planner, YouTube Studio, TikTok Studio, LinkedIn, X) and fix the JSON when they differ.',
     '',
     '| When | Platform | Post | Status |',
     '| --- | --- | --- | --- |',
@@ -538,6 +561,7 @@ export function renderKit(posts: ReelPost[], freq: ReelPost[] = [], series = loa
     '',
     'Generated from `posts/reels/*.json` and `posts/series.json` by `npm run posts -- --write`. Edit the JSON, not this file.',
     '',
+    ...renderXReminder([...posts, ...freq, ...realms, ...artifacts]),
     ...renderCalendar([...posts, ...freq, ...realms, ...artifacts]),
     ...renderSeries(series?.nvs),
     '| # | Reel | Status | YouTube | Location |',

@@ -1,0 +1,14 @@
+{
+  "note": "ChatGPT NDCH _IMAGE_AESTHETIC, Dec 23 2026 overnight. Score = ChatGPT's strict self-grade; check = Claude's full-size check (legs, eyes, story beat).",
+  "lock_cloak": {"score": 9.3, "check": "cloak on abdomen only, two pockets, 8 legs per view"},
+  "01_the_road": {"score": 9.2, "check": "4 legs, lock shell, far lit door, calm bottom"},
+  "02_the_feast": {"score": 9.35, "version": "V2", "fix": "V1 had more than eight eyes; V2 eye cluster only", "check": "8 eyes, 4+4 legs"},
+  "03_the_rule": {"score": 9.35, "check": "one raised leg toward the door, tortoise turning away"},
+  "04_the_river": {"score": 9.45, "check": "ripples, door reflection, half-closed eyes"},
+  "05_the_dust": {"score": 9.5, "check": "wet foot, spiral carving, dust burst"},
+  "06_the_empty_bowls": {"score": 9.3, "check": "empty bowls, tortoise watching over shell; Anansi reads alert rather than full (accepted)"},
+  "07_the_invitation": {"score": 9.55, "version": "V2", "fix": "V1 tortoise looked away from Anansi; V2 mutual gaze", "check": "gaze line reads"},
+  "08_the_stones": {"score": 9.35, "check": "stones in both pockets, light shafts, table below"},
+  "09_the_manners": {"score": 9.45, "version": "V3", "fix": "V1 seven eyes; V2 figures tiny and cloak unreadable; V3 closer mid shot", "check": "cloak pockets with stones, 8 eyes, tortoise turned to him"},
+  "10_the_surface": {"score": 9.55, "check": "empty cloak + stones, Anansi rising on bubble trail, tortoise eating"}
+}

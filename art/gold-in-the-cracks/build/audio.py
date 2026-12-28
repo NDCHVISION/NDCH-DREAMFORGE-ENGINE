@@ -1,6 +1,7 @@
-"""MOTICLIPS 002 audio (v3): Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
+"""MOTICLIPS 002 audio (v4): Gold Frame bed (from 71.54 s), sub hits on the cuts, foley, house narrator lines.
 Writes audio_raw.wav (48 kHz stereo); loudness is set afterwards with ffmpeg (-14 LUFS, -1.5 dBTP)."""
 import os, subprocess, numpy as np
+import pour
 from render import ART, B, HIT, C1, C2, C3, C4, C5, EMB, TOTAL, LINES
 
 SR = 48000
@@ -88,10 +89,15 @@ def synth_shards():
 
 def synth_gold():
     """dry powder falling on clay"""
-    n = int((C3 - C2 - 0.3) * SR); tt = np.arange(n) / SR
+    n = int((C3 - C2 - 0.05) * SR); tt = np.arange(n) / SR
     grains = np.convolve((rng.random(n) < 0.02) * rng.normal(0, 1, n), np.exp(-np.arange(60) / 9), 'same')
     x = _band(n, 3500, 11000) * 0.5 / 0.4 + grains * 0.8
-    return _norm(x * np.interp(tt, [0, .25, tt[-1] - .4, tt[-1]], [0, 1, .8, 0]))
+    x = x / np.abs(x).max() * np.interp(tt, [0, .2, tt[-1] - .4, tt[-1]], [0, 1, .8, 0]) * np.array([pour.flow(v - .12) for v in tt[::480]]).repeat(480)[:n] / 1.33
+    for at in pour.TAPS:                                       # a fingertip on bamboo, on the beat
+        m = int(.09 * SR); u = np.arange(m) / SR; i = int(at * SR)
+        k = (np.sin(2 * np.pi * 620 * u) * np.exp(-u * 95) + .6 * np.sin(2 * np.pi * 1480 * u) * np.exp(-u * 150)) * .9
+        x[i:i + m] += k[:max(0, n - i)]
+    return _norm(x)
 
 
 def synth_steps():
@@ -116,7 +122,7 @@ def foley(name, fallback):
 
 shatter = foley('sfx_shatter', synth_shatter)
 place(mix, shatter, HIT - 0.02, db(-4))
-for name, tt, g in [('sfx_shards', C1 + 0.02, -5), ('sfx_rain', C1, -24), ('sfx_gold', C2 + 0.2, -11),
+for name, tt, g in [('sfx_shards', C1 + 0.02, -5), ('sfx_rain', C1, -24), ('sfx_gold', C2, -9),
                     ('sfx_steps', C4 + 0.1, -6), ('sfx_bell', EMB - 0.02, -10)]:
     c = foley(name, SYNTH.get(name))
     if c is not None:

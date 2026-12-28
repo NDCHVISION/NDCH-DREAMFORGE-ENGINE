@@ -74,3 +74,5 @@ Lines are working drafts; each is rewritten and measured against 001 when its br
 ## Blender for later MOTICLIPS (owner's idea, Dec 22, 2026)
 
 Blender is free and already made `art/resonance-blender/`. Consider it first where an object has to behave correctly from shot to shot: bows and strings, ropes, masks, blades, terrain. Keep generated stills for photoreal people. Candidate to weigh next: 004 HUNGER WAITS.
+
+Done first in 003 (v7): one Blender arrow placed in every shot, because each generated picture had drawn a different one. Rule for the series: a prop that crosses shots is modelled once and placed in each.

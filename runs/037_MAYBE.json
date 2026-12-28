@@ -1,0 +1,99 @@
+{
+  "slug": "037_MAYBE",
+  "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
+  "phase": "edit",
+  "updated": "2026-12-28T03:00:20.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Render 19 passes the release gate on all six checks (longest hold 3.96 s, caption-sync PASS) and the loop seam (SSIM 0.91); master 1080x1920, 11.7 Mbps, -14.1 LUFS, -1.4 dBTP",
+      "proof": "express-reel run 51278143380 on main after PR #635; release express-NDCH_043_MAYBE asset NDCH_043_MAYBE_FINAL.mp4 (2026-12-23T07:55Z)"
+    },
+    {
+      "fact": "The stallion is on screen when named (clip02 re-cut: wide, farmer, horses, farmer, wide)",
+      "proof": "PR #626 and #635; frames at 12 to 13.5 s of render 19"
+    },
+    {
+      "fact": "Gemini r19 scored 7/10; r17 stallion finding cleared",
+      "proof": "Gemini Neon, Roman account, chat 'Reel Quality Review' 2026-12-23; triage in docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Real defect: in clip 1 the bolting horse dissolves into the gate slats at about 0:01.0 to 0:01.8, present in every render so far",
+      "proof": "render 19 frames at 12 fps, 1.0 to 2.0 s"
+    },
+    {
+      "fact": "Real defect: the cross-dissolve at about 0:23 from the stallion's legs to the torch march reads as a muddy double exposure",
+      "proof": "render 19 frames at 6 fps, 22.4 to 23.6 s"
+    },
+    {
+      "fact": "Render 20 pickups built on free routes: clip 1 whip over the gate morph, hard cut at shot 3 into 4, clip 5 push-in",
+      "proof": "branch maybe-r20-pickups; docs/maybe/PRODUCTION_PLAN.md render 20 section"
+    },
+    {
+      "fact": "Render 20 passes the release gate (longest hold 3.71 s, caption-sync PASS) and loop seam (SSIM 0.87); Gemini r20 8/10, gate morph and 0:23 dissolve no longer flagged",
+      "proof": "express-reel run 51448565874; Gemini chat 'Reel Review Report' (Roman account) 2026-12-24 UTC; triage in docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Owner chose to push for the best version rather than post render 20 (2026-12-24)",
+      "proof": "owner message in chat, 2026-12-24 19:07 CT"
+    },
+    {
+      "fact": "Render 21 passes the release gate (longest hold 3.71 s) and loop seam (SSIM 0.91); Gemini r21 7.8 and 7.6, within its spread of r20's 8; its punch-in, loop and missing-caption findings are wrong on the frames",
+      "proof": "run 51702041673; Gemini chat 'Reel Review Error' (Roman account) 2026-12-25 UTC; docs/maybe/PRODUCTION_PLAN.md"
+    },
+    {
+      "fact": "Render 22 built: war march moved onto 'But war came' (boundary 23 to 26 s), stallion fall slowed to fill, shot 4 re-cut",
+      "proof": "branch maybe-r22; docs/maybe/PRODUCTION_PLAN.md render 22 section"
+    },
+    {
+      "fact": "Render 22 passes the release gate (hold 3.42 s, voice-gap 1.46 s) and loop seam 0.91; the war march lands on 'But war came' (26.2 s); a 0.33 s flash frame at 28.6 s found on frames",
+      "proof": "run 51719044536; frames 22 to 30 s"
+    },
+    {
+      "fact": "Render 23 showed a third ear on the stallion, 0:19.7 to 0:22.3; removed in version 24, release gate PASS",
+      "proof": "reels/express/recuts/037_MAYBE; 037_MAYBE_ndch_reel_v24.mp4 in the owner's Downloads, not on the release yet"
+    },
+    {
+      "fact": "Version 24 rebuilt in a cloud session from render 23 with ear_fix.py and splice.py (same 65 frames, sha256 cfc7880d…, differs from the owner's Downloads copy only by encoder run); release gate PASS (hold 3.50 s, voice-gap 1.46 s, stall 1.1); my own 6 fps count of every animal and person shot found two ears and four legs on the stallion through 0:18 to 0:24 and no new anatomy fault; end card reads 037",
+      "proof": "cloud session 2026-12-28, contact sheets at 6 fps, frames 18.2/19.0/19.6/20.4/21.4 s at 540x960"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Punch-in (1.35x, 1.6x) on the horses close-up to break the 6.29 s hold in render 18",
+      "why": "the gate's composition measure still read wide and horses as one shot; farmer cuts were needed (render 19)"
+    },
+    {
+      "idea": "Render 18 order wide, horses, farmer",
+      "why": "failed the hold check: one composition 6.29 s (8.13 to 14.42 s)"
+    },
+    {
+      "idea": "Gemini r19 note that the seated son should move",
+      "why": "his leg is broken; staying seated is the story"
+    },
+    {
+      "idea": "Gemini r17 loop and end-hold findings",
+      "why": "last frame matches the opening (seam SSIM 0.91); the end hold is the end-card design"
+    },
+    {
+      "idea": "Cut to the farmer on 'The farmer said:' around 0:05 (Gemini r19)",
+      "why": "clip 1 has no farmer footage after the gate; the road shot passes the gate and the camera move carries it"
+    },
+    {
+      "idea": "Gemini r20 loop jump and audio cut-off at 0:46.8",
+      "why": "last frame and frame 0 show the same horse pose; seamless loop mode has no fade-out by design and the seam check passed"
+    },
+    {
+      "idea": "Move the shot 3/4 cut past 'leg' or merge the 'What are you' cue (Gemini r20 caption notes)",
+      "why": "clip 3 preset is 5.375 s and cannot fill a later cut; captions follow the voice by rule and caption-sync passes"
+    }
+  ],
+  "next": [
+    "Gemini on version 24: owner uploads 037_MAYBE_ndch_reel_v24.mp4 from Downloads to release express-NDCH_043_MAYBE, then Actions > Gemini review (release express-NDCH_043_MAYBE, asset 037_MAYBE_ndch_reel_v24.mp4, title 037 MAYBE, kind reel); or a local session with GEMINI_API_KEY runs npm run review:gemini",
+    "Schedule version 24, not NDCH_043_MAYBE_FINAL.mp4; slots held: YouTube, Instagram, TikTok Fri Jan 8; X the same day as Instagram; LinkedIn Feb 2; Facebook Feb 11"
+  ],
+  "unverified": [
+    "Gemini on version 24: the Gemini app (nkrumah@ndchvision.com, Neon) errored twice on a 540x960 review copy, 2026-12-28 (chat 'Video Review Error'); no API key in the cloud session and uploads to the release are refused from it"
+  ],
+  "actions": []
+}

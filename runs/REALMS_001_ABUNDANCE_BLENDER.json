@@ -1,0 +1,41 @@
+{
+  "slug": "REALMS_001_ABUNDANCE_BLENDER",
+  "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
+  "phase": "plan",
+  "updated": "2026-12-28T03:55:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Owner asked for it Dec 27: \"we should redo abundance as it would be phenomenal as well\"",
+      "proof": "chat, Dec 27, 9:02 PM CT"
+    },
+    {
+      "fact": "Gemini plan review (rule 42): round 1 6.5, round 2 8, round 3 8.8 (greenlight with trims); round 3 notes applied",
+      "proof": "reviews/REALMS_001_BLENDER/plan-concept-round-1.md to -3.md; realms/tracks/001_ABUNDANCE/mv/blender/PLAN.md"
+    },
+    {
+      "fact": "Cloud workspace has Blender 5.3.1 (pip bpy) and MPFB 2.0.18 with the mixamo rig; a keeper body (human.blend) builds; the 14 keeper_*.glb moves were staged from the PC",
+      "proof": "session of Dec 27"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "A whole valley turning to sunflowers overnight, the hall blooming on cue, ribs and seedlings rising on the beat",
+      "why": "Gemini rounds 1 to 3: beat magic undercuts \"by his own hands\"; he plants and builds everything on screen"
+    },
+    {
+      "idea": "Sending Gemini long prompts or follow-ups in the same chat",
+      "why": "Dec 27: replies hung for 10+ minutes; a fresh chat with a single prompt under about 4.6k characters answered in about a minute"
+    }
+  ],
+  "next": [
+    "Owner decides after round 3 (8.8): build with the round 3 fixes",
+    "Look stills of five key frames to Gemini (board stage) before the full render",
+    "Build the glasshouse, terraces and sets; retarget the moves; render; self-check (strips, flicker, freeze, physics trace); Gemini on the finished film",
+    "Advised release slot: Wed Jan 20, 7:00 AM CT, after 003 (Jan 6) and 002B (Jan 13)"
+  ],
+  "unverified": [
+    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
+  ],
+  "actions": []
+}

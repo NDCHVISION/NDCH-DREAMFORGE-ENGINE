@@ -2,10 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+import { buildPlanPrompt } from './lib/gemini-preflight.ts';
 import {
   classifyShape,
   recentShapes,
   shapeRotationProblems,
+  storyCraftNotes,
+  storyCraftProblems,
   storyShapeProblems,
   storyShapesApply,
   type BeatMap,
@@ -101,4 +104,42 @@ test('next reel (posted 037): man_in_hole is blocked, hamlet and cinderella are 
   assert.ok(shapeRotationProblems('man_in_hole', recent).length > 0);
   assert.deepEqual(shapeRotationProblems('hamlet', recent), []);
   assert.deepEqual(shapeRotationProblems('cinderella', recent), []);
+});
+
+const craft = {
+  reel_id: 'NDCH_044_X',
+  obstacle: 'the wind takes every plank he lays',
+  turn_moment: { segment: 'pivot', moment: 'he stops looking back' },
+};
+
+test('rule 39 points 6 to 8 start at engine 044; 043 MAYBE keeps its plan', () => {
+  assert.deepEqual(storyCraftProblems({ reel_id: 'NDCH_043_MAYBE' }), []);
+  assert.equal(storyCraftNotes({ reel_id: 'NDCH_043_MAYBE' }), '');
+  assert.equal(storyCraftProblems({ reel_id: 'NDCH_044_X' }).length, 2);
+  assert.deepEqual(storyCraftProblems(craft), []);
+});
+
+test('the turn is one instant after the hook, on the reframe beat when there is one', () => {
+  const at = (segment: string, extra = {}) => storyCraftProblems({ ...craft, turn_moment: { segment, moment: 'x' }, ...extra });
+  assert.match(at('hook').join(), /never the hook/);
+  assert.match(at('middle').join(), /turn_moment is required/);
+  const beat_map = { resolution: { reframe: true } };
+  assert.match(at('pivot', { beat_map }).join(), /turns once/);
+  assert.deepEqual(at('resolution', { beat_map }), []);
+});
+
+test('a danger seen first is optional, and lands after it is shown', () => {
+  const k = (shown_in: string, lands_in: string, danger = 'the rope frays') => storyCraftProblems({ ...craft, viewer_knows_first: { danger, shown_in, lands_in } });
+  assert.deepEqual(k('build', 'resolution'), []);
+  assert.match(k('pivot', 'pivot').join(), /later segment/);
+  assert.match(k('pivot', 'build').join(), /later segment/);
+  assert.match(k('build', 'end').join(), /needs danger/);
+  assert.match(k('build', 'pivot', ' ').join(), /needs danger/);
+  assert.match(storyCraftProblems({ ...craft, viewer_knows_first: null }).join(), /needs danger/);
+});
+
+test('the Gemini plan prompt carries the obstacle, the turn, the danger and the lines-to-cut question', () => {
+  const p = buildPlanPrompt({ ...craft, viewer_knows_first: { danger: 'the rope frays', shown_in: 'build', lands_in: 'resolution' } }, 'concept');
+  for (const s of ['the wind takes every plank', 'he stops looking back (pivot)', 'the rope frays (shown in build', 'only repeat what the picture']) assert.ok(p.includes(s), s);
+  assert.match(buildPlanPrompt({ reel_id: 'NDCH_044_X' }, 'concept'), /not written yet; propose one/);
 });

@@ -25,6 +25,8 @@ Run on the plan (seed / `pacing_map`) and again on the render. An opening ships 
 7. **It is about the viewer's life**, a moment they have lived or a plain claim, never the creator's story or an announcement (universal viewer rule).
 8. **No abstract-only opening.** A gradient, tunnel, starfield or fog with nothing happening in it is the most common flop frame. Atmosphere is fine once a subject acts inside it.
 
+**Guess test (after the 8 checks).** Show only the first line and frame to someone or some model that has not seen the plan, and ask what it is about. Half a guess is right. No guess: add one piece of context. Certain: hold something back. A number in a hook must be real and ours.
+
 Report it like this:
 
 ```
@@ -51,6 +53,8 @@ For each reel, write three openings that pull different levers, not one line rew
 - **Contrast pair:** two states set against each other in the first line, the viewer placed between them ("Comfort or discipline. One of them is choosing for you."). Seen in 4 outliers across 3 channels in the Dec 19, 2026 niche scan (`docs/research/niche-outlier-scan-2026-12-19/`).
 - **Count up front:** when the argument has parts, the first line names how many and when they are needed ("On your worst day, remember these three things."). The count must be the real number of beats in the reel. Seen in 3 outliers across 3 channels in the same scan.
 - **Strike:** open on a physical hit already landing: a hammer on a glowing billet, a match flaring, a stick on a wet snare (free, coded: `cpp-3d-styles` #7, #78, #571).
+
+- **Danger seen first:** the viewer sees what the figure has not (the rope fraying behind him). The strike still opens the reel; the danger holds the valley after it (`viewer_knows_first`, rule 39).
 
 For each: the frame at 0, 0.5, 1.5 and 3 s, the caption line, the 8 checks. Pick one and say which check it wins on. The other strongest one becomes Trial B.
 
@@ -118,6 +122,7 @@ Rule 35 step 5 starts here: before tearing anything down, pick what to tear down
 
    It writes `peers.outliers.csv` with each row's ratio to its channel median and its percentile in the sheet.
 3. **Tear down each outlier with section 5**, and add one line the reel called out: **where viewers leave**. For our own reels, read it off the retention graph (YouTube Studio, Instagram insights); for a peer, name the second where the energy dips. Then name the **template underneath**: the structure that would still work with a different subject.
+   **Read them side by side, 5 or 6 at once, most from outside our niche but watched by the same kind of person.** One hit has some parts that mattered and some that were luck; only a row of them shows which parts they share. For each, note the topic, the angle, who it was made for, the title and cover, and the opening. (Pierre François, X, Dec 22, 2026.)
 4. **Keep only what repeats.** A move that shows up in three or more outliers becomes a candidate rule (DIRECTION.md / LESSONS file, per the owner's standing ask). A move seen once is a note in the reel's research, not a rule.
 5. **Feed the hooks to section 7.** The outliers' opening lines, with their real view counts, are the CSV `mine_hooks.py` wants.
 
@@ -156,3 +161,14 @@ The written half of the polish check. `npm run copy:lint` reads every draft post
 Finish this sentence for the post: *someone sends this to ___ because ___.* Name a person, not an audience ("his brother who quit the gym in March", not "people who need motivation"). If it can't be finished, the post is only quotable; rewrite the opening line or the caption's first line until it can. Shares and sends weigh far more than likes on X, Instagram and TikTok (GROWTH_PLAYBOOK "Made to be sent"). Same voice rules as section 9: the viewer's moment, never the creator's story.
 
 Source: Max Levoshin's X Article (Dec 2026), see `docs/X_PLAYBOOK.md`.
+
+## 12. Iceberg cut (every script, before it goes to Gemini)
+
+If the picture already says it, the voice doesn't. From DIRECTION.md rule 39, point 9.
+
+1. Put each spoken line beside its shot's `visual`.
+2. Mark every line that only describes the shot, and every line that explains what the viewer should feel or learn.
+3. Cut it, or replace it with what the picture can't show: the thought, the cost, the time that passed.
+4. Read what is left to someone who has never seen the series. If they can't follow it, put back the plainest line. Rule 38 (cold viewer) wins over a clever gap.
+
+e.g. over a man laying planks across a chasm: "He builds the bridge one plank at a time" repeats the shot. "Nobody is waiting on the other side" doesn't.

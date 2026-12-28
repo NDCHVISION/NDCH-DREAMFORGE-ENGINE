@@ -33,6 +33,7 @@
 //                the frame (glass and him excluded, both faces of every surface counted) may not have 40% or more hit within
 //                0.4 m, nor 80% within 1.0 m (a frame filled by a door leaf); and in a shot aimed at him, a wall or door may not hide both his head and hips for 0.5 s or more.
 //                (002's first render entered the stair with the frame filled by the open door leaf: a blank pale frame)
+//   Q13 himself  his arms never go through his own chest, and the camera never goes through him
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
@@ -209,6 +210,21 @@ if (!res.noQC) through = await pg.evaluate(() => { const QC = window.QC, T = QC.
     prev = now; prevT = t; }
   for (const [m, sd] of mats) m.side = sd;
   return out; });
+// Q13 himself: his forearms and hands never go through his own chest, and the camera never goes through him (002, Dec 23:
+// Gemini saw both in a render that had passed Q1 to Q12). Chest = the line from Spine to Spine2, 7 cm thick, 12 times a second.
+let self = [];
+if (!res.noQC) self = await pg.evaluate(() => { const QC = window.QC, out = [], Vec3 = QC.hero.position.constructor, B = {};
+  QC.hero.traverse((o) => { if (o.isBone) B[o.name.replace(/^mixamorig:?/, '')] ||= o; });
+  const at = (n) => B[n].getWorldPosition(new Vec3());
+  if (!['Spine', 'Spine2', 'Hips', 'Head', 'LeftForeArm', 'LeftHand', 'RightForeArm', 'RightHand'].every((n) => B[n])) return [];
+  const toSeg = (p, a, c) => { const ac = c.clone().sub(a), k = Math.max(0, Math.min(1, p.clone().sub(a).dot(ac) / ac.lengthSq())); return p.distanceTo(a.clone().add(ac.multiplyScalar(k))); };
+  let lastArm = -9, lastCam = -9;
+  for (let t = QC.start; t < QC.end; t += 1 / 12) { if (QC.frame) QC.frame(t); else QC.pose(t); QC.hero.updateMatrixWorld(true); const a = at('Spine'), c = at('Spine2');
+    for (const s of ['Left', 'Right']) { const e = at(s + 'ForeArm'), h = at(s + 'Hand'); let m = 9; for (let k = 0; k <= 8; k++) m = Math.min(m, toSeg(e.clone().lerp(h, k / 8), a, c));
+      if (m < 0.07) { if (t - lastArm > 1) out.push(`${t.toFixed(2)}s his ${s.toLowerCase()} arm goes through his own chest`); lastArm = t; } }
+    if (QC.frame) { const cp = QC.cam().position, d = Math.min(toSeg(cp, at('Hips'), c), cp.distanceTo(at('Head')));
+      if (d < 0.3) { if (t - lastCam > 1) out.push(`${t.toFixed(2)}s the camera goes through him (${d.toFixed(2)} m)`); lastCam = t; } } }
+  return out; });
 await b.close();
 const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q1: errors,
@@ -223,6 +239,7 @@ const checks = res.noQC ? { Q1: ['scene exposes no window.QC'] } : {
   Q10: exposure.slice(0, 20),
   Q11: lens.slice(0, 20),
   Q12: through.slice(0, 30),
+  Q13: self.slice(0, 20),
 };
 const pass = Object.values(checks).every((v) => v.length === 0);
 // Q7 detail for fixing: each solid he enters, with the time spans

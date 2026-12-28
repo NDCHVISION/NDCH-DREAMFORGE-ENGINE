@@ -1,0 +1,14 @@
+{
+  "note": "ChatGPT NDCH _IMAGE_AESTHETIC (chat 'Crow Image Score'), Dec 23 2026 overnight. Score = ChatGPT's strict self-grade; check = Claude's full-size check.",
+  "lock_cast": {"score": 9.2, "check": "crows, fig tree on island, two crocodiles (older scarred)"},
+  "01_the_famine": {"score": 9.2, "check": "cracked land, tree out of reach, crows"},
+  "02_the_feathers": {"score": 9.4, "version": "V2", "fix": "V1 twelve eyes", "check": "crows press feathers onto his back"},
+  "03_the_tree": {"score": 9.4, "check": "legs over every fig, crows with nothing"},
+  "04_the_dark": {"score": 9.4, "check": "crow plucks feather back, others fly off"},
+  "05_the_fall": {"score": 9.4, "check": "falling toward waiting crocodiles"},
+  "06_the_lie": {"score": 9.5, "check": "weeping on the stone, ring closing in"},
+  "07_the_soup": {"score": 9.2, "check": "scarred crocodile, mud leaking from the hole"},
+  "08_the_den": {"score": 9.4, "check": "awake in the ring of sleepers"},
+  "09_the_ride": {"score": 9.5, "check": "on a crocodile's back toward the reeds"},
+  "10_the_wait": {"score": 9.6, "check": "one crocodile, eyes above still water"}
+}

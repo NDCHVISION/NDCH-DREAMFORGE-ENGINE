@@ -111,14 +111,18 @@ Next: the reel build (02 and 04 as code depth moves, sound bed from the Suno lib
 
 Still to do: owner review, cover (MOTICLIPS cover chat, with the NDCH logo uploaded by the owner), post kit, scheduling for Sat Jan 2, 11:00 AM CT.
 
-## Reel v3 (Dec 22, 2026), MOTICLIPS 002
+## Reel v4 (Dec 22, 2026), MOTICLIPS 002
 
-`render/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_002_9x16_v3.mp4`: 1080x1920, 30 fps, 19.6 s, H.264 16.5 Mbps, -13.9 LUFS, -1.5 dBTP. Release gate: every check passes.
+`render/Where_You_Broke_Is_Where_The_Gold_Goes_NDCH_Moticlips_002_9x16_v4.mp4`: 1080x1920, 30 fps, 19.6 s, H.264 16.5 Mbps, -13.9 LUFS, -1.5 dBTP. Release gate: every check passes.
 
 Changes from v1: first line on frame one (was 0.7 s); the walk is one bar shorter so the reel ends on the last line (v1 ran about 1.5 s past it, after a 3 s silence); the MEND line sits below the mask, not across its brow; the card carries 002.
 
-- [x] Reel v3, release gate, carousel slides with lines, post kits 018 and 015
+- [x] Reel v4, release gate, carousel slides with lines, post kits 018 and 015
 - [x] Gemini review (rule 36), Dec 22: v2 6.5, v3 6.5 (its remaining notes need new footage: pour along the seam, open on the impact, a livelier middle). Fixed in v3: the staff slid up through a closed fist in 05 (the shot now starts at 1.9 s of the clip, where his grip holds); the shard, gold and footstep sounds were missing from the mix (the files were never there and the script skipped them silently; `audio.py` now makes them); a steady push on 03
 - [x] Cover (Dec 22)
 - [ ] Owner approval
 - [ ] Schedule: reel Sat Dec 26, 11:00 AM CT (YouTube Sun Dec 27, REALMS 001 cut3m holds Dec 26); carousel Tue Jan 5, 7:00 AM CT
+
+### v4: the pour
+
+In v3 the powder fell on one spot for ever, the crack never filled, and part of it was gold before the pour got there. `build/pour.py` rebuilds shot 03 on the still `slides/03_the_seam_v4.png`: the finger taps the tube on the beat, powder falls in puffs, and the gold runs down the crack and fills it while the camera falls back. The clip `clip_03_seam_take1` is no longer used.

@@ -15,13 +15,15 @@ import json, numpy as np, soundfile as sf, librosa
 
 SR = 48000
 tl = json.load(open('timeline.json'))
-N = int(tl['total'] * SR)
+N0 = int(tl['total'] * SR)
+N = N0 + int(0.8 * SR)
 rng = np.random.default_rng(7)
 
 
 def place(buf, x, t, gain=1.0):
     i = int(t * SR)
     if i >= len(buf): return
+    if i < 0: x = x[-i:]; i = 0                    # v2.4: a sound that starts before the story starts is clipped, not lost
     x = x[:len(buf) - i]
     buf[i:i + len(x)] += x * gain
 
@@ -49,14 +51,16 @@ vo = np.zeros((N, 2), np.float32); duck = np.zeros(N, np.float32)
 for f, at, (a, b) in zip(tl['vo'], tl['vo_at'], tl['speech']):
     if at is None: continue
     y, _ = librosa.load(f, sr=SR, mono=True)
-    if f == tl['vo'][-1]:
-        # v4: X's question ('Who caught you when you fell?') is held back and spoken over the end card
+    if False and f == tl['vo'][-1]:
+        # (v2.4: off) v4: X's question ('Who caught you when you fell?') is held back and spoken over the end card
         k = int(4.2 * SR); q = y[k:].copy(); y = y[:k].copy()
         y[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR)); q[:int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))
         qat = tl['end_card'] + 0.9 - (4.427 - 4.2)
         place(vo, np.stack([q, q], 1), qat)
         duck[int((qat + 0.1) * SR):int((qat + 2.1) * SR)] = 1
         b = 4.016
+    if at < 0:                                    # v2.4: line I starts under the cold open (placed after the cold open is joined)
+        early = (np.stack([y, y], 1), at); duck[:int((at + b + 0.25) * SR)] = 1; continue
     place(vo, np.stack([y, y], 1), at)
     i0, i1 = int((at + a - 0.12) * SR), int((at + b + 0.25) * SR)
     duck[max(0, i0):i1] = 1
@@ -111,6 +115,11 @@ S, D = tl['starts'], tl['durs']
 for i in range(1, len(S)):
     place(fx, thump(), S[i], 0.42)
 place(fx, thump(40, 1.2), tl['end_card'], 0.55)
+# v2.5: the four action peaks land on a sunk bed: fish strike (III), blade cut (VI), falcon (VII), the fall (VIII)
+for i_ in (2, 5, 6, 7):
+    a_ = int((S[i_] - 0.6) * SR); b_ = int(S[i_] * SR)
+    if a_ > 0: bed[a_:b_] *= np.linspace(1, 10 ** (-14 / 20), b_ - a_)[:, None]
+    place(fx, thump(34, 1.3), S[i_], 0.7)
 beat = tl['beat']
 def lt(i, frac):
     a0, a1 = tl['speech'][i]; return tl['vo_at'][i] + a0 + (a1 - a0) * frac
@@ -151,7 +160,30 @@ for k, f in enumerate([1174.7, 1396.9, 1864.7]):
     place(fx, tick(f, 1.6), S[9] + 0.2 + k * 0.14, 0.03)
 place(fx, noise_band(2.5, 200, 6000, 0.6, 0.9), tl['end_card'] - 0.3, 0.05)
 
+VALLEY = [1, 9]
+venv = np.ones(N, np.float32)
+for i in VALLEY:
+    a = int(S[i] * SR); b = min(N, int((S[i] + D[i]) * SR)); venv[a:b] = 10 ** (-5 / 20)
+venv = np.convolve(venv, np.ones(int(0.4 * SR)) / int(0.4 * SR), mode='same')
+bed *= venv[:, None]
+DRONE = [0.5, 0.35, 1.0, 0.8, 0.9, 0.7, 1.0, 0.9, 0.5, 0.45]
+lvl = np.zeros(N, np.float32)
+for i in range(len(S)):
+    a = int(S[i] * SR); b = min(N, int((S[i] + D[i]) * SR)); lvl[a:b] = DRONE[i]
+lvl[int((S[-1] + D[-1]) * SR):] = DRONE[-1]
+lvl = np.convolve(lvl, np.ones(int(0.6 * SR)) / int(0.6 * SR), mode='same')
+tt = np.arange(N) / SR
+dr = (np.sin(2 * np.pi * 58.27 * tt) * 0.7 + np.sin(2 * np.pi * 29.135 * tt) * 0.5 + np.sin(2 * np.pi * 87.31 * tt) * 0.18)
+dr *= 0.85 + 0.15 * np.sin(2 * np.pi * 0.31 * tt)
+drone = (dr * lvl * 0.10).astype(np.float32)
+fx += np.stack([drone, drone], 1)
+for c in tl.get('subcuts', []):
+    place(fx, thump(52, 0.45), c, 0.26)
 mix = bed + vo + fx
+tail = mix[N0:].copy(); tail *= np.linspace(1, 0, len(tail))[:, None] ** 2
+mix = mix[:N0]; mix[:len(tail)] += tail
+fo = int(0.5 * SR); mix[-fo:] *= np.linspace(1, 0.35, fo)[:, None]       # the last note leans out, the wrapped tail carries it into frame one
+mix[:int(0.03 * SR)] *= np.linspace(0.6, 1, int(0.03 * SR))[:, None]
 # the cold open (render.py COLD = 1.4 s): the fish breaks the water at full speed and the jaws shut on a deep gulp, then the story
 COLD = 1.4
 c = np.zeros((int(COLD * SR), 2), np.float32)
@@ -161,6 +193,7 @@ place(c, thump(36, 0.9), 0.0, 0.5)
 place(c, thump(30, 1.4), 1.12, 0.95)
 place(c, noise_band(0.3, 60, 500, 0.004, 0.09), 1.10, 0.3)
 mix = np.concatenate([c, mix])
+if 'early' in globals(): place(mix, early[0], COLD + early[1])     # the opening line rides the cold open (VO stem gain matches the story's)
 mix /= max(1.0, abs(mix).max() / 0.95)
 sf.write('audio_raw.wav', mix.astype(np.float32), SR, subtype='FLOAT')
 print(f'audio_raw.wav {N / SR:.2f} s, join {tl["join_at"]:.2f} s -> take {join_to:.2f} s')

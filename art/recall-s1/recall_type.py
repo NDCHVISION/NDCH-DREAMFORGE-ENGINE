@@ -1,0 +1,118 @@
+"""THE RECALL reel template v2: type in frame space (header, NDCH mark under it, the line word by word with the
+narrator, name cards for a cold viewer). Shared by every season's render.py: call setup() once."""
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 1080, 1920
+ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
+SERIF = f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf'
+SERIF_B = f'{ASSETS}/fonts/CormorantGaramond-Bold.ttf'
+EMB = cv2.imread(f'{ASSETS}/brand/ndch_emblem_gold_rgba.png', cv2.IMREAD_UNCHANGED)
+YY = np.mgrid[0:H, 0:W][0].astype(np.float32)
+ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
+LINES = {}; tl = {}; S = []; SEASON = '1'; NFIRST = 0; NAMECARDS = {}
+
+
+def setup(lines, timeline, season, nfirst, namecards):
+    global LINES, tl, S, SEASON, NFIRST, NAMECARDS
+    LINES, tl, S, SEASON, NFIRST, NAMECARDS = lines, timeline, timeline['starts'], str(season), nfirst, namecards
+
+
+def ease(x):
+    x = min(max(x, 0.0), 1.0)
+    return x * x * (3 - 2 * x)
+
+
+LINE_Y, LINE_PX, LEFT = 1270, 60, 64      # v2.1: raised out of the platforms' caption zone, larger
+_tcache = {}
+
+
+def _word_masks(i):
+    """each word of slide i's line as its own mask, plus the header and the wordmark"""
+    if i in _tcache: return _tcache[i]
+    px = LINE_PX
+    _d = ImageDraw.Draw(Image.new('L', (8, 8)))
+    while px > 40 and max(_d.textlength(ln, font=ImageFont.truetype(SERIF, px)) for ln in LINES[str(i + 1)]) > W - 2 * LEFT:
+        px -= 2                                                   # a line too wide is set smaller, never off the edge
+    f_line = ImageFont.truetype(SERIF, px); f_hdr = ImageFont.truetype(SERIF_B, 36); f_mk = ImageFont.truetype(SERIF_B, 32)
+    words = []
+    y = LINE_Y
+    for ln in LINES[str(i + 1)]:
+        x = LEFT
+        im0 = Image.new('L', (W, H)); dr0 = ImageDraw.Draw(im0)
+        for wd in ln.split(' '):
+            im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
+            dr.text((x, y), wd, font=f_line, fill=255)
+            words.append(np.array(im, np.float32) / 255)
+            x += dr0.textlength(wd + ' ', font=f_line)
+        y += int(px * 1.16)
+    hdr = f'THE RECALL  ·  SEASON {SEASON}' if i == 0 else f'THE RECALL  ·  {ROMAN[i]}'
+    im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
+    ws = [dr.textlength(c, font=f_hdr) for c in hdr]; tw = sum(ws) + 9 * (len(hdr) - 1); x = (W - tw) / 2
+    for c, w_ in zip(hdr, ws): dr.text((x, 250), c, font=f_hdr, fill=255); x += w_ + 9
+    hm = np.array(im, np.float32) / 255
+    im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
+    ws = [dr.textlength(c, font=f_mk) for c in 'NDCH']; tw = sum(ws) + 18; x = 900 - tw
+    x = (W - tw) / 2 + 22
+    for c, w_ in zip('NDCH', ws): dr.text((x, 302), c, font=f_mk, fill=255); x += w_ + 6
+    mk = np.array(im, np.float32) / 255
+    e = cv2.resize(EMB, (int(34 * EMB.shape[1] / EMB.shape[0]), 34), interpolation=cv2.INTER_AREA)
+    ex, ey = int((W - tw) / 2 - e.shape[1] + 12), 305
+    em = np.zeros((H, W, 4), np.float32); em[ey:ey + e.shape[0], ex:ex + e.shape[1]] = e
+    shadow_src = np.clip(sum(words) + hm + mk, 0, 1)
+    sh = cv2.GaussianBlur(shadow_src, (0, 0), 7)
+    _tcache[i] = (words, hm, mk, em, sh, [len(ln.split(' ')) for ln in LINES[str(i + 1)]])
+    return _tcache[i]
+
+
+def type_layer(img, i, t, fade=1.0):
+    words, hm, mk, em, sh, _ = _word_masks(i)
+    a0, a1 = tl['speech'][i]; at = tl['vo_at'][i]
+    s0, s1 = at + a0, at + a1
+    text = ' '.join(LINES[str(i + 1)]).split(' ')
+    lens = np.cumsum([len(w) + 1 for w in text]); lens = lens / lens[-1]
+    # the dark under the line, so it reads over any art
+    g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.62 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
+    img = img * (1 - g[..., None])
+    hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
+    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])      # v2.2: the header always sits on dark
+    vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
+    for k, m in enumerate(words):
+        wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
+        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
+        if a <= 0: continue
+        vis = np.maximum(vis, m * a)
+    shk = sh * max(vis.max(), hk * 0.5)
+    img = img * (1 - 0.75 * shk[..., None])
+    img = img * (1 - vis[..., None]) + vis[..., None] * np.array([214, 230, 238], np.float32)
+    gold = np.array([98, 172, 214], np.float32)
+    hv = hm * hk; img = img * (1 - hv[..., None]) + hv[..., None] * gold
+    mv = mk * hk; img = img * (1 - mv[..., None]) + mv[..., None] * gold
+    ea = em[..., 3:4] / 255 * hk
+    img = img * (1 - ea) + em[..., :3] * ea
+    if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
+        nm, k1 = _namecard(i)
+        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
+        if a > 0:
+            img = img * (1 - 0.6 * k1[..., None] * a)
+            img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
+    return img
+
+
+_nc = {}
+
+
+def _namecard(i):
+    if i not in _nc:
+        big, small = NAMECARDS[i]
+        im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
+        f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 40)
+        y1 = 1080                                                  # v2.2: above the line, out of the platforms' UI zone
+        ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
+        for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
+        tw2 = dr.textlength(small, font=f2); dr.text(((W - tw2) / 2, y1 + 64), small, font=f2, fill=255)
+        nm = np.array(im, np.float32) / 255
+        _nc[i] = (nm, cv2.GaussianBlur(nm, (0, 0), 9) * 1.6)
+    return _nc[i]
+
+

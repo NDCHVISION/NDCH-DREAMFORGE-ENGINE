@@ -1,0 +1,14 @@
+{
+  "note": "ChatGPT NDCH _IMAGE_AESTHETIC (chat 'Generate creature lineup image'), Dec 23 2026 overnight. Score = ChatGPT's strict self-grade; check = Claude's full-size check.",
+  "lock_cast": {"score": 9.2, "check": "python, leopard, hornets, fairy with reversed feet, gum doll"},
+  "01_the_box": {"score": 9.5, "version": "V3", "fix": "V1 six legs; V2 Nyame read as a meditating Buddha statue; V3 Akan gold mask, kente bands, stool-throne", "check": "8 legs, Akan look"},
+  "02_the_price": {"score": 9.6, "version": "V2", "fix": "mask matched to I; fairy feet reversed", "check": "four fingers, four visions"},
+  "03_the_bet": {"score": 9.4, "check": "python along the branch, Anansi measuring"},
+  "04_the_knot": {"score": 9.4, "version": "V2", "fix": "V1 legs unclear", "check": "8 legs, head-to-tail binding"},
+  "05_the_pit": {"score": 9.5, "check": "leopard in pit, Anansi on rim"},
+  "06_the_rope": {"score": 9.5, "check": "leopard climbs out bound"},
+  "07_the_rain": {"score": 9.5, "check": "water on nest, hornets into calabash"},
+  "08_the_doll": {"score": 9.5, "check": "fairy's hand stuck to doll, Anansi above"},
+  "09_the_climb": {"score": 9.4, "check": "all four captures hang below Anansi"},
+  "10_the_stories": {"score": 9.6, "check": "box open, stories stream to earth; Nyame's near hand shows three fingers (minor, accepted)"}
+}

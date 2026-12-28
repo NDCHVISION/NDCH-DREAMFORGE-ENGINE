@@ -193,6 +193,9 @@ fails is never released:
 A **stall** or **hold** failure confined to one stretch of 6 s or less is fixed by the agent with a pickup
 (rule 41) before anyone reaches for a waiver or a full regeneration.
 
+A pass belongs to one file: the report carries the video's sha256. Before posting, run
+`npm run release:gate -- <video> --verify <report.json>`; a re-encode or trim after the gate fails it.
+
 A failed check ships only with a reason in the seed's `release_gate_waiver` ({ "<check>": "<why>" },
 a sentence). The limits are locked by `release-gate.test.ts`: tighten them on purpose once reels pass
 cleanly, never loosen them to get one reel out. Gemini findings that recur across reels become new
@@ -240,6 +243,17 @@ its plan. Enforced in `lib/story-shapes.ts`, checked by `scripts/express-build.t
    The back-reading of 023 to 036 found 10 of 14 were man_in_hole, so 037 may not be one.
 5. **Start in the viewer's life, end above the hook.** Dark-ending shapes give `dark_end_reason`.
 
+Added 2026-12-23, binding from engine 044 (posted 038):
+
+6. **Name the obstacle.** `obstacle` says what stands between the figure and what they want. It has to be
+   something the camera can see.
+7. **Turn once, in one instant.** `turn_moment` names the segment and the moment something changes. The other
+   shots exist to set it up or pay it off. It is the viewer's kind of moment, never the creator's story.
+8. **Let the viewer know first (optional).** `viewer_knows_first` shows a danger before the figure meets it, to
+   hold a valley. Use it when the story has a danger, never as a formula.
+9. **Cut what the picture already says.** Before the script goes to Gemini, run the iceberg cut
+   (`.claude/skills/hook-lab/` section 12). Rule 38 still wins: a cold viewer must be able to follow.
+
 Run `npm run story:shapes` to see every reel's shape and which shapes are open next.
 
 ## Rule 40: a second check on everything that ships
@@ -282,10 +296,16 @@ enforced by `scripts/express-build.ts` before any clip is made. Method: `docs/PL
 
 1. **Concept first.** The written plan goes to Gemini before stills: hook, shots, timing, story, picture risks.
 2. **Board second.** The approved stills, timed as an animatic, go to Gemini before clips.
+   Before it goes, the seed names `viewer.feel` (the one thing a stranger should feel), `viewer.want` (what the
+   figure on screen wants) and `viewer.stake` (what they lose if they fail). Gemini also runs the **guess test**: from
+   the first line and frame alone, a stranger should half-guess where it is going. No guess is too vague; certain
+   gives it away.
 3. **9 or better, no open blocker, 3 rounds at most** at each stage. After round 3 the owner decides.
 4. **Build around the notes, inside the house rules.** Triage every note: used, or rejected with the hub rule that
    overrides it. Hub rules and the owner's idea win over Gemini.
-5. **The finished file is still reviewed** (rules 36 and 37). A 9 on the plan is a better start, not a 9 on the reel.
+5. **A pass belongs to one version of the plan.** `review:plan` prints the plan's fingerprint (`plan_sha256`); the
+   build stops if the plan changed after it passed. Review it again, or say what changed in `changed_since`.
+6. **The finished file is still reviewed** (rules 36 and 37). A 9 on the plan is a better start, not a 9 on the reel.
 
 ## Rule 43: direct the cut, and never the same way twice in a row
 

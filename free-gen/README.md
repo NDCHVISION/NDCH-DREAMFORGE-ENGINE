@@ -12,6 +12,10 @@ Music beds and stills made on public Hugging Face Spaces, so trials and spec ads
 
 Both Stable Audio Spaces errored inside the Space on 2026-12-03 (RuntimeError / TypeError); ACE-Step is the working music engine for now.
 
+| `video-wan21` | multimodalart/wan2-1-fast (Wan 2.1 I2V) | Fallback for `video-wan` (runs automatically when that Space errors) | Apache-2.0: yes |
+| `video-ltx` | Lightricks/ltx-video-distilled | Second video fallback; up to 8 s | LTXV open weights: yes under $10M annual revenue |
+| `image-zimage` | Tongyi-MAI/Z-Image-Turbo | Stills, 9:16 up to 1152x2048, about 12 s an image; fallback after `image-flux-api` | Apache-2.0: yes |
+| `image-qwen` | Qwen/Qwen-Image | Stills with legible text in the image; last image fallback | Apache-2.0: yes |
 | `tts-chatterbox` | ResembleAI/Chatterbox | Narration in the voice of a short reference clip (`ref`, a repo path); one call per sentence, long passages break down | MIT: yes |
 
 Narration: run one job per sentence, then `python3 scripts/assemble-free-voice.py <seed> <takes_dir> reels/express/voice/<ID>` and point the seed's `voice.file` / `voice.timings` at the output; the render then skips ElevenLabs (first used on 037 MAYBE, Dec 2026).

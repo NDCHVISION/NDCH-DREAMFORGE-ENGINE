@@ -12,18 +12,30 @@
  * --spec    reads reel_id and `release_gate_waiver` ({ "<check>": "<reason>" }) from the render spec.
  * --strict  exit 1 when a check fails on a reel from RELEASE_GATE_FROM on. The Express workflow runs
  *           with it before the upload, so a failing reel is not released. Earlier reels only report.
+ *
+ *   tsx scripts/release-gate.ts <video.mp4> --verify <report.json>
+ *           Before posting: is this the exact file the gate checked, and did it pass? Exits 1 if not.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import {
   RELEASE_GATE_FROM, captionCopyCheck, gateApplies, holdCheck, hookTextCheck, measureCompositions, measureMotion, parseSrt,
-  captionSyncCheck, resolveWaivers, stallCheck, verdict, voiceGapCheck,
+  captionSyncCheck, resolveWaivers, stallCheck, verdict, verifyReport, voiceGapCheck,
 } from '../lib/release-gate.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
-const VALUE_OPTS = ['--srt', '--spec', '--reel-id', '--out', '--words'];
+const VALUE_OPTS = ['--srt', '--spec', '--reel-id', '--out', '--words', '--verify'];
 const video = args.find((a, i) => !a.startsWith('--') && !VALUE_OPTS.includes(args[i - 1]));
 const srtPath = opt('--srt');
+const fileSha = async (path: string) => { const h = createHash('sha256'); for await (const c of createReadStream(path)) h.update(c); return h.digest('hex'); };
+if (video && args.includes('--verify')) {
+  const report = opt('--verify');
+  if (!report) { console.error('release gate: --verify needs the report JSON'); process.exit(2); }
+  const problems = verifyReport(JSON.parse(readFileSync(report, 'utf8')), await fileSha(video));
+  console.log(problems.length ? `NOT CLEARED TO POST: ${problems.join('; ')}` : 'Cleared: this is the file the release gate passed.');
+  process.exit(problems.length ? 1 : 0);
+}
 if (!video || !srtPath) {
   console.error('Usage: tsx scripts/release-gate.ts <video.mp4> --srt <captions.srt> [--spec <spec.json>] [--reel-id <id>] [--out <report.json>] [--strict]');
   process.exit(2);
@@ -51,5 +63,5 @@ for (const r of v.results) {
   for (const p of r.problems) console.log(`      - ${p}`);
 }
 const out = opt('--out');
-if (out) writeFileSync(out, JSON.stringify({ reelId, video, status: v.status, results: v.results, checkedAt: new Date().toISOString() }, null, 2) + '\n');
+if (out) writeFileSync(out, JSON.stringify({ reelId, video, sha256: await fileSha(video), status: v.status, results: v.results, checkedAt: new Date().toISOString() }, null, 2) + '\n');
 process.exit(args.includes('--strict') && v.status === 'fail' ? 1 : 0);

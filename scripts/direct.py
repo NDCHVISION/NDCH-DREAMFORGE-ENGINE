@@ -85,12 +85,12 @@ def light(f, moves, t, grid):
                 if not 0 <= s < life:
                     continue
                 r = s * m.get("speed", 620); fade = min(1, s / .05) * (1 - s / life) ** 1.2
-                ring = np.maximum(ring, np.exp(-((d - r) / 16) ** 2) * fade)
+                ring = np.maximum(ring, np.exp(-((d - r) / m.get("width", 16)) ** 2) * fade)
                 g = np.maximum(g, np.exp(-np.clip(r - d, 0, None) / 700) / (1 + np.exp((d - r) / 38)) * fade)
             g, ring = (cv2.resize(q.astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)[..., None] for q in (g, ring))
             x = f.astype(np.float32); y = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)[..., None] / 255
             warm = np.float32(m.get("tint", [.80, 1.02, 1.22]))
-            f = np.clip(x * amb + x * warm * g * m.get("gain", 1.5) + ring * np.float32([79, 169, 198]) * (.18 + 2.4 * np.sqrt(y)), 0, 255).astype(np.uint8)
+            f = np.clip(x * amb + x * warm * g * m.get("gain", 1.5) + ring * m.get("line", 1.0) * np.float32([79, 169, 198]) * (.18 + 2.4 * np.sqrt(y)), 0, 255).astype(np.uint8)
     return f
 
 

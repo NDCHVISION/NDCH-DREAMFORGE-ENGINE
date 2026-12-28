@@ -79,6 +79,37 @@ Vonnegut's stories open on ordinary people with ordinary luck. For NDCH:
    visuals. Each visual shows its beat's fortune; the pacing map shows its energy.
 3. **The end card lands above the hook** on every non-dark shape. That gap is the payoff.
 
+## Inside the shape: obstacle, turn, danger, iceberg (engine 044 on)
+
+Owner asked 2026-12-23, after a reading list by @P2Pwriter (x.com/P2Pwriter/status/2135329761501344183). The
+shape says how fortune moves. These say why anyone stays for it. Only what the hub lacked was taken.
+
+```json
+"obstacle": "the wind takes every plank he lays",
+"turn_moment": { "segment": "pivot", "moment": "he stops looking back at the side he left" },
+"viewer_knows_first": { "danger": "the rope behind him is fraying", "shown_in": "build", "lands_in": "resolution" }
+```
+
+| Field | Idea | Test |
+| --- | --- | --- |
+| `obstacle` | Aaron Sorkin's intention and obstacle: somebody wants something, something is in the way | Mute the reel. Can you point at the obstacle? The want itself is `viewer.want` (rule 42) |
+| `turn_moment` | Matthew Dicks's five-second moment: a story is about one instant of change | Can you name the frame? In a hamlet reel it is the reframe beat |
+| `viewer_knows_first` (optional) | Hitchcock's bomb under the table: a bomb nobody saw is a surprise; one the viewer saw is suspense | The danger lands in a later segment than the one that shows it |
+| The iceberg cut (a script pass, not a field) | Hemingway: what is left out still carries weight | hook-lab section 12 |
+
+**Suspense and rule 35 work together.** The hook still opens on the strongest image. The danger belongs in the
+valley after it, where nothing else is holding the viewer.
+
+**Multi-part series only:** end a part by closing its question and opening the next (the One Thousand and One
+Nights cliffhanger). Never on a reel: a reel stands alone and loops.
+
+**Left out on purpose:** the hero's journey, Harmon's circle, Save the Cat, Freytag and Booker's seven plots. They
+are more plot maps on top of the shapes, and stacking maps makes reels alike.
+
+**Does it help?** Compare average percent watched on posted 038, 039 and 040 with 034 to 037
+(`posts/instagram/REEL_STATS.md`). Three reels are a hint, not proof. If the number has not moved, take the
+fields back out.
+
 ## Tuan Le's five steps, mapped to the hub
 
 The article's frame, paraphrased, and where each step already lives:

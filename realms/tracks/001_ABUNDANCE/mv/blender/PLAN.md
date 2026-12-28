@@ -1,0 +1,101 @@
+# REALMS 001 · ABUNDANCE: the Blender film (plan, Dec 27, 2026)
+
+Owner, Dec 27: "we produced the new 002 with blender, it's phenomenal, we should redo abundance as it would be phenomenal as well."
+Built the way the 002 Blender film was built (`realms/tracks/002_SOVEREIGN/mv/blender/`): CC0 Poly Haven scans and
+textures, Cycles on the cloud workspace's CPU, Mixamo moves on a sculpted keeper, haze, rain, bloom and grade in comp.
+No generation spend. Rule 42: reviewed by Gemini over three rounds (6.5, 8, 8.8; `reviews/REALMS_001_BLENDER/`); round 3 notes applied, so the owner decides.
+
+## The song and the slot
+- Same song and master as the released photoreal 001 (4:59, DreamForge binaural, -14 LUFS).
+- Release: a re-release beside the cut-paper and three.js versions (the owner keeps older versions up and compares).
+  Advised slot **Wed Jan 20, 7:00 AM CT**, after 003 (Jan 6) and 002B (Jan 13). Shorts follow the 002 pattern.
+
+## Story (unchanged from the photoreal cut, because it carries the lyric)
+Abundance is built, not handed over. Before dawn, in the rain, a man walks a valley track with a hand lantern to a dark,
+empty glasshouse. He forces the jammed door, lights it lamp by lamp, climbs to the dome gallery and rings the bell as
+the sun breaks through the glass. He sows the beds and the bare terraces, builds a new wing rib by rib and pane by pane
+while time compounds, and mends a pane a gust breaks. He keeps a night vigil at the great east doors while the buds
+open in the dark, and at "Open the door" he throws them open at sunrise onto the terraces he sowed, in full bloom. He
+sows the next row, and the film ends at dusk on the lantern flame in his hand. Nothing grows or builds itself.
+
+Shape: man in a hole, then rising (Vonnegut): dark, empty, wet, then built, lit, open. The low point is the empty aisle
+("what I lacked in the dark", 0:50); the turn is the sunrise at the gallery rail (1:13.9); the peak is the east doors at
+"Open the door" (3:36.85).
+
+## The cut (after three Gemini rounds: 6.5, 8, 8.8)
+
+Motivated cuts: cut on action and match cuts on the downbeats; glint wipes and sunrise flares only at the four big time
+jumps. No wide over 4 s except the reveal. His face is never held close; hands, boots and objects carry the close-ups.
+
+| # | Starts | What happens |
+| ---: | --- | --- |
+| 1 | 0:00 | Macro: a lantern flame gutters in driving rain, his gloved fist tightens on the handle; cut on the downbeat |
+| 2 | 0:02.5 | His boot slams into rim-lit mud; tilt up his back to the black glasshouse looming in the rain |
+| 3 | 0:07 | Low, fast tracking behind him up the track past bare, staked terraces |
+| 4 | 0:12 | The outer storm door is seized: he braces, strikes the latch with the heel of his hand, wrenches it (two angles) |
+| 5 | 0:20 | It gives; the door bangs shut behind him and the rain cuts to near silence (held 2 s); he lights a taper from the lantern |
+| 6 | 0:31 | On "unlatched" he lifts the inner latch; the door swings in onto the black hall |
+| 7 | 0:34 | Over his shoulder at the bench: seed envelopes, maps; the ledger slaps open (3 s top-down) |
+| 8 | 0:44 | He lights the first hanging lamp by hand; empty beds, dead stalks ("what I lacked in the dark") |
+| 9 | 0:50 | Tracking alongside as he lights lamp after lamp; grey dawn on the roof |
+| 10 | 1:01 | Low in the dome, orbiting up the spiral stair as he climbs two at a time |
+| 11 | 1:13.9 | Flare: behind him at the gallery rail the sun breaks the ridge; shafts flood the hall (the turn) |
+| 12 | 1:19 | He hauls the rope on "ring the bell"; dust falls through the light; birds burst outside (8 s, the only bell) |
+| 12b | 1:27 | Down the stair at a run; he takes his tools from the bench |
+| 13 | 1:37 | His hands break soil in the beds, press seed trays, water them ("I make my value") |
+| 14 | 1:45 | Outside he hoes and sows the bare terraces in rows |
+| 15 | 1:53 | North side: he drags iron ribs off a cart and bolts the first to its footing |
+| 16 | 2:00 | He sets ribs on the downbeats from a ladder, one per bar |
+| 17 | 2:10 | Time-lapse in three 5 s angles: his hands glazing; the wing roof closing as the sun arcs; seedlings climbing to waist-high green |
+| 18 | 2:27 | From the gallery: the hall green and budding, not in flower; green rows on the terraces |
+| 19 | 2:33 | Low among the stalks as he walks the aisle checking buds |
+| 20 | 2:39 | Three beats: wrench torque; the last bolt slammed home on "ring the bell"; he steps back and looks up at the finished wing |
+| 21 | 2:52 | A gust cracks a pane: four beats (crack, he climbs, forces in a fresh pane, seals one edge with a thumb pass) |
+| 22 | 3:08 | "Quiet now": behind him at the east doors as the light goes amber; he sets the lantern down and waits |
+| 23 | 3:19 | Outside looking in: night passes, stars wheel, the lantern holds; the buds open in the dark |
+| 24 | 3:27 | Side-on in the blue before sunrise, his hand on the door bar |
+| 25 | 3:35 | "Open the door": the doors burst open, sunrise floods in |
+| 26 | 3:42 | Flare: over his shoulder the terraces he sowed are in full sunflower bloom; the first light finds the hall in flower behind him; crane up |
+| 27 | 3:50 | Tracking him along a terrace path, hand brushing the heads |
+| 28 | 4:00 | Short crane out: glasshouse, wing and terraces together (4 s) |
+| 28b | 4:04 | He takes a fresh seed pouch from his coat |
+| 29 | 4:10 | Low through flower heads to the last bare row (6 s) |
+| 30 | 4:16 | Seed falls from his hand into a fresh furrow ("today I plant", 4:23) |
+| 31 | 4:32 | Dusk wide as the glasshouse lights gold, craning down as he walks into the lit doorway (silhouette wipe) |
+| 32 | 4:45 | Inside, push in to the lantern flame in his hand, steady and warm ("Abundance."); loops into shot 1's flame |
+
+Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the house method.
+
+## The world
+- **Glasshouse:** after the Palm House at Kew (1844 to 48): curved wrought-iron ribs every 2.4 m on granite footings, a
+  36 m hall, an 11 m central dome with a cupola, an iron spiral stair to a gallery ring, a glazed west gable and great
+  east double doors facing sunrise. Real glass with refraction and rain beads; painted iron with wear.
+- **Valley:** Poly Haven terrain and grass scans, hedgerow trees, a farm track, fallow brown fields turning green, then
+  his sunflower terraces (instanced, scan-based flower heads) at the reveal.
+- **Light:** photographed skies (pre-dawn rain, sunrise, noon, amber afternoon, starfield, dusk) graded per section; the sun
+  is a real sun lamp aimed down the hall at the reveal; volumetric haze for shafts through glass.
+- **Keeper:** the 002 Blender keeper (same body, wool coat with cloth sim, boots, lantern), so 001, 002 and later realms
+  share one man. Cap: off for 001 (it is morning work), or kept for continuity: decided by the look still.
+
+## Physics (each one hard-coded and checked before anything reaches the owner)
+- Feet grounded from the boot soles on track, floor, treads and gallery; climbing only on real treads (0.21 m rise).
+- Doors open only from his hand: the west door from his push, the east doors from both palms.
+- The bell rope runs from the wheel rim to his closed fists every frame; the bell's swing follows the rope.
+- The pane sits between his palms in front of him and is set into its bay; the barrow wheel rolls by distance walked.
+- No limb or camera passes through glass, iron, beds, bench, stair, rail or doors (traced every frame, as Q12 does).
+- No bars across him in frame. No flashing (the sunrise and bell glints ramp over at least 0.5 s).
+
+## Picture risks, named now
+- Rain and glass shimmer between rendered and in-between frames: fast shots render every frame (002's lesson).
+- 7,000 sunflowers on two CPU cores: instanced, with distance-based detail; the reveal is rendered every frame.
+- Dark pre-dawn shots too dark on a phone: a darkness check on every shot before assembly (rule 43.4).
+- The keeper's torso reads stiff up close: no close torso shots.
+
+## Cost and time
+Free. Cloud CPU render, about 3 days for a 5 minute film (002 took Dec 23 to 25). Uses weekly Claude usage.
+
+## Order
+1. Gemini reviews this plan (9 or better, no open blocker).
+2. Look stills of five key frames (rain track, dark aisle, gallery sunrise, east doors reveal, dusk return) to Gemini.
+3. Build, render, self-check (strips, flicker, freeze, physics trace), Gemini reviews the finished film (rule 36).
+4. Owner approves, then cuts, covers with the logo, uploads, scheduling on every platform including X.

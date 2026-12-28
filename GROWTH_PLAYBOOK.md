@@ -73,7 +73,7 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - **First link:** the newest film or FREQ track on ndchvision.com, not another platform.
 - **Pins:** the reel with the best average watch time, the newest FREQ, and the newest film.
 - **START HERE highlight:** three best reels and one line on what a follower gets.
-- **Facebook page:** name changed to "NDCH" (Dec 2026; Meta reviews name changes, and the name is then locked for 60 days).
+- **Facebook page:** change the name to "NDCH" (checked Dec 23, 2026: not done yet, the page still shows the old LLC name; Meta locks a name for 60 days). Current plan: `docs/FACEBOOK_SPRINT_2026-12-24.md`.
 - **No "LLC" anywhere public.** The Washington LLC was dissolved in Nov 2026, so NDCH currently has no registered entity. Use "NDCH" on every platform, post, cover and caption, and never "The Nkrumah Doctrine Cultural Holdings LLC", until a new entity is formed.
 
 ### Hashtags and keywords

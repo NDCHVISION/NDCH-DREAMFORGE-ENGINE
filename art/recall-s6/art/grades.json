@@ -1,0 +1,13 @@
+{
+  "note": "ChatGPT NDCH _IMAGE_AESTHETIC (chat 'Generate image and score', S2 Anansi lock + S3 sons lock attached), Dec 23 2026 overnight. Score = ChatGPT's strict self-grade; check = Claude's full-size check.",
+  "01_the_smoke": {"score": 9.4, "version": "V3", "fix": "V1 a hidden fourth leg; V2 legs floating; V3 dorsal view on the crest", "check": "two villages, two fires, 8 legs"},
+  "02_the_rope": {"score": 9.2, "check": "rope knotted at the waist, both ends trailing"},
+  "03_the_sons": {"score": 9.3, "version": "V2", "fix": "V1 six legs", "check": "sons walk away with the ends; rope meets Anansi at the front rather than the waist (minor, accepted)"},
+  "04_the_wait": {"score": 9.4, "check": "alone on the path, both fires far off"},
+  "05_the_east": {"score": 9.1, "check": "son hauls, drums, pot"},
+  "06_the_west": {"score": 9.1, "check": "mirror of V"},
+  "07_the_squeeze": {"score": 9.5, "check": "rope taut both ways, legs braced"},
+  "08_the_thread": {"score": 9.2, "check": "waist thin as thread"},
+  "09_the_empty_pots": {"score": 9.3, "check": "fires low, slack rope, sons walking back"},
+  "10_the_waist": {"score": 9.4, "version": "V2", "fix": "V1 ten legs", "check": "8 legs, narrow waist in profile"}
+}

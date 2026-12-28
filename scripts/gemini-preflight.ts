@@ -10,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { PREFLIGHT_MAX_ROUNDS, STAGES, buildPlanPrompt, type Stage } from '../lib/gemini-preflight.ts';
+import { PREFLIGHT_MAX_ROUNDS, STAGES, buildPlanPrompt, planSha256, viewerProblems, type Stage } from '../lib/gemini-preflight.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -25,6 +25,9 @@ if (!Number.isInteger(round) || round < 1 || round > PREFLIGHT_MAX_ROUNDS) die(`
 const prev = opt('--prev');
 if (prev && !existsSync(prev)) die(`previous report not found: ${prev}`);
 const seed = JSON.parse(readFileSync(path!, 'utf8'));
+
+const missing = viewerProblems(seed);
+if (missing.length) die(missing.join('; '));
 
 if (stage === 'board') {
   const n = /^NDCH_(\d+)/.exec(seed.reel_id)?.[1] ?? die('seed has no reel_id');
@@ -47,3 +50,4 @@ if (stage === 'board') {
   console.error(`animatic: ${out} (attach it in Gemini with the prompt below)`);
 }
 console.log(buildPlanPrompt(seed, stage, round, prev ? readFileSync(prev, 'utf8') : ''));
+console.error(`plan_sha256 for the ${stage} entry in gemini_preflight: ${planSha256(seed)}`);

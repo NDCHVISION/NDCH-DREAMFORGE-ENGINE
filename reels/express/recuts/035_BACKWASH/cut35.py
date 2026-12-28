@@ -1,6 +1,6 @@
 import cv2,numpy as np,subprocess,sys
 src='/home/claude/work/seq/035_BACKWASH_ndch_reel.mp4'
-G,C=np.load('gold.npy'),np.load('coll.npy')
+G,G1=np.load('gold.npy',mmap_mode='r'),np.load('gold1.npy',mmap_mode='r')
 # grade: learn source -> finished colour from the old collision shot, apply to the new takes
 def fit():
     P=cv2.VideoCapture('/home/claude/ndch-dreamforge-engine/reels/express/presets/NDCH_041_BACKWASH/clip03.mp4');c=cv2.VideoCapture(src);A=[];B=[]
@@ -18,6 +18,8 @@ def grade(j,n,gold=0):
     o=(f-MU)*GN+MB
     o=np.maximum(o,f*.62)
     if gold:o=o*.45+(f*np.float32([.80,.90,1.0]))*.55
+    if gold:   # sunlit spray, not fire: hold back the orange in the bright water
+        hot=np.clip((o[...,2:3]-o[...,0:1]-.10)/.30,0,1)*np.clip((o[...,2:3]-.35)/.35,0,1);lh=o.mean(-1,keepdims=True);o=o*(1-.52*hot)+(lh*np.float32([.90,1.01,1.035])*.90)*(.52*hot)
     l=o.mean(-1,keepdims=True);o=l+(o-l)*(1.0 if gold else .92);o=np.where(o>.8,.8+(o-.8)*.6,o)
     return np.clip(o*255*V+GR[n%6],0,255).astype(np.uint8)
 def zoom(f,z,cx,cy,bot=None):
@@ -34,11 +36,34 @@ def bollard(f):
 CAP=1286   # burned captions start below this row; punch-ins stay above it
 def new(n):
     t=n/30
-    if t<16.55:return zoom(grade(C[int(min(len(C)-1,2+(t-13.2)*36))],n),1.0+.05*(t-13.2),540,1000)
-    if t<18.60:return zoom(grade(G[int(min(len(G)-1,6+(t-16.55)*46))],n,1),1.0+.04*(t-16.55),540,900)
-    if t<20.70:return zoom(grade(G[int(min(len(G)-1,100+(t-18.6)*46))],n,1),1.75+.09*(t-18.6),470,760)
-    if t<22.10:return zoom(grade(C[int(min(len(C)-1,122+(t-20.7)*44))],n),1.0+.04*(t-20.7),540,1000)
-    return zoom(grade(C[int(min(len(C)-1,184+(t-22.1)*38))],n),1.6+.07*(t-22.1),540,960)
+    if 14.95<=t<16.55:return zoom(grade(G1[int(np.clip(296-(t-13.2)*30,0,296))],n,1),2.15+.10*(t-14.95),250,1120)   # tight on the water
+    if t<16.55:return zoom(grade(G1[int(np.clip(296-(t-13.2)*30,0,296))],n,1),1.0+.035*(t-13.2),600,900)      # the sea draws back
+    if t<18.60:return zoom(grade(G[int(min(len(G)-1,40+(t-16.55)*44))],n,1),1.0+.04*(t-16.55),540,900)          # the hit
+    if t<20.02:return zoom(grade(G[int(min(len(G)-1,130+(t-18.6)*44))],n,1),1.75+.09*(t-18.6),470,760)
+    if t<22.10:return zoom(grade(G1[int(min(296,92+(t-20.02)*48))],n,1),1.0+.05*(t-20.02),500,980)              # it falls and turns
+    return zoom(grade(G1[int(min(296,176+(t-22.1)*34))],n,1),1.72+.08*(t-22.1),330,1010)[:,::-1].copy()                        # the wash runs back
+# --- the last shot, clean, in the finished colour
+P5=[]
+_c=cv2.VideoCapture('/home/claude/ndch-dreamforge-engine/reels/express/presets/NDCH_041_BACKWASH/clip05.mp4')
+while 1:
+    k,f=_c.read()
+    if not k:break
+    P5.append(cv2.imencode('.jpg',f,[1,98])[1])
+p5=lambda i:cv2.resize(cv2.imdecode(P5[int(np.clip(i,0,len(P5)-1))],1),(1080,1920),interpolation=cv2.INTER_CUBIC)
+_c=cv2.VideoCapture(src);_c.set(1,1220);R0=_c.read()[1]      # 40.67: find where clip05 is
+_s=lambda x:cv2.resize(x,(135,240),interpolation=3).astype(np.float32)[80:220].mean(2)
+_r=_s(R0);_z=lambda a:(a-cv2.GaussianBlur(a,(0,0),6)).ravel();K0=int(np.argmax([np.corrcoef(_z(_s(p5(i))),_z(_r))[0,1] for i in range(len(P5))]));print('clip05 at 40.67 =',K0)
+_a=cv2.GaussianBlur(p5(K0),(0,0),3)[::6,::6].astype(np.float32)/255;_b=cv2.GaussianBlur(R0,(0,0),3)[::6,::6].astype(np.float32)/255
+_m=np.ones(_a.shape[:2],bool);_m[205:240]=False
+_q=np.linspace(0,1,256);LT=[np.interp(np.arange(256)/255,np.maximum.accumulate(np.quantile(_a[_m][:,k],_q))+_q*1e-5,np.quantile(_b[_m][:,k],_q)).astype(np.float32) for k in range(3)]
+_ap=lambda x:np.stack([np.interp(x[...,k],np.arange(256)/255,LT[k]) for k in range(3)],-1).astype(np.float32)
+_o=np.maximum(_ap(_a),.004)
+_g=cv2.GaussianBlur(_b.mean(2)*_m+1e-4,(0,0),14)/cv2.GaussianBlur(_o.mean(2)*_m+1e-4,(0,0),14);_g[~_m]=np.interp(np.where(~_m)[0],[204,240],[1,1])*_g[204][np.where(~_m)[1]]*(np.interp(np.where(~_m)[0],[204,240],[1,_g[241].mean()/max(_g[203].mean(),1e-3)]));_g=np.clip(_g,.02,1.3);GM=cv2.resize(cv2.GaussianBlur(_g.astype(np.float32),(0,0),5),(1080,1920))[...,None]
+def last(n):
+    t=n/30;i=K0+(t-40.667)*24*.8;j=int(min(i,len(P5)-2));u=min(1,max(0,i-j));f=cv2.addWeighted(p5(j),1-u,p5(j+1),u,0).astype(np.float32)/255
+    f=_ap(f)*GM;f=np.clip(f*255+GR[n%6]*.5,0,255).astype(np.uint8)
+    e=np.clip((t-43.75)/1.75,0,1)**2.2;z=1+.03*(t-41.9)+2.6*e;return zoom(f,z,540+4*e,960+(880-960)*min(1,e*2.2))
+YY,XX=np.mgrid[0:1920,0:1080].astype(np.float32)
 KN=np.float32([104,108,114,120,128,136,142,148,157]);TX=[770,776,786,868,901,933,930,914,900];BX=[772,778,786,864,897,928,924,912,900];TY=[1318,1318,1318,1330,1344,1342,1352,1370,1376];BY=[1385,1385,1390,1462,1510,1500,1552,1612,1640]
 def drip(n,f):
     tx,bx,ty,by=(float(np.interp(n,KN,v)) for v in(TX,BX,TY,BY));bx+=(bx-tx)*50/(by-ty);y0,y1=int(ty)-14,int(by)+50;x0=int(min(tx,bx)-46);x1=int(max(tx,bx)+46)
@@ -61,15 +86,30 @@ def old(n,f):
     if 39.0<=t<42.1:return zoom(f,1.95+.08*(t-39),540,860,CAP)
     return f
 if __name__=='__main__':
+    F0=cv2.VideoCapture(src).read()[1];kp=cv2.VideoCapture('keep35.mp4');vf=[]
+    kp.set(1,364)
+    for _ in range(36):vf.append(cv2.imencode('.jpg',kp.read()[1],[1,98])[1])
+    kp.set(1,0)
     only=[float(x) for x in sys.argv[1:]];c=cv2.VideoCapture(src);S=[];o=None
     if not only:o=subprocess.Popen('ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - -c:v libx264 -preset veryfast -crf 10 -pix_fmt yuv420p plate35.mp4'.split(),stdin=subprocess.PIPE)
     n=-1;want={int(round(t*30)) for t in only}
     while 1:
-        k,f=c.read();n+=1
-        if not k:break
+        k,f=c.read();n+=1;kk,kf=kp.read()
+        if not k or n>=1368:break
         if only and n not in want:continue
         a=np.clip((n-396)/14,0,1)*np.clip((774-n)/16,0,1)
-        if a<=0:f=old(n,f)
+        if n<158:   # the face: less shine, real grain
+            x=kf.astype(np.float32)/255;lx=x.max(2,keepdims=True);b=cv2.GaussianBlur(x,(0,0),9);sp=np.clip((lx-.52)/.30,0,1)*np.clip((x[...,2:3]-x[...,0:1])/.14,0,1)*np.exp(-((XX-560)/420)**4-((YY-800)/620)**4)[...,None]*min(1,n/10)
+            y=x*(1-.42*sp)+np.minimum(x,b)*.80*(.42*sp);ly=y.mean(2,keepdims=True);y=ly+(y-ly)*(1-.12*min(1,n/10));f=np.clip(y*255+GR[n%6]*.9*(.35+ly)*min(1,n/10),0,255).astype(np.uint8)
+        elif 206<=n<250:   # a hundred voices: in on the water
+            f=zoom(old(n,f),2.25+.03*(n-206)/30,330,900,CAP)
+        elif n<396 or 1077<=n<1257:f=kf
+        elif n>=1257:
+            f=last(n);u=np.clip((n/30-45.34)/.22,0,1)
+            if u>0:f=cv2.addWeighted(f,1-u,F0,u,0)
+        elif 1047<=n<1077:   # home: the wave comes in on him
+            i=(n-1047)*1.25;f=zoom(cv2.imdecode(vf[int(min(35,i))],1),1.62+.012*(n-1047),556,860,CAP)
+        elif a<=0:f=kf
         elif a>=1:f=new(n)
         else:f=cv2.addWeighted(new(n),float(a),old(n,f),float(1-a),0)
         if o:o.stdin.write(f.tobytes())

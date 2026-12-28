@@ -24,6 +24,8 @@ usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of j
 import json, math, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rigs
+pass  # v2.x: recall_type.py sits next to this file
+import recall_type as RT
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
@@ -34,6 +36,7 @@ ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
 tl = json.load(open('timeline.json'))
 S, D, TOTAL, ENDC = tl['starts'], tl['durs'], tl['total'], tl['end_card']
 NS = 10
+RT.setup(json.load(open('art/lines.json')), tl, 1, 7, {0: ('KWAKU ANANSI', 'the spider who owned every story')})
 GRID_T0 = 0.19   # the music's first beat in reel time
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 
@@ -142,6 +145,22 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0), par=None):
     y0 = y0a + (y0b - y0a) * e
     cx = PW / 2 + extra[0]
     cy = y0 + H / 2 + extra[1]
+    t_ = S[i] + tau * D[i]
+    k = sum(1 for c in SUBCUTS if S[i] - 1e-6 < c <= t_)           # v2 template: a new framing every few beats
+    if k:                                                           # v2.2: each re-frame is a fast eased push (0.28 s), not a jump
+        last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t_)
+        g = ease((t_ - last) / 0.28)
+        za_, pa_ = (1.0 + 0.13 * (k - 1), min(0.9, 0.3 * (k - 1)))   # v2.3: a step-in on each re-frame, never back out
+        zb_, pb_ = (1.0 + 0.13 * k, min(0.9, 0.3 * k))
+        za_, zb_ = min(za_, 1.42), min(zb_, 1.42)
+        zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
+        fx, fy = SPIDER[i][0] + SL, SPIDER[i][1] + ST
+        z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
+        if i in (1, 3):                                             # each re-frame of the climb lands with a jolt up
+            last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t_)
+            cy -= 24 * math.exp(-(t_ - last) / 0.12)
+    if i != 5: z *= 1 + 0.014 * beat_pulse(t_)
+    cx = min(max(cx, W / (2 * z)), PW - W / (2 * z)); cy = min(max(cy, H / (2 * z)), PH - H / (2 * z))
     if i == 6:                                             # STORM: shaken, then he holds and the frame steadies
         sh = 9 * max(0.0, 1 - max(0.0, tau - 0.45) / 0.3)
         t = tau * D[6]
@@ -157,6 +176,15 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0), par=None):
     if i == 7: src = web_layer(d, tau)
     lay = effects(d, i, tau, src)
     return cv2.remap(lay, sx.astype(np.float32), sy.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+
+
+SUBCUTS = tl.get('subcuts', [])
+SHOTS = [(1.40, 0.95), (1.12, 0.25)]
+
+
+def beat_pulse(t, decay=0.16):
+    ph = ((t - GRID_T0) % tl['beat'])
+    return math.exp(-ph / decay)
 
 
 # ------------------------------------------------------------------ per-slide life
@@ -268,7 +296,7 @@ def effects(d, i, tau, src):
     if i not in (1, 2, 3, 4):                         # rigged slides: their gold has moved
         out = out + (d['gold'] * 0.10 * swell)[..., None] * out
     # v7: the line lights up as the narrator reads it: a warm sweep runs across the words in step with the voice
-    if tl['vo_at'][i] is not None:
+    if False:
         a_, b_ = tl['speech'][i]; v0 = tl['vo_at'][i] + a_ - S[i]; v1 = tl['vo_at'][i] + b_ - S[i]
         if v0 - 0.2 < t < v1 + 0.6:
             tm = d.get('textmask')
@@ -455,10 +483,13 @@ _GOLD = np.array([0.42, 0.78, 1.0], np.float32)                 # BGR warm gold
 _grain = np.stack([cv2.GaussianBlur(g, (0, 0), 0.9) * 2.2 for g in np.random.default_rng(11).normal(0, 1, (8, H // 3, W // 3)).astype(np.float32)])
 
 
+_EDGE = (1 - np.clip((YY[:, :1] - 1500) / 260, 0, 1) ** 1.1 * 0.97)[..., None]     # v2.1: the plate's bottom edge sinks to black
+
+
 def lens(img, t):
     """halation round the gold, a thin anamorphic streak off the hottest gold points (never the white type),
     and fine grain that lives in the shadows. Deterministic in t, so the loop seam stays clean."""
-    x = np.clip(img, 0, 255)
+    x = np.clip(img, 0, 255) * _EDGE
     sm = cv2.resize(x, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     hsv = cv2.cvtColor(sm.astype(np.uint8), cv2.COLOR_BGR2HSV).astype(np.float32)
     v = hsv[..., 2] / 255.0; sat = hsv[..., 1] / 255.0
@@ -495,7 +526,27 @@ def _frame_at(P, t):
         img = join(P, i, img, 1 - left / h, out=True, t=t)
     if i > 0 and into < h:
         img = join(P, i - 1, img, into / h, out=False, t=t)
-    return img
+    if i == 0 and 0.2 < t < 2.6: img = glint(img, t)
+    tfade = ease((left - 0.05) / 0.25) if i + 1 < NS else 1.0
+    return RT.type_layer(img, i, t, fade=min(tfade, ease(into / 0.2) if i else 1.0))
+
+
+def glint(img, t):
+    """v2.2 hook: a spark of gold runs up the thread from his raised leg into the dark, the first thing that happens"""
+    g = ease((t - 0.2) / 2.2); yc = 700 - 760 * g
+    lum = img[:, 560:820].mean(2)
+    out = img.copy()
+    for k in range(9):                                  # the head and its fading trail
+        y = int(yc + k * 26)
+        if not 0 <= y < H: continue
+        x = 560 + int(np.argmax(lum[y]))
+        a = (1 - k / 9) ** 2 * math.sin(math.pi * min(1, (t - 0.2) / 2.3)) ** 0.5
+        r = 40 if k == 0 else 18
+        y0, y1, x0, x1 = max(0, y - r * 3), min(H, y + r * 3), max(0, x - r * 3), min(W, x + r * 3)
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        blob = np.exp(-((yy - y) ** 2 + (xx - x) ** 2) / (2 * r * r)).astype(np.float32) * a * (230 if k == 0 else 120)
+        out[y0:y1, x0:x1] += blob[..., None] * np.array([0.45, 0.8, 1.0], np.float32)
+    return out
 
 
 def slide_frame(P, i, tau, extra=(0.0, 0.0, 1.0)):
@@ -516,7 +567,12 @@ def vblur(img, px):
 
 def join(P, i, img, f, out, t):
     """i is the join's left slide; f 0..1 through this half of the join"""
-    if i in (0, 1, 3):         # a whip along the thread: up the climb (0, 1), down with the weight (3).
+    if i in (1, 3):            # v2.4: hard cut on the beat, the incoming frame lands with a small punch
+        if out: return img
+        z = 1 + 0.06 * (1 - ease(f))
+        M = cv2.getRotationMatrix2D((W / 2, H / 2), 0, z)
+        return cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
+    if i in (0,):              # a whip along the thread: up the climb (0, 1), down with the weight (3).
         up = i != 3            # the next slide is stacked above (up) or below (down) and the camera travels to it
         g = 0.5 * ease(f) if out else 0.5 + 0.5 * ease(f)          # 0..1 across the whole join
         a = img if out else slide_frame(P, i, 1.0)
@@ -529,7 +585,7 @@ def join(P, i, img, f, out, t):
         return vblur(fr, 70 * math.sin(math.pi * g))
     if i == 2:                 # a flash of gold off the scale
         k = (f if out else 1 - f) ** 2
-        return img + k * 110 * np.array([0.45, 0.8, 1.0], np.float32)
+        return img + k * 45 * np.array([0.45, 0.8, 1.0], np.float32)
     if i == 4:                 # a held breath: dip to black
         return img * (1 - ease(f) if out else ease(f))
     if i == 5:                 # the stillness shatters (handled as a full cross-join on the incoming side)
@@ -537,7 +593,7 @@ def join(P, i, img, f, out, t):
         return shatter(P, img, f)
     if i == 6:                 # the storm's spin winds down into the web
         ang = (8 * (f if out else -(1 - f)))
-        M = cv2.getRotationMatrix2D((W / 2, SPIDER[6][1] + ST - FY0), ang * ease(f if out else 1 - f) * 2.2, 1.0 + 0.04 * (f if out else 1 - f))
+        M = cv2.getRotationMatrix2D((W / 2, SPIDER[6][1] + ST - FY0), ang * ease(f if out else 1 - f) * 0.9, 1.0 + 0.04 * (f if out else 1 - f))
         r = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         k = f if out else 1 - f
         return r * (1 - 0.55 * k)
@@ -547,13 +603,13 @@ def join(P, i, img, f, out, t):
         M = cv2.getRotationMatrix2D(c, 0, z)
         img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
         k = (f if out else 1 - f) ** 2
-        return img + k * 90 * np.array([0.4, 0.75, 1.0], np.float32)
+        return img + k * 40 * np.array([0.4, 0.75, 1.0], np.float32)
     if i == 8:                 # through the door into the light
         k = (f if out else 1 - f)
         z = 1 + 0.08 * (ease(f) if out else 0)
         if out:
             M = cv2.getRotationMatrix2D((589, 702 + ST - FY0), 0, z); img = cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REFLECT)
-        return img + (k ** 2) * 150 * np.array([0.45, 0.8, 1.0], np.float32)
+        return img + (k ** 2) * 55 * np.array([0.45, 0.8, 1.0], np.float32)
     return img
 
 
@@ -589,6 +645,17 @@ def shatter(P, img_b, f):
 
 
 def end_frame(P, t):
+    tout = 1 - ease((t - (TOTAL - 0.95)) / 0.3)
+    last = RT.type_layer(slide_frame(P, NS - 1, 1.0 + (t - ENDC) / D[NS - 1]), NS - 1, t, fade=tout)
+    # v2.4: through the dark, never a double exposure: X sinks to black, frame one rises out of it
+    k = (t - (TOTAL - 0.8)) / 0.8
+    if k <= 0: return last
+    if k < 0.45: return last * (1 - 0.92 * ease(k / 0.45))
+    first = RT.type_layer(slide_frame(P, 0, 0.0), 0, 0.0)
+    return first * (0.08 + 0.92 * ease((k - 0.45) / 0.55))
+
+
+def end_frame_v9(P, t):
     f = (t - ENDC) / (TOTAL - ENDC)
     card = end_card(min(1.0, f / 0.62))
     # dawn floods in over the last of THE TURN, then the card; the last 0.7 s dissolves into the opening frame
@@ -599,7 +666,7 @@ def end_frame(P, t):
         return flood * (1 - k) + card * k + (1 - k) * 0
     back = (t - (TOTAL - 0.7)) / 0.7
     if back > 0:
-        first = slide_frame(P, 0, 0.0)
+        first = RT.type_layer(slide_frame(P, 0, 0.0), 0, 0.0)
         return card * (1 - ease(back)) + first * ease(back)
     return card
 

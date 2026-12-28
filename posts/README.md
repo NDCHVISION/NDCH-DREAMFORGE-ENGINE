@@ -28,13 +28,16 @@ npm run posts -- freq 001        # an NDCH FREQ track
 
 **Schedule as early as each platform allows (owner's rule, Dec 11, 2026; replaces "the night before" from Dec 7).** The moment a post is approved, set it in every platform scheduler whose window already reaches its date. Where the date is still past a window, the post goes in on the first day that window reaches it, with a real reminder set for that day; never leave a far-out post for the night before. Day-of posting still never happens. A slot that passes unscheduled moves to the next opening on the release calendar. Only the first comments wait for go-live.
 
+**Never forget X (owner's rule, Dec 22, 2026).** Every post, in every series, also goes on X (@ndch_vision), the same day and time as Instagram. Write `platforms.x` (`text`, 280 characters at most, and `first_reply`) and `schedule.x` when you write the kit. `POST_KIT.md` opens with "Don't forget X", a list of every upcoming post that still lacks it; a post isn't fully scheduled while it is on that list.
+
 Native windows (the scheduler's own date picker is the final word; check it, and update this table when it disagrees):
 
 | Platform | How far ahead | Notes |
 | --- | --- | --- |
 | YouTube Studio | no practical limit | upload as Private with a publish time |
 | Meta Business Suite (Instagram, Facebook) | about 29 days for reels; Instagram's own app allows longer (sources disagree: 30 to 75 days) | |
-| TikTok Studio (desktop web) | 10 days (some 2026 accounts report 30) | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
+| X (x.com composer, calendar icon) | took a date 10 days out on Dec 22, 2026; limit not checked | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
+| TikTok Studio (desktop web) | 10 days (seen on our account Dec 23, 2026: Jan 2 was the last open day). Check the avatar first: it can be signed in as NDCH Golden Studios | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
 
 ## House format
 

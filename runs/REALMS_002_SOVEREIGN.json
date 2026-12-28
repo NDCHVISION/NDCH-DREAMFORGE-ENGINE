@@ -1,0 +1,89 @@
+{
+  "slug": "REALMS_002_SOVEREIGN",
+  "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
+  "phase": "review",
+  "updated": "2026-12-28T01:45:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "The four uploads from the Dec 15 render were deleted from YouTube on Dec 23 with the owner's yes: xKn9mAs9j_Q, f7cdYb5gbj8, WUe9UfNgGZA, fX_UuhqZ9xk",
+      "proof": "YouTube Studio, NDCH channel, Dec 23"
+    },
+    {
+      "fact": "Gemini round 1 on the Dec 22 render: not passed",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "The fixed scene passes Q1 to Q13",
+      "proof": "freq/circuit/qc/realms_002.qc.json"
+    },
+    {
+      "fact": "Render of the fixed scene finished Dec 23, 4:57 PM CT: 7752 frames, 323.04 s; stills across the film show every fix",
+      "proof": "PC: REALMS_RELEASES/002_SOVEREIGN; SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "Gemini round 2 on the corrected three.js render (the one scheduled on YouTube): not passed, average 5.3 over eight clips",
+      "proof": "Gemini app, Dec 23 evening; main faults: stiff keeper, looped head turns, long holds, bar across his face near 4:02, continuity jump near 0:50"
+    },
+    {
+      "fact": "The film was rebuilt in Blender: 7752 frames, 323.0 s, 1080x1920, H.264 25 Mbps, -14.0 LUFS, peak -1.6 dBFS; no frozen frames, odd/even shimmer 1.7 % or less",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/blender/README.md; qa.py on the finished file, Dec 25"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Uploading the Dec 22 render (finished Dec 23, 12:14 AM CT)",
+      "why": "His arm goes through his chest at 2:34, the lantern vanishes at 1:16, the camera goes through him at 1:18"
+    },
+    {
+      "idea": "Sending Gemini clips of 1:48 or longer in the app",
+      "why": "It accepted them and never answered; 41 s clips work"
+    },
+    {
+      "idea": "Rendering Blender on the owner's PC",
+      "why": "16 GB with a shared-memory GPU: EEVEE and Cycles both ran it out of memory"
+    }
+  ],
+  "next": [
+    "Owner decided Dec 27: Gemini reviews the Blender film. Pass (9.0+, no blocker or major): it replaces the four uploads. No pass: the four go to Private before Dec 30, 7:00 AM CT",
+    "The Blender film (about 394 MB) is only in the chat that made it. It is not on the PC or on release realms-002; get it from the owner first",
+    "Gemini review of the Blender film (free app route, 41 s clips under 3.8 MB)",
+    "The four scheduled uploads are the three.js version that did not pass: replace them or set them private by Dec 29",
+    "If approved: new cuts (full, Short, cut3m, hook), covers with the logo, then Instagram, TikTok, Facebook and X",
+    "003: check for the see-through wall fault, then upload for Jan 6"
+  ],
+  "unverified": [
+    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
+    "The Blender film has not been watched with sound in real time by anyone; it was checked by frames, strips and measurements"
+  ],
+  "actions": [
+    {
+      "key": "youtube:full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/N0PiXpFIbBQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/YuZ4owoFwTo",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/o_2ruJJzOQ0",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
+      "by": "Claude",
+      "at": "2026-12-24T01:10:00.000Z"
+    }
+  ]
+}

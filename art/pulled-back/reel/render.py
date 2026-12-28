@@ -1,4 +1,4 @@
-"""MOTICLIPS 003 PULLED BACK, v4 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
+"""MOTICLIPS 003 PULLED BACK, v7 (Dec 22, 2026): 9:16 reel, 1080x1920, 30 fps, 20.6 s.
 
 v4, after Gemini's review: 01 and 04 use a true full draw (draw_fix.py); flight and strike are turned so the arrow
 travels left to right, the way he aims; steel head. v3 put the string of 03 in his hand (strings.py).
@@ -18,8 +18,7 @@ import subprocess
 import sys
 
 import cv2
-import draw_fix
-import strings
+import arrow_fix
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
@@ -56,36 +55,8 @@ def load_plate(p):
     return sharpen(cv2.resize(im, (round(im.shape[1] * s), H), interpolation=cv2.INTER_LANCZOS4), 0.3)
 
 
-P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v5', 'pick_02_hold_v2', 'pick_03_aim_v3', 'pick_05_mark_v1'))
-
-# 02: matte the breath out (it read as smoke). Everything right of his face and above the arrow goes to the
-# plate's own navy; the bowstring is kept; haze lying over the edge of his beard is pulled down to its shadow tone.
-def clean_hold(im):
-    ox, oy = 350, 600                                                   # points below were read off a crop at (350, 600)
-    poly = lambda pts: np.array([[x + ox, y + oy] for x, y in pts], np.int32)
-    h, w = im.shape[:2]
-    out_m = np.zeros((h, w), np.float32)
-    cv2.fillPoly(out_m, [poly([(352, -260), (368, -60), (384, 10), (396, 90), (404, 170), (411, 250), (414, 310), (409, 370),
-                               (399, 420), (388, 452), (400, 474), (470, 481), (528, 494), (560, 497), (980, 480), (980, -260)])], 1.0)
-    out_m = cv2.GaussianBlur(out_m, (0, 0), 3.0)
-    string = np.zeros((h, w), np.float32)
-    cv2.line(string, (250 + ox, 432 + oy), (598 + ox, -290 + oy), 1.0, 24, cv2.LINE_AA)
-    string = cv2.GaussianBlur(string, (0, 0), 2.0)
-    lum = im.max(2).astype(np.float32)
-    keep = string; keep[oy + 215:] = 0                                  # below this it lies on his face
-    bg = np.median(im[300:500, 1100:1300].reshape(-1, 3), 0).astype(np.float32)
-    fill = bg + np.random.default_rng(5).normal(0, 1.2, im.shape).astype(np.float32)
-    f = im.astype(np.float32)
-    # haze over the beard: pale, low-saturation pixels just inside the edge
-    hz = np.zeros((h, w), np.float32)
-    cv2.fillPoly(hz, [poly([(376, 330), (420, 300), (430, 480), (330, 478), (352, 420)])], 1.0)
-    hz = cv2.GaussianBlur(hz, (0, 0), 9) * np.clip((lum - 40) / 60, 0, 1)
-    f = f * (1 - hz[..., None] * 0.72) + np.array([10, 16, 26], np.float32) * hz[..., None] * 0.25
-    a = (out_m * (1 - keep))[..., None]
-    return np.clip(f * (1 - a) + fill * a, 0, 255).astype(np.uint8)
-
-
-P2 = clean_hold(P2)
+P1, P2, P3, P5 = (load_plate(n) for n in ('pick_01_pull_v6', 'pick_02_hold_v3', 'pick_03_aim_v5', 'pick_05_mark_v3'))
+P3, P5 = cv2.flip(P3, 1), cv2.flip(P5, 1)                      # shots 03, flight and 05 are staged leftward and turned at the end
 
 # 04 clip: all frames, upscaled to cover 9:16 and sharpened
 cap = cv2.VideoCapture(CLIP)
@@ -96,15 +67,12 @@ while True:
         break
     s = H / f.shape[0]
     f = cv2.resize(f, (round(f.shape[1] * s), H), interpolation=cv2.INTER_LANCZOS4)
-    x0 = (f.shape[1] - W) // 2
+    x0 = (f.shape[1] - W) // 2 + 40                                    # 40 px right, so the whole arrow is in frame
     CF.append(sharpen(f[:, x0:x0 + W], 0.45, 1.6))
 CLIP_FPS = 16.0
 LOOSE = 32                                                  # first clip frame with the arrow away
-for _i in range(LOOSE):                                     # the clip was made from 01 v3: give it the true draw too
-    CF[_i] = draw_fix.fix_clip(CF[_i], -2.0 * min(1.0, _i / 14))       # he drifts 2 px left over the first second (tracked)
-OLD_BITS = [(797, 180), (613, 641)], [(613.5, 641), (605, 661), (600, 676)], [(604, 697), (628, 697)]      # scraps of string and arrow the clip leaves by his face
-for _pts, _th in zip(OLD_BITS, (7, 4, 7)):
-    CF[LOOSE] = strings.erase(CF[LOOSE], [(1.01 * a - 108, 1.01 * b - 6.4) for a, b in _pts], _th)
+OX = -146.0
+CF = arrow_fix.clip_draw(CF, LOOSE, OX)
 
 # ---------- rain ----------
 def rain_layer(seed, n, length, alpha):
@@ -224,68 +192,6 @@ def set_line(img, t):
     return np.clip(out, 0, 255).astype(np.uint8)
 
 
-# ---------- the flight arrow: the real arrow lifted out of 05 MARK, laid level, flexing ----------
-def lift_arrow():
-    ox, oy = 250, 500                                                    # crop of P5 the points were read from
-    sc = P5.shape[0] / 1920
-    c = P5[oy:oy + 550, ox:ox + 900].astype(np.float32)
-    h, w = c.shape[:2]
-    m = np.zeros((h, w), np.float32)
-    p0, p1 = np.array([92., 336.]), np.array([700., 190.])
-    d = (p1 - p0) / np.linalg.norm(p1 - p0); nrm = np.array([-d[1], d[0]])
-    band = np.array([p0 - nrm * 11, p1 - nrm * 15, p1 + nrm * 15, p0 + nrm * 11], np.int32)
-    cv2.fillPoly(m, [band], 1.0, cv2.LINE_AA)
-    cv2.circle(m, (693, 191), 15, 1.0, -1, cv2.LINE_AA)
-    v = np.zeros((h, w), np.float32)
-    cv2.fillPoly(v, [np.array([(484, 236), (512, 200), (560, 170), (632, 152), (672, 180), (674, 214), (626, 266), (548, 276), (492, 258)], np.int32)], 1.0, cv2.LINE_AA)
-    lum = c.max(2)
-    v *= np.clip((lum - 78) / 30, 0, 1)
-    m = np.clip(np.maximum(m, v), 0, 1)
-    ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0]))
-    k = 1.42
-    M = cv2.getRotationMatrix2D((float(p0[0]), float(p0[1])), ang, k)
-    M[0, 2] += 130 - p0[0]; M[1, 2] += 150 - p0[1]
-    sz = (1080, 300)
-    rgb = cv2.warpAffine(c, M, sz, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-    al = cv2.warpAffine(cv2.GaussianBlur(m, (0, 0), 0.8), M, sz, flags=cv2.INTER_LINEAR)
-    # the strike's gold spills over the front of the shaft: replace it with clean shaft from further back
-    src, sa = rgb[:, 330:560].copy(), al[:, 330:560].copy()
-    rgb[:, 100:330] = src; al[:, 100:330] = sa
-    j = np.linspace(0, 1, 24)[None, :, None]
-    # steel head, as on the bow
-    head = np.zeros((300 * 4, 1080 * 4), np.float32)
-    cv2.fillPoly(head, [np.array([(22, 150), (104, 127), (92, 146), (122, 146), (122, 154), (92, 154), (104, 173)], np.int32) * 4], 1.0)
-    head = cv2.resize(head, sz, interpolation=cv2.INTER_AREA)
-    yy = np.linspace(-1, 1, 300)[:, None] * 6.5
-    shade = np.clip(1.05 - 0.55 * (yy > 0) + 0.25 * np.exp(-(yy * 3) ** 2), 0.3, 1.3)
-    gold = np.array([84, 86, 88], np.float32)[None, None] * shade[..., None]
-    rgb = rgb * (1 - head[..., None]) + gold * head[..., None]
-    al = np.maximum(al, head)
-    return np.clip(rgb, 0, 255).astype(np.float32), al
-
-
-ARROW, ARROW_A = lift_arrow()
-
-
-def draw_arrow(img, cx, cy, flex, phase, tilt=0.0, smear=0):
-    h, w = ARROW_A.shape
-    xs, ys = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
-    off = flex * np.sin(2 * math.pi * xs / w * 1.0 + 0.4) * math.sin(phase) + (xs - w / 2) * tilt
-    rgb = cv2.remap(ARROW, xs, ys + off.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    al = cv2.remap(ARROW_A, xs, ys + off.astype(np.float32), cv2.INTER_LINEAR)
-    pre = rgb * al[..., None]
-    if smear > 1:
-        ker = np.zeros((1, smear * 2 + 1), np.float32); ker[0, :smear + 1] = 1 / (smear + 1)
-        tr_p, tr_a = cv2.filter2D(pre, -1, ker), cv2.filter2D(al, -1, ker)   # trails behind it, to the right
-        pre = pre + tr_p * (1 - al[..., None]) * 0.8; al = al + tr_a * (1 - al) * 0.8
-    x0, y0 = int(cx - w / 2), int(cy - h / 2)
-    a0, a1 = max(0, x0), min(W, x0 + w)
-    reg = img[y0:y0 + h, a0:a1].astype(np.float32)
-    q = al[:, a0 - x0:a1 - x0, None]
-    img[y0:y0 + h, a0:a1] = np.clip(reg * (1 - q) + pre[:, a0 - x0:a1 - x0], 0, 255).astype(np.uint8)
-    return img
-
-
 # ---------- gold burst at the strike ----------
 NB = 220
 BURST = dict(ang=rng.uniform(-math.pi, math.pi, NB), sp=rng.uniform(250, 1100, NB), size=rng.uniform(1.5, 4.5, NB),
@@ -319,13 +225,13 @@ def flash(img, t, t0, peak=0.55, dur=0.35, color=(230, 235, 245)):
 
 
 # ---------- scenes ----------
-FACE1, EYE2, DISC3, HIT5, ARCHER5 = (525, 600), (447, 786), (273, 720), (348, 810), (1173, 525)
+FACE1, EYE2, DISC3, HIT5, ARCHER5 = (525, 600), (447, 786), (285, 683), (341, 834), (1173, 525)
 
 
 def s1(t):                                     # PULL
     k = t / S2
     z = lerp(1.03, 1.14, k)
-    cx, cy = lerp(640, 595, k), lerp(960, 880, k)
+    cx, cy = lerp(692, 684, k), lerp(960, 880, k)
     sx, sy = math.sin(t * 2.3) * 3, math.cos(t * 1.7) * 2           # wind in the frame
     late = max(0.0, (t - (S2 - 0.32)) / 0.32)                       # ride the drawing hand to his face
     if late > 0:
@@ -387,11 +293,13 @@ def s3(t):                                     # AIM: rack focus to the disc
 
 def s4(t):                                     # RELEASE (the Wan shot)
     tc = (t - S4) * CLIP_FPS
-    if t >= REL: tc = LOOSE + (t - REL) * CLIP_FPS * 0.5              # half speed after the snap: the hand opens, it does not drop
+    if t >= REL:                                                     # the hand springs open, then hangs there
+        tc = LOOSE + 1 + min((t - REL) * CLIP_FPS * 2.2, 5.0) + max(0.0, t - REL - 0.14) * CLIP_FPS * 0.3
     i = int(tc); fr = tc - i
     if i == LOOSE - 1: fr = 0.0                                       # the release is a snap, not a blend
     a, b = CF[min(i, len(CF) - 1)], CF[min(i + 1, len(CF) - 1)]
     img = cv2.addWeighted(a, 1 - fr, b, fr, 0)
+    if t >= REL: img = arrow_fix.let_go(img, t - REL, OX, tc)
     sx, sy = shake(t, REL, 14)
     if sx or sy:
         M = np.float32([[1.02, 0, sx - W * 0.01], [0, 1.02, sy - H * 0.01]])
@@ -399,17 +307,15 @@ def s4(t):                                     # RELEASE (the Wan shot)
     if t < S4 + 0.12:                                                # out of the breath's dark
         img = (img * lerp(0.55, 1, (t - S4) / 0.12)).astype(np.uint8)
     if t >= REL:                                                     # and closer, on the hand, his face and the bow
-        z = lerp(1.34, 1.40, (t - REL) / (FL - REL))
-        img = cam(img, 560, 800, z)
+        z = lerp(1.12, 1.20, (t - REL) / (FL - REL))
+        img = cam(img, 575, 800, z)
         img = sharpen(img, 0.3, 1.4)
     img = flash(img, t, REL, 0.22, 0.22)
     return add_rain(img, t + 3.0, 0.7)
 
 
 # the flight plate: 05's own chasm (mist, falls, rock), wrapped with a soft join so it streams without mirroring
-_p = P5.copy(); _m = np.zeros(_p.shape[:2], np.uint8)                 # take the struck arrow out of the plate first
-cv2.fillPoly(_m, [np.array([(560, 800), (690, 700), (760, 640), (920, 610), (990, 670), (970, 720), (900, 800), (720, 850), (560, 860)], np.int32)], 255)
-_p = cv2.inpaint(_p, _m, 9, cv2.INPAINT_TELEA)
+_p = cv2.flip(cv2.imread(HUB + '/art/pulled-back/pose/clean_05.png'), 1)
 _fp = _p[330:1490, 640:1280]
 _fp = cv2.resize(_fp, (int(_fp.shape[1] * 1.7), H), interpolation=cv2.INTER_CUBIC).astype(np.float32)
 _ov = 260
@@ -439,7 +345,6 @@ def flight(t):                                 # side-on tracking shot across th
     xx = np.linspace(0, 1, W)[None, :, None]; yy = np.linspace(-1, 1, H)[:, None, None]
     glow = np.exp(-((xx / 0.55) ** 2 + (yy / 0.45) ** 2)) * k ** 2      # the disc's light, growing ahead of it
     img = np.clip(img * (1 - 0.25 * glow) + glow * np.array([70, 165, 235], np.float32) * 1.0, 0, 255).astype(np.uint8)
-    img = draw_arrow(img, W / 2 + lerp(70, -30, k), H * 0.47 + 5 * math.sin(d * 9), lerp(15, 2, k), d * 34, tilt=0.015, smear=int(lerp(10, 90, k)))
     if k > 0.85:
         img = flash(img, t, S5 - 0.21, 0.5, 0.21, (120, 200, 245))
     return img
@@ -523,7 +428,9 @@ def frame(t):
     elif t < S3: img = s2(t)
     elif t < S4: img = flip(s3(t))
     elif t < FL: img = s4(t)
-    elif t < S5: img = flip(flight(t))
+    elif t < S5:
+        d = t - FL; k = d / (S5 - FL)
+        img = arrow_fix.in_flight(flip(flight(t)), W / 2 + lerp(-60, 40, k), H * 0.47 + 5 * math.sin(d * 9), d * 34, lerp(4, 1, k), 0.012, int(lerp(10, 80, k)))
     elif t < END: img = flip(s5(t))
     else: return endcard(t)
     # short crossfades that hide the cuts the transitions do not already carry
