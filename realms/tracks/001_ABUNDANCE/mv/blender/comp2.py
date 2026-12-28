@@ -19,9 +19,9 @@ def rain(H,W,t,k):
         for s,n,l in((1.,2600,46),(1.8,900,95),(3.2,240,190)):
             q=np.zeros((2300,1400),np.float32)
             for _ in range(n): x,y=_rn.uniform(0,1400),_rn.uniform(0,2300); cv2.line(q,(int(x),int(y)),(int(x-l*.13),int(y+l*_rn.uniform(.6,1.2))),float(_rn.uniform(.3,1)),max(1,int(s*.8)),cv2.LINE_AA)
-            RT.append(cv2.GaussianBlur(q,(0,0),.5+.35*s))
+            RT.append(cv2.GaussianBlur(q,(0,0),(.6,1.3,3.6)[len(RT)]))
     o=np.zeros((1920,1080),np.float32)
-    for i,(tx,v) in enumerate(zip(RT,(2300,3300,5200))): o+=np.roll(np.roll(tx,int(t*v+i*577)%2300,0),int(-t*v*.13+i*311)%1400,1)[:1920,:1080]*(.5,.42,.30)[i]
+    for i,(tx,v) in enumerate(zip(RT,(2300,3300,1500))): o+=np.roll(np.roll(tx,int(t*v+i*577)%2300,0),int(-t*v*.13+i*311)%1400,1)[:1920,:1080]*(.42,.55,.85)[i]
     return cv2.resize(o,(W,H),interpolation=cv2.INTER_AREA)*k
 def bloom(x,s=1.):
     H,W=x.shape[:2]; q=cv2.resize(np.minimum(x,40.),(W//4,H//4),interpolation=cv2.INTER_AREA); o=np.zeros_like(q); g=W/1080
@@ -42,7 +42,14 @@ def finish(x,z,m,W=1080,H=1920,grain=1.):
     if m.get('rays'): x=shafts(x,z,m,m['rays'])
     if h0!=H: l=np.log1p(np.maximum(x,0)*40); x=np.expm1(np.maximum(cv2.resize(l,(W,H),interpolation=cv2.INTER_LANCZOS4 if H>h0 else cv2.INTER_AREA),0))/40
     if m.get('rain'): lum=cv2.GaussianBlur(x.mean(2),(0,0),W/14); x=x+(rain(H,W,t,m['rain'])*(.002+lum*.85))[...,None]*np.array([1.05,1.,.95],np.float32)
-    x=bloom(x)*2.**m['ex']; yy,xx=np.mgrid[-1:1:H*1j,-1:1:W*1j].astype(np.float32); x=x*(1-.30*np.clip(xx**2*.55+yy**2*.75,0,1.4)**1.3)[...,None]
+    if m.get('rain') and not m.get('inside'):      # drops hitting the ground: short crowns and rings, sized by distance
+        zz=cv2.resize(z.astype(np.float32),(W,H),interpolation=cv2.INTER_NEAREST); r=np.random.default_rng(m['n']*7+1); s=np.zeros((H,W),np.float32)
+        for a,b in zip(r.integers(0,W,1500),(H*(.60+.40*r.random(1500)**.8)).astype(int)):
+            b=min(b,H-9); q=zz[b,a]
+            if zz[b,a]-zz[b+8,a]<.0035*q*1920/H*8/8: continue      # upright things (him, grass) are not ground
+            if .8<q<26: k=W*.030/q*r.uniform(.5,1.4); v=float(r.uniform(.4,1.)); cv2.ellipse(s,(int(a),int(b)),(max(1,int(k)),max(1,int(k*.30))),0,0,360,v*.55,1,cv2.LINE_AA); cv2.line(s,(int(a),int(b)),(int(a+r.normal(0,k*.4)),int(b-k*r.uniform(.6,1.8))),v,1,cv2.LINE_AA)
+        s=cv2.GaussianBlur(s,(0,0),.7); x=x+(s*(.002+cv2.GaussianBlur(x.mean(2),(0,0),W/30)*.9))[...,None]*np.array([1.05,1.,.95],np.float32)
+    x=bloom(x,1.25 if m.get('rain') else 1.)*2.**m['ex']; x=x+m.get('toe',.0)*np.array([1.25,1.,.85],np.float32); yy,xx=np.mgrid[-1:1:H*1j,-1:1:W*1j].astype(np.float32); x=x*(1-.30*np.clip(xx**2*.55+yy**2*.75,0,1.4)**1.3)[...,None]
     o=x[...,::-1].astype(np.float32).copy(order='C'); P.applyRGB(o); o=np.clip(o,0,1); g=o**1.12; o=g+(g*g*(3-2*g)-g)*.42; l=o@np.array([.2126,.7152,.0722],np.float32); o=l[...,None]+(o-l[...,None])*1.14; sh=(1-np.clip(l*2.4,0,1))[...,None]; o=o+sh*np.array([.0,.002,.007],np.float32)
     if grain: r=np.random.default_rng(m['n']); o=o+(cv2.GaussianBlur(r.normal(0,1,(H,W)).astype(np.float32),(0,0),.75)*(.0085+.010*np.sqrt(np.clip(l,0,1))*(1-l))*grain)[...,None]
     return (np.clip(o,0,1)*255+.5).astype(np.uint8)[...,::-1]

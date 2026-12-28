@@ -35,8 +35,16 @@ def glassmat(name='M_glass',wet=0.,dirt=.10,tint=(.93,.975,.955)):
     d=k.a('ShaderNodeBsdfTranslucent'); d.inputs[0].default_value=(.75,.78,.72,1); n2=k.a('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=.9; n2.inputs['Detail'].default_value=9; n2.inputs['Roughness'].default_value=.7; k.c(ge.outputs['Position'],n2.inputs[0])
     m2=k.a('ShaderNodeMixShader'); k.c(k.math('MULTIPLY',k.rng(n2.outputs[0],.42,.72,.12,1.),dirt),m2.inputs[0]); k.c(m.outputs[0],m2.inputs[1]); k.c(d.outputs[0],m2.inputs[2])
     lp=k.a('ShaderNodeLightPath'); m3=k.a('ShaderNodeMixShader'); t2=k.a('ShaderNodeBsdfTransparent'); t2.inputs[0].default_value=(.86,.90,.87,1); k.c(lp.outputs['Is Shadow Ray'],m3.inputs[0]); k.c(m2.outputs[0],m3.inputs[1]); k.c(t2.outputs[0],m3.inputs[2]); k.c(m3.outputs[0],k.o.inputs[0]); return k
+def floormat():
+    """old stone: water sits in the joints first, then in the low slabs; a thin sharp waterline, damp stone round it"""
+    k=tex('M_floor','rectangular_paving',2.6,tint=(.80,.86,.88,1),val=.55,sat=.35,nstr=2.2); b=k.b; ro=b.inputs['Roughness']; src=ro.links[0].from_socket; base=b.inputs['Base Color'].links[0].from_socket; nrm=b.inputs['Normal'].links[0].from_socket
+    tc=k.a('ShaderNodeTexCoord'); n=k.a('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=.42; n.inputs['Detail'].default_value=3; k.c(tc.outputs['Object'],n.inputs[0]); bw=k.a('ShaderNodeRGBToBW'); k.c(base,bw.inputs[0])
+    low=k.math('ADD',n.outputs[0],k.math('MULTIPLY',k.math('SUBTRACT',.115,bw.outputs[0]),1.9)); wet=k.rng(low,.635,.650); damp=k.rng(low,.47,.62)
+    n2=k.a('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=3.; n2.inputs['Detail'].default_value=9; k.c(tc.outputs['Object'],n2.inputs[0]); c=k.mix(k.rng(n2.outputs[0],.45,.7),base,(.045,.034,.022,1)); c=k.mix(damp,c,k.mix(1.,c,(.42,.42,.44,1),'MULTIPLY')); k.c(c,b.inputs['Base Color'])
+    r=k.mix(damp,src,(.34,.34,.34,1)); k.c(k.mix(wet,r,(.03,.03,.03,1)),ro)
+    ge=k.a('ShaderNodeNewGeometry'); mx=k.a('ShaderNodeMix'); mx.data_type='VECTOR'; k.c(wet,mx.inputs[0]); k.c(nrm,mx.inputs[4]); k.c(ge.outputs['Normal'],mx.inputs[5]); k.c(mx.outputs[1],b.inputs['Normal']); return k
 def build_house(c):
-    iron=paint('M_iron',(.34,.37,.33),.42,.75,5.); dark=paint('M_dark',(.035,.040,.036),.45,.5,6.); gl=glassmat(); gr=tex('M_granite','granite_wall',1.6,val=.62,sat=.7); fl=tex('M_floor','slab_tiles',2.2,val=.55,sat=.7,rough=None); wood=tex('M_wood','oak_wood_planks',1.2,val=.6)
+    iron=paint('M_iron',(.20,.225,.185),.68,1.,9.); dark=paint('M_dark',(.035,.040,.036),.45,.8,8.); gl=glassmat(); gr=tex('M_granite','rocks_ground_02' if 0 else 'castle_brick_02_white',1.5,tint=(.80,.78,.72,1),val=.55,sat=.6,nstr=1.5,big=1.2); fl=floormat(); wood=tex('M_wood','oak_wood_planks',1.2,val=.6)
     big=Bars(); sm=Bars(); gv=[];gf=[]
     U=np.linspace(0,1,41)
     def seg(P,n,w,d,B,ok):
@@ -132,8 +140,8 @@ def build_house(c):
             for q in range(3): a=b+i*4+q; f.append((a,a+1,a+5,a+4))
     me('plr',v,f,gr,False,c)
     # floor, kerbs, beds
-    box('floor',(2*HL+.2,3.2,.10),(0,0,-.05),fl,c); lathe('floor_d',[(.0001,0),(4.4,0),(4.4,-.1)],64,fl,c).location=(0,0,.004); lathe('floor_o',[(4.2,-.02),(DR,-.02)],64,gr,c)
-    soil=tex('M_soil','brown_mud_03',1.3,val=.55,sat=.9,nstr=1.6)
+    box('floor',(2*HL+.2,4.4,.10),(0,0,-.05),fl,c); lathe('floor_d',[(.0001,0),(4.4,0),(4.4,-.1)],64,fl,c).location=(0,0,.004); lathe('floor_o',[(4.2,-.02),(DR,-.02)],64,gr,c)
+    soil=tex('M_soil','brown_mud_03',1.3,val=.40,sat=.9,nstr=.8); [soil.m.node_tree.links.remove(q) for q in list(soil.b.inputs['Roughness'].links)]; soil.b.inputs['Roughness'].default_value=.95; soil.b.inputs['Specular IOR Level'].default_value=.10
     BED=[]
     for sx in(-1,1):
         for sy in(-1,1):
@@ -190,6 +198,8 @@ def build_house(c):
             br=bpy.data.materials.get('M_brass') or flat('M_brass',(.42,.27,.09),.30,1.).m; h=tube(nm+'h',[(.03,s_*(w-.10),1.0),(.09,s_*(w-.10),1.0),(.09,s_*(w-.10),1.32),(.03,s_*(w-.10),1.32)],.013,type('q',(),{'m':br}),c); h.parent=e; h2=tube(nm+'h2',[(-.03,s_*(w-.10),1.0),(-.09,s_*(w-.10),1.0),(-.09,s_*(w-.10),1.32),(-.03,s_*(w-.10),1.32)],.013,type('q',(),{'m':br}),c); h2.parent=e
     # door sill steps, west and east
     for x in(-HL-.55,HL+.75): box('sill',(1.3,4.2,.16),(x,0,-.09),gr,c,bev=.02)
+    box('fore',(2.80,7.0,.30),(HL+1.30,0,-.12),fl,c,bev=.03)
+    for i in range(8): box('estep',(.42,2.6,.40),(20.25+.34*i,0,-.20-.1875*i-.01),gr,c,bev=.02)
     # bell: hung under the cupola, wheel and rope to the gallery
     bz=11.35; brz=flat('M_bronze',(.32,.20,.085),.34,1.); BE=bpy.data.objects.new('BELL',None); link(BE,c); BE.location=(0,0,bz)
     b=lathe('bell',[(.0001,-.10),(.10,-.10),(.17,-.16),(.20,-.30),(.235,-.48),(.30,-.62),(.36,-.70),(.35,-.72),(.29,-.66),(.20,-.45),(.16,-.24),(.0001,-.18)],64,brz,c); b.parent=BE
@@ -209,7 +219,7 @@ def build_house(c):
 def SA(i): return -math.pi/2-2*math.pi*(NT-1-i)*15./360.
 # ------------------------------------------------------------------ land
 def sm(x): x=np.clip(x,0,1); return x*x*(3-2*x)
-TX0=25.; TD=4.6; TH=.85; TN=9
+TX0=22.6; TD=4.6; TH=.85; TN=10; T1=1.5
 _ph=np.random.default_rng(5).uniform(0,6.28,(6,2))
 def fbm(x,y,s):
     o=0
@@ -220,6 +230,7 @@ def ground(x,y):
     x=np.asarray(x,float); y=np.asarray(y,float); r=np.hypot(x,y)
     w=-9.5*sm((-x-21)/62.)                                   # west: the rise he climbs
     t=np.clip((x-TX0)/TD,0,TN); st=np.floor(t)+sm((t-np.floor(t)-.93)/.07); e=-TH*st*sm((62-np.abs(y))/8.)-(TH*TN*sm((x-TX0)/(TD*TN)))*(1-sm((62-np.abs(y))/8.))      # east: terraces
+    e=e-T1*sm((x-20.6)/1.6)*sm((62-np.abs(y))/8.)
     s=-7.0*sm((np.abs(y)-13)/55.)*(1-sm((x-TX0+6)/6.))
     base=w+e+s-6*sm((r-90)/200.)
     hills=62*sm((r-240)/620.)*(.62+.38*np.sin(np.arctan2(y,x)*3+1.1)*np.cos(np.arctan2(y,x)*2))+26*sm((r-240)/500.)*fbm(x,y,260.)
@@ -227,6 +238,22 @@ def ground(x,y):
     rough=.16*fbm(x,y,9.)*sm((r-24)/14.)*(1-sm((x-TX0+3)/3.)*sm((62-np.abs(y))/8.)*(x<TX0+TD*TN))+1.6*fbm(x,y,70.)*sm((r-60)/80.)
     d=np.abs(y-track_y(x)); tr=np.where(x<-18,1.,0.)*np.exp(-(d/2.1)**2); rut=np.where(x<-18,1.,0.)*(-.085*np.exp(-((d-.72)/.20)**2)+.02*np.exp(-(d/.3)**2)); crown=-.16*tr
     return base+hills+rough*(1-tr)+crown+rut
+def walk(x,y):
+    """what his boots stand on: the land plus every built surface (paving, door steps, terrace steps). Use this for feet, never ground()"""
+    z=float(ground(x,y))
+    if abs(x)<HL+.05 and abs(y)<6.: z=max(z,0.)
+    if HL-.10<x<HL+2.70 and abs(y)<3.5: z=max(z,.03)
+    if abs(y)<1.3:
+        for i in range(8):
+            if abs(x-20.25-.34*i)<.21: z=max(z,-.01-.1875*i)
+    if abs(y)<1.0:
+        for i in range(TN):
+            u=x-(TX0+TD*(i+1)-.16)
+            if .2<u<1.4:
+                zt=float(ground(TX0+TD*(i+1)-1.36,0))
+                for q in range(3):
+                    if abs(u-.44-.33*q)<.18: z=max(z,zt-TH/4.*(q+1)+.03)
+    return z
 def land_mat():
     k=N('M_land'); ge=k.a('ShaderNodeTexCoord'); D=E.A+'t/'
     def im(t,key,sc,nc=False):
@@ -239,7 +266,7 @@ def land_mat():
     # distance: field pattern
     vo=k.a('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=.0085; k.c(ge.outputs['Object'],vo.inputs[0]); hs=k.a('ShaderNodeSeparateColor'); k.c(vo.outputs['Color'],hs.inputs[0]); fa=k.mix(hs.outputs[0],k.mix(gv.outputs[0],(.055,.050,.026,1),(.060,.085,.022,1)),k.mix(gv.outputs[0],(.040,.032,.020,1),(.085,.095,.030,1))); c=k.mix(k.math('MULTIPLY',far,.8),c,fa)
     k.c(c,k.b.inputs['Base Color']); wv=k.a('ShaderNodeValue'); wv.name='WET'; wv.outputs[0].default_value=0.
-    ro=k.math('SUBTRACT',.92,k.math('MULTIPLY',wv.outputs[0],k.math('ADD',.30,k.math('MULTIPLY',tr,.48)))); k.c(ro,k.b.inputs['Roughness'])
+    lw=k.a('ShaderNodeRGBToBW'); k.c(im('brown_mud_03','displacement',2.2,True),lw.inputs[0]); pn=k.a('ShaderNodeTexNoise'); pn.inputs['Scale'].default_value=.8; pn.inputs['Detail'].default_value=3; k.c(ge.outputs['Object'],pn.inputs[0]); pool=k.rng(k.math('SUBTRACT',k.math('MULTIPLY',pn.outputs[0],1.),k.math('MULTIPLY',lw.outputs[0],.45)),.22,.36); ro=k.math('SUBTRACT',.92,k.math('MULTIPLY',wv.outputs[0],k.math('ADD',.26,k.math('MULTIPLY',tr,k.math('ADD',.14,k.math('MULTIPLY',pool,.42)))))); k.c(ro,k.b.inputs['Roughness'])
     hh=k.mix(tr,k.mix(te,im('leafy_grass','displacement',2.7,True),im('farm_soil','displacement',2.4,True)),im('brown_mud_03','displacement',2.2,True)); bp=k.a('ShaderNodeBump'); bp.inputs['Strength'].default_value=.9; bp.inputs['Distance'].default_value=.05; k.c(hh,bp.inputs['Height']); k.c(bp.outputs[0],k.b.inputs['Normal']); return k
 def build_land(c):
     mt=land_mat()
@@ -261,6 +288,7 @@ def build_land(c):
         for j in range(n-1):
             for q in range(3): a=j*4+q; f.append((a,a+4,a+5,a+1))
         me('wall',v,f,gr,True,c)
+        for q in range(3): box('tstep',(.36,2.0,TH),(x+.44+.33*q,0,z-TH*.5-TH/4.*(q+1)+.03),gr,c,bev=.03)     # 4 risers of 21 cm on his path
 def scatter(c,src,pts,name,scale=(.8,1.2),tilt=.08,z=None):
     """linked copies; src list of objects"""
     out=[]
@@ -305,6 +333,11 @@ def build_veg(c):
     for s in(-1,1):   # the hedgerow lines
         for x in np.arange(-70,-24,7.): T.append((x+rng.normal(0,1.2),s*(24+rng.normal(0,2)-(x+24)*.12)))
     scatter(c,it,T,'tr',(1.9,3.3),.03)
+    HH=[]
+    for x0,y0,x1,y1 in((78,-150,86,-14),(80,16,92,150),(84,-14,150,-30),(92,18,168,34),(150,-30,150,-190),(168,34,176,210),(150,-30,250,-52),(168,34,270,40),(250,-52,262,-240),(270,40,262,-52),(270,40,300,230),(262,-52,380,-70),(300,90,430,80),(-90,-60,-160,-150),(-95,50,-170,140),(-120,-30,-240,-60)):
+        L=math.hypot(x1-x0,y1-y0); n=int(L/1.5)
+        for i in range(n): HH.append((x0+(x1-x0)*i/n+rng.normal(0,.5),y0+(y1-y0)*i/n+rng.normal(0,.5)))
+    scatter(c,sh,HH,'hg',(1.9,3.4),.08); HT=[HH[i] for i in range(0,len(HH),9)]; scatter(c,it,[(x+rng.normal(0,1.5),y+rng.normal(0,1.5)) for x,y in HT],'tr',(1.7,3.2),.03)
     S=[(x+rng.normal(0,.8),s*(13+rng.normal(0,1.2)-(x+20)*.10)) for s in(-1,1) for x in np.arange(-66,-19,1.7)]; scatter(c,sh,S,'sh',(.8,1.7),.05)
 # ------------------------------------------------------------------ sunflowers
 def leafmesh(L,W,droop,cup=.25,n=9,m=5):
@@ -322,7 +355,7 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
         b=len(V); 
         for p in v: V.append(tuple(mat4@Vector(p)) if mat4 is not None else tuple(p))
         for q in f: F.append(tuple(b+i for i in q)); M.append(mi)
-    bend=.05*h; n=12; C=[Vector((bend*math.sin(u*2.2+seed)*u,bend*math.cos(u*1.7+seed)*u,h*u)) for u in np.linspace(0,1,n)]; v=[];f=[]
+    bend=r.uniform(.03,.13)*h; n=12; nod=r.uniform(.0,.16)*(stage>=1); C=[Vector((bend*math.sin(u*2.2+seed)*u+nod*u**5,bend*math.cos(u*1.7+seed)*u,h*u-nod*.55*u**8)) for u in np.linspace(0,1,n)]; v=[];f=[]
     for i,p in enumerate(C):
         ra=(.017-.006*i/n)*(h/1.7)**.7
         for k in range(7): a=2*math.pi*k/7; v.append(p+Vector((ra*math.cos(a),ra*math.sin(a),0)))
@@ -331,7 +364,7 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
     add(v,f,0); nl=int(9+4*r.random()); 
     for i in range(nl):
         u=.10+.82*i/nl; k=u*(n-1); p=C[int(k)].lerp(C[min(n-1,int(k)+1)],k%1); L=(.34-.14*abs(u-.45)*1.6)*(h/1.7)**.75*r.uniform(.8,1.15); lv,lf_=leafmesh(L,L*.80,r.uniform(.25,.6)); az=i*2.4+r.normal(0,.3); pt=.10*L/.3; mt=Matrix.Translation(p)@Matrix.Rotation(az,4,'Z')@Matrix.Rotation(-r.uniform(.15,.55),4,'Y'); add([(x+pt,y,z) for x,y,z in lv],lf_,1,mt); add([(0,-.004,0),(pt,-.004,0),(pt,.004,0),(0,.004,0)],[(0,1,2,3)],0,mt)
-    face=Matrix.Translation(C[-1])@Matrix.Rotation(1.12+r.normal(0,.10),4,'Y')      # looks toward +X
+    face=Matrix.Translation(C[-1])@Matrix.Rotation(r.normal(0,.35),4,'Z')@Matrix.Rotation(float(np.clip(r.normal(1.18,.30),.65,1.95)),4,'Y')      # looks toward +X
     if stage>=1:
         R0=hd*.52; nd=10
         v=[(0,0,.030)];f=[]
@@ -360,24 +393,49 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
 def plantmats():
     def leafm(n,c1,c2,tr,vein=0.):
         k=N(n); oi=k.a('ShaderNodeObjectInfo'); tc=k.a('ShaderNodeTexCoord'); nz=k.a('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=30; k.c(tc.outputs['Object'],nz.inputs[0]); c=k.mix(k.math('ADD',k.math('MULTIPLY',oi.outputs['Random'],.55),k.math('MULTIPLY',nz.outputs[0],.45)),(*c1,1),(*c2,1)); k.c(c,k.b.inputs['Base Color']); k.b.inputs['Roughness'].default_value=.55; k.b.inputs['Specular IOR Level'].default_value=.35
-        t=k.a('ShaderNodeBsdfTranslucent'); k.c(k.mix(1.,c,(1.5,1.45,.7,1),'MULTIPLY'),t.inputs[0]); m=k.a('ShaderNodeMixShader'); m.inputs[0].default_value=tr; k.c(k.b.outputs[0],m.inputs[1]); k.c(t.outputs[0],m.inputs[2]); k.c(m.outputs[0],k.o.inputs[0]); return k
-    st=leafm('P_stem',(.055,.095,.022),(.085,.125,.035),.10); lf=leafm('P_leaf',(.030,.075,.014),(.060,.120,.025),.40); pe=leafm('P_petal',(.88,.50,.012),(.95,.64,.030),.40); ds=N('P_disc'); tc=ds.a('ShaderNodeTexCoord'); vo=ds.a('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=170; ds.c(tc.outputs['Object'],vo.inputs[0]); ds.c(ds.mix(ds.rng(vo.outputs['Distance'],.1,.6),(.11,.050,.012,1),(.016,.007,.003,1)),ds.b.inputs['Base Color']); bp=ds.a('ShaderNodeBump'); bp.inputs['Strength'].default_value=1.; bp.inputs['Distance'].default_value=.006; bp.invert=True; ds.c(vo.outputs['Distance'],bp.inputs['Height']); ds.c(bp.outputs[0],ds.b.inputs['Normal']); return st,lf,pe,ds
+        t=k.a('ShaderNodeBsdfTranslucent'); k.c(k.mix(1.,c,(1.40,1.34,.34,1),'MULTIPLY'),t.inputs[0]); m=k.a('ShaderNodeMixShader'); m.inputs[0].default_value=tr; k.c(k.b.outputs[0],m.inputs[1]); k.c(t.outputs[0],m.inputs[2]); k.c(m.outputs[0],k.o.inputs[0]); return k
+    st=leafm('P_stem',(.055,.095,.022),(.085,.125,.035),.10); lf=leafm('P_leaf',(.026,.066,.012),(.095,.115,.022),.38); pe=leafm('P_petal',(.88,.50,.012),(.95,.64,.030),.62); ds=N('P_disc'); tc=ds.a('ShaderNodeTexCoord'); vo=ds.a('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=170; ds.c(tc.outputs['Object'],vo.inputs[0]); ds.c(ds.mix(ds.rng(vo.outputs['Distance'],.1,.6),(.11,.050,.012,1),(.016,.007,.003,1)),ds.b.inputs['Base Color']); bp=ds.a('ShaderNodeBump'); bp.inputs['Strength'].default_value=1.; bp.inputs['Distance'].default_value=.006; bp.invert=True; ds.c(vo.outputs['Distance'],bp.inputs['Height']); ds.c(bp.outputs[0],ds.b.inputs['Normal']); return st,lf,pe,ds
 def build_flowers(c_ter,c_bed,BED,cg_ter,cg_bed,cs):
-    mt=plantmats(); fl=[sunflower(f'SF{i}',rng.uniform(1.45,1.85),1,i,mt,rng.uniform(.17,.215)) for i in range(7)]; gn=[sunflower(f'SG{i}',rng.uniform(.95,1.25),0,20+i,mt,.12) for i in range(5)]; sp=[sunflower(f'SP{i}',.16,0,40+i,mt,.02) for i in range(3)]; print('sunflower polys',len(fl[0].data.polygons),len(gn[0].data.polygons))
-    def put(src,x,y,z,c,sc=(.85,1.15),yaw=.35): o=bpy.data.objects.new('sf',src[rng.integers(len(src))].data); c.objects.link(o); o.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(rng.normal(0,yaw),4,'Z')@Matrix.Rotation(rng.normal(0,.06),4,'X')@Matrix.Scale(rng.uniform(*sc),4)
-    path=lambda y:abs(y)<.85
+    mt=plantmats(); fl=[sunflower(f'SF{i}',rng.uniform(1.05,2.05),1,i,mt,rng.uniform(.085,.150)) for i in range(18)]; gn=[sunflower(f'SG{i}',rng.uniform(.95,1.25),0,20+i,mt,.12) for i in range(5)]; sp=[sunflower(f'SP{i}',.16,0,40+i,mt,.02) for i in range(3)]; print('sunflower polys',len(fl[0].data.polygons),len(gn[0].data.polygons))
+    def put(src,x,y,z,c,sc=(.72,1.18),yaw=.55): o=bpy.data.objects.new('sf',src[rng.integers(len(src))].data); c.objects.link(o); o.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(rng.normal(0,yaw),4,'Z')@Matrix.Rotation(rng.normal(0,.11),4,'X')@Matrix.Rotation(rng.normal(0,.09),4,'Y')@Matrix.Scale(rng.uniform(*sc),4)
+    path=lambda y:abs(y)<1.05
     for i in range(TN):
         x0=TX0+TD*i
         for row in range(6):
             x=x0+.45+row*.62
             for y in np.arange(-44,44,.46 if i<4 else .60):
-                yy=y+rng.normal(0,.07); xx=x+rng.normal(0,.06)
-                if path(yy): continue
+                yy=y+rng.normal(0,.17); xx=x+rng.normal(0,.19)
+                if path(yy) or rng.random()<.07: continue
                 z=float(ground(xx,yy)); put(fl,xx,yy,z,c_ter); 
                 if i<5 and rng.random()<.6: put(gn,xx,yy,z,cg_ter,(.45,.7))
     for cx,cy,L,W in BED:
         for x in np.arange(-L/2+.3,L/2-.2,.50):
             for y in np.arange(-W/2+.28,W/2-.2,.52): xx,yy=cx+x+rng.normal(0,.06),cy+y+rng.normal(0,.06); put(fl,xx,yy,.38,c_bed,yaw=1.2); put(gn,xx,yy,.38,cg_bed,yaw=1.5); put(sp,xx,yy,.40,cs,(.8,1.4),3.)
+def build_far(c):
+    """the valley floor he has sown over the years: light flower patches in fields between the hedges"""
+    r=np.random.default_rng(77); mt=[bpy.data.materials[n] for n in('P_stem','P_leaf','P_petal','P_disc')]; src=[]
+    for q in range(6):
+        V=[];F=[];M=[]
+        for _ in range(230):
+            x,y=r.uniform(-3,3),r.uniform(-3,3); h=r.uniform(1.1,1.9); R=r.uniform(.13,.21); yaw=r.normal(0,.45); t=r.normal(1.2,.25); A=np.array(Matrix.Translation((x,y,h))@Matrix.Rotation(yaw,4,'Z')@Matrix.Rotation(t,4,'Y')); b=len(V)
+            def add(P,f,m,T=None):
+                b=len(V); P=np.array(P,float)
+                if T is not None: P=P@T[:3,:3].T+T[:3,3]
+                V.extend(map(tuple,P)); F.extend([tuple(b+i for i in z) for z in f]); M.extend([m]*len(f))
+            add([(x-.012,y,0),(x+.012,y,0),(x+.012,y,h),(x-.012,y,h)],[(0,1,2,3)],0)
+            for k in range(6): a=k*2.4+yaw; u=.25+.1*k; L=.30; d=np.array([math.cos(a),math.sin(a)]); e=np.array([-d[1],d[0]])*.12; p=np.array([x,y]); add([(*p,h*u),(*(p+d*L*.5+e),h*u+.05),(*(p+d*L),h*u-.08),(*(p+d*L*.5-e),h*u+.05)],[(0,1,2,3)],1)
+            n=11; add([(0,0,.02)]+[(R*.42*math.cos(6.283*k/n),R*.42*math.sin(6.283*k/n),.02) for k in range(n)],[(0,1+k,1+(k+1)%n) for k in range(n)],3,A)
+            P=[];f=[]
+            for k in range(n): a=6.283*k/n; o=len(P); P+=[(R*.36*math.cos(a-.2),R*.36*math.sin(a-.2),0),(R*.8*math.cos(a-.24),R*.8*math.sin(a-.24),.02),(R*1.05*math.cos(a),R*1.05*math.sin(a),.0),(R*.8*math.cos(a+.24),R*.8*math.sin(a+.24),.02),(R*.36*math.cos(a+.2),R*.36*math.sin(a+.2),0)]; f.append((o,o+1,o+2,o+3,o+4))
+            add(P,f,2,A)
+        m=bpy.data.meshes.new(f'far{q}'); m.from_pydata(V,[],F); m.polygons.foreach_set('material_index',M); [m.materials.append(z) for z in mt]; m.update(); src.append(m)
+    n=0; yh=lambda x:16+.0*x
+    for x in np.arange(TX0+TD*TN+3,330,5.6):
+        for y in np.arange(-150,150.1,5.6):
+            if abs(y+4*math.sin(x/38.))<3.6+x*.006 or abs((x-86)%74)<4.5 or abs(abs(y)-(26+.16*(x-80)))<4.2 or r.random()<.02: continue      # his path, the lanes, the hedges
+            if abs(y)>26+.16*(x-80)+42 and math.sin(x*.05+y*.031)<.1: continue                                                             # fallow strips further out
+            z=float(ground(x,y)); gx=float(ground(x+2,y))-float(ground(x-2,y)); gy=float(ground(x,y+2))-float(ground(x,y-2)); o=bpy.data.objects.new('ff',src[r.integers(6)]); c.objects.link(o); nrm=Vector((-gx/4,-gy/4,1)).normalized(); o.matrix_world=Matrix.Translation((x+r.normal(0,.3),y+r.normal(0,.3),z-.12))@nrm.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Rotation(-math.pi/2 if False else 0,4,'Z'); n+=1
+    print('far patches',n)
 def build_props(c):
     d=load('painted_wooden_bench'); t=load('wooden_table_02'); 
     def place(objs,loc,rot=0,s=1.):
@@ -406,12 +464,12 @@ def sun(az,el,en,col=(1,.72,.42),ang=.6):
 def face(deg):
     """turn every open flower; 0 = toward sunrise"""
     q=Matrix.Rotation(math.radians(deg),4,'Z')
-    for n in('T_BLOOM','B_BLOOM'):
+    for n in('T_BLOOM','B_BLOOM','FAR'):
         for o in bpy.data.collections[n].objects: t=Matrix.Translation(o.matrix_world.translation); o.matrix_world=t@q@t.inverted()@o.matrix_world
 def lamps(f):
     """f(k)->0..1 per hanging lamp"""
     for k in range(12): v=f(k); bpy.data.lights[f'HP{k}'].energy=11*v; bpy.data.objects[f'HF{k}'].hide_render=v<.02
 def build():
-    E.reset(); C={n:E.coll(n) for n in('HOUSE','LAND','VEG','T_BLOOM','B_BLOOM','T_GREEN','B_GREEN','SPROUT','DEAD','PROPS')}
-    B=build_house(C['HOUSE']); print('house'); build_land(C['LAND']); print('land',flush=True); build_veg(C['VEG']); print('veg',flush=True); build_flowers(C['T_BLOOM'],C['B_BLOOM'],B,C['T_GREEN'],C['B_GREEN'],C['SPROUT']); mt=build_props(C['PROPS']); dead(C['DEAD'],B,mt); bpy.ops.wm.save_as_mainfile(filepath=R_+'/gh.blend'); print('OBJ',len(bpy.data.objects),'POLYS',sum(len(m.polygons) for m in bpy.data.meshes))
+    E.reset(); C={n:E.coll(n) for n in('HOUSE','LAND','VEG','T_BLOOM','B_BLOOM','T_GREEN','B_GREEN','SPROUT','DEAD','PROPS','FAR')}
+    B=build_house(C['HOUSE']); print('house'); build_land(C['LAND']); print('land',flush=True); build_veg(C['VEG']); print('veg',flush=True); build_flowers(C['T_BLOOM'],C['B_BLOOM'],B,C['T_GREEN'],C['B_GREEN'],C['SPROUT']); build_far(C['FAR']); mt=build_props(C['PROPS']); dead(C['DEAD'],B,mt); bpy.ops.wm.save_as_mainfile(filepath=R_+'/gh.blend'); print('OBJ',len(bpy.data.objects),'POLYS',sum(len(m.polygons) for m in bpy.data.meshes))
 if __name__=='__main__': build()

@@ -11,4 +11,5 @@ def info(i,n):
     l=cv2.GaussianBlur(Lm(i),(0,0),5); y,x=np.unravel_index(l.argmax(),l.shape); H,W=l.shape; print(n,'peak az(blender deg)',round(180-(x+.5)/W*360,1),'el',round(90-(y+.5)/H*180,1),'max',round(float(l.max()),1),'med',round(float(np.median(l[:H//2])),3))
 for src,out in(('qwantani_dawn_puresky','dawn'),('qwantani_sunrise_puresky','sunrise'),('qwantani_mid_morning_puresky','morning'),('qwantani_late_afternoon_puresky','late'),('qwantani_night_puresky','night'),('qwantani_dusk_2_puresky','dusk')):
     i=rd(src); info(i,out); m=np.median(Lm(i)[:i.shape[0]//2]); i=np.minimum(i,m*400); save(i/m*(.25 if out!='night' else .02),out)
-i=rd('overcast_soil_puresky'); l=Lm(i); l=l/np.median(l[:l.shape[0]//2]); o=(l**1.9)[...,None]*np.array([.42,.56,.80],np.float32)*.02; save(o,'rain')
+i=rd('overcast_soil_puresky'); l=Lm(i); l=l/np.median(l[:l.shape[0]//2]); o=(l**1.9)[...,None]*np.array([.42,.56,.80],np.float32)*.02; H,W=o.shape[:2]; az=((180-(np.arange(W)+.5)/W*360+180)%360)-180; el=90-(np.arange(H)+.5)/H*180; g=(np.exp(-(az[None]/34)**2)*np.exp(-((el[:,None]-5)/11)**2))[...,None]; o=o*(1+1.6*g)+g*np.array([.62,.72,.84],np.float32)*.032
+save(o.astype(np.float32),'rain')
