@@ -1,86 +1,42 @@
 {
-  "id": "hunger-waits-slides-2",
-  "note": "MOTICLIPS 004: round 2 stills, compositions and backlight forced; Qwen-Image and Z-Image.",
+  "id": "hunger-waits-clips",
+  "note": "MOTICLIPS 004 HUNGER WAITS: the four clips the owner approved Dec 27 ('go'). 9:16 centre crops of the locked slides.",
   "jobs": [
     {
-      "name": "hw2_01_burst_qwen",
-      "engine": "image-qwen",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Close-up action photograph, side angle: a grey wolf erupting upward out of a deep snowdrift, its head and chest bursting through the snow surface moving to the left of frame, snow exploding in a bright glowing spray around it, legs buried and hidden in the spray. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
+      "name": "hw_01_burst",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "image": "art/hunger-waits/ai/hw_01_burst_916.png",
+      "prompt": "Locked-off camera. The grey wolf's head and chest surge up and forward out of the deep snowdrift toward frame left in one powerful, real-speed motion; fine powder snow explodes and sprays behind it, glowing in the cold moonlight from behind; the wolf's mouth stays closed, eyes locked ahead; falling snow continues. Photoreal wildlife footage.",
+      "negative": "camera movement, zoom, pan, warping, morphing, extra legs, extra ears, two heads, glowing eyes, snarl, teeth, blood, prey, text, watermark, blurry, low quality"
     },
     {
-      "name": "hw2_01_burst_zimage",
-      "engine": "image-zimage",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Close-up action photograph, side angle: a grey wolf erupting upward out of a deep snowdrift, its head and chest bursting through the snow surface moving to the left of frame, snow exploding in a bright glowing spray around it, legs buried and hidden in the spray. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
+      "name": "hw_03_ear",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "image": "art/hunger-waits/ai/hw_03_ear_916.png",
+      "prompt": "Locked-off camera, extreme close-up. The wolf buried in the snow lifts its notched ear a little higher and turns it slowly toward frame left; loose snow slides off the ear; the amber eye stays open and fixed on something off frame left; tiny snow crystals fall; nothing else moves. Real speed, photoreal.",
+      "negative": "camera movement, zoom, pan, warping, morphing, extra legs, extra ears, two heads, glowing eyes, snarl, teeth, blood, prey, text, watermark, blurry, low quality"
     },
     {
-      "name": "hw2_02_mound_qwen",
-      "engine": "image-qwen",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Wide night landscape: the edge of a dark pine forest, under one heavy snow-laden pine there is a smooth snow drift shaped like a sleeping animal; at its front edge only a black wolf nose and two dark eyes show through the snow. Wind blows a thin veil of powder across the drift from right to left. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
+      "name": "hw_04_load",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "image": "art/hunger-waits/ai/hw_04_load_916.png",
+      "prompt": "Locked-off camera. The crouched wolf sinks its weight lower and forward without taking a step: head drops a little, shoulders tighten, hind legs gather, loose powder slides off its back; eyes stay fixed on frame left; snow keeps falling. Real speed, tense and still, photoreal.",
+      "negative": "camera movement, zoom, pan, warping, morphing, extra legs, extra ears, two heads, glowing eyes, snarl, teeth, blood, prey, text, watermark, blurry, low quality"
     },
     {
-      "name": "hw2_02_mound_zimage",
-      "engine": "image-zimage",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Wide night landscape: the edge of a dark pine forest, under one heavy snow-laden pine there is a smooth snow drift shaped like a sleeping animal; at its front edge only a black wolf nose and two dark eyes show through the snow. Wind blows a thin veil of powder across the drift from right to left. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_03_ear_qwen",
-      "engine": "image-qwen",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Macro close-up: a grey wolf completely buried in snow, only its pointed left ear and one amber eye showing above the snow surface, the ear turned toward the left, frost crystals on the fur and whiskers. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_03_ear_zimage",
-      "engine": "image-zimage",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Macro close-up: a grey wolf completely buried in snow, only its pointed left ear and one amber eye showing above the snow surface, the ear turned toward the left, frost crystals on the fur and whiskers. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_04_load_qwen",
-      "engine": "image-qwen",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Low ground-level side profile of a grey wolf facing left, crouched flat and low in deep snow like a coiled spring, belly in the snow, head lowered level with its shoulders, ears forward, staring left, snow on its back. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_04_load_zimage",
-      "engine": "image-zimage",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "Low ground-level side profile of a grey wolf facing left, crouched flat and low in deep snow like a coiled spring, belly in the snow, head lowered level with its shoulders, ears forward, staring left, snow on its back. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_05_return_qwen",
-      "engine": "image-qwen",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "A grey wolf lying down in a fresh snowdrift under a snow-laden pine, chest in the snow, head lowered toward its front paws, snow falling and settling on its back, eyes open and watching to the left, body facing left. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
-    },
-    {
-      "name": "hw2_05_return_zimage",
-      "engine": "image-zimage",
-      "takes": 1,
-      "width": 1024,
-      "height": 1536,
-      "prompt": "A grey wolf lying down in a fresh snowdrift under a snow-laden pine, chest in the snow, head lowered toward its front paws, snow falling and settling on its back, eyes open and watching to the left, body facing left. Backlit by moonlight from behind and upper left, the moon itself out of frame, so a cold silver rim of light outlines the fur and the snow while the face is in deep blue shadow. Very dark low-key image, mostly black and deep blue, bone-white highlights, amber eyes the only warm colour. Shot on a long telephoto lens, shallow depth of field, cinematic wildlife film still, grain. No moon in the sky, no text."
+      "name": "hw_05_return",
+      "engine": "video-wan",
+      "takes": 2,
+      "seconds": 5.0,
+      "image": "art/hunger-waits/ai/hw_05_return_916.png",
+      "prompt": "Locked-off camera. The wolf lowers its chest the last few inches into the fresh drift under the pine and rests its head toward its front paws, eyes still open and watching frame left; falling snow settles on its back. Slow, real speed, photoreal.",
+      "negative": "camera movement, zoom, pan, warping, morphing, extra legs, extra ears, two heads, glowing eyes, snarl, teeth, blood, prey, text, watermark, blurry, low quality"
     }
   ]
 }
