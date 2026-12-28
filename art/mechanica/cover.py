@@ -3,7 +3,7 @@ The mark must be on every cover; pass `emblem` when the frame does not already s
 import sys,os,cv2,numpy as np,cairocffi as cairo
 from PIL import ImageFont,Image,ImageDraw
 W,H=1080,1920; fr,T,sub,out=sys.argv[1:5]; F='CG7.ttf'
-img=cv2.resize(cv2.imread(fr),(W,H),interpolation=cv2.INTER_CUBIC).astype('f4'); yy=np.mgrid[0:H,0:W][0]; img*=(1-.74*np.clip((yy-1270)/250,0,1))[...,None]
+img=cv2.resize(cv2.imread(fr),(W,H),interpolation=cv2.INTER_CUBIC).astype('f4'); yy=np.mgrid[0:H,0:W][0]; K=float(os.environ.get('DARK','.74')); img*=(1-K*np.clip((yy-1270+(K-.74)*500)/250,0,1))[...,None]
 def fit(t,mx,sz,gap):
     while True:
         f=ImageFont.truetype(F,sz); w=sum(f.getlength(c) for c in t)+gap*(len(t)-1)

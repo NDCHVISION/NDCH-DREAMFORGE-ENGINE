@@ -4,13 +4,14 @@ import numpy as np,os
 from math import *
 from clock import *
 T=75; A=radians(58); PZ=3.36; LIP=1.86; RL=.74; GAP=.115; FY=RL+GAP   # FY: where the nose is
-SHOTS=[('front',0,112),('side',112,218),('floor',218,345),('swap',345,515),('yoke',515,590),('teach',590,712),('side2',712,790),('close',790,900)]
-CAPS=[(['It has *never*','touched him.'],0,84),(['Nobody is born','that *calm.*'],120,212),(['Someone stood here','*before* him.'],236,340),(['Show someone','where to *stand.*'],718,872)]
+SHOTS=[('front',0,112),('side',112,218),('floor',218,292),('swap',292,505),('yoke',505,590),('teach',590,712),('side2',712,790),('close',790,900)]
+CAPS=[(['It has *never*','touched him.'],0,84),(['Nobody is born','that *calm.*'],120,212),(['Someone stood here','*before* him.'],352,452),(['Show someone','where to *stand.*'],718,872)]
 SHUT={'front':.5,'close':.5}; BLEND=0; ZSOFT={}
 def th(f): 
     """large-angle pendulum, close enough to the elliptic solution"""
     p=2*pi*(f)/T; return A*(sin(p)+.018*sin(3*p))
 def nose(who): return FY
+HD=.026   # how deep the hollows are worn
 HOL=[(.118,FY+.108),(-.118,FY+.108)]   # centres of the two hollows, x and y (toes point at the bell)
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.006
@@ -43,7 +44,8 @@ def build(K):
     X=np.sort(np.r_[np.linspace(-3,3,140),np.linspace(-.42,.42,260)]); Y=np.sort(np.r_[np.linspace(-3.2,2.2,130),np.linspace(FY-.25,FY+.45,240)]); gx,gy=np.meshgrid(X,Y); r=np.random.default_rng(3)
     from scipy.ndimage import gaussian_filter as gf
     def boot(cx,cy,k):
-        u=gx-cx; v=gy-cy; a=radians(7*k); uu=u*cos(a)+v*sin(a); vv=-u*sin(a)+v*cos(a); half=.049+.010*np.clip(-vv/.12,-1,1); d=np.hypot(np.maximum(abs(uu)-half*.55,0)/(half*.62),np.maximum(abs(vv+.0)-.105,0)/.052); return -.046*np.clip(1-d**2.4*.55,0,1)**1.5*(1+.25*np.exp(-((vv+.08)/.05)**2))
+        u=gx-cx; v=gy-cy; a=radians(7*k); uu=u*cos(a)+v*sin(a); vv=-u*sin(a)+v*cos(a); 
+        q=np.interp(vv,[-.172,-.160,-.135,-.075,-.02,.035,.075,.110,.137,.150],[0,.030,.049,.060,.055,.045,.046,.047,.034,0]); w_=.003+.0009*(np.sin(gx*90+gy*37)+np.sin(gy*120-gx*61)); e=np.clip((q+w_-abs(uu))/.017+.35,0,1)*(q>0); e=e*e*(3-2*e); return -HD*e*(1+.10*np.exp(-((vv+.08)/.05)**2)-.16*np.exp(-((vv-.02)/.03)**2))-.0035*np.exp(-np.hypot(uu/.085,vv/.17)**4)
     z=np.zeros_like(gx); 
     for i,(cx,cy) in enumerate(HOL): z=np.minimum(z,boot(cx,cy,1 if i==0 else -1))
     jy=[-2.4,-1.5,-.62,.30,1.35]; joint=np.zeros_like(gx)
@@ -51,8 +53,8 @@ def build(K):
     for i,q in enumerate(jy): m=(gy>q)&(gy<(jy+[9])[i+1]); 
     for x0,y0,y1 in ((-.95,.30,1.35),(1.05,.30,1.35),(.2,-.62,.30),(-1.6,-.62,.30),(1.9,-.62,.30),(-.7,-1.5,-.62),(1.2,-1.5,-.62)): joint=np.maximum(joint,np.exp(-((gx-x0)/.010)**2)*((gy>y0)&(gy<y1)))
     z-=.012*joint; z+=.0035*np.sin(gx*2.1+gy)*np.sin(gy*1.7)
-    V=np.c_[gx.ravel(),gy.ravel(),z.ravel()]; nx,ny=len(X),len(Y); worn=K.mat('worn',lambda t:(lambda p,w:dict(col=t.mix(w,t.mix(t.noise(p,3.4,6),(.060,.054,.049),(.17,.15,.13)),(.24,.205,.165)),ro=t.m('SUBTRACT',.80,t.mul(w,.52)),nor=t.bump(t.mul(t.add(t.noise(p,22.,6),t.mul(t.noise(p,90.,4),.4)),t.inv(t.mul(w,.88))),.55,.010)))(t.pos(True),t.a('Attribute',attribute_name='wear').outputs['Fac']))
-    fl=K.mesh('floor',V,[(i*nx+j,i*nx+j+1,(i+1)*nx+j+1,(i+1)*nx+j) for i in range(ny-1) for j in range(nx-1)],worn,180); a=fl.data.attributes.new('wear','FLOAT','POINT'); a.data.foreach_set('value',np.clip(-(z+.012*joint)/.034,0,1).astype('f4').ravel())
+    V=np.c_[gx.ravel(),gy.ravel(),z.ravel()]; nx,ny=len(X),len(Y); worn=K.mat('worn',lambda t:(lambda p,w:dict(col=t.mix(w,t.mix(t.noise(p,3.4,6),(.060,.054,.049),(.17,.15,.13)),(.150,.128,.104)),ro=t.m('SUBTRACT',.80,t.mul(w,.34)),nor=t.bump(t.mul(t.add(t.noise(p,22.,6),t.mul(t.noise(p,90.,4),.4)),t.inv(t.mul(w,.55))),.55,.010)))(t.pos(True),t.a('Attribute',attribute_name='wear').outputs['Fac']))
+    fl=K.mesh('floor',V,[(i*nx+j,i*nx+j+1,(i+1)*nx+j+1,(i+1)*nx+j) for i in range(ny-1) for j in range(nx-1)],worn,180); a=fl.data.attributes.new('wear','FLOAT','POINT'); a.data.foreach_set('value',np.clip(-(z+.012*joint)/HD,0,1).astype('f4').ravel())
     # ---- back wall with the niche his back is against, side slit for the light, timber frame
     rr=np.random.default_rng(8); y0=FY+.52
     for i in range(13):
@@ -83,7 +85,7 @@ def build(K):
     yb=lambda b:FY+(-b.v0[:,1].min() if 0 else 0)
     def place(b,face=0,x=0,extra=0,**k):
         """stand so the nose is exactly at FY and the boots are in the hollows"""
-        stand(b,x,FY+.17,-.042,face,w=.115*1.7/b.H,toe=7,**k); b.fk(); hd=b.verts()[D.wsum(['head'])>.9]; d=FY-hd[:,1].min(); b.set(spine05=(degrees(atan2(-d,.95))*.0,0,0)); return b
+        stand(b,x,FY+.17,-HD,face,w=.115*1.7/b.H,toe=7,**k); b.fk(); hd=b.verts()[D.wsum(['head'])>.9]; d=FY-hd[:,1].min(); b.set(spine05=(degrees(atan2(-d,.95))*.0,0,0)); return b
     def fit(b,**k):
         # lean from the ankles until the nose is at FY: feet stay in the hollows
         lo,hi=-12.,12.
@@ -92,7 +94,7 @@ def build(K):
             if y>FY: lo=m
             else: hi=m
         return b
-    KP=Actor(K,'keeper',1.80,'deep',lambda b:fit(b),iris=(.05,.025,.012),brow=(.20,.19,.18)); KP.garment('pants',trou,ease=.022,leg=.95,top=-.02); KP.garment('coat',wool,ease=.030,skirt=.42,flare=.16,slit=.06,smooth=44,stiff=14.); KP.collar(wool,h=.045,flare=.12,fall=.35); KP.boots(lea,shaft=.6); KP.hair(gh,vol=.006,noise=.0012); KP.body()
+    KP=Actor(K,'keeper',1.80,'deep',lambda b:fit(b),iris=(.05,.025,.012),brow=(.085,.080,.076)); KP.garment('pants',trou,ease=.022,leg=.95,top=-.02); KP.garment('coat',wool,ease=.030,skirt=.42,flare=.16,slit=.06,smooth=44,stiff=14.); KP.collar(wool,h=.045,flare=.12,fall=.35); KP.boots(lea,shaft=.6); KP.hair(gh,vol=.006,noise=.0012); KP.body()
     NV=Actor(K,'novice',1.70,'brown',lambda b:fit(b),iris=(.10,.055,.025)); NV.garment('shirt',lin,ease=.026,smooth=40,hem=.075,sleeve=.95,stiff=2.5,mass=.25); NV.collar(lin,h=.034,flare=.10,fall=.35); NV.garment('pants',trou2,ease=.028,leg=.95,top=.145); NV.belt(lea); NV.boots(lea2,shaft=.72); NV.hair(dk,vol=.016,noise=.004,scale=50,line=-.020); NV.body()
     KP.fit=lambda **k:fit(KP.b,**k); NV.fit=lambda **k:fit(NV.b,**k); KP.home=(fit(KP.b),KP.b.snap())[1]; NV.home=(fit(NV.b),NV.b.snap())[1]
     print('CLEARANCE lip at y=%.3f  keeper nose %.3f  gap %.0f mm | novice nose %.3f gap %.0f mm'%(RL,KP.b.load(KP.home).verts()[:,1].min(),1000*(KP.b.verts()[D.wsum(['head'])>.9][:,1].min()-RL),0,1000*(NV.b.load(NV.home).verts()[D.wsum(['head'])>.9][:,1].min()-RL)))
@@ -102,17 +104,29 @@ def build(K):
         if lift: k,dx,dz,dy=lift; w=b.j('foot.'+k)+np.array([dx,dy,dz]); b.leg(k,w,pole=(0,-1,.1),foot=rot((0,0,1),radians(face))@eul(12,0,0))
         if hand is not None: b.arm('R',hand,pole=(-.4,.5,-1.),hand=((.15,-.25,-1.),(-.95,-.15,-.12))); b.curl('R',(16,18,22,26),spread=5,thumb=(6,-10,8))
         return b.snap()
-    s1=.62; CK=[(0,KP.home),(372,KP.home),(384,kpose(.10,('L',.16,.10,-.02))),(396,kpose(.30,('R',-.06,.0,0))),(406,kpose(.45,('R',.05,.09,-.03))),(420,kpose(s1,look=(-28,8))),(520,kpose(s1,look=(-28,8)))]
-    n_=NV.b
-    def npose(x,y,lift=None,look=(0,0),lean=0,cr=0):
-        stand(n_,x,y,0 if y<FY-.0 or abs(x)>.2 else -.042,0 if 1 else 0,w=.115*1.7/n_.H,toe=7,look=look,lean=lean,crouch=cr)
-        if lift: k,dx,dy,dz=lift; n_.leg(k,n_.j('foot.'+k)+np.array([dx,dy,dz]),pole=(0,-1,.1),foot=eul(12,0,0))
-        return n_.snap()
-    x0=-.72; ys=FY+.17
-    CN=[(0,npose(x0,ys,look=(20,14))),(424,npose(x0,ys,look=(20,14))),(434,npose(x0+.12,ys,('L',.18,-.02,.10),(12,16))),(444,npose(x0+.36,ys,('L',.24,0,.0),(8,18))),(452,npose(x0+.50,ys,('R',.0,0,.09),(4,18))),(466,npose(-.10,ys,('R',.02,0,.05),(0,20))),(478,npose(-.0,ys,('R',-.0,0,.07),(0,22))),(492,NV.home)]
+    # every planted boot stays where it was put: ankles are given in the world, the body follows between them
+    def walk(b,plan,f,look,back=0):
+        """plan per foot: [(start,end,x,floor)], first entry is where it stands"""
+        u=b.H/1.7; P={}
+        for k in 'LR':
+            x,z=plan[k][0][2:]; lf=0.; tp=0.
+            for a_,b_,x1,z1 in plan[k][1:]:
+                if f>=b_: x,z=x1,z1
+                elif f>a_: q=(f-a_)/(b_-a_); e=q*q*(3-2*q); dx=x1-x; x,z=x+dx*e,z+(z1-z)*sm(.0,.35,q) if z1>z else z+(z1-z)*sm(.7,1.,q); lf=(.085+.04*min(1,abs(dx)))*sin(pi*q)**.8; tp=22*sin(2*pi*min(1,q*1.0))*(1-q*.4); break
+                else: break
+            P[k]=(x,z,lf,tp)
+        # weight goes over the standing foot while the other is in the air
+        wl=.5+.30*np.clip((P['R'][2]-P['L'][2])/.09,-1,1); xc=P['L'][0]*wl+P['R'][0]*(1-wl); zc=min(P['L'][1],P['R'][1]); cr=.012+.050*min(1,abs(P['L'][0]-P['R'][0])/.75)
+        stand(b,xc,FY+.17,zc,0,w=.115*1.7/b.H,toe=7,look=look,lean=back,crouch=cr); an=b.h[BI['foot.L']][2]+D.SOLE*u
+        for k,s_ in (('L',1),('R',-1)): x,z,lf,tp=P[k]; b.leg(k,np.array([x,FY+.17,z+lf+an]),pole=(.12*s_,-1,.1),foot=rot((0,0,1),radians(7*s_))@eul(tp,0,0))
+        return b.snap()
+    h=.115; KPLAN=dict(L=[(0,0,h,-HD),(312,326,.43,0),(338,350,.76,0)],R=[(0,0,-h,-HD),(324,341,.30,0),(349,360,.53,0)]); s1=.645
+    CK=[(0,KP.home),(308,KP.home)]+[(f,walk(KP.b,KPLAN,f,(-28*sm(326,362,f),8*sm(326,362,f)))) for f in range(312,366,2)]
+    n_=NV.b; NPLAN=dict(L=[(0,0,-.80,0),(384,398,-.40,0),(410,427,h,-HD)],R=[(0,0,-1.03,0),(396,411,-.50,0),(425,440,-h,-HD)])
+    CN=[(f,walk(n_,NPLAN,f,(18*(1-sm(400,440,f)),14+8*sm(400,436,f)))) for f in range(380,446,2)]+[(464,NV.home)]
     KP.clip=Clip(CK); NV.clip=Clip(CN)
     # teaching pose: keeper beside him, palm on his shoulder
-    n_.load(NV.home); sh=n_.verts(); jt=n_.j('upperarm01.L'); sh=sh[np.linalg.norm(sh-jt-np.array([-.02,0,.05]),axis=1)<.05]; top_=sh[np.argmax(sh[:,2])]; KP.teach=kpose(.56,hand=top_+np.array([.115,.03,.055]),look=(-34,4),face=-10)
+    n_.load(NV.home); sh=n_.verts(); jt=n_.j('upperarm01.L'); sh=sh[np.linalg.norm(sh-jt-np.array([-.02,0,.05]),axis=1)<.05]; top_=sh[np.argmax(sh[:,2])]; KP.teach=kpose(.56,hand=top_+np.array([.092,.025,.030]),look=(-34,4),face=-10)
     KP.away=kpose(4.)
     # ---- light: one low slit, raking the floor, and the cold of a tower
     K.area('slit',(-2.6,.55,.42),(.3,FY+.02,.0),.16,74,(1.,.62,.32),.5); K.area('key',(-2.9,-1.5,3.0),(.0,.7,1.45),.45,150,(1.,.70,.42),1.2); K.area('cool',(3.1,-2.6,2.6),(0,.5,1.3),1.2,60,(.42,.60,1.)); K.area('bellk',(-1.4,-3.6,2.9),(0,0,2.2),1.2,42,(1.,.80,.58)); K.area('front',(0,-4.2,1.2),(0,1,1.4),1.6,9,(.75,.85,1.),glossy=False)
@@ -120,7 +134,7 @@ def build(K):
 def pose(K,f):
     from figure import eul
     s,a,b=shot(SHOTS,f); br=.006*sin(2*pi*f/75.)
-    kp=s in('front','side','floor','swap','teach'); nv=s in('floor','swap','teach','side2','close')
+    kp=s in('front','side','floor','swap','teach'); nv=s in('teach','side2','close') or (s=='swap' and f>376)
     KP.show(kp); NV.show(nv)
     def blink(b,c,p,L=(0,)): return max([0]+[max(0,1-abs(p-q)/3.) for q in L])
     if kp:
@@ -151,8 +165,8 @@ def score(q):
     # the clapper never strikes while he is watched; one stroke, when the newcomer keeps his eyes open
     for h,g in ((NT(-5),.5),(NT(7),.34),(NT(10),.22),(NT(14),.20),(NT(19),.16),(NT(26),.10)): M.put(M.fork(h,8,3.4),788,g,0,.6)
     M.put(M.bell(NT(7),6,2.4),788,.42,0,.6); M.put(M.knock(620,.05),788,.35,0,.4)
-    for f,g,h in ((384,.30,120),(396,.34,112),(406,.26,125),(420,.36,108),(434,.28,150),(452,.34,140),(466,.26,150),(480,.30,138),(492,.42,118)): M.put(M.knock(h,.045),f+3,g,.1,.3); M.put(M.crack(.03,500,4200),f+3,g*.42,.1,.3)
+    for f,g,h in ((323,.30,120),(338,.34,112),(347,.26,125),(357,.36,108),(395,.28,150),(408,.30,146),(424,.44,118),(437,.40,122)): M.put(M.knock(h,.045),f+3,g,.1,.3); M.put(M.crack(.03,500,4200),f+3,g*.42,.1,.3)
     for f in (100,260,560,660): u=M.tt(1.5); M.put(M.edge(M.bp(r.normal(size=len(u)),420,1900)*np.sin(pi*u/1.5)**2,3000),f,.045,0,.3)
-    M.extra=M.drone(M.D1,[(0,.62),(112,.42),(345,.34),(515,.55),(712,.80),(788,1.),(900,.62)],[(0,.32),(200,.16),(400,.14),(600,.34),(788,.62),(900,.32)])+M.nz(90,420)*(.05)
+    M.extra=M.drone(M.D1,[(0,.62),(112,.42),(345,.34),(515,.55),(712,.80),(788,1.),(900,.62)],[(0,.32),(200,.16),(366,.10),(440,.16),(600,.34),(788,.62),(900,.32)])+M.nz(90,420)*(.05)
     M.chord([M.NOTE(s) for s in (24,31,34)],-30,130,.34); M.chord([M.NOTE(s) for s in (20,27,34)],118,250,.28); M.chord([M.NOTE(s) for s in (22,29,36)],430,600,.34); M.chord([M.NOTE(s) for s in (20,27,32,39)],585,790,.5); M.chord([M.NOTE(s) for s in (24,31,36,40)],786,930,.8,14,70)
 NT=lambda s:36.708*2**((s+12)/12)

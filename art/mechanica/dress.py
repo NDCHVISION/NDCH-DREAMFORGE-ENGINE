@@ -144,8 +144,8 @@ def boots(K,b,m,sole=None,shaft=.55,name='boot',laces=None):
     out=[]; u=b.H/1.7; q=np.linspace(0,2*pi,28,endpoint=False)
     for k in 'LR':
         ft=(wsum(['foot','toe'])>.5)&((b.v0[:,0]>0)==(k=='L')); lg=(wsum(['lowerleg'])>.4)&((b.v0[:,0]>0)==(k=='L')); f=frac(b,k,'lowerleg01','foot',b.v0); P=b.v0[ft]; y0,y1=P[:,1].min(),P[:,1].max(); S=[]; top=[]
-        for t in np.linspace(0,1,13):
-            y=y1+(y0-y1)*t; s=P[abs(P[:,1]-y)<.014*u]; s=s if len(s)>5 else P[np.argsort(abs(P[:,1]-y))[:12]]; x0,x1=s[:,0].min(),s[:,0].max(); zt=min(s[:,2].max(),.095*u); e=sin(pi*min(1,max(0,(.03+t*.97))))**.28 if t>.8 else (.86 if t<.05 else 1.); cx=(x0+x1)/2; w=((x1-x0)/2+.007*u)*e; zt=max(zt+.007*u,.040*u) if t<.98 else .032*u
+        for t in np.r_[np.linspace(0,.78,10),.84,.89,.93,.96,.985,1.]:
+            y=y1+(y0-y1)*t; s=P[abs(P[:,1]-y)<.014*u]; s=s if len(s)>5 else P[np.argsort(abs(P[:,1]-y))[:12]]; x0,x1=s[:,0].min(),s[:,0].max(); zt=min(s[:,2].max(),.095*u); e=max(.30,sqrt(max(0,1-((t-.78)/.232)**2)))**.8 if t>.78 else (.86 if t<.05 else 1.); cx=(x0+x1)/2; w=((x1-x0)/2+.007*u)*e; zt=max(zt+.007*u,.040*u) if t<.98 else .032*u
             yy=y-(.022*u*t if t>.5 else 0)+(.008*u if t<.05 else 0); C_=np.cos(q);S_=np.sin(q); S.append(np.c_[cx+w*np.sign(C_)*abs(C_)**.75,np.full(28,yy),np.maximum(.0,(zt*.5)+(zt*.5)*np.sign(S_)*abs(S_)**.8)]); top.append((cx,yy,zt,w))
         A,Fa=loft(S); R=b.v0[lg]; fr=f[lg]; T=[]; h0,h1=b.h[BI['lowerleg01.'+k]],b.h[BI['foot.'+k]]
         for t in np.linspace(shaft,1.02,9):
@@ -157,12 +157,12 @@ def boots(K,b,m,sole=None,shaft=.55,name='boot',laces=None):
         L=np.array([(x+w_,y) for x,y,z,w_ in top]+[(x-w_,y) for x,y,z,w_ in top][::-1]); tt=np.linspace(0,len(L),120,endpoint=False); H=np.array([L[int(z)%len(L)]*(1-z%1)+L[(int(z)+1)%len(L)]*(z%1) for z in tt])
         for _ in range(6): H=(np.roll(H,1,0)+H*2+np.roll(H,-1,0))/4
         cc=H.mean(0); H=cc+(H-cc)*1.04; n=len(H); rg=lambda s,z:np.c_[cc+(H-cc)*s,np.full(n,z*u)]
-        VV,FF=loft([rg(1.0,.012),rg(1.015,.008),rg(1.015,-.004),rg(.99,-.008)]); out.append(K.mesh('sole'+k,s_carry(b,i,VV),FF,sole or m,40)); hy=y1-.075*u; hs=[]
-        for z,s in ((-.006,1.0),(-.030,.97)): X=rg(s,z); X[:,1]=np.maximum(X[:,1],hy); hs.append(X)
-        VV,FF=loft(hs); out.append(K.mesh('heel'+k,s_carry(b,i,VV),FF,sole or m,40))
+        VV,FF=loft([rg(1.0,.012),rg(1.015,.008),rg(1.015,-.004),rg(.99,-.008)]); out.append(K.mesh('sole'+k,s_carry(b,i,VV),FF,sole or m,40)); hy=y1-.082*u; h_=H[H[:,1]>hy]; h_=h_[np.argsort(np.arctan2(h_[:,0]-h_[:,0].mean(),h_[:,1]-hy+.004*u))]; m_=h_.mean(0); hq=[]   # a stacked heel: the back of the sole's own outline, closed by a straight breast
+        for z,s in ((.002,.99),(-.0295,.97),(-.030,.94)): X=m_+(h_-m_)*s; fr_=np.linspace(X[-1],X[0],8)[1:-1]; X=np.vstack([X,fr_]); hq.append(np.c_[X,np.full(len(X),z*u)])
+        VV,FF=loft(hq); out.append(K.mesh('heel'+k,s_carry(b,i,VV),FF,sole or m,40))
         if laces:
             for z in np.linspace(.25,.62,5):
-                a=int(z*12); X=np.array(top[a]); 
+                a=min(range(len(top)),key=lambda q_:abs((y1-top[q_][1])/(y1-y0)-z)); X=np.array(top[a]); 
                 for s in(-1,1): out.append(K.tube('lace',s_carry(b,i,np.array([(X[0]+s*.018*u,X[1]+.004*u,X[2]+.004*u),(X[0],X[1]-.004*u,X[2]+.009*u),(X[0]-s*.018*u,X[1]-.012*u,X[2]+.003*u)])),.0022*u,laces))
     return out
 SOLE=.030   # heel height at 1.7 m: lift a booted body by this
