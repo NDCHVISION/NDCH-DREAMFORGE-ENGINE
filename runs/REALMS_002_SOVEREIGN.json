@@ -2,7 +2,7 @@
   "slug": "REALMS_002_SOVEREIGN",
   "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
   "phase": "review",
-  "updated": "2026-12-28T17:40:00.000Z",
+  "updated": "2026-12-29T01:45:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -44,6 +44,14 @@
     {
       "fact": "The four scheduled YouTube uploads were set to Private on Dec 28, before the Dec 30 release",
       "proof": "YouTube Studio: each video's page reads Private and none is left in the scheduled Shorts list, Dec 28"
+    },
+    {
+      "fact": "Owner said yes to replacing the unreleased old version with the new Blender film, with a better cover",
+      "proof": "Owner in chat, Dec 28, 7:26 PM CT"
+    },
+    {
+      "fact": "New covers made from the film's 2:02 frame and locked: vertical 9.4, horizontal 9.6",
+      "proof": "ChatGPT Astra 6.3, Dec 28; assets/covers/REALMS_002_SOVEREIGN_lamp_*.jpg"
     }
   ],
   "rejected": [
@@ -66,10 +74,9 @@
   ],
   "next": [
     "Owner presses Agree on Gemini's upload notice, then Gemini reviews the Dec 28 film (eight clips are cut)",
-    "Owner decides on the Dec 28 film: a release date, now that the old uploads are Private",
     "The Dec 28 film is in the chat that made it, not on the PC or on release realms-002",
-    "If approved: new cuts (full, Short, cut3m, hook), covers with the logo, then Instagram, TikTok, Facebook and X",
-    "003: check for the see-through wall fault, then upload for Jan 6"
+    "003: check for the see-through wall fault, then upload for Jan 6",
+    "After Gemini: new cuts (full, Short, cut3m, hook) from the Dec 28 film, then YouTube, Instagram, TikTok, Facebook and X with the lamp covers"
   ],
   "unverified": [
     "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
