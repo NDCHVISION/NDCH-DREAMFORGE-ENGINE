@@ -46,11 +46,12 @@ def engrave(f,path,W,H,cap,ca):
     if o['Z'].shape[0]!=H: o={k:cv2.resize(v,(W,H),interpolation=cv2.INTER_NEAREST if k in('ph','Z') else cv2.INTER_LINEAR) for k,v in o.items()}
     rgb,v,_=ll.draw(o,W,H,dict(ST)); return ll.finish(rgb,W,H,f,cap,ca,ST)
 TEXT="They trimmed the page because the edge was ragged, and he was on the edge. He did not argue with the knife. He lay with the other strips and listened to the book come loose. A book is not held by its words. Somebody has to go behind them, in the dark, with whatever was thrown away, and pull. So he took the first strip by its loose end. It still had half a vine on it. He knew the page it came from. He knew them all. "
-def pageimg(sc=900):
+def pageimg(sc=900,v=0):
     """one printed sheet, margins and all: text, a running vine that the knife will split, a folio number"""
     from PIL import Image,ImageDraw,ImageFont
-    W,H=int(PW*sc),int(PH*sc); im=Image.new('RGB',(W,H),(255,252,244)); d=ImageDraw.Draw(im); fn=ImageFont.truetype('CG7.ttf',int(.078*sc)); ink=(34,26,24); x0,x1=int(.20*sc),int((PW-CUT-.17)*sc); y=int(.20*sc); wd=(TEXT*6).split(); i=0; lh=int(.099*sc)
-    cap=ImageFont.truetype('CG7.ttf',int(.33*sc)); d.text((x0,y+int(.235*sc)),wd[0][0],(166,60,34),cap,anchor='ls'); ind=int(.24*sc); wd[0]=wd[0][1:]; ln=0
+    W,H=int(PW*sc),int(PH*sc); im=Image.new('RGB',(W,H),(255,252,244)); d=ImageDraw.Draw(im); fn=ImageFont.truetype('CG7.ttf',int(.078*sc)); ink=(34,26,24); x0,x1=int(.20*sc),int((PW-CUT-.17)*sc); y=int(.20*sc); S_=TEXT.split('. '); o_=(0,3,7,1,8,5,2,4,6)[v]; wd=(TEXT*6).split() if v==0 else ('. '.join(S_[o_:-1]+['']) +TEXT*6).split(); i=0; lh=int(.099*sc)
+    cap=ImageFont.truetype('CG7.ttf',int(.33*sc)); ind=0; ln=0
+    if v==0: d.text((x0,y+int(.235*sc)),wd[0][0],(166,60,34),cap,anchor='ls'); ind=int(.24*sc); wd[0]=wd[0][1:]      # only the first page opens the chapter
     while y+lh<int((PH-.22)*sc):
         lx=x0+(ind if ln<3 else 0); L=[]; 
         while fn.getlength(' '.join(L+[wd[i]]))<x1-lx: L.append(wd[i]); i+=1
@@ -60,7 +61,7 @@ def pageimg(sc=900):
     xc=(PW-CUT)*sc; Y=np.linspace(.12,PH-.12,400)*sc; X=xc+.050*sc*np.sin(Y/sc*2*pi/.42); d.line([(float(a),float(b)) for a,b in zip(X,Y)],fill=(40,66,46),width=int(.012*sc),joint='curve')
     for k,yy in enumerate(np.arange(.17,PH-.14,.105)):
         a=xc+.050*sc*sin(yy*2*pi/.42); sg=1 if k%2 else -1; r=.052*sc; th=np.linspace(0,pi,14); L=[(a+sg*(q/pi)*r*2.1,yy*sc-.35*r*(q/pi)*2-sin(q)*r*.52) for q in th]+[(a+sg*(q/pi)*r*2.1,yy*sc-.35*r*(q/pi)*2+sin(q)*r*.40) for q in th[::-1]]; d.polygon(L,fill=(40,66,46) if k%3 else (166,60,34))
-    d.text((int((PW-.10)*sc),int((PH-.07)*sc)),'XII',(34,26,24),ImageFont.truetype('CG7.ttf',int(.085*sc)),anchor='rs'); return np.asarray(im)
+    d.text((int((PW-.10)*sc),int((PH-.07)*sc)),('XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX')[v],(34,26,24),ImageFont.truetype('CG7.ttf',int(.085*sc)),anchor='rs'); return np.asarray(im)
 class Strip:
     """a trimming: a ribbon laid along any curve, printed with its own piece of the page"""
     def __init__(s,K,m,n=90,w=CUT,x0=PW-CUT,x1=PW,rows=6):
@@ -74,9 +75,11 @@ def build(K):
     global SP,ST0,STW,STS,SIG,STI,LIVE,KN,LV,BOOK,OSH
     import bpy
     from anansi import Spider
-    ll.setup(K); r=np.random.default_rng(66); m=lambda n,**k:ll.mat(K,n,**k); im=pageimg(); IM=bpy.data.images.new('page',im.shape[1],im.shape[0]); IM.pixels.foreach_set(np.dstack([im[::-1].astype('f4')/255,np.ones(im.shape[:2],'f4')]).ravel()); IM.pack()
+    ll.setup(K); r=np.random.default_rng(66); m=lambda n,**k:ll.mat(K,n,**k); IMS=[]
+    for v in range(9): im=pageimg(v=v); IM=bpy.data.images.new('page%d'%v,im.shape[1],im.shape[0]); IM.pixels.foreach_set(np.dstack([im[::-1].astype('f4')/255,np.ones(im.shape[:2],'f4')]).ravel()); IM.pack(); IMS.append(IM)
+    IM=IMS[0]
     PAP=(1.,.985,.94)
-    def printed(t,U,V,face=None): return t.a('TexImage',{'Vector':t.a('CombineXYZ',{'X':U,'Y':V,'Z':0.}).outputs[0]},image=IM,extension='EXTEND').outputs[0]
+    def printed(t,U,V,face=None,IM=IM): return t.a('TexImage',{'Vector':t.a('CombineXYZ',{'X':U,'Y':V,'Z':0.}).outputs[0]},image=IM,extension='EXTEND').outputs[0]
     def pex(t,p): x,y,z=t.xyz(p); c=printed(t,t.mul(t.add(x,PW-CUT),1/PW),t.mul(t.add(y,PH/2),1/PH)); return dict(col=c)
     def sex(t,p): q=t.a('Attribute',attribute_name='uvp').outputs['Vector']; x,y,z=t.xyz(q); return dict(col=printed(t,t.mul(x,1/PW),t.mul(y,1/PH)),a=t.add(t.mul(x,1.3),t.mul(y,.9)),b=t.add(t.mul(x,1.1),t.mul(y,-1.2)))
     pm=m('page',extra=pex,a=(.72,.62,.3),b=(.7,-.72,.2),scale=2.2,tone=.93); sm_=m('strip',extra=sex,scale=2.2,tone=.95); edge=m('edge',col=PAP,a=(.02,.03,8.),b=(.7,.7,.1),scale=1.,tone=.85); wood=m('wood',col=(.86,.70,.50),a=(.10,1.,.45),b=(1.,.14,.2),scale=1.5,tone=.52); bedm=m('bed',col=(.80,.60,.40),a=(.12,.9,.55),b=(1.,.2,.4),scale=1.8,tone=.55); steel=m('steel',col=(.86,.90,.93),a=(.3,.9,.75),b=(.9,.2,-.6),scale=3.,tone=.62); hnd=m('hnd',col=(.52,.26,.16),a=(.3,.4,1.),b=(1.,.4,.1),scale=3.,tone=.38)
@@ -110,14 +113,14 @@ def build(K):
     BOOK=lp
     for sg in(-1,1):
         n=40; top=lp(sg,.26); V=[(BX+x,y,.03+z) for y in(-PH/2,PH/2) for x,z in top]+[(BX+x+sg*0,y,.03) for y in(-PH/2,PH/2) for x,z in top]; F=[(i,i+1,n+i+1,n+i) for i in range(n-1)]; F2=[(i,2*n+i,2*n+i+1,i+1) for i in range(n-1)]+[(n+i,n+i+1,3*n+i+1,3*n+i) for i in range(n-1)]+[(n-1,3*n-1,4*n-1,2*n-1)]
-        def bex(t,p,sg=sg): x,y,z=t.xyz(p); u=t.mul(t.add(t.mul(t.add(x,-BX),1.) ,1.50 if sg<0 else -0.0),1/PW); return dict(col=printed(t,u if sg<0 else t.add(u,.0),t.mul(t.add(y,PH/2),1/PH)))
+        def bex(t,p,sg=sg): x,y,z=t.xyz(p); u=t.mul(t.add(t.mul(t.add(x,-BX),1.) ,1.50 if sg<0 else -0.0),1/PW); return dict(col=printed(t,u if sg<0 else t.add(u,.0),t.mul(t.add(y,PH/2),1/PH),IM=IMS[0 if sg>0 else 8]))
         bm=m('bk%d'%sg,extra=bex,a=(.72,.62,.3),b=(.7,-.72,.2),scale=2.2,tone=.93); o=K.mesh('bk',V,F+F2,bm,60); o.data.materials.append(edge); o.data.polygons.foreach_set('material_index',[0]*len(F)+[1]*len(F2)); K.box('bd',(1.56,PH+.10,.03),hnd,.008,2).location=(BX+sg*.79,0,.015)
     LV=[]
-    for k in range(7): q=Strip(K,pm2(K,ll,IM,PW,PH,CUT),n=2,w=1.,rows=28); q.o.modifiers.clear(); LV.append(q)
+    for k in range(7): q=Strip(K,pm2(K,ll,IMS[1+(2*k)%8],IMS[1+(2*k+1)%8],k,PW,PH,CUT),n=2,w=1.,rows=28); q.o.modifiers.clear(); LV.append(q)
     K.area('key',(-2.4,-2.2,4.6),(.2,0,.4),1.0,250,(1,1,1)); K.area('k2',(2.2,-2.6,3.6),(4.2,-.3,.1),.9,170,(1,1,1)); K.area('k3',(FX-2.9,-3.8,4.4),(FX,-.1,1.0),1.0,330,(1,1,1)); K.area('k4',(BX-2.8,1.2,4.2),(BX,0,.2),1.1,250,(1,1,1)); K.world(lambda t,x,y,z:((.32,.32,.32,1),(1,1,1,1)))
-def pm2(K,ll,IM,PW,PH,CUT):
-    def ex(t,p): q=t.a('Attribute',attribute_name='uvp').outputs['Vector']; x,y,z=t.xyz(q); bf=t.a('NewGeometry').outputs['Backfacing']; x=t.add(t.mul(x,t.m('SUBTRACT',1.,t.mul(bf,2.))),t.mul(bf,1.50)); c=t.a('TexImage',{'Vector':t.a('CombineXYZ',{'X':t.mul(x,1/PW),'Y':t.mul(y,1/PH),'Z':0.}).outputs[0]},image=IM,extension='EXTEND').outputs[0]; return dict(col=c,a=t.add(t.mul(x,1.6),t.mul(y,1.3)),b=t.add(t.mul(x,1.5),t.mul(y,-1.5)))
-    return ll.mat(K,'leaf',extra=ex,tone=.93)
+def pm2(K,ll,IMa,IMb,k,PW,PH,CUT):
+    def ex(t,p): q=t.a('Attribute',attribute_name='uvp').outputs['Vector']; x,y,z=t.xyz(q); bf=t.a('NewGeometry').outputs['Backfacing']; x=t.add(t.mul(x,t.m('SUBTRACT',1.,t.mul(bf,2.))),t.mul(bf,1.50)); uv=t.a('CombineXYZ',{'X':t.mul(x,1/PW),'Y':t.mul(y,1/PH),'Z':0.}).outputs[0]; c=t.mix(bf,*[t.a('TexImage',{'Vector':uv},image=I,extension='EXTEND').outputs[0] for I in(IMa,IMb)]); return dict(col=c,a=t.add(t.mul(x,1.6),t.mul(y,1.3)),b=t.add(t.mul(x,1.5),t.mul(y,-1.5)))
+    return ll.mat(K,'leaf%d'%k,extra=ex,tone=.93)
 def setcurve(o,P):
     s=o.data.splines[0]; n=len(s.points); P=np.array(P,float); d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; u=np.linspace(0,d[-1],n); Q=np.stack([np.interp(u,d,P[:,i]) for i in range(3)],-1); s.points.foreach_set('co',np.c_[Q,np.ones(n)].astype('f4').ravel()); o.data.update_tag()
 def pose(K,f):
