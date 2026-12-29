@@ -14,3 +14,13 @@ Keep: design, 12 fps, palette, can close-up, first three lines, "Steeped eightee
 Where Astra and Gemini agree: acting is the gap, cut the middle, no blink, finish the second sip, real voice, real foley, trucks paid off visibly.
 Where they differ: Astra says protect the eyes-closed pause; Gemini finds it a beat long. Decision: keep it, eyes open exactly on the horn.
 Crushing the can is hard on this rig: he sets the empty down and takes a new one instead.
+
+# Round 3: v2 animatic (low res), 5/10 (v1 was 3.5). Voice 6, light 6, hook 5, story 4
+Fix: 1) animate the shift (he stands still under the counter): fast stop-motion montage synced to counter clicks. 2) can must meet an open mouth; tab finger too long. 3) mouth shapes harder; "Steeped 18 hours" as a small graphic, not a subtitle. 4) AI label off the box art. 5) dark beat 6 frames tighter, breaker clunk, eye twitch.
+Keep: design, set, door slats and glowing eyes in the dark ("strongest visual beat"), premise, tagline.
+
+# Round 4: v2 animatic 2 at 6 fps sampling, 6/10 (story 6, humor 6, performance 6, voice 6, sound 6, light 7, camera 4, pacing 5, product 4)
+Take: tighter first 5 s; snap zoom on the horn; lower, moving camera for the montage; lamp buzz; empty can clearly empty; crisper mouth closures; shorter stare.
+Found while checking: between sips the open can lay almost flat (it would spill). Now upright at rest.
+Reject: "label warping" (it is 3D lettering on the can, hidden by the fist, not warping).
+AI Studio tip: open the clip's gear and set FPS (default 1) or it misses fast gags.
