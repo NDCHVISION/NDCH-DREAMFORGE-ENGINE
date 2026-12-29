@@ -8,17 +8,17 @@ em = Image.open('assets/brand/ndch_emblem_gold_rgba.png').convert('RGBA')
 H4, N5 = 'art/hunger-waits/slides/', 'art/no-other-side/slides/'
 # name, file, line, crop centre x, crop centre y (4:5 and 9:16), line height (4:5, 9:16), line centre x (when the figure holds the middle)
 S = {'004_HUNGER_WAITS': [
-        ('strike', H4 + '01_the_burst_v3.png', 'They see the strike.', .5, .5, .10, .14),
-        ('mound', H4 + '02_the_mound_v1.png', 'Not the hours under snow.', .5, .6, .86, .82),
-        ('ear', H4 + '03_the_ear_v1.png', 'Not frozen.', .5, .5, .88, .82),
-        ('aim', H4 + '04_the_load_v2.png', 'Aiming.', .42, .5, .88, .82),
-        ('miss', H4 + '04b_the_miss_v1.png', 'He missed.', .43, .62, .92, .86),
-        ('wait', H4 + '05_the_return.png', 'Hunger knows\nhow to wait.', .5, .6, .87, .82)],
-     '005_NO_OTHER_SIDE': [
+        ('miss', H4 + '01_strike_miss_v2.png', 'This one misses.', .42, .55, .09, .13),
+        ('most', H4 + '04b_the_miss_v1.png', 'Most do.', .43, .62, .92, .86),
+        ('stays', H4 + '05_the_return.png', "He doesn't leave.", .5, .6, .88, .82),
+        ('listens', H4 + '03_the_ear_v1.png', 'He watches. He listens.', .5, .5, .88, .82),
+        ('waits', H4 + '04_the_load_v2.png', 'Hunger knows\nhow to wait.', .42, .5, .87, .82),
+        ('one', H4 + '06_strike_lands_v1.png', 'He only needs one.', .5, .6, .09, .14)],
+     '005_NO_WAY_ACROSS': [
         ('reach', N5 + '01_the_reach_v4.png', 'No way across.', .5, .5, .10, .14),
         ('plank', N5 + '02_the_plank_v1.png', 'So you make one.', .5, .5, .78, .74),
-        ('nail', N5 + '03_the_nail_v1.png', 'Nail each\nboard down.', .42, .5, .13, .17),
-        ('wind', N5 + '04_the_wind_v2.png', 'The wind\ntests every\nboard.', .5, .5, .135, .17, .215),
+        ('drop', N5 + '03b_the_drop_v2.png', 'The board breaks.\nThe line holds.', .5, .45, .105, .13),
+        ('nail', N5 + '03_the_nail_v1.png', 'You nail down\nanother board.', .42, .5, .13, .17),
         ('step', N5 + '05_the_far_side_v1.png', 'You built\nevery step\nyou took.', .5, .5, .135, .17, .775)]}
 def make(im, W, H, cx, cy, ly, txt, tx=.5):
     h, w = im.shape[:2]; s = max(W / w, H / h); im = cv2.resize(im, (round(w * s), round(h * s)), interpolation=cv2.INTER_LANCZOS4)

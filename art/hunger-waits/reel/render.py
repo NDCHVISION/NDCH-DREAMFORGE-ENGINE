@@ -11,18 +11,17 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-T = 18.15
-# v3 (owner, Dec 28: "what's the point if he misses"): the miss opens the reel, the second strike pays it off.
-# strike that misses, empty snow, he stays, back under, listening, the crouch, the strike that doesn't miss, title
-MI0, RE0, MO0, EA0, LO0, X20, END = 1.5, 3.9, 6.5, 9.1, 11.7, 14.35, 16.15
-LINES = [  # Astra 6.3 wording (Dec 28), timed to vo-hunger-waits-2 as placed in audio.py; every line is voiced
-    (0.00, 1.45, "This one misses."),
-    (1.60, 4.05, "All that waiting. Still hungry."),
-    (4.45, 6.10, "He doesn't leave."),
-    (7.00, 8.80, "He goes back under."),
-    (9.20, 11.60, "He watches. He listens."),
-    (11.95, 13.70, "Hunger knows how to wait."),
-    (14.80, 16.40, "He doesn't miss."),
+T = 17.0
+# v4 (owner, Dec 28: "what's the point if he misses"): most hunts fail, one is enough. A hare escapes the first strike;
+# the second comes at the lens and cuts to black. Script and silences: Astra 6.3; one-movement clips: Gemini plan check.
+MI0, RE0, MO0, EA0, LO0, X20, END, TITLE = 1.7, 3.9, 6.1, 8.2, 10.9, 13.5, 14.85, 15.2
+LINES = [  # timed to the voice as placed in audio.py; W4 (he goes back under) is silent on purpose
+    (0.00, 1.60, "This one misses."),
+    (2.15, 3.50, "Most do."),
+    (4.30, 5.70, "He doesn't leave."),
+    (8.45, 10.80, "He watches. He listens."),
+    (11.20, 12.85, "Hunger knows how to wait."),
+    (13.80, 14.85, "He only needs one."),
 ]
 
 def load(path):
@@ -33,8 +32,9 @@ def load(path):
         fr.append(im)
     return fr
 
-BURST = load('c30/hw_01_burst_take2.mp4')
-BURST1 = load('c30/hw_01_burst_take1.mp4')          # shot 1: his eyes stay open in this take
+S1 = load('c30/hw_s1_miss.mp4')                    # strike one: the hare gets away
+S2 = load('c30/hw_s2_lands.mp4')                   # strike two: straight at the lens
+S1_IN, S1_SPEED, S2_IN, S2_SPEED = 0, 1.75, 0, 2.5  # frame in, playback speed
 EAR = load('c30/hw_03_ear_notched.mp4')
 LOAD = load('c30/hw_04_load_take1.mp4')
 RET = load('c30/hw_05_return_take1.mp4')
@@ -98,14 +98,14 @@ def caption(img, text, y=300):
     d = ImageDraw.Draw(pil); d.text((x, y), text, font=FONT, fill=(245, 242, 235))
     return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 
-def endcard(base, t):
-    """Night stays night: the drift sinks into dark, the title comes up in bone, then the strike comes back out of the dark."""
-    k = t - END; d = T - END
+def endcard(t):
+    """Impact is black. It holds, then the title comes up in falling snow, and the first strike breaks out of the dark."""
+    k = t - TITLE; d = T - TITLE
     e = lambda v: max(0.0, min(1.0, v)) ** 2 * (3 - 2 * max(0.0, min(1.0, v)))
-    w = e(k / 0.45) * 0.86
-    img = cv2.addWeighted(base, 1 - w, np.full_like(base, (30, 19, 11)), w, 0)
-    img = snow_over(img, t, 0.55, 1.0)
-    a = e((k - 0.22) / 0.3) * (1 - e((k - (d - 0.52)) / 0.22))
+    dark = np.full((H, W, 3), (14, 8, 5), np.uint8)
+    if k <= 0: return dark
+    img = snow_over(cv2.addWeighted(dark, 1 - e(k / .5), np.full_like(dark, (30, 19, 11)), e(k / .5), 0), t, 0.40 * e(k / .5), 1.0)
+    a = e((k - 0.05) / 0.3) * (1 - e((k - (d - 0.50)) / 0.22))
     if a > 0:
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
         for txt, f, y, col in (("004", FONT_N, 700, (233, 196, 106)), ("HUNGER WAITS", FONT_T, 790, (245, 242, 235))):
@@ -116,27 +116,28 @@ def endcard(base, t):
         ea = m[..., 3:4] / 255.0; roi = over[y0:y0 + eh, x0:x0 + ew]
         over[y0:y0 + eh, x0:x0 + ew] = (roi * (1 - ea) + m[..., :3] * ea).astype(np.uint8)
         img = cv2.addWeighted(img, 1 - a, over, a, 0)
-    m = e((k - (d - 0.40)) / 0.38)                          # loop seam: into the opening frame, same grade
-    if m > 0:
-        first = cv2.warpAffine(BURST1[11], np.float32([[1.06, 0, -.06 * W * .35], [0, 1.06, -.06 * H * .35]]), (W, H), flags=cv2.INTER_CUBIC)
-        img = cv2.addWeighted(img, 1 - m, first, m, 0)
+    m = e((k - (d - 0.34)) / 0.32)                          # loop seam: into the opening frame
+    if m > 0: img = cv2.addWeighted(img, 1 - m, strike1(0.0), m, 0)
     return img
 
 def ease(k): k = max(0.0, min(1.0, k)); return k * k * (3 - 2 * k)
 
-def leap(t):
-    """Second strike: the rise, then the frame tracks right while he drives out of it to the left."""
-    k = (t - X20) / (END - X20)
-    img = pick(BURST, t, X20, 44, 1.35)
-    z = 1.22 + 0.24 * k; slack = W * (z - 1)
-    vx = slack * (0.05 + 0.95 * ease((k - 0.15) / 0.85)); vy = H * (z - 1) * 0.35
-    img = cv2.warpAffine(img, np.float32([[z, 0, -vx], [0, z, -vy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-    n = 1 + 2 * int(17 * ease((k - 0.35) / 0.65))
-    if n > 1: img = cv2.blur(img, (n, 1))
-    sh = (1 - min(1, k / 0.25)) * 20                      # impact shake, decays in 0.4 s
-    if sh > 0.5:
-        img = cv2.warpAffine(img, np.float32([[1.03, 0, -16 + sh * math.sin(t * 95)], [0, 1.03, -28 + sh * math.cos(t * 71)]]), (W, H), borderMode=cv2.BORDER_REFLECT)
-    return img
+def push(img, z, cx, cy, dx=0.0, dy=0.0):
+    return cv2.warpAffine(img, np.float32([[z, 0, -(z - 1) * cx + dx], [0, z, -(z - 1) * cy + dy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+
+def strike1(t):
+    """The jaws close at 0.35 s; the hit of the landing shakes the frame, then it settles."""
+    k = t / MI0; src = min(t, .6) * 2.7 + max(0, t - .6) * 1.15      # the hare bolts at speed, then the frame hangs on his empty jaws
+    img = pick(S1, src, 0, S1_IN, 1.0); sh = 12 * math.exp(-max(0, t - .35) * 6) * (t >= .35)
+    return push(img, 1.04 + .07 * ease(k), 430, 1050, sh * math.sin(t * 95), sh * math.cos(t * 71))
+
+def strike2(t):
+    """Straight at us: the clip's own approach plus a push that runs away at the end, into black."""
+    k = (t - X20) / (END - X20); img = pick(S2, t, X20, S2_IN, S2_SPEED); sh = 10 * max(0, 1 - k / .25)
+    z = 1.0 + .10 * k + 1.1 * max(0, (k - .55) / .45) ** 2.6
+    img = push(img, z, 545, 1040, sh * math.sin(t * 88), sh * math.cos(t * 67))
+    d = ease((k - .86) / .14) * .75
+    return cv2.convertScaleAbs(img, alpha=1 - d)
 
 def miss_shot(t):
     k = (t - MI0) / (RE0 - MI0); h, w = MISS.shape[:2]; cw = h * 9 / 16
@@ -146,10 +147,7 @@ def miss_shot(t):
     return snow_over(img, t, 0.7)
 
 def shot(t):
-    if t < MI0:
-        img = pick(BURST1, t, 0, 12, 1.8)
-        k = t / MI0; z = 1.06 + 0.10 * ease(k)
-        return cv2.warpAffine(img, np.float32([[z, 0, -(z - 1) * W * 0.35], [0, z, -(z - 1) * H * 0.35]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    if t < MI0: return strike1(t)
     if t < RE0: return miss_shot(t)
     if t < MO0:
         img = pick(RET, t, RE0, 0, 0.8); k = (t - RE0) / (MO0 - RE0); z = 1.0 + 0.06 * k
@@ -168,8 +166,8 @@ def shot(t):
         img = snow_over(img, t, 0.35)
         d = ease((t - X20 + .65) / 0.3) * 0.16                                               # the held breath: a touch darker
         return cv2.convertScaleAbs(img, alpha=1 - d)
-    if t < END: return leap(t)
-    return endcard(leap(END - 1 / FPS), t)
+    if t < END: return strike2(t)
+    return endcard(t)
 
 def frame(t):
     img = shot(t)
@@ -177,12 +175,12 @@ def frame(t):
         if c <= t < c + d:
             k = ease((t - c) / d); img = cv2.addWeighted(shot(c - 1 / FPS), 1 - k, img, k, 0)
     for (s, e, txt) in LINES:
-        if s <= t < e: img = caption(img, txt, {0.00: 225, 9.20: 1400, 14.80: 1400}.get(s, 300))   # low where the ear or the eyes hold the top
+        if s <= t < e: img = caption(img, txt, 205)                    # one place for every line
     return img
 
 out = sys.argv[1]
 if out.endswith('.jpg'):
-    TS = [0.0, 1.3, 1.9, 3.5, 4.6, 6.3, 6.9, 8.5, 10.0, 12.2, 14.2, 14.5, 15.2, 16.0, 17.2, 18.1]
+    TS = [0.0, 0.4, 0.9, 1.6, 2.5, 4.6, 7.0, 7.9, 9.5, 12.0, 13.3, 13.6, 14.2, 14.7, 15.8, 16.95]
     ims = [cv2.resize(frame(t), (216, 384)) for t in TS]
     for im, t in zip(ims, TS): cv2.putText(im, f'{t:.1f}', (6, 18), 0, 0.5, (0, 255, 255), 1)
     cv2.imwrite(out, np.vstack([np.hstack(ims[:8]), np.hstack(ims[8:])]))
@@ -190,7 +188,7 @@ else:
     audio = sys.argv[2] if len(sys.argv) > 2 else None
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
     if audio: cmd += ['-i', audio, '-c:a', 'aac', '-b:a', '256k', '-shortest']
-    cmd += ['-c:v', 'libx264', '-crf', '15', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    cmd += ['-c:v', 'libx264', '-crf', '16', '-maxrate', '20M', '-bufsize', '40M', '-preset', 'medium', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for n in range(int(T * FPS)):
         p.stdin.write(frame(n / FPS).tobytes())
