@@ -36,7 +36,7 @@ def camera(f):
         if s=='through': l=L0*(L1/L0)**ss(262,472,f)
         if s=='eyes': l=L1*(.90+.10*sm(640,880,f))
         k=kicks(f,[(HIT,.030)],4.5) if s=='hit' else np.zeros(3); return C(CP,(k[0],0,EZ+k[2]-.0),l,k[1]*.25,None,8.)
-    if s=='wide': e=sm(0,1,t); return C((3.4-.35*e+w[0],-13.6+.5*e,1.7+w[2]),(.25,0,4.75),28,0,None,8.)
+    if s=='wide': e=sm(0,1,t); return C((.75-.25*e+w[0],-12.6+.7*e,2.3+w[2]),(.22,0,4.72),32+1.5*e,0,None,8.)   # square to the hole: the photograph has to be seen from the street
     e=t; return C((-.24+.10*e+w[0]*.5,YB-.60-.03*e,EZ+.33-.03*e+w[2]*.5),(-.005,YB-.03,EZ+.425-.04*e),42,0,.80,5.6)
 def sway0(f):
     """the photograph hears about it late"""
