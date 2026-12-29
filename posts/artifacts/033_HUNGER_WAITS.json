@@ -1,0 +1,73 @@
+{
+  "posting": "033",
+  "title": "HUNGER WAITS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-19T07:00:00-06:00",
+    "facebook": "2027-01-19T07:00:00-06:00",
+    "tiktok": "2027-01-19T07:00:00-06:00",
+    "x": "2027-01-19T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_02_mound_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_03_ear_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_04_aim_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_05_miss_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_06_wait_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/004_HUNGER_WAITS_slide_01_strike_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_02_mound_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_03_ear_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_04_aim_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_05_miss_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_06_wait_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "HUNGER WAITS (the reel's own sound)",
+    "from_post": "032 HUNGER WAITS MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 5 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.",
+  "location": {
+    "name": "Voyageurs National Park",
+    "why": "The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.",
+    "search": [
+      "Voyageurs National Park",
+      "International Falls, Minnesota",
+      "Rainy Lake"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "They see one second. They miss the whole night.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "facebook": {
+      "title": "HUNGER WAITS",
+      "description": "They see one second. They miss the whole night.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "tiktok": {
+      "caption": "They see one second. They miss the whole night. Watch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "x": {
+      "text": "They see one second. They miss the whole night.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#Stoicism #Discipline",
+      "first_reply": "What did you go back to after failing at it? 💪"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "posting": "035",
+  "title": "NO OTHER SIDE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-26T07:00:00-06:00",
+    "facebook": "2027-01-26T07:00:00-06:00",
+    "tiktok": "2027-01-26T07:00:00-06:00",
+    "x": "2027-01-26T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_4x5.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_4x5.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_4x5.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_tiktok_916.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_tiktok_916.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_tiktok_916.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_tiktok_916.jpg",
+      "assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "NO OTHER SIDE (the reel's own sound)",
+    "from_post": "034 NO OTHER SIDE MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 4 and 5. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.",
+  "location": {
+    "name": "Q'eswachaka Rope Bridge",
+    "why": "The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.",
+    "search": [
+      "Q'eswachaka",
+      "Queshuachaca",
+      "Puente Q'eswachaka, Cusco"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "Two ropes. No bridge. He laid every board he stood on.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you start before you knew how to finish? 💪"
+    },
+    "facebook": {
+      "title": "NO OTHER SIDE",
+      "description": "Two ropes. No bridge. He laid every board he stood on.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you start before you knew how to finish? 💪"
+    },
+    "tiktok": {
+      "caption": "Two ropes. No bridge. He laid every board he stood on. Watch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you start before you knew how to finish? 💪"
+    },
+    "x": {
+      "text": "Two ropes. No bridge. He laid every board he stood on.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#Stoicism #Discipline",
+      "first_reply": "What did you start before you knew how to finish? 💪"
+    }
+  }
+}

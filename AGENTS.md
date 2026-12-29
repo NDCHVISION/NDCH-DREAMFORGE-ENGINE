@@ -34,6 +34,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
 | FREQ and REALMS | `FREQ_AUDIO.md`, `FREQ_COVERS.md`, `CIRCUIT_QUALITY.md`, `freq/`, `realms/` |
 | Post copy for every platform, scheduling, hashtags, location tags | `posts/README.md` (source of truth) |
+| Profile note lines and sending new reels to friends | `posts/SENDING.md`, `npm run note` |
 | Covers | `docs/COVER_SPEC.md`, `docs/covers/`, `assets/covers/README.md` and the series READMEs under it |
 | Out of Runway credits, free routes | `docs/OUT_OF_CREDITS.md`, `free-gen/` |
 | One broken beat in a finished cut (pickups, rule 41) | `docs/PICKUP_LANE.md`, `npm run pickup` |
@@ -60,6 +61,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **Every video file uploaded to YouTube gets a descriptive file name** (e.g. `031_SAME_IRON_ndch_reel.mp4`), never an id or `final_v2.mp4`.
 - **On screen:** diverse casting; people move with purpose (walking, running, training), never dancing or soft poses (rule 5).
 - **Schedule early, never day-of.** See `posts/README.md`.
+- **The Instagram note is never empty, and new reels go out by DM** (owner, Dec 28, 2026). The note line changes every 2 days, and each numbered reel is sent to friends on TikTok and Instagram the evening it goes live, at most two sends in seven days. Follow `posts/SENDING.md`. Never put recipients' names or handles in this repo.
 - **Ask before you spend.** Runway, paid generations and posting need the owner's yes. Reversible creative choices don't: make the best call and state it in one line.
 - **Pickups are the agent's job, not the owner's.** When a review, gate or the owner points at one stretch of a finished cut (6 s or less), the agent working that render runs the pickup lane itself, start to finish, on the free routes (`.claude/skills/pickup-lane/`, rule 41): no asking first, no handing the owner commands. Ask only before a paid route, with the prompt shown. Regenerating a whole clip over a short stretch needs a written reason. Log every pickup in the trial log in `docs/PICKUP_LANE.md`.
 
