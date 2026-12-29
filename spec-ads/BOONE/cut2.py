@@ -23,7 +23,7 @@ def vapour(im,p):
     z=np.random.default_rng(p).standard_normal((48,27)).astype(np.float32); z=cv2.resize(cv2.GaussianBlur(z,(0,0),.8),(270,480),interpolation=cv2.INTER_CUBIC); M=1-np.exp(-D*np.clip(1+.9*z,.15,2.4)); M=np.clip(cv2.resize(cv2.GaussianBlur(M,(0,0),.8),(1080,1920),interpolation=cv2.INTER_CUBIC)[...,None]*al,0,1)
     return im*(1-M)+np.array([196,208,222] if k in('nose','can') else [120,150,176],np.float32)*M
 H={'9x16':1920,'4x5':1350}[a.fm]; LY=C.titles(H); W=1080
-CY={'9x16':dict(a1=1146,a2=1146,a3=1330,c1=1330),'4x5':dict(a1=1075,a2=1075,a3=1190,c1=1190)}[a.fm]
+CY={'9x16':dict(a1=1146,a2=1146,a3=1330,c1=1330),'4x5':dict(a1=1012,a2=1012,a3=1190,c1=1190)}[a.fm]
 OY=lambda p:0 if H==1920 else (130 if p<40 else 200 if p<75 else 330 if p<93 else 230 if p<150 else 420 if p<189 else 200)
 DROP=set() if a.clean and 0 else {4,5,6, 45,46, 126,127,128}   # held poses taken out: a quicker start, a shorter stare
 P=[i for q in a.segs.split(',') for i in range(int(q.split('-')[0]),int(q.split('-')[1])+1) if i not in DROP]
