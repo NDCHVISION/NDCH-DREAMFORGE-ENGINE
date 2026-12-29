@@ -35,3 +35,7 @@ Real: can pressed on the muzzle above the open mouth in both sips (missed in the
 Not real: "Next one" sync (jaw widest on poses 217-219, voice loudest there); duplicate can (empty lying down plus a fresh one, both shown being placed); warped label (it is upside down while he drinks).
 Contradicts itself: says trim the opening, last round said do not touch it.
 Taste, left: condensation finer, montage punch-ins.
+
+# Round 7: sips fixed, 5/10 (seven visual marks 4 to 6; no voice or sound marks)
+It reported "no audio track" although the copy has one, so treat its voice, sound and sync notes in every round with care.
+Repeats: opening slow to 4.5 s, two cans at the end, can touching teeth.
