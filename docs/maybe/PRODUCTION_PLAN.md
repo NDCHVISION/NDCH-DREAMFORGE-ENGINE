@@ -203,10 +203,16 @@ The owner's goal is the best version, so render 22 takes the one real structural
 ## Render 23 (2026-12-25): remove the flash frame
 
 - [x] Shot 4's son-and-march piece now starts at 7.42 s in the source, after its cut, so the flash of the pair is gone. Composition measure: 2.63, 3.5 and 2.5 s.
-- [ ] Render 23 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 23 (2026-12-26): express run 51880111848. Release gate PASS (longest hold 3.50 s, voice-gap 1.46 s, caption-sync PASS), loop seam SSIM 0.91. Frames confirm the flash at 28.6 s is gone. Superseded by version 24 (ear fix on these frames).
 
 ## Version 24 (2026-12-27): the stallion has two ears
 
 - [x] Third ear on the rearing stallion, 0:19.7 to 0:22.3, removed in code on the finished frames (`reels/express/recuts/037_MAYBE/`). Release gate PASS.
 - [x] Own frame check of version 24 at 6 fps (2026-12-28): two ears, four legs, end card reads 037; release gate PASS on a rebuild from the scripts.
-- [ ] Gemini on version 24. The Gemini app errored twice on 2026-12-28; needs the file on the release (owner upload) or a session with GEMINI_API_KEY.
+- [x] Gemini on version 24 (2026-12-29 UTC, Neon, Roman account, chat "Reel Review Error"; first reply errored, the retry in the same chat answered). Rebuilt here from render 23 with `ear_fix.py` and `splice.py`, 720p review copy. **8/10.** The war-beat note from r21 is gone and no artifact (ear, limbs, clipping) is flagged. Triage against frames:
+  - 0:02 to 0:07.5 road shot "no pattern break": **rejected**, the punch-in at 0:05.2 is on the frames (Gemini has missed it three times).
+  - 0:08 the cut to the returning horses lands while "maybe." is still on screen: **real, minor.** The boundary sits at 8 s and "maybe." ends at about 8.3 s.
+  - 0:24 "Bad luck." missing: **rejected**, cue on screen 23.56 to 24.44 s.
+  - 0:41 farmer cropped at the left: **rejected**, the opening composition returning for the loop.
+  - 0:46.5 end-card scrim brightness pop: **rejected**, the last frame is the bright opening shot and the seam check passes at 0.91.
+- Verdict: version 24 is the cut to post (best fixes, no flagged artifacts, 8/10).
