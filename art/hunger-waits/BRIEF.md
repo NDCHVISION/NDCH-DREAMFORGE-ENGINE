@@ -34,17 +34,18 @@ Gemini concept review (rule 42): round 1 5.5 (CHANGE FIRST), round 2 8.5 (BUILD 
 | 04 THE LOAD | Low side profile facing frame left: half out of the drift in a heavy crouch, head dropped low, shoulders loaded. | Shot 4 |
 | 05 THE RETURN | Same pine, later: the wolf lowering its chest back into a fresh drift, head dropping toward its paws, snow settling on its back, eyes open, facing left. | Shot 6 |
 
-## Shot list (16.5 s)
+## Shot list (final, v2, 17.5 s)
 
-| Shot | Time | Line | Picture | Into the next |
-| --- | --- | --- | --- | --- |
-| 1 | 0 to 1.3 | They only see the strike. | 01 take A, mid-lunge | Hard cut to near silence |
-| 2 | 1.3 to 4.3 | Not the hours buried in the drift. | 02, slow push, a composited breath plume from the snout (Blender) | The steam drifts across into the close-up |
-| 3 | 4.3 to 7.0 | (none) | 03, the ear rises and turns left; a twig snaps off screen (no deer shown) | Cut on the twig snap |
-| 4 | 7.0 to 10.0 | Not frozen. Aiming. | 04, the crouch loads; the music drops out at 9.4 s for one held breath | The hit |
-| 5 | 10.0 to 11.5 | (none) | 01 take B, the wolf clears frame left | The powder settles |
-| 6 | 11.5 to 14.5 | Hunger knows how to wait. | 05, it missed, it lowers back into the drift and waits again | Snow fills the frame white |
-| End | 14.5 to 16.5 | | Title 004 / HUNGER WAITS over the white; the white is the opening powder (loop) | Shot 1 |
+| Shot | Time | Line (Astra 6.3, Dec 28) | Picture |
+| --- | --- | --- | --- |
+| 1 | 0 to 1.3 | They see the strike. | 01 take 1, eyes open, mid-burst |
+| 2 | 1.3 to 4.3 | Not the hours under snow. | 02, slow push, Blender snow, breath |
+| 3 | 4.3 to 7.0 | (none) | 03, the notched ear turns; a twig snaps |
+| 4 | 7.0 to 10.0 | Not frozen. Aiming. | 04, the crouch; music drops out at 9.35 |
+| 5 | 10.0 to 11.5 | (none) | 01 take 2, he drives out of frame left |
+| 6 | 11.5 to 12.9 | He missed. (on screen only) | 04b, the empty hollow, prints, a skid |
+| 7 | 12.9 to 15.6 | Hunger knows how to wait. | 05, back into the drift |
+| End | 15.6 to 17.5 | | Dark navy card, 004 / HUNGER WAITS, then into frame one |
 
 Locks: moon rim-light camera-left and behind in every slide; the wolf always faces and leaps frame left; one wolf from one reference (slide 01 is attached to every later prompt); the ear notch only on close-ups from the left.
 
@@ -56,12 +57,4 @@ Lines go through ChatGPT Astra 6.3 before the voice is made (AGENTS.md).
 
 ## Progress
 
-| Step | Status |
-| --- | --- |
-| Gemini concept review | open |
-| Slides 01 to 05 | open |
-| Blender snow and moon | open |
-| Motion | open |
-| Sound, VO | open |
-| Reel, gate, Gemini review | open |
-| Cover, kit | open |
+Finished Dec 28, 2026: concept, slides, snow, clips, sound, edit, Gemini video review (9.3, SHIP), cover, carousel, kits `032` and `033`. Waits on the owner's approval, then scheduling. Records: `reviews/MOTICLIPS_004/`, `runs/MOTICLIPS_004_HUNGER_WAITS.json`.

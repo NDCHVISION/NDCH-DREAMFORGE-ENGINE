@@ -6,8 +6,8 @@ python3 audio.py music/basalt-tides.mp3 <vo dir> audio_raw.wav"""
 import sys, numpy as np, librosa, soundfile as sf
 from scipy.signal import butter, sosfilt
 MUS, VOD, OUT = sys.argv[1:4]
-SR, T = 48000, 16.5; N = int(SR * T); rng = np.random.default_rng(4); t = np.arange(N) / SR
-S2, S3, S4, S5, S6, END = 1.3, 4.3, 7.0, 10.0, 11.5, 14.5
+SR, T = 48000, 17.5; N = int(SR * T); rng = np.random.default_rng(4); t = np.arange(N) / SR
+S2, S3, S4, S5, SM, S6, END = 1.3, 4.3, 7.0, 10.0, 11.5, 12.9, 15.6
 def load(p, off=0, dur=None):
     y, _ = librosa.load(p, sr=SR, mono=False, offset=off, duration=dur); return y if y.ndim > 1 else np.stack([y, y])
 def place(b, s, at):
@@ -25,16 +25,16 @@ norm = lambda x: x / (np.abs(x).max() + 1e-9)
 music = np.zeros((2, N))
 place(music, fade(load(MUS, 59.03, S2 + 0.35), 0.0, 0.35), 0)
 place(music, fade(load(MUS, S2 + 4.35, T - S2), 0.25, 0.10), S2)
-g = np.interp(t, [0, S2, S2 + .3, 9.30, 9.45, 9.97, 10.0, S6, S6 + .6, T], [1, 1, .85, .95, .04, .04, 1.1, 1.0, .8, .9])
+g = np.interp(t, [0, S2, S2 + .3, 9.30, 9.45, 9.97, 10.0, SM - .05, SM + .12, S6 - .1, S6 + .5, T], [1, 1, .85, .95, .04, .04, 1.1, 1.0, .16, .16, .85, .95])
 music *= g
 vo = np.zeros((2, N))
-for n, at in (('01_they_see_the_strike', 0.0), ('02_not_the_hours_under_snow', 1.85), ('03_not_frozen_aiming', 7.15), ('04_hunger_knows_how_to_wait', 12.35)):
+for n, at in (('01_they_see_the_strike', 0.0), ('02_not_the_hours_under_snow', 1.85), ('03_not_frozen_aiming', 7.15), ('04_hunger_knows_how_to_wait', 13.45)):
     v = load(f'{VOD}/{n}.wav'); v = v[:, int(0.09 * SR):] if n.startswith('01') else v
     place(vo, fade(v, .003, .03) * .95, at)
 env = lp(np.abs(vo).max(0), 6, 2); env = np.clip(env / env.max() * 3, 0, 1); music *= 1 - .55 * env
 fx = np.zeros((2, N))
 w = norm(lp(rng.standard_normal(N), 520)) * (.6 + .4 * np.sin(2 * np.pi * .19 * t + 1))
-wind = w * np.interp(t, [0, S2, S2 + .4, S4, 9.3, 9.45, S5, S5 + .2, S6, T], [.1, .1, 1, .7, .5, .05, .05, .4, .8, .6]) * .20
+wind = w * np.interp(t, [0, S2, S2 + .4, S4, 9.3, 9.45, S5, S5 + .2, SM + .1, S6, T], [.1, .1, 1, .7, .5, .05, .05, .4, 1.4, .9, .6]) * .20
 fx += np.stack([wind, np.roll(wind, 1100)])
 def burst(gain):                                     # powder explodes: sub thump, soft crunch, long hiss of falling snow
     n = int(1.7 * SR); u = np.arange(n) / SR
@@ -59,6 +59,8 @@ ck = norm(bp(rng.standard_normal(n), 350, 1700)) * (np.sin(2 * np.pi * (13 - 3 *
 place(fx, st(ck * .10), S4 + .5)
 n = int(1.3 * SR); u = np.arange(n) / SR
 sd = norm(lp(rng.standard_normal(n), 900)) * np.sin(np.pi * u / 1.3) ** 2; place(fx, st(sd * .22), S6 + .1)   # lying down in powder
+n = int(1.1 * SR); u = np.arange(n) / SR              # the miss: a skid in powder, then grains settling on nothing
+sk = norm(bp(rng.standard_normal(n), 500, 3800)) * np.exp(-u * 5.5) * np.clip(u / .02, 0, 1); place(fx, np.stack([sk * .34, sk * .16]), SM - .02)
 n = int(.55 * SR); rv = burst(.5)[:, :n][:, ::-1]; place(fx, fade(rv, .2, .0), T - .55)                     # swell into the loop
 mix = music * .85 + vo + fx; k = int(.02 * SR); mix[:, -k:] *= np.linspace(1, .0, k)
 sf.write(OUT, (mix / np.abs(mix).max() * .89).T, SR, subtype='PCM_24'); print('ok', np.abs(mix).max())

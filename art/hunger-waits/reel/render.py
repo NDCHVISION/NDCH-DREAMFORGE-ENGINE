@@ -11,14 +11,15 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-T = 16.5
+T = 17.5
 # shot boundaries (s)
-S2, S3, S4, S5, S6, END = 1.3, 4.3, 7.0, 10.0, 11.5, 14.5
+S2, S3, S4, S5, SM, S6, END = 1.3, 4.3, 7.0, 10.0, 11.5, 12.9, 15.6
 LINES = [  # Astra 6.3 wording (Dec 28), timed to vo-hunger-waits as placed in audio.py
     (0.00, 1.27, "They see the strike."),
     (1.85, 3.85, "Not the hours under snow."),
     (7.15, 9.35, "Not frozen. Aiming."),
-    (12.35, 14.35, "Hunger knows how to wait."),
+    (11.75, 12.85, "He missed."),
+    (13.45, 15.55, "Hunger knows how to wait."),
 ]
 
 def load(path):
@@ -35,10 +36,11 @@ EAR = load('c30/hw_03_ear_notched.mp4')
 LOAD = load('c30/hw_04_load_take1.mp4')
 RET = load('c30/hw_05_return_take1.mp4')
 MOUND = cv2.imread('slides/02_the_mound_v1.png')
+MISS = cv2.imread('slides/04b_the_miss.png')               # the torn, empty drift between the leap and the return
 SNOW = [cv2.imread(f, cv2.IMREAD_UNCHANGED) for f in sorted(glob.glob('snow/snow_*.png'))]
 FONT = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 74)
 FONT_T = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 92)
-FONT_N = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 54)
+FONT_N = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 66)
 EMB = cv2.imread('emblem.png', cv2.IMREAD_UNCHANGED)
 GOLD = (106, 196, 233)  # BGR of (233,196,106)
 
@@ -94,34 +96,34 @@ def caption(img, text, y=300):
     return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 
 def endcard(base, t):
-    k = (t - END) / (T - END)
-    white = np.full_like(base, (228, 219, 211))
-    w = min(1.0, k / 0.24); w = w * w * (3 - 2 * w)                               # snow fills the frame white
-    img = cv2.addWeighted(base, 1 - w * 0.94, white, w * 0.94, 0)
-    img = snow_over(img, t, 0.9, 1.0)
-    a = min(1.0, max(0.0, (k - 0.12) / 0.14)) * (1 - min(1.0, max(0.0, (k - 0.84) / 0.08)))
+    """Night stays night: the drift sinks into dark, the title comes up in bone, then the strike comes back out of the dark."""
+    k = t - END; d = T - END
+    e = lambda v: max(0.0, min(1.0, v)) ** 2 * (3 - 2 * max(0.0, min(1.0, v)))
+    w = e(k / 0.45) * 0.86
+    img = cv2.addWeighted(base, 1 - w, np.full_like(base, (30, 19, 11)), w, 0)
+    img = snow_over(img, t, 0.55, 1.0)
+    a = e((k - 0.22) / 0.3) * (1 - e((k - (d - 0.52)) / 0.22))
     if a > 0:
-        pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(pil)
-        for txt, f, y, col in (("004", FONT_N, 752, (60, 60, 64)), ("HUNGER WAITS", FONT_T, 830, (26, 26, 26))):
-            bb = d.textbbox((0, 0), txt, font=f); d.text(((W - bb[2] + bb[0]) // 2, y), txt, font=f, fill=col)
-        d.line([(W // 2 - 140, 960), (W // 2 + 140, 960)], fill=(198, 169, 79), width=3)
+        pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
+        for txt, f, y, col in (("004", FONT_N, 700, (233, 196, 106)), ("HUNGER WAITS", FONT_T, 790, (245, 242, 235))):
+            bb = dr.textbbox((0, 0), txt, font=f); dr.text(((W - bb[2] + bb[0]) // 2, y), txt, font=f, fill=col)
+        dr.line([(W // 2 - 150, 930), (W // 2 + 150, 930)], fill=(198, 169, 79), width=3)
         over = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-        if EMB is not None:
-            ew = 170; eh = round(EMB.shape[0] * ew / EMB.shape[1]); e = cv2.resize(EMB, (ew, eh), interpolation=cv2.INTER_AREA); x0, y0 = W // 2 - ew // 2, 1010
-            ea = e[..., 3:4] / 255.0; roi = over[y0:y0 + eh, x0:x0 + ew]
-            over[y0:y0 + eh, x0:x0 + ew] = (roi * (1 - ea) + e[..., :3] * ea).astype(np.uint8)
+        ew = 170; eh = round(EMB.shape[0] * ew / EMB.shape[1]); m = cv2.resize(EMB, (ew, eh), interpolation=cv2.INTER_AREA); x0, y0 = W // 2 - ew // 2, 985
+        ea = m[..., 3:4] / 255.0; roi = over[y0:y0 + eh, x0:x0 + ew]
+        over[y0:y0 + eh, x0:x0 + ew] = (roi * (1 - ea) + m[..., :3] * ea).astype(np.uint8)
         img = cv2.addWeighted(img, 1 - a, over, a, 0)
-    # last 0.3 s: the white clears into the opening frame (loop seam)
-    m = max(0.0, (t - (T - 0.3)) / 0.3)
+    m = e((k - (d - 0.40)) / 0.38)                          # loop seam: into the opening frame, same grade
     if m > 0:
-        img = cv2.addWeighted(img, 1 - m, cv2.warpAffine(BURST1[11], np.float32([[1.06, 0, -.06 * W * .35], [0, 1.06, -.06 * H * .35]]), (W, H), flags=cv2.INTER_CUBIC), m, 0)
+        first = cv2.warpAffine(BURST1[11], np.float32([[1.06, 0, -.06 * W * .35], [0, 1.06, -.06 * H * .35]]), (W, H), flags=cv2.INTER_CUBIC)
+        img = cv2.addWeighted(img, 1 - m, first, m, 0)
     return img
 
 def ease(k): k = max(0.0, min(1.0, k)); return k * k * (3 - 2 * k)
 
 def leap(t):
     """Second strike: the rise, then the frame tracks right while he drives out of it to the left."""
-    k = (t - S5) / (S6 - S5)
+    k = (t - S5) / (SM - S5)
     img = pick(BURST, t, S5, 44, 1.35)
     z = 1.16 + 0.16 * k; slack = W * (z - 1)
     vx = slack * (0.05 + 0.95 * ease((k - 0.15) / 0.85)); vy = H * (z - 1) * 0.35
@@ -132,6 +134,13 @@ def leap(t):
     if sh > 0.5:
         img = cv2.warpAffine(img, np.float32([[1.03, 0, -16 + sh * math.sin(t * 95)], [0, 1.03, -28 + sh * math.cos(t * 71)]]), (W, H), borderMode=cv2.BORDER_REFLECT)
     return img
+
+def miss_shot(t):
+    k = (t - SM) / (S6 - SM); h, w = MISS.shape[:2]; cw = h * 9 / 16
+    z = 1.07 - 0.06 * ease(k); hw, hh = cw / 2 / z, h / 2 / z          # the frame arrives still travelling left, and stops
+    cx = np.clip(438 + 45 * (1 - ease(min(1, k * 1.8))), hw, w - hw); cy = np.clip(h / 2 + 30, hh, h - hh)
+    img = cv2.warpAffine(MISS, np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    return snow_over(img, t, 0.7)
 
 def shot(t):
     if t < S2:
@@ -151,7 +160,8 @@ def shot(t):
         img = snow_over(img, t, 0.35)
         d = ease((t - 9.3) / 0.3) * 0.16                                                   # the held breath: a touch darker
         return cv2.convertScaleAbs(img, alpha=1 - d)
-    if t < S6: return leap(t)
+    if t < SM: return leap(t)
+    if t < S6: return miss_shot(t)
     if t < END:
         img = pick(RET, t, S6, 0, 0.8); k = (t - S6) / (END - S6); z = 1.0 + 0.06 * k
         img = cv2.warpAffine(img, np.float32([[z, 0, -(z - 1) * 430], [0, z, -(z - 1) * 1290]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
@@ -162,10 +172,10 @@ def shot(t):
 
 def frame(t):
     img = shot(t)
-    for c, d in ((S3, 0.30), (S6, 0.27)):                  # breath drifts into the eye; powder settles into the drift
+    for c, d in ((S3, 0.30), (SM, 0.23), (S6, 0.45)):                  # breath drifts into the eye; powder settles into the drift
         if c <= t < c + d:
             k = ease((t - c) / d)
-            old = mound_shot(c - 0.02) if c == S3 else leap(S6 - 0.01)
+            old = mound_shot(c - 0.02) if c == S3 else (leap(SM - 0.01) if c == SM else miss_shot(S6 - 0.01))
             img = cv2.addWeighted(old, 1 - k, img, k, 0)
     for (s, e, txt) in LINES:
         if s <= t < e: img = caption(img, txt, 225 if s == 0 else 300)
@@ -173,7 +183,7 @@ def frame(t):
 
 out = sys.argv[1]
 if out.endswith('.jpg'):
-    TS = [0.0, 1.2, 2.2, 3.6, 5.0, 6.9, 7.4, 9.8, 10.1, 10.8, 11.4, 13.0, 15.3, 16.45]
+    TS = [0.0, 1.2, 3.6, 5.0, 7.4, 9.8, 10.1, 11.4, 11.9, 12.7, 14.0, 15.8, 16.5, 17.45]
     ims = [cv2.resize(frame(t), (216, 384)) for t in TS]
     for im, t in zip(ims, TS): cv2.putText(im, f'{t:.1f}', (6, 18), 0, 0.5, (0, 255, 255), 1)
     cv2.imwrite(out, np.vstack([np.hstack(ims[:7]), np.hstack(ims[7:])]))

@@ -1,10 +1,10 @@
 # MOTICLIPS 005: NO OTHER SIDE (brief)
 
-Cover title **NO OTHER SIDE**; hook title (YouTube and captions) **Nobody Hands You the Other Side 🪵**. Slot: reel Sat Jan 16, 2027, 11:00 AM CT; carousel Tue Jan 26, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md).
+Cover title **NO OTHER SIDE**; hook title (YouTube and captions) **You Built Every Step You Took 🪵**. Slot: reel Sat Jan 16, 2027, 11:00 AM CT; carousel Tue Jan 26, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md).
 
 **Idea.** A man crosses a chasm full of mist on a bridge that does not exist until he builds it. He carries the planks, lays one, nails it, steps onto it, lays the next. Nobody built the far side for him. Build the way while you walk it.
 
-**Closing line.** Build the way while you walk it.
+**Closing line.** You built every step you took.
 
 **Why it beats 001 to 004.** 001 weight, 002 repair, 003 tension, 004 patience. 005 is the first MOTICLIP about making your own path, and the first with a rhythm you can hear: the hammer is the beat. The danger is constant (the drop never leaves the frame), so the valley is never dead air.
 
@@ -29,12 +29,14 @@ Locks: he builds away from camera; the low sun sits beyond the far rim (back-lig
 
 | Slide | Picture | Line | Shot |
 | --- | --- | --- | --- |
-| 01 THE REACH | Low over the shoulder at his belt: both gloved hands push a fresh plank out over nothing; between his knees the sheer drop through the open ropes; ahead two bare ropes run into white void. | Nobody hands you the other side. | 1 (0 to 1.5 s); ends with the plank still in his hands |
-| 02 THE PLANK | Side-on: kneeling on the last plank, leaning out, booted knee braced on the rope; the new plank lies across the ropes (Blender), settling with one bounce. | So you lay it yourself. | 2 (1.5 to 4.5 s); opens on the knock |
-| 03 THE NAIL | From behind his shoulder: the hammer head over a half-driven nail in the fresh plank, mist between the planks; grip mostly hidden. Three impact cuts with dust puffs. | Nail the step you're standing on. | 3 (4.5 to 7.5 s) |
+| 01 THE REACH | Low over the shoulder at his belt: both gloved hands push a fresh plank out over nothing; between his knees the sheer drop through the open ropes; ahead two bare ropes run into white void. | No way across. | 1 (0 to 1.5 s); ends with the plank still in his hands |
+| 02 THE PLANK | Side-on: kneeling on the last plank, leaning out, booted knee braced on the rope; the new plank lies across the ropes (Blender), settling with one bounce. | So you make one. | 2 (1.5 to 4.5 s); opens on the knock |
+| 03 THE NAIL | From behind his shoulder: the hammer head over a half-driven nail in the fresh plank, mist between the planks; grip mostly hidden. Three impact cuts with dust puffs. | Nail each board down. | 3 (4.5 to 7.5 s) |
 | 04 THE WIND | Already crouched low, one arm braced up to the hand rope, the safety line taut; mist tearing past. Sway (Blender), shake, subtle coat flap. No far rim. | The wind tests every board. | 4 (7.5 to 10.5 s) |
-| 05 THE FAR SIDE | From the far rim looking back for the first time: the whole bridge across the chasm (Blender plate), his boot stepping off the last plank onto rock, low gold sun on the timber, the safety line and double nails readable. | Build the way while you walk it. | 5 (10.5 to 13.5 s) |
-| End | Title 005 / NO OTHER SIDE as mist swallows the frame white; the white is shot 1's void (loop). | | 13.5 to 15.5 s |
+| 05 THE FAR SIDE | From the far rim looking back for the first time: the whole bridge across the chasm (Blender plate), his boot stepping off the last plank onto rock, low gold sun on the timber, the safety line and double nails readable. | You built every step you took. | 5 (10.5 to 13.5 s) |
+| End | Title 005 / NO OTHER SIDE as the mist closes in dark grey, never white (004 round 1: a white end card is a flash); then into shot 1 (loop). | | 13.56 to 16.36 s |
+
+Final cuts sit on the music's pulse (`reel/audio.py`): 1.90, 4.70, 7.49, 10.76, 13.56; hammer blows 6.09, 6.56, 7.03. Shot 3 is built in code from the slide and its clean plate (`reel/hammer.py`). Lines: Astra 6.3, Dec 28.
 
 Lines go through ChatGPT Astra 6.3 before the voice is made (AGENTS.md).
 
@@ -42,14 +44,6 @@ Lines go through ChatGPT Astra 6.3 before the voice is made (AGENTS.md).
 
 01 (the push) and 05 (the step onto rock) are short image-to-video shots on the free Wan lane; 02's plank move, 04's sway and 05's bridge plate come from Blender; 03 is impact cuts in code on the still.
 
-## Progress
+## Progress (Dec 28, 2026)
 
-| Step | Status |
-| --- | --- |
-| Gemini concept review | open |
-| Slides 01 to 05 | open |
-| Blender bridge and mist | open |
-| Motion | open |
-| Sound, VO | open |
-| Reel, gate, Gemini review | open |
-| Cover, kit | open |
+Done: concept (Gemini 8.5, BUILD IT), five slides, voice, sound, hammer shot, cover, carousel, kits `034` and `035`. Open: four image-to-video clips (`ai/clips.json`; prompts shown to the owner, waiting for "go"), edit, gate, Gemini video review, owner approval.
