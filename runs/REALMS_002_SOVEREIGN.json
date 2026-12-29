@@ -89,7 +89,7 @@
     }
   ],
   "next": [
-    "Owner picks the four files in YouTube Studio; then fill in the kit's copy, lamp covers, playlist, location, AI label, Related video, and schedule: full Wed Jan 6 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, both 7:00 AM CT",
+    "Upload the lamp covers to the four scheduled videos (horizontal on the full film, vertical on the cuts); once the full film is public on Wed Jan 6, set it as Related video on the cuts and pin the comment",
     "Then Instagram, TikTok, Facebook and X for Jan 6",
     "003 moves back a week to Jan 13; check it for the see-through wall fault"
   ],
@@ -125,6 +125,34 @@
       "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
       "by": "Claude",
       "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/kJSm0MFbpO4",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/_A4lPZ3zC1s",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/EL2PD9wqBTs",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/6nZOjJ52-Ls",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
     }
   ]
 }
