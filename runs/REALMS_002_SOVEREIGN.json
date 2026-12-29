@@ -93,10 +93,9 @@
     }
   ],
   "next": [
-    "ON HOLD. Don't upload the new film's four files or fill the Jan 6 slots until the owner lifts the hold",
-    "Owner decides on the older render, 002 II (N0PiXpFIbBQ), still scheduled for Sat Jan 30, 7:00 AM CT; it scored lower (5.3)",
-    "If 002 goes back in: lantern and coat, visible life in the keeper, matching beams, ship's wake (M13 to M16, L5), proved on 40 s first (P14)",
-    "003: check for the see-through wall fault and run Gemini before it takes any date"
+    "Upload the lamp covers to the four scheduled videos (horizontal on the full film, vertical on the cuts); once the full film is public on Wed Jan 6, set it as Related video on the cuts and pin the comment",
+    "Then Instagram, TikTok, Facebook and X for Jan 6",
+    "003 moves back a week to Jan 13; check it for the see-through wall fault"
   ],
   "unverified": [
     "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
@@ -130,6 +129,34 @@
       "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
       "by": "Claude",
       "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/kJSm0MFbpO4",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/_A4lPZ3zC1s",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/EL2PD9wqBTs",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/6nZOjJ52-Ls",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
     }
   ]
 }
