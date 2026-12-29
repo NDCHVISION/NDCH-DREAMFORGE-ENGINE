@@ -8717,14 +8717,14 @@ What took you several tries to get right? 💪
 ### Alt text
 
 ```text
-A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
 ```
 
 ## ARTIFACT 033 · HUNGER WAITS
 
 Status: draft · Instagram: Tue, Jan 19, 7:00 AM CT · Facebook: Tue, Jan 19, 7:00 AM CT · TikTok: Tue, Jan 19, 7:00 AM CT · X: Tue, Jan 19, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 5 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 6 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
 
 Covers: `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg`
 
@@ -8819,7 +8819,8 @@ Instagram carousel and Facebook album (4:5):
 3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_4x5.jpg`
 4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_4x5.jpg`
 5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_4x5.jpg`
-6. `assets/artifacts/004_HUNGER_WAITS_slide_06_one_4x5.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_4x5.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_4x5.jpg`
 
 TikTok photo mode (9:16, same order):
 
@@ -8828,7 +8829,8 @@ TikTok photo mode (9:16, same order):
 3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_tiktok_916.jpg`
 4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_tiktok_916.jpg`
 5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_tiktok_916.jpg`
-6. `assets/artifacts/004_HUNGER_WAITS_slide_06_one_tiktok_916.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_tiktok_916.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_tiktok_916.jpg`
 
 ### Sound: HUNGER WAITS (the reel's own sound)
 
@@ -8841,7 +8843,7 @@ From: 032 HUNGER WAITS MOTION · The house narrator reads the slides' lines in t
 ### Alt text
 
 ```text
-A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
 ```
 
 ## ARTIFACT 034 · NO WAY ACROSS MOTION
@@ -8869,7 +8871,7 @@ No Way Across 🪵 #philosophy #motivation
 **Description**
 
 ```text
-A man builds a bridge across a gorge, one board at a time. Halfway across, a board gives way beneath him.
+A board breaks beneath him. His safety line catches him. Above him, every other board is still in place.
 
 Sound on. Listen to what happens after the board breaks.
 
@@ -8881,7 +8883,7 @@ NDCH MOTICLIPS 005 | NO WAY ACROSS
 **Pinned comment**
 
 ```text
-What did you finish after nearly giving up? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Instagram
@@ -8901,7 +8903,7 @@ Sound on. Listen to what happens after the board breaks.
 **First comment (pin it)**
 
 ```text
-What did you finish after nearly giving up? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### TikTok
@@ -8917,7 +8919,7 @@ No Way Across. Sound on. Listen to what happens after the board breaks.
 **First comment (pin it)**
 
 ```text
-What did you finish after nearly giving up? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Facebook
@@ -8941,7 +8943,7 @@ Sound on. Listen to what happens after the board breaks.
 **First comment**
 
 ```text
-What did you finish after nearly giving up? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### X
@@ -8949,7 +8951,7 @@ What did you finish after nearly giving up? 💪
 **Post text**
 
 ```text
-The board broke under him. The line held. He climbed back up and laid another board.
+One board broke under him. The rest of the bridge was still there. He replaced what broke.
 
 MOTICLIPS 005 | NO WAY ACROSS 🪵
 
@@ -8959,20 +8961,20 @@ MOTICLIPS 005 | NO WAY ACROSS 🪵
 **First reply**
 
 ```text
-What did you finish after nearly giving up? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Alt text
 
 ```text
-A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board breaks and he drops, caught by his safety line; he nails down another board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. The board breaks. The line holds. You nail down another board. You built every step you took.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```
 
 ## ARTIFACT 035 · NO WAY ACROSS
 
 Status: draft · Instagram: Tue, Jan 26, 7:00 AM CT · Facebook: Tue, Jan 26, 7:00 AM CT · TikTok: Tue, Jan 26, 7:00 AM CT · X: Tue, Jan 26, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 4 and 5. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 4 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
 
 Covers: `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
 
@@ -9064,17 +9066,19 @@ Instagram carousel and Facebook album (4:5):
 
 1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
 2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg`
-3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_drop_4x5.jpg`
-4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_nail_4x5.jpg`
-5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_step_4x5.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_4x5.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_4x5.jpg`
 
 TikTok photo mode (9:16, same order):
 
 1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_tiktok_916.jpg`
 2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg`
-3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_drop_tiktok_916.jpg`
-4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_nail_tiktok_916.jpg`
-5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_step_tiktok_916.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_tiktok_916.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_tiktok_916.jpg`
 
 ### Sound: NO WAY ACROSS (the reel's own sound)
 
@@ -9087,5 +9091,5 @@ From: 034 NO WAY ACROSS MOTION · The house narrator reads the slides' lines in 
 ### Alt text
 
 ```text
-A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board breaks and he drops, caught by his safety line; he nails down another board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. The board breaks. The line holds. You nail down another board. You built every step you took.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```

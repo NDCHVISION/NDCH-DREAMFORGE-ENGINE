@@ -2,7 +2,7 @@
   "slug": "MOTICLIPS_004_HUNGER_WAITS",
   "goal": "Finish and release MOTICLIPS 004 HUNGER WAITS: reel Sat Jan 9 2027 11:00 AM CT, carousel Tue Jan 19 7:00 AM CT",
   "phase": "plan",
-  "updated": "2026-12-29T02:25:45.239Z",
+  "updated": "2026-12-29T12:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -24,6 +24,14 @@
     {
       "fact": "Owner on v2, Dec 28: 'He missed' was not voiced and 'what's the point if he misses'; Gemini agreed (defeat, no payoff). v3 opened on the miss but a cold Gemini viewer gave it 5/10: the two strikes looked alike and the lesson was generic. v4: hare escapes on strike one, strike two comes at the lens; lines This one misses. / Most do. / He doesn't leave. / He goes back under. / He watches. He listens. / Hunger knows how to wait. / He only needs one. (Astra 6.3, 9.3)",
       "proof": "gemini.google.com/app/dd06fe2e97eb21cf, /2cb077b56981b8e2, /6d519c1abb90df47; Astra chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b"
+    },
+    {
+      "fact": "v5 (19.1 s, first-light ending) meets the render spec",
+      "proof": "reviews/MOTICLIPS_004/video-rounds.md"
+    },
+    {
+      "fact": "Carousel, cover and kits match the rebuilt story",
+      "proof": "assets/artifacts/, assets/covers/, posts/artifacts/"
     }
   ],
   "rejected": [
@@ -41,7 +49,7 @@
     }
   ],
   "next": [
-    "Owner's go on ai/clips_v4.json, then v4 edit, cold Gemini review, carousel and kits 032/033 rewritten to the new story (headline Most Hunts Fail). v2 must not be scheduled."
+    "Cold Gemini review of 004 v5 (fresh chat, beat 003 at about 7), fix real findings, then add the final MP4, open the PR, show the owner. Schedule nothing before his OK."
   ],
   "unverified": [
     "Release gate voice-gap and hold report misses (report-only for this reel); reasons in reviews/MOTICLIPS_004/video-rounds.md"

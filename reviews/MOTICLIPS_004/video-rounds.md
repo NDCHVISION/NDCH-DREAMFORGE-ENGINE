@@ -23,3 +23,15 @@ Gemini 4 Neon in the Gemini app, Dec 28, 2026 (chat gemini.google.com/app/dd06fe
 - **hold** (8.42 s from 7.13): the detector misses the real cuts at 10.0, 11.5 and 12.9 between dark blue shots. Longest real hold is 3.0 s.
 
 A score moves by about one point between rounds, so read 9.3 as "no open fault", not as a rank.
+
+## Rebuild after the owner's note (Dec 28 to 29)
+
+The 9.3 for v2 was too generous: that chat knew the idea. Since then each round is a fresh chat with no background, asked what happened before it scores. On that prompt the approved 003 v7 gets about 6.5 to 7.5, so that is the mark to beat.
+
+| File | Cold score | What it found |
+|---|---|---|
+| v3 | 5 | The two strikes looked alike, lesson generic |
+| v4 | 5 | Idea understood, payoff never seen |
+| v5 | not reviewed yet | Adds the first-light ending (07 HE EATS) |
+
+v5 machine checks: 1080x1920, 11.9 Mbps, 19.1 s, -14.1 LUFS, -1.5 dBTP. Gate (report-only): hook, copy and stall pass. voice-gap 2.90 s (the burial) and 2.85 s (the strike and black) are on purpose. hold 5.57 s from 0.00 is a detector miss: frames show cuts at 1.5 and 3.5.

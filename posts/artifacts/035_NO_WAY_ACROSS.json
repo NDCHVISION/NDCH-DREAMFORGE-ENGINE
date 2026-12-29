@@ -16,16 +16,18 @@
     "slides": [
       "assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg",
       "assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_drop_4x5.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_nail_4x5.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_step_4x5.jpg"
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_4x5.jpg"
     ],
     "tiktok": [
       "assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_tiktok_916.jpg",
       "assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_drop_tiktok_916.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_nail_tiktok_916.jpg",
-      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_step_tiktok_916.jpg"
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_tiktok_916.jpg"
     ]
   },
   "sound": {
@@ -38,8 +40,8 @@
       "facebook": "None: Facebook albums carry no sound."
     }
   },
-  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 4 and 5. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
-  "alt_text": "A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board breaks and he drops, caught by his safety line; he nails down another board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. The board breaks. The line holds. You nail down another board. You built every step you took.",
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 4 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.",
   "location": {
     "name": "Q'eswachaka Rope Bridge",
     "why": "The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.",

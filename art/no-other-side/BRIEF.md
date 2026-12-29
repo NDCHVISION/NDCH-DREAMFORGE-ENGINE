@@ -1,4 +1,24 @@
-# MOTICLIPS 005: NO OTHER SIDE (brief)
+# MOTICLIPS 005: NO WAY ACROSS (brief; first planned as NO OTHER SIDE)
+
+## Current story (v2, Dec 29, 2026). This section wins over everything below it.
+
+A setback breaks one board, not everything he built. Title **No Way Across 🪵**, cover line ONE BOARD BROKE. THE BRIDGE HELD.
+
+| Time | Picture | Line |
+| --- | --- | --- |
+| 0.0 to 1.9 | Reaches out over the drop with a board, two bare ropes ahead | No way across. |
+| 1.9 to 3.8 | Sets the board | So you make one. |
+| 3.8 to 5.6 | Wind and rain | (silent) |
+| 5.6 to 6.1 | The board snaps under his boot | One board breaks. |
+| 6.1 to 9.8 | Falls, the line catches him, he swings; every other board is still up there | The bridge doesn't. |
+| 9.8 to 12.2 | Three hammer blows on the beat, new board on timber | (silent) |
+| 12.2 to 15.4 | Steps onto rock, the whole bridge behind him | You didn't have to start over. |
+| 15.4 to 17.3 | Title, then the loop | |
+
+Fall and swing are a code pendulum (reel/hang.py), the hammer is code (reel/hammer.py), so rope, line and nail behave.
+
+# First brief (Dec 27), kept for the research, world and locks
+
 
 Cover title **NO OTHER SIDE**; hook title (YouTube and captions) **You Built Every Step You Took 🪵**. Slot: reel Sat Jan 16, 2027, 11:00 AM CT; carousel Tue Jan 26, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md).
 

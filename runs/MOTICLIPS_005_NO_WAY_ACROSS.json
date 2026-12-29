@@ -1,8 +1,8 @@
 {
-  "slug": "MOTICLIPS_005_NO_OTHER_SIDE",
-  "goal": "Finish and release MOTICLIPS 005 NO OTHER SIDE: reel Sat Jan 16 2027 11:00 AM CT, carousel Tue Jan 26 7:00 AM CT",
+  "slug": "MOTICLIPS_005_NO_WAY_ACROSS",
+  "goal": "Finish and release MOTICLIPS 005 NO WAY ACROSS: reel Sat Jan 16 2027 11:00 AM CT, carousel Tue Jan 26 7:00 AM CT",
   "phase": "plan",
-  "updated": "2026-12-29T02:25:45.546Z",
+  "updated": "2026-12-29T12:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -16,6 +16,14 @@
     {
       "fact": "Gemini story check before any clip, Dec 28: planned story 4.5/10, nothing goes wrong. Rebuilt with THE DROP: No way across. / So you make one. / Then the wind comes. / The board breaks. The rope holds. / You nail down another board. / You built every step you took. (Astra 6.3, 9.8)",
       "proof": "gemini.google.com/app/dd06fe2e97eb21cf, /2cb077b56981b8e2, /6d519c1abb90df47; Astra chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b"
+    },
+    {
+      "fact": "v2 (17.27 s, One board breaks. The bridge doesn't.) meets the render spec",
+      "proof": "reviews/MOTICLIPS_005/video-rounds.md"
+    },
+    {
+      "fact": "Carousel, cover and kits match the rebuilt story",
+      "proof": "assets/artifacts/, assets/covers/, posts/artifacts/"
     }
   ],
   "rejected": [
@@ -33,7 +41,7 @@
     }
   ],
   "next": [
-    "Owner's go on the five prompts in ai/clips.json; then sound and edit re-timed to the new order, cold Gemini review, carousel and kits 034/035 updated. Title: Astra and Gemini both say NO OTHER SIDE contradicts the ending; NO WAY ACROSS proposed."
+    "Cold Gemini review of 005 v2 (fresh chat, beat 003 at about 7), fix real findings, then add the final MP4, open the PR, show the owner. Schedule nothing before his OK."
   ],
   "unverified": [
     "Final edit and Gemini video review: not started, waits on the clips"

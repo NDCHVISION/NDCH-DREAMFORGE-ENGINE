@@ -1,5 +1,24 @@
 # MOTICLIPS 004: HUNGER WAITS (brief)
 
+## Current story (v5, Dec 29, 2026). This section wins over everything below it.
+
+Owner, Dec 28, on v2: "whats the point if he misses". The point: most hunts fail, and he only needs one. Headline **Most Hunts Fail 🐺**, cover title HUNGER WAITS.
+
+| Time | Picture | Line |
+| --- | --- | --- |
+| 0.0 to 1.5 | Strikes at a hare, which gets away | This one misses. |
+| 1.5 to 3.5 | Torn, empty drift, tracks | Most do. |
+| 3.5 to 5.6 | Lies back down under the pine | He doesn't leave. |
+| 5.6 to 8.0 | Snow buries him again | (silent) |
+| 8.0 to 10.7 | One ear, one eye | He watches. He listens. |
+| 10.7 to 13.1 | Coils | Hunger knows how to wait. |
+| 13.1 to 14.6 | Strikes at the lens, black | (silent) |
+| 14.6 to 17.6 | First light, fed, ravens round him | He only needs one. |
+| 17.6 to 19.1 | Title, then the loop | |
+
+# First brief (Dec 27), kept for the research, world and locks
+
+
 Cover title **HUNGER WAITS**; hook title (YouTube and captions) **Hunger Knows How to Wait 🐺**. Slot: reel Sat Jan 9, 2027, 11:00 AM CT; carousel Tue Jan 19, 7:00 AM CT (docs/moticlips/RELEASE_PLAN.md).
 
 **Idea.** A lone wolf lies buried in a snow drift all night, still as the snow on its back. Everyone sees the one second it explodes out of the drift. Nobody sees the hours of cold before it. Patience is a weapon: the strike is one second of a long wait.

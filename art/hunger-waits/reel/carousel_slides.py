@@ -13,13 +13,15 @@ S = {'004_HUNGER_WAITS': [
         ('stays', H4 + '05_the_return.png', "He doesn't leave.", .5, .6, .88, .82),
         ('listens', H4 + '03_the_ear_v1.png', 'He watches. He listens.', .5, .5, .88, .82),
         ('waits', H4 + '04_the_load_v2.png', 'Hunger knows\nhow to wait.', .42, .5, .87, .82),
-        ('one', H4 + '06_strike_lands_v1.png', 'He only needs one.', .5, .6, .09, .14)],
+        ('strike', H4 + '06_strike_lands_v1.png', '', .5, .6, .09, .14),
+        ('one', H4 + '07_he_eats_v1.png', 'He only needs one.', .45, .45, .08, .13)],
      '005_NO_WAY_ACROSS': [
         ('reach', N5 + '01_the_reach_v4.png', 'No way across.', .5, .5, .10, .14),
         ('plank', N5 + '02_the_plank_v1.png', 'So you make one.', .5, .5, .78, .74),
-        ('drop', N5 + '03b_the_drop_v2.png', 'The board breaks.\nThe line holds.', .5, .45, .105, .13),
-        ('nail', N5 + '03_the_nail_v1.png', 'You nail down\nanother board.', .42, .5, .13, .17),
-        ('step', N5 + '05_the_far_side_v1.png', 'You built\nevery step\nyou took.', .5, .5, .135, .17, .775)]}
+        ('snap', N5 + '03a_the_snap_v3.png', 'One board breaks.', .5, .7, .10, .13),
+        ('bridge', N5 + '03b_one_board_v3.png', "The bridge doesn't.", .5, .4, .10, .13),
+        ('nail', N5 + '03c_the_nail_on_timber.png', '', .42, .6, .13, .17),
+        ('step', N5 + '05_the_far_side_v1.png', "You didn't\nhave to\nstart over.", .5, .5, .135, .17, .775)]}
 def make(im, W, H, cx, cy, ly, txt, tx=.5):
     h, w = im.shape[:2]; s = max(W / w, H / h); im = cv2.resize(im, (round(w * s), round(h * s)), interpolation=cv2.INTER_LANCZOS4)
     h, w = im.shape[:2]; x = int(np.clip(cx * w - W / 2, 0, w - W)); y = int(np.clip(cy * h - H / 2, 0, h - H)); f = im[y:y + H, x:x + W].astype(np.float32)
