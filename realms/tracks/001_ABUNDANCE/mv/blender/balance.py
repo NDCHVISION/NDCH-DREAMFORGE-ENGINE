@@ -1,3 +1,4 @@
+"""balance.py: hips, knees and feet through the shot (cm, y is across him). While he stands, the hips stay between the feet (M17)"""
 import bpy,door as d,numpy as np
 from mathutils.bvhtree import BVHTree
 bpy.ops.wm.open_mainfile(filepath=d.R+'/door_man.blend');sc=bpy.context.scene
@@ -10,6 +11,5 @@ for k in range(0,202,6):
     for n in('trousers','bootLeft','bootRight','coat'):
         v,t=tree(bpy.data.objects[n],dg) if n!='coat' else (vc,tc);h=t.overlap(tc) if n!='coat' else []
         o.append(len(h))
-        if h and n=='trousers': P=v[[t_ for t_ in range(0)]] if 0 else None
     b=lambda n:np.array(r.matrix_world@r.pose.bones[d.P+n].head)
     print(k,'overlaps trousers,bootL,bootR',o[:3],'hips',(b('Hips')*100).round(1),'knees L/R',(b('LeftLeg')*100).round(0),(b('RightLeg')*100).round(0),'feet',(b('LeftFoot')*100).round(0)[:2],(b('RightFoot')*100).round(0)[:2])
