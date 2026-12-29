@@ -11,9 +11,9 @@ SEED=2028; CYC=dict(bounces=14,diffuse=3,trans=14,clamp=10.)
 RISE,RUN=.18,.29; ST=lambda i:(i*RUN,i*RISE-.36)
 WL=.695; G=np.array([-.095,1.09,1.285]); GH,GR0,GR1=.142,.0295,.0365   # the glass: base centre, height, radii
 VIEWS={'face':dict(cam=C((-.35,.80,1.75),(.22,1.35,1.86),70)),
- 'final':dict(cam=C((-.085,.715,1.15),(.040,1.36,1.318),20.5)),
+ 'final':dict(cam=C((-.105,.735,1.145),(-.020,1.36,1.345),22.0)),
  'a':dict(cam=C((-.50,-1.7,.62),(.06,1.4,1.35),36)),'b':dict(cam=C((-.21,.30,1.0),(-.17,.9,1.2),30)),'c':dict(cam=C((-.78,.62,1.02),(.35,1.05,1.42),24)),'d':dict(cam=C((.42,-.35,.55),(-.05,1.3,1.35),27)),
- 'glass':dict(cam=C((-.105,.60,1.135),(-.075,1.09,1.42),58)),'story':dict(cam=C((-.085,.69,1.15),(.035,1.36,1.345),16.6))}
+ 'glass':dict(cam=C((-.105,.60,1.135),(-.075,1.09,1.42),58)),'story':dict(cam=C((-.105,.71,1.145),(-.015,1.36,1.365),18.0))}
 def look(v): return dict(ex=1.0,thr=1.35,bloom=.26,tint=(.96,.98,1.),grain=.012,lift=(.006,.009,.012),grade=(.97,1.,1.03),sharp=.2)
 def wave_mesh(q=.00062):
     """a plunging breaker standing in a tumbler: the still part fills the glass, the swell climbs its back wall and throws its lip over the rim"""
@@ -34,6 +34,9 @@ def wave_mesh(q=.00062):
     f+=.00030*np.sin(A*420+B*160+3*np.sin(B*120))*np.clip((Zz+.004)/.01,0,1)+.00030*np.sin(B*760+3*np.sin(Zz*70)+2*np.sin(B*210))*np.clip(Zz/.02,0,1)
     f=gf(f,.8); V,Fc,_,_=marching_cubes(f,0,spacing=(q,q,q)); V+=[X[0],Y[0],Z[0]]; keep=V[:,2]>-.0095
     ff=Fc[keep[Fc].all(1)]; return V,ff,top
+def swell(V):
+    """once it is over the rim it is too big for the glass"""
+    V=np.array(V,float); u=np.clip((V[:,2]-.014)/.045,0,1); u=u*u*(3-2*u); V[:,0]*=1+.30*u; V[:,1]*=1+.34*u; V[:,2]+=.27*np.maximum(V[:,2]-.014,0)*u; return V
 def rotz(a): return np.array([[cos(a),-sin(a),0],[sin(a),cos(a),0],[0,0,1]])
 WA=radians(-9)   # which way the wave runs: across the picture, left to right
 def build(K,view):
@@ -58,8 +61,8 @@ def build(K,view):
     nail=K.mat('nail',col=(.42,.24,.17),ro=.22,coat=.5)
     def wool(t):
         r=t.a('Attribute',attribute_name='rest').outputs['Vector']; w=t.add(t.m('SINE',t.mul(t.add(t.xyz(r)[0],t.xyz(r)[2]),2600.)),t.m('SINE',t.mul(t.m('SUBTRACT',t.xyz(r)[2],t.xyz(r)[1]),2600.))); n=t.noise(r,46.,5); fz=t.noise(r,420.,2); z=t.xyz(t.pos(True))[2]; soak=t.ramp(t.add(z,t.mul(t.noise(r,7.,3),.25)),1.02,.72)
-        return dict(col=t.mix(soak,t.mix(n,(.011,.013,.019),(.030,.034,.044)),(.004,.005,.008)),ro=t.m('SUBTRACT',.86,t.mul(soak,.42)),sh=t.m('SUBTRACT',.55,t.mul(soak,.5)),sr=.45,st=(.62,.72,.9),coat=t.mul(soak,.35),cr=.25,nor=t.bump(t.add(t.mul(w,.10),t.add(t.mul(fz,.5),t.mul(n,.9))),.35,.0016))
-    wool_=K.mat('wool',wool); trou=K.mat('trou',col=(.010,.010,.012),ro=.5,sh=.2); lea=K.mat('lea',lambda t:dict(col=(.018,.011,.008),ro=t.add(.10,t.mul(t.noise(t.pos(True),40.,3),.25)),coat=.7,cr=.05,nor=t.bump(t.noise(t.pos(True),130.,3),.25,.001)))
+        return dict(col=t.mix(soak,t.mix(n,(.019,.024,.037),(.050,.060,.084)),(.008,.011,.018)),ro=t.m('SUBTRACT',.86,t.mul(soak,.42)),sh=t.m('SUBTRACT',.55,t.mul(soak,.5)),sr=.45,st=(.62,.72,.9),coat=t.mul(soak,.35),cr=.25,nor=t.bump(t.add(t.mul(w,.10),t.add(t.mul(fz,.5),t.mul(n,.9))),.35,.0016))
+    wool_=K.mat('wool',wool); trou=K.mat('trou',col=(.020,.022,.028),ro=.5,sh=.2); lea=K.mat('lea',lambda t:dict(col=(.018,.011,.008),ro=t.add(.10,t.mul(t.noise(t.pos(True),40.,3),.25)),coat=.7,cr=.05,nor=t.bump(t.noise(t.pos(True),130.,3),.25,.001)))
     hairm=K.mat('hair',lambda t:dict(col=(.0065,.005,.0045),ro=.55,sh=.10,sr=.4,st=(.8,.85,1.),nor=t.bump(t.noise(t.pos(True),230.,3,.7,1.5),.8,.004)))
     # ---- stairwell
     n0,n1=-3,16
@@ -78,7 +81,7 @@ def build(K,view):
     K.box('lint',(1.17,.19,.09),fr,.01).location=(0,ye-.02,dz+2.16)
     sky=K.emit('sky',(.90,.94,1.),2.1); K.box('out',(3.2,.02,4),sky,0).location=(0,ye+.9,dz+1.4)
     K.area('door',(0,ye-.10,dz+1.15),(0,.9,1.1),1.0,170,(.80,.90,1.),2.05); s=K.spot('sunin',(-.55,ye+1.2,dz+2.6),(.02,1.05,1.55),620,(1.,.88,.70),16,.10,.35)
-    K.area('hand',(-.62,.42,1.50),tuple(G+np.array([.02,0,.08])),.34,3.4,(.78,.88,1.)); K.area('fill',(-.25,-2.4,2.3),(0,1.2,1.0),1.5,16,(.55,.72,.9)); K.world(lambda t,x,y,z:((.010,.014,.018,1),(.004,.006,.008,1)))
+    K.area('hand',(-.62,.42,1.50),tuple(G+np.array([.02,0,.08])),.34,7.0,(.86,.92,1.)); K.area('fill',(-.25,-2.4,2.3),(0,1.2,1.0),1.5,24,(.60,.74,.9)); K.area('rim',(.86,2.35,2.45),(.34,1.36,1.45),.45,30,(1.,.88,.70)); K.world(lambda t,x,y,z:((.010,.014,.018,1),(.004,.006,.008,1)))
     # ---- water left at the bottom
     def pool(t):
         p=t.pos(True); n=t.add(t.noise(p,5.2,3,.5,.4),t.mul(t.noise(p,17.,3),.25)); return dict(col=(.52,.66,.64),tr=1.,ior=1.33,ro=.012,nor=t.bump(n,.55,.018))
@@ -103,7 +106,7 @@ def build(K,view):
     # ---- her
     from cast import Actor,stand
     y3,z3=ST(4); y5,z5=ST(6); A=Actor(K,'woman',1.69,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin; b=A.b; b.slimhands(.82); s_=D.SOLE*b.H/1.7
-    A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.022,flare=.12,fall=.35,wide=.60); A.garment('pants',trou,ease=.018,leg=.95,top=-.03); A.boots(lea,shaft=.5);
+    A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.022,flare=.12,fall=.35,wide=.60); A.garment('pants',trou,ease=.012,leg=.95,top=-.20); A.boots(lea,shaft=.5);
     A.look=(10,2); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
     b.reset((.30,1.36,0),rotz(pi)); b.set(spine05=(5,0,4),spine03=(4,0,7),spine02=(2,-2,8),spine01=(0,0,6),neck01=(-3,0,17),neck02=(-3,0,17),head=(-3,5,33)); b.fk()
     hip=.765; b.loc[2]=z3+s_+hip-b.h[F.BI['upperleg01.L']][2]+.055; b.loc[1]=1.36
@@ -135,14 +138,15 @@ def build(K,view):
     import trimesh
     tm=trimesh.Trimesh(V,Fc,process=True); ed=tm.edges_sorted; from collections import Counter
     th=np.degrees(np.arctan2(V[:,2]-.058,V[:,0]-.030)); foam=np.clip((92-th)/84,0,1)*np.clip((V[:,0]-.022)/.040,0,1)**.8*np.clip((V[:,2]-.040)/.018,0,1)*1.08+.10*np.sin(V[:,1]*310+V[:,0]*90)*np.clip((V[:,0]-.015)/.02,0,1)+.55*np.exp(-((V[:,2]-.104)/.012)**2)*np.clip((V[:,0]+.004)/.03,0,1)+.55*np.exp(-((V[:,2]-.006)/.0045)**2)*np.clip((V[:,0]-.006)/.012,0,1)+.18*np.clip(1-abs(V[:,2]-.0)/.003,0,1)
-    o=K.mesh('sea',(V+[0,0,top])@Rz.T+G,Fc,sea,180); a=o.data.attributes.new('foam','FLOAT','POINT'); a.data.foreach_set('value',foam.astype('f4')); a=o.data.attributes.new('up','FLOAT','POINT'); a.data.foreach_set('value',np.clip((V[:,2]-.004)/.095,0,1).astype('f4'))
+    V=swell(V)
+    o=K.mesh('sea',(V+[0,0,top])@Rz.T+G,Fc,sea,180); a=o.data.attributes.new('foam','FLOAT','POINT'); a.data.foreach_set('value',foam.astype('f4')); a=o.data.attributes.new('up','FLOAT','POINT'); a.data.foreach_set('value',np.clip((V[:,2]-.004)/.118,0,1).astype('f4'))
     fl=np.c_[(V[:,0]*.35+V[:,2]*.6)*60,V[:,1]*430,V[:,0]*60]; a=o.data.attributes.new('flow','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',fl.astype('f4').ravel())
     zs=np.linspace(top-.0092,.0100,8); K.lathe('seabody',[(0,zs[0])]+[(GR0+(GR1-GR0)*z/GH-.0024,z) for z in zs]+[(GR0-.0052,.0096),(0,.0096)],sea,128,0).location=tuple(G)
-    crest=np.array([.010,-.0225,.0885+top+.0012])@Rz.T+G
-    skiff(K,tuple(crest),WA+radians(4),.031)
+    crest=(swell(np.array([[.012,-.0205,.0905]]))[0]+[0,0,top+.0010])@Rz.T+G
+    skiff(K,tuple(crest),WA+radians(4),.047)
     for _ in range(130):   # spray off the lip
         a=rng.normal([.070,0,.092],[.010,.017,.016]); r=.00022+.00085*rng.random()**3; 
-        o=K.lathe('spray',[(0,-r),(r*.7,-r*.7),(r,0),(r*.7,r*.7),(0,r)],sea,10,0); o.location=tuple(np.array([a[0],a[1],a[2]+top])@Rz.T+G)
+        o=K.lathe('spray',[(0,-r),(r*.7,-r*.7),(r,0),(r*.7,r*.7),(0,r)],sea,10,0); o.location=tuple((swell(a[None])[0]+[0,0,top])@Rz.T+G)
     K.area('gface',tuple(G+np.array([.05,.10,.30])),(.24,1.33,1.80),.16,.95,(.72,.95,1.))   # what the wave gives back to her face
     # light thrown by the water: the pool's net on the walls, the glass's own streak on her sleeve
     cs=K.spot('caus',(.15,.1,.25),(-.95,1.35,1.45),26,(.80,.95,1.),70,.004,.6); caus(cs,7.)

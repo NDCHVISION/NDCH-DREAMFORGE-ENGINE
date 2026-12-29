@@ -22,9 +22,11 @@ def camera(f):
     if s=='yoke': return C((-.34+.12*t+w[0],-1.12,2.86+w[2]),(0,0,PZ-.13),23,0,1.2,5.6)
     if s=='teach': return C((-1.05+.30*t+w[0],-2.35+.35*t,1.60+w[2]),(.20,FY+.05,1.50),74,0,3.2,3.6)
     if s=='side2': return C((3.15+w[0],FY-.13,1.55),(0,FY-.09,1.565),62,0,3.15,2.6)
-    return C((0+w[0]*.4,-1.95+.45*t,1.575),(0,FY,1.565),62+4*t,0,2.75-.45*t,3.6)
+    # the last pass: the camera falls back to where the film began, and the bell itself changes one of them for the other
+    e=sm(863,900,f); w0=wob(900)*.006; t=min(t,.68); m=lambda p,q:tuple(np.array(p,float)*(1-e)+np.array(q,float)*e); g=lambda p,q:p*(1-e)+q*e
+    return C(m((0+w[0]*.4,-1.95+.45*t,1.575),(.03+w0[0],-3.05,1.62+w0[2])),m((0,FY,1.565),(0,.6,1.56)),g(62+4*t,44),0,g(2.75-.45*t,3.7),g(3.6,4.5))
 def look(f,x):
-    s=x.s; return dict(ex={'side':1.7,'side2':2.5,'floor':1.55,'swap':1.55,'yoke':2.0,'close':1.2}.get(s,1.45),bloom=.45,thr=1.1,tint=(1.,.84,.66),ca=.0008,streak=.10,grade=(1.02,1.,.97),sharp=.16)
+    s=x.s; return dict(ex={'side':1.7,'side2':2.5,'floor':1.55,'swap':1.55,'yoke':2.0,'close':1.2+.25*sm(863,900,f)}.get(s,1.45),bloom=.45,thr=1.1,tint=(1.,.84,.66),ca=.0008,streak=.10,grade=(1.02,1.,.97),sharp=.16)
 def start(): return None
 def air(f,x):
     x.fog(.012,.10,0,16,.8,1.1,(.05,.02),(.006,.007,.010),(.12,.075,.035),(-.8,.5,.35),5)
