@@ -1,0 +1,101 @@
+{
+ "cap": 6000,
+ "design": [
+  {
+   "name": "A",
+   "desc": "A huge, weary dock worker in his late fifties, American, very deep bass voice, heavy gravel and chest rumble, dry deadpan humor. Speaks low and close to the microphone at four in the morning, unhurried, tired but unbothered, with audible breath. Studio quality recording.",
+   "text": "Twelve trucks. One of me... I've done worse math. [exhales] Nobody's coming to help. That's fine. I work better when it's quiet. [sniffs] Next one."
+  },
+  {
+   "name": "B",
+   "desc": "An enormous old American freight foreman, extremely low rumbling voice like a slow engine, rough and raspy, laconic, blue collar, quietly amused by hard work. Naturalistic film acting, not an announcer. Intimate, quiet, breathy. Perfect audio quality.",
+   "text": "Twelve trucks. One of me... I've done worse math. [exhales] Nobody's coming to help. That's fine. I work better when it's quiet. [sniffs] Next one."
+  }
+ ],
+ "sfx": [
+  {
+   "name": "crate",
+   "text": "heavy wooden crate full of metal cans slams down onto a steel hand cart, deep wooden thud, cans rattle inside, close microphone, dry",
+   "dur": 1.5,
+   "infl": 0.6
+  },
+  {
+   "name": "strain",
+   "text": "heavily loaded steel cart stuck against a bump, metal frame creaking and groaning under strain, rubber wheels scraping concrete",
+   "dur": 2.2,
+   "infl": 0.6
+  },
+  {
+   "name": "jolt",
+   "text": "loaded steel hand cart suddenly jolts over a concrete floor joint, heavy double thump of wheels, cans rattle, wood knocks",
+   "dur": 1.4,
+   "infl": 0.6
+  },
+  {
+   "name": "wobble",
+   "text": "single full aluminum drink can wobbling and rocking on a wooden crate then stopped by a finger, tiny metallic ticks, close up",
+   "dur": 1.2,
+   "infl": 0.6
+  },
+  {
+   "name": "crack",
+   "text": "close up of a cold aluminum can being opened, finger pulls tab, metal click then sharp crack and short fizz",
+   "dur": 1.5,
+   "infl": 0.6
+  },
+  {
+   "name": "swallow",
+   "text": "very close microphone, a large man takes one sip from a can and swallows once, wet natural throat swallow, quiet",
+   "dur": 1.2,
+   "infl": 0.6
+  },
+  {
+   "name": "exhale",
+   "text": "large man slow contented exhale through the nose after a good drink, close microphone, no voice",
+   "dur": 1.6,
+   "infl": 0.6
+  },
+  {
+   "name": "horn",
+   "text": "semi truck pneumatic air horn, one short impatient blast from outside a warehouse, echo of the loading dock",
+   "dur": 1.2,
+   "infl": 0.6
+  },
+  {
+   "name": "idle",
+   "text": "diesel truck engine idling outside a loading dock at night, low steady rumble, distant, warehouse room tone, seamless",
+   "dur": 10,
+   "infl": 0.6
+  },
+  {
+   "name": "brake",
+   "text": "semi truck air brake release, short pneumatic hiss, loading dock",
+   "dur": 1.2,
+   "infl": 0.6
+  },
+  {
+   "name": "counter",
+   "text": "big old mechanical flip counter advancing several digits quickly, heavy metal flaps clacking, close",
+   "dur": 1.4,
+   "infl": 0.6
+  },
+  {
+   "name": "door",
+   "text": "large steel roll-up warehouse door rattles down fast and slams shut on concrete, heavy boom, echo",
+   "dur": 2.2,
+   "infl": 0.6
+  },
+  {
+   "name": "candown",
+   "text": "empty aluminum can set down on a steel drum, light hollow metallic tap, close",
+   "dur": 0.8,
+   "infl": 0.6
+  },
+  {
+   "name": "snort",
+   "text": "large bison snorts once through the nostrils, short forceful breath, close microphone",
+   "dur": 0.9,
+   "infl": 0.6
+  }
+ ]
+}

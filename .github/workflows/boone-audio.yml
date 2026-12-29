@@ -1,0 +1,20 @@
+# BOONE spec ad: ElevenLabs voice and sound effects. Runs when spec-ads/BOONE/audio/request.json changes on claude/boone-*.
+# Same-repo push only. Nothing is published: results are a run artifact. Stops before `cap` credits.
+name: BOONE audio
+on:
+  push:
+    branches: ['claude/boone-*']
+    paths: ['spec-ads/BOONE/audio/request.json']
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - env: { ELEVENLABS_API_KEY: '${{ secrets.ELEVENLABS_API_KEY }}' }
+        run: python3 spec-ads/BOONE/audio/make.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: boone-audio, path: audio-out/, retention-days: 5 }
