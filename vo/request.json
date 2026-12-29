@@ -1,11 +1,12 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "no-other-side-2",
+  "note": "MOTICLIPS 005, rebuilt story (the board breaks, the rope holds): Astra 6.3 ship list, Dec 28, 2026. House narrator.",
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    { "name": "e1_no_way_across", "text": "No way across." },
+    { "name": "e2_so_you_make_one", "text": "So you make one." },
+    { "name": "e3_then_the_wind_comes", "text": "Then the wind comes." },
+    { "name": "e4_the_board_breaks_the_rope_holds", "text": "The board breaks. The rope holds." },
+    { "name": "e5_you_nail_down_another_board", "text": "You nail down another board." },
+    { "name": "e6_you_built_every_step_you_took", "text": "You built every step you took." }
   ]
 }
