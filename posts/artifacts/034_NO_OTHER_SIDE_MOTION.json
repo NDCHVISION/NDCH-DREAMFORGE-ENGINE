@@ -1,0 +1,51 @@
+{
+  "posting": "034",
+  "title": "NO OTHER SIDE MOTION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-16T11:00:00-06:00",
+    "instagram": "2027-01-16T11:00:00-06:00",
+    "tiktok": "2027-01-16T11:00:00-06:00",
+    "facebook": "2027-01-16T11:00:00-06:00",
+    "x": "2027-01-16T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg"
+  },
+  "note": "NOT SCHEDULED: the reel is still being made (art/no-other-side/). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.",
+  "location": {
+    "name": "Q'eswachaka Rope Bridge",
+    "why": "The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.",
+    "search": [
+      "Q'eswachaka",
+      "Queshuachaca",
+      "Puente Q'eswachaka, Cusco"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "You Built Every Step You Took 🪵 #philosophy #motivation",
+      "description": "You Built Every Step You Took.\n\nSound on. There was no bridge. He built one beneath his feet.\n\nA man stands over a gorge full of mist, building the bridge beneath his feet.\n\nNDCH MOTICLIPS 005 | NO OTHER SIDE\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
+      "pinned_comment": "What did you have to figure out on your own? 💪"
+    },
+    "instagram": {
+      "caption": "MOTICLIPS 005 | NO OTHER SIDE 🪵\n\nYou Built Every Step You Took.\n\nSound on. There was no bridge. He built one beneath his feet.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you have to figure out on your own? 💪"
+    },
+    "tiktok": {
+      "caption": "You Built Every Step You Took. Sound on. There was no bridge. He built one beneath his feet.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you have to figure out on your own? 💪"
+    },
+    "facebook": {
+      "title": "NO OTHER SIDE",
+      "description": "You Built Every Step You Took.\n\nSound on. There was no bridge. He built one beneath his feet.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you have to figure out on your own? 💪"
+    },
+    "x": {
+      "text": "MOTICLIPS 005 | NO OTHER SIDE 🪵\n\nNo way across. So he made one. Each board gave him somewhere to stand while he laid the next.\n\n#Stoicism #Discipline",
+      "first_reply": "What did you have to figure out on your own? 💪"
+    }
+  }
+}

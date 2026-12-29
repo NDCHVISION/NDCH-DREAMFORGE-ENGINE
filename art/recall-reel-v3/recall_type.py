@@ -72,7 +72,7 @@ def type_layer(img, i, t, fade=1.0):
     text = ' '.join(LINES[str(i + 1)]).split(' ')
     lens = np.cumsum([len(w) + 1 for w in text]); lens = lens / lens[-1]
     # the dark under the line, so it reads over any art
-    g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.8 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
+    g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.2 * 0.9 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
     img = img * (1 - g[..., None])
     hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
     img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])      # v2.2: the header always sits on dark
@@ -92,22 +92,32 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - ea) + em[..., :3] * ea
     if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
         nm, k1 = _namecard(i)
-        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 2.6) / 0.4)) * fade
+        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 2.2) / 0.35)) * fade
         if a > 0:
-            img = img * (1 - 0.6 * k1[..., None] * a)
+            img = img * (1 - (0.74 * _scrim(i) * a)[..., None])          # the card sits on its own dark, whatever art is behind it
+            img = img * (1 - 0.6 * np.clip(k1, 0, 1)[..., None] * a)
             img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
     return img
 
 
 _nc = {}
+_sc = {}
+
+
+def _scrim(i):
+    if i not in _sc:
+        yc = (NAMECARDS[i][2] if len(NAMECARDS[i]) > 2 else 880) + 45
+        y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+        _sc[i] = np.clip(1.25 - ((x - W / 2) / 520) ** 4 - ((y - yc) / 125) ** 4 * 0.9, 0, 1) ** 1.2
+    return _sc[i]
 
 
 def _namecard(i):
     if i not in _nc:
-        big, small = NAMECARDS[i]
+        big, small = NAMECARDS[i][:2]
         im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
         f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 40)
-        y1 = 880                                                   # v3: well above the line (was 1080, collided): above the line, out of the platforms' UI zone
+        y1 = NAMECARDS[i][2] if len(NAMECARDS[i]) > 2 else 880                                                   # v3: well above the line (was 1080, collided): above the line, out of the platforms' UI zone
         ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
         for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
         tw2 = dr.textlength(small, font=f2); dr.text(((W - tw2) / 2, y1 + 64), small, font=f2, fill=255)

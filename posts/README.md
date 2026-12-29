@@ -6,6 +6,7 @@ The published copy for every reel lives here: titles, descriptions, captions, ha
 - `freq/<posting>_<TITLE>.json`: NDCH FREQ, the affirmation tracks (`"series": "freq"`, own numbering from 001). Titles read `FREQ 001 | I LOVE MYSELF …`. YouTube and Instagram are required; the other platforms are added when FREQ starts posting there.
 - `POST_KIT.md`: every reel in one readable page, generated from the JSON. Don't edit it by hand.
 - `instagram/`: what is live on Instagram (`INSTAGRAM_LOG.md`), the baseline, and `REEL_STATS.md`, where each reel's 24h and 72h numbers and peer critiques are logged. The rules they feed are in `INSTAGRAM_PLAYBOOK.md` at the repo root, under the priorities in `GROWTH_PLAYBOOK.md`.
+- `SENDING.md`: the Instagram profile note and how new reels are sent to friends. Its data is `instagram/notes.json` and `sends.json`.
 - `linkedin/LINKEDIN_LOG.md`: what is live on the LinkedIn page, what is left, and the upload prompt.
 
 ## Pull up copy
@@ -36,7 +37,7 @@ Native windows (the scheduler's own date picker is the final word; check it, and
 | --- | --- | --- |
 | YouTube Studio | no practical limit | upload as Private with a publish time |
 | Meta Business Suite (Instagram, Facebook) | about 29 days for reels; Instagram's own app allows longer (sources disagree: 30 to 75 days) | |
-| X (x.com composer, calendar icon) | took a date 10 days out on Dec 22, 2026; limit not checked | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
+| X (x.com composer, calendar icon) | took a date 69 days out on Dec 28, 2026; limit not reached | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
 | TikTok Studio (desktop web) | 10 days (seen on our account Dec 23, 2026: Jan 2 was the last open day). Check the avatar first: it can be signed in as NDCH Golden Studios | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
 
 ## House format
