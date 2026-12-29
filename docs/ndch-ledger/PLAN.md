@@ -24,6 +24,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - `render_slides.js`: renders all slides in a browser canvas on chatgpt.com. Needs `window.__ENTRIES` (see `entries_006_010.json`), `window.__H` (hook ImageBitmaps, one per entry), the `ndchLedgerKit` localStorage logo, and `anton_sub2.woff2` stored as `ndchA2`.
 - `facebook_cover.py`: builds the 1640 x 624 Facebook cover.
 - File names: `ndch_ledger_v2_entry_<NNN>_<slug>_<NN>.png`.
+- Wording review (ENTRY 021 on): after the ChatGPT sharpen, send all slides, captions and first comments to Gemini for line-level fixes only, then confirm each proposed change with Astra 6.3 (Astra decides ties) before rendering.
 - Uploading in Business Suite: attach in two batches (01 to 05, then 06 to 10) and check order before scheduling.
 
 ## Status
@@ -40,6 +41,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [x] DM auto reply on (Instagram and Messenger, first message): "Most people avoid facing their own numbers. You showed up. Start with ENTRY 001 on the grid. Count honestly. Your message is welcome here. 💪" (Dec 13, rewritten for a broad audience, ChatGPT 9.5)
 - [x] ENTRY 011 to 015, the Level series (LEVEL 01 beginner to LEVEL 05 advanced), researched, sharpened in ChatGPT, rendered (`kit/render_slides_v3.js`), scheduled through Supermetrics (Dec 13). First comments post through Supermetrics; location tags added by hand in the app.
 - [x] ENTRY 016 to 020, THE FINE PRINT series (credit score, tax refund, inflation vs savings, pay in 4, sinking funds), researched (IRS, Fed G.19, BLS CPI, FDIC, LendingTree, myFICO), sharpened in ChatGPT (all 9.2 to 9.7), rendered, scheduled in Business Suite (Dec 28): Instagram only, location tags set. No collaborator field in the composer. First-comment reminders set (manual: the Supermetrics trial ends Dec 31). Hook Reels (8 s, silent) in `reels/`, not scheduled: they need audio added in the Instagram app first.
+- [x] ENTRY 016 to 020 Gemini wording review (Dec 28): Gemini proposed 9 line fixes, Astra 6.3 kept 6, kept the original on 3 and reworded 1. Slides re-rendered and swapped in the scheduled posts: 016 slide 7, 017 slide 8, 018 slide 5, 020 slides 7 and 8. 019 caption now opens "Splitting a bill doesn't shrink it." Times and locations unchanged.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
 ## Schedule (Instagram only, CT)
