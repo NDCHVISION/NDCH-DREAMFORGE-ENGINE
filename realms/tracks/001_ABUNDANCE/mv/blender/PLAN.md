@@ -85,6 +85,20 @@ Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the h
 - No limb or camera passes through glass, iron, beds, bench, stair, rail or doors (traced every frame, as Q12 does).
 - No bars across him in frame. No flashing (the sunrise and bell glints ramp over at least 0.5 s).
 
+## Carried over from 002's review (Dec 28, 2026)
+
+002's finished film scored about 6.4 (`reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`). 001 uses the same keeper, coat,
+lantern and light, so it would repeat those faults. Before any shot of 001 is rendered in full:
+
+- [ ] **Lantern against coat, every frame** of shots 1 to 9, 22, 31 and 32, not only the held stills `chk.py` covers (M14).
+- [ ] **He visibly lives when he stands**: shots 11, 18, 22 and 24, checked at 360 px (M13).
+- [ ] **Coat and shoulders carry weight** in every walk, the stair at 10 and 12b, and the terrace path at 27 (M15).
+- [ ] **One lighting state per section**, written into the shot list: rain, dawn, noon, amber, night, sunrise, dusk (L5).
+- [ ] **Sun shafts drift and soften** (M12, M13); flames in 1, 5, 8, 9 and 32 flicker unevenly (L7).
+- [ ] **No empty heads or still inserts**: 7 (ledger) and 12b (tools) need something moving (P13).
+- [ ] **Proof piece first (P14):** shots 1 to 5 plus 11, finished to final quality, to Gemini. The other shots wait for a 9 with
+      no blocker, or the owner's go.
+
 ## Picture risks, named now
 - Rain and glass shimmer between rendered and in-between frames: fast shots render every frame (002's lesson).
 - 7,000 sunflowers on two CPU cores: instanced, with distance-based detail; the reveal is rendered every frame.

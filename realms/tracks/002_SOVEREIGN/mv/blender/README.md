@@ -34,6 +34,9 @@ The motion clips are Mixamo and are **not here** (they stay in the yt-freq chann
 - A rail or window bar across the man ruins the shot. Two angles were thrown out for it.
 - Look through every gap in the scanned rock from every camera; a bare backing wall showed in two shots.
 
+**On hold (owner leaning, Dec 28, 2026):** Gemini scored the Dec 28 render about 6.4. Faults, and what to fix first:
+`reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`.
+
 ## Weak points
 
 - The keeper reads best from behind or at a distance. Up close his torso is a little stiff.
