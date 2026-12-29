@@ -1,0 +1,212 @@
+[
+ {
+  "n": "016",
+  "slug": "five_things_credit_score",
+  "level": "THE FINE PRINT  |  01",
+  "hook": [
+   "5 THINGS",
+   "THAT MOVE YOUR",
+   "CREDIT SCORE."
+  ],
+  "rehook": "Two of these five factors make up 65% of a typical FICO Score.",
+  "body": [
+   [
+    "01. Paying on time. 35%",
+    "The biggest piece. One payment 30 days late can drag it down for years."
+   ],
+   [
+    "02. How much you owe. 30%",
+    "Your total debt, and how much of your available credit you're using."
+   ],
+   [
+    "03. How long you've had credit. 15%",
+    "Older accounts help. Think twice before closing your first card."
+   ],
+   [
+    "04. New credit. 10%",
+    "Opening several accounts in a short time can pull it down."
+   ],
+   [
+    "05. Your mix. 10%",
+    "Cards and installment loans together. Never borrow just to improve it."
+   ],
+   [
+    "06. What it doesn't count.",
+    "Your income. Your savings. Checking your own score. None of it is in a FICO Score."
+   ]
+  ],
+  "peak": "Your score shows how you borrow. Not how much you have.",
+  "close": [
+   "Send this to someone getting their first credit card.",
+   "Save it before your next application."
+  ]
+ },
+ {
+  "n": "017",
+  "slug": "same_refund_753_apart",
+  "level": "THE FINE PRINT  |  02",
+  "hook": [
+   "SAME REFUND.",
+   "$753",
+   "APART."
+  ],
+  "rehook": "Both got $3,366. Both had card debt. Only one paid it down.",
+  "body": [
+   [
+    "$3,366",
+    "The average federal tax refund in 2026, per the IRS (through Oct 16)."
+   ],
+   [
+    "PERSON A",
+    "Spends it in a weekend. The card balance stays."
+   ],
+   [
+    "PERSON B",
+    "Sends all of it to a card charging 22.36%."
+   ],
+   [
+    "$753",
+    "Roughly a year's interest on $3,366 at 22.36%, if the balance sits there."
+   ],
+   [
+    "22.36%",
+    "Average rate on cards that charge interest. Federal Reserve, Q3 2026."
+   ],
+   [
+    "NO CARD DEBT?",
+    "Check your emergency savings. Then check you're getting the full employer match."
+   ]
+  ],
+  "peak": "The weekend ends. The interest keeps running.",
+  "close": [
+   "Send this to someone counting down to their refund.",
+   "Save it. Decide before it lands."
+  ]
+ },
+ {
+  "n": "018",
+  "slug": "savings_grew_fell_behind",
+  "level": "THE FINE PRINT  |  03",
+  "hook": [
+   "YOUR SAVINGS",
+   "GREW. YOU",
+   "FELL BEHIND."
+  ],
+  "rehook": "Save $10,000 for a year. Come up $327 short. Here's how.",
+  "body": [
+   [
+    "3.7%",
+    "How much consumer prices rose in the 12 months through November 2026. BLS."
+   ],
+   [
+    "0.43%",
+    "The national average savings rate in December 2026. FDIC."
+   ],
+   [
+    "$10,043",
+    "$10,000 after a year at 0.43%."
+   ],
+   [
+    "$10,370",
+    "What $10,000 of goods and services costs after 3.7% inflation."
+   ],
+   [
+    "-$327",
+    "The gap between what you have and what the same things cost now."
+   ],
+   [
+    "ABOUT 4%",
+    "What some high-yield accounts pay. A year there turns $10,000 into about $10,400, before taxes."
+   ]
+  ],
+  "peak": "Your bank shows you the balance. Not what you lost.",
+  "close": [
+   "Send this to someone whose savings haven't moved in years.",
+   "Save it. Check your rate tonight."
+  ]
+ },
+ {
+  "n": "019",
+  "slug": "pay_in_four_is_still_debt",
+  "level": "THE FINE PRINT  |  04",
+  "hook": [
+   "PAY IN 4",
+   "IS STILL",
+   "DEBT."
+  ],
+  "rehook": "Before you split the bill, answer these five questions.",
+  "body": [
+   [
+    "47%",
+    "Of surveyed buy now, pay later users said they paid late in the past year. LendingTree, March 2026."
+   ],
+   [
+    "01. Could I pay for it today?",
+    "If not, splitting it doesn't change that. It moves the problem."
+   ],
+   [
+    "02. How many plans are open?",
+    "Four small payments across five plans is one big bill."
+   ],
+   [
+    "03. Does a payment land before payday?",
+    "Autopay can trigger overdraft fees. Check your balance and the lender's reporting policy."
+   ],
+   [
+    "04. Will it be gone before it's paid off?",
+    "The groceries are gone in a week. The payments last six."
+   ],
+   [
+    "05. What's the late fee?",
+    "Read it before you tap. Fees and rules differ by lender."
+   ]
+  ],
+  "peak": "Four smaller payments don't make the price smaller.",
+  "close": [
+   "Send this to someone who uses pay in 4.",
+   "Save it for the next checkout screen."
+  ]
+ },
+ {
+  "n": "020",
+  "slug": "tires_didnt_wear_out_overnight",
+  "level": "THE FINE PRINT  |  05",
+  "hook": [
+   "YOUR TIRES",
+   "DIDN'T WEAR OUT",
+   "OVERNIGHT."
+  ],
+  "rehook": "Six expenses that only feel like emergencies when nothing was set aside.",
+  "body": [
+   [
+    "01. Car repairs and tires.",
+    "Not if. When. Give them a monthly line."
+   ],
+   [
+    "02. Yearly renewals.",
+    "Insurance, memberships, software. Divide the total by 12."
+   ],
+   [
+    "03. Medical bills.",
+    "Know when your deductible resets. Set money aside for copays and out-of-pocket costs."
+   ],
+   [
+    "04. Holidays and birthdays.",
+    "The dates are on the calendar. Put them in the budget."
+   ],
+   [
+    "05. Home repairs.",
+    "Appliances wear out. Roofs age. Fund it before something breaks."
+   ],
+   [
+    "06. Phone and laptop.",
+    "Divide the replacement cost by the months until you'll replace it."
+   ]
+  ],
+  "peak": "You don't know when the bill comes. You know it's coming.",
+  "close": [
+   "Send this to someone whose car just made a new noise.",
+   "Save it. Start one repair fund this week."
+  ]
+ }
+]

@@ -39,6 +39,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [ ] Facebook cover through the ChatGPT 9.3+ loop
 - [x] DM auto reply on (Instagram and Messenger, first message): "Most people avoid facing their own numbers. You showed up. Start with ENTRY 001 on the grid. Count honestly. Your message is welcome here. 💪" (Dec 13, rewritten for a broad audience, ChatGPT 9.5)
 - [x] ENTRY 011 to 015, the Level series (LEVEL 01 beginner to LEVEL 05 advanced), researched, sharpened in ChatGPT, rendered (`kit/render_slides_v3.js`), scheduled through Supermetrics (Dec 13). First comments post through Supermetrics; location tags added by hand in the app.
+- [x] ENTRY 016 to 020, THE FINE PRINT series (credit score, tax refund, inflation vs savings, pay in 4, sinking funds), researched (IRS, Fed G.19, BLS CPI, FDIC, LendingTree, myFICO), sharpened in ChatGPT (all 9.2 to 9.7), rendered, scheduled in Business Suite (Dec 28): Instagram only, location tags set. No collaborator field in the composer. First-comment reminders set (manual: the Supermetrics trial ends Dec 31). Hook Reels (8 s, silent) in `reels/`, not scheduled: they need audio added in the Instagram app first.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
 ## Schedule (Instagram only, CT)
@@ -60,6 +61,11 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 | 013 | TWO PEOPLE | L03: Same job, same pay, different retirements | Wed Jan 6, 12:00 PM |
 | 014 | AUDIT | L04: A small fee, a $101,744 difference | Sat Jan 9, 9:00 PM |
 | 015 | LEDGER LINE | L05: 6 money rules beyond the basics | Tue Jan 12, 7:00 PM |
+| 016 | LIST | FP01: 5 things that move your credit score | Thu Jan 14, 9:00 AM |
+| 017 | TWO PEOPLE | FP02: Same refund, $753 apart | Sat Jan 16, 9:00 PM |
+| 018 | MATH | FP03: Your savings grew, you fell behind | Mon Jan 18, 7:00 PM |
+| 019 | AUDIT | FP04: Pay in 4 is still debt | Wed Jan 20, 12:00 PM |
+| 020 | LEDGER LINE | FP05: Your tires didn't wear out overnight | Sat Jan 23, 9:00 PM |
 
 011 to 015 moved from Supermetrics to Business Suite on Dec 23, 2026, because the Supermetrics trial ends Dec 31. All five are in Meta's scheduled list (Instagram only, location tags set in the composer), and their Supermetrics copies (149506 to 149510) are cancelled.
 
