@@ -93,15 +93,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
-| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | X | ARTIFACT 009 · THE RECALL S2 | scheduled |
-| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
@@ -2209,7 +2204,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn and Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -5174,7 +5169,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | scheduled | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
-| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | scheduled | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | posted | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
 | ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Fri, Jan 22, 11:00 AM CT | Giant's Causeway |
 | ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Fri, Feb 12, 11:00 AM CT | Sacsayhuamán |
 | ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Jan 29, 11:00 AM CT | Griffith Observatory |
@@ -6785,9 +6780,9 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 ## ARTIFACT 018 · GOLD IN THE CRACKS MOTION
 
-Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
+Status: posted · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). Still open: the TikTok first comment, which needs @ndchvision signed in. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
+Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). TikTok first comment posted and seen Dec 28, so every platform is done. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
