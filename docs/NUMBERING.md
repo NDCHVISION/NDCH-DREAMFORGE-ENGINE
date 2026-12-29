@@ -56,3 +56,25 @@ and `lib/` are engine numbers too: 033 = posted 027, 035 = 029, 036 = 030.
 The older full-pipeline folder (`reels/NDCH_0NN_*`, before 022) has its own history,
 including two 010s and a 015A. Its numbers weren't audited here; `posts/POST_KIT.md`
 starts at 021.
+
+## Reposts carry a Roman numeral (owner, Dec 28, 2026)
+
+When a new cut of a reel goes out on a platform where an earlier cut of it is already live,
+mark it so viewers can tell it is an update and not a duplicate.
+
+- **The mark:** a Roman numeral after the posted number, with a space: `032 II`, then
+  `032 III`. The posted number itself never changes, and the engine number is untouched.
+- **Where it goes:** everywhere that platform shows the posted number. YouTube
+  `032 II | FREE FALL 🪂 #philosophy #motivation`, TikTok `032 II| FREE FALL`, LinkedIn
+  `032 II | FREE FALL`, Facebook `FREE FALL · NDCH 032 II`, the signature close
+  `FREE FALL · 032 II · NDCH Dreamforge`, and the cover's number line (`032 II`).
+  Instagram has no title line, so there the cover carries it.
+- **Only where the earlier cut is live.** A platform posting the reel for the first time
+  uses the plain number, even if it is the newer cut (032 v2 on Facebook and X on Jan 7,
+  2027 stays `032`).
+- **Covers:** a repost on Instagram, YouTube or TikTok needs a cover with the numeral on the
+  number line. Keep the rest of the original cover so the two read as the same reel. The
+  NDCH logo rule still applies.
+- **The kit:** the repost gets its own entry in the reel's JSON (its own `schedule` dates and
+  copy), and its note says which cut it replaces and where the earlier cut is live.
+- Posts already scheduled before this rule are left as they are.
