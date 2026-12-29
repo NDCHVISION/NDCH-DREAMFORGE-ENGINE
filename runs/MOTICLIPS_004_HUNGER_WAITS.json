@@ -20,6 +20,10 @@
     {
       "fact": "Cover, six carousel slides and kits 032 (reel) and 033 (carousel) are in the hub",
       "proof": "assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg, assets/artifacts/004_HUNGER_WAITS_*, posts/artifacts/"
+    },
+    {
+      "fact": "Owner on v2, Dec 28: 'He missed' was not voiced and 'what's the point if he misses'; Gemini agreed (defeat, no payoff). v3 opened on the miss but a cold Gemini viewer gave it 5/10: the two strikes looked alike and the lesson was generic. v4: hare escapes on strike one, strike two comes at the lens; lines This one misses. / Most do. / He doesn't leave. / He goes back under. / He watches. He listens. / Hunger knows how to wait. / He only needs one. (Astra 6.3, 9.3)",
+      "proof": "gemini.google.com/app/dd06fe2e97eb21cf, /2cb077b56981b8e2, /6d519c1abb90df47; Astra chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b"
     }
   ],
   "rejected": [
@@ -37,8 +41,7 @@
     }
   ],
   "next": [
-    "Owner approves the reel, cover and carousel",
-    "Then schedule Sat Jan 9 11:00 AM CT on YouTube, Instagram, Facebook and X; TikTok when its 10-day window opens (Dec 30); carousel Tue Jan 19 7:00 AM CT"
+    "Owner's go on ai/clips_v4.json, then v4 edit, cold Gemini review, carousel and kits 032/033 rewritten to the new story (headline Most Hunts Fail). v2 must not be scheduled."
   ],
   "unverified": [
     "Release gate voice-gap and hold report misses (report-only for this reel); reasons in reviews/MOTICLIPS_004/video-rounds.md"

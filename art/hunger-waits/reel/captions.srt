@@ -1,19 +1,27 @@
 1
-00:00:00,000 --> 00:00:01,270
-They see the strike.
+00:00:00,000 --> 00:00:01,450
+This one misses.
 
 2
-00:00:01,850 --> 00:00:03,850
-Not the hours under snow.
+00:00:01,600 --> 00:00:04,050
+All that waiting. Still hungry.
 
 3
-00:00:07,150 --> 00:00:09,350
-Not frozen. Aiming.
+00:00:04,450 --> 00:00:06,100
+He doesn't leave.
 
 4
-00:00:11,750 --> 00:00:12,850
-He missed.
+00:00:07,000 --> 00:00:08,800
+He goes back under.
 
 5
-00:00:13,450 --> 00:00:15,550
+00:00:09,200 --> 00:00:11,600
+He watches. He listens.
+
+6
+00:00:11,950 --> 00:00:13,700
 Hunger knows how to wait.
+
+7
+00:00:14,800 --> 00:00:16,400
+He doesn't miss.

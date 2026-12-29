@@ -1,5 +1,5 @@
 {
-  "note": "MOTICLIPS 005 NO OTHER SIDE: image-to-video prompts, shown to the owner before anything is generated. Free lane Wan 2.2, 2 takes each. Slide 03 (the nail) gets no clip: the hammer is animated in code.",
+  "note": "MOTICLIPS 005 NO OTHER SIDE: image-to-video prompts, shown to the owner before anything is generated. Free lane Wan 2.2, 2 takes each. Slide 03 (the nail) gets no clip: the hammer is animated in code. Dec 28, evening: story rebuilt after the owner's note; shot 4 THE DROP added.",
   "negative": "camera movement, zoom, pan, warping, morphing, extra arms, extra hands, extra fingers, extra legs, face change, broken rope, falling, floating objects, text, watermark, blurry, low quality",
   "clips": [
     {
@@ -22,6 +22,13 @@
       "takes": 2,
       "used_in": "shot 4",
       "prompt": "Locked-off camera. A violent gust drives rain and torn mist hard across the frame from left to right; the crouched man holds on and does not move from his spot, gloved hand locked round the rope, the other gripping the plank edge, jaw set, eyes narrowed; his coat and the loose rope end whip to the right; the hand ropes shudder. Real speed, photoreal."
+    },
+    {
+      "name": "nos_03b_drop",
+      "image": "art/no-other-side/ai/nos_03b_drop_916.png",
+      "takes": 2,
+      "used_in": "shot 4, the low point",
+      "prompt": "Locked-off camera. The man hangs below the deck, caught by his straight, tight safety line; his body swings slightly and settles, his legs kick once for balance and hang; his left-of-frame glove stays locked round the rope and his other hand stays hooked over the board edge; he looks up and pulls, shoulders straining; the hand rope above dips and trembles; the two broken pieces of wood fall away into the mist below; rain falls. He does not fall further and he does not let go. Real speed, photoreal."
     },
     {
       "name": "nos_05_far",
