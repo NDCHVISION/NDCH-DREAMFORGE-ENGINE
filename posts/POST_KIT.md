@@ -8214,7 +8214,7 @@ Status: scheduled · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29
 
 Note: Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. TikTok is still not booked (needs @ndchvision signed in). SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. NOT YET ON TIKTOK: Chrome is signed in to another account there; TikTok Studio needs the main NDCH account. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
 
-Covers: `assets/covers/023_AXIOM_vertical.png`
+Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
 
 Location tag: `Leaning Tower of Pisa` (Instagram, TikTok, Facebook, YouTube (Video location))
 
