@@ -2,7 +2,7 @@
   "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
   "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
   "phase": "clips",
-  "updated": "2026-12-28T14:50:00.000Z",
+  "updated": "2026-12-29T05:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -36,6 +36,18 @@
     {
       "fact": "Covers are made in the FREQ 005 large-text style",
       "proof": "assets/covers/FREQ_006_*_affirmations_vertical.jpg and _horizontal.jpg on branch claude/freq-006-build"
+    },
+    {
+      "fact": "Covers approved by ChatGPT Astra 6.3 on Dec 28: vertical 9.5, YouTube 9.5 after the man was made about 25 percent bigger",
+      "proof": "ChatGPT chat Review covers and comment, Dec 28"
+    },
+    {
+      "fact": "First comment changed to: What would you be proud to finish this year? Astra 6.3, Dec 28, 9.7; the YouTube and TikTok form with Headphones on, 9.6",
+      "proof": "same chat; posts/freq/006 kit"
+    },
+    {
+      "fact": "The render stopped at 6:21 PM on Dec 28 at 78 of 96 when the PC restarted, and was started again at 10:48 PM. The 32 finished wide shots were looked at and kept",
+      "proof": "render_log.txt; contact sheets"
     }
   ],
   "rejected": [
@@ -49,12 +61,11 @@
     }
   ],
   "next": [
-    "Let the render finish, about 10:30 PM CT on Dec 28 if the PC stays awake",
-    "Rate the covers in ChatGPT and confirm the first comment in Astra 6.3",
+    "Render: vertical A1 and I2 by about 11:40 PM Dec 28, the last 16 wide shots by about 6 AM Dec 29",
     "Build the full, 3-minute, Short and hook cuts, then npm run freq:qc and the Gemini review, then upload"
   ],
   "unverified": [
-    "A1 and I2 in vertical, and the wide shots after B4",
+    "A1 and I2 in vertical, and the wide shots after I1",
     "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
     "C2 holds an almost empty stadium for 6 seconds with the runner tiny; decide in the edit whether to shorten it"
   ],
