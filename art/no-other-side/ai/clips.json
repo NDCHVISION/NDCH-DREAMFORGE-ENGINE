@@ -1,0 +1,34 @@
+{
+  "note": "MOTICLIPS 005 NO OTHER SIDE: image-to-video prompts, shown to the owner before anything is generated. Free lane Wan 2.2, 2 takes each. Slide 03 (the nail) gets no clip: the hammer is animated in code.",
+  "negative": "camera movement, zoom, pan, warping, morphing, extra arms, extra hands, extra fingers, extra legs, face change, broken rope, falling, floating objects, text, watermark, blurry, low quality",
+  "clips": [
+    {
+      "name": "nos_01_reach",
+      "image": "art/no-other-side/ai/nos_01_reach_916.png",
+      "takes": 2,
+      "used_in": "shot 1",
+      "prompt": "Locked-off camera. The man kneeling on the last plank pushes the fresh plank a few inches further out over the open gap in one slow, heavy, controlled effort, both gloved hands gripping its ends the whole time, shoulders straining; the tether sways slightly; mist drifts up from the drop below; the bare ropes ahead tremble. His knees and boots stay planted. Real speed, photoreal."
+    },
+    {
+      "name": "nos_02_plank",
+      "image": "art/no-other-side/ai/nos_02_plank_916.png",
+      "takes": 2,
+      "used_in": "shot 2",
+      "prompt": "Locked-off camera. The kneeling man leans his weight down through his straight arms and presses the plank firmly onto the two ropes; the ropes dip slightly under it and settle; his hands stay flat on the plank; his knees and boots do not move; mist drifts slowly below, light rain falls. Real speed, photoreal."
+    },
+    {
+      "name": "nos_04_wind",
+      "image": "art/no-other-side/ai/nos_04_wind_916.png",
+      "takes": 2,
+      "used_in": "shot 4",
+      "prompt": "Locked-off camera. A violent gust drives rain and torn mist hard across the frame from left to right; the crouched man holds on and does not move from his spot, gloved hand locked round the rope, the other gripping the plank edge, jaw set, eyes narrowed; his coat and the loose rope end whip to the right; the hand ropes shudder. Real speed, photoreal."
+    },
+    {
+      "name": "nos_05_far",
+      "image": "art/no-other-side/ai/nos_05_far_916.png",
+      "takes": 2,
+      "used_in": "shot 5",
+      "prompt": "Locked-off camera. The exhausted man finishes one slow, heavy step off the last plank onto the granite: his weight comes onto the front boot, the back heel lifts off the plank; one gloved hand slides along the hand rope, the other holds the hammer low; he keeps looking down at the rock; the bridge behind him sways gently, mist drifts. Real speed, photoreal, grounded."
+    }
+  ]
+}
