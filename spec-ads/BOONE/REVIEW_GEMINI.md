@@ -24,3 +24,8 @@ Take: tighter first 5 s; snap zoom on the horn; lower, moving camera for the mon
 Found while checking: between sips the open can lay almost flat (it would spill). Now upright at rest.
 Reject: "label warping" (it is 3D lettering on the can, hidden by the fist, not warping).
 AI Studio tip: open the clip's gear and set FPS (default 1) or it misses fast gags.
+
+# Round 5: v2 cut 3 (faster opening, snap zoom, upright can), 5/10, same prompt and settings as round 4 (6/10): expect about a point of drift
+Real (checked at 540 px): two identical cans at lights-on; horn has no visible cause; rim meets the corner of the mouth. Fix all three.
+Not real: BAY/DAY 12 and label "morphing" (solid 3D letters, soft only in the stand-in); clock (it runs 4:40 to 6:58).
+Conflict: Gemini would cut the second sip, Astra calls it the reason to hire us. Keep it.
