@@ -1,22 +1,69 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "moticlips-story-v4",
+  "note": "MOTICLIPS 004 and 005 rebuilt stories. Owner approved Dec 28, 2026 (10:51 PM CT); prompts tightened by the Gemini plan check to one movement each.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "hw_s1_miss",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/hunger-waits/ai/hw_s1_miss_916.png",
+      "prompt": "A large gray wolf lunging forward in deep snow as its jaws snap shut just past a white hare bounding hard to the left out of frame; heavy front paws slam into the snowbank, sending a dense spray of fine powder upward and outward across the frame while the wolf's head dips with the landing. Moonlit night, real speed, photoreal wildlife film, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "takes": 2
     },
     {
-      "name": "ascent_04_climber",
+      "name": "hw_s2_lands",
       "engine": "video-wan",
-      "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/hunger-waits/ai/hw_s2_lands_916.png",
+      "prompt": "A gray wolf mid-leap charging straight toward the camera with calm, focused eyes and no snarl, front paws extended forward as fine snow streaks past the edges of the frame, growing larger until the dark fur of its chest fills the shot. Moonlit night, real speed, photoreal wildlife film, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "takes": 2
+    },
+    {
+      "name": "nos_03b_drop",
+      "engine": "video-wan",
+      "image": "art/no-other-side/ai/nos_03b_drop_916.png",
+      "prompt": "A worker suspended beneath a rope bridge on a taut safety line, swinging slightly and kicking once as two broken board fragments tumble downward into the mist, while one gloved hand holds the rope and the other hooks the deck edge. Rain, real speed, photoreal, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
+      "seconds": 5.0,
+      "takes": 2
+    },
+    {
+      "name": "nos_05_far",
+      "engine": "video-wan",
+      "image": "art/no-other-side/ai/nos_05_far_916.png",
+      "prompt": "A worker stepping off the final bridge plank onto solid granite rock, shifting his weight onto the front boot as the back heel lifts and the bridge sways gently behind him, one hand sliding along the rope and the other holding a hammer low. Real speed, photoreal, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
+      "seconds": 5.0,
+      "takes": 2
+    },
+    {
+      "name": "nos_04_wind",
+      "engine": "video-wan",
+      "image": "art/no-other-side/ai/nos_04_wind_916.png",
+      "prompt": "A crouched worker bracing against a fierce crosswind in driving rain and mist, one gloved hand locked onto the upper rope and the other gripping the plank edge as his coat and the loose rope whip to the right. Real speed, photoreal, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
+      "seconds": 5.0,
+      "takes": 2
+    },
+    {
+      "name": "nos_01_reach",
+      "engine": "video-wan",
+      "image": "art/no-other-side/ai/nos_01_reach_916.png",
+      "prompt": "A kneeling worker in a dark coat and gloves slowly shoving a wooden plank a few inches further across a misty chasm, shoulders tensing as both hands grip the timber while the safety line sways gently in the fog. Real speed, photoreal, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
+      "seconds": 5.0,
+      "takes": 2
+    },
+    {
+      "name": "nos_02_plank",
+      "engine": "video-wan",
+      "image": "art/no-other-side/ai/nos_02_plank_916.png",
+      "prompt": "A kneeling worker pressing both gloved hands flat onto a wooden plank to seat it against twin suspension ropes, the ropes dipping slightly under the load as light rain falls through the mist. Real speed, photoreal, locked camera.",
+      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
+      "seconds": 5.0,
+      "takes": 2
     }
   ]
 }
