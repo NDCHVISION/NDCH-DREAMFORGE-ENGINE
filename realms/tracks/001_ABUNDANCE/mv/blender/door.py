@@ -285,7 +285,7 @@ def render(fr,W,spp,out,budget=1e9):
     t0=time.time(); os.makedirs(out,exist_ok=True); todo=[k for k in fr if not os.path.exists(f'{out}/{k:04d}.json')]
     if not todo: print('ALL DONE'); return
     bpy.ops.wm.open_mainfile(filepath=R+'/door.blend'); setup(W,spp); LV=Live(); sc=bpy.context.scene; sp=0
-    for k in todo:
+    for k in todo[:int(os.environ.get('NMAX','9999'))]:                 # memory creeps up; a fresh process every few frames is cheaper than being killed
         t1=time.time()
         if t1-t0+sp*1.15>budget: print('BUDGET',flush=True); break
         t=k/FPS; sc.frame_set(PRE+1+k); LV.set(t); sc.render.filepath=f'{out}/tmp.exr'; bpy.ops.render.render(write_still=True); os.replace(f'{out}/tmp.exr',f'{out}/{k:04d}.exr'); json.dump(meta(t),open(f'{out}/{k:04d}.json','w')); sp=time.time()-t1; print('F',k,round(sp),flush=True)

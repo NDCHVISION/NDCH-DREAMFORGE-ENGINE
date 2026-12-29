@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2026-12-29T04:29:00.000Z",
+  "updated": "2026-12-29T16:55:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -36,6 +36,10 @@
     {
       "fact": "Door shot (3:35.6 to 3:44.0) animated: planted boots slide 0.0 mm, soles within 0.1 mm of the stone, palm on the door plate 0.0 mm until it lets go, doors never closer than 47 cm to him, 0 coat and boot contacts in 101 frames checked",
       "proof": "door.py man, Dec 28"
+    },
+    {
+      "fact": "Open the door shot rendered: 202 frames, all rendered, 1080x1920, 24 fps, H.264 about 43 Mbps, -14.0 LUFS, peak -2.5 dBFS; no frozen frames, odd/even shimmer 1.005, largest brightness step 5.4 of 255",
+      "proof": "finish.py on the finished file, Dec 29; frames in blender/look/"
     }
   ],
   "rejected": [
@@ -65,9 +69,9 @@
     }
   ],
   "next": [
-    "Finish the 1080p render of the door shot (render_door.sh, 202 frames, every frame real)",
-    "Check strips, flicker and physics, then Gemini on the clip (rule 36)",
-    "Owner watches the shot, then the other 31 shots on the same tools"
+    "Gemini on the door shot (review clip under 3.8 MB is cut; his Chrome was offline Dec 29)",
+    "Owner watches the shot and picks where full quality goes: about 210 s a frame, so the whole film would take about 17 days here",
+    "Then the other shots on the same tools (up.py, door.py)"
   ],
   "unverified": [
     "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
