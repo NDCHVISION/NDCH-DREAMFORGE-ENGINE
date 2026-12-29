@@ -11,17 +11,18 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-T = 17.0
-# v4 (owner, Dec 28: "what's the point if he misses"): most hunts fail, one is enough. A hare escapes the first strike;
-# the second comes at the lens and cuts to black. Script and silences: Astra 6.3; one-movement clips: Gemini plan check.
-MI0, RE0, MO0, EA0, LO0, X20, END, TITLE = 1.7, 3.9, 6.1, 8.2, 10.9, 13.5, 14.85, 15.2
-LINES = [  # timed to the voice as placed in audio.py; W4 (he goes back under) is silent on purpose
-    (0.00, 1.60, "This one misses."),
-    (2.15, 3.50, "Most do."),
-    (4.30, 5.70, "He doesn't leave."),
-    (8.45, 10.80, "He watches. He listens."),
-    (11.20, 12.85, "Hunger knows how to wait."),
-    (13.80, 14.85, "He only needs one."),
+T = 19.1
+# v5 (owner, Dec 28: "what's the point if he misses"): most hunts fail, one is enough. A hare escapes the first strike;
+# the second comes at the lens in silence and cuts to black; first light shows that he ate, and the last line lands there.
+# Script and silences: Astra 6.3. Cold Gemini viewer on v4: idea understood, payoff never seen, jaw too wide. Both fixed.
+MI0, RE0, MO0, EA0, LO0, X20, END, DAWN, TITLE = 1.5, 3.5, 5.6, 8.0, 10.65, 13.1, 14.2, 14.6, 17.55
+LINES = [  # timed to the voice as placed in audio.py; burial, strike and black are silent on purpose
+    (0.00, 1.45, "This one misses."),
+    (1.95, 3.20, "Most do."),
+    (3.90, 5.35, "He doesn't leave."),
+    (8.25, 10.55, "He watches. He listens."),
+    (10.95, 12.45, "Hunger knows how to wait."),
+    (15.30, 17.10, "He only needs one."),
 ]
 
 def load(path):
@@ -39,6 +40,7 @@ EAR = load('c30/hw_03_ear_notched.mp4')
 LOAD = load('c30/hw_04_load_take1.mp4')
 RET = load('c30/hw_05_return_take1.mp4')
 MOUND = cv2.imread('slides/02_the_mound_v1.png')
+EATS = cv2.imread('slides/07_he_eats.png')                 # first light: fed, ravens waiting, nothing shown
 MISS = cv2.imread('slides/04b_the_miss.png')               # the torn, empty drift between the leap and the return
 SNOW = [cv2.imread(f, cv2.IMREAD_UNCHANGED) for f in sorted(glob.glob('snow/snow_*.png'))]
 FONT = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 74)
@@ -87,9 +89,9 @@ def caption(img, text, y=300):
     pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(pil)
     bb = d.textbbox((0, 0), text, font=FONT); tw = bb[2] - bb[0]
     x = (W - tw) // 2
-    band = np.exp(-((np.arange(H, dtype=np.float32) - (y + 48)) / 105.0) ** 4)[:, None]
-    bx = np.exp(-((np.arange(W, dtype=np.float32) - W / 2) / (tw / 2 + 90)) ** 6)[None, :]
-    img = (img * (1 - 0.55 * band * bx)[..., None]).astype(np.uint8)
+    band = np.exp(-((np.arange(H, dtype=np.float32) - (y + 48)) / 150.0) ** 2)[:, None]
+    bx = np.exp(-((np.arange(W, dtype=np.float32) - W / 2) / (tw / 2 + 190)) ** 4)[None, :]
+    img = (img * (1 - 0.42 * band * bx)[..., None]).astype(np.uint8)
     pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(pil)
     sh = Image.new('L', pil.size, 0); ds = ImageDraw.Draw(sh); ds.text((x, y), text, font=FONT, fill=200)
     from PIL import ImageFilter
@@ -99,13 +101,11 @@ def caption(img, text, y=300):
     return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 
 def endcard(t):
-    """Impact is black. It holds, then the title comes up in falling snow, and the first strike breaks out of the dark."""
+    """The morning sinks into dark, the title comes up in bone, and the first strike breaks out of it again."""
     k = t - TITLE; d = T - TITLE
     e = lambda v: max(0.0, min(1.0, v)) ** 2 * (3 - 2 * max(0.0, min(1.0, v)))
-    dark = np.full((H, W, 3), (14, 8, 5), np.uint8)
-    if k <= 0: return dark
-    img = snow_over(cv2.addWeighted(dark, 1 - e(k / .5), np.full_like(dark, (30, 19, 11)), e(k / .5), 0), t, 0.40 * e(k / .5), 1.0)
-    a = e((k - 0.05) / 0.3) * (1 - e((k - (d - 0.50)) / 0.22))
+    base = dawn(t); w = e(k / .5) * .86; img = cv2.addWeighted(base, 1 - w, np.full_like(base, (26, 17, 10)), w, 0)
+    a = e((k - 0.18) / 0.3) * (1 - e((k - (d - 0.46)) / 0.2))
     if a > 0:
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
         for txt, f, y, col in (("004", FONT_N, 700, (233, 196, 106)), ("HUNGER WAITS", FONT_T, 790, (245, 242, 235))):
@@ -127,17 +127,42 @@ def push(img, z, cx, cy, dx=0.0, dy=0.0):
 
 def strike1(t):
     """The jaws close at 0.35 s; the hit of the landing shakes the frame, then it settles."""
-    k = t / MI0; src = min(t, .6) * 2.7 + max(0, t - .6) * 1.15      # the hare bolts at speed, then the frame hangs on his empty jaws
+    k = t / MI0; src = min(t, .7) * 2.65 + max(0, t - .7) * .15      # the hare bolts at speed, then the frame hangs on his empty jaws (later frames open them too wide)
     img = pick(S1, src, 0, S1_IN, 1.0); sh = 12 * math.exp(-max(0, t - .35) * 6) * (t >= .35)
     return push(img, 1.04 + .07 * ease(k), 430, 1050, sh * math.sin(t * 95), sh * math.cos(t * 71))
 
+def zoomblur(img, amt, cx, cy, n=7):
+    if amt < .004: return img
+    acc = np.zeros(img.shape, np.float32)
+    for i in range(n): acc += push(img, 1 + amt * i / (n - 1), cx, cy)
+    return (acc / n).astype(np.uint8)
+
 def strike2(t):
-    """Straight at us: the clip's own approach plus a push that runs away at the end, into black."""
-    k = (t - X20) / (END - X20); img = pick(S2, t, X20, S2_IN, S2_SPEED); sh = 10 * max(0, 1 - k / .25)
-    z = 1.0 + .10 * k + 1.1 * max(0, (k - .55) / .45) ** 2.6
-    img = push(img, z, 545, 1040, sh * math.sin(t * 88), sh * math.cos(t * 67))
-    d = ease((k - .86) / .14) * .75
-    return cv2.convertScaleAbs(img, alpha=1 - d)
+    """Straight at us, close and fast: the paws leave the frame, the eyes stay, then black."""
+    k = (t - X20) / (END - X20); img = pick(S2, t, X20, 6, 2.6); sh = 14 * max(0, 1 - k / .3)
+    img = push(img, 1.16 + .16 * k + 1.3 * max(0, (k - .45) / .55) ** 2.4, 545, 900, sh * math.sin(t * 88), sh * math.cos(t * 67))
+    img = zoomblur(img, .015 + .13 * k * k, 545, 900)
+    return cv2.convertScaleAbs(img, alpha=1 - ease((k - .88) / .12) * .8)
+
+def dawn(t):
+    """First light. He breathes, his breath catches the sun, the light grows. Nothing else has to happen."""
+    u = t - DAWN; h, w = EATS.shape[:2]; k = ease(u / 3.6); br = math.sin(u * 2 * math.pi / 2.3)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); g = np.exp(-(((xx - 640) / 210) ** 2 + ((yy - 720) / 150) ** 2)) * br * .010   # ribs, one breath every 2.3 s
+    src = cv2.remap(EATS, xx - (xx - 640) * g, yy - (yy - 720) * g, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    z = 1.0 + .13 * k; cw = h * 9 / 16; hw, hh = cw / 2 / z, h / 2 / z; cx = np.clip(470 - 20 * k, hw, w - hw); cy = np.clip(h / 2 - 40 * k, hh, h - hh)
+    M = np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]])
+    img = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    p = M @ np.array([392., 742., 1.]); s0 = M @ np.array([0., 500., 1.])
+    for b0 in (.15, 2.45):
+        v = (u - b0) / 1.5
+        if 0 < v < 1:
+            l = np.zeros((H, W), np.float32)
+            for j in range(16): cv2.circle(l, (int(p[0] - 230 * v * (.4 + .07 * j) + 14 * math.sin(j * 2.3)), int(p[1] - 60 * v * (.2 + .06 * j) + 10 * math.cos(j * 1.9))), int(16 + 85 * v * (.6 + .4 * math.sin(j * 1.7))), 1.0, -1, cv2.LINE_AA)
+            img += cv2.GaussianBlur(l, (0, 0), 24)[..., None] * (.22 * math.sin(math.pi * v)) * np.array([120, 185, 245], np.float32)
+    Y, X = np.mgrid[0:H, 0:W].astype(np.float32); glow = np.exp(-(((X - s0[0]) / 620) ** 2 + ((Y - s0[1]) / 420) ** 2)) * (.10 + .20 * k)
+    img += glow[..., None] * np.array([70, 150, 255], np.float32)
+    img = snow_over(np.clip(img, 0, 255).astype(np.uint8), t, .16)
+    return cv2.convertScaleAbs(img, alpha=ease(u / .45))
 
 def miss_shot(t):
     k = (t - MI0) / (RE0 - MI0); h, w = MISS.shape[:2]; cw = h * 9 / 16
@@ -167,11 +192,13 @@ def shot(t):
         d = ease((t - X20 + .65) / 0.3) * 0.16                                               # the held breath: a touch darker
         return cv2.convertScaleAbs(img, alpha=1 - d)
     if t < END: return strike2(t)
+    if t < DAWN: return np.full((H, W, 3), (6, 4, 3), np.uint8)
+    if t < TITLE: return dawn(t)
     return endcard(t)
 
 def frame(t):
     img = shot(t)
-    for c, d in ((MI0, .23), (RE0, .45), (MO0, .70), (EA0, .30)):      # powder settles; the snow covers him; breath drifts into the eye
+    for c, d in ((MI0, .23), (RE0, .45), (MO0, 1.25), (EA0, .30)):      # powder settles; the snow covers him; breath drifts into the eye
         if c <= t < c + d:
             k = ease((t - c) / d); img = cv2.addWeighted(shot(c - 1 / FPS), 1 - k, img, k, 0)
     for (s, e, txt) in LINES:
@@ -180,7 +207,7 @@ def frame(t):
 
 out = sys.argv[1]
 if out.endswith('.jpg'):
-    TS = [0.0, 0.4, 0.9, 1.6, 2.5, 4.6, 7.0, 7.9, 9.5, 12.0, 13.3, 13.6, 14.2, 14.7, 15.8, 16.95]
+    TS = [0.0, 0.4, 0.9, 1.45, 2.5, 4.4, 6.2, 7.6, 9.2, 11.6, 13.2, 13.7, 14.05, 15.0, 16.4, 18.2]
     ims = [cv2.resize(frame(t), (216, 384)) for t in TS]
     for im, t in zip(ims, TS): cv2.putText(im, f'{t:.1f}', (6, 18), 0, 0.5, (0, 255, 255), 1)
     cv2.imwrite(out, np.vstack([np.hstack(ims[:8]), np.hstack(ims[8:])]))

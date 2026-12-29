@@ -5,20 +5,20 @@ import sys, os, subprocess, math, glob
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import hammer
+import hammer, hang
 W, H, FPS = 1080, 1920, 30
 B = lambda n: 0.03 + 0.4665 * n
-PL, WI, DR, HA, RO, END, T = B(4), B(9), B(14), B(22), B(30), B(37), B(41)
-BLOWS = [B(26), B(27), B(28)]
-LINES = [(0.0, 1.55, "No way across."), (PL + .30, PL + 1.75, "So you make one."), (DR - .55, DR + .95, "The board breaks."), (DR + 1.80, DR + 3.10, "The line holds."),
-         (HA + .08, HA + 1.80, "You nail down another board."), (RO + .45, RO + 2.90, "You built every step you took.")]
+PL, WI, SN, DR, HA, RO, END, T = B(4), B(8), B(12), B(13), B(21), B(26), B(33), B(37)
+BLOWS = [B(23), B(24), B(25)]
+LINES = [(0.0, 1.55, "No way across."), (PL + .20, PL + 1.82, "So you make one."), (SN - .12, DR + .85, "One board breaks."), (DR + 1.75, DR + 3.55, "The bridge doesn't."),
+         (RO + .50, END - .05, "You didn't have to start over.")]      # wind and hammer carry no words (Astra 6.3)
 def load(p):
     c = cv2.VideoCapture(p); o = []
     while True:
         ok, f = c.read()
         if not ok: return o
         o.append(cv2.imencode('.jpg', f, [1, 97])[1])        # kept compressed: raw 1080p clips do not fit in memory
-CL = {n: load(f'c/{n}.mp4') for n in ('reach', 'plank', 'wind', 'drop', 'far')}
+CL = {n: load(f'c/{n}.mp4') for n in ('reach', 'plank', 'wind', 'far')}
 FT = glob.glob('fonts/*Bold*')[0]; FONT, FONT_T, FONT_N = (ImageFont.truetype(FT, s) for s in (74, 92, 66)); EMB = cv2.imread('emblem.png', cv2.IMREAD_UNCHANGED)
 ease = lambda k: (lambda x: x * x * (3 - 2 * x))(max(0.0, min(1.0, k)))
 def at(n, s, fps=30): f = CL[n]; return cv2.imdecode(f[max(0, min(len(f) - 1, int(round(s * fps))))], 1)
@@ -38,20 +38,35 @@ def plank(t):
     u = t - PL; k = ease((u - .55) / 1.6); z = 2.05 - .97 * k; sh = 9 * math.exp(-u * 9)
     return rain(push(at('plank', .2 + u), z, 700 + 60 * k, 850 - 120 * k, sh * math.sin(t * 90), sh * math.cos(t * 70)), t, .45)
 def wind(t):
-    u = t - WI; k = u / (DR - WI); a = 3 + 9 * k
+    u = t - WI; k = u / (SN - WI); a = 3 + 9 * k
     return rain(push(at('wind', .25 + u * 1.15), 1.06 + .12 * ease(k), 700, 560, a * math.sin(t * 13) + a * .5 * math.sin(t * 31), a * .7 * math.cos(t * 17)), t, 1.4, .75)
+WS = cv2.imread('slides/04_the_wind_v2.png'); hW, wW = WS.shape[:2]
+SHARD = np.random.default_rng(8); SH = [(SHARD.uniform(-120, 120), SHARD.uniform(-40, 40), SHARD.normal(0, 620), -SHARD.uniform(300, 1500), SHARD.uniform(10, 46), SHARD.uniform(2, 7), SHARD.uniform(0, 6.3), SHARD.uniform(-14, 14), SHARD.uniform(.7, 1.25)) for _ in range(70)]
+def snap(t):
+    """Half a second, tight on his boot: the board takes the weight, cracks across, and goes."""
+    u = t - SN; brk = .10; cx, cy, z = 690.0, 1165.0, 3.1; k = max(0, u - brk)
+    src = WS.astype(np.float32)
+    if u >= brk:                                              # the board under the boot folds down along a jagged line; mist shows through
+        d = min(1, k / .24) ** 1.5; yy, xx = np.mgrid[0:hW, 0:wW].astype(np.float32); line = 1258 + .30 * (xx - 690) + 9 * np.sin(xx * .19) + 6 * np.sin(xx * .47 + 1)
+        band = np.clip((yy - (line - 62)) / 6, 0, 1) * np.clip(((line + 26) - yy) / 6, 0, 1) * np.clip((xx - 560) / 14, 0, 1) * np.clip((842 - xx) / 14, 0, 1); gap = band * np.clip(d * 1.6 - np.abs(yy - line + 18) / 60, 0, 1)
+        src = src * (1 - gap[..., None]) + np.array([150, 152, 156], np.float32) * gap[..., None]
+        edge = np.clip(1 - np.abs(np.abs(yy - line + 18) - 58 * d) / 5, 0, 1) * band * (gap < .5); src = src * (1 - edge[..., None] * .8) + np.array([120, 172, 214], np.float32) * edge[..., None] * .8
+    sh = 34 * math.exp(-k * 9) * (u >= brk); drop_ = 210 * (k / .36) ** 2 if u >= brk else -6 * u / brk
+    z += .5 * k; M = np.float32([[z, 0, W / 2 - z * cx + sh * math.sin(t * 130)], [0, z, H * .55 - z * cy + sh * math.cos(t * 110) - drop_]])
+    img = cv2.warpAffine(np.clip(src, 0, 255).astype(np.uint8), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); img = cv2.addWeighted(img, 1.35, cv2.GaussianBlur(img, (0, 0), 3), -.35, 0)
+    if u >= brk:
+        ox, oy = W / 2, H * .55 + z * 80 - drop_
+        for x, y, vx, vy, n, wd, a0, sp, sc in SH:
+            X, Y = ox + x * 2.4 + vx * k * 1.5, oy + y + vy * k * 1.3 + 2600 * k * k; a = a0 + sp * k; c = (int(120 * sc), int(170 * sc), int(212 * sc)); q = np.array([[-n, 0], [-n * .3, -wd], [n, -wd * .3], [n * .5, wd]]) * 1.7
+            R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); cv2.fillPoly(img, [np.int32(q @ R.T + [X, Y])], c, cv2.LINE_AA)
+        img = cv2.blur(img, (1, 1 + 2 * int(30 * k)))
+    return rain(img, t, 1.0, .5)
 def drop(t):
-    """The frame falls with him and stops dead when the line goes tight; then he only sways."""
-    u = t - DR; FALL = .42
-    if u < FALL: src = .02 + .10 * u; f = u / FALL; dy = 760 * (1 - f * f)               # he drops into view
-    else:
-        v = u - FALL; src = .06 + .60 * (1 - math.cos(math.pi * min(1, v / 1.9))) if v < 1.9 else 1.26 - .30 * (1 - math.cos(math.pi * min(1, (v - 1.9) / 1.6)))
-        dy = -58 * math.exp(-v * 4.2) * math.cos(v * 15)
-    img = at('drop', src, 60); k = ease((u - 1.2) / 2.4); z = 1.05 + .30 * k
-    img = push(img, z, 480, 800, 0, dy, cv2.BORDER_REPLICATE)     # plain mist above, never a second deck
-    if u < FALL:
-        n = 1 + 2 * int(46 * (u / FALL) + 6); img = cv2.blur(img, (1, n))
-    return rain(img, t, .8)
+    """Close as he falls and the line takes him; then the camera backs away until the whole bridge is in the frame, still standing."""
+    u = t - DR; im = hang.frame(u); h, w = im.shape[:2]; k = ease((u - .75) / 1.75); z = 1.62 - .60 * k
+    jolt = 26 * math.exp(-max(0, u - hang.FALL) * 7) * (u >= hang.FALL); hh = h / 2 / z; hw = hh * 9 / 16
+    cx = min(max(535 - 10 * k, hw), w - hw); cy = min(max(870 - 110 * k + jolt * .5 * math.cos(t * 60), hh), h - hh)
+    return rain(cv2.warpAffine(im, np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw) + jolt * .4 * math.sin(t * 50)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, .7)
 def ham(t):
     im = hammer.frame(t, BLOWS, HA); h, w = im.shape[:2]; k = ease((t - HA) / (RO - HA)); hit = max([math.exp(-(t - b) * 16) for b in BLOWS if t >= b] or [0])
     z = 1.05 + .13 * k + .02 * hit; hh = h / 2 / z; hw = hh * 9 / 16; cx = min(max(455 - 25 * k, hw), w - hw); cy = min(max(790 + 60 * k + 5 * hit * math.sin(t * 100), hh), h - hh)
@@ -84,7 +99,7 @@ def endcard(t):
     m = ease((k - (d - .40)) / .38)
     return cv2.addWeighted(img, 1 - m, reach(0.0), m, 0) if m > 0 else img
 def shot(t):
-    for b, f in ((PL, reach), (WI, plank), (DR, wind), (HA, drop), (RO, ham), (END, far)):
+    for b, f in ((PL, reach), (WI, plank), (SN, wind), (DR, snap), (HA, drop), (RO, ham), (END, far)):
         if t < b: return f(t)
     return endcard(t)
 def frame(t):
@@ -95,7 +110,7 @@ def frame(t):
 if __name__ == '__main__':
     out = sys.argv[1]
     if out.endswith('.jpg'):
-        TS = [0, 1.4, 2.0, 2.6, 3.9, 4.8, 6.3, 6.7, 6.9, 7.2, 8.8, 10.1, 10.8, 12.17, 13.4, 14.2, 15.2, 16.9, 18.0, 19.1]
+        TS = [0, 1.4, 2.1, 3.4, 4.2, 5.5, 5.66, 5.8, 5.95, 6.05, 6.2, 6.4, 6.7, 7.6, 9.2, 10.2, 11.24, 12.5, 14.6, 16.4]
         ims = [cv2.putText(cv2.resize(frame(t), (225, 400)), f'{t:.1f}', (6, 18), 0, .5, (0, 255, 255), 1) for t in TS]; cv2.imwrite(out, np.vstack([np.hstack(ims[:10]), np.hstack(ims[10:])]))
     else:
         cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']
