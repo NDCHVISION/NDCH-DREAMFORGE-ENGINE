@@ -32,6 +32,15 @@ function probe(path: string): { streams: Stream[]; duration: number } {
   return { streams: j.streams, duration: Number(j.format.duration) };
 }
 
+/**
+ * The base the whole track was really mixed at, from its binaural report: the locked note, or the protocol base when the
+ * mixer kept it because the key was unclear. Every cut is a trim of that mix, so its tones must match this base.
+ */
+export function mixBaseHz(report: { key?: { locked_to?: string; protocol_base_hz?: number; kept_protocol_base_reason?: string } }): number | undefined {
+  const locked = Number(/\(([\d.]+) Hz\)/.exec(report.key?.locked_to ?? '')?.[1]);
+  return locked || (report.key?.kept_protocol_base_reason ? report.key.protocol_base_hz : undefined) || undefined;
+}
+
 /** Technical, loudness, stereo and binaural checks on one finished video. */
 export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost, mixedBaseHz?: number): Check[] {
   const area = `${role} video`;
@@ -66,11 +75,14 @@ export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost,
     let spec = resolveBinaural(post.binaural);
     let how = 'protocol base';
     if (spec.key_lock) {
-      const k = detectKey(path);
-      if (k.margin >= KEY_MIN_MARGIN) { spec = lockBase(spec, nearestScaleNote(spec.base_hz, k).hz); how = `locked to ${k.name}`; }
-      // A short cut can be too close to call between two keys; it is a trim of the same mix, so check it against the base
-      // the whole track was locked to (its binaural report) rather than the unlocked protocol base.
-      else if (mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `locked base of the full mix, ${mixedBaseHz} Hz`; }
+      // A cut is a trim of the mix. A few bars can sound clearly in another key than the whole track (FREQ 006), so when
+      // the mix's own report is there, hold the cut to the base it was mixed at and don't guess the key again.
+      if (role === 'short' && mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `base of the full mix, ${mixedBaseHz} Hz`; }
+      else {
+        const k = detectKey(path);
+        if (k.margin >= KEY_MIN_MARGIN) { spec = lockBase(spec, nearestScaleNote(spec.base_hz, k).hz); how = `locked to ${k.name}`; }
+        else if (mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `base of the full mix, ${mixedBaseHz} Hz`; }
+      }
     }
     const fl = peakHz(L, spec.left_hz, 0.3), fr = peakHz(R, spec.right_hz, 0.3);
     const good = Math.abs(fl - spec.left_hz) <= FREQ_TOLERANCE_HZ && Math.abs(fr - spec.right_hz) <= FREQ_TOLERANCE_HZ;
