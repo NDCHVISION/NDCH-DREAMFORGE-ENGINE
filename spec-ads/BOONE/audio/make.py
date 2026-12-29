@@ -18,6 +18,10 @@ def ok():
     if d>=q['cap']: say('cap reached',d); return False
     return True
 V={}
+if q.get('list'):
+    r=call('/v1/voices')
+    if r:
+        for v in json.loads(r)['voices']: say('VOICE',v['voice_id'],v['name'],v.get('category'),json.dumps(v.get('labels')),(v.get('description') or '')[:90])
 for v in q.get('keep',[]):
     r=call('/v1/text-to-voice',dict(voice_name=v['name'],voice_description=v['desc'],generated_voice_id=v['generated']))
     if r: V[v['name']]=json.loads(r)['voice_id']; say('voice',v['name'],V[v['name']])
