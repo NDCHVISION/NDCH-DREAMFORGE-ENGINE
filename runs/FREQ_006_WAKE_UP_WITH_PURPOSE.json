@@ -2,7 +2,7 @@
   "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
   "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
   "phase": "clips",
-  "updated": "2026-12-29T05:00:00.000Z",
+  "updated": "2026-12-29T07:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -48,6 +48,14 @@
     {
       "fact": "The render stopped at 6:21 PM on Dec 28 at 78 of 96 when the PC restarted, and was started again at 10:48 PM. The 32 finished wide shots were looked at and kept",
       "proof": "render_log.txt; contact sheets"
+    },
+    {
+      "fact": "All 48 vertical shots are in and checked. A1's shoe keeps its length through every frame range",
+      "proof": "contact sheets, Dec 29"
+    },
+    {
+      "fact": "The Short (52.0 s), hook (24.0 s) and 3-minute cut (177.3 s) are built and pass every freq:qc check with the cut-base fix. At most one flash in any second",
+      "proof": "QC run Dec 29; PR #710 carries the checker fix"
     }
   ],
   "rejected": [
@@ -58,16 +66,20 @@
     {
       "idea": "Starting a second copy of the render",
       "why": "The two would write over each other's frames"
+    },
+    {
+      "idea": "The first grade, with heavy contrast",
+      "why": "It turned him into a black silhouette and hid the skin and knit. The shadows are now lifted (LIFT 1.25 in edit_final.py)"
     }
   ],
   "next": [
-    "Render: vertical A1 and I2 by about 11:40 PM Dec 28, the last 16 wide shots by about 6 AM Dec 29",
-    "Build the full, 3-minute, Short and hook cuts, then npm run freq:qc and the Gemini review, then upload"
+    "Last wide shots, then the full widescreen YouTube version",
+    "freq:qc with --full, then the Gemini review of the Short and the full version",
+    "Upload and schedule for Fri Jan 1, 2027"
   ],
   "unverified": [
-    "A1 and I2 in vertical, and the wide shots after I1",
-    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
-    "C2 holds an almost empty stadium for 6 seconds with the runner tiny; decide in the edit whether to shorten it"
+    "Wide shots after I1",
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen"
   ],
   "actions": []
 }

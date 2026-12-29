@@ -13,6 +13,7 @@ TITLE=set([2,6,10,14,18,20,22])|set(range(26,48,2))|set(range(50,64,2))|set(rang
 W1=[('I',-.82),('WAKE',-.61),('UP',-.42),('WITH',-.24),('PURPOSE',-.10),('AND',.19),('FINISH',.43),('WITH',.70),('PRIDE',.90)]
 P={'WR':('WAKE,','RISE'),'PO':('PURPOSE','ON'),'FP':('FINISH','PROUD'),'SE':('START,','END')}
 TAG={24:[('WR',-.45,-.12),('PO',.60,.80)],48:[('FP',-.52,-.30),('SE',.43,1.02)],64:[('SE',-.56,0.),('WR',.52,.98)],80:[('WR',-.45,-.06),('PO',.62,.84)],114:[('WR',-.53,.01)],128:[('FP',-.52,-.30),('SE',.44,.98)],144:[('FP',-.52,-.30),('SE',.38,.98)],160:[('FP',-.53,-.29),('SE',.40,.95)],176:[('FP',-.52,-.30),('WR',.52,.98)],192:[('FP',-.50,-.28),('SE',.42,.95)]}
+LIFT=float(os.environ.get('LIFT','1.25'))
 HARD=set(range(50,98,2))|set(range(146,178,2))
 # captions as (start, end, rows, [(word, on time)...])
 CUES=[]
@@ -41,7 +42,7 @@ def layer(key,rows,shown):
 def text(x,t,force=False):
     for i,(s,e,rows,b) in enumerate(CUES):
         if s<=t<e or (force and i==force-1):
-            sh=max(1,sum(t>=b+w[1]-.04 for r in rows for w in r)); s_,al,k,c=layer((i if 0 else str(rows),sh),rows,sh); x[s_]=(x[s_]*k+c*al+.5).astype(np.uint8); return x
+            sh=max(len(rows[0]) if force and i==force-1 else 1,sum(t>=b+w[1]-.04 for r in rows for w in r)); s_,al,k,c=layer((i if 0 else str(rows),sh),rows,sh); x[s_]=(x[s_]*k+c*al+.5).astype(np.uint8); return x
     return x
 im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=fp(int(m*.036)); s='NDCH  ·  FREQ 006'; d.text(((W-d.textlength(s,font=f))/2,175 if H>W else 58),s,font=f,fill=(224,186,112,255),stroke_width=2,stroke_fill=(8,6,8,200)); q=np.array(im); HB=slice(150 if H>W else 40,240 if H>W else 120),slice(W//2-320,W//2+320); HA=q[HB][...,3:].astype(np.float32)/255; HC=q[HB][...,2::-1].astype(np.float32)
 files={}
@@ -59,7 +60,7 @@ over=cv2.imread(HERE+'/out/over_1080.png')
 def grade(x,k,mode):
     day=mode=='day'; s=cv2.resize(x,(W//4,H//4),interpolation=cv2.INTER_AREA).astype(np.float32)/255; g=np.clip((s.max(2,keepdims=True)-(.80 if day else .62))*4,0,1)*s
     g=cv2.GaussianBlur(g,(0,0),6)*.35+cv2.resize(cv2.GaussianBlur(cv2.resize(g,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),(0,0),7.5),(W//4,H//4))*.40; g=cv2.resize(g,(W,H)); x=np.ascontiguousarray(x)
-    so.grade(x.ctypes.data_as(ctypes.c_void_p),g.ctypes.data_as(ctypes.c_void_p),H,W,ctypes.c_float(.55 if day else .8),ctypes.c_float(1.12 if day else 1.),NOISE.ctypes.data_as(ctypes.c_void_p),int(k*918731%4194304)); return x
+    so.grade(x.ctypes.data_as(ctypes.c_void_p),g.ctypes.data_as(ctypes.c_void_p),H,W,ctypes.c_float(.55 if day else .8),ctypes.c_float(1.10 if day else 1.),ctypes.c_float(LIFT),NOISE.ctypes.data_as(ctypes.c_void_p),int(k*918731%4194304)); return x
 def zoom(i,z,r=0): M=cv2.getRotationMatrix2D((W/2,H/2),r,z); return cv2.warpAffine(i,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 def pic(k):
     t=k/FPS
@@ -68,6 +69,7 @@ def pic(k):
         g=lambda p:kaleido(over,W,H,t-114,p[2],p[0]+.03*np.sin(t*.7),p[1]+.03*np.cos(t*.5),p[3]); x=g(p)
         if e>0: x=cv2.addWeighted(x,1-e,g(r),e,0)
     else: x=shot(k).copy()
+    if 42<=t<48: u=(t-42)/6; x=zoom(x,1+.22*u*u*(3-2*u))   # slow push-in: the wide stadium view never sits still
     x=grade(x,k,'night' if NIGHT(t) else 'day'); bar=int(t//2)*2
     if bar in HARD: p=np.exp(-(t%2)*5.5); x=zoom(x,1+.045*p,.5*p*(1 if bar%4 else -1))
     elif 18<=t<48: x=zoom(x,1+.015*np.exp(-(t%1)*6))
