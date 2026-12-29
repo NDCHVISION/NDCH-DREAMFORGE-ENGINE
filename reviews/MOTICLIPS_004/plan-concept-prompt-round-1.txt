@@ -1,0 +1,33 @@
+Act as a strict short-form film director and editor. Review the plan for "MOTICLIPS 004 HUNGER WAITS", a 20 second vertical reel for Instagram, TikTok and YouTube Shorts. Nothing has been made yet. You are reading the written plan, so every change is still free. Be honest and specific; do not flatter. A low score now is useful, a low score after it is made is not.
+
+Fixed by the brand, do not argue with these: dark, gritty, motivational, never bright or cheery; figures move with purpose, never dance or pose softly; no promises, emoji or em dashes; it opens on its strongest image already moving; the last frame runs back into the first; it ends on a title card. The series (MOTICLIPS) turns five photoreal art slides into a motion reel with a narrator line per slide. No kill on screen.
+
+IDEA: A lone grey wolf lies buried in a snow drift all night under a high moon, still as the snow on its back. Everyone sees the one second it explodes out of the drift. Nobody sees the hours of cold before it. (True basis: Voyageurs Wolf Project found wolves wait in ambush 4 hours on average, often 8 to 12, one for 30 hours; most waits end with nothing.)
+WHAT IT SAYS: Patience is a weapon. The strike is one second of a long wait.
+PERSON ON SCREEN: none. One wolf across every shot: big grey male, buff and grey winter coat, dark saddle, pale muzzle, a notch in the left ear, amber eyes.
+A STRANGER SHOULD FEEL: coiled, dangerous patience, the urge to hold still on purpose.
+WHAT THE FIGURE WANTS: the one moment worth moving for.
+WHAT IT LOSES IF IT FAILS: the night it spent waiting, and it stays hungry.
+STORY SHAPE: tension held, then release.
+DIRECTING IDEA: stillness as the camera move: the frame barely moves for most of the reel so the burst hits like a cut-off scream. Blender-made snow falls the same way in every shot; music drops out for one held breath before the burst.
+
+SHOT 1 (0-2.5 s) Voice: "Everyone sees the leap." Picture: tight on the wolf's face low in a drift; snow already sliding off its brow as the amber eyes snap open; a branch cracks off screen. Into the next shot: camera pulls straight back through falling snow.
+SHOT 2 (2.5-5.5 s) Voice: "Nobody sees the night before it." Picture: wide, moonlit forest edge, the wolf only a low snow-covered shape under a heavy pine, eyes and nose dark; snow falls; nothing moves. Into the next shot: slow push toward the head.
+SHOT 3 (5.5-8.5 s) Voice: none. Picture: closer, one ear turns; far across the clearing, out of focus, a deer's legs step out of the trees; sound of snow ticking on fur. Into the next shot: a twig snaps under the deer, hard cut on the sound.
+SHOT 4 (8.5-11.5 s) Voice: "Still is not the same as stopped." Picture: low side profile, ears locked forward, shoulders bunching, a crust of snow cracking and sliding off its back, breath held. Into the next shot: music drops out, one held breath, then the hit.
+SHOT 5 (11.5-13.5 s) Voice: none. Picture: the wolf explodes out of the drift in full leap toward frame left, a wall of powder behind it, back-lit by the moon; it leaves frame. Into the next shot: the powder cloud clears into the next frame (match on white).
+SHOT 6 (13.5-18 s) Voice: "Hunger knows how to wait." Picture: later, the wolf alone on a moonlit ridge above the forest, breath steaming, snow beginning to settle on its back again. Into the next shot: end card.
+END (18-20 s) Title card "004 / HUNGER WAITS", the frame dims to the drift and the eyes open again (loop to shot 1).
+
+Answer in this order:
+1. HOOK: would a stranger stop in the first 1.5 seconds on this exact first frame and line? If not, give two stronger openings built from this same idea.
+2. GUESS TEST: from the opening line and first frame alone, what would a stranger guess this is about? Too vague, right (half a guess) or gives it away? Fix it if it is not half.
+3. PACE: shot by shot; nothing may hold one composition over 4 seconds.
+4. PICTURE RISK: which shots will AI video most likely break (anatomy, the animal changing between shots, snow physics, morphing)? Give a safer way to film each.
+5. CONTINUITY: what could change from shot to shot, and the exact detail to lock.
+6. STORY: does a stranger get it with the sound off? Is each line shown, not only said? Name the weakest line and rewrite it.
+7. FEELING: does the plan earn the feeling it names? Name the shot where it lands.
+8. ENDING: does it land, and does it run back into the opening?
+9. SCORES out of 10: hook, pace, picture, story, ending, overall (as a finished reel against top accounts if made exactly as planned).
+10. WHAT MAKES IT A 9: shortest list of changes, most important first, each BLOCKER or MINOR.
+11. VERDICT: BUILD IT or CHANGE FIRST.

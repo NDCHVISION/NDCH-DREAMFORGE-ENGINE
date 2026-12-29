@@ -1,0 +1,14 @@
+{
+  "note": "MOTICLIPS 004 HUNGER WAITS: image-to-video prompts. Shown to the owner before anything is generated (standing rule). Free lane: Wan 2.2 (video-wan), 480x832, 5 s; build crops, upscales and interpolates.",
+  "negative": "camera movement, zoom, pan, warping, morphing, extra legs, extra ears, two heads, glowing eyes, snarl, teeth, blood, prey, text, watermark, blurry, low quality",
+  "clips": [
+    {"name": "hw_01_burst", "image": "art/hunger-waits/slides/01_the_burst_v3.png", "takes": 2, "used_in": "shots 1 and 5",
+     "prompt": "Locked-off camera. The grey wolf's head and chest surge up and forward out of the deep snowdrift toward frame left in one powerful, real-speed motion; fine powder snow explodes and sprays behind it, glowing in the cold moonlight from behind; the wolf's mouth stays closed, eyes locked ahead; falling snow continues. Photoreal wildlife footage."},
+    {"name": "hw_03_ear", "image": "art/hunger-waits/slides/03_the_ear_v1.png", "takes": 2, "used_in": "shot 3",
+     "prompt": "Locked-off camera, extreme close-up. The wolf buried in the snow lifts its notched ear a little higher and turns it slowly toward frame left; loose snow slides off the ear; the amber eye stays open and fixed on something off frame left; tiny snow crystals fall; nothing else moves. Real speed, photoreal."},
+    {"name": "hw_04_load", "image": "art/hunger-waits/slides/04_the_load_v2.png", "takes": 2, "used_in": "shot 4",
+     "prompt": "Locked-off camera. The crouched wolf sinks its weight lower and forward without taking a step: head drops a little, shoulders tighten, hind legs gather, loose powder slides off its back; eyes stay fixed on frame left; snow keeps falling. Real speed, tense and still, photoreal."},
+    {"name": "hw_05_return", "image": "art/hunger-waits/slides/05_the_return.png", "takes": 2, "used_in": "shot 6",
+     "prompt": "Locked-off camera. The wolf lowers its chest the last few inches into the fresh drift under the pine and rests its head toward its front paws, eyes still open and watching frame left; falling snow settles on its back. Slow, real speed, photoreal."}
+  ]
+}
