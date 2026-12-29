@@ -29,6 +29,17 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 - **Do not position a child object by `children[-1]`.** Blender sorts by name. That line moved the bow stick 2 cm off the bow. Address the object itself.
 - **If a close-up's job is to prove skill and the model cannot carry it, cut the close-up.**
 
+## Added after the Gemini round (Neon, Dec 28, 2026)
+
+- **A bag needs a strap that goes somewhere.** NIGHT SHIFT's tool bag had a handle standing up in the air. Reviewers called it floating, and it was. Anything carried gets a visible load path to the body.
+- **Look under the wheel.** SECOND HAND's standing foot went straight through the spinning flywheel in every shot. Three reviews missed it because it blurred. Check feet against moving parts with the blur off.
+- **Water that is touched must move.** A still bowl reads as grey paint.
+- **Two open pages with the same words is a mistake people catch.** Print each page once.
+- **Let the wrist follow the forearm.** A hand nailed to a bow bends the wrist past anything a person can do. Swing it about the thumb.
+- **Look for the wipe you already have.** CLEARANCE ended on the same bell position it opened on. Matching the camera turned a hard cut into the point of the film.
+- **Light the clothes.** HIGH WATER's coat hid in the dark, and so did a trouser waistband poking through it.
+- **Check a reviewer's claim against the frames before you act.** About a third of the notes were wrong. It called a recorded violin "MIDI" three times, and said a hand went through a shelf it passes above. Use it to find where to look, not as the verdict.
+
 ## Finish
 
 13. Captions stay 358 px above the bottom edge (`finish2027.py` now refuses otherwise) and off faces.
@@ -39,4 +50,4 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 
 ## Known limits, still true
 
-Hair is still the sculpted cap in OVERBURDEN (seen from behind) and BACKSTOP (under a hard hat). Skin is smooth. Fingertips can miss a string by up to 5 mm, and the violinists' thumbs sit about 20 mm off the neck.
+Hair is still the sculpted cap in OVERBURDEN (seen from behind), BACKSTOP (under a hard hat) and the drawn films. Skin is smooth. Fingertips can miss a string by up to 5 mm, and the violinists' thumbs sit about 20 mm off the neck.
