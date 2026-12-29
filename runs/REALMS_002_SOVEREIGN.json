@@ -2,7 +2,7 @@
   "slug": "REALMS_002_SOVEREIGN",
   "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
   "phase": "review",
-  "updated": "2026-12-29T04:00:00.000Z",
+  "updated": "2026-12-29T05:15:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -70,8 +70,8 @@
       "proof": "REALMS_RELEASES/002_SOVEREIGN/UPLOAD_THIS_NEW"
     },
     {
-      "fact": "Owner, after seeing the scores: \"given the low scores maybe we hold, we have plenty material\". The new film's four files are held; none was uploaded",
-      "proof": "Owner in chat, Dec 28, 9:49 PM CT; reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md"
+      "fact": "Owner, after seeing the scores (9:49 PM CT): \"given the low scores maybe we hold, we have plenty material\". Later the same evening he uploaded the four new files himself and asked for them to be placed; they were scheduled by 10:45 PM CT",
+      "proof": "Owner in two chats, Dec 28; PR #703; reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md"
     }
   ],
   "rejected": [
@@ -93,6 +93,7 @@
     }
   ],
   "next": [
+    "Owner to confirm: release (as scheduled) or hold. The schedule stands until he says hold",
     "Upload the lamp covers to the four scheduled videos (horizontal on the full film, vertical on the cuts); once the full film is public on Wed Jan 6, set it as Related video on the cuts and pin the comment",
     "Then Instagram, TikTok, Facebook and X for Jan 6",
     "003 moves back a week to Jan 13; check it for the see-through wall fault"
