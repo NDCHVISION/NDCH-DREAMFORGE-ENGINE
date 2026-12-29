@@ -40,27 +40,22 @@ def plank(t):
 def wind(t):
     u = t - WI; k = u / (SN - WI); a = 3 + 9 * k
     return rain(push(at('wind', .25 + u * 1.15), 1.06 + .12 * ease(k), 700, 560, a * math.sin(t * 13) + a * .5 * math.sin(t * 31), a * .7 * math.cos(t * 17)), t, 1.4, .75)
-WS = cv2.imread('slides/04_the_wind_v2.png'); hW, wW = WS.shape[:2]
-SHARD = np.random.default_rng(8); SH = [(SHARD.uniform(-120, 120), SHARD.uniform(-40, 40), SHARD.normal(0, 620), -SHARD.uniform(300, 1500), SHARD.uniform(10, 46), SHARD.uniform(2, 7), SHARD.uniform(0, 6.3), SHARD.uniform(-14, 14), SHARD.uniform(.7, 1.25)) for _ in range(70)]
+WS = cv2.imread('slides/04_the_wind_v2.png'); SP = cv2.imread('slides/03a_the_snap_v3.png')
+SR_ = np.random.default_rng(8); SH = [(SR_.uniform(-330, 330), SR_.uniform(-60, 60), SR_.normal(0, 520), -SR_.uniform(500, 1900), SR_.uniform(8, 34), SR_.uniform(2, 6), SR_.uniform(0, 6.3), SR_.uniform(-16, 16), SR_.uniform(.7, 1.2)) for _ in range(46)]
 def snap(t):
-    """Half a second, tight on his boot: the board takes the weight, cracks across, and goes."""
-    u = t - SN; brk = .10; cx, cy, z = 690.0, 1165.0, 3.1; k = max(0, u - brk)
-    src = WS.astype(np.float32)
-    if u >= brk:                                              # the board under the boot folds down along a jagged line; mist shows through
-        d = min(1, k / .24) ** 1.5; yy, xx = np.mgrid[0:hW, 0:wW].astype(np.float32); line = 1258 + .30 * (xx - 690) + 9 * np.sin(xx * .19) + 6 * np.sin(xx * .47 + 1)
-        band = np.clip((yy - (line - 62)) / 6, 0, 1) * np.clip(((line + 26) - yy) / 6, 0, 1) * np.clip((xx - 560) / 14, 0, 1) * np.clip((842 - xx) / 14, 0, 1); gap = band * np.clip(d * 1.6 - np.abs(yy - line + 18) / 60, 0, 1)
-        src = src * (1 - gap[..., None]) + np.array([150, 152, 156], np.float32) * gap[..., None]
-        edge = np.clip(1 - np.abs(np.abs(yy - line + 18) - 58 * d) / 5, 0, 1) * band * (gap < .5); src = src * (1 - edge[..., None] * .8) + np.array([120, 172, 214], np.float32) * edge[..., None] * .8
-    sh = 34 * math.exp(-k * 9) * (u >= brk); drop_ = 210 * (k / .36) ** 2 if u >= brk else -6 * u / brk
-    z += .5 * k; M = np.float32([[z, 0, W / 2 - z * cx + sh * math.sin(t * 130)], [0, z, H * .55 - z * cy + sh * math.cos(t * 110) - drop_]])
-    img = cv2.warpAffine(np.clip(src, 0, 255).astype(np.uint8), M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT); img = cv2.addWeighted(img, 1.35, cv2.GaussianBlur(img, (0, 0), 3), -.35, 0)
-    if u >= brk:
-        ox, oy = W / 2, H * .55 + z * 80 - drop_
-        for x, y, vx, vy, n, wd, a0, sp, sc in SH:
-            X, Y = ox + x * 2.4 + vx * k * 1.5, oy + y + vy * k * 1.3 + 2600 * k * k; a = a0 + sp * k; c = (int(120 * sc), int(170 * sc), int(212 * sc)); q = np.array([[-n, 0], [-n * .3, -wd], [n, -wd * .3], [n * .5, wd]]) * 1.7
-            R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); cv2.fillPoly(img, [np.int32(q @ R.T + [X, Y])], c, cv2.LINE_AA)
-        img = cv2.blur(img, (1, 1 + 2 * int(30 * k)))
-    return rain(img, t, 1.0, .5)
+    """Half a second, tight on his boot: the weight comes down, the board goes, splinters and rain jump. Then he is gone."""
+    u = t - SN; brk = .10; sh = 30 * math.exp(-max(0, u - brk) * 8) * (u >= brk)
+    if u < brk:                                               # the boot still on a whole board
+        z = 2.9; M = np.float32([[z, 0, W / 2 - z * 690], [0, z, H * .60 - z * 1175 + 40 * (u / brk) ** 2]]); return rain(cv2.warpAffine(WS, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, 1.0, .5)
+    k = u - brk; h, w = SP.shape[:2]; z = 1.10 + .55 * k; hh = h / 2 / z; hw = hh * 9 / 16; cx = min(max(515, hw), w - hw); cy = min(max(860 + 90 * k, hh), h - hh)
+    img = cv2.warpAffine(SP, np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw) + sh * math.sin(t * 130)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh) + sh * math.cos(t * 110)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    lay = img.copy()
+    for x, y, vx, vy, n, wd, a0, sp, sc in SH:                # loose splinters fly on top of the ones in the picture
+        X, Y = W / 2 + x + vx * k * 1.6, H * .60 + y + vy * k * 1.2 + 2400 * k * k; a = a0 + sp * k; c = (int(112 * sc), int(164 * sc), int(210 * sc)); q = np.array([[-n, 0], [-n * .3, -wd], [n, -wd * .3], [n * .5, wd]]) * 1.3
+        R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); cv2.fillPoly(lay, [np.int32(q @ R.T + [X, Y])], c, cv2.LINE_AA)
+    img = cv2.addWeighted(img, .25, cv2.blur(lay, (3, 7)), .75, 0)
+    if k > .26: img = cv2.blur(img, (1, 1 + 2 * int(60 * (k - .26) / .1)))
+    return rain(img, t, 1.0, .3)
 def drop(t):
     """Close as he falls and the line takes him; then the camera backs away until the whole bridge is in the frame, still standing."""
     u = t - DR; im = hang.frame(u); h, w = im.shape[:2]; k = ease((u - .75) / 1.75); z = 1.62 - .60 * k
@@ -110,7 +105,7 @@ def frame(t):
 if __name__ == '__main__':
     out = sys.argv[1]
     if out.endswith('.jpg'):
-        TS = [0, 1.4, 2.1, 3.4, 4.2, 5.5, 5.66, 5.8, 5.95, 6.05, 6.2, 6.4, 6.7, 7.6, 9.2, 10.2, 11.24, 12.5, 14.6, 16.4]
+        TS = [0, 1.4, 2.1, 3.4, 4.2, 5.5, 5.66, 5.75, 5.9, 6.05, 6.2, 6.4, 6.7, 7.6, 9.2, 10.2, 11.24, 12.5, 14.6, 16.4]
         ims = [cv2.putText(cv2.resize(frame(t), (225, 400)), f'{t:.1f}', (6, 18), 0, .5, (0, 255, 255), 1) for t in TS]; cv2.imwrite(out, np.vstack([np.hstack(ims[:10]), np.hstack(ims[10:])]))
     else:
         cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-']

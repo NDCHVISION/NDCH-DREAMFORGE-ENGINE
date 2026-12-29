@@ -3,6 +3,7 @@ The right arm and hammer turn about an elbow outside the frame; the nail goes do
 Contact is exact: the hammer face stops on the nail head, never through it. Used by render.py; run alone for a contact sheet."""
 import cv2, numpy as np
 A = cv2.imread('slides/03_the_nail_v1.png'); P = cv2.imread('slides/03_the_nail_clean_plate.png')
+BASE = cv2.imread('slides/03_the_nail_bearer_plate.png')     # the same plate with the timber the nail bites into (cold viewer: "you can't nail wood to a rope")
 h, w = A.shape[:2]
 PIV = (1500.0, 800.0)                       # elbow, off frame right
 FACE = np.array([372.0, 884.0])             # middle of the hammer face in the slide
@@ -63,7 +64,7 @@ def angle(t, blows, s0):
     return C[3]
 def frame(t, blows, s0, fps=30, sub=28):
     """One full-size slide frame. Motion blur by averaging the arm over the shutter; the contact frame stays sharp."""
-    k = sum(t >= b - 1e-6 for b in blows); base = P.astype(np.float32)
+    k = sum(t >= b - 1e-6 for b in blows); base = BASE.astype(np.float32)
     if k < 3:
         s = SINK[k]; M = np.float32([[1, 0, 0], [0, 1, s]])
         n = cv2.warpAffine(A, M, (w, h)).astype(np.float32); a = cv2.warpAffine(NAIL, M, (w, h)); a[int(BASE_Y):] = 0
