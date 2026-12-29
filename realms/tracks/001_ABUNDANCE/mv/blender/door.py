@@ -27,7 +27,7 @@ def animate(rig):
     rig.location=(0,0,0); rig.rotation_euler=(0,0,0); T=GT.Track('walk',Tc); T.unit=1.; Y0=-.27
     T.body=lambda c:X0+V*(c-C0); surf=up.walk
     def place(side,n,p):
-        x=float(p[0]);
+        x=float(p[0]); 
         return np.array([x,p[1]]),surf(x,Y0+p[1])
     T.place=place; T2=.72; B1=T.body(C1); hipz=[]
     for q in np.linspace(0,Tc,25)[:-1]: K.pose_at(rig,'walk',q); vl.update(); hipz.append(pb[P+'Hips'].head.z)
@@ -71,6 +71,7 @@ def animate(rig):
             for b in pb:
                 if b.name.replace(P,'') in K.MAIN: b.rotation_quaternion=slerp(Quaternion(),b.rotation_quaternion,S01(ease)); b.location=b.location*S01(ease)
         vl.update(); hz=pb[P+'Hips'].head.z; dip=.030+.034*ss(TB,TB+.5,t)*(1-ss(t1,t1+T2,t))+.022*push+.012*live*(1+.5*math.sin(w*t/7.3)); sway=.020*math.sin(w*(t-t1)/6.7)*live
+        hy_=Y0+sway+pb[P+'Hips'].head.x; sway-=.7*(hy_+.245)*ss(150/FPS,166/FPS,t)      # standing: the idle clip must not carry his hips out past his boots
         pos=Vector((bx,Y0+sway,-dip)); MW=Matrix.Translation(pos)@Matrix.Rotation(math.pi/2,4,'Z'); MI=MW.inverted(); short=0.
         if ease>=1:
             for s in('Left','Right'):
@@ -89,7 +90,7 @@ def animate(rig):
                 prev[s]=(key,w2.copy())
         rig.location=pos; rig.rotation_euler=(0,0,math.pi/2); vl.update()
         # left palm on the push plate; it leaves the door as the leaf runs away from him
-        th=swing(max(0,t)); hy=1.54; pl=.045+ .0; r_=1.44; cn=math.cos(th); sn=math.sin(th); C=Vector((HL+sn*r_-cn*.036,hy-cn*r_-sn*.036*-1*0-sn*.036*0,1.235)); nr=Vector((cn,sn,0));
+        th=swing(max(0,t)); hy=1.54; pl=.045+ .0; r_=1.44; cn=math.cos(th); sn=math.sin(th); C=Vector((HL+sn*r_-cn*.036,hy-cn*r_-sn*.036*-1*0-sn*.036*0,1.235)); nr=Vector((cn,sn,0)); 
         kp=ss(-1.2,-.5,tt)*(1-ss(TB+.09,TB+.52,t))
         if kp>0:
             yv=(Vector((0,0,1))*.94+Vector((sn,-cn,0))*.20+nr*.10).normalized(); y_,n_=AL.palm(rig,'Left'); up_=(nr-yv*nr.dot(yv)).normalized(); src=Matrix((y_,n_,y_.cross(n_))).transposed(); dst=Matrix((yv,up_,yv.cross(up_))).transposed(); Rw=dst@src.inverted(); W=C-yv*.085-up_*.026
@@ -98,6 +99,8 @@ def animate(rig):
             n=d.normalized(); pole=Vector((.75,.35,-1.)); pole=(pole-n*pole.dot(n)).normalized(); p0=(el-h)-n*(el-h).dot(n); pole=(p0.normalized().lerp(pole,kp)) if p0.length>.01 else pole; pole=(pole-n*pole.dot(n)).normalized(); x=(l1*l1-l2*l2+Ln*Ln)/(2*Ln); e2=h+n*x+pole*math.sqrt(max(0,l1*l1-x*x)); q=(el-h).rotation_difference(e2-h).to_matrix().to_4x4(); A.matrix=Matrix.Translation(h)@q@Matrix.Translation(-h)@A.matrix; vl.update(); e1=Fo.head.copy(); a1=H.head.copy(); q=(a1-e1).rotation_difference(h+d-e1).to_matrix().to_4x4(); Fo.matrix=Matrix.Translation(e1)@q@Matrix.Translation(-e1)@Fo.matrix; vl.update()
             Qh=H.matrix.to_quaternion(); Rq=(I_.to_3x3()@Rw).to_quaternion(); M=slerp(Qh,Rq,kp).to_matrix().to_4x4(); M.translation=H.head.copy(); H.matrix=M; vl.update(); gap=((rig.matrix_world@H.head)-W).length*1000
             if f>PRE and kp>.999: log.append((f,'PALM','',gap,sh2*1000,0))
+        g0=rig.matrix_world@(pb[P+'RightHand'].matrix@Vector((0,.085,0))); kf=f-1-PRE; bump=S01((kf-66)/13.)*(1-S01((kf-83)/13.))      # M14: the arm eases out while the skirt swings toward the lantern
+        if bump>0: L.swing(rig,D(8.5)*bump); vl.update()
         K.fingers(rig,'Right',1.25); K.fingers(rig,'Left',.42*(1-kp)+.10*kp)
         for b in pb:
             if b.rotation_mode=='QUATERNION':
@@ -107,14 +110,14 @@ def animate(rig):
             if b.name.replace(P,'') in('Hips','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot','LeftArm','LeftForeArm','LeftHand'): b.keyframe_insert('location',frame=f)
         rig.keyframe_insert('location',frame=f); rig.keyframe_insert('rotation_euler',frame=f)
         # lantern: hangs from the closed fist as a damped pendulum
-        g=rig.matrix_world@(pb[P+'RightHand'].matrix@Vector((0,.085,0)));
+        g=rig.matrix_world@(pb[P+'RightHand'].matrix@Vector((0,.085,0))); 
         if pw is not None:
-            vw=(g-pw)*FPS;
+            vw=(g0-pw)*FPS; 
             if pvw is not None:
                 for _ in range(8): ac=np.array([(vw-pvw).x,(vw-pvw).y])*FPS; pv+=(-30.*pend-1.9*pv-ac/.30)*(1/FPS/8)*(1. if f>12 else 0); pend+=pv/FPS/8
                 pend=np.clip(pend,-.5,.5)
             pvw=vw
-        pw=g.copy(); e.rotation_euler=(-pend[1],pend[0],0.); e.rotation_euler.x+=.03; e.location=g-e.rotation_euler.to_matrix()@Vector((0,0,.302)); e.keyframe_insert('location',frame=f); e.keyframe_insert('rotation_euler',frame=f)
+        pw=g0.copy(); e.rotation_euler=(-pend[1],pend[0],0.); e.rotation_euler.x+=.03; e.location=g-e.rotation_euler.to_matrix()@Vector((0,0,.302)); e.keyframe_insert('location',frame=f); e.keyframe_insert('rotation_euler',frame=f)
         rig.location=(0,0,0); rig.rotation_euler=(0,0,0)
     clr=[]
     for k in range(NF):                                              # the leaves must clear his body (radius .27 m with the coat)

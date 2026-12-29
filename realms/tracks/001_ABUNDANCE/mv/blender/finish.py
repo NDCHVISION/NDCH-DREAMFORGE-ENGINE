@@ -14,7 +14,7 @@ fade = f'afade=t=in:d=0.06,afade=t=out:st={D-.25:.3f}:d=0.25'
 r = subprocess.run(['ffmpeg', '-hide_banner', *A, '-af', fade + ',loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
 ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', 'fin/%04d.png', *A, '-map', '0:v', '-map', '1:a', '-af', fade + ',' + ln,
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', '24', '-i', 'fin/%04d.png', *A, '-map', '0:v', '-map', '1:a', '-af', fade + ',' + ln + ',volume=-1.1dB',
                 '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '14', '-maxrate', '40M', '-bufsize', '80M', '-profile:v', 'high',
                 '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '320k', '-ar', '48000', '-movflags', '+faststart', '-t', str(D), OUT], check=True)
 print(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate,nb_frames:format=duration,bit_rate', '-of', 'compact', OUT], capture_output=True, text=True).stdout)

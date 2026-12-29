@@ -40,6 +40,18 @@
     {
       "fact": "Open the door shot rendered: 202 frames, all rendered, 1080x1920, 24 fps, H.264 about 43 Mbps, -14.0 LUFS, peak -2.5 dBFS; no frozen frames, odd/even shimmer 1.005, largest brightness step 5.4 of 255",
       "proof": "finish.py on the finished file, Dec 29; frames in blender/look/"
+    },
+    {
+      "fact": "Lantern clear of coat, trousers and boots on all 202 frames (closest 0.7 cm). The first file sent had it brushing the coat at frames 78 to 81; frames 66 to 96 re-rendered",
+      "proof": "gap.py, Dec 29"
+    },
+    {
+      "fact": "Standing balance fixed: hips stay between the boots. Before, the idle clip carried them past the right boot and a dark patch showed on the coat from about frame 180; frames 148 to 201 re-rendered, last frame viewed at full size",
+      "proof": "balance.py and frames, Dec 29"
+    },
+    {
+      "fact": "Final file remade after both fixes: 1080x1920, 202 frames, about 43 Mbps, -14.0 LUFS, peak -2.4 dBFS, no frozen frames",
+      "proof": "finish.py, Dec 29, 4:35 PM CT"
     }
   ],
   "rejected": [
@@ -69,7 +81,7 @@
     }
   ],
   "next": [
-    "Gemini on the door shot (review clip under 3.8 MB is cut; his Chrome was offline Dec 29)",
+    "Gemini on the door shot: NOT done. Four tries on Dec 29 (video three times, stills once) all came back as an error; chats bd7bbeee72136df9, 48be58ecd2e24071, f26decae32499fe9, e637c3de9e2b73bd. Try again in a fresh chat",
     "Owner watches the shot and picks where full quality goes: about 210 s a frame, so the whole film would take about 17 days here",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)"
