@@ -13,7 +13,7 @@ WL=.695; G=np.array([-.095,1.09,1.285]); GH,GR0,GR1=.142,.0295,.0365   # the gla
 VIEWS={'face':dict(cam=C((-.35,.80,1.75),(.22,1.35,1.86),70)),
  'final':dict(cam=C((-.105,.735,1.145),(-.020,1.36,1.345),22.0)),
  'a':dict(cam=C((-.50,-1.7,.62),(.06,1.4,1.35),36)),'b':dict(cam=C((-.21,.30,1.0),(-.17,.9,1.2),30)),'c':dict(cam=C((-.78,.62,1.02),(.35,1.05,1.42),24)),'d':dict(cam=C((.42,-.35,.55),(-.05,1.3,1.35),27)),
- 'glass':dict(cam=C((-.105,.60,1.135),(-.075,1.09,1.42),58)),'story':dict(cam=C((-.105,.71,1.145),(-.015,1.36,1.365),18.0))}
+ 'glass':dict(cam=C((-.105,.60,1.135),(-.075,1.09,1.42),58)),'story':dict(cam=C((-.105,.71,1.145),(-.040,1.36,1.365),17.0))}
 def look(v): return dict(ex=1.0,thr=1.35,bloom=.26,tint=(.96,.98,1.),grain=.012,lift=(.006,.009,.012),grade=(.97,1.,1.03),sharp=.2)
 def wave_mesh(q=.00062):
     """a plunging breaker standing in a tumbler: the still part fills the glass, the swell climbs its back wall and throws its lip over the rim"""

@@ -202,7 +202,7 @@ def score(M):
     u=M.tt(2.5); M.put(M.edge(M.bp(q.normal(size=len(u)),90,520)*np.sin(pi*u/2.5)**.6*(1+.7*np.sin(2*pi*np.cumsum(14*(1-u/2.6))/SR)),1200),226,.55,0,.3)
     # water: her fingers go in, come out, and the drops fall back
     for f,L,g in((313,.34,.30),(336,.40,.26)): v=M.tt(L); M.put(M.bp(q.normal(size=len(v)),350,2600)*np.sin(pi*np.clip(v/L,0,1))**1.2*np.exp(-v*5),f,g,-.2,.25)
-    for f,h0,g in((316,430,.16),(343,620,.24),(350,760,.22),(357,690,.18),(362,880,.10)): v=M.tt(.16); M.put(np.sin(2*pi*np.cumsum(h0*(1+2.2*v/.16*np.exp(-v*4)))/SR)*np.exp(-v*26)*np.clip(v/.003,0,1),f,g,-.2,.35)
+    for f,h0,g in((316,430,.16),(343,620,.24),(350,760,.22),(357,690,.18),(362,880,.10)): v=M.tt(.16); M.put(np.sin(2*pi*np.cumsum(h0*(1+.7*v/.16*np.exp(-v*4)))/SR)*np.exp(-v*48)*np.clip(v/.003,0,1)+.5*M.bp(q.normal(size=len(v)),900,3800)*np.exp(-v*60),f-1,g*.38,-.2,.35)
     for i,(s,f) in enumerate(((12,388),(19,410),(24,432),(28,454),(31,476),(36,500),(40,522))): M.put(M.fork(NT(s),8,3.6),f,.17,q.uniform(-.4,.4),.65)
     M.chord([NT(s) for s in(12,13,19)],-10,150,.34,10,30); M.chord([NT(s) for s in(8,15,20)],180,380,.32,30,30); M.chord([NT(s) for s in(12,19,24,28)],380,560,.52,50,30); M.chord([NT(s) for s in(17,21,24,31)],540,730,.44,30,40); M.chord([NT(s) for s in(12,16,19,27)],730,899,.36,40,5)
     for f,g in((556,.20),(596,.30),(740,.16),(788,.28)): M.put(M.knock(150+60*q.random(),.05),f,g,-.35,.35)
