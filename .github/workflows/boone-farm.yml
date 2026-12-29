@@ -47,7 +47,8 @@ jobs:
           pip install -q bpy==5.3.1 numpy scipy scikit-image opencv-python-headless
       - working-directory: spec-ads/BOONE
         env: { BOONE_ALT: '${{ matrix.alt }}' }
-        run: python3 film.py ren${{ matrix.alt }} ${{ matrix.w }} ${{ matrix.spp }} 0 0 1 "${{ matrix.l }}" | grep -E "FRAME|rror"
+        run: |
+          if grep -q '"film":2' farm.json; then python3 film2.py ren2v ${{ matrix.w }} ${{ matrix.spp }} "${{ matrix.l }}"; else python3 film.py ren${{ matrix.alt }} ${{ matrix.w }} ${{ matrix.spp }} 0 0 1 "${{ matrix.l }}"; fi | grep -E "FRAME|rror"
       - uses: actions/upload-artifact@v4
         with:
           name: boone-${{ matrix.w }}-${{ matrix.k }}
