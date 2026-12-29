@@ -1,69 +1,22 @@
 {
-  "id": "moticlips-story-v4",
-  "note": "MOTICLIPS 004 and 005 rebuilt stories. Owner approved Dec 28, 2026 (10:51 PM CT); prompts tightened by the Gemini plan check to one movement each.",
+  "id": "nos-snap",
+  "note": "MOTICLIPS 005: the half second when the board breaks. Stills only, free lane.",
   "jobs": [
     {
-      "name": "hw_s1_miss",
-      "engine": "video-wan",
-      "image": "art/hunger-waits/ai/hw_s1_miss_916.png",
-      "prompt": "A large gray wolf lunging forward in deep snow as its jaws snap shut just past a white hare bounding hard to the left out of frame; heavy front paws slam into the snowbank, sending a dense spray of fine powder upward and outward across the frame while the wolf's head dips with the landing. Moonlit night, real speed, photoreal wildlife film, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
+      "name": "snap_z",
+      "engine": "image-zimage",
+      "prompt": "Extreme close-up photograph at deck level on a rope bridge in a rainstorm: a muddy brown leather lace-up work boot has just stomped down and one weathered wooden plank snaps in half under it, the plank folded down in a sharp V, long raw pale splinters bursting up around the boot, water drops and wood dust flying, white mist visible through the break below, the planks on both sides whole and wet with iron nail heads, thick tarred rope along the edge. Dark charcoal work trousers. Grey stormy light with a faint warm gold rim, fast shutter, photoreal, cinematic, high detail, dark empty area at the top.",
+      "width": 1080,
+      "height": 1920,
+      "takes": 3
     },
     {
-      "name": "hw_s2_lands",
-      "engine": "video-wan",
-      "image": "art/hunger-waits/ai/hw_s2_lands_916.png",
-      "prompt": "A gray wolf mid-leap charging straight toward the camera with calm, focused eyes and no snarl, front paws extended forward as fine snow streaks past the edges of the frame, growing larger until the dark fur of its chest fills the shot. Moonlit night, real speed, photoreal wildlife film, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
-    },
-    {
-      "name": "nos_03b_drop",
-      "engine": "video-wan",
-      "image": "art/no-other-side/ai/nos_03b_drop_916.png",
-      "prompt": "A worker suspended beneath a rope bridge on a taut safety line, swinging slightly and kicking once as two broken board fragments tumble downward into the mist, while one gloved hand holds the rope and the other hooks the deck edge. Rain, real speed, photoreal, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
-    },
-    {
-      "name": "nos_05_far",
-      "engine": "video-wan",
-      "image": "art/no-other-side/ai/nos_05_far_916.png",
-      "prompt": "A worker stepping off the final bridge plank onto solid granite rock, shifting his weight onto the front boot as the back heel lifts and the bridge sways gently behind him, one hand sliding along the rope and the other holding a hammer low. Real speed, photoreal, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
-    },
-    {
-      "name": "nos_04_wind",
-      "engine": "video-wan",
-      "image": "art/no-other-side/ai/nos_04_wind_916.png",
-      "prompt": "A crouched worker bracing against a fierce crosswind in driving rain and mist, one gloved hand locked onto the upper rope and the other gripping the plank edge as his coat and the loose rope whip to the right. Real speed, photoreal, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
-    },
-    {
-      "name": "nos_01_reach",
-      "engine": "video-wan",
-      "image": "art/no-other-side/ai/nos_01_reach_916.png",
-      "prompt": "A kneeling worker in a dark coat and gloves slowly shoving a wooden plank a few inches further across a misty chasm, shoulders tensing as both hands grip the timber while the safety line sways gently in the fog. Real speed, photoreal, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
-    },
-    {
-      "name": "nos_02_plank",
-      "engine": "video-wan",
-      "image": "art/no-other-side/ai/nos_02_plank_916.png",
-      "prompt": "A kneeling worker pressing both gloved hands flat onto a wooden plank to seat it against twin suspension ropes, the ropes dipping slightly under the load as light rain falls through the mist. Real speed, photoreal, locked camera.",
-      "negative": "camera movement, zoom, pan, warping, morphing, melting, fused animals, extra legs, extra paws, extra toes, extra arms, extra hands, extra fingers, extra ears, extra eyes, two wolves, snarl, blood, bite, face change, broken rope, letting go, falling, text, watermark, blurry, low quality",
-      "seconds": 5.0,
-      "takes": 2
+      "name": "snap_f",
+      "engine": "image-flux",
+      "prompt": "Extreme close-up photograph at deck level on a rope bridge in a rainstorm: a muddy brown leather lace-up work boot has just stomped down and one weathered wooden plank snaps in half under it, the plank folded down in a sharp V, long raw pale splinters bursting up around the boot, water drops and wood dust flying, white mist visible through the break below, the planks on both sides whole and wet with iron nail heads, thick tarred rope along the edge. Dark charcoal work trousers. Grey stormy light with a faint warm gold rim, fast shutter, photoreal, cinematic, high detail, dark empty area at the top.",
+      "width": 768,
+      "height": 1344,
+      "takes": 3
     }
   ]
 }
