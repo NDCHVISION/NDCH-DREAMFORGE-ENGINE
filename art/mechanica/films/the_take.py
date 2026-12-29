@@ -199,6 +199,14 @@ def setf(b,i,a):
         o=min(3,jn+2); d=b.h[BI[f'finger{i}-{o}.L']]-b.h[BI[f'finger{i}-{o-1}.L']]; A=rot(np.cross(d,n),radians(float(a[jn])))
         if jn==0: A=A@rot(n,radians(float(a[3])))
         b.R[BI[f'finger{i}-{jn+1}.L']]=A
+def bowhand(b,grip,off,H,pole):
+    """the hand hangs from the bow, it is not nailed to it: past a natural bend it swings about the thumb until the wrist follows the forearm again"""
+    from figure import nrm,rot
+    for it in range(4):
+        b.arm('R',grip+off,pole,H); b.fk(); w=b.j('wrist.R'); fa=nrm(w-b.j('lowerarm01.R')); hd=nrm(b.j('finger3-1.R')-w); an=degrees(acos(cl(float(fa@hd),-1,1)))
+        if it==3: break
+        ex=max(0,an-22); ax=np.cross(hd,fa); R=rot(nrm(ax),radians(min(34,ex*.62)/2.)); off=R@off; H=R@H
+    b.bend=an
 FING={0:0,1:2,2:2,3:3,4:3,5:4,6:4,7:5}
 def restbow(b,Q):
     """the bow at rest: frog over the right knee, tip up. The roll and lean are searched for, so that the hand carries straight on from the forearm"""
@@ -235,7 +243,7 @@ def play(b,F,Q,p,f,head=None):
     fr,d,c=bowline(F,p,f); rest=1-P; up=nrm(F.v(0,0,1)-d*(F.v(0,0,1)@d))
     if rest>0:   # bow off the string: the arm comes down in front, tip up
         fr1,d1,u1=restbow(b,Q); fr=fr*(1-rest)+fr1*rest+np.array([0,0,.04*sin(pi*rest)]); d=nrm(d*(1-rest)+d1*rest); up=up*(1-rest)+u1*rest; up=nrm(up-d*(up@d))
-    sg=nrm(np.cross(d,up)); B=np.c_[d,sg,up]; grip=fr+d*.030+up*.014; b.arm('R',grip+B@Q['rw'],Q['rp'],B@Q['rh']); from mathutils import Matrix; q=Matrix(np.c_[d,np.cross(up,d),up].tolist()).to_quaternion(); return tuple(fr),q
+    sg=nrm(np.cross(d,up)); B=np.c_[d,sg,up]; grip=fr+d*.030+up*.014; bowhand(b,grip,B@Q['rw'],B@Q['rh'],Q['rp']); from mathutils import Matrix; q=Matrix(np.c_[d,np.cross(up,d),up].tolist()).to_quaternion(); return tuple(fr),q
 def headto(b,F,tuck,yaw=0.,nod=0.):
     b.set(neck01=(5*tuck+nod*.3,0,11*tuck+yaw*.3),neck02=(6*tuck+nod*.3,3*tuck,12*tuck+yaw*.3),head=(9*tuck+nod*.4,7*tuck,14*tuck+yaw*.4))
 def pose(K,f):
@@ -267,34 +275,24 @@ def pose(K,f):
             c=STR[p][k].data.splines[0]; on=nt and nt[4]==k and playing(p,f)>.9; B_=np.array([(-.056,(1.5-k)*.0092,.0285)]+[(x,stry(x,k),strz(x,k)) for x in xs]+[(.345+.012*k,(1.5-k)*.003,-.002)])
             if on: L_=stopx(nt[5]); B_[1:47,1]+=.0011*np.where(xs<L_,np.sin(np.pi*np.clip(xs/L_,0,1)),0)*cos(f*2.7+k); B_[1:47,2]-=np.exp(-((xs-L_)/.018)**2)*.0012*(nt[5]>0)
             c.points.foreach_set('co',np.c_[B_,np.ones(n)].astype('f4').ravel()); STR[p][k].data.update_tag()
-def wood(seed,dark):
-    """what the box does to every partial: a few broad hills and some eighty narrow ones. Vibrato rides a note up and down these slopes, and that is most of what we hear as a violin"""
-    q=np.random.default_rng(seed); F=np.exp(np.linspace(np.log(60),np.log(14000),6000)); g=np.full(6000,.10)
-    for h,w,a in (((282,40,.9),(460,42,1.25),(545,48,1.1),(950,220,.55),(1250,260,.50),(2600,800,.80),(4200,1100,.28)) if not dark else ((222,34,1.0),(345,40,1.3),(440,45,1.0),(760,190,.60),(1100,260,.42),(2000,650,.50),(3300,900,.16))): g+=a*np.exp(-((F-h)/w)**2)
-    r=np.zeros(6000)
-    for c in np.exp(q.uniform(np.log(300),np.log(9000),85)): r+=q.uniform(.4,1.)*1/(1+((F-c)/(c/46.))**2)
-    g*=.38+.80*r; g*=1/(1+(F/5200.)**4); return F,g
-def phrase(M,N,seed,dark=False,cut=None):
-    """one player, one breath: the pitch slides, the bow turns without letting the string go quite silent, the long notes swell and warm. N: (start beat, beats, midi, loudness)"""
-    SR=M.SR; q=np.random.default_rng(seed); sb=BT/30.; b0=N[0][0]; dur=(N[-1][0]+N[-1][1]-b0)*sb; n=int((dur+.35)*SR); u=np.arange(n)/SR; sm3=lambda x:(lambda y:y*y*(3-2*y))(np.clip(x,0,1))
-    mid=np.full(n,float(N[0][2])); amp=np.zeros(n); vib=np.zeros(n); att=np.zeros(n); late=0.
-    T0=[(m[0]-b0)*sb+(q.normal()*.007 if i else 0) for i,m in enumerate(N)]+[dur]
+def strings():
+    """seven held notes of a real violin (CC0, see strings/README.md)"""
+    import subprocess; D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','strings'); o={}
+    for f in sorted(os.listdir(D)):
+        if f.endswith('.flac'): o[int(f[7:9])]=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-i',os.path.join(D,f),'-f','f32le','-ac','1','-ar','48000','-'],stdout=subprocess.PIPE,check=True).stdout,'f4').astype(float)
+    return o
+def phrase(M,N,seed,S,dark=False,cut=None):
+    """one player, one line. Every note is its own bow, as on the screen: down-bows take the recorded bite, up-bows catch the string already moving. Pitch slides in from the last note. N: (start beat, beats, midi, loudness)"""
+    SR=M.SR; q=np.random.default_rng(seed); sb=BT/30.; b0=N[0][0]; tot=(N[-1][0]+N[-1][1]-b0)*sb; y=np.zeros(int((tot+.8)*SR)); up=4.6 if dark else 0.
     for i,(b,d,m,g) in enumerate(N):
-        a=T0[i]; e=T0[i+1]; L=e-a; 
-        if i: s_=min(.055,.018+.007*abs(m-N[i-1][2])); mid+=(m-N[i-1][2])*sm3((u-a+s_*.6)/s_)
-        x=np.clip((u-a)/L,0,1); on=(u>=a)&(u<e); peak=.42 if L>.9 else .30; sh=.74+.26*np.sin(np.pi*np.minimum(x/peak*.5,.5+(x-peak)/(1-peak)*.42).clip(0,1))
-        env=np.interp(u,[a,a+.045,e-.055,e],[.34 if i else 0,1,1,.34]); amp+=np.where(on,sh*env*g,0); att+=np.where(on,np.exp(-np.maximum(u-a,0)/.030),0)*g
-        vib+=np.where(on,sm3((u-a-.10)/.32)*np.interp(L,[.25,.6,1.2],[.15,.62,1.])*(1-.35*sm3((u-e+.12)/.12)),0)
-    amp=np.where(u>=dur,.30*np.exp(-(u-dur)/.085)*N[-1][3],amp); amp=np.convolve(amp,np.hanning(960)/480,'same')
-    slow=lambda st,sc:np.interp(u,np.arange(0,dur+1,st),np.cumsum(q.normal(size=len(np.arange(0,dur+1,st))))*0+q.normal(size=len(np.arange(0,dur+1,st)))*sc)
-    rate=5.55+slow(.35,.28); vph=2*np.pi*np.cumsum(rate)/SR; cents=vib*(19+slow(.4,3.))*np.sin(vph)-vib*5+slow(.045,2.2)+slow(.012,1.4)-22*np.exp(-(u)/.03); f0=440*2**((mid-69+cents/100)/12); ph=2*np.pi*np.cumsum(f0)/SR
-    F,H=wood(seed+5,dark); x=np.zeros(n); force=np.clip(amp,0,1.2)*(1+slow(.06,.05)); tilt=1.10 if not dark else 1.22; k=1
-    while f0.min()*k<10500: fk_=f0*k; x+=np.interp(fk_,F,H)*np.sin(k*ph+.31*k*k)*k**-tilt*np.exp(-(1.12-np.clip(force,0,1.05))*k*.085); k+=1
-    # rosin: hiss that comes in puffs, one to each slip of the string, and a bite where the bow turns
-    slip=.35+.65*np.clip(np.cos(ph),0,1)**3; ns=M.bp(q.normal(size=n),1800,7800)*slip*.060+M.bp(q.normal(size=n),300,2600)*.018; bite=M.bp(q.normal(size=n),700,4200)*att*.085
-    y=x*force*.62+(ns*force**.7+bite)*.8*(1. if not dark else .8)
-    if cut is not None: c=int((cut-b0)*sb*SR); y[c:]=0; y[c-40:c]*=np.linspace(1,0,40); y=y[:c+10]
-    else: y[-2400:]*=np.linspace(1,0,2400)
+        k=min(S,key=lambda k:abs(k-(m+up))); x=S[k]; L=d*sb; last=i==len(N)-1; rel=.30 if last else .075; n=int((L+rel)*SR); t=np.arange(n)/SR; prev=N[i-1][2] if i else m
+        cents=(m-k)*100+(prev-m)*100*.55*np.exp(-t/.020)+q.normal()*3; pos=np.cumsum(2**(cents/1200)); off=0 if i%2==0 or L>1. else SR*q.uniform(.45,1.6); z=np.interp(pos+off,np.arange(len(x)),x)
+        u=np.clip(t/L,0,1); pk=.45 if L>.9 else .35; sw=.80+.20*np.sin(np.pi*np.where(u<pk,.5*u/pk,.5+.40*(u-pk)/(1-pk))); a=np.clip(t/(.006 if off==0 else .040),0,1)*np.clip((L+rel-t)/rel,0,1)**1.3
+        z*=sw*a*g
+        lo=M.bp(z,None,1500 if dark else 2600); br=np.clip((g-.55)/.45,.15,1)*(.62 if dark else .85); z=lo*(1-br)+z*br      # softer is darker
+        i0=int(((b-b0)*sb+(q.normal()*.006 if i else 0)-(.030 if off==0 else .012)*(i>0))*SR); i0=max(0,i0); y[i0:i0+n]+=z[:len(y)-i0]
+    if dark: y+=M.bp(y,170,420)*.45
+    if cut is not None: c=int((cut-b0)*sb*SR); y=y[:c].copy(); y[-40:]*=np.linspace(1,0,40)
     return y
 def shape(p):
     """how loud each note is meant: up toward the top of the line, away at its end; her return starts small"""
@@ -308,7 +306,7 @@ def shape(p):
 def score(M):
     q=np.random.default_rng(5); fr=M.F_
     A,B=shape('A'),shape('B'); A[-1]=(A[-1][0],1.2,A[-1][2],A[-1][3]*1.12)
-    ya,yb=phrase(M,A,41,False,cut=50+SNAP/BT),phrase(M,B,143,True); nr=lambda y:y/np.sqrt((y**2).mean())*.105
+    S=strings(); ya,yb=phrase(M,A,41,S,cut=50+SNAP/BT),phrase(M,B,143,S,True); nr=lambda y:y/np.sqrt((y**2).mean())*.105
     M.put(nr(ya),A[0][0]*BT,.95,.32,.62); M.put(nr(yb),B[0][0]*BT,1.0,-.28,.62)
     print('phrases',round(len(ya)/M.SR,2),round(len(yb)/M.SR,2))
     # the break: a crack, the whip of the loose end, the bow left talking on the next string for a moment
@@ -316,7 +314,7 @@ def score(M):
     for b in range(50):   # his foot, under everything, from the first bar to the last
         near=1. if 58<=b*BT<150 else .42; M.put(M.knock(118,.060),b*BT,.50*near,-.25,.40); M.put(M.knock(640,.016),b*BT,.16*near,-.25,.35)
         if b*BT>=576: M.put(M.knock(150,.050),b*BT+.4,.34,.3,.35)
-    M.put(M.knock(300,.03),590,.10,.3,.4); M.chord([NT(s) for s in(12,19)],110,620,.10,60,60); M.chord([NT(s) for s in(12,15,19,24)],606,880,.22,30,30)
-    M.extra=M.nz(200,1400)*.010+M.drone(M.D1,[(0,.12),(400,.2),(620,.35),(900,.15)],[(0,.1),(620,.3),(900,.1)])*.35
+    M.put(M.knock(300,.03),590,.10,.3,.4); M.chord([NT(s) for s in(12,19)],606,880,.035,40,40)
+    M.extra=M.nz(200,1400)*.008+M.drone(M.D1,[(0,.12),(400,.2),(620,.35),(900,.15)],[(0,.1),(620,.3),(900,.1)])*.06
 NT=lambda s:41.2*2**(s/12)
 ROOM=(2.6,.62); ROOMHI=4800
