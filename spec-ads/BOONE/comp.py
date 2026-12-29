@@ -20,9 +20,11 @@ def card(d):
     for c in s: d.text((x,450),c,font=g,fill=(*CREAM,255),anchor='lm'); x+=g.getlength(c)+20
     d.text((W/2,534),"Still on the clock.",font=F('BarlowCondensed-Bold.ttf',80),fill=(*CREAM,255),anchor='mm')
 CARD=shadowed(layer(card),.8,26,6)
+def lay(draw,H):
+    im=Image.new('RGBA',(W,H),(0,0,0,0)); draw(ImageDraw.Draw(im)); a=np.asarray(im).astype(np.float32); return a[...,:3][...,::-1]*(a[...,3:]/255),a[...,3:]/255
 def titles(H):
     """text plan per format; 9x16 keeps every word clear of the app buttons and caption strip"""
-    P={1920:dict(cap=1420,lab=1508,cy=28,cs=82,ls=37),1350:dict(cap=1190,lab=1290,cy=-120,cs=76,ls=36),1080:dict(cap=930,lab=1030,cy=-175,cs=70,ls=34)}[H]
+    P={1920:dict(cap=1420,lab=1852,cy=28,cs=82,ls=37),1350:dict(cap=1190,lab=1312,cy=-120,cs=76,ls=36),1080:dict(cap=930,lab=1030,cy=-175,cs=70,ls=34)}[H]
     def lay(draw):
         im=Image.new('RGBA',(W,H),(0,0,0,0)); draw(ImageDraw.Draw(im)); a=np.asarray(im).astype(np.float32); return a[...,:3][...,::-1]*(a[...,3:]/255),a[...,3:]/255
     def cap(t,y=None): return shadowed(lay(lambda d:d.multiline_text((W/2,(y or P['cap'])-(P['cs']*.5 if '\n' in t else 0)),t,align='center',spacing=14,font=F('BarlowCondensed-Bold.ttf',P['cs']),fill=(*CREAM,255),anchor='mm')),1.0,15,3)
