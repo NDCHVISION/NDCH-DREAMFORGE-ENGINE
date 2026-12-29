@@ -29,3 +29,9 @@ AI Studio tip: open the clip's gear and set FPS (default 1) or it misses fast ga
 Real (checked at 540 px): two identical cans at lights-on; horn has no visible cause; rim meets the corner of the mouth. Fix all three.
 Not real: BAY/DAY 12 and label "morphing" (solid 3D letters, soft only in the stand-in); clock (it runs 4:40 to 6:58).
 Conflict: Gemini would cut the second sip, Astra calls it the reason to hire us. Keep it.
+
+# Round 6: full-size final, 5/10
+Real: can pressed on the muzzle above the open mouth in both sips (missed in the low-res check). Fixed: mth/d0 moved into the mouth, jaw stays open until the can clears, fist inside frame.
+Not real: "Next one" sync (jaw widest on poses 217-219, voice loudest there); duplicate can (empty lying down plus a fresh one, both shown being placed); warped label (it is upside down while he drinks).
+Contradicts itself: says trim the opening, last round said do not touch it.
+Taste, left: condensation finer, montage punch-ins.
