@@ -4,7 +4,7 @@ import numpy as np,os
 from math import *
 from clock import *
 SHOTS=[('rub',0,112),('fibre',112,214),('slip',214,352),('name',352,486),('take',486,640),('keep',640,900)]
-CAPS=[(['They rubbed out','*her* name.'],0,92),(['Down to the','*threads.*'],122,206),(['It had already','gone *through.*'],366,484),(['Somebody','*kept* it.'],668,846,{'y':330})]
+CAPS=[(['They rubbed out','*her* name.'],0,92),(['Down to the','*threads.*'],122,206),(['It had already','gone *through.*'],366,484,{'y':1555}),(['Somebody','*kept* it.'],668,846,{'y':330})]
 SHUT={'rub':.12,'fibre':.12,'keep':.45}; BLEND=0
 SW,SH=.152,.200; NY=.012   # sheet, and where the name sits
 P=8.4   # frames a stroke
@@ -85,9 +85,14 @@ def build(K):
     CRB['o']=K.mesh('crumb',V,Fc,K.mat('crumbm',col=(.20,.17,.17),ro=.95),180)
     # the clip
     steel=K.mat('spring',lambda t:dict(col=(.55,.55,.56),met=1.,ro=t.add(.18,t.mul(t.noise(t.pos(),60.,4),.2)))); gm=K.gold('clipg',tone=(.93,.64,.27),dark=(.50,.29,.10),ro=.24,scale=16,brush=.3,age=.2); ty=SH/2-.004
-    K.box('jaw',(.092,.011,.0035),steel,.001,3).location=(0,ty,.0072); K.box('jawb',(.092,.006,.020),steel,.001,3).location=(0,ty+.0095,.006); K.tube('hinge',[(-.044,ty+.010,.0135),(.044,ty+.010,.0135)],.0032,steel)
+    JAW=[K.box('jaw',(.092,.011,.0035),steel,.001,3)]; JAW[0].location=(0,ty,.0072); K.box('jawb',(.092,.006,.020),steel,.001,3).location=(0,ty+.0095,.006); K.tube('hinge',[(-.044,ty+.010,.0135),(.044,ty+.010,.0135)],.0032,steel)
     for i in range(9): K.tube('coil',[(-.0165+.0041*i+.0008*sin(a),ty+.010+.0046*cos(a),.0135+.0046*sin(a)) for a in np.linspace(0,2*pi,18)],.0008,steel,True)
-    CLIP=K.emblem('mark',.072,gm,.0042); CLIP.location=(0,ty+.0165,.0450); CLIP.rotation_euler=(radians(-24),0,0); K.tube('foot',[(0,ty+.004,.0085),(0,ty+.009,.0125)],.0045,gm)
+    CLIP=K.emblem('mark',.072,gm,.0042); CLIP.location=(0,ty+.0165,.0450); CLIP.rotation_euler=(radians(-24),0,0); JAW+=[CLIP,K.tube('foot',[(0,ty+.004,.0085),(0,ty+.009,.0125)],.0045,gm)]
+    # the clip is a lever: it gives when a sheet is pulled hard enough, stands open while the paper goes, and shuts again
+    HG=bpy.data.objects.new('hinge_',None); K.COL.objects.link(HG); hp=(0,ty+.010,.0135)
+    for o in JAW: o.parent=HG; o.location=tuple(np.array(o.location)-np.array(hp))
+    gape=lambda f:max(sm(219,225,f)*sm(306,296,f),sm(556,566,f)*sm(632,622,f))
+    K.mover(HG,lambda f:K.M(hp,K.ax((1,0,0),-radians(30)*gape(f))))
     # the eraser
     rb=K.mat('rubber',lambda t:dict(col=t.mix(t.ramp(t.xyz(t.pos())[2],.004,-.004) if 0 else t.noise(t.pos(),50.,4),(.30,.125,.115),(.42,.20,.18)),ro=.85,nor=t.bump(t.noise(t.pos(),260.,4),.5,.0006))); ERS=K.box('eraser',(.020,.0125,.046),rb,.0030,4,org=(0,0,.0225)); wn=K.box('worn',(.0205,.0128,.007),K.mat('worn',lambda t:dict(col=t.mix(t.noise(t.pos(),240.,4),(.05,.045,.05),(.24,.13,.125)),ro=.95,nor=t.bump(t.noise(t.pos(),300.,4),.7,.0008))),.0030,4,org=(0,0,.0033)); wn.parent=ERS
     # ---- the hand that rubs
@@ -168,6 +173,7 @@ def rotx(a): return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
 def ERpts(p,f): return ERC(p[:,0],p[:,1],f)/14.
 def score(M):
     q=np.random.default_rng(12); n=M.nz
+    for f_,g_ in ((221,.40),(301,.30),(560,.34),(628,.28)): M.put(M.knock(2300,.010),f_,g_,-.05,.25); M.put(M.knock(760,.022),f_+.4,g_*.6,-.05,.3)   # the spring clip
     rub=np.zeros((M.NS,2)); src=M.nz(900,7800); lo=M.nz(140,700)
     fr=M.F_; g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); v=np.abs(np.cos(2*pi*g/P))**.8*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.35,np.where(fr>=640,np.interp(fr,[640,838,882,900],[.16,.16,.9,1.]),0))); M.extra=(src*(.20*v**1.6)[:,None]+lo*(.30*v)[:,None])*lvl[:,None]
     k=0

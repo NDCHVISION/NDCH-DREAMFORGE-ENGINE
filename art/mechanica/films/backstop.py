@@ -162,7 +162,8 @@ def build(K):
     # ---- his arms at the carrier, seen from the front
     def fitp(b):
         b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=np.array([-.50,-.46,Z0+rise(396)-.20])-b.j('upperarm01.L'); b.fk(); b.arm('R',b.j('upperarm01.R')+np.array([.05,-.12,-.46])); g=np.array([-PX+.010,-.040,Z0+rise(396)+.036]); b.pinch('L',g,nrm((.30,.55,-.72)),nrm((.62,.72,.18)),pole=(-.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); return b
-    HND=Actor(K,'mason',1.78,'fair',fitp); b=HND.b; print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+rise(396)+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.018,sleeve=.42,smooth=22,stiff=3.,frames=26,arms=True); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap(); b.curl('L',((12,16,10),(18,22,14),(24,28,18),(30,32,20)),spread=5); b.curl_thumb('L',8,-20,6); HND.O=b.snap(); b.load(HND.K)
+    HND=Actor(K,'mason',1.78,'fair',lambda b:(b.slimhands(1.13),fitp(b))[1]); b=HND.b
+    HND.skin=K.mat('glove',lambda t:(lambda q:dict(col=t.mix(t.ramp(t.noise(q,26.,5),.38,.66),(.150,.088,.046),(.245,.150,.080)),ro=t.add(.55,t.mul(t.noise(q,60.,3),.3)),spec=.35,sh=.1,nor=t.bump(t.add(t.add(t.mul(t.noise(q,55.,4),1.),t.mul(t.a('TexVoronoi',{'Vector':q,'Scale':520.}).outputs[0],.35)),t.mul(t.noise(t.mul3(q,(1.,1.,4.)) if hasattr(t,'mul3') else q,24.,3),1.2)),.55,.0028)))(t.a('Attribute',attribute_name='rest').outputs['Vector'])); print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+rise(396)+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.020,sleeve=.90,smooth=22,stiff=3.,frames=26,arms=True,cuffs=False); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap(); b.curl('L',((12,16,10),(18,22,14),(24,28,18),(30,32,20)),spread=5); b.curl_thumb('L',8,-20,6); HND.O=b.snap(); b.load(HND.K)
     b.fk(); b.loc=b.loc+np.array([.46,-.50,Z0+rise(396)-.24])-b.j('upperarm01.R'); b.fk(); b.arm('L',b.j('upperarm01.L')+np.array([-.05,-.12,-.46])); gr=np.array([PX-.010,-.040,Z0+rise(396)+.036]); b.pinch('R',gr,nrm((-.30,.55,-.72)),nrm((-.62,.72,.18)),pole=(.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); print('take grip miss mm',round(b.miss*1000,2)); HND.R=b.snap(); HND.offR=(b.j('wrist.R')-gr,b.G[BI['wrist.R']].copy()); b.load(HND.K)
     # ---- light: a caged lamp above, spill from the shaft, the lamp he works by
     K.area('shaft',(1.0,1.6,5.4),(0,.2,1.5),.9,520,(.80,.95,.90)); K.area('keyc',(-1.5,-1.7,Z0+.95),(0,0,Z0+.2),.45,40,(1.,.84,.60),.9); K.area('kick',(1.6,-.9,Z0-.7),(.1,0,Z0),.5,26,(.50,.80,.86)); K.area('kick2',(-.2,-1.3,Z0+.75),(0,0,Z0+.3),.8,12,(1.,.80,.55)); lp=(.62,-.16,.42); K.point('work',lp,34,(1.,.70,.38),.05,True); bl=K.lathe('bulb',[(0,-.04),(.028,-.02),(.030,.02),(.012,.05),(0,.055)],K.emit('bulb',(1.,.72,.40),14.),20,0); bl.location=lp; bl.visible_shadow=False
@@ -179,7 +180,7 @@ def pose(K,f):
     if h:
         q=HND.b; z=Z0+H(f)
         if s=='fit':
-            e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-5,SWAP['drop']+1,f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([0,-.012,.006])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1])
+            e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-7,SWAP['drop'],f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([-.012,-.040,.012])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1])
             if rel: q.set(**{'finger2-1_L':q.R[BI_('finger2-1.L')]@rot(axf(q,'L'),-.25*rel)}) if 0 else None
         HND.pose()
 def letgo(q,k):
@@ -204,13 +205,13 @@ def score(M):
     mot=np.zeros(M.NS)
     for p in PULLS+[SL,870]: mot=np.maximum(mot,np.clip((fr-p)/3,0,1)*np.clip((p+21-fr)/3,0,1)); (p<SL) and click(p+25,1.)
     ph=2*pi*np.cumsum(47+9*mot)/M.SR; hum=(np.sin(ph)+.5*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.18*np.sin(5*ph))*(.012+.055*mot); rat=M.nz(300,2400)*(mot*(.5+.5*np.abs(np.sin(2*pi*13*M.t))))[:,None]*.075
-    for f,g in ((SWAP['on'],.5),(SWAP['tap']-9,.6),(SWAP['tap'],.8)): M.put(M.knock(1450,.022),f,g*.6,-.25,.3); M.put(M.knock(520,.03),f,g*.4,-.25,.3)
+    for f,g in ((SWAP['on'],.5),(SWAP['tap']-9,.6),(SWAP['tap'],.8)): M.put(M.knock(1450,.022),f,g*.6,-.25,.3); M.put(M.knock(520,.03),f,g*.4,-.25,.3); M.put(M.crack(.005,3500,12000),f,g*.35,-.25,.15); M.put(M.knock(3100,.009),f+.8,g*.30,-.2,.15)
     click(SWAP['drop']+4,1.25)
     for k in range(9): f=120+k*28.; (f<196 or 300<f<396 or 706<f<786) and M.put(M.knock(640+70*(k%3),.018),f,.13,.1,.5)
     M.hush(868+22,899.6,.5); M.hush(SL+24,SL+33.6,.5)
-    for f,s,g in ((4,0,.30),(532,12,.34),(532,19,.24),(532,24,.18),(812,12,.26),(850,19,.22)): M.put(M.fork(NT(s+12),8,3.),f,g,0,.6)
+    for f,s,g in ((4,0,.30),(566,12,.16),(566,19,.12),(566,24,.09),(812,12,.26),(850,19,.22)): M.put(M.fork(NT(s+12),8,3.),f,g,0,.6)
     M.extra=np.stack([hum,np.roll(hum,90)],1)+rat+M.drone(M.D1*.944,[(0,.8),(100,.42),(232,.34),(470,.28),(532,.50),(790,.60),(890,.75),(900,.8)],[(0,.55),(104,.20),(470,.12),(532,.35),(890,.4),(900,.55)])+M.nz(60,300)*.05
-    M.chord([NT(s) for s in (12,19,22)],92,240,.36); M.chord([NT(s) for s in (8,15,20)],290,430,.34); M.chord([NT(s) for s in (12,15,22,27)],530,740,.55); M.chord([NT(s) for s in (10,17,24,29)],800,896,.55,20,14)
+    M.chord([NT(s) for s in (12,19,22)],92,240,.36); M.chord([NT(s) for s in (8,15,20)],290,430,.34); M.chord([NT(s) for s in (12,15,22,27)],560,740,.42,30,20); M.chord([NT(s) for s in (10,17,24,29)],800,896,.55,20,14)
 NT=lambda s:34.65*2**(s/12)
 ROOM=(2.4,.55)
 
