@@ -1,0 +1,86 @@
+{
+ "posting": "030",
+ "title": "THE RECALL S7",
+ "series": "artifact",
+ "status": "draft",
+ "schedule": {
+  "instagram": "2027-03-07T07:00:00-06:00",
+  "facebook": "2027-03-07T07:00:00-06:00",
+  "tiktok": "2027-03-07T07:00:00-06:00",
+  "x": "2027-03-07T07:00:00-06:00"
+ },
+ "cover": {
+  "vertical": "assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png"
+ },
+ "carousel": {
+  "slides": [
+   "assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_08_the_den.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride.png",
+   "assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait.png"
+  ],
+  "tiktok": [
+   "assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_08_the_den_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride_tiktok_916.jpg",
+   "assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait_tiktok_916.jpg"
+  ]
+ },
+ "sound": {
+  "title": "Anansesem (The Recall)",
+  "how": {
+   "tiktok": "Photo mode, no sound (the series sound carries the narrator), as S2.",
+   "instagram": "Optional: YNDCH's original audio from the RECALL S1 reel from the start, else none. Never a library track.",
+   "facebook": "None."
+  }
+ },
+ "location": {
+  "name": "Paga Crocodile Pond",
+  "city": "Paga, Ghana",
+  "why": "Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered."
+ },
+ "alt_text": [
+  "Slide 1: A famine came. Only the crows had food: figs from one tree in the middle of a wide river.",
+  "Slide 2: Anansi swore to share the figs. Each crow lent him a feather.",
+  "Slide 3: At the tree, Anansi claimed every fig for himself. The crows ate nothing.",
+  "Slide 4: At dark, the crows took back their feathers and flew home. Anansi jumped anyway.",
+  "Slide 5: Anansi fell into the river, right among the crocodiles.",
+  "Slide 6: To save his life, Anansi swore he was the crocodiles' long-lost relative.",
+  "Slide 7: The oldest crocodile made him drink mud soup to prove it. Anansi's pot had a hole in it.",
+  "Slide 8: They gave him shelter in their den. He swore to tell them his life story at dawn.",
+  "Slide 9: Before dawn, he begged a ride across. He jumped off and ran. Two promises, broken.",
+  "Slide 10: Every promise he broke is still waiting at the river. Who is still waiting on a promise you made?"
+ ],
+ "note": "DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3 before scheduling. THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).",
+ "platforms": {
+  "instagram": {
+   "caption": "THE RECALL · Season 7\n\nThe crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.\n\nTen chapters. Swipe slow.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "facebook": {
+   "title": "THE RECALL · Season 7",
+   "description": "The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.\n\nTen chapters. Read them in order.\n\n#NDCH #TheRecallNDCH #Anansi",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "tiktok": {
+   "caption": "THE RECALL · Season 7\n\nHe broke his word to the crows. Then he broke it to the crocodiles.\n\n#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity",
+   "first_comment": "What promise are you still putting off? 💪"
+  },
+  "x": {
+   "text": "The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.\n\nTHE RECALL · Season 7\n\n#Stoicism #Integrity",
+   "first_reply": "What promise are you still putting off? 💪"
+  }
+ }
+}

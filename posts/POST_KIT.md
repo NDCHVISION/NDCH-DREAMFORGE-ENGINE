@@ -93,15 +93,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
-| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | X | ARTIFACT 009 · THE RECALL S2 | scheduled |
-| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
@@ -247,6 +242,15 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Mar 5, 11:00 AM CT | TikTok | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Facebook | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | X | ARTIFACT 024 · WHERE IT LANDED | draft |
+| Sun, Mar 7, 7:00 AM CT | Instagram | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | Facebook | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | TikTok | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | X | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 14, 12:00 PM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 12:00 PM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
 
 ### Series copy
 
@@ -2200,7 +2204,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn and Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -4719,7 +4723,7 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 Status: draft
 
-Note: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
+Note: Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -5165,7 +5169,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | scheduled | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
-| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | scheduled | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | posted | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
 | ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Fri, Jan 22, 11:00 AM CT | Giant's Causeway |
 | ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Fri, Feb 12, 11:00 AM CT | Sacsayhuamán |
 | ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Jan 29, 11:00 AM CT | Griffith Observatory |
@@ -5177,6 +5181,8 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
 | ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | scheduled | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 030 | [THE RECALL S7](#artifact-030--the-recall-s7) | draft | Sun, Mar 7, 7:00 AM CT | Paga Crocodile Pond |
+| ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 12:00 PM CT | Paga Crocodile Pond |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6432,7 +6438,7 @@ A bronze tuning fork stands on polished black marble inside rings of crimson vel
 
 Status: draft · Instagram: Tue, Jan 5, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+Note: PARTLY SCHEDULED Dec 28, 2026: Instagram (@ndchvision) and Facebook, Tue Jan 5, 7:00 AM CT, five 4:5 slides, Kinkaku-ji tagged, both seen in Meta's scheduled list. TikTok is NOT scheduled: it needs @ndchvision signed in, and this browser is on another account. Caption and first comment: Astra 6.3, Dec 28, 2026, comment 9.6. Meta's composer has no AI switch: set the AI label in the Instagram app once live. Add the reel link in the Facebook first comment: https://youtube.com/shorts/0CBy4Sz5v2M. Older record: Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
 
 Covers: `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
 
@@ -6449,7 +6455,7 @@ Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt i
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6459,7 +6465,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### TikTok
@@ -6475,7 +6481,7 @@ The mask was one piece before it fell. It was never this strong. Watch it move o
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Facebook
@@ -6491,7 +6497,7 @@ GOLD IN THE CRACKS
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6501,7 +6507,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Carousel (in order)
@@ -6774,9 +6780,9 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 ## ARTIFACT 018 · GOLD IN THE CRACKS MOTION
 
-Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
+Status: posted · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). Still open: the TikTok first comment, which needs @ndchvision signed in. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
+Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). TikTok first comment posted and seen Dec 28, so every platform is done. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
@@ -8308,4 +8314,258 @@ What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH
 
 ```text
 A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
+```
+
+## ARTIFACT 030 · THE RECALL S7
+
+Status: draft · Instagram: Sun, Mar 7, 7:00 AM CT · Facebook: Sun, Mar 7, 7:00 AM CT · TikTok: Sun, Mar 7, 7:00 AM CT · X: Sun, Mar 7, 7:00 AM CT
+
+Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3 before scheduling. THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
+
+Covers: `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+THE RECALL · Season 7
+
+#Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers.png`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree.png`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark.png`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall.png`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie.png`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup.png`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den.png`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride.png`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine_tiktok_916.jpg`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers_tiktok_916.jpg`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree_tiktok_916.jpg`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark_tiktok_916.jpg`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall_tiktok_916.jpg`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie_tiktok_916.jpg`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup_tiktok_916.jpg`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den_tiktok_916.jpg`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride_tiktok_916.jpg`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: undefined · undefined
+
+- **TikTok:** Photo mode, no sound (the series sound carries the narrator), as S2.
+- **Instagram:** Optional: YNDCH's original audio from the RECALL S1 reel from the start, else none. Never a library track.
+- **Facebook:** None.
+
+### Alt text
+
+```text
+Slide 1: A famine came. Only the crows had food: figs from one tree in the middle of a wide river.,Slide 2: Anansi swore to share the figs. Each crow lent him a feather.,Slide 3: At the tree, Anansi claimed every fig for himself. The crows ate nothing.,Slide 4: At dark, the crows took back their feathers and flew home. Anansi jumped anyway.,Slide 5: Anansi fell into the river, right among the crocodiles.,Slide 6: To save his life, Anansi swore he was the crocodiles' long-lost relative.,Slide 7: The oldest crocodile made him drink mud soup to prove it. Anansi's pot had a hole in it.,Slide 8: They gave him shelter in their den. He swore to tell them his life story at dawn.,Slide 9: Before dawn, he begged a ride across. He jumped off and ran. Two promises, broken.,Slide 10: Every promise he broke is still waiting at the river. Who is still waiting on a promise you made?
+```
+
+## ARTIFACT 031 · THE RECALL S7 MOTION
+
+Status: draft · YouTube: Sun, Mar 14, 12:00 PM CT · Instagram: Sun, Mar 14, 12:00 PM CT · Facebook: Sun, Mar 14, 12:00 PM CT · TikTok: Sun, Mar 14, 12:00 PM CT · X: Sun, Mar 14, 12:00 PM CT
+
+Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3, the render on the Gemini review (rule 36), the YouTube cover on the NDCH-logo cover pass. Render: S7 v9 (72.6 s, 11.6 Mbps, -14.3 LUFS), release gate PASS on every check.
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### YouTube
+
+**Title**
+
+```text
+He Broke Every Promise He Made 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+The crows lent him their feathers. The crocodiles gave him shelter. He swore to both and kept his word to neither. Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7
+
+#NDCH #Stoicism #Integrity #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 7, in motion.
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+Sound on.
+
+He swore to the crows and to the crocodiles, and kept his word to neither. Every promise he broke is still waiting at the river.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7 #Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What promise are you still putting off? 💪
+```
+
+### Alt text
+
+```text
+An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them and escapes. A crocodile's eye waits at the river.
 ```

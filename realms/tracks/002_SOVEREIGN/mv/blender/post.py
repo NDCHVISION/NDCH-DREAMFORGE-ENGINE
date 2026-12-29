@@ -15,7 +15,7 @@ def lerpM(a,b):
     A=np.array(a['M']);B=np.array(b['M']); M=(A+B)/2; q,_=np.linalg.qr(M[:3,:3]); q=q*np.sign((q*M[:3,:3]).sum(0)); M[:3,:3]=q; return dict(n=a['n']+(b['n']-a['n'])//2,M=M.tolist(),lens=(a['lens']+b['lens'])/2,ex=(a['ex']+b['ex'])/2)
 def load(p):
     c,z=C.exr(p); return c[...,:3],np.clip(c[...,3],0,1),z
-BAD={'stair_follow':(47,100,102)}      # single frames where the coat swung across the lantern: rebuilt from their neighbours
+BAD={}      # single frames where the coat swung across the lantern: rebuilt from their neighbours
 def run(nm,n0=None,n1=None,out=None,still=None):
     sp=F.BY[nm]; d=f'{F.R}/fr/{nm}'; ext=sp['set'] in('ext','extk','ship'); step=sp.get('step',2); a0=int(round(sp['t']*24)); a1=int(round(sp['end']*24)); n0=n0 or a0; n1=n1 or a1; os.makedirs(F.R+'/clips',exist_ok=True); out=out or f'{F.R}/clips/{nm}.mp4'
     w=None if still else subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-c:v','libx264','-preset','medium','-crf','13','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)

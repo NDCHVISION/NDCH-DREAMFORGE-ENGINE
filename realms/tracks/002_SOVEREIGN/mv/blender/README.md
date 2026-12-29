@@ -3,7 +3,7 @@
 Replaces the three.js version, which did not pass Gemini on Dec 23 (average 5.3). 53 shots, 5:23, 1080x1920, 24 fps.
 Rendered with Cycles on two CPU cores in the cloud workspace, not on the owner's PC (its memory is too small).
 
-**State: finished and self-checked. Not reviewed by Gemini. Not released.** The owner got the upload file (about 10 Mbps, 394 MB) in chat on Dec 25. The 25 Mbps master (1 GB) is only in the cloud workspace that rendered it.
+**State: second version finished Dec 28 and self-checked. Not released.** The Dec 25 version did not pass Gemini (5.8 to 6.8 on 1:15 to the end); 33 shots were rendered again for the walk, the stairs, the keeper at the rail, the ship and the beams. Gemini has not seen the new version yet. Both upload files are in the owner's chat.
 
 | File | Does |
 | --- | --- |
@@ -13,6 +13,9 @@ Rendered with Cycles on two CPU cores in the cloud workspace, not on the owner's
 | `keeper.py` | the keeper: MPFB body, wool coat with a cloth sim, cap, boots, hand lantern |
 | `sets.py` | stair, desk, clockwork (`python3 sets.py stair\|desk\|gear`) |
 | `film.py` | the 53-shot list, cut to the lyrics; `prep`, `stills`, `render`, `list` |
+| `gait.py`, `gt.py` | walk and climb with pinned boots; `gt.py <shot>` measures foot slide and sole gap in a stripped scene |
+| `alive.py` | breath, weight shift, head turns, hands closed on the rail |
+| `beamfix.py` | softer light shafts, applied when a shot loads |
 | `comp.py`, `post.py` | haze, rain, bloom, AgX grade, grain; in-between frames (RIFE 4.9) |
 | `assemble.py` | the film with its transitions and the audio master from `run/master_audio.sh` |
 | `strip.py`, `qa.py` | consecutive-frame strips; flicker, freeze and brightness checks on the whole film |
@@ -37,3 +40,4 @@ The motion clips are Mixamo and are **not here** (they stay in the yt-freq chann
 - No blinking, no lip movement; his face is never held in close-up on purpose.
 - He is not the same model as in 001 and 003 (different coat, a knit cap).
 - Rendered at 720x1280 and finished at 1080x1920.
+- The ship has no bow wave or wake.

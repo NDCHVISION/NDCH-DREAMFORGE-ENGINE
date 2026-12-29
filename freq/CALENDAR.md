@@ -6,7 +6,7 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 
 **Trade-off of the faster pace:** FREQ was planned through Jan 11 instead of Feb 8, so the themed dates of the old weekly plan are gone (008 MY VOICE MATTERS is no longer on Martin Luther King Jr. Day, and 010 I LOVE THE SKIN I'M IN no longer opens Black History Month). The copy never named those dates, so nothing posted changes.
 
-**Moved Dec 22, 2026 (owner's yes):** 005 went out Tue Dec 22, and 006 and 007 missed their dates, so 006 to 011 each move back in order: Dec 28, Jan 4, 8, 11, 15 and 18. New Year's Day stays empty (changed Dec 27, 2026, owner's yes: 006 takes Fri Jan 1). An episode that isn't ready takes the next open slot rather than going out unpolished.
+**Moved Dec 22, 2026 (owner's yes):** 005 went out Tue Dec 22, and 006 and 007 missed their dates, so 006 to 011 each move back in order: Dec 28, Jan 4, 8, 11, 15 and 18. New Year's Day stays empty (changed Dec 27, 2026, owner's yes: 006 takes Fri Jan 1, 7:00 AM CT; ARTIFACT 014 STRUCK stays at 11:00 AM that day, a one-time exception to the one-upload-a-day rule in `docs/CADENCE_AND_TREND_RULES.md`, rule 4. If the owner would rather keep the rule, STRUCK moves to Wed Jan 20, 11:00 AM CT, the next day no post kit uses). An episode that isn't ready takes the next open slot rather than going out unpolished.
 
 **Every cut goes to YouTube (owner rule, Dec 8, 2026):** the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover, each in a slot no other YouTube post uses.
 

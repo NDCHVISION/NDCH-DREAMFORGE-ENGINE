@@ -47,7 +47,7 @@ Paga Crocodile Pond, Paga, Ghana (Upper East Region), where crocodiles and peopl
 
 ## Production status
 
-- **Dec 23, 2026:** ten textless masters `art/01..10_*.png` (grades and fixes in `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/019_THE_RECALL_S7_slide_NN_*.png` and `_tiktok_916.jpg`; VO request staged in `reel/vo_request.json` (ElevenLabs, waits on the owner's yes).
+- **Dec 23, 2026:** ten textless masters `art/01..10_*.png` (grades and fixes in `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/030_THE_RECALL_S7_slide_NN_*.png` and `_tiktok_916.jpg`; VO request staged in `reel/vo_request.json` (ElevenLabs, waits on the owner's yes).
 - Next: owner confirms this tale over the bible's; cover; VO; reel.
 
 ### Reel (Dec 23, 2026)

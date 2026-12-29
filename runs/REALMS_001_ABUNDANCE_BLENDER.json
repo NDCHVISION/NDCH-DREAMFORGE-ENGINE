@@ -1,0 +1,57 @@
+{
+  "slug": "REALMS_001_ABUNDANCE_BLENDER",
+  "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
+  "phase": "stills",
+  "updated": "2026-12-28T09:59:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Owner asked for it Dec 27: \"we should redo abundance as it would be phenomenal as well\"",
+      "proof": "chat, Dec 27, 9:02 PM CT"
+    },
+    {
+      "fact": "Gemini plan review (rule 42): round 1 6.5, round 2 8, round 3 8.8 (greenlight with trims); round 3 notes applied",
+      "proof": "reviews/REALMS_001_BLENDER/plan-concept-round-1.md to -3.md; realms/tracks/001_ABUNDANCE/mv/blender/PLAN.md"
+    },
+    {
+      "fact": "Cloud workspace has Blender 5.3.1 (pip bpy) and MPFB 2.0.18 with the mixamo rig; a keeper body (human.blend) builds; the 14 keeper_*.glb moves were staged from the PC",
+      "proof": "session of Dec 27"
+    },
+    {
+      "fact": "Owner said go on the build: \"Yes, go ahead.\"",
+      "proof": "chat, Dec 28, 1:39 AM CT"
+    },
+    {
+      "fact": "World, keeper and five look stills built. Lantern handle sits 0.0 m from his fist in the four frames where he holds it",
+      "proof": "realms/tracks/001_ABUNDANCE/mv/blender/ (chk.py) and look/"
+    },
+    {
+      "fact": "Gemini look rounds: 6.8, 5.8, 6.5. The 9 bar was not met; the round 3 blockers were worked on afterwards and not re-scored",
+      "proof": "reviews/REALMS_001_BLENDER/look-rounds-1-to-3.md"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "A whole valley turning to sunflowers overnight, the hall blooming on cue, ribs and seedlings rising on the beat",
+      "why": "Gemini rounds 1 to 3: beat magic undercuts \"by his own hands\"; he plants and builds everything on screen"
+    },
+    {
+      "idea": "Sending Gemini long prompts or follow-ups in the same chat",
+      "why": "Dec 27: replies hung for 10+ minutes; a fresh chat with a single prompt under about 4.6k characters answered in about a minute"
+    },
+    {
+      "idea": "Moving the lantern away from his coat by offsetting the lantern",
+      "why": "It left his fist. Swing the arm out instead (look.py swing) and check with chk.py"
+    }
+  ],
+  "next": [
+    "Owner decides on the look after round 3 (rule 42.3)",
+    "Then film.py for this world: 32 shots, hand contacts, physics trace",
+    "Render resumably, self-check, Gemini on the finished film (rule 36)",
+    "Advised release slot: Wed Jan 20, 7:00 AM CT"
+  ],
+  "unverified": [
+    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
+  ],
+  "actions": []
+}

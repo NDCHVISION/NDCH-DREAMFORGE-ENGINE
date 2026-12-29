@@ -2,7 +2,7 @@
 
 **Status (Dec 22, 2026): story going ahead, song in, shot times locked to the song.** Song: Suno `75396ca6`,
 `songs/i_wake_up_with_purpose_75396ca6_3m14.flac`, 3:14.4. Measured timing: `TIMING.md` (120 BPM, not the 119 first
-listed; one bar = 2.000 s = 48 frames at 24 fps). Release Mon Dec 28, 2026, 7:00 AM CT; render and QC due Sat Dec 26.
+listed; one bar = 2.000 s = 48 frames at 24 fps). Release Fri Jan 1, 2027, 7:00 AM CT (moved Dec 27 from Mon Dec 28); render and QC due Wed Dec 30.
 
 **Engine:** Blender (Cycles) for as much as the owner's PC can finish by Dec 26, decided by a speed test (about 14 s a
 frame covers both shapes in 36 h). Slower than that, Blender makes the hero shots (5, 9, 12) and the FREQ 005 engine

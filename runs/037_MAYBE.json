@@ -2,7 +2,7 @@
   "slug": "037_MAYBE",
   "goal": "Release 037 MAYBE (engine NDCH_043_MAYBE) polished: release gate, loop seam and Gemini pass, then post after 036 SOUNDING",
   "phase": "edit",
-  "updated": "2026-12-28T02:05:00.000Z",
+  "updated": "2026-12-28T03:00:20.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -52,6 +52,10 @@
     {
       "fact": "Render 23 showed a third ear on the stallion, 0:19.7 to 0:22.3; removed in version 24, release gate PASS",
       "proof": "reels/express/recuts/037_MAYBE; 037_MAYBE_ndch_reel_v24.mp4 in the owner's Downloads, not on the release yet"
+    },
+    {
+      "fact": "Version 24 rebuilt in a cloud session from render 23 with ear_fix.py and splice.py (same 65 frames, sha256 cfc7880d…, differs from the owner's Downloads copy only by encoder run); release gate PASS (hold 3.50 s, voice-gap 1.46 s, stall 1.1); my own 6 fps count of every animal and person shot found two ears and four legs on the stallion through 0:18 to 0:24 and no new anatomy fault; end card reads 037",
+      "proof": "cloud session 2026-12-28, contact sheets at 6 fps, frames 18.2/19.0/19.6/20.4/21.4 s at 540x960"
     }
   ],
   "rejected": [
@@ -85,9 +89,11 @@
     }
   ],
   "next": [
-    "Gemini on version 24 (037_MAYBE_ndch_reel_v24.mp4), then schedule that file, not NDCH_043_MAYBE_FINAL.mp4",
-    "Post after 036 SOUNDING; slots held: YouTube, Instagram, TikTok Fri Jan 8; LinkedIn Feb 2; Facebook Feb 11; X the same day as Instagram"
+    "Gemini on version 24: owner uploads 037_MAYBE_ndch_reel_v24.mp4 from Downloads to release express-NDCH_043_MAYBE, then Actions > Gemini review (release express-NDCH_043_MAYBE, asset 037_MAYBE_ndch_reel_v24.mp4, title 037 MAYBE, kind reel); or a local session with GEMINI_API_KEY runs npm run review:gemini",
+    "Schedule version 24, not NDCH_043_MAYBE_FINAL.mp4; slots held: YouTube, Instagram, TikTok Fri Jan 8; X the same day as Instagram; LinkedIn Feb 2; Facebook Feb 11"
   ],
-  "unverified": [],
+  "unverified": [
+    "Gemini on version 24: the Gemini app (nkrumah@ndchvision.com, Neon) errored twice on a 540x960 review copy, 2026-12-28 (chat 'Video Review Error'); no API key in the cloud session and uploads to the release are refused from it"
+  ],
   "actions": []
 }
