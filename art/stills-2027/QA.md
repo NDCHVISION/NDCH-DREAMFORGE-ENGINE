@@ -7,7 +7,7 @@ Scores out of 10. Blind = a reviewer agent that had not seen the brief (first lo
 | Still | Blind, round 2 | Gemini, first | Gemini, second | Changed after the last score | Still weak |
 | --- | --- | --- | --- | --- | --- |
 | THE FITTING | 7 / 9 | 6 | not rerun | nothing | trouser hem folds are stiff; the shears sit in shadow |
-| HIGH WATER | 5 / 8 | 5 | 5 | wave and boat a third larger, coat lit so it reads, tighter frame, trousers no longer poke through the coat | the hand is still a little stiff |
+| HIGH WATER | 5 / 8 | 5 | 5, then 5.5 after the recompose | nothing | the wave can read as sculpted; the bright doorway sits right behind the glass |
 | THE NIGHT PRESS | 7 / 8 | 7 | 6 | nothing | the roofs are plain; the printer is small, so his face does not read on a phone |
 
 - Between Gemini's two looks, HIGH WATER got a slimmer hand and THE NIGHT PRESS a printer who leans back into the pull. The scores did not go up.
