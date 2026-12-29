@@ -5,7 +5,7 @@
   "emoji": "🗼",
   "status": "draft",
   "cover": "assets/covers/REALMS_002_SOVEREIGN_lamp_horizontal.jpg",
-  "note": "Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. The four files are on his PC in REALMS_RELEASES/002_SOVEREIGN/UPLOAD_THIS_NEW; he picks them in YouTube Studio, then they get this copy. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).",
+  "note": "Dec 28, 2026, 11:26 PM CT, owner: \"we release them all, the old one first\". Older render goes out Wed Dec 30, 7:00 AM CT as REALMS 002; the new Blender film follows as REALMS 002 II (docs/NUMBERING.md): full Wed Jan 6, 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23. Titles, descriptions and covers changed to match on YouTube. The platforms copy below is the plain 002 copy; anywhere the new film is the second cut on that platform, it reads 002 II. Dec 28, 2026, 10:45 PM CT: the four new files are on YouTube with this copy, playlist, location and AI label, and are scheduled (dates in youtube_uploads). Still to do: lamp covers on all four, then Related video and the pinned comment once the full film is public. Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).",
   "alt_text": "A stone lighthouse on a dark headland at night over a moving violet sea. The lamp stays dark until the first chorus, then lights and its gold beam turns slowly over the water. The lyrics appear word by word, and the hook reads I am sovereign, I am steady. NDCH REALMS 002, SOVEREIGN.",
   "location": {
     "name": "Tower of Hercules",
@@ -50,40 +50,44 @@
   },
   "youtube_uploads": [
     {
+      "cut": "older render (full song, 9:16), out first as plain 002",
+      "when": "2026-12-30T07:00:00-06:00",
+      "state": "SCHEDULED on YouTube (NDCH), moved Dec 28 2026 from Jan 30, seen in the Studio list",
+      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4",
+      "url": "https://youtu.be/N0PiXpFIbBQ",
+      "cover": "assets/covers/REALMS_002_SOVEREIGN_photoreal_horizontal.jpg"
+    },
+    {
       "cut": "_vertical_youtube (full song, 9:16)",
       "when": "2027-01-06T07:00:00-06:00",
-      "state": "planned, not uploaded yet (Blender film of Dec 28)",
+      "state": "SCHEDULED on YouTube (NDCH) as 002 II (Blender film), cover on, seen in the Studio list Dec 28 2026",
       "file": "REALMS_002_I_AM_SOVEREIGN_NDCH_lighthouse_full.mp4",
-      "cover": "assets/covers/REALMS_002_SOVEREIGN_lamp_horizontal.jpg"
+      "cover": "assets/covers/REALMS_002_II_SOVEREIGN_lamp_horizontal.jpg",
+      "url": "https://youtu.be/kJSm0MFbpO4"
     },
     {
       "cut": "_short (9:16)",
       "when": "2027-01-06T12:00:00-06:00",
-      "state": "planned, not uploaded yet (Blender film of Dec 28)",
+      "state": "SCHEDULED on YouTube (NDCH) as 002 II (Blender film), cover on, seen in the Studio list Dec 28 2026",
       "file": "REALMS_002_I_AM_SOVEREIGN_NDCH_lighthouse_short.mp4",
-      "cover": "assets/covers/REALMS_002_SOVEREIGN_lamp_vertical.jpg"
+      "cover": "assets/covers/REALMS_002_II_SOVEREIGN_lamp_vertical.jpg",
+      "url": "https://youtube.com/shorts/_A4lPZ3zC1s"
     },
     {
       "cut": "_cut3m (9:16)",
       "when": "2027-01-16T07:00:00-06:00",
-      "state": "planned, not uploaded yet (Blender film of Dec 28)",
+      "state": "SCHEDULED on YouTube (NDCH) as 002 II (Blender film), cover on, seen in the Studio list Dec 28 2026",
       "file": "REALMS_002_I_AM_SOVEREIGN_NDCH_lighthouse_cut3m.mp4",
-      "cover": "assets/covers/REALMS_002_SOVEREIGN_lamp_vertical.jpg"
+      "cover": "assets/covers/REALMS_002_II_SOVEREIGN_lamp_vertical.jpg",
+      "url": "https://youtube.com/shorts/EL2PD9wqBTs"
     },
     {
       "cut": "_hook (9:16)",
       "when": "2027-01-23T07:00:00-06:00",
-      "state": "planned, not uploaded yet (Blender film of Dec 28)",
+      "state": "SCHEDULED on YouTube (NDCH) as 002 II (Blender film), cover on, seen in the Studio list Dec 28 2026",
       "file": "REALMS_002_I_AM_SOVEREIGN_NDCH_lighthouse_hook.mp4",
-      "cover": "assets/covers/REALMS_002_SOVEREIGN_lamp_vertical.jpg"
-    },
-    {
-      "cut": "002 II (older render, full song, 9:16)",
-      "when": "2027-01-30T07:00:00-06:00",
-      "state": "SCHEDULED on YouTube (NDCH) Dec 28 2026 as REALMS 002 II, seen in the Studio list",
-      "file": "REALMS_002_SOVEREIGN_photoreal_CoreReboot_L246.9-R254.8Hz_7.83Hz-theta_binaural_vertical_youtube.mp4",
-      "url": "https://youtu.be/N0PiXpFIbBQ",
-      "cover": "assets/covers/REALMS_002_II_SOVEREIGN_photoreal_horizontal.jpg"
+      "cover": "assets/covers/REALMS_002_II_SOVEREIGN_lamp_vertical.jpg",
+      "url": "https://youtube.com/shorts/6nZOjJ52-Ls"
     }
   ],
   "youtube_private": [
