@@ -1,0 +1,51 @@
+{
+  "posting": "032",
+  "title": "HUNGER WAITS MOTION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-09T11:00:00-06:00",
+    "instagram": "2027-01-09T11:00:00-06:00",
+    "tiktok": "2027-01-09T11:00:00-06:00",
+    "facebook": "2027-01-09T11:00:00-06:00",
+    "x": "2027-01-09T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg"
+  },
+  "note": "NOT SCHEDULED: waits on the owner. File: art/hunger-waits/reel/Hunger_Knows_How_to_Wait_NDCH_Moticlips_004_9x16_v2.mp4 (17.5 s; Gemini round 2: 9.3, SHIP). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact source: Voyageurs wolf-beaver ambush study (University of Minnesota, 748 unsuccessful ambush sites) and CBC Quirks and Quarks (waits of up to 30 hours).",
+  "alt_text": "A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.",
+  "location": {
+    "name": "Voyageurs National Park",
+    "why": "The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.",
+    "search": [
+      "Voyageurs National Park",
+      "International Falls, Minnesota",
+      "Rainy Lake"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Hunger Knows How to Wait 🐺 #philosophy #motivation",
+      "description": "Hunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\nResearchers in Minnesota recorded wolves waiting up to 30 hours to ambush a beaver. They documented 748 failed ambushes.\n\nNDCH MOTICLIPS 004 | HUNGER WAITS\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
+      "pinned_comment": "What have you kept doing without seeing results yet? 💪"
+    },
+    "instagram": {
+      "caption": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nHunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What have you kept doing without seeing results yet? 💪"
+    },
+    "tiktok": {
+      "caption": "Hunger Knows How to Wait. Sound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What have you kept doing without seeing results yet? 💪"
+    },
+    "facebook": {
+      "title": "HUNGER WAITS",
+      "description": "Hunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What have you kept doing without seeing results yet? 💪"
+    },
+    "x": {
+      "text": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nThey see the strike. Not the hours under snow. He misses. The wait begins again.\n\n#Stoicism #Discipline",
+      "first_reply": "What have you kept doing without seeing results yet? 💪"
+    }
+  }
+}

@@ -93,15 +93,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
-| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | X | ARTIFACT 009 · THE RECALL S2 | scheduled |
-| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
@@ -138,7 +133,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Tue, Jan 5, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | Facebook | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | TikTok | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
@@ -150,6 +144,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 6, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | X | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
@@ -161,6 +156,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 8, 1:00 PM CT | Instagram | 037 · MAYBE | draft |
 | Fri, Jan 8, 1:00 PM CT | X | 037 · MAYBE | draft |
 | Fri, Jan 8, 3:30 PM CT | TikTok | 037 · MAYBE | draft |
+| Sat, Jan 9, 11:00 AM CT | YouTube | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | Instagram | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | TikTok | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | Facebook | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | X | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
 | Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | TikTok | ARTIFACT 011 · THE RECALL S3 | draft |
@@ -182,6 +182,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Sat, Jan 16, 11:00 AM CT | YouTube | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Instagram | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | TikTok | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Facebook | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | X | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
@@ -190,6 +195,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
+| Tue, Jan 19, 7:00 AM CT | Instagram | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | Facebook | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | TikTok | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | X | ARTIFACT 033 · HUNGER WAITS | draft |
 | Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | scheduled |
 | Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | scheduled |
 | Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 019 · FIRST ONE | draft |
@@ -202,6 +211,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 25, 7:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | Facebook | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | X | ARTIFACT 025 · HAUL THE SUN | draft |
+| Tue, Jan 26, 7:00 AM CT | Instagram | ARTIFACT 035 · NO OTHER SIDE | draft |
+| Tue, Jan 26, 7:00 AM CT | Facebook | ARTIFACT 035 · NO OTHER SIDE | draft |
+| Tue, Jan 26, 7:00 AM CT | TikTok | ARTIFACT 035 · NO OTHER SIDE | draft |
+| Tue, Jan 26, 7:00 AM CT | X | ARTIFACT 035 · NO OTHER SIDE | draft |
 | Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | scheduled |
 | Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | scheduled |
 | Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 021 · OUT OF STEP | draft |
@@ -247,6 +260,15 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Mar 5, 11:00 AM CT | TikTok | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Facebook | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | X | ARTIFACT 024 · WHERE IT LANDED | draft |
+| Sun, Mar 7, 7:00 AM CT | Instagram | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | Facebook | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | TikTok | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | X | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 14, 11:00 AM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
 
 ### Series copy
 
@@ -2200,7 +2222,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn and Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -3470,7 +3492,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · X: Tue, Dec 22, 7:15 AM CT
 
-Note: Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
+Note: Update Dec 28, 2026 (owner, trend check): YouTube hook Short moved to Wed Dec 30, 12:00 PM CT (Dec 29 also had 029 AXIOM); cut3m moved to Sat Jan 9, 12:00 PM CT (Jan 5 also had 036 SOUNDING). Both 7+ days apart (rule 2), Related video unchanged. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
@@ -4719,7 +4741,7 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 Status: draft
 
-Note: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
+Note: Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. The four files are on his PC in REALMS_RELEASES/002_SOVEREIGN/UPLOAD_THIS_NEW; he picks them in YouTube Studio, then they get this copy. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -5162,10 +5184,10 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [STRUCK](#artifact-014--struck) | scheduled | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
-| ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
+| ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Wed, Jan 6, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | scheduled | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
-| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | scheduled | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | posted | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
 | ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Fri, Jan 22, 11:00 AM CT | Giant's Causeway |
 | ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Fri, Feb 12, 11:00 AM CT | Sacsayhuamán |
 | ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Jan 29, 11:00 AM CT | Griffith Observatory |
@@ -5177,6 +5199,12 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
 | ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | scheduled | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 030 | [THE RECALL S7](#artifact-030--the-recall-s7) | draft | Sun, Mar 7, 7:00 AM CT | Paga Crocodile Pond |
+| ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 12:00 PM CT | Paga Crocodile Pond |
+| ARTIFACT 032 | [HUNGER WAITS MOTION](#artifact-032--hunger-waits-motion) | draft | Sat, Jan 9, 11:00 AM CT | Voyageurs National Park |
+| ARTIFACT 033 | [HUNGER WAITS](#artifact-033--hunger-waits) | draft | Tue, Jan 19, 7:00 AM CT | Voyageurs National Park |
+| ARTIFACT 034 | [NO OTHER SIDE MOTION](#artifact-034--no-other-side-motion) | draft | Sat, Jan 16, 11:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 035 | [NO OTHER SIDE](#artifact-035--no-other-side) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -6430,9 +6458,9 @@ A bronze tuning fork stands on polished black marble inside rings of crimson vel
 
 ## ARTIFACT 015 · GOLD IN THE CRACKS
 
-Status: draft · Instagram: Tue, Jan 5, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
+Status: draft · Instagram: Wed, Jan 6, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+Note: Update Dec 28, 2026 (owner, trend check): Instagram moved to Wed Jan 6, 7:00 AM CT in the Meta planner (rule 4: Jan 5 also has the 036 SOUNDING reel on Instagram); Facebook stays Tue Jan 5, 7:00 AM. PARTLY SCHEDULED Dec 28, 2026: Instagram (@ndchvision) and Facebook, Tue Jan 5, 7:00 AM CT, five 4:5 slides, Kinkaku-ji tagged, both seen in Meta's scheduled list. TikTok is NOT scheduled: it needs @ndchvision signed in, and this browser is on another account. Caption and first comment: Astra 6.3, Dec 28, 2026, comment 9.6. Meta's composer has no AI switch: set the AI label in the Instagram app once live. Add the reel link in the Facebook first comment: https://youtube.com/shorts/0CBy4Sz5v2M. Older record: Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
 
 Covers: `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
 
@@ -6449,7 +6477,7 @@ Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt i
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6459,7 +6487,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### TikTok
@@ -6475,7 +6503,7 @@ The mask was one piece before it fell. It was never this strong. Watch it move o
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Facebook
@@ -6491,7 +6519,7 @@ GOLD IN THE CRACKS
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6501,7 +6529,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Carousel (in order)
@@ -6774,9 +6802,9 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 ## ARTIFACT 018 · GOLD IN THE CRACKS MOTION
 
-Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
+Status: posted · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). Still open: the TikTok first comment, which needs @ndchvision signed in. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
+Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). TikTok first comment posted and seen Dec 28, so every platform is done. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
@@ -8184,9 +8212,9 @@ An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle 
 
 Status: scheduled · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
 
-Note: Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. TikTok is still not booked (needs @ndchvision signed in). SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. NOT YET ON TIKTOK: Chrome is signed in to another account there; TikTok Studio needs the main NDCH account. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. YouTube also has a FREQ 005 Short that day. AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
+Note: Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. TikTok is still not booked (needs @ndchvision signed in). SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. NOT YET ON TIKTOK: Chrome is signed in to another account there; TikTok Studio needs the main NDCH account. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
 
-Covers: `assets/covers/023_AXIOM_vertical.png`
+Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
 
 Location tag: `Leaning Tower of Pisa` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -8308,4 +8336,760 @@ What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH
 
 ```text
 A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
+```
+
+## ARTIFACT 030 · THE RECALL S7
+
+Status: draft · Instagram: Sun, Mar 7, 7:00 AM CT · Facebook: Sun, Mar 7, 7:00 AM CT · TikTok: Sun, Mar 7, 7:00 AM CT · X: Sun, Mar 7, 7:00 AM CT
+
+Note: X SCHEDULED for Sun Mar 7, 2027, 7:00 AM CT (seen in X's scheduled list Dec 28, 2026; slides 02, 03, 08, 10; Made with AI on). Instagram and Facebook go in on Feb 6 and TikTok on Feb 25, when their windows open. Wording: Astra 6.3, Dec 28, 2026, 9.5 to 9.8 (first comment 8.7, now Astra's line). THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
+
+Covers: `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+THE RECALL · Season 7
+
+#Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers.png`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree.png`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark.png`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall.png`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie.png`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup.png`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den.png`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride.png`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine_tiktok_916.jpg`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers_tiktok_916.jpg`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree_tiktok_916.jpg`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark_tiktok_916.jpg`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall_tiktok_916.jpg`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie_tiktok_916.jpg`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup_tiktok_916.jpg`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den_tiktok_916.jpg`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride_tiktok_916.jpg`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: undefined · undefined
+
+- **TikTok:** Photo mode, no sound (the series sound carries the narrator), as S2.
+- **Instagram:** Optional: YNDCH's original audio from the RECALL S1 reel from the start, else none. Never a library track.
+- **Facebook:** None.
+
+### Alt text
+
+```text
+Slide 1: A famine came. Only the crows had food: figs from one tree in the middle of a wide river.,Slide 2: Anansi swore to share the figs. Each crow lent him a feather.,Slide 3: At the tree, Anansi claimed every fig for himself. The crows ate nothing.,Slide 4: At dark, the crows took back their feathers and flew home. Anansi jumped anyway.,Slide 5: Anansi fell into the river, right among the crocodiles.,Slide 6: To save his life, Anansi swore he was the crocodiles' long-lost relative.,Slide 7: The oldest crocodile made him drink mud soup to prove it. Anansi's pot had a hole in it.,Slide 8: They gave him shelter in their den. He swore to tell them his life story at dawn.,Slide 9: Before dawn, he begged a ride across. He jumped off and ran. Two promises, broken.,Slide 10: Every promise he broke is still waiting at the river. Who is still waiting on a promise you made?
+```
+
+## ARTIFACT 031 · THE RECALL S7 MOTION
+
+Status: draft · YouTube: Sun, Mar 14, 11:00 AM CT · Instagram: Sun, Mar 14, 11:00 AM CT · Facebook: Sun, Mar 14, 11:00 AM CT · TikTok: Sun, Mar 14, 11:00 AM CT · X: Sun, Mar 14, 11:00 AM CT
+
+Note: DRAFT (Dec 28, 2026): waits on the owner (Gemini rounds 5.5, 7.5, 8.2, bar 9.0, three-round cap reached; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v12 (72.6 s, 12.0 Mbps, -14.4 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### YouTube
+
+**Title**
+
+```text
+He Broke Every Promise He Made 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7
+
+#NDCH #Stoicism #Integrity #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 7
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+Sound on.
+
+He gave the crows his word. He gave the crocodiles his word. He kept neither promise.
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7 #Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Alt text
+
+```text
+An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them, then leaps off a crocodile's back and runs. A crocodile's eye waits at the river.
+```
+
+## ARTIFACT 032 · HUNGER WAITS MOTION
+
+Status: draft · YouTube: Sat, Jan 9, 11:00 AM CT · Instagram: Sat, Jan 9, 11:00 AM CT · TikTok: Sat, Jan 9, 11:00 AM CT · Facebook: Sat, Jan 9, 11:00 AM CT · X: Sat, Jan 9, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. File: art/hunger-waits/reel/Hunger_Knows_How_to_Wait_NDCH_Moticlips_004_9x16_v2.mp4 (17.5 s; Gemini round 2: 9.3, SHIP). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact source: Voyageurs wolf-beaver ambush study (University of Minnesota, 748 unsuccessful ambush sites) and CBC Quirks and Quarks (waits of up to 30 hours).
+
+Covers: `assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg`
+
+Location tag: `Voyageurs National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Voyageurs National Park` → `International Falls, Minnesota` → `Rainy Lake`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.
+
+### YouTube
+
+**Title**
+
+```text
+Hunger Knows How to Wait 🐺 #philosophy #motivation
+```
+
+**Description**
+
+```text
+Hunger Knows How to Wait.
+
+Sound on. The strike takes a second. The wait takes all night.
+
+Researchers in Minnesota recorded wolves waiting up to 30 hours to ambush a beaver. They documented 748 failed ambushes.
+
+NDCH MOTICLIPS 004 | HUNGER WAITS
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What have you kept doing without seeing results yet? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 004 | HUNGER WAITS 🐺
+
+Hunger Knows How to Wait.
+
+Sound on. The strike takes a second. The wait takes all night.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What have you kept doing without seeing results yet? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Hunger Knows How to Wait. Sound on. The strike takes a second. The wait takes all night.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What have you kept doing without seeing results yet? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HUNGER WAITS
+```
+
+**Description**
+
+```text
+Hunger Knows How to Wait.
+
+Sound on. The strike takes a second. The wait takes all night.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What have you kept doing without seeing results yet? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+MOTICLIPS 004 | HUNGER WAITS 🐺
+
+They see the strike. Not the hours under snow. He misses. The wait begins again.
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What have you kept doing without seeing results yet? 💪
+```
+
+### Alt text
+
+```text
+A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.
+```
+
+## ARTIFACT 033 · HUNGER WAITS
+
+Status: draft · Instagram: Tue, Jan 19, 7:00 AM CT · Facebook: Tue, Jan 19, 7:00 AM CT · TikTok: Tue, Jan 19, 7:00 AM CT · X: Tue, Jan 19, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 5 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg`
+
+Location tag: `Voyageurs National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Voyageurs National Park` → `International Falls, Minnesota` → `Rainy Lake`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.
+
+### Instagram
+
+**Caption**
+
+```text
+They see one second. They miss the whole night.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They see one second. They miss the whole night. Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HUNGER WAITS
+```
+
+**Description**
+
+```text
+They see one second. They miss the whole night.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+They see one second. They miss the whole night.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_mound_4x5.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_ear_4x5.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_aim_4x5.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_miss_4x5.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_wait_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_tiktok_916.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_mound_tiktok_916.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_ear_tiktok_916.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_aim_tiktok_916.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_miss_tiktok_916.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_wait_tiktok_916.jpg`
+
+### Sound: HUNGER WAITS (the reel's own sound)
+
+From: 032 HUNGER WAITS MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.
+```
+
+## ARTIFACT 034 · NO OTHER SIDE MOTION
+
+Status: draft · YouTube: Sat, Jan 16, 11:00 AM CT · Instagram: Sat, Jan 16, 11:00 AM CT · TikTok: Sat, Jan 16, 11:00 AM CT · Facebook: Sat, Jan 16, 11:00 AM CT · X: Sat, Jan 16, 11:00 AM CT
+
+Note: NOT SCHEDULED: the reel is still being made (art/no-other-side/). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg`
+
+Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Q'eswachaka` → `Queshuachaca` → `Puente Q'eswachaka, Cusco`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.
+
+### YouTube
+
+**Title**
+
+```text
+You Built Every Step You Took 🪵 #philosophy #motivation
+```
+
+**Description**
+
+```text
+You Built Every Step You Took.
+
+Sound on. There was no bridge. He built one beneath his feet.
+
+A man stands over a gorge full of mist, building the bridge beneath his feet.
+
+NDCH MOTICLIPS 005 | NO OTHER SIDE
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What did you have to figure out on your own? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 005 | NO OTHER SIDE 🪵
+
+You Built Every Step You Took.
+
+Sound on. There was no bridge. He built one beneath his feet.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you have to figure out on your own? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+You Built Every Step You Took. Sound on. There was no bridge. He built one beneath his feet.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you have to figure out on your own? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+NO OTHER SIDE
+```
+
+**Description**
+
+```text
+You Built Every Step You Took.
+
+Sound on. There was no bridge. He built one beneath his feet.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you have to figure out on your own? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+MOTICLIPS 005 | NO OTHER SIDE 🪵
+
+No way across. So he made one. Each board gave him somewhere to stand while he laid the next.
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What did you have to figure out on your own? 💪
+```
+
+### Alt text
+
+```text
+A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.
+```
+
+## ARTIFACT 035 · NO OTHER SIDE
+
+Status: draft · Instagram: Tue, Jan 26, 7:00 AM CT · Facebook: Tue, Jan 26, 7:00 AM CT · TikTok: Tue, Jan 26, 7:00 AM CT · X: Tue, Jan 26, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 4 and 5. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg`
+
+Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Q'eswachaka` → `Queshuachaca` → `Puente Q'eswachaka, Cusco`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.
+
+### Instagram
+
+**Caption**
+
+```text
+Two ropes. No bridge. He laid every board he stood on.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you start before you knew how to finish? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Two ropes. No bridge. He laid every board he stood on. Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you start before you knew how to finish? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+NO OTHER SIDE
+```
+
+**Description**
+
+```text
+Two ropes. No bridge. He laid every board he stood on.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you start before you knew how to finish? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Two ropes. No bridge. He laid every board he stood on.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What did you start before you knew how to finish? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg`
+2. `assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_4x5.jpg`
+3. `assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_4x5.jpg`
+4. `assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_4x5.jpg`
+5. `assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_tiktok_916.jpg`
+2. `assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_tiktok_916.jpg`
+3. `assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_tiktok_916.jpg`
+4. `assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_tiktok_916.jpg`
+5. `assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_tiktok_916.jpg`
+
+### Sound: NO OTHER SIDE (the reel's own sound)
+
+From: 034 NO OTHER SIDE MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.
 ```

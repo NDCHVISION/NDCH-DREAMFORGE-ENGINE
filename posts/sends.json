@@ -1,0 +1,37 @@
+{
+  "sends": [
+    {
+      "posting": "034",
+      "title": "ANECHOIC",
+      "send_on": "2026-12-28",
+      "note": "034 | ANECHOIC. Isolation isn't the absence of people. It's the presence of you. What's the hardest part of being alone with yourself? 💪",
+      "astra": "Astra 6.3, 2026-12-28, its rewrite of an 8.8 draft; approved by the owner",
+      "status": "sent",
+      "proof": "Dec 28, 2026: Instagram 28 of 28 (seen in the inbox). TikTok 79 of 82 (3 were no longer in the share list)."
+    },
+    {
+      "posting": "035",
+      "title": "BACKWASH",
+      "send_on": "2026-12-31",
+      "note": "035 | BACKWASH. A crowd needs agreement to feel real. Truth needs no one. When were you the only one who disagreed? 💪",
+      "astra": "Astra 6.3, 2026-12-28, 9.9",
+      "status": "planned"
+    },
+    {
+      "posting": "036",
+      "title": "SOUNDING",
+      "send_on": "2027-01-05",
+      "note": "036 | SOUNDING. The map draws itself behind the one who moves. What did you figure out by just starting? 💪",
+      "astra": "Astra 6.3, 2026-12-28, 9.9",
+      "status": "planned"
+    },
+    {
+      "posting": "037",
+      "title": "MAYBE",
+      "send_on": "2027-01-08",
+      "note": "037 | MAYBE. Don't name it yet. The story isn't done. What did you judge too soon? 💪",
+      "astra": "Astra 6.3, 2026-12-28, 9.9",
+      "status": "planned"
+    }
+  ]
+}
