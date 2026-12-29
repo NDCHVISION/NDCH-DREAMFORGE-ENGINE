@@ -162,6 +162,27 @@ def drape(RAW,CAPS,skirt,A0,cy):
         T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*dx+y*dy; tg=.07*np.tanh((-T_[:,0]*dy+y*dx)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
         k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014; w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
     return np.array(out,np.float32)
+def fitcap():
+    """the turned-up cuff sits on the skull: every point is cast onto cap and head, so no gap shows at any angle"""
+    from mathutils.bvhtree import BVHTree
+    cap=bpy.data.objects['cap']; cu=bpy.data.objects['cuff']; body=max((o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('K_skin')),key=lambda o:len(o.data.vertices)); T=[BVHTree.FromPolygons([v.co[:] for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons]) for o in(cap,body)]
+    cq=np.array([v.co for v in cap.data.vertices]); zl=np.percentile(cq[:,2],4); c0=np.array([0,(cq[:,1].min()+cq[:,1].max())/2]); sg=len(cu.data.vertices)//5; H=[-.030,-.018,.016,.040,.043]; Q=[.001,.0075,.0085,.0070,.001]; P_=np.zeros((sg,5)); Z=np.zeros((sg,5))
+    for j in range(sg):
+        a=-math.pi+2*math.pi*j/sg; d=Vector((math.cos(a),math.sin(a),0)); zb=zl+.022+.010*(.5-.5*math.sin(a))
+        for i in range(5):
+            z=zb+H[i]; rr=[]
+            for t in T:
+                h=t.ray_cast(Vector((d.x*.5,c0[1]+d.y*.5,z)),-d)
+                if h[0]: rr.append((h[0]-Vector((0,c0[1],z))).length)
+            P_[j,i]=max(rr) if rr else np.nan; Z[j,i]=z
+    for i in range(5):
+        v=P_[:,i]; v[np.isnan(v)]=np.nanmedian(v); k=np.exp(-(np.arange(-6,7)/2.6)**2); k/=k.sum(); P_[:,i]=np.maximum(sum(np.roll(v,o)*w for o,w in zip(range(-6,7),k)),v*.0+sum(np.roll(v,o)*w for o,w in zip(range(-6,7),k)))
+    P_[:,1:4]=np.maximum(P_[:,1:4],P_.max(1)[:,None]-.003)
+    for j in range(sg):
+        a=-math.pi+2*math.pi*j/sg
+        for i in range(5): r=P_[j,i]+Q[i]; cu.data.vertices[j*5+i].co=(r*math.cos(a),c0[1]+r*math.sin(a),Z[j,i])
+    cu.data.update()
+    if 'ss' not in cu.modifiers: m=cu.modifiers.new('ss','SUBSURF'); m.levels=1; m.render_levels=2
 def man(sim=True):
     bpy.ops.wm.open_mainfile(filepath=R+'/ghk.blend'); S=cast()
     for o in list(bpy.data.objects):
@@ -169,6 +190,7 @@ def man(sim=True):
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     sc=bpy.context.scene; sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=PRE+NF+3; rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; t=time.time(); animate(rig); print('anim',round(time.time()-t),flush=True)
     if not sim: return
+    fitcap()
     # cut the skirt fuller: a greatcoat falls from the belt, it does not follow the leg
     coat=bpy.data.objects['coat']; PI=coat.vertex_groups['PIN'].index; pw_={v.index:next((g.weight for g in v.groups if g.group==PI),1.) for v in coat.data.vertices}; zt=max(v.co.z for v in coat.data.vertices if pw_[v.index]<.99); cy=np.mean([v.co.y for v in coat.data.vertices if pw_[v.index]<.99])
     for v in coat.data.vertices:

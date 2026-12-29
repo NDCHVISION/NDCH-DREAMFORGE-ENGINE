@@ -82,9 +82,10 @@ def leaf(sy,wood,iron,glass,brass):
                 for b in range(n-1): f.append((b0+a*n+b,b0+(a+1)*n+b,b0+(a+1)*n+b+1,b0+a*n+b+1)); uv+=[(a/(n-1),b/(n-1)),((a+1)/(n-1),b/(n-1)),((a+1)/(n-1),(b+1)/(n-1)),(a/(n-1),(b+1)/(n-1))]
     g=E.me('panes',v,f,glass,True,c); g.parent=e; ul=g.data.uv_layers.new(name='UVMap'); ul.data.foreach_set('uv',np.array(uv,np.float32).ravel())
     P=lambda *a,**k:(lambda o:setattr(o,'parent',e) or o)(E.box(*a,c,**k))
-    for z in(.42,1.62,2.86):                                         # strap hinges
-        P('hinge',(.010,.46,.050),(-.033,s*.23,z),iron,bev=.004); P('hinge',(.010,.46,.050),(.033,s*.23,z),iron,bev=.004); q=E.tube('knuck',[(0.,-s*.012,z-.055),(0.,-s*.012,z+.055)],.016,iron,c); q.parent=e
-        for y in(.08,.22,.38): q=E.lathe('riv',[(.0001,.007),(.008,.005),(.011,0)],12,iron,c); q.parent=e; q.location=(-.038,s*y,z); q.rotation_euler=(0,-math.pi/2,0)
+    for z in(.42,1.62,2.86):                                         # strap hinges; above the lock rail they stay on the stile, never over glass
+        sl=.46 if z<.9 else .105
+        P('hinge',(.010,sl,.050),(-.033,s*sl/2,z),iron,bev=.004); P('hinge',(.010,sl,.050),(.033,s*sl/2,z),iron,bev=.004); q=E.tube('knuck',[(0.,-s*.012,z-.055),(0.,-s*.012,z+.055)],.016,iron,c); q.parent=e
+        for y in((.08,.22,.38) if z<.9 else(.035,.075)): q=E.lathe('riv',[(.0001,.007),(.008,.005),(.011,0)],12,iron,c); q.parent=e; q.location=(-.038,s*y,z); q.rotation_euler=(0,-math.pi/2,0)
     for x in(-1,1):                                                 # push plate and pull
         P('plate',(.005,.075,.36),(x*.031,s*(w-.058),1.20),brass,bev=.002); q=E.tube('pull',[(x*.033,s*(w-.058),1.08),(x*.075,s*(w-.058),1.09),(x*.080,s*(w-.058),1.12),(x*.080,s*(w-.058),1.30),(x*.075,s*(w-.058),1.33),(x*.033,s*(w-.058),1.34)],.010,brass,c); q.parent=e
         P('kick',(.004,w-.16,.19),(x*.031,s*w/2,.135),iron,bev=.001)
