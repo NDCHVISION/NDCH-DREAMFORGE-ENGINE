@@ -98,7 +98,7 @@
   ],
   "next": [
     "Dec 30, 7:01 AM CT: pin the comment on the older film. Jan 6: pin it on the new film and set it as Related video on its three cuts",
-    "Instagram, TikTok, Facebook and X for REALMS 002 are not scheduled",
+    "Jan 6, 7:16 AM CT: first comments on Facebook, TikTok and X; Jan 7, 7:16 AM CT on Instagram (copy in posts/realms/002_SOVEREIGN.json, plus the full film link)",
     "003 cannot share Jan 6; pick its date, check it for the see-through wall fault and run Gemini first"
   ],
   "unverified": [
@@ -161,6 +161,34 @@
       "ref": "https://youtube.com/shorts/6nZOjJ52-Ls",
       "by": "Claude",
       "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "facebook:post",
+      "state": "confirmed",
+      "ref": "Meta scheduled list, Jan 6 2027",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "instagram:post",
+      "state": "confirmed",
+      "ref": "Meta scheduled list, Jan 7 2027",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "tiktok:post",
+      "state": "confirmed",
+      "ref": "TikTok Studio list, Jan 6 2027 7:15 AM",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "x:post",
+      "state": "confirmed",
+      "ref": "X scheduled post 2137791161402040320, Jan 6 2027 7:15 AM",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
     }
   ]
 }

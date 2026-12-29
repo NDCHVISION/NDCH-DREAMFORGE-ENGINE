@@ -16,7 +16,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { REALMS_DIR, findPost, label, loadPosts } from '../lib/post-kit.ts';
-import { MANUAL, checkCovers, checkPost, checkVideo, diffWords, renderReport, words, type Check } from '../lib/freq-qc.ts';
+import { MANUAL, checkCovers, checkPost, checkVideo, diffWords, mixBaseHz, renderReport, words, type Check } from '../lib/freq-qc.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -100,7 +100,7 @@ function checkLyrics(): Check[] {
 // The base the track's binaural layer was actually locked to, from its mix report (e.g. "D4 (293.665 Hz)").
 // Named as the track's mix step writes it: protocol lower-cased with spaces and punctuation dropped ("Core Reboot" → corereboot).
 const binReport = join('realms', 'tracks', name, `binaural_${(post.binaural?.protocol ?? '').toLowerCase().replace(/[^a-z0-9]/g, '')}.report.json`);
-const mixedBaseHz = existsSync(binReport) ? Number(/\(([\d.]+) Hz\)/.exec(JSON.parse(readFileSync(binReport, 'utf8')).key?.locked_to ?? '')?.[1]) || undefined : undefined;
+const mixedBaseHz = existsSync(binReport) ? mixBaseHz(JSON.parse(readFileSync(binReport, 'utf8'))) : undefined;
 
 const checks: Check[] = [...checkPost(post), ...checkCovers(post), ...checkLyrics()];
 const ROLES = ['youtube', 'vertical', 'cut3m', 'hook', 'short'] as const;

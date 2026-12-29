@@ -106,6 +106,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 29, 11:00 AM CT | TikTok | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | Facebook | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Tue, Dec 29, 11:00 AM CT | X | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
@@ -145,6 +146,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
+| Wed, Jan 6, 7:15 AM CT | Facebook | REALMS 002 · SOVEREIGN | scheduled |
+| Wed, Jan 6, 7:15 AM CT | TikTok | REALMS 002 · SOVEREIGN | scheduled |
+| Wed, Jan 6, 7:15 AM CT | X | REALMS 002 · SOVEREIGN | scheduled |
+| Thu, Jan 7, 7:15 AM CT | Instagram | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | X | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
@@ -4431,7 +4436,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Jan 13, 7:00 AM CT | Fastnet Lighthouse |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | scheduled | Wed, Dec 30, 7:00 AM CT | Tower of Hercules |
 | REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Jan 6, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
@@ -4739,9 +4744,9 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft
+Status: scheduled · YouTube: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Jan 6, 7:15 AM CT · TikTok: Wed, Jan 6, 7:15 AM CT · X: Wed, Jan 6, 7:15 AM CT · Instagram: Thu, Jan 7, 7:15 AM CT
 
-Note: Dec 28, 2026, 11:26 PM CT, owner: "we release them all, the old one first". Older render goes out Wed Dec 30, 7:00 AM CT as REALMS 002; the new Blender film follows as REALMS 002 II (docs/NUMBERING.md): full Wed Jan 6, 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23. Titles, descriptions and covers changed to match on YouTube. The platforms copy below is the plain 002 copy; anywhere the new film is the second cut on that platform, it reads 002 II. Dec 28, 2026, 10:45 PM CT: the four new files are on YouTube with this copy, playlist, location and AI label, and are scheduled (dates in youtube_uploads). Still to do: lamp covers on all four, then Related video and the pinned comment once the full film is public. Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
+Note: Dec 29, 2026, 12:15 AM CT: the new film's Short (56 s, lamp vertical cover) is SCHEDULED on Facebook, TikTok (@ndchvision) and X (@ndch_vision) for Wed Jan 6, 7:15 AM CT, and on Instagram (@ndchvision) for Thu Jan 7, 7:15 AM CT (GOLD IN THE CRACKS holds Jan 6 there, rule 4). All four seen in each platform's scheduled list or confirmation. Do not schedule them again. It is the only 002 cut on those platforms, so it reads plain 002 there. AI label on for TikTok and X; Meta's composer had no AI switch. Tower of Hercules tagged except on X (not available). TikTok's caption as booked also carries the line 'The full song is on YouTube: REALMS 002 | SOVEREIGN.' before the hashtags. First comments with the YouTube link go up by hand at go-live. Dec 28, 2026, 11:26 PM CT, owner: "we release them all, the old one first". Older render goes out Wed Dec 30, 7:00 AM CT as REALMS 002; the new Blender film follows as REALMS 002 II (docs/NUMBERING.md): full Wed Jan 6, 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23. Titles, descriptions and covers changed to match on YouTube. The platforms copy below is the plain 002 copy; anywhere the new film is the second cut on that platform, it reads 002 II. Dec 28, 2026, 10:45 PM CT: the four new files are on YouTube with this copy, playlist, location and AI label, and are scheduled (dates in youtube_uploads). Still to do: lamp covers on all four, then Related video and the pinned comment once the full film is public. Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -4795,6 +4800,8 @@ I decide where my light will turn.
 
 The sea moves. The tower stays. 💪
 
+The full song is on YouTube: REALMS 002 | SOVEREIGN.
+
 NDCH REALMS · 002 · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4840,6 +4847,8 @@ I am sovereign, I am steady. I decide where my light will turn.
 
 A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
 
+Full song: REALMS 002 | SOVEREIGN https://youtu.be/kJSm0MFbpO4
+
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
@@ -4851,6 +4860,37 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 Where are you placing your mind today? Say it here. 💪
+```
+
+### X
+
+**Post text**
+
+```text
+REALMS 002 | SOVEREIGN 🎧
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+The sea moves. The tower stays.
+
+The full song is on YouTube: REALMS 002 | SOVEREIGN.
+
+#NDCHRealms #IAmSovereign
+```
+
+**Video**
+
+```text
+short (0:56)
+```
+
+**First reply**
+
+```text
+Where are you placing your mind today? 💪
+
+Watch on YouTube: https://youtu.be/kJSm0MFbpO4
 ```
 
 ### Hook reel (Instagram, TikTok, Facebook)
@@ -8212,7 +8252,7 @@ An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle 
 
 Status: scheduled · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
 
-Note: Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. TikTok is still not booked (needs @ndchvision signed in). SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. NOT YET ON TIKTOK: Chrome is signed in to another account there; TikTok Studio needs the main NDCH account. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
+Note: SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. Facebook, YouTube and X were not checked in this pass. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
 
 Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
 

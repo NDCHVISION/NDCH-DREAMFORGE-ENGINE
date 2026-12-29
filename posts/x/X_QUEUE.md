@@ -16,7 +16,7 @@ New releases go on X the same day as Instagram and take that day's slot; the bac
 
 All 10 backlog rows scheduled on X on Dec 23, 2026 (native video, Made with AI on, 11:00 AM CT), re-slotted after Dec 20 to 23 passed unscheduled and around the new releases already booked (Dec 26 MOTICLIPS 002, Jan 1, Jan 2 MOTICLIPS 003). X now has one post a day, Dec 24 to Jan 5. Source files: Downloads\NDCH_X_UPLOADS on the owner's PC. First replies (link plus question, below) still go up by hand within a minute of each post going live.
 
-How the upload was done (Chrome's file tool caps a single upload at 3.8 MB): split the MP4 into 3.7 MB parts, feed them into a hidden file input added to the x.com composer page, rebuild the file in the page, check its SHA-256 against the original, and hand it to the composer's own file input.
+How the upload was done (Chrome's file tool caps a single upload at 3.8 MB): split the MP4 into 3.7 MB parts, feed them into a hidden file input added to the x.com composer page, rebuild the file in the page, check its SHA-256 against the original, and hand it to the composer's own file input. Dec 28, 2026: the same method worked in Meta Business Suite and TikTok Studio (Meta makes its input only when Add video is pressed, so catch it there and set the file in the same moment). On X, press Schedule once the video reads Ready, then leave the page alone until it says "Your post will be sent on": leaving early dropped the post.
 
 | # | When (CT) | Post | Source video | Status |
 | --- | --- | --- | --- | --- |
