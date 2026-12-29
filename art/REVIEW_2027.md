@@ -2,6 +2,8 @@
 
 Status of all thirteen: **draft, not posted, not scheduled, not approved by the owner.** The house target is a 9. None of these reach it.
 
+All ten finals were finished and measured on Dec 29: 1080 x 1920, 30 fps, 900 frames. Files are with the owner, not in this public repo.
+
 Films were watched by a reviewer agent that had not seen the brief ("blind") and by Gemini Neon on Dec 28 and 29. Gemini's numbers are its overall mark out of 10, first look to last. "Since then" is what changed after its last look, so that change has no score.
 
 | Film | Gemini, overall | Best part of its last mark | Since then | Still weak |
