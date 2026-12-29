@@ -1,5 +1,5 @@
 {
-  "note": "MOTICLIPS 004 v4: the two strikes. Prompts shown to the owner Dec 28, 2026; nothing generated until he says go. Free lane Wan 2.2, 2 takes each.",
+  "note": "MOTICLIPS 004 v4: the two strikes. Prompts shown to the owner Dec 28, 2026; nothing generated until he says go. Free lane Wan 2.2, 2 takes each. Final wording from the Gemini plan check, Dec 28 (one movement per clip); owner said yes.",
   "negative": "camera movement, warping, morphing, extra legs, extra paws, extra ears, extra eyes, two wolves, two hares, contact, bite, blood, cartoon, text, watermark, blurry, low quality",
   "clips": [
     {
@@ -7,14 +7,14 @@
       "image": "art/hunger-waits/ai/hw_s1_miss_916.png",
       "takes": 2,
       "used_in": "shot 1",
-      "prompt": "Locked-off camera, fast action at real speed. The wolf's jaws snap shut on empty air as the white hare kicks away hard to the left and leaves the frame; the wolf's front paws crash down into deep powder, his head drops with the landing, a wall of fine snow bursts up around his shoulders and streams past; moonlit night. The two animals never touch. Photoreal wildlife film."
+      "prompt": "A large gray wolf lunging forward in deep snow as its jaws snap shut just past a white hare bounding hard to the left out of frame; heavy front paws slam into the snowbank, sending a dense spray of fine powder upward and outward across the frame while the wolf's head dips with the landing. Moonlit night, real speed, photoreal wildlife film, locked camera."
     },
     {
       "name": "hw_s2_lands",
       "image": "art/hunger-waits/ai/hw_s2_lands_916.png",
       "takes": 2,
       "used_in": "shot 7",
-      "prompt": "Locked-off camera. The wolf is already in the air and comes straight at the lens in one continuous leap, growing larger, eyes fixed on the camera, both front paws reaching past the frame edges, fur pushed back by speed, fine snow streaming outward from him, until his dark chest fills the whole frame. No snarl. Real speed, photoreal wildlife film."
+      "prompt": "A gray wolf mid-leap charging straight toward the camera with calm, focused eyes and no snarl, front paws extended forward as fine snow streaks past the edges of the frame, growing larger until the dark fur of its chest fills the shot. Moonlit night, real speed, photoreal wildlife film, locked camera."
     }
   ]
 }
