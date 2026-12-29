@@ -1,205 +1,84 @@
 {
- "cap": 6000,
- "list": true,
+ "cap": 3000,
  "lines": [
   {
-   "name": "brian_a1",
-   "voice": "nPczCjzI2devNBz1zQrb",
-   "text": "[straining, out of breath] Twelve... trucks.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "brian_a2",
-   "voice": "nPczCjzI2devNBz1zQrb",
-   "text": "[exhales] [quietly, to himself] One of me.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "brian_a3",
-   "voice": "nPczCjzI2devNBz1zQrb",
-   "text": "[dry, faintly amused] I've done worse math.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "brian_c1",
-   "voice": "nPczCjzI2devNBz1zQrb",
-   "text": "[short exhale] Next one.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "bill_a1",
-   "voice": "pqHfZKP75CvOlQylNhV4",
-   "text": "[straining, out of breath] Twelve... trucks.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "bill_a2",
-   "voice": "pqHfZKP75CvOlQylNhV4",
-   "text": "[exhales] [quietly, to himself] One of me.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "bill_a3",
-   "voice": "pqHfZKP75CvOlQylNhV4",
-   "text": "[dry, faintly amused] I've done worse math.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "bill_c1",
-   "voice": "pqHfZKP75CvOlQylNhV4",
-   "text": "[short exhale] Next one.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "callum_a1",
-   "voice": "N2lVS1w4EtoT3dr4eOWO",
-   "text": "[straining, out of breath] Twelve... trucks.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "callum_a2",
-   "voice": "N2lVS1w4EtoT3dr4eOWO",
-   "text": "[exhales] [quietly, to himself] One of me.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "callum_a3",
-   "voice": "N2lVS1w4EtoT3dr4eOWO",
-   "text": "[dry, faintly amused] I've done worse math.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "callum_c1",
-   "voice": "N2lVS1w4EtoT3dr4eOWO",
-   "text": "[short exhale] Next one.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "adam_a1",
-   "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[straining, out of breath] Twelve... trucks.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "adam_a2",
-   "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[exhales] [quietly, to himself] One of me.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "adam_a3",
-   "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[dry, faintly amused] I've done worse math.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "adam_c1",
-   "voice": "pNInz6obpgDQGcFmaJgB",
-   "text": "[short exhale] Next one.",
-   "settings": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.4
-   }
-  },
-  {
-   "name": "legacy_a1",
+   "name": "a1_1",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[straining, out of breath] Twelve... trucks.",
+   "text": "[grunting with effort] Twelve trucks.",
    "settings": {
-    "stability": 0.35,
+    "stability": 0.4,
     "similarity_boost": 0.8,
-    "style": 0.4
+    "style": 0.35
    }
   },
   {
-   "name": "legacy_a2",
+   "name": "a1_2",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[exhales] [quietly, to himself] One of me.",
+   "text": "[straining, pushing something heavy] Twelve... trucks. [grunt]",
    "settings": {
-    "stability": 0.35,
+    "stability": 0.4,
     "similarity_boost": 0.8,
-    "style": 0.4
+    "style": 0.35
    }
   },
   {
-   "name": "legacy_a3",
+   "name": "a1_3",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[dry, faintly amused] I've done worse math.",
+   "text": "[through gritted teeth, strained] Twelve trucks.",
    "settings": {
-    "stability": 0.35,
+    "stability": 0.4,
     "similarity_boost": 0.8,
-    "style": 0.4
+    "style": 0.35
    }
   },
   {
-   "name": "legacy_c1",
+   "name": "c1_1",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[short exhale] Next one.",
+   "text": "Next one.",
    "settings": {
-    "stability": 0.35,
+    "stability": 0.4,
     "similarity_boost": 0.8,
-    "style": 0.4
+    "style": 0.35
+   }
+  },
+  {
+   "name": "c1_2",
+   "voice": "C9Uh5MFptuXa176UlaXE",
+   "text": "[crisp, dry] Next one.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "name": "c1_3",
+   "voice": "C9Uh5MFptuXa176UlaXE",
+   "text": "[low, ready] Next one.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "name": "a3_1",
+   "voice": "C9Uh5MFptuXa176UlaXE",
+   "text": "[deadpan, faintly amused] I've done worse math.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "name": "g1",
+   "voice": "C9Uh5MFptuXa176UlaXE",
+   "text": "[one heavy grunt of effort, shoving a heavy load] Hhngh!",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35
    }
   }
  ]
