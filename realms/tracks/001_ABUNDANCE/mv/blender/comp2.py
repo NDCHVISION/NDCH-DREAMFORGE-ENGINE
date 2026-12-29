@@ -34,11 +34,13 @@ def shafts(x,z,m,k):
     sx=(-c[0]/c[2])*m['lens']/36*H+W/2; sy=H/2-(-c[1]/c[2])*m['lens']/36*H; h,w=H//3,W//3; sx/=3; sy/=3
     b=cv2.resize(np.where((z>5e3)[...,None],np.minimum(x,6.),0),(w,h),interpolation=cv2.INTER_AREA); Y,X=np.mgrid[0:h,0:w].astype(np.float32); r=np.hypot(X-sx,Y-sy)/h; b=b*np.exp(-(r/.34)**2)[...,None]; a=np.zeros_like(b); n=70
     for i in range(n): q=1-.92*i/n; a+=cv2.remap(b,sx+(X-sx)*q,sy+(Y-sy)*q,cv2.INTER_LINEAR)*(.965**i)
-    a/=n*.34; return x+cv2.resize(cv2.GaussianBlur(a,(0,0),1.2),(W,H),interpolation=cv2.INTER_CUBIC).clip(0)*k*.55
+    a/=n*.34; return x+cv2.resize(cv2.GaussianBlur(a,(0,0),1.2),(W,H),interpolation=cv2.INTER_CUBIC).clip(0)*k*.55*np.array(m.get('raytint',(1,1,1)),np.float32)
 def finish(x,z,m,W=1080,H=1920,grain=1.):
     t=m['n']/24.; h0,w0=x.shape[:2]; d=rays(m['M'],m['lens'],w0,h0)
     if m.get('haze'):
         e=np.stack([d[...,0],d[...,1],np.full((h0,w0),.05,np.float32)],-1); hz=np.minimum(cv2.GaussianBlur(skyat(m['sky'],e/np.linalg.norm(e,axis=-1,keepdims=True),m['rot']),(0,0),w0/18),1.2); f=(1-np.exp(-np.clip(z,0,3000)/m['haze']*(.35 if not m.get('rain') else 1.)))*.93; f[z>1e4]=0; f=cv2.GaussianBlur(f.astype(np.float32),(0,0),.7); x=x*(1-f[...,None])+hz*f[...,None]
+    if m.get('fog'):      # low mist: density falls with height above z0 (analytic along each ray)
+        z0,hs,dn=m['fog']; cz=m['M'][2][3]; q=np.clip(z,0,2500.); dz=d[...,2]*q; r_=np.where(np.abs(dz)>1e-3,(1-np.exp(-np.clip(dz/hs,-30,30)))/np.where(np.abs(dz)>1e-3,dz/hs,1),1.); od=dn*np.exp(-(cz-z0)/hs)*q*r_; fg=(1-np.exp(-np.clip(od,0,8)))*.82; fg[z>1e4]*=.35; fg=cv2.GaussianBlur(fg.astype(np.float32),(0,0),.7); x=x*(1-fg[...,None])+hz*np.array([.80,.92,1.06],np.float32)*fg[...,None]
     if m.get('rays'): x=shafts(x,z,m,m['rays'])
     if h0!=H: l=np.log1p(np.maximum(x,0)*40); x=np.expm1(np.maximum(cv2.resize(l,(W,H),interpolation=cv2.INTER_LANCZOS4 if H>h0 else cv2.INTER_AREA),0))/40
     if m.get('rain'): lum=cv2.GaussianBlur(x.mean(2),(0,0),W/14); x=x+(rain(H,W,t,m['rain'])*(.002+lum*.85))[...,None]*np.array([1.05,1.,.95],np.float32)

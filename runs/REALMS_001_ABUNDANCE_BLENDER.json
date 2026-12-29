@@ -1,8 +1,8 @@
 {
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
-  "phase": "stills",
-  "updated": "2026-12-28T09:59:00.000Z",
+  "phase": "clips",
+  "updated": "2026-12-29T04:29:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -28,6 +28,14 @@
     {
       "fact": "Gemini look rounds: 6.8, 5.8, 6.5. The 9 bar was not met; the round 3 blockers were worked on afterwards and not re-scored",
       "proof": "reviews/REALMS_001_BLENDER/look-rounds-1-to-3.md"
+    },
+    {
+      "fact": "Owner approved the look and the door shot, and set the bar: better than 002, highest fidelity and detail",
+      "proof": "chat, Dec 28, 7:32 PM CT"
+    },
+    {
+      "fact": "Door shot (3:35.6 to 3:44.0) animated: planted boots slide 0.0 mm, soles within 0.1 mm of the stone, palm on the door plate 0.0 mm until it lets go, doors never closer than 47 cm to him, 0 coat and boot contacts in 101 frames checked",
+      "proof": "door.py man, Dec 28"
     }
   ],
   "rejected": [
@@ -42,13 +50,24 @@
     {
       "idea": "Moving the lantern away from his coat by offsetting the lantern",
       "why": "It left his fist. Swing the arm out instead (look.py swing) and check with chk.py"
+    },
+    {
+      "idea": "Letting the cloth solver collide the coat with his legs",
+      "why": "It popped up to 36 cm in a frame. Simulate weight and wind only, then drape() keeps the skirt outside the legs"
+    },
+    {
+      "idea": "Cloth patterns in object space on a moving man",
+      "why": "They swim across him. Pin them to the rest shape (up.coat)"
+    },
+    {
+      "idea": "Posing him inside the full set",
+      "why": "Over 9 minutes against 100 s alone; door.py man, then stage"
     }
   ],
   "next": [
-    "Owner decides on the look after round 3 (rule 42.3)",
-    "Then film.py for this world: 32 shots, hand contacts, physics trace",
-    "Render resumably, self-check, Gemini on the finished film (rule 36)",
-    "Advised release slot: Wed Jan 20, 7:00 AM CT"
+    "Finish the 1080p render of the door shot (render_door.sh, 202 frames, every frame real)",
+    "Check strips, flicker and physics, then Gemini on the clip (rule 36)",
+    "Owner watches the shot, then the other 31 shots on the same tools"
   ],
   "unverified": [
     "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"

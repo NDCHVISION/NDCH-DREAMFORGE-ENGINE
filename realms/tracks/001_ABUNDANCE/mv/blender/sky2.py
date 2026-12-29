@@ -1,6 +1,6 @@
 import cv2,numpy as np,OpenEXR,glob
 def rd(n):
-    c=OpenEXR.File(f'a/h/{n}.exr').channels(); k=list(c)[0]; 
+    c=OpenEXR.File(f'a/h/{n}.exr').channels(); k=list(c)[0];
     if 'RGB' in c: return c['RGB'].pixels.astype(np.float32)
     if 'RGBA' in c: return c['RGBA'].pixels[...,:3].astype(np.float32)
     return np.stack([c[q].pixels for q in 'RGB'],-1).astype(np.float32)
