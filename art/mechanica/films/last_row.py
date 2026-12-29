@@ -7,6 +7,7 @@ from clock import *
 import ll
 RP=.82; SX=.58; STG=.40; DY_=9.6; DX=0.; SEAT=.45; DH=.80   # rows, places, stage, drum, seat, drum skin above the boards
 SHOTS=[('rise',0,112),('side',112,214),('hang',214,304),('pov',304,520),('her',520,636),('side2',636,740),('sit',740,900)]
+LOOPX=6
 CAPS=[(['She stood up','to *see.*'],4,46,{'y':470}),(['So did','*everybody.*'],54,108,{'y':470}),(['Same show.','*Better* seat.'],450,517,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
 HITS=[14,34,44,54,74,94,104,114,134,154,164,174,194,214,224,234,254,274,284,294,314,334,344,354,374,394,404,414,434,444,454,464,474,494,504,514,534,554,564,574,594,614,624,634,644,654,664]
@@ -79,13 +80,13 @@ def g_down(b,t):
 def BI_(n):
     from figure import BI
     return BI[n]
-def g_hang(b,kick=0.,look=0.):
+def g_hang(b,kick=0.,look=0.,arr=0.):
     """on her back across the seat, knees over the back rest, head off the front edge: the room is the right way up again"""
     from figure import eul,rot
-    b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.150,SEAT+.085])-hip
-    b.set(spine05=(-2,0,0),spine03=(-6,0,0),spine02=(-10,0,0),spine01=(-12,0,0),neck01=(-26,0,0),neck02=(-20,0,2),head=(-30,0,3+look)); b.fk()
+    b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.150+.03*arr,SEAT+.085+.012*arr])-hip   # arr=1: legs still in the air, chin still tucked
+    b.set(spine05=(-2+10*arr,0,0),spine03=(-6+18*arr,0,0),spine02=(-10+18*arr,0,0),spine01=(-12+16*arr,0,0),neck01=(-26+34*arr,0,0),neck02=(-20+26*arr,0,2),head=(-30+34*arr,0,3+look)); b.fk()
     for k,sg in(('L',1),('R',-1)):
-        t=kick if k=='L' else 0; b.leg(k,np.array([sg*.085,-.515,.735+.06*t]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*.27,.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
+        t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*.27,.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
     b.fk(); return b
 # ---------------------------------------------------------------- everyone else: one set of poses each, shared by all who wear that coat
 def rise(b,p,clap=None,tap=None,seed=0):
@@ -232,7 +233,7 @@ def pose(K,f):
         else: g_sit(b_,.10+.62*sm(195,213,f))
     elif s=='side2': g_sit(b_,.06,sw=f*2*pi/34); b_.fw=dict(mouthSmile=.6)
     elif s=='pov': g_hang(b_)
-    elif s in('her','hang'): g_hang(b_,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-520)*.045)); bl=max(0,1-abs(f-556)/3.); b_.fw=dict(mouthSmile=.80*sm(558,592,f)+.10,eyeWide=.40*(1-sm(556,584,f))+.05,browInnerUp=.45*(1-sm(560,590,f))+.1,eyeSquint=.18*sm(566,596,f),jawOpen=.10*sm(534,546,f)*(1-sm(556,570,f)),eyeBlink=bl)
+    elif s in('her','hang'): g_hang(b_,arr=(1-ss(214,238,f))-.05*sin(cl((f-238)/14.)*pi) if s=='hang' else 0.,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-520)*.045)); bl=max(0,1-abs(f-556)/3.); b_.fw=dict(mouthSmile=.80*sm(558,592,f)+.10,eyeWide=.40*(1-sm(556,584,f))+.05,browInnerUp=.45*(1-sm(560,590,f))+.1,eyeSquint=.18*sm(566,596,f),jawOpen=.10*sm(534,546,f)*(1-sm(556,570,f)),eyeBlink=bl)
     vis=s!='pov'; G.show(vis); [setattr(o,'hide_render',not vis or s=='her') for o in G.col]; [setattr(o,'hide_render',not vis) for o,_ in G.puffs]; G.pose()
     for o,V in G.puffs: o.data.vertices.foreach_set('co',D.s_carry(b_,BI['head'],V).astype('f4').ravel()); o.data.update()
     st=drummer(DR.b,beat(f,0),beat(f,1)); DR.pose()
