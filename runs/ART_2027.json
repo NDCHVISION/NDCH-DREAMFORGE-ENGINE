@@ -2,7 +2,7 @@
   "slug": "ART_2027",
   "goal": "Ten coded films and three stills for March to May 2027, delivered as drafts for the owner",
   "phase": "edit",
-  "updated": "2026-12-28T17:30:00.000Z",
+  "updated": "2026-12-29T09:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -14,12 +14,16 @@
       "proof": "scores in posts/artifacts/030 to 042"
     },
     {
-      "fact": "Eight films had a blind review on 2026-12-28, then all ten were revised",
+      "fact": "The stills rebuild from an empty folder at a tenth of the size",
+      "proof": "art/rebuild2027.sh"
+    },
+    {
+      "fact": "All ten films had a blind review on 2026-12-28 and were revised after it",
       "proof": "docs/LESSONS_ART_2027.md"
     },
     {
-      "fact": "The stills rebuild from an empty folder at a tenth of the size",
-      "proof": "art/rebuild2027.sh"
+      "fact": "Gemini Neon watched every film and still on 2026-12-28 and 29; scores run from 4 to 7",
+      "proof": "art/REVIEW_2027.md, art/stills-2027/QA.md"
     }
   ],
   "rejected": [
@@ -34,14 +38,24 @@
     {
       "idea": "Captions below y 1562",
       "why": "platform buttons cover them"
+    },
+    {
+      "idea": "OVERBURDEN: two workers swinging a sledge in a wide shot",
+      "why": "stiff bodies; the wedge up close tells it better"
+    },
+    {
+      "idea": "THE TAKE: synthesised violins",
+      "why": "thin; a CC0 recorded violin now plays the phrase"
     }
   ],
   "next": [
-    "Owner clicks Agree on Gemini's rights notice, then run the Gemini review on every film",
+    "Gemini Neon look at the latest cuts of CLEARANCE, THE MARGIN, OVERBURDEN, THE TAKE, NIGHT SHIFT and THE NEGATIVE",
+    "Astra 6.3 on the two corrected alt texts (OVERBURDEN, HIGH WATER)",
     "Owner approves or rejects each piece; only then schedule"
   ],
   "unverified": [
-    "Gemini Neon review: pending on all thirteen pieces"
+    "The six films above have changes no reviewer has seen",
+    "No person has listened to the mixes"
   ],
   "actions": []
 }

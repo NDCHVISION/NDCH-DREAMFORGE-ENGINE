@@ -12,8 +12,8 @@
   "cover": {
     "vertical": "assets/covers/HIGH_WATER_cover_vertical.jpg"
   },
-  "note": "DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 8.8, question replaced with its own. The shorter X and TikTok line uses the same words. Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The water got as high as the line on the wall. She has what is left of it in one hand. Upload file: High_Water_NDCH_4x5.jpg",
-  "alt_text": "A woman in a long dark coat climbs the stairs of a house that has flooded. In one hand she holds up a drinking glass with a whole breaking wave inside it and a tiny sailboat at the crest. A waterline runs along the wallpaper. A paper boat sits stranded on a step.",
+  "note": "DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 8.8, question replaced with its own. The shorter X and TikTok line uses the same words. Alt text corrected Dec 29 after a recut, Astra pending on that line. Gemini Neon, 2026-12-28, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The water got as high as the line on the wall. She has what is left of it in one hand. Upload file: High_Water_NDCH_4x5.jpg",
+  "alt_text": "A woman in a long blue coat climbs the stairs of a house that has flooded. In one hand she holds up a drinking glass with a whole wave breaking out of the top and a tiny sailboat on its crest. A waterline runs along the wallpaper. A paper boat sits stranded on a step.",
   "location": {
     "name": "Galveston Seawall",
     "why": "Built after the 1900 storm, by people who had carried what they could upstairs.",

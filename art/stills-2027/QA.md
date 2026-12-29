@@ -10,7 +10,7 @@ Scores out of 10. Blind = a reviewer agent that had not seen the brief (first lo
 | HIGH WATER | 5 / 8 | 5 | 5, then 5.5 after the recompose | nothing | the wave can read as sculpted; the bright doorway sits right behind the glass |
 | THE NIGHT PRESS | 7 / 8 | 7 | 6 | nothing | the roofs are plain; the printer is small, so his face does not read on a phone |
 
-- Between Gemini's two looks, HIGH WATER got a slimmer hand and THE NIGHT PRESS a printer who leans back into the pull. The scores did not go up.
+- HIGH WATER was slimmed at the hand (5), then recomposed (5.5). THE NIGHT PRESS got a printer who leans back into the pull; its score went from 7 to 6.
 - Masters: 4000 x 5000, RGB, sRGB profile embedded. Feed 1080 x 1350, story 1080 x 1920 (composed separately, not cropped).
 - Rebuild from an empty folder was proven at one tenth size with `art/rebuild2027.sh`. The full-size masters were rendered in strips and, for THE FITTING and THE NIGHT PRESS, patched (`patch.py`), so a full-size rebuild will match in content but not bit for bit.
 - Owner approval: **pending**.
