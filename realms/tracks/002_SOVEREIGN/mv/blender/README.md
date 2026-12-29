@@ -34,7 +34,7 @@ The motion clips are Mixamo and are **not here** (they stay in the yt-freq chann
 - A rail or window bar across the man ruins the shot. Two angles were thrown out for it.
 - Look through every gap in the scanned rock from every camera; a bare backing wall showed in two shots.
 
-**Scheduled for Wed Jan 6, 2027 (Dec 28, 2026).** The owner raised holding it, then uploaded it; he is to confirm. Gemini scored it about 6.4. Faults, and what to fix first if it goes back in:
+**Scheduled for Wed Jan 6, 2027 as REALMS 002 II.** The older render goes out first, Dec 30, as 002 (owner, Dec 28, 2026). Gemini scored it about 6.4. Faults, and what to fix first if it goes back in:
 `reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`.
 
 ## Weak points
