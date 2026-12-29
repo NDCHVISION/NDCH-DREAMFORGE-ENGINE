@@ -31,7 +31,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Brand summary for any assistant | `brain/` |
 | What to make next (70/20/10 mix), spacing, weekly check | `docs/CADENCE_AND_TREND_RULES.md` |
-| Growth, hooks, Instagram | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `.claude/skills/hook-lab/` |
+| Growth, hooks, Instagram, commenting on other accounts | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `docs/COMMENT_ROUTINE.md`, `.claude/skills/hook-lab/` |
 | FREQ and REALMS | `FREQ_AUDIO.md`, `FREQ_COVERS.md`, `CIRCUIT_QUALITY.md`, `freq/`, `realms/` |
 | Post copy for every platform, scheduling, hashtags, location tags | `posts/README.md` (source of truth) |
 | Profile note lines and sending new reels to friends | `posts/SENDING.md`, `npm run note` |
@@ -62,6 +62,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **On screen:** diverse casting; people move with purpose (walking, running, training), never dancing or soft poses (rule 5).
 - **Schedule early, never day-of.** See `posts/README.md`.
 - **The Instagram note is never empty, and new reels go out by DM** (owner, Dec 28, 2026). The note line changes every 2 days, and each numbered reel is sent to friends on TikTok and Instagram the evening it goes live, at most two sends in seven days. Follow `posts/SENDING.md`. Never put recipients' names or handles in this repo.
+- **Real comments, never bots** (owner, Dec 28, 2026). No tool likes, follows, comments on other accounts' posts or DMs strangers for us (first comments on our own posts and `posts/SENDING.md` stay as they are). Reach comes from about 10 minutes a day of real comments on chosen accounts: assistants find posts and draft, the owner approves each one. Follow `docs/COMMENT_ROUTINE.md`.
 - **Ask before you spend.** Runway, paid generations and posting need the owner's yes. Reversible creative choices don't: make the best call and state it in one line.
 - **Pickups are the agent's job, not the owner's.** When a review, gate or the owner points at one stretch of a finished cut (6 s or less), the agent working that render runs the pickup lane itself, start to finish, on the free routes (`.claude/skills/pickup-lane/`, rule 41): no asking first, no handing the owner commands. Ask only before a paid route, with the prompt shown. Regenerating a whole clip over a short stretch needs a written reason. Log every pickup in the trial log in `docs/PICKUP_LANE.md`.
 
@@ -72,6 +73,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
 - **How the automation works**, on anything public-facing (site, captions, bios).
 - **Mixamo files** stay in the yt-freq channel's files (`freq/mixamo/` there), never here.
 - **No scrapers.** The hub's no-scrapers rule protects the brand accounts.
+- **No engagement bots.** See section 4 and `docs/COMMENT_ROUTINE.md`.
 
 ## 6. Commands
 

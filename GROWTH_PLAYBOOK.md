@@ -88,6 +88,9 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - Each month, invite 1 or 2 small adjacent creators (philosophy explainers, ambient or affirmation music, under about 50K followers) as Collab on a reel. Emplifi's H1 2026 data: accepted collabs earned about 5x the interactions of normal posts for brands under 10K followers.
 - **Their yes first:** every invite, DM and follow.
 
+### Comments on other accounts
+- About 10 minutes a day of real comments on the accounts in `docs/COMMENT_ROUTINE.md`. No bots. The owner approves every line.
+
 ### Facebook
 - Post reels natively in Business Suite. Check that each cross-post plays as a video on the page.
 - Ask the page assistant (in the dashboard) one question a week: why did this reel's 3-second views drop?
@@ -137,7 +140,7 @@ Ranked by usefulness; none installed yet:
 2. **ffmpeg checks before posting:** `select='gt(scene,0.3)'` for time to first cut and `silencedetect` for dead air at the start. PySceneDetect (BSD-3) if more is needed.
 3. **Postiz** (gitroomhq/postiz-app, AGPL-3.0): open-source scheduler on the official APIs. Worth it only once posting is automated; setup is heavy (Docker, Postgres, Redis, Temporal).
 
-**Avoid** scrapers and private-API tools (instaloader, instagrapi, instagram_monitor). They break Instagram's terms and put the brand account at risk of a ban.
+**Avoid** scrapers and private-API tools (instaloader, instagrapi, instagram_monitor). They break Instagram's terms and put the brand account at risk of a ban. The same goes for engagement bots (InstaAddict, GramAddict and the like): see `docs/COMMENT_ROUTINE.md`.
 
 ## Sources (checked Nov 29 to 30, 2026)
 
