@@ -45,3 +45,28 @@ The owner said the arrow still did not work. Asked about the arrow alone, with f
 - Gemini on the arrow alone: 3.5, then 6. After that the string was seated deeper in his grip in 02 and the release made faster and blurred (not scored again).
 
 Lesson: an object that appears in more than one shot is modelled once and placed in each. Do not let each generated picture draw its own.
+
+## v8: result-first opening (Dec 28, 2026)
+
+Why: the Dec 28 trend check found MOTICLIPS 002 GOLD IN THE CRACKS at 6.0x the Instagram median, after THE ASCENT at 8.9x. Hook teardown (hook-lab section 4): both open on the event already happening (the mask mid-break, the climber mid-step under the stone). v7 opens on a held draw: the frames at 0, 0.5, 1 and 2 s are nearly the same and the strike waits until 14.5 s, so checks 2 and 4 are weak.
+
+What: `render_v8.py` recuts v7's own frames and sound. Nothing new generated, no new wording.
+
+```
+REEL: MOTICLIPS 003 PULLED BACK v8
+0.0s  the arrow strikes the gold disc, flash and burst; "It only looked like retreat." on screen
+0.5s  burst settling, rain, the line held (VO starts at 0.25 s)
+3.6s  cut to the archer drawing, "Let it pull you back." (v7 from frame one)
+17.6s the flight lands on the strike again (0.45 s, no line), then the end card, which dissolves into frame one
+CHECKS: 1 ✓ 2 ✓ (SSIM 0.22) 3 ✓ 4 ✓ 5 ✓ 6 ✓ 7 ✓ 8 ✓
+```
+
+- File: `It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v8.mp4`, 1080x1920, 30 fps, 21.0 s, H.264 CRF 16 (about 12.6 Mbps), -13.1 LUFS, true peak -1.4 dBTP.
+- Release gate (`release_gate_v8.json`): all checks pass. The 2.59 s voice gap v7 waived is gone, because the last line now opens the reel.
+- Wording: every line is v7's approved line; only the order changed, so no new Astra pass.
+- Build: from this folder with v7's sound as `audio_v7.wav` (`ffmpeg -i ..._v7.mp4 -vn audio_v7.wav`), `python3 render_v8.py out.mp4`.
+
+Steps
+- [x] Teardown, recut, release gate (Dec 28)
+- [ ] Gemini review (rule 36): this session can't create a release for the Actions review, and the Gemini app needs the owner
+- [ ] Owner picks v7 or v8; if v8, swap the scheduled posts (Instagram, Facebook, X, TikTok Sat Jan 2; YouTube Thu Jan 7)
