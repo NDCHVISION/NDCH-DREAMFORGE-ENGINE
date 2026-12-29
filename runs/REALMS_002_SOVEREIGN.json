@@ -2,7 +2,7 @@
   "slug": "REALMS_002_SOVEREIGN",
   "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
   "phase": "review",
-  "updated": "2026-12-29T01:45:00.000Z",
+  "updated": "2026-12-29T03:10:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -52,6 +52,22 @@
     {
       "fact": "New covers made from the film's 2:02 frame and locked: vertical 9.4, horizontal 9.6",
       "proof": "ChatGPT Astra 6.3, Dec 28; assets/covers/REALMS_002_SOVEREIGN_lamp_*.jpg"
+    },
+    {
+      "fact": "Owner: release the new film, and post the older render too",
+      "proof": "Owner in chat, Dec 28, 7:33 PM CT"
+    },
+    {
+      "fact": "Gemini on the Dec 28 film, first four of eight 41 s clips: 6.8, 6.4, 5.8, 6.4; not passed; no flashing risk. It called the keeper frozen and the beams still; both move (el.py, qa.py)",
+      "proof": "Gemini app, Dec 28 evening"
+    },
+    {
+      "fact": "Older render scheduled as REALMS 002 II, Sat Jan 30, 7:00 AM CT, with a 002 II cover",
+      "proof": "YouTube Studio list reads Scheduled Jan 30, 2027; https://youtu.be/N0PiXpFIbBQ"
+    },
+    {
+      "fact": "New film's full, Short, cut3m and hook are on the PC",
+      "proof": "REALMS_RELEASES/002_SOVEREIGN/UPLOAD_THIS_NEW"
     }
   ],
   "rejected": [
@@ -73,10 +89,9 @@
     }
   ],
   "next": [
-    "Owner presses Agree on Gemini's upload notice, then Gemini reviews the Dec 28 film (eight clips are cut)",
-    "The Dec 28 film is in the chat that made it, not on the PC or on release realms-002",
-    "003: check for the see-through wall fault, then upload for Jan 6",
-    "After Gemini: new cuts (full, Short, cut3m, hook) from the Dec 28 film, then YouTube, Instagram, TikTok, Facebook and X with the lamp covers"
+    "Owner picks the four files in YouTube Studio; then fill in the kit's copy, lamp covers, playlist, location, AI label, Related video, and schedule: full Wed Jan 6 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, both 7:00 AM CT",
+    "Then Instagram, TikTok, Facebook and X for Jan 6",
+    "003 moves back a week to Jan 13; check it for the see-through wall fault"
   ],
   "unverified": [
     "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
