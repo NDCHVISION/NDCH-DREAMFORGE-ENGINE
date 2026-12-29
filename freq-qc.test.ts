@@ -1,10 +1,12 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo } from './lib/freq-qc.ts';
+import { resolveBinaural } from './lib/binaural.ts';
+import type { detectKey } from './lib/audio/key.ts';
+import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones } from './lib/freq-qc.ts';
 
 const ass = `[V4+ Styles]
 Style: Aff,NDCH Freq Serif,112,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
@@ -38,7 +40,20 @@ test('the mix report gives the base every cut is held to: the locked note, or th
   assert.equal(mixBaseHz({}), undefined);
 });
 
-test('a cut is judged on the base it was mixed at: the right tones pass, tones mixed at another base still fail', () => {
+test('a cut is held to the base of its mix even when it sounds clearly in another key; the full version checks its own key', () => {
+  const spec = resolveBinaural({ protocol: 'NeuroBlade' } as Parameters<typeof resolveBinaural>[0]);
+  const aSharp = { tonic: 10, mode: 'major', name: 'A# major', score: 0.9, runner_up: 'D# major', margin: 0.5 } as ReturnType<typeof detectKey>;
+  const unclear = { ...aSharp, margin: 0 };
+  assert.equal(expectedTones(spec, 'short', 360, () => aSharp).spec.left_hz, 360);
+  assert.equal(expectedTones(spec, 'short', 360, () => aSharp).spec.right_hz, 376);
+  assert.notEqual(expectedTones(spec, 'short', undefined, () => aSharp).spec.left_hz, 360);
+  assert.notEqual(expectedTones(spec, 'full', 360, () => aSharp).spec.left_hz, 360);
+  assert.equal(expectedTones(spec, 'full', 293.665, () => unclear).spec.left_hz, 293.665);
+  assert.equal(expectedTones(spec, 'full', undefined, () => unclear).how, 'protocol base');
+});
+
+const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
+test('a cut is judged on the base it was mixed at: the right tones pass, tones mixed at another base still fail', { skip: hasFfmpeg ? false : 'needs ffmpeg' }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'freq-cut-'));
   try {
     const file = join(dir, 'cut.mp4');

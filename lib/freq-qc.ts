@@ -41,6 +41,19 @@ export function mixBaseHz(report: { key?: { locked_to?: string; protocol_base_hz
   return locked || (report.key?.kept_protocol_base_reason ? report.key.protocol_base_hz : undefined) || undefined;
 }
 
+/**
+ * The tone pair one file must carry, and why. A cut is a trim of the mix, and a few bars can sound clearly in another key
+ * than the whole track (FREQ 006), so when the mix's own report is there a cut is held to the base it was mixed at.
+ */
+export function expectedTones(spec: ReturnType<typeof resolveBinaural>, role: 'full' | 'short', mixedBaseHz: number | undefined, key: () => ReturnType<typeof detectKey>): { spec: ReturnType<typeof resolveBinaural>; how: string } {
+  if (!spec.key_lock) return { spec, how: 'protocol base' };
+  const mix = () => ({ spec: lockBase(spec, mixedBaseHz!), how: `base of the full mix, ${mixedBaseHz} Hz` });
+  if (role === 'short' && mixedBaseHz) return mix();
+  const k = key();
+  if (k.margin >= KEY_MIN_MARGIN) return { spec: lockBase(spec, nearestScaleNote(spec.base_hz, k).hz), how: `locked to ${k.name}` };
+  return mixedBaseHz ? mix() : { spec, how: 'protocol base' };
+}
+
 /** Technical, loudness, stereo and binaural checks on one finished video. */
 export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost, mixedBaseHz?: number): Check[] {
   const area = `${role} video`;
@@ -72,18 +85,7 @@ export function checkVideo(path: string, role: 'full' | 'short', post: ReelPost,
   out.push(same > 1e-6 ? c(area, 'true stereo', 'ok', 'left and right differ') : c(area, 'true stereo', 'fail', 'left = right: the audio was folded to mono, binaural beats are gone'));
 
   if (post.binaural) {
-    let spec = resolveBinaural(post.binaural);
-    let how = 'protocol base';
-    if (spec.key_lock) {
-      // A cut is a trim of the mix. A few bars can sound clearly in another key than the whole track (FREQ 006), so when
-      // the mix's own report is there, hold the cut to the base it was mixed at and don't guess the key again.
-      if (role === 'short' && mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `base of the full mix, ${mixedBaseHz} Hz`; }
-      else {
-        const k = detectKey(path);
-        if (k.margin >= KEY_MIN_MARGIN) { spec = lockBase(spec, nearestScaleNote(spec.base_hz, k).hz); how = `locked to ${k.name}`; }
-        else if (mixedBaseHz) { spec = lockBase(spec, mixedBaseHz); how = `base of the full mix, ${mixedBaseHz} Hz`; }
-      }
-    }
+    const { spec, how } = expectedTones(resolveBinaural(post.binaural), role, mixedBaseHz, () => detectKey(path));
     const fl = peakHz(L, spec.left_hz, 0.3), fr = peakHz(R, spec.right_hz, 0.3);
     const good = Math.abs(fl - spec.left_hz) <= FREQ_TOLERANCE_HZ && Math.abs(fr - spec.right_hz) <= FREQ_TOLERANCE_HZ;
     out.push(c(area, 'binaural tones', good ? 'ok' : 'fail', `L ${fl.toFixed(3)} / R ${fr.toFixed(3)} Hz (expected ${spec.left_hz} / ${spec.right_hz}, ${how}); beat ${(fr - fl).toFixed(3)} Hz`));
