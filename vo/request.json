@@ -1,11 +1,13 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "hunger-waits-2",
+  "note": "MOTICLIPS 004 HUNGER WAITS, rebuilt story (first strike misses, second does not): Astra 6.3 ship list, Dec 28, 2026. House narrator.",
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    { "name": "d1_this_one_misses", "text": "This one misses." },
+    { "name": "d2_all_that_waiting_still_hungry", "text": "All that waiting. Still hungry." },
+    { "name": "d3_he_doesnt_leave", "text": "He doesn't leave." },
+    { "name": "d4_he_goes_back_under", "text": "He goes back under." },
+    { "name": "d5_he_watches_he_listens", "text": "He watches. He listens." },
+    { "name": "d6_hunger_knows_how_to_wait", "text": "Hunger knows how to wait." },
+    { "name": "d7_he_doesnt_miss", "text": "He doesn't miss." }
   ]
 }
