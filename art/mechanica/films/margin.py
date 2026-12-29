@@ -9,6 +9,7 @@ SC=.34; PW,PH,CUT=1.86,2.10,.36; ZT=.50           # spider, whole sheet, width o
 FX=6.2; S8=.34; BED=.25; SPY=-.20; NS=9; TH=.078    # frame centre, mark scale, bed, plane of the spines, signatures, thickness of each
 AZ=BED+3.67*S8; RI=3.53*S8; YM=-.66; TX=(-.80,.80); BX=11.
 SHOTS=[('cut',0,92),('stand',92,170),('walk',170,318),('sew',318,410),('near',410,520),('tight',520,640),('open',640,812),('again',812,900)]
+LOOPX=12
 CAPS=[(['They cut him','off the *edge.*'],10,86,{'y':1555}),(['He kept','the *pieces.*'],204,306,{'y':520}),(['Look what holds it','*together.*'],532,632,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=2)
 ST=dict(dark=False,ground=(.930,.875,.760),ink=(.085,.060,.055),S=8.2,ex=1.05,knee=.10,gam=.80,c1=.62,x0=.46,c2=.62,wash=1.,bloom=.10,bt=.9,wav=.003,vig=.34,grain=.012,ol=.9)
@@ -181,7 +182,7 @@ def pose(K,f):
 def score(M):
     q=np.random.default_rng(6); fr=M.F_
     def rasp(f,d,lo,hi,g,p=0): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),lo,hi)*(1+.5*M.bp(q.normal(size=len(u)),8,40)*6)*np.sin(pi*u/d)**.5,1500),f,g,p,.3)
-    rasp(-16,2.0,2600,9000,.55,-.1); rasp(0,1.2,700,2600,.30,.1); M.put(M.knock(520,.03),0,.35,0,.3)
+    rasp(-16,1.7,1900,6500,.42,-.1); rasp(0,1.2,700,2600,.30,.1); M.put(M.knock(520,.03),0,.35,0,.3)
     M.whoosh(60,.9,300,2400,.14,.3,.5); M.put(M.knock(240,.05),70,.25,.3,.35); rasp(66,.4,900,5000,.16,.3)
     for i in range(8): M.put(M.knock(1500+140*i,.012),112+3*i,.22,q.uniform(-.4,.4),.45)
     pl=lambda s,f,g:M.put(M.fork(NT(s),5,1.5),f,g,q.uniform(-.35,.35),.5)
@@ -197,7 +198,7 @@ def score(M):
     for k in range(20): M.put(M.knock(1300+500*q.random(),.007),692+4*k,.09,q.uniform(-.3,.3),.35)
     for k,s in enumerate((24,31,36,34,31,27,24)): pl(s,700+12*k,.24)
     M.chord([NT(s) for s in(12,19,24,27,31)],594,800,.55,8,40); M.chord([NT(s) for s in(12,15,22)],100,318,.30,20,30); M.chord([NT(s) for s in(8,15,20,24)],318,460,.30,20,20); M.chord([NT(s) for s in(10,17,22,26)],460,594,.36,20,6); M.chord([NT(s) for s in(12,13,19)],812,899,.42,30,3)
-    rasp(838,2.1,2600,9000,.50,-.1); M.put(M.knock(520,.03),838,.45,0,.3)
+    rasp(856,1.45,1900,6500,.42,-.1); M.put(M.knock(520,.03),856,.35,0,.3)
     M.extra=M.drone(M.D1,[(0,.5),(100,.25),(520,.3),(594,.5),(800,.35),(900,.6)],[(0,.3),(520,.2),(594,.5),(800,.2),(900,.5)])*.55+M.nz(300,1600)*.010
 NT=lambda s:49.0*2**(s/12)
 ROOM=(1.5,.32)

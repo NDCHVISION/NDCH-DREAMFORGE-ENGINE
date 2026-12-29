@@ -162,10 +162,10 @@ def build(K,view):
     shirt=fabric('shirt',(.42,.39,.33),(.56,.52,.45)); trous=fabric('trous',(.035,.033,.034),(.075,.070,.068)); lea=K.mat('lea',col=(.045,.022,.012),ro=.4,coat=.3); apr=fabric('apron',(.060,.040,.026),(.13,.085,.052),.6)
     from cast import Actor,stand
     cL,cR=page(PW-.04,PS[-1]-.05),page(-PW+.04,PS[-1]-.05); yb=HAND[1]-.115
-    A=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,0,w=.12)); jk=fabric('jacket',(.50,.40,.24),(.66,.55,.36)); A.garment('shirt',jk,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); A.collar(jk,h=.034,flare=.14,fall=.3); A.garment('pants',trous,ease=.030,leg=.95,top=.16); A.belt(lea); A.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
-    b=A.b; Rf=F.rot((0,0,1),pi); an=b.h[F.BI['foot.L']][2]+D.SOLE*b.H/1.7; b.reset((0,0,0),Rf); b.set(spine05=(-9,0,0),spine04=(-4,0,0),spine03=(-3,0,0),spine02=(2,0,0),neck01=(-7,0,-3),neck02=(-6,0,-3),head=(-12,0,-7)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2
-    b.loc=np.array([0,yb-.095,.925])-hip   # he has his weight against it: heels in, hips back, arms long
-    b.leg('L',[-.17,yb+.21,an],pole=(-.10,1,.35),foot=Rf@eul(0,0,8)); b.leg('R',[.16,yb-.16,an],pole=(.10,1,.35),foot=Rf@eul(0,0,-12))
+    A=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,0,w=.12)); jk=fabric('jacket',(.50,.40,.24),(.66,.55,.36)); A.garment('shirt',jk,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); A.collar(jk,h=.022,flare=.05,fall=.35); A.garment('pants',trous,ease=.030,leg=.95,top=.16); A.belt(lea); A.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
+    b=A.b; Rf=F.rot((0,0,1),pi); an=b.h[F.BI['foot.L']][2]+D.SOLE*b.H/1.7; b.reset((0,0,0),Rf); b.set(root=(-13,0,0),spine05=(-6,0,3),spine04=(-2,0,2),spine03=(4,0,2),spine02=(6,0,0),neck01=(3,0,-3),neck02=(2,0,-3),head=(-6,0,-7)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2
+    b.loc=np.array([0,yb-.010,.855])-hip   # he has his weight against it: heels in, hips back, arms long
+    b.leg('L',[-.17,yb+.54,an],pole=(-.10,1,.35),foot=Rf@eul(0,0,8)); b.leg('R',[.16,yb+.16,an],pole=(.10,1,.35),foot=Rf@eul(0,0,-12))
     for k,c,sg in (('R',cL,1),('L',cR,-1)): fd=nrm(np.array([-sg*.18,.80,.42])); b.pinch(k,c,nrm(np.array([-sg*.85,.10,-.55])),fd,pole=(sg*.9,-.3,-1.)); print('pinch miss mm',round(b.miss*1000,1))
     b.fw=dict(eyeSquint=.3,mouthPress=.3); A.pose(); D.coils(K,b,hr,N=40000,L=.008,r=.0012,line=-.016,wire=.0001,seed=7)
     # ---- light: one work lamp on the parapet, the lamps under the press, and a very little sky

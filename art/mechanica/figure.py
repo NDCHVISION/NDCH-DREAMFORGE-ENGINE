@@ -69,6 +69,15 @@ class Body:
             s.R[BI['finger1-2.'+k]]=rot(a2,radians(z)); s.R[BI['finger1-3.'+k]]=rot(a2,radians(z*.8))
         return s
     def _fr(s): return .0082*s.H/1.7
+    def slimhands(s,k=.84):
+        """Finer fingers: the flesh between the joints drawn in, the knuckles left, the tips tapered. Call before the body and clothes are built."""
+        for sd in 'LR':
+            for i in range(1,6):
+                B=[BI[f'finger{i}-{q}.{sd}'] for q in(1,2,3)]; J=[s.h[b].copy() for b in B]; J.append(J[2]+(J[2]-J[1])*.95); w=sum((s.bw*(s.bi==b)).sum(1) for b in B); on=np.where(w>.35)[0]; P=s.v0[on]; best=np.full(len(on),1e9); Q=P.copy(); U=np.zeros(len(on)); 
+                for q in range(3):
+                    a,e=J[q],J[q+1]; d=e-a; t=((P-a)@d)/(d@d); c=a+np.clip(t,0,1.25 if q==2 else 1)[:,None]*d; r=np.linalg.norm(P-c,axis=1); m=r<best; best[m]=r[m]; Q[m]=c[m]; U[m]=(q+np.clip(t,0,1.25))[m]
+                ki=k if i>1 else (1+k)/2; f=ki+(1-ki)*.55*np.maximum(np.exp(-((U-1)/.13)**2),np.exp(-((U-2)/.13)**2))-.06*np.clip(U-2.3,0,.8)/.8; f=1-(1-f)*np.clip((w[on]-.35)/.5,0,1)*np.clip(U/.35,0,1); s.v0[on]=Q+(P-Q)*f[:,None]
+        s._fr0=s._fr; s._fr=lambda:s._fr0()*(k+.02)
     def grasp(s,k,sdf,fingers=(2,3,4,5),pad=0.,mx=(88,100,62),thumb=True,start=0.):
         """close each finger joint by joint until its underside meets the surface sdf(point)=0"""
         n,f=s.palm(k); s.fk(); r0=s._fr()+pad

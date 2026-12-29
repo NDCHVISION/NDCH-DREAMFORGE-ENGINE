@@ -10,6 +10,7 @@ MW,MH=5.2,6.5; PW,PH=.44,.55; WT=.34; ROOM_=2.15; YB=WT+.05+ROOM_   # mural, pri
 CP=np.array([0,-6.2,EZ]); L0=62.; L1=L0*(MW/PW)*((YB-.035+6.2)/6.2)   # the lens that puts one pair of eyes on the other
 HR=.69; HIT=6
 SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,636),('eyes',636,900)]
+LOOPX=14
 CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1400}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
 SHUT={'hit':.55,'hang':.4}; BLEND=0
 CYC=dict(bounces=5,diffuse=3)
@@ -37,13 +38,16 @@ def camera(f):
         k=kicks(f,[(HIT,.030)],4.5) if s=='hit' else np.zeros(3); return C(CP,(k[0],0,EZ+k[2]-.0),l,k[1]*.25,None,8.)
     if s=='wide': e=sm(0,1,t); return C((3.4-.35*e+w[0],-13.6+.5*e,1.7+w[2]),(.25,0,4.75),28,0,None,8.)
     e=t; return C((-.24+.10*e+w[0]*.5,YB-.60-.03*e,EZ+.33-.03*e+w[2]*.5),(-.005,YB-.03,EZ+.425-.04*e),42,0,.80,5.6)
-def sway(f):
+def sway0(f):
     """the photograph hears about it late"""
     o=0.
     for t0,a in ((HIT+9,.030),(500,.026),(712,.0045),(806,.007)):
         t=f-t0
         if t>0: o+=a*(1-exp(-t/5.))*exp(-t/34.)*sin(t*2*pi/25.)
     return o
+def sway(f):
+    """plus the blow itself: it kicks the picture off level and it takes ten seconds to hang straight again"""
+    t=f-3; return sway0(f)+(radians(13.)*exp(-t/95.)*sin(2*pi*t/46.)*sm(440,300,f) if t>0 and f<440 else 0.)
 def look(f,x): return dict(ex={'hit':.66,'wide':.72,'through':lerp([.66],[1.0],sm(262,420,f))[0],'eyes':1.0,'hang':.95}[x.s],bloom=.40,thr=1.2,tint=(1.,.88,.70),ca=.0006,streak=.04,grade=(1.03,1.,.93),sharp=.22)
 _pf=None
 def puffs(x,P,R,A,col):

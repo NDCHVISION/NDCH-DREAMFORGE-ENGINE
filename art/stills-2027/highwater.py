@@ -102,7 +102,7 @@ def build(K,view):
     boat(K,pap,(-.36,ST(6)[0]+.125,ST(6)[1]+.004),radians(20),.21,tilt=radians(13))
     # ---- her
     from cast import Actor,stand
-    y3,z3=ST(4); y5,z5=ST(6); A=Actor(K,'woman',1.69,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin; b=A.b; s_=D.SOLE*b.H/1.7
+    y3,z3=ST(4); y5,z5=ST(6); A=Actor(K,'woman',1.69,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin; b=A.b; b.slimhands(.82); s_=D.SOLE*b.H/1.7
     A.garment('coat',wool_,ease=.030,smooth=34,skirt=.50,flare=.32,stiff=8.,mass=.45,sleeve=.95,frames=55,sub=1 if fast else 2); A.collar(wool_,h=.022,flare=.12,fall=.35,wide=.60); A.garment('pants',trou,ease=.018,leg=.95,top=-.03); A.boots(lea,shaft=.5);
     A.look=(10,2); A.b.browlen=.7; A.b.browfine=1; A.body(sub=2)
     b.reset((.30,1.36,0),rotz(pi)); b.set(spine05=(5,0,4),spine03=(4,0,7),spine02=(2,-2,8),spine01=(0,0,6),neck01=(-3,0,17),neck02=(-3,0,17),head=(-3,5,33)); b.fk()
