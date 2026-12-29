@@ -2,8 +2,8 @@
 
 Each 1024x1536 master is scaled to 1280x1920 and lifted into 2.5D with its Depth Anything V2 map; every slide gets
 its own camera (cfg), step-in re-frames on the beat grid (+0.11 zoom eased 0.28 s toward the slide's focus), type in
-frame space (recall_type), and a join made for its moment (cfg 'joins'). The last 0.8 s sinks to 8% and the loop
-rises back into frame one, which already carries its whole first sentence.
+frame space (recall_type), and a join made for its moment (cfg 'joins'). The last 0.5 s dissolves into the
+opening shot, so the last frame is frame one, which already carries its whole first sentence.
 
 usage: python3 render_gen.py out.mp4 [t0 t1] | python3 render_gen.py --stills t1 t2 ...
 Run inside the season's work folder (timeline.json, reel_cfg.json, lines.json, art/, plates/)."""
@@ -39,7 +39,7 @@ for k in _src:
     PL.append(cv2.imread(f'plates/plate{k+1:02d}.png')); DP.append(np.load(f'plates/pdepth{k+1:02d}.npy').astype(np.float16))
 
 
-PATTERN = [(0.0, 0.0), (0.30, 0.9), (0.08, 0.35), (0.42, 1.0), (0.16, 0.6)]   # v3: real changes of framing   # (extra zoom, pull toward focus)
+PATTERN = [tuple(x) for x in cfg.get('pattern', [(0.0, 0.0), (0.30, 0.9), (0.08, 0.35), (0.42, 1.0), (0.16, 0.6)])]   # v3: real changes of framing   # (extra zoom, pull toward focus)
 
 
 def cam(i, t):
@@ -83,15 +83,30 @@ class Shot:
 SHOTS = {i: Shot(f'shots/t{i:02d}.mp4') for i in range(NS) if os.path.exists(f'shots/t{i:02d}.mp4')}
 
 
+def move_window(moves, u):
+    """the camera plan: moves = [[start s, end s, [z, cx, cy], [z, cx, cy]], ...] in 1080x1920 shot px. Inside a move the
+    camera glides; between moves it cuts. Written per scene so the camera serves the line (no shared punch-in pattern)"""
+    m = [x for x in moves if x[0] <= u + 1e-6]; m = m[-1] if m else moves[0]
+    k = min(max((u - m[0]) / (m[1] - m[0]), 0), 1); k = 0.45 * k + 0.55 * ease(k)
+    return [a + (b - a) * k for a, b in zip(m[2], m[3])]
+
+
 def shot_frame(i, t, dx, dy, zmul):
     """the Blender frame, with the beat re-frames (zoom toward the slide's focus) and join offsets laid on top"""
     base = SHOTS[i].get(round((t - S[i] + 0.5) * FPS))
     c = CAMS[i]
+    if 'moves' in c:
+        z, cx, cy = move_window(c['moves'], t - S[i]); z *= zmul
+        hw, hh = W / 2 / z, H / 2 / z
+        cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
+        M = np.float32([[z, 0, W / 2 - z * (cx + dx / 1.2)], [0, z, H / 2 - z * (cy + dy / 1.2)]])
+        return cv2.warpAffine(base, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     foci = c.get('foci', [c.get('focus', [640, 960])])
     subs = [s for s in SUB if S[i] < s < S[i] + D[i]]
     j = sum(1 for s in subs if t >= s - 0.02)
+    pat = [tuple(x) for x in c['pattern']] if 'pattern' in c else PATTERN
     def shot(k):
-        zk, wk = PATTERN[k % len(PATTERN)] if k else (0.0, 0.0)
+        zk, wk = pat[k % len(pat)] if k or 'pattern' in c else (0.0, 0.0)
         f = foci[(k - 1) % len(foci)] if k else foci[0]
         return zk * c.get('step', 1.0) * 0.8, wk, (f[0] * W / PW, f[1] * H / PH)
     z1, w1, f1 = shot(j)
@@ -101,7 +116,11 @@ def shot_frame(i, t, dx, dy, zmul):
     else:
         zk, wk, (fx, fy) = z1, w1, f1
     z = (1 + zk) * zmul
-    cx = W / 2 + (fx - W / 2) * wk * 0.5; cy = H / 2 + (fy - H / 2) * wk * 0.5
+    if c.get('drift'):   # opt-in slow push across the whole slide (closing shots that would otherwise sit still)
+        tau = min(max((t - S[i]) / D[i], 0), 1); z *= c['z'][0] + (c['z'][1] - c['z'][0]) * tau
+        fx = fx + c['x'][0] + (c['x'][1] - c['x'][0]) * tau
+    pull = cfg.get('pull', 0.5)
+    cx = W / 2 + (fx - W / 2) * wk * pull; cy = H / 2 + (fy - H / 2) * wk * pull
     hw, hh = W / 2 / z, H / 2 / z
     cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
     M = np.float32([[z, 0, W / 2 - z * (cx + dx / 1.2)], [0, z, H / 2 - z * (cy + dy / 1.2)]])
@@ -183,7 +202,18 @@ def slide_at(t):
     return 0
 
 
+LOOP = cfg.get('loop_dissolve', 0.5)      # LOOPING.md: no fade to black; the close dissolves into the opening shot
+
+
 def render_t(t):
+    """the last LOOP seconds dissolve into the seconds before frame one, so the last frame is the first frame"""
+    img = render_core(t)
+    if t > TOTAL - LOOP:
+        a = ease((t - (TOTAL - LOOP)) / (LOOP - 0.13)); img = img * (1 - a) + render_core(t - TOTAL, ease((t - (TOTAL - 0.2)) / 0.14)) * a
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+
+def render_core(t, type_a=1.0):
     out = None
     for i in range(1, NS):
         r = join(i, t)
@@ -192,19 +222,17 @@ def render_t(t):
         i = slide_at(t); img = frame_of(i, t).astype(np.float32); out = (img, i)
     img, i = out
     # type: the outgoing slide's line fades as its join begins
-    fade = 1.0
+    fade = type_a
     if i + 1 < NS:
         kind, dur = JOINS[i]
-        fade = 1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2)
+        fade = type_a * (1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2))
+    elif LOOP: fade = 1 - ease((t - (TOTAL - LOOP - 0.55)) / 0.35)      # the closing line clears before the opening line arrives
     img = RT.type_layer(img, i, t, fade)
     # grain and vignette, the house finish
     vg = cfg.get('vignette', 0.22)
     r = ((U - W / 2) / (W / 2)) ** 2 + ((V - H / 2) / (H / 2)) ** 2
     img = img * (1 - vg * np.clip(r - 0.35, 0, 1))[..., None]
-    # the loop: the last 0.8 s sinks to 8%
-    if t > TOTAL - 0.8:
-        img = img * (1 - 0.92 * ease((t - (TOTAL - 0.8)) / 0.8))
-    return np.clip(img, 0, 255).astype(np.uint8)
+    return np.clip(img, 0, 255)
 
 
 if __name__ == '__main__':

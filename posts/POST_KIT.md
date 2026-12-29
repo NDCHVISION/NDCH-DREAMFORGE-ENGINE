@@ -264,11 +264,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Mar 7, 7:00 AM CT | Facebook | ARTIFACT 030 · THE RECALL S7 | draft |
 | Sun, Mar 7, 7:00 AM CT | TikTok | ARTIFACT 030 · THE RECALL S7 | draft |
 | Sun, Mar 7, 7:00 AM CT | X | ARTIFACT 030 · THE RECALL S7 | draft |
-| Sun, Mar 14, 12:00 PM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
-| Sun, Mar 14, 12:00 PM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
-| Sun, Mar 14, 12:00 PM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
-| Sun, Mar 14, 12:00 PM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
-| Sun, Mar 14, 12:00 PM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
 
 ### Series copy
 
@@ -8342,7 +8342,7 @@ A plumb line hangs in a vast dark stone hall and swings until it looks crooked. 
 
 Status: draft · Instagram: Sun, Mar 7, 7:00 AM CT · Facebook: Sun, Mar 7, 7:00 AM CT · TikTok: Sun, Mar 7, 7:00 AM CT · X: Sun, Mar 7, 7:00 AM CT
 
-Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3 before scheduling. THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
+Note: X SCHEDULED for Sun Mar 7, 2027, 7:00 AM CT (seen in X's scheduled list Dec 28, 2026; slides 02, 03, 08, 10; Made with AI on). Instagram and Facebook go in on Feb 6 and TikTok on Feb 25, when their windows open. Wording: Astra 6.3, Dec 28, 2026, 9.5 to 9.8 (first comment 8.7, now Astra's line). THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
 
 Covers: `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
 
@@ -8367,7 +8367,7 @@ Ten chapters. Swipe slow.
 **First comment (pin it)**
 
 ```text
-What promise are you still putting off? 💪
+What's one promise you still need to keep? 💪
 ```
 
 ### TikTok
@@ -8385,7 +8385,7 @@ He broke his word to the crows. Then he broke it to the crocodiles.
 **First comment (pin it)**
 
 ```text
-What promise are you still putting off? 💪
+What's one promise you still need to keep? 💪
 ```
 
 ### Facebook
@@ -8409,7 +8409,7 @@ Ten chapters. Read them in order.
 **First comment**
 
 ```text
-What promise are you still putting off? 💪
+What's one promise you still need to keep? 💪
 ```
 
 ### X
@@ -8427,7 +8427,7 @@ THE RECALL · Season 7
 **First reply**
 
 ```text
-What promise are you still putting off? 💪
+What's one promise you still need to keep? 💪
 ```
 
 ### Carousel (in order)
@@ -8474,9 +8474,9 @@ Slide 1: A famine came. Only the crows had food: figs from one tree in the middl
 
 ## ARTIFACT 031 · THE RECALL S7 MOTION
 
-Status: draft · YouTube: Sun, Mar 14, 12:00 PM CT · Instagram: Sun, Mar 14, 12:00 PM CT · Facebook: Sun, Mar 14, 12:00 PM CT · TikTok: Sun, Mar 14, 12:00 PM CT · X: Sun, Mar 14, 12:00 PM CT
+Status: draft · YouTube: Sun, Mar 14, 11:00 AM CT · Instagram: Sun, Mar 14, 11:00 AM CT · Facebook: Sun, Mar 14, 11:00 AM CT · TikTok: Sun, Mar 14, 11:00 AM CT · X: Sun, Mar 14, 11:00 AM CT
 
-Note: DRAFT (Dec 28, 2026): wording waits on ChatGPT Astra 6.3, the render on the Gemini review (rule 36), the YouTube cover on the NDCH-logo cover pass. Render: S7 v9 (72.6 s, 11.6 Mbps, -14.3 LUFS), release gate PASS on every check.
+Note: DRAFT (Dec 28, 2026): waits on the owner (Gemini rounds 5.5, 7.5, 8.2, bar 9.0, three-round cap reached; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v12 (72.6 s, 12.0 Mbps, -14.4 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
 
 Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -8495,7 +8495,9 @@ He Broke Every Promise He Made 🕸️ #philosophy #motivation
 ```text
 Sound on.
 
-The crows lent him their feathers. The crocodiles gave him shelter. He swore to both and kept his word to neither. Every promise he broke is still waiting at the river.
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Every promise he broke is still waiting at the river.
 
 THE RECALL · Season 7
 
@@ -8505,7 +8507,7 @@ THE RECALL · Season 7
 **Pinned comment**
 
 ```text
-What promise are you still putting off? 💪
+When did you stop taking someone at their word? 💪
 ```
 
 ### Instagram
@@ -8515,7 +8517,7 @@ What promise are you still putting off? 💪
 ```text
 Sound on.
 
-THE RECALL · Season 7, in motion.
+THE RECALL · Season 7
 
 Every promise he broke is still waiting at the river.
 
@@ -8525,7 +8527,7 @@ Every promise he broke is still waiting at the river.
 **First comment (pin it)**
 
 ```text
-What promise are you still putting off? 💪
+When did you stop taking someone at their word? 💪
 ```
 
 ### TikTok
@@ -8541,7 +8543,7 @@ Sound on. He broke his word to the crows. Then he broke it to the crocodiles.
 **First comment (pin it)**
 
 ```text
-What promise are you still putting off? 💪
+When did you stop taking someone at their word? 💪
 ```
 
 ### Facebook
@@ -8557,7 +8559,9 @@ THE RECALL · Season 7
 ```text
 Sound on.
 
-He swore to the crows and to the crocodiles, and kept his word to neither. Every promise he broke is still waiting at the river.
+He gave the crows his word. He gave the crocodiles his word. He kept neither promise.
+
+Every promise he broke is still waiting at the river.
 
 #NDCH #Anansi #Stoicism
 ```
@@ -8565,7 +8569,7 @@ He swore to the crows and to the crocodiles, and kept his word to neither. Every
 **First comment**
 
 ```text
-What promise are you still putting off? 💪
+When did you stop taking someone at their word? 💪
 ```
 
 ### X
@@ -8583,13 +8587,13 @@ THE RECALL · Season 7 #Stoicism #Integrity
 **First reply**
 
 ```text
-What promise are you still putting off? 💪
+When did you stop taking someone at their word? 💪
 ```
 
 ### Alt text
 
 ```text
-An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them and escapes. A crocodile's eye waits at the river.
+An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them, then leaps off a crocodile's back and runs. A crocodile's eye waits at the river.
 ```
 
 ## ARTIFACT 032 · HUNGER WAITS MOTION
