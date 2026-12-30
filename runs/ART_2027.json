@@ -2,7 +2,7 @@
   "slug": "ART_2027",
   "goal": "Ten coded films and three stills for March to May 2027, delivered as drafts for the owner",
   "phase": "edit",
-  "updated": "2026-12-30T03:15:00.000Z",
+  "updated": "2026-12-30T08:10:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -28,6 +28,10 @@
     {
       "fact": "The two corrected alt texts (OVERBURDEN 9, HIGH WATER 8.5) went through Astra 6.3 on 2026-12-29 and its smoother versions are used",
       "proof": "posts/artifacts/036_HIGH_WATER.json, 038_OVERBURDEN.json"
+    },
+    {
+      "fact": "THE MARGIN re-cut on 2026-12-30: new opening and ending, earlier walk and sewing; Gemini 7.5 and 7.9, level with the earlier cut when both orders are run",
+      "proof": "art/REVIEW_2027.md, commit of this record"
     }
   ],
   "rejected": [
@@ -50,6 +54,10 @@
     {
       "idea": "THE TAKE: synthesised violins",
       "why": "thin; a CC0 recorded violin now plays the phrase"
+    },
+    {
+      "idea": "THE MARGIN: sewing cut between left and right strips, scratch-only footsteps through the whole film",
+      "why": "reviewer found it disorienting and dry; the earlier wide shot and plucked notes read better"
     }
   ],
   "next": [

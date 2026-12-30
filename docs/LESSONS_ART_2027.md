@@ -40,6 +40,15 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 - **Light the clothes.** HIGH WATER's coat hid in the dark, and so did a trouser waistband poking through it.
 - **Check a reviewer's claim against the frames before you act.** About a third of the notes were wrong. It called a recorded violin "MIDI" three times, and said a hand went through a shelf it passes above. Use it to find where to look, not as the verdict.
 
+## Added Dec 30: asking for a 9 after the film is finished
+
+- **Run every A/B in both orders.** Gemini preferred whichever cut was attached second, four times out of four. One order is not evidence.
+- **A single mark is worth plus or minus one point.** Compare old and new in the same sitting before claiming a gain.
+- **"What would make this a 9" gives good notes and a hopeful number.** It promised THE MARGIN 8.6 to 8.8; two rounds of real fixes left it level with the old cut. The notes found true faults (clicky footsteps, no pause, light changing at the loop). Ask it of the plan, before anything is built.
+- **Measure feet, don't argue about them.** Print how far each planted foot moves per frame. It showed no slide where the reviewer saw one, and showed a crossing far too fast that nobody had named.
+- **Hide what is not in the scene yet.** A stack of loose sheets sat at the origin under the first page for five versions.
+- **For a match loop, copy the lights and the props too,** not only the camera. Same framing with other light still flickers.
+
 ## Finish
 
 13. Captions stay 358 px above the bottom edge (`finish2027.py` now refuses otherwise) and off faces.

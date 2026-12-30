@@ -1,6 +1,7 @@
 """THE MARGIN. A knife trims a gold spider off the edge of a page. He gets up off the strip, takes it by the loose end and sews the trimmings into the spine of the book. An original vignette, not a traditional tale.
 One unit is ten centimetres. The mark is the sewing frame: the strips hang from under its arch and stay taut while the folded sheets are sewn to them; bookbinders really did line and sew books on their own waste.
 Every strip carries the print it was cut from: one page image is laid over page and strip alike, so each half vine on the spine has its other half on a page."""
+# Picture: frames 0-170 and 640-900 come from this file; 170-640 (the walk and the sewing) from margin_middle.py, the earlier cut, whose sewing reads more clearly. To rebuild: render each range from its own file, put the clean parts in one folder, run finish2027.py on it.
 import numpy as np,os
 from math import *
 from clock import *
@@ -220,21 +221,23 @@ def score(M):
                 n=floor(d(k)/off+ph)
                 if o is not None and n>o: tick(k,g*(1.15 if j in(0,3) else .85))
                 o=n
-    steps(dwalk,172,292,.30,.11); tick(214,.08); tick(218,.08); tick(222,.10)
+    rasp(-16,1.7,1900,6500,.42,-.1); rasp(0,1.2,700,2600,.30,.1); M.put(M.knock(520,.03),0,.35,0,.3)
+    M.whoosh(60,.9,300,2400,.14,.3,.5); M.put(M.knock(240,.05),70,.25,.3,.35); rasp(66,.4,900,5000,.16,.3)
+    for i in range(8): M.put(M.knock(1500+140*i,.012),112+3*i,.22,q.uniform(-.4,.4),.45)
+    pl=lambda s,f,g:M.put(M.fork(NT(s),5,1.5),f,g,q.uniform(-.35,.35),.5)
+    for k,s in enumerate((12,19,24,22,27,24,19,31)): pl(s,150+20*k,.20)
+    for k in range(30): f=200+3.3*k; M.put(M.knock(1300+500*q.random(),.007),f,.10,q.uniform(-.3,.3),.35)
     mel=(24,27,31,34,36,34,31,27,29,31,36,39)
-    for k in range(NP):
-        t0=318+PS*k
-        for j in range(14): tick(t0+2.4*j+1,.085*sin(pi*(j+.5)/14)**.5)
-        for j in range(2): pl(mel[(4*k+3*j)%12]-12,t0+17*j+1,.12)
-        rasp(t0+9,.45,1800,7000,.15,-.3); rasp(t0+24,.45,1800,7000,.15,.3)
-        c=M.tt(.50); M.put(M.edge(M.bp(q.normal(size=len(c)),260,1100)*(1+.9*np.sin(2*pi*np.cumsum(24+34*c/.50)/M.SR))*(c/.50)**.7,500),t0+34,.68,0,.3); M.put(M.knock(190,.05),t0+42,.62,0,.3); M.put(M.boom(90,49,.7,.12,.3),t0+42,.35,0,.3); M.put(M.pluck(NT((7,10,15)[k]),.7,.8),t0+42,.38,0,.4)   # the thread goes tight and the wood answers
-        for j in range(4): tick(t0+51+3*j,.09)
+    for k in range(5):
+        t0=318+36*k
+        for j in range(4): M.put(M.knock(1200+300*q.random(),.007),t0+9*j,.10,0,.3); pl(mel[(2*k+j)%12]-(12 if j%2 else 0),t0+9*j,.22)
+        rasp(t0+8,.45,1800,7000,.20,-.3); rasp(t0+20,.45,1800,7000,.20,.3); M.put(M.knock(330,.03),t0+30,.30,0,.3)
     u=M.tt(1.9); M.put(M.edge(M.bp(q.normal(size=len(u)),120,700)*(1+.9*np.sin(2*pi*np.cumsum(10+16*u/1.9)/M.SR))*(u/1.9)**1.2,1200),540,.75,0,.4); M.put(M.boom(110,48,1.6,.35,.5),594,.8,0,.4); M.put(M.knock(260,.06),594,.7,0,.4); [pl(s,594+2*i,.36) for i,s in enumerate((12,19,24,31,36))]
     for k in range(7): M.whoosh(652+7.5*k,.32,500,3600,.13,.3-.1*k,.5); M.put(M.knock(300,.03),672+7.5*k,.13,-.3,.3)
-    steps(lambda f:1.206*(.5*sm(714,742,f)+.5*sm(744,772,f)),714,772,.30,.12); steps(lambda f:1.656*(.52*sm(790,820,f)+.48*sm(819,846,f)),790,846,.30,.17); [tick(k,.13) for k in(778,781,786,788,849,852,855,857)]; [tick(k,.09) for k in(876,879,882,885)]
-    for k,s in enumerate((24,31,36,34,31,24)): pl(s,690+16*k,.24*(1-.08*k))
-    M.chord([NT(s) for s in(12,19,24,27,31)],594,730,.50,8,60); M.chord([NT(s) for s in(0,7,12,19)],636,806,.95,70,34); M.chord([NT(s) for s in(24,31,36)],660,790,.30,50,40); M.chord([NT(s) for s in(12,15,22)],100,318,.30,20,30); M.chord([NT(s) for s in(8,15,20,24)],318,460,.30,20,20); M.chord([NT(s) for s in(10,17,22,26)],460,594,.36,20,6)
-    rasp(866,1.15,1900,6500,.42,-.1); M.put(M.knock(520,.03),860,.35,0,.3)
-    M.extra=M.drone(M.D1,[(0,.5),(100,.25),(520,.3),(594,.5),(770,.55),(812,.03),(868,.03),(900,.5)],[(0,.3),(520,.2),(594,.5),(770,.4),(812,0),(868,0),(900,.3)])*.55+M.nz(250,1400)*.014+M.nz(3000,9000)*.0035   # all the music is gone before the knife is heard
+    steps(lambda f:1.206*(.5*sm(714,742,f)+.5*sm(744,772,f)),714,772,.30,.09); steps(lambda f:1.656*(.52*sm(790,820,f)+.48*sm(819,846,f)),790,846,.30,.12); [tick(k,.10) for k in(778,781,786,788,849,852,855,857)]; [tick(k,.08) for k in(876,879,882,885)]
+    for k,s in enumerate((24,31,36,34,31,27,24)): pl(s,700+12*k,.24)
+    M.chord([NT(s) for s in(12,19,24,27,31)],594,800,.55,8,40); M.chord([NT(s) for s in(12,15,22)],100,318,.30,20,30); M.chord([NT(s) for s in(8,15,20,24)],318,460,.30,20,20); M.chord([NT(s) for s in(10,17,22,26)],460,594,.36,20,6); M.chord([NT(s) for s in(12,13,19)],812,899,.42,30,3)
+    rasp(866,1.15,1900,6500,.42,-.1); M.put(M.knock(520,.03),860,.30,0,.3)
+    M.extra=M.drone(M.D1,[(0,.5),(100,.25),(520,.3),(594,.5),(800,.35),(900,.6)],[(0,.3),(520,.2),(594,.5),(800,.2),(900,.5)])*.55+M.nz(300,1600)*.010
 NT=lambda s:49.0*2**(s/12)
 ROOM=(1.5,.32)
