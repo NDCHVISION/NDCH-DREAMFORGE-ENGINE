@@ -1,14 +1,14 @@
 import numpy as np,subprocess,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt
-SR=48000;T=14.8;N=int(T*SR);t=np.arange(N)/SR
+SR=48000;T=13.75;N=int(T*SR);t=np.arange(N)/SR
 def rd(f,ch=2):
     return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,ch).astype(float)
 vo=rd('src/NDCH_030_FRAMES_voiceover.mp3',1)[:,0];V=np.zeros(N)
-for a,b,at in[(.06,1.63,.04),(2.43,3.30,1.80),(3.88,4.56,2.98),(5.36,6.50,3.95),(7.47,8.95,5.30),(9.47,11.47,7.20),(12.47,13.33,9.70),(13.84,15.68,11.25)]:
+for a,b,at in[(.06,1.63,.04),(2.43,3.30,1.80),(3.88,4.56,2.98),(5.36,6.50,3.95),(7.47,8.95,5.30),(9.47,11.47,7.20),(12.47,13.33,9.68),(13.84,15.68,10.95)]:
     s=vo[int(a*SR):int(b*SR)].copy();f=int(.012*SR);g=int(.04*SR);s[:f]*=np.linspace(0,1,f);s[-g:]*=np.linspace(1,0,g);i=int(at*SR);V[i:i+len(s)]+=s
 V=sosfilt(butter(2,75,'high',fs=SR,output='sos'),V)
 m=rd('src/NDCH_030_FRAMES__unresolved-note.mp3');M=np.zeros((N,2));e=int(9.33*SR);M[:e]=m[int(.5*SR):int(.5*SR)+e]*(np.clip((9.33-t[:e])/.03,0,1)*(1+.35*np.clip((t[:e]-7.1)/2,0,1)))[:,None]
-r=10.95;n=N-int(r*SR);s=m[int(32*SR):int(32*SR)+n].copy();u=np.arange(n)/SR;s*=np.clip(u/.05,0,1)[:,None];x=int(.35*SR);fd=np.linspace(0,1,x)[:,None];s[-x:]=s[-x:]*(1-fd)+m[int(.5*SR)-x:int(.5*SR)]*fd;M[int(r*SR):]+=s
+r=10.66;n=N-int(r*SR);s=m[int(32*SR):int(32*SR)+n].copy();u=np.arange(n)/SR;s*=np.clip(u/.05,0,1)[:,None];x=int(.35*SR);fd=np.linspace(0,1,x)[:,None];s[-x:]=s[-x:]*(1-fd)+m[int(.5*SR)-x:int(.5*SR)]*fd;M[int(r*SR):]+=s
 env=sosfiltfilt(butter(1,5,'low',fs=SR,output='sos'),np.abs(V));env=np.clip(env/(env.max()*.35),0,1);M*=(1-.4*env)[:,None]
 rng=np.random.default_rng(2);X=np.zeros((N,2));nz=rng.normal(0,1,N)
 bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)
@@ -33,10 +33,10 @@ u=np.clip(t-5.6,0,None);X+=((bp(nz,120,420)*np.clip(u/1.2,0,1)*np.clip((7.1-t)/.
 k=7.2
 while k<9.15:ring(k,rng.choice([880,990,1320,1760,1980])*(1-.25*(k-7.2)/2),.07+.05*(k-7.2),6,rng.uniform(-.9,.9));k+=max(.03,.2-.1*(k-7.2))*rng.uniform(.7,1.3)
 X+=((bp(nz,60,260)*.75+np.sin(2*np.pi*(38*t+3*np.clip(t-7.2,0,None)**2))*.8)*np.clip((t-7.2)/2.1,0,1)**2*(t<9.33))[:,None]
-q=np.clip(t-10.86,0,None);X+=((t>=10.86)*(hi*np.exp(-q*120)*.55+mid*np.exp(-q*90)*.4))[:,None]       # hinge
-ring(10.95,440,.5,1.4);q=np.clip(t-12.02,0,None);X+=((t>=12.02)*(mid*np.exp(-q*60)*.8+hi*np.exp(-q*110)*.4))[:,None]
-q=np.clip(t-14.25,0,None);X+=(bp(nz,200,900)*np.clip(q/.5,0,1)**2*np.clip((14.78-t)/.06,0,1)*(t>14.25)*.4)[:,None]
+q=np.clip(t-10.50,0,None);X+=((t>=10.50)*(hi*np.exp(-q*120)*.55+mid*np.exp(-q*90)*.4))[:,None]       # hinge
+ring(10.80,440,.5,1.4);q=np.clip(t-10.78,0,None);X+=((t>=10.78)*(mid*np.exp(-q*55)*1.5+hi*np.exp(-q*90)*.9+np.sin(2*np.pi*70*q)*np.exp(-q*14)*1.3))[:,None]
+q=np.clip(t-12.95,0,None);X+=(bp(nz,200,900)*np.clip(q/.75,0,1)**2*np.clip((13.73-t)/.06,0,1)*(t>12.95)*.4)[:,None]
 z=int(.02*SR);X[-z:]*=np.linspace(1,0,z)[:,None]
 lv=lambda q:np.sqrt((q[np.abs(q)>1e-3]**2).mean());db=lambda v:10**(v/20)
 V*=db(-19)/lv(V);M*=db(-25)/np.sqrt((M**2).mean());mix=V[:,None]*np.ones((1,2))+M+X*.105
-sf.write('mix4.wav',mix/np.abs(mix).max()*.7,SR,subtype='FLOAT')
+sf.write('mix5.wav',mix/np.abs(mix).max()*.7,SR,subtype='FLOAT')

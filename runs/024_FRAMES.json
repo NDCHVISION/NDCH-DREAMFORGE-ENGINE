@@ -2,11 +2,11 @@
   "slug": "024_FRAMES",
   "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
   "phase": "review",
-  "updated": "2026-12-30T02:05:00.000Z",
+  "updated": "2026-12-30T02:50:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "Third version, cut 4 (14.8 s) passes the release gate, -14.2 LUFS, -1.9 dBTP",
+      "fact": "Third version, cut 5 (13.75 s) passes the release gate, -14.1 LUFS, -1.9 dBTP",
       "proof": "art/frames/third-version/render/release_gate.json"
     },
     {
@@ -14,7 +14,7 @@
       "proof": "Notes answered in art/frames/third-version/README.md"
     },
     {
-      "fact": "Gemini Neon scored cut 3 at 7.3 on Dec 29, 2026; its four notes are answered in cut 4",
+      "fact": "Gemini Neon: cut 3 scored 7.3, cut 4 scored 7.4. Three rounds is the cap; cut 5 answers the last notes",
       "proof": "art/frames/third-version/README.md"
     },
     {
@@ -33,11 +33,10 @@
     }
   ],
   "unverified": [
-    "Gemini score of cut 4"
+    "Cut 5 has no Gemini score"
   ],
   "next": [
-    "Read Gemini's answer on cut 4 (round 3, the cap)",
-    "Owner's yes",
+    "Owner's yes on cut 5 and the cover",
     "Schedule on every platform, then the group posts"
   ],
   "actions": []
