@@ -55,5 +55,5 @@ These are opinions, not a guarantee from TikTok.
 - One non-promotional video from real phone footage: hands, a box or drawer of printed photos, a date on the back of a print. Opening line (Astra, Dec 29, 2026): "Who remembers waiting a week to see a picture?" No shirt, no product link, no brand pitch, and not the shirt's film strip artwork, because that would make it a disguised ad.
 - Tee promotion stays on Etsy, Pinterest and @ndchgoldencoast, where the animated method has not been flagged.
 - [x] Phone clips not needed: the owner has no prints. Built from a public domain 1957 home movie instead (Dec 29, 2026): `home-movie/README.md`
-- [x] Edit, v1 (Dec 29, 2026)
-- [ ] Astra and Gemini on the finished cut, owner approves, then schedule
+- [x] Edit, Astra on the words, three Gemini rounds; final is v4 (Dec 30, 2026)
+- [ ] Owner approves, then schedule
