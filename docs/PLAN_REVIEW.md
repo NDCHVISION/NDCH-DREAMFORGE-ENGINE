@@ -54,3 +54,7 @@ The build refuses a reel from engine 044 on without both. If the owner lets one 
 
 Scores wobble. 037 MAYBE got 8.5 and then 7.5 on the same day with only small changes between. Work from the
 notes, not the decimal, and never flatten the idea to please the reviewer.
+
+## If Gemini fails
+
+Two failed tries, then the owner runs it: give him the plan and the finished prompt in one message (DIRECTION.md rule 36).

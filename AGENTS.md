@@ -47,7 +47,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 These hold for every NDCH-family output. Most are enforced in code; don't weaken a check to get something through. Fix the work instead.
 
-- **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why.
+- **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why. If Gemini fails twice for you, hand the owner the file and the finished prompt and let him run it (rule 36).
 - **Always ask what makes it a 9** (owner, Dec 29, 2026; `DIRECTION.md` rule 44). Every review of a plan, video, cover, symbol or line of copy ends with that question, and the answer is fixed first. Anything shown to him below 9 carries its score and the route to a 9.
 - **Renders:** H.264 1080p at 10 Mbps+ (or CRF 18 or lower), audio -14 ±1 LUFS, true peak -1 dBTP or lower. Reels open on the strongest moment from frame one and loop the last frame into the first.
 - **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
