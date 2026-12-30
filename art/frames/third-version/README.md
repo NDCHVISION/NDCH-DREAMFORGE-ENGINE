@@ -28,12 +28,20 @@ Replaces the second version, which was never posted. Original clips, stills, nar
 
 | Change | Points | State |
 | --- | --- | --- |
-| Take the title off the end, trim the tail, cut straight into frame one | +0.5 | Done in cut 7: the title moved into the silence at 9.4 |
+| Take the title off the end, trim the tail, cut straight into frame one | +0.5 | Tried in cut 7 and wrong: the title in the silence reads as the end |
 | Show him fully taking the glasses off, eyes sharp, then the glasses on stone | +0.4 | **Needs one new shot.** The original clip bends the frames into a hoop. Prompt goes to the owner first |
 | Whoosh on both lens pushes, music drop before "Take them off", hard clink on stone | +0.4 | Done in cut 7 |
 | Darken and cool the "weight" shot | +0.3 | Done in cut 7 |
 
-Cut 7 has **no score**. The review cap is used up, so the next review is for the cut with the new shot. Also in cut 7: the gold pieces on the arm of his glasses are filled in cleanly (the earlier recolour left outlines), and the green end of the arm is back to blue.
+**Cut 7 scored 6.2** (Neon, Dec 29; hook 7, picture 7.5, pace 7, story 5, sound 7.5, captions 6.5, ending 3). The review prompt told Gemini the owner found the last line flat, so read it with that in mind. Extra round: the owner asked what makes it a 9.
+
+**The owner's note, and he is right:** "The lenses were always clear" does not land. So what? It answers the metaphor and leaves the viewer with no cost. Moving the title into the silence made it worse: it reads as the end of the video, between the setup and the turn.
+
+**Ending proposed for cut 8** (Astra 6.3, Dec 29, its pick, 9.5): "Take them off. They copied your frames. You stopped building." The title goes back to the last half second. Gemini agrees on the shape: say what it cost him, show his bare eyes and hands building, and stop ending on the glasses.
+
+**Cut 8 needs:** two voice lines in the house voice, one shot of the glasses coming fully off, one shot of his hand going back to an unfinished stone. All wait on the owner's yes.
+**Free fixes for cut 8:** title to the last 0.5 s; trim the hall by about 0.5 s; the pale, faceless head on the left figure at 1.0 to 1.5; the fingertip on the right edge at 3.0 to 3.5; the reflection growing past the lens at 7.5 to 8.0.
+Also in cut 7: the arm of his glasses is clean and blue in both side shots.
 **Cover:** `assets/covers/024_FRAMES_vertical.png` (artwork from ChatGPT, set in the locked template by `cover.py`; geometry PASS). The old cover is `_vertical_alt`.
 **Not done:** owner's approval, scheduling.
 
