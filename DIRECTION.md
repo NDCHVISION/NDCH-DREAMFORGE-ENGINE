@@ -318,19 +318,3 @@ strategy is intelligent ... diversity in that relevant strategy is, I think, the
 3. **It lands on named words, one to three times.** `echo_light` may land more often: there the light is the camera.
 4. **Run the darkness check on the clips first.** Three of 036's five clips were too dark to see on a phone, and nobody had caught it.
 5. **Open the original takes before calling footage weak** or paying for more.
-
-## Rule 45: every score under 9 comes with the way to a 9
-
-Owner asked 2026-12-29: "always ask what can be done to bring it to a 9." A score without a way up is half a review.
-(Rule 44 is on trial in another pull request.) Code: `path_to_nine` in `lib/gemini-review.ts`.
-
-1. **Always ask.** Whenever Gemini, Astra or any reviewer scores a plan, video, cover or line under 9, ask in the same
-   chat: "What exactly would bring this to a 9? Rank the changes by how much score each one buys." Do it before
-   telling the owner the score.
-2. **Ask three more things:** which changes are an edit or grade, which re-render one shot, and which need new
-   animation or footage; what would still hold it under 9; and whether 9 is reachable without a rebuild.
-3. **Do the cheap ones without asking.** Edits, grades and free single-shot re-renders are done and scored again,
-   inside the round limits of rules 36 and 42. Paid routes and rebuilds go to the owner with the expected gain.
-4. **Report it with the score:** the score, the top changes, the score they lead to, and what was already done.
-5. **If 9 is out of reach, say so** and carry the lessons into the next piece's plan, where they are cheap. Hub rules and
-   the owner's idea still win over a reviewer, and a reviewer's predicted gain is a guess until it is scored again.
