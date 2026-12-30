@@ -116,8 +116,19 @@ lantern and light, so it would repeat those faults. Before any shot of 001 is re
 - The keeper's torso reads stiff up close: no close torso shots.
 
 ## Cost and time
-Free. Uses weekly Claude usage. The first estimate was about 3 days (002 took Dec 23 to 25). The finished door shot measured
-about 210 s a frame at full quality, so the whole film would take about 17 days at that setting (run record, Dec 29).
+Free. Uses weekly Claude usage. **Plan on roughly 3 to 6 days, not 17** (owner, Dec 29: "002 did not take 17 days").
+
+| | 002 | Door shot (Dec 28 and 29) |
+| --- | --- | --- |
+| Rendered size | 720x1280, finished at 1080x1920 | 1080x1920 |
+| Frames rendered | 62 % (12 shots every frame, the rest every second one) | every frame |
+| Samples a pixel | 3 to 6 | up to 16, with motion blur |
+| Speed | about 3 days for the film, near 55 s a frame | about 210 s a frame |
+
+17 days is only what the door shot's settings would cost across all 4:59. **So:** render the film on 002's settings, and keep the
+door shot's settings for about 20 s of hero shots (1, 11 and the end of 32; the door is done). Every frame for the walks, the stair and
+anything with fast legs or spinning parts. The range is an estimate: glass and 7,000 sunflowers are heavier than 002's sets, so time
+three frames from shots 9, 17 and 26 on 002's settings before setting the release date.
 
 ## Order
 1. Gemini reviews this plan (9 or better, no open blocker).
