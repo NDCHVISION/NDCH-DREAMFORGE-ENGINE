@@ -319,13 +319,17 @@ strategy is intelligent ... diversity in that relevant strategy is, I think, the
 4. **Run the darkness check on the clips first.** Three of 036's five clips were too dark to see on a phone, and nobody had caught it.
 5. **Open the original takes before calling footage weak** or paying for more.
 
-## Rule 44 (on trial from posted 038): shoot a scene, not five clips
+## Rule 44: always ask what makes it a 9
 
-Owner asked 2026-12-29, during the 031 re-cut: "move from single clips to coherent filmatography". Method: `docs/FILM_COVERAGE.md`.
+Owner asked 2026-12-29, after 024 FRAMES came back at 7.3 and 7.4 with a list of faults and no route up: "always ask
+how to bring it to a 9." A list of faults is not a plan for a 9. Binding on every review by Gemini, ChatGPT Astra or
+the owner's GPTs: plans, finished videos, covers, symbols, copy.
 
-1. **Plan one or two scenes, each with five to seven setups**, before any still is made.
-2. **Lock every person, hand and prop to one approved picture** and reuse it. Never describe the same thing twice in words.
-3. **One thread returns at least three times, changed each time.**
-4. **Every cut has a cause:** a look, an action, a light, a shape, a sound or a word.
-5. **Ask the one-film question** in the Gemini review and fix every cut it names.
-6. **Count fingers at full size** in every hand shot, start, middle and end. A hand that changes shape is a blocker (031 went out with one).
+1. **Ask it every round,** in these words: "What makes it a 9? Give the shortest list of changes, most important
+   first, with the points each adds, and say if it can be done with what we have or needs something new."
+2. **No answer, not a finished review.** Below 9 with nothing on that list: ask again before fixing anything.
+   `npm run review:gemini` asks it by itself (`to_nine`) and says so in the report when the answer is missing.
+3. **Fix from the top of that list,** then the smaller findings. Hub rules and the owner's idea still win.
+4. **Tell the owner the route.** Anything shown to him below 9 carries its score, what would make it a 9, and
+   whether that needs his yes (a paid shot) or is already being done.
+5. **The caps stay.** Three rounds, then he decides, with the route to a 9 in front of him. Never report a 9 nobody gave.

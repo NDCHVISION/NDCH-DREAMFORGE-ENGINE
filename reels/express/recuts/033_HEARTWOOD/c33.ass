@@ -1,0 +1,56 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,86,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,4,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.03,0:00:01.50,Reel,,0,0,0,,{\pos(360,1022)}{\fad(0,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You've heard it for years.
+Dialogue: 1,0:00:00.03,0:00:01.50,Reel,,0,0,0,,{\pos(360,1022)}{\fad(0,60)\blur1.5}You've heard it {\1c&H6AC4E9&}for years.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:01.50,0:00:02.59,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Same verdict,
+Dialogue: 1,0:00:01.50,0:00:02.59,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Same verdict,
+Dialogue: 0,0:00:02.59,0:00:03.71,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}different voices.
+Dialogue: 1,0:00:02.59,0:00:03.71,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}{\1c&H6AC4E9&}different voices.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:03.72,0:00:05.35,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Repeat anything enough
+Dialogue: 1,0:00:03.72,0:00:05.35,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Repeat anything enough
+Dialogue: 0,0:00:05.35,0:00:06.84,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}and it sounds like fact.
+Dialogue: 1,0:00:05.35,0:00:06.84,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}and it sounds like {\1c&H6AC4E9&}fact.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:07.32,0:00:08.81,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}It isn't proof.
+Dialogue: 1,0:00:07.32,0:00:08.81,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}It isn't {\1c&H6AC4E9&}proof.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:09.02,0:00:10.02,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}It's volume.
+Dialogue: 1,0:00:09.02,0:00:10.02,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}It's {\1c&H6AC4E9&}volume.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:10.22,0:00:11.53,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}An echo is loud
+Dialogue: 1,0:00:10.22,0:00:11.53,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}An echo is loud
+Dialogue: 0,0:00:11.53,0:00:13.17,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}because it has no source.
+Dialogue: 1,0:00:11.53,0:00:13.17,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}because it has {\1c&H6AC4E9&}no source.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:13.52,0:00:14.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You are not an echo.
+Dialogue: 1,0:00:13.52,0:00:14.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}You are {\1c&H6AC4E9&}not{\1c&HEBF2F5&} an echo.
+Dialogue: 0,0:00:15.17,0:00:17.14,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You are the rings in the tree.
+Dialogue: 1,0:00:15.17,0:00:17.14,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}You are the {\1c&H6AC4E9&}rings{\1c&HEBF2F5&} in the tree.
+Dialogue: 0,0:00:17.37,0:00:18.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Every year you kept growing
+Dialogue: 1,0:00:17.37,0:00:18.99,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Every year you kept growing
+Dialogue: 0,0:00:18.99,0:00:20.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}is still in there.
+Dialogue: 1,0:00:18.99,0:00:20.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}is {\1c&H6AC4E9&}still in there.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:20.62,0:00:21.67,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}To change that,
+Dialogue: 1,0:00:20.62,0:00:21.67,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}To change that,
+Dialogue: 0,0:00:21.67,0:00:23.37,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}they'd have to fence you in.
+Dialogue: 1,0:00:21.67,0:00:23.37,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}they'd have to {\1c&H6AC4E9&}fence you in.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:23.50,0:00:24.74,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}A tree doesn't argue
+Dialogue: 1,0:00:23.50,0:00:24.74,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}A tree doesn't argue
+Dialogue: 0,0:00:24.74,0:00:26.05,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}with a fence.
+Dialogue: 1,0:00:24.74,0:00:26.05,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}with a fence.
+Dialogue: 0,0:00:26.32,0:00:28.59,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}It grows around it.
+Dialogue: 1,0:00:26.32,0:00:28.59,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}It {\1c&H6AC4E9&}grows around it.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:29.47,0:00:30.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Stay rooted.
+Dialogue: 1,0:00:29.47,0:00:30.56,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Stay {\1c&H6AC4E9&}rooted.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:30.72,0:00:32.43,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Keep adding rings.
+Dialogue: 1,0:00:30.72,0:00:32.43,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Keep adding {\1c&H6AC4E9&}rings.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:32.97,0:00:34.42,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Let them keep saying it...
+Dialogue: 1,0:00:32.97,0:00:34.42,Reel,,0,0,0,,{\pos(360,1022)}{\fad(60,60)\blur1.5}Let them keep saying it...
+Dialogue: 1,0:00:32.62,0:00:34.50,Reel,,0,0,0,,{\pos(360,300)\fad(350,120)\fs62\fsp14\blur1.5}HEARTWOOD

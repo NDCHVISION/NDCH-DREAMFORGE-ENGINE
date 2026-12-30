@@ -78,3 +78,15 @@ mark it so viewers can tell it is an update and not a duplicate.
 - **The kit:** the repost gets its own entry in the reel's JSON (its own `schedule` dates and
   copy), and its note says which cut it replaces and where the earlier cut is live.
 - Posts already scheduled before this rule are left as they are.
+
+## Editions
+
+Owner, 2026-12-29: a newer edition of a piece that is already out, or already booked, keeps its number and adds **II**
+(then III). The first one keeps the plain number. Put it in the title, the description, the cover and the cuts' titles.
+
+| Piece | First edition | Newer edition |
+| --- | --- | --- |
+| REALMS 002 SOVEREIGN, "I Am Sovereign" | `REALMS 002`, Dec 30, 2026 | `REALMS 002 II`, the Blender film, from Jan 6, 2027 |
+
+- **II is not B.** `002B` is a different song in the same realm ("I Belong to Myself"). `002 II` is the same song, filmed again.
+- A fixed file that replaces an unreleased one is not an edition and gets no II.
