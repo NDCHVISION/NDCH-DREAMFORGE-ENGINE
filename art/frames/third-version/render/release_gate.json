@@ -1,0 +1,45 @@
+{
+  "reelId": "",
+  "video": "/home/claude/work/frames/024_FRAMES_v5.mp4",
+  "sha256": "b14f3aff497b0c9fd9d10bdee77c9b8fbb81898148bf130f7779e8630287bea7",
+  "status": "pass",
+  "results": [
+    {
+      "check": "hook-text",
+      "ok": true,
+      "detail": "first caption at 0.00 s (max 0.10 s)",
+      "problems": []
+    },
+    {
+      "check": "voice-gap",
+      "ok": true,
+      "detail": "longest gap 0.36 s (max 1.50 s)",
+      "problems": []
+    },
+    {
+      "check": "caption-copy",
+      "ok": true,
+      "detail": "captions follow the copy rules",
+      "problems": []
+    },
+    {
+      "check": "caption-sync",
+      "ok": true,
+      "detail": "skipped (no word timings given)",
+      "problems": []
+    },
+    {
+      "check": "hold",
+      "ok": true,
+      "detail": "24 compositions, longest 2.05 s before the last line (max 4.00 s)",
+      "problems": []
+    },
+    {
+      "check": "stall",
+      "ok": true,
+      "detail": "quietest second 3.4 (stall = under 1 for 2+ s)",
+      "problems": []
+    }
+  ],
+  "checkedAt": "2026-12-30T02:38:10.736Z"
+}
