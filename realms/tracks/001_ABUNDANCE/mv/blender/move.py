@@ -105,7 +105,7 @@ class Walk:
         return s.steps[k]
 # ------------------------------------------------------------------ the spiral stair: one boot to a tread, lantern held up clear of the rail
 class Stair:
-    clip='climb'; I0=4; RB=.68; TEMPO=1.02
+    clip='climb'; I0=8; RB=.68; TEMPO=1.02
     def __init__(s,rig):
         L.clipc('climb'); s.Tc=K._C['climb'][0][-1]; s.rig=rig; vl=bpy.context.view_layer; pb=rig.pose.bones; z=[]
         for c in(0,s.Tc-1e-4): K.pose_at(rig,'climb',c); vl.update(); z.append(pb[P+'Hips'].head.z)

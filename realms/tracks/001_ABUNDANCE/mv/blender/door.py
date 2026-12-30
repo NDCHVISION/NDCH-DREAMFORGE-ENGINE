@@ -188,9 +188,13 @@ def fitcap():
     """the turned-up cuff sits on the skull: every point is cast onto cap and head, so no gap shows at any angle"""
     from mathutils.bvhtree import BVHTree
     cap=bpy.data.objects['cap']; cu=bpy.data.objects['cuff']; body=max((o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('K_skin')),key=lambda o:len(o.data.vertices)); T=[BVHTree.FromPolygons([v.co[:] for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons]) for o in(cap,body)]
-    cq=np.array([v.co for v in cap.data.vertices]); zl=np.percentile(cq[:,2],4); c0=np.array([0,(cq[:,1].min()+cq[:,1].max())/2]); sg=len(cu.data.vertices)//5; H=[-.030,-.018,.016,.040,.043]; Q=[.001,.0075,.0085,.0070,.001]; P_=np.zeros((sg,5)); Z=np.zeros((sg,5))
+    cq=np.array([v.co for v in cap.data.vertices]); zl0=np.percentile(cq[:,2],4); my=(cq[:,1].min()+cq[:,1].max())/2; LIFT=lambda y:.046*S01(((my-y)+.045)/.11)      # the front edge sits on the forehead, clear of his eyes
+    for v in cap.data.vertices:
+        q=zl0+LIFT(v.co.y); 
+        if v.co.z<q: v.co.z=q+(v.co.z-q)*.12
+    cap.data.update(); T[0]=BVHTree.FromPolygons([v.co[:] for v in cap.data.vertices],[tuple(p.vertices) for p in cap.data.polygons]); cq=np.array([v.co for v in cap.data.vertices]); zl=zl0; c0=np.array([0,(cq[:,1].min()+cq[:,1].max())/2]); sg=len(cu.data.vertices)//5; H=[-.030,-.018,.016,.040,.043]; Q=[.001,.0075,.0085,.0070,.001]; P_=np.zeros((sg,5)); Z=np.zeros((sg,5))
     for j in range(sg):
-        a=-math.pi+2*math.pi*j/sg; d=Vector((math.cos(a),math.sin(a),0)); zb=zl+.022+.010*(.5-.5*math.sin(a))
+        a=-math.pi+2*math.pi*j/sg; d=Vector((math.cos(a),math.sin(a),0)); zb=zl+.020+LIFT(c0[1]+.092*math.sin(a))
         for i in range(5):
             z=zb+H[i]; rr=[]
             for t in T:

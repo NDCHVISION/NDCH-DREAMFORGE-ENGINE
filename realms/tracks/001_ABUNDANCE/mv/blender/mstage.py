@@ -8,7 +8,7 @@ def campath(b,t,H):
     k=int(round(t*FPS))+PRE; H=np.array(H); w=np.hanning(31); w/=w.sum(); h=np.stack([np.convolve(np.pad(H[:,i],15,'edge'),w,'valid') for i in range(3)],1)[min(k,len(H)-1)]; u=t/M.LEN[b]; n=[.012*math.sin(t*1.7+q)+.007*math.sin(t*3.1+q*2) for q in range(3)]
     if b=='walk':
         x,y=h[:2]; hd=math.atan2(float(G.track_y(x+1)-G.track_y(x-1)),2.); f=Vector((math.cos(hd),math.sin(hd),0)); l=Vector((-f.y,f.x,0)); p=Vector(h)-f*(3.7-.5*u)+l*(1.75+.2*u); p.z=float(G.ground(p.x,p.y))+1.18+.1*u; a=Vector(h)+f*.65-l*.55+Vector((0,0,-.02)); return p+Vector(n),a+Vector(n)*.6,31
-    if b=='stair': a=D(6-26*u); r=4.1; p=Vector((G.ST[0]+r*math.cos(a),G.ST[1]+r*math.sin(a),h[2]-.55)); return p+Vector(n),Vector(((h[0]+G.ST[0])/2*.4+h[0]*.6,(h[1]+G.ST[1])/2*.4+h[1]*.6,h[2]+.02)),36
+    if b=='stair': a=D(-8+92*u); r=4.1; p=Vector((G.ST[0]+r*math.cos(a),G.ST[1]+r*math.sin(a),h[2]-.55)); return p+Vector(n),Vector(((h[0]+G.ST[0])/2*.4+h[0]*.6,(h[1]+G.ST[1])/2*.4+h[1]*.6,h[2]+.02)),36
     if b=='rope': a=M.Rope.az+D(35-3*u); r=6.32; return Vector((r*math.cos(a),r*math.sin(a),G.GZ+1.12))+Vector(n),Vector((M.Rope.r*math.cos(M.Rope.az),M.Rope.r*math.sin(M.Rope.az),G.GZ+1.10)),30
 def stage(b):
     t=time.time(); bpy.ops.wm.open_mainfile(filepath=R+'/ghp.blend')
