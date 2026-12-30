@@ -29,6 +29,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 | Reel direction, numbered rules 4 to 44 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, what makes it a 9) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
+| Planning a reel as a scene, not five clips (rule 44, on trial from 038) | `docs/FILM_COVERAGE.md` |
 | Brand summary for any assistant | `brain/` |
 | What to make next (70/20/10 mix), spacing, weekly check | `docs/CADENCE_AND_TREND_RULES.md` |
 | Growth, hooks, Instagram, commenting on other accounts | `GROWTH_PLAYBOOK.md`, `INSTAGRAM_PLAYBOOK.md`, `docs/COMMENT_ROUTINE.md`, `.claude/skills/hook-lab/` |
