@@ -286,6 +286,9 @@ function validateHookReel(p: ReelPost, where: string, b?: ReturnType<typeof reso
   return errs;
 }
 
+/** From this posting on, a reel's symbol is a five-slide carousel, never a single still (INSTAGRAM_PLAYBOOK.md, Page rules 3 and 4). */
+const CAROUSEL_FROM = 34;
+
 /** Symbol stills keep the short grid format the account already uses (see 027 BEARING's symbol). */
 function validateSymbol(p: ReelPost, where: string): string[] {
   const errs: string[] = [];
@@ -297,6 +300,8 @@ function validateSymbol(p: ReelPost, where: string): string[] {
   if (lines.length - 3 > 3) errs.push(`${where}: symbol caption keeps to two or three short lines`);
   const c = p.symbol!.carousel;
   if (c && (c[0] !== p.symbol!.image || c.length < 2 || c.length > 20)) errs.push(`${where}: symbol carousel lists 2-20 slides and starts with symbol.image`);
+  if (Number.parseInt(p.posting, 10) >= CAROUSEL_FROM && c?.length !== 5)
+    errs.push(`${where}: from 034 a symbol is a five-slide carousel, not a single still (has ${c?.length ?? 0} slides)`);
   return errs;
 }
 

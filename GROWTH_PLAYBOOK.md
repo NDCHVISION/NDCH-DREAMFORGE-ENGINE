@@ -64,15 +64,15 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - **Explain, don't only quote.** The fastest-growing peers explain an idea; pure quote-card accounts are flat or shrinking. Any quote names its source (book and passage), because misattributed stoic quotes are the genre's most common complaint.
 
 ### One idea, one post
-- Each idea goes out once per platform, as a reel. Drop the same-day symbol photo and second versions. A symbol still can return weeks later as a carousel slide inside a later post.
+- Each idea goes out once per platform, as a reel. Drop the same-day symbol photo and second versions. The reel's five-slide carousel follows about 10 days later (`INSTAGRAM_PLAYBOOK.md`, Page rules 3 to 5).
 - Share each reel to Stories with a poll or question sticker (already in the Instagram playbook).
 - Post 3 to 5 reels a week across NVS films, FREQ and REALMS, and never leave a week empty. Buffer's 2.1M-post study found about 12% more reach per post at 3 to 5 a week than at 1 to 2. This is an internal target only: never promise a schedule in public copy.
 
 ### Profile
 - **Instagram Name field:** brand plus searchable words, e.g. `NDCH · Stoic Films & Affirmations` (64 characters max; the name can change only twice in 14 days).
 - **First link:** the newest film or FREQ track on ndchvision.com, not another platform.
-- **Pins:** the reel with the best average watch time, the newest FREQ, and the newest film.
-- **START HERE highlight:** three best reels and one line on what a follower gets.
+- **Pins:** on Instagram, one per lane (`INSTAGRAM_PLAYBOOK.md`, Page rule 7). Elsewhere, the reel with the best average watch time, the newest FREQ, and the newest film.
+- **Highlights:** START HERE (three best reels and one line on what a follower gets), FILMS, FREQ, REALMS.
 - **Facebook page:** change the name to "NDCH" (checked Dec 23, 2026: not done yet, the page still shows the old LLC name; Meta locks a name for 60 days). Current plan: `docs/FACEBOOK_SPRINT_2026-12-24.md`.
 - **No "LLC" anywhere public.** The Washington LLC was dissolved in Nov 2026, so NDCH currently has no registered entity. Use "NDCH" on every platform, post, cover and caption, and never "The Nkrumah Doctrine Cultural Holdings LLC", until a new entity is formed.
 

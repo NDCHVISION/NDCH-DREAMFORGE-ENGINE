@@ -14,6 +14,7 @@ Check here before suggesting an idea. Most of these come from small samples, so 
 | Fixing story and pace after the render | 034, 035 and 037 scored 7.0 to 7.5 | Gemini reviews the plan first (rule 42) |
 | Unclear "he" and "they" in story slides | Strangers couldn't follow | Name who acts (rule 38) |
 | Fixing THE RECALL with recuts alone | Scores stuck between 6 and 7.5 | Better pictures and motion at the start |
+| Single symbol stills on Instagram | 8 views, against 88 to 143 for the best motion reels | A five-slide carousel about 10 days after the reel (`INSTAGRAM_PLAYBOOK.md`, Page rules) |
 
 ## Open questions, not failures yet
 

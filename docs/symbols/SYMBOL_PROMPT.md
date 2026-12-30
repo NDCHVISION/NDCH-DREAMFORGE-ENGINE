@@ -39,7 +39,7 @@ These cover what the process already expects but the prompt doesn't yet say. Pas
 ```text
 - The NDCH emblem (the arch-and-Y mark) must appear in the symbol, integrated into the scene as an object, inlay or light, never as a flat logo stamp.
 - No text, numbers or lettering anywhere in the symbol image.
-- Output format: 1080 × 1440 (3:4), so the Instagram grid shows the whole image.
+- Output format: square, 1:1, five slides that tell one object's story in order (from 034; `INSTAGRAM_PLAYBOOK.md`, Page rule 4).
 - Palette: black stone and warm antique gold, with one restrained accent at most. No new colors without a reason tied to the theme.
 - Before giving the final prompt, grade the recommended concept 1–10 on each of: not literal, series fidelity, emblem integration, restraint, readable at thumbnail size. Revise until every score is 8 or higher, then show the scores.
 - Also give the grid caption in this exact format:
