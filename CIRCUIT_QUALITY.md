@@ -51,6 +51,10 @@ preview, and each render's PR says how they were met.
 | M15 | **Cloth and body carry weight when he walks.** The coat hem lags the hips and settles after he stops; shoulders turn against hips; arms swing. Pinned boots (M9) fix the feet only. 002, Dec 28: feet were right and the stride still read as mechanical in two of four clips. |
 | M16 | **A moving hull marks the water.** Bow wave, spray in heavy sea and a trailing wake, scaled to its speed; it also pitches with weight. M11 makes it ride the waves; without foam it still reads as a miniature. |
 | M17 | **While he stands, his hips stay between his boots.** Idle clips drift sideways; pinned boots (M9, M10) do not stop the body leaning out past them. Measure hips against both boots on every standing frame (`balance.py`, 001 Blender folder), then view the last second at full size. 001, Dec 29: every foot number read 0.0 mm while his hips ran 5 cm past the right boot, and the coat's open side showed. |
+| M18 | **A grip is the hollow of the closed fist, not the wrist.** Measure where the curled fingers actually close (`fist()` in 001's `move.py`) and put the rope or handle through that point, thumb across. Then look at each hand at full size. 001 II, Dec 30: the wrist gap read 0 mm while the fingers closed on air beside the rope. |
+| M19 | **Test him against the set, not only the floor.** Run `through.py` for every shot: coat, legs, boots, hands and lantern against treads, rails, posts and ropes. 001 II, Dec 30: boots read 0.0 mm on the stair while his free hand and toes passed through the steps ahead. Boots may show contact with what they stand on; check the depth is under 2 mm. |
+| M20 | **A long coat is open below the belt.** A closed skirt turns every raised knee into a box. Cut the front, let the panels slide outside the thigh, and let cloth fall straight from the knee and lie like a tent over a lifted heel. |
+| M21 | **See his face before the first shot that shows it.** Render the head from four sides (`head.py`). 001 II's cap sat over his eyes for days because every shot was from behind. |
 
 ## L. Look
 
