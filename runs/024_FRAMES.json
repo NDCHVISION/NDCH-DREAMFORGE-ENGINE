@@ -1,0 +1,44 @@
+{
+  "slug": "024_FRAMES",
+  "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
+  "phase": "review",
+  "updated": "2026-12-30T02:05:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Third version, cut 4 (14.8 s) passes the release gate, -14.2 LUFS, -1.9 dBTP",
+      "proof": "art/frames/third-version/render/release_gate.json"
+    },
+    {
+      "fact": "Gemini Neon scored the second version 6.2 on Dec 29, 2026",
+      "proof": "Notes answered in art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon scored cut 3 at 7.3 on Dec 29, 2026; its four notes are answered in cut 4",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "New vertical cover, geometry PASS",
+      "proof": "assets/covers/024_FRAMES_vertical.png"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Second version: one shot multiplied in a shrinking grid",
+      "why": "Gemini blocker: 8 seconds of one composition; not the newer style"
+    },
+    {
+      "idea": "The full glasses-off take",
+      "why": "The frames bend into a hoop after 4.4 s of clip 4"
+    }
+  ],
+  "unverified": [
+    "Gemini score of cut 4"
+  ],
+  "next": [
+    "Read Gemini's answer on cut 4 (round 3, the cap)",
+    "Owner's yes",
+    "Schedule on every platform, then the group posts"
+  ],
+  "actions": []
+}
