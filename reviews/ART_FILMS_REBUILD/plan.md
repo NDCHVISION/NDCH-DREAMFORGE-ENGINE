@@ -12,3 +12,7 @@ Build lands now. Fall does not: one slip, not "every time", and the near-black r
 ## OUT OF STEP v2, Gemini (fresh chat), Dec 29 2026 23:10: 7.8, do not release
 Openings and loop hold (8.2, 8.6). Camera 7.0: the last shot reads as locked off for 18 s and drags 0:20 to 0:24.5. Also: 1 s high shot at 0:06 feels like an editing slip, weights smear over the lens and the words at 0:08, first line lingers past its cut, sound repeats with no lock-in, cables shimmer. Said two lines have no gold word: not so, both do. Its estimate after the fixes: 9.6.
 v3 answers: last shot rises, comes down the side among the weights, and swings back round as they line up; light dims in the scatter and lifts at the return; high shot cut; close shot 45 percent further off; sound strips back, builds, locks in.
+
+## FIRST ONE v2, Gemini (fresh chat, full quality file), Dec 30 2026 01:20: 5.6, do not release (the first cut had 7.4)
+Checked against the frames by optical flow. NOT so: "snap resets" at 0:04.5, 0:06.3, 0:07.9 (no frame differs from its neighbours there; the only jumps are the six cuts). TRUE: dead camera 0:22 to 0:23.1 and 0:25.4 to 0:25.8, near still at 0:14 to 0:18, four captions hang over a cut, impact dust reads as streaks, the loop is a dissolve with upright pieces ghosting through fallen ones.
+v3 answers: camera never stops, the whole line stands back up in a wave so the loop is real (no dissolve), soft billowing dust, captions clear before every cut and sit higher, fewer background stones.
