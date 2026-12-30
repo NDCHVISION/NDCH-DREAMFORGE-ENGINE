@@ -28,8 +28,8 @@ def make(c,name='hat'):
     h=E.me(name,V,F,straw,True,c)
     # lining so no light leaks, and the dark ribbon
     e_=np.arange(N-per,N); tb=E.tube(name+'_edge',[tuple(P[i]) for i in e_[::3]],.0036,straw,c,True,3); tb.parent=h
-    li=E.lathe(name+'_lin',[(float(a_)*.955+1e-4,float(b_)-.0065) for a_,b_ in zip(*prof(np.linspace(0,.60,30)))],72,E.flat('lin',(.05,.035,.02),.9),c); li.parent=h
+    li=E.lathe(name+'_lin',[(float(a_)*.972+1e-4,float(b_)-.0042) for a_,b_ in zip(*prof(np.linspace(0,.60,30)))],72,E.flat('lin',(.33,.215,.092),.8),c); li.parent=h
     rb=E.flat('ribbon',(.012,.011,.014),.55); rz=np.linspace(.008,.034,5); rr=np.interp(rz,[.004,.022,.055],[.1045,.0995,.0945])+.0022
     rib=E.lathe(name+'_rib',[(float(a_),float(b_)) for a_,b_ in zip(rr,rz)],96,rb,c); rib.parent=h
-    li.scale=(1/1.035,1.035,1); rib.scale=(1/1.035*1.012,1.035*1.012,1)
+    li.scale=(1/1.035,.965,1); rib.scale=(1/1.035*1.034,.965*1.034,1)
     return h
