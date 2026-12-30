@@ -15,6 +15,10 @@ export const AREAS = ['hook', 'rhythm', 'transitions', 'captions', 'framing', 'p
 export type Area = (typeof AREAS)[number];
 
 export interface Finding { start: string; end: string; area: Area; severity: Severity; issue: string; fix: string }
+/** One change on the way to the pass bar (DIRECTION.md rule 45). */
+export interface PathStep { change: string; gain: number; effort: PathEffort }
+export const PATH_EFFORTS = ['edit or grade', 're-render one shot', 'new animation or footage'] as const;
+export type PathEffort = (typeof PATH_EFFORTS)[number];
 export interface Followup { issue: string; resolved: boolean; note: string }
 export interface Review {
   score: number;
@@ -23,6 +27,8 @@ export interface Review {
   findings: Finding[];
   strengths: string[];
   previous: Followup[];
+  /** What would bring it to the pass bar, biggest gain first. Empty only when it already scores there. */
+  path_to_nine: { steps: PathStep[]; reachable: boolean; ceiling: string };
 }
 export interface Usage { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number }
 export interface TechCheck { name: string; ok: boolean; detail: string }
@@ -88,6 +94,7 @@ Rules for your notes:
 - Do not suggest dancing, cheerful or bright tone, emoji, posting-schedule promises, or em dashes; they break the brand. Do not ask for a different concept: judge the execution of this one.
 - Do not invent problems to fill a list. If a part works, say so in strengths. If you cannot judge something (for example a frame too fast to see), say so in the summary instead of guessing.
 - Score 0-10 against what top creators in this niche post today. 9+ means it would hold its own next to them as is. Be strict; a generous score costs the brand.
+- If the score is under ${DEFAULT_PASS_BAR}, fill "path_to_nine": what exactly would bring this to a 9. Rank the changes by how much score each buys ("gain", in points), biggest first, and give each its effort: ${PATH_EFFORTS.map((e) => `"${e}"`).join(', ')}. The gains have to add up honestly. Set "reachable" to false if this piece cannot reach 9 without a rebuild, and say in "ceiling" what would still hold it down. At 9 or above, leave "steps" empty.
 
 Return JSON only, in the schema given.`;
 }
@@ -113,9 +120,17 @@ export const RESPONSE_SCHEMA = {
       },
     },
     strengths: { type: 'ARRAY', items: { type: 'STRING' } },
+    path_to_nine: {
+      type: 'OBJECT',
+      properties: {
+        steps: { type: 'ARRAY', items: { type: 'OBJECT', properties: { change: { type: 'STRING' }, gain: { type: 'NUMBER' }, effort: { type: 'STRING', enum: [...PATH_EFFORTS] } }, required: ['change', 'gain', 'effort'] } },
+        reachable: { type: 'BOOLEAN' }, ceiling: { type: 'STRING' },
+      },
+      required: ['steps', 'reachable', 'ceiling'],
+    },
     previous: { type: 'ARRAY', items: { type: 'OBJECT', properties: { issue: { type: 'STRING' }, resolved: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['issue', 'resolved', 'note'] } },
   },
-  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous'],
+  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous', 'path_to_nine'],
 } as const;
 
 const SEV: Severity[] = ['blocker', 'major', 'minor'];
@@ -139,6 +154,12 @@ export function parseReview(raw: string): Review {
     fix: str(f.fix),
   })).filter((f) => f.issue);
   findings.sort((a, b) => SEV.indexOf(a.severity) - SEV.indexOf(b.severity) || toSeconds(a.start) - toSeconds(b.start));
+  const path = (j.path_to_nine ?? {}) as Record<string, unknown>;
+  const steps: PathStep[] = (Array.isArray(path.steps) ? (path.steps as Record<string, unknown>[]) : []).map((x) => ({
+    change: str(x.change),
+    gain: Number.isFinite(Number(x.gain)) ? Math.max(0, Number(x.gain)) : 0,
+    effort: (PATH_EFFORTS as readonly string[]).includes(str(x.effort)) ? (str(x.effort) as PathEffort) : 'new animation or footage',
+  })).filter((x) => x.change).sort((a, b) => b.gain - a.gain);
   return {
     score: Math.max(0, Math.min(10, score)),
     summary: str(j.summary),
@@ -148,6 +169,7 @@ export function parseReview(raw: string): Review {
     previous: Array.isArray(j.previous)
       ? (j.previous as Record<string, unknown>[]).map((p) => ({ issue: str(p.issue), resolved: p.resolved === true, note: str(p.note) })).filter((p) => p.issue)
       : [],
+    path_to_nine: { steps, reachable: path.reachable === true, ceiling: str(path.ceiling) },
   };
 }
 
@@ -175,6 +197,17 @@ export function roundAllowed(round: number, force: boolean): boolean {
   return Number.isInteger(round) && round >= 1 && (round <= MAX_ROUNDS || force);
 }
 
+/** The answer to "what would make this a 9?" with a running score, so it is never left out of a report. */
+export function pathLines(r: Review): string[] {
+  const p = r.path_to_nine;
+  if (!p.steps.length) return ['- **MISSING.** Ask the reviewer before reporting this score to the owner (rule 45).'];
+  let at = r.score;
+  return [
+    ...p.steps.map((x, i) => { at = Math.min(10, at + x.gain); return `${i + 1}. ${x.change} (+${x.gain.toFixed(1)}, to ${at.toFixed(1)}) [${x.effort}]`; }),
+    `- Reachable without a rebuild: **${p.reachable ? 'yes' : 'no'}**${p.ceiling ? `. ${p.ceiling}` : ''}`,
+  ];
+}
+
 export function renderMarkdown(o: { title: string; file: string; sha256: string; model: string; round: number; review: Review; tech: TechCheck[]; verdict: Verdict; usd: number; passBar: number }): string {
   const r = o.review;
   const lines = [
@@ -194,6 +227,7 @@ export function renderMarkdown(o: { title: string; file: string; sha256: string;
     '## Findings',
     ...(r.findings.length ? r.findings.map((f) => `- **${f.severity}** \`${f.start}–${f.end}\` ${f.area}: ${f.issue}\n  - Fix: ${f.fix}`) : ['- none']),
   ];
+  if (r.score < o.passBar) lines.push('', `## What would bring it to a ${o.passBar}`, ...pathLines(r));
   if (r.previous.length) lines.push('', '## Previous round', ...r.previous.map((p) => `- ${p.resolved ? '✓ fixed' : '✗ still there'}: ${p.issue}${p.note ? ` (${p.note})` : ''}`));
   if (r.strengths.length) lines.push('', '## Working', ...r.strengths.map((s) => `- ${s}`));
   lines.push('', '## Triage (fill in before the next round)', '', '| Finding | Fixed / rejected | Why |', '|---|---|---|', ...r.findings.map((f) => `| ${f.start} ${f.area} | | |`));

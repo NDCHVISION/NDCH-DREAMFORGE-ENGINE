@@ -26,7 +26,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 | Area | File |
 | --- | --- |
-| Reel direction, numbered rules 4 to 43 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut) | `DIRECTION.md` |
+| Reel direction, numbered rules 4 to 45 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, the way to a 9) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Brand summary for any assistant | `brain/` |
@@ -47,6 +47,8 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 These hold for every NDCH-family output. Most are enforced in code; don't weaken a check to get something through. Fix the work instead.
 
 - **Polished or private.** Nothing goes public until it passes its machine gates (`npm run release:gate`, `freq:qc`, `realms:qc`, `v2:qc`) and the Gemini review (rule 36). If you can't check it, keep it private and say why.
+- **Always ask what would make it a 9** (owner, Dec 29, 2026): any score under 9, on a plan, video, cover or line, is reported with the ranked changes that would bring it to a 9 and what each one buys. `DIRECTION.md` rule 45.
+- **Newer editions are labeled II** (owner, Dec 29, 2026): `docs/NUMBERING.md`, "Editions".
 - **Renders:** H.264 1080p at 10 Mbps+ (or CRF 18 or lower), audio -14 ±1 LUFS, true peak -1 dBTP or lower. Reels open on the strongest moment from frame one and loop the last frame into the first.
 - **Copy voice:** dark, gritty, motivational. Never bright or cheery, no AI filler. No em dashes, no heart emojis (use 💪), never "the noise" or "the work" as crutches, no cadence promises ("every week", "every Monday"). `npm run copy:lint` checks it.
 - **Wording goes through Astra** (owner, Dec 27, 2026): any wording an audience will read or hear that you write or change is confirmed in ChatGPT Astra 6.3 before it is used. That covers titles, captions, descriptions, first comments and replies, bios and notes, on-screen text, cover and thumbnail text, scripts and voice lines, on every platform.
