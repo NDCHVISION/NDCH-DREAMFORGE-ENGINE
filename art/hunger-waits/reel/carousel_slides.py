@@ -19,7 +19,8 @@ S = {'004_HUNGER_WAITS': [
         ('reach', N5 + '01_the_reach_v4.png', 'No way across.', .5, .5, .10, .14),
         ('plank', N5 + '02_the_plank_v1.png', 'So you make one.', .5, .5, .78, .74),
         ('snap', N5 + '03a_the_snap_v3.png', 'One board breaks.', .5, .7, .10, .13),
-        ('bridge', N5 + '03b_one_board_v3.png', "The bridge doesn't.", .5, .4, .10, .13),
+        ('bridge', N5 + '03b_one_board_v4.png', "The bridge doesn't.", .5, .4, .10, .13),
+        ('climb', N5 + '03d_the_climb_v1.png', '', .5, .62, .10, .13),
         ('nail', N5 + '03c_the_nail_on_timber.png', '', .42, .6, .13, .17),
         ('step', N5 + '05_the_far_side_v1.png', "You didn't\nhave to\nstart over.", .5, .5, .135, .17, .775)]}
 def make(im, W, H, cx, cy, ly, txt, tx=.5):

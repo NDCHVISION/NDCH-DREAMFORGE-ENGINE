@@ -23,12 +23,12 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 | Check | 004 HUNGER WAITS | 005 NO WAY ACROSS |
 | --- | --- | --- |
 | 1 Brief + concept | done, story rebuilt Dec 28 | done, story rebuilt Dec 28 |
-| 2 Slides + carousel | done, seven slides, new story | done, six slides, new story |
-| 3 Reel | v5 rendered, spec met | v2 rendered, spec met |
-| 4 Gemini + Astra | script 9.8; cold review of v5 open | script 9.7; cold review of v2 open |
+| 2 Slides + carousel | done, seven slides, new story | done, seven slides, new story |
+| 3 Reel | done: v6, spec met | done: v6, spec met |
+| 4 Gemini + Astra | done: script 9.8, cold review 7.8 SHIP | done: script 9.7, cold review 8.0 SHIP |
 | 5 Cover | done | done, new line |
-| 6 Kits + PR | kits done, PR open once both reels pass | same |
-| 7 Approval + schedule | not shown yet, not scheduled | not shown yet, not scheduled |
+| 6 Kits + PR | kits done, PR open | same |
+| 7 Approval + schedule | sent Dec 29, waits on his OK | sent Dec 29, waits on his OK |
 
 ## Log
 - Dec 27: Blender bridge (art/no-other-side/blender/bridge_blender.py): shots wide5, void1, side2, sway4; BRIDGE_ONLY=1 renders a transparent bridge with haze, 3 s a frame at 360x640.
@@ -45,4 +45,4 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 - Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).
 
 ## Next step
-- Cold Gemini review of both (needs Chrome on the owner's computer), fix, then final MP4s, PR, owner approval, scheduling.
+- Owner's OK on both reels, then schedule. The owner merges the PR.

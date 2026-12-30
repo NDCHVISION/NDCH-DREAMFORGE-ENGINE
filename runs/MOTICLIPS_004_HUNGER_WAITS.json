@@ -2,7 +2,7 @@
   "slug": "MOTICLIPS_004_HUNGER_WAITS",
   "goal": "Finish and release MOTICLIPS 004 HUNGER WAITS: reel Sat Jan 9 2027 11:00 AM CT, carousel Tue Jan 19 7:00 AM CT",
   "phase": "plan",
-  "updated": "2026-12-29T06:39:38.000Z",
+  "updated": "2026-12-30T03:57:20.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -32,6 +32,10 @@
     {
       "fact": "Carousel, cover and kits match the rebuilt story",
       "proof": "assets/artifacts/, assets/covers/, posts/artifacts/"
+    },
+    {
+      "fact": "v6 is the final cut: cold Gemini review 7.8 SHIP, 003 v7 gets about 6.5 to 7.5 on the same prompt",
+      "proof": "gemini.google.com/app/c1da0daede789905; art/hunger-waits/reel/Most_Hunts_Fail_Hunger_Waits_NDCH_Moticlips_004_9x16_v6.mp4"
     }
   ],
   "rejected": [
@@ -49,7 +53,7 @@
     }
   ],
   "next": [
-    "Cold Gemini review of 004 v5 (fresh chat, beat 003 at about 7), fix real findings, then add the final MP4, open the PR, show the owner. Schedule nothing before his OK."
+    "Owner's OK on the reel, then schedule YouTube, Instagram, Facebook and X, and TikTok once its 10-day window opens. Nothing is scheduled yet."
   ],
   "unverified": [
     "Release gate voice-gap and hold report misses (report-only for this reel); reasons in reviews/MOTICLIPS_004/video-rounds.md"

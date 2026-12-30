@@ -1,6 +1,6 @@
 # MOTICLIPS 005: NO WAY ACROSS (brief; first planned as NO OTHER SIDE)
 
-## Current story (v2, Dec 29, 2026). This section wins over everything below it.
+## Current story (v6, Dec 29, 2026). This section wins over everything below it.
 
 A setback breaks one board, not everything he built. Title **No Way Across 🪵**, cover line ONE BOARD BROKE. THE BRIDGE HELD.
 
@@ -8,14 +8,15 @@ A setback breaks one board, not everything he built. Title **No Way Across 🪵*
 | --- | --- | --- |
 | 0.0 to 1.9 | Reaches out over the drop with a board, two bare ropes ahead | No way across. |
 | 1.9 to 3.8 | Sets the board | So you make one. |
-| 3.8 to 5.6 | Wind and rain | (silent) |
-| 5.6 to 6.1 | The board snaps under his boot | One board breaks. |
-| 6.1 to 9.8 | Falls, the line catches him, he swings; every other board is still up there | The bridge doesn't. |
-| 9.8 to 12.2 | Three hammer blows on the beat, new board on timber | (silent) |
-| 12.2 to 15.4 | Steps onto rock, the whole bridge behind him | You didn't have to start over. |
-| 15.4 to 17.3 | Title, then the loop | |
+| 3.8 to 5.4 | Wind and rain | (silent) |
+| 5.4 to 6.1 | His boot on a whole board, then it snaps | One board breaks. |
+| 6.1 to 8.4 | Falls, the line on his tool belt catches him; every other board is still up there | The bridge doesn't. |
+| 8.4 to 9.8 | Hauls himself back up through the gap | (silent) |
+| 9.8 to 12.2 | Three hammer blows on the beat | (silent) |
+| 12.2 to 15.0 | Steps onto rock, the whole bridge behind him | You didn't have to start over. |
+| 15.0 to 16.8 | Title, then the loop | |
 
-Fall and swing are a code pendulum (reel/hang.py), the hammer is code (reel/hammer.py), so rope, line and nail behave.
+The fall and swing (reel/hang.py), the climb and the hammer (reel/hammer.py) are code on stills, so rope, line, gloves and nail behave.
 
 # First brief (Dec 27), kept for the research, world and locks
 

@@ -1,6 +1,6 @@
 # MOTICLIPS 004: HUNGER WAITS (brief)
 
-## Current story (v5, Dec 29, 2026). This section wins over everything below it.
+## Current story (v6, Dec 29, 2026). This section wins over everything below it.
 
 Owner, Dec 28, on v2: "whats the point if he misses". The point: most hunts fail, and he only needs one. Headline **Most Hunts Fail 🐺**, cover title HUNGER WAITS.
 
@@ -9,12 +9,12 @@ Owner, Dec 28, on v2: "whats the point if he misses". The point: most hunts fail
 | 0.0 to 1.5 | Strikes at a hare, which gets away | This one misses. |
 | 1.5 to 3.5 | Torn, empty drift, tracks | Most do. |
 | 3.5 to 5.6 | Lies back down under the pine | He doesn't leave. |
-| 5.6 to 8.0 | Snow buries him again | (silent) |
-| 8.0 to 10.7 | One ear, one eye | He watches. He listens. |
-| 10.7 to 13.1 | Coils | Hunger knows how to wait. |
-| 13.1 to 14.6 | Strikes at the lens, black | (silent) |
-| 14.6 to 17.6 | First light, fed, ravens round him | He only needs one. |
-| 17.6 to 19.1 | Title, then the loop | |
+| 5.6 to 7.2 | A gust of powder buries him | (silent) |
+| 7.2 to 9.9 | One ear, one eye | He watches. He listens. |
+| 9.9 to 12.3 | Coils | Hunger knows how to wait. |
+| 12.3 to 13.8 | Strikes at the lens, black | (silent) |
+| 13.8 to 16.8 | First light, he licks his jaw, ravens look about | He only needs one. |
+| 16.8 to 18.7 | Title, then the loop | |
 
 # First brief (Dec 27), kept for the research, world and locks
 

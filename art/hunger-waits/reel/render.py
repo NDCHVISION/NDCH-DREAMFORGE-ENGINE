@@ -11,18 +11,18 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 W, H, FPS = 1080, 1920, 30
-T = 19.1
+T = 18.7
 # v5 (owner, Dec 28: "what's the point if he misses"): most hunts fail, one is enough. A hare escapes the first strike;
 # the second comes at the lens in silence and cuts to black; first light shows that he ate, and the last line lands there.
 # Script and silences: Astra 6.3. Cold Gemini viewer on v4: idea understood, payoff never seen, jaw too wide. Both fixed.
-MI0, RE0, MO0, EA0, LO0, X20, END, DAWN, TITLE = 1.5, 3.5, 5.6, 8.0, 10.65, 13.1, 14.2, 14.6, 17.55
+MI0, RE0, MO0, EA0, LO0, X20, END, DAWN, TITLE = 1.5, 3.5, 5.6, 7.2, 9.85, 12.3, 13.4, 13.8, 16.75
 LINES = [  # timed to the voice as placed in audio.py; burial, strike and black are silent on purpose
     (0.00, 1.45, "This one misses."),
     (1.95, 3.20, "Most do."),
     (3.90, 5.35, "He doesn't leave."),
-    (8.25, 10.55, "He watches. He listens."),
-    (10.95, 12.45, "Hunger knows how to wait."),
-    (15.30, 17.10, "He only needs one."),
+    (7.45, 9.75, "He watches. He listens."),
+    (10.15, 11.65, "Hunger knows how to wait."),
+    (14.50, 16.30, "He only needs one."),
 ]
 
 def load(path):
@@ -40,7 +40,7 @@ EAR = load('c30/hw_03_ear_notched.mp4')
 LOAD = load('c30/hw_04_load_take1.mp4')
 RET = load('c30/hw_05_return_take1.mp4')
 MOUND = cv2.imread('slides/02_the_mound_v1.png')
-EATS = cv2.imread('slides/07_he_eats.png')                 # first light: fed, ravens waiting, nothing shown
+EATS, EATSC = cv2.imread('slides/07_he_eats.png'), cv2.imread('slides/07_he_eats_closed.png')                 # first light: fed, ravens waiting, nothing shown
 MISS = cv2.imread('slides/04b_the_miss.png')               # the torn, empty drift between the leap and the return
 SNOW = [cv2.imread(f, cv2.IMREAD_UNCHANGED) for f in sorted(glob.glob('snow/snow_*.png'))]
 FONT = ImageFont.truetype(glob.glob('fonts/*Bold*')[0], 74)
@@ -72,7 +72,7 @@ def mound_shot(t):
     img = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     # breath plume from the nose: two exhales, soft and cold
     p = M @ np.array([nose[0], nose[1], 1.0])
-    for b0 in (MO0 + .5, MO0 + 1.7):
+    for b0 in (MO0 + .5,):
         u = (t - b0) / 1.1
         if 0 < u < 1:
             layer = np.zeros((H, W), np.float32)
@@ -91,7 +91,7 @@ def caption(img, text, y=300):
     x = (W - tw) // 2
     band = np.exp(-((np.arange(H, dtype=np.float32) - (y + 48)) / 150.0) ** 2)[:, None]
     bx = np.exp(-((np.arange(W, dtype=np.float32) - W / 2) / (tw / 2 + 190)) ** 4)[None, :]
-    img = (img * (1 - 0.42 * band * bx)[..., None]).astype(np.uint8)
+    img = (img * (1 - 0.56 * band * bx)[..., None]).astype(np.uint8)
     pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); d = ImageDraw.Draw(pil)
     sh = Image.new('L', pil.size, 0); ds = ImageDraw.Draw(sh); ds.text((x, y), text, font=FONT, fill=200)
     from PIL import ImageFilter
@@ -105,7 +105,7 @@ def endcard(t):
     k = t - TITLE; d = T - TITLE
     e = lambda v: max(0.0, min(1.0, v)) ** 2 * (3 - 2 * max(0.0, min(1.0, v)))
     base = dawn(t); w = e(k / .5) * .86; img = cv2.addWeighted(base, 1 - w, np.full_like(base, (26, 17, 10)), w, 0)
-    a = e((k - 0.18) / 0.3) * (1 - e((k - (d - 0.46)) / 0.2))
+    a = e((k - 0.18) / 0.3) * (1 - e((k - (d - 0.98)) / 0.35))
     if a > 0:
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
         for txt, f, y, col in (("004", FONT_N, 700, (233, 196, 106)), ("HUNGER WAITS", FONT_T, 790, (245, 242, 235))):
@@ -116,7 +116,7 @@ def endcard(t):
         ea = m[..., 3:4] / 255.0; roi = over[y0:y0 + eh, x0:x0 + ew]
         over[y0:y0 + eh, x0:x0 + ew] = (roi * (1 - ea) + m[..., :3] * ea).astype(np.uint8)
         img = cv2.addWeighted(img, 1 - a, over, a, 0)
-    m = e((k - (d - 0.34)) / 0.32)                          # loop seam: into the opening frame
+    m = e((k - (d - 0.80)) / 0.78)                          # loop seam: into the opening frame
     if m > 0: img = cv2.addWeighted(img, 1 - m, strike1(0.0), m, 0)
     return img
 
@@ -129,7 +129,7 @@ def strike1(t):
     """The jaws close at 0.35 s; the hit of the landing shakes the frame, then it settles."""
     k = t / MI0; src = min(t, .7) * 2.65 + max(0, t - .7) * .15      # the hare bolts at speed, then the frame hangs on his empty jaws (later frames open them too wide)
     img = pick(S1, src, 0, S1_IN, 1.0); sh = 12 * math.exp(-max(0, t - .35) * 6) * (t >= .35)
-    return push(img, 1.04 + .07 * ease(k), 430, 1050, sh * math.sin(t * 95), sh * math.cos(t * 71))
+    return push(img, 1.03 + .13 * ease(t / .55) + .03 * k, 430, 1050, sh * math.sin(t * 95), sh * math.cos(t * 71))
 
 def zoomblur(img, amt, cx, cy, n=7):
     if amt < .004: return img
@@ -148,7 +148,16 @@ def dawn(t):
     """First light. He breathes, his breath catches the sun, the light grows. Nothing else has to happen."""
     u = t - DAWN; h, w = EATS.shape[:2]; k = ease(u / 3.6); br = math.sin(u * 2 * math.pi / 2.3)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); g = np.exp(-(((xx - 640) / 210) ** 2 + ((yy - 720) / 150) ** 2)) * br * .010   # ribs, one breath every 2.3 s
-    src = cv2.remap(EATS, xx - (xx - 640) * g, yy - (yy - 720) * g, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    dx, dy = (xx - 640) * g, (yy - 720) * g
+    def turn(cx, cy, px, py, rx, ry, deg):                    # rotate one soft-edged part about a joint
+        q = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2; m = np.clip(1.55 - q, 0, 1); m = m * m * (3 - 2 * m) * math.radians(deg)
+        return -(yy - py) * m, (xx - px) * m
+    jerk = lambda ks: sum(a * ease((u - b) / .10) for b, a in ks)      # ravens look in snaps, not in curves
+    for p in ((238, 1040, 205, 1072, 52, 42, jerk(((.75, -9), (1.75, 14), (2.6, -7)))), (722, 1040, 752, 1072, 52, 42, jerk(((.35, 8), (1.3, -13), (2.25, 9)))),
+              (695, 222, 728, 232, 40, 40, jerk(((1.0, 10), (2.0, -9)))), (905, 860, 835, 690, 75, 175, 3.2 * math.sin(u * 2.1)), (385, 640, 470, 720, 150, 170, 1.9 * math.sin(u * 1.5 - .4))):
+        a, b = turn(*p); dx += a; dy += b
+    lick = 1 - ease((u - .95) / .16); E = EATS if lick >= 1 else cv2.addWeighted(EATS, lick, EATSC, 1 - lick, 0)
+    src = cv2.remap(E, xx - dx, yy - dy, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     z = 1.0 + .13 * k; cw = h * 9 / 16; hw, hh = cw / 2 / z, h / 2 / z; cx = np.clip(470 - 20 * k, hw, w - hw); cy = np.clip(h / 2 - 40 * k, hh, h - hh)
     M = np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]])
     img = cv2.warpAffine(src, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
@@ -196,9 +205,18 @@ def shot(t):
     if t < TITLE: return dawn(t)
     return endcard(t)
 
+_n = lambda s, a, b: cv2.resize(np.random.default_rng(s).normal(0, 1, (a, b)).astype(np.float32), (W * 2, H), interpolation=cv2.INTER_CUBIC)
+WN2 = .8 * _n(6, 26, 4) + .5 * _n(7, 90, 9) + .3 * _n(8, 260, 30); XX = np.arange(W, dtype=np.float32)[None, :]
+def gust(a, b, k):                                           # a gust of powder crosses the frame and he is under it
+    o = int((1 - k) * (W - 1)) ; WN = WN2[:, W - o:2 * W - o]        # streaks travel with the wind
+    x = (W + 640) * (1 - k) - 320 + WN * 95; m = np.clip((XX - x) / 260 + .5, 0, 1)[..., None]; m = m * m * (3 - 2 * m)
+    p = np.exp(-((XX - x) / 250) ** 2)[..., None] * (.55 + .16 * WN[..., None]); p = np.clip(p, 0, .78)
+    return np.clip((a * (1 - m) + b * m) * (1 - p) + np.array([176, 158, 142], np.float32) * p, 0, 255).astype(np.uint8)
+
 def frame(t):
     img = shot(t)
-    for c, d in ((MI0, .23), (RE0, .45), (MO0, 1.25), (EA0, .30)):      # powder settles; the snow covers him; breath drifts into the eye
+    if MO0 <= t < MO0 + .62: img = gust(shot(MO0 - 1 / FPS), img, (t - MO0) / .62)
+    for c, d in ((MI0, .23), (RE0, .45), (EA0, .30)):      # powder settles; the snow covers him; breath drifts into the eye
         if c <= t < c + d:
             k = ease((t - c) / d); img = cv2.addWeighted(shot(c - 1 / FPS), 1 - k, img, k, 0)
     for (s, e, txt) in LINES:

@@ -8,9 +8,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hammer, hang
 W, H, FPS = 1080, 1920, 30
 B = lambda n: 0.03 + 0.4665 * n
-PL, WI, SN, DR, HA, RO, END, T = B(4), B(8), B(12), B(13), B(21), B(26), B(33), B(37)
+PL, WI, SN, DR, CL_, HA, RO, END, T = B(4), B(8), B(11.5), B(13), B(18), B(21), B(26), B(32), B(36)
 BLOWS = [B(23), B(24), B(25)]
-LINES = [(0.0, 1.55, "No way across."), (PL + .20, PL + 1.82, "So you make one."), (SN - .12, DR + .85, "One board breaks."), (DR + 1.75, DR + 3.55, "The bridge doesn't."),
+LINES = [(0.0, 1.55, "No way across."), (PL + .20, PL + 1.82, "So you make one."), (B(12) - .42, DR + .03, "One board breaks."), (DR + 1.05, CL_ - .08, "The bridge doesn't."),
          (RO + .50, END - .05, "You didn't have to start over.")]      # wind and hammer carry no words (Astra 6.3)
 def load(p):
     c = cv2.VideoCapture(p); o = []
@@ -44,7 +44,7 @@ WS = cv2.imread('slides/04_the_wind_v2.png'); SP = cv2.imread('slides/03a_the_sn
 SR_ = np.random.default_rng(8); SH = [(SR_.uniform(-330, 330), SR_.uniform(-60, 60), SR_.normal(0, 520), -SR_.uniform(500, 1900), SR_.uniform(8, 34), SR_.uniform(2, 6), SR_.uniform(0, 6.3), SR_.uniform(-16, 16), SR_.uniform(.7, 1.2)) for _ in range(46)]
 def snap(t):
     """Half a second, tight on his boot: the weight comes down, the board goes, splinters and rain jump. Then he is gone."""
-    u = t - SN; brk = .10; sh = 30 * math.exp(-max(0, u - brk) * 8) * (u >= brk)
+    u = t - SN; brk = B(12) - SN; sh = 30 * math.exp(-max(0, u - brk) * 8) * (u >= brk)
     if u < brk:                                               # the boot still on a whole board
         z = 2.9; M = np.float32([[z, 0, W / 2 - z * 690], [0, z, H * .60 - z * 1175 + 40 * (u / brk) ** 2]]); return rain(cv2.warpAffine(WS, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, 1.0, .5)
     k = u - brk; h, w = SP.shape[:2]; z = 1.10 + .55 * k; hh = h / 2 / z; hw = hh * 9 / 16; cx = min(max(515, hw), w - hw); cy = min(max(860 + 90 * k, hh), h - hh)
@@ -54,17 +54,26 @@ def snap(t):
         X, Y = W / 2 + x + vx * k * 1.6, H * .60 + y + vy * k * 1.2 + 2400 * k * k; a = a0 + sp * k; c = (int(112 * sc), int(164 * sc), int(210 * sc)); q = np.array([[-n, 0], [-n * .3, -wd], [n, -wd * .3], [n * .5, wd]]) * 1.3
         R = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]); cv2.fillPoly(lay, [np.int32(q @ R.T + [X, Y])], c, cv2.LINE_AA)
     img = cv2.addWeighted(img, .25, cv2.blur(lay, (3, 7)), .75, 0)
-    if k > .26: img = cv2.blur(img, (1, 1 + 2 * int(60 * (k - .26) / .1)))
+    if k > .37: img = cv2.blur(img, (1, 1 + 2 * int(60 * (k - .37) / .1)))
     return rain(img, t, 1.0, .3)
 def drop(t):
     """Close as he falls and the line takes him; then the camera backs away until the whole bridge is in the frame, still standing."""
-    u = t - DR; im = hang.frame(u); h, w = im.shape[:2]; k = ease((u - .75) / 1.75); z = 1.62 - .60 * k
+    u = t - DR; im = hang.frame(u); h, w = im.shape[:2]; k = ease((u - .5) / 1.1); z = 1.62 - .60 * k
     jolt = 26 * math.exp(-max(0, u - hang.FALL) * 7) * (u >= hang.FALL); hh = h / 2 / z; hw = hh * 9 / 16
     cx = min(max(535 - 10 * k, hw), w - hw); cy = min(max(870 - 110 * k + jolt * .5 * math.cos(t * 60), hh), h - hh)
     return rain(cv2.warpAffine(im, np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw) + jolt * .4 * math.sin(t * 50)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, .7)
+CI = cv2.imread('slides/03d_the_climb_v1.png')
+def climb(t):
+    """He hauls himself up through the gap: head and chest rise, the gloves and the boards do not move."""
+    u = t - CL_; h, w = CI.shape[:2]; k = min(1, u / (HA - CL_)); lift = 92 * (1 - ease(k * 1.05)) + 3 * math.sin(u * 21) * math.sin(math.pi * k)     # pixels still to go, with the tremor of the effort
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); s = lambda v: np.clip(v, 0, 1) ** 2 * (3 - 2 * np.clip(v, 0, 1))
+    m = s((1215 - yy) / 175) * s((yy - 330) / 260) * s((500 - np.abs(xx - 512)) / 190)
+    im = cv2.remap(CI, xx, yy - lift * m, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+    z = 1.10 + .17 * ease(k); sh = 11 * math.exp(-u * 9) + 7 * math.exp(-max(0, u - .18) * 9) * (u >= .18); hh = h / 2 / z; hw = hh * 9 / 16; cy = min(max(1250 - .60 * 2 * hh + hh, hh), h - hh)      # the gloves hold their place in the frame
+    return rain(cv2.warpAffine(im, np.float32([[W / (2 * hw), 0, -(512 - hw) * W / (2 * hw) + sh * math.sin(t * 100)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh) + sh * math.cos(t * 80)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, .8)
 def ham(t):
     im = hammer.frame(t, BLOWS, HA); h, w = im.shape[:2]; k = ease((t - HA) / (RO - HA)); hit = max([math.exp(-(t - b) * 16) for b in BLOWS if t >= b] or [0])
-    z = 1.05 + .13 * k + .02 * hit; hh = h / 2 / z; hw = hh * 9 / 16; cx = min(max(455 - 25 * k, hw), w - hw); cy = min(max(790 + 60 * k + 5 * hit * math.sin(t * 100), hh), h - hh)
+    z = 1.42 + .13 * k + .02 * hit; hh = h / 2 / z; hw = hh * 9 / 16; cx = min(max(455 - 25 * k, hw), w - hw); cy = min(max(790 + 60 * k + 5 * hit * math.sin(t * 100), hh), h - hh)
     return rain(cv2.warpAffine(im, np.float32([[W / (2 * hw), 0, -(cx - hw) * W / (2 * hw)], [0, H / (2 * hh), -(cy - hh) * H / (2 * hh)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT), t, .45)
 def far(t):
     """Low on the boot as it takes his weight, then up to the man and the whole bridge behind him."""
@@ -78,12 +87,12 @@ def far(t):
 def caption(img, text, y=205):
     d = ImageDraw.Draw(Image.new('RGB', (4, 4))); bb = d.textbbox((0, 0), text, font=FONT); tw = bb[2] - bb[0]; x = (W - tw) // 2
     band = np.exp(-((np.arange(H, dtype=np.float32) - (y + 48)) / 150.0) ** 2)[:, None] * np.exp(-((np.arange(W, dtype=np.float32) - W / 2) / (tw / 2 + 190)) ** 4)[None, :]
-    pil = Image.fromarray(cv2.cvtColor((img * (1 - .36 * band)[..., None]).astype(np.uint8), cv2.COLOR_BGR2RGB)); sh = Image.new('L', pil.size, 0); ImageDraw.Draw(sh).text((x, y), text, font=FONT, fill=230)
+    pil = Image.fromarray(cv2.cvtColor((img * (1 - .52 * band)[..., None]).astype(np.uint8), cv2.COLOR_BGR2RGB)); sh = Image.new('L', pil.size, 0); ImageDraw.Draw(sh).text((x, y), text, font=FONT, fill=230)
     pil = Image.composite(Image.new('RGB', pil.size, (0, 0, 0)), pil, sh.filter(ImageFilter.GaussianBlur(9))); ImageDraw.Draw(pil).text((x, y), text, font=FONT, fill=(245, 242, 235))
     return cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 def endcard(t):
     k = t - END; d = T - END; w = ease(k / .5) * .88; base = far(END - 1 / FPS)
-    img = cv2.addWeighted(base, 1 - w, np.full_like(base, (24, 21, 19)), w, 0); a = ease((k - .2) / .3) * (1 - ease((k - (d - .52)) / .22))
+    img = cv2.addWeighted(base, 1 - w, np.full_like(base, (24, 21, 19)), w, 0); a = ease((k - .2) / .3) * (1 - ease((k - (d - .92)) / .34))
     if a > 0:
         pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
         for txt, f, y, col in (("005", FONT_N, 700, (233, 196, 106)), ("NO WAY ACROSS", FONT_T, 790, (245, 242, 235))):
@@ -91,10 +100,10 @@ def endcard(t):
         dr.line([(W // 2 - 150, 930), (W // 2 + 150, 930)], fill=(198, 169, 79), width=3); over = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
         ew = 170; eh = round(EMB.shape[0] * ew / EMB.shape[1]); m = cv2.resize(EMB, (ew, eh), interpolation=cv2.INTER_AREA); x0, y0 = W // 2 - ew // 2, 985; ea = m[..., 3:4] / 255.0
         over[y0:y0 + eh, x0:x0 + ew] = (over[y0:y0 + eh, x0:x0 + ew] * (1 - ea) + m[..., :3] * ea).astype(np.uint8); img = cv2.addWeighted(img, 1 - a, over, a, 0)
-    m = ease((k - (d - .40)) / .38)
+    m = ease((k - (d - .78)) / .76)
     return cv2.addWeighted(img, 1 - m, reach(0.0), m, 0) if m > 0 else img
 def shot(t):
-    for b, f in ((PL, reach), (WI, plank), (SN, wind), (DR, snap), (HA, drop), (RO, ham), (END, far)):
+    for b, f in ((PL, reach), (WI, plank), (SN, wind), (DR, snap), (CL_, drop), (HA, climb), (RO, ham), (END, far)):
         if t < b: return f(t)
     return endcard(t)
 def frame(t):

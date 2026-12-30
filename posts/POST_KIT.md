@@ -8967,14 +8967,14 @@ What did you still have after your biggest setback? 💪
 ### Alt text
 
 ```text
-A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```
 
 ## ARTIFACT 035 · NO WAY ACROSS
 
 Status: draft · Instagram: Tue, Jan 26, 7:00 AM CT · Facebook: Tue, Jan 26, 7:00 AM CT · TikTok: Tue, Jan 26, 7:00 AM CT · X: Tue, Jan 26, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 4 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 5 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
 
 Covers: `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
 
@@ -9068,8 +9068,9 @@ Instagram carousel and Facebook album (4:5):
 2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg`
 3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg`
 4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg`
-5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_4x5.jpg`
-6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_4x5.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_4x5.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_4x5.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_4x5.jpg`
 
 TikTok photo mode (9:16, same order):
 
@@ -9077,8 +9078,9 @@ TikTok photo mode (9:16, same order):
 2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg`
 3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg`
 4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg`
-5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_nail_tiktok_916.jpg`
-6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_step_tiktok_916.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_tiktok_916.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_tiktok_916.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_tiktok_916.jpg`
 
 ### Sound: NO WAY ACROSS (the reel's own sound)
 
@@ -9091,5 +9093,5 @@ From: 034 NO WAY ACROSS MOTION · The house narrator reads the slides' lines in 
 ### Alt text
 
 ```text
-A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```
