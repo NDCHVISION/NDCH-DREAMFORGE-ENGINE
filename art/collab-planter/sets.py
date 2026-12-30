@@ -100,7 +100,7 @@ def whistle(c):
     lathe('bell',[(.060,.200),(.068,.206),(.070,.215),(.070,.50),(.066,.525),(.045,.545),(.014,.552),(.014,.545),(.05,.53),(.060,.51),(.060,.200)],64,b,c); box('lev',(.20,.022,.012),(-.13,0,.035),b,c,(0,.10,0)); tube('chn',[(-.225,0,.03),(-.232,0,-.9)],.005,ir,c,res=3); lathe('valve',[(.022,-.03),(.022,.03)],24,ir,c).location=(-.06,0,.03)
     # steam: noise-filled cone, lit from behind
     k=N('steam',False); k.n.remove(k.b); v=k.a('ShaderNodeVolumePrincipled'); v.inputs['Color'].default_value=(.9,.93,1,1); v.inputs['Anisotropy'].default_value=.55; tc=k.a('ShaderNodeTexCoord'); sx=k.a('ShaderNodeSeparateXYZ'); k.c(tc.outputs['Object'],sx.inputs[0]); T=k.a('ShaderNodeValue'); T.name='T'; G=k.a('ShaderNodeValue'); G.name='GAIN'; FR=k.a('ShaderNodeValue'); FR.name='FRONT'
-    x,y,z=sx.outputs; rr=k.math('SQRT',k.math('ADD',k.math('MULTIPLY',x,x),k.math('MULTIPLY',y,y))); mp=k.a('ShaderNodeCombineXYZ'); s=k.math('ADD',1.,k.math('MULTIPLY',z,.0)); k.c(x,mp.inputs[0]); k.c(y,mp.inputs[1]); k.c(k.math('SUBTRACT',z,k.math('MULTIPLY',T.outputs[0],2.6)),mp.inputs[2])
+    x,y,z=sx.outputs; x=k.math('SUBTRACT',x,k.math('MULTIPLY',k.math('POWER',k.math('MAXIMUM',z,0.),1.7),.17)); rr=k.math('SQRT',k.math('ADD',k.math('MULTIPLY',x,x),k.math('MULTIPLY',y,y))); mp=k.a('ShaderNodeCombineXYZ'); s=k.math('ADD',1.,k.math('MULTIPLY',z,.0)); k.c(x,mp.inputs[0]); k.c(y,mp.inputs[1]); k.c(k.math('SUBTRACT',z,k.math('MULTIPLY',T.outputs[0],2.6)),mp.inputs[2])
     nz=k.a('ShaderNodeTexNoise',noise_dimensions='4D'); nz.inputs['Scale'].default_value=5.; nz.inputs['Detail'].default_value=7; nz.inputs['Roughness'].default_value=.62; nz.inputs['Distortion'].default_value=.6; k.c(mp.outputs[0],nz.inputs['Vector']); k.c(k.math('MULTIPLY',T.outputs[0],.7),nz.inputs['W'])
     rad=k.math('ADD',.075,k.math('MULTIPLY',k.math('POWER',k.math('MAXIMUM',z,.0),.85),.36)); edge=k.math('SUBTRACT',1.,k.math('DIVIDE',rr,rad)); d=k.math('MULTIPLY',k.rng(k.math('ADD',edge,k.math('MULTIPLY',k.math('SUBTRACT',nz.outputs[0],.5),2.4)),.10,.75),k.rng(z,-.03,.02)); d=k.math('MULTIPLY',d,k.rng(z,k.math('ADD',FR.outputs[0],.0),k.math('SUBTRACT',FR.outputs[0],.35))); d=k.math('MULTIPLY',d,k.math('DIVIDE',G.outputs[0],k.math('ADD',.35,k.math('MULTIPLY',z,1.7)))); k.c(d,v.inputs['Density']); k.c(v.outputs[0],k.o.inputs['Volume'])
     dm=box('dom',(2.6,2.6,3.0),(0,0,1.66),k,c,bev=0); dm.data.transform(Matrix.Translation((0,0,1.46))); dm.location=(0,0,.20); return dict(k=k)
@@ -165,7 +165,7 @@ def clipper(c):
     ad(tube('bow',[(21,0,4.4),(32.5,0,8.2)],.24,sp,c)); [ad(tube('st',[(32.3,0,8.1),(12.4,0,z)],.03,ir,c,res=1)) for z in(17,24,32)]; ad(tube('st',[(12.4,0,17),(0,0,5)],.03,ir,c,res=1)); ad(tube('st',[(-.6,0,33),(12.3,0,6)],.03,ir,c,res=1)); return S
 # ---------------------------------------------------------------- the house in Beaufort: white columns, a door
 def house(c):
-    w=tex('hs_w','white_planks_clean',2.0,tint=(.98,.95,.88,1),sat=.4,val=1.1); t=paint('hs_t',(.72,.69,.61),.5,.10,2.); br=tex('hs_b','red_brick_03',2.2,tint=(.85,.72,.62,1)); fl=tex('hs_f','wood_planks_grey',1.8,tint=(.8,.74,.66,1)); sh=paint('hs_s',(.012,.035,.028),.5,.15,2.); gl=N('hs_g'); gl.b.inputs['Base Color'].default_value=(.02,.025,.03,1); gl.b.inputs['Roughness'].default_value=.05
+    w=tex('hs_w','white_planks_clean',2.0,tint=(.92,.89,.82,1),sat=.5,val=1.05,nstr=1.8,big=.6); t=tex('hs_t','painted_plaster_wall',1.6,tint=(.98,.95,.87,1),sat=.3,val=1.1,nstr=1.2,big=.8); br=tex('hs_b','red_brick_03',2.2,tint=(.85,.72,.62,1)); fl=tex('hs_f','wood_planks_grey',1.8,tint=(.8,.74,.66,1)); sh=paint('hs_s',(.012,.035,.028),.5,.15,2.); gl=N('hs_g'); gl.b.inputs['Base Color'].default_value=(.02,.025,.03,1); gl.b.inputs['Roughness'].default_value=.05
     zf=1.7; box('base',(15,1,zf),(0,3.2,zf/2),br,c); box('body',(15,8,8.),(0,7.,zf+4.),w,c); box('por',(15.4,3.2,.18),(0,1.8,zf-.05),fl,c); box('por2',(15.4,3.2,.20),(0,1.8,zf+3.95),t,c); box('porr',(15.8,3.8,.5),(0,1.7,zf+8.05),t,c); box('corn',(16.1,4.1,.14),(0,1.7,zf+8.36),t,c); 
     V=[(-8,-.2,zf+8.4),(8,-.2,zf+8.4),(8,11.5,zf+8.4),(-8,11.5,zf+8.4),(-4,5.6,zf+11),(4,5.6,zf+11)]; me('rf',V,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)],flat('rs',(.05,.05,.055),.7),False,c)
     for x in(-6.9,-4.3,-1.72,1.72,4.3,6.9):
@@ -252,3 +252,66 @@ def sentry(c,loc,face,light=60):
         b=rig.pose.bones; b[P+'Head'].rotation_mode='QUATERNION'; from mathutils import Quaternion; b[P+'Head'].rotation_quaternion=Quaternion((0,1,0),.10*math.sin(t*.7)); vl.update(); kp.matrix_world=rig.matrix_world@H.matrix@off
         hd=b[P+'RightHandMiddle1']; p=rig.matrix_world@((hd.head+hd.tail)/2); lt.scale=(1.25,)*3; R=Matrix.Rotation(.10*math.sin(t*2.6),4,'X')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y'); lt.matrix_world=Matrix.Translation(p+Vector((0,0,-.012)))@R@Matrix.Translation((0,0,-.287*1.25))@Matrix.Scale(1.25,4); l.data.energy=light*(1+.07*math.sin(t*9.1)+.05*math.sin(t*15.7))
     return f
+# ---------------------------------------------------------------- more people, always as shapes against the light
+def person(c,tag,scale=.95,head=1.,wrap=True,dress=True):
+    """a standing figure from the same base body: long skirt and headwrap, or a coat and bare head. Returns (rig, pose fn helpers)"""
+    import keeper as KP
+    before=set(bpy.data.objects); r=KP.make(c); rig=r['rig']; P=KP.P; new=[o for o in bpy.data.objects if o not in before]
+    for o in list(new):
+        n=o.name.split('.')[0]
+        if n in('cap','cuff','scarf','btn','belt','KLIGHT','LANTERN','kflame') or n.startswith('Lantern') or (dress and n in('collar','trousers')): new.remove(o); bpy.data.objects.remove(o)
+    for o in new:
+        for m in list(o.modifiers):
+            if m.type in('CLOTH','COLLISION'): o.modifiers.remove(m)
+        o.name=tag+'_'+o.name
+    vl=bpy.context.view_layer; vl.update(); body=r['body']; g=[v.co for v in body.data.vertices]; top=max(v.z for v in g); hv=[v for v in g if v.z>top-.12]; cy=(min(v.y for v in hv)+max(v.y for v in hv))/2
+    H=rig.pose.bones[P+'Head']; ex=[]
+    if dress:
+        z0=.98; sk=tex(tag+'sk','rough_linen',.5,tint=(.34,.30,.30,1) if scale>.8 else (.45,.40,.34,1),val=.6,nstr=1.4); V=[];F=[]; n=72; m=16
+        for j in range(m+1):
+            q=j/m; z=z0-(z0-.03)*q; 
+            for i in range(n): a=2*pi*i/n; rr=.150+.21*q**.8+.022*q*math.sin(a*9+1.3*math.sin(a*2))+.010*q*math.sin(a*17); V.append((rr*1.06*math.cos(a),cy*.4+rr*.92*math.sin(a),z))
+        for j in range(m):
+            for i in range(n): F.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
+        o=me(tag+'_skirt',V,F,sk,True,c); o.parent=rig; o.modifiers.new('ss','SUBSURF').render_levels=1
+        ap=E.lathe(tag+'_sh',[(.0,.02),(.10,.02),(.205,-.10),(.235,-.24),(.20,-.36),(.16,-.42)],64,sk,c); ap.scale=(1.05,.80,1); ap.location=(0,cy*.5,top-.27); ap.parent=rig
+    if wrap:
+        w=tex(tag+'wr','rough_linen',.25,tint=(.75,.66,.52,1),val=.8,nstr=1.6); e=empty(tag+'WR',c); 
+        a=E.lathe(tag+'w1',[(.092,-.062),(.108,-.03),(.116,.015),(.110,.060),(.080,.098),(.035,.112),(.0,.114)],48,w,c); a.scale=(.86,1.08,1); a.parent=e
+        for k_,(x,y,z,s) in enumerate(((0,.112,.0,.036),(.030,.120,-.028,.026),(-.030,.122,-.034,.026))): bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=s,location=(x,y,z)); q=bpy.context.object; q.data.materials.append(w.m); q.parent=e; q.scale=(1,.8,1.25)
+        ex.append((e,H.bone.matrix_local.inverted()@Matrix.Translation((0,cy,top-.092))))
+    rig.scale=(scale,)*3; b=rig.pose.bones[P+'Head']; b.scale=(head,)*3
+    def settle():
+        vl.update()
+        for e,off in ex: e.matrix_world=rig.matrix_world@H.matrix@off
+    z=rig.pose.bones[P+'LeftArm'].head.z; y=rig.pose.bones[P+'LeftArm'].head.y
+    return dict(rig=rig,settle=settle,z=z,y=y,P=P,KP=KP,top=top,cy=cy)
+def arm(p,s,w,e,hand=(0,-.1,-1),curl=.35): CP.ik(p['rig'],s,w,e); CP.aim(p['rig'],p['P']+s+'Hand',hand); p['KP'].fingers(p['rig'],s,curl)
+def down(p,s): k=1 if s=='Left' else -1; arm(p,s,(k*.25,p['y']-.03,p['z']-.55),(k*.42,p['y']+.2,p['z']-.3),(k*.05,-.1,-1))
+# ---------------------------------------------------------------- the dome in Washington, simplified, all turned and arrayed
+def capitol(c):
+    w=tex('cw','painted_plaster_wall',4.,tint=(1,.98,.93,1),sat=.15,val=1.35,big=.05); d=flat('cd',(.010,.012,.016),.35); G=[]
+    def L(pr,seg=144): o=lathe('cap',pr,seg,w,c,ang=25); return o
+    L([(24,0),(24,2),(23,2.2),(23,7.),(24,7.4),(24,8.4),(20.6,8.4),(20.6,9.2)]); L([(17.2,9.2),(17.2,17.6),(20.9,17.6),(21.3,18.2),(21.3,19.2),(20.9,19.6),(18.0,19.6)])
+    for i in range(36):
+        a=2*pi*(i+.5)/36; k=lathe('ccol',[(.62,0),(.62,.35),(.50,.5),(.48,1.6),(.42,7.2),(.52,7.4),(.60,7.9),(.60,8.4),(0,8.4)],20,w,c); k.location=(19.8*math.cos(a),19.8*math.sin(a),9.2)
+        q=box('cwin',(.3,1.35,4.6),(17.25*math.cos(a),17.25*math.sin(a),13.2),d,c,(0,0,a),bev=0); 
+    L([(16.9,19.6),(16.9,25.8),(17.7,26.2),(17.7,27.),(16.7,27.2)])
+    for i in range(36):
+        a=2*pi*(i+.5)/36; box('cp2',(.5,.75,6.),(17.0*math.cos(a),17.0*math.sin(a),22.7),w,c,(0,0,a),bev=.04)
+        a=2*pi*i/36; box('cw2',(.3,1.25,3.4),(16.95*math.cos(a),16.95*math.sin(a),22.6),d,c,(0,0,a),bev=0)
+    R=lambda q:(16.2*math.cos(q*pi/2*.86)**.92+.0, 27.2+16.8*math.sin(q*pi/2*.86)); pr=[R(q) for q in np.linspace(0,1,40)]; L(pr)
+    for i in range(36):
+        a=2*pi*(i+.5)/36; tube('rib',[((r_+.10)*math.cos(a),(r_+.10)*math.sin(a),z) for r_,z in pr[::3]],.30,w,c,res=2)
+    for i in range(18):
+        a=2*pi*(i+.0)/18
+        for z,s in((.16,1.5),(.40,1.2),(.62,.85)): r_,zz=R(z); o=lathe('ocl',[(.0,.02),(s*.55,.02),(s*.55,.22),(s*.80,.22),(s*.80,-.1)],20,w,c); o.location=(r_*math.cos(a),r_*math.sin(a),zz); o.rotation_euler=(0,pi/2-z*pi/2*.86*1.0,a); 
+    r1,z1=pr[-1]; L([(r1+.6,z1-.2),(r1+.6,z1+.5),(3.1,z1+.6),(3.1,z1+1.2)]); 
+    for i in range(12): a=2*pi*i/12; k=lathe('tcol',[(.24,0),(.20,.2),(.18,4.2),(.26,4.5),(0,4.5)],14,w,c); k.location=(2.6*math.cos(a),2.6*math.sin(a),z1+1.2)
+    L([(1.7,z1+1.2),(1.7,z1+5.7),(3.0,z1+5.7),(3.1,z1+6.3),(2.3,z1+6.7),(1.6,z1+8.2),(.9,z1+9.2),(.75,z1+10.),(1.0,z1+10.2),(1.0,z1+10.5),(.0,z1+10.5)],96)
+    st=flat('stt',(.05,.055,.05),.5); lathe('fig',[(.62,0),(.55,.4),(.62,1.6),(.70,2.6),(.62,3.3),(.30,3.7),(.26,3.9),(.34,4.15),(.30,4.5),(.12,4.8),(.0,5.0)],28,st,c).location=(0,0,z1+10.5)
+    # the wings
+    for s in(1,-1):
+        box('wg',(60,26,15),(s*50,2,-2),w,c,bev=.1); box('wc',(61,27,1.2),(s*50,2,5.8),w,c,bev=.1); box('wb',(60,26,1.2),(s*50,2,7.),w,c,bev=.1)
+        for i in range(17): k=lathe('wcol',[(.75,0),(.62,.5),(.56,9),(.75,9.6),(0,9.6)],18,w,c); k.location=(s*(23+i*3.4),-12.6,-4.6); box('ww',(1.5,.3,4.6),(s*(24.7+i*3.4),-11.,-.6),d,c,bev=0)
+    box('ctr',(52,34,15),(0,2,-7),w,c,bev=.1); return True

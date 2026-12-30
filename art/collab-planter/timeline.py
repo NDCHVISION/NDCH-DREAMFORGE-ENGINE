@@ -32,7 +32,7 @@ def word(n,s,i=0):
     h=[w for w in S[n]['words'] if K(w[0]).startswith(s)]; return h[i][1] if h else S[n]['t0']
 P=lambda n,d=.10:S[n]['t0']-d
 wh=S['08c']['t1']+.10          # the real whistle
-cuts=[('h1',0),('h2',P('01b')),('coins',P('02a',.30)),('tray',P('03a',.32)),('shadow',P('04a',.30)),('hat',P('04c')),('whistle',P('04d')),('wharf',P('05a',.30)),('hat@2',P('05c',.18)),('peg',P('05d',.02)),('wharf2',P('06a',.30)),('below',P('06b',.14)),('bow',P('06c',.12)),('fort',P('07a',.25)),('gun',P('07b',.18)),('low',P('08a',.28)),('whistle@2',wh-.18),('hold',wh+1.22),('dawn',P('10a',.55)),('wide',P('10b',.16)),('house',P('11a',.45)),('house2',P('11b',.16)),('gold',P('12a',.40)),('free',P('12b',.22)),('END',END)]
+cuts=[('h1',0),('h2',P('01b')),('coins',P('02a',.30)),('tray',P('03a',.32)),('shadow',P('04a',.30)),('hat',P('04c')),('whistle',P('04d')),('wharf',P('05a',.30)),('hat@2',P('05c',.18)),('don',P('05d',.12)),('kin',P('06a',.30)),('below',P('06b',.14)),('bow',P('06c',.12)),('fort',P('07a',.25)),('gun',P('07b',.18)),('low',P('08a',.28)),('whistle@2',wh-.18),('hold',wh+1.22),('dawn',P('10a',.55)),('wide',P('10b',.16)),('house',P('11a',.45)),('dome',P('11b',.16)),('gold',P('12a',.40)),('free',P('12b',.22)),('END',END)]
 cut=[]; 
 for (n,a),(m,b) in zip(cuts,cuts[1:]): cut.append(dict(id=n,shot=n.split('@')[0],f0=q(a),f1=q(b)))
 B={c['id']:c for c in cut}; st=lambda i:B[i]['f0']/24
@@ -42,7 +42,7 @@ R={}
 for c in cut: o=off.get(c['id'],0); c['off']=o; r=R.setdefault(c['shot'],[0,0]); r[1]=max(r[1],o+c['f1']-c['f0'])
 R['h1'][0]=-14
 tm={k:{'len':v[1]/24} for k,v in R.items()}
-tm['coins'].update(t0=round(word('02b','took')-st('coins')-.05,3)); tm['tray'].update(t0=round(word('03c','one')-st('tray')-.22,3)); tm['low'].update(tn=round(S['08b']['t0']-st('low')+.02,3)); tm['hold'].update(up=round(S['09b']['t0']-st('hold')-.30,3)); tm['house'].update(t0=max(.5,round((B['house']['f1']-B['house']['f0'])/24-2.0,3)))
+tm['coins'].update(t0=round(word('02b','took')-st('coins')-.05,3)); tm['tray'].update(t0=round(word('03c','one')-st('tray')-.22,3)); tm['low'].update(tn=round(S['08b']['t0']-st('low')+.02,3)); tm['don'].update(tl=round(word('05d','hat')-st('don')+.10,3)); tm['hold'].update(up=round(S['09b']['t0']-st('hold')-.30,3)); tm['house'].update(t0=max(.5,round((B['house']['f1']-B['house']['f0'])/24-2.0,3)))
 json.dump(dict(lines=S,cut=cut,end=q(END),whistle=wh,R=R,tm=tm),open('cut.json','w'),indent=1); json.dump(tm,open('timing.json','w'),indent=1)
-json.dump(dict(w=900,spp=18,chunk=14,full='h1 h2 hold dawn wide house house2 gold free'.split(),shots={k:[v[0],v[1]+10] for k,v in R.items()}),open('farm.json','w')); print('frames',sum(b-a for a,b in R.values()),'film',END); print([(c['id'],round((c['f1']-c['f0'])/24,2)) for c in cut]); print(tm)
+json.dump(dict(w=900,spp=18,chunk=14,full='h1 h2 hold dawn wide house dome gold free'.split(),shots={k:[v[0],v[1]+10] for k,v in R.items()}),open('farm.json','w')); print('frames',sum(b-a for a,b in R.values()),'film',END); print([(c['id'],round((c['f1']-c['f0'])/24,2)) for c in cut]); print(tm)
 sl=word('01b','himself')+.06; J=json.load(open('cut.json')); J['slam']=round(sl,3); json.dump(J,open('cut.json','w'),indent=1); print('slam',sl)

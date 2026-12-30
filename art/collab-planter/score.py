@@ -37,14 +37,14 @@ T0,TB,TW,TF,TG,TL=at('h1'),at('coins'),at('wharf'),at('fort'),at('gun'),at('low'
 sea=np.stack([bp(nz(N),90,900),bp(nz(N),90,900)],1)*(.55+.45*np.sin(2*pi*.17*t+1)*np.sin(2*pi*.071*t))[:,None]+.35*np.stack([bp(nz(N),1200,5200),bp(nz(N),1200,5200)],1)*(.4+.6*np.clip(np.sin(2*pi*.23*t),0,1))[:,None]
 lv=np.zeros(N)
 def lev(i,a): lv[int(at(i)*SR):int(to(i)*SR)]=a
-for i,a in(('h1',.5),('h2',1.),('wharf',.7),('wharf2',.85),('below',.45),('bow',1.),('fort',.9),('gun',.35),('low',.45),('whistle@2',.3),('hold',.5),('dawn',.95),('wide',1.),('gold',.8)): lev(i,a)
+for i,a in(('h1',.5),('h2',1.),('wharf',.7),('kin',.75),('below',.45),('bow',1.),('fort',.9),('gun',.35),('low',.45),('whistle@2',.3),('hold',.5),('dawn',.95),('wide',1.),('gold',.8)): lev(i,a)
 k=int(.05*SR); lv=np.convolve(lv,np.ones(k)/k,'same'); dry+=sea*lv[:,None]*.075
 # the engine: paddles, two beats, slow; it stops being heard when the fort might hear it
 def paddle(s,e,rate,g):
     x=s
     while x<e:
         q=u(.42); put(edge(bp(nz(len(q)),120,1500)*np.sin(np.clip(q/.42,0,1)*pi)**2),x,g*.40,-.25,.3); put(boom(70,44,.5,.12,.2),x+.03,g*.50,0,.15); q=u(.30); put(edge(bp(nz(len(q)),260,2600)*np.sin(np.clip(q/.3,0,1)*pi)**2.5),x+rate*.5,g*.25,.25,.3); x+=rate
-paddle(at('h1')+.0,TB-.1,.92,.5); paddle(TW+.2,to('wharf2'),1.10,.42); paddle(at('bow'),TG,.92,.5); paddle(TG,to('low'),.92,.24); paddle(TH+.1,AR-.1,1.30,.20); paddle(DA,HO-.2,.84,.42); paddle(GO,FR,.92,.25)
+paddle(at('h1')+.0,TB-.1,.92,.5); paddle(TW+.2,to('kin'),1.10,.42); paddle(at('bow'),TG,.92,.5); paddle(TG,to('low'),.92,.24); paddle(TH+.1,AR-.1,1.30,.20); paddle(DA,HO-.2,.84,.42); paddle(GO,FR,.92,.25)
 # --------------------------------------------------- music
 q=[(0,.55),(TB-.35,.8),(TB,.42),(TW,.55),(TF,.8),(TL,.9),(WH-.05,1.),(WH+.02,.0),(AR,.0),(AR+.1,.6),(DA,.7),(HO,.55),(FR,.45),(END-.4,.5),(END+1,.5)]
 E=env(*q); dr=np.zeros((N,2))
@@ -60,16 +60,16 @@ def pluck(h,dec=.9): q=u(dec*4); return edge(sum(np.sin(2*pi*h*k*(1+.0004*k*k)*q
 bt=.46; seq=(14,21,26,29,26,21,22,21); x=TB; i=0
 while x<TF-.05:
     g=.20+.10*(x>at('shadow'))+.05*(x>TW); 
-    if not(at('peg')-.02<x<at('peg')+.8): put(pluck(nt(seq[i%8])*(1 if i%16<8 else 1),.7),x,g*(1. if i%4==0 else .65),(-.3,.3)[i%2],.5)
+    if not(at('don')-.02<x<at('don')+.8): put(pluck(nt(seq[i%8])*(1 if i%16<8 else 1),.7),x,g*(1. if i%4==0 else .65),(-.3,.3)[i%2],.5)
     x+=bt; i+=1
-chord((14,17,21),TW,at('wharf2'),.42); chord((10,17,22),at('wharf2'),at('bow'),.45); chord((9,16,21,25),at('bow'),TF,.5)
+chord((14,17,21),TW,at('kin'),.42); chord((10,17,22),at('kin'),at('bow'),.45); chord((9,16,21,25),at('bow'),TF,.5)
 # Sumter: heartbeat, rising strings, then nothing
 x=TF; j=0
 while x<WH-.25: g=.55+.5*(x-TF)/(WH-TF); put(boom(64,41,.7,.16,.25),x,g,0,.12); put(boom(58,38,.6,.12,.15),x+.24,g*.62,0,.12); x+=.98-.20*(x-TF)/(WH-TF)
 chord((14,20,26),TF,TL,.55,br=10); chord((15,21,27,33),TL-.05,WH-.02,.75,at_=1.6,rl=.03,br=12)
 q_=t; rs=np.sin(2*pi*np.cumsum(np.exp(np.interp(t,[TG,WH],[np.log(110),np.log(466)])))/SR)*env((0,0),(TG,0),(WH-.1,1),(WH-.02,0),(END+1,0)); mus+=np.stack([rs,np.roll(rs,400)],1)*.022
 # All right: the chord finally turns major, wide
-put(boom(110,36.7,3.4,1.0,.4),AR,.95,0,.35); chord((2,14,21,26,30,33,38),AR-.02,DA+1.2,.85,at_=.5,rl=1.2); chord((7,19,23,26,31,35),DA+.4,at('wide')+.2,.8,at_=.7); chord((9,16,21,25,28,33),at('wide')-.1,HO+.2,.8,at_=.6); chord((2,14,21,26,30,33),HO,at('house2')+.2,.62); chord((7,19,23,26,31),at('house2'),GO+.2,.6); chord((11,18,23,26,30),GO,FR+.2,.55); chord((2,14,21,26,30,33,42),FR,END+.9,.72,at_=.9,rl=1.4)
+put(boom(110,36.7,3.4,1.0,.4),AR,.95,0,.35); chord((2,14,21,26,30,33,38),AR-.02,DA+1.2,.85,at_=.5,rl=1.2); chord((7,19,23,26,31,35),DA+.4,at('wide')+.2,.8,at_=.7); chord((9,16,21,25,28,33),at('wide')-.1,HO+.2,.8,at_=.6); chord((2,14,21,26,30,33),HO,at('dome')+.2,.62); chord((7,19,23,26,31),at('dome'),GO+.2,.6); chord((11,18,23,26,30),GO,FR+.2,.55); chord((2,14,21,26,30,33,42),FR,END+.9,.72,at_=.9,rl=1.4)
 for s,h,g in((DA+.2,38,.22),(DA+.95,42,.2),(at('wide'),45,.22),(at('wide')+.9,42,.18),(HO+.1,38,.18),(GO+.1,35,.18),(FR+.1,38,.2),(FR+1.2,42,.16),(S['12b']['t1']+.25,50,.16)): put(pluck(nt(h),1.6),s,g,rg.uniform(-.4,.4),.7)
 # --------------------------------------------------- things that happen on screen
 # the slam into the box, on "himself"
@@ -95,8 +95,8 @@ put(whistle(.7),WH+1.02,.045,.7,1.); put(whistle(.5),WH+1.75,.018,-.7,1.)
 # lantern handle as he lifts it
 put(knock(1700,.03),AR-.22,.12,.4,.4); put(knock(1250,.04),AR-.12,.14,.4,.4)
 # lantern chain on the wall shots, hat off the peg
-for i in('hat','hat@2','peg'): put(knock(2100,.015),at(i)+.25,.05,-.5,.4)
-q=u(.35); put(edge(bp(nz(len(q)),700,5000)*np.sin(np.clip(q/.35,0,1)*pi)**2),at('peg')-.18,.20,.1,.3)
+for i in('hat','hat@2'): put(knock(2100,.015),at(i)+.25,.05,-.5,.4)
+q=u(.35); put(edge(bp(nz(len(q)),700,5000)*np.sin(np.clip(q/.35,0,1)*pi)**2),at('don')-.18,.20,.1,.3)
 # halyard and cloth
 for i in range(9): put(knock(rg.uniform(900,1500),.012),DA+.25+i*.27,.07,.2,.4)
 for i in range(12): q=u(.18); put(edge(bp(nz(len(q)),200,1800)*np.exp(-q/.04)),DA+1.1+i*.23+rg.uniform(0,.08),.22*rg.uniform(.4,1.),rg.uniform(-.3,.3),.3)

@@ -162,8 +162,8 @@ def setship(S,x,y,h,t,v,Hs=.42,lp=15.):
     dz,p,r=heave(x,y,h,t,Hs,lp); S.location=(x,y,dz); S.rotation_euler=(r,p,h)
     for n in S['wheels']: bpy.data.objects[n].rotation_euler=(0,v*t/3.0*1.12,0)
 # ------------------------------------------------------------------ Fort Sumter (brick, two tiers of casemates, guns on the parapet)
-def fort(c,bays=(18,15,18,15,12),bw=5.2,H=15.2):
-    br=tex('f_brick','castle_brick_02_red',3.2,tint=(.62,.50,.46,1),sat=.7,nstr=1.6,big=.11); st=tex('f_stone','painted_plaster_wall',3.,tint=(.42,.40,.37,1),sat=.2); dark=flat('f_dark',(.004,.004,.005),1.); iron=paint('f_iron',(.02,.02,.022),.4,.3,3.)
+def fort(c,bays=(18,15,18,15,12),bw=5.2,H=15.2,lit=True):
+    br=tex('f_brick','castle_brick_02_red',3.2,tint=(.62,.50,.46,1),sat=.7,nstr=1.6,big=.11); st=tex('f_stone','painted_plaster_wall',3.,tint=(.42,.40,.37,1),sat=.2); dark=flat('f_dark',(.004,.004,.005),1.); gw=N('f_glow'); gw.b.inputs['Emission Color'].default_value=(1,.42,.12,1); gw.b.inputs['Emission Strength'].default_value=.9; gw.b.inputs['Base Color'].default_value=(0,0,0,1); iron=paint('f_iron',(.02,.02,.022),.4,.3,3.)
     # five sided plan, first wall faces -Y, running along +X from the origin corner
     ang=0; p=Vector((0,0,0)); root=empty('FORT',c); turn=[60,75,75,75,75]
     for k,nb in enumerate(bays):
@@ -187,6 +187,7 @@ def fort(c,bays=(18,15,18,15,12),bw=5.2,H=15.2):
         for i in range(0,nb):
             x=(i+.5)*bw
             if i%2==0: o=lathe('bg',[(.001,2.9),(.17,2.9),(.19,2.6),(.24,.5),(.33,-.4),(.30,-.9),(.10,-1.05),(.001,-1.1)],24,iron,c); o.rotation_euler=(pi/2-.03,0,0); o.location=(x,1.2,H+1.75); o.parent=w
+            if lit and k==0 and (i*5)%7<3: o=box('fg',(1.5,.04,2.4),(x,t-.03,(8. if i%2 else 2.)+2.4),gw,c,bev=0); o.parent=w
             for z in(2.,8.):
                 if (i*7+int(z))%3: o=lathe('mz',[(.001,.7),(.16,.72),(.20,.70),(.17,.5),(.20,-1.6)],20,iron,c); o.rotation_euler=(pi/2,0,0); o.location=(x,.25,z+2.55); o.parent=w
         p=p+Vector((math.cos(ang)*L,math.sin(ang)*L,0)); ang+=math.radians(turn[(k+1)%5] if k<4 else 0)

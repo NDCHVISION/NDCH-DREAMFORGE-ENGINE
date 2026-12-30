@@ -12,6 +12,26 @@ def ik(rig,s,wrist,elbow):
         vl.update(); m=b.matrix.copy(); y=(m.to_3x3()@Vector((0,1,0))).normalized(); q=y.rotation_difference((t1-t0).normalized()); n=(q.to_matrix()@m.to_3x3()).to_4x4(); n.translation=b.head if b is f else A; b.matrix=n; vl.update()
 def aim(rig,name,dirn,roll=0.):
     b=rig.pose.bones[name]; vl=bpy.context.view_layer; vl.update(); m=b.matrix.copy(); y=(m.to_3x3()@Vector((0,1,0))).normalized(); q=y.rotation_difference(Vector(dirn).normalized()); R=Matrix.Rotation(roll,3,Vector(dirn).normalized())@q.to_matrix()@m.to_3x3(); n=R.to_4x4(); n.translation=m.translation; b.matrix=n; vl.update()
+def lapels(coat,rig,c):
+    """lapels and the front edge, laid on the smoothed coat in its rest pose, then carried by the spine"""
+    from mathutils.bvhtree import BVHTree
+    am=[m for m in coat.modifiers if m.type=='ARMATURE']; [setattr(m,'show_viewport',False) for m in am]; oth=[m for m in coat.modifiers if m.type in('SOLIDIFY','SUBSURF')]; [setattr(m,'show_viewport',False) for m in oth]
+    bpy.context.view_layer.update(); bv=BVHTree.FromObject(coat,bpy.context.evaluated_depsgraph_get()); [setattr(m,'show_viewport',True) for m in am+oth]
+    zt=max(v.co.z for v in coat.data.vertices if abs(v.co.x)<.10); mat=coat.data.materials[0]; dark=E.flat('lap',(.012,.013,.018),.8)
+    def patch(name,I,O,n,m,lift,mt):
+        V=[];F=[]
+        for i in range(n+1):
+            for j in range(m+1):
+                q=j/m; x=I[i][0]+(O[i][0]-I[i][0])*q; z=I[i][1]+(O[i][1]-I[i][1])*q; h=bv.ray_cast(Vector((x,-1,z)),Vector((0,1,0))); p=h[0] if h[0] else Vector((x,-.1,z)); V.append((p.x,p.y-lift*(.5+.5*q),p.z))
+        for i in range(n):
+            for j in range(m): a=i*(m+1)+j; F.append((a,a+1,a+m+2,a+m+1))
+        o=E.me(name,V,F,mt,True,c); o.modifiers.new('s','SOLIDIFY').thickness=.007; ss=o.modifiers.new('u','SUBSURF'); ss.render_levels=1; ss.levels=0
+        for b_,w_ in(('Spine2',.6),('Spine1',.4)): g=o.vertex_groups.new(name=P+b_); g.add(range(len(V)),w_,'REPLACE')
+        o.parent=rig; a=o.modifiers.new('Armature','ARMATURE'); a.object=rig; a.use_deform_preserve_volume=True; o.modifiers.move(o.modifiers.find('Armature'),0); return o
+    k=E.N('lapm'); k.b.inputs['Base Color'].default_value=(.026,.029,.040,1); k.b.inputs['Roughness'].default_value=.88; k.b.inputs['Sheen Weight'].default_value=.4; n=16; z0=zt-.012; z1=zt-.275
+    for s in(1,-1):
+        I=[(s*(.052-.050*(i/n)),z0+(z1-z0)*i/n) for i in range(n+1)]; O=[(s*np.interp(i/n,[0,.16,.30,.34,1],[.098,.122,.128,.112,.004]),z0+(z1-z0)*np.interp(i/n,[0,.16,.30,.34,1],[.02,.14,.30,.31,1.0])) for i in range(n+1)]; patch('lapel',I,O,n,6,.011,k.m)
+    patch('edge',[(.090,z1+(zt-.62-z1)*i/14+.01) for i in range(15)],[(.101,z1+(zt-.62-z1)*i/14+.01) for i in range(15)],14,2,.010,k.m)
 def build(c,arms='folded'):
     r=K.make(c); rig=r['rig']
     for n in('cap','cuff','scarf','boots'):
@@ -21,6 +41,12 @@ def build(c,arms='folded'):
     for o in bpy.data.objects:
         for m in list(o.modifiers):
             if m.type in('CLOTH','COLLISION'): o.modifiers.remove(m)
+    co_=r['coat']; g_=co_.vertex_groups.new(name='TS'); sm_=lambda x:min(1,max(0,x))
+    for v in co_.data.vertices:
+        w_=sm_((.20-abs(v.co.x))/.05)*sm_((v.co.z-.98)/.06)*sm_((1.40-v.co.z)/.06)*(1 if v.co.y<.02 else 0)
+        if w_>0: g_.add([v.index],w_,'REPLACE')
+    m_=co_.modifiers.new('smf','SMOOTH'); m_.factor=.5; m_.iterations=60; m_.vertex_group='TS'; co_.modifiers.move(co_.modifiers.find('smf'),0)
+    lapels(co_,rig,c)
     vl=bpy.context.view_layer; vl.update(); pb=rig.pose.bones
     sh={s:pb[P+s+'Arm'].head.copy() for s in('Left','Right')}; z=sh['Left'].z; y=sh['Left'].y
     if arms=='folded':

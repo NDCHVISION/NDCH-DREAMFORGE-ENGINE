@@ -23,12 +23,12 @@ class Parts:
         if not fr: return np.full((H,W,3),40,np.uint8)
         return fr[min(fr,key=lambda q:abs(q-f))]
 PT=Parts()
-FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'peg':.42,'wharf2':.52,'below':.52,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
+FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'don':.50,'kin':.57,'below':.52,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
 def pic(f):
     c=next((c for c in CUT if c['f0']<=f<c['f1']),CUT[-1]); return PT.get(c['shot'],f-c['f0']+c['off']),c
 # ------------------------------------------------ the box: (cx,cy,w,h) through time
 FULL=(540,960,1080,1920); B1=(540,742,900,1030); B2=(540,752,948,1130); B3=(540,770,996,1230); B4=(540,790,1040,1330)
-KEY=[(0,FULL),(SL,B1),(at('wharf'),B2),(at('wharf2'),B3),(at('fort'),B4),(AR,FULL)]
+KEY=[(0,FULL),(SL,B1),(at('wharf'),B2),(at('kin'),B3),(at('fort'),B4),(AR,FULL)]
 def box(t):
     k=max(i for i,(a,_) in enumerate(KEY) if a<=t+1e-6); a,b=KEY[k]
     if k==0: return b
@@ -40,7 +40,7 @@ def tape(t):
     """how damaged the tape is, 0..1"""
     if t>=AR+.35: return 0.
     v=.30 if t<SL else .42; v+=.9*math.exp(-abs(t-SL)*9)+.8*math.exp(-t*7)
-    for i in('wharf','wharf2','fort','low'): v+=.45*math.exp(-abs(t-at(i))*11)
+    for i in('wharf','kin','fort','low'): v+=.45*math.exp(-abs(t-at(i))*11)
     if t>J['whistle']: v+=.35*math.exp(-abs(t-J['whistle']-.1)*5)
     return min(1.2,v)*(1-SM((t-AR)/.35))
 rg=np.random.default_rng(3); GR=[cv2.GaussianBlur(np.random.default_rng(i).normal(0,1,(H+64,W+64)).astype(np.float32),(0,0),.8) for i in range(5)]
@@ -58,7 +58,7 @@ def vhs(x,d,f):
 # ------------------------------------------------ words
 def wrap(ws):
     if len(ws)<=3 and sum(len(w)+1 for w in ws)<=19: return [ws]
-    best=min(range(1,len(ws)),key=lambda i:abs(sum(len(w)+1 for w in ws[:i])-sum(len(w)+1 for w in ws[i:]))+(6 if i==len(ws)-1 and len(ws)>2 else 0)); return [ws[:best],ws[best:]]
+    best=min(range(1,len(ws)),key=lambda i:abs(sum(len(w)+1 for w in ws[:i])-sum(len(w)+1 for w in ws[i:]))+(6 if i==len(ws)-1 and len(ws)>2 else 0)+(40 if ws[i-1]=='Robert' else 0)); return [ws[:best],ws[best:]]
 HL={'himself','sixteen','fifteen','price','eight','hundred','one','every','hat','sink','sumter','signal','right','free','congress','nobody','enslaved'}
 HLL={'01b':['himself.'],'02b':['fifteen.'],'03b':['Eight','hundred','dollars.'],'03c':['one','hundred.'],'04c':['hat.'],'05d':['hat.'],'06b':['Sixteen'],'06c':['sink'],'07a':['Sumter.'],'07b':['One'],'08c':['signal.'],'09b':['All','right.'],'10b':['free.'],'11a':['house'],'11b':['Congress.'],'12b':['Nobody']}
 SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
@@ -111,18 +111,18 @@ LN,LH,LB,LE=layer(_name),layer(_handles),layer(_bug),layer(_end); _os={}
 def osd(l,r):
     k=(l,r)
     if k not in _os:
-        def fn(d,im): f=F('VT323',66); d.text((92,150),l,font=f,fill=(235,235,240,255),anchor='lm'); d.text((988,150),r,font=f,fill=(235,235,240,255),anchor='rm'); (d.polygon([(214,132),(214,168),(240,150)],fill=(235,235,240,255)) if l=='PLAY ' else 0)
+        def fn(d,im): f=F('VT323',80); d.text((92,150),l,font=f,fill=(235,235,240,255),anchor='lm'); d.text((988,150),r,font=f,fill=(235,235,240,255),anchor='rm'); (d.polygon([(236,130),(236,172),(268,151)],fill=(235,235,240,255)) if l=='PLAY ' else 0)
         _os[k]=layer(fn)
     return _os[k]
 def clock(t):
     if t<at('coins'): return '1862'
     if t<at('tray'): return 'EXHIBIT A: WAGES'
-    if t<at('shadow'): return 'EXHIBIT B: PRICE'
+    if t<at('shadow'): return 'EXHIBIT B: HIS FAMILY'
     if t<at('wharf'): return 'EXHIBIT C: DISGUISE'
-    if t<at('fort'): return 'MAY 13 1862  AM 3:25'
-    return 'MAY 13 1862  AM 4:15'
+    if t<at('fort'): return 'MAY 13, 1862  3:25 AM'
+    return 'MAY 13, 1862  4:15 AM'
 T_END=S['12b']['t1']+.55
-PUNCH={'low':(S['08b']['t0']-.06,1.22,.50,.50),'coins':(S['02b']['t0']-.08,1.12,.50,.42),'tray':(S['03c']['t0']-.10,1.16,.42,.46)}
+PUNCH={'wharf':(S['05b']['t0']-.06,1.30,.85,.55),'low':(S['08b']['t0']-.06,1.22,.50,.50),'coins':(S['02b']['t0']-.08,1.12,.50,.70),'tray':(S['03c']['t0']-.10,1.16,.42,.46)}
 def punch(x,c,t):
     p=PUNCH.get(c['id'])
     if not p or t<p[0]: return x
