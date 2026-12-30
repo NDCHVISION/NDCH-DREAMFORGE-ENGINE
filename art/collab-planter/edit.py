@@ -61,14 +61,14 @@ def wrap(ws):
     best=min(range(1,len(ws)),key=lambda i:abs(sum(len(w)+1 for w in ws[:i])-sum(len(w)+1 for w in ws[i:]))+(6 if i==len(ws)-1 and len(ws)>2 else 0)+(40 if ws[i-1]=='Robert' else 0)); return [ws[:best],ws[best:]]
 HL={'himself','sixteen','fifteen','price','eight','hundred','one','every','hat','sink','sumter','signal','right','free','congress','nobody','enslaved'}
 HLL={'01b':['himself.'],'02b':['fifteen.'],'03b':['Eight','hundred','dollars.'],'03c':['one','hundred.'],'04c':['hat.'],'05d':['hat.'],'06b':['Sixteen'],'06c':['sink'],'07a':['Sumter.'],'07b':['One'],'08c':['signal.'],'09b':['All','right.'],'10b':['free.'],'11a':['house'],'11b':['Congress.'],'12b':['Nobody']}
-SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
+SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07a':[1,2],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
 DISP={'05a':'May 13th, 1862.'}
 CU=[]
 def K(w): return re.sub(r"[^a-z0-9']",'',w.lower())
 for n,l in S.items():
     tx=l['text'].replace('eighteen sixty two','eighteen-sixty-two').split(); g=SPL.get(n) or [len(tx)]
     if sum(g)!=len(tx): g=[len(tx)] if len(tx)<=5 else [len(tx)//2,len(tx)-len(tx)//2]
-    hw=l['words']; dur=l['t1']-l['t0']-.12; tot=sum(len(w)+1.5 for w in tx); pos=[]; c=0
+    hw=[list(w) for w in l['words']]; hw=[w for i,w in enumerate(hw) if not(w[0].lower().startswith('sheet') and i and hw[i-1][0].lower()=='bed')]; dur=l['t1']-l['t0']-.12; tot=sum(len(w)+1.5 for w in tx); pos=[]; c=0
     for w in tx: pos.append(l['t0']+.02+dur*c/tot); c+=len(w)+1.5
     if len(hw)==len(tx): pos=[x[1] for x in hw]
     i=0
@@ -122,20 +122,34 @@ def clock(t):
     if t<at('fort'): return 'MAY 13, 1862  3:25 AM'
     return 'MAY 13, 1862  4:15 AM'
 T_END=S['12b']['t1']+.55
-PUNCH={'wharf':(S['05b']['t0']-.06,1.30,.85,.55),'low':(S['08b']['t0']-.06,1.22,.50,.50),'coins':(S['02b']['t0']-.08,1.12,.50,.70),'tray':(S['03c']['t0']-.10,1.16,.42,.46)}
+W0=lambda n,k=0:S[n]['words'][k][1]-.06
+PUNCH={'coins':[(W0('02a',5),1.38,.50,.30),(W0('02b'),1.55,.50,.80)],'tray':[(W0('03b'),1.62,.60,.62),(W0('03c'),1.70,.24,.34)],
+ 'wharf':[(W0('05b'),1.75,.06,.50)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.30,.42,.50)],'low':[(W0('08b'),1.42,.50,.46)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
+ 'whistle':[(W0('04d',3),1.35,.55,.30)],'free':[(W0('12b',3),1.28,.46,.42)]}
+SPILL=.30; SWAY={'free':0,'h1':0}
 def punch(x,c,t):
-    p=PUNCH.get(c['id'])
-    if not p or t<p[0]: return x
-    z=p[1]; w,h=int(W/z),int(H/z); a,b=int((W-w)*p[2]),int((H-h)*p[3]); return cv2.resize(x[b:b+h,a:a+w],(W,H),interpolation=cv2.INTER_CUBIC)
+    """word-timed punch-ins, over a camera that never stops: a slow push plus a small hand-held sway in every shot"""
+    P=[p for p in PUNCH.get(c['id'],[]) if t>=p[0]]; z,ax,ay=(P[-1][1:] if P else (1.,.5,.5)); t0=P[-1][0] if P else c['f0']/24; u=t-t0
+    if c['id']=='h1': return x
+    z*=1.03+{'wide':.075,'house':.05,'dome':.05}.get(c['id'],.035)*u+.10*math.exp(-u*9); i=CUT.index(c); q=.55*SWAY.get(c['id'],1); X=(W*(1-z))*ax+q*13*math.sin(t*1.9+i)+q*5*math.sin(t*4.3+2*i); Y=(H*(1-z))*ay+q*11*math.sin(t*1.5+2.1*i)
+    X=min(0,max(W*(1-z),X)); Y=min(0,max(H*(1-z),Y)); return cv2.warpAffine(x,np.float32([[z,0,X],[0,z,Y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+def zoom(x,z,ay=.5):
+    if z<1.0005: return x
+    M=np.float32([[z,0,W/2*(1-z)],[0,z,H*ay*(1-z)]]); return cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+Z0=1.20
+def cam(x,c,t):
+    """rule 35: the film opens on a move (close on the hat, pulled back hard), and the last hold keeps drifting in"""
+    if t<at('h2'): return zoom(x,1+(Z0-1)*math.exp(-t*2.6),.62)
+    return x
 def frame(f,capt=True):
-    t=f/24; x,c=pic(f); x=punch(x,c,t); cx,cy,bw,bh=box(t); d=tape(t)
+    t=f/24; x,c=pic(f); x=cam(punch(x,c,t),c,t); cx,cy,bw,bh=box(t); d=tape(t)
     if bw<1079.5 or bh<1919:
-        k=max(bw/W,bh/H*.60); k=max(k,bw/W); sw,shh=int(round(W*k)),int(round(H*k)); y=cv2.resize(x,(sw,shh),interpolation=cv2.INTER_AREA); fo=FOC.get(c['shot'],.5); w,h=min(int(bw),sw),min(int(bh),shh); oy=int(np.clip(fo*shh-h/2,0,shh-h)); ox=(sw-w)//2; o=np.full((H,W,3),(9,9,11),np.uint8); X=int(cx-w/2); Y=int(max(0,min(H-h,cy-h/2+(960-cy)*max(0,(h-1330)/590)))); o[Y:Y+h,X:X+w]=y[oy:oy+h,ox:ox+w]; x=o
+        k=max(bw/W,bh/H*.60); k=max(k,bw/W); sw,shh=int(round(W*k)),int(round(H*k)); y=cv2.resize(x,(sw,shh),interpolation=cv2.INTER_AREA); fo=FOC.get(c['shot'],.5); w,h=min(int(bw),sw),min(int(bh),shh); oy=int(np.clip(fo*shh-h/2,0,shh-h)); ox=(sw-w)//2; sp=cv2.resize(cv2.GaussianBlur(cv2.resize(y,(54,96),interpolation=cv2.INTER_AREA).astype(np.float32),(0,0),3.2),(W,H),interpolation=cv2.INTER_CUBIC); o=np.clip(sp*SPILL+9,0,255).astype(np.uint8); X=int(cx-w/2); Y=int(max(0,min(H-h,cy-h/2+(960-cy)*max(0,(h-1330)/590)))); o[Y:Y+h,X:X+w]=y[oy:oy+h,ox:ox+w]; x=o
     if SL<=t<SL+.3: s=int(10*math.exp(-(t-SL)*14)*math.sin((t-SL)*90)); x=np.roll(x,s,0)
     x=vhs(x,d,f).astype(np.float32); boxed=SL+.05<t<AR
     # loop: the hat in the sun gives way to the hat in the dark
     e=NF-f
-    if e<=12: q=PT.get('h1',-e).astype(np.float32); a=SM(1-e/13); x=x*(1-a)+q*a
+    if e<=12: q=zoom(PT.get('h1',-e),Z0,.62).astype(np.float32); a=SM(1-e/13); x=x*(1-a)+q*a
     if t<at('h2')-.02 or e<=12:
         a=1. if e>12 else SM(1-e/13); a*=1 if e<=12 else SM((at('h2')-.02-t)/.18); comp(x,*LN,0,a); comp(x,*LH,0,a)
     if t<AR+.3:
@@ -153,6 +167,10 @@ def frame(f,capt=True):
     g=GR[f%5]; r=np.random.default_rng(f+9); a,b=r.integers(0,64,2); x=x+(g[a:a+H,b:b+W]*2.1)[...,None]
     return np.clip(x,0,255).astype(np.uint8)
 if __name__=='__main__':
+    if sys.argv[1]=='srt':     # captions + word timings for the hub's release gate
+        T=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,t%60,round(t%1*1000)%1000)
+        open(sys.argv[2]+'.srt','w').write('\n'.join(f"{i+1}\n{T(max(0,a-.04))} --> {T(min(b,NF/24))}\n{' '.join(ws)}\n" for i,(a,b,ws,n) in enumerate(CU)))
+        json.dump([{'word':w,'startSeconds':a,'endSeconds':b} for l in S.values() for w,a,b in l['words']],open(sys.argv[2]+'.words.json','w')); sys.exit()
     if sys.argv[1]=='still':
         I=[cv2.resize(frame(round(float(s)*24)),(360,640),interpolation=cv2.INTER_AREA) for s in sys.argv[2].split(',')]
         while len(I)%6: I.append(np.zeros_like(I[0]))
