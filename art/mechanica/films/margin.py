@@ -9,7 +9,7 @@ SC=.34; PW,PH,CUT=1.86,2.10,.36; ZT=.50           # spider, whole sheet, width o
 FX=6.2; S8=.34; BED=.25; SPY=-.20; NS=9; TH=.078    # frame centre, mark scale, bed, plane of the spines, signatures, thickness of each
 AZ=BED+3.67*S8; RI=3.53*S8; YM=-.66; TX=(-.80,.80); BX=11.; LZ=.25; DX=BX+PW-CUT   # the book lies on a pile, so its right page sits exactly where the first sheet sits
 SHOTS=[('cut',0,92),('stand',92,170),('walk',170,318),('sew',318,350),('near',350,506),('tight',506,640),('open',640,900)]   # one move from the open book to the first frame of the film
-LOOPX=12
+LOOPX=4
 CAPS=[(['They cut him','off the *edge.*'],10,86,{'y':1555}),(['He kept','the *pieces.*'],204,306,{'y':520}),(['Look what holds it','*together.*'],532,632,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=2)
 ST=dict(dark=False,ground=(.930,.875,.760),ink=(.085,.060,.055),S=8.2,ex=1.05,knee=.10,gam=.80,c1=.62,x0=.46,c2=.62,wash=1.,bloom=.10,bt=.9,wav=.003,vig=.34,grain=.012,ol=.9)
@@ -105,7 +105,7 @@ def build(K):
     # trimmings that fell before his
     for k in range(9):
         q=Strip(K,sm_,n=40); a=r.uniform(-.9,.9)+ (0 if k%2 else pi/2); L=np.linspace(-.5,.5,41)[:,None]*PH; c=np.array([r.uniform(.75,1.9),r.uniform(-1.2,1.3),.012+.010*k]) if k<6 else np.array([r.uniform(2.6,3.6),r.uniform(.70,1.35),.012+.008*k]); dr=np.array([cos(a),sin(a),0]); P=c+L*dr+np.c_[np.zeros((41,2)),(.05+.10*r.random())*(np.abs(L[:,0])*1.0)**2.2]; q.set(P,np.tile([-sin(a),cos(a),0],(41,1)),np.full(41,.012))
-        if k<6: q=Strip(K,sm_,n=40); q.set(P+[DX,0,0],np.tile([-sin(a),cos(a),0],(41,1)),np.full(41,.012))
+        q=Strip(K,sm_,n=40); q.set(P+[DX,0,0],np.tile([-sin(a),cos(a),0],(41,1)),np.full(41,.012))
     # ---- the frame: bed, mark, folded signatures
     K.box('bed',(3.5,2.7,BED),bedm,.02,2).location=(FX,.45,BED/2); e=K.emblem('mark',8*S8,mk,.10,ridge=True); e.location=(FX,YM,BED+4*S8); K.box('sh',(.62,.20,.07),bedm,.01,2).location=(FX,YM,BED+.035)
     SIG=[]
@@ -131,7 +131,7 @@ def build(K):
     K.box('pil3',(PW+1.44,PH,LZ),edge,.003,1).location=(BX+(PW-1.44)/2,0,LZ/2)
     LV=[]
     for k in range(7): q=Strip(K,pm2(K,ll,IMS[1+(2*k)%8],IMS[1+(2*k+1)%8],k,PW,PH,CUT),n=2,w=1.,rows=28); q.o.modifiers.clear(); LV.append(q)
-    K.area('key',(-2.4,-2.2,4.6),(.2,0,.4),1.0,250,(1,1,1)); K.area('k2',(1.5,-2.0,2.1),(4.2,-.3,.1),1.1,120,(1,1,1)); K.area('k3',(FX-2.7,-3.9,3.9),(FX,-.1,.95),1.1,360,(1,1,1)); K.area('k4',(DX-2.4,-2.2,4.6),(DX+.2,0,.4),1.0,250,(1,1,1)); K.world(lambda t,x,y,z:((.32,.32,.32,1),(1,1,1,1)))
+    K.area('key',(-2.4,-2.2,4.6),(.2,0,.4),1.0,250,(1,1,1)); K.area('k2',(1.5,-2.0,2.1),(4.2,-.3,.1),1.1,120,(1,1,1)); K.area('k5',(DX+1.5,-2.0,2.1),(DX+4.2,-.3,.1),1.1,120,(1,1,1)); K.area('k6',(DX+FX-2.7,-3.9,3.9),(DX+FX,-.1,.95),1.1,360,(1,1,1)); K.area('k3',(FX-2.7,-3.9,3.9),(FX,-.1,.95),1.1,360,(1,1,1)); K.area('k4',(DX-2.4,-2.2,4.6),(DX+.2,0,.4),1.0,250,(1,1,1)); K.world(lambda t,x,y,z:((.32,.32,.32,1),(1,1,1,1)))
 def pm2(K,ll,IMa,IMb,k,PW,PH,CUT):
     def ex(t,p): q=t.a('Attribute',attribute_name='uvp').outputs['Vector']; x,y,z=t.xyz(q); bf=t.a('NewGeometry').outputs['Backfacing']; x=t.add(t.mul(x,t.m('SUBTRACT',1.,t.mul(bf,2.))),t.mul(bf,1.50)); uv=t.a('CombineXYZ',{'X':t.mul(x,1/PW),'Y':t.mul(y,1/PH),'Z':0.}).outputs[0]; c=t.mix(bf,*[t.a('TexImage',{'Vector':uv},image=I,extension='EXTEND').outputs[0] for I in(IMa,IMb)]); return dict(col=c,a=t.add(t.mul(x,1.6),t.mul(y,1.3)),b=t.add(t.mul(x,1.5),t.mul(y,-1.5)))
     return ll.mat(K,'leaf%d'%k,extra=ex,tone=.93)
