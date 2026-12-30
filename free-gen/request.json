@@ -1,114 +1,34 @@
 {
-  "id": "same-iron-hands",
+  "id": "same-iron-hands-2",
   "note": "031 SAME IRON re-cut: correct hands to replace the fused-finger shot. Stills only, animated in code.",
   "jobs": [
     {
-      "name": "palm_iron_31",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 31,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A rough fist-sized lump of dark raw iron rests with real weight in the hollow of the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "palm_iron_137",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 137,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A rough fist-sized lump of dark raw iron rests with real weight in the hollow of the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "palm_iron_512",
+      "name": "palm_empty_512",
       "engine": "image-zimage",
       "takes": 1,
       "seed": 512,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A rough fist-sized lump of dark raw iron rests with real weight in the hollow of the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
+      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. The palm is completely empty, nothing in the hand, only creased skin with a trace of soot. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
     },
     {
-      "name": "palm_shackle_31",
+      "name": "palm_empty_31",
       "engine": "image-zimage",
       "takes": 1,
       "seed": 31,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A heavy old dark iron shackle, a plain U-shaped cuff with a bolt bar, rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
+      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. The palm is completely empty, nothing in the hand, only creased skin with a trace of soot. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
     },
     {
-      "name": "palm_shackle_137",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 137,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A heavy old dark iron shackle, a plain U-shaped cuff with a bolt bar, rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "palm_shackle_512",
+      "name": "palm_ore_512",
       "engine": "image-zimage",
       "takes": 1,
       "seed": 512,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A heavy old dark iron shackle, a plain U-shaped cuff with a bolt bar, rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
+      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A big jagged chunk of unshaped raw iron ore, almost as wide as the palm, sharp broken edges, dull dark grey with rust-brown patches, rests with real weight in the hollow of the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
     },
     {
-      "name": "palm_key_31",
+      "name": "palm_ore_31",
       "engine": "image-zimage",
       "takes": 1,
       "seed": 31,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. One large old dark iron key with a round ring bow and a simple square bit rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "palm_key_137",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 137,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. One large old dark iron key with a round ring bow and a simple square bit rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "palm_key_512",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 512,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. One large old dark iron key with a round ring bow and a simple square bit rests with real weight across the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "fist_31",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 31,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's right hand closed in a firm fist around a rough lump of dark raw iron, knuckles toward the camera, the iron showing above the thumb and forefinger. Strong, still, grounded grip. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "fist_137",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 137,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's right hand closed in a firm fist around a rough lump of dark raw iron, knuckles toward the camera, the iron showing above the thumb and forefinger. Strong, still, grounded grip. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
-    },
-    {
-      "name": "fist_512",
-      "engine": "image-zimage",
-      "takes": 1,
-      "seed": 512,
-      "width": 1152,
-      "height": 2048,
-      "prompt": "Close view of a woman blacksmith's right hand closed in a firm fist around a rough lump of dark raw iron, knuckles toward the camera, the iron showing above the thumb and forefinger. Strong, still, grounded grip. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
+      "prompt": "Close view of a woman blacksmith's open hand held out flat, palm up, fingers pointing toward the camera and slightly spread. A big jagged chunk of unshaped raw iron ore, almost as wide as the palm, sharp broken edges, dull dark grey with rust-brown patches, rests with real weight in the hollow of the palm, touching the skin, casting a contact shadow. Her skin is deep brown, a working blacksmith's hand with short clean nails, fine creases and a little soot. Exactly one hand, anatomically correct: four separate fingers and one thumb, each finger clearly apart from the next. Charcoal work-shirt cuff at the wrist. Lit from the upper left by warm gold forge light, black stone foundry far out of focus behind, faint drifting embers, shallow depth of field, fine film grain, photoreal cinematic macro photograph, vertical 9:16. No face, no second hand, no jewellery, no watch, no text, no watermark."
     }
   ]
 }
