@@ -90,6 +90,16 @@ Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the h
 002's finished film scored about 6.4 (`reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`). 001 uses the same keeper, coat,
 lantern and light, so it would repeat those faults. Before any shot of 001 is rendered in full:
 
+- [ ] **Keeper movement test before anything else is rendered** (owner, Dec 29, 2026). Gemini put the keeper at the top of what
+      held 002 II back: +0.80 of a point, more than the beams, lantern, sea or pacing
+      (`reviews/REALMS_002_BLENDER/path-to-nine-dec29.md`). Movement is cheapest to fix before the full-quality render.
+      - Make a fast low-quality pass, still 1080x1920 and 24 fps, of three beats: the track walk (3), the stair climb (10) and
+        the bell rope (12). Light and textures can be rough; the man, coat, hands and boots can't be.
+      - **Walk:** weight settles into the planted hip and the shoulders answer it. No glide, no bounce in place.
+      - **Hands:** closed on the lantern handle and the rope in every frame, with no gap and no fingers through them.
+      - **Coat:** heavy wool that swings late and settles after he stops, clear of his legs and the lantern.
+      - Run `chk.py`, `gap.py` and `balance.py`, then send it to Gemini for movement only, with rule 44's question ("What makes it
+        a 9?"). Fix from the top of that list. Below 9 after three rounds: stop, and the owner decides with the route in front of him.
 - [ ] **Lantern against coat, every frame** of shots 1 to 9, 22, 31 and 32, not only the held stills `chk.py` covers (M14).
 - [ ] **He visibly lives when he stands**: shots 11, 18, 22 and 24, checked at 360 px (M13).
 - [ ] **Coat and shoulders carry weight** in every walk, the stair at 10 and 12b, and the terrace path at 27 (M15).
@@ -106,7 +116,19 @@ lantern and light, so it would repeat those faults. Before any shot of 001 is re
 - The keeper's torso reads stiff up close: no close torso shots.
 
 ## Cost and time
-Free. Cloud CPU render, about 3 days for a 5 minute film (002 took Dec 23 to 25). Uses weekly Claude usage.
+Free. Uses weekly Claude usage. **Plan on roughly 3 to 6 days, not 17** (owner, Dec 29: "002 did not take 17 days").
+
+| | 002 | Door shot (Dec 28 and 29) |
+| --- | --- | --- |
+| Rendered size | 720x1280, finished at 1080x1920 | 1080x1920 |
+| Frames rendered | 62 % (12 shots every frame, the rest every second one) | every frame |
+| Samples a pixel | 3 to 6 | up to 16, with motion blur |
+| Speed | about 3 days for the film, near 55 s a frame | about 210 s a frame |
+
+17 days is only what the door shot's settings would cost across all 4:59. **So:** render the film on 002's settings, and keep the
+door shot's settings for about 20 s of hero shots (1, 11 and the end of 32; the door is done). Every frame for the walks, the stair and
+anything with fast legs or spinning parts. The range is an estimate: glass and 7,000 sunflowers are heavier than 002's sets, so time
+three frames from shots 9, 17 and 26 on 002's settings before setting the release date.
 
 ## Order
 1. Gemini reviews this plan (9 or better, no open blocker).
