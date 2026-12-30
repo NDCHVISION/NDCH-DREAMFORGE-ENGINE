@@ -91,7 +91,7 @@ class Hat(Wall):
 class Peg(Wall):
     hat=False
     def fr(s,cam,t,u): s.swing(t,.40,2.2,.4); put(cam,lp((.20,-.86,1.50),(.06,-.62,1.60),sm(u)),(0,0,1.66),38); dof(cam,(cam.location-Vector((0,-.1,1.72))).length,3.2)
-@shot('wharf',ex=2.8,fog=(.0060,(.020,.030,.048)))
+@shot('wharf',ex=2.8,fog=(.0014,(.013,.021,.038)))
 class Wharf(Sea):
     """she slides out between the piles, city behind"""
     az,el=150,14; v=2.1; Hs=.22; lpk=9.

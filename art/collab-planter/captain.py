@@ -32,6 +32,32 @@ def lapels(coat,rig,c):
     for s in(1,-1):
         I=[(s*(.052-.050*(i/n)),z0+(z1-z0)*i/n) for i in range(n+1)]; O=[(s*np.interp(i/n,[0,.16,.30,.34,1],[.098,.122,.128,.112,.004]),z0+(z1-z0)*np.interp(i/n,[0,.16,.30,.34,1],[.02,.14,.30,.31,1.0])) for i in range(n+1)]; patch('lapel',I,O,n,6,.011,k.m)
     patch('edge',[(.090,z1+(zt-.62-z1)*i/14+.01) for i in range(15)],[(.101,z1+(zt-.62-z1)*i/14+.01) for i in range(15)],14,2,.010,k.m)
+def square(coat):
+    """a heavy, straight-hung coat front: no bust, no waist. Rest-pose shape first, then the arms lose their pull on the chest."""
+    N={g.index:g.name for g in coat.vertex_groups}; isarm=lambda n:'Arm' in n or 'Hand' in n; sm=lambda x:(lambda q:q*q*(3-2*q))(min(1,max(0,x)))
+    sp={k:coat.vertex_groups[P+k] for k in('Spine1','Spine2')}; g=coat.vertex_groups.new(name='TS')
+    for v in coat.data.vertices:
+        w=[(q.group,q.weight) for q in v.groups]; aw=sum(b for a,b in w if isarm(N[a])); x,y,z=v.co; ax=abs(x)
+        if ax>.215 or not .86<z<1.44 or y>.03: continue
+        k=sm((.215-ax)/.04)*sm((.03-y)/.05)                      # front of the torso, fading into the sleeve and the side
+        if z<1.33:
+            for a,b in w:
+                if isarm(N[a]): coat.vertex_groups[a].add([v.index],b*(1-k),'REPLACE')
+            q=aw*k; u=sm((z-1.10)/.12); sp['Spine2'].add([v.index],q*u,'ADD'); sp['Spine1'].add([v.index],q*(1-u),'ADD')
+        d=float(np.interp(z,[.86,1.0,1.10,1.20,1.28,1.34,1.40,1.44],[.182,.186,.190,.190,.182,.160,.126,.10])); e=max(0,1-(ax/.222)**3.4)**(1/3.4)
+        ty=.02-(d+.02)*e; f=k*sm((z-.86)/.10)*sm((1.44-z)/.05); v.co.y=y+(ty-y)*f; g.add([v.index],max(.001,f),'REPLACE')
+    m=coat.modifiers.new('sq','SMOOTH'); m.factor=.5; m.iterations=8; m.vertex_group='TS'; coat.modifiers.move(coat.modifiers.find('sq'),0)
+def buttons(coat):
+    """set the brass back on the squared front (rest pose), clear of the lapels"""
+    from mathutils.bvhtree import BVHTree
+    B=[o for o in bpy.data.objects if o.name.startswith('btn')]; bpy.context.view_layer.update()
+    V=[v.co.copy() for v in coat.data.vertices]; bv=BVHTree.FromPolygons(V,[tuple(p.vertices) for p in coat.data.polygons]); n=0
+    for o in B:
+        q=sum((v.co for v in o.data.vertices),Vector())/len(o.data.vertices)
+        if q.y>0 or abs(q.x)>.16: continue
+        h=bv.ray_cast(Vector((q.x,-1,q.z)),Vector((0,1,0)))
+        if h[0]: o.data.transform(Matrix.Translation((0,h[0].y-.017-q.y,0))); n+=1
+    print('buttons',n,len(B))
 def build(c,arms='folded'):
     r=K.make(c); rig=r['rig']
     for n in('cap','cuff','scarf','boots'):
@@ -41,16 +67,12 @@ def build(c,arms='folded'):
     for o in bpy.data.objects:
         for m in list(o.modifiers):
             if m.type in('CLOTH','COLLISION'): o.modifiers.remove(m)
-    co_=r['coat']; g_=co_.vertex_groups.new(name='TS'); sm_=lambda x:min(1,max(0,x))
-    for v in co_.data.vertices:
-        w_=sm_((.20-abs(v.co.x))/.05)*sm_((v.co.z-.98)/.06)*sm_((1.40-v.co.z)/.06)*(1 if v.co.y<.02 else 0)
-        if w_>0: g_.add([v.index],w_,'REPLACE')
-    m_=co_.modifiers.new('smf','SMOOTH'); m_.factor=.5; m_.iterations=60; m_.vertex_group='TS'; co_.modifiers.move(co_.modifiers.find('smf'),0)
-    lapels(co_,rig,c)
+    square(r['coat']); buttons(r['coat'])
+    lapels(r['coat'],rig,c)
     vl=bpy.context.view_layer; vl.update(); pb=rig.pose.bones
     sh={s:pb[P+s+'Arm'].head.copy() for s in('Left','Right')}; z=sh['Left'].z; y=sh['Left'].y
     if arms=='folded':
-        ik(rig,'Right',(.020,y-.250,z-.235),(-.50,y-.02,z-.42)); ik(rig,'Left',(-.015,y-.205,z-.275),(.50,y-.02,z-.42))
+        ik(rig,'Right',(.035,y-.262,z-.185),(-.44,y-.05,z-.40)); ik(rig,'Left',(-.035,y-.212,z-.225),(.44,y-.05,z-.40))
         aim(rig,P+'RightHand',(1,.42,.10),math.radians(-70)); aim(rig,P+'LeftHand',(-1,.55,.05),math.radians(60))
     else:
         for s,k in(('Left',1),('Right',-1)): ik(rig,s,(k*.27,y-.03,z-.56),(k*.40,y+.2,z-.3))
