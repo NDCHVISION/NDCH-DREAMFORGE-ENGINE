@@ -17,7 +17,7 @@ idle=load('el1/sfx_idle.mp3'); idle/=np.abs(idle).max(); idle=idle[int(.3*SR):in
 rm=np.interp(t,[0,P,P+1.0,P+1.2,P+1.60,P+1.64,L,n(56),n(58),n(70),n(72),D+.4,D+.6,D+.75,D+1.1,D+1.9,F+.2,END+1],[.17,.17,.12,.006,.006,.14,.18,.18,.05,.05,.18,.20,.07,.12,.16,.02,0,0]); put(fl(R,45,'high')*rm*1.2,0,1,0,.1)
 bz=(np.tanh(3*np.sin(2*np.pi*120*t))*.5+np.sin(2*np.pi*240*t)*.3)*np.interp(t,[0,F-.4,F+.1,END-1.4,END-1.2,END],[.0,.0,.012,.012,.006,.006]); put(bz,0,1,.1,.1)
 # slumped: three finger steps, a grab, a drag
-put(fx('crate',0,.6),.10,1.3,0,.4); put(fl(fx('crate',st=8),110,'low'),.12,1.3); put(fx('wobble',0,.35),.24,.30,.3); put(fx('exhale',st=3),.02,.30,0,.1)
+put(fx('crate',0,.20),.08,1.15,0,.12); put(fl(fx('crate',0,.3,st=8),100,'low'),.10,1.1); pass
 for q in range(3): put(fl(fx('candown',0,.14,st=4),2400,'low'),.80+.24*q,.42,.3)
 put(fx('candown',0,.2),1.48,.35,.3)
 # the can, the pull
