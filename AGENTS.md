@@ -9,7 +9,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 - **Read `brain/` first.** Six short files: who NDCH is, who watches, what we offer, the voice, what we believe and what has failed. Start at `brain/start-here.md`. Suggest changes by pull request only.
 - **Check it isn't already done.** Read the relevant plan, log or post kit first (`posts/`, `freq/CALENDAR.md`, `docs/moticlips/RELEASE_PLAN.md`, `docs/PIPELINE_CHANGELOG.md`, the series' own folder). Don't propose work that has already shipped.
 - **Facts come from files, never memory.** Style ids, numbering, durations, voices and schedules are read from the hub (`engine/viral-reel-engine.json`, `docs/NUMBERING.md`, `docs/EXPRESS.md`, `posts/`).
-- **Two numbers per reel.** The posted number (public) and the engine number (file names, `reel_id`) differ. `docs/NUMBERING.md` maps them. Say the posted number to the owner.
+- **Two numbers per reel.** The posted number (public) and the engine number (file names, `reel_id`) differ. `docs/NUMBERING.md` maps them. Say the posted number to the owner. A newer edition of the same piece keeps its number and adds **II** (same file, "Editions").
 
 ## 2. How changes land
 
