@@ -1,7 +1,7 @@
 {
   "reelId": "NDCH_037_SAME_IRON",
-  "video": "../si/031_SAME_IRON_ndch_reel_v4.mp4",
-  "sha256": "250c51f52a7c4b46a86599fbcd309f09888a9d86e39e879f0250ed24d3de40d6",
+  "video": "../si/031_II_SAME_IRON_ndch_reel_v5.mp4",
+  "sha256": "41767849ab4b0e46ef441919273df781b486c565e0a44193db34cd87110d4f14",
   "status": "pass",
   "results": [
     {
@@ -13,7 +13,7 @@
     {
       "check": "voice-gap",
       "ok": true,
-      "detail": "longest gap 0.76 s (max 1.50 s)",
+      "detail": "longest gap 1.26 s (max 1.50 s)",
       "problems": []
     },
     {
@@ -31,7 +31,7 @@
     {
       "check": "hold",
       "ok": true,
-      "detail": "33 compositions, longest 2.37 s before the last line (max 4.00 s)",
+      "detail": "35 compositions, longest 2.37 s before the last line (max 4.00 s)",
       "problems": []
     },
     {
@@ -41,5 +41,5 @@
       "problems": []
     }
   ],
-  "checkedAt": "2026-12-30T02:22:43.356Z"
+  "checkedAt": "2026-12-30T05:09:27.363Z"
 }
