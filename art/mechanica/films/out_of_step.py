@@ -8,16 +8,23 @@ def ball(n,f): x=bx(n,f); return np.array([x,YB[n],Z0+LN[n]-sqrt(LN[n]**2-x*x)])
 def crossings(n):   # frames at which ball n skims the water, with direction
     T=N/SW[n]; return [((k+.5)*T/2,-1 if k%2==0 else 1) for k in range(2*SW[n])]
 CR=[crossings(n) for n in range(NB)]
-SHOTS=[('A',0,82),('B',82,176),('C',176,232),('D',232,372),('E',372,900)]   # E is the film: one unbroken move, so the eye itself sees the disorder become two rows, then one
-CAPS=[(["They'll say you fell",'out of *step.*'],0,80),(['Every one of these','keeps its *own* count.'],100,196),(['Up close, it looks','like *chaos.*'],228,350),(['Keep','*watching.*'],376,456,dict(y=1470)),(['Nobody gave','a *signal.*'],486,572,dict(y=1470)),(['Nobody slowed down','to *match.*'],600,722,dict(y=1470)),(['Hold your','*count.*'],756,872,dict(y=1470))]
+SHOTS=[('A',0,82),('B',82,232),('D',232,372),('E',372,900)]   # E is the film: one unbroken move, so the eye itself sees the disorder become two rows, then one
+CAPS=[(["They'll say you fell",'out of *step.*'],0,80),(['Every one of these','keeps its *own* count.'],100,196),(['Up close, it looks','like *chaos.*'],228,350,dict(y=1500)),(['Keep','*watching.*'],376,456,dict(y=1470)),(['Nobody gave','a *signal.*'],486,572,dict(y=1470)),(['Nobody slowed down','to *match.*'],600,722,dict(y=1470)),(['Hold your','*count.*'],756,872,dict(y=1470))]
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,2)*sm(0,30,f)*(1-sm(860,900,f)); e=.5*t+.5*ss(0,1,t)
     if s=='A': e=ss(-.4,1,t)-ss(-.4,1,0); return C(np.array([0,-9.0+4.2*e,2.7-1.2*e])+w*.03,(0,9,-.9+1.0*e),29,.0)
-    if s=='B': return C(cr([(-4.7,-2.6,1.7),(-4.0,.2,1.5),(-3.4,2.6,1.7)],e)+w*.03,cr([(.4,2.2,.9),(.5,4.6,.8),(.5,7.0,.8)],e),23,.05-.10*e)   # from the side: one weight to a bay
+    if s=='B': return C(cr([(-4.7,-2.6,1.7),(-4.0,.4,1.45),(-3.2,3.4,1.75)],e)+w*.03,cr([(.4,2.2,.9),(.5,5.0,.8),(.4,8.6,.7)],e),23,.05-.10*e)   # from the side: one weight to a bay
     if s=='C': return C(cr([(-1.6,-9.2,6.4),(-.6,-7.6,7.4),(.8,-6.0,8.0)],e)+w*.05,cr([(.2,7.5,-.6),(0,8.5,-.7),(-.1,9.5,-.7)],e),30,.10-.2*e)   # high at the mouth of the hall: the snake
     if s=='D':   # inside the swing: between two of them, they whip past the glass
-        y=YB[3]+.725; h=wob(f,5,3.2); p=cr([(-.75,y,1.05),(-.15,y+.03,.92),(.65,y+.05,1.10)],t)+h*np.array([.05,.02,.04]); return C(p,p+np.array([.55-1.1*t,3.,-.42])+h*np.array([.10,0,.06]),19,.13-.26*t+.02*h[0])
-    e=.35*t+.65*sm(0,1,t); return C(cr([(0,-3.4,2.7),(0,-5.0,4.9),(0,-6.4,6.3),(0,-7.7,6.6),(0,-8.8,5.0),(0,-9.0,2.7)],e)+w*.03,cr([(0,7.6,.35),(0,7.4,-.2),(0,7.6,-.6),(0,8.0,-.8),(0,8.6,-.9),(0,9,-.9)],e),lerp([27],[29],e)[0],0)
+        y=YB[3]+.20; h=wob(f,5,3.2); p=cr([(-.75,y,1.50),(-.15,y+.02,1.44),(.65,y,1.50)],t)+h*np.array([.05,.02,.04]); return C(p,p+np.array([.55-1.1*t,3.,-.56])+h*np.array([.10,0,.06]),16.5,.13-.26*t+.02*h[0])
+    # E: it rises until the two rows show, comes down the side to where they still disagree, and swings back round as they fall into line
+    g=lambda A:np.array([_pch(ET,[a[i] for a in A])(f) for i in range(3)]); return C(g(EP)+w*.03,g(EQ),float(np.interp(f,[372,900],[27,29])),float(_pch(ET,[0,0,0,.05,.07,.02,-.03,0,0])(f)))
+from scipy.interpolate import PchipInterpolator as _pch
+ET=[372,452,540,612,672,728,790,856,900]
+EP=[(0,-3.4,2.7),(0,-5.4,5.6),(-.5,-6.3,6.2),(-2.3,-4.6,3.7),(-3.6,-1.7,1.75),(-3.5,-2.0,1.35),(-1.9,-5.6,1.75),(-.1,-8.7,2.6),(0,-9.0,2.7)]
+EQ=[(0,7.6,.35),(0,7.4,-.3),(0,7.4,-.6),(.1,6.2,-.1),(.4,5.4,.6),(.4,5.8,.7),(0,7.6,.1),(0,8.8,-.8),(0,9,-.9)]
+def dim(f): return sm(545,640,f)*(1-sm(735,815,f))
+def lift(f): return sm(765,828,f)*(1-sm(845,896,f))
 def build(K):
     gb=K.gold('ball',ro=.10,brush=.3,scale=1.); rod=K.gold('rod',ro=.25,scale=3)
     def arch(t):
@@ -32,7 +39,7 @@ def build(K):
         o=K.mesh(f'arch{n}',v,fs,am,30); at=o.data.attributes.new('inl','FLOAT','POINT'); at.data.foreach_set('value',np.tile(inl,len(path)).astype('f4')); o.location=(0,YB[n]+.0,0); K.AR.append(o)
         pv=K.bpy.data.objects.new(f'pv{n}',None); K.COL.objects.link(pv); K.mover(pv,lambda f,n=n,top=top:K.M((0,YB[n],top),(0,-asin(bx(n,f)/LN[n]),0)))
         b=K.lathe('bob',[(.001,.66),(.085,.66),(.095,.64),(.095,.52),(.15,.49),(.155,.42),(.11,.385),(.13,.36),(.30,.29),(.45,.17),(.52,.05),(.535,.02),(.535,-.02),(.505,-.035),(.505,-.075),(.535,-.09),(.53,-.13),(.47,-.25),(.47,-.265),(.45,-.275),(.43,-.31),(.27,-.45),(.12,-.525),(.035,-.555),(.001,-.56)],gb,112,.006); b.parent=pv; b.location=(0,0,-LN[n])   # a turned plumb weight
-        c=K.lathe('rod',[(.016,0),(.016,LN[n]-RB)],rod,12,0); c.parent=pv; c.location=(0,0,-LN[n]+RB)
+        c=K.lathe('rod',[(.021,0),(.021,LN[n]-RB)],rod,12,0); c.parent=pv; c.location=(0,0,-LN[n]+RB)
         K.lathe('piv',[(.001,.12),(.14,.12),(.16,.10),(.16,-.10),(.14,-.12),(.001,-.12)],rod,40,.01).location=(0,YB[n],top)
     e=K.emblem('mark',5.4,K.gold('mk',scale=.6,ro=.2),depth=.12); e.location=(0,27.5,3.0)
     # the hall
@@ -69,7 +76,7 @@ def pose(K,f):
     f_top=False
     for o in K.PV: o.hide_render=False
     for o in K.COLS: o.hide_render=False
-    for n,o in enumerate(K.AR): g=.05+.95*pulse(n,f); o.color=(g,0,0,1); o.hide_render=f_top
+    for n,o in enumerate(K.AR): g=(.05+.95*pulse(n,f))*(1-.5*dim(f)+.35*lift(f)); o.color=(g,0,0,1); o.hide_render=f_top
     for n,o in enumerate(K.PT): x=bx(n,f); o.location=ball(n,f)+np.array([.30*np.sign(x),.62,.62]); o.data.energy=95*apex(n,f)*(.55 if min(f,N-f)<40 else 1)
 _r=np.random.default_rng(5); ND=60
 DR=[[( _r.normal(size=(ND,3))*[.55,.7,.5]+[0,0,1.5],_r.uniform(.4,1,ND)) for _ in CR[n]] for n in range(NB)]
@@ -83,7 +90,7 @@ def spray(f):
                 q=v*dt+[d*1.9*dt,0,-.5*7.5*dt*dt]; q=q+[0,YB[n],.02]; k=q[:,2]>0; P.append(q[k]); V.append((v+[d*1.9,0,-7.5*dt])[k]); S.append((s*(1-dt/.55)+.05)[k])
     return (np.vstack(P),np.concatenate(S),np.vstack(V)) if P else (np.zeros((0,3)),np.zeros(0),np.zeros((0,3)))
 def motes(f): b=np.array([14,40,9.]); return MT*b+[-7,-10,.1]+.35*np.sin(MP+2*pi*f/N*np.array([3,2,4]))
-def look(f,x): return dict(ex=1.15,bloom=.6,thr=.9,tint=(1,.84,.66))
+def look(f,x): return dict(ex=1.15*(1-.10*dim(f)+.10*lift(f)),bloom=.6+.15*lift(f),thr=.9,tint=(1,.84,.66))
 def air(f,x):
     x.fog(.016,hfall=.16,far=60,noise=0 if x.c['foc'] else .8,ns=1.6,wind=(0,0),base=(.016,.034,.044),glow=(.30,.17,.07),dir=(0,1,.05),pw=5)
     for n in range(NB):
@@ -95,5 +102,5 @@ def air(f,x):
     p,s,v=spray(f)
     if len(p): x.dust(p,p-v/30*.8,np.outer(s**1.5,[1.1,.95,.75])*1.2,.003+.007*s**2.5,foc=x.c['foc'] or 10,ap=.02 if x.c['foc'] else 0,bias=.05,mind=2.2 if x.s=='D' else .1)
     x.dust(motes(f),motes(f-1),np.outer(.25+.5*MT[:,0],[1.,.70,.42])*.8,.008+.006*MT[:,1],foc=x.c['foc'] or float(np.linalg.norm(x.c['t']-x.c['p']))*.7,ap=.03,bias=.05,mind=1.6)
-CAPEND=[98, 196, 350, 456, 572, 722, 840]  # a caption never clears before the voice does, and does not hang long after it
+CAPEND=[84, 196, 350, 456, 572, 722, 840]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]

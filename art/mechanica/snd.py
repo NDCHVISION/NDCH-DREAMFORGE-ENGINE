@@ -86,19 +86,19 @@ def cut_to_fit(F):
     chord([NOTE(s) for s in (24,27,31)],170,300,.35); chord([NOTE(s) for s in (20,27,32,36)],280,450,.5); chord([NOTE(s) for s in (22,29,34,38)],440,600,.55); chord([NOTE(s) for s in (12,24,31,36,40,43,48,52)],F.OPEN[0]-8,896,1.15,90,34)
     pulse(262,F.HOME-10,22,.10,.30); extra=extra+nz(5000,14000)*env([(0,0),(F.OPEN[0],0),(860,.6),(893,1),(900,.4)])[:,None]*.03
 def out_of_step(F):
-    global extra; S=[12,15,17,19,22,24,27,29,31,34,36,39,41,43,46]; q=np.random.default_rng(11)
+    global extra; arc=lambda f:float(np.interp(f,[0,365,385,520,620,720,826,880,900],[1,1,.42,.42,.55,.85,1.5,1.15,1])); S=[12,15,17,19,22,24,27,29,31,34,36,39,41,43,46]; q=np.random.default_rng(11)
     for n in range(F.NB):
         for k,(f,d) in enumerate(F.CR[n]):
             near=232<=f<372; hz=NOTE(S[n]+12)*(2**((1 if n%2 else -.6)/12) if near and n%3 else 1.)   # up close the notes rub; they come true again when the camera lets go
-            put(mallet(hz,.75-.025*n),f,(.17 if d>0 else .12)*(1-.012*n)*(1.25 if near else 1),d*.12+(n/14-.5)*.9,.35 if near else .55)
+            put(mallet(hz,.75-.025*n),f,(.17 if d>0 else .12)*(1-.012*n)*(1.25 if near else 1)*arc(f),d*.12+(n/14-.5)*.9,.35 if near else .55)
             if n<6: put(boom(hz*1.0,hz*.5,.5,.10,.2),f,.10,0,.2)
             if d>0: put(crack(.012,2500,9000),f,.022,(n/14-.5),.6)
             if near and n in(2,3,4): put(crack(.22,140,1500),f-3,.62 if n==3 else .30,d*.7,.15); put(crack(.10,1800,7000),f-1,.16 if n==3 else .07,-d*.7,.2); put(boom(95,48,.35,.12,.3),f,.30 if n==3 else .12,d*.4,.1)
-    for f,a in ((0,.55),(232,.7),(372,.62),(450,.75),(600,.4)): put(boom(80,36.7,3,.9,.3),f,a,0,.4)
-    put(fork(NOTE(24),6,.9),450,.16,0,.7)
-    chord([NOTE(s) for s in (24,31,36)],-60,150,.35); chord([NOTE(s) for s in (22,29,34,38)],120,232,.45); chord([NOTE(s) for s in (20,21,27,33)],228,372,.42)
-    chord([NOTE(s) for s in (24,31,36)],372,470,.55); chord([NOTE(s) for s in (17,24,29,36)],450,610,.55); chord([NOTE(s) for s in (22,29,34,41)],590,740,.6); chord([NOTE(s) for s in (24,31,36,43,48)],725,960,.85)
-    extra=drone(D1,[(0,.6),(225,.5),(240,.95),(365,.95),(380,.5),(450,.8),(700,.75),(840,.95),(900,.6)],[(0,.35),(300,.6),(380,.4),(450,.6),(700,.6),(840,.8),(900,.35)])+nz(300,1400)*(.02+.01*np.sin(2*pi*t/7.5))[:,None]
+    for f,a in ((0,.55),(232,.7),(372,.62)): put(boom(80,36.7,3,.9,.3),f,a,0,.4)
+    chord([NOTE(s) for s in (24,31,36)],-60,150,.35); chord([NOTE(s) for s in (22,29,34,38)],60,232,.45); chord([NOTE(s) for s in (20,21,27,33)],228,372,.42)
+    chord([NOTE(s) for s in (24,31)],395,560,.26); chord([NOTE(s) for s in (17,24,32)],545,665,.42); chord([NOTE(s) for s in (22,29,34,39)],645,745,.62); chord([NOTE(s) for s in (19,26,31,35,43)],725,830,.85,60,14); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],822,965,1.25,6,60)   # stripped back, then a slow climb that only resolves when they line up
+    put(boom(95,36.7,3.6,1.1,.3),825,.85,0,.45); put(fork(NOTE(24),6,.9),825,.34,0,.7); put(fork(NOTE(36),5,.9),825,.20,.2,.7); put(crack(.05,300,4000),825,.10,0,.8)
+    extra=drone(D1,[(0,.6),(225,.5),(240,.95),(365,.95),(385,.28),(560,.32),(700,.62),(820,1.05),(870,.9),(900,.6)],[(0,.35),(300,.6),(385,.2),(560,.3),(700,.55),(826,.95),(900,.35)])+nz(300,1400)*(.02+.01*np.sin(2*pi*t/7.5))[:,None]
 def by_morning(F):
     global extra; g=np.array([F.gust(f) for f in range(901)]); G=np.interp(F_,np.arange(901),g)
     lfo=1+.45*np.sin(2*pi*cyc(.43)*t)+.3*np.sin(2*pi*cyc(1.1)*t+1); wind=(nz(180,700)*.55+nz(700,2400)*.22)*(G*lfo)[:,None]*.62; rain=nz(3500,12000)*G[:,None]*.055

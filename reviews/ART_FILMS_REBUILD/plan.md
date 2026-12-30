@@ -8,3 +8,7 @@ Fall lands. Build does not (strobing cuts, he never touches the parts). Ride mos
 
 ## EIGHT PEDALS v3, Gemini (fresh chat), Dec 29 2026 21:50: 7.5
 Build lands now. Fall does not: one slip, not "every time", and the near-black reads as a dropped beat. Ride does not: arms stick up or out instead of turning a pedal, legs leave the cranks in the leap, and the dip to the wheel at 22 s drops him out of frame. To reach 9: every leg on its pedal, pumping; no dip; a fall with weight, more than once.
+
+## OUT OF STEP v2, Gemini (fresh chat), Dec 29 2026 23:10: 7.8, do not release
+Openings and loop hold (8.2, 8.6). Camera 7.0: the last shot reads as locked off for 18 s and drags 0:20 to 0:24.5. Also: 1 s high shot at 0:06 feels like an editing slip, weights smear over the lens and the words at 0:08, first line lingers past its cut, sound repeats with no lock-in, cables shimmer. Said two lines have no gold word: not so, both do. Its estimate after the fixes: 9.6.
+v3 answers: last shot rises, comes down the side among the weights, and swings back round as they line up; light dims in the scatter and lifts at the return; high shot cut; close shot 45 percent further off; sound strips back, builds, locks in.
