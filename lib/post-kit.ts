@@ -244,7 +244,7 @@ function validateRealms(p: ReelPost, where: string): string[] {
       if (HEART_EMOJI.test(v)) errs.push(`${where}: ${plat}.${k} has a heart emoji ("${HEART_EMOJI.exec(v)![0]}"); use 💪`);
       if (CADENCE_PROMISE.test(v)) errs.push(`${where}: ${plat}.${k} promises a posting cadence ("${CADENCE_PROMISE.exec(v)![0]}")`);
     }
-    const body = copy?.caption ?? copy?.description ?? copy?.post ?? '';
+    const body = copy?.caption ?? copy?.description ?? copy?.post ?? copy?.text ?? '';
     if (!hashtags(body).length) errs.push(`${where}: ${plat} has no hashtags (REALMS uses them on every platform)`);
   }
   errs.push(...validateHookReel(p, where, b));

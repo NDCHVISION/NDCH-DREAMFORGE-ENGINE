@@ -37,6 +37,8 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 4. **Instagram:** open the reel, Share. Search each exact handle, because names match several accounts. Check the number of chips, type the note, read the whole note back, then **Send separately** (never a group chat).
 5. Check the inbox. Then tell the owner how many got it and who was missed.
 
+**An entry marked `skipped` in `posts/sends.json` is never sent.**
+
 **If a click or a page fails, look before trying again.** Never press Send twice on a guess.
 
 **A reel with no note in `posts/sends.json`:** write one with Astra, show the owner, and send after his yes.
@@ -46,5 +48,7 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 | Reel | When | Instagram | TikTok |
 | --- | --- | --- | --- |
 | 034 ANECHOIC | Dec 28, 2026 | 28 of 28 | 79 of 82 |
+| AXIOM, second version (owner asked) | Dec 29, 2026 | 28 of 28 | 80 of 80 |
+| 035 BACKWASH | skipped, weekly limit reached | none | none |
 
 Sends before this page: 029 PRESENCE, 030 RECEPTION, 031 SAME IRON and FREQ 002.

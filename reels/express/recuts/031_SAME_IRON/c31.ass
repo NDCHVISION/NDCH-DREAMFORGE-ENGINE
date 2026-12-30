@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,86,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,4,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.20,Reel,,0,0,0,,{\pos(360,1036)}{\fad(0,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}You know exactly
+Dialogue: 1,0:00:00.00,0:00:01.20,Reel,,0,0,0,,{\pos(360,1036)}{\fad(0,60)\blur1.2\bord3}You know exactly
+Dialogue: 0,0:00:01.56,0:00:02.70,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}how to hurt them.
+Dialogue: 1,0:00:01.56,0:00:02.70,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}how to {\1c&H6AC4E9&}hurt them.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:02.71,0:00:03.55,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}You learned it
+Dialogue: 1,0:00:02.71,0:00:03.55,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}You learned it
+Dialogue: 0,0:00:03.56,0:00:04.83,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}from someone who did.
+Dialogue: 1,0:00:03.56,0:00:04.83,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}from {\1c&H6AC4E9&}someone who did.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:04.98,0:00:05.67,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}The chain
+Dialogue: 1,0:00:04.98,0:00:05.67,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}The {\1c&H6AC4E9&}chain{\1c&HEBF2F5&}
+Dialogue: 0,0:00:05.68,0:00:06.76,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}and the key
+Dialogue: 1,0:00:05.68,0:00:06.76,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}and the {\1c&H6AC4E9&}key{\1c&HEBF2F5&}
+Dialogue: 0,0:00:06.81,0:00:08.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}come from the same iron.
+Dialogue: 1,0:00:06.81,0:00:08.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}come from the {\1c&H6AC4E9&}same iron.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:08.74,0:00:10.83,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Iron has no loyalty.
+Dialogue: 1,0:00:08.74,0:00:10.83,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Iron has no {\1c&H6AC4E9&}loyalty.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:10.96,0:00:12.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Neither does a voice.
+Dialogue: 1,0:00:10.96,0:00:12.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Neither does a {\1c&H6AC4E9&}voice.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:13.04,0:00:13.81,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}The same words
+Dialogue: 1,0:00:13.04,0:00:13.81,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}The same words
+Dialogue: 0,0:00:13.82,0:00:14.95,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}that wound a child
+Dialogue: 1,0:00:13.82,0:00:14.95,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}that {\1c&H6AC4E9&}wound{\1c&HEBF2F5&} a child
+Dialogue: 0,0:00:14.96,0:00:16.33,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}can raise one.
+Dialogue: 1,0:00:14.96,0:00:16.33,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}can {\1c&H6AC4E9&}raise{\1c&HEBF2F5&} one.
+Dialogue: 0,0:00:16.72,0:00:17.33,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}The metal was
+Dialogue: 1,0:00:16.72,0:00:17.33,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}The metal was
+Dialogue: 0,0:00:17.34,0:00:18.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}never guilty.
+Dialogue: 1,0:00:17.34,0:00:18.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}{\1c&H6AC4E9&}never guilty.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:18.86,0:00:19.35,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}The hand
+Dialogue: 1,0:00:18.86,0:00:19.35,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}The {\1c&H6AC4E9&}hand{\1c&HEBF2F5&}
+Dialogue: 0,0:00:19.36,0:00:21.68,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}that chose the mold was.
+Dialogue: 1,0:00:19.36,0:00:21.68,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}that chose the {\1c&H6AC4E9&}mold{\1c&HEBF2F5&} was.
+Dialogue: 0,0:00:22.16,0:00:22.61,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Look at what
+Dialogue: 1,0:00:22.16,0:00:22.61,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Look at what
+Dialogue: 0,0:00:22.62,0:00:23.63,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}you're holding.
+Dialogue: 1,0:00:22.62,0:00:23.63,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}you're {\1c&H6AC4E9&}holding.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:23.72,0:00:24.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Your anger.
+Dialogue: 1,0:00:23.72,0:00:24.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Your {\1c&H6AC4E9&}anger.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:24.92,0:00:26.13,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Your silence.
+Dialogue: 1,0:00:24.92,0:00:26.13,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Your {\1c&H6AC4E9&}silence.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:26.36,0:00:27.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Raw iron.
+Dialogue: 1,0:00:26.36,0:00:27.73,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}{\1c&H6AC4E9&}Raw iron.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:28.06,0:00:29.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}You are not the metal.
+Dialogue: 1,0:00:28.06,0:00:29.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}You are not the metal.
+Dialogue: 0,0:00:29.56,0:00:30.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}You are the hand.
+Dialogue: 1,0:00:29.56,0:00:30.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}You are the {\1c&H6AC4E9&}hand.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:31.36,0:00:32.93,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}So cast the key.
+Dialogue: 1,0:00:31.36,0:00:32.93,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}So cast the {\1c&H6AC4E9&}key.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:33.26,0:00:34.36,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Because you know...
+Dialogue: 1,0:00:33.26,0:00:34.36,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Because you know...
+Dialogue: 1,0:00:30.64,0:00:31.27,Reel,,0,0,0,,{\pos(360,1036)\fad(120,60)\fs58\fsp14\blur1.5}SAME IRON

@@ -113,7 +113,7 @@ def outline(n=1600):
     P=np.array(P,float); t=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]
     # catmull via dense gaussian smoothing
     u=np.linspace(0,t[-1],n); Q=np.stack([np.interp(u,t,P[:,i]) for i in(0,1)],1)
-    k=np.exp(-.5*(np.arange(-60,61)/22.)**2); k/=k.sum(); 
+    k=np.exp(-.5*(np.arange(-60,61)/22.)**2); k/=k.sum();
     pad=np.r_[Q[:1]+(np.arange(-60,0)[:,None])*(Q[1]-Q[0]),Q,Q[-1:]+(np.arange(1,61)[:,None])*(Q[-1]-Q[-2])]
     Q=np.stack([np.convolve(pad[:,i],k,'valid') for i in(0,1)],1)
     s=np.r_[0,np.cumsum(np.hypot(*np.diff(Q,axis=0).T))]; T=np.gradient(Q,axis=0); T/=np.hypot(*T.T)[:,None]; O=np.stack([-T[:,1],T[:,0]],1)   # travelling west->tip->west with land on the right: outward = left
@@ -163,7 +163,7 @@ def build_land(c):
         old=b.inputs['Base Color'].links[0].from_socket; mx=nt.nodes.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.blend_type='MULTIPLY'; L.new(mr.outputs[0],mx.inputs[0]); L.new(old,mx.inputs[6]); mx.inputs[7].default_value=(.22,.23,.25,1); L.new(mx.outputs[2],b.inputs['Base Color'])
         hs=nt.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.42; hs.inputs['Value'].default_value=.85; L.new(mx.outputs[2],hs.inputs['Color']); L.new(hs.outputs[0],b.inputs['Base Color'])
         ro=b.inputs['Roughness'].links[0].from_socket if b.inputs['Roughness'].links else None
-        m2=nt.nodes.new('ShaderNodeMix'); m2.data_type='FLOAT'; L.new(mr.outputs[0],m2.inputs[0]); 
+        m2=nt.nodes.new('ShaderNodeMix'); m2.data_type='FLOAT'; L.new(mr.outputs[0],m2.inputs[0]);
         if ro: L.new(ro,m2.inputs[2])
         m2.inputs[3].default_value=.22; L.new(m2.outputs[0],b.inputs['Roughness'])
     ZS=1.55
@@ -183,7 +183,7 @@ def build_land(c):
         z=co[:,2]/np.maximum(tp,3.2)*(-SEA+.55)+SEA-.35
         # follow the ground at the lip
         gz=ground(*(e-o*3).T); w=np.clip((z-SEA)/(-SEA),0,1)**2; z=z+gz*w
-        m=src.copy(); P=np.stack([e[:,0]+o[:,0]*out,e[:,1]+o[:,1]*out,z],1).astype(np.float32); m.vertices.foreach_set('co',P.ravel()); 
+        m=src.copy(); P=np.stack([e[:,0]+o[:,0]*out,e[:,1]+o[:,1]*out,z],1).astype(np.float32); m.vertices.foreach_set('co',P.ravel());
         if mir is False: pass
         else: m.flip_normals()
         m.update(); ob=bpy.data.objects.new('cliff_'+n,m); link(ob,c)
@@ -239,7 +239,7 @@ def build_land(c):
     o=me('top',np.stack([X[keep],Y[keep],Z[keep]],1),q,None,True,c)
     at=o.data.attributes.new('path','FLOAT','POINT'); at.data.foreach_set('value',pm[keep].astype(np.float32))
     k=tex('M_top','aerial_grass_rock',9.,sat=.45,val=.55,nstr=1.,rough=.95,big=.05)
-    at_=k.a('ShaderNodeAttribute',attribute_name='path'); tc=k.a('ShaderNodeTexCoord'); 
+    at_=k.a('ShaderNodeAttribute',attribute_name='path'); tc=k.a('ShaderNodeTexCoord');
     def bx(t,f,sc,nc):
         mp=k.a('ShaderNodeMapping'); mp.inputs[3].default_value=(1/sc,)*3; k.c(tc.outputs['Object'],mp.inputs[0]); i=k.a('ShaderNodeTexImage',projection='BOX'); i.projection_blend=.3; i.image=img(A+f't/{t}/{f}.jpg',nc); k.c(mp.outputs[0],i.inputs[0]); return i.outputs[0]
     nz=k.a('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=1.6; nz.inputs['Detail'].default_value=6; k.c(tc.outputs['Object'],nz.inputs[0])
@@ -255,15 +255,15 @@ def scatter(c):
     """instanced grass and stones through one geometry-nodes free way: collection instances on a point mesh"""
     G=load('grass_medium_01',[f'grass_medium_01_{s}_{l}_LOD1' for s in('tiny','small','medium','large','clump') for l in 'abcdef']); g2=load('grass_medium_02',[f'grass_medium_02_{x}' for x in 'abcde'])
     gs=list(G.values())+list(g2.values())
-    gc=bpy.data.collections.new('grass_src'); 
+    gc=bpy.data.collections.new('grass_src');
     for o in gs: o.location=(0,0,0); gc.objects.link(o)
     mats={m for o in gs for m in o.data.materials if m}
     for m in mats:
         nt=m.node_tree; b=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED']
         if b and b[0].inputs['Base Color'].links:
             s=b[0].inputs['Base Color'].links[0].from_socket; h=nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=.55; h.inputs['Value'].default_value=.75; h.inputs['Hue'].default_value=.47; nt.links.new(s,h.inputs['Color']); nt.links.new(h.outputs[0],b[0].inputs['Base Color'])
-    rc=bpy.data.collections.new('rock_src'); 
-    for n in('namaqualand_boulder_05_LOD1',): 
+    rc=bpy.data.collections.new('rock_src');
+    for n in('namaqualand_boulder_05_LOD1',):
         o=list(load('namaqualand_boulder_05',[n]).values())[0]; o.location=(0,0,0); rc.objects.link(o)
     for m in list(o.data.materials):
         nt=m.node_tree; pb=[x for x in nt.nodes if x.type=='BSDF_PRINCIPLED'][0]; sc_=pb.inputs['Base Color'].links[0].from_socket; h=nt.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=.35; h.inputs['Value'].default_value=.38; nt.links.new(sc_,h.inputs['Color']); nt.links.new(h.outputs[0],pb.inputs['Base Color'])
@@ -301,7 +301,7 @@ def build_tower(c):
         a=2*math.pi*i/20; pts=[pol(a,R1+.06,H_T-.95),pol(a,R1+.35,H_T-.75),pol(a,R1+.8,H_T-.42),pol(a,rg-.12,H_T-.2)]; tube('brk',pts,.045,iron,c)
     n=28
     for i in range(n):
-        a=2*math.pi*(i+.5)/n; tube('st',[pol(a,rg-.1,H_T),pol(a,rg-.1,H_T+1.08)],.017,iron,c); 
+        a=2*math.pi*(i+.5)/n; tube('st',[pol(a,rg-.1,H_T),pol(a,rg-.1,H_T+1.08)],.017,iron,c);
     for z,r in((1.1,.026),(.74,.013),(.40,.013)): ring('rail',rg-.1,H_T+z,r,iron,c)
     for i in range(n):
         a=2*math.pi*(i+.5)/n; bpy.ops.mesh.primitive_uv_sphere_add(radius=.036,segments=16,ring_count=8,location=pol(a,rg-.1,H_T+1.13)); o=bpy.context.object; o.data.materials.append(iron.m); o.data.shade_smooth(); [x.objects.unlink(o) for x in list(o.users_collection)]; link(o,c)
@@ -322,12 +322,12 @@ def flame(name,h,r,strength=1.):
     """kerosene flame: smooth teardrop, hollow blue base, bright body, edges that melt away"""
     pr=[(.0001,0.)]+[(r*(math.sin(math.pi*min(1,(u*1.02))**.62)**.9)*(1-.35*u),h*u) for u in np.linspace(.03,.97,26)]+[(.0001,h)]
     k=N('F_'+name); k.n.remove(k.b); tc=k.a('ShaderNodeTexCoord'); sx=k.a('ShaderNodeSeparateXYZ'); k.c(tc.outputs['Object'],sx.inputs[0]); u=k.math('DIVIDE',sx.outputs[2],h); lw=k.a('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; fc=k.math('POWER',k.math('SUBTRACT',1.,lw.outputs['Facing']),1.25)
-    e=k.a('ShaderNodeEmission'); e.name='E'; t=k.a('ShaderNodeBsdfTransparent'); mx=k.a('ShaderNodeMixShader'); 
+    e=k.a('ShaderNodeEmission'); e.name='E'; t=k.a('ShaderNodeBsdfTransparent'); mx=k.a('ShaderNodeMixShader');
     cr=k.a('ShaderNodeValToRGB'); el=cr.color_ramp.elements; el[0].position=0.; el[0].color=(.05,.12,.55,1); el[1].position=1.; el[1].color=(1.,.30,.05,1)
     for p,c in((.14,(.30,.16,.12,1)),(.30,(1.,.46,.12,1)),(.62,(1.,.60,.22,1))): q=el.new(p); q.color=c
     k.c(u,cr.inputs[0]); k.c(cr.outputs[0],e.inputs[0]); v=k.a('ShaderNodeValue'); v.name='POW'; v.outputs[0].default_value=strength
     k.c(k.math('MULTIPLY',v.outputs[0],k.rng(u,.02,.45,.10,1.)),e.inputs[1]); op=k.math('MULTIPLY',fc,k.math('MULTIPLY',k.rng(u,1.,.72),k.rng(u,.0,.22,.25,1.))); k.c(op,mx.inputs[0]); k.c(t.outputs[0],mx.inputs[1]); k.c(e.outputs[0],mx.inputs[2]); k.c(mx.outputs[0],k.o.inputs[0]); return pr,k
-def prism(name,prof,mat,c,seg=128,a0=0,a1=2*math.pi): 
+def prism(name,prof,mat,c,seg=128,a0=0,a1=2*math.pi):
     v=[];f=[];n=len(prof); full=abs(a1-a0-2*math.pi)<1e-6; S=seg if full else seg+1
     for i in range(S):
         a=a0+(a1-a0)*i/seg
@@ -394,7 +394,7 @@ def build_lantern(c,iron,white):
         if o.type in('MESH','CURVE'): o.visible_shadow=False
     lathe('ped',[(.62,ZF),(.62,ZF+.08),(.52,ZF+.12),(.30,ZF+.22),(.22,ZF+.6),(.22,ZF+1.0),(.27,ZF+1.30),(.40,ZF+1.40),(.40,ZL-1.05)],64,iron,c)
     lathe('burner',[(.10,ZL-.95),(.10,ZL-.45),(.13,ZL-.42),(.13,ZL-.30),(.055,ZL-.26),(.055,ZL-.12),(.0,ZL-.12)],48,brass,c)
-    fl=N('M_flame'); fl.b.inputs['Base Color'].default_value=(0,0,0,1); fl.b.inputs['Emission Color'].default_value=(1,.62,.24,1); fl.b.inputs['Emission Strength'].default_value=0.; 
+    fl=N('M_flame'); fl.b.inputs['Base Color'].default_value=(0,0,0,1); fl.b.inputs['Emission Color'].default_value=(1,.62,.24,1); fl.b.inputs['Emission Strength'].default_value=0.;
     o=lathe('flame',[(.0001,-.13),(.035,-.10),(.050,-.04),(.044,.03),(.022,.11),(.0001,.17)],32,fl,c); o.location=(0,0,ZL)
     li=bpy.data.lights.new('LAMP','POINT'); li.energy=0; li.color=(1,.70,.38); li.shadow_soft_size=.09; lo=bpy.data.objects.new('LAMP',li); lo.location=(0,0,ZL); link(lo,c)
     fm=tex('M_deck','metal_plate_02',1.4,sat=.4,val=.55); lathe('lfloor',[(.6,ZF+.005),(RL-.1,ZF+.005)],64,fm,c)
@@ -432,7 +432,7 @@ def build_house(c):
     o=me('house',V,[(0,1,5,4),(2,3,7,6),(1,2,6,9,5),(3,0,4,8,7)],H,False,c); o.matrix_world=M
     for s in(1,-1):
         L=math.hypot(d/2+.35,rh*(d/2+.35)/(d/2)); an=math.atan2(rh,d/2); o=box('rf',(w+.6,L,.10),(0,0,0),slate,c,bev=.01); o.matrix_world=M@Matrix.Translation((0,s*(d/2+.35)/2,h+rh-(d/2+.35)/2*rh/(d/2)+.04))@Matrix.Rotation(-s*an,4,'X')
-    for x in(-w/2+.7,w/2-.7): 
+    for x in(-w/2+.7,w/2-.7):
         o=box('chim',(.75,.62,1.9),(0,0,0),H,c,bev=.03); o.matrix_world=M@Matrix.Translation((x,0,h+rh+.45)); o=box('chc',(.92,.78,.14),(0,0,0),gran,c,bev=.03); o.matrix_world=M@Matrix.Translation((x,0,h+rh+1.42))
         lp=lathe('pot',[(.11,0),(.13,.05),(.10,.4),(.12,.43),(.08,.43)],20,slate,c); lp.matrix_world=M@Matrix.Translation((x,0,h+rh+1.48))
     ww=N('M_hearth'); ww.b.inputs['Emission Color'].default_value=(1,.50,.17,1); ww.b.inputs['Emission Strength'].default_value=2.2; ww.b.inputs['Base Color'].default_value=(0,0,0,1)
@@ -479,7 +479,7 @@ def sea_mesh(o,cam,t,Hs=.75,lp=38.,chop=.95,fov=1.2,rings=560,seg=520,foamk=1.):
     Z=np.zeros(X.shape,np.float32); DX=np.zeros_like(Z); DY=np.zeros_like(Z); J=np.zeros_like(Z); X3=X.astype(np.float32); Y3=Y.astype(np.float32); dl=dl.astype(np.float32)
     for i in range(NW):
         fade=np.clip((LAM[i]/dl-2.5)/3.5,0,1)
-        n=int((fade[:,0]>0).sum()); 
+        n=int((fade[:,0]>0).sum());
         if n==0: continue
         c_,s_=math.cos(TH[i]),math.sin(TH[i]); p=np.float32(KW[i])*(X3[:n]*np.float32(c_)+Y3[:n]*np.float32(s_))-np.float32(OM[i]*t-PH[i]); q=np.float32(amp[i])*fade[:n]; S=np.sin(p)*q; C=np.cos(p)*q; Z[:n]+=C; DX[:n]-=np.float32(chop*c_)*S; DY[:n]-=np.float32(chop*s_)*S; J[:n]+=np.float32(KW[i]*chop)*C
     Z*=shore; sw=.5+.5*np.sin(2*np.pi*t/7.4-D*.16+1.7*np.sin(X*.05+Y*.07)); foam=np.clip(1-(D-3.5)/(4.5+7.5*sw),0,1)**1.3*(.72+.45*sw)

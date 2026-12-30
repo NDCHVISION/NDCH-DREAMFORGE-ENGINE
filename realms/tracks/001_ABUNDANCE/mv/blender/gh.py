@@ -59,12 +59,12 @@ def build_house(c):
     xs=np.arange(-HL,HL+.01,.6)
     for i,x in enumerate(xs):
         main=i%4==0; P=[];Q=[]
-        for s in(-1,): 
+        for s in(-1,):
             P+=[Vector((x,HW,z)) for z in np.linspace(PL,ZS,8)[:-1]]; Q+=[Vector((0,1,0))]*7
         for u in U: p,n=hallpt(x,1-u) ; P.append(p); Q.append(n)
         P+=[Vector((x,-HW,z)) for z in np.linspace(ZS,PL,8)[1:]]; Q+=[Vector((0,-1,0))]*7
         if P[8].y<0: P=[Vector((p.x,-p.y,p.z)) if 7<=j<48 else p for j,p in enumerate(P)]; Q=[Vector((q.x,-q.y,q.z)) if 7<=j<48 else q for j,q in enumerate(Q)]
-        if main: 
+        if main:
             inn=[p-q*.09 for p,q in zip(P,Q)]; seg(inn,Q,.07,.20,big,ok)
         else: seg(P,Q,.022,.045,sm,ok)
     # purlins
@@ -93,7 +93,7 @@ def build_house(c):
         th=k*math.acos(1.25/DR); r=DR*math.cos(th); return Vector((r*math.cos(a),r*math.sin(a),DZ+DH*math.sin(th))),Vector((math.cos(a)*math.cos(th)/DR,math.sin(a)*math.cos(th)/DR,math.sin(th)/DH)).normalized()
     K_=np.r_[np.linspace(-1,0,25)[:-1],np.linspace(0,1,29)]; ND=72
     for i in range(ND):
-        a=2*math.pi*(i+.0)/ND; main=i%3==0; pn=[dpt(a,k) for k in K_]; 
+        a=2*math.pi*(i+.0)/ND; main=i%3==0; pn=[dpt(a,k) for k in K_];
         if not main and i%3 and False: pass
         P=[p for p,_ in pn]; Q=[n for _,n in pn]
         if main: seg([p-n*.09 for p,n in pn],Q,.075,.21,big,lambda p:op(p*1.0))
@@ -167,7 +167,7 @@ def build_house(c):
         if gate(a): continue
         m=i%9==0; g.bar([(GI*math.cos(a),GI*math.sin(a),GZ),(GI*math.cos(a),GI*math.sin(a),GZ+1.05)],.035 if m else .012,.035 if m else .012,(math.cos(a),math.sin(a),0))
     for i in range(24):
-        a=2*math.pi*i/24; e=Vector((math.cos(a),math.sin(a),0)); 
+        a=2*math.pi*i/24; e=Vector((math.cos(a),math.sin(a),0));
         P=[e*(DR-.12)+Vector((0,0,GZ-1.3)),e*(DR-.35)+Vector((0,0,GZ-.75)),e*(DR-.85)+Vector((0,0,GZ-.34)),e*(GI+.1)+Vector((0,0,GZ-.12))]
         if op(e*DR+Vector((0,0,GZ-1.3))): g.bar(P,.03,.06,Vector((0,0,1))+e*-1)
         g.bar([e*GI+Vector((0,0,GZ-.09)),e*GO+Vector((0,0,GZ-.09))],.05,.08,(0,0,1))
@@ -179,7 +179,7 @@ def build_house(c):
         P=[]
         for q in(-.5,.5):
             for r in(.10,1.12): P.append((ST[0]+r*math.cos(a+q*w*1.12),ST[1]+r*math.sin(a+q*w*1.12)))
-        b=len(tv); 
+        b=len(tv);
         for zz in(z,z-.035): tv+= [(*P[0],zz),(*P[1],zz),(*P[3],zz),(*P[2],zz)]
         tf+=[(b,b+1,b+2,b+3),(b+7,b+6,b+5,b+4)]+[(b+q,b+4+q,b+4+(q+1)%4,b+(q+1)%4) for q in range(4)]
         for r in(1.08,): s.bar([(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z),(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z+.95)],.014,.014,(math.cos(a),math.sin(a),0))
@@ -262,7 +262,7 @@ def land_mat():
     nz=k.a('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=.12; nz.inputs['Detail'].default_value=7; k.c(ge.outputs['Object'],nz.inputs[0]); nn=nz.outputs[0]
     gv=k.a('ShaderNodeValue'); gv.name='GREEN'; gv.outputs[0].default_value=0.
     g1=im('withered_grass','diffuse',3.1); g2=im('leafy_grass','diffuse',2.7); gg=k.mix(k.math('MULTIPLY',k.rng(nn,.35,.6,.25,1.),1.),g1,g2); gg=k.mix(1.,gg,k.mix(gv.outputs[0],(.62,.60,.50,1),(.62,.86,.40,1)),'MULTIPLY')
-    so=im('farm_soil','diffuse',2.4); mu=im('brown_mud_03','diffuse',2.2); c=k.mix(te,gg,k.mix(1.,so,(.62,.56,.52,1),'MULTIPLY')); c=k.mix(tr,c,k.mix(1.,mu,(.60,.55,.50,1),'MULTIPLY')); 
+    so=im('farm_soil','diffuse',2.4); mu=im('brown_mud_03','diffuse',2.2); c=k.mix(te,gg,k.mix(1.,so,(.62,.56,.52,1),'MULTIPLY')); c=k.mix(tr,c,k.mix(1.,mu,(.60,.55,.50,1),'MULTIPLY'));
     # distance: field pattern
     vo=k.a('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=.0085; k.c(ge.outputs['Object'],vo.inputs[0]); hs=k.a('ShaderNodeSeparateColor'); k.c(vo.outputs['Color'],hs.inputs[0]); fa=k.mix(hs.outputs[0],k.mix(gv.outputs[0],(.055,.050,.026,1),(.060,.085,.022,1)),k.mix(gv.outputs[0],(.040,.032,.020,1),(.085,.095,.030,1))); c=k.mix(k.math('MULTIPLY',far,.8),c,fa)
     k.c(c,k.b.inputs['Base Color']); wv=k.a('ShaderNodeValue'); wv.name='WET'; wv.outputs[0].default_value=0.
@@ -274,7 +274,7 @@ def build_land(c):
         nx,ny=len(X),len(Y); XX,YY=np.meshgrid(X,Y,indexing='ij'); Z=ground(XX,YY); hole=(np.abs(XX)<HL-.02)&(np.abs(YY)<HW-.02)|(np.hypot(XX,YY)<DR-.02); Z=np.where(hole,-.4,Z); V=np.stack([XX,YY,Z],-1).reshape(-1,3); i=np.arange(nx-1)[:,None]*ny+np.arange(ny-1)[None]; F=np.stack([i,i+ny,i+ny+1,i+1],-1).reshape(-1,4)
         m=bpy.data.meshes.new(name); m.vertices.add(len(V)); m.vertices.foreach_set('co',V.ravel()); m.loops.add(len(F)*4); m.loops.foreach_set('vertex_index',F.ravel()); m.polygons.add(len(F)); m.polygons.foreach_set('loop_start',np.arange(len(F))*4); m.update(); m.shade_smooth(); m.materials.append(mt.m)
         a=m.color_attributes.new('m','FLOAT_COLOR','POINT'); x,y=V[:,0],V[:,1]; d=np.abs(y-track_y(x)); tr=(x<-17)*np.exp(-(d/1.55)**4)*(x>-260); fr=((x-TX0)/TD)%1; te=((x>TX0)&(x<TX0+TD*TN)&(np.abs(y)<58)).astype(float)*sm((fr-.02)/.05)*(1-sm((fr-.86)/.05)); r=np.hypot(x,y); col=np.stack([tr,te,sm((r-90)/160.),np.ones_like(x)],1).astype(np.float32); a.data.foreach_set('color',col.ravel()); o=bpy.data.objects.new(name,m); return link(o,c)
-    def warp(a,b,near,n): 
+    def warp(a,b,near,n):
         t=np.linspace(-1,1,n); return a+(b-a)*(np.sinh(t*near)/np.sinh(near)+1)/2
     X=np.unique(np.r_[np.arange(-75,-17,.11),np.arange(-17,24,.3),np.arange(24,68,.12)]); Y=np.unique(np.r_[np.arange(-64,-12,.45),np.arange(-12,12,.13),np.arange(12,64.1,.45)]); near=grid(X,Y,'near',0)
     s=np.sinh(np.linspace(-1,1,420)*3.2)/np.sinh(3.2)*1700; far=grid(s,s,'far',1); co=np.empty(len(far.data.vertices)*3,np.float32); far.data.vertices.foreach_get('co',co); co=co.reshape(-1,3); q=(co[:,0]>-73)&(co[:,0]<66)&(np.abs(co[:,1])<62); co[q,2]-=6; far.data.vertices.foreach_set('co',co.ravel()); far.data.update()
@@ -303,20 +303,20 @@ def build_veg(c):
     g1=src('grass_medium_01'); g2=src('grass_medium_02'); 0
     big=[o for o in g1+g2 if 'LOD1' in o.name and any(k in o.name for k in('tall','small','medium','large','mid'))]; tall=[o for o in big if o.dimensions.z>.16] or big; low=[o for o in big if o.dimensions.z<=.16] or big
     def patch(name,R,n,mixt):
-        bm=bmesh.new(); mats=[]; 
+        bm=bmesh.new(); mats=[];
         for i in range(n):
             o=(tall if rng.random()<mixt else low); o=o[rng.integers(len(o))]; r=R*math.sqrt(rng.random()); a=rng.uniform(0,6.28); k=rng.uniform(.8,1.5)*(1-.45*(r/R)**2); mt=o.data.materials[0]
             if mt not in mats: mats.append(mt)
             t=o.data.copy(); t.transform(Matrix.Translation((r*math.cos(a),r*math.sin(a),-.01))@Matrix.Rotation(rng.uniform(0,6.28),4,'Z')@Matrix.Scale(k,4)); t.polygons.foreach_set('material_index',[mats.index(mt)]*len(t.polygons)); bm.from_mesh(t); bpy.data.meshes.remove(t)
         m=bpy.data.meshes.new(name); bm.to_mesh(m); bm.free(); [m.materials.append(q) for q in mats]; return bpy.data.objects.new(name,m)
     gs=[patch(f'gp{i}',.75,75,.65) for i in range(7)]; print('patch',[len(o.data.polygons) for o in gs])
-    P=[]; 
+    P=[];
     while len(P)<5200:
         x=rng.uniform(-70,-18.8); y=rng.uniform(-14,14)*rng.uniform(.25,1.); d=abs(y-track_y(x))
         if d<1.15+.5*rng.random() or rng.random()>math.exp(-(d-1.2)/7.): continue
         P.append((x,y))
     for _ in range(1500):
-        x=rng.uniform(-18,24); y=rng.choice([-1,1])*rng.uniform(HW+.5,HW+9); 
+        x=rng.uniform(-18,24); y=rng.choice([-1,1])*rng.uniform(HW+.5,HW+9);
         if math.hypot(x,y)>DR+.5: P.append((x,y))
     P=[(x,y) for x,y in P if not(x>HL and abs(y)<1.0)]
     for i in range(1,TN+1):
@@ -352,7 +352,7 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
     """stage 0 green with bud, 1 open"""
     r=np.random.default_rng(seed); st,lf,pe,ds=mats; V=[];F=[];M=[]
     def add(v,f,mi,mat4=None):
-        b=len(V); 
+        b=len(V);
         for p in v: V.append(tuple(mat4@Vector(p)) if mat4 is not None else tuple(p))
         for q in f: F.append(tuple(b+i for i in q)); M.append(mi)
     bend=r.uniform(.03,.13)*h; n=12; nod=r.uniform(.0,.16)*(stage>=1); C=[Vector((bend*math.sin(u*2.2+seed)*u+nod*u**5,bend*math.cos(u*1.7+seed)*u,h*u-nod*.55*u**8)) for u in np.linspace(0,1,n)]; v=[];f=[]
@@ -361,7 +361,7 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
         for k in range(7): a=2*math.pi*k/7; v.append(p+Vector((ra*math.cos(a),ra*math.sin(a),0)))
     for i in range(n-1):
         for k in range(7): f.append((i*7+k,i*7+(k+1)%7,(i+1)*7+(k+1)%7,(i+1)*7+k))
-    add(v,f,0); nl=int(9+4*r.random()); 
+    add(v,f,0); nl=int(9+4*r.random());
     for i in range(nl):
         u=.10+.82*i/nl; k=u*(n-1); p=C[int(k)].lerp(C[min(n-1,int(k)+1)],k%1); L=(.34-.14*abs(u-.45)*1.6)*(h/1.7)**.75*r.uniform(.8,1.15); lv,lf_=leafmesh(L,L*.80,r.uniform(.25,.6)); az=i*2.4+r.normal(0,.3); pt=.10*L/.3; mt=Matrix.Translation(p)@Matrix.Rotation(az,4,'Z')@Matrix.Rotation(-r.uniform(.15,.55),4,'Y'); add([(x+pt,y,z) for x,y,z in lv],lf_,1,mt); add([(0,-.004,0),(pt,-.004,0),(pt,.004,0),(0,.004,0)],[(0,1,2,3)],0,mt)
     face=Matrix.Translation(C[-1])@Matrix.Rotation(r.normal(0,.35),4,'Z')@Matrix.Rotation(float(np.clip(r.normal(1.18,.30),.65,1.95)),4,'Y')      # looks toward +X
@@ -369,7 +369,7 @@ def sunflower(name,h,stage,seed,mats,hd=.17):
         R0=hd*.52; nd=10
         v=[(0,0,.030)];f=[]
         for i in range(1,nd):
-            q=i/(nd-1); 
+            q=i/(nd-1);
             for k in range(28): a=2*math.pi*k/28; v.append((R0*q*math.cos(a),R0*q*math.sin(a),.030+.016*math.sin(q*math.pi*.9)-.02*q**6))
         for k in range(28): f.append((0,1+k,1+(k+1)%28))
         for i in range(nd-2):
@@ -406,7 +406,7 @@ def build_flowers(c_ter,c_bed,BED,cg_ter,cg_bed,cs):
             for y in np.arange(-44,44,.46 if i<4 else .60):
                 yy=y+rng.normal(0,.17); xx=x+rng.normal(0,.19)
                 if path(yy) or rng.random()<.07: continue
-                z=float(ground(xx,yy)); put(fl,xx,yy,z,c_ter); 
+                z=float(ground(xx,yy)); put(fl,xx,yy,z,c_ter);
                 if i<5 and rng.random()<.6: put(gn,xx,yy,z,cg_ter,(.45,.7))
     for cx,cy,L,W in BED:
         for x in np.arange(-L/2+.3,L/2-.2,.50):
@@ -437,7 +437,7 @@ def build_far(c):
             z=float(ground(x,y)); gx=float(ground(x+2,y))-float(ground(x-2,y)); gy=float(ground(x,y+2))-float(ground(x,y-2)); o=bpy.data.objects.new('ff',src[r.integers(6)]); c.objects.link(o); nrm=Vector((-gx/4,-gy/4,1)).normalized(); o.matrix_world=Matrix.Translation((x+r.normal(0,.3),y+r.normal(0,.3),z-.12))@nrm.to_track_quat('Z','Y').to_matrix().to_4x4()@Matrix.Rotation(-math.pi/2 if False else 0,4,'Z'); n+=1
     print('far patches',n)
 def build_props(c):
-    d=load('painted_wooden_bench'); t=load('wooden_table_02'); 
+    d=load('painted_wooden_bench'); t=load('wooden_table_02');
     def place(objs,loc,rot=0,s=1.):
         e=bpy.data.objects.new('P',None); link(e,c); e.location=loc; e.rotation_euler=(0,0,rot); e.scale=(s,)*3
         for o in objs.values():
