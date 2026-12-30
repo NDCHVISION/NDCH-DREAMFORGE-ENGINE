@@ -69,7 +69,7 @@ def can(name,M,drops=False):
         rg=np.random.default_rng(4); vv=[];ff=[];n=0
         import itertools
         ico=bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); o=bpy.context.object; bv=V([v.co[:] for v in o.data.vertices]); bf=[tuple(p.vertices) for p in o.data.polygons]; bpy.data.objects.remove(o)
-        for i in range(210): a=rg.uniform(-2.2,2.2)-0; z=rg.uniform(.06,h-.08); s=rg.uniform(.0022,.0062)*(1.5 if rg.random()<.12 else 1); c=V([math.sin(a)*r,-math.cos(a)*r,z]); vv.append(bv*V([s,s,s*rg.uniform(1,1.5)])+c); ff+=[tuple(k+n for k in q) for q in bf]; n+=len(bv)
+        for i in range(560): a=rg.uniform(-2.6,2.6)-0; z=rg.uniform(.06,h-.08); s=rg.uniform(.0011,.0032)*(1.9 if rg.random()<.07 else 1); c=V([math.sin(a)*r,-math.cos(a)*r,z]); vv.append(bv*V([s,s,s*rg.uniform(1,1.5)])+c); ff+=[tuple(k+n for k in q) for q in bf]; n+=len(bv)
         g=bpy.data.materials.new('dew'); g.use_nodes=True; b=g.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(.10,.115,.13,1); b.inputs['Roughness'].default_value=.06; b.inputs['Specular IOR Level'].default_value=1.; b.inputs['Coat Weight'].default_value=1; obj(name+'_dew',np.concatenate(vv),ff,g,e)
     return e
 def crate(name,M,parent,loc,s=(.62,.45,.27),seed=1,logo=True):

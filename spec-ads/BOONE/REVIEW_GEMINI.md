@@ -48,3 +48,7 @@ Shots: 0-3 slumped over last box, reaches for can; 3-5 tab insert (reuse); 5-7.5
 Reuse: tab pop and STEEPED 18 HOURS, eye snap (retimed), shutter silhouette.
 Risks: floaty motion under 12 fps, uniform condensation beads, sound under the last line, card crowding the horns.
 Rejected: overstuffed trailer; wrong direction (inbound load).
+
+# Round 8: v3 rough 1, 4.5/10 visual only (it heard no audio; the custom FPS setting seems to drop the sound)
+Keep: counter and stripping gag ("A+ visual gag"), nostril steam, tagline, clay design, 12 fps.
+Real: static opening with a shut mouth; can jumps from drum to box between shots; condensation reads as white bumps; angry instead of thrilled; scissor cart reads as a chair; ring-shaped empty fists while dusting; clock beat has no reaction; tired ending makes the coffee look weak; stall and jump cut before the last line.
