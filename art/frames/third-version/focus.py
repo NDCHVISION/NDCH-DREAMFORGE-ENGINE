@@ -1,13 +1,32 @@
 import sys;_a=sys.argv;sys.argv=['x','none']
-src_=open('render.py').read().split("if __name__=='__main__':")[0].replace("in(1,3,4)}","in(1,2,3,4)}").replace("T=14.5","T=13.75")
+src_=open('render.py').read().split("if __name__=='__main__':")[0].replace("in(1,3,4)}","in(1,2,3,4)}").replace("T=14.5","T=13.5")
 exec(src_);sys.argv=_a
 _src=src
 PT=np.zeros((241,2));PT[137]=(230,400)
 for rng_ in(range(138,241),range(136,129,-1)):
     for k in rng_:
         q=k-1 if k>137 else k+1;x,y=PT[q].round().astype(int);T_=V[1][q][y-26:y+30,x-62:x+52];R_=V[1][k][y-40:y+44,x-76:x+66];m_=cv2.matchTemplate(R_,T_,cv2.TM_CCOEFF_NORMED);_,_,_,l_=cv2.minMaxLoc(m_);PT[k]=(x+l_[0]-14,y+l_[1]-14)
+def arm(im):                                   # clip 4: take the two gold pieces off the arm, filled along the arm; teal back to blue
+    h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV);g=((h[...,0]>15)&(h[...,0]<38)&(h[...,1]>95)&(h[...,2]>90)).astype(np.uint8);g[:380]=0;g[640:]=0;g[:,:200]=0;g[:,600:]=0
+    n,lb,st,ce=cv2.connectedComponentsWithStats(cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((5,5))));c=sorted([i for i in range(1,n) if st[i,4]>70 and st[i,3]>5],key=lambda i:-st[i,4])[:2]
+    if len(c)<2:return im
+    c.sort(key=lambda i:ce[i,0]);(ax,ay),(bx,by)=ce[c[0]],ce[c[1]];an=math.degrees(math.atan2(by-ay,bx-ax));M=cv2.getRotationMatrix2D(((ax+bx)/2,(ay+by)/2),an,1)
+    R=cv2.warpAffine(im,M,(720,1280),flags=cv2.INTER_CUBIC).astype(np.float32);m=cv2.warpAffine(cv2.dilate(np.isin(lb,c).astype(np.uint8),np.ones((11,11))).astype(np.float32),M,(720,1280))
+    p=lambda x,y:M@[x,y,1];(px,py),(qx,_)=p(ax,ay),p(bx,by)
+    sl=np.arange(720);out=R.copy();y0,y1=int(py-26),int(py+27)
+    w=(1-np.clip(m*1.6,0,1))[y0:y1];w[:,:int(px-46)]=0;w[:,int(qx+75):]=0
+    z=R[y0:y1];sk=(z[...,2]-z[...,0]>8);w=w*(~sk)
+    num=cv2.GaussianBlur(z*w[...,None],(0,0),16,sigmaY=.7);den=cv2.GaussianBlur(w,(0,0),16,sigmaY=.7)[...,None]
+    fl=num/(den+1e-3);k=cv2.GaussianBlur(np.clip(m*1.6,0,1),(0,0),1.4)[y0:y1,:,None]*np.clip(den*30,0,1);out[y0:y1]=z*(1-k)+fl*k
+    Mi=cv2.invertAffineTransform(M);bk=cv2.warpAffine(out,Mi,(720,1280),flags=cv2.INTER_CUBIC);kk=cv2.warpAffine(np.pad(k[...,0],((y0,1280-y1),(0,0))),Mi,(720,1280))[...,None]
+    return np.clip(im*(1-np.clip(kk*1.5,0,1))+bk*np.clip(kk*1.5,0,1),0,255).astype(np.uint8)
+def blue(im):
+    h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV).astype(np.float32);k=((h[...,0]>66)&(h[...,0]<112)&(h[...,1]>70)&(h[...,2]>28)).astype(np.float32);k[:380]=0;k[760:]=0;k=cv2.GaussianBlur(k,(0,0),1.2)[...,None]
+    v=im.max(2,keepdims=True).astype(np.float32);return np.clip(im*(1-k)+v*np.float32([1.08,.36,.10])*k,0,255).astype(np.uint8)
 def src(n,t):
     im=_src(n,t)
+    if n==4 and t<4.4:im=arm(im)
+    if n==4 and t<4.4:im=blue(im)
     if n==4:
         im=im.copy();h_=cv2.cvtColor(im,cv2.COLOR_BGR2HSV);k=((h_[...,0]>15)&(h_[...,0]<38)&(h_[...,1]>95)&(h_[...,2]>70)).astype(np.uint8);k=cv2.GaussianBlur(cv2.dilate(k,np.ones((5,5))).astype(np.float32),(0,0),1.5)[...,None];k[1040:]=0;k[:,:60]=0
         gr=im.max(2,keepdims=True).astype(np.float32);im=np.clip(im*(1-k)+gr*np.float32([.55,.20,.12])*k,0,255).astype(np.uint8)
@@ -53,19 +72,24 @@ def smooth(p):
     return p
 gm=np.zeros((560,1180),np.uint8);sf=lambda p:np.round((smooth(p)+[100,40])).astype(np.int32)
 cv2.fillPoly(gm,[sf(OUT)],255,cv2.LINE_AA);hole=np.zeros_like(gm);cv2.fillPoly(hole,[sf(L1),sf(L2)],255,cv2.LINE_AA);RIM=np.clip(gm.astype(np.float32)-hole,0,255)/255;LEN=hole.astype(np.float32)/255
-def glasses(w,on=1.,rot=0):                     # w = width of the frames in px; returns premultiplied colour, alpha, pad
+_t=cv2.resize(cv2.imread('src/NDCH_030_FRAMES_still_clip01_v2.png')[740:1220,100:1000],(980,523)).astype(np.float32)/255
+TEXR=np.zeros((560,1180,3),np.float32);TEXR[40:560,100:1080]=_t[:520]
+_m3=(RIM>.6).astype(np.float32);_w=cv2.GaussianBlur(_m3,(0,0),7)[...,None]+1e-3;_f=cv2.GaussianBlur(TEXR*_m3[...,None],(0,0),7)/_w;TEXR=TEXR*_m3[...,None]+_f*(1-_m3[...,None])
+def glasses(w,on=1.,rot=0,heat=0.):                     # w = width of the frames in px; returns premultiplied colour, alpha, pad
     k=w/890.;gw,gh=max(8,int(1180*k)),max(5,int(560*k));pad=int(w*.75)
     r=cv2.resize(RIM,(gw,gh),interpolation=cv2.INTER_AREA);l=cv2.resize(LEN,(gw,gh),interpolation=cv2.INTER_AREA)
+    tx=cv2.copyMakeBorder(cv2.resize(TEXR,(gw,gh),interpolation=cv2.INTER_AREA),pad,pad,pad,pad,cv2.BORDER_REPLICATE)
     r=cv2.copyMakeBorder(r,pad,pad,pad,pad,0,value=0);l=cv2.copyMakeBorder(l,pad,pad,pad,pad,0,value=0)
-    if rot:M=cv2.getRotationMatrix2D((r.shape[1]/2,r.shape[0]/2),rot,1);r=cv2.warpAffine(r,M,r.shape[::-1]);l=cv2.warpAffine(l,M,l.shape[::-1])
+    if rot:M=cv2.getRotationMatrix2D((r.shape[1]/2,r.shape[0]/2),rot,1);r=cv2.warpAffine(r,M,r.shape[::-1]);l=cv2.warpAffine(l,M,l.shape[::-1]);tx=cv2.warpAffine(tx,M,l.shape[::-1])
     edge=np.clip(r-cv2.erode(cv2.GaussianBlur(r,(0,0),max(.4,w*.006)),np.ones((3,3)),iterations=max(1,int(w*.008))),0,1)
     lin=np.linspace(1.15,.75,r.shape[0])[:,None]
-    c=r[...,None]*np.float32([.96,.26,.05])*lin[...,None]+edge[...,None]*np.float32([.30,.42,.26])+l[...,None]*np.float32([.20,.075,.02])
-    c+=cv2.GaussianBlur(r,(0,0),w*.05)[...,None]*np.float32([.50,.13,.02])+cv2.GaussianBlur(r,(0,0),w*.18)[...,None]*np.float32([.42,.10,.01])
+    tx=np.clip(tx*np.float32([1.30,1.5,1.5])+np.float32([.10,.035,.02]),0,1)
+    c=tx*r[...,None]*lin[...,None]+edge[...,None]*np.float32([.26,.20,.16])*.55+l[...,None]*np.float32([.055,.035,.028])
+    c+=cv2.GaussianBlur(r,(0,0),w*.06)[...,None]*np.float32([.16,.035,.01])+heat*(cv2.GaussianBlur(r,(0,0),w*.18)[...,None]*np.float32([.55,.14,.02])+r[...,None]*np.float32([.45,.28,.12]))
     return c*on,r*on
-def wear(o,x,y,w,on=1.,rot=0):                  # put lit frames on a face, in place
+def wear(o,x,y,w,on=1.,rot=0,heat=0.):                  # put lit frames on a face, in place
     if on<=0:return
-    c,al=glasses(w,on,rot);h,ww=al.shape;a,b=int(round(x-ww/2)),int(round(y-h/2));x0,x1,y0,y1=max(a,0),min(a+ww,o.shape[1]),max(b,0),min(b+h,o.shape[0])
+    c,al=glasses(w,on,rot,heat);h,ww=al.shape;a,b=int(round(x-ww/2)),int(round(y-h/2));x0,x1,y0,y1=max(a,0),min(a+ww,o.shape[1]),max(b,0),min(b+h,o.shape[0])
     if x1<=x0 or y1<=y0:return
     q=np.s_[y0:y1,x0:x1];p=np.s_[y0-b:y1-b,x0-a:x1-a];o[q]=o[q]*(1-al[p][...,None])+c[p]
 R0=np.random.default_rng(3)
@@ -108,7 +132,7 @@ BK*=_h[...,None];S4f=S4f*_h[...,None]
 G4=np.zeros((H,W,3),np.float32)
 for (x,y,s) in((669,1163,.30),(810,1150,.34),(930,1157,.30)):
     w,h=int(280*s*1.3),int(600*s*1.3);a,b=int(x-w/2),int(y-h*.183);0
-PL4=((669,1171,40),(810,1150,44),(930,1157,40))
+PL4=((676,1171,40),(810,1150,44),(930,1157,40))
 def rack(u,on):                                # u 0: he is sharp. 1: they are
     b=BK.copy();[wear(b,x,y,w,on) for x,y,w in PL4];kb=14*(1-u);kf=22*u
     if kb>.4:b=cv2.GaussianBlur(b,(0,0),kb)
@@ -116,12 +140,16 @@ def rack(u,on):                                # u 0: he is sharp. 1: they are
     if kf>.4:f=cv2.GaussianBlur(S4f*MM[...,None],(0,0),kf);m=cv2.GaussianBlur(MM,(0,0),kf);return np.clip(b*(1-m[...,None])+f*(1-.35*u),0,1)
     return np.clip(b*(1-m[...,None])+f*m[...,None],0,1)
 SA=[];ST_=[]
-for (ex,ey,fw,rx0,rx1) in((810,1150,44,742,882),(930,1157,40,884,984),(669,1168,40,612,722)):
+for (ex,ey,fw,rx0,rx1) in((810,1150,44,742,882),(930,1157,40,884,984),(676,1168,40,612,722)):
     k=118/fw;M=np.float32([[k,0,230-ex*k],[0,k,130-ey*k]]);A=cv2.resize(S4,None,fx=.5,fy=.5,interpolation=3);gc=np.full(A.shape[:2],cv2.GC_BGD,np.uint8);a_=[rx0//2,rx1//2,1108//2,1572//2];gc[a_[2]:a_[3],a_[0]:a_[1]]=cv2.GC_PR_FGD
     e2,y2=ex//2,ey//2;gc[y2-12:y2+14,e2-11:e2+11]=1;gc[y2+45:1540//2,e2-19:e2+19]=1;gc[a_[2]:y2+20,a_[0]:e2-24]=cv2.GC_BGD;gc[a_[2]:y2+20,e2+24:a_[1]]=cv2.GC_BGD
     cv2.grabCut(cv2.convertScaleAbs(A,alpha=2.2,beta=8),gc,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK);mk=((gc==1)|(gc==3)).astype(np.uint8);mk=cv2.morphologyEx(cv2.morphologyEx(mk,cv2.MORPH_OPEN,np.ones((3,3))),cv2.MORPH_CLOSE,np.ones((7,7)))
     mk=cv2.GaussianBlur(cv2.resize(mk*1.,(W,H),interpolation=1),(0,0),2);mk=np.clip((mk-.35)/.4,0,1).astype(np.float32)
     al=cv2.warpAffine(mk,M,(460,1400));tx_=cv2.warpAffine(S4f.astype(np.float32),M,(460,1400),flags=cv2.INTER_CUBIC);al[1230:]=al[1229];hd=np.exp(-((np.arange(1400)-120)/85.)**4)[:,None,None];tx_=np.clip(tx_*(1-.55*hd),0,1)*.85;tx_*=(1-.96*np.clip((np.arange(1400)-880)/220.,0,1))[:,None,None]
+    HP={810:[(230,59),(262,66),(278,90),(284,140),(286,188),(276,212),(328,238),(350,280),(357,350),(360,424),(96,424),(101,330),(106,295),(122,250),(176,214),(174,190),(180,140),(186,90),(202,66)],
+        930:[(222,27),(258,42),(280,85),(289,150),(292,205),(338,248),(357,310),(370,424),(112,424),(120,345),(140,270),(172,232),(160,180),(158,120),(170,65),(192,38)],
+        676:[(237,41),(268,52),(284,90),(287,140),(285,178),(276,196),(292,206),(336,250),(350,325),(358,424),(84,424),(98,300),(110,246),(170,208),(186,196),(180,172),(172,130),(177,80),(198,50)]}[ex]
+    pm=np.zeros((1400,460),np.uint8);cv2.fillPoly(pm,[np.round(np.array(HP)*16).astype(np.int32)],255,cv2.LINE_AA,4);pm=cv2.GaussianBlur(pm,(0,0),2.0).astype(np.float32)/255;mx=np.clip((np.arange(1400)-385)/30.,0,1)[:,None].astype(np.float32);al=pm*(1-mx)+al*mx
     SA.append(al);ST_.append(tx_.astype(np.float32))
 cv2.imwrite('spr.jpg',np.hstack([(np.dstack([a]*3)*(t_*2)+(1-np.dstack([a]*3))*.5)*255 for a,t_ in zip(SA,ST_)]))
 CR=[]
@@ -138,12 +166,12 @@ def crowd(n,t,tilt=0):
         w,h=int(460*s),int(1400*s);a,b=int(x-w/2),int(y-130*s);x0,x1,y0,y1=max(a,0),min(a+w,W),max(b,0),min(b+h,H)
         if x1>x0:
             al=cv2.resize(SA[i%3],(w,h),interpolation=cv2.INTER_AREA)[y0-b:y1-b,x0-a:x1-a,None];q=np.s_[y0:y1,x0:x1];sh=.10*(1-r/5.);o[q]=o[q]*(1-al)+al*(cv2.resize(ST_[i%3],(w,h),interpolation=cv2.INTER_AREA)[y0-b:y1-b,x0-a:x1-a]*(.75+.35*r/5)+sh*np.float32([.35,.30,.28])*.3)
-        on=float(np.clip(n-RK[i],0,1));wear(o,x,y,118*s,on*(1+.10*math.sin(t*9+ph*20)),tilt)
+        on=float(np.clip(n-RK[i],0,1));wear(o,x,y,118*s,min(1,on*3),tilt,max(0,1-abs(n-RK[i]-.8)/5.) if n<NC else 0.)
     return np.clip(o,0,1)
 DK=(1.12*(1-.93*np.clip((yy-1470)/60.,0,1)*np.clip((760-xx)/130.,0,1))*(1-.75*np.clip((640-xx)/40.,0,1)*np.clip((yy-1290)/60.,0,1)))[...,None].astype(np.float32)
 def three(a,b,z,x,y,t):
     o=BK.copy()
-    for (fx,fy,w),on in zip(((810,1150,44),(669,1171,40),(930,1157,40)),(a,b,b)):wear(o,fx,fy,w,min(1,on)*(1+.10*math.sin(t*23)*(on<1.5)))
+    for (fx,fy,w),on in zip(((810,1150,44),(676,1171,40),(930,1157,40)),(a,b,b)):wear(o,fx,fy,w,min(1,on)*1.,0,max(math.exp(-max(0,t-.95)*5)*(on==a),math.exp(-max(0,t-1.8)*6)*(t>=1.8)))
     return cam(np.clip(o*DK,0,1),z,x,y)
 hit=lambda t,a,k=9:math.exp(-(t-a)*k) if t>=a else 0
 EX,EY=326,812
@@ -157,6 +185,7 @@ def clip2(t):
         wear(im,x,y,w*1.0,min(1,k*2.2))
     return (np.clip(im,0,1)*255).astype(np.uint8)
 c2=lambda t,z,cx=540,cy=800,rot=0,g=.92:cam(clip2(t),z,cx,cy,rot,g=g)
+DD=.67
 def shot(t):
     if t<.95:
         r=three(1,sm((t-.7)/.1),2.1,800,1240,t) if t>.45 else None
@@ -167,7 +196,7 @@ def shot(t):
         if u>.42:f=cam(crowdc(n,t),1.75-.65*sm((u-.42)/.65),540,960)
         return f+np.float32([.50,.17,.05])*hit(t,1.8,7)*.55
     if t<3.95:
-        u=t-2.90;d=hit(t,3.02,8);return cam(src(1,5.62+(u/.12)*.62 if u<.12 else 6.24+1.0*(u-.12)),1.95+.10*u+.08*d,430,860+46*d*math.cos((t-3.02)*30),g=1.42)*np.float32([.80,.76,.74])
+        u=t-2.90;d=hit(t,3.02,8);return cam(src(1,5.62+(u/.12)*.62 if u<.12 else 6.24+1.0*(u-.12)),1.95+.10*u+.08*d,430,860+46*d*math.cos((t-3.02)*30),g=1.62)*np.float32([.70,.63,.60])*(1-.45*np.clip(np.hypot((xx-520)/620.,(yy-800)/760.)-.35,0,1))[...,None].astype(np.float32)
     if t<4.62:u=t-3.95;return cam(src(4,.55+.6*u),1.55+.1*u,610,740,-11*snap(u,13,8),g=.86)
     if t<5.25:u=t-4.62;return cam(crowdc(NC,t,round(-15*snap(u,13,8))),1.75+.22*u,470,900)
     if t<7.12:
@@ -178,16 +207,18 @@ def shot(t):
         a=macro(t,min(z,9),c,min(1,.35+u),1200,1-.35*p,0,4*p) if into<1 else 0
         if into>0:b=cam(c,1.25+1.35*sm((u-1.0)/1.2),600,940);bl=26*sm((u-1.55)/.6);b=cv2.GaussianBlur(b,(0,0),bl) if bl>.4 else b;a=a*(1-into)+b*into
         return a*(1-sm((u-2.05)/.17))
+    if t<9.35+DD:return np.zeros((H,W,3),np.float32)+cam(crowdc(NC,9.1),2.6,600,940)*.10*max(0,1-(t-9.35)/.67)
+    t=t-DD
     if t<10.62:u=t-9.35;return cam(src(4,2.10+1.42*sm(.06+.90*u/1.27)),1.12+.20*u/1.27,560+25*u,845-40*u,g=.74)
-    u=t-10.62;p=sm((t-12.55)/1.16)
+    u=t-10.62;p=sm((t-11.82)/.98)
     c=5.52+(u/.16)*.70 if u<.16 else (6.22+1.35*(u-.16) if u<.60 else 6.81+3.0*(u-.60));c=min(c,9.6)
-    k=1.10+.05*u;z=k*(1-p)+1.515*p;b=p;d=hit(t,10.78,9)
+    k=1.10+.05*u;z=k*(1-p)+1.546*p;b=p;d=hit(t,10.78,9)
     dk=(1-.42*np.clip((yy-930)/330.,0,1)*(1-sm(p*1.3)))[...,None].astype(np.float32)
     o=cam(src(1,c),z+.05*d,540*(1-b)+361*b,905*(1-b)+680*b+30*d*math.cos((t-10.78)*30),g=1.10)*(.84+.16*sm(u/.5))*dk
-    x=sm((t-13.56)/.17)
+    x=0
     if x>0:o=o*(1-x)+macro(0,2.35,None,0,240)*x
     return o
-TL3=np.roll(TL,-120,0);TS3=np.maximum(shade(TL3,1.9,.8),np.clip(cv2.GaussianBlur(cv2.dilate(TL3[...,3],np.ones((9,9))),(0,0),4)*1.1,0,.88))
+TL3=np.roll(TL,-330,0);TS3=np.maximum(shade(TL3,1.9,.8),np.clip(cv2.GaussianBlur(cv2.dilate(TL3[...,3],np.ones((9,9))),(0,0),4)*1.1,0,.88))
 CUTS=[.95,1.8,2.9,3.95,4.62,5.25]
 def frame(t):
     f=shot(t);q=min(abs(t-c) for c in(7.12,))
@@ -197,13 +228,13 @@ def frame(t):
     return f
 CUES=[(0,1.70,[["They","can","copy"],["the","frames."]],["frames."]),(1.80,2.80,[["The","color."]],[]),(2.90,3.80,[["The","weight."]],[]),(3.90,5.15,[["The","exact","angle."]],[]),
 (5.30,5.87,[["And","you","start"]],[]),(5.87,7.00,[["watching"],["them","do","it."]],[]),(7.20,8.25,[["Long","enough"],["to","forget"]],["forget"]),(8.25,9.32,[["what","you","were"],["looking","at."]],[]),
-(9.68,10.60,[["Take","them","off."]],["off."]),(10.95,12.68,[["The","lenses","were"],["always","clear."]],["clear."])]
-LAY=[(a,b,L,shade(L)) for a,b,l,acc in CUES for L in[layer(l,acc)]]
+(10.33,11.27,[["Take","them","off."]],["off."]),(11.57,13.5,[["The","lenses","were"],["always","clear."]],["clear."])]
+LAY=[(a,b,L,shade(L)) for a,b,l,acc in CUES for L in[np.roll(layer(l,acc,104,102),72,0)]]
 def out(i):
     t=i/FPS;im=frame(t)*VIG
     for a,b,L,sh in LAY:
         if a<=t<b:im=put(im,L,sh,1 if a==0 else 1)
-    im=put(im,TL3,TS3,ease((t-12.72)/.16)*(1-ease((t-13.48)/.12)));im=im+G[i%6][...,None]*.010
+    im=put(im,TL3,TS3,(1. if 9.40<=t<10.02 else 0.)*min(1,(t-9.40)/.06));im=im+G[i%6][...,None]*.010
     return (np.clip(im,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='still':
