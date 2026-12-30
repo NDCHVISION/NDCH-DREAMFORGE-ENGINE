@@ -5240,6 +5240,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 033 | [HUNGER WAITS](#artifact-033--hunger-waits) | draft | Tue, Jan 19, 7:00 AM CT | Voyageurs National Park |
 | ARTIFACT 034 | [NO WAY ACROSS MOTION](#artifact-034--no-way-across-motion) | draft | Sat, Jan 16, 11:00 AM CT | Q'eswachaka Rope Bridge |
 | ARTIFACT 035 | [NO WAY ACROSS](#artifact-035--no-way-across) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 036 | [THE MAN WHO STOLE HIMSELF](#artifact-036--the-man-who-stole-himself) | draft |  | Fort Sumter |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -9129,4 +9130,124 @@ From: 034 NO WAY ACROSS MOTION · The house narrator reads the slides' lines in 
 
 ```text
 A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
+```
+
+## ARTIFACT 036 · THE MAN WHO STOLE HIMSELF
+
+Status: draft
+
+Note: NOT SCHEDULED: waits on the owner's yes and on @truecrimesbyamma's answer. Credit her only once she agrees; if she says no, drop the 'With' line and use art/collab-planter/cover_vertical_solo.jpg. AI label on where the platform offers it. Wording: Astra 6.3, Dec 30 2026. Facts: art/collab-planter/SOURCES.md.
+
+Covers: `art/collab-planter/cover_vertical.jpg`
+
+Location tag: `Fort Sumter` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Fort Sumter` → `Fort Sumter National Monument` → `Charleston Harbor`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The last fort Smalls had to pass before dawn on May 13, 1862.
+
+### YouTube
+
+**Title**
+
+```text
+The Man Who Stole Himself | Robert Smalls, 1862
+```
+
+**Description**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #RobertSmalls #BlackHistory #TrueCrime #History #CivilWar
+```
+
+**Pinned comment**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #TrueCrime #RobertSmalls #History
+```
+
+**First comment (pin it)**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #TrueCrime #RobertSmalls #History
+```
+
+**First comment (pin it)**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+The Man Who Stole Himself
+```
+
+**Description**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #RobertSmalls
+```
+
+**First comment**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Robert Smalls puts on the captain's hat and steers a stolen Confederate ship past five forts. Under the laws of slavery, he stole himself too.
+
+#RobertSmalls #BlackHistory
+```
+
+**First reply**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Alt text
+
+```text
+Robert Smalls, a young Black pilot in 1862, hidden under the captain's straw hat at a ship's wheel by moonlight. Coins, a tagged wage and a price for his family. He puts on the hat, picks up the families at a dark wharf, and folds his arms as the ship passes Fort Sumter's guns. The fort signals back. At sunrise they raise a white bedsheet to a Union ship. Years later the hat hangs in the sunlit hall of the house he bought.
 ```
