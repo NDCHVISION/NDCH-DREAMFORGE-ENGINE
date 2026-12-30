@@ -3,7 +3,7 @@ from stamp import stamp
 import cv2,numpy as np
 P='../'
 J=[('032_FREE_FALL_vertical.png',882,396,212),('033_HEARTWOOD_vertical.png',882,396,212),('023_AXIOM_SECOND_VERSION_vertical.png',882,396,212),('031_SAME_IRON_vertical.png',930,396,212),('031_SAME_IRON_tiktok.png',882,396,212),
-('ASCENT_MOTION_cover_vertical.jpg',935,985,212),('REALMS_002_II_SOVEREIGN_lamp_vertical.jpg',925,985,212),('REALMS_002_II_SOVEREIGN_lamp_horizontal.jpg',None,None,None),('REALMS_001_ABUNDANCE_photoreal_vertical.jpg',925,396,212),('REALMS_001_ABUNDANCE_photoreal_horizontal.jpg',None,None,None),('FREQ_001_I_LOVE_MYSELF_vertical.jpg',930,470,212),('FREQ_001_I_LOVE_MYSELF_horizontal.jpg',None,None,None),('FREQ_001_I_LOVE_MYSELF_instagram.png',None,None,None)]
+('ASCENT_MOTION_cover_vertical.jpg',1000,292,124),('REALMS_002_II_SOVEREIGN_lamp_vertical.jpg',938,374,148),('REALMS_002_II_SOVEREIGN_lamp_horizontal.jpg',None,None,None),('REALMS_001_ABUNDANCE_photoreal_vertical.jpg',925,396,212),('REALMS_001_ABUNDANCE_photoreal_horizontal.jpg',None,None,None),('FREQ_001_I_LOVE_MYSELF_vertical.jpg',935,425,196),('FREQ_001_I_LOVE_MYSELF_horizontal.jpg',None,None,None),('FREQ_001_I_LOVE_MYSELF_instagram.png',None,None,None)]
 V=[];HH=[]
 for f,x,y,h in J:
     i=cv2.imread(P+f);print(f,i.shape)

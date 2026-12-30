@@ -85,8 +85,9 @@ Every re-release (a newer cut or edition of a piece that already went out) carri
 edge on its cover, so viewers see at a glance that it is new. It goes on the same cover as the original.
 
 - **Files:** ready covers in `assets/covers/re-release/` (`<cover name>_R`). The letter itself is `velvet_R.png`.
-- **Placement:** the top right corner, hanging off the card frame, about 212 px tall on a 1080x1920 cover. Never over a face,
-  the title, the number line or the NDCH logo; if the corner is taken, move it down the right side.
+- **Placement:** the top right corner, hanging off the card frame, about 212 px tall on a 1080x1920 cover. Always top right, on
+  every cover, for consistency (owner, Dec 29, 2026). Never over a face, the title, the number line or the NDCH logo; if
+  the corner is tight, make it smaller instead of moving it elsewhere.
 - **New cover:** add a line to `assets/covers/re-release/all.py` (cover, centre x, centre y, height) and run it.
 - **Only the new cut gets it.** The original post keeps its original cover.
 - It is drawn as an object on the cover, never as an R in a circle (that reads as a trademark sign).
