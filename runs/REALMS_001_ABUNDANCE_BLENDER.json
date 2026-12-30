@@ -68,6 +68,10 @@
     {
       "fact": "Pond built by the west track, two look stills (rain, dusk)",
       "proof": "pond.py, pondlook.py; look/REALMS_001_II_ABUNDANCE_pond_look_stills.jpg"
+    },
+    {
+      "fact": "Gemini movement review round 1: 2.8 (walk 4.5, stair 2.5, rope 2.5, hands 2.0, coat 2.5). Not a 9; no further shots",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-1.md"
     }
   ],
   "rejected": [
@@ -94,13 +98,18 @@
     {
       "idea": "Posing him inside the full set",
       "why": "Over 9 minutes against 100 s alone; door.py man, then stage"
+    },
+    {
+      "idea": "Building the rope pull and stair climb by hand from an idle clip and one climb clip",
+      "why": "Every contact measured clean and Gemini still scored them 2.5: no weight. Start from captured moves"
     }
   ],
   "next": [
-    "Waiting on the owner's Gemini run (movement test, then the door shot): five failed tries on Dec 29, and his Chrome could not be reached on Dec 30",
+    "Owner: three Mixamo moves (rope pull, stair climb, heavy walk). Then movement round 2 from the top of movement-round-1.md",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
-    "Then the other shots on the same tools (up.py, door.py)"
+    "Then the other shots on the same tools (up.py, door.py)",
+    "Gemini on the door shot is still owed"
   ],
   "unverified": [
     "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
