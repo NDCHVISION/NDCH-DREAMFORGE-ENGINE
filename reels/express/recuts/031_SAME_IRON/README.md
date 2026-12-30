@@ -1,9 +1,9 @@
-# 031 II SAME IRON, re-cut v5 (35.1 s)
+# 031 II SAME IRON, re-cut v6 (34.9 s)
 
 Built Dec 29, 2026 from the clean stems plus nine free-lane hand stills, 0 credits. Owner asked: her fingers melted into one, and there were bad edits.
-The voice lines are unchanged, word for word.
+The voice lines are unchanged except the last: "Because you know..." is trimmed to "Because..." (Astra 6.3, 2026-12-30, 9.5 on the loop against 7.5; 7 against 9 on a single watch).
 
-SHA-256: `41767849ab4b0e46ef441919273df781b486c565e0a44193db34cd87110d4f14` (`031_II_SAME_IRON_ndch_reel_v5.mp4`, about 59 MB, not committed). H.264 1080x1920, 13 Mbps, -14.1 LUFS, peak -1.9 dBFS.
+SHA-256: `bb55ca6885539c5f52055b976889b841badd0dae35f46d554a6306f3d18f6435` (`031_II_SAME_IRON_ndch_reel_v6.mp4`, about 59 MB, not committed). H.264 1080x1920, 13 Mbps, -14.0 LUFS, peak -1.5 dBFS.
 
 **The idea: the same palm.** One open hand holds the shackle, the key, the raw iron, then nothing. What it holds changes on the word; the hand never does.
 
@@ -41,3 +41,9 @@ Reviews: `reviews/031_SAME_IRON/`.
 
 The old cut is live on TikTok, YouTube, Instagram and (per the kit) LinkedIn. Facebook is booked with the OLD file for Thu Dec 31, 11:00 AM CT: swap before then.
 The owner labels newer editions of a released or scheduled piece `II` (Dec 29, 2026), so this one is `031 II` and needs a cover with the numeral.
+
+## v6 (Dec 30)
+
+- "So cast the key" now shows the iron running to the key and filling it. The hazy fire close-up is gone; the crucible stays, once, on the wound line.
+- The first empty hand has its own framing, and the second turns slightly.
+- The loop reads as one sentence: "Because... You know exactly how to hurt them."

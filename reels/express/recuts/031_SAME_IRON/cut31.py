@@ -125,14 +125,14 @@ def s_soft(t):
     u=t-14.95;f=light(cam(clip(2,8.40+.68*u),1.45+.05*u,560,760),np.full((480,270),flick(t)*1.12));k=np.exp(-u/.55);w=np.clip(1.15-np.hypot((gx-60)/230,(gy-330)/330),0,1.1)*k
     return embers(cv2.add(light(f,np.dstack([1+.5*w,1+1.0*w,1+1.35*w])),cv2.resize(np.dstack([4*w,20*w,46*w]).astype(np.float32),(W,H)).astype(np.uint8)),t,.6)
 def s_guilt(t):u=t-16.6;q=e(u/2.4);return palm(t,'shackle',3.55-.75*q+kick(u,.2),405+175*q,935+170*q,-11+6*q,lit=1.12+.1*np.sin(u*2.2),warm=.55)
-def s_hand(t):u=t-18.93;return palm(t,'empty',1.02+.03*u+kick(u,.12),540,960,-.5,lit=1.05,warm=1.1,sweep=.15+.85*e(u/1.0),curl=.15*(1-out(u/.6)))
+def s_hand(t):u=t-18.93;return palm(t,'empty',1.78-.16*u+kick(u,.15),470+60*u,800+70*u,9-6*u,lit=1.1,warm=1.05,sweep=.05+.95*e(u/1.1),curl=.20*(1-out(u/.8)))
 def s_mold(t):u=t-20.1;q=e((u-.15)/1.35);return embers(cam(clip(1,8.55+.75*u),1.85,330+470*q,1270),t,.8)
 def s_ore(t):u=t-21.9;return palm(t,'ore',1.10+.07*u+kick(u),545,985,-1,warm=.95)
 def s_ore2(t):u=t-23.72;x,y=shake(u,8);return palm(t,'ore',1.72+.06*u+kick(u),560+x,1030+y,1.5,warm=.95)
 def s_ore3(t):u=t-24.92;x,y=shake(u,8);return palm(t,'ore',2.40+.07*u+kick(u),560+x,1020+y,-2.5,warm=.9,lit=.92)
 def s_ore4(t):u=t-26.36;x,y=shake(u,12);return palm(t,'ore',3.5+.14*u+kick(u,.3),565+x,1010+y,2,warm=1,lit=1.12)
 def s_eyes(t):u=t-28.0;return embers(light(cam(clip(4,7.30+.60*u),2.30+.10*u,548,392),np.full((480,270),flick(t)*.98)),t,.6)
-def s_open(t):u=t-29.52;o=out((u-.02)/.62);return palm(t,'empty',1.62-.54*o+.05*u,545,1000-40*o,2.2-1.8*o,lit=.80+.62*o,warm=1.15,sweep=.25+.95*e(u/.8),curl=.24*(1-o)-.012*o)
+def s_open(t):u=t-29.52;o=out((u-.02)/.62);return palm(t,"empty",1.62-.54*o+.075*u,545+9*u,1000-40*o,2.2-1.8*o-2.1*e((u-.4)/1.1),lit=.80+.62*o,warm=1.15,sweep=.25+.95*e(u/.8),curl=.24*(1-o)-.012*o)
 def molt(f,t,crust=0.):   # blown whites become gold metal; a dark skin drifts on the surface
     g=cv2.cvtColor(cv2.resize(f,(540,960),interpolation=3),6).astype(np.float32);w=np.clip((g-168)/70,0,1);w=cv2.GaussianBlur(w,(0,0),2)
     skin=0*w
@@ -144,12 +144,14 @@ def s_smelt(t):
     u=t-31.2;x,y=shake(u,5);f=cam(hi5(3.44+.42*u),1.0+.09*u+kick(u,.06),610+x,1010+y,0,.3);return embers(embers(molt(f,t),t,1),t+7.3,.8)
 def s_melt2(t):
     u=t-30.98;f=cam(hi5(4.20+.40*u),1.74+.16*u+kick(u,.12),640,1085,1.2-1.5*u,.4);w=1+.05*np.sin(t*19)+.03*np.sin(t*31);return embers(embers(light(molt(f,t,1.),np.full((480,270),w)),t,1),t+3.1,.9)
+def s_pourkey(t):   # the same pour, seen from the key's side: it runs to the key and fills it
+    u=t-30.98;x,y=shake(u,6);return embers(cam(clip(1,1.42+1.22*u),1.72+.10*u+kick(u,.12),640+x,1060+90*e(u)+y,3-2*u),t,.9)
 def s_cast(t):u=t-32.0;return embers(cam(clip(1,6.6+.8*u),2.25+.16*u+kick(u),815,1290),t,.9)
 TK=32.62;BX,BY=553.,792.5;Z1=21.
 F0=None
 def s_final(t):
     global F0
-    u=t-TK;h=1-e((u-.15)/.95);zp=e((t-33.90)/(END-33.90-.03));z=1.42*np.exp(np.log(Z1/1.42)*zp**1.35);k=e((t-33.90)/.55);cx=555+(BX-555)*k;cy=975+(BY-975)*k
+    u=t-TK;h=1-e((u-.15)/.95);zp=e((t-33.38)/(END-33.38-.03));z=1.42*np.exp(np.log(Z1/1.42)*zp**1.35);k=e((t-33.38)/.55);cx=555+(BX-555)*k;cy=975+(BY-975)*k
     if zp<=0:return palm(t,'key',z+kick(u,.18)+.05*u,cx,cy,-1*(1-k),heat=h*.98,warm=1.05,lit=1+.05*h)
     z=z+.05*(1.27)*(1-zp)
     F0=s_pour(t-END)
@@ -160,8 +162,8 @@ def s_final(t):
     if ax[0]<9000:cv2.ellipse(m,(int(q[0]),int(q[1])),(int(ax[0]),int(ax[1])),4-sway,0,360,255,-1,cv2.LINE_AA)
     s=max(s*1.0,2.2*zz*53.5/1920*0+s);ps=max(s,min(1,2*ax[1]/1920*1.02,1));ps=max(ps,2*ax[0]/1080*1.02) if ps<1 else 1.;ps=min(ps,1.)
     a=np.float32([[ps,0,q[0]*(1-e(zp**3))+540*e(zp**3)-540*ps],[0,ps,q[1]*(1-e(zp**3))+960*e(zp**3)-960*ps]]);g=cv2.warpAffine(F0,a,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE)
-    al=cv2.GaussianBlur(m,(0,0),1.5+.4*zz).astype(np.float32)[...,None]/255*e((t-33.90)/.35);return (f*(1-al)+g*al).astype(np.uint8)
-SH=[(0,s_pour),(1.78,s_flood),(2.62,s_cold),(5.0,s_chain),(6.0,s_key),(6.86,s_both),(8.6,s_melt),(10.9,s_voice),(12.88,s_fire),(14.95,s_soft),(16.6,s_guilt),(18.93,s_hand),(20.1,s_mold),(21.9,s_ore),(23.72,s_ore2),(24.92,s_ore3),(26.36,s_ore4),(28.0,s_eyes),(29.52,s_open),(30.98,s_melt2),(32.0,s_cast),(TK,s_final)]
+    al=cv2.GaussianBlur(m,(0,0),1.5+.4*zz).astype(np.float32)[...,None]/255*e((t-33.38)/.35);return (f*(1-al)+g*al).astype(np.uint8)
+SH=[(0,s_pour),(1.78,s_flood),(2.62,s_cold),(5.0,s_chain),(6.0,s_key),(6.86,s_both),(8.6,s_melt),(10.9,s_voice),(12.88,s_fire),(14.95,s_soft),(16.6,s_guilt),(18.93,s_hand),(20.1,s_mold),(21.9,s_ore),(23.72,s_ore2),(24.92,s_ore3),(26.36,s_ore4),(28.0,s_eyes),(29.52,s_open),(30.98,s_pourkey),(32.0,s_cast),(TK,s_final)]
 GR=[np.clip(rng.normal(0,3,(H//2,W//2)),-12,12) for _ in range(6)];GP=[cv2.resize(np.clip(g,0,12).astype(np.uint8),(W,H)) for g in GR];GN=[cv2.resize(np.clip(-g,0,12).astype(np.uint8),(W,H)) for g in GR]
 vig=1-.34*np.clip(np.hypot((gx-135)/190,(gy-235)/330)-.45,0,1);scr=1-.33*np.exp(-((gy-388)/62)**2)*np.exp(-((gx-135)/150)**6);_m=scr;SC=np.clip(cv2.resize(np.dstack([vig*_m**2.4,vig*_m**1.5,vig*_m**.75]).astype(np.float32),(W,H))*255,0,255).astype(np.uint8)
 def frame(t,n):
