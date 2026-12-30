@@ -74,7 +74,7 @@ def camera(f):
     if s=='H':
         e=1-(1-t)**2.4; p=cr([(-5.5,-4,9.5),(-4.2,-1.5,7.6),(-3.0,1.5,6.0)],e); q=cr([(0,40,9),(0,60,16),(0,75,20)],e); return C(p+k*.5+w*.04,q+k*.8,25,k[0]*.02)
     if s=='I':   # back down the line, over everything that fell, still facing the light
-        e=.6*t+.4*ss(0,1,t); p=cr([(3.6,16,6.6),(2.5,8.0,3.6),(1.35,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
+        e=.6*t+.4*ss(0,1,t); p=cr([(2.3,16,6.6),(.45,8.0,3.6),(.55,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
     if a<LAND+200: e=.5*t+.5*ss(0,1,t); p=cr([(.17,-.25,.045),(.13,-.27,.055),(.07,-.29,.07)],e); return C(p+w*.0008,(0,-.01,.052),42,.05-.06*e,float(np.linalg.norm(p-np.array([0,-.02,.05]))),3.5)   # it stands itself back up
     # the last shot eases into the exact lens, place and lean of the first, so the end is the beginning
     t=(f-LAND-232)/(900-LAND-232); e=ss(-.35,.90,t); Z=camera(f-900); p=cr([(-.62,-1.5,.62),(-.30,-.95,.24),(-.12,-.62,.105)],1-(1-cl(t))**2.2); p=p*(1-e)+Z['p']*e; q=np.array([0,1.6,.30])*(1-e)**2.2+Z['t']*(1-(1-e)**2.2); return C(p,q,27+(Z['lens']-27)*e,.02*(1-e)+Z['roll']*e,float(np.linalg.norm(p-np.array([0,-.01,.05])))*(1-e)+Z['foc']*e,1.4+(Z['fs']-1.4)*e)
@@ -130,6 +130,7 @@ def pose(K,f):
     k=c['t']+side*d*.9*(1 if s in 'ACEHJP' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(30 if s=='G' else 26 if s in 'DAEP' else 5 if s in 'HI' else 14)*d*d
     K.SN.visible_glossy=s not in 'FGHI'; [setattr(o,'hide_render',s not in 'HIJ') for o in K.GATE.children]
     q=c['t']-side*d*1.1*(1 if s in 'ACEHJP' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
+    if s=='J' and a<LAND+200: K.LF.data.energy*=.05; K.LK.data.energy*=.32   # the little gold one swings through both reflections as it stands up
 def start(): return dict(p=np.zeros((0,3),'f4'),v=np.zeros((0,3),'f4'),l=np.zeros(0,'f4'),s=np.zeros(0,'f4'),r=np.random.default_rng(3))
 def step(st,f):
     r=st['r']; new=[]
