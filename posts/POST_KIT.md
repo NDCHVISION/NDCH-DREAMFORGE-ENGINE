@@ -8389,7 +8389,7 @@ A plumb line hangs in a vast dark stone hall and swings until it looks crooked. 
 
 Status: draft · YouTube: Fri, Mar 12, 11:00 AM CT · Instagram: Fri, Mar 12, 11:00 AM CT · TikTok: Fri, Mar 12, 11:00 AM CT · Facebook: Fri, Mar 12, 11:00 AM CT · X: Fri, Mar 12, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.4, post 9.7, question 9.5. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 5.5, before the loop was rebuilt (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Clearance_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.4, post 9.7, question 9.5. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Clearance_NDCH_9x16.mp4
 
 Covers: `assets/covers/CLEARANCE_cover_vertical.jpg`
 
@@ -8505,7 +8505,7 @@ A bronze bell sweeps past a man's face by the width of a hand. He does not blink
 
 Status: draft · YouTube: Fri, Mar 19, 11:00 AM CT · Instagram: Fri, Mar 19, 11:00 AM CT · TikTok: Fri, Mar 19, 11:00 AM CT · Facebook: Fri, Mar 19, 11:00 AM CT · X: Fri, Mar 19, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.8, question 9.6. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Carbon_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.8, question 9.6. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Carbon_NDCH_9x16.mp4
 
 Covers: `assets/covers/CARBON_cover_vertical.jpg`
 
@@ -8615,7 +8615,7 @@ A hand rubs a woman's name off a form until the paper wears down to loose thread
 
 Status: draft · Instagram: Tue, Mar 23, 7:00 AM CT · TikTok: Tue, Mar 23, 7:00 AM CT · Facebook: Tue, Mar 23, 7:00 AM CT · X: Tue, Mar 23, 7:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.3, spare 8.8, question 9.4. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The suit fits the shadow. He never needed one. Upload file: The_Fitting_NDCH_4x5.jpg
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.3, spare 8.8, question 9.4. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The suit fits the shadow. He never needed one. Upload file: The_Fitting_NDCH_4x5.jpg
 
 Covers: `assets/covers/THE_FITTING_cover_vertical.jpg`
 
@@ -8707,7 +8707,7 @@ A small gold spider on a table beside an oil lamp throws an enormous shadow up t
 
 Status: draft · YouTube: Fri, Mar 26, 11:00 AM CT · Instagram: Fri, Mar 26, 11:00 AM CT · TikTok: Fri, Mar 26, 11:00 AM CT · Facebook: Fri, Mar 26, 11:00 AM CT · X: Fri, Mar 26, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.5, post 9.8, question 8.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Last_Row_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.5, post 9.8, question 8.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Last_Row_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_LAST_ROW_cover_vertical.jpg`
 
@@ -8823,7 +8823,7 @@ Gold line engraving on black. A small girl in the back row stands on her chair t
 
 Status: draft · YouTube: Fri, Apr 2, 11:00 AM CT · Instagram: Fri, Apr 2, 11:00 AM CT · TikTok: Fri, Apr 2, 11:00 AM CT · Facebook: Fri, Apr 2, 11:00 AM CT · X: Fri, Apr 2, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.9, post 9.3, question 9.2, alt text source line 9.2 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Backstop_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.9, post 9.3, question 9.2, alt text source line 9.2 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Backstop_NDCH_9x16.mp4
 
 Covers: `assets/covers/BACKSTOP_cover_vertical.jpg`
 
@@ -8939,7 +8939,7 @@ A heavily loaded lift drops. A small steel catch stops it on the next tooth. A w
 
 Status: draft · YouTube: Fri, Apr 9, 11:00 AM CT · Instagram: Fri, Apr 9, 11:00 AM CT · TikTok: Fri, Apr 9, 11:00 AM CT · Facebook: Fri, Apr 9, 11:00 AM CT · X: Fri, Apr 9, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.3, post 9.7, question 9.8. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Second_Hand_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.3, post 9.7, question 9.8. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Second_Hand_NDCH_9x16.mp4
 
 Covers: `assets/covers/SECOND_HAND_cover_vertical.jpg`
 
@@ -9055,7 +9055,7 @@ Two people push at the same spinning pot and it buckles. The older man takes his
 
 Status: draft · Instagram: Tue, Apr 13, 7:00 AM CT · TikTok: Tue, Apr 13, 7:00 AM CT · Facebook: Tue, Apr 13, 7:00 AM CT · X: Tue, Apr 13, 7:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 8.8, question replaced with its own. The shorter X and TikTok line uses the same words. Alt text corrected Dec 29 after a recut, Astra pending on that line. Gemini Neon, 2026-12-28, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The water got as high as the line on the wall. She has what is left of it in one hand. Upload file: High_Water_NDCH_4x5.jpg
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 8.8, question replaced with its own, alt text (Dec 29) 8.5 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: The water got as high as the line on the wall. She has what is left of it in one hand. Upload file: High_Water_NDCH_4x5.jpg
 
 Covers: `assets/covers/HIGH_WATER_cover_vertical.jpg`
 
@@ -9140,14 +9140,14 @@ What did you have to handle alone? 💪
 ### Alt text
 
 ```text
-A woman in a long blue coat climbs the stairs of a house that has flooded. In one hand she holds up a drinking glass with a whole wave breaking out of the top and a tiny sailboat on its crest. A waterline runs along the wallpaper. A paper boat sits stranded on a step.
+A woman in a long blue coat climbs the stairs of a flooded house. In one hand, she holds up a drinking glass. A wave breaks out of the top. A tiny sailboat rides its crest. A waterline runs along the wallpaper. A paper boat sits stranded on a step.
 ```
 
 ## ARTIFACT 037 · THE MARGIN
 
 Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1, alt text source line 9.0 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 7, before each page got its own text (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1, alt text source line 9.0 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_MARGIN_cover_vertical.jpg`
 
@@ -9263,7 +9263,7 @@ Black ink on cream paper. A knife cuts a gold spider from the printed page's edg
 
 Status: draft · YouTube: Fri, Apr 23, 11:00 AM CT · Instagram: Fri, Apr 23, 11:00 AM CT · TikTok: Fri, Apr 23, 11:00 AM CT · Facebook: Fri, Apr 23, 11:00 AM CT · X: Fri, Apr 23, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title and question replaced with its own, post 9.5, alt text source line 9.1 then its smoother version used. The shorter X and TikTok line uses the same words. Alt text corrected Dec 29 after a recut, Astra pending on that line. Gemini Neon, 2026-12-28, overall 4, before the middle was restaged (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Overburden_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title and question replaced with its own, post 9.5, alt text (Dec 29, after the recut) 9 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 5.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Overburden_NDCH_9x16.mp4
 
 Covers: `assets/covers/OVERBURDEN_cover_vertical.jpg`
 
@@ -9372,14 +9372,14 @@ Who helped you get back on your feet? 💪
 ### Alt text
 
 ```text
-A timber post splits beneath a stone arch. The arch seems to give way. A sledgehammer knocks out the wedges and the timber drops away from the stones. Two workers stand looking up. The arch stands alone. Daylight shines through it. The last wedge falls from a ledge.
+A timber post splits beneath a stone arch. The arch seems to give way. A sledgehammer knocks out the wedges. The timber falls clear of the stones. Two workers stand and look up. The arch stands alone. Daylight shines through it. The last wedge falls from a ledge.
 ```
 
 ## ARTIFACT 039 · THE TAKE
 
 Status: draft · YouTube: Fri, Apr 30, 11:00 AM CT · Instagram: Fri, Apr 30, 11:00 AM CT · TikTok: Fri, Apr 30, 11:00 AM CT · Facebook: Fri, Apr 30, 11:00 AM CT · X: Fri, Apr 30, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.1, post fixed to its wording, question 9.9. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 4, before the bow hands were corrected (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Take_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.1, post fixed to its wording, question 9.9. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 4.5 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Take_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_TAKE_cover_vertical.jpg`
 
@@ -9495,7 +9495,7 @@ A violin string snaps under a moving bow. Below the chairs a second player's foo
 
 Status: draft · Instagram: Tue, May 4, 7:00 AM CT · TikTok: Tue, May 4, 7:00 AM CT · Facebook: Tue, May 4, 7:00 AM CT · X: Tue, May 4, 7:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 9.3, question 9.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: You slept. He got the whole thing out by morning. Upload file: The_Night_Press_NDCH_4x5.jpg
+Note: DRAFT, not queued in any scheduler. Still picture built in code (art/stills-2027), 4000x5000 print master, 1080x1350 feed, 1080x1920 story. Astra 6.3, 2026-12-28: post 9.5, spare 9.3, question 9.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. Spare caption: You slept. He got the whole thing out by morning. Upload file: The_Night_Press_NDCH_4x5.jpg
 
 Covers: `assets/covers/THE_NIGHT_PRESS_cover_vertical.jpg`
 
@@ -9583,7 +9583,7 @@ Over dark rooftops a giant brass-framed roller peels a strip off the night sky, 
 
 Status: draft · YouTube: Fri, May 7, 11:00 AM CT · Instagram: Fri, May 7, 11:00 AM CT · TikTok: Fri, May 7, 11:00 AM CT · Facebook: Fri, May 7, 11:00 AM CT · X: Fri, May 7, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.8, post 9.9, question 9.9, alt text source line 9.4 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 6.5, before the bag got its strap (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Night_Shift_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.8, post 9.9, question 9.9, alt text source line 9.4 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Night_Shift_NDCH_9x16.mp4
 
 Covers: `assets/covers/NIGHT_SHIFT_cover_vertical.jpg`
 
@@ -9699,7 +9699,7 @@ Blue line engraving. A streetlamp dies as a woman reaches it at the end of her s
 
 Status: draft · YouTube: Fri, May 14, 11:00 AM CT · Instagram: Fri, May 14, 11:00 AM CT · TikTok: Fri, May 14, 11:00 AM CT · Facebook: Fri, May 14, 11:00 AM CT · X: Fri, May 14, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 8.7 (its louder option was not used), post 9.8, question 9.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28, overall 5.5, before the street view was recomposed (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Negative_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 8.7 (its louder option was not used), post 9.8, question 9.7. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 6 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Negative_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_NEGATIVE_cover_vertical.jpg`
 

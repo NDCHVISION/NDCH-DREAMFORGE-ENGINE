@@ -2,7 +2,7 @@
   "slug": "ART_2027",
   "goal": "Ten coded films and three stills for March to May 2027, delivered as drafts for the owner",
   "phase": "edit",
-  "updated": "2026-12-29T09:00:00.000Z",
+  "updated": "2026-12-30T03:15:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -22,8 +22,12 @@
       "proof": "docs/LESSONS_ART_2027.md"
     },
     {
-      "fact": "Gemini Neon watched every film and still on 2026-12-28 and 29; scores run from 4 to 7",
+      "fact": "Gemini Neon watched the final cut of every film and still by 2026-12-29; final marks run from 4.5 to 6.5 (house target 9)",
       "proof": "art/REVIEW_2027.md, art/stills-2027/QA.md"
+    },
+    {
+      "fact": "The two corrected alt texts (OVERBURDEN 9, HIGH WATER 8.5) went through Astra 6.3 on 2026-12-29 and its smoother versions are used",
+      "proof": "posts/artifacts/036_HIGH_WATER.json, 038_OVERBURDEN.json"
     }
   ],
   "rejected": [
@@ -49,12 +53,10 @@
     }
   ],
   "next": [
-    "Gemini Neon look at the latest cuts of CLEARANCE, THE MARGIN, OVERBURDEN, THE TAKE, NIGHT SHIFT and THE NEGATIVE",
-    "Astra 6.3 on the two corrected alt texts (OVERBURDEN, HIGH WATER)",
     "Owner approves or rejects each piece; only then schedule"
   ],
   "unverified": [
-    "The six films above have changes no reviewer has seen",
+    "SECOND HAND: the water sound was made drier after its last look",
     "No person has listened to the mixes"
   ],
   "actions": []
