@@ -1,0 +1,34 @@
+{
+  "about": "Side-by-side comparisons by AI reviewers, run both ways round (DIRECTION.md rule 45). Read it with: npm run review:compare",
+  "retest_when": "Gemini or Astra changes version, and at least once a quarter",
+  "tests": [
+    {
+      "id": "2026-12-30 THE MARGIN, Gemini 4 Neon, early wording",
+      "wording": "asked for scores and a winner; no question about sound or frame rate, a tie not offered",
+      "verdict": "tie",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 7.9, "secondScore": 8.3 },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.2, "secondScore": 7.5 }
+      ]
+    },
+    {
+      "id": "2026-12-30 THE MARGIN, Gemini 4 Neon, standard wording",
+      "wording": "COMPARE_PROMPT in lib/review-compare.ts, with the film's own parts named",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 7.5, "secondScore": 6.5, "note": "sampled 2 fps, sound processed" },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 6.5, "secondScore": 7.5, "note": "sampled 2 fps, sound processed" }
+      ]
+    },
+    {
+      "id": "2026-12-30 THE MARGIN, ChatGPT Astra 6.3 (Medium), standard wording",
+      "wording": "COMPARE_PROMPT in lib/review-compare.ts, with the film's own parts named",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.8, "secondScore": 8.2, "note": "sampled 2 fps, sound processed, 2m 06s" },
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 8.3, "secondScore": 7.9, "note": "sampled 1 fps with 2 to 10 fps checks, sound processed, 2m 32s" },
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.2, "secondScore": 7.9, "note": "sampled 1 fps with 8 fps checks, sound processed, 2m 44s" }
+      ]
+    }
+  ]
+}
