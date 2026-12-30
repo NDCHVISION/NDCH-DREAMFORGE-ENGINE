@@ -2696,7 +2696,7 @@ A boot strikes shallow water in the dark and a ring of gold light runs out from 
 
 Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
-Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
+Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Astra 6.3, 2026-12-29: YouTube title 9.2, TikTok 9.3, first comment 9.8 (kept); Facebook 9.6; YouTube description 9.5, Instagram 9.4, X 9.5, LinkedIn 9.5 (its revised lines, used here).
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 
@@ -2719,11 +2719,11 @@ Why: The warship Vasa went down minutes into her first voyage in 1628, and Stock
 ```text
 Don't name it yet. The story isn't done.
 
-A farmer's only horse bolted. The village said bad luck. He said maybe.
+A farmer's only horse bolted. The village called it bad luck. He said maybe.
 
-Then the horse came back with a stallion. Then the stallion broke his son's leg. Then war came for every son who could walk.
+The horse came back with a stallion. The stallion broke his son's leg. Then war came for every son who could walk.
 
-You keep passing sentence in the middle of the trial.
+You keep calling it bad luck before the story ends.
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2745,11 +2745,11 @@ What bad luck saved you?
 
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
-Send this to someone standing in the middle of a loss. 💪
+Send this to someone going through a loss. 💪
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2793,7 +2793,7 @@ MAYBE · NDCH 037
 ```text
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
@@ -2821,7 +2821,7 @@ What bad luck saved you?
 
 Don't name it yet. The story isn't done.
 
-The lost client, the failed launch, the role that went to someone else. Each one gets a verdict the same afternoon, and the next ten decisions get made from that verdict. Record what happened. Hold the label until you have seen what it leads to.
+The lost client, the failed launch, the role that went to someone else. You call it a failure that same afternoon. Then you make your next decisions as if that verdict were final. Record what happened. Wait to see where it leads before you decide what it meant.
 
 #NDCH #Leadership #DecisionMaking
 ```
@@ -2833,7 +2833,7 @@ The lost client, the failed launch, the role that went to someone else. Each one
 ```text
 037 | MAYBE
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
