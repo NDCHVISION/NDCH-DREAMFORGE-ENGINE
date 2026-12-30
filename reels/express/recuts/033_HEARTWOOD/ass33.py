@@ -11,12 +11,13 @@ assert i==len(w),(i,len(w))
 out=open('/home/claude/hub/reels/express/recuts/034_ANECHOIC/c34.ass').read().split('Dialogue:')[0]
 print(out[-60:])
 for k,(s,a,b) in enumerate(R):
-    a=max(.03,a-.05);e=min(b+.30,34.42)
+    a=max(.03,a-.05);e=min(b+.30,35.22)
     if k+1<len(R):e=min(e,R[k+1][1]-.05)
     y=r'{\pos(360,1022)}'
     c=s;o=True
     while '*' in c:c=c.replace('*',r'{\1c&H6AC4E9&}' if o else r'{\1c&HEBF2F5&}',1);o=not o
-    p=s.replace('*','');f=r'\fad(60,60)' if k else r'\fad(0,60)'
+    p=s.replace('*','');f=r'\fad(0,0)' if s in('It isn\'t *proof.*','It\'s *volume.*','You are *not* an echo.','Stay *rooted.*') else (r'\fad(60,60)' if k else r'\fad(0,60)')
+    if s.startswith('It *grows'):e=27.95
     out+=f"Dialogue: 0,{ts(a)},{ts(e)},Reel,,0,0,0,,{y}{{{f}\\blur14\\bord10\\1a&HFF&\\3c&H000000&\\3a&H40&\\shad0}}{p}\nDialogue: 1,{ts(a)},{ts(e)},Reel,,0,0,0,,{y}{{{f}\\blur1.5}}{c}\n";print(f'{a:6.2f} {e:6.2f} {p}')
-out+=f"Dialogue: 1,{ts(32.62)},{ts(34.5)},Reel,,0,0,0,,{{\\pos(360,300)\\fad(350,120)\\fs62\\fsp14\\blur1.5}}HEARTWOOD\n"
+out+=f"Dialogue: 1,{ts(28.74)},{ts(30.08)},Reel,,0,0,0,,{{\\pos(360,980)\\fad(260,60)\\fs74\\fsp14\\blur1.5}}HEARTWOOD\n"
 open('c33.ass','w').write(out.replace('Garamond,72,','Garamond,86,'))

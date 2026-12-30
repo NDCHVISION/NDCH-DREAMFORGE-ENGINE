@@ -90,7 +90,7 @@ def s_face(t):u=t-13.72;return light(cam(clip(1,.9+.8*u),1.10+.06*u,500,800),np.
 def s_match(t):
     f=wat(t,[MATCH],.9);return cam(f,1.5+.5*(t-14.86),540,900+(-0),0)
 def s_rings(t):
-    u=t-15.2;f=cam(R3,1.10+.07*u+.12*np.exp(-u/.09),RCX,RCY,-2*u*.5);return light(rain(f,t,.35),vig*(1.18+.5*np.exp(-u/.12)))
+    u=t-15.2;f=cam(R3,1.10+.07*u+.24*np.exp(-u/.075),RCX+9*np.exp(-u/.10)*np.sin(u*95),RCY+11*np.exp(-u/.10)*np.cos(u*80),-2*u*.5);return light(rain(f,t,.35),vig*(1.18+.5*np.exp(-u/.12)))
 def s_deep(t):
     u=t-17.3;f=ember(R3,t);return light(cam(f,1.25+.30*u+.055*u*u,RCX,RCY,-2.1-3.4*u*.6),vig*(1.05-.10*u/3.2))
 def s_walk(t):
@@ -100,9 +100,10 @@ def lapse(t):   # years going past: slow swings of low sun, never a flash
 def s_rail(t):
     u=t-23.25;v=e(u/2.95);f=cam(G0,1.34+.05*u,330+420*v,900+20*v);return light(rain(f,t,.8),vig*1.42)
 def s_grow(t):
-    u=t-26.2;p=float(np.clip((t-26.22)/2.42,0,1));p=.62*p+.38*p*p*(3-2*p);f=grow.grow(p);z=1.4875+.36*e(u/2.7);sh=1.6*np.sin(np.pi*p);f=cam(f,z,746+sh*np.sin(t*47)-22*e(u/3),920+sh*np.sin(t*39+1))
+    u=t-26.2;p=float(np.clip((t-26.22)/2.42,0,1));p=.62*p+.38*p*p*(3-2*p);f=grow.grow(p);z=1.4875+.36*e(u/2.7)+.035*max(0,u-2.0);sh=1.6*np.sin(np.pi*p);f=cam(f,z,746+sh*np.sin(t*47)-22*e(u/3),920+sh*np.sin(t*39+1))
     b=e((t-28.0)/1.1);m=vig*1.42*lapse(t)*(1+b*.38*np.exp(-(((gx-120)/110)**2+((gy-235)/120)**2)));return light(rain(f,t,.8*(1-.3*b)),m)
 def s_oak(t):
+    t-=.8
     u=t-29.3;z=1.22-.17*e(u/4.0);cx,cy=470,1010
     f=clip(5,.05+.5*min(u,5.2));k=0
     f=cam(f,1.0,540,960,0,0);pass
@@ -110,13 +111,13 @@ def s_oak(t):
     return f
 FEET=(330,1762)
 G0=grow.grow(0)
-SH=[(0,s_eye0),(1.42,s_hit1),(2.58,s_hit2),(2.95,s_eye1),(3.24,s_hit3),(3.72,s_pile),(6.82,s_eye2),(8.9,s_last),(10.1,s_sink),(12.38,s_src),(13.72,s_face),(14.86,s_match),(15.2,s_rings),(17.3,s_deep),(20.5,s_walk),(23.25,s_rail),(26.2,s_grow),(29.3,s_oak)]
+SH=[(0,s_eye0),(1.42,s_hit1),(2.58,s_hit2),(2.95,s_eye1),(3.24,s_hit3),(3.72,s_pile),(6.82,s_eye2),(8.9,s_last),(10.1,s_sink),(12.38,s_src),(13.72,s_face),(14.86,s_match),(15.2,s_rings),(17.3,s_deep),(20.5,s_walk),(23.25,s_rail),(26.2,s_grow),(30.1,s_oak)]
 GR=[np.clip(rng.normal(0,3.0,(H//2,W//2)),-12,12) for _ in range(6)];GP=[cv2.resize(np.clip(g,0,12).astype(np.uint8),(W,H)) for g in GR];GN=[cv2.resize(np.clip(-g,0,12).astype(np.uint8),(W,H)) for g in GR]
 scr=1-.56*np.exp(-((gy-383)/44)**4)*np.exp(-((gx-135)/125)**6);SC=np.clip(cv2.resize((scr*(.93+.07*vig)).astype(np.float32),(W,H))*255,0,255).astype(np.uint8);SC=cv2.merge([SC]*3)
 def frame(t,n):
     i=max(k for k,s in enumerate(SH) if t>=s[0]-1e-6);f=SH[i][1](t)
-    if 15.2-1e-6<=t<15.2+5/30:   # five-frame snap, ripple to wood
-        k=(t-15.2)*30/5;o=s_match(t);f=cv2.addWeighted(f,.35+.65*k,o,.65*(1-k),0)
+    if 15.2-1e-6<=t<15.2+3/30:   # five-frame snap, ripple to wood
+        k=(t-15.2)*30/3;o=s_match(t);f=cv2.addWeighted(f,.35+.65*k,o,.65*(1-k),0)
     f=cv2.multiply(f,SC,scale=1/255);j=n%6;return cv2.subtract(cv2.add(f,cv2.merge([GP[j]]*3)),cv2.merge([GN[j]]*3))
 if __name__=='__main__':
     a=[float(x) for x in sys.argv[1:]]
