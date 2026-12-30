@@ -12,6 +12,6 @@ def sp(y,s,f,c,tr):
     w=sum(d.textlength(k,font=f)+tr for k in s)-tr; x_=540-w/2
     for k in s: d.text((x_,y),k,font=f,fill=c,anchor='lm'); x_+=d.textlength(k,font=f)+tr
 sp(y+34,'ROBERT SMALLS, 1862',F('Bebas',64),CR,7)
-em=Image.open('fonts/emblem.png').convert('RGBA'); em=em.crop(em.getbbox()); em=em.resize((int(em.width*104/em.height),104),Image.LANCZOS); im.alpha_composite(em,(540-em.width//2,1540))
+em=Image.open('fonts/emblem.png').convert('RGBA'); em=em.crop(em.getbbox()); em=em.resize((int(em.width*104/em.height),104),Image.LANCZOS); im.alpha_composite(em,(540-em.width//2,1392))
 for out,line in(('cover_vertical.jpg','@TRUECRIMESBYAMMA  ×  @NDCHVISION'),('cover_vertical_solo.jpg','@NDCHVISION')):   # solo: used unless she agrees to the credit
-    base=im.copy(); d=ImageDraw.Draw(base); sp(1716,line,F('Bebas',46),CR,2); base.convert('RGB').save(out,quality=94); print(out,base.size)
+    base=im.copy(); d=ImageDraw.Draw(base); sp(1822,line,F('Bebas',46),CR,2); base.convert('RGB').save(out,quality=94); print(out,base.size)

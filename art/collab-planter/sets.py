@@ -165,7 +165,7 @@ def clipper(c):
     ad(tube('bow',[(21,0,4.4),(32.5,0,8.2)],.24,sp,c)); [ad(tube('st',[(32.3,0,8.1),(12.4,0,z)],.03,ir,c,res=1)) for z in(17,24,32)]; ad(tube('st',[(12.4,0,17),(0,0,5)],.03,ir,c,res=1)); ad(tube('st',[(-.6,0,33),(12.3,0,6)],.03,ir,c,res=1)); return S
 # ---------------------------------------------------------------- the house in Beaufort: white columns, a door
 def house(c):
-    w=tex('hs_w','white_planks_clean',2.0,tint=(.92,.89,.82,1),sat=.5,val=1.05,nstr=1.8,big=.6); t=tex('hs_t','painted_plaster_wall',1.6,tint=(.98,.95,.87,1),sat=.3,val=1.1,nstr=1.2,big=.8); br=tex('hs_b','red_brick_03',2.2,tint=(.85,.72,.62,1)); fl=tex('hs_f','wood_planks_grey',1.8,tint=(.8,.74,.66,1)); sh=paint('hs_s',(.012,.035,.028),.5,.15,2.); gl=N('hs_g'); gl.b.inputs['Base Color'].default_value=(.02,.025,.03,1); gl.b.inputs['Roughness'].default_value=.05
+    w=tex('hs_w','white_planks_clean',2.0,tint=(.92,.89,.82,1),sat=.5,val=1.05,nstr=1.8,big=.6); t=tex('hs_t','painted_plaster_wall',1.6,tint=(.98,.95,.87,1),sat=.3,val=1.1,nstr=1.2,big=.8); br=tex('hs_b','red_brick_03',2.2,tint=(.85,.72,.62,1)); fl=tex('hs_f','wood_planks_grey',1.8,tint=(.8,.74,.66,1)); grime(w,(.7,3.2),.62); grime(t,(.8,3.6),.70); sh=paint('hs_s',(.012,.035,.028),.5,.15,2.); gl=N('hs_g'); gl.b.inputs['Base Color'].default_value=(.02,.025,.03,1); gl.b.inputs['Roughness'].default_value=.05
     zf=1.7; box('base',(15,1,zf),(0,3.2,zf/2),br,c); box('body',(15,8,8.),(0,7.,zf+4.),w,c); box('por',(15.4,3.2,.18),(0,1.8,zf-.05),fl,c); box('por2',(15.4,3.2,.20),(0,1.8,zf+3.95),t,c); box('porr',(15.8,3.8,.5),(0,1.7,zf+8.05),t,c); box('corn',(16.1,4.1,.14),(0,1.7,zf+8.36),t,c); 
     V=[(-8,-.2,zf+8.4),(8,-.2,zf+8.4),(8,11.5,zf+8.4),(-8,11.5,zf+8.4),(-4,5.6,zf+11),(4,5.6,zf+11)]; me('rf',V,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4)],flat('rs',(.05,.05,.055),.7),False,c)
     for x in(-6.9,-4.3,-1.72,1.72,4.3,6.9):
@@ -248,9 +248,9 @@ def sentry(c,loc,face,light=60):
     H=rig.pose.bones[P+'Head']; off=H.bone.matrix_local.inverted()@Matrix.Translation((0,cy-.004,top-.040))@Matrix.Rotation(.10,4,'X')@Matrix.Scale(.92,4); lt=r['lantern']; l=[o for o in lt.children if o.type=='LIGHT'][0]; rig.location=loc; rig.rotation_euler=(0,0,face); z=rig.pose.bones[P+'LeftArm'].head.z; y=rig.pose.bones[P+'LeftArm'].head.y
     CP.ik(rig,'Left',(.27,y-.03,z-.55),(.45,y+.2,z-.3)); KP.fingers(rig,'Left',.45)
     def f(t,up):
-        k=up; w=(-.30-.27*k,y-.13-.13*k,z-.53+.57*k); CP.ik(rig,'Right',w,(-.55-.1*k,y+.10,z-.28-.25*k)); CP.aim(rig,P+'RightHand',(-.12-.62*k,-.45,-.85+.55*k)); KP.fingers(rig,'Right',1.25)
+        k=up; k=k+.05*math.sin(min(1,max(0,(up-.6)/.4))*pi); b0=rig.pose.bones[P+'Spine1']; b0.rotation_mode='QUATERNION'; from mathutils import Quaternion as Q_; b0.rotation_quaternion=Q_((0,0,1),-.075*up+.012*math.sin(t*1.1))@Q_((0,1,0),.10*up); vl.update(); w=(-.30-.27*k,y-.13-.13*k,z-.53+.57*k); CP.ik(rig,'Right',w,(-.55-.1*k,y+.10,z-.28-.25*k)); CP.aim(rig,P+'RightHand',(-.12-.62*k,-.45,-.85+.55*k)); KP.fingers(rig,'Right',1.25)
         b=rig.pose.bones; b[P+'Head'].rotation_mode='QUATERNION'; from mathutils import Quaternion; b[P+'Head'].rotation_quaternion=Quaternion((0,1,0),.10*math.sin(t*.7)); vl.update(); kp.matrix_world=rig.matrix_world@H.matrix@off
-        hd=b[P+'RightHandMiddle1']; p=rig.matrix_world@((hd.head+hd.tail)/2); lt.scale=(1.25,)*3; R=Matrix.Rotation(.10*math.sin(t*2.6),4,'X')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y'); lt.matrix_world=Matrix.Translation(p+Vector((0,0,-.012)))@R@Matrix.Translation((0,0,-.287*1.25))@Matrix.Scale(1.25,4); l.data.energy=light*(1+.07*math.sin(t*9.1)+.05*math.sin(t*15.7))
+        hd=b[P+'RightHandMiddle1']; p=rig.matrix_world@((hd.head+hd.tail)/2); lt.scale=(1.25,)*3; sw=.32*math.sin(up*pi*1.0)+.10*math.sin(t*4.2)*(.4+up); R=Matrix.Rotation(.10*math.sin(t*2.6)+sw*.5,4,'X')@Matrix.Rotation(sw,4,'Y')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y'); lt.matrix_world=Matrix.Translation(p+Vector((0,0,-.012)))@R@Matrix.Translation((0,0,-.287*1.25))@Matrix.Scale(1.25,4); l.data.energy=light*(1+.07*math.sin(t*9.1)+.05*math.sin(t*15.7))
     return f
 # ---------------------------------------------------------------- more people, always as shapes against the light
 def person(c,tag,scale=.95,head=1.,wrap=True,dress=True):
@@ -289,8 +289,12 @@ def person(c,tag,scale=.95,head=1.,wrap=True,dress=True):
 def arm(p,s,w,e,hand=(0,-.1,-1),curl=.35): CP.ik(p['rig'],s,w,e); CP.aim(p['rig'],p['P']+s+'Hand',hand); p['KP'].fingers(p['rig'],s,curl)
 def down(p,s): k=1 if s=='Left' else -1; arm(p,s,(k*.25,p['y']-.03,p['z']-.55),(k*.42,p['y']+.2,p['z']-.3),(k*.05,-.1,-1))
 # ---------------------------------------------------------------- the dome in Washington, simplified, all turned and arrayed
+def grime(k,sc,amt):
+    """rain streaks and soot: noise stretched down the wall, multiplied into the paint"""
+    tc=k.a('ShaderNodeTexCoord'); mp=k.a('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(sc[1],sc[1],sc[0]*.25); g=k.a('ShaderNodeNewGeometry'); k.c(g.outputs['Position'],mp.inputs[0]); z=k.a('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=1.; z.inputs['Detail'].default_value=9; z.inputs['Roughness'].default_value=.68; k.c(mp.outputs[0],z.inputs[0])
+    z2=k.a('ShaderNodeTexNoise'); z2.inputs['Scale'].default_value=sc[0]*1.3; z2.inputs['Detail'].default_value=6; k.c(g.outputs['Position'],z2.inputs[0]); f=k.math('MULTIPLY',k.rng(z.outputs[0],.47,.66),k.rng(z2.outputs[0],.38,.60)); l=k.b.inputs['Base Color'].links[0].from_socket; k.c(k.mix(k.math('MULTIPLY',f,amt),l,(.13,.095,.065,1)),k.b.inputs['Base Color'])
 def capitol(c):
-    w=tex('cw','painted_plaster_wall',4.,tint=(1,.98,.93,1),sat=.15,val=1.35,big=.05); d=flat('cd',(.010,.012,.016),.35); G=[]
+    w=tex('cw','painted_plaster_wall',4.,tint=(1,.96,.88,1),sat=.25,val=1.12,big=.05,nstr=1.8); grime(w,(.20,.9),.80); d=flat('cd',(.010,.012,.016),.35); G=[]
     def L(pr,seg=144): o=lathe('cap',pr,seg,w,c,ang=25); return o
     L([(24,0),(24,2),(23,2.2),(23,7.),(24,7.4),(24,8.4),(20.6,8.4),(20.6,9.2)]); L([(17.2,9.2),(17.2,17.6),(20.9,17.6),(21.3,18.2),(21.3,19.2),(20.9,19.6),(18.0,19.6)])
     for i in range(36):

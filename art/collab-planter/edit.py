@@ -11,7 +11,7 @@ class Parts:
     def get(s,shot,f):
         a=J['R'][shot][0]
         if shot not in s.c:
-            if len(s.c)>3: s.c.pop(next(iter(s.c)))
+            if len(s.c)>1: s.c.pop(next(iter(s.c)))
             fr={}
             for p in sorted(glob.glob(f'{s.src}/part_{shot}_*.mp4')):
                 n0=int(re.search(r'_(-?\d+)\.mp4$',p).group(1)); w,h=map(int,subprocess.run(['ffprobe','-v','error','-select_streams','v','-show_entries','stream=width,height','-of','csv=p=0',p],capture_output=True,text=True).stdout.strip().split(',')[:2])
@@ -24,8 +24,13 @@ class Parts:
         return fr[min(fr,key=lambda q:abs(q-f))]
 PT=Parts()
 FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'don':.50,'kin':.57,'below':.52,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
+PULL=26; LAND=15          # frames of pull-back; the wide frame it lands on
+HATW=(0.,0.,1.)
 def pic(f):
-    c=next((c for c in CUT if c['f0']<=f<c['f1']),CUT[-1]); return PT.get(c['shot'],f-c['f0']+c['off']),c
+    c=next((c for c in CUT if c['f0']<=f<c['f1']),CUT[-1])
+    if c['id']=='free' and NF-f<=PULL:      # the pull-back: the hat on the wall falls away to the size and place of the hat on his head
+        a=c['f1']-c['f0']-PULL; q=min(1,(PULL-(NF-f))/(PULL-7)); q=q*q*(3-2*q); return PT.get('free',round(a+(LAND-a)*q)),c
+    return PT.get(c['shot'],f-c['f0']+c['off']),c
 # ------------------------------------------------ the box: (cx,cy,w,h) through time
 FULL=(540,960,1080,1920); B1=(540,742,900,1030); B2=(540,752,948,1130); B3=(540,770,996,1230); B4=(540,790,1040,1330)
 KEY=[(0,FULL),(SL,B1),(at('wharf'),B2),(at('kin'),B3),(at('fort'),B4),(AR,FULL)]
@@ -61,7 +66,7 @@ def wrap(ws):
     best=min(range(1,len(ws)),key=lambda i:abs(sum(len(w)+1 for w in ws[:i])-sum(len(w)+1 for w in ws[i:]))+(6 if i==len(ws)-1 and len(ws)>2 else 0)+(40 if ws[i-1]=='Robert' else 0)); return [ws[:best],ws[best:]]
 HL={'himself','sixteen','fifteen','price','eight','hundred','one','every','hat','sink','sumter','signal','right','free','congress','nobody','enslaved'}
 HLL={'01b':['himself.'],'02b':['fifteen.'],'03b':['Eight','hundred','dollars.'],'03c':['one','hundred.'],'04c':['hat.'],'05d':['hat.'],'06b':['Sixteen'],'06c':['sink'],'07a':['Sumter.'],'07b':['One'],'08c':['signal.'],'09b':['All','right.'],'10b':['free.'],'11a':['house'],'11b':['Congress.'],'12b':['Nobody']}
-SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07a':[1,2],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
+SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[4,3],'07a':[1,2],'07b':[3,5],'08a':[2,3],'08b':[2,2],'10a':[5,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,3,3],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
 DISP={'05a':'May 13th, 1862.'}
 CU=[]
 def K(w): return re.sub(r"[^a-z0-9']",'',w.lower())
@@ -124,19 +129,22 @@ def clock(t):
 T_END=S['12b']['t1']+.55
 W0=lambda n,k=0:S[n]['words'][k][1]-.06
 PUNCH={'coins':[(W0('02a',5),1.38,.50,.30),(W0('02b'),1.55,.50,.80)],'tray':[(W0('03b'),1.62,.60,.62),(W0('03c'),1.70,.24,.34)],
- 'wharf':[(W0('05b'),1.75,.06,.50)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.30,.42,.50)],'low':[(W0('08b'),1.42,.50,.46)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
+ 'wharf':[(W0('05b'),2.2,.10,.80),(W0('05b',3),2.05,.02,.47)],'dawn':[(W0('10a',7),1.60,.30,.42)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.85,.78,.50)],'low':[(W0('08b',2),1.42,.50,.46)],'kin':[(0,1.36,.30,.62)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
  'whistle':[(W0('04d',3),1.35,.55,.30)],'free':[(W0('12b',3),1.28,.46,.42)]}
-SPILL=.30; SWAY={'free':0,'h1':0}
+MATCH=(1.10,-54.,-96.); SPILL=.30; SWAY={'free':0,'h1':0}
 def punch(x,c,t):
     """word-timed punch-ins, over a camera that never stops: a slow push plus a small hand-held sway in every shot"""
     P=[p for p in PUNCH.get(c['id'],[]) if t>=p[0]]; z,ax,ay=(P[-1][1:] if P else (1.,.5,.5)); t0=P[-1][0] if P else c['f0']/24; u=t-t0
     if c['id']=='h1': return x
     z*=1.03+{'wide':.075,'house':.05,'dome':.05}.get(c['id'],.035)*u+.10*math.exp(-u*9); i=CUT.index(c); q=.55*SWAY.get(c['id'],1); X=(W*(1-z))*ax+q*13*math.sin(t*1.9+i)+q*5*math.sin(t*4.3+2*i); Y=(H*(1-z))*ay+q*11*math.sin(t*1.5+2.1*i)
+    e=NF-t*24
+    if c['id']=='free' and e<=PULL:
+        k=SM((PULL-e)/(PULL-7)); z1,x1,y1=MATCH; z,X,Y=z+(z1-z)*k,X+(x1-X)*k,Y+(y1-Y)*k
     X=min(0,max(W*(1-z),X)); Y=min(0,max(H*(1-z),Y)); return cv2.warpAffine(x,np.float32([[z,0,X],[0,z,Y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
 def zoom(x,z,ay=.5):
     if z<1.0005: return x
     M=np.float32([[z,0,W/2*(1-z)],[0,z,H*ay*(1-z)]]); return cv2.warpAffine(x,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-Z0=1.20
+Z0=1.32
 def cam(x,c,t):
     """rule 35: the film opens on a move (close on the hat, pulled back hard), and the last hold keeps drifting in"""
     if t<at('h2'): return zoom(x,1+(Z0-1)*math.exp(-t*2.6),.62)
@@ -149,13 +157,13 @@ def frame(f,capt=True):
     x=vhs(x,d,f).astype(np.float32); boxed=SL+.05<t<AR
     # loop: the hat in the sun gives way to the hat in the dark
     e=NF-f
-    if e<=12: q=zoom(PT.get('h1',-e),Z0,.62).astype(np.float32); a=SM(1-e/13); x=x*(1-a)+q*a
-    if t<at('h2')-.02 or e<=12:
-        a=1. if e>12 else SM(1-e/13); a*=1 if e<=12 else SM((at('h2')-.02-t)/.18); comp(x,*LN,0,a); comp(x,*LH,0,a)
+    if e<=6: q=zoom(PT.get('h1',-e),Z0,.62).astype(np.float32); a=SM(1-e/7); x=x*(1-a)+q*a
+    if t<at('h2')-.02 or e<=6:
+        a=1. if e>6 else SM(1-e/7); a*=1 if e<=6 else SM((at('h2')-.02-t)/.18); comp(x,*LN,0,a); comp(x,*LH,0,a)
     if t<AR+.3:
         a=.92*(1-SM((t-AR)/.3)); bl=(int(t*1.6)%2==0); comp(x,*osd('PLAY ' if bl else 'PLAY',clock(t)),0,a)
     if boxed: comp(x,*LB,0,1.)
-    if t>=T_END and e>0: a=SM((t-T_END)/.6); x=x*(1-.62*a) if e>12 else x*(1-.62*SM(e/13)); comp(x,*LE,0,a*SM((e-13)/9))
+    if t>=T_END and e>0: a=SM((t-T_END)/.6); x=x*(1-.45*a*SM((e-8)/18)); comp(x,*LE,0,a*SM((e-PULL+4)/8))
     if capt:
         for a,b,ws,n in CU:
             if a-.04<=t<b:

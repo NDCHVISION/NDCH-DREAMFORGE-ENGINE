@@ -31,5 +31,10 @@ Told the owner: nothing is posted and Amma is not messaged without his yes.
 
 - 08:00 UTC: owner cancelled 52696350096 and 52697477535. Complete from the first: h2 coins tray hat. Re-queued below bow hold gold free in a new run (farm.json).
 
+- 10:20 UTC: first full cut passed the release gate (final_v1.mp4 locally). Found and fixed before that: coat chest and hidden hand (captain.square), wharf skyline outline (fog), two holds, opening second.
+- Gemini round 1 (Neon, Roman Banks): 7.7. Fixes in progress: clipped word endings (real, up to .22 s: takes now end where the sound dies), three story gaps, stiff deck figures, clean daylight shots, sheet fold, sentry arm, loop (now a pull-back that lands the wall hat on his hat). Rejected: none; the kepi shape is kept (period correct).
+- New lines, Astra 6.3: A "They'll sink the ship before they surrender." B "He stands like the captain. Arms folded. Hat low. He gives the signal." C "At sunrise, a Union ship. They raise a white bedsheet." (9.5) D "After the war, the owner bought his ship back."
+- Farm run after this push: kin dawn house dome hold low gold tray below don.
+
 ## Next step
-Wake-up set for 09:26 UTC (trig_01VADqtyXVfz68F4pD7M8MWi). Pull parts, view every shot, final cut, gate, Gemini, no-voice version, hub-verify, PR.
+Pull those ten shots, score.py, edit.py film, check.sh, Gemini round 2, no-voice version, hub-verify, PR.

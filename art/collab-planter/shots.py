@@ -146,11 +146,11 @@ class Hold(Sea):
 @shot('dawn',ex=-.25,fog=(.0006,(.40,.25,.15)))
 class Dawn(Sea):
     """the bedsheet climbs the staff, the blockade ahead"""
-    az,el=76,5.5; v=4.4; kind='dawn'; Hs=.36
+    az,el=76,5.5; v=4.4; kind='dawn'; Hs=.36; td=0.
     def ship(s,t): return (s.v*t,0)
     def extra(s):
         s.U=T.clipper(s.c); s.U.location=(66,120,0); s.U.rotation_euler=(0,0,math.radians(196)); s.sh=np.load(E.ROOT+'/sheet.npz')['co']; n=s.sh.shape[1]; q=int(round(n**.5)); F=[(i*q+j,i*q+j+1,(i+1)*q+j+1,(i+1)*q+j) for i in range(q-1) for j in range(q-1)]
-        k=E.tex('sheet','rough_linen',.7,tint=(1,.98,.95,1),sat=.2,val=1.5); k.b.inputs['Subsurface Weight'].default_value=.0; tr=k.a('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value=(.95,.90,.80,1); mx=k.a('ShaderNodeMixShader'); mx.inputs[0].default_value=.42; k.c(k.b.outputs[0],mx.inputs[1]); k.c(tr.outputs[0],mx.inputs[2]); k.c(mx.outputs[0],k.o.inputs[0]); uv=k.a('ShaderNodeAttribute',attribute_name='cr'); b0=k.b.inputs['Normal'].links[0].from_node; b9=k.a('ShaderNodeBump'); b9.inputs['Strength'].default_value=.9; b9.inputs['Distance'].default_value=.035; k.c(uv.outputs['Fac'],b9.inputs['Height']); k.c(b9.outputs[0],b0.inputs['Normal']); dk=k.mix(k.math('MULTIPLY',k.math('SUBTRACT',1.,uv.outputs['Fac']),.22),k.col,(.45,.42,.38,1)); k.c(dk,k.b.inputs['Base Color']); k.c(dk,tr.inputs[0])
+        k=E.tex('sheet','rough_linen',.7,tint=(1,.98,.95,1),sat=.2,val=1.5); k.b.inputs['Subsurface Weight'].default_value=.0; tr=k.a('ShaderNodeBsdfTranslucent'); tr.inputs[0].default_value=(.95,.90,.80,1); mx=k.a('ShaderNodeMixShader'); mx.inputs[0].default_value=.55; k.b.inputs['Emission Color'].default_value=(.95,.72,.50,1); k.b.inputs['Emission Strength'].default_value=.22; k.c(k.b.outputs[0],mx.inputs[1]); k.c(tr.outputs[0],mx.inputs[2]); k.c(mx.outputs[0],k.o.inputs[0]); uv=k.a('ShaderNodeAttribute',attribute_name='cr'); b0=k.b.inputs['Normal'].links[0].from_node; b9=k.a('ShaderNodeBump'); b9.inputs['Strength'].default_value=.9; b9.inputs['Distance'].default_value=.035; k.c(uv.outputs['Fac'],b9.inputs['Height']); k.c(b9.outputs[0],b0.inputs['Normal']); dk=k.mix(k.math('MULTIPLY',k.math('SUBTRACT',1.,uv.outputs['Fac']),.22),k.col,(.45,.42,.38,1)); k.c(dk,k.b.inputs['Base Color']); k.c(dk,tr.inputs[0])
         s.Q=E.me('sheet',s.sh[0],F,k,True,s.c); ca=s.Q.data.attributes.new('cr','FLOAT','POINT'); g=lambda a,n:min(1,abs(((a*n)%1)-.0 if (a*n)%1<.5 else 1-(a*n)%1)*14); ca.data.foreach_set('value',[min(g(i/(q-1),4) if 0<i<q-1 else 0,g(j/(q-1),4) if 0<j<q-1 else 0) for i in range(q) for j in range(q)]); rp=E.flat('tie',(.34,.27,.17),.9); s.T=[]
         for w_ in(0,1):
             e=empty('TIE%d'%w_,s.c,(0,0,0),s.S); s.T.append(e)
@@ -158,8 +158,8 @@ class Dawn(Sea):
             for sx in(-1,1): o=E.tube('te',[(0,-.05,0),(-.07,-.07+.03*sx,-.06),(-.10+.03*sx,-.06+.05*sx,-.22)],.011,rp,s.c,res=2); o.parent=e; s.Q.parent=s.S; ss=s.Q.modifiers.new('s','SUBSURF'); ss.render_levels=1; ss.levels=0; s.hal=E.tube('hal',[(20.33,.05,2.4),(20.33,.05,10.3)],.012,E.flat('hl',(.3,.25,.18),.9),s.c,res=2); s.hal.parent=s.S
         for n in('PHL','FDL'): bpy.data.objects[n].data.energy*=.25
     def cam(s,cam,t,u,x,y):
-        i=min(len(s.sh)-1,int(t*24)); s.Q.data.vertices.foreach_set('co',s.sh[i].astype(np.float32).ravel()); s.Q.data.update(); n_=int(round(s.sh.shape[1]**.5)); s.T[0].location=s.sh[i][0]; s.T[1].location=s.sh[i][(n_-1)*n_]; put(cam,lp((x+17.6,-7.6,3.6),(x+16.2,-9.2,6.0),sm(u)),lp((x+19.3,0,5.0),(x+20.6,0,8.5),sm(u*1.1)),23)
-@shot('house',ex=.05,fog=(.0016,(.42,.30,.20)))
+        tt=(t-s.td+.25)*24*1.35; tt=5+4*math.sin(t*1.7) if tt<5 else tt; i=min(len(s.sh)-2,int(tt)); sq=s.sh[i]+(s.sh[i+1]-s.sh[i])*(tt-int(tt) if tt<len(s.sh)-2 else 0); s.Q.data.vertices.foreach_set('co',sq.astype(np.float32).ravel()); s.Q.data.update(); n_=int(round(s.sh.shape[1]**.5)); s.T[0].location=sq[0]; s.T[1].location=sq[(n_-1)*n_]; put(cam,lp((x+17.6,-7.6,3.6),(x+16.2,-9.2,6.0),sm(u)),lp((x+19.3,0,5.0),(x+20.6,0,8.5),sm(u*1.1)),23)
+@shot('house',ex=-.30,fog=(.0060,(.34,.21,.12)))
 class House:
     def build(s): s.c=W(); K.sky('dawn',-128,13); s.S=T.house(s.c); trees(s.c)
     t0=1.2
@@ -237,6 +237,7 @@ class Don(Wall):
         rel=sm((t-s.tl-.10)/.55); h=Matrix.Translation(m)@Matrix.Rotation(math.radians(9)+tilt*-.8,4,'X'); s.H.matrix_world=p['rig'].matrix_world@h
         g=h@Vector((-.205,-.03,-.006)); w=Vector((g.x-.045,g.y+.03,g.z-.085)); w=w.lerp(Vector((-.25,y-.05,z-.55)),rel); T.arm(p,'Right',w,(-.62,y+.02,z-.30-.1*(1-k)),lp((.30,-.15,.95),(-.05,-.1,-1),rel),1.0*(1-rel)+.35*rel); p['settle']()
         s.l.data.energy=900*(1+.06*math.sin(t*11)+.04*math.sin(t*17)); put(cam,(.55-.10*u,-2.25+.15*u,1.66),(.10,0,1.76),32,-1.2)
+lerp_=lambda a,b,k:a+(b-a)*k
 @shot('kin',ex=2.6,fog=(.0014,(.013,.021,.038)))
 class Kin(Sea):
     """the families at the rail: a woman, a child under her hand, others beside them, the city going away"""
@@ -255,9 +256,15 @@ class Kin(Sea):
     def ship(s,t): return (-8+s.v*t,0)
     def cam(s,cam,t,u,x,y):
         for i,p in enumerate(s.P):
-            b=p['rig'].pose.bones[p['P']+'Spine2']; b.scale=(1+.012*math.sin(t*1.6+i),1,1+.012*math.sin(t*1.6+i)); h=p['rig'].pose.bones[p['P']+'Head']; h.rotation_mode='QUATERNION'; from mathutils import Quaternion as Q; h.rotation_quaternion=Q((0,1,0),(.10,.55-.35*sm((t-.5)/1.2),-.12,.2,-.25)[i]+.05*math.sin(t*.7+i)); p['settle']()
+            from mathutils import Quaternion as Q; B=p['rig'].pose.bones; b=B[p['P']+'Spine2']; q=1+.018*math.sin(t*1.9+i); b.scale=(q,1,q); w_=t*(1.05+.13*i)+1.7*i
+            for n_,k_ in(('Spine1',.030),('Spine2',.022)): e_=B[p['P']+n_]; e_.rotation_mode='QUATERNION'; e_.rotation_quaternion=Q((0,0,1),k_*math.sin(w_)+(.10*sm((t-.7)/1.1) if p['n']=='B' else 0)*.5)@Q((1,0,0),.018*math.sin(w_*.8+1))@Q((0,1,0),.035*math.sin(w_*.6))
+            h=B[p['P']+'Head']; h.rotation_mode='QUATERNION'; h.rotation_quaternion=Q((0,1,0),(lerp_(.10,-.42,sm((t-.9)/1.0)),.55-.75*sm((t-.35)/1.1),lerp_(-.12,.38,sm((t-.2)/1.2)),.2+.4*sm((t-1.2)/1.),lerp_(-.25,.20,sm((t-.6)/1.3)))[i])@Q((1,0,0),(.14*sm((t-1.0)/.9),0,0,0,.10*sm((t-.5)/1.))[i]+.02*math.sin(w_)); p['settle']()
+            if 'sk' not in p:
+                o=next((o for o in bpy.data.objects if o.name.startswith(p['n']+'_skirt')),None); p['sk']=(o,np.array([v.co for v in o.data.vertices])) if o else None
+            if p['sk']:
+                o,v0=p['sk']; q_=np.clip((.98-v0[:,2])/.95,0,1)[:,None]**1.5; an=np.arctan2(v0[:,1],v0[:,0]); d_=np.stack([.050*np.sin(t*2.3+i+an*1.)+.018*np.sin(t*4.7+an*3),.030*np.sin(t*2.0+an*2+i),0*an],1); o.data.vertices.foreach_set('co',(v0+q_*(d_+np.array([-.045,0,0]))).astype(np.float32).ravel()); o.data.update()
         M=Matrix.Translation(s.S.location)@s.S.rotation_euler.to_matrix().to_4x4(); put(cam,M@Vector((13.3+.35*u,-3.4,2.75)),M@Vector((13.65+.12*u,1.4,2.55)),34)
-@shot('dome',ex=-.05,fog=(.0009,(.42,.30,.20)))
+@shot('dome',ex=-.45,fog=(.0022,(.36,.22,.13)))
 class Dome:
     """Washington: the dome, low sun, he goes there five times"""
     def build(s): s.c=W(); K.sky('dawn',-152,10); T.capitol(s.c)
