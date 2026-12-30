@@ -46,6 +46,19 @@ Output: `reviews/<SLUG>/round-<N>.json` (file SHA-256, model, cost, every findin
 6. **Stop at PASS or after round 3.** At the cap, stop: hand the owner the render, its score, the open findings, the triage and what would make it a 9, and let them decide. Two models agreeing with each other can loop forever or sand off bold choices; `--force` is only for when the owner asks for another round.
 7. **Lessons go into the hub.** A finding that recurs across renders becomes a rule in the right file (DIRECTION.md, CIRCUIT_QUALITY.md, hook-lab), the same way past lessons were hard-coded.
 
+## When Gemini fails
+
+Owner's rule, Dec 29, 2026: it usually works for him, so he runs it. This covers renders and plan reviews.
+
+1. **Two tries, then stop.** A failure is an error message, an empty reply, or no answer after 5 minutes. Make the second try in a fresh chat, in a new tab, with one prompt under about 4,600 characters. A low score or a refusal is an answer, not a failure.
+2. **Hand it to the owner the same day**, in one message:
+   - the exact file to attach, by name, and where it is on his computer (send it in the chat too if it isn't there);
+   - the finished prompt in a copy box, with "What makes it a 9?" already in it;
+   - the profile to use: Roman Banks, Neon model (gemini.google.com/u/1/app);
+   - what to send back: Gemini's whole answer, pasted into the same chat.
+3. **Log it** in the run record: the failed tries, and "waiting on the owner's Gemini run". The piece stays unreviewed and private until the answer is in.
+4. **When he pastes the answer**, save it as that round's report in `reviews/<SLUG>/`, marked "run by the owner", and carry on at step 3 of the loop (triage). It counts as a normal round; failed tries do not.
+
 ## Cost
 
 About $0.10 to $0.30 per round for a 50 s reel at 4 fps (gemini-4-neon: $3 per 1M input tokens, $15 per 1M output and thinking tokens), more for long-form. Each report records the exact cost; put the total in the PR.

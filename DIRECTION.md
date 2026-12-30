@@ -177,6 +177,13 @@ overrides it), re-renders and re-reviews. The loop stops at PASS or after 3 roun
 render with any open findings. Commit `reviews/<SLUG>/round-<N>.json` and `.md` with the render's PR.
 Gemini never overrides a hub rule, the concept or the owner's approval.
 
+**If Gemini fails for the agent, the owner runs it** (owner, Dec 29, 2026: "if gemini fails with you let me run it, cause
+usually it works"). Two failed tries (an error, a hang over 5 minutes, or an empty reply; the second in a fresh chat) and
+the agent stops trying and hands it over the same day. Never keep retrying for days, skip the review, or call it passed.
+The handoff has everything in one message: the exact file and where it is, the finished prompt in a copy box, and where
+to paste Gemini's answer. A low score or a refusal is an answer, not a failure. The same goes for plan
+reviews (rule 42). Steps: `.claude/skills/gemini-review/SKILL.md`, "When Gemini fails".
+
 ## Rule 37: the release gate (what the Gemini trial found, made permanent)
 
 Owner asked 2026-12-13, after the Gemini review trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md) flagged the
