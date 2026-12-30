@@ -50,6 +50,7 @@ preview, and each render's PR says how they were met.
 | M14 | **Whatever he carries stays outside his clothes, and its light never pops.** Test the lantern (or any prop) against the coat on **every frame** of every carry shot, stairs included: no overlap, gap over 0. Its light on him may ramp but not jump between frames. 002, Dec 28: the lantern went into the coat in the path walk and on the stair, and the warm light on the coat snapped off for a second. |
 | M15 | **Cloth and body carry weight when he walks.** The coat hem lags the hips and settles after he stops; shoulders turn against hips; arms swing. Pinned boots (M9) fix the feet only. 002, Dec 28: feet were right and the stride still read as mechanical in two of four clips. |
 | M16 | **A moving hull marks the water.** Bow wave, spray in heavy sea and a trailing wake, scaled to its speed; it also pitches with weight. M11 makes it ride the waves; without foam it still reads as a miniature. |
+| M17 | **While he stands, his hips stay between his boots.** Idle clips drift sideways; pinned boots (M9, M10) do not stop the body leaning out past them. Measure hips against both boots on every standing frame (`balance.py`, 001 Blender folder), then view the last second at full size. 001, Dec 29: every foot number read 0.0 mm while his hips ran 5 cm past the right boot, and the coat's open side showed. |
 
 ## L. Look
 

@@ -15,7 +15,7 @@ def tex(n,r='2k'):
     f=J('https://api.polyhaven.com/files/'+n)
     for k in f:
         if k.lower() in('diffuse','rough','nor_gl','displacement','ao','arm') and r in f[k]:
-            x=f[k][r].get('jpg') or f[k][r].get('png'); 
+            x=f[k][r].get('jpg') or f[k][r].get('png');
             if x: dl(x['url'],f'a/t/{n}/{k.lower()}.'+x['url'].split('.')[-1])
     return n
 def hdri(n,r='4k'):
