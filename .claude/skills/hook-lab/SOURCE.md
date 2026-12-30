@@ -41,3 +41,11 @@ The six source SKILL.md files and `mine_hooks.py` were read in full: prompts and
 - Source: an Instagram reel the owner shared on 2026-12-15 (@hilzuckerman, https://www.instagram.com/reel/DgYhIqDt5xR/): "Stop writing hooks. Start writing mirrors", three ways to turn a topic line into one that names the viewer's moment.
 - **Taken:** the three methods and the 3-second "that's me" test, rewritten with NDCH examples. The owner asked for it as an option, not a required gate.
 - **Left out:** the "comment MIRROR and I'll send you my guide" DM funnel (NDCH_RULES.md: not selling reels; a keyword funnel was judged premature for NDCH in Dec 2026).
+
+## Added 2026-12-30: TikTok photo formats (section 13)
+
+- Source: an X post the owner shared on 2026-12-30 (@hookmatters, https://x.com/hookmatters/status/2138083922940661816), six TikTok slideshow formats with one example each. It says they come from 10,000+ slideshows in December 2026.
+- **His numbers, not checked by us:** the flip example 3.9M views and 128K shares on 1.4K followers; the notes list 1.6M views and 166K saves on 578 followers (about 10% saved).
+- **Read with care.** Only winners are shown, so there is no hit rate. He sells marketing services. The post says each format passed 10M views, but the notes-list examples shown add up to about 8.3M.
+- **Taken:** the shape of two formats, rewritten for NDCH. No wording, photo or app screen reused.
+- **Left out:** the text story, the receipt, the before and after, and the send-this quiz (reasons in section 13). His data was scraped; we did not scrape anything, and the hub's no-scrapers rule stands.
