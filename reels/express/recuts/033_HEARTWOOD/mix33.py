@@ -27,19 +27,19 @@ nm=['youve','same','repeat','and','different'];t=3.75;gap=.55;i=0
 while t<6.7:
     add(gh,ghost(nm[i%5],[.80,1.18,.90,1.27,.98,1.08,.85][i%7],[-1,.8,-.5,1,-.8,.35,0][i%7]),t,.28+.60*((t-3.75)/3)**1.5);t+=gap;gap=max(.13,gap*.86);i+=1
 gh*=((T<6.82)*np.interp(T,[3.4,3.7],[1,.66])*np.clip((6.835-T)/.015,0,1))[:,None]
-for w,r,p,at,g in(('youve',.86,-.9,33.5,.30),('same',1.16,.9,33.85,.34),('different',.84,-.6,34.25,.42),('youve',1.14,.8,34.5,.46),('and',.92,-1,34.6,.5),('same',.82,.3,34.9,.5)):add(gh,ghost(w,r,p),at,g)
-gh*=np.where(T>34.8,np.clip((35.3-T)/.10,0,1),1)[:,None]
+for w,r,p,at,g in(('youve',.86,-.9,32.65,.30),('same',1.16,.9,33.0,.34),('different',.84,-.6,33.4,.42),('youve',1.14,.8,33.65,.46),('and',.92,-1,33.75,.5),('same',.82,.3,34.05,.5)):add(gh,ghost(w,r,p),at,g)
+gh*=np.where(T>34.0,np.clip((34.4-T)/.10,0,1),1)[:,None]
 talk=np.clip(sosfiltfilt(butter(1,2.5,'lp',fs=SR,output='sos'),np.convolve(np.abs(vo).max(1),np.ones(4800)/4800,'same')>.012).astype(float),0,1)
 mu=np.zeros((N,2))
 def lay(src,a,b,fi,fo,g):
     i,j=int(a*SR),min(N,int(b*SR));x=M[int(src*SR):int(src*SR)+j-i].copy();n=len(x);t=np.arange(n)/SR;mu[i:i+n]+=x*(g*np.clip(t/fi,0,1)*np.clip((n/SR-t)/fo,0,1))[:,None]
 MU0=12.0
-lay(MU0,0,6.835,.01,.012,.50);lay(MU0+8,15.2,26.3,.02,.25,.46);lay(MU0+22,28.55,35.3,.30,.12,.62)
+lay(MU0,0,6.835,.01,.012,.50);lay(MU0+8,15.2,26.3,.02,.25,.46);lay(MU0+22,28.55,34.4,.30,.12,.62)
 mu*=(1-.45*talk)[:,None]
 fx=np.zeros((N,2));nz=rng.normal(0,1,(N,2))
 # rain: near drops over a soft bed; gone when the film goes silent
 rn=bp(nz,1200,7800);rn/=rn.std();lo=bp(nz,160,900);lo/=lo.std()
-we=env((0,.8),(1.4,.8),(1.45,.35),(3.7,.35),(6.8,.9),(6.83,0),(13.7,0),(13.75,0),(14.86,0),(15.2,.12),(17.3,.1),(20.45,.12),(20.55,.85),(26.1,.8),(26.6,.30),(28.6,.35),(30.05,.35),(30.1,.75),(34.5,.8),(35.25,0),(36,0))
+we=env((0,.8),(1.4,.8),(1.45,.35),(3.7,.35),(6.8,.9),(6.83,0),(13.7,0),(13.75,0),(14.86,0),(15.2,.12),(17.3,.1),(20.45,.12),(20.55,.85),(26.1,.8),(26.6,.30),(28.6,.35),(30.05,.35),(30.1,.75),(33.6,.8),(34.35,0),(36,0))
 fx+=(rn*.0105+lo*.0075)*we+lo*.0007
 def drop(p=1.,g=1.):
     n=int(.55*SR);t=np.arange(n)/SR;f=(620+780*np.clip((t-.012)/.05,0,1))*p;x=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/.045)*np.clip(t/.002,0,1);x+=.35*bp(rng.normal(0,1,n),1800,7000)*np.exp(-t/.007);y=x.copy()
@@ -50,7 +50,7 @@ for k,(h,x,y,a) in enumerate(HITS):
     big=k<3;p=[1.,.84,1.13][k%3]*(1+.04*(k%4));pan=(x-540)/540;add(fx,drop(p)*np.array([1-.4*max(0,pan),1-.4*max(0,-pan)]),h,.17 if big else .07)
     if big:add(fx,low(96,46,.13),h,.26)
     else:add(fx,low(110,54,.07),h,.08)
-add(fx,drop(.72),8.98,.20);add(fx,drop(.72),14.58,.15);add(fx,drop(.8),35.24,.14)
+add(fx,drop(.72),8.98,.20);add(fx,drop(.72),14.58,.15);add(fx,drop(.8),34.34,.14)
 # the pile-up rises to the cut
 n=int(1.9*SR);t=np.arange(n)/n;rs=bp(rng.normal(0,1,(n,2)),240,3400)*(t**3)[:,None];add(fx,rs/rs.std(),4.93,.045)
 def knock(p=1.,g=1.):
@@ -71,7 +71,7 @@ for f,a,d in((92,1.1,.060),(187,1.,.034),(338,.8,.020),(560,.55,.013),(905,.32,.
 cr*=np.interp(t,[0,.12,.6,1.5,2.2,2.75],[0,.5,.75,1.,.8,0]);cr/=np.abs(cr).max();add(fx,np.stack([cr,np.roll(cr,240)*.94],1),26.4,.36)
 gr=np.sin(2*np.pi*np.cumsum(38+9*np.interp(t,[0,2.3,2.75],[0,1,1]))/SR)*np.interp(t,[0,.8,2.2,2.75],[0,.6,1,0]);add(fx,np.stack([gr,gr],1),26.4,.15)
 add(fx,knock(.55),28.66,.42);add(fx,low(80,36,.3),28.66,.40)                      # it closes
-add(fx,knock(.72),31.75,.20);add(fx,low(76,42,.2),31.75,.16)                        # the ring at his feet
+add(fx,knock(.72),31.45,.20);add(fx,low(76,42,.2),31.45,.16)                        # the ring at his feet
 mix=vo+gh+mu+fx;r=lambda q,a,b:round(20*np.log10(q[int(a*SR):int(b*SR)].std()+1e-9),1)
-for a,b in((0,1.3),(1.5,2.5),(2.6,3.6),(3.8,5.2),(5.4,6.7),(6.85,7.3),(7.4,8.7),(10.3,13),(13.6,14.8),(15.2,17),(17.5,20),(20.7,23),(23.5,25.9),(26.5,28),(28.7,29.4),(30.4,32.8),(33.8,35.1)):print(f'{a}-{b} voice {r(vo,a,b)} crowd {r(gh,a,b)} music {r(mu,a,b)} fx {r(fx,a,b)}')
+for a,b in((0,1.3),(1.5,2.5),(2.6,3.6),(3.8,5.2),(5.4,6.7),(6.85,7.3),(7.4,8.7),(10.3,13),(13.6,14.8),(15.2,17),(17.5,20),(20.7,23),(23.5,25.9),(26.5,28),(28.7,29.4),(30.4,32.8),(32.95,34.2)):print(f'{a}-{b} voice {r(vo,a,b)} crowd {r(gh,a,b)} music {r(mu,a,b)} fx {r(fx,a,b)}')
 wavfile.write('mix33_raw.wav',SR,mix.astype(np.float32));wavfile.write('vo33.wav',SR,vo.astype(np.float32))

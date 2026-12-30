@@ -107,7 +107,7 @@ def s_oak(t):
     u=t-29.3;z=1.22-.17*e(u/4.0);cx,cy=470,1010
     f=clip(5,.05+.5*min(u,5.2));k=0
     f=cam(f,1.0,540,960,0,0);pass
-    q=np.clip((t-33.95)/.62,0,1);z2=z+4.2*q**2.4;f=cam(f,z2,cx+(FEET[0]-cx)*min(1,q*2.2),cy+(FEET[1]-470-cy)*min(1,q*2.2));g=e((t-30.9)/1.8);f=light(f,vig*(1.02+.10*g)*(1+.42*g*np.exp(-(((gx-120)/75)**2+((gy-330)/110)**2)))*(1-e((q-.40)/.60)))
+    q=np.clip((t-33.05)/.62,0,1);z2=z+4.2*q**2.4;f=cam(f,z2,cx+(FEET[0]-cx)*min(1,q*2.2),cy+(FEET[1]-470-cy)*min(1,q*2.2));g=e((t-30.9)/1.8);f=light(f,vig*(1.02+.10*g)*(1+.42*g*np.exp(-(((gx-120)/75)**2+((gy-330)/110)**2)))*(1-e((q-.40)/.60)))
     return f
 FEET=(330,1762)
 G0=grow.grow(0)
@@ -116,7 +116,7 @@ GR=[np.clip(rng.normal(0,3.0,(H//2,W//2)),-12,12) for _ in range(6)];GP=[cv2.res
 scr=1-.56*np.exp(-((gy-383)/44)**4)*np.exp(-((gx-135)/125)**6);SC=np.clip(cv2.resize((scr*(.93+.07*vig)).astype(np.float32),(W,H))*255,0,255).astype(np.uint8);SC=cv2.merge([SC]*3)
 def frame(t,n):
     i=max(k for k,s in enumerate(SH) if t>=s[0]-1e-6);f=SH[i][1](t)
-    if 15.2-1e-6<=t<15.2+3/30:   # five-frame snap, ripple to wood
+    if False:   # five-frame snap, ripple to wood
         k=(t-15.2)*30/3;o=s_match(t);f=cv2.addWeighted(f,.35+.65*k,o,.65*(1-k),0)
     f=cv2.multiply(f,SC,scale=1/255);j=n%6;return cv2.subtract(cv2.add(f,cv2.merge([GP[j]]*3)),cv2.merge([GN[j]]*3))
 if __name__=='__main__':

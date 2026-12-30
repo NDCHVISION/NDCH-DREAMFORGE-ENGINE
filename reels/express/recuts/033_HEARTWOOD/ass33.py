@@ -11,7 +11,7 @@ assert i==len(w),(i,len(w))
 out=open('/home/claude/hub/reels/express/recuts/034_ANECHOIC/c34.ass').read().split('Dialogue:')[0]
 print(out[-60:])
 for k,(s,a,b) in enumerate(R):
-    a=max(.03,a-.05);e=min(b+.30,35.22)
+    a=max(.03,a-.05);e=min(b+.30,34.32)
     if k+1<len(R):e=min(e,R[k+1][1]-.05)
     y=r'{\pos(360,1022)}'
     c=s;o=True
