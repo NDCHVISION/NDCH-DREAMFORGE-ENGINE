@@ -189,10 +189,12 @@ def eight_pedals(F):
     for k in range(60): put(knock(3600+500*(k%2),.005),k*3.3,.05,.5*sin(k*.35),.3)
     for k in range(6): put(pluck(NOTE(48-k*2),.25,.8),(3.3+k*.17)*S,.16,.2,.4)          # six legs fold
     u=tt(1.2); put(edge(bp(r.normal(size=len(u)),180,900)*(1+.9*np.sin(2*pi*np.cumsum(20-8*u)/SR))*np.sin(pi*u/1.2)**2,1500),5.4*S,.30,0,.4)
-    put(pluck(NOTE(19),1.2,.95),6.75*S,.55,0,.4); put(crack(.05,300,6000),6.75*S,.35,0,.5); whoosh(6.95*S,1.5,160,2600,.55,0,.8)
-    for k,d in enumerate((7.35,7.62,7.8,8.02)): put(bell(1300*(1-.12*k),.9,.16),d*S,.10,(-.4,.4)[k%2],.6); put(knock(420-60*k,.05),d*S,.16,0,.5)
-    # caught by his own thread
-    put(pluck(NOTE(12),3.0,.7),8.3*S,.75,0,.5); put(boom(80,36.7,2.2,.6,.3),8.3*S,.45,0,.4); hush(7.9*S,8.28*S,.8)
+    for k in range(9): z=tt(.34); put(edge(bp(r.normal(size=len(z)),220+60*k,1500)*(1+.9*np.sign(np.sin(2*pi*(26+5*k)*z)))*np.sin(pi*z/.34)**2,1500),(4.75+k*.22)*S,.08+.03*k,(-.4,.4)[k%2],.3)   # the frame strains, louder each time
+    put(pluck(NOTE(19),1.2,.95),6.75*S,.8,0,.4); put(crack(.05,300,6000),6.75*S,.7,0,.5)                       # the wire snaps
+    whoosh(6.85*S,1.5,160,4200,1.15,0,.35); z=tt(1.2); put(edge(bp(r.normal(size=len(z)),90,700)*(z/1.2)**2.2,900),7.02*S,.95,0,.2); hush(8.02*S,8.27*S,.97)
+    # nothing at all, then his own thread takes the whole weight
+    put(crack(.03,400,9000),8.28*S,.8,0,.4); put(boom(120,36.7,2.4,.7,.5),8.28*S,1.05,0,.3); put(pluck(NOTE(12),3.0,.7),8.28*S,1.0,0,.5); put(pluck(NOTE(24),2.0,.8),8.29*S,.4,.2,.5)
+    for k,d in enumerate((11.45,11.95,12.4,12.9,13.3,13.75,14.15)): put(knock(1900-120*k,.03),d*S,.34,(-.3,.3)[k%2],.3); put(bell(NOTE(36+[0,3,7,10,12,15,19][k]),1.6,.4),d*S,.17,(.3,-.3)[k%2],.5); put(boom(90,46,.6,.16,.6),d*S,.30+.04*k,0,.2)   # each cut is a piece locking in
     for k,s in ((8.9,24),(9.55,31),(10.2,27)): put(fork(NOTE(s+12),6,2.4),k*S,.18,.2*(-1)**int(k*10),.7)
     # the spinning: every thread a note, faster and higher as the plan fills in
     f=10.9; k=0
@@ -210,6 +212,9 @@ def eight_pedals(F):
             n=A[(k*4+m)%32]; put(mallet(NOTE(n+12),.34),f+b*m/4,.25+.10*(m==0),sin((k*4+m)*.9)*.55,.45)
         put(pluck(NOTE(A[(k*4)%32]-(0 if A[(k*4)%32]<27 else 12)),.8,.85),f,.36,0,.3)
         for m in range(7): put(knock(3600+500*(m%2),.005),f+m*b/7,.05,.5*sin(m+k),.3)
+    for k in range(46):   # the ratchet winds up as he does
+        f=(16.4+3.7*(k/46)**.86)*S; put(knock(2600+18*k,.006),f,.10+.0025*k,.5*sin(k*.5),.25)
+    whoosh(16.35*S,1.0,200,3600,.6,0,.3); whoosh(18.15*S,.7,300,5000,.45,0,.3); whoosh(22.5*S,.9,300,4200,.4,0,.3)
     whoosh(20.45*S,1.3,220,3800,.6,0,.35); put(fork(NOTE(48),6,2.2),20.35*S,.24,.2,.6); put(boom(110,36.7,3,.8),22.33*S,.95,0,.35); put(crack(.05,300,6000),22.33*S,.30,0,.5); put(pluck(NOTE(12),2.,.8),22.33*S,.5,0,.4)
     for j,s in enumerate((24,31,36,40,48)): put(fork(NOTE(s+12),7,3.),24.1*S,.20/(1+.25*j),(-.4,.4,0,.5,-.5)[j],.6)
     whoosh(27.0*S,1.6,120,1800,.5,0,.5)
