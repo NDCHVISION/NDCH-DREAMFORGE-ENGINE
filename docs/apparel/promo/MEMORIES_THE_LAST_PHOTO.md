@@ -1,6 +1,6 @@
 # Memories Never Uploaded: THE LAST PHOTO (11 s, TikTok Shop)
 
-Status: concept approved by ChatGPT 6.3 Astra and Gemini, Dec 29, 2026. Waiting on one physical shirt, then filming.
+Status: concept approved by ChatGPT 6.3 Astra and Gemini, Dec 29, 2026. On hold until February 2027 (owner, Dec 29, 2026: no purchases before then). It needs one physical shirt.
 Replaces every fully animated SONNARA '91 video for TikTok.
 
 ## Why the format changed
@@ -44,7 +44,15 @@ These are opinions, not a guarantee from TikTok.
 ## Steps
 
 - [x] Rule read at the source, concept reviewed (Dec 29, 2026)
-- [ ] Order one Memories sample through Printful (owner)
+- [ ] February 2027: order one Memories sample through Printful (owner)
 - [ ] Film the five shots, several takes of the spoken line (owner)
 - [ ] Edit, animated layer, sound, Gemini review of the finished file
 - [ ] Owner approves, then schedule
+
+## Until February: $0, no shirt
+
+- SONNARA '91 on TikTok: no shirt promotion of any kind (no animated shirt video, AI model or mockup).
+- One non-promotional video from real phone footage: hands, a box or drawer of printed photos, a date on the back of a print. Opening line (Astra, Dec 29, 2026): "Who remembers waiting a week to see a picture?" No shirt, no product link, no brand pitch, and not the shirt's film strip artwork, because that would make it a disguised ad.
+- Tee promotion stays on Etsy, Pinterest and @ndchgoldencoast, where the animated method has not been flagged.
+- [ ] Film the phone clips (owner)
+- [ ] Edit, Gemini review, owner approves, then schedule
