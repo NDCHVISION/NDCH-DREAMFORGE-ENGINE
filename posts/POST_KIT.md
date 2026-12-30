@@ -9249,5 +9249,5 @@ Which part of Robert Smalls' story stayed with you? 💪
 ### Alt text
 
 ```text
-Robert Smalls, a young Black pilot in 1862, hidden under the captain's straw hat at a ship's wheel by moonlight. Coins, a tagged wage and a price for his family. He puts on the hat, picks up the families at a dark wharf, and folds his arms as the ship passes Fort Sumter's guns. The fort signals back. At sunrise a white bedsheet flies. Years later the hat hangs in the sunlit hall of the house he bought.
+Robert Smalls, a young Black pilot in 1862, hidden under the captain's straw hat at a ship's wheel by moonlight. Coins, a tagged wage and a price for his family. He puts on the hat, picks up the families at a dark wharf, and folds his arms as the ship passes Fort Sumter's guns. The fort signals back. At sunrise they raise a white bedsheet to a Union ship. Years later the hat hangs in the sunlit hall of the house he bought.
 ```

@@ -1,23 +1,58 @@
 {
   "slug": "ARTIFACT_036_THE_MAN_WHO_STOLE_HIMSELF",
   "goal": "Finish the NDCH x @truecrimesbyamma collab film, ready for the owner's yes",
-  "phase": "clips",
-  "updated": "2026-12-30T07:40:00.000Z",
+  "phase": "review",
+  "updated": "2026-12-30T13:15:00.000Z",
   "by": "Claude",
   "confirmed": [
-    { "fact": "Every fact in the script has a source", "proof": "art/collab-planter/SOURCES.md" },
-    { "fact": "Script, post copy and storyboard went through Astra 6.3 (board 8.5, its fixes made)", "proof": "Astra 6.3, Dec 30 2026" },
-    { "fact": "Mix is -14.0 LUFS, -1.9 dBTP", "proof": "ffmpeg ebur128 on mix.wav" }
+    {
+      "fact": "Every fact in the script has a source",
+      "proof": "art/collab-planter/SOURCES.md"
+    },
+    {
+      "fact": "Script, post copy and storyboard went through Astra 6.3 (board 8.5, its fixes made)",
+      "proof": "Astra 6.3, Dec 30 2026"
+    },
+    {
+      "fact": "Mix is -14.0 LUFS, -1.9 dBTP",
+      "proof": "ffmpeg ebur128 on mix.wav"
+    },
+    {
+      "fact": "Final cut 84.2 s passes the release gate (one waiver: the whistle pause), -14.0 LUFS, -1.8 dBTP, 14 Mbps",
+      "proof": "art/collab-planter/gate_report.json, sha256 0a1c6f19537e7835"
+    },
+    {
+      "fact": "Gemini reviewed three rounds: 7.7, 8.1, 8.2",
+      "proof": "reviews/THE_MAN_WHO_STOLE_HIMSELF/rounds.md"
+    },
+    {
+      "fact": "Rewritten lines cleared by Astra 6.3 (9.5 on the sunrise and owner lines)",
+      "proof": "Astra 6.3, Dec 30 2026"
+    }
   ],
   "rejected": [
-    { "idea": "The line: the ship was never returned", "why": "false; she was resold to John Ferguson, her owner before the war" },
-    { "idea": "The $4,000 bounty", "why": "only reportedly, from one biographer" },
-    { "idea": "Families huddled under blankets", "why": "read as hooded figures" }
+    {
+      "idea": "The line: the ship was never returned",
+      "why": "false; she was resold to John Ferguson, her owner before the war"
+    },
+    {
+      "idea": "The $4,000 bounty",
+      "why": "only reportedly, from one biographer"
+    },
+    {
+      "idea": "Families huddled under blankets",
+      "why": "read as hooded figures"
+    },
+    {
+      "idea": "Gemini round 3: 13 coins on the table",
+      "why": "the frame at 6.6 s shows 16"
+    }
   ],
   "next": [
-    "Collect farm parts, final cut, release gate, Gemini review of the film",
-    "Owner's yes before anything is posted or @truecrimesbyamma is messaged"
+    "Owner watches the film and decides: ship at 8.2, or one more pass on the coat",
+    "Owner's yes, then the message to @truecrimesbyamma",
+    "Upload the film to a release only after the owner approves it: this repo is public"
   ],
-  "unverified": [ "Gemini has not reviewed it: the plan review failed three times on Dec 30" ],
+  "unverified": [],
   "actions": []
 }

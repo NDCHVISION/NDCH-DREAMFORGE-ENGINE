@@ -1,8 +1,8 @@
 # THE MAN WHO STOLE HIMSELF (NDCH x @truecrimesbyamma, draft)
 
-A 78 second vertical film about Robert Smalls and the *Planter*, Charleston, May 13, 1862. Every picture is an original Blender scene; textures are Poly Haven CC0, fonts are OFL, the voice and score are free and code made. Facts: `SOURCES.md`. Copy: `posts/artifacts/036_THE_MAN_WHO_STOLE_HIMSELF.json`.
+An 84 second vertical film about Robert Smalls and the *Planter*, Charleston, May 13, 1862. Every picture is an original Blender scene; textures are Poly Haven CC0, fonts are OFL, the voice and score are free and code made. Facts: `SOURCES.md`. Copy: `posts/artifacts/036_THE_MAN_WHO_STOLE_HIMSELF.json`.
 
-Not approved, not scheduled. Her handle stays on it only if she agrees.
+Not approved, not scheduled. Gemini 8.2 after three rounds (`reviews/THE_MAN_WHO_STOLE_HIMSELF`). The finished file is not in this public repo until the owner approves it. Her handle stays on it only if she agrees.
 
 Rebuild:
 1. `python fetch.py`, then push `farm.json` to a `claude/collab-planter*` branch: the farm renders the shots.
