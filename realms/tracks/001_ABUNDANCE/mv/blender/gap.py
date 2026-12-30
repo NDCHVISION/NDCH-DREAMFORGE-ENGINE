@@ -1,8 +1,8 @@
 """gap.py: M14, the lantern against coat, trousers and boots on every frame of the shot. Prints the closest distance in cm and any overlap"""
-import bpy,door as d,numpy as np
+import sys,bpy,door as d,numpy as np
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
-bpy.ops.wm.open_mainfile(filepath=d.R+'/door_man.blend'); sc=bpy.context.scene; L=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Lantern')]; B=[bpy.data.objects[n] for n in('coat','trousers','bootLeft','bootRight')]; out=[]; hit=[]; hd=[]
+bpy.ops.wm.open_mainfile(filepath=d.R+'/'+(sys.argv[1] if len(sys.argv)>1 else 'door_man.blend')); sc=bpy.context.scene; d.NF=sc.frame_end-d.PRE-3; L=[o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Lantern')]; B=[bpy.data.objects[n] for n in('coat','trousers','bootLeft','bootRight')]; out=[]; hit=[]; hd=[]
 def tree(o,dg): e=o.evaluated_get(dg); m=e.to_mesh(); v=[e.matrix_world@q.co for q in m.vertices]; t=BVHTree.FromPolygons([x[:] for x in v],[tuple(p.vertices) for p in m.polygons]); e.to_mesh_clear(); return v,t
 rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]
 for k in range(d.NF):

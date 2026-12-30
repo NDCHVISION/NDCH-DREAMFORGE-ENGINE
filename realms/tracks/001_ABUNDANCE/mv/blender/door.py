@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; HEFT=None      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -151,9 +151,12 @@ def envelope(caps,cy,z0,z1,oh=(0.,0.)):
             sh=((z1-zz)/(z1-z0))[:,None]*np.array(oh)[None]; q=np.array([c[0],c[1]-cy])[None]-sh; al=q@dr.T; pe2=(q*q).sum(1)[:,None]-al**2; e=h2[:,None]-pe2; R=np.maximum(R,np.where((e>0)&m[:,None],al+np.sqrt(np.maximum(e,0)),0))
     k=np.exp(-(np.arange(-7,8)/3.2)**2); k/=k.sum()                      # cloth bridges between the knees: widen by direction, ease up the skirt
     B=sum(np.roll(R,o,1)*w for o,w in zip(range(-7,8),k)); R=np.maximum(R,B)
-    for i in range(NZ_-2,-1,-1): R[i]=np.maximum(R[i],R[i+1]-.020)      # going down it may fall in only slowly
+    for i in range(NZ_-2,-1,-1): R[i]=np.maximum(R[i],R[i+1]-(.0035 if OPENK else .020))      # going down it may fall in only slowly
     kz=np.array([.25,.5,.25]); Q=np.vstack([R[:1],R,R[-1:]]); return np.maximum(R,sum(Q[o:o+NZ_]*w for o,w in zip(range(3),kz)))
 ss_=lambda x:x*x*(3-2*x)
+def FOLD(a,u):
+    """heavy wool falls in vertical folds, fixed to the cloth, deeper toward the hem"""
+    s=np.clip(u,0,1)**.8; f=.55*np.sin(a*11+.8*np.sin(a*3+1.))+.35*np.sin(a*19+1.7+np.sin(a*5))+.25*np.sin(a*7+4.); return .009*s+.017*s*(f+.35*np.maximum(f,0)**2)
 def tblur(A,n):
     k=np.exp(-(np.arange(-2*n,2*n+1)/n)**2); k/=k.sum(); P_=np.concatenate([A[:1]]*(2*n)+[A]+[A[-1:]]*(2*n)); return sum(P_[o:o+len(A)]*w for o,w in enumerate(k))
 def drape(RAW,CAPS,skirt,A0,cy):
@@ -161,9 +164,22 @@ def drape(RAW,CAPS,skirt,A0,cy):
     widened in time as well as space, so the cloth starts to move just before the knee arrives and settles after it"""
     F=len(RAW); S=np.array([x[skirt] for x in RAW]); z0=tblur(S[:,:,2].min(1),2)-.02; z1=tblur(S[:,:,2].max(1),2)+.01; hm=np.array([S[f][S[f,:,2]<z0[f]+.12][:,:2].mean(0)-[0,cy] for f in range(F)]); oh=tblur(hm,3)
     R=np.array([envelope(CAPS[f],cy,z0[f],z1[f],oh[f]) for f in range(F)]); P_=np.concatenate([R[:1]]*3+[R]+[R[-1:]]*3); R=tblur(np.max([P_[o:o+F] for o in range(7)],0),2); dx,dy=np.cos(A0),np.sin(A0); a=(A0+math.pi)/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; out=[]
+    if OPENK:                                                        # the coat is open below the belt: each front panel slides to the outside of the leg that comes through
+        op=np.zeros((F,2)); fa=((A0+math.pi/2+math.pi)%(2*math.pi))-math.pi     # bearing from the front, + to his left
+        for f in range(F):
+            for q,(kn,an) in enumerate(((CAPS[f][0][1],CAPS[f][1][1]),(CAPS[f][4][1],CAPS[f][5][1]))):
+                sg=1 if q==0 else -1; m=0.
+                for w_ in np.linspace(0,1,5):
+                    p=np.array(kn)*(1-w_)+np.array(an)*w_; fw=-(p[1]-cy); lt=sg*p[0]
+                    if fw>.06: m=max(m,(math.atan2(lt+.125,fw))*S01((fw-.10)/.16))
+                op[f,q]=min(m,1.05)
+        P2=np.concatenate([op[:1]]*3+[op]+[op[-1:]]*3); op=tblur(np.max([P2[o:o+F] for o in range(1,6)],0),3)
     for f in range(F):
-        T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*dx+y*dy; tg=.07*np.tanh((-T_[:,0]*dy+y*dx)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
-        k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014; w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
+        if OPENK:
+            u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
+        else: ox,oy=dx,dy
+        T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*ox+y*oy; tg=.07*np.tanh((-T_[:,0]*oy+y*ox)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
+        k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014+(FOLD(A0,u_) if OPENK else 0.); w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,0]+=0; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
     return np.array(out,np.float32)
 def fitcap():
     """the turned-up cuff sits on the skull: every point is cast onto cap and head, so no gap shows at any angle"""
@@ -187,11 +203,17 @@ def fitcap():
     cu.data.update()
     if 'ss' not in cu.modifiers: m=cu.modifiers.new('ss','SUBSURF'); m.levels=1; m.render_levels=2
 def man(sim=True):
-    bpy.ops.wm.open_mainfile(filepath=R+'/ghk.blend'); S=cast()
-    for o in list(bpy.data.objects):
-        if o not in S: bpy.data.objects.remove(o)
-    bpy.ops.outliner.orphans_purge(do_recursive=True)
-    sc=bpy.context.scene; sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=PRE+NF+3; rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; t=time.time(); animate(rig); print('anim',round(time.time()-t),flush=True)
+    if os.path.exists(R+'/man0.blend'): bpy.ops.wm.open_mainfile(filepath=R+'/man0.blend')
+    else:
+        bpy.ops.wm.open_mainfile(filepath=R+'/ghk.blend'); S=cast()
+        for o in list(bpy.data.objects):
+            if o not in S: bpy.data.objects.remove(o)
+        bpy.ops.outliner.orphans_purge(do_recursive=True); bpy.ops.wm.save_as_mainfile(filepath=R+'/man0.blend')
+    sc=bpy.context.scene; sc.render.fps=FPS; sc.frame_start=1; sc.frame_end=PRE+NF+3; rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; t=time.time(); OFF=[(m,m.show_viewport) for o in bpy.data.objects for m in o.modifiers]
+    for m,_ in OFF: m.show_viewport=False
+    animate(rig)
+    for m,v in OFF: m.show_viewport=v
+    print('anim',round(time.time()-t),flush=True)
     if not sim: return
     fitcap()
     # cut the skirt fuller: a greatcoat falls from the belt, it does not follow the leg
@@ -199,6 +221,12 @@ def man(sim=True):
     for v in coat.data.vertices:
         s_=zt+.03-v.co.z
         if pw_[v.index]<.999 and s_>0: a=math.atan2(v.co.y-cy,v.co.x); k=.040*ss(0,.14,s_)+.062*s_+.012*math.sin(a*9.)*ss(.05,.35,s_); bk=.035*ss(0,.12,s_)*max(0,math.sin(a)); v.co.x+=math.cos(a)*k; v.co.y+=math.sin(a)*(k+bk); v.co.z=zt+.03-s_*.80
+    if OPENK:                                                        # cut the front open below the belt (faces only, so every index stays)
+        import bmesh; bm=bmesh.new(); bm.from_mesh(coat.data); kill=[]
+        for q in bm.faces:
+            c_=q.calc_center_median(); a=[((math.atan2(v.co.y-cy,v.co.x)+math.pi/2+math.pi)%(2*math.pi))-math.pi for v in q.verts]
+            if c_.z<zt-.03 and min(a)<0<=max(a) and max(a)-min(a)<1.5 and all(pw_[v.index]<.999 for v in q.verts): kill.append(q)
+        print('front opened, faces',len(kill)); bmesh.ops.delete(bm,geom=kill,context='FACES_ONLY'); bm.to_mesh(coat.data); bm.free()
     co_=bpy.data.objects.get('collar')
     if co_:
         for i,v in enumerate(co_.data.vertices):
@@ -212,17 +240,27 @@ def man(sim=True):
     st_=coat.modifiers['Cloth'].settings; st_.bending_stiffness=4.; st_.mass=.55; coat.data.update()
     # coat: simulate once, then replay from a point cache file so any frame renders the same alone
     coat=bpy.data.objects['coat']; cl=coat.modifiers['Cloth']; cl.point_cache.frame_start=1; cl.point_cache.frame_end=PRE+NF+3; bpy.ops.object.effector_add(type='WIND'); w=bpy.context.object; w.name='WIND'; w.rotation_euler=(0,D(-90),0); w.field.noise=2.5
-    for f,s in((1,8.),(PRE+int(TB*FPS),8.),(PRE+int(TB*FPS)+9,52.),(PRE+int(TB*FPS)+34,30.),(PRE+NF,18.)): w.field.strength=s; w.field.keyframe_insert('strength',frame=f)
+    for f,s in WINDK or ((1,8.),(PRE+int(TB*FPS),8.),(PRE+int(TB*FPS)+9,52.),(PRE+int(TB*FPS)+34,30.),(PRE+NF,18.)): w.field.strength=s; w.field.keyframe_insert('strength',frame=f)
     vis={m.name:m.show_viewport for m in coat.modifiers}
     for m in coat.modifiers:
         if m.type in('SOLIDIFY','SUBSURF'): m.show_viewport=False
-    nv=len(coat.data.vertices); n=PRE+NF+3; out=open(R+'/coat.pc2','wb'); out.write(struct.pack('<12siiffi',b'POINTCACHE2\0',1,nv,1.,1.,n))
+    nv=len(coat.data.vertices); n=PRE+NF+3; out=open(R+'/'+COATF,'wb'); out.write(struct.pack('<12siiffi',b'POINTCACHE2\0',1,nv,1.,1.,n))
     Ed=np.array([e.vertices[:] for e in coat.data.edges]); skirt=np.array([pw_[i]<.9 for i in range(nv)]); A0_=np.array([math.atan2(v.co.y-cy,v.co.x) for v in coat.data.vertices])[skirt]; B_=rig.pose.bones; CAPS=[]; RAW=[]
     for f in range(1,n+1):
         sc.frame_set(f); ev=coat.evaluated_get(bpy.context.evaluated_depsgraph_get()); m=ev.to_mesh(); a=np.empty(nv*3,np.float32); m.vertices.foreach_get('co',a); ev.to_mesh_clear(); caps=[]
-        for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,.088,.112),(k_,a_,.125,.122),(a_,t_,.112,.095),(a_,hl,.112,.085)]
+        for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,.088,.112 if OPENK else .112*CAPK),(k_,a_,.125*(1.02 if OPENK else CAPK),.122*CAPK),(a_,t_,.112*CAPK,.095*CAPK),(a_,hl,.112*CAPK,.085*CAPK)]
         RAW.append(a.reshape(-1,3).copy()); CAPS.append(caps)
+    for f_ in range(len(RAW)):
+        if not np.isfinite(RAW[f_]).all() or np.abs(RAW[f_]).max()>4: print('SOLVER BROKE at frame',f_+1-PRE,'worst',np.nanmax(np.abs(RAW[f_])),flush=True); break
+    if HEFT: RAW=HEFT(RAW,skirt,rig)
     FR=drape(RAW,CAPS,skirt,A0_,cy); G_=FR
+    if LANTK:                                                        # M14: the lantern holds the cloth off, it never enters it
+        e_=bpy.data.objects['LANTERN']; LP=[]
+        for f in range(1,n+1): sc.frame_set(f); m_=rig.matrix_world.inverted()@e_.matrix_world; LP.append((*(m_@Vector((0,0,-.03))),*(m_@Vector((0,0,.36)))))
+        LP=np.array(LP); mx=0
+        for f in range(n):
+            a_,b_=LP[f][:3],LP[f][3:]; X=FR[f][skirt]; u=np.clip((X-a_)@(b_-a_)/((b_-a_)@(b_-a_)),0,1); c_=a_+(b_-a_)*u[:,None]; v=X-c_; h=np.hypot(v[:,0],v[:,1]); far=np.abs(v[:,2]); inn=np.array([0,cy])-c_[:,:2]; inn/=np.linalg.norm(inn,axis=1)[:,None]; w_=.055; need=np.log1p(np.exp(np.clip((.150-h)/.030,-30,30)))*.030; need*=np.clip(1-(far-.02)/.10,0,1); side=((X[:,:2]-c_[:,:2])*inn).sum(1); push=np.where(side>0,need,need+np.minimum(-side,.15)*2*(h<.15)); X[:,:2]+=inn*push[:,None]; mx=max(mx,push.max()); FR[f][skirt]=X
+        print('lantern held the cloth off by up to cm',round(float(mx*100),1))
     G_.tofile(out)
     out.close()
     from mathutils.bvhtree import BVHTree
@@ -233,14 +271,14 @@ def man(sim=True):
         if q: bad.append((f-1-PRE,q))
     JR=np.abs(np.diff(np.array(RAW)[PRE:],axis=0)).max(2); print('raw sim fastest mm',round(float(JR.max()*1000)),'frame',int(JR.max(1).argmax())); J=np.abs(np.diff(FR[PRE:],axis=0)).max(2); w_=np.unravel_index(J.argmax(),J.shape); print('fastest vertex frame',w_[0],'v',w_[1],'pin',round(pw_[int(w_[1])],2),'at',FR[PRE+w_[0],w_[1]].round(2),'->',FR[PRE+w_[0]+1,w_[1]].round(2),'per-frame p99.9 mm',[round(float(np.percentile(J[q],99.9)*1000)) for q in range(0,NF-1,8)])
     print('COAT/BOOT contacts',bad[:12],len(bad),'of',NF//2,'| skirt speed max mm/frame',round(float(np.abs(np.diff(G_[PRE:],axis=0)).max()*1000),1),flush=True)
-    coat.modifiers.remove(cl); [coat.modifiers.remove(m) for m in list(coat.modifiers) if m.type=='ARMATURE']; mc=coat.modifiers.new('PC','MESH_CACHE'); mc.cache_format='PC2'; mc.filepath=R+'/coat.pc2'; mc.frame_start=1.; mc.interpolation='LINEAR'
+    coat.modifiers.remove(cl); [coat.modifiers.remove(m) for m in list(coat.modifiers) if m.type=='ARMATURE']; mc=coat.modifiers.new('PC','MESH_CACHE'); mc.cache_format='PC2'; mc.filepath=R+'/'+COATF; mc.frame_start=1.; mc.interpolation='LINEAR'
     while coat.modifiers.find('PC')>0: bpy.context.view_layer.objects.active=coat; bpy.ops.object.modifier_move_to_index(modifier='PC',index=0)
     for m in coat.modifiers:
         if m.type in('SOLIDIFY','SUBSURF'): m.show_viewport=True
     for o in list(bpy.data.objects):
         for m in list(o.modifiers):
             if m.type=='COLLISION': o.modifiers.remove(m)
-    bpy.data.objects.remove(w); bpy.ops.wm.save_as_mainfile(filepath=R+'/door_man.blend'); print('man saved',round(time.time()-t),flush=True)
+    bpy.data.objects.remove(w); bpy.ops.wm.save_as_mainfile(filepath=R+'/'+MANF); print('man saved',round(time.time()-t),flush=True)
 def stage():
     t=time.time(); bpy.ops.wm.open_mainfile(filepath=R+'/ghk.blend')
     for o in cast(): bpy.data.objects.remove(o)
