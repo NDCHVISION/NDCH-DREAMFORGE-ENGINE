@@ -23,20 +23,35 @@ Square 1:1, photoreal, cinematic. The same aged bronze bell in every image, with
 4. **The Pulse:** Looking straight up into the bell's dark mouth. The clapper's tip glows like a coal, with one faint ring of light on the inner wall.
 5. **The Answer:** From directly above. Light spills from under the bell, and the wedges spread outward in a gold-edged mandala.
 
-## Caption (draft, not yet through Astra 6.3)
+## Result (Dec 29, 2026)
+
+Chat: https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46-ndch-symbols-reality/c/6b348790-e7c4-83ea-b44c-81828e936bda
+
+| Slide | Pick | ChatGPT score |
+| --- | --- | --- |
+| 1 The Strike | first reply, second image | 9.3 |
+| 2 The Swallow | corrected version | 9.2 (was 8.5) |
+| 3 The Still | second reply | 9.2 |
+| 4 The Pulse | corrected version | 9.3 (was 7.4) |
+| 5 The Answer | corrected version | 9.5 (was 8.3) |
+
+The fixes: 2, the clapper is off the rim and the rings break on the wedge tips; 4, the emblem is cast into the clapper; 5, strong light under the bell. The emblems are ChatGPT's rendering of the official file, not pixel-exact. ChatGPT's thumbnails are not in slide order.
+
+## Caption (Astra 6.3, 2026-12-29, 9.6; the first draft scored 8.7)
 
 ```text
 034 | ANECHOIC
 
 The room gave nothing back.
-So you finally heard what was yours.
+For the first time, you heard yourself.
 #NDCH #Stoicism #Solitude
 ```
 
 ## Steps
 
 - [x] Prompts written and approved (Dec 29, 2026)
-- [ ] Slides made and graded
-- [ ] Caption through Astra 6.3
+- [x] Slides made and graded, all 9.2 or better (Dec 29, 2026)
+- [x] Caption through Astra 6.3 (Dec 29, 2026, 9.6)
+- [ ] Full-size files downloaded and saved to `assets/symbols/`
 - [ ] Owner approves the set
 - [ ] Added to the post kit and scheduled
