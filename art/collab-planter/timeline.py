@@ -25,7 +25,7 @@ for n,t in L:
     T[n]=(k,v,t); print(n,k,v['sim'],v['prob'],round(v['b']-v['a'],2),'|',v['heard'])
 # gaps after each line
 G={'01a':.22,'01b':.62,'02a':.20,'02b':.75,'03a':.26,'03b':.42,'03c':.85,'04a':.24,'04b':.22,'04c':.24,'04d':1.05,'05a':.18,'05b':.42,'05c':.40,'05d':.75,'06a':.34,'06b':.40,'06c':.62,'07a':.42,'07b':.72,'08a':.24,'08b':.38,'08c':2.62,'09a':.55,'09b':1.35,'10a':.45,'10b':1.0,'11a':.42,'11b':.95,'12a':.55,'12b':3.4}
-t=.30; S={}
+t=.10; S={}
 for n,_ in L: k,v,tx=T[n]; d=v['b']-v['a']; S[n]=dict(t0=round(t,3),t1=round(t+d,3),take=k,a=v['a'],b=v['b'],text=tx,words=[(w,round(t+x-v['a'],3),round(t+y-v['a'],3)) for w,x,y in v['words']]); t+=d+G[n]
 END=t; q=lambda x:round(x*24)
 def word(n,s,i=0): 
@@ -44,5 +44,5 @@ R['h1'][0]=-14
 tm={k:{'len':v[1]/24} for k,v in R.items()}
 tm['coins'].update(t0=round(word('02b','took')-st('coins')-.05,3)); tm['tray'].update(t0=round(word('03c','one')-st('tray')-.22,3)); tm['low'].update(tn=round(S['08b']['t0']-st('low')+.02,3)); tm['hold'].update(up=round(S['09b']['t0']-st('hold')-.30,3)); tm['house'].update(t0=max(.5,round((B['house']['f1']-B['house']['f0'])/24-2.0,3)))
 json.dump(dict(lines=S,cut=cut,end=q(END),whistle=wh,R=R,tm=tm),open('cut.json','w'),indent=1); json.dump(tm,open('timing.json','w'),indent=1)
-json.dump(dict(w=900,spp=24,chunk=14,shots=R),open('farm.json','w')); print('frames',sum(b-a for a,b in R.values()),'film',END); print([(c['id'],round((c['f1']-c['f0'])/24,2)) for c in cut]); print(tm)
+json.dump(dict(w=900,spp=18,chunk=14,full='h1 h2 hold dawn wide house house2 gold free'.split(),shots={k:[v[0],v[1]+10] for k,v in R.items()}),open('farm.json','w')); print('frames',sum(b-a for a,b in R.values()),'film',END); print([(c['id'],round((c['f1']-c['f0'])/24,2)) for c in cut]); print(tm)
 sl=word('01b','himself')+.06; J=json.load(open('cut.json')); J['slam']=round(sl,3); json.dump(J,open('cut.json','w'),indent=1); print('slam',sl)

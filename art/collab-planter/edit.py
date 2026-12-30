@@ -57,11 +57,11 @@ def vhs(x,d,f):
     m=np.ones((H,1,1),np.float32); m[::4]=1-.10*min(1,d+.25); m[1::4]=1-.05*min(1,d+.25); return (y*m).astype(np.uint8)
 # ------------------------------------------------ words
 def wrap(ws):
-    if len(ws)<=3 and sum(len(w) for w in ws)<15: return [ws]
+    if len(ws)<=3 and sum(len(w)+1 for w in ws)<=19: return [ws]
     best=min(range(1,len(ws)),key=lambda i:abs(sum(len(w)+1 for w in ws[:i])-sum(len(w)+1 for w in ws[i:]))+(6 if i==len(ws)-1 and len(ws)>2 else 0)); return [ws[:best],ws[best:]]
 HL={'himself','sixteen','fifteen','price','eight','hundred','one','every','hat','sink','sumter','signal','right','free','congress','nobody','enslaved'}
 HLL={'01b':['himself.'],'02b':['fifteen.'],'03b':['Eight','hundred','dollars.'],'03c':['one','hundred.'],'04c':['hat.'],'05d':['hat.'],'06b':['Sixteen'],'06c':['sink'],'07a':['Sumter.'],'07b':['One'],'08c':['signal.'],'09b':['All','right.'],'10b':['free.'],'11a':['house'],'11b':['Congress.'],'12b':['Nobody']}
-SPL={'01a':[4,2],'02a':[3,3,3],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,5],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
+SPL={'01a':[3,3],'02a':[4,5],'02b':[5,2],'03a':[5,3],'04c':[3,3],'05a':[2,2,1],'05b':[3,3],'06a':[3,5],'06c':[3,4],'07b':[3,5],'08a':[4,3],'10a':[2,5],'11a':[3,3,3],'11b':[3,3],'12a':[3,4],'12b':[3,3],'01b':[2,4],'04a':[2,3]}
 DISP={'05a':'May 13th, 1862.'}
 CU=[]
 def K(w): return re.sub(r"[^a-z0-9']",'',w.lower())
@@ -89,7 +89,7 @@ def cap(ws,n):
         x=(W-w)/2
         for q in ln: ds.text((x,y),q,font=f,fill=255,anchor='lm',stroke_width=7,stroke_fill=255); d.text((x,y),q,font=f,fill=(GOLD if q in HLL.get(n,[]) else CREAM)+(255,),anchor='lm',stroke_width=3,stroke_fill=(12,10,9,255)); x+=d.textlength(q,font=f)+sp
         y+=104
-    s=cv2.GaussianBlur(np.array(sh),(0,0),7).astype(np.float32)/255*.92; a=np.array(im).astype(np.float32); al=a[...,3:]/255; _cc[k]=(a[...,:3]*al,np.maximum(al,s[...,None]*(1-al)+al),al); return _cc[k]
+    s=np.maximum(cv2.GaussianBlur(np.array(sh),(0,0),7),cv2.GaussianBlur(np.array(sh),(0,0),20)*.8).astype(np.float32)/255*.92; a=np.array(im).astype(np.float32); al=a[...,3:]/255; _cc[k]=(a[...,:3]*al,np.maximum(al,s[...,None]*(1-al)+al),al); return _cc[k]
 def comp(x,rgbp,alpha,y,o=1.):
     h=rgbp.shape[0]; y=int(y); a=max(0,y); b=min(H,y+h); x[a:b]=x[a:b]*(1-alpha[a-y:b-y]*o)+rgbp[a-y:b-y]*o
 def layer(fn): im=Image.new('RGBA',(W,H),(0,0,0,0)); fn(ImageDraw.Draw(im),im); a=np.array(im).astype(np.float32); return a[...,:3]*a[...,3:]/255,a[...,3:]/255
@@ -104,9 +104,9 @@ def _handles(d,im): f=F('Bebas',47); spaced(d,(540,1692),'@TRUECRIMESBYAMMA  × 
 def _bug(d,im): f=F('Bebas',34); spaced(d,(540,1630),'@TRUECRIMESBYAMMA  ×  @NDCHVISION',f,CREAM+(120,),2)
 em=Image.open('fonts/emblem.png').convert('RGBA'); em=em.crop(em.getbbox()); em=em.resize((int(em.width*150/em.height),150),Image.LANCZOS)
 def _end(d,im):
-    f=F('Anton',150); y=250
-    for s,c in(('THE MAN WHO',CREAM),('STOLE HIMSELF',GOLD)): w=d.textlength(s,font=f); q=F('Anton',int(150*880/w)); a=q.getbbox(s); h=a[3]-a[1]; d.text((540,y),s,font=q,fill=c+(255,),anchor='mt',stroke_width=3,stroke_fill=(26,18,10,150)); y+=h+34
-    im.alpha_composite(em,(540-em.width//2,1390)); f=F('Bebas',47); spaced(d,(540,1610),'@TRUECRIMESBYAMMA  ×  @NDCHVISION',f,(26,20,14,255),2)
+    y=150
+    for s,c in(('THE MAN WHO',CREAM),('STOLE HIMSELF',GOLD)): f=F('Anton',150); w=d.textlength(s,font=f); q=F('Anton',int(150*760/w)); a=q.getbbox(s); d.text((540,y),s,font=q,fill=c+(255,),anchor='mt',stroke_width=2,stroke_fill=(14,9,5,220)); y+=a[3]-a[1]+30
+    im.alpha_composite(em,(540-em.width//2,1360)); f=F('Bebas',50); spaced(d,(540,1585),'@TRUECRIMESBYAMMA  ×  @NDCHVISION',f,CREAM+(255,),2,stroke_width=2,stroke_fill=(14,9,5,200))
 LN,LH,LB,LE=layer(_name),layer(_handles),layer(_bug),layer(_end); _os={}
 def osd(l,r):
     k=(l,r)
@@ -122,8 +122,13 @@ def clock(t):
     if t<at('fort'): return 'MAY 13 1862  AM 3:25'
     return 'MAY 13 1862  AM 4:15'
 T_END=S['12b']['t1']+.55
+PUNCH={'low':(S['08b']['t0']-.06,1.22,.50,.50),'coins':(S['02b']['t0']-.08,1.12,.50,.42),'tray':(S['03c']['t0']-.10,1.16,.42,.46)}
+def punch(x,c,t):
+    p=PUNCH.get(c['id'])
+    if not p or t<p[0]: return x
+    z=p[1]; w,h=int(W/z),int(H/z); a,b=int((W-w)*p[2]),int((H-h)*p[3]); return cv2.resize(x[b:b+h,a:a+w],(W,H),interpolation=cv2.INTER_CUBIC)
 def frame(f,capt=True):
-    t=f/24; x,c=pic(f); cx,cy,bw,bh=box(t); d=tape(t)
+    t=f/24; x,c=pic(f); x=punch(x,c,t); cx,cy,bw,bh=box(t); d=tape(t)
     if bw<1079.5 or bh<1919:
         k=max(bw/W,bh/H*.60); k=max(k,bw/W); sw,shh=int(round(W*k)),int(round(H*k)); y=cv2.resize(x,(sw,shh),interpolation=cv2.INTER_AREA); fo=FOC.get(c['shot'],.5); w,h=min(int(bw),sw),min(int(bh),shh); oy=int(np.clip(fo*shh-h/2,0,shh-h)); ox=(sw-w)//2; o=np.full((H,W,3),(9,9,11),np.uint8); X=int(cx-w/2); Y=int(max(0,min(H-h,cy-h/2+(960-cy)*max(0,(h-1330)/590)))); o[Y:Y+h,X:X+w]=y[oy:oy+h,ox:ox+w]; x=o
     if SL<=t<SL+.3: s=int(10*math.exp(-(t-SL)*14)*math.sin((t-SL)*90)); x=np.roll(x,s,0)
@@ -136,14 +141,14 @@ def frame(f,capt=True):
     if t<AR+.3:
         a=.92*(1-SM((t-AR)/.3)); bl=(int(t*1.6)%2==0); comp(x,*osd('PLAY ' if bl else 'PLAY',clock(t)),0,a)
     if boxed: comp(x,*LB,0,1.)
-    if t>=T_END and e>0: a=SM((t-T_END)/.45)*SM((e-2)/12); comp(x,*LE,0,a)
+    if t>=T_END and e>0: a=SM((t-T_END)/.6); x=x*(1-.62*a) if e>12 else x*(1-.62*SM(e/13)); comp(x,*LE,0,a*SM((e-13)/9))
     if capt:
         for a,b,ws,n in CU:
             if a-.04<=t<b:
                 P,al,_=cap(ws,n); yy=1392-180 if boxed or t<SL else 1382-180; k=SM((t-a+.04)/.10)
                 if not boxed or box(t)[3]>1150:      # scrim only as strong as the picture needs
-                    band=x[int(yy)+60:int(yy)+300]; lum=float(((band/255.)**2.2@np.array([.2126,.7152,.0722])).mean()); s=np.clip(1-.13/max(lum,1e-4),0,.62)*k
-                    if s>0: g=np.exp(-.5*((np.arange(H)-yy-180)/120.)**2)[:,None,None].astype(np.float32); x=x*(1-s*g)
+                    band=x[int(yy)+60:int(yy)+300]; lum=float(((band/255.)**2.2@np.array([.2126,.7152,.0722])).mean()); s=np.clip(1-.13/max(lum,1e-4),0,.34 if t>AR else .62)*k
+                    if s>0: g=np.exp(-.5*((np.arange(H)-yy-200)/190.)**2)[:,None,None].astype(np.float32); x=x*(1-s*g)
                 comp(x,P,al,yy,k)
     g=GR[f%5]; r=np.random.default_rng(f+9); a,b=r.integers(0,64,2); x=x+(g[a:a+H,b:b+W]*2.1)[...,None]
     return np.clip(x,0,255).astype(np.uint8)

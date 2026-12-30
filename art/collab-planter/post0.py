@@ -15,8 +15,7 @@ def bloom(x,s=1.):
 def grade(x,z,ex,fog=None,grain=0,n=0,bl=1.):
     x=np.nan_to_num(np.maximum(x,0))
     if fog and z is not None:
-        z=np.where(z>15000,cv2.erode(z,np.ones((3,3),np.uint8)),z)
-        k=1-np.exp(-np.clip(z,0,3000)*fog[0]); k=np.where(z>15000,0,k*.92)[...,None]; x=x*(1-k)+np.array(fog[1],np.float32)*k
+        k=1-np.exp(-np.clip(z,0,3000)*fog[0]); k=np.where(z>15000,0,k*.92).astype(np.float32); k=np.minimum(k,cv2.GaussianBlur(cv2.erode(k,np.ones((3,3),np.uint8)),(0,0),.8)+.02)[...,None]; x=x*(1-k)+np.array(fog[1],np.float32)*k
     x=bloom(x,bl)*2.**ex; H,W=x.shape[:2]; yy,xx=np.mgrid[-1:1:H*1j,-1:1:W*1j].astype(np.float32); x=x*(1-.26*np.clip(xx**2*.5+yy**2*.7,0,1.3)**1.3)[...,None]
     o=x.astype(np.float32).copy(order='C'); P.applyRGB(o); o=np.clip(o,0,1); g=o**1.12; o=g+(g*g*(3-2*g)-g)*.45; l=o@np.array([.2126,.7152,.0722],np.float32); o=l[...,None]+(o-l[...,None])*1.12
     return np.clip(o,0,1)
