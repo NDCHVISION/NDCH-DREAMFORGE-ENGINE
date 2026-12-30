@@ -1,10 +1,10 @@
 {
- "cap": 3000,
+ "cap": 600,
  "lines": [
   {
-   "name": "a1_1",
+   "name": "b1_1",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[grunting with effort] Twelve trucks.",
+   "text": "[exhausted, muffled, face down] One box. ... Two minutes.",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
@@ -12,9 +12,9 @@
    }
   },
   {
-   "name": "a1_2",
+   "name": "b1_2",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[straining, pushing something heavy] Twelve... trucks. [grunt]",
+   "text": "[worn out, flat, sighing] One box. Two minutes.",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
@@ -22,9 +22,9 @@
    }
   },
   {
-   "name": "a1_3",
+   "name": "b1_3",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[through gritted teeth, strained] Twelve trucks.",
+   "text": "[bone tired, deadpan] One box... two minutes.",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
@@ -32,9 +32,9 @@
    }
   },
   {
-   "name": "c1_1",
+   "name": "z1_1",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "Next one.",
+   "text": "[deadpan, exhausted] Is it five yet?",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
@@ -42,9 +42,9 @@
    }
   },
   {
-   "name": "c1_2",
+   "name": "z1_2",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[crisp, dry] Next one.",
+   "text": "[flat, mildly inconvenienced] Is it five yet?",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
@@ -52,29 +52,9 @@
    }
   },
   {
-   "name": "c1_3",
+   "name": "z1_3",
    "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[low, ready] Next one.",
-   "settings": {
-    "stability": 0.4,
-    "similarity_boost": 0.8,
-    "style": 0.35
-   }
-  },
-  {
-   "name": "a3_1",
-   "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[deadpan, faintly amused] I've done worse math.",
-   "settings": {
-    "stability": 0.4,
-    "similarity_boost": 0.8,
-    "style": 0.35
-   }
-  },
-  {
-   "name": "g1",
-   "voice": "C9Uh5MFptuXa176UlaXE",
-   "text": "[one heavy grunt of effort, shoving a heavy load] Hhngh!",
+   "text": "[quiet, tired, genuinely wondering] Is it... five yet?",
    "settings": {
     "stability": 0.4,
     "similarity_boost": 0.8,
