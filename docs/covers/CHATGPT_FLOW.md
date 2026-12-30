@@ -47,7 +47,7 @@ THOUGHTS. Grade this cover plaque 1–10 on exactly these categories, one line o
 6 Typography (NDCH · DREAMFORGE header, TITLE, NNN spelled exactly, centered, legible at thumbnail size)
 7 Series fidelity (frame, corner ornaments, compartments match RUN 028)
 8 Restraint (nothing decorative that doesn't serve the idea)
-Then give the overall score. If overall < 9.0 or any category < 8.5, list at most three FIX changes, most important first, each saying what to preserve.
+Then give the overall score. If overall < 9.0 or any category < 8.5, say WHAT MAKES IT A 9: at most three FIX changes, most important first, each with the points it adds and what to preserve.
 If it passes, say LOCK and list nothing.
 Do not comment on the velvet or the plaque position; those are fixed in production.
 ```
@@ -71,7 +71,7 @@ THOUGHTS. Grade this symbol 1–10 on exactly these categories, one line of reas
 6 Series fidelity (black stone, antique gold, storm-dark sky, restraint)
 7 Thumbnail read (the idea survives at 300 px wide)
 8 Restraint
-Then give the overall score. If overall < 9.0 or any category < 8.5, list at most three FIX changes, most important first, each saying what to preserve.
+Then give the overall score. If overall < 9.0 or any category < 8.5, say WHAT MAKES IT A 9: at most three FIX changes, most important first, each with the points it adds and what to preserve.
 If it passes, say LOCK and give the grid caption:
 NNN | TITLE
 (blank line)
