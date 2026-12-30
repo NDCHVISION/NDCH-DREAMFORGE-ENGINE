@@ -1,1 +1,1 @@
-{"w": 900, "spp": 18, "chunk": 12, "full": ["h1", "h2", "hold", "dawn", "wide", "house", "dome", "gold", "free"], "shots": {"kin": [0, 73], "dawn": [0, 134], "house": [0, 82], "dome": [0, 71], "hold": [0, 118], "low": [0, 146], "gold": [0, 90], "tray": [0, 144], "below": [0, 49], "don": [0, 48]}}
+{"w": 900, "spp": 18, "chunk": 8, "full": ["h1", "h2", "hold", "dawn", "wide", "house", "dome", "gold", "free"], "shots": {"h1": [-14, 78], "low": [0, 138], "kin": [0, 73]}}

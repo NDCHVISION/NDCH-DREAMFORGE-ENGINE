@@ -67,6 +67,9 @@ def build(c,arms='folded'):
     for o in bpy.data.objects:
         for m in list(o.modifiers):
             if m.type in('CLOTH','COLLISION'): o.modifiers.remove(m)
+    for m in r['body'].data.materials:      # hand in shade: darker, rougher skin so the lamp doesn't pick out the fingers
+        if m and m.name.startswith('K_skin'):
+            b_=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); b_.inputs['Roughness'].default_value=.78; b_.inputs['Specular IOR Level'].default_value=.18; lk=b_.inputs['Base Color'].links[0]; src=lk.from_socket; g_=m.node_tree.nodes.new('ShaderNodeHueSaturation'); g_.inputs['Value'].default_value=.46; m.node_tree.links.new(src,g_.inputs['Color']); m.node_tree.links.new(g_.outputs[0],b_.inputs['Base Color'])
     square(r['coat']); buttons(r['coat'])
     lapels(r['coat'],rig,c)
     vl=bpy.context.view_layer; vl.update(); pb=rig.pose.bones

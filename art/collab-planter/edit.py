@@ -24,7 +24,7 @@ class Parts:
         return fr[min(fr,key=lambda q:abs(q-f))]
 PT=Parts()
 FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'don':.50,'kin':.57,'below':.52,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
-PULL=26; LAND=15          # frames of pull-back; the wide frame it lands on
+PULL=46; LAND=15          # frames of pull-back; the wide frame it lands on
 HATW=(0.,0.,1.)
 def pic(f):
     c=next((c for c in CUT if c['f0']<=f<c['f1']),CUT[-1])
@@ -44,7 +44,7 @@ def box(t):
 def tape(t):
     """how damaged the tape is, 0..1"""
     if t>=AR+.35: return 0.
-    v=.30 if t<SL else .42; v+=.9*math.exp(-abs(t-SL)*9)+.8*math.exp(-t*7)
+    v=.30 if t<SL else .42; v+=.9*math.exp(-abs(t-SL)*9)+.95*math.exp(-t*2.6)
     for i in('wharf','kin','fort','low'): v+=.45*math.exp(-abs(t-at(i))*11)
     if t>J['whistle']: v+=.35*math.exp(-abs(t-J['whistle']-.1)*5)
     return min(1.2,v)*(1-SM((t-AR)/.35))
@@ -83,6 +83,13 @@ if '05a' in S:
 for i,c in enumerate(CU): e=S[c[3]]['t1']; nx=CU[i+1][0] if i+1<len(CU) else 1e9; c[1]=min(nx-.0,e+.55 if nx>e+.55 else nx)
 for c in CU:
     if c[3]=='08c': c[1]=min(c[1],J['whistle']+.05)
+    if c[3]=='05d': c[1]=min(c[1],at('kin'))
+_cu=[q['f0']/24 for q in CUT]
+for i,c in enumerate(CU):
+    nx=CU[i+1] if i+1<len(CU) else None; last=nx is None or nx[3]!=c[3]
+    if last:
+        e=S[c[3]]['t1']-.10; cc=[x for x in _cu if e<=x<c[1]]; c[1]=min([c[1]]+cc)
+    if nx: c[1]=min(c[1],nx[0]-.04-1.01/24)
 fC=F('CormorantGaramond-Bold',112); _cc={}
 def cap(ws,n):
     k=(tuple(ws),n)
@@ -129,12 +136,12 @@ def clock(t):
 T_END=S['12b']['t1']+.55
 W0=lambda n,k=0:S[n]['words'][k][1]-.06
 PUNCH={'coins':[(W0('02a',5),1.38,.50,.30),(W0('02b'),1.55,.50,.80)],'tray':[(W0('03b'),1.62,.60,.62),(W0('03c'),1.70,.24,.34)],
- 'wharf':[(W0('05b'),2.2,.10,.80),(W0('05b',3),2.05,.02,.47)],'dawn':[(W0('10a',7),1.60,.30,.42)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.85,.78,.50)],'low':[(W0('08b',2),1.42,.50,.46)],'kin':[(0,1.36,.30,.62)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
+ 'wharf':[(W0('05b'),2.2,.10,.80),(W0('05b',3),2.05,.02,.47)],'dawn':[(W0('10a',2),1.62,.46,.66),(W0('10a',5),1.0,.5,.5),(W0('10a',8),2.0,.22,.40)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.85,.78,.50)],'low':[(W0('08b',2),1.42,.50,.46)],'bow':[(W0('06c',4),2.3,.30,.36)],'below':[(W0('06b',1),1.75,.50,.40)],'kin':[(0,1.34,.30,.50)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
  'whistle':[(W0('04d',3),1.35,.55,.30)],'free':[(W0('12b',3),1.28,.46,.42)]}
-MATCH=(1.10,-54.,-96.); SPILL=.30; SWAY={'free':0,'h1':0}
+MATCH=(1.10,-27.,-22.); SPILL=.30; SWAY={'free':0,'h1':0}
 def punch(x,c,t):
     """word-timed punch-ins, over a camera that never stops: a slow push plus a small hand-held sway in every shot"""
-    P=[p for p in PUNCH.get(c['id'],[]) if t>=p[0]]; z,ax,ay=(P[-1][1:] if P else (1.,.5,.5)); t0=P[-1][0] if P else c['f0']/24; u=t-t0
+    P=[p for p in PUNCH.get(c['id'],[]) if t>=p[0]]; z,ax,ay=(P[-1][1:] if P else (1.,.5,.5)); t0=max(P[-1][0],c['f0']/24) if P else c['f0']/24; u=t-t0
     if c['id']=='h1': return x
     z*=1.03+{'wide':.075,'house':.05,'dome':.05}.get(c['id'],.035)*u+.10*math.exp(-u*9); i=CUT.index(c); q=.55*SWAY.get(c['id'],1); X=(W*(1-z))*ax+q*13*math.sin(t*1.9+i)+q*5*math.sin(t*4.3+2*i); Y=(H*(1-z))*ay+q*11*math.sin(t*1.5+2.1*i)
     e=NF-t*24
@@ -163,11 +170,11 @@ def frame(f,capt=True):
     if t<AR+.3:
         a=.92*(1-SM((t-AR)/.3)); bl=(int(t*1.6)%2==0); comp(x,*osd('PLAY ' if bl else 'PLAY',clock(t)),0,a)
     if boxed: comp(x,*LB,0,1.)
-    if t>=T_END and e>0: a=SM((t-T_END)/.6); x=x*(1-.45*a*SM((e-8)/18)); comp(x,*LE,0,a*SM((e-PULL+4)/8))
+    if t>=T_END and e>0: a=SM((t-T_END)/.6); x=x*(1-.45*a*SM((e-24)/22)); comp(x,*LE,0,a*SM((e-PULL)/10))
     if capt:
         for a,b,ws,n in CU:
             if a-.04<=t<b:
-                P,al,_=cap(ws,n); yy=1392-180 if boxed or t<SL else 1382-180; k=SM((t-a+.04)/.10)
+                P,al,_=cap(ws,n); yy=1392-180 if boxed or t<SL else 1382-180; k=SM((t-a+.04+1/24)/.09)
                 if not boxed or box(t)[3]>1150:      # scrim only as strong as the picture needs
                     band=x[int(yy)+60:int(yy)+300]; lum=float(((band/255.)**2.2@np.array([.2126,.7152,.0722])).mean()); s=np.clip(1-.13/max(lum,1e-4),0,.34 if t>AR else .62)*k
                     if s>0: g=np.exp(-.5*((np.arange(H)-yy-200)/190.)**2)[:,None,None].astype(np.float32); x=x*(1-s*g)

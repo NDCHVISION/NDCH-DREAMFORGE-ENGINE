@@ -251,7 +251,7 @@ class Kin(Sea):
         y,z=by['A']['y'],by['A']['z']; T.arm(by['A'],'Left',(-.36,y-.16,z-.40),(-.50,y+.10,z-.42),(-.8,-.2,-.5),.4) if False else None
         # facing away: her right is camera right. the hand rests on the child's far shoulder
         T.arm(by['A'],'Right',(-.36,y-.10,z-.36),(-.40,y+.14,z-.34),(-.75,-.25,-.45),.35); y,z=by['F']['y'],by['F']['z']; T.arm(by['F'],'Left',(.34,y-.10,z-.40),(.40,y+.14,z-.36),(.75,-.25,-.45),.35)
-        l=lamp('AREA',(12.,-2.6,4.2),(13.6,1.2,2.4),26,(1.,.56,.24),.8,'WK'); l.parent=s.S; Wharf.extra(s)
+        l=lamp('AREA',(12.,-2.6,4.2),(13.6,1.2,2.4),7,(1.,.56,.24),.5,'WK'); l.parent=s.S; Wharf.extra(s); E.box('fillb',(26,2,13.2),(38,112,6.6),E.flat('city2',(.010,.012,.016),.9),s.c,bev=0)
         for o in [o for o in bpy.data.objects if o.name.startswith(('pl','rp'))]: bpy.data.objects.remove(o)
     def ship(s,t): return (-8+s.v*t,0)
     def cam(s,cam,t,u,x,y):
