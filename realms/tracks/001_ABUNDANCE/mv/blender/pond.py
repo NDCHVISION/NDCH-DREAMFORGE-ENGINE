@@ -7,7 +7,13 @@ def water(c):
     k=E.N('M_pond'); b=k.b; b.inputs['Base Color'].default_value=(.010,.013,.009,1); b.inputs['Roughness'].default_value=.035; b.inputs['IOR'].default_value=1.33; b.inputs['Specular IOR Level'].default_value=.5
     tc=k.a('ShaderNodeTexCoord'); mp=k.a('ShaderNodeMapping'); mp.inputs[3].default_value=(1/TILE,)*3; k.c(tc.outputs['Object'],mp.inputs[0]); im=bpy.data.images.new('RINGS',768,768,float_buffer=True,is_data=True); im.generated_color=(.5,.5,.5,1); i=k.a('ShaderNodeTexImage'); i.image=im; i.interpolation='Cubic'; k.c(mp.outputs[0],i.inputs[0])
     nz=k.a('ShaderNodeTexNoise'); nz.name='CHOP'; nz.noise_dimensions='4D'; nz.inputs['Scale'].default_value=3.2; nz.inputs['Detail'].default_value=3; k.c(tc.outputs['Object'],nz.inputs[0]); h=k.math('ADD',i.outputs[0],k.math('MULTIPLY',nz.outputs[0],.55)); bp=k.a('ShaderNodeBump'); bp.name='BMP'; bp.inputs['Strength'].default_value=.55; bp.inputs['Distance'].default_value=.012; k.c(h,bp.inputs['Height']); k.c(bp.outputs[0],b.inputs['Normal'])
-    L=G.pond_level(); cx,cy,rx,ry=G.POND; v=[(cx+a,cy+q,L) for a,q in((-rx*1.25,-ry*1.25),(rx*1.25,-ry*1.25),(rx*1.25,ry*1.25),(-rx*1.25,ry*1.25))]; return E.me('pond',v,[(0,1,2,3)],k.m if hasattr(k,'m') and False else k,False,c)
+    L=G.pond_level(); cx,cy,rx,ry=G.POND; v=[]
+    for q in range(180):                                               # the sheet ends inside the mud lip, never past the bank
+        a=2*math.pi*q/180; lo,hi=.4,2.
+        for _ in range(20):
+            m=(lo+hi)/2; lo,hi=(m,hi) if G.pond_rho(cx+rx*math.cos(a)*m,cy+ry*math.sin(a)*m)<1.045 else (lo,m)
+        v.append((cx+rx*math.cos(a)*lo,cy+ry*math.sin(a)*lo,L))
+    return E.me('pond',v,[tuple(range(180))],k,False,c)
 _D=None
 def rings(t,N=768,k=1.):
     """tileable height field of expanding rain rings at time t"""
@@ -42,7 +48,7 @@ def reeds(c):
     n=0
     for _ in range(900):
         a=r.uniform(0,6.28); p=r.uniform(.86,1.04); dx,dy=math.cos(a),math.sin(a)
-        if not(dy<-.25 or (dx>.55 and dy<.35)) or math.sin(a*3+1.)<-.35: continue      # far bank and the uphill corner, in clumps
+        if not(dy<-.25 or (dx>.55 and dy<.35)) or math.sin(a*3+1.)<-.35 or (dx>.15 and dy>-.45): continue      # far bank and the uphill corner, in clumps
         lo,hi=.4,2.
         for _ in range(18):
             q=(lo+hi)/2; lo,hi=(q,hi) if G.pond_rho(cx+dx*rx*q,cy+dy*ry*q)<p else (lo,q)

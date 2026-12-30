@@ -30,6 +30,11 @@ Learned on it:
 - A standing idle clip can walk his hips out past his planted boots (19 cm here). The boots read 0.0 mm and every number passed, but he leaned like a falling man and the coat's open side showed. Run `balance.py`.
 - Numbers do not replace looking. View the last second at full size as closely as the first before sending.
 
+**The movement test (Dec 30):** `thumb.py` once, then `move.py man walk|stair|rope` (him alone, seconds to pose), `gap.py`, `through.py`, `mstage.py stage BEAT`, `render_move.sh` (resumable), `mfin.py` (clip). `head.py` shows his face. `pond.py` patches the set into `ghp.blend`: the pond, reeds and the deeper stair (18 degrees a tread, was 15). `pondlook.py rain|dusk` renders its stills.
+
+- **The pond** (owner, Dec 30) lies beside the west track on his lantern side. Film it from the south-west water's edge, low, so the glasshouse fills the reflection: black and rain-pocked at the start, lit gold at the end.
+- Known brushes left in the test, all on the side away from camera: coat against the lifted boot on 4 of 60 stair frames and 1 of 66 walk frames.
+
 Hard rules for the film module:
 - Feet use `gh.walk(x,y)`, which knows the paving and every step. Never `gh.ground()`, or he wades through the stairs.
 - The lantern hangs from the fist. To clear the coat, swing the arm (`look.swing`), never shift the lantern.

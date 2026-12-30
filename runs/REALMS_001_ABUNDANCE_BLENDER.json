@@ -56,6 +56,18 @@
     {
       "fact": "Owner said go on this order: the keeper's walk, hands and coat reach a 9 before more shots are rendered",
       "proof": "chat, Dec 29, 11:32 PM CT"
+    },
+    {
+      "fact": "Owner said go and asked for a small pond: \"add a small pond in your remake but that being said go\"",
+      "proof": "chat, Dec 30, 12:21 AM CT"
+    },
+    {
+      "fact": "Movement test rendered: walk 132, stair 120, rope 156 frames, 1080x1920, 24 fps, H.264 27 Mbps, none frozen. Boots slide 0.1 mm or less; hands within 1.2 mm of the grip; lantern clear of the coat by 4.2 cm or more on the stair and 7 cm on the walk; nothing but standing boots touches the stair",
+      "proof": "move.py, gap.py, through.py, mfin.py, Dec 30; look/REALMS_001_II_ABUNDANCE_movement_test_frames.jpg"
+    },
+    {
+      "fact": "Pond built by the west track, two look stills (rain, dusk)",
+      "proof": "pond.py, pondlook.py; look/REALMS_001_II_ABUNDANCE_pond_look_stills.jpg"
     }
   ],
   "rejected": [
@@ -85,9 +97,8 @@
     }
   ],
   "next": [
-    "Gemini on the door shot: NOT done. Four tries on Dec 29 (video three times, stills once) all came back as an error; chats bd7bbeee72136df9, 48be58ecd2e24071, f26decae32499fe9, e637c3de9e2b73bd. Try again in a fresh chat",
+    "Waiting on the owner's Gemini run (movement test, then the door shot): five failed tries on Dec 29, and his Chrome could not be reached on Dec 30",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
-    "Before rendering any more shots: the keeper movement test at the top of 'Carried over from 002's review' in PLAN.md (track walk, stair, bell rope; fast pass), to Gemini for a 9 on movement",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)"
   ],

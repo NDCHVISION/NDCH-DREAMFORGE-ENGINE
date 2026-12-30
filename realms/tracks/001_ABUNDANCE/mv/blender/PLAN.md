@@ -30,7 +30,7 @@ jumps. No wide over 4 s except the reveal. His face is never held close; hands, 
 | # | Starts | What happens |
 | ---: | --- | --- |
 | 1 | 0:00 | Macro: a lantern flame gutters in driving rain, his gloved fist tightens on the handle; cut on the downbeat |
-| 2 | 0:02.5 | His boot slams into rim-lit mud; tilt up his back to the black glasshouse looming in the rain |
+| 2 | 0:02.5 | His boot slams into rim-lit mud; then low across the pond, rain rings, his lantern and the black glasshouse in the water (owner's pond, Dec 30) |
 | 3 | 0:07 | Low, fast tracking behind him up the track past bare, staked terraces |
 | 4 | 0:12 | The outer storm door is seized: he braces, strikes the latch with the heel of his hand, wrenches it (two angles) |
 | 5 | 0:20 | It gives; the door bangs shut behind him and the rain cuts to near silence (held 2 s); he lights a taper from the lantern |
@@ -61,7 +61,7 @@ jumps. No wide over 4 s except the reveal. His face is never held close; hands, 
 | 28b | 4:04 | He takes a fresh seed pouch from his coat |
 | 29 | 4:10 | Low through flower heads to the last bare row (6 s) |
 | 30 | 4:16 | Seed falls from his hand into a fresh furrow ("today I plant", 4:23) |
-| 31 | 4:32 | Dusk wide as the glasshouse lights gold, craning down as he walks into the lit doorway (silhouette wipe) |
+| 31 | 4:32 | Dusk, the same pond edge as shot 2: the lit glasshouse gold in still water as he walks to the west doorway (silhouette wipe) |
 | 32 | 4:45 | Inside, push in to the lantern flame in his hand, steady and warm ("Abundance."); loops into shot 1's flame |
 
 Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the house method.
@@ -90,7 +90,7 @@ Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the h
 002's finished film scored about 6.4 (`reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`). 001 uses the same keeper, coat,
 lantern and light, so it would repeat those faults. Before any shot of 001 is rendered in full:
 
-- [ ] **Keeper movement test before anything else is rendered** (owner, Dec 29, 2026). Gemini put the keeper at the top of what
+- [ ] **Keeper movement test before anything else is rendered** (owner, Dec 29, 2026). *Rendered and self-checked Dec 30 (408 frames); waiting on Gemini.* Gemini put the keeper at the top of what
       held 002 II back: +0.80 of a point, more than the beams, lantern, sea or pacing
       (`reviews/REALMS_002_BLENDER/path-to-nine-dec29.md`). Movement is cheapest to fix before the full-quality render.
       - Make a fast low-quality pass, still 1080x1920 and 24 fps, of three beats: the track walk (3), the stair climb (10) and
