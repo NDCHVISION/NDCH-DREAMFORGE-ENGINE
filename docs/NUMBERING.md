@@ -84,11 +84,12 @@ mark it so viewers can tell it is an update and not a duplicate.
 Every re-release (a newer cut or edition of a piece that already went out) carries a **crimson velvet R** with a thin gold
 edge on its cover, so viewers see at a glance that it is new. It goes on the same cover as the original.
 
-- **Files:** ready covers in `assets/covers/re-release/` (`<cover name>_R`). The letter itself is `velvet_R.png`.
-- **Placement:** the top right corner, hanging off the card frame, about 212 px tall on a 1080x1920 cover. Always top right, on
-  every cover, for consistency (owner, Dec 29, 2026). Never over a face, the title, the number line or the NDCH logo; if
-  the corner is tight, make it smaller instead of moving it elsewhere.
-- **New cover:** add a line to `assets/covers/re-release/all.py` (cover, centre x, centre y, height) and run it.
+- **Placement (owner, Dec 29, 2026):** small, all the way in the top right corner, on the velvet, off the card. The same
+  on every cover. About 120 px tall on 1080x1920. Never over a face, the title, the number line or the NDCH logo.
+- **Two files per cover** in `assets/covers/re-release/`: `<cover name>_R` has it in the corner of the full cover (YouTube,
+  Facebook); `<cover name>_R_grid` has it lower, for Instagram and TikTok, whose profile grid shows only the middle 3:4
+  and would cut the corner off. The letter itself is `velvet_R.png`.
+- **New cover:** add a line to `assets/covers/re-release/all.py` (cover, and the grid version's centre x, centre y, height) and run it.
 - **Only the new cut gets it.** The original post keeps its original cover.
 - It is drawn as an object on the cover, never as an R in a circle (that reads as a trademark sign).
 - The numeral rules below and above still hold for titles and number lines.
