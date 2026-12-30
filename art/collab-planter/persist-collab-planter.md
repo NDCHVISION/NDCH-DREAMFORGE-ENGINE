@@ -25,5 +25,9 @@ Told the owner: nothing is posted and Amma is not messaged without his yes.
 - "The ship was never returned" was false and was replaced. $4,000 bounty dropped.
 - Hat lining at one shape and crown at another gave gaps, then a hole, then ribbon slivers: all three must share the crown's scale.
 
+- 07:35 UTC: rough cut through the release gate. Fixed: caption sync, opening motion, end motion, long holds (punch-ins, lit surround, moving camera). Still open until real parts are in: hold and stall re-check, and the 2.43 s pause while the whistle blows (kept on purpose, waiver needs a reason).
+- Covers done (credited and solo). Post kit 036 written, draft, no date. README and run record in the hub branch.
+- Farm at 07:34: 52696350096 49/152; 52697477535 redundant, 150 queued ahead of 52698813524; 52701814870 queued (h1, low with the fixed hat).
+
 ## Next step
-Finish cover, push hat fix, pull parts, rerun score.py, edit.py film, release gate, Gemini review, kit, PR.
+Wake-up set for 09:26 UTC (trig_01VADqtyXVfz68F4pD7M8MWi). Pull parts, view every shot, final cut, gate, Gemini, no-voice version, hub-verify, PR.
