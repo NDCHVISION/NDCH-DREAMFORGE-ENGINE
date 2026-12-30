@@ -5,3 +5,6 @@ EIGHT PEDALS 6.8 -> 9.2 (idea caps it): (1) 16-25 s break the side view: low thr
 
 ## EIGHT PEDALS v2, Gemini, Dec 29 2026 21:14: 8.3 (was 6.8 the same evening)
 Fall lands. Build does not (strobing cuts, he never touches the parts). Ride mostly (stay on the front quarter, stop cutting back to the side; crank close-up clips). Captions need a darker pool at 0:19 and 0:22.5.
+
+## EIGHT PEDALS v3, Gemini (fresh chat), Dec 29 2026 21:50: 7.5
+Build lands now. Fall does not: one slip, not "every time", and the near-black reads as a dropped beat. Ride does not: arms stick up or out instead of turning a pedal, legs leave the cranks in the leap, and the dip to the wheel at 22 s drops him out of frame. To reach 9: every leg on its pedal, pumping; no dip; a fall with weight, more than once.

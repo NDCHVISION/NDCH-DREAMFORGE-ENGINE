@@ -190,8 +190,8 @@ def eight_pedals(F):
     for k in range(6): put(pluck(NOTE(48-k*2),.25,.8),(3.3+k*.17)*S,.16,.2,.4)          # six legs fold
     u=tt(1.2); put(edge(bp(r.normal(size=len(u)),180,900)*(1+.9*np.sin(2*pi*np.cumsum(20-8*u)/SR))*np.sin(pi*u/1.2)**2,1500),5.4*S,.30,0,.4)
     for k in range(9): z=tt(.34); put(edge(bp(r.normal(size=len(z)),220+60*k,1500)*(1+.9*np.sign(np.sin(2*pi*(26+5*k)*z)))*np.sin(pi*z/.34)**2,1500),(4.75+k*.22)*S,.08+.03*k,(-.4,.4)[k%2],.3)   # the frame strains, louder each time
-    put(pluck(NOTE(19),1.2,.95),6.75*S,.8,0,.4); put(crack(.05,300,6000),6.75*S,.7,0,.5)                       # the wire snaps
-    whoosh(6.85*S,1.5,160,4200,1.15,0,.35); z=tt(1.2); put(edge(bp(r.normal(size=len(z)),90,700)*(z/1.2)**2.2,900),7.02*S,.95,0,.2); hush(8.02*S,8.27*S,.97)
+    for k,d in enumerate((6.62,7.02,7.38)): put(pluck(NOTE(19-2*k),1.2,.95),d*S,.75,(-.2,.2,0)[k],.4); put(crack(.05,300,6000),d*S,.62,0,.5); put(boom(100,44,.7,.2,.7),(d+.02)*S,.5,0,.25)                       # the wire snaps
+    whoosh(7.45*S,.9,160,4200,1.15,0,.35); z=tt(1.2); put(edge(bp(r.normal(size=len(z)),90,700)*(z/1.2)**2.2,900),7.02*S,.95,0,.2); hush(8.12*S,8.27*S,.9)
     # nothing at all, then his own thread takes the whole weight
     put(crack(.03,400,9000),8.28*S,.8,0,.4); put(boom(120,36.7,2.4,.7,.5),8.28*S,1.05,0,.3); put(pluck(NOTE(12),3.0,.7),8.28*S,1.0,0,.5); put(pluck(NOTE(24),2.0,.8),8.29*S,.4,.2,.5)
     for k,d in enumerate((11.5,12.05,12.72,13.2,13.6,13.95,14.35)): put(knock(1900-120*k,.03),d*S,.34,(-.3,.3)[k%2],.3); put(bell(NOTE(36+[0,3,7,10,12,15,19][k]),1.6,.4),d*S,.17,(.3,-.3)[k%2],.5); put(boom(90,46,.6,.16,.6),d*S,.30+.04*k,0,.2)   # each hit is a piece locking in under his hands

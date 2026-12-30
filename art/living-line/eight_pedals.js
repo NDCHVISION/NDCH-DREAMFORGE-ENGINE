@@ -1,15 +1,16 @@
 // EIGHT PEDALS: Anansi tries a bicycle built for two legs, folds six away, falls, hangs in the dark, and spins his own.
 const CAPD=.86,DUR=28,at=s=>s/28,CAPS=[[['They built it','for *two* legs.'],0,at(3.2)],[['So he folded','*six* away.'],at(3.5),at(6.6)],[['And he fell.','*Every* time.'],at(6.9),at(9.8)],[['Then he built','his *own.*'],at(10.9),at(15.2)],[['Eight legs.','*Eight* pedals.'],at(16.6),at(19.3)],[['*Nothing* folded.'],at(20.5),at(22.8)],[['Stop shrinking','to *fit.*'],at(23.5),at(26.3)]];
 // camera: from u, to u, then x, y, zoom at the start and at the end. Vector drawing, so a close-up is as sharp as the wide.
-const CAM=[[0,3.2,540,960,1,560,1000,1.26],[3.2,4.7,560,1030,1.85,600,1060,2.05],[4.7,6.2,520,1290,1.95,590,1270,1.75],[6.2,7.35,540,1010,1.12,540,980,1.04],[7.35,8.3,500,1120,1.7,520,1420,1.75],[8.3,9.4,540,930,1.30,540,860,1.22],[9.4,10.7,540,1010,2.3,540,990,2.0],[10.6,13.0,540,1000,1.0,540,1060,1.12],[13.0,14.6,330,1200,1.9,840,1200,1.9],[14.6,16.4,540,960,1.06,540,980,1.0],[16.4,18.25,540,960,1,540,960,1.08],[18.25,20.1,540,960,1.05,590,700,1.75],[20.1,21.3,540,960,1,540,900,1.05],[21.3,22.18,600,600,2.0,580,720,1.8],[22.18,22.9,690,1420,1.9,640,1440,1.75],[22.9,24.0,540,960,1,540,960,1.10],[24.0,28,540,900,1.08,540,980,1]].map(k=>[at(k[0]),at(k[1]),...k.slice(2)]);
+const CAM=[[0,3.2,540,960,1,560,1000,1.26],[3.2,4.7,560,1030,1.85,600,1060,2.05],[4.7,6.2,520,1290,1.95,590,1270,1.75],[6.2,7.35,540,1010,1.12,540,980,1.04],[7.35,8.3,500,1120,1.7,520,1420,1.75],[8.3,9.4,540,930,1.30,540,860,1.22],[9.4,10.7,540,1010,2.3,540,990,2.0],[10.6,13.0,540,1000,1.0,540,1060,1.12],[13.0,14.6,330,1200,1.9,840,1200,1.9],[14.6,16.4,540,960,1.06,540,980,1.0],[16.4,18.25,540,960,1,540,960,1.08],[18.25,20.1,540,960,1.05,590,700,1.75],[20.1,21.75,540,960,1,540,900,1.06],[21.75,22.9,430,1130,1.75,500,1090,1.95],[22.9,24.0,540,960,1,540,960,1.10],[24.0,28,540,900,1.08,540,980,1]].map(k=>[at(k[0]),at(k[1]),...k.slice(2)]);
 const fit=(x,y,z,r=0)=>{const k=abs(cos(r)),q=abs(sin(r)),hw=(W/2*k+H/2*q)/z,hh=(W/2*q+H/2*k)/z;return[cl(x,hw,W-hw),cl(y,hh,H-hh),z,r]};
 const BUILD=[[10.6,12.72,1.42,1.62,-.03,.03],[12.72,14.35,1.62,1.45,.04,-.02]];
 const VIEW=u=>{const T=u*28;
- if(T>=4.7&&T<6.75){const k=sm(4.7,6.5,T),r=-.05*k+(.03+.15*k)*sin(T*5.2+.5)+.03*k*sin(T*13),z=lerp(1.55,1.95,sm(4.7,6.7,T));return fit(540+30*k*sin(T*9),1110+22*k*sin(T*11+1),z,r)}
- if(T>=6.75&&T<7.2){const f=T-6.75;return fit(520,1010+220*f,1.45,-.12-.35*f)}
+ if(T>=4.7&&T<6.62){const k=sm(4.7,6.5,T),r=-.05*k+(.03+.15*k)*sin(T*5.2+.5)+.03*k*sin(T*13),z=lerp(1.55,1.95,sm(4.7,6.7,T));return fit(540+30*k*sin(T*9),1110+22*k*sin(T*11+1),z,r)}
+ for(let k=0;k<3;k++)if(T>=FALLS[k][0]&&T<FALLS[k][1]){const f=fallAt(T);return fit([540,600,470][k],[1020,1090,960][k]+300*f*f,[1.30,1.62,1.42][k],[-.06,.13,-.19][k]-.10*f)}
  if(T>=8.28&&T<9.4){const j=exp(-(T-8.28)*5.5);return fit(540+26*j*sin(T*60),900+90*j*cos(T*52),1.42,.10*j*sin(T*41))}
  for(const b of BUILD)if(T>=b[0]&&T<b[1]){const q=(T-b[0])/(b[1]-b[0]),e=sm(0,1,q),t=near(buildP(T));return fit(lerp(540,t[0],.82),t[1]-95,lerp(b[2],b[3],e),lerp(b[4],b[5],e))}
  return null};
+const FALLS=[[6.62,7.02],[7.02,7.38],[7.38,7.72]],fallAt=T=>{const k=FALLS.find(q=>T>=q[0]&&T<q[1]);return k?.04+(T-k[0])*1.45:0};
 const near=p=>{let x=0,y=0;for(let k=-6;k<=6;k++){const t=tipAt(cl(p+k*.011,0,.998));x+=t[0]/13;y+=t[1]/13}return[x,y]}; // where his hands are working, without the jitter of the line
 const buildP=T=>sm(0,1,cl((T-10.9)/3.6))*.999,buildY=T=>lerp(700,430,sm(10.2,11.4,T))+20;
 const SKY=[];{const r=rng(4);for(let i=0;i<240;i++)SKY.push([r()*W,r()*980,r()*r()*2.4+.5,r()*6.28,1+floor(r()*3)])}
@@ -62,11 +63,11 @@ function headOf(){save(()=>{const hd=()=>{c.beginPath();c.ellipse(680,836,54,46,
 function eight(u,th,wrot,sp,rider=1){ // the machine he builds, and him on it
  const far=[0,1,2].map(i=>crank(i,true,th));
  wheel(WB[0],1238,RW,wrot);wheel(WB[1],1238,RW,wrot);
- far.push(hcrank(true,th));far.forEach(q=>{limb(q[0],q[1],q[2],q[3],6,5,['#0a0503','#3d220b','#7a4d1c','#b98338','#dcae62'])});if(rider){[0,1,2].forEach(i=>legTo(i+.35,far[i][2],far[i][3],true,-1,sp));legTo(3.2,far[3][2],far[3][3],true,-1,sp);}
+ far.push(hcrank(true,th));far.forEach(q=>{limb(q[0],q[1],q[2],q[3],6,5,['#0a0503','#3d220b','#7a4d1c','#b98338','#dcae62'])});if(rider){[0,1,2].forEach(i=>legTo(i+.35,far[i][2],far[i][3],true,-1,sp));legTo(3.2,far[3][2],far[3][3],true,1,sp);}
  frameBike();chain([BB[0][0],1238],[WB[0],1238],40,24,th/TAU*DASH);chain([BB[2][0],1238],[BB[0][0],1238],34,34,th/TAU*DASH);BB.forEach((b,i)=>sprocket(b[0],b[1],36,th,18));sprocket(WB[0],1238,20,wrot,11);chain(HC,[BB[2][0],1238],24,30,th/TAU*DASH);sprocket(HC[0],HC[1],25,th,13);
  if(rider)abdomen();
  const near=[0,1,2].map(i=>crank(i,false,th));near.push(hcrank(false,th));near.forEach(q=>{limb(q[0],q[1],q[2],q[3],7,5.5);limb(q[2]-19,q[3],q[2]+19,q[3],5,5,['#000','#160d0c','#3a2420','#9b6a34','#ffe9b0']);ball(q[2],q[3],6)});
- if(rider){thorax();[0,1,2].forEach(i=>legTo(i,near[i][2],near[i][3],false,-1,sp));legTo(3,near[3][2],near[3][3],false,-1,sp);scarf(u);headOf()}}
+ if(rider){thorax();[0,1,2].forEach(i=>legTo(i,near[i][2],near[i][3],false,-1,sp));legTo(3,near[3][2],near[3][3],false,1,sp);scarf(u);headOf()}}
 // the bicycle they sold him: one crank, two pedals, too small by six legs
 const SB=[520,1262],SW=[[318,1262],[742,1262]],SR=138;
 function small(u,th,tuck,fl,rider=1){const cr=k=>[SB[0]+44*cos(th+k*PI),SB[1]+44*sin(th+k*PI)],T=(P,w)=>tube(P,w,['#050304','#15100f','#4a1218','#b32034','#ffb0a0']);
@@ -112,11 +113,11 @@ function thread(u,bob,dip){
 }
 function wipe(q){if(q<=0||q>=1)return;const x=lerp(1900,-1900,q),r=rng(3);save(()=>{for(let k=0;k<46;k++){const X=x+(r()-.5)*2150,Y=r()*2050-60,R=190+r()*170;c.beginPath();c.arc(X,Y,R,0,TAU);c.fillStyle='#120709';c.fill()}c.fillStyle='#120709';c.fillRect(x-900,-10,1800,H+20);const r2=rng(3);for(let k=0;k<46;k++){const X=x+(r2()-.5)*2150,Y=r2()*2050-60,R=190+r2()*170;curl(X,Y,R/84,k%2?1:-1,.55)}})}
 function plunge(T){ // between the towers, faster and faster, and nothing under him
- const f=T-7.2,d=520*f+2300*f*f,v=520+4600*f,dk=sm(.62,1.02,f);c.fillStyle=lg(0,0,0,H,['#7a1c14','#43100f','#14060a','#030204']);c.fillRect(0,0,W,H);
+ const f=.18+(T-7.72)*1.5,d=520*f+2300*f*f,v=520+4600*f,dk=.5*sm(.75,1.02,f);c.fillStyle=lg(0,0,0,H,['#7a1c14','#43100f','#14060a','#030204']);c.fillRect(0,0,W,H);
  for(const[L,wd,k,sh]of[[-1,250,.55,.55],[1,250,.55,.55],[-1,170,1,1],[1,170,1,1]]){const x0=L<0?0:W-wd*(k<1?1:1),x=k<1?(L<0?90:W-90-wd):x0;c.fillStyle=k<1?'#1b0b0d':'#090506';c.fillRect(x-(L<0?100:0),0,wd+100,H);const gp=k<1?96:128,n=k<1?4:3,r=rng(L+7+k*3);
   for(let row=-3;row<H/gp+3;row++){const id=floor(d*k/gp)+row,y=row*gp-(d*k)%gp;for(let i=0;i<n;i++){const q=rng(id*31+i*7+(L>0?500:0)+(k<1?99:0))();if(q<.55){const l=18+v*k/46,xx=x+(i+.5)*wd/n;c.fillStyle=lg(0,y-l,0,y+l,['rgba(255,196,110,0)',`rgba(255,${190+q*50},120,${(.35+q)*sh})`,'rgba(255,196,110,0)']);c.fillRect(xx-6*k,y-l,12*k,2*l)}}}}
  const r=rng(9);save(()=>{c.globalCompositeOperation='lighter';for(let i=0;i<90;i++){const x=r()*W,s=r(),y=((r()*2300-d*(1+s))%2300+2300)%2300-180,l=(40+v*.075)*(.5+s);c.fillStyle=`rgba(255,214,150,${.10+.28*s})`;c.fillRect(x,y,1.5+2.5*s,l)}});
- save(()=>{c.translate(540+36*sin(T*7),lerp(840,1000,sm(0,1.05,f)));c.rotate(.55+f*2.9);c.scale(1.18-.34*f,1.18-.34*f);c.translate(-420,-860);const F=(i,far)=>{const h=hip(i),a=(far?[-2.6,-1.9,-1.1,-.4]:[2.6,1.9,1.05,.25])[floor(i)]+.42*sin(T*23+i*2+(far?1:0));return[h[0]+350*cos(a),h[1]+350*sin(a)]};[0,1,2,3].forEach(i=>legTo(i+.3,...F(i+.3,true),true,-1));abdomen();thorax();[0,1,2,3].forEach(i=>legTo(i,...F(i,false),false,-1));scarf(T/14*2.2);headOf()});
+ save(()=>{c.translate(540+36*sin(T*7),lerp(960,1090,sm(0,1.05,f)));c.rotate(.55+f*2.9);c.scale(1.18-.34*f,1.18-.34*f);c.translate(-420,-860);const F=(i,far)=>{const h=hip(i),a=(far?[-2.6,-1.9,-1.1,-.4]:[2.6,1.9,1.05,.25])[floor(i)]+.42*sin(T*23+i*2+(far?1:0));return[h[0]+350*cos(a),h[1]+350*sin(a)]};[0,1,2,3].forEach(i=>legTo(i+.3,...F(i+.3,true),true,-1));abdomen();thorax();[0,1,2,3].forEach(i=>legTo(i,...F(i,false),false,-1));scarf(T/14*2.2);headOf()});
  c.fillStyle=`rgba(3,2,5,${.92*dk})`;c.fillRect(0,0,W,H)}
 let _o;const OX=-520,OW=2240,OY=560,OH=1040,OS=1.35;
 function quarter(T,th,wrot,o,sp=0,air=0,rot=0,dip=0){ // the whole machine on a plane turned toward us: the front wheel comes at the lens
@@ -134,11 +135,11 @@ function quarter(T,th,wrot,o,sp=0,air=0,rot=0,dip=0){ // the whole machine on a 
  const P=(S,Y)=>{const s=S-540,d=D-s*sa,z=F/d;return[540+(s*ca-sx)*z,cy+(Y-yc)*z,z]};save(()=>{c.globalCompositeOperation='lighter';for(const wx of air>.02?[]:WB){const[X,Y,z]=P(540+(wx-540)*.94,ry-2);if(X<-300||X>1400)continue;glow(X,Y,120*z,'rgba(255,214,130,.9)',.8);const r=rng(floor(T*30)*7+wx);for(let i=0;i<70;i++){const q=r(),an=PI+.10+.62*r()*r(),R=q*360*z*(.4+r()),x=X+R*cos(an),y=Y+R*sin(an)*.8+q*q*40;c.strokeStyle=`rgba(255,${200+40*r()},${120+90*r()},${1-q})`;c.lineWidth=(1+2.6*r())*z*.8;c.beginPath();c.moveTo(x,y);c.lineTo(x-26*z*cos(an),y-20*z*sin(an));c.stroke()}}});
  c.setTransform(t0)}
 function draw(U){const T0=U*28,T=T0>27.25?T0-28:T0,u=T/14,ur=(T-11.13)/14; // behind the clouds, the story goes back to the start
- if(T>=7.2&&T<8.28){plunge(T);return}
+ if(T>=7.72&&T<8.28){plunge(T);return}
  if(T<8.28){ // a bicycle for two legs
-  const th=u*TAU*13,tuck=sm(3.2,4.3,T),wob=(.035+.05*sm(0,3,T)+.13*sm(4.6,6.8,T))*sin(T*5.2)+.02*sin(T*11),fall=max(0,T-6.75),fy=640*fall*fall,fa=min(2.2,1.1*fall**1.2),bob=3*sin(th*2);
-  back(u,bob,0,0);thread(u,bob,26*exp(-((T-6.8)**2)*9)-30*(T>6.8?exp(-(T-6.8)*3)*sin((T-6.8)*16):0));
-  if(fall>0){save(()=>{c.translate(560+150*fall,1400+fy*1.5);c.rotate(.6*fa+fall*1.5);c.translate(-540,-1400);small(u,th,1,0,0)});save(()=>{c.translate(480-20*fall,902+bob+fy-300*fall);c.rotate(fa*.9);c.translate(-480,-900);const fl=1,F=(i,far)=>{const h=hip(i),a=(far?[-2.6,-1.9,-1.1,-.4]:[2.6,1.9,1.05,.25])[floor(i)]+.35*sin(T*17+i*2+(far?1:0));const o=sm(0,.4,fall),R=lerp(120,350,o),A=lerp(far?1.4:1.2,a,o);return[h[0]+R*cos(A),h[1]+R*sin(A)]};[0,1,2,3].forEach(i=>legTo(i+.3,...F(i+.3,true),true,-1));abdomen();thorax();[0,1,2,3].forEach(i=>legTo(i,...F(i,false),false,-1));scarf(u);headOf()})}
+  const th=u*TAU*13,tuck=sm(3.2,4.3,T),wob=(.035+.05*sm(0,3,T)+.13*sm(4.6,6.8,T))*sin(T*5.2)+.02*sin(T*11),fall=fallAt(T),fy=1500*fall*fall,fa=min(2.2,1.1*fall**1.2),bob=3*sin(th*2);
+  back(u,bob,0,0);thread(u,bob,26*exp(-((T-6.6)**2)*9)-46*(fall>0?exp(-fall*3)*sin(fall*16):0));
+  if(fall>0){save(()=>{c.translate(560+150*fall,1400+fy*1.5);c.rotate(.6*fa+fall*1.5);c.translate(-540,-1400);small(u,th,1,0,0)});save(()=>{c.translate(480-20*fall,902+bob+fy-90*fall);c.rotate(fa*.9);c.translate(-480,-900);const fl=1,F=(i,far)=>{const h=hip(i),a=(far?[-2.6,-1.9,-1.1,-.4]:[2.6,1.9,1.05,.25])[floor(i)]+.35*sin(T*17+i*2+(far?1:0));const o=sm(0,.4,fall),R=lerp(120,350,o),A=lerp(far?1.4:1.2,a,o);return[h[0]+R*cos(A),h[1]+R*sin(A)]};[0,1,2,3].forEach(i=>legTo(i+.3,...F(i+.3,true),true,-1));abdomen();thorax();[0,1,2,3].forEach(i=>legTo(i,...F(i,false),false,-1));scarf(u);headOf()})}
   else save(()=>{c.translate(540,1402+bob);c.rotate(wob*(1+.9*sm(5,6.7,T)));c.translate(-540,-1400);small(u,th,tuck,0)});
   const cold=sm(4.5,6.6,T);if(cold>0)save(()=>{c.globalCompositeOperation='multiply';c.globalAlpha=cold;c.fillStyle=rg(560,1040,60,820,['rgb(206,196,214)','rgb(108,104,150)','rgb(30,26,52)']);c.fillRect(-200,-200,W+400,H+400)})}
  else if(T<16.4){ // caught by his own thread; then he spins
@@ -150,7 +151,7 @@ function draw(U){const T0=U*28,T=T0>27.25?T0-28:T0,u=T/14,ur=(T-11.13)/14; // be
   if(tip){for(const[w,a]of[[9,.25],[2.6,.95]]){c.beginPath();c.moveTo(...ft);c.quadraticCurveTo((ft[0]+tip[0])/2+26*sin(T*19),(ft[1]+tip[1])/2,tip[0],tip[1]);c.lineWidth=w;c.strokeStyle=`rgba(255,240,190,${a})`;c.stroke()}glow(tip[0],tip[1],110,'rgba(255,226,150,1)',1);const r=rng(floor(T*30));save(()=>{c.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=r()*TAU,q=r()*70;c.fillStyle=`rgba(255,236,170,${1-q/70})`;c.beginPath();c.arc(tip[0]+cos(a)*q,tip[1]+sin(a)*q+q*.3,1+2.6*r(),0,TAU);c.fill()}})}}
  else{ // eight pedals
   const u=ur,th=u*TAU*18,wrot=u*TAU*34,bob=3.2*sin(th*2+.4);
-  const J0=.655,J1=.80,jq=cl((u-J0)/(J1-J0)),air=4*jq*(1-jq),sp=sm(0,.35,jq)*(1-sm(.62,1,jq))+.55*(1-sm(0,.32,T-16.4)),land=u>J1?exp(-(u-J1)*34):0,dip=60*land*cos((u-J1)*150)+44*(sm(.60,J0,u)-sm(J0,J0+.02,u))*1;
+  const J0=.655,J1=.80,jq=cl((u-J0)/(J1-J0)),air=4*jq*(1-jq),sp=0,land=u>J1?exp(-(u-J1)*34):0,dip=60*land*cos((u-J1)*150)+44*(sm(.60,J0,u)-sm(J0,J0+.02,u))*1;
   if(T<24){const A=T<18.25?[sm(16.4,18.25,T),{yaw:lerp(.62,.80,sm(16.4,18.25,T)),D:1120,sx:lerp(-10,60,sm(16.4,18.25,T)),yc:1240,cy:1120,k:lerp(1.10,1.36,sm(16.4,18.25,T))}]:T<20.1?[0,{yaw:lerp(1.02,.90,(T-18.25)/1.85),D:900,sx:lerp(60,110,(T-18.25)/1.85),yc:1330,cy:1230,k:lerp(1.36,1.62,(T-18.25)/1.85)}]:T<22.9?[0,{yaw:lerp(.60,.84,(T-20.1)/2.5),D:1080,sx:lerp(20,70,(T-20.1)/2.5),yc:1240,cy:1130,k:lerp(1.06,1.22,(T-20.1)/2.5)}]:[0,{yaw:lerp(.95,.72,(T-22.9)/1.1),D:1000,sx:lerp(130,30,(T-22.9)/1.1),yc:1330,cy:1210,k:lerp(1.45,1.10,(T-22.9)/1.1)}];
    back(u*1.6,0,0,0);save(()=>{c.setTransform(1,0,0,1,0,0);c.fillStyle='rgba(8,3,5,.30)';c.fillRect(0,0,W,H)});quarter(T,th,wrot,A[1],sp,air,-.13*sin(jq*PI)*(1-jq*.7));return}
   // moonrise: the mark comes up over his shoulder
