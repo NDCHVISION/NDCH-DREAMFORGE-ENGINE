@@ -53,6 +53,7 @@ These hold for every NDCH-family output. Most are enforced in code; don't weaken
   - Give Astra the line, where it goes, who reads it and the copy rules above. Ask for a score, what reads rough, and smoother options. Keep the version that reads smoothest and still obeys every rule here; Astra never overrides a hub rule or the owner.
   - Record it in the kit or PR: "Astra 6.3, <date>, <score>".
   - Posting a line exactly as already approved needs no second pass. Fixing a typo doesn't either.
+  - **Approved but never scored:** a line approved before Dec 27, 2026 with no Astra score on file gets checked before it goes out or is handed to the owner to paste (owner, Dec 29, 2026).
   - If Astra can't be reached, keep the approved wording, or hold the new line as a draft and say so. Don't publish it unchecked.
 - **Every post also goes on X** (@ndch_vision), the same day as Instagram. Don't forget it: the kit needs `platforms.x` and `schedule.x`, and `posts/POST_KIT.md` opens with a list of posts still missing X. See `docs/X_PLAYBOOK.md`.
 - **Every post** gets hashtags where the platform allows, a landmark location tag, and its first comment within a minute of going live. Clips say where the full version is on YouTube, with the link.
