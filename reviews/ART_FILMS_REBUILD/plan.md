@@ -16,3 +16,8 @@ v3 answers: last shot rises, comes down the side among the weights, and swings b
 ## FIRST ONE v2, Gemini (fresh chat, full quality file), Dec 30 2026 01:20: 5.6, do not release (the first cut had 7.4)
 Checked against the frames by optical flow. NOT so: "snap resets" at 0:04.5, 0:06.3, 0:07.9 (no frame differs from its neighbours there; the only jumps are the six cuts). TRUE: dead camera 0:22 to 0:23.1 and 0:25.4 to 0:25.8, near still at 0:14 to 0:18, four captions hang over a cut, impact dust reads as streaks, the loop is a dissolve with upright pieces ghosting through fallen ones.
 v3 answers: camera never stops, the whole line stands back up in a wave so the loop is real (no dissolve), soft billowing dust, captions clear before every cut and sit higher, fewer background stones.
+
+## Benchmark, Dec 30 2026 01:35: HAUL THE SUN, unchanged file, same strict prompt: 7.1 (it had 9.2 on Dec 29)
+So scores from this strict prompt sit about 2 points under the earlier ones: compare films with each other on the same prompt, not with the old numbers. Same prompt: OUT OF STEP v2 7.8, HAUL 7.1, FIRST ONE v2 5.6.
+TRUE and missed by us: the chain ended on the sun's rim where the ox covers it, so it looked pinned to his own leg. Fixed: the ring now sits on the part of the rim that shows above his back.
+Lesson: anything that pulls, holds or ties must show BOTH ends in frame.
