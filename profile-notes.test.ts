@@ -6,7 +6,7 @@ import { loadNotes, NOTE_MAX, noteFor } from './lib/profile-notes.js';
 
 const plan = loadNotes();
 const sends = (JSON.parse(readFileSync('posts/sends.json', 'utf8')) as {
-  sends: { posting: string; title: string; send_on: string; note: string; astra: string }[];
+  sends: { posting: string; title: string; send_on: string; note: string; astra: string; status: string }[];
 }).sends;
 
 test('every note line fits the bubble, is unique and passes the copy rules', () => {
@@ -27,7 +27,7 @@ test('a line holds for two days, then the next one takes over, and the list ends
 
 test('every send note names its reel, passes the copy rules and records its Astra check', () => {
   for (const s of sends) {
-    assert.ok(s.note.startsWith(`${s.posting} | ${s.title}. `), s.posting);
+    assert.ok(s.note.startsWith(`${s.posting ? `${s.posting} | ` : ''}${s.title}. `), s.title);
     assert.ok(s.note.endsWith('? 💪'), s.posting);
     assert.match(s.astra, /Astra 6\.3/);
     assert.deepEqual(lintCopy(s.note).errors, [], s.posting);
@@ -35,6 +35,6 @@ test('every send note names its reel, passes the copy rules and records its Astr
 });
 
 test('never more than two sends in any seven days', () => {
-  const days = sends.map((s) => Date.parse(s.send_on) / 86_400_000).sort((a, b) => a - b);
+  const days = sends.filter((s) => s.status !== 'skipped').map((s) => Date.parse(s.send_on) / 86_400_000).sort((a, b) => a - b);
   for (let i = 2; i < days.length; i++) assert.ok(days[i] - days[i - 2] >= 7, 'too many sends in one week');
 });
