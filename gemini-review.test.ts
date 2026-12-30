@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   DEFAULT_PASS_BAR, MAX_ROUNDS, buildPrompt, costUsd, parseReview, renderMarkdown, roundAllowed, rubricFor,
-  samplingFps, slug, toSeconds, verdict, type Review,
+  samplingFps, RESPONSE_SCHEMA, slug, toSeconds, verdict, type Review,
 } from './lib/gemini-review.ts';
 
 const clean: Review = {
   score: 9.4, summary: 'Strong.', hook: { verdict: 'stops the scroll', note: 'Pour hits at 0:00.3.' },
   findings: [{ start: '0:31.0', end: '0:31.5', area: 'audio', severity: 'minor', issue: 'Hit lands 2 frames late.', fix: 'Shift the hit -0.08 s.' }],
-  strengths: ['Hook'], previous: [],
+  strengths: ['Hook'], previous: [], toNine: [],
 };
 const techOk = [{ name: 'loudness', ok: true, detail: '-14.0 LUFS' }];
 
@@ -74,6 +74,19 @@ test('cost, sampling and helpers', () => {
 test('report: verdict, findings with fixes, and a triage table for the next round', () => {
   const md = renderMarkdown({ title: '031 SAME IRON', file: 'x.mp4', sha256: 'a'.repeat(64), model: 'gemini-4-neon', round: 1, review: clean, tech: techOk, verdict: 'PASS', usd: 0.21, passBar: 9 });
   for (const s of ['**PASS**', 'round 1 of 3', 'Fix: Shift the hit', '| Finding | Fixed / rejected | Why |']) assert.ok(md.includes(s), s);
+});
+
+test('rule 44: every review asks what makes it a 9, and says so when it was not answered', () => {
+  const p = buildPrompt({ kind: 'reel', title: 'x', round: 1, tech: techOk, durationS: 14 });
+  assert.ok(p.includes('WHAT MAKES IT A 9'));
+  assert.ok((RESPONSE_SCHEMA.required as readonly string[]).includes('to_nine'));
+  const base = { score: 7.4, summary: 's', hook: { verdict: 'stops the scroll', note: '' }, findings: [], strengths: [], previous: [] };
+  const answered = parseReview(JSON.stringify({ ...base, to_nine: ['0:09.5 show the glasses come off (+0.6, in code)', ' '] }));
+  assert.deepEqual(answered.toNine, ['0:09.5 show the glasses come off (+0.6, in code)']);
+  const md = (review: Review) => renderMarkdown({ title: 'x', file: 'x.mp4', sha256: 'a'.repeat(64), model: 'm', round: 1, review, tech: techOk, verdict: 'NEEDS WORK', usd: 0, passBar: 9 });
+  assert.ok(md(answered).includes('1. 0:09.5 show the glasses'));
+  assert.ok(md(parseReview(JSON.stringify(base))).includes('Not answered'));
+  assert.ok(!md(clean).includes('What makes it a 9'), 'nothing to add at 9 or above');
 });
 
 test('wiring: the workflow keeps the key in secrets and inputs out of run:', () => {
