@@ -39,3 +39,12 @@ Taste, left: condensation finer, montage punch-ins.
 # Round 7: sips fixed, 5/10 (seven visual marks 4 to 6; no voice or sound marks)
 It reported "no audio track" although the copy has one, so treat its voice, sound and sync notes in every round with care.
 Repeats: opening slow to 4.5 s, two cans at the end, can touching teeth.
+
+# Dec 29, 20:58 CT: "how do we make it a 9?" (AI Studio chat 1rlBxnfQzhrexfqEuhOvDQdZa9l9L3G9M)
+Verdict: edits to v2 top out at 6 to 6.5; a new script on the same character and set could reach 9 (its forecast; it also gave the v2 plan 8 and the film then scored 5 to 6).
+Gap: straight line, no reversal, no visual joke; Boone stands still about 75% of the time; the product never causes a turn.
+Idea: one box left at 4:58. He drinks and strips the whole dock into the truck: box 12/12, barrel 13/12, BAY 12 sign 14/12, wall clock 15/12. Truck leaves. Bare room. He looks up at the clean circle where the clock was: "What time is it?" Card: Still on the clock.
+Shots: 0-3 slumped over last box, reaches for can; 3-5 tab insert (reuse); 5-7.5 gulp, freeze, eyes snap, steam; 7.5-13.5 locked wide, four thefts; 13.5-15.5 shutter slam, headlights leave; 15.5-19 bare wall, silence, line, card in the empty brick.
+Reuse: tab pop and STEEPED 18 HOURS, eye snap (retimed), shutter silhouette.
+Risks: floaty motion under 12 fps, uniform condensation beads, sound under the last line, card crowding the horns.
+Rejected: overstuffed trailer; wrong direction (inbound load).
