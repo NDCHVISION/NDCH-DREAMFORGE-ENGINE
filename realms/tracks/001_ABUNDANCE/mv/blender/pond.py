@@ -57,5 +57,8 @@ def patch():
             pr=float(G.pond_rho(x,y))
             if pr<1.10 or (pr<1.75 and y>-6.2 and -36<x<-26.5 and (int(x*97+y*31)%10)<8) or (pr<1.3 and g.name[:2] in('sh','tr')): bpy.data.objects.remove(g); k+=1
             elif pr<1.75: g.location.z+=float(G.ground(x,y)-G._ground(x,y))
+    H=bpy.data.collections['HOUSE']; mt={n:bpy.data.objects[n].data.materials[0] for n in('treads','stairrail')}
+    for n in mt: bpy.data.objects.remove(bpy.data.objects[n])
+    G.build_stair(H,mt['stairrail'],mt['treads'])
     c=E.coll('POND'); water(c); reeds(c); print('cleared',k,'level',round(G.pond_level(),2),'track',round(float(G.ground(-31,G.track_y(-31))),2)); bpy.ops.wm.save_as_mainfile(filepath=R+'/ghp.blend',compress=False)
 if __name__=='__main__': patch()

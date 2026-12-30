@@ -6,7 +6,7 @@ from mathutils import Vector,Matrix,noise
 import ext as E
 from ext import N,tex,flat,paint,me,lathe,box,tube,ring,link,load
 R_=E.ROOT; rng=np.random.default_rng(11); random.seed(11)
-HL=18.; HW=6.; ZS=3.0; ZR=4.4; DR=7.2; DZ=6.0; DH=6.0; GZ=5.6; GI=5.3; GO=6.95; ST=(0.,-4.0); NT=27; RISE=GZ/NT; PL=.7
+HL=18.; HW=6.; ZS=3.0; ZR=4.4; DR=7.2; DZ=6.0; DH=6.0; GZ=5.6; GI=5.3; GO=6.95; ST=(0.,-4.0); NT=27; RISE=GZ/NT; PL=.7; ANG=18.
 prof=lambda y:ZS+ZR*math.sqrt(max(0,1-(y/HW)**2))
 class Bars:
     """many flat iron bars in one mesh"""
@@ -43,6 +43,19 @@ def floormat():
     n2=k.a('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=3.; n2.inputs['Detail'].default_value=9; k.c(tc.outputs['Object'],n2.inputs[0]); c=k.mix(k.rng(n2.outputs[0],.45,.7),base,(.045,.034,.022,1)); c=k.mix(damp,c,k.mix(1.,c,(.42,.42,.44,1),'MULTIPLY')); k.c(c,b.inputs['Base Color'])
     r=k.mix(damp,src,(.34,.34,.34,1)); k.c(k.mix(wet,r,(.03,.03,.03,1)),ro)
     ge=k.a('ShaderNodeNewGeometry'); mx=k.a('ShaderNodeMix'); mx.data_type='VECTOR'; k.c(wet,mx.inputs[0]); k.c(nrm,mx.inputs[4]); k.c(ge.outputs['Normal'],mx.inputs[5]); k.c(mx.outputs[1],b.inputs['Normal']); return k
+def build_stair(c,iron,gm):
+    s=Bars(); tv=[];tf=[]; TA=lambda i:-math.pi/2-2*math.pi*(NT-1-i)*ANG/360.
+    for i in range(NT):
+        a=TA(i); z=RISE*(i+1); w=math.radians(ANG+.5)
+        P=[]
+        for q in(-.5,.5):
+            for r in(.10,1.12): P.append((ST[0]+r*math.cos(a+q*w*1.12),ST[1]+r*math.sin(a+q*w*1.12)))
+        b=len(tv); 
+        for zz in(z,z-.035): tv+= [(*P[0],zz),(*P[1],zz),(*P[3],zz),(*P[2],zz)]
+        tf+=[(b,b+1,b+2,b+3),(b+7,b+6,b+5,b+4)]+[(b+q,b+4+q,b+4+(q+1)%4,b+(q+1)%4) for q in range(4)]
+        for r in(1.08,): s.bar([(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z),(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z+.95)],.014,.014,(math.cos(a),math.sin(a),0))
+    me('treads',tv,tf,gm,False,c)
+    T=[(ST[0]+1.08*math.cos(TA(i)),ST[1]+1.08*math.sin(TA(i)),RISE*(i+1)+.95) for i in np.linspace(0,NT-1,120)]; s.bar(T,.04,.03,(0,0,1)); s.out('stairrail',iron,c)
 def build_house(c):
     iron=paint('M_iron',(.20,.225,.185),.68,1.,9.); dark=paint('M_dark',(.035,.040,.036),.45,.8,8.); gl=glassmat(); gr=tex('M_granite','rocks_ground_02' if 0 else 'castle_brick_02_white',1.5,tint=(.80,.78,.72,1),val=.55,sat=.6,nstr=1.5,big=1.2); fl=floormat(); wood=tex('M_wood','oak_wood_planks',1.2,val=.6)
     big=Bars(); sm=Bars(); gv=[];gf=[]
@@ -173,18 +186,7 @@ def build_house(c):
         g.bar([e*GI+Vector((0,0,GZ-.09)),e*GO+Vector((0,0,GZ-.09))],.05,.08,(0,0,1))
     g.out('galrail',iron,c)
     # spiral stair, 27 treads x 0.207 m
-    s=Bars(); tv=[];tf=[]; TA=lambda i:-math.pi/2-2*math.pi*(NT-1-i)*15./360.*1.0
-    for i in range(NT):
-        a=TA(i); z=RISE*(i+1); w=math.radians(15.5)/1.0
-        P=[]
-        for q in(-.5,.5):
-            for r in(.10,1.12): P.append((ST[0]+r*math.cos(a+q*w*1.12),ST[1]+r*math.sin(a+q*w*1.12)))
-        b=len(tv); 
-        for zz in(z,z-.035): tv+= [(*P[0],zz),(*P[1],zz),(*P[3],zz),(*P[2],zz)]
-        tf+=[(b,b+1,b+2,b+3),(b+7,b+6,b+5,b+4)]+[(b+q,b+4+q,b+4+(q+1)%4,b+(q+1)%4) for q in range(4)]
-        for r in(1.08,): s.bar([(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z),(ST[0]+r*math.cos(a),ST[1]+r*math.sin(a),z+.95)],.014,.014,(math.cos(a),math.sin(a),0))
-    me('treads',tv,tf,gm,False,c)
-    T=[(ST[0]+1.08*math.cos(TA(i)),ST[1]+1.08*math.sin(TA(i)),RISE*(i+1)+.95) for i in np.linspace(0,NT-1,120)]; s.bar(T,.04,.03,(0,0,1)); s.out('stairrail',iron,c)
+    build_stair(c,iron,gm)
     lathe('newel',[(.085,0),(.085,GZ+1.1),(.12,GZ+1.14),(.07,GZ+1.24),(.0001,GZ+1.28)],24,iron,c).location=(ST[0],ST[1],0)
     # doors: leaves hinged so they can be posed
     for nm,x,dw,dh in(('DW',-HL,1.15,2.6),('DE',HL,1.6,3.3)):
@@ -216,7 +218,7 @@ def build_house(c):
             l=bpy.data.lights.new(f'HP{k}','POINT'); l.energy=0; l.color=(1,.56,.22); l.shadow_soft_size=.05; lo=bpy.data.objects.new(f'HP{k}',l); lo.location=(0,0,.12); lo.parent=e; link(lo,c)
             tube('hc',[(x,y,z+.29),(x,y,prof(y)-.1)],.006,dark,c); k+=1
     return BED
-def SA(i): return -math.pi/2-2*math.pi*(NT-1-i)*15./360.
+def SA(i): return -math.pi/2-2*math.pi*(NT-1-i)*ANG/360.
 # ------------------------------------------------------------------ land
 def sm(x): x=np.clip(x,0,1); return x*x*(3-2*x)
 TX0=22.6; TD=4.6; TH=.85; TN=10; T1=1.5

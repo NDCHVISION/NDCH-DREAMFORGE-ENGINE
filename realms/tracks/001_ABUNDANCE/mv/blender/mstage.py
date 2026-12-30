@@ -31,14 +31,14 @@ def stage(b):
     if b=='stair': G.world('rain',0,1.1,1.); L.lantern(16,.3); G.lamps(lambda k:3. if k<8 else 0); L.rim(q+Vector((-2.5,2.4,1.6)),150,1.2,(1,.72,.45)); L.rim(q+Vector((3.0,1.0,2.5)),70,1.6,(.66,.80,1.))
     if b=='rope':
         G.world('sunrise',L.SUNR,1.1,1.); G.sun(0.,D(6),5.,(1,.62,.32)); G.lamps(lambda k:0.); [bpy.data.objects.remove(o) for o in [bpy.data.objects['LANTERN'],*bpy.data.objects['LANTERN'].children]]
-        r=M.Rope; p=Vector((r.r*math.cos(r.az),r.r*math.sin(r.az),0)); hd=r.az+math.pi/2; x=p+Vector((math.cos(hd),math.sin(hd),0))*.27; m=E.tex('M_rope','poly_wool_herringbone',.03,tint=(.62,.45,.26,1),val=1.1,rough=.95); c=E.coll('ROPE'); v=[];f=[]; n=260; S=12
+        r=M.Rope; p=Vector((r.r*math.cos(r.az),r.r*math.sin(r.az),0)); hd=r.az+math.pi/2; x=p+Vector((math.cos(hd),math.sin(hd),0))*M.Rope.FW; m=E.tex('M_rope','poly_wool_herringbone',.03,tint=(.62,.45,.26,1),val=1.1,rough=.95); c=E.coll('ROPE'); v=[];f=[]; n=260; S=12
         for i in range(n):
             z=-2.2+5.4*i/(n-1)
-            for j in range(S): a=2*math.pi*j/S; rr=.0125+.0022*math.cos(3*(a-z*95.)); v.append((rr*math.cos(a),rr*math.sin(a),z))
+            for j in range(S): a=2*math.pi*j/S; rr=.0108+.0018*math.cos(3*(a-z*95.)); v.append((rr*math.cos(a),rr*math.sin(a),z))
         for i in range(n-1):
             for j in range(S): f.append((i*S+j,i*S+(j+1)%S,(i+1)*S+(j+1)%S,(i+1)*S+j))
         ro=E.me('rope',v,f,m,True,c); rb=type('q',(),{})()
-        for f_ in range(1,PRE+NF+4): u=M.Rope.u(None,(f_-1-PRE)/FPS); ro.location=(x.x,x.y,G.GZ+1.628-.62*u); ro.keyframe_insert('location',frame=f_)
+        for f_ in range(1,PRE+NF+4): u=M.Rope.u(None,(f_-1-PRE)/FPS); ro.location=(x.x,x.y,G.GZ+1.612-.60*u); ro.keyframe_insert('location',frame=f_)
         L.rim(p+Vector((0,0,G.GZ+2.8))+Vector((math.cos(r.az-.5),math.sin(r.az-.5),0))*-1.4,60,.9,(.75,.84,1.))
     c=bpy.data.cameras.new('CAM'); o=bpy.data.objects.new('CAM',c); sc.collection.objects.link(o); sc.camera=o; c.sensor_width=36; o.rotation_mode='QUATERNION'
     for f in range(PRE-1,PRE+NF+3): p,a,ln=campath(b,(f-1-PRE)/FPS,H); o.location=p; o.rotation_quaternion=(a-p).to_track_quat('-Z','Y'); c.lens=ln; o.keyframe_insert('location',frame=f); o.keyframe_insert('rotation_quaternion',frame=f); c.keyframe_insert('lens',frame=f)

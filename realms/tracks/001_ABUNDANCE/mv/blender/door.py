@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; HEFT=None      # other beats set these (move.py)
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -152,6 +152,9 @@ def envelope(caps,cy,z0,z1,oh=(0.,0.)):
     k=np.exp(-(np.arange(-7,8)/3.2)**2); k/=k.sum()                      # cloth bridges between the knees: widen by direction, ease up the skirt
     B=sum(np.roll(R,o,1)*w for o,w in zip(range(-7,8),k)); R=np.maximum(R,B)
     for i in range(NZ_-2,-1,-1): R[i]=np.maximum(R[i],R[i+1]-(.0035 if OPENK else .020))      # going down it may fall in only slowly
+    if OPENK:                                                        # cloth lies over a lifted heel like a tent, not like a ball
+        for i in range(1,NZ_): R[i]=np.maximum(R[i],R[i-1]-.0085)
+        k=np.exp(-(np.arange(-9,10)/4.5)**2); k/=k.sum(); R=np.maximum(R*.97,sum(np.roll(R,o,1)*w for o,w in zip(range(-9,10),k)))
     kz=np.array([.25,.5,.25]); Q=np.vstack([R[:1],R,R[-1:]]); return np.maximum(R,sum(Q[o:o+NZ_]*w for o,w in zip(range(3),kz)))
 ss_=lambda x:x*x*(3-2*x)
 def FOLD(a,u):
@@ -261,6 +264,7 @@ def man(sim=True):
         for f in range(n):
             a_,b_=LP[f][:3],LP[f][3:]; X=FR[f][skirt]; u=np.clip((X-a_)@(b_-a_)/((b_-a_)@(b_-a_)),0,1); c_=a_+(b_-a_)*u[:,None]; v=X-c_; h=np.hypot(v[:,0],v[:,1]); far=np.abs(v[:,2]); inn=np.array([0,cy])-c_[:,:2]; inn/=np.linalg.norm(inn,axis=1)[:,None]; w_=.055; need=np.log1p(np.exp(np.clip((.150-h)/.030,-30,30)))*.030; need*=np.clip(1-(far-.02)/.10,0,1); side=((X[:,:2]-c_[:,:2])*inn).sum(1); push=np.where(side>0,need,need+np.minimum(-side,.15)*2*(h<.15)); X[:,:2]+=inn*push[:,None]; mx=max(mx,push.max()); FR[f][skirt]=X
         print('lantern held the cloth off by up to cm',round(float(mx*100),1))
+    if POST: FR=POST(FR,skirt,rig); G_=FR
     G_.tofile(out)
     out.close()
     from mathutils.bvhtree import BVHTree
