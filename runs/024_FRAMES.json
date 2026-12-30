@@ -2,11 +2,11 @@
   "slug": "024_FRAMES",
   "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
   "phase": "review",
-  "updated": "2026-12-30T05:20:00.000Z",
+  "updated": "2026-12-30T07:30:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "Third version, cut 7 (13.5 s) passes the release gate, -14.1 LUFS, -1.9 dBTP",
+      "fact": "Third version, cut 10 (13.2 s, marked 024 II) passes the release gate, -14.1 LUFS, -1.9 dBTP",
       "proof": "art/frames/third-version/render/release_gate.json"
     },
     {
@@ -27,6 +27,14 @@
     },
     {
       "fact": "Gemini Neon scored cut 7 6.2 (ending 3) on Dec 29, 2026",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Owner approved the new ending, one voice line and two video shots on Dec 30, 2026; all made",
+      "proof": "art/frames/third-version/clips/"
+    },
+    {
+      "fact": "Gemini Neon: cut 8 7.2, cut 9 7.0",
       "proof": "art/frames/third-version/README.md"
     }
   ],
@@ -49,12 +57,13 @@
     }
   ],
   "unverified": [
+    "Cut 10 has no Gemini score",
     "Cut 5's 8.0 came from a model that was not confirmed as Neon"
   ],
   "next": [
-    "Owner's yes on the new ending, two voice lines and two shots",
-    "Build cut 8, gate, Gemini review",
-    "Owner's yes on the video and cover, then every platform, then the group posts"
+    "Owner picks the last line: keep 'Finish what you started.' or voice 'They can't copy your hands.'",
+    "One Gemini review of that cut",
+    "Owner's yes on the video and cover, then the kit and every platform, then the group posts"
   ],
   "actions": []
 }
