@@ -10,7 +10,7 @@ Process: generated and graded in the ChatGPT project NDCH_SYMBOLS_REALITY until 
 - 002 GOLD IN THE CRACKS: idea "the break becomes the only road" (a shattered basalt plain, its fractures inlaid with gold, a man walking the widest seam). V1 9.1, V2 9.43, V3 9.57. Final: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`.
 - 003 PULLED BACK: idea "being driven back is loading the bow" (a man hauls a gold bar whose string bends a stone spire). V1 9.55 rejected: the cable ran behind his neck, and a rope at a Black man's neck is an image NDCH never publishes. V2 9.66. Final: `assets/covers/MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg`.
 - 004 HUNGER WAITS: idea "the mountain has been waiting all along" (a snow range that is a sleeping wolf). V1 passed 9.5. Final: `assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg`.
-- 005 NO OTHER SIDE: idea "his own shadow is the bridge" (a man at a chasm, his shadow lying across it as planks). V1 rejected: the shadow fell toward the camera, against the sun. V2 passed 9.5. Final: `assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg`.
+- 005 NO WAY ACROSS (renamed from NO OTHER SIDE on Dec 28; the line became ONE BOARD BROKE. THE BRIDGE HELD. on Dec 29, both set in code by art/no-other-side/cover_title.py): idea "his own shadow is the bridge" (a man at a chasm, his shadow lying across it as planks). V1 rejected: the shadow fell toward the camera, against the sun. V2 passed 9.5. Final: `assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg`.
 
 The 002 and 003 finals were rebuilt from native-size captures of the chat image (Dec 22, 2026), trimmed a few percent at the edges, with the exact emblem set in code.
 

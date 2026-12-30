@@ -182,11 +182,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
-| Sat, Jan 16, 11:00 AM CT | YouTube | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
-| Sat, Jan 16, 11:00 AM CT | Instagram | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
-| Sat, Jan 16, 11:00 AM CT | TikTok | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
-| Sat, Jan 16, 11:00 AM CT | Facebook | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
-| Sat, Jan 16, 11:00 AM CT | X | ARTIFACT 034 · NO OTHER SIDE MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | YouTube | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Instagram | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | TikTok | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Facebook | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | X | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
@@ -211,10 +211,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 25, 7:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | Facebook | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | X | ARTIFACT 025 · HAUL THE SUN | draft |
-| Tue, Jan 26, 7:00 AM CT | Instagram | ARTIFACT 035 · NO OTHER SIDE | draft |
-| Tue, Jan 26, 7:00 AM CT | Facebook | ARTIFACT 035 · NO OTHER SIDE | draft |
-| Tue, Jan 26, 7:00 AM CT | TikTok | ARTIFACT 035 · NO OTHER SIDE | draft |
-| Tue, Jan 26, 7:00 AM CT | X | ARTIFACT 035 · NO OTHER SIDE | draft |
+| Tue, Jan 26, 7:00 AM CT | Instagram | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | Facebook | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | TikTok | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | X | ARTIFACT 035 · NO WAY ACROSS | draft |
 | Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | scheduled |
 | Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | scheduled |
 | Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 021 · OUT OF STEP | draft |
@@ -5238,8 +5238,8 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 11:00 AM CT | Paga Crocodile Pond |
 | ARTIFACT 032 | [HUNGER WAITS MOTION](#artifact-032--hunger-waits-motion) | draft | Sat, Jan 9, 11:00 AM CT | Voyageurs National Park |
 | ARTIFACT 033 | [HUNGER WAITS](#artifact-033--hunger-waits) | draft | Tue, Jan 19, 7:00 AM CT | Voyageurs National Park |
-| ARTIFACT 034 | [NO OTHER SIDE MOTION](#artifact-034--no-other-side-motion) | draft | Sat, Jan 16, 11:00 AM CT | Q'eswachaka Rope Bridge |
-| ARTIFACT 035 | [NO OTHER SIDE](#artifact-035--no-other-side) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 034 | [NO WAY ACROSS MOTION](#artifact-034--no-way-across-motion) | draft | Sat, Jan 16, 11:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 035 | [NO WAY ACROSS](#artifact-035--no-way-across) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -8635,7 +8635,7 @@ An animated fable: Anansi the spider borrows the crows' feathers, steals their f
 
 Status: draft · YouTube: Sat, Jan 9, 11:00 AM CT · Instagram: Sat, Jan 9, 11:00 AM CT · TikTok: Sat, Jan 9, 11:00 AM CT · Facebook: Sat, Jan 9, 11:00 AM CT · X: Sat, Jan 9, 11:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. File: art/hunger-waits/reel/Hunger_Knows_How_to_Wait_NDCH_Moticlips_004_9x16_v2.mp4 (17.5 s; Gemini round 2: 9.3, SHIP). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact source: Voyageurs wolf-beaver ambush study (University of Minnesota, 748 unsuccessful ambush sites) and CBC Quirks and Quarks (waits of up to 30 hours).
+Note: NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact: wolves fail most of their hunts (nps.gov, Yellowstone; no universal number is claimed).
 
 Covers: `assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg`
 
@@ -8650,17 +8650,15 @@ Why: The Minnesota park where researchers recorded wolves lying in wait for hour
 **Title**
 
 ```text
-Hunger Knows How to Wait 🐺 #philosophy #motivation
+Most Hunts Fail 🐺 #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-Hunger Knows How to Wait.
+A wolf can lose most of his hunts and still eat.
 
-Sound on. The strike takes a second. The wait takes all night.
-
-Researchers in Minnesota recorded wolves waiting up to 30 hours to ambush a beaver. They documented 748 failed ambushes.
+Sound on. He misses more often than he eats.
 
 NDCH MOTICLIPS 004 | HUNGER WAITS
 
@@ -8670,7 +8668,7 @@ NDCH MOTICLIPS 004 | HUNGER WAITS
 **Pinned comment**
 
 ```text
-What have you kept doing without seeing results yet? 💪
+What took you several tries to get right? 💪
 ```
 
 ### Instagram
@@ -8680,9 +8678,9 @@ What have you kept doing without seeing results yet? 💪
 ```text
 MOTICLIPS 004 | HUNGER WAITS 🐺
 
-Hunger Knows How to Wait.
+Most Hunts Fail.
 
-Sound on. The strike takes a second. The wait takes all night.
+Sound on. He misses more often than he eats.
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
 ```
@@ -8690,7 +8688,7 @@ Sound on. The strike takes a second. The wait takes all night.
 **First comment (pin it)**
 
 ```text
-What have you kept doing without seeing results yet? 💪
+What took you several tries to get right? 💪
 ```
 
 ### TikTok
@@ -8698,7 +8696,7 @@ What have you kept doing without seeing results yet? 💪
 **Caption**
 
 ```text
-Hunger Knows How to Wait. Sound on. The strike takes a second. The wait takes all night.
+Most Hunts Fail. Sound on. He misses more often than he eats.
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
 ```
@@ -8706,7 +8704,7 @@ Hunger Knows How to Wait. Sound on. The strike takes a second. The wait takes al
 **First comment (pin it)**
 
 ```text
-What have you kept doing without seeing results yet? 💪
+What took you several tries to get right? 💪
 ```
 
 ### Facebook
@@ -8714,15 +8712,15 @@ What have you kept doing without seeing results yet? 💪
 **Title**
 
 ```text
-HUNGER WAITS
+Most Hunts Fail
 ```
 
 **Description**
 
 ```text
-Hunger Knows How to Wait.
+Most Hunts Fail.
 
-Sound on. The strike takes a second. The wait takes all night.
+Sound on. He misses more often than he eats.
 
 #NDCH #Stoicism #Discipline
 ```
@@ -8730,7 +8728,7 @@ Sound on. The strike takes a second. The wait takes all night.
 **First comment**
 
 ```text
-What have you kept doing without seeing results yet? 💪
+What took you several tries to get right? 💪
 ```
 
 ### X
@@ -8738,9 +8736,9 @@ What have you kept doing without seeing results yet? 💪
 **Post text**
 
 ```text
-MOTICLIPS 004 | HUNGER WAITS 🐺
+A wolf can lose most of his hunts and still eat.
 
-They see the strike. Not the hours under snow. He misses. The wait begins again.
+MOTICLIPS 004 | HUNGER WAITS 🐺
 
 #Stoicism #Discipline
 ```
@@ -8748,22 +8746,22 @@ They see the strike. Not the hours under snow. He misses. The wait begins again.
 **First reply**
 
 ```text
-What have you kept doing without seeing results yet? 💪
+What took you several tries to get right? 💪
 ```
 
 ### Alt text
 
 ```text
-A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
 ```
 
 ## ARTIFACT 033 · HUNGER WAITS
 
 Status: draft · Instagram: Tue, Jan 19, 7:00 AM CT · Facebook: Tue, Jan 19, 7:00 AM CT · TikTok: Tue, Jan 19, 7:00 AM CT · X: Tue, Jan 19, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 5 and 6. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 6 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
 
-Covers: `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg`
+Covers: `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg`
 
 Location tag: `Voyageurs National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -8776,7 +8774,7 @@ Why: The Minnesota park where researchers recorded wolves lying in wait for hour
 **Caption**
 
 ```text
-They see one second. They miss the whole night.
+He misses most of the time. The few he catches keep him alive.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 004
 
@@ -8794,7 +8792,7 @@ What did you go back to after failing at it? 💪
 **Caption**
 
 ```text
-They see one second. They miss the whole night. Watch it move on YouTube: search NDCH MOTICLIPS 004
+He misses most of the time. The few he catches keep him alive. Watch it move on YouTube: search NDCH MOTICLIPS 004
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
 ```
@@ -8816,7 +8814,7 @@ HUNGER WAITS
 **Description**
 
 ```text
-They see one second. They miss the whole night.
+He misses most of the time. The few he catches keep him alive.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 004
 
@@ -8834,7 +8832,7 @@ What did you go back to after failing at it? 💪
 **Post text**
 
 ```text
-They see one second. They miss the whole night.
+He misses most of the time. The few he catches keep him alive.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 004
 
@@ -8851,21 +8849,23 @@ What did you go back to after failing at it? 💪
 
 Instagram carousel and Facebook album (4:5):
 
-1. `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_4x5.jpg`
-2. `assets/artifacts/004_HUNGER_WAITS_slide_02_mound_4x5.jpg`
-3. `assets/artifacts/004_HUNGER_WAITS_slide_03_ear_4x5.jpg`
-4. `assets/artifacts/004_HUNGER_WAITS_slide_04_aim_4x5.jpg`
-5. `assets/artifacts/004_HUNGER_WAITS_slide_05_miss_4x5.jpg`
-6. `assets/artifacts/004_HUNGER_WAITS_slide_06_wait_4x5.jpg`
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_most_4x5.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_4x5.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_4x5.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_4x5.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_4x5.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_4x5.jpg`
 
 TikTok photo mode (9:16, same order):
 
-1. `assets/artifacts/004_HUNGER_WAITS_slide_01_strike_tiktok_916.jpg`
-2. `assets/artifacts/004_HUNGER_WAITS_slide_02_mound_tiktok_916.jpg`
-3. `assets/artifacts/004_HUNGER_WAITS_slide_03_ear_tiktok_916.jpg`
-4. `assets/artifacts/004_HUNGER_WAITS_slide_04_aim_tiktok_916.jpg`
-5. `assets/artifacts/004_HUNGER_WAITS_slide_05_miss_tiktok_916.jpg`
-6. `assets/artifacts/004_HUNGER_WAITS_slide_06_wait_tiktok_916.jpg`
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_tiktok_916.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_most_tiktok_916.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_tiktok_916.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_tiktok_916.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_tiktok_916.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_tiktok_916.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_tiktok_916.jpg`
 
 ### Sound: HUNGER WAITS (the reel's own sound)
 
@@ -8878,16 +8878,16 @@ From: 032 HUNGER WAITS MOTION · The house narrator reads the slides' lines in t
 ### Alt text
 
 ```text
-A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
 ```
 
-## ARTIFACT 034 · NO OTHER SIDE MOTION
+## ARTIFACT 034 · NO WAY ACROSS MOTION
 
 Status: draft · YouTube: Sat, Jan 16, 11:00 AM CT · Instagram: Sat, Jan 16, 11:00 AM CT · TikTok: Sat, Jan 16, 11:00 AM CT · Facebook: Sat, Jan 16, 11:00 AM CT · X: Sat, Jan 16, 11:00 AM CT
 
-Note: NOT SCHEDULED: the reel is still being made (art/no-other-side/). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026.
 
-Covers: `assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg`
+Covers: `assets/covers/MOTICLIPS_005_NO_WAY_ACROSS_cover_vertical.jpg`
 
 Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -8900,19 +8900,17 @@ Why: The grass rope bridge over the Apurimac gorge in Peru that its communities 
 **Title**
 
 ```text
-You Built Every Step You Took 🪵 #philosophy #motivation
+No Way Across 🪵 #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-You Built Every Step You Took.
+A board breaks beneath him. His safety line catches him. Above him, every other board is still in place.
 
-Sound on. There was no bridge. He built one beneath his feet.
+Sound on. Listen to what happens after the board breaks.
 
-A man stands over a gorge full of mist, building the bridge beneath his feet.
-
-NDCH MOTICLIPS 005 | NO OTHER SIDE
+NDCH MOTICLIPS 005 | NO WAY ACROSS
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
 ```
@@ -8920,7 +8918,7 @@ NDCH MOTICLIPS 005 | NO OTHER SIDE
 **Pinned comment**
 
 ```text
-What did you have to figure out on your own? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Instagram
@@ -8928,11 +8926,11 @@ What did you have to figure out on your own? 💪
 **Caption**
 
 ```text
-MOTICLIPS 005 | NO OTHER SIDE 🪵
+MOTICLIPS 005 | NO WAY ACROSS 🪵
 
-You Built Every Step You Took.
+No Way Across.
 
-Sound on. There was no bridge. He built one beneath his feet.
+Sound on. Listen to what happens after the board breaks.
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
 ```
@@ -8940,7 +8938,7 @@ Sound on. There was no bridge. He built one beneath his feet.
 **First comment (pin it)**
 
 ```text
-What did you have to figure out on your own? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### TikTok
@@ -8948,7 +8946,7 @@ What did you have to figure out on your own? 💪
 **Caption**
 
 ```text
-You Built Every Step You Took. Sound on. There was no bridge. He built one beneath his feet.
+No Way Across. Sound on. Listen to what happens after the board breaks.
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
 ```
@@ -8956,7 +8954,7 @@ You Built Every Step You Took. Sound on. There was no bridge. He built one benea
 **First comment (pin it)**
 
 ```text
-What did you have to figure out on your own? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Facebook
@@ -8964,15 +8962,15 @@ What did you have to figure out on your own? 💪
 **Title**
 
 ```text
-NO OTHER SIDE
+No Way Across
 ```
 
 **Description**
 
 ```text
-You Built Every Step You Took.
+No Way Across.
 
-Sound on. There was no bridge. He built one beneath his feet.
+Sound on. Listen to what happens after the board breaks.
 
 #NDCH #Stoicism #Discipline
 ```
@@ -8980,7 +8978,7 @@ Sound on. There was no bridge. He built one beneath his feet.
 **First comment**
 
 ```text
-What did you have to figure out on your own? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### X
@@ -8988,9 +8986,9 @@ What did you have to figure out on your own? 💪
 **Post text**
 
 ```text
-MOTICLIPS 005 | NO OTHER SIDE 🪵
+One board broke under him. The rest of the bridge was still there. He replaced what broke.
 
-No way across. So he made one. Each board gave him somewhere to stand while he laid the next.
+MOTICLIPS 005 | NO WAY ACROSS 🪵
 
 #Stoicism #Discipline
 ```
@@ -8998,22 +8996,22 @@ No way across. So he made one. Each board gave him somewhere to stand while he l
 **First reply**
 
 ```text
-What did you have to figure out on your own? 💪
+What did you still have after your biggest setback? 💪
 ```
 
 ### Alt text
 
 ```text
-A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```
 
-## ARTIFACT 035 · NO OTHER SIDE
+## ARTIFACT 035 · NO WAY ACROSS
 
 Status: draft · Instagram: Tue, Jan 26, 7:00 AM CT · Facebook: Tue, Jan 26, 7:00 AM CT · TikTok: Tue, Jan 26, 7:00 AM CT · X: Tue, Jan 26, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 4 and 5. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 5 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
 
-Covers: `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg`
+Covers: `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
 
 Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -9026,7 +9024,7 @@ Why: The grass rope bridge over the Apurimac gorge in Peru that its communities 
 **Caption**
 
 ```text
-Two ropes. No bridge. He laid every board he stood on.
+One board broke. He didn't have to start from the beginning.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 005
 
@@ -9036,7 +9034,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 005
 **First comment (pin it)**
 
 ```text
-What did you start before you knew how to finish? 💪
+What setback made you think you had to start over? 💪
 ```
 
 ### TikTok
@@ -9044,7 +9042,7 @@ What did you start before you knew how to finish? 💪
 **Caption**
 
 ```text
-Two ropes. No bridge. He laid every board he stood on. Watch it move on YouTube: search NDCH MOTICLIPS 005
+One board broke. He didn't have to start from the beginning. Watch it move on YouTube: search NDCH MOTICLIPS 005
 
 #NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
 ```
@@ -9052,7 +9050,7 @@ Two ropes. No bridge. He laid every board he stood on. Watch it move on YouTube:
 **First comment (pin it)**
 
 ```text
-What did you start before you knew how to finish? 💪
+What setback made you think you had to start over? 💪
 ```
 
 ### Facebook
@@ -9060,13 +9058,13 @@ What did you start before you knew how to finish? 💪
 **Title**
 
 ```text
-NO OTHER SIDE
+NO WAY ACROSS
 ```
 
 **Description**
 
 ```text
-Two ropes. No bridge. He laid every board he stood on.
+One board broke. He didn't have to start from the beginning.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 005
 
@@ -9076,7 +9074,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 005
 **First comment**
 
 ```text
-What did you start before you knew how to finish? 💪
+What setback made you think you had to start over? 💪
 ```
 
 ### X
@@ -9084,7 +9082,7 @@ What did you start before you knew how to finish? 💪
 **Post text**
 
 ```text
-Two ropes. No bridge. He laid every board he stood on.
+One board broke. He didn't have to start from the beginning.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 005
 
@@ -9094,30 +9092,34 @@ Watch it move on YouTube: search NDCH MOTICLIPS 005
 **First reply**
 
 ```text
-What did you start before you knew how to finish? 💪
+What setback made you think you had to start over? 💪
 ```
 
 ### Carousel (in order)
 
 Instagram carousel and Facebook album (4:5):
 
-1. `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_4x5.jpg`
-2. `assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_4x5.jpg`
-3. `assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_4x5.jpg`
-4. `assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_4x5.jpg`
-5. `assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_4x5.jpg`
+1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
+2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_4x5.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_4x5.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_4x5.jpg`
 
 TikTok photo mode (9:16, same order):
 
-1. `assets/artifacts/005_NO_OTHER_SIDE_slide_01_reach_tiktok_916.jpg`
-2. `assets/artifacts/005_NO_OTHER_SIDE_slide_02_plank_tiktok_916.jpg`
-3. `assets/artifacts/005_NO_OTHER_SIDE_slide_03_nail_tiktok_916.jpg`
-4. `assets/artifacts/005_NO_OTHER_SIDE_slide_04_wind_tiktok_916.jpg`
-5. `assets/artifacts/005_NO_OTHER_SIDE_slide_05_step_tiktok_916.jpg`
+1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_tiktok_916.jpg`
+2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_tiktok_916.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_tiktok_916.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_tiktok_916.jpg`
 
-### Sound: NO OTHER SIDE (the reel's own sound)
+### Sound: NO WAY ACROSS (the reel's own sound)
 
-From: 034 NO OTHER SIDE MOTION · The house narrator reads the slides' lines in the same order.
+From: 034 NO WAY ACROSS MOTION · The house narrator reads the slides' lines in the same order.
 
 - **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
 - **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
@@ -9126,5 +9128,5 @@ From: 034 NO OTHER SIDE MOTION · The house narrator reads the slides' lines in 
 ### Alt text
 
 ```text
-A man in a wool cap and work gloves kneels at the end of a few planks above a misty gorge and lays the next board across two ropes; he sets it; a hammer drives a nail; wind and rain hit the bridge while he holds on; he steps onto rock on the far side with the whole bridge behind him. Lines: No way across. So you make one. Nail each board down. The wind tests every board. You built every step you took.
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
 ```
