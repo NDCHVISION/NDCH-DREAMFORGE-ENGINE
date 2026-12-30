@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2026-12-29T16:55:00.000Z",
+  "updated": "2026-12-30T05:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -52,6 +52,10 @@
     {
       "fact": "Final file remade after both fixes: 1080x1920, 202 frames, about 43 Mbps, -14.0 LUFS, peak -2.4 dBFS, no frozen frames",
       "proof": "finish.py, Dec 29, 4:35 PM CT"
+    },
+    {
+      "fact": "Owner said go on this order: the keeper's walk, hands and coat reach a 9 before more shots are rendered",
+      "proof": "chat, Dec 29, 11:32 PM CT"
     }
   ],
   "rejected": [
@@ -82,7 +86,8 @@
   ],
   "next": [
     "Gemini on the door shot: NOT done. Four tries on Dec 29 (video three times, stills once) all came back as an error; chats bd7bbeee72136df9, 48be58ecd2e24071, f26decae32499fe9, e637c3de9e2b73bd. Try again in a fresh chat",
-    "Owner watches the shot and picks where full quality goes: about 210 s a frame, so the whole film would take about 17 days here",
+    "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
+    "Before rendering any more shots: the keeper movement test at the top of 'Carried over from 002's review' in PLAN.md (track walk, stair, bell rope; fast pass), to Gemini for a 9 on movement",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)"
   ],

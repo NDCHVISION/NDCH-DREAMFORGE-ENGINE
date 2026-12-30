@@ -57,8 +57,8 @@ Dialogue: 0,0:00:28.06,0:00:29.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur
 Dialogue: 1,0:00:28.06,0:00:29.48,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}You are not the metal.
 Dialogue: 0,0:00:29.56,0:00:30.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}You are the hand.
 Dialogue: 1,0:00:29.56,0:00:30.58,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}You are the {\1c&H6AC4E9&}hand.{\1c&HEBF2F5&}
-Dialogue: 0,0:00:31.36,0:00:32.93,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}So cast the key.
-Dialogue: 1,0:00:31.36,0:00:32.93,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}So cast the {\1c&H6AC4E9&}key.{\1c&HEBF2F5&}
-Dialogue: 0,0:00:33.26,0:00:34.36,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Because you know...
-Dialogue: 1,0:00:33.26,0:00:34.36,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Because you know...
-Dialogue: 1,0:00:30.64,0:00:31.27,Reel,,0,0,0,,{\pos(360,1036)\fad(120,60)\fs58\fsp14\blur1.5}SAME IRON
+Dialogue: 0,0:00:31.26,0:00:32.80,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}So cast the key.
+Dialogue: 1,0:00:31.26,0:00:32.80,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}So cast the {\1c&H6AC4E9&}key.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:33.94,0:00:34.50,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur14\bord11\1a&HFF&\3c&H000000&\3a&H30&\shad0}Because...
+Dialogue: 1,0:00:33.94,0:00:34.50,Reel,,0,0,0,,{\pos(360,1036)}{\fad(60,60)\blur1.2\bord3}Because...
+Dialogue: 1,0:00:32.86,0:00:33.84,Reel,,0,0,0,,{\pos(360,1036)\fad(120,60)\fs58\fsp14\blur1.5}SAME IRON

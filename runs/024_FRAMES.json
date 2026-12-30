@@ -2,11 +2,11 @@
   "slug": "024_FRAMES",
   "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
   "phase": "review",
-  "updated": "2026-12-30T02:50:00.000Z",
+  "updated": "2026-12-30T05:20:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "Third version, cut 5 (13.75 s) passes the release gate, -14.1 LUFS, -1.9 dBTP",
+      "fact": "Third version, cut 7 (13.5 s) passes the release gate, -14.1 LUFS, -1.9 dBTP",
       "proof": "art/frames/third-version/render/release_gate.json"
     },
     {
@@ -20,6 +20,14 @@
     {
       "fact": "New vertical cover, geometry PASS",
       "proof": "assets/covers/024_FRAMES_vertical.png"
+    },
+    {
+      "fact": "Gemini Neon scored cut 6 7.4 on Dec 29, 2026 and listed what makes it a 9",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon scored cut 7 6.2 (ending 3) on Dec 29, 2026",
+      "proof": "art/frames/third-version/README.md"
     }
   ],
   "rejected": [
@@ -30,14 +38,23 @@
     {
       "idea": "The full glasses-off take",
       "why": "The frames bend into a hoop after 4.4 s of clip 4"
+    },
+    {
+      "idea": "Title card in the silence before 'Take them off'",
+      "why": "Reads as the end of the video; splits the setup from the turn"
+    },
+    {
+      "idea": "Ending on 'The lenses were always clear' over the glasses",
+      "why": "Owner: so what? No cost to the viewer, and the picture makes the glasses the prize"
     }
   ],
   "unverified": [
-    "Cut 5 has no Gemini score"
+    "Cut 5's 8.0 came from a model that was not confirmed as Neon"
   ],
   "next": [
-    "Owner's yes on cut 5 and the cover",
-    "Schedule on every platform, then the group posts"
+    "Owner's yes on the new ending, two voice lines and two shots",
+    "Build cut 8, gate, Gemini review",
+    "Owner's yes on the video and cover, then every platform, then the group posts"
   ],
   "actions": []
 }

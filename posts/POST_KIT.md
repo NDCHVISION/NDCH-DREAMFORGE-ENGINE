@@ -1774,7 +1774,7 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
 
-Note: UPDATE Dec 29, 2026: re-cut v4 is ready (34.6 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from Instagram (too many AI glitches). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT; don't publish that draft. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
+Note: UPDATE Dec 29, 2026: re-cut 031 II, file v6, is ready (34.9 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from every platform (too many AI glitches; confirmed by the owner Dec 29). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT, then that draft was permanently deleted the same night on the owner's yes. Don't repost the old cut anywhere. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
 
 Covers: `assets/covers/031_SAME_IRON_vertical.png`
 
@@ -1942,7 +1942,7 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · Facebook: Thu, Jan 7, 11:00 AM CT · X: Thu, Jan 7, 11:00 AM CT
 
-Note: UPDATE Dec 24, 2026: re-cut v2 (38.6 s, owner approved, scripts in reels/express/recuts/032_FREE_FALL) replaces the old cut for what is still to come: Facebook Thu Jan 7, 11:00 AM CT and X (@ndch_vision) Thu Jan 7, 11:00 AM CT, both queued. LinkedIn was never booked (page and personal lists both checked) and the owner chose to skip it. Older record: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
+Note: Dec 29, 2026: velvet R cover ready (assets/covers/re-release/032_FREE_FALL_vertical_R.png); the Facebook Jan 7 booking still has the plain cover. UPDATE Dec 24, 2026: re-cut v2 (38.6 s, owner approved, scripts in reels/express/recuts/032_FREE_FALL) replaces the old cut for what is still to come: Facebook Thu Jan 7, 11:00 AM CT and X (@ndch_vision) Thu Jan 7, 11:00 AM CT, both queued. LinkedIn was never booked (page and personal lists both checked) and the owner chose to skip it. Older record: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
 
 Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
@@ -2082,7 +2082,7 @@ A man with deep brown skin falls through a dusk sky, wind tearing at his face. T
 
 Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT · X: Thu, Jan 14, 11:00 AM CT
 
-Note: UPDATE Dec 29, 2026: re-cut v5 built (34.5 s, reels/express/recuts/033_HEARTWOOD), waits on the owner; nothing swapped or queued yet. UPDATE Dec 24, 2026: X moved from Dec 27 to Thu Jan 14, 11:00 AM CT, still the OLD video; a re-cut is planned after Dec 26, swap it in before then. The Facebook Jan 14 slot is NOT queued yet. Older record: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
+Note: UPDATE Dec 29, 2026, 11:16 PM CT: owner approved v5 for Facebook and X, Thu Jan 14, 11:00 AM CT, with the velvet R cover (assets/covers/re-release/033_HEARTWOOD_vertical_R.png). Not booked yet. UPDATE Dec 29, 2026: re-cut v5 built (34.5 s, reels/express/recuts/033_HEARTWOOD), waits on the owner; nothing queued yet. X: the OLD video queued for Thu Jan 14, 11:00 AM CT was permanently deleted on Dec 29, 2026 on the owner's yes, and the queue was checked after. Nothing is booked on X, LinkedIn or Facebook: the January dates below are open slots for the new cut once the owner approves it. Don't queue the old cut. UPDATE Dec 24, 2026: X moved from Dec 27 to Thu Jan 14, 11:00 AM CT, with the OLD video (deleted Dec 29, see above). The Facebook Jan 14 slot is NOT queued yet. Older record: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
 
 Covers: `assets/covers/033_HEARTWOOD_vertical.png`
 
@@ -2222,7 +2222,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn and Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn is queued for Tue Jan 12, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). Facebook is NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2536,7 +2536,7 @@ A man in his forties with warm brown skin and a grey-flecked beard faces us, ste
 
 Status: scheduled · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 3:00 PM CT
 
-Note: SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn and Facebook are NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn is queued for Tue Jan 26, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook is NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Covers: `assets/covers/036_SOUNDING_vertical.png`
 
@@ -2696,7 +2696,7 @@ A boot strikes shallow water in the dark and a ring of gold light runs out from 
 
 Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
-Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
+Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Astra 6.3, 2026-12-29: YouTube title 9.2, TikTok 9.3, first comment 9.8 (kept); Facebook 9.6; YouTube description 9.5, Instagram 9.4, X 9.5, LinkedIn 9.5 (its revised lines, used here).
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 
@@ -2719,11 +2719,11 @@ Why: The warship Vasa went down minutes into her first voyage in 1628, and Stock
 ```text
 Don't name it yet. The story isn't done.
 
-A farmer's only horse bolted. The village said bad luck. He said maybe.
+A farmer's only horse bolted. The village called it bad luck. He said maybe.
 
-Then the horse came back with a stallion. Then the stallion broke his son's leg. Then war came for every son who could walk.
+The horse came back with a stallion. The stallion broke his son's leg. Then war came for every son who could walk.
 
-You keep passing sentence in the middle of the trial.
+You keep calling it bad luck before the story ends.
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2745,11 +2745,11 @@ What bad luck saved you?
 
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
-Send this to someone standing in the middle of a loss. 💪
+Send this to someone going through a loss. 💪
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2793,7 +2793,7 @@ MAYBE · NDCH 037
 ```text
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
@@ -2821,7 +2821,7 @@ What bad luck saved you?
 
 Don't name it yet. The story isn't done.
 
-The lost client, the failed launch, the role that went to someone else. Each one gets a verdict the same afternoon, and the next ten decisions get made from that verdict. Record what happened. Hold the label until you have seen what it leads to.
+The lost client, the failed launch, the role that went to someone else. You call it a failure that same afternoon. Then you make your next decisions as if that verdict were final. Record what happened. Wait to see where it leads before you decide what it meant.
 
 #NDCH #Leadership #DecisionMaking
 ```
@@ -2833,7 +2833,7 @@ The lost client, the failed launch, the role that went to someone else. Each one
 ```text
 037 | MAYBE
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
@@ -8247,7 +8247,7 @@ An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle 
 
 Status: posted · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
 
-Note: SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. All five platforms live, each with its first comment, seen Dec 29, 7:25 PM CT (pinned on YouTube). Instagram AI label and Leaning Tower of Pisa location added on instagram.com after posting. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
+Note: Dec 29, 2026: velvet R cover ready (assets/covers/re-release/); the owner swaps it on the live posts. SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. All five platforms live, each with its first comment, seen Dec 29, 7:25 PM CT (pinned on YouTube). Instagram AI label and Leaning Tower of Pisa location added on instagram.com after posting. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
 
 Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
 

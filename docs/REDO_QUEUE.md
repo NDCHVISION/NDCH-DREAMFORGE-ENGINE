@@ -8,7 +8,7 @@ Owner, Dec 29, 2026: every older reel is redone in the newer editing style befor
 
 | Reel | Views | Average watch | State |
 | --- | --- | --- | --- |
-| 024 FRAMES | 198 Meta | 1 s | Third version (cut 5) built Dec 29; Gemini 6.2, 7.3, 7.4 across versions; waiting on the owner |
+| 024 FRAMES | 198 Meta | 1 s | Third version (cut 7) built Dec 29; Gemini Neon 6.2, 7.3, 7.4, 7.4 (cut 6), 6.2 (cut 7); new ending, two lines and two shots waiting on the owner |
 | Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | Next. Most followers of any post; find the source files first |
 | 023 AXIOM | 2,682 TikTok, 12 new followers; 245 Meta | 2 to 3 s | Second version live Dec 29. Read it Jan 5 before touching it again |
 | 028 RUN | 211 Meta | 9 s | |
