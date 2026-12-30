@@ -26,7 +26,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 | Area | File |
 | --- | --- |
-| Reel direction, numbered rules 4 to 44 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, what makes it a 9) | `DIRECTION.md` |
+| Reel direction, numbered rules 4 to 45 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, what makes it a 9, comparisons run both ways round) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Planning a reel as a scene, not five clips (rule 44, on trial from 038) | `docs/FILM_COVERAGE.md` |
@@ -93,6 +93,7 @@ npm run release:gate   # final-file checks before a reel is released (--verify <
 npm run record -- show 038_TITLE   # where a piece stands, what was rejected, what went out
 npm run review:plan   # Gemini reviews the plan before anything is made (rule 42)
 npm run review:gemini  # Gemini watches and grades a render (rule 36)
+npm run review:compare # is the new cut really better? both orders, or it's a tie (rule 45; -- --prompt for the wording)
 ```
 
 Node 20+, `ffmpeg` and `ffprobe` on PATH. Setup and env vars: `README.md`.
