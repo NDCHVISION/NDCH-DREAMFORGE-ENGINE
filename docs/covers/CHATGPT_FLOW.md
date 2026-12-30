@@ -55,7 +55,7 @@ Do not comment on the velvet or the plaque position; those are fixed in producti
 ## Symbol loop (NDCH SYMBOLS REALITY project)
 
 1. **Start the thread** with `docs/symbols/SYMBOL_PROMPT.md` and its suggested additions.
-2. Pick the recommended concept and **draw at 1080×1440 (3:4)**.
+2. Pick the recommended concept and **draw five square (1:1) slides** (from 034; `INSTAGRAM_PLAYBOOK.md`, Page rule 4).
 3. **THOUGHTS** with the symbol rubric. **FIX** with at most three changes. Same stop rule as covers.
 4. **LOCK**, then save the symbol and its caption into the reel's post kit file. The post kit checks the caption format.
 
