@@ -194,7 +194,7 @@ def eight_pedals(F):
     whoosh(6.85*S,1.5,160,4200,1.15,0,.35); z=tt(1.2); put(edge(bp(r.normal(size=len(z)),90,700)*(z/1.2)**2.2,900),7.02*S,.95,0,.2); hush(8.02*S,8.27*S,.97)
     # nothing at all, then his own thread takes the whole weight
     put(crack(.03,400,9000),8.28*S,.8,0,.4); put(boom(120,36.7,2.4,.7,.5),8.28*S,1.05,0,.3); put(pluck(NOTE(12),3.0,.7),8.28*S,1.0,0,.5); put(pluck(NOTE(24),2.0,.8),8.29*S,.4,.2,.5)
-    for k,d in enumerate((11.45,11.95,12.4,12.9,13.3,13.75,14.15)): put(knock(1900-120*k,.03),d*S,.34,(-.3,.3)[k%2],.3); put(bell(NOTE(36+[0,3,7,10,12,15,19][k]),1.6,.4),d*S,.17,(.3,-.3)[k%2],.5); put(boom(90,46,.6,.16,.6),d*S,.30+.04*k,0,.2)   # each cut is a piece locking in
+    for k,d in enumerate((11.5,12.05,12.72,13.2,13.6,13.95,14.35)): put(knock(1900-120*k,.03),d*S,.34,(-.3,.3)[k%2],.3); put(bell(NOTE(36+[0,3,7,10,12,15,19][k]),1.6,.4),d*S,.17,(.3,-.3)[k%2],.5); put(boom(90,46,.6,.16,.6),d*S,.30+.04*k,0,.2)   # each hit is a piece locking in under his hands
     for k,s in ((8.9,24),(9.55,31),(10.2,27)): put(fork(NOTE(s+12),6,2.4),k*S,.18,.2*(-1)**int(k*10),.7)
     # the spinning: every thread a note, faster and higher as the plan fills in
     f=10.9; k=0
