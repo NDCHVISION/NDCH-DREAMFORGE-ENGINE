@@ -101,11 +101,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | scheduled |
-| Tue, Dec 29, 11:00 AM CT | YouTube | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
-| Tue, Dec 29, 11:00 AM CT | Instagram | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
-| Tue, Dec 29, 11:00 AM CT | TikTok | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
-| Tue, Dec 29, 11:00 AM CT | Facebook | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
-| Tue, Dec 29, 11:00 AM CT | X | ARTIFACT 029 · AXIOM SECOND VERSION | scheduled |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
@@ -5238,7 +5233,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 026 | [HOLD THE CENTER](#artifact-026--hold-the-center) | draft | Fri, Feb 26, 11:00 AM CT | Jantar Mantar, Jaipur |
 | ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
 | ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
-| ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | scheduled | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | posted | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
 | ARTIFACT 030 | [THE RECALL S7](#artifact-030--the-recall-s7) | draft | Sun, Mar 7, 7:00 AM CT | Paga Crocodile Pond |
 | ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 11:00 AM CT | Paga Crocodile Pond |
 | ARTIFACT 032 | [HUNGER WAITS MOTION](#artifact-032--hunger-waits-motion) | draft | Sat, Jan 9, 11:00 AM CT | Voyageurs National Park |
@@ -8250,9 +8245,9 @@ An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle 
 
 ## ARTIFACT 029 · AXIOM SECOND VERSION
 
-Status: scheduled · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
+Status: posted · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
 
-Note: SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. Facebook, YouTube and X were not checked in this pass. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
+Note: SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. All five platforms live, each with its first comment, seen Dec 29, 7:25 PM CT (pinned on YouTube). Instagram AI label and Leaning Tower of Pisa location added on instagram.com after posting. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
 
 Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
 
