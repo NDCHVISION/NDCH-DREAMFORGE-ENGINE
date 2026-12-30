@@ -1,0 +1,25 @@
+You are a tough short-form film editor. Review this PLAN and the attached storyboard (24 test frames from the real Blender scenes, numbered by line) before the film is rendered. One 9:16 film, about 85 s, for TikTok/Reels/Shorts. It is a collaboration between a true crime page (@truecrimesbyamma: name card, VHS "PLAY" overlay, a photo in a black field with narration) and NDCH (dark, gritty Stoic films). All pictures are original 3D made in Blender. No faces: the man is a silhouette under a straw hat. All facts are sourced.
+
+TITLE: THE MAN WHO STOLE HIMSELF
+IDEA: a true crime where the thief is the hero. Robert Smalls, enslaved in Charleston, stole a Confederate ship in 1862, and by law the stolen property included himself.
+FEEL: held breath, then release. WANT: his family out. STAKE: death for all 16. OBSTACLE: Fort Sumter. TURN: the fort answers "All right."
+SHAPE: man in hole. 
+DIRECTING IDEA: the frame is the cell. The hook is full screen, then the picture slams into a small box in black (her format). The box widens as he gets closer to freedom and only opens full when the fort lets him pass. The VHS clock shows the real time of the escape. The tape damage clears at the same moment. The moon is full because it was that night.
+THREAD: the captain's straw hat (on a peg, peg empty, on his head, hung in his own house). Last frame of the hat matches the first.
+
+VOICE (picture numbers match the board)
+1 "Robert Smalls stole a Confederate ship. By law, he also stole himself." (his name in huge type; on "himself" the frame slams into the box)
+2 "He steered that ship for sixteen dollars a month. The man who owned him took fifteen." (a brass rule sweeps 15 of 16 coins away)
+3 "His wife and children had a price too. Eight hundred dollars. He had one hundred." (one stack drops into eight empty wells)
+4 "So he studied the captain. How he stood. Every whistle code. That straw hat."
+5 "May thirteenth, 1862. Past three in the morning. The officers are asleep ashore. Smalls puts on the hat." (hat on the peg, match cut to the empty peg)
+6 "He stops once, for the families. Sixteen people now. If they're caught, they sink the ship." (people below deck, seen only as shadows moving in the lantern light)
+7 "Then, Fort Sumter. One wrong signal, and the guns open up." (over the fort's cannon as the ship crosses its aim)
+8 "He folds his arms, like the captain. Pulls the hat low. And gives the signal." (whistle blast, then 1.4 s of near silence)
+9 "The fort answers. All right." (the sentry lifts his lantern; the frame opens full)
+10 "At sunrise, a white bedsheet goes up. Sixteen people are free."
+11 "He bought the house where he'd been enslaved. He served five terms in Congress."
+12 "The owner got his ship back. Nobody ever owned Robert Smalls again."
+13 "What are you still asking permission for?" (hat in his own hall; end title; loops to the hat in the dark)
+
+Give me: 1) score out of 10 for hook, story, picture, pace, originality, overall. 2) Any line a stranger would not follow. 3) Any beat that drags or any shot likely to look cheap in 3D, and the fix. 4) From line 1 alone, what does a stranger guess will happen? 5) What makes it a 9? Give the shortest list of changes, most important first, with the points each adds, and say if it can be done with Blender only.

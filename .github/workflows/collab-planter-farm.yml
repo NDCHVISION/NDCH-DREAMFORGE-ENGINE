@@ -1,0 +1,65 @@
+name: Collab film render farm (free, code only)
+
+# Renders the Blender shots in art/collab-planter on free runners. No secrets, no paid generations,
+# nothing published: graded, silent parts come back as run artifacts.
+# Starts when art/collab-planter/farm.json changes on a claude/collab-planter* branch.
+on:
+  push:
+    branches: ['claude/collab-planter*']
+    paths: ['art/collab-planter/farm.json']
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: art/collab-planter
+      - id: p
+        run: python3 art/collab-planter/farm.py >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 40
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.m) }}
+    env:
+      SHOT: ${{ matrix.shot }}
+      A: ${{ matrix.a }}
+      B: ${{ matrix.b }}
+      W: ${{ matrix.w }}
+      SPP: ${{ matrix.spp }}
+    defaults:
+      run:
+        working-directory: art/collab-planter
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: art/collab-planter
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Setup
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 >/dev/null
+          pip install -q bpy==5.3.1 numpy opencv-python-headless OpenEXR opencolorio
+          python fetch.py
+      - name: Render
+        run: python shots.py render "$SHOT" "$A" "$B" ren "$W" "$SPP" | grep -E "FRAME|rror"
+      - name: Grade
+        run: python grade.py "$SHOT" "$A" "$B" ren "part_${SHOT}_$(printf %04d "$A").mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shot }}-${{ matrix.a }}
+          path: art/collab-planter/part_*.mp4
+          retention-days: 7
+          compression-level: 0
