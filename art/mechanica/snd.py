@@ -65,6 +65,7 @@ def first_one(F):
     chord([NOTE(s) for s in (24,31,36,39)],60,300,.30); chord([NOTE(s) for s in (20,27,32,39)],270,440,.5); chord([NOTE(s) for s in (19,26,34,38,43)],410,L-8,.75); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],L+2,870,1.0,30,60); hush(L-11,L-.3)
     pulse(L-190,L-14,24,.10,.34)
     put(knock(2400,.02),F.LAND+205,.18,0,.5)
+    put(knock(3400,.009),884,.30,0,.25); put(crack(.006,2500,11000),884,.20,0,.2)   # a dry fingernail: the tap
 def cut_to_fit(F):
     global extra
     g=np.zeros(NS)

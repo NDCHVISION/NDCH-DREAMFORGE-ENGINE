@@ -1,6 +1,6 @@
 """FIRST ONE: fourteen dominoes, each 1.5 times the last. The fall is simulated, not keyed."""
 from clock import *
-TITLE='FIRST ONE'; BLEND=14; LOOPCUT=1; FLIP='AJ'; ZSOFT=dict(A=3,J=3)
+TITLE='FIRST ONE'; BLEND=14; FLIP=''; ZSOFT=dict(P=3,J=3)
 R=1.5; ND=14; H=[.1*R**k for k in range(ND)]; TH=[.17*h for h in H]; WD=[.52*h for h in H]
 Y=[0.]
 for k in range(1,ND): Y.append(Y[-1]+.55*H[k-1]+TH[k])   # pivot = front bottom edge
@@ -32,17 +32,28 @@ def _sim():
 A_,HIT,LAND=_sim()
 def ang(k,f):
     f=cl(f,0,N-1); i=int(f); u=f-i; a=A_[i,k]*(1-u)+A_[i+1,k]*u
-    if k==0: a*=1-ss(LAND+178,LAND+212,f)
+    if k==0: a=a*(1-ss(LAND+178,LAND+212,f))+A_[0,0]*ss(872,886,f)
     return a
 if __name__=='__main__': print('hits',HIT,'land',LAND,'y',[round(y,2) for y in Y],'h',[round(h,2) for h in H])
 IMP=[(LAND,1.)]
-SHOTS=[('A',-14,62),('B',62,140),('C',140,236),('D',236,330),('E',330,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,LAND+232),('J',LAND+232,900)]
-CAPS=[(['Smaller than','your *thumb.*'],0,78),(['It can drop one','*half again* its size.'],98,196),(['That one','drops the *next.*'],220,310),(['Nobody watched','the *first* one fall.'],336,436),(['Everybody looks up','for the *last.*'],470,LAND-30),(['It opened on','a *tap.*'],LAND+12,LAND+146,dict(y=1560)),
+SHOTS=[('P',-14,424),('F',424,LAND-50),('G',LAND-50,LAND+24),('H',LAND+24,LAND+98),('I',LAND+98,LAND+168),('J',LAND+168,LAND+232),('J',LAND+232,900)]
+CAPS=[(['Smaller than','your *thumb.*'],0,78,dict(y=1490)),(['It can drop one','*half again* its size.'],98,196,dict(y=1490)),(['That one','drops the *next.*'],220,310,dict(y=1490)),(['Nobody watched','the *first* one fall.'],336,436,dict(y=1490)),(['Everybody looks up','for the *last.*'],470,LAND-30,dict(y=1490)),(['It opened on','a *tap.*'],LAND+12,LAND+146,dict(y=1560)),
       (['Tip the','*first one.*'],744,836,dict(y=1500))]
 def mid(k,h=.5): return np.array([0,Y[k],H[k]*h])
+from scipy.interpolate import PchipInterpolator as _pch
+def _kf():   # the lens grows with whatever is falling, a breath ahead of it, and never jerks
+    x=np.arange(-20,440); k=np.interp(x,[-20]+HIT,[0]+list(range(ND)))+.12; k[x<26]=np.minimum(k[x<26],.0); w=np.hanning(75); w/=w.sum(); return x,np.convolve(np.pad(k,37,mode='edge'),w,'valid')
+KF=_kf()
 SUN=np.array([0,900,95.])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f,1)
+    if s=='P':   # one move, from a coin on the ground to the height of a house: it never cuts, it only gets bigger
+        k=float(np.interp(f,KF[0],KF[1])); h=.1*R**k; y=float(np.interp(k,range(ND),Y)); T=[-20,0,34,85,150,215,280,345,424]
+        # it walks round the line while it backs away: behind the coin, along the side, down in front of the fall, up past the lamp
+        D=[(-.55,-4.4,.62),(-.55,-4.3,.62),(-1.35,-3.7,.80),(-2.95,-2.0,.60),(-3.3,-.10,.28),(-2.7,1.9,.24),(-3.3,.10,.45),(-3.0,-1.7,1.05),(-2.5,-2.3,1.50)]
+        Q=[(.10,0,.42),(.10,0,.42),(.15,-.05,.50),(.10,-.18,.56),(.05,-.12,.60),(0,-.30,.66),(.10,-.10,.62),(.35,.10,.56),(.40,.12,.58)]
+        g=lambda A:np.array([_pch(T,[a[i] for a in A])(f) for i in range(3)]); d,q=g(D),g(Q); p=np.array([0,y,0])+d*h; q=np.array([0,y,0])+q*h; p[2]=max(p[2],.035)
+        return C(p+w*.012*h,q+w*.010*h,float(np.interp(f,[0,60,424],[40,29,25])),.04-.07*ss(0,70,f)+.05*sin(f*.011),float(np.linalg.norm(q-p)),2.4)
     if s=='A':
         e=ss(-.25,1,t); p=cr([(.27,-.36,.115),(.33,-.20,.13),(.50,.02,.20),(.78,.24,.36)],e); q=cr([(.01,.03,.052),(0,.11,.072),(0,.32,.13),(0,.62,.22)],e); k=front(f); fo=np.array([.03,Y[k]-.02,H[k]*.6]); return C(p+w*.0012,q+w*.0008,33,.03,float(np.dot(fo-p,(q-p)/np.linalg.norm(q-p))),7.)
     if s=='B':
@@ -65,7 +76,8 @@ def camera(f):
     if s=='I':   # back down the line, over everything that fell, still facing the light
         e=.6*t+.4*ss(0,1,t); p=cr([(3.6,16,6.6),(2.5,8.0,3.6),(1.35,2.6,1.5)],e); q=cr([(-1.0,34,3.0),(-.8,22,2.2),(-.4,12,1.4)],e); return C(p+w*.02,q,25,.06-.10*e)
     if a<LAND+200: e=.5*t+.5*ss(0,1,t); p=cr([(.17,-.25,.045),(.13,-.27,.055),(.07,-.29,.07)],e); return C(p+w*.0008,(0,-.01,.052),42,.05-.06*e,float(np.linalg.norm(p-np.array([0,-.02,.05]))),3.5)   # it stands itself back up
-    t=(f-LAND-168)/(900-LAND-168); e=.5*t+.5*(1-(1-t)**2.4); p=cr([(-.62,-1.5,.62),(-.12,-.85,.17),(.10,-.55,.105)],e); q=cr([(0,2.2,.4),(0,1.3,.24),(0,.9,.185)],e); return C(p+w*.002,q,27,.02,float(hypot(p[0],p[1])),1.4)
+    # the last shot eases into the exact lens, place and lean of the first, so the end is the beginning
+    t=(f-LAND-232)/(900-LAND-232); e=ss(-.35,.90,t); Z=camera(f-900); p=cr([(-.62,-1.5,.62),(-.30,-.95,.24),(-.12,-.62,.105)],1-(1-cl(t))**2.2); p=p*(1-e)+Z['p']*e; q=np.array([0,1.6,.30])*(1-e)**2.2+Z['t']*(1-(1-e)**2.2); return C(p,q,27+(Z['lens']-27)*e,.02*(1-e)+Z['roll']*e,float(np.linalg.norm(p-np.array([0,-.01,.05])))*(1-e)+Z['foc']*e,1.4+(Z['fs']-1.4)*e)
 def build(K):
     fl=K.stone('floor',a=(.012,.011,.012),b=(.052,.045,.042),ro=.34,scale=.045,bump=.30,vein=.55,world=True,dist=.05,wet=.30)
     fl2=fl
@@ -82,6 +94,13 @@ def build(K):
         ge.append(o)
     coin=K.gold('coin',scale=22,ro=.20,age=.45); c_=K.lathe('coin',[(.001,0),(.041,0),(.0425,.0012),(.0425,.0050),(.041,.0062),(.0385,.0062),(.0375,.0048),(.001,.0048)],coin,96,.0006); c_.location=(.115,-.055,.0005); e=K.emblem('cm',.030,coin,depth=.10,ridge=False); e.rotation_euler=(-pi/2,0,.5); e.location=(.115,-.055,.0055)
     wd=K.stone('mw',a=(.30,.17,.07),b=(.52,.33,.16),ro=.6,scale=9.,bump=.3,vein=0.,dist=.01); m_=K.box('match',(.0085,.17,.0085),wd,bev=.0008,seg=2); m_.location=(-.095,-.02,.0045); m_.rotation_euler=(0,0,.42); hd=K.stone('mh',a=(.16,.008,.006),b=(.42,.025,.015),ro=.7,scale=30.,bump=.8,vein=0.,dist=.004); import mathutils; K.bpy.ops.mesh.primitive_uv_sphere_add(segments=24,ring_count=16,radius=1); h_=K.bpy.context.object; h_.scale=(.0082,.0165,.0080); h_.location=(-.095+.085*sin(.42)*-1,-.02+.085*cos(.42),.0075); h_.rotation_euler=(0,0,.42); h_.data.materials.append(hd); K.sharp(h_.data,60)
+    wx=K.stone('wax',a=(.55,.40,.24),b=(.75,.60,.40),ro=.45,scale=3.,bump=.1,vein=0.,dist=.01); K.lathe('candle',[(.001,0),(.052,0),(.052,.40),(.046,.425),(.03,.415),(.001,.41)],wx,64,.006).location=(.40,.98,0); K.lathe('flame',[(.001,0),(.012,.012),(.014,.03),(.007,.06),(.001,.085)],K.emit('flm',(1.,.50,.14),26.),32,.0).location=(.40,.98,.425); K.point('cl',(.40,.98,.50),.55,(1,.55,.22),.02)
+    cw=K.stone('chw',a=(.10,.045,.018),b=(.20,.10,.045),ro=.5,scale=1.2,bump=.3,vein=0.,dist=.02); cx,cy=2.35,6.6
+    def leg(n,sz,at): b=K.box(n,sz,cw,bev=.02,seg=2); b.location=(cx+at[0],cy+at[1],at[2])
+    for i,(a,b_) in enumerate(((-.7,-.7),(.7,-.7),(-.7,.7),(.7,.7))): hh=3.25 if b_>0 else 1.62; leg('chl%d'%i,(.13,.13,hh),(a,b_,hh/2))
+    leg('chs',(1.62,1.62,.12),(0,0,1.64)); [leg('chb%d'%i,(1.4,.07,.22),(0,.7,z)) for i,z in enumerate((2.2,2.65,3.1))]; [leg('chr%d'%i,(.07,1.4,.07),(a,0,.7)) for i,a in enumerate((-.7,.7))]
+    ir=K.stone('iron',a=(.008,.008,.010),b=(.03,.028,.028),ro=.4,scale=.6,bump=.3,vein=0.,dist=.05); lx,ly=8.2,25.5
+    K.lathe('lamp',[(.001,0),(.75,0),(.75,.35),(.42,.6),(.36,1.6),(.20,2.0),(.15,11.2),(.30,11.5),(.30,11.7),(.001,11.7)],ir,48,.05).location=(lx,ly,0); K.lathe('lcap',[(.75,13.5),(.70,13.7),(.2,14.3),(.08,14.8),(.001,14.8)],ir,48,.03).location=(lx,ly,0); K.lathe('lglass',[(.001,11.7),(.34,11.75),(.62,13.45),(.001,13.5)],K.emit('lmp',(1.,.52,.18),9.),24,.02).location=(lx,ly,0); K.point('ll',(lx,ly,12.8),900,(1,.55,.24),.5)
     # the gate the last one was blocking
     G_=K.emit('gate',(1.,.50,.13),5.5); K.GATE=K.emblem('gate',74,G_,depth=.35); K.GATE.location=(0,330,37)
     st=K.stone('rock',a=(.012,.010,.011),b=(.05,.035,.030),scale=.006,bump=.8,dist=1.2)
@@ -108,9 +127,9 @@ def front(f):
 def pose(K,f):
     s,a,b=shot(SHOTS,f); c=camera(f); d=float(np.linalg.norm(c['t']-c['p'])); fw=(c['t']-c['p'])/d; side=np.array([fw[1],-fw[0],0])
     # a key and a cool fill that travel with the camera, scaled to what it is looking at
-    k=c['t']+side*d*.9*(1 if s in 'ACEHJ' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(30 if s=='G' else 26 if s in 'DAE' else 5 if s in 'HI' else 14)*d*d
+    k=c['t']+side*d*.9*(1 if s in 'ACEHJP' else -1)-fw*d*.35+np.array([0,0,d*.95]); K.aim(K.LK,k,c['t']); K.LK.data.size=d*.5; K.LK.data.energy=(30 if s=='G' else 26 if s in 'DAEP' else 5 if s in 'HI' else 14)*d*d
     K.SN.visible_glossy=s not in 'FGHI'; [setattr(o,'hide_render',s not in 'HIJ') for o in K.GATE.children]
-    q=c['t']-side*d*1.1*(1 if s in 'ACEHJ' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
+    q=c['t']-side*d*1.1*(1 if s in 'ACEHJP' else -1)-fw*d*.6+np.array([0,0,d*.35]); K.aim(K.LF,q,c['t']); K.LF.data.size=d*.8; K.LF.data.energy=(30 if s=='J' else 6)*d*d
 def start(): return dict(p=np.zeros((0,3),'f4'),v=np.zeros((0,3),'f4'),l=np.zeros(0,'f4'),s=np.zeros(0,'f4'),r=np.random.default_rng(3))
 def step(st,f):
     r=st['r']; new=[]
@@ -125,17 +144,17 @@ def step(st,f):
         st['p']=np.vstack([st['p'],q[0].astype('f4')]); st['pp']=np.vstack([st.get('pp',st['p'][:0]),q[0].astype('f4')]); st['v']=np.vstack([st['v'],q[1].astype('f4')]); st['s']=np.r_[st['s'],q[2].astype('f4')]; st['l']=np.r_[st['l'],np.zeros(len(q[0]),'f4')]
 def cl_(f): return int(cl(f,0,N-1))
 def look(f,x):
-    fl=flash(f,IMP,7); d=dict(ex={'D':1.95,'C':1.3,'A':1.3,'G':1.35,'H':.60,'I':.62,'J':.74}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
+    fl=flash(f,IMP,7); d=dict(ex={'P':1.45+.75*sm(60,120,f)*(1-sm(300,370,f)),'D':1.95,'C':1.3,'A':1.3,'G':1.35,'H':.60,'I':.62,'J':.74}.get(x.s,1.12)+.35*fl,bloom=.55+.4*fl,ca=.0011+.004*min(fl,1),thr=1.0)
     if f>=LAND and f<LAND+30: dd=(f-LAND)/30; cx,cy,_=x.proj((0,40,2)); d['lens']=(cx,cy,[.04+1.5*dd],[.02*exp(-dd*3)])
     return d
 def air(f,x):
-    s=x.s; op=ss(LAND+2,LAND+45,f)
+    s=x.s; hc=float(np.linalg.norm(x.c['t']-x.c['p'])); op=ss(LAND+2,LAND+45,f)
     sc={'A':.05,'B':.03,'C':.016,'D':.009,'E':.010,'F':.0065,'G':.006,'H':.0050}.get(s,.005)
-    x.fog({'A':.00002,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0030,'I':.0042,'J':.00002}[s],hfall=.055,far=900,noise=0. if x.c['foc'] else .7,ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=np.array([.95,.36,.115])*(.42 if s in 'HIJ' else 1),dir=SUN,pw=9)
+    x.fog({'P':.0125*sm(.7,3.5,hc)*max(hc,3.5)**-.27+.00002,'A':.00002,'B':.012,'C':.010,'D':.0065,'E':.007,'F':.0060,'G':.006,'H':.0030,'I':.0042,'J':.00002}[s],hfall=.055,far=900,noise=0. if x.c['foc'] and s!='P' else .7*(sm(2,8,hc) if s=='P' else 1),ns=.10 if s in 'FGHDEI' else .5,wind=(1.6,-.3),base=(.055,.020,.017),glow=np.array([.95,.36,.115])*(.42 if s in 'HIJ' else 1),dir=SUN,pw=9)
     if s in 'FGHI': x.glow((0,440,60),46,np.array([.30,.115,.034])*(.25+.75*op)*(.5 if s in 'HIJ' else 1),cut=7)
     st=x.st
     if len(st['p']):
         h=st['s']; l=st['l']; T=1.1*h**.5+.5; e=np.clip(1-l/T,0,1)**1.3*np.minimum(1,l*20+.3); u=np.abs(np.sin(np.arange(len(h))*12.9898)*43758.5)%1; big=h>15
-        col=np.array([1.,.52,.23])*(e*(.05+.55*u**4)*np.where(big,.9,1.1))[:,None]; x.dust(st['p'],st['pp'],col,h*(.0016+.0040*u**2),foc=x.c['foc'] or 10,ap=.004 if x.c['foc'] else 0,bias=.02*h.mean(),mind=.03)
+        col=np.array([1.,.52,.23])*(e*(.05+.55*u**4)*np.where(big,.9,1.1))[:,None]; col=np.where(big[:,None],np.array([.13,.078,.048])*(e*(.35+.5*u))[:,None],col); x.dust(st['p'],st['pp'],col,h*(.0016+.0040*u**2),foc=x.c['foc'] or 10,ap=.004 if x.c['foc'] else 0,bias=.02*h.mean(),mind=.03)
 CAPEND=[78, 218, 310, 436, 565, 701, 836]  # a caption never clears before the voice does, and does not hang long after it
 CAPS=[(c[0],c[1],e,*c[3:]) for c,e in zip(CAPS,CAPEND)]
