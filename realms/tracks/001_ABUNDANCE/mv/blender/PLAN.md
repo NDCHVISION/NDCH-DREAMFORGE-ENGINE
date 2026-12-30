@@ -90,6 +90,16 @@ Reel cuts (Short, 3-minute cut, hook) are picked from the finished film by the h
 002's finished film scored about 6.4 (`reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md`). 001 uses the same keeper, coat,
 lantern and light, so it would repeat those faults. Before any shot of 001 is rendered in full:
 
+- [ ] **Keeper movement test before anything else is rendered** (owner, Dec 29, 2026). Gemini put the keeper at the top of what
+      held 002 II back: +0.80 of a point, more than the beams, lantern, sea or pacing
+      (`reviews/REALMS_002_BLENDER/path-to-nine-dec29.md`). Movement is cheapest to fix before the full-quality render.
+      - Make a fast low-quality pass, still 1080x1920 and 24 fps, of three beats: the track walk (3), the stair climb (10) and
+        the bell rope (12). Light and textures can be rough; the man, coat, hands and boots can't be.
+      - **Walk:** weight settles into the planted hip and the shoulders answer it. No glide, no bounce in place.
+      - **Hands:** closed on the lantern handle and the rope in every frame, with no gap and no fingers through them.
+      - **Coat:** heavy wool that swings late and settles after he stops, clear of his legs and the lantern.
+      - Run `chk.py`, `gap.py` and `balance.py`, then send it to Gemini for movement only, with rule 44's question ("What makes it
+        a 9?"). Fix from the top of that list. Below 9 after three rounds: stop, and the owner decides with the route in front of him.
 - [ ] **Lantern against coat, every frame** of shots 1 to 9, 22, 31 and 32, not only the held stills `chk.py` covers (M14).
 - [ ] **He visibly lives when he stands**: shots 11, 18, 22 and 24, checked at 360 px (M13).
 - [ ] **Coat and shoulders carry weight** in every walk, the stair at 10 and 12b, and the terrace path at 27 (M15).
@@ -106,7 +116,8 @@ lantern and light, so it would repeat those faults. Before any shot of 001 is re
 - The keeper's torso reads stiff up close: no close torso shots.
 
 ## Cost and time
-Free. Cloud CPU render, about 3 days for a 5 minute film (002 took Dec 23 to 25). Uses weekly Claude usage.
+Free. Uses weekly Claude usage. The first estimate was about 3 days (002 took Dec 23 to 25). The finished door shot measured
+about 210 s a frame at full quality, so the whole film would take about 17 days at that setting (run record, Dec 29).
 
 ## Order
 1. Gemini reviews this plan (9 or better, no open blocker).
