@@ -141,7 +141,7 @@ def pose(K,f):
     from anansi import gait,REST
     s,a,b=shot(SHOTS,f); n=90; u=np.linspace(0,1,n+1); r=np.random.default_rng(5)
     hide=lambda o,h:setattr(o,'hide_render',bool(h))
-    hide(ST0.o,s!='cut'); hide(STW.o,s not in('stand','walk')); [hide(q.o,s not in('sew','near','tight')) for q in STS]; hide(LIVE,s not in('sew','near','tight'))
+    hide(ST0.o,s!='cut'); hide(STW.o,s not in('stand','walk')); [hide(q.o,s not in('sew','near','tight')) for q in STS]; hide(LIVE,s not in('sew','near','tight')); [hide(o,s not in('sew','near','tight')) for o,_ in SIG]
     # knife
     yb=blade(f); KN.location=(0,yb,ZT-.02) if s in('cut',) else (DX,yb,ZT-.02) if s=='open' and f>=852 else (0,0,-60); 
     tips=None; fl=1.; SP.show(True); SP.pitch=SP.yaw=0.; SP.sc=SC
