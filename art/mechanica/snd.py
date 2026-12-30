@@ -55,7 +55,7 @@ def pulse(a,b,st,g0,g1,f0=70,f1=41,dec=.22):
 def first_one(F):
     global extra; H=F.HIT; L=F.LAND
     for k in range(1,F.ND):
-        hz=2600/1.5**(k*.92); a=.16+.030*k; put(knock(max(hz,42),.018*1.22**k),H[k],a*1.6,(-.25,.25)[k%2],.3+.02*k); put(mallet(NOTE(60-[0,3,5,7,10,12,15,17,19,22,24,27,29,31][k-1]+ (0)),.25+.05*k),H[k],.10+.008*k,(.2,-.2)[k%2],.6)
+        hz=2600/1.5**(k*.92); a=.14+.042*k; put(knock(max(hz,42),.018*1.22**k),H[k],a*1.6,(-.25,.25)[k%2],.3+.02*k); put(mallet(NOTE(60-[0,3,5,7,10,12,15,17,19,22,24,27,29,31][k-1]+ (0)),.25+.05*k),H[k],.10+.008*k,(.2,-.2)[k%2],.6)
         if k>7: put(boom(90,NOTE(0)*(1 if k<12 else .9),1.6+.1*k,.3+.05*k),H[k],.10*(k-7)+.08,0,.3); put(crack(.05),H[k],.10*(k-6),0,.5)
     u=tt(3.4); cr=edge(bp(r.normal(size=len(u)),60,420)*np.interp(u,[0,2.9,3.4],[0,1,.2])*(1+.8*np.sin(2*pi*np.cumsum(9+10*u)/SR)),2000); put(cr,L-104,.55,0,.4)
     put(boom(120,30,5.5,1.7),L,1.15,0,.35); put(boom(70,36.7,4,1.0),L+3,.6,0,.5); put(crack(.12,300,7000),L,.6,0,.7)
@@ -65,6 +65,7 @@ def first_one(F):
     chord([NOTE(s) for s in (24,31,36,39)],60,300,.30); chord([NOTE(s) for s in (20,27,32,39)],270,440,.5); chord([NOTE(s) for s in (19,26,34,38,43)],410,L-8,.75); chord([NOTE(s) for s in (12,24,31,36,40,43,48)],L+2,870,1.0,30,60); hush(L-11,L-.3)
     pulse(L-190,L-14,24,.10,.34)
     put(knock(2400,.02),F.LAND+205,.18,0,.5)
+    for k in range(1,F.ND): put(knock(max(2600/1.5**(k*.8),60),.016*1.18**k),853+k*2.6,.10+.012*k,(-.3,.3)[k%2],.4)   # the line stands back up
     put(knock(3400,.009),884,.30,0,.25); put(crack(.006,2500,11000),884,.20,0,.2)   # a dry fingernail: the tap
 def cut_to_fit(F):
     global extra
