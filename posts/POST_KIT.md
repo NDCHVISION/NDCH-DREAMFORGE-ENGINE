@@ -6972,7 +6972,7 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 Status: draft · YouTube: Fri, Jan 22, 11:00 AM CT · Instagram: Fri, Jan 22, 11:00 AM CT · TikTok: Fri, Jan 22, 11:00 AM CT · Facebook: Fri, Jan 22, 11:00 AM CT · X: Fri, Jan 22, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.2 after round 3, under the 9.0 bar, owner decides (reviews/FIRST_ONE/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4
+Note: Wording: Astra 6.3, 2026-12-29 (titles 9.5, long 9.0, short 9.4). Its caption edits and first comment are in; titles kept. PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.2 after round 3, under the 9.0 bar, owner decides (reviews/FIRST_ONE/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4
 
 Covers: `assets/covers/FIRST_ONE_cover_vertical.jpg`
 
@@ -6995,7 +6995,7 @@ The First One Is Smaller Than Your Thumb 🌅 #philosophy #motivation
 ```text
 It starts smaller than your thumb.
 
-A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+A domino can knock over another 50% larger. That one drops the next. Fourteen falls later, something the height of a building hits the water.
 
 Nobody watched the first one. Everybody looked up for the last.
 
@@ -7007,7 +7007,7 @@ Tip the first one.
 **Pinned comment**
 
 ```text
-What is the first one for you? Say it plain. 💪
+What small decision changed your entire life? 💪
 ```
 
 ### Instagram
@@ -7017,7 +7017,7 @@ What is the first one for you? Say it plain. 💪
 ```text
 It starts smaller than your thumb.
 
-A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+A domino can knock over another 50% larger. That one drops the next. Fourteen falls later, something the height of a building hits the water.
 
 Nobody watched the first one. Everybody looked up for the last.
 
@@ -7029,7 +7029,7 @@ Tip the first one.
 **First comment (pin it)**
 
 ```text
-What is the first one for you? Say it plain. 💪
+What small decision changed your entire life? 💪
 ```
 
 ### TikTok
@@ -7045,7 +7045,7 @@ It starts smaller than your thumb. Tip the first one.
 **First comment (pin it)**
 
 ```text
-What is the first one for you? Say it plain. 💪
+What small decision changed your entire life? 💪
 ```
 
 ### Facebook
@@ -7061,7 +7061,7 @@ FIRST ONE
 ```text
 It starts smaller than your thumb.
 
-A domino can drop one half again its size. That one drops the next. Fourteen falls later, something the height of a building hits the water.
+A domino can knock over another 50% larger. That one drops the next. Fourteen falls later, something the height of a building hits the water.
 
 Nobody watched the first one. Everybody looked up for the last.
 
@@ -7073,7 +7073,7 @@ Tip the first one.
 **First comment**
 
 ```text
-What is the first one for you? Say it plain. 💪
+What small decision changed your entire life? 💪
 ```
 
 ### X
@@ -7087,7 +7087,7 @@ It starts smaller than your thumb. Tip the first one. #NDCH #Stoicism #Disciplin
 **First reply**
 
 ```text
-What is the first one for you? Say it plain. 💪
+What small decision changed your entire life? 💪
 ```
 
 ### Alt text
@@ -7228,7 +7228,7 @@ A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock,
 
 Status: draft · YouTube: Fri, Jan 29, 11:00 AM CT · Instagram: Fri, Jan 29, 11:00 AM CT · TikTok: Fri, Jan 29, 11:00 AM CT · Facebook: Fri, Jan 29, 11:00 AM CT · X: Fri, Jan 29, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/OUT_OF_STEP/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4
+Note: Wording: Astra 6.3, 2026-12-29 (title 9.6, long 9.3, short 9.1). Its caption edits and first comment are in; titles kept. PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/OUT_OF_STEP/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4
 
 Covers: `assets/covers/OUT_OF_STEP_cover_vertical.jpg`
 
@@ -7251,7 +7251,7 @@ They'll Say You Fell Out of Step ⏳ #philosophy #motivation
 ```text
 They'll say you fell out of step.
 
-Every one of these keeps its own count. Up close, it looks like chaos.
+Each pendulum keeps its own count. Up close, it looks like chaos.
 
 Keep watching. Nobody gave a signal. Nobody slowed down to match.
 
@@ -7263,7 +7263,7 @@ Hold your count.
 **Pinned comment**
 
 ```text
-Who told you that you were behind? 💪
+What did you achieve later than everyone expected? 💪
 ```
 
 ### Instagram
@@ -7273,7 +7273,7 @@ Who told you that you were behind? 💪
 ```text
 They'll say you fell out of step.
 
-Every one of these keeps its own count. Up close, it looks like chaos.
+Each pendulum keeps its own count. Up close, it looks like chaos.
 
 Keep watching. Nobody gave a signal. Nobody slowed down to match.
 
@@ -7285,7 +7285,7 @@ Hold your count.
 **First comment (pin it)**
 
 ```text
-Who told you that you were behind? 💪
+What did you achieve later than everyone expected? 💪
 ```
 
 ### TikTok
@@ -7301,7 +7301,7 @@ They'll say you fell out of step. Hold your count.
 **First comment (pin it)**
 
 ```text
-Who told you that you were behind? 💪
+What did you achieve later than everyone expected? 💪
 ```
 
 ### Facebook
@@ -7317,7 +7317,7 @@ OUT OF STEP
 ```text
 They'll say you fell out of step.
 
-Every one of these keeps its own count. Up close, it looks like chaos.
+Each pendulum keeps its own count. Up close, it looks like chaos.
 
 Keep watching. Nobody gave a signal. Nobody slowed down to match.
 
@@ -7329,7 +7329,7 @@ Hold your count.
 **First comment**
 
 ```text
-Who told you that you were behind? 💪
+What did you achieve later than everyone expected? 💪
 ```
 
 ### X
@@ -7343,7 +7343,7 @@ They'll say you fell out of step. Hold your count. #NDCH #Stoicism #Discipline
 **First reply**
 
 ```text
-Who told you that you were behind? 💪
+What did you achieve later than everyone expected? 💪
 ```
 
 ### Alt text
@@ -7740,7 +7740,7 @@ Sand pours through the neck of a giant hourglass in a hall of crimson velvet. Th
 
 Status: draft · YouTube: Mon, Jan 25, 7:00 AM CT · Instagram: Mon, Jan 25, 7:00 AM CT · TikTok: Mon, Jan 25, 7:00 AM CT · Facebook: Mon, Jan 25, 7:00 AM CT · X: Mon, Jan 25, 7:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.2 after round 2, PASS (reviews/HAUL_THE_SUN/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4
+Note: Wording: Astra 6.3, 2026-12-29 (title 9.8, long 8.6, short 8.5, both edited). Its caption edits and first comment are in; titles kept. PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.2 after round 2, PASS (reviews/HAUL_THE_SUN/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4
 
 Covers: `assets/covers/HAUL_THE_SUN_cover_vertical.jpg`
 
@@ -7763,9 +7763,11 @@ Nobody Hands You a Morning 🐂 #philosophy #motivation
 ```text
 Nobody hands you a morning.
 
-You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.
+You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter.
 
-And you haul it up.
+You haul it up. Step by step.
+
+They'll call it dawn.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy #Motivation
 ```
@@ -7773,7 +7775,7 @@ And you haul it up.
 **Pinned comment**
 
 ```text
-What are you dragging uphill right now? 💪
+What looks easy now because nobody saw you struggle? 💪
 ```
 
 ### Instagram
@@ -7783,9 +7785,11 @@ What are you dragging uphill right now? 💪
 ```text
 Nobody hands you a morning.
 
-You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.
+You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter.
 
-And you haul it up.
+You haul it up. Step by step.
+
+They'll call it dawn.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
 ```
@@ -7793,7 +7797,7 @@ And you haul it up.
 **First comment (pin it)**
 
 ```text
-What are you dragging uphill right now? 💪
+What looks easy now because nobody saw you struggle? 💪
 ```
 
 ### TikTok
@@ -7801,7 +7805,7 @@ What are you dragging uphill right now? 💪
 **Caption**
 
 ```text
-Nobody hands you a morning. And you haul it up.
+Nobody hands you a morning. You haul it up.
 
 #NDCH #Stoicism #Discipline #Resilience #VisualPhilosophy
 ```
@@ -7809,7 +7813,7 @@ Nobody hands you a morning. And you haul it up.
 **First comment (pin it)**
 
 ```text
-What are you dragging uphill right now? 💪
+What looks easy now because nobody saw you struggle? 💪
 ```
 
 ### Facebook
@@ -7825,9 +7829,11 @@ HAUL THE SUN
 ```text
 Nobody hands you a morning.
 
-You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter. The light comes up because something dragged it there.
+You put your neck in the yoke. It drags you back down once. You dig in. The load does not get lighter.
 
-And you haul it up.
+You haul it up. Step by step.
+
+They'll call it dawn.
 
 #NDCH #Stoicism #Discipline
 ```
@@ -7835,7 +7841,7 @@ And you haul it up.
 **First comment**
 
 ```text
-What are you dragging uphill right now? 💪
+What looks easy now because nobody saw you struggle? 💪
 ```
 
 ### X
@@ -7843,13 +7849,13 @@ What are you dragging uphill right now? 💪
 **Post text**
 
 ```text
-Nobody hands you a morning. And you haul it up. #NDCH #Stoicism #Discipline
+Nobody hands you a morning. You haul it up. #NDCH #Stoicism #Discipline
 ```
 
 **First reply**
 
 ```text
-What are you dragging uphill right now? 💪
+What looks easy now because nobody saw you struggle? 💪
 ```
 
 ### Alt text
@@ -8118,7 +8124,7 @@ A run through a dark stone maze, hitting wall after wall, past a wall of tally m
 
 Status: draft · YouTube: Mon, Feb 1, 7:00 AM CT · Instagram: Mon, Feb 1, 7:00 AM CT · TikTok: Mon, Feb 1, 7:00 AM CT · Facebook: Mon, Feb 1, 7:00 AM CT · X: Mon, Feb 1, 7:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/EIGHT_PEDALS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4
+Note: Wording: Astra 6.3, 2026-12-29 (title 9.7, long 8.7, short 9.8). Its caption edits and first comment are in; titles kept. PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/EIGHT_PEDALS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4
 
 Covers: `assets/covers/EIGHT_PEDALS_cover_vertical.jpg`
 
@@ -8141,9 +8147,7 @@ They Built It for Two Legs 🕷️🚲 #philosophy #motivation
 ```text
 They built it for two legs.
 
-Anansi had eight. He did not cut six off to ride like everybody else.
-
-He tried folding six away. He fell every time.
+Anansi had eight. So he folded six away. He fell every time.
 
 Then he built his own. Eight legs. Eight pedals. Nothing folded.
 
@@ -8155,7 +8159,7 @@ Stop shrinking to fit.
 **Pinned comment**
 
 ```text
-Where have you been folding your legs? 💪
+What part of yourself did you hide to fit in? 💪
 ```
 
 ### Instagram
@@ -8165,9 +8169,7 @@ Where have you been folding your legs? 💪
 ```text
 They built it for two legs.
 
-Anansi had eight. He did not cut six off to ride like everybody else.
-
-He tried folding six away. He fell every time.
+Anansi had eight. So he folded six away. He fell every time.
 
 Then he built his own. Eight legs. Eight pedals. Nothing folded.
 
@@ -8179,7 +8181,7 @@ Stop shrinking to fit.
 **First comment (pin it)**
 
 ```text
-Where have you been folding your legs? 💪
+What part of yourself did you hide to fit in? 💪
 ```
 
 ### TikTok
@@ -8195,7 +8197,7 @@ They built it for two legs. Stop shrinking to fit.
 **First comment (pin it)**
 
 ```text
-Where have you been folding your legs? 💪
+What part of yourself did you hide to fit in? 💪
 ```
 
 ### Facebook
@@ -8211,9 +8213,7 @@ EIGHT PEDALS
 ```text
 They built it for two legs.
 
-Anansi had eight. He did not cut six off to ride like everybody else.
-
-He tried folding six away. He fell every time.
+Anansi had eight. So he folded six away. He fell every time.
 
 Then he built his own. Eight legs. Eight pedals. Nothing folded.
 
@@ -8225,7 +8225,7 @@ Stop shrinking to fit.
 **First comment**
 
 ```text
-Where have you been folding your legs? 💪
+What part of yourself did you hide to fit in? 💪
 ```
 
 ### X
@@ -8239,7 +8239,7 @@ They built it for two legs. Stop shrinking to fit. #NDCH #Anansi #Stoicism
 **First reply**
 
 ```text
-Where have you been folding your legs? 💪
+What part of yourself did you hide to fit in? 💪
 ```
 
 ### Alt text
