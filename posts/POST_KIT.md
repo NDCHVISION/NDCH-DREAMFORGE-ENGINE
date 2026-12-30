@@ -136,10 +136,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | scheduled |
 | Tue, Jan 5, 3:00 PM CT | X | 036 · SOUNDING | scheduled |
 | Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | scheduled |
-| Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 6, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Wed, Jan 6, 7:15 AM CT | Facebook | REALMS 002 · SOVEREIGN | scheduled |
 | Wed, Jan 6, 7:15 AM CT | TikTok | REALMS 002 · SOVEREIGN | scheduled |
@@ -176,6 +172,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
+| Wed, Jan 13, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Thu, Jan 14, 11:00 AM CT | X | 033 · HEARTWOOD | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -4432,7 +4432,7 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Jan 13, 7:00 AM CT | Fastnet Lighthouse |
 | REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | scheduled | Wed, Dec 30, 7:00 AM CT | Tower of Hercules |
-| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Jan 6, 7:00 AM CT | Radcliffe Camera, Oxford |
+| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Jan 13, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
@@ -4921,9 +4921,9 @@ A stone lighthouse on a dark headland at night over a moving violet sea. The lam
 
 ## REALMS 003 · INFINITE MIND
 
-Status: draft · YouTube: Wed, Jan 6, 7:00 AM CT · Instagram: Wed, Jan 6, 7:00 AM CT · TikTok: Wed, Jan 6, 7:00 AM CT · Facebook: Wed, Jan 6, 7:00 AM CT
+Status: draft · YouTube: Wed, Jan 13, 7:00 AM CT · Instagram: Wed, Jan 13, 7:00 AM CT · TikTok: Wed, Jan 13, 7:00 AM CT · Facebook: Wed, Jan 13, 7:00 AM CT
 
-Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded.
+Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded. Rescheduled (2026-12-29): 002 SOVEREIGN took Wed Dec 30 and 002 II took Wed Jan 6, so the full video is scheduled on YouTube for Wed Jan 13, 7:00 AM CT (https://youtu.be/5Wvuuww1GL8); Short Jan 13 12 PM, cut3m Jan 20, hook Jan 27.
 
 Binaural bed: protocol Lucid Commander · base 340 Hz moved to the song's key, right = base + 14.5 Hz · 14.5 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
 
