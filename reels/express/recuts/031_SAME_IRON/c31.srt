@@ -95,5 +95,5 @@ You are the hand.
 So cast the key.
 
 25
-00:00:33,810 --> 00:00:34,730
-Because you know...
+00:00:33,940 --> 00:00:34,320
+Because...

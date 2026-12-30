@@ -8,7 +8,7 @@ from stamp import stamp
 import cv2
 P='../'
 # cover -> (centre x, centre y, height) of the grid version, on a 1080x1920 cover
-V={'032_FREE_FALL_vertical.png':(992,318,112),'033_HEARTWOOD_vertical.png':(992,318,112),'023_AXIOM_SECOND_VERSION_vertical.png':(992,318,112),'031_SAME_IRON_tiktok.png':(998,318,112),
+V={'024_II_FRAMES_vertical.png':(992,318,112),'032_FREE_FALL_vertical.png':(992,318,112),'033_HEARTWOOD_vertical.png':(992,318,112),'023_AXIOM_SECOND_VERSION_vertical.png':(992,318,112),'031_SAME_IRON_tiktok.png':(998,318,112),
 'ASCENT_MOTION_cover_vertical.jpg':(1004,304,112),'REALMS_002_II_SOVEREIGN_lamp_vertical.jpg':(992,345,112),'REALMS_001_ABUNDANCE_photoreal_vertical.jpg':(992,318,112),'FREQ_001_I_LOVE_MYSELF_vertical.jpg':(992,382,112)}
 HZ=['REALMS_002_II_SOVEREIGN_lamp_horizontal.jpg','REALMS_001_ABUNDANCE_photoreal_horizontal.jpg','FREQ_001_I_LOVE_MYSELF_horizontal.jpg']
 def out(f,t):n,e=f.rsplit('.',1);return f'{n}_{t}.{e}'
