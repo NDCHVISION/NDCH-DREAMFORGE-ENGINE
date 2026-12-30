@@ -42,9 +42,9 @@ Written Dec 28, 2026. Source and rebuild notes: `art/ART_2027.md`. Every first v
 
 ## Added Dec 30: asking for a 9 after the film is finished
 
-- **Run every A/B in both orders.** Gemini preferred whichever cut was attached second, four times out of four. One order is not evidence.
-- **A single mark is worth plus or minus one point.** Compare old and new in the same sitting before claiming a gain.
-- **"What would make this a 9" gives good notes and a hopeful number.** It promised THE MARGIN 8.6 to 8.8; two rounds of real fixes left it level with the old cut. The notes found true faults (clicky footsteps, no pause, light changing at the loop). Ask it of the plan, before anything is built.
+- **Run every A/B in both orders, with the standard wording.** Asked loosely, Gemini changed its winner when the files were swapped. Asked to state the sound and the frame rate first, it gave the same answer both ways round, and so did Astra (DIRECTION.md rule 45).
+- **A single mark is worth plus or minus one point.** Put old and new side by side before claiming a gain.
+- **"What would make this a 9" gives good notes and a hopeful number.** It promised THE MARGIN 8.6 to 8.8; the fixes won it about a point against the old cut, and it is still near 7.5 to 8. Ask it of the plan, before anything is built.
 - **Measure feet, don't argue about them.** Print how far each planted foot moves per frame. It showed no slide where the reviewer saw one, and showed a crossing far too fast that nobody had named.
 - **Hide what is not in the scene yet.** A stack of loose sheets sat at the origin under the first page for five versions.
 - **For a match loop, copy the lights and the props too,** not only the camera. Same framing with other light still flickers.

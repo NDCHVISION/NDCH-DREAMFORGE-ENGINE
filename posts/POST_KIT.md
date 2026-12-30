@@ -9147,7 +9147,7 @@ A woman in a long blue coat climbs the stairs of a flooded house. In one hand, s
 
 Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1, alt text source line 9.0 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 7.5 to 7.9 on Dec 30 (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1, alt text source line 9.0 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 7.5 on Dec 30, beside the earlier cut at 6.5, both orders (house target 9). Owner has not approved it yet. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: The_Margin_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_MARGIN_cover_vertical.jpg`
 

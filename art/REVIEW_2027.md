@@ -13,7 +13,7 @@ Films were watched by a reviewer agent that had not seen the brief ("blind") and
 | THE LAST ROW | 5.5, 5.5 | opening 7, craft 7 | nothing | her face hardly moves; the drummer is not locked to every hit |
 | BACKSTOP | 5, 5.5 | opening 7 | nothing | the kneeling worker is stiff; the same shot of him is used twice |
 | SECOND HAND | 4.5, 5 | emotion 7 | the water drops were made drier | clay does not dent under each finger; the loop is a cut |
-| THE MARGIN | 6.5, 7, 6.5, then 7.5 and 7.9 (Dec 30) | opening 7.5 to 8, craft 8 | the ending is one camera move that lands on the first frame; he waits before he lies down; a stray stack of paper under the page is gone | the walk has little weight; a tie with the earlier cut |
+| THE MARGIN | 6.5, 7, 6.5, then 7.5 beside the earlier cut at 6.5 (Dec 30) | opening 7.5 to 8, craft 8 | the ending is one camera move that lands on the first frame; he waits before he lies down; a stray stack of paper under the page is gone | the walk has little weight; the sewing has little effort in it |
 | OVERBURDEN | 4, 5.5 | opening 7, sound 7 | the whole middle was restaged around the wedge and the hammer | the sledge swings with nobody in shot; the two workers stand frozen; the loop is a cut |
 | THE TAKE | 4.5, 4, 4, 4.5 | opening 6, emotion 5 | bow hands turn with the arm | bowing and fingering do not read as playing; the broken string is hard to see on her violin afterwards; the loop is a cut |
 | NIGHT SHIFT | 6.5, 6 | craft 7, emotion 7 | her bag hangs from a real strap; the light and its note land together | the climb is slow and light; the strap cannot be seen in the opening shot; the loop is a cut |
@@ -34,7 +34,7 @@ Stills: scores and notes in `stills-2027/QA.md`.
 
 ## How far to trust the marks (Dec 30)
 
-The same two cuts of THE MARGIN were shown to Gemini Neon side by side, in fresh chats with neutral names. The cut attached second won all four times, by 0.3 to 0.4, including when the same two files were swapped. The same finished file scored between 6.5 and 8.3 in one evening. So a gap under about one point means nothing, and a comparison only counts when it is run in both orders.
+Marks wander between chats: one unchanged file scored from 6.5 to 8.3 in an evening, and Gemini, asked loosely, changed its winner when the same two files were swapped. With the standard wording (say whether you heard the sound and how many frames you sampled; a tie is allowed) both reviewers named the new cut of THE MARGIN every time, both ways round: Gemini 7.5 to 6.5 twice, ChatGPT Astra 6.3 by 0.4, 0.4 and 0.7. Rule and log: DIRECTION.md rule 45, `docs/REVIEWER_STABILITY.md`.
 
 ## Not checked
 
