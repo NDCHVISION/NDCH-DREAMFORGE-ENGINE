@@ -318,3 +318,14 @@ strategy is intelligent ... diversity in that relevant strategy is, I think, the
 3. **It lands on named words, one to three times.** `echo_light` may land more often: there the light is the camera.
 4. **Run the darkness check on the clips first.** Three of 036's five clips were too dark to see on a phone, and nobody had caught it.
 5. **Open the original takes before calling footage weak** or paying for more.
+
+## Rule 44 (on trial from posted 038): shoot a scene, not five clips
+
+Owner asked 2026-12-29, during the 031 re-cut: "move from single clips to coherent filmatography". Method: `docs/FILM_COVERAGE.md`.
+
+1. **Plan one or two scenes, each with five to seven setups**, before any still is made.
+2. **Lock every person, hand and prop to one approved picture** and reuse it. Never describe the same thing twice in words.
+3. **One thread returns at least three times, changed each time.**
+4. **Every cut has a cause:** a look, an action, a light, a shape, a sound or a word.
+5. **Ask the one-film question** in the Gemini review and fix every cut it names.
+6. **Count fingers at full size** in every hand shot, start, middle and end. A hand that changes shape is a blocker (031 went out with one).
