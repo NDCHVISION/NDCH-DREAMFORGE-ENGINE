@@ -11,7 +11,7 @@ def ell(c,r,n=36,fn=None):
     return V,[(i*n+k,(i+1)*n+k,(i+1)*n+(k+1)%n,i*n+(k+1)%n) for i in range(h) for k in range(n)]
 class Spider:
     def __init__(s,K,body,dark,eye,scale=1.):
-        s.K=K; s.sc=scale; s.root=bpy.data.objects.new('anansi',None); K.COL.objects.link(s.root); s.root.rotation_mode='QUATERNION'; s.parts=[]
+        s.K=K; s.sc=scale; s.root=bpy.data.objects.new('anansi',None); K.COL.objects.link(s.root); s.root.rotation_mode='QUATERNION'; s.parts=[]; s.pitch=0.; s.yaw=0.; s.abp=bpy.data.objects.new('abp',None); K.COL.objects.link(s.abp); s.abp.parent=s.root; s.abp.location=(-.07,0,.01)   # the abdomen hangs from the waist and can swing
         def add(nm,VF,m): o=K.mesh(nm,*VF,m,60); o.parent=s.root; s.parts.append(o); return o
         add('ceph',ell((.10,0,0),(.150,.118,.080),44,lambda p,q:1+.05*cos(8*q)*sin(p)**3),body); add('hp',ell((.205,0,.022),(.075,.075,.060)),body); add('waist',ell((-.055,0,0),(.042,.034,.034),20),dark)
         s.abd=add('abd',ell((-.265,0,.055),(.225,.165,.155),64,lambda p,q:1+.018*cos(14*q)*sin(p)**2),body)
@@ -31,10 +31,12 @@ class Spider:
                     t=q/R; r=(r0*(1-t)+r1*t)*(1+bl*sin(pi*min(1,t*1.25))**2)*(.7 if q in(0,R) else 1); V+=[(r*cos(2*pi*k/n),r*sin(2*pi*k/n),t) for k in range(n)]
                 o=K.mesh('leg',V,[(q*n+k,q*n+(k+1)%n,(q+1)*n+(k+1)%n,(q+1)*n+k) for q in range(R) for k in range(n)],body if j%2 else dark,60); o.rotation_mode='QUATERNION'; jn=K.mesh('jn',*ell((0,0,0),(RAD[j]*1.12,)*3,14),dark,60); L.append((o,jn)); s.parts+=[o,jn]
             s.legs.append(L)
+        for o in s.parts:
+            if o.name.split('.')[0] in('abd','band','spin'): o.parent=s.abp; o.location=(.07,0,-.01)
         s.out=None
     def pose(s,loc,f,u,tips,lift=.42,flat=1.,knee=None):
         """tips: world points L1..L4,R1..R4. flat: 1 stands, 0 is a drawing of himself on the paper. knee: per-leg extra lift"""
-        S=s.sc; f=np.array(f,float); u=np.array(u,float); f/=np.linalg.norm(f); u=u-f*(u@f); u/=np.linalg.norm(u); sd=np.cross(u,f); loc=np.array(loc,float); M=Matrix(np.c_[f,sd,u].tolist()); s.root.location=loc; s.root.rotation_quaternion=M.to_quaternion(); s.root.scale=(S,S,S*max(flat,.012)); s.out=[]
+        S=s.sc; f=np.array(f,float); u=np.array(u,float); f/=np.linalg.norm(f); u=u-f*(u@f); u/=np.linalg.norm(u); sd=np.cross(u,f); loc=np.array(loc,float); M=Matrix(np.c_[f,sd,u].tolist()); s.root.location=loc; s.root.rotation_quaternion=M.to_quaternion(); s.root.scale=(S,S,S*max(flat,.012)); s.abp.rotation_euler=(0,s.pitch,s.yaw); s.out=[]
         for i,t in enumerate(tips):
             k=1 if i<4 else -1; j=i%4; hip=loc+(f*HIPS[j]+sd*k*.085-u*.012*flat)*S; t=np.array(t,float); d=t-hip; dh=d-u*(d@u); L=np.linalg.norm(d); dh/=np.linalg.norm(dh)+1e-9; lf=(lift+(knee[i] if knee is not None else 0))*flat; up=u; kn=hip+d*.36+up*lf*L*1.05; pt=hip+d*.46+up*lf*L; ti=hip+d*.78+up*lf*L*.40
             if flat<.5: sw=sd*0+f*(.10*(1 if j<2 else -1))*L*(1-2*flat); kn=kn+sw; pt=pt+sw; ti=ti+sw*.4
