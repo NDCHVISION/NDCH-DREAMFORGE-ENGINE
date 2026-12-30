@@ -45,3 +45,4 @@ tm={k:{'len':v[1]/24} for k,v in R.items()}
 tm['coins'].update(t0=round(word('02b','took')-st('coins')-.05,3)); tm['tray'].update(t0=round(word('03c','one')-st('tray')-.22,3)); tm['low'].update(tn=round(S['08b']['t0']-st('low')+.02,3)); tm['hold'].update(up=round(S['09b']['t0']-st('hold')-.30,3)); tm['house'].update(t0=max(.5,round((B['house']['f1']-B['house']['f0'])/24-2.0,3)))
 json.dump(dict(lines=S,cut=cut,end=q(END),whistle=wh,R=R,tm=tm),open('cut.json','w'),indent=1); json.dump(tm,open('timing.json','w'),indent=1)
 json.dump(dict(w=900,spp=24,chunk=14,shots=R),open('farm.json','w')); print('frames',sum(b-a for a,b in R.values()),'film',END); print([(c['id'],round((c['f1']-c['f0'])/24,2)) for c in cut]); print(tm)
+sl=word('01b','himself')+.06; J=json.load(open('cut.json')); J['slam']=round(sl,3); json.dump(J,open('cut.json','w'),indent=1); print('slam',sl)

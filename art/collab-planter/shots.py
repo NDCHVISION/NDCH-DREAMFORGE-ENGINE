@@ -33,7 +33,7 @@ class H1:
     """the hook: silhouette, arms folded, brim comes up a little as we pull in"""
     def build(s):
         s.c=W(); K.sky('night',98,9); s.o=K.build_sea(s.c); s.P=T.pilothouse(s.c); s.o.location=(0,0,-6.4); lamp('AREA',(-2.6,-1.4,3.4),(0,.2,1.5),26,(.55,.72,1.),1.2); lamp('AREA',(.55,1.9,2.2),(.1,.3,1.6),26,(1.,.52,.2),.35,'RIM'); lamp('AREA',(0,-2.6,.4),(0,.3,1.5),2.2,(.6,.75,1.),1.5)
-    d0=(.34,-1.95,1.30); d1=(.06,-1.12,1.47)
+    d0=(.30,-1.72,1.33); d1=(.06,-1.12,1.47)
     def fr(s,cam,t,u):
         k=eo(u,1.8); p=lp(s.d0,s.d1,k); put(cam,(p[0],p[1],p[2]+.006*math.sin(t*1.7)),(.07,.3,1.53),36,.5*math.sin(t*1.1)); dof(cam,(Vector(p)-Vector((.08,.2,1.6))).length,2.8)
         CP.nod(s.P['cap'],s.nod(t,u),2,.004*math.sin(t*1.6)); s.P['wheel'].rotation_euler=(0,.10*math.sin(t*.8),0); s.P['lan'].rotation_euler=(.03*math.sin(t*1.9),.09*math.sin(t*1.35+.6),0); T.flicker(s.P['ll'],34,t); K.sea(s.o,cam,t,.4,15.,fov=1.) if False else None
@@ -127,7 +127,7 @@ class Gun(Sea):
     az,el=-90,12; v=4.8; detail=False
     def ship(s,t): return (-16+s.v*t,-50)
     def extra(s): g=E.coll('G'); s.G=T.casemate(g); r=empty('GR',g,(0,0,6.6)); [setattr(o,'parent',r) for o in g.objects if o.parent is None and o is not r]; lamp('AREA',(1.6,2.6,8.7),(0,.4,7.6),16,(1.,.52,.2),.5); lamp('POINT',(-1.9,1.4,8.2),None,9,(1.,.5,.2),.06)
-    def cam(s,cam,t,u,x,y): a=math.atan2(x+1.5,50)*.55; s.G['B'].rotation_euler=(-.055,0,a); put(cam,(-.48+.05*u,2.55-.25*u,8.62),(-.25,-10,7.75),23); dof(cam,9.,5.6)
+    def cam(s,cam,t,u,x,y): a=math.atan2(x+1.5,50)*.55; s.G['B'].rotation_euler=(-.075,0,a); put(cam,(-.62+.05*u,2.35-.25*u,8.62),(-.55,-10,7.72),24); dof(cam,9.,5.6)
 @shot('low',ex=1.5)
 class Low(H1):
     """brim goes down, he is the captain"""

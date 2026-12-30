@@ -37,7 +37,7 @@ def pilothouse(c):
 CR=.0191
 def coin_mesh(c):
     k=N('silver'); b=k.b; b.inputs['Metallic'].default_value=1.; tc=k.a('ShaderNodeTexCoord'); n=k.a('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=420; n.inputs['Detail'].default_value=10; k.c(tc.outputs['Object'],n.inputs[0]); oi=k.a('ShaderNodeObjectInfo'); 
-    k.c(k.mix(k.rng(n.outputs[0],.48,.80),(.70,.67,.61,1),(.24,.20,.16,1)),b.inputs['Base Color']); k.c(k.rng(n.outputs[0],.35,.7,.20,.48),b.inputs['Roughness']); bp=k.a('ShaderNodeBump'); bp.inputs['Strength'].default_value=.25; bp.inputs['Distance'].default_value=.0002; k.c(n.outputs[0],bp.inputs['Height']); k.c(bp.outputs[0],b.inputs['Normal'])
+    k.c(k.mix(k.rng(n.outputs[0],.50,.95),(.70,.67,.61,1),(.30,.26,.21,1)),b.inputs['Base Color']); k.c(k.rng(n.outputs[0],.35,.7,.20,.48),b.inputs['Roughness']); bp=k.a('ShaderNodeBump'); bp.inputs['Strength'].default_value=.25; bp.inputs['Distance'].default_value=.0002; k.c(n.outputs[0],bp.inputs['Height']); k.c(bp.outputs[0],b.inputs['Normal'])
     h=.0024; o=lathe('coin',[(.0001,.0),(CR*.97,.0),(CR,.0003),(CR,h-.0003),(CR*.975,h),(CR*.93,h),(CR*.915,h-.00045),(.0001,h-.00045)],96,k,c,ang=28)
     bm=bmesh.new(); bm.from_mesh(o.data)
     def star(x,y,r,z,a0): 
@@ -137,7 +137,7 @@ def casemate(c):
     for i in range(n): a,b=i,(i+1)%n; F.append((a,o0+a,o0+b,b))
     me('arch',V,F,br,False,c); box('flr',(8,5,.1),(0,2.4,-.05),tex('cm_f','worn_brick_wall',2.,tint=(.5,.45,.42,1)),c)
     pr=[(.001,-1.22),(.05,-1.20),(.085,-1.12),(.075,-1.04),(.12,-.98),(.30,-.90),(.345,-.80),(.35,-.55),(.335,-.30),(.315,-.28),(.30,-.02),(.262,.0),(.225,1.0),(.205,1.75),(.200,1.92),(.225,1.96),(.232,2.02),(.205,2.05),(.125,2.05),(.122,1.6),(.001,1.6)]
-    B=empty('BARREL',c,(0,1.05,1.25)); g=lathe('brl',pr,72,ir,c); g.parent=B; g.rotation_euler=(pi/2,0,0)
+    B=empty('BARREL',c,(0,1.05,1.16)); g=lathe('brl',pr,72,ir,c); g.parent=B; g.rotation_euler=(pi/2,0,0)
     wd=tex('cm_w','dark_wooden_planks',.8,tint=(.7,.55,.45,1)); [box('chk',(.16,1.9,.55),(x,1.5,.72),wd,c,(.05,0,0)) for x in(-.44,.44)]; [setattr(lathe('trn',[(.001,-.55),(.09,-.55),(.09,.55),(.001,.55)],24,ir,c),'rotation_euler',(0,pi/2,0)) for _ in(0,)]; bpy.data.objects['trn'].location=(0,1.12,1.22); box('bed',(1.2,2.4,.18),(0,1.5,.32),wd,c)
     return dict(B=B)
 # ---------------------------------------------------------------- the blockade ship: a three masted clipper, sails furled
@@ -245,10 +245,10 @@ def sentry(c,loc,face,light=60):
     for i in range(17):
         a=-pi+pi*i/16; V+=[(.090*math.cos(a),.112*math.sin(a),-.006),(.086*math.cos(a),(.112+.050*math.sin(-a))*math.sin(a),-.024)]
     F=[(2*i,2*i+1,2*i+3,2*i+2) for i in range(16)]; vz=me('kp2',V,F,flat('kpv',(.008,.008,.008),.3),True,c); vz.parent=kp; vz.modifiers.new('s','SOLIDIFY').thickness=.003
-    H=rig.pose.bones[P+'Head']; off=H.bone.matrix_local.inverted()@Matrix.Translation((0,cy,top-.088)); lt=r['lantern']; l=[o for o in lt.children if o.type=='LIGHT'][0]; rig.location=loc; rig.rotation_euler=(0,0,face); z=rig.pose.bones[P+'LeftArm'].head.z; y=rig.pose.bones[P+'LeftArm'].head.y
+    H=rig.pose.bones[P+'Head']; off=H.bone.matrix_local.inverted()@Matrix.Translation((0,cy-.004,top-.040))@Matrix.Rotation(.10,4,'X')@Matrix.Scale(.92,4); lt=r['lantern']; l=[o for o in lt.children if o.type=='LIGHT'][0]; rig.location=loc; rig.rotation_euler=(0,0,face); z=rig.pose.bones[P+'LeftArm'].head.z; y=rig.pose.bones[P+'LeftArm'].head.y
     CP.ik(rig,'Left',(.27,y-.03,z-.55),(.45,y+.2,z-.3)); KP.fingers(rig,'Left',.45)
     def f(t,up):
-        k=up; w=(-.30-.10*k,y-.13-.22*k,z-.53+.72*k); CP.ik(rig,'Right',w,(-.55,y+.10-.1*k,z-.28-.02*k)); CP.aim(rig,P+'RightHand',(-.12,-.45,-.85+.55*k)); KP.fingers(rig,'Right',1.25)
+        k=up; w=(-.30-.27*k,y-.13-.13*k,z-.53+.57*k); CP.ik(rig,'Right',w,(-.55-.1*k,y+.10,z-.28-.25*k)); CP.aim(rig,P+'RightHand',(-.12-.62*k,-.45,-.85+.55*k)); KP.fingers(rig,'Right',1.25)
         b=rig.pose.bones; b[P+'Head'].rotation_mode='QUATERNION'; from mathutils import Quaternion; b[P+'Head'].rotation_quaternion=Quaternion((0,1,0),.10*math.sin(t*.7)); vl.update(); kp.matrix_world=rig.matrix_world@H.matrix@off
         hd=b[P+'RightHandMiddle1']; p=rig.matrix_world@((hd.head+hd.tail)/2); lt.scale=(1.25,)*3; R=Matrix.Rotation(.10*math.sin(t*2.6),4,'X')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y'); lt.matrix_world=Matrix.Translation(p+Vector((0,0,-.012)))@R@Matrix.Translation((0,0,-.287*1.25))@Matrix.Scale(1.25,4); l.data.energy=light*(1+.07*math.sin(t*9.1)+.05*math.sin(t*15.7))
     return f

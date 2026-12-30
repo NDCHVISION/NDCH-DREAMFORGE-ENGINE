@@ -99,7 +99,7 @@ def make(c):
     # upturned collar
     nk=np.array(ar[P+'Neck'].head_local); hd=np.array(ar[P+'Head'].head_local); V=[];F=[];W=[]; sg=48; prof=[(-.085,.135),(-.05,.110),(-.01,.092),(.03,.090),(.062,.098),(.070,.108),(.058,.122),(.022,.134),(-.020,.146),(-.040,.152)]
     for j in range(sg+1):
-        a=-math.pi/2+.16+(2*math.pi-.32)*j/sg; fr=max(0,-math.sin(a))
+        a=-math.pi/2+.66+(2*math.pi-1.32)*j/sg; fr=max(0,-math.sin(a))
         for h,r in prof: V.append((r*1.02*math.cos(a),nk[1]+.012+r*1.12*math.sin(a),nk[2]+.012+h*(1-.50*fr**3)))
     n=len(prof)
     for j in range(sg):

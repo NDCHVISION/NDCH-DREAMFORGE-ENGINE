@@ -56,7 +56,7 @@ def sea(o,cam,t,Hs=.42,lp=15.,ship=None,fov=1.2,rings=520,seg=560,calm=1.):
     foam=np.clip((J-.46)/.30,0,1)*.8
     if ship:
         x0,y0,h,v=ship; dx,dy=X-x0,Y-y0; u=dx*math.cos(h)+dy*math.sin(h); w=-dx*math.sin(h)+dy*math.cos(h); aw=np.abs(w); k=9.81/max(v,1.)**2; near=np.exp(-np.maximum(dl-1.2,0)/1.5)
-        bk=np.maximum(22-u,0); arm=aw-(1.2+bk*.36); bow=np.where(u<22.5,1,0)*np.exp(-bk/38)
+        bk=np.maximum(22-u,0); arm=aw-(1.2+bk*.36); bow=np.clip((20.5-u)/7.,0,1)**1.3*np.exp(-bk/38)
         Z+=near*bow*.34*np.exp(-(arm/1.5)**2)*np.clip(v/4,0,1.3); foam=np.maximum(foam,bow*np.exp(-((arm+.2)/(.55+bk*.02))**2)*1.05*np.clip(v/4,0,1))
         Z+=near*np.exp(-(aw/(4+bk*.18))**2)*np.where(u<-20,1,0)*.16*np.cos(k*(u+20))*np.exp(-np.maximum(-20-u,0)/70)
         for sg in(-1,1):          # wash thrown back by each paddle wheel
