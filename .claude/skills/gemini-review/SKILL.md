@@ -63,6 +63,16 @@ Owner's rule, Dec 29, 2026: it usually works for him, so he runs it. This covers
 
 About $0.10 to $0.30 per round for a 50 s reel at 4 fps (gemini-4-neon: $3 per 1M input tokens, $15 per 1M output and thinking tokens), more for long-form. Each report records the exact cost; put the total in the PR.
 
+## Comparing two versions (DIRECTION.md rule 45)
+
+Marks wander between chats: one unchanged file scored from 6.5 to 8.3 in an evening. So never say a new cut is better, or worse, from one side-by-side or from scores given in separate chats.
+
+1. Copy both files to neutral names (`clip_1.mp4`, `clip_2.mp4`) and attach them to one message in a fresh chat with the standard wording: `npm run review:compare -- --prompt`.
+2. The first line must confirm the sound and the frame rate. If it doesn't, discard the answer.
+3. Swap the files and do it again in another fresh chat.
+4. Add both runs to `reviews/order-test/log.json` and run `npm run review:compare`. It answers with the winner, or a tie.
+5. For a choice that matters, do the same with ChatGPT Astra 6.3, which watches video too.
+
 ## What Gemini is not
 
 - Not the judge of whether NDCH's niche will respond. Seven-day views, hook-lab's outlier scan and the owner's eye decide that.

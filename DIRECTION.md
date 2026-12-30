@@ -340,3 +340,26 @@ the owner's GPTs: plans, finished videos, covers, symbols, copy.
 4. **Tell the owner the route.** Anything shown to him below 9 carries its score, what would make it a 9, and
    whether that needs his yes (a paid shot) or is already being done.
 5. **The caps stay.** Three rounds, then he decides, with the route to a 9 in front of him. Never report a 9 nobody gave.
+
+## Rule 45: a comparison counts only when it is run both ways round
+
+Owner asked 2026-12-30: "make that a rule thats in github so we understand that indefinitely and we will test to see if
+it stabilizes." Two cuts of one film were shown side by side, in fresh chats with neutral names. Gemini 4 Neon, asked
+loosely, changed its winner when the same two files were swapped, and one unchanged file scored from 6.5 to 8.3 in one
+evening. Asked with the standard wording, Gemini and ChatGPT Astra 6.3 both named the same winner every time, both ways
+round. Binding on every reviewer and everything compared: cuts, covers, hooks, titles, copy.
+
+1. **Use the standard wording:** `npm run review:compare -- --prompt`. It makes the reviewer say whether it heard the
+   sound and how many frames it sampled, lets it call a tie, and never says which cut is newer. If the first line does
+   not confirm the sound and the frames, throw the answer away.
+2. **Run it twice, order swapped,** each time in a fresh chat with neutral file names.
+3. **A win is every run naming the same cut, both ways round, with an average lead of 0.3 or more.** Anything else is
+   a tie. `npm run review:compare` works it out.
+4. **On a tie, choose on facts:** the frames, the sound meter, the gates, then the owner's eye. Tell him it was a tie.
+5. **Two scores from two separate chats can't be compared.** Never report "it went from 7 to 8" that way. Put the old
+   and the new side by side.
+6. **Notes over numbers.** Check each note against the file, fix the true ones, log the false ones.
+7. **For a choice that matters, ask both Gemini and Astra.** Agreement between them is the strongest answer we have.
+8. **Log it** in `reviews/order-test/log.json`, and test the reviewers again when either changes version and at least
+   once a quarter. After three tests in a row where the order changed nothing, the owner can drop the swap for that
+   reviewer. Results so far: `docs/REVIEWER_STABILITY.md`.
