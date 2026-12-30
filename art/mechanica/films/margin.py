@@ -188,15 +188,15 @@ def pose(K,f):
         def step(TA,TB,a,b):   # turning on the spot: four feet step round while four hold, then the other four
             h=(a+b)/2; return [TA[i]*(1-w)+TB[i]*w+np.array([0,0,.16*SC*sin(pi*w)]) for i in range(8) for w in [sm(a,h+1,f) if ((i%4)+(i>=4))%2==0 else sm(h-1,b,f)]]
         ev=lambda D_:(np.array([X0+D_*1.0,Y1+(YE-Y1)*D_/1.656,1.]),east,np.array([0,0,1.])); sv=lambda q:(np.array([x0,Y0-q,1.]),S_,np.array([0,0,1.]))
-        D=1.656*(.52*sm(790,820,f)+.48*sm(819,852,f)); fl=1-sm(868,888,f)
+        D=1.656*(.52*sm(790,820,f)+.48*sm(819,846,f)); fl=1-sm(873,889,f)
         if f<773: T=onp(gait(d,sv,.30,SC,lift=.24)); P_=np.array([x0,Y0-d]); Fw=S_; dd=d
         elif f<790: q=sm(773,790,f); T=step(onp(gait(1.206,sv,.30,SC,lift=0.)),onp(gait(0.006,ev,.30,SC,lift=0.)),773,790); P_=np.array([x0+sw*q,Y1]); an=-pi/2+(pi/2)*q; Fw=np.array([cos(an),sin(an),0]); dd=0
-        elif f<853: T=onp(gait(D+.006*(1-D/1.656),ev,.30,SC,lift=.24)); P_=ev(D)[0][:2]; Fw=east; dd=D
+        elif f<847: T=onp(gait(D+.006*(1-D/1.656),ev,.30,SC,lift=.24)); P_=ev(D)[0][:2]; Fw=east; dd=D
         else:
-            q=sm(853,867,f); T=step(onp(gait(1.656,ev,.30,SC,lift=0.)),st((XE,YE),N_),853,867); P_=np.array([XE,YE]); an=(pi/2)*q; Fw=np.array([cos(an),sin(an),0]); dd=0
-            if f>=866:   # and he lies down where the knife will find him
-                T0=[np.array([XE-k*o[1]*SC*.93,YE+o[0]*SC*.98,0]) for k in(1,-1) for o in REST]; T0=[np.array([q_[0],q_[1],zt(q_[0]-BX,q_[1])+.002]) for q_ in T0]; e=[sm(866+1.5*(i%4),884+1.0*(i%4),f) for i in range(8)]; T=[a0*(1-w)+b0*w+np.array([0,0,.03*sin(pi*w)]) for a0,b0,w in zip(T,T0,e)]
-        mv=1. if (716<f<772 or 790<f<852) else 0.; ph_=dd/.30*2*pi; SP.pitch=.10*sin(2*ph_-1.)*mv; SP.yaw=.09*sin(ph_)*mv
+            q=sm(847,859,f); T=step(onp(gait(1.656,ev,.30,SC,lift=0.)),st((XE,YE),N_),847,859); P_=np.array([XE,YE]); an=(pi/2)*q; Fw=np.array([cos(an),sin(an),0]); dd=0
+            if f>=871:   # and he lies down where the knife will find him
+                T0=[np.array([XE-k*o[1]*SC*.93,YE+o[0]*SC*.98,0]) for k in(1,-1) for o in REST]; T0=[np.array([q_[0],q_[1],zt(q_[0]-BX,q_[1])+.002]) for q_ in T0]; e=[sm(871+1.*(i%4),885+1.0*(i%4),f) for i in range(8)]; T=[a0*(1-w)+b0*w+np.array([0,0,.03*sin(pi*w)]) for a0,b0,w in zip(T,T0,e)]
+        mv=1. if (716<f<772 or 790<f<846) else 0.; ph_=dd/.30*2*pi; SP.pitch=.10*sin(2*ph_-1.)*mv; SP.yaw=.09*sin(ph_)*mv
         hz=zt(P_[0]-BX if abs(P_[0]-BX)>.12 else .12,P_[1]); up=np.array([0,-.9*(sm(.92,1.10,P_[1])-sm(1.25,1.36,P_[1])) if f<773 else 0,1.]); up=np.array([0,.9*sm(.98,1.14,P_[1]),1.]) if f<773 else up
         SP.pose((P_[0],P_[1],hz+.010+(.115+.012*sin(2*ph_)*mv)*fl),Fw,up/np.linalg.norm(up),T,flat=fl,lift=.46); SP.show(f>=714)
     for k,q in enumerate(LV):
@@ -206,12 +206,13 @@ def pose(K,f):
 def score(M):
     q=np.random.default_rng(6); fr=M.F_
     def rasp(f,d,lo,hi,g,p=0): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),lo,hi)*(1+.5*M.bp(q.normal(size=len(u)),8,40)*6)*np.sin(pi*u/d)**.5,1500),f,g,p,.3)
+    def tick(f,g=.10):   # a bristled foot on paper: a scratch with no pitch, never twice the same, never quite on the grid
+        n=q.uniform(.012,.040); u=M.tt(n); lo=q.uniform(1300,3200); x=M.bp(q.normal(size=len(u)),lo,lo*q.uniform(2.2,3.4))*(u/n)**q.uniform(.2,.9)*(1-u/n)**1.4; M.put(M.edge(x,30,200),f+q.uniform(-.6,.6),g*q.uniform(1.6,4.2),q.uniform(-.25,.25),.18)
     rasp(-16,1.7,1900,6500,.42,-.1); rasp(0,1.2,700,2600,.30,.1); M.put(M.knock(520,.03),0,.35,0,.3)
     M.whoosh(60,.9,300,2400,.14,.3,.5); M.put(M.knock(240,.05),70,.25,.3,.35); rasp(66,.4,900,5000,.16,.3)
-    for i in range(8): M.put(M.knock(1500+140*i,.012),112+3*i,.22,q.uniform(-.4,.4),.45)
+    for i in range(8): tick(112+3*i,.13)
     pl=lambda s,f,g:M.put(M.fork(NT(s),5,1.5),f,g,q.uniform(-.35,.35),.5)
     for k,s in enumerate((12,19,24,22,27,24,19,31)): pl(s,150+20*k,.20)
-    def tick(f,g=.10): M.put(M.knock(1300+500*q.random(),.007),f,g,q.uniform(-.25,.25),.3); M.put(M.crack(.004,3000,9000),f,g*.8,0,.2)
     def steps(d,a,b,off,g):   # one dry tick for each foot, on the frame it comes down
         for i in range(8):
             j=i%4; ph=(0. if (j+(i>=4))%2==0 else .5)+.045*j; o=None
@@ -224,16 +225,16 @@ def score(M):
     for k in range(NP):
         t0=318+PS*k
         for j in range(14): tick(t0+2.4*j+1,.085*sin(pi*(j+.5)/14)**.5)
-        for j in range(5): pl(mel[(4*k+j)%12]-(12 if j%2 else 0),t0+7*j+1,.20)
+        for j in range(2): pl(mel[(4*k+3*j)%12]-12,t0+17*j+1,.12)
         rasp(t0+9,.45,1800,7000,.15,-.3); rasp(t0+24,.45,1800,7000,.15,.3)
         c=M.tt(.50); M.put(M.edge(M.bp(q.normal(size=len(c)),260,1100)*(1+.9*np.sin(2*pi*np.cumsum(24+34*c/.50)/M.SR))*(c/.50)**.7,500),t0+34,.68,0,.3); M.put(M.knock(190,.05),t0+42,.62,0,.3); M.put(M.boom(90,49,.7,.12,.3),t0+42,.35,0,.3); M.put(M.pluck(NT((7,10,15)[k]),.7,.8),t0+42,.38,0,.4)   # the thread goes tight and the wood answers
         for j in range(4): tick(t0+51+3*j,.09)
     u=M.tt(1.9); M.put(M.edge(M.bp(q.normal(size=len(u)),120,700)*(1+.9*np.sin(2*pi*np.cumsum(10+16*u/1.9)/M.SR))*(u/1.9)**1.2,1200),540,.75,0,.4); M.put(M.boom(110,48,1.6,.35,.5),594,.8,0,.4); M.put(M.knock(260,.06),594,.7,0,.4); [pl(s,594+2*i,.36) for i,s in enumerate((12,19,24,31,36))]
     for k in range(7): M.whoosh(652+7.5*k,.32,500,3600,.13,.3-.1*k,.5); M.put(M.knock(300,.03),672+7.5*k,.13,-.3,.3)
-    steps(lambda f:1.206*(.5*sm(714,742,f)+.5*sm(744,772,f)),714,772,.30,.12); steps(lambda f:1.656*(.52*sm(790,820,f)+.48*sm(819,852,f)),790,852,.30,.17); [tick(k,.13) for k in(778,781,786,788,857,860,864,866)]; [tick(k,.09) for k in(872,875,878,882)]
+    steps(lambda f:1.206*(.5*sm(714,742,f)+.5*sm(744,772,f)),714,772,.30,.12); steps(lambda f:1.656*(.52*sm(790,820,f)+.48*sm(819,846,f)),790,846,.30,.17); [tick(k,.13) for k in(778,781,786,788,849,852,855,857)]; [tick(k,.09) for k in(876,879,882,885)]
     for k,s in enumerate((24,31,36,34,31,24)): pl(s,690+16*k,.24*(1-.08*k))
     M.chord([NT(s) for s in(12,19,24,27,31)],594,730,.50,8,60); M.chord([NT(s) for s in(0,7,12,19)],636,806,.95,70,34); M.chord([NT(s) for s in(24,31,36)],660,790,.30,50,40); M.chord([NT(s) for s in(12,15,22)],100,318,.30,20,30); M.chord([NT(s) for s in(8,15,20,24)],318,460,.30,20,20); M.chord([NT(s) for s in(10,17,22,26)],460,594,.36,20,6)
-    rasp(862,1.25,1900,6500,.42,-.1); M.put(M.knock(520,.03),860,.35,0,.3)
+    rasp(866,1.15,1900,6500,.42,-.1); M.put(M.knock(520,.03),860,.35,0,.3)
     M.extra=M.drone(M.D1,[(0,.5),(100,.25),(520,.3),(594,.5),(770,.55),(812,.03),(868,.03),(900,.5)],[(0,.3),(520,.2),(594,.5),(770,.4),(812,0),(868,0),(900,.3)])*.55+M.nz(250,1400)*.014+M.nz(3000,9000)*.0035   # all the music is gone before the knife is heard
 NT=lambda s:49.0*2**(s/12)
 ROOM=(1.5,.32)
