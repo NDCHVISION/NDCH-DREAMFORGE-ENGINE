@@ -1,4 +1,4 @@
-"""THE LAST ROW. A small girl in the back row stands on her chair to see, and everyone ahead stands too. She lies back over the seat, and there in the polished floor, under all of them, is the whole show.
+"""THE LAST ROW. A small girl in the back row stands on her chair to see, and everyone ahead stands too. She lies back over the seat, and there in the polished floor, under all of them, is the whole show. The child beside her can't see either. There is room for two.
 Metres. The floor is not drawn as a reflection: the hall is hung a second time below it, exactly mirrored, so whatever can be seen in the floor is what a mirror there would really show from her eye.
 The mark is the brace under the folding seat: its foot stands on the cross bar and its arch carries the seat."""
 import numpy as np,os
@@ -6,25 +6,28 @@ from math import *
 from clock import *
 import ll
 RP=.82; SX=.58; STG=.40; DY_=9.6; DX=0.; SEAT=.45; DH=.80   # rows, places, stage, drum, seat, drum skin above the boards
-SHOTS=[('rise',0,112),('side',112,214),('hang',214,304),('pov',304,520),('her',520,636),('side2',636,740),('sit',740,900)]
+SHOTS=[('rise',0,100),('side',100,196),('hang',196,268),('pov',268,440),('her',440,530),('tap',530,640),('two',640,800),('last',800,900)]
+X2_=.52      # the seat next to hers
 LOOPX=6
-CAPS=[(['She stood up','to *see.*'],4,46,{'y':470}),(['So did','*everybody.*'],54,108,{'y':470}),(['Same show.','*Better* seat.'],450,517,{'y':1555})]
+CAPS=[(['She stood *up.*'],6,46,{'y':470}),(['So did','*everybody.*'],54,98,{'y':470}),(['There was room','for *two.*'],712,794,{'y':1430})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
-HITS=[14,34,44,54,74,94,104,114,134,154,164,174,194,214,224,234,254,274,284,294,314,334,344,354,374,394,404,414,434,444,454,464,474,494,504,514,534,554,564,574,594,614,624,634,644,654,664]
-LAST=664
+HITS=[14+60*i+g for i in range(15) for g in(0,20,30,40)]      # it never stops, so the end runs straight into the beginning
+LAST=900
 UP=(20,64)      # the wave of standing: front rows first by a breath, the row ahead of her last
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.004
-    if s=='rise': e=sm(0,24,f); q=sm(24,110,f); return C((.52-.10*e+w[0],-2.15-.25*q,1.42+.24*e-.10*q+w[2]),(.03,6.0,1.42+.12*e-.10*q),33)
+    if s=='rise': e=sm(0,24,f); q=sm(24,98,f); return C((.52-.10*e+w[0],-2.15-.25*q,1.42+.24*e-.10*q+w[2]),(.03,6.0,1.42+.12*e-.10*q),33)
     if s=='side': return C((-2.75+.35*t,-1.55+.1*t,1.22-.22*t+w[2]),(.18,1.10-.25*t,1.02-.14*t),31)
     if s=='side2': return C((-2.35+.28*t,-1.62+.06*t,1.16-.06*t+w[2]),(.16,.70,.90-.03*t),33)
     if s=='pov':
-        r=pi*ss(400,456,f); p=ss(304,352,f); zoom=lerp([30],[58],sm(336,512,f))[0]   # her eyes drop to the boards at her feet, then run up them to the light
-        return C((.02+w[0]*.6,.46+.04*p,.405+w[2]*.5),(.03,lerp([1.25],[DY_*.55],p)[0],lerp([-.05],[-.44],p)[0]),zoom,r)
+        r=pi*ss(338,392,f); p=ss(268,306,f); zoom=lerp([34],[92],sm(300,436,f))[0]   # her eyes drop to the boards at her feet, then run up them to the light
+        return C((.02+w[0]*.6,.46+.04*p,.405+w[2]*.5),(.03,lerp([1.6],[DY_*.55],p)[0],lerp([-.10],[-.44],p)[0]),zoom,r)
     if s=='hang': return C((-2.15+.20*t+w[0],-1.10+.08*t,.92-.06*t+w[2]),(.10,.12,.62),34)
     if s=='her': return C((.12-.08*t+w[0]*.4,.90-.06*t,.235+w[2]*.3),(.0,.22,.315),34)
-    return C((.52,-2.15,1.42-.02*(1-t)),(.03,6.0,1.42),33)
-ST=dict(ground=(.020,.013,.012),S=8.6,ex=1.9,gam=.72,c1=.74,x0=.50,fill=.06,bloom=.5,bt=.45,wav=.004)
+    if s=='tap': e=sm(0,1,t); return C((.40-.05*e+w[0],1.34-.05*e,.50+w[2]),(.25,.12,.47),25)
+    if s=='two': e=sm(0,1,t); return C((.26+w[0],1.24-.09*e,.285+w[2]),(.26,.18,.245),26)
+    e=sm(0,1,t); return C((.30+.16*e+w[0],-2.05-.10*e,1.12+.30*e+w[2]),(.18-.10*e,3.0+2.*e,.98+.30*e),31+2*e)
+ST=dict(ground=(.008,.012,.021),S=8.6,ex=1.9,gam=.72,c1=.74,x0=.50,fill=.06,bloom=.5,bt=.45,wav=.004)
 def start(): return None
 def air(f,x): pass
 _e={}
@@ -35,9 +38,9 @@ def engrave(f,path,W,H,cap,ca):
     d=c['t']-c['p']; d=d/np.linalg.norm(d); r=np.cross(d,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,d); ca_,sa=cos(c['roll']),sin(c['roll']); r,u=r*ca_+u*sa,-r*sa+u*ca_; k=c['lens']/36*H; X,Y=np.meshgrid((np.arange(W)+.5-W/2)/k,(H/2-np.arange(H)-.5)/k)
     D=(d[None,None]+X[...,None]*r+Y[...,None]*u).astype('f4'); Z=np.minimum(o['Z'],60.); wz=c['p'][2]+D[...,2]*Z; tf=np.where(D[...,2]<-1e-4,-c['p'][2]/np.minimum(D[...,2],-1e-4),1e4); R=(wz<-1e-3); fx,fy=c['p'][0]+D[...,0]*tf,c['p'][1]+D[...,1]*tf
     ph=o['ph']; ph[...,2]+=1000*R   # the edge between a thing and its reflection is an edge
-    cs=np.abs(D[...,2])/np.linalg.norm(D,axis=2); fr=.42+.58*np.clip(1-cs,0,1)**2.2; lit=np.where(R,fr*(.62 if s in('rise','side','side2','sit','hang') else .95),1.); lit=lit*(np.where(o['Z']<.62,.20,1.) if s=='pov' else 1.); o['img']=o['img']*lit[...,None]; rgb,v,_=ll.draw(o,W,H,st)
+    cs=np.abs(D[...,2])/np.linalg.norm(D,axis=2); fr=.42+.58*np.clip(1-cs,0,1)**2.2; lit=np.where(R,fr*(.62 if s in('rise','side','last','hang') else .95),1.); lit=lit*(np.where(o['Z']<.62,.20,1.) if s=='pov' else 1.); o['img']=o['img']*lit[...,None]; rgb,v,_=ll.draw(o,W,H,st)
     # the boards themselves: long cuts that run to the stage, a joint here and there, parted wherever the reflection is bright
-    n=ll._lk(ll.N1,fx*.21,fy*.05); same=R&(tf<60); bd=np.where(same,fx,0).astype('f4'); L=ll.lines(bd*1.0+.0015*n,np.clip((.17+.05*n)*(1-1.5*v),0,.3)*same*np.exp(-tf*.035),15*H/1920,same); g=np.array([.62,.40,.20],'f4'); rgb=rgb*(1-.55*L[...,None])+g*(L*.50*np.clip(1.15-tf*.05,.2,1))[...,None]
+    n=ll._lk(ll.N1,fx*.21,fy*.05); same=R&(tf<60); bd=np.where(same,fx,0).astype('f4'); L=ll.lines(bd*1.0+.0015*n,np.clip((.17+.05*n)*(1-1.5*v),0,.3)*same*np.exp(-tf*.035),15*H/1920,same); g=np.array([.17,.27,.42],'f4'); rgb=rgb*(1-.55*L[...,None])+g*(L*.50*np.clip(1.15-tf*.05,.2,1))[...,None]
     q=np.abs((fx/.115)-np.round(fx/.115))*.115*k/np.maximum(tf,.05); sm_=np.clip(1.1-q,0,1)*same*np.clip(1.3-tf*.10,0,1); rgb=rgb*(1-.75*sm_[...,None])
     return ll.finish(rgb,W,H,f,cap,ca,st)
 def sight(rgb,f,c,k,r,u,d,W,H):
@@ -80,14 +83,24 @@ def g_down(b,t):
 def BI_(n):
     from figure import BI
     return BI[n]
-def g_hang(b,kick=0.,look=0.,arr=0.):
+def g_hang(b,kick=0.,look=0.,arr=0.,inn=''):
     """on her back across the seat, knees over the back rest, head off the front edge: the room is the right way up again"""
     from figure import eul,rot
     b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.150+.03*arr,SEAT+.085+.012*arr])-hip   # arr=1: legs still in the air, chin still tucked
     b.set(spine05=(-2+10*arr,0,0),spine03=(-6+18*arr,0,0),spine02=(-10+18*arr,0,0),spine01=(-12+16*arr,0,0),neck01=(-26+34*arr,0,0),neck02=(-20+26*arr,0,2),head=(-30+34*arr,0,3+look)); b.fk()
     for k,sg in(('L',1),('R',-1)):
-        t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*.27,.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
+        t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*(.175 if k==inn else .27),.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
     b.fk(); return b
+def shift(b,x): b.loc=b.loc+np.array([x,0,0]); b.fk(); return b
+def tapping(b,f):
+    """upside down, one arm out to the next chair: two taps on the knee, and it stays there a moment"""
+    from figure import nrm
+    g_hang(b,kick=.5,inn='L'); q=ss(536,556,f)*(1-ss(604,628,f)); up=.05*max(0,sin(pi*cl((f-560)/9.)))+.05*max(0,sin(pi*cl((f-572)/9.))); w0=b.j('wrist.L').copy(); t=np.array([X2_-.130,.235,SEAT+.088+up])
+    w=w0*(1-q)+t*q+np.array([0,.06,0])*sin(pi*q); b.arm('L',w,pole=(.6,.5,-.6),hand=(np.array([-.55*(1-q)+.12*q,-.75*(1-q),-1.*q]),np.array([.10*(1-q)+1.*q,.12+.05*q,-1.*(1-q)]))); b.curl('L',(12,14,18,22),spread=4,thumb=(6,-6,8)); b.fk(); return b
+def g2_sit(b,f,slump=0.,turn=0.,down=0.):
+    """chin low behind all those backs; then a tap on the knee, and he looks round and down"""
+    from figure import eul
+    g_sit(b,.10+.55*slump,sw=0.); b.set(neck01=b.R[BI_('neck01')]@eul(4*down,0,16*turn),neck02=b.R[BI_('neck02')]@eul(6*down,0,16*turn),head=b.R[BI_('head')]@eul(16*down,0,22*turn),spine02=b.R[BI_('spine02')]@eul(8*down,0,8*turn)); b.fk(); return b
 # ---------------------------------------------------------------- everyone else: one set of poses each, shared by all who wear that coat
 def rise(b,p,clap=None,tap=None,seed=0):
     from cast import stand
@@ -118,7 +131,7 @@ def build(K):
     import dress as D
     W=bpy.data.collections.new('hall'); K.S.collection.children.link(W); K.COL=W; ll.setup(K); r=np.random.default_rng(14); m=lambda n,**k:ll.mat(K,n,**k)
     gold=(.98,.70,.30); bone=(.60,.50,.38); wood=(.72,.42,.20); red=(.62,.13,.075)
-    iron=m('iron',col=(.55,.44,.32),scale=2.,tone=.7); mk=m('mk',col=(1.,.76,.36),a=(.6,.3,.75),b=(.75,-.3,-.6),scale=3.,tone=.95); pan=m('pan',col=wood,a=(.12,1.,.35),b=(1.,.1,.3),scale=1.6,tone=.75)
+    iron=m('iron',col=(.36,.46,.60),scale=2.,tone=.7); mk=m('mk',col=(1.,.76,.36),a=(.6,.3,.75),b=(.75,-.3,-.6),scale=3.,tone=.95); pan=m('pan',col=(.30,.40,.54),a=(.12,1.,.35),b=(1.,.1,.3),scale=1.6,tone=.75)
     # one folding chair, facing the stage
     def chair():
         o=[]
@@ -130,21 +143,22 @@ def build(K):
         s=(SEAT-.011-.158)/8; e=K.emblem('mark',8*s,mk,.022,ridge=False); e.location=(0,-.07,.158+4*s); e.rotation_euler=(.0,0,pi); o+=[e]+list(e.children); return o
     C0=bpy.data.collections.new('chair'); K.COL=C0; chair(); K.COL=W
     def put(x,y,rz=0.): e=bpy.data.objects.new('ch',None); e.instance_type='COLLECTION'; e.instance_collection=C0; e.location=(x,y,0); e.rotation_euler=(0,0,rz); W.objects.link(e); return e
-    put(0,0)
+    put(0,0); put(X2_,0)
     POS=[]
     # ahead of her: long benches, open underneath. Only her own seat is a folding one, put out at the back for one more.
-    ben=m('ben',col=wood,a=(.12,1.,.35),b=(1.,.1,.3),scale=1.3,tone=.75)
+    ben=m('ben',col=(.20,.29,.42),a=(.12,1.,.35),b=(1.,.1,.3),scale=1.3,tone=.75)
     for k in range(1,5):
-        y=k*RP; K.box('seat',(7.4,.34,.040),ben,.010,3).location=(0,y,SEAT); K.box('bk',(7.4,.022,.13),ben,.008,3).location=(0,y-.20,.80)
+        y=k*RP; n0=set(bpy.data.objects); K.box('seat',(7.4,.34,.040),ben,.010,3).location=(0,y,SEAT); K.box('bk',(7.4,.022,.13),ben,.008,3).location=(0,y-.20,.80)
         for x in(-3.5,-1.75,1.75,3.5): K.box('bl',(.045,.30,SEAT-.02),ben,.006,2).location=(x,y,(SEAT-.02)/2); K.box('bu',(.045,.030,.42),ben,.006,2).location=(x,y-.18,.64)
+        if k==1: global ROW1; ROW1=[o for o in bpy.data.objects if o not in n0]
         for i in range(-6,6): POS.append((k,i,(i+.5)*SX+r.normal()*.010))
     # ---- wardrobe
     kn=lambda n,c,a=(.05,.20,.98),b=(.92,-.35,.25),s=1.25,t=.62:m(n,col=c,a=a,b=b,scale=s,rest=True,tone=t)
-    skin=lambda n,c,t:m(n,col=c,a=(.30,.35,.88),b=(.80,-.45,.35),scale=2.6,rest=True,tone=t); hr=m('hair',col=(.62,.47,.30),a=(.9,.35,.45),b=(.2,.9,.4),scale=3.2,tone=.30); lea=m('lea',col=(.70,.52,.30),a=(.25,.92,.42),b=(.9,.1,.5),scale=2.4,tone=.42)
-    cfg=[('keeper',1.80,'coat',(.60,.47,.31),(.17,.40)),('woman',1.66,'coat',(.70,.36,.22),(.52,.95)),('elder',1.68,'coat',(.52,.48,.42),(.30,.40)),('novice',1.73,'shirt',(.66,.55,.38),(0,0)),('mason',1.84,'shirt',(.50,.42,.34),(0,0))]
+    skin=lambda n,c,t:m(n,col=c,a=(.30,.35,.88),b=(.80,-.45,.35),scale=2.6,rest=True,tone=t); hr=m('hair',col=(.34,.38,.46),a=(.9,.35,.45),b=(.2,.9,.4),scale=3.2,tone=.30); lea=m('lea',col=(.34,.40,.50),a=(.25,.92,.42),b=(.9,.1,.5),scale=2.4,tone=.42)
+    cfg=[('keeper',1.80,'coat',(.26,.36,.50),(.17,.40)),('woman',1.66,'coat',(.34,.42,.60),(.52,.95)),('elder',1.68,'coat',(.36,.42,.50),(.30,.40)),('novice',1.73,'shirt',(.24,.38,.48),(0,0)),('mason',1.84,'shirt',(.28,.33,.46),(0,0))]
     PPL=[]; dg=lambda:bpy.context.evaluated_depsgraph_get()
     for n,(nm,h,kind,c,(sk,sl)) in enumerate(cfg):
-        A=Actor(K,nm,h,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin('sk%d'%n,(.72,.50,.30),.45); cl=kn('cl%d'%n,c); tr=kn('tr%d'%n,(.46,.38,.29),s=1.2,t=.40)
+        A=Actor(K,nm,h,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A.skin=skin('sk%d'%n,(.36,.40,.48),.38); cl=kn('cl%d'%n,c); tr=kn('tr%d'%n,(.24,.30,.40),s=1.2,t=.40)
         if kind=='coat': A.garment('coat',cl,ease=.030,skirt=sk+.05,flare=.22,smooth=30,stiff=6.)
         else: A.garment('shirt',cl,ease=.026,smooth=30,hem=-.05,stiff=3.)
         A.collar(cl,h=.034,flare=.15,fall=.3); A.garment('pants',tr,ease=.022,leg=.96,top=-.02); A.boots(lea,shaft=.35); A.hair(hr,vol=.012+.012*(nm=='woman'),noise=.003); A.body(sub=0,eyes=False); objs=[A.bo]+[p[0] for p in A.P]; rest0=None; M={}
@@ -164,7 +178,7 @@ def build(K):
     for j,(k,i,x) in enumerate(POS):
         n=(i*2+k*3+(j%7==3))%5; o=bpy.data.objects.new('p',PPL[n]['r0']); W.objects.link(o); o.location=(x,k*RP+.26+r.normal()*.012,0); o.rotation_euler=(0,0,r.normal()*.05); CRW.append((o,n,k,r.uniform(),r.uniform(0,6)))
     # ---- her
-    yel=kn('yel',(1.,.74,.26),s=1.9,t=.95); wh=kn('wh',(.95,.84,.66),s=2.2,t=.9); G=Actor(K,'girl',1.14,'brown',lambda b:stand(b,0,0,0,0,w=.12)); G.skin=skin('gsk',(.98,.68,.40),.62); G.garment('coat',yel,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G.collar(wh,h=.026,flare=.35,fall=.5); G.col=[o for o in bpy.data.objects if o not in n0_]; G.garment('pants',wh,ease=.014,leg=.90,top=-.02); G.boots(lea,shaft=.35); G.hair(hr,vol=.030,noise=.006,scale=46,line=-.052); G.body(sub=1)
+    yel=kn('yel',(.90,.93,1.),s=1.9,t=.95); wh=kn('wh',(.62,.72,.88),s=2.2,t=.9); G=Actor(K,'girl',1.14,'brown',lambda b:stand(b,0,0,0,0,w=.12)); G.skin=skin('gsk',(.98,.68,.40),.62); G.garment('coat',yel,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G.collar(wh,h=.026,flare=.35,fall=.5); G.col=[o for o in bpy.data.objects if o not in n0_]; G.garment('pants',wh,ease=.014,leg=.90,top=-.02); G.boots(lea,shaft=.35); G.hair(hr,vol=.030,noise=.006,scale=46,line=-.052); G.body(sub=1)
     b=G.b; u=b.H/1.7; hc=b.h[BI['head']]; top=b.v0[:,2].max(); PF=[]
     for sg in(-1,1):
         n=22; V=[]; c=np.array([sg*.098,hc[1]+.055,top-.050*u])
@@ -173,27 +187,29 @@ def build(K):
         o=K.mesh('puff',V,[(i*n+j,(i+1)*n+j,(i+1)*n+(j+1)%n,i*n+(j+1)%n) for i in range(n//2) for j in range(n)],hr,180); PF.append((o,np.array(V)))
     G.puffs=PF
     for q in list(G.b.__dict__): pass
+    global G2; cb=kn('cb',(.30,.52,.86),s=1.9,t=.92); pb=kn('pb',(.30,.36,.46),s=2.2,t=.8); G2=Actor(K,'girl',1.14,'olive',lambda b:stand(b,0,0,0,0,w=.12)); G2.skin=skin('gsk2',(.98,.76,.52),.66); G2.garment('coat',cb,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G2.collar(pb,h=.026,flare=.35,fall=.5); G2.col=[o for o in bpy.data.objects if o not in n0_]; G2.garment('pants',pb,ease=.018,leg=.90,top=-.02); G2.boots(lea,shaft=.35); G2.hair(hr,vol=.016,noise=.005,scale=46,line=-.052); G2.body(sub=1); G2.puffs=[]
     # ink for her eyes and brows: the graver leaves the whites bright
-    for sl in G.bo.material_slots:
+    for sl in list(G.bo.material_slots)+list(G2.bo.material_slots):
         if sl.material.name.startswith('eye_'):
             def ex(t,p): 
                 e=t.a('Attribute',attribute_name='eyep').outputs['Vector']; x=t.xyz(e); rr=t.m('SQRT',t.add(t.mul(x[0],x[0]),t.mul(x[2],x[2]))); w=t.ramp(rr,.0066,.0072); return dict(tone=t.mix(w,(.01,.01,.01),(1.,1.,1.)),es=t.mul(w,1.1),a=t.mul(rr,9.),b=t.mul(rr,3.))
             sl.material=ll.mat(K,'eyei',col=(1.,.90,.70),extra=ex)
-    G.brows.data.materials.clear(); G.brows.data.materials.append(m('browi',col=(.05,.03,.02),tone=.01))
+    bi_=m('browi',col=(.05,.03,.02),tone=.01)
+    for A_ in(G,G2): A_.brows.data.materials.clear(); A_.brows.data.materials.append(bi_)
     # ---- the stage
-    cur=m('cur',col=red,a=(1.,.15,.05),b=(.2,.1,1.),scale=1.4,tone=.8); X=np.linspace(-6,6,420); Y=DY_+2.4+.16*np.sin(X*7.5+.6*np.sin(X*2.1))+.05*np.sin(X*17); K.mesh('cur',[(x,y,z) for z in(STG,6.2) for x,y in zip(X,Y)],[(i,i+1,421+i,420+i) for i in range(419)],cur,180)
+    cur=m('cur',col=(.74,.27,.07),a=(1.,.15,.05),b=(.2,.1,1.),scale=1.4,tone=.8); X=np.linspace(-6,6,420); Y=DY_+2.4+.16*np.sin(X*7.5+.6*np.sin(X*2.1))+.05*np.sin(X*17); K.mesh('cur',[(x,y,z) for z in(STG,6.2) for x,y in zip(X,Y)],[(i,i+1,421+i,420+i) for i in range(419)],cur,180)
     K.box('stg',(9.,4.2,STG),m('stg',col=wood,a=(1.,.12,.55),b=(.15,1.,.3),tone=.7),.02,2).location=(0,DY_+.9,STG/2)
-    for sg in(-1,1): K.box('wing',(1.7,.5,6),m('wing%d'%sg,col=red,a=(1.,.2,.06),b=(.2,.1,1.),tone=.5),.05,2).location=(sg*4.2,DY_-1.0,3.)
+    for sg in(-1,1): K.box('wing',(1.7,.5,6),m('wing%d'%sg,col=(.16,.17,.24),a=(1.,.2,.06),b=(.2,.1,1.),tone=.5),.05,2).location=(sg*4.2,DY_-1.0,3.)
     shell=m('shell',col=(.92,.46,.18),a=(.25,.35,.95),b=(1.,.1,.1),scale=1.1,tone=.8); skn=m('skn',col=(1.,.88,.62),ang=False,scale=1.5,tone=1.,extra=lambda t,p:(lambda x:dict(a=t.m('SQRT',t.add(t.mul(x[0],x[0]),t.mul(x[1],x[1]))),b=t.mul(t.m('ARCTAN2',x[1],x[0]),.09)))(t.xyz(p)))
     q=K.lathe('barrel',[(.36,-.62),(.44,-.42),(.470,-.24),(.455,-.06),(.43,.0)],shell,64,0); q.location=(DX,DY_,STG+DH); q=K.lathe('skin',[(0,.004),(.25,.004),(.436,.0),(.446,-.045)],skn,64,0); q.location=(DX,DY_,STG+DH)
     for j in range(26): a=2*pi*j/26; q=K.lathe('tack',[(0,.012),(.012,.008),(.016,0)],iron,8,0); q.rotation_euler=(0,pi/2,a); q.location=(DX+.452*cos(a),DY_+.452*sin(a),STG+DH-.07)
     for j in range(4): a=pi/4+j*pi/2; K.tube('stand',[(DX+.40*cos(a),DY_+.40*sin(a),STG+DH-.40),(DX+.52*cos(a),DY_+.52*sin(a),STG+.01)],.030,pan)
-    DR=Actor(K,'worker',1.76,'deep',lambda b:stand(b,0,0,0,0,w=.13)); DR.skin=skin('dsk',(1.,.62,.32),.7); vt=kn('vt',(1.,.80,.44),s=1.6,t=.95); DR.garment('shirt',vt,ease=.024,smooth=30,hem=.05,sleeve=.30,stiff=3.,cuffs=False); DR.garment('pants',kn('dp',(.80,.34,.16),s=1.4,t=.7),ease=.05,leg=.95,top=.12); DR.belt(lea); DR.hair(hr,vol=.02,noise=.004); DR.body(eyes=False)
+    DR=Actor(K,'worker',1.76,'deep',lambda b:stand(b,0,0,0,0,w=.13)); DR.skin=skin('dsk',(1.,.62,.32),.7); vt=kn('vt',(1.,.80,.44),s=1.6,t=.95); DR.garment('shirt',vt,ease=.024,smooth=30,hem=.05,sleeve=.30,stiff=3.,cuffs=False); DR.garment('pants',kn('dp',(.88,.46,.18),s=1.4,t=.7),ease=.05,leg=.95,top=.12); DR.belt(lea); DR.hair(hr,vol=.02,noise=.004); DR.body(eyes=False)
     STK=[K.tube('stick',[(0,0,-.06),(0,0,.36)],.013,m('stick%d'%i,col=(1.,.85,.55),scale=3.,tone=1.)) for i in(0,1)]
     # ---- light. The floor is there for light, not for the camera; below it hangs the same hall again.
     fl=K.box('floor',(24,30,.02),K.mat('fl',col=(.10,.07,.05),ro=.5),0,org=(0,0,-.012)); fl.location=(0,5,0); W.objects.unlink(fl); K.S.collection.objects.link(fl); fl.visible_camera=False
     wall=m('wall',col=(.42,.30,.20),a=(.35,1.,.62),b=(.1,.8,-.7),scale=.8,tone=.5); [setattr(K.box('w',(.2,22,6),wall,0),'location',(sg*4.9,4,3)) for sg in(-1,1)] if 0 else None
-    K.spot('s1',(DX-2.2,DY_-3.6,4.6),(DX,DY_+.3,STG+1.0),1150,(1,1,1),34,.15); K.spot('s2',(DX+2.4,DY_+2.0,4.6),(DX,DY_+.4,STG+1.1),700,(1,1,1),40,.2); K.area('wash',(0,DY_-1.5,5.6),(0,DY_+1.8,1.6),3.,120,(1,1,1)); K.area('back',(0,DY_-.6,3.6),(0,2.,.7),3.4,330,(1,1,1)); K.area('house',(-2.6,-2.4,3.6),(0,1.,.8),1.6,120,(1,1,1)); K.area('low',(.55,.86,.60),(0,.30,.36),.22,5.5,(1,1,1)); K.area('heel',(0,-1.9,.75),(0,2.6,.15),1.2,60,(1,1,1)); K.world(lambda t,x,y,z:((.006,)*3+(1,),(0,0,0,1)))
+    K.spot('s1',(DX-2.2,DY_-3.6,4.6),(DX,DY_+.3,STG+1.0),1150,(1,1,1),34,.15); K.spot('s2',(DX+2.4,DY_+2.0,4.6),(DX,DY_+.4,STG+1.1),700,(1,1,1),40,.2); K.area('wash',(0,DY_-1.5,5.6),(0,DY_+1.8,1.6),3.,120,(1,1,1)); K.area('back',(0,DY_-.6,3.6),(0,2.,.7),3.4,330,(1,1,1)); K.area('house',(-2.6,-2.4,3.6),(0,1.,.8),1.6,120,(1,1,1)); K.area('low',(.55,.86,.60),(0,.30,.36),.22,5.5,(1,1,1)); K.area('low2',(.20,1.30,.75),(.42,.25,.36),.35,2.6,(1,1,1)); K.area('heel',(0,-1.9,.75),(0,2.6,.15),1.2,60,(1,1,1)); K.world(lambda t,x,y,z:((.006,)*3+(1,),(0,0,0,1)))
     e=bpy.data.objects.new('mirror',None); e.instance_type='COLLECTION'; e.instance_collection=W; e.scale=(1,1,-1); K.S.collection.objects.link(e); K.COL=K.S.collection
 def beat(f,ph):
     """0 on the skin, 1 at the top, for the stick whose hits are every other one"""
@@ -213,51 +229,52 @@ def pose(K,f):
     # the hall gets to its feet, applauds, taps, and sits back down
     for o,n,k,q,ph in CRW:
         up=24+3.*(4-k)+14*q; p=cl((f-up)/20.); 
-        if f>=812: p=1-cl((f-(822+22*q+2*k))/20.)
         key='r%d'%round(9*p)
-        if 672+12*q<f<790+18*q and p>=1 and not (s=='sit' and q>.6 and f>=745): c=(f+ph*3)%7.; key='c0' if c<2 else 'c2' if c<3.2 or c>5.8 else 'c1'
-        if s=='sit' and 712<=f<812 and p>=1: t=(f-712-3.*(ph%1.2))%15; key='t1' if t>7.5 else 't2' if t>5.5 or t<1. else 'r9'
-        o.data=PPL[n][key]; o.hide_render=False
+        if s=='last' and q<.62: c=((f-14)%30+(ph%1.)*2-1)%30.; key='c0' if c<2.5 or c>28.5 else 'c2' if c<7 or c>23 else 'c1'      # on the beat
+        o.data=PPL[n][key]; o.hide_render=k==1 and s in('tap','two')
+    for o in ROW1: o.hide_render=s in('tap','two')
     # her
     if s=='rise':
         q=sm(-8,16,f); g_up(b_,q*.9,look=(0,-6+18*sm(66,100,f)))
         if f>76: g_up(b_,.9-.35*sm(76,108,f),look=(0,14*sm(70,100,f)))
         b_.fw=dict(eyeWide=.3,browInnerUp=.3)
-    elif s=='sit':   # and up on the seat again, to meet frame one
-        if f<838: g_sit(b_,.10,sw=(f-712)*2*pi/15)
-        elif f<880: g_down(b_,1-ss(838,880,f))
-        else: g_up(b_,sm(-8,16,f-900)*.9,look=(0,-6))
     elif s=='side':
-        if f<150: g_up(b_,.55-.53*sm(130,150,f),look=(0,8))
-        elif f<194: g_down(b_,ss(150,194,f))
-        else: g_sit(b_,.10+.62*sm(195,213,f))
-    elif s=='side2': g_sit(b_,.06,sw=f*2*pi/34); b_.fw=dict(mouthSmile=.6)
+        if f<136: g_up(b_,.55-.53*sm(114,136,f),look=(0,8))
+        elif f<180: g_down(b_,ss(136,180,f))
+        else: g_sit(b_,.10+.62*sm(181,195,f))
+    elif s=='tap': tapping(b_,f); b_.fw=dict(mouthSmile=.7,browInnerUp=.3,eyeWide=.1)
+    elif s=='two': g_hang(b_,inn='L',kick=.5+.5*sin((f-640)*2*pi/30),look=24*(1-sm(676,704,f))+20*sm(744,764,f)); b_.fw=dict(mouthSmile=.75+.2*sm(744,764,f),eyeSquint=.18,browInnerUp=.12,eyeBlink=max(max(0,1-abs(f-690)/3.),max(0,1-abs(f-754)/3.)))
+    elif s=='last': g_hang(b_,inn='L',kick=.5+.5*sin((f-800)*2*pi/30))
     elif s=='pov': g_hang(b_)
-    elif s in('her','hang'): g_hang(b_,arr=(1-ss(214,238,f))-.05*sin(cl((f-238)/14.)*pi) if s=='hang' else 0.,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-520)*.045)); bl=max(0,1-abs(f-556)/3.); b_.fw=dict(mouthSmile=.80*sm(558,592,f)+.10,eyeWide=.40*(1-sm(556,584,f))+.05,browInnerUp=.45*(1-sm(560,590,f))+.1,eyeSquint=.18*sm(566,596,f),jawOpen=.10*sm(534,546,f)*(1-sm(556,570,f)),eyeBlink=bl)
-    vis=s!='pov'; G.show(vis); [setattr(o,'hide_render',not vis or s=='her') for o in G.col]; [setattr(o,'hide_render',not vis) for o,_ in G.puffs]; G.pose()
+    elif s in('her','hang'): g_hang(b_,arr=(1-ss(196,220,f))-.05*sin(cl((f-220)/14.)*pi) if s=='hang' else 0.,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-440)*.045)+20*sm(508,526,f)*(s=='her')); bl=max(0,1-abs(f-476)/3.); b_.fw=dict(mouthSmile=.80*sm(478,508,f)+.10,eyeWide=.40*(1-sm(476,502,f))+.05,browInnerUp=.45*(1-sm(480,508,f))+.1,eyeSquint=.18*sm(486,514,f),jawOpen=.10*sm(452,462,f)*(1-sm(476,488,f)),eyeBlink=bl)
+    c_=G2.b
+    if s=='rise': g2_sit(c_,f,slump=.25*sm(56,92,f),turn=-.35+.7*sm(-10,40,f)); c_.fw=dict(browInnerUp=.4)
+    elif s in('side','hang','pov','her'): g2_sit(c_,f,slump=.75); c_.fw=dict(browInnerUp=.5,mouthFrown=.4)
+    elif s=='tap': lk=ss(576,596,f); g2_sit(c_,f,slump=.75-.45*lk,turn=lk,down=.9*lk); c_.fw=dict(browInnerUp=.6-.3*lk,eyeWide=.35*lk,mouthSmile=.35*sm(604,630,f),mouthFrown=.4*(1-lk))
+    elif s=='two':
+        ar=(1-ss(640,664,f))-.05*sin(cl((f-664)/14.)*pi); g_hang(c_,arr=ar,inn='R',kick=.5+.5*sin((f-655)*2*pi/30),look=6*(1-sm(690,700,f))-20*sm(738,756,f)); c_.fw=dict(eyeWide=.45*sm(664,680,f)*(1-sm(706,730,f)),browInnerUp=.6*(1-sm(704,730,f))+.1,jawOpen=.13*sm(672,686,f)*(1-sm(704,724,f)),mouthSmile=.9*sm(702,732,f),eyeSquint=.2*sm(712,736,f),eyeBlink=max(max(0,1-abs(f-670)/3.),max(0,1-abs(f-734)/3.)))
+    else: g_hang(c_,inn='R',kick=.5+.5*sin((f-815)*2*pi/30))
+    shift(c_,X2_); G2.show(s!='pov'); [setattr(o,'hide_render',s in('pov','her','two')) for o in G2.col]; G2.pose()
+    vis=s!='pov'; G.show(vis); [setattr(o,'hide_render',not vis or s in('her','two')) for o in G.col]; [setattr(o,'hide_render',not vis) for o,_ in G.puffs]; G.pose()
     for o,V in G.puffs: o.data.vertices.foreach_set('co',D.s_carry(b_,BI['head'],V).astype('f4').ravel()); o.data.update()
     st=drummer(DR.b,beat(f,0),beat(f,1)); DR.pose()
     for o,(p,q) in zip(STK,st): v=Vector(tuple(q-p)).normalized(); o.rotation_mode='QUATERNION'; o.rotation_quaternion=v.to_track_quat('Z','X'); o.location=tuple(np.array(p)+np.array(v)*.06)
 def score(M):
     q=np.random.default_rng(3); fr=M.F_
     # heard from the back row: open while she stands, wool and backs when they rise, clear again once she finds the floor
-    op=lambda f:np.interp(f,[0,26,60,304,360,440,664,700,900],[1.,.9,.22,.20,.55,1.,1.,.3,.3])
+    op=lambda f:np.interp(f,[0,26,60,268,320,400,530,640,690,800,900],[1.,.9,.22,.20,.5,1.,.75,.7,1.,.9,1.])
     for i,h in enumerate(HITS):
         g=op(h); acc=1. if i%4==0 else .72; M.put(M.boom(118+10*(i%2),58,1.5,.30,.6),h,.95*acc*(.45+.55*g),-.1 if i%2 else .1,.5); M.put(M.knock(210+20*(i%2),.06),h,.55*acc*g,.1 if i%2 else -.1,.5); M.put(M.knock(1250,.012),h,.30*g*acc,0,.45)
     for k in range(60): f=22+44*q.random(); M.put(M.knock(150+240*q.random(),.03),f,.16*q.random(),q.uniform(-.8,.8),.35)   # seats and heels
     for k in range(26): f=22+44*q.random(); M.whoosh(f,.25+.3*q.random(),300,1800,.035,q.uniform(-.7,.7),.5)
-    for f,g in ((168,.25),(186,.4),(204,.22)): M.put(M.knock(260,.05),f,g,0,.3)
-    M.whoosh(212,1.1,160,900,.14,.2,.5); M.put(M.knock(230,.06),222,.45,.1,.4)
-    for f in (376,): M.whoosh(f+30,1.8,140,900,.16,-.3,.5)
-    for k in range(900):   # applause that starts as hands and ends as shoes
-        f=668+80*q.random()**.8; e=min(1,(f-668)/12.)*(1-max(0,(f-712)/40.)); 
-        if e>0: M.put(M.crack(.008,900,5200),f,.050*e*(.3+q.random()),q.uniform(-.95,.95),.4)
-    for b_ in range(7):
-        for k in range(16): f=712+15*b_+q.normal()*1.1; M.put(M.knock(150+90*q.random(),.030),f,.20*(.5+.5*q.random())*min(1,(b_+1)/3.),q.uniform(-.8,.8),.35)
-        M.put(M.knock(620,.022),712+15*b_+7,.20,.1,.4)
-    for k in range(40): f=824+44*q.random(); M.put(M.knock(130+200*q.random(),.035),f,.14*q.random(),q.uniform(-.8,.8),.35)
-    for s,f,g in ((12,446,.17),(19,450,.15),(24,456,.15),(28,464,.13),(31,494,.12),(36,534,.12)): M.put(M.fork(NT(s),8,3.6),f,g,q.uniform(-.4,.4),.65)
-    M.chord([NT(s) for s in(12,19,24)],0,60,.5,1,16); M.chord([NT(s) for s in(9,16,21)],70,300,.24,20,40); M.chord([NT(s) for s in(12,19,24,28,31)],420,664,.60,24,30); M.chord([NT(s) for s in(17,24,28)],700,884,.28,20,20)
-    M.extra=M.drone(M.D1,[(0,.5),(60,.3),(300,.3),(440,.5),(664,.3),(900,.4)],[(0,.5),(60,.12),(300,.1),(440,.7),(664,.2),(900,.4)])*.7+M.nz(250,1500)*(.010+.02*np.interp(fr,[0,22,66,90,668,680,740,900],[.2,1,1,.15,.2,1,.2,.2]))[:,None]
+    for f,g in ((152,.25),(170,.4),(188,.22),(561,.30),(573,.34),(644,.30)): M.put(M.knock(260,.05),f,g,0,.3)
+    M.whoosh(194,1.1,160,900,.14,.2,.5); M.put(M.knock(230,.06),204,.45,.1,.4); M.whoosh(638,.9,180,1000,.13,.3,.5)
+    for f in (312,): M.whoosh(f+30,1.8,140,900,.16,-.3,.5)
+    for i,h in enumerate(HITS):   # the hall claps along, a hand here and there late
+        if h>796 and i%4 in(0,2):
+            for _ in range(26): M.put(M.crack(.008,900,5200),h+q.normal()*.7,.035*(.3+q.random()),q.uniform(-.95,.95),.4)
+    for s,f,g in ((12,384,.17),(19,388,.15),(24,394,.15),(28,402,.13),(31,440,.12),(24,664,.14),(31,670,.13),(36,700,.13)): M.put(M.fork(NT(s),8,3.6),f,g,q.uniform(-.4,.4),.65)
+    M.chord([NT(s) for s in(12,19,24)],0,60,.5,1,16); M.chord([NT(s) for s in(9,16,21)],70,300,.24,20,40); M.chord([NT(s) for s in(12,19,24,28,31)],360,540,.54,24,30); M.chord([NT(s) for s in(9,16,24)],520,660,.34,24,20); M.chord([NT(s) for s in(12,19,24,28,31,36)],650,899,.62,24,16)
+    M.extra=M.drone(M.D1,[(0,.5),(60,.3),(268,.3),(390,.5),(640,.4),(900,.5)],[(0,.5),(60,.12),(268,.1),(390,.7),(640,.4),(900,.5)])*.7+M.nz(250,1500)*(.010+.02*np.interp(fr,[0,22,66,90,800,900],[.2,1,1,.15,.15,.2]))[:,None]
 NT=lambda s:43.65*2**(s/12)
 ROOM=(2.4,.55)

@@ -1,4 +1,4 @@
-"""SECOND HAND. Two hands on one pot, and it is going. The older hand comes off. The younger one slows the wheel, wets a thumb and brings the rim true. By then the teacher is on the next stool.
+"""SECOND HAND. Four hands on one pot and it is going. The teacher lets go. The rim folds; his hands start back for it, stop an inch away, and close. She stops the wheel and brings it up herself.
 Metres. The pot is one wall of clay with its faults fixed in it, so it wobbles because it turns, and a hand held still feels every one go by. Its volume is held constant while the shape comes back.
 The mark is the spokes of the flywheel: stem and two arms tie the hub to the rim, and it is the wheel she slows with her foot."""
 import numpy as np,os
@@ -6,39 +6,41 @@ from math import *
 from clock import *
 ZW=.52; HP=.150; TW_=.0085; FR=.41; S8=FR/4.33; FZ=.115      # wheel head, pot height, wall, flywheel radius, mark scale, flywheel height
 X2=-1.72                                                       # the next wheel along
-SHOTS=[('fight',0,108),('leave',108,212),('foot',212,300),('wet',300,366),('true',366,540),('next',540,796),('close',796,900)]
-NX=540
-CAPS=[(['Too many','*hands.*'],14,104,{'y':1555}),(['He took *his*','away.'],124,206,{'y':1555}),(['She slowed it','*down.*'],222,296,{'y':1555}),(['He was already','at the *next* one.'],664,790,{'y':1555})]
+SHOTS=[('fight',0,110),('leave',110,204),('fold',204,304),('foot',304,382),('true',382,600),('stand',600,770),('last',770,900)]
+NX=600
+CAPS=[(['Four hands','fought the *clay.*'],8,104,{'y':1555}),(['Two','let *go.*'],126,198,{'y':1555}),(['She found','her *touch.*'],604,700,{'y':1555})]
 SHUT={'fight':.5,'foot':.5}; BLEND=0
 def om(f):
     """radians a frame"""
-    f=f%900; a=.40*(1-sm(222,296,f))+.105*sm(222,296,f); return a+.085*sm(372,430,f)-(0 if f<640 else 0)
+    f=f%900; a=(.24-.07*sm(196,232,f))*(1-sm(312,372,f))+.075*sm(312,372,f); return a+.095*sm(396,450,f)+.215*sm(800,899,f)
 _ph=np.r_[0,np.cumsum([om(i/4)/4 for i in range(4*1000)])]
 def phi(f): f=max(-20,f); return -(np.interp(f,np.arange(len(_ph))/4,_ph) if f>=0 else .40*f)
-def off(f): return .010+.013*sm(-5,60,f)+.004*sm(108,130,f)-.0265*sm(388,512,f)     # how far the lip runs out
-def buck(f): return .0165*sm(26,92,f)-.0160*sm(382,496,f)
-def lipw(f): return .0075*sm(30,96,f)-.0073*sm(392,522,f)
+def off(f): return .021+.008*sm(-5,60,f)+.007*sm(150,240,f)-.0325*sm(408,560,f)     # how far the lip runs out; it never comes all the way true
+def buck(f): return .0165+.005*sm(10,92,f)+.004*sm(200,250,f)-.0235*sm(402,548,f)
+def lipw(f): return .004+.0060*sm(10,96,f)-.0078*sm(412,566,f)
+def fold(f): return ss(204,258,f)*(1-ss(404,520,f))     # one side of the wall giving in
 def Rz(h):
     """outside radius, foot to lip"""
     u=np.clip(h/HP,0,1); return .061+.030*np.sin(np.clip(u,0,1)*2.35)**1.0*(1-.12*u)+.004*np.clip((u-.86)/.14,0,1)
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.0022
-    if s=='fight': return C((.10-.05*t+w[0],-.60+.03*t,ZW+.27+w[2]),(-.010,.0,ZW+.075),38,0,.600,4.)
-    if s=='leave': return C((.26-.06*t+w[0],-.86,ZW+.40+w[2]),(-.05,.05,ZW+.10),36,0,.930,4.)
+    k=kicks(f,[(238,.004)],5.)
+    if s in('fight','last'):
+        q=1. if s=='fight' else ss(0,.92,t); p0=np.array([.10-.05*(t if s=='fight' else 0.)+w[0],-.50+.03*(t if s=='fight' else 0.),ZW+.225+w[2]]); g0=np.array([-.010,0,ZW+.082]); p1=np.array([.20+w[0],-.74,ZW+.20+w[2]]); g1=np.array([0,0,ZW+.075]); p_=p1*(1-q)+p0*q; g_=g1*(1-q)+g0*q; return C(p_,g_,40,0,float(np.linalg.norm(p_-g_)),4.5)
+    if s=='leave': return C((.24-.06*t+w[0],-.90,ZW+.36+w[2]),(-.09,.05,ZW+.12),36,0,.960,4.)
+    if s=='fold': e=sm(0,1,t); return C((.13-.05*e+w[0]+k[0],-.50+.03*e,ZW+.315+w[2]+k[2]),(-.035,.0,ZW+.115),40,0,.560,4.5)
     if s=='foot': return C((.36-.10*t+w[0],-.92,.86-.05*t+w[2]),(-.02,.06,.13),33,0,1.20,5.)
-    if s=='wet': return C((-.33+.03*t+w[0],-.50,ZW+.28+w[2]),(-.275,.03,ZW+.045),42,0,.590,4.)
     if s=='true': e=sm(.05,.95,t); return C((-.10+.16*e+w[0],-.42-.05*e,ZW+.215-.045*e+w[2]),(-.040-.006*e,-.005,ZW+.118-.026*e),44-5*e,0,lerp([.395],[.440],e)[0],4.5)
-    if s=='close': return C((X2-.10+.05*t+w[0],-.60+.03*t,ZW+.27+w[2]),(X2+.010,.0,ZW+.075),38,0,.600,4.)
-    e=ss(.06,.66,t); return C((lerp([.26],[X2+.42],e)[0]+w[0]*1.6,-1.28-.10*sin(pi*e)+.30*sm(.62,1.,t),ZW+.42+.10*sin(pi*e)-.03*e+w[2]*1.6),(lerp([-.10],[X2+.03],e)[0],.12,ZW+.18-.03*e),33+7*sm(.60,1.,t),0,lerp([1.32],[1.40-.30*sm(.62,1.,t)],e)[0],4.)
-def look(f,x): return dict(ex={'foot':1.15,'next':.95,'close':.92}.get(x.s,.88),bloom=.32,thr=1.15,tint=(1.,.96,.90),ca=.0006,streak=.03,grade=(1.0,1.0,1.0),sharp=.22)
+    e=sm(0,1,t); return C((.36-.16*e+w[0]*1.4,-1.42+.10*e,ZW+.40+w[2]*1.4),(-.20+.05*e,.16,ZW+.27),34+3*e,0,1.62-.10*e,4.)
+def look(f,x): return dict(ex={'foot':1.25,'stand':1.12}.get(x.s,1.0),bloom=.32,thr=1.15,tint=(1.,.90,.78),ca=.0006,streak=.03,grade=(.95,1.,1.06),sharp=.22)
 def start(): return None
 def air(f,x):
     s=x.s; x.fog(.012,.10,0,12,.7,.8,(.03,.01),(.020,.022,.025),(.16,.17,.18),(-.8,.5,.3),5); r=np.random.default_rng(6)
-    if s in('next','foot'): x.shaft((-2.6,1.6,2.5),(.75,-.55,-.60),3.6,.35,.7,(.050,.052,.054),.35)
+    if s in('stand','foot'): x.shaft((-2.6,1.6,2.5),(.75,-.55,-.60),3.6,.35,.7,(.050,.052,.054),.35)
     n=420; p=r.uniform([-2.6,-1.0,.1],[1.0,1.6,1.7],(n,3)); v=r.normal(0,.0005,(n,3)); q=p+v*f; x.dust(q,q-v,np.tile([.95,.97,1.],(n,1))*r.uniform(.02,.14,(n,1)),np.full(n,.0008),x.c['foc'],.006,.02,.12)
     # slip thrown off the lip while it fights, and the drops off her thumb
-    if f<108 or 0:
-        m=70; k=np.arange(m); t0=r.uniform(-8,104,m); u=f-t0; a=np.array([phi(q) for q in t0]); R=.089; A=np.c_[R*np.cos(a),R*np.sin(a),np.full(m,ZW+HP)]; V=np.c_[np.sin(a),-np.cos(a),r.uniform(.1,.5,m)]*r.uniform(.010,.030,m)[:,None]; on=(u>0)&(u<16); P=lambda u:A+V*u[:,None]+np.c_[0*u,0*u,-.00545*u*u]; x.dust(P(u),P(np.maximum(u-.7,0)),np.tile([.55,.50,.45],(m,1))*on[:,None],r.uniform(.0008,.0022,m),x.c['foc'],.003,.001,.02)
+    if f<300:
+        m=340; k=np.arange(m); t0=r.uniform(-8,300,m); u=f-t0; a=np.array([phi(q) for q in t0]); R=.089; A=np.c_[R*np.cos(a),R*np.sin(a),np.full(m,ZW+HP)]; V=np.c_[np.sin(a),-np.cos(a),r.uniform(.1,.9,m)]*r.uniform(.012,.040,m)[:,None]; on=(u>0)&(u<16); P=lambda u:A+V*u[:,None]+np.c_[0*u,0*u,-.00545*u*u]; x.dust(P(u),P(np.maximum(u-.7,0)),np.tile([.62,.24,.11],(m,1))*on[:,None],r.uniform(.0010,.0042,m),x.c['foc'],.003,.001,.02)
     if s=='wet':
         for t0 in(338,345,351,358): 
             u=f-t0
@@ -59,7 +61,7 @@ def potmesh(f,seed=0,k=1.,nT=132,nH=30):
     for i,(h,w_) in enumerate(zip(hs,wall)):
         u=min(h,1.); g=sin(pi*min(1,u*.96)**1.25)**2*.75+.40*u**3; r=Rz(u*HP)-w_*TW_+b*g*(np.cos(3*th+.7+seed)+.45*np.cos(2*th+2.1+seed)-.35*np.cos(5*th+seed)*u); 
         if i>=len(hs)-1: r=r*0+.002
-        z=HP*h+l*u*u*(np.cos(2*th+1.1+seed)+.5*np.cos(3*th))-.10*b*g; ex=e*u**1.25; V[i]=np.stack([r*np.cos(th)+ex,r*np.sin(th),z],-1)
+        z=HP*h+l*u*u*(np.cos(2*th+1.1+seed)+.5*np.cos(3*th))-.10*b*g; ex=e*u**1.25; c=fold(f)*k; gs=np.exp(-(np.angle(np.exp(1j*(th-2.2)))/.62)**2); r=np.maximum(r-c*.060*u**2.2*gs+c*.010*u**2*np.exp(-(np.angle(np.exp(1j*(th+.9)))/.8)**2),.012); z=z-c*.050*u**3*gs; V[i]=np.stack([r*np.cos(th)+ex,r*np.sin(th),z],-1)
     return V
 def runout(f,ang,h):
     """what a still hand feels at this place: how far the wall stands out from true"""
@@ -76,11 +78,11 @@ def build(K):
     import dress as D
     from figure import eul,nrm,rot,BI
     r=np.random.default_rng(31); PH_={}
-    clay=K.mat('clay',lambda t:(lambda p,x:(lambda n,rg:dict(col=t.mix(n,(.125,.106,.092),(.235,.205,.180)),ro=t.add(.16,t.mul(n,.22)),coat=.55,cr=.10,nor=t.bump(t.add(t.mul(rg,t.add(.14,t.mul(n,.34))),t.mul(n,.30)),.40,.0016)))(t.noise(p,26.,5),t.m('SINE',t.add(t.mul(x[2],1150.),t.mul(t.m('ARCTAN2',x[1],x[0]),1.)))))(t.pos(),t.xyz(t.pos())))
+    clay=K.mat('clay',lambda t:(lambda p,x:(lambda n,rg:dict(col=t.mix(n,(.300,.085,.034),(.560,.190,.080)),ro=t.add(.34,t.mul(n,.22)),coat=.16,cr=.24,nor=t.bump(t.add(t.mul(rg,t.add(.14,t.mul(n,.34))),t.mul(n,.30)),.40,.0016)))(t.noise(p,26.,5),t.m('SINE',t.add(t.mul(x[2],1150.),t.mul(t.m('ARCTAN2',x[1],x[0]),1.)))))(t.pos(),t.xyz(t.pos())))
     dry=lambda nm,a,b,ro=.9:K.mat(nm,lambda t:dict(col=t.mix(t.noise(t.pos(),14.,6),a,b),ro=ro,nor=t.bump(t.add(t.noise(t.pos(),40.,5),t.mul(t.m('SINE',t.mul(t.xyz(t.pos())[2],700.)),.3)),.35,.002)))
     steel=K.mat('whead',lambda t:(lambda p,x:dict(col=t.mix(t.ramp(t.noise(p,9.,6),.44,.62),(.40,.40,.40),(.26,.232,.205)),met=t.m('SUBTRACT',.9,t.mul(t.ramp(t.noise(p,9.,6),.44,.62),.85)),ro=.32,nor=t.bump(t.m('SINE',t.mul(t.m('SQRT',t.add(t.mul(x[0],x[0]),t.mul(x[1],x[1]))),2200.)),.15,.0005)))(t.pos(),t.xyz(t.pos())))
-    iron=K.mat('iron',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),7.,7,.65),.46,.68),(.060,.058,.058),(.20,.095,.045)),met=.75,ro=t.add(.34,t.mul(t.noise(t.pos(),24.,4),.3)),nor=t.bump(t.noise(t.pos(),50.,4),.4,.002))); gm=K.gold('spokes',tone=(.80,.50,.19),dark=(.34,.18,.07),ro=.30,scale=5.,brush=.6,age=.30)
-    wood=K.mat('wood',lambda t:dict(col=t.mix(t.noise(t.a('Mapping',{'Vector':t.pos(True),'Scale':(1.2,9.,9.)}).outputs[0],2.2,6,.65,.8),(.115,.070,.040),(.25,.165,.10)),ro=.7,nor=t.bump(t.noise(t.pos(True),14.,6),.4,.003))); slab=K.mat('slab',lambda t:dict(col=t.mix(t.noise(t.pos(True),1.9,7),(.085,.082,.080),(.18,.172,.165)),ro=t.add(.55,t.mul(t.noise(t.pos(True),3.,5),.3)),nor=t.bump(t.noise(t.pos(True),20.,5),.4,.004))); lime=K.mat('lime',lambda t:dict(col=t.mix(t.noise(t.pos(True),1.3,7),(.13,.138,.145),(.235,.245,.25)),ro=.95,nor=t.bump(t.noise(t.pos(True),9.,6),.5,.01)))
+    iron=K.mat('iron',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),7.,7,.65),.46,.68),(.060,.058,.058),(.20,.095,.045)),met=.75,ro=t.add(.34,t.mul(t.noise(t.pos(),24.,4),.3)),nor=t.bump(t.noise(t.pos(),50.,4),.4,.002))); gm=K.gold('spokes',tone=(.44,.46,.49),dark=(.14,.15,.17),ro=.30,scale=5.,brush=.6,age=.30)
+    wood=K.mat('wood',lambda t:dict(col=t.mix(t.noise(t.a('Mapping',{'Vector':t.pos(True),'Scale':(1.2,9.,9.)}).outputs[0],2.2,6,.65,.8),(.070,.066,.064),(.155,.148,.142)),ro=.7,nor=t.bump(t.noise(t.pos(True),14.,6),.4,.003))); slab=K.mat('slab',lambda t:dict(col=t.mix(t.noise(t.pos(True),1.9,7),(.085,.082,.080),(.18,.172,.165)),ro=t.add(.55,t.mul(t.noise(t.pos(True),3.,5),.3)),nor=t.bump(t.noise(t.pos(True),20.,5),.4,.004))); lime=K.mat('lime',lambda t:dict(col=t.mix(t.noise(t.pos(True),1.3,7),(.13,.138,.145),(.235,.245,.25)),ro=.95,nor=t.bump(t.noise(t.pos(True),9.,6),.5,.01)))
     # ---- two wheels, one build
     def station(x0,nm):
         W=bpy.data.objects.new('spin'+nm,None); K.COL.objects.link(W); parts=[]
@@ -96,7 +98,7 @@ def build(K):
             for yy in(-.34,.30): K.box('leg',(.055,.055,ZW-.05),wood,.005,2,org=(0,0,(ZW-.05)/2)).location=(x0+sx*.545,yy,0)
             K.box('rl',(.055,.70,.06),wood,.005,2).location=(x0+sx*.545,-.02,ZW-.06)
         K.box('fr',(1.14,.05,.045),wood,.005,2).location=(x0,-.40,.024); K.box('sh',(.26,.42,.022),wood,.004,2).location=(x0-.33,.09,ZW-.035); x0==0 and setattr(K.box('sh2',(.20,.42,.022),wood,.004,2),'location',(x0+.42,.09,ZW-.035)); K.tube('br',[(x0-.55,.24,.30),(x0+.55,.24,.30)],.012,iron) if 0 else None
-        bw=K.lathe('bowl',[(0,.004),(.040,.004),(.062,.022),(.074,.052),(.070,.054),(.056,.026),(.036,.012),(0,.012)],dry('bw'+nm,(.24,.27,.29),(.36,.39,.40),.35),64,.004); bw.location=(x0-.285,.030,ZW-.024); wt=K.lathe('wat',[(0,.040),(.064,.040)],K.mat('wat'+nm,lambda t:dict(col=(.16,.145,.125),ro=.03,coat=1.,cr=.02,spec=.6,nor=t.bump(t.m('SINE',t.mul(t.m('SQRT',t.add(t.mul(t.xyz(t.pos())[0],t.xyz(t.pos())[0]),t.mul(t.xyz(t.pos())[1],t.xyz(t.pos())[1]))),t.add(300.,0.))),.06,.001))),64,0); wt.location=bw.location; wt=watdisc(K,wt,nm) if nm=='1' else wt; x0==0 and setattr(K.box('spg',(.07,.05,.032),dry('spg'+nm,(.46,.35,.17),(.62,.50,.28)),.014,3),'location',(x0+.42,.10,ZW-.008)); bw.scale=wt.scale=(1.35,1.35,1.)
+        bw=K.lathe('bowl',[(0,.004),(.040,.004),(.062,.022),(.074,.052),(.070,.054),(.056,.026),(.036,.012),(0,.012)],dry('bw'+nm,(.24,.27,.29),(.36,.39,.40),.35),64,.004); bw.location=(x0-.285,.030,ZW-.024); wt=K.lathe('wat',[(0,.040),(.064,.040)],K.mat('wat'+nm,lambda t:dict(col=(.26,.085,.040),ro=.03,coat=1.,cr=.02,spec=.6,nor=t.bump(t.m('SINE',t.mul(t.m('SQRT',t.add(t.mul(t.xyz(t.pos())[0],t.xyz(t.pos())[0]),t.mul(t.xyz(t.pos())[1],t.xyz(t.pos())[1]))),t.add(300.,0.))),.06,.001))),64,0); wt.location=bw.location; wt=watdisc(K,wt,nm) if nm=='1' else wt; x0==0 and setattr(K.box('spg',(.07,.05,.032),dry('spg'+nm,(.46,.35,.17),(.62,.50,.28)),.014,3),'location',(x0+.42,.10,ZW-.008)); bw.scale=wt.scale=(1.35,1.35,1.)
         V=potmesh(0); n,m=V.shape[:2]; o=K.mesh('pot',V.reshape(-1,3),[(i*m+j,i*m+(j+1)%m,(i+1)*m+(j+1)%m,(i+1)*m+j) for i in range(n-1) for j in range(m)],clay,180); o.parent=W; o.location=(0,0,ZW); return o
     POT=station(0,'1'); POT2=station(X2,'2')
     # stools
@@ -105,7 +107,7 @@ def build(K):
         for q in range(3): a=q*2*pi/3+pi/2; K.tube('sl',[(x+.09*cos(a),y+.09*sin(a),.46),(x+.17*cos(a),y+.17*sin(a),.0)],.014,wood)
     # ---- the room: shelves of what other hands got right
     K.box('floor',(8,6,.1),slab,0,org=(0,0,-.05)).location=(-.8,.8,0); K.box('wall',(8,.1,3.4),lime,0).location=(-.8,2.05,1.7); K.box('wall2',(.1,6,3.4),lime,0).location=(1.75,.8,1.7)
-    gl=[dry('g%d'%i,a,b,q) for i,(a,b,q) in enumerate((((.44,.40,.35),(.58,.54,.48),.9),((.30,.20,.14),(.42,.29,.21),.85),((.20,.25,.27),(.31,.37,.38),.30),((.62,.60,.55),(.74,.72,.67),.45)))]
+    gl=[dry('g%d'%i,a,b,q) for i,(a,b,q) in enumerate((((.34,.37,.41),(.46,.50,.54),.9),((.22,.25,.29),(.32,.36,.40),.85),((.16,.20,.24),(.26,.31,.36),.30),((.50,.54,.58),(.62,.66,.70),.45)))]
     for k,z in enumerate((.62,1.06,1.50,1.94)):
         K.box('shelf',(3.9,.30,.030),wood,.004,2).location=(-.95,1.86,z)
         x=-2.8
@@ -115,9 +117,9 @@ def build(K):
     def wetskin(nm,sk,hx): 
         a,b=SKIN[sk]
         def fn(t):
-            q=t.a('Attribute',attribute_name='rest').outputs['Vector']; x=t.xyz(q); n=t.noise(q,13.,4); m=t.noise(q,55.,5); g=t.mul(t.ramp(t.m('ABSOLUTE',x[0]),hx-.030,hx+.055),t.ramp(t.add(m,t.mul(n,.4)),.42,.72)); return dict(col=t.mix(g,t.mix(t.ramp(n,.35,.7),a,b),t.mix(m,(.15,.13,.115),(.26,.23,.205))),ro=t.m('SUBTRACT',.40,t.mul(g,.16)),ss=.04,coat=t.add(.06,t.mul(g,.5)),cr=.16,nor=t.bump(t.add(t.add(t.noise(q,380.,2),t.mul(m,.6)),t.mul(g,1.2)),.22,.0013))
+            q=t.a('Attribute',attribute_name='rest').outputs['Vector']; x=t.xyz(q); n=t.noise(q,13.,4); m=t.noise(q,55.,5); g=t.mul(t.ramp(t.m('ABSOLUTE',x[0]),hx-.030,hx+.055),t.ramp(t.add(m,t.mul(n,.4)),.42,.72)); return dict(col=t.mix(g,t.mix(t.ramp(n,.35,.7),a,b),t.mix(m,(.30,.090,.038),(.52,.180,.080))),ro=t.m('SUBTRACT',.40,t.mul(g,.16)),ss=.04,coat=t.add(.06,t.mul(g,.5)),cr=.16,nor=t.bump(t.add(t.add(t.noise(q,380.,2),t.mul(m,.6)),t.mul(g,1.2)),.22,.0013))
         return K.mat(nm,fn)
-    rust=clothmat(K,'rust',(.30,.085,.040),(.42,.135,.070),.95,.2); indi=clothmat(K,'indi',(.045,.070,.125),(.085,.120,.19),.95,.25); ochr=clothmat(K,'ochr',(.40,.27,.10),(.52,.37,.16),.95,.2); den=clothmat(K,'den',(.065,.075,.095),(.12,.135,.16)); ap=clothmat(K,'apr',(.36,.34,.31),(.50,.475,.435),.97,.1); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.045,.030,.020),(.12,.080,.050)),ro=.6)); hrb=K.mat('hrb',lambda t:dict(col=(.012,.009,.008),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003))); hrg=K.mat('hrg',lambda t:dict(col=t.mix(t.noise(t.pos(),60.,4),(.20,.195,.19),(.46,.45,.44)),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003)))
+    rust=clothmat(K,'rust',(.085,.105,.135),(.145,.170,.205),.95,.2); indi=clothmat(K,'indi',(.030,.036,.048),(.060,.070,.088),.95,.25); ochr=clothmat(K,'ochr',(.40,.27,.10),(.52,.37,.16),.95,.2); den=clothmat(K,'den',(.065,.075,.095),(.12,.135,.16)); ap=clothmat(K,'apr',(.36,.34,.31),(.50,.475,.435),.97,.1); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.045,.030,.020),(.12,.080,.050)),ro=.6)); hrb=K.mat('hrb',lambda t:dict(col=(.012,.009,.008),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003))); hrg=K.mat('hrg',lambda t:dict(col=t.mix(t.noise(t.pos(),60.,4),(.20,.195,.19),(.46,.45,.44)),ro=.6,nor=t.bump(t.noise(t.pos(),240.,3),.8,.003)))
     def sdf(x0): return lambda p:(lambda q,h:(hypot(q[0],q[1])-float(Rz(h))) if 0<=h<=HP else max(hypot(q[0],q[1])-.09,h-HP,-h))(np.array(p)-[x0,0,ZW],p[2]-ZW)
     def seat(b,x,y,face,lean,hz=.60,spread=.27,fwd=.36,feet=None):
         """on the stool, thighs either side of the wheel"""
@@ -144,71 +146,76 @@ def build(K):
     def knee(b,k): q=b.j('lowerleg01.'+k); fw=b.Rw@np.array([0,-1.,0]); b.arm(k,q-fw*.085+np.array([0,0,.128]),pole=(b.Rw@np.array([1. if k=='L' else -1.,.5,0])),hand=((0,0,-1.),fw+np.array([0,0,-.2]))); b.curl(k,(14,18,22,26),thumb=(6,-6,10))
     him(b,-.62,78,30); knee(b,'L'); g=cup(b,'R',0,radians(236),.088,.12,(-.5,-.8,.3),fw=1.); PH_['old']=(b.snap(),[g])
     him(b,-.62,78,14); knee(b,'L'); knee(b,'R'); PH_['off']=(b.snap(),[])
+    him(b,-.62,78,27); knee(b,'L'); g=cup(b,'R',0,radians(236),.112,.02,(-.5,-.8,.3),fw=1.); PH_['near']=(b.snap(),[g])
     him(b,X2+.62,-78,16); knee(b,'L'); knee(b,'R'); PH_['sat']=(b.snap(),[])
     him(b,X2+.62,-78,30); knee(b,'R'); g=cup(b,'L',X2,radians(-56),.088,.12,(.5,-.8,.3),fw=-1.); PH_['old2']=(b.snap(),[g])
     # and the next one, who is having the same day she was
     A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
     f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.60,0,31,feet=f3); g1=cup(b,'R',X2,radians(163),.078,.18,(-.9,.5,.1),fw=1.); g2=cup(b,'L',X2,radians(8),.070,.18,(.9,.5,.1),fw=-1.); PH_['two2']=(b.snap(),[g1,g2])
     # ---- north light through a high window, a work lamp low on the right
-    K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.95,.75,1.15),(.05,.05,.60),.20,34,(1.,.66,.36)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
+    K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.80,-.35,1.25),(.0,.0,.62),.18,26,(1.,.70,.42)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
 def ride(b,g,f,x0=0.,amp=1.,out=0.,up=0.):
     """each hand is pushed about by whatever part of the pot is under it"""
     for q in g:
         d=np.zeros(3) if 'n' not in q else q['n']*(runout(f,q['ang'],q['h'])*amp+out); b.arm(q['k'],q['w']+d+np.array([0,0,up]),q['pole'],q['hand'])
 def brake(h,f):
     """her boot comes off the floor side, over the iron rim, and leans on it until the wheel gives"""
-    a=1.; p=sm(218,238,f); buzz=.0012*sin(f*2.3)*(1-sm(250,300,f))*p; t=np.array([-.215,.275,FZ+.137])*(1-a)+np.array([-.255,.425,FZ+.034+.105])*a+np.array([0,0,.045*(1-p)*a+buzz]); from figure import eul
+    a=1.; p=sm(302,320,f); buzz=.0012*sin(f*2.3)*(1-sm(330,376,f))*p; t=np.array([-.215,.275,FZ+.137])*(1-a)+np.array([-.255,.425,FZ+.034+.105])*a+np.array([0,0,.045*(1-p)*a+buzz]); from figure import eul
     h.leg('R',t,pole=np.array([-.55,-.8,.6]),foot=eul(4+9*(1-p)*a,0,-10))
 def setpot(o,f,k=1.): o.data.vertices.foreach_set('co',potmesh(f,k=k).astype('f4').ravel()); o.data.update()
 def pose(K,f):
     from cast import mixpose
-    s,a,b=shot(SHOTS,f); n=s in('next','close'); setpot(POT,f if f<NX else NX-1); setpot(POT2,74+20*sin((f-640)*.02) if n else 40)
-    for q in (A2,): q.show(s in('fight','leave','next','close'))
-    A3.show(n); A1.show(s!='close'); h=A1.b
-    if f<212:   # both of them; then only her, with a pot that is still going
-        S,g=PH_['two']; h.load(S); o=.0 if f<150 else .012*sm(150,185,f); ride(h,g,f,amp=.95,out=o); h.fw=dict(browDown=.3,browInnerUp=.2)
-        S,g=PH_['old']; T,_=PH_['off']; e=sm(118,176,f); u=A2.b
-        if e<=0: u.load(S); ride(u,g,f,amp=.95)
-        else:
-            u.load(S); w=u.j('wrist.R').copy(); R0=u.R.copy(); L0=u.loc.copy(); u.load(T); w1=u.j('wrist.R').copy(); H1=u.G[__import__('figure').BI['wrist.R']].copy(); l1=u.loc.copy(); R1=u.R.copy(); P=mixpose((R0,L0),(R1,l1),e) if 0 else None
-            u.load(S); u.R=np.array([slerpm(R0[i],R1[i],e) for i in range(len(R0))]); u.loc=L0*(1-e)+l1*e; u.fk()
+    s,a,b=shot(SHOTS,f); setpot(POT,f if f<NX else NX-1); setpot(POT2,NX-1); him_=s in('fight','leave','fold','stand'); A2.show(him_); A3.show(False); A1.show(True); h=A1.b; u=A2.b
+    import figure as Fg
+    if s in('fight','leave','fold'):
+        S,g=PH_['two']; h.load(S); o=.012*sm(150,185,f); fc=fold(f); ride(h,g,f,amp=.95,out=o+.010*fc*sin(f*1.7)*.4); h.fw=dict(browDown=.3+.2*fc,browInnerUp=.2+.5*fc,mouthPress=.4)
+        S,g=PH_['old']; T,_=PH_['off']; e=sm(118,166,f)
+        if s!='fold' and e<=0: u.load(S); ride(u,g,f,amp=.95)
+        elif s!='fold': blendto(u,S,T,e)
+        else:   # his hand starts back for it, stops an inch away, shuts
+            N_,g=PH_['near']; e=ss(230,239,f)*(1-ss(276,304,f)); blendto(u,T,N_,e); q=g[0]; w0=u.j('wrist.R').copy(); sh=ss(250,262,f)
+            if e>.02:
+                w=q['w']+q['n']*(.062+.0015*sin(f*2.1)*(1-sh)); u.load(N_); wt=u.j('wrist.R'); blendto(u,T,N_,e); hd=u.G[Fg.BI['wrist.R']].copy(); u.arm('R',w0*(1-e)+w*e,q['pole'],hd); c=.15+.85*sh; u.curl('R',tuple((18+58*c,20+66*c,12+34*c) for _ in range(4)),thumb=(8+24*c,-8,8+26*c)); u.fk()
     elif s=='foot': S,g=PH_['two']; h.load(S); brake(h,f); ride(h,g,f,amp=.6,out=.016)
-    elif s=='wet':
-        S,g=PH_['dip']; h.load(S); brake(h,f); d=sm(302,322,f)*(1-sm(333,352,f)); q=dict(g[0]); lift=np.array([.035*(1-d),-.01*(1-d),.085*(1-d)]); h.arm('R',q['w']+lift,q['pole'],q['hand']); ride(h,g[1:],f,amp=.9,out=.004); global TH_; TH_=h.tip('R',1).copy()-np.array([0,0,.006])
+    elif s=='true':
+        S,g=PH_['lip']; h.load(S); out=.030*(1-sm(382,406,f)); up=.05*(1-sm(382,404,f)); q=g[0]; done=sm(574,597,f); d=q['n']*(runout(f,q['ang'],q['h'])*.92-.011)+np.array([0,0,.005]); h.arm('R',q['w']+d+np.array([0,0,up+lipz(f,q['ang'])*.9+.030*done])+q['n']*.010*done,q['pole'],q['hand']); ride(h,g[1:],f,amp=.92,out=.018*done)
     else:
-        S,g=PH_['lip']; h.load(S); out=.030*(1-sm(366,392,f)); up=.05*(1-sm(366,390,f)); q=g[0]; done=sm(512,536,f) if f<NX else 1.; 
-        if s=='true': d=q['n']*(runout(f,q['ang'],q['h'])*.92-.011)+np.array([0,0,.005]); h.arm('R',q['w']+d+np.array([0,0,up+lipz(f,q['ang'])*.9+.030*done])+q['n']*.010*done,q['pole'],q['hand']); ride(h,g[1:],f,amp=.92,out=.018*done)
-        else: h.arm('R',q['w']+np.array([-.05,.02,.045]),q['pole'],q['hand']); ride(h,g[1:],NX-1,amp=0,out=.030+.02*sm(NX,NX+60,f))
-    o,V=WAT; W=V.copy(); W[:,2]+=ripple(f,V[:,0]*1.35,V[:,1]*1.35,(TH_[0]+.285,TH_[1]-.030)) if s=='wet' else 0.; o.data.vertices.foreach_set('co',W.astype('f4').ravel()); o.data.update()
-    if n:
-        S,g=PH_['two2']; A3.b.load(S); ride(A3.b,g,f%108,amp=.95); u=A2.b; S0,_=PH_['sat']; S1,g=PH_['old2']; e=sm(722,788,f)
-        if e>=1: u.load(S1); ride(u,g,f%108,amp=.95)
-        else: u.load(S0); R0,l0=u.R.copy(),u.loc.copy(); u.load(S1); R1,l1=u.R.copy(),u.loc.copy(); u.R=np.array([slerpm(R0[i],R1[i],e) for i in range(len(R0))]); u.loc=l0*(1-e)+l1*e; u.fk()
-        A3.pose()
-    if s!='close': A1.pose()
-    if s in('fight','leave','next','close'): A2.pose()
+        S,g=PH_['two']; h.load(S); r_=sm(600,690,f) if s=='stand' else 1.; ride(h,g,NX-1,amp=0,out=.022+.050*r_+(.0 if s=='stand' else .10*ss(770,812,f)),up=.012*r_)
+        if s=='stand':   # she looks at it, breathes out, then at him. His hands have not moved off his knees
+            br=sin(2*pi*(f-600)/75.); lk=sm(676,704,f); h.set(spine03=h.R[bi_('spine03')]@eul_(-4*sm(622,660,f)+.9*br,0,0),neck01=h.R[bi_('neck01')]@eul_(-7*lk,0,-10*lk),neck02=h.R[bi_('neck02')]@eul_(-6*lk,0,-10*lk),head=h.R[bi_('head')]@eul_(-9*lk,0,-12*lk)); h.fw=dict(mouthSmile=.45*sm(700,732,f),eyeBlink=max(max(0,1-abs(f-648)/4.),max(0,1-abs(f-728)/3.)),browInnerUp=.25)
+            u.load(PH_['off'][0]); nd=6*sin(pi*cl((f-712)/26.)); u.set(head=u.R[bi_('head')]@eul_(nd,0,0),spine03=u.R[bi_('spine03')]@eul_(.8*sin(2*pi*f/83.),0,0)); u.fw=dict(mouthSmile=.25*sm(706,736,f),eyeSquint=.2,eyeBlink=max(0,1-abs(f-690)/3.))
+    A1.pose()
+    if him_: A2.pose()
+def bi_(n):
+    from figure import BI
+    return BI[n]
+def eul_(*a):
+    from figure import eul
+    return eul(*a)
+def blendto(u,S,T,e):
+    u.load(S); R0,l0=u.R.copy(),u.loc.copy(); u.load(T); R1,l1=u.R.copy(),u.loc.copy()
+    if e<=0: u.load(S); return
+    if e>=1: return
+    u.R=np.array([slerpm(R0[i],R1[i],e) for i in range(len(R0))]); u.loc=l0*(1-e)+l1*e; u.fk()
 def lipz(f,ang): a=ang-phi(f); return lipw(f)*(cos(2*a+1.1)+.5*cos(3*a))
 def slerpm(A,B,t):
     from mathutils import Matrix
     q0,q1=Matrix(A.tolist()).to_quaternion(),Matrix(B.tolist()).to_quaternion(); return np.array(q0.slerp(q1,t).to_matrix())
 def score(M):
     q=np.random.default_rng(4); fr=M.F_; SR=M.SR
-    ff=M.t*30; w=np.array([om(x) for x in range(901)]); sp=np.interp(ff,np.arange(901),w)*30; ph=np.cumsum(sp)/SR; wb=np.interp(ff,np.arange(901),[off(x)+buck(x) if x<NX else .0012 if x<796 else .03 for x in range(901)])/.040
-    n=M.bp(q.normal(size=len(ff)),180,1050); slap=np.clip(np.cos(ph),0,1)**3+.5*np.clip(np.cos(ph+2.2),0,1)**4; wet=np.interp(ff,[0,108,176,212,300,366,392,520,545,700,796,900],[1,1,.45,.18,.10,.1,.8,.8,.1,.05,.5,.95]); hiss=n*(.10+.9*slap*wb+.10*(1-wb))*wet*.30
+    ff=M.t*30; w=np.array([om(x) for x in range(901)]); sp=np.interp(ff,np.arange(901),w)*30; ph=np.cumsum(sp)/SR; wb=np.interp(ff,np.arange(901),[off(min(x,NX))+buck(min(x,NX))+.02*fold(x) for x in range(901)])/.040
+    n=M.bp(q.normal(size=len(ff)),180,1050); slap=np.clip(np.cos(ph),0,1)**3+.5*np.clip(np.cos(ph+2.2),0,1)**4; wet=np.interp(ff,[0,110,170,210,262,304,376,400,570,600,800,900],[1,1,.55,.8,1.,.3,.10,.75,.7,.08,.10,.55]); hiss=n*(.10+.9*slap*wb+.10*(1-wb))*wet*.30
     rum=M.bp(q.normal(size=len(ff)),45,170)*(.25+.2*np.cos(ph/1.))*sp/12.*.32; M.extra=np.stack([hiss+rum,hiss*.92+rum],1)
-    for f in range(4,104,1):
-        if q.random()<.10: M.put(M.knock(180+240*q.random(),.03),f,.22*q.random()*wbat(f),q.uniform(-.4,.4),.25)
-    M.whoosh(140,.8,200,1200,.10,-.4,.5); M.put(M.knock(170,.05),176,.22,-.5,.35)
-    u=M.tt(2.5); M.put(M.edge(M.bp(q.normal(size=len(u)),90,520)*np.sin(pi*u/2.5)**.6*(1+.7*np.sin(2*pi*np.cumsum(14*(1-u/2.6))/SR)),1200),226,.55,0,.3)
-    # water: her fingers go in, come out, and the drops fall back
-    for f,L,g in((313,.34,.30),(336,.40,.26)): v=M.tt(L); M.put(M.bp(q.normal(size=len(v)),350,2600)*np.sin(pi*np.clip(v/L,0,1))**1.2*np.exp(-v*5),f,g,-.2,.25)
-    for f,h0,g in((316,430,.16),(343,620,.24),(350,760,.22),(357,690,.18),(362,880,.10)): v=M.tt(.16); M.put(np.sin(2*pi*np.cumsum(h0*(1+.7*v/.16*np.exp(-v*4)))/SR)*np.exp(-v*48)*np.clip(v/.003,0,1)+.5*M.bp(q.normal(size=len(v)),900,3800)*np.exp(-v*60),f-1,g*.38,-.2,.35)
-    for i,(s,f) in enumerate(((12,388),(19,410),(24,432),(28,454),(31,476),(36,500),(40,522))): M.put(M.fork(NT(s),8,3.6),f,.17,q.uniform(-.4,.4),.65)
-    M.chord([NT(s) for s in(12,13,19)],-10,150,.34,10,30); M.chord([NT(s) for s in(8,15,20)],180,380,.32,30,30); M.chord([NT(s) for s in(12,19,24,28)],380,560,.52,50,30); M.chord([NT(s) for s in(17,21,24,31)],540,730,.44,30,40); M.chord([NT(s) for s in(12,16,19,27)],730,899,.36,40,5)
-    for f,g in((556,.20),(596,.30),(740,.16),(788,.28)): M.put(M.knock(150+60*q.random(),.05),f,g,-.35,.35)
+    for f in range(4,300,1):
+        if q.random()<.13: M.put(M.knock(180+240*q.random(),.03),f,.22*q.random()*wbat(f),q.uniform(-.4,.4),.25)
+    M.whoosh(140,.8,200,1200,.10,-.4,.5); M.put(M.knock(170,.05),168,.22,-.5,.35); M.whoosh(234,.35,300,2200,.30,-.3,.5); M.hush(243,250,.5); M.put(M.boom(56,34,1.6,.8,.6),240,.55,0,.4)
+    u=M.tt(1.9); M.put(M.bp(q.normal(size=len(u)),120,900)*np.sin(pi*u/1.9)**1.4*(1+.6*np.sin(2*pi*5.7*u)),206,.42,0,.3)
+    for k in range(5): f=252+11*k; M.put(M.boom(54,40,.30,.5,.2),f,.34,0,.1); M.put(M.boom(50,38,.28,.4,.2),f+5,.22,0,.1)
+    u=M.tt(2.5); M.put(M.edge(M.bp(q.normal(size=len(u)),90,520)*np.sin(pi*u/2.5)**.6*(1+.7*np.sin(2*pi*np.cumsum(14*(1-u/2.6))/SR)),1200),310,.60,0,.3)
+    for i,(s,f) in enumerate(((12,404),(19,432),(24,460),(28,488),(31,516),(36,546),(40,574))): M.put(M.fork(NT(s),8,3.6),f,.17,q.uniform(-.4,.4),.65)
+    M.chord([NT(s) for s in(12,13,19)],-10,150,.34,10,30); M.chord([NT(s) for s in(8,13,20)],150,300,.36,30,8); M.chord([NT(s) for s in(12,19,24)],392,560,.44,50,30); M.chord([NT(s) for s in(12,17,21,24,31)],560,772,.58,40,40); M.chord([NT(s) for s in(12,16,19,27)],740,899,.36,40,5)
+    u=M.tt(1.2); M.put(M.bp(q.normal(size=len(u)),420,1900)*np.sin(pi*u/1.2)**2,636,.13,.1,.25)
     M.extra=M.extra+M.drone(M.D1,[(0,.5),(160,.2),(400,.35),(540,.4),(900,.5)],[(0,.4),(160,.1),(560,.5),(900,.3)])*.4+M.nz(300,1500)*.007
 def wbat(f): return (off(f)+buck(f))/.04
 NT=lambda s:46.25*2**(s/12)
 ROOM=(1.3,.28)
-if __name__=='__main__':
-    for f in(0,90,200,450,539): V=potmesh(f); o,i=V[:30],V[33:-2]; A=lambda Q:.5*np.abs((Q[:,:,0]*np.roll(Q[:,:,1],-1,1)-np.roll(Q[:,:,0],-1,1)*Q[:,:,1]).sum(1)); print(f,'clay volume cm3 %.1f'%((np.trapezoid(A(o),o[:,:,2].mean(1))+np.trapezoid(A(i),i[:,:,2].mean(1)))*1e6))
