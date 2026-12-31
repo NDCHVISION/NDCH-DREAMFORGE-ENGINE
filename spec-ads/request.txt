@@ -1,4 +1,4 @@
-SPEC_BM_KNIT
+SPEC_TOLLIVER_SHAFTS
 
-reels/express/stills/SPEC_BM_KNIT.json
-1,2
+reels/express/stills/SPEC_TOLLIVER_SHAFTS.json
+1,2,3,4

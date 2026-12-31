@@ -1,0 +1,27 @@
+{
+  "reel_id": "SPEC_TOLLIVER_SHAFTS",
+  "model": "gen4_image",
+  "ratio": "1080:1920",
+  "stills": [
+    {
+      "clip": 1,
+      "variants": 1,
+      "prompt": "Vertical 9:16 cinematic film still, dusk. A Black woman in her mid forties with deep brown skin and short natural hair under a plain white golf visor sits in the passenger seat of a parked older sedan with tan cloth seats. Framed chest-up from the dashboard, facing forward, mouth closed, completely deadpan, eyes fixed ahead through the windshield. Navy polo shirt, seat belt across her chest. Hands below the frame. Soft orange dusk light from the left, cool blue shade on the right, an empty golf course parking lot blurred behind her. Shallow depth of field, 35mm film grain. No text, no logos."
+    },
+    {
+      "clip": 2,
+      "variants": 1,
+      "prompt": "Vertical 9:16 cinematic film still, dusk. View from the back seat of a parked older sedan with tan cloth seats, looking forward over the driver's shoulder through the windshield. One ordinary mallard duck stands on the hood of the car, close to the glass and centered in the windshield, facing the camera and staring straight in. In the soft-focus left foreground, the shoulder of a cream polo shirt and the edge of a faded plain green golf cap; no face visible. Behind the duck, an empty golf course parking lot and a dim orange sky. Sharp focus on the duck, 35mm film grain. One duck only. No text, no logos."
+    },
+    {
+      "clip": 3,
+      "variants": 1,
+      "prompt": "Vertical 9:16 cinematic film still, dusk. The back seat of a parked older sedan with tan cloth seats. One single golf driver stands upright in the middle of the seat like a passenger: grip end on the seat cushion, one straight dark gray shaft, bare metal clubhead with no headcover resting against the headrest and catching a clear glint of light. A black seat belt is fastened neatly across the shaft. Nothing else on the seat. Symmetrical framing from the front seats, warm orange light through the rear window. Sharp focus on the club, 35mm film grain. No people, no text, no logos."
+    },
+    {
+      "clip": 4,
+      "variants": 1,
+      "prompt": "Vertical 9:16 cinematic film still, dusk. Tight close-up of the rearview mirror inside a parked older sedan. The mirror reflects only the eyes and brow of a Korean American man in his early fifties under the brim of a faded plain green golf cap, looking back through the mirror, wounded and serious. His nose and mouth are below the edge of the mirror. Behind the mirror, a soft-focus windshield and dim orange sky. Shallow depth of field, 35mm film grain. One mirror, one pair of eyes. No text, no logos."
+    }
+  ]
+}
