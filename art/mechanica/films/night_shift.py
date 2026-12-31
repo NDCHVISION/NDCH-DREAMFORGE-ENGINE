@@ -8,7 +8,7 @@ import ll
 BSX,BSY,RD=46.,38.,9.        # street grid pitch, road width
 LP=np.array([RD/2+.55,0.,0.]); LZ=4.10; S8=.155; GZ=LZ+3.42*S8      # her lamp, top of the post, mark scale, centre of the globe
 OUT_=13; FIX=296
-SHOTS=[('out',0,104),('climb',104,206),('fix',206,324),('over',324,508),('bus',508,640),('seat',640,768),('coat',768,900),('pre',900,916)]   # pre: the street just before frame 0, for the wipe that closes the loop
+SHOTS=[('out',0,104),('climb',104,206),('fix',206,324),('over',324,508),('bus',508,612),('seat',612,768),('coat',768,900),('pre',900,916)]   # pre: the street just before frame 0, for the wipe that closes the loop
 CAPS=[(['Her shift','was *over.*'],22,98,{'y':1555}),(['She went','*up* anyway.'],118,202,{'y':1555}),(['This is how you','get *home.*'],372,500,{'y':1555})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
 # the way home, corner by corner, from the lamp back to the window
@@ -29,13 +29,13 @@ def busd(f): return 30+(f-508)*.60
 def hf(f):
     """how high her feet are on the ladder"""
     if f>=700: return 0
-    q=9.379*cl((f-104)/112.); n=floor(q); return min(2.72,.29*(n+sm(.18,.92,q-n)))   # rung by rung: push, arrive, hold
+    q=9.379*cl((f-104)/112.); n=floor(q); return min(2.72,.29*(n+sm(.18,.92,q-n)))-.58*sm(330,394,f)   # rung by rung: push, arrive, hold
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.006
     if s=='pre': s='out'; t=(f-900)/104.; w=wob(f-900)*.006
-    if s=='out': return C((1.15+.15*t+w[0],-5.6+.35*t,.95+w[2]),(LP[0]-.45+.10*t,1.5,2.25),25)
+    if s=='out': return C((LP[0]+3.75-.15*t+w[0],-5.5+.35*t,.95+w[2]),(LP[0]+.42-.10*t,1.5,2.25),25)
     if s=='climb': return C((LP[0]+2.45-.25*t+w[0],-2.45,.75+1.95*t+w[2]),(LP[0]+.02,-.42,1.95+1.65*t),23)
-    if s=='fix': return C((LP[0]-1.34+.12*t+w[0]*.5,-.98+.10*t,4.74-.10*t+w[2]*.5),(LP[0]+.02,-.13,4.44),29)
+    if s=='fix': return C((LP[0]-1.34+.12*t+w[0]*.5,-.80+.06*t,4.70-.08*t+w[2]*.5),(LP[0]+.02,-.13,4.44),29)
     if s=='over':
         e=ss(324,470,f); h=7.5*(300/7.5)**e; tx,ty=lerp([LP[0]-.1,-.2],[-72,-116],e**1.6); return C((tx+1.5*(1-e),ty-.55*h*(1-e)**2-.06*h,h),(tx,ty,4.2*(1-e)),lerp([26],[30],e)[0])
     if s=='bus':
@@ -56,11 +56,15 @@ def lit(f):
     if f<OUT_: return {4:.45,5:.15,6:.6,9:.3,10:.1,11:.75}.get(f,1.)
     if f<FIX: return .5 if f in(OUT_+2,) else 0.
     return {0:.7,1:.2,2:.05,3:.9,4:.6}.get(f-FIX,1.)
+AMB=(1.,.50,.13)   # mended light: the only warm colour in the film
+def warm(o):
+    """the drawing takes its colour from the light that falls on it: cold everywhere, amber where a lamp reaches"""
+    c=o['img']; k=np.clip((c[...,0]-c[...,2])/(c.sum(-1)+1e-4)*2.1,0,1)**.8; L=o['ik']@np.array([.35,.45,.20],'f4'); hot=np.stack([np.clip(L*1.42,0,1),L*.90,L*.42],-1); o['ik']=(o['ik']*(1-k[...,None])+hot*k[...,None]).astype('f4'); return o
 def engrave(f,path,W,H,cap,ca):
     import cv2
     o=ll.load(path); st=dict(ST); s=shot(SHOTS,f)[0]; s='out' if s=='pre' else s
     if o['Z'].shape[0]!=H: o={k:cv2.resize(v,(W,H),interpolation=cv2.INTER_NEAREST if k in('ph','Z') else cv2.INTER_LINEAR) for k,v in o.items()}
-    st.update(ex=dict(out=2.5,climb=2.8,fix=2.5,over=3.6,bus=3.4,seat=3.0,coat=1.9)[s],olg=1.9 if s in('over','bus') else 2.4)   # bright enough for a phone in daylight
+    warm(o); st.update(ex=dict(out=2.5,climb=2.8,fix=2.5,over=3.6,bus=3.4,seat=3.0,coat=1.9)[s],olg=1.9 if s in('over','bus') else 2.4)   # bright enough for a phone in daylight
     if s=='over': e=ss(324,470,f); st.update(S=lerp([8.4],[6.2],e)[0],bloom=.75+.35*e)
     st['sky']=(.022,.042,.100); rgb,v,_=ll.draw(o,W,H,st)
     if s in('out','climb','fix'):   # a few stars, pinned to the sky
@@ -98,11 +102,11 @@ def build(K):
     def lampgeo(globe,mk=mk):
         K.lathe('post',[(0,0),(.17,0),(.17,.10),(.115,.20),(.085,.75),(.060,.85),(.050,3.9),(.075,3.95),(.075,LZ-.02),(0,LZ-.02)],post,28,.01); e=K.emblem('mark',8*S8,mk,.05,ridge=False); e.location=(0,0,LZ+4*S8); K.lathe('cap',[(0,.215),(.055,.205),(.085,.175),(.085,.150),(0,.150)],post,24,.005).location=(0,0,GZ)
         if globe: g=K.lathe('globe',[(.15*sin(q),-.15*cos(q)) for q in np.linspace(.02,pi*.93,18)],globe,28,0); g.location=(0,0,GZ); g.visible_shadow=False; return g
-    lamp_on=ll.mat(K,'globe',col=(.80,.91,1.),em=2.6,scale=2.,tone=1.); lampgeo(lamp_on); K.COL=K.S.collection; LS=lampsites(); print('lamps on the way home',len(LS))
+    lamp_on=ll.mat(K,'globe',emc=(1.,.62,.26),col=(.80,.91,1.),em=2.6,scale=2.,tone=1.); lampgeo(lamp_on); K.COL=K.S.collection; LS=lampsites(); print('lamps on the way home',len(LS))
     for i,(p,a) in enumerate(LS):
-        if i: e=bpy.data.objects.new('lp',None); e.instance_type='COLLECTION'; e.instance_collection=C0; e.location=p; e.rotation_euler=(0,0,a+pi/2); K.COL.objects.link(e); PL.append(K.point('pl',(p[0],p[1],GZ),3000,(1,1,1),.15))
+        if i: e=bpy.data.objects.new('lp',None); e.instance_type='COLLECTION'; e.instance_collection=C0; e.location=p; e.rotation_euler=(0,0,a+pi/2); K.COL.objects.link(e); PL.append(K.point('pl',(p[0],p[1],GZ),3000,AMB,.15))
     # hers, built in place so its globe can go dark
-    n0=set(bpy.data.objects); gl=ll.mat(K,'globe2',col=(.80,.91,1.),scale=2.,tone=.55,extra=lambda t,p:dict(es=K.val(t,'glow',0.))); mk2=ll.mat(K,'mk2',col=(.62,.78,1.),a=(.5,.3,.9),b=(.9,-.3,-.5),scale=3.2,extra=lambda t,p:dict(tone=t.a('CombineXYZ',{'X':K.val(t,'mkt',.9),'Y':K.val(t,'mkt',.9),'Z':K.val(t,'mkt',.9)}).outputs[0])); GLB=lampgeo(gl,mk2); mine=[o for o in bpy.data.objects if o not in n0]; [setattr(o,'location',tuple(np.array(o.location)+LP)) for o in mine if o.parent is None]; LIT=K.point('her',(LP[0],LP[1],GZ),520,(1,1,1),.15)
+    n0=set(bpy.data.objects); gl=ll.mat(K,'globe2',emc=(1.,.62,.26),col=(.80,.91,1.),scale=2.,tone=.55,extra=lambda t,p:dict(es=K.val(t,'glow',0.))); mk2=ll.mat(K,'mk2',col=(.62,.78,1.),a=(.5,.3,.9),b=(.9,-.3,-.5),scale=3.2,extra=lambda t,p:dict(tone=t.a('CombineXYZ',{'X':K.val(t,'mkt',.9),'Y':K.val(t,'mkt',.9),'Z':K.val(t,'mkt',.9)}).outputs[0])); GLB=lampgeo(gl,mk2); mine=[o for o in bpy.data.objects if o not in n0]; [setattr(o,'location',tuple(np.array(o.location)+LP)) for o in mine if o.parent is None]; LIT=K.point('her',(LP[0],LP[1],GZ),520,AMB,.15)
     K.box('band',(.24,.03,.24),post,.004,1).location=tuple(LP+[0,0,2.2])
     # ladder leaning on the post, and a flap of its feet
     a,b=np.array([0,-1.20,.15]),np.array([0,-.115,4.02]); LAD=(a,b)
@@ -133,7 +137,7 @@ def build(K):
     for sg in(-1,1): q=K.spot('hl',(sg*.8,4.9,.9),(sg*1.1,19,.0),9000,(1,1,1),58,.1); q.parent=BUS; q=K.box('hd',(.36,.06,.20),bw,.02,2); q.location=(sg*.8,4.83,.80); q.parent=BUS
     K.point('bin',(0,0,2.0),60,(1,1,1),.8).parent=BUS
     # ---- home: one warm window over a door, at the far end of the way
-    warm=ll.mat(K,'warm',col=(1.,.60,.20),em=3.2,scale=2.,tone=1.); hp=np.array([hx-RD/2-2.55,hy+BSY*.0+RD/2+6.,0]); HOMEL=[K.box('win',(.08,1.5,1.7),warm,0)]; HOMEL[0].location=(hx-RD/2-2.50,hy+RD/2+7.,5.2); K.point('wl',(hx-RD/2-.9,hy+RD/2+7.,5.0),420,(1,1,1),.4)
+    warm=ll.mat(K,'warm',emc=(1.,.62,.26),col=(1.,.60,.20),em=3.2,scale=2.,tone=1.); hp=np.array([hx-RD/2-2.55,hy+BSY*.0+RD/2+6.,0]); HOMEL=[K.box('win',(.08,1.5,1.7),warm,0)]; HOMEL[0].location=(hx-RD/2-2.50,hy+RD/2+7.,5.2); K.point('wl',(hx-RD/2-.9,hy+RD/2+7.,5.0),420,AMB,.4)
     q=K.box('winr',(3.4,3.0,.10),warm,0); q.location=(hx-RD/2-5.2,hy+RD/2+7.,16.); HOMEL.append(q)   # the same light, seen from above, coming up through its skylight
     # ---- inside the bus, on its own ground
     n1=set(bpy.data.objects); I=lambda nm,sz,lc,mm,bv=.02,rx=(0,0,0):(lambda q:(setattr(q,'location',(IX+lc[0],lc[1],lc[2])),setattr(q,'rotation_euler',rx),q)[2])(K.box(nm,sz,mm,bv,3)); seat=m('seatm',col=c(.85),a=(.3,.25,.95),b=(1.,.2,.2),scale=1.5,tone=.55); trim=m('trim',col=c(.8),a=(.4,.5,.8),b=(.8,-.4,.5),scale=1.3,tone=.5)
@@ -147,7 +151,7 @@ def build(K):
     for dx,sz in((0,(.13,.06,1.70)),(0,(.13,1.42,.06))): q=K.box('mun',sz,wallx,0); q.location=(IX+8.42,-6.7,2.95); q.parent=EXT
     K.box('rd2',(16,90,.1),road,0).location=(IX+9,0,-.55)
     # lamps sliding by; the last one is hers, and its bracket stands between its light and the glass
-    SWP=K.point('sw',(IX+6.5,0,4.6),520,(1,1,1),.10); SWP.data.shadow_soft_size=.025
+    SWP=K.point('sw',(IX+6.5,0,4.6),520,AMB,.10); SWP.data.shadow_soft_size=.025
     GOB=K.emblem('gob',.25,mk,.012,ridge=False)
     K.area('cab',(IX-.4,1.3,2.2),(IX+.3,.0,.9),.7,5.5,(1,1,1)); SKY=K.area('sky',(LP[0]-6,-9,9),(LP[0],0,1.5),5.,620,(1,1,1)); K.world(lambda t,x,y,z:((.075,.075,.075,1),(0,0,0,1)))
 def ladpt(h):
@@ -192,7 +196,7 @@ def xstrap(b):
     Q=np.array([kit.cr(P,t) for t in np.linspace(0,1,48)]); XST.data.splines[0].points.foreach_set('co',np.c_[Q,np.ones(48)].astype('f4').ravel()); XST.data.update_tag()
 def walkin(b,x,look):
     from cast import stand
-    ph=x*2*pi/1.30; sw=min(1,abs(x)*1.6); y=-1.55-x; st=.34*sin(ph)*sw; stand(b,LP[0]-1.30,y,.0 if 0 else .15*0,176,w=.09,step=st,lean=3,toe=5,look=look); return b
+    ph=x*2*pi/1.30; sw=min(1,abs(x)*1.6); y=-1.55-x; st=.34*sin(ph)*sw; stand(b,LP[0]+1.12,y,.0 if 0 else .15*0,176,w=.09,step=st,lean=3,toe=5,look=look); return b
 def asleep(b,f,mv):
     from figure import eul,rot
     b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; br=.8*sin(f*2*pi/104)*(1-sm(796,806,f))+5.2*(sm(800,824,f)-1.25*sm(828,872,f));  jg=.5*sin(f*.9)*mv; b.loc=np.array([IX+.78,-.16,.575+.002*jg])-hip; b.set(spine05=(-7,0,0),spine04=(3,5,0),spine03=(5+br,6,0),spine02=(5,5,0),neck01=(3,6,4),neck02=(2,8,4),head=(2+jg*.6-4*sm(800,824,f)+7*sm(828,872,f),13,10)); b.fk()
@@ -200,24 +204,24 @@ def asleep(b,f,mv):
     b.fk(); b.fw=dict(eyeBlink=1.,browInnerUp=.75*sm(806,822,f)*(1-.6*sm(840,876,f)),mouthSmile=.38*sm(836,872,f)); return b
 def pose(K,f):
     from mathutils import Vector
-    s,a,b=shot(SHOTS,f); hide=lambda o,h:setattr(o,'hide_render',bool(h)); g=lit(f); K.setv('glow',2.6*g); K.setv('mkt',.9 if s not in('out','pre','climb','fix') else (.9 if s=='fix' else .16+.74*g)); LIT.data.energy=(1500 if s!='fix' else 150)*g; SKY.data.energy=620*(.13 if s=='fix' else 1); [setattr(l.data,'energy',3000*(1+2.6*exp(-((f-(352+4.4*i))/7.)**2)*(s=='over'))) for i,l in enumerate(PL)]; b_=WO.b; inn=s in('seat','coat')
+    s,a,b=shot(SHOTS,f); hide=lambda o,h:setattr(o,'hide_render',bool(h)); g=lit(f); K.setv('glow',2.6*g); K.setv('mkt',.9 if s not in('out','pre','climb','fix') else (.9 if s=='fix' else .16+.74*g)); LIT.data.energy=(2300 if s!='fix' else 235)*g; SKY.data.energy=620*{'fix':.20,'over':.10}.get(s,1.); [setattr(l.data,'energy',4600*(.0 if s in('out','pre','climb','fix') else 1.)*(1+2.2*exp(-((f-(352+4.4*i))/7.)**2)*(s=='over'))) for i,l in enumerate(PL)]; b_=WO.b; inn=s in('seat','coat')
     for o in INT: hide(o,not inn)
     for o in EXT.children: hide(o,not inn)
     for o in GOB.children: hide(o,s!='coat')
     s_=s; hide(BULB,True); [hide(c,s=='over' and f<330) for c in BUS.children]
     WO.show(s!='bus'); [hide(c,inn or s=='bus' or s=='over') for c in BAG.children]; hide(HOMEL[1],s not in('over','bus')); hide(XST,s not in('climb','fix')); [hide(c,True) for c in BAG.children if c.name.startswith('strap') and s not in('out','pre')]
     if s in('out','pre'):
-        f=f-900 if s=='pre' else f; x=1.60*(1-cl((f+18)/40.)) if f<22 else 0; x=x if x<.25 else x; lk=(8*sm(20,40,f),-26*sm(18,38,f)); walkin(b_,x,lk); b_.fw=dict(browInnerUp=.3*sm(20,40,f)); BAG.location=tuple(b_.j('wrist.L')+np.array([0,.02,-.52])); BAG.rotation_euler=(0,0,.1)
+        f=f-900 if s=='pre' else f; x=1.60*(1-cl((f+18)/40.)) if f<22 else 0; x=x if x<.25 else x; sl=sm(16,30,f)*(1-sm(44,62,f)); lk=(-8*sm(44,64,f),15*sl-26*sm(44,64,f)); walkin(b_,x,lk); b_.set(spine03=(4+7*sl,0,0),spine02=(3+6*sl,0,0)); [b_.set(**{'clavicle.'+k_:(0,0,0)}) for k_ in ()]; b_.fk(); b_.fw=dict(browInnerUp=.3*sm(20,40,f)); BAG.location=tuple(b_.j('wrist.L')+np.array([0,.02,-.52])); BAG.rotation_euler=(0,0,.1)
     elif s in('climb','fix','over'):
-        h=hf(f); rc=sm(210,226,f) if s!='climb' else 0.; bagat(b_,h,f); climb(b_,h,rc,f); b_.fw=dict(eyeSquint=.35*(sm(FIX-3,FIX+2,f)),browInnerUp=.2,mouthSmile=.25*sm(FIX+4,FIX+18,f)); BAG.location=tuple(BAGP); BAG.rotation_euler=(.03*sin(h*2*pi/.58),0,.05); xstrap(b_); c,_=carry(f) if s!='climb' else (np.array([LP[0],LP[1],GZ]),0); GLB.location=tuple(c); GLB.rotation_euler=(-twist(f)[1],0,0)
+        h=hf(f); rc=sm(210,226,f)*(1-sm(318,330,f)) if s!='climb' else 0.; bagat(b_,h,f); climb(b_,h,rc,f); b_.fw=dict(eyeSquint=.35*(sm(FIX-3,FIX+2,f)),browInnerUp=.2,mouthSmile=.25*sm(FIX+4,FIX+18,f)); BAG.location=tuple(BAGP); BAG.rotation_euler=(.03*sin(h*2*pi/.58),0,.05); xstrap(b_); c,_=carry(f) if s!='climb' else (np.array([LP[0],LP[1],GZ]),0); GLB.location=tuple(c); GLB.rotation_euler=(-twist(f)[1],0,0)
     if s=='bus': d=busd(f); p,u=smoothway(d); n=np.array([u[1],-u[0]]); BUS.location=(p[0]+n[0]*2.1,p[1]+n[1]*2.1,0); _,ua=smoothway(d+3); tr=u[0]*ua[1]-u[1]*ua[0]; BUS.rotation_euler=(.006*sin(f*.31),.32*tr+.012*sin(f*.23),atan2(u[1],u[0])-pi/2)
     else: BUS.location=(0,400,0)
     SWP.data.energy=0
     if inn:
         asleep(b_,f,moving(f)); e=ext(f); EXT.location=(0,e,0) if 1 else 0
-        if s=='seat': y=((e*1.0)%9.0)-4.5; SWP.location=(IX+6.5,y*1.7+.6,4.3); SWP.data.energy=2600*max(0,1-abs(y)/4.6)
+        if s=='seat': y=((e*1.0)%9.0)-4.5; SWP.location=(IX+6.5,y*1.7+.6,4.3); SWP.data.energy=4000*max(0,1-abs(y)/4.6)
         else:
-            L=np.array([IX+7.0,10.5+e*1.0,3.9]); T=(b_.j('spine02')+b_.j('spine03'))/2+np.array([-.055,.13,.150]); q=.72; G0=np.array([IX+7.0,10.5,3.9]); gp=G0+(T-G0)*q+[0,e,0]; SWP.location=tuple(L); SWP.data.energy=9500*(1-.6*cl(e/9.)); d=Vector(tuple(T-G0)); GOB.location=tuple(gp); GOB.rotation_euler=(0,0,atan2(d.y,d.x)-pi/2)
+            L=np.array([IX+7.0,10.5+e*1.0,3.9]); T=(b_.j('spine02')+b_.j('spine03'))/2+np.array([-.055,.13,.150]); q=.72; G0=np.array([IX+7.0,10.5,3.9]); gp=G0+(T-G0)*q+[0,e,0]; SWP.location=tuple(L); SWP.data.energy=14500*(1-.6*cl(e/9.)); d=Vector(tuple(T-G0)); GOB.location=tuple(gp); GOB.rotation_euler=(0,0,atan2(d.y,d.x)-pi/2)
     WO.pose(); import dress as D; from figure import BI; BUN.hide_render=s=='bus'; BUN.data.vertices.foreach_set('co',D.s_carry(b_,BI['head'],BUNV).astype('f4').ravel()); BUN.data.update()
 def score(M):
     q=np.random.default_rng(12); fr=M.F_; SR=M.SR
@@ -235,13 +239,17 @@ def score(M):
     M.put(M.crack(.012,1600,9000),FIX,.5,.1,.5); hum(FIX+3,.9,.55,.1); [M.put(M.fork(NT(s),8,4.2),FIX+3+3*i,.24,q.uniform(-.4,.4),.7) for i,s in enumerate((12,19,24,31))]; M.put(M.bell(NT(24),5,2.),FIX,.20,.1,.6); M.put(M.boom(70,41,1.6,.5,.2),FIX,.40,0,.4)
     M.whoosh(400,4.4,90,900,.20,0,.6)
     for i in range(26): M.put(M.fork(NT((24,27,31,34,36,39,43)[i%7]),7,2.6),352+4.4*i+q.normal()*.5,.11,q.uniform(-.8,.8),.7)   # one small note for every lamp behind her
+    # night air, cloth and the glass turning in its socket
+    gu=.6+.4*np.sin(M.t*.9)*np.sin(M.t*.37+1); M.extra0=M.nz(170,620)*(.030*np.interp(fr,[0,300,420,508,600,620,900],[1,1,1.5,1.2,1.,.25,.2])*gu)[:,None]
+    for f in list(range(108,216,12))+[212,236,250,262]: u=M.tt(.28); M.put(M.bp(q.normal(size=len(u)),900,4200)*np.sin(np.pi*u/.28)**2,f+q.normal()*1.5,.075,.1*(-1)**f,.3)
+    for f in(219,226,272,283): u=M.tt(.16); M.put(np.sin(2*np.pi*(1750+500*u/.16)*u)*np.sin(np.pi*u/.16)**2*.5+np.sin(2*np.pi*(2630+700*u/.16)*u)*np.sin(np.pi*u/.16)**2*.25,f,.050,.1,.45)
     # the bus: a low four-stroke that idles down when it stops
-    ff=M.t*30; sp=np.interp(ff,[0,500,520,640,790,STOPF,900],[0,0,34,34,34,19,19]); g=np.interp(ff,[0,498,530,640,650,790,STOPF,900],[0,0,.55,.7,1.,1.,.55,.45]); ph=2*pi*np.cumsum(sp)/SR; eng=(np.sin(ph)+.6*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.22*np.sin(5*ph+1))*g*.10; eng=eng*(1+.25*np.sin(ph/4)); M.extra=eng[:,None]*np.array([[1.,.94]])+M.nz(90,420)*(.05*g)[:,None]+M.nz(28,95)*(.16*np.interp(ff,[0,632,648,790,STOPF,900],[0,0,1,1,.15,.1])*(1+.35*np.sin(2*pi*ff/30*1.7)*np.sin(2*pi*ff/30*.43)))[:,None]
+    ff=M.t*30; sp=np.interp(ff,[0,500,520,612,790,STOPF,900],[0,0,34,34,34,19,19]); g=np.interp(ff,[0,498,530,612,622,790,STOPF,900],[0,0,.55,.7,1.,1.,.55,.45]); ph=2*pi*np.cumsum(sp)/SR; eng=(np.sin(ph)+.6*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.22*np.sin(5*ph+1))*g*.10; eng=eng*(1+.25*np.sin(ph/4)); M.extra=eng[:,None]*np.array([[1.,.94]])+M.nz(90,420)*(.05*g)[:,None]+M.nz(28,95)*(.16*np.interp(ff,[0,604,620,790,STOPF,900],[0,0,1,1,.15,.1])*(1+.35*np.sin(2*pi*ff/30*1.7)*np.sin(2*pi*ff/30*.43)))[:,None]
     u=M.tt(1.5); M.put(M.bp(q.normal(size=len(u)),350,1500)*np.sin(np.pi*np.clip(u/1.5,0,1))**1.5,827,.34,.05,.25)   # she breathes out
     hum(806,2.9,.16,.35)                                                                     # the lamp she lies under
     for f in(690,741): M.put(M.knock(95,.09),f,.35,0,.35)
-    u=M.tt(1.1); M.put(M.bp(q.normal(size=len(u)),2200,8000)*np.exp(-u*3.2)*np.minimum(1,u/.02),STOPF-2,.26,.3,.4)
+    u=M.tt(1.1); M.put(M.bp(q.normal(size=len(u)),2200,8000)*np.exp(-u*3.2)*np.minimum(1,u/.02),STOPF-2,.17,.3,.4)
     M.chord([NT(s) for s in(12,19,22)],20,206,.34,16,20); M.chord([NT(s) for s in(8,15,20)],200,FIX,.30,20,6); M.chord([NT(s) for s in(12,19,24,27,31)],FIX,508,.62,7,30); M.chord([NT(s) for s in(8,15,24,27)],500,640,.52,24,30); M.chord([NT(s) for s in(10,17,22,26)],636,770,.42,24,30); M.chord([NT(s) for s in(12,16,19,24,31)],770,898,.62,36,14)
-    M.extra=M.extra+M.drone(M.D1,[(0,.3),(296,.3),(400,.6),(640,.4),(900,.3)],[(0,.15),(296,.15),(400,.6),(640,.3),(900,.15)])*.45+M.nz(260,1100)*(.012*np.interp(fr,[0,300,420,508,640,900],[1.,1.,1.6,.8,.3,.3]))[:,None]
+    M.extra=M.extra+M.extra0+M.drone(M.D1,[(0,.3),(296,.3),(400,.6),(640,.4),(900,.3)],[(0,.15),(296,.15),(400,.6),(640,.3),(900,.15)])*.45+M.nz(260,1100)*(.012*np.interp(fr,[0,300,420,508,640,900],[1.,1.,1.6,.8,.3,.3]))[:,None]
 NT=lambda s:41.2*2**(s/12)
 ROOM=(3.0,.70)

@@ -9,7 +9,7 @@ def setup(K,spp_denoise=True):
         a=v.aovs.add(); a.name=n; a.type='COLOR'
     v.use_pass_normal=True; r=K.S.render; r.use_motion_blur=False; r.image_settings.color_depth='32'; r.image_settings.exr_codec='ZIP'; K.S.cycles.pixel_filter_type='BOX'; K.S.cycles.filter_width=.6
 ID=[0]
-def mat(K,name,col=(.95,.70,.32),a=(.42,.55,.72),b=(.72,-.60,.35),scale=1.,rest=False,tone=.8,ro=.9,met=0.,em=None,ang=False,keep=False,extra=None):
+def mat(K,name,col=(.95,.70,.32),a=(.42,.55,.72),b=(.72,-.60,.35),scale=1.,rest=False,tone=.8,ro=.9,met=0.,em=None,ang=False,keep=False,extra=None,emc=(1,1,1)):
     """a, b: the two directions the graver runs across, in object space (or rest space for people). ang: count round the z axis instead (lathes, balls)."""
     ID[0]+=1; i=ID[0]
     def fn(t):
@@ -19,9 +19,9 @@ def mat(K,name,col=(.95,.70,.32),a=(.42,.55,.72),b=(.72,-.60,.35),scale=1.,rest=
         if extra: e=extra(t,p); A=e.get('a',A); B=e.get('b',B); c=e.get('col',col)
         o=t.a('OutputAOV',{'Color':t.a('CombineXYZ',{'X':A,'Y':B,'Z':float(i)}).outputs[0]},aov_name='ph'); q=t.a('OutputAOV',{'Color':c if hasattr(c,'node') else (*c,1.)},aov_name='ik')
         d=dict(col=(tone,)*3,ro=ro,met=met)
-        if em: d.update(em=(1,1,1),es=em)
+        if em: d.update(em=emc,es=em)
         if extra and 'tone' in e: d['col']=e['tone']
-        if extra and 'es' in e: d.update(em=(1,1,1),es=e['es'])
+        if extra and 'es' in e: d.update(em=emc,es=e['es'])
         return d
     return K.mat(name,fn)
 def load(p):
