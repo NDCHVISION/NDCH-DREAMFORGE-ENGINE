@@ -41,7 +41,9 @@ for p in P:
     for k in(0,1):
         t=p/12+k/24; y=im
         if not a.clean:
-            if t>=card: o=min(1,(t-card)/.14); y=y*(1-.90*o*LY['top']); y=C.put(y,LY['card'],o)
+            if t>=card-.17:
+                y=y*(1-.985*min(1,(t-card+.17)/.13)*LY['top'])
+                if t>=card: y=C.put(y,LY['card'],min(1,(t-card+.042)/.12))
             if CUT['tab']+.2<=t<CUT['sip']: y=C.put(y,steep,min(1,(t-CUT['tab']-.2)/.12))
             for q,(s,e) in E.items():
                 if s<=t<e: y=C.put(y,cap[q])
