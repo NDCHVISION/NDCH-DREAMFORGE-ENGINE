@@ -24,7 +24,7 @@ Replaces cut 10. It is a repost, so it is **024 II** on the cover, in the video 
 
 **Gemini Neon, every cut:** second version 6.2, cut 3 7.3, cut 4 7.4, cut 6 7.4, cut 7 6.2, plan for cut 8 7.5, cut 8 7.2 (would publish), cut 9 7.0 (would not publish as is: glasses arm brushing the brow, last line). Cut 5's 8.0 came from a model not confirmed as Neon. Cut 10: Gemini 6.5, Astra 6.3 8.1 (sound heard); both would hold it for the last line.
 
-**Cut 11 against cut 10, both orders (rule 45):** Gemini Neon picks cut 11 both ways, 7.8 to 7.3 and 8.0 to 7.0. Logged in `reviews/order-test/log.json`. An earlier build of cut 11, which cut to black on the strike, was a tie: Gemini picked whichever clip came second. Its notes said the new line was better and the full strike with a ring-out was better, so the final cut has both. Astra has not compared the two: ChatGPT was signed out.
+**Cut 11 against cut 10, both orders (rule 45):** Gemini Neon picks cut 11 both ways, 7.8 to 7.3 and 8.0 to 7.0. Logged in `reviews/order-test/log.json`. An earlier build of cut 11, which cut to black on the strike, was a tie: Gemini picked whichever clip came second. Its notes said the new line was better and the full strike with a ring-out was better, so the final cut has both. Astra 6.3 also picks cut 11 both ways, 8.9 to 8.2 and 8.5 to 7.7.
 
 **Fixed in cut 11:** the last line; the glasses come off in one continuous take (cut 10 jumped); most of the stone burst moved from the hammer head to the chisel tip; bolder captions on the hammer shots; the title out of the way of the impact.
 
@@ -33,6 +33,6 @@ Replaces cut 10. It is a repost, so it is **024 II** on the cover, in the video 
 **Lessons:** a title card in a silence reads as the end. A payoff object (here the chisel) has to be seen early. Hands on glasses bend them in most takes: start with the hand already gripping, and cut from the grip to the bare face.
 
 **Cover:** `assets/covers/024_II_FRAMES_vertical.png`, with the R in `assets/covers/re-release/` (`cover_ii.py`).
-**Not done:** owner's yes on the video, cover and dates; copy through Astra (`POST_COPY_DRAFT.md`); scheduling.
+**Booked (Dec 30):** YouTube, X and Instagram Jan 14, Facebook Jan 23. TikTok is not booked; see the note in `posts/reels/024_FRAMES.json`, which holds the Astra-checked copy.
 
 **Rebuild:** `focus.py` loads the shared helpers from `render.py`. Paths point at the machine it ran on.

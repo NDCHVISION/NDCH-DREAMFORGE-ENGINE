@@ -60,6 +60,8 @@ export const POST_STATUSES = ['draft', 'scheduled', 'posted'] as const;
 
 export interface ReelPost {
   posting: string;
+  /** Roman numeral for a repost where an earlier cut is live ("II"): YouTube, TikTok and Facebook must then show "024 II" (docs/NUMBERING.md). */
+  edition?: string;
   title: string;
   engine_id?: string;
   emoji?: string;
@@ -393,9 +395,12 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));
   if (p.carousel) errs.push(...validateCarousel(p, where));
+  if (p.edition !== undefined && !/^(II|III|IV|V|VI)$/.test(p.edition)) errs.push(`${where}: edition must be a Roman numeral from II`);
   const n = label(p);
-  if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
-    errs.push(`${where}: youtube.title should start with "${n} | ${p.title}"`);
+  const nr = p.edition ? `${n} ${p.edition}` : n;
+  if (p.edition && p.platforms?.facebook?.title && !p.platforms.facebook.title.endsWith(` ${nr}`)) errs.push(`${where}: facebook.title should end with "${nr}"`);
+  if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${nr} | ${p.title}`))
+    errs.push(`${where}: youtube.title should start with "${nr} | ${p.title}"`);
   const tt = p.platforms?.tiktok?.caption;
   // Artifacts carry no public number or title line: the caption is the blurb alone.
   if (tt && p.series !== 'artifact') {
@@ -405,8 +410,8 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
     const [head, blank, line, ...rest] = all;
     // FREQ (from 002) may add its signature close as a second line under the affirmation.
     const signed = p.series === 'freq' && rest.length === 1 && rest[0].includes(FREQ_SIGNATURE.close);
-    if (head !== `${n}| ${p.title}` || blank !== '' || !line?.trim() || (rest.length && !signed))
-      errs.push(`${where}: tiktok.caption must be "${n}| ${p.title}", a blank line, then one line from the reel (a hashtag line may close it after a blank line)${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
+    if (head !== `${nr}| ${p.title}` || blank !== '' || !line?.trim() || (rest.length && !signed))
+      errs.push(`${where}: tiktok.caption must be "${nr}| ${p.title}", a blank line, then one line from the reel (a hashtag line may close it after a blank line)${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
   }
   const li = p.platforms?.linkedin;
   if (li) {
