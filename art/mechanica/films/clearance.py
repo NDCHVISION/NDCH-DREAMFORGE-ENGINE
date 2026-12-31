@@ -4,10 +4,11 @@ import numpy as np,os
 from math import *
 from clock import *
 T=75; A=radians(58); PZ=3.36; LIP=1.86; RL=.74; GAP=.115; FY=RL+GAP   # FY: where the nose is
-SHOTS=[('lash',0,75),('marks',75,140),('beside',140,234),('over',234,267),('near',267,330),('feet',330,405),('teach',405,562),('hand',562,640),('front',640,735),('last',735,900)]
+SHOTS=[('front',0,75),('side',75,150),('swap',150,309),('over',309,342),('near',342,416),('teach',416,592),('hand',592,672),('side2',672,790),('close',790,900)]
+SH=75; SW=156      # the rescue was timed for f-75; the handing over for f+156
 OUT=.26; PULL=286   # how far past the marks he creeps, and when the hand takes him back. The bell crosses at 262.5 and at 300: he is only ever out between the two.
-CAPS=[(['He knew where','to *stand.*'],10,96,{'y':1555}),(['Someone','*showed* him.'],436,540,{'y':1555}),(['Now it was','*his* turn.'],648,732,{'y':1555})]
-SHUT={'lash':.5,'last':.5,'near':.5}; BLEND=0; ZSOFT={}
+CAPS=[(['It had *never*','touched him.'],2,66,{'y':470}),(['Someone stood here','*before* him.'],196,292,{'y':470}),(['Now it was','*his* turn.'],690,782,{'y':1555})]
+SHUT={'front':.5,'close':.5,'near':.5}; BLEND=0; ZSOFT={}
 def th(f): 
     """large-angle pendulum, close enough to the elliptic solution"""
     p=2*pi*(f)/T; return A*(sin(p)+.018*sin(3*p))
@@ -17,18 +18,19 @@ HOL=[(.118,FY+.108),(-.118,FY+.108)]   # centres of the two hollows, x and y (to
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.006
     P=lambda x,l:C((x+w[0],FY-.045+w[1]*.5,1.632+w[2]*.5),(0,FY-.025,1.640),l,0,abs(x)-.02,3.2)
-    if s=='lash': return P(3.15,140-8*t)
-    if s=='last': e=sm(0,.86,t); return P(3.15,92*(140/92)**e)
-    if s=='marks': return C((.42-.10*t+w[0]*.5,-.02+.05*t,.62),(-.01,FY+.05,.0),40,0,1.12,3.6)
-    if s=='beside': return C((-.70+.25*t+w[0],-2.15+.2*t,1.62+w[2]),(.18,FY+.05,1.50),60,0,2.85,3.6)
+    if s=='front': return C((.03+w[0],-3.05+.75*sm(0,1,t),1.62+w[2]),(0,.6,1.56+.04*t),44,0,3.7,4.5)
+    if s=='side': return P(3.15,(66+16*t))
+    if s=='swap': return C((-.62+.22*t+w[0],-.42-.05*t,.86-.06*t),(.02,FY+.05,.03),34,0,1.55,4.)
     if s=='over': return C((.62-.06*t+w[0]*.5,FY-.52,.44),(-.01,FY-.01,.0),34,0,.93,4.)
-    if s=='near': k=kicks(f,[(300,.02)],6); return C((-2.75+.10*t+w[0]+k[0],FY-.30+k[1],1.58+k[2]),(.10,FY-.06,1.53),58,0,2.75,2.6)
-    if s=='feet': return C((-.66+.10*t+w[0]*.5,-.20,.26),(.0,FY+.06,.06),36,0,1.22,3.6)
-    if s=='teach': return C((-.52+.24*t+w[0],-1.90+.25*t,1.63+w[2]),(.14,FY+.05,1.56),66-0*t,0,2.62,3.4)
+    if s=='near': k=kicks(f,[(375,.02)],6); return C((-2.75+.10*t+w[0]+k[0],FY-.30+k[1],1.58+k[2]),(.10,FY-.06,1.53),58,0,2.75,2.6)
+    if s=='teach': return C((-.52+.24*t+w[0],-1.90+.25*t,1.63+w[2]),(.14,FY+.05,1.56),66,0,2.62,3.4)
     if s=='hand': return C((-.42+w[0],-1.12,1.76+w[2]),(.25,FY+.12,1.42),68,0,2.2,2.6)
-    return C((.03+w[0],-3.05+.75*sm(0,1,t),1.62+w[2]),(0,.6,1.56+.04*t),44,0,3.7,4.5)
+    if s=='side2': return P(3.15,82+20*t)
+    # the last pass: the camera falls back to where the film began, and the bell itself changes one of them for the other
+    e=sm(863,900,f); w0=wob(900)*.006; t=min(t,.68); m=lambda p,q:tuple(np.array(p,float)*(1-e)+np.array(q,float)*e); g=lambda p,q:p*(1-e)+q*e
+    return C(m((0+w[0]*.4,-1.95+.45*t,1.575),(.03+w0[0],-3.05,1.62+w0[2])),m((0,FY,1.565),(0,.6,1.56)),g(62+4*t,44),0,g(2.75-.45*t,3.7),g(3.6,4.5))
 def look(f,x):
-    s=x.s; return dict(ex={'lash':2.05,'last':2.0,'near':1.9,'marks':1.6,'over':1.7,'feet':1.7,'hand':1.6}.get(s,1.5),bloom=.42,thr=1.1,tint=(1.,.80,.58),ca=.0008,streak=.10,grade=(.94,.99,1.08),sharp=.18)
+    s=x.s; return dict(ex={'side':1.75,'side2':1.95,'near':1.8,'over':1.7,'swap':1.65,'hand':1.6,'close':1.35+.15*sm(863,900,f)}.get(s,1.5),bloom=.42,thr=1.1,tint=(1.,.80,.58),ca=.0008,streak=.10,grade=(.94,.99,1.08),sharp=.18)
 def start(): return None
 def air(f,x):
     x.fog(.012,.10,0,16,.8,1.1,(.05,.02),(.006,.008,.013),(.045,.060,.085),(-.8,.5,.35),5)
@@ -121,11 +123,11 @@ def build(K):
                 else: break
             P[k]=(x,z,lf,tp)
         # weight goes over the standing foot while the other is in the air
-        wl=.5+.30*np.clip((P['R'][2]-P['L'][2])/.09,-1,1); xc=P['L'][0]*wl+P['R'][0]*(1-wl); zc=min(P['L'][1],P['R'][1]); cr=.012+.050*min(1,abs(P['L'][0]-P['R'][0])/.75)
+        wl=.5+.36*np.clip((P['R'][2]-P['L'][2])/.09,-1,1); xc=P['L'][0]*wl+P['R'][0]*(1-wl); zc=min(P['L'][1],P['R'][1]); cr=.010+.026*min(1,abs(P['L'][0]-P['R'][0])/.75)
         stand(b,xc,FY+.17,zc,0,w=.115*1.7/b.H,toe=7,look=look,lean=back,crouch=cr); an=b.h[BI['foot.L']][2]+D.SOLE*u
         for k,s_ in (('L',1),('R',-1)): x,z,lf,tp=P[k]; b.leg(k,np.array([x,FY+.17,z+lf+an]),pole=(.12*s_,-1,.1),foot=rot((0,0,1),radians(7*s_))@eul(tp,0,0))
         return b.snap()
-    h=.115; KPLAN=dict(L=[(0,0,h,-HD),(312,326,.43,0),(338,350,.76,0)],R=[(0,0,-h,-HD),(324,341,.30,0),(349,360,.53,0)]); s1=.645
+    h=.115; KPLAN=dict(L=[(0,0,h,-HD),(312,326,.43,0),(338,350,.76,0)],R=[(0,0,-h,-HD),(325,340,.245,0),(350,362,.53,0)]); s1=.645
     CK=[(0,KP.home),(308,KP.home)]+[(f,walk(KP.b,KPLAN,f,(-28*sm(326,362,f),8*sm(326,362,f)))) for f in range(312,366,2)]
     n_=NV.b; NPLAN=dict(L=[(0,0,-.80,0),(384,398,-.40,0),(410,427,h,-HD)],R=[(0,0,-1.03,0),(396,411,-.50,0),(425,440,-h,-HD)])
     CN=[(f,walk(n_,NPLAN,f,(18*(1-sm(400,440,f)),14+8*sm(400,436,f)))) for f in range(380,446,2)]+[(464,NV.home)]
@@ -148,10 +150,10 @@ def build(K):
     NV.out=out
     def elder(f):
         """hand comes up, takes the shoulder, hauls, stays; at the end it lets go"""
-        g=ss(PULL-12,PULL-1,f)*(1-ss(604,622,f)); q=ss(258,272,f)*(1-ss(PULL,PULL+11,f)); T_=KP.top+np.array([0,-OUT*q,0]); rest=np.array([.56-.27,FY+.02,.92]); up_=np.array([.0,-.03,.07])*sin(pi*g); kpose(.56,hand=rest*(1-g)+T_*g+up_,look=(-34*sm(PULL-30,PULL-14,f)*(1-sm(618,636,f)),4),face=-10); b=KP.b; h=ss(PULL,PULL+6,f)*(1-ss(PULL+10,PULL+36,f)); b.set(spine03=R_(b,'spine03')@eul(-3*h,0,-5*h)); b.arm('R',rest*(1-g)+T_*g+up_,pole=(-.4,.5,-1.),hand=((.15,-.25,-1.),(-.95,-.15,-.12))); c=.55*h; b.curl('R',(16+30*c,18+40*c,22+30*c,26+20*c),spread=5,thumb=(6+20*c,-10,8+20*c)); b.fk()
+        g=ss(PULL-12,PULL-1,f)*(1-ss(548,568,f)); q=ss(258,272,f)*(1-ss(PULL,PULL+11,f)); T_=KP.top+np.array([0,-OUT*q,0]); rest=np.array([.56-.27,FY+.02,.92]); up_=np.array([.0,-.03,.07])*sin(pi*g); kpose(.56,hand=rest*(1-g)+T_*g+up_,look=(-34*sm(PULL-30,PULL-14,f)*(1-sm(566,584,f)),4),face=-10); b=KP.b; h=ss(PULL,PULL+6,f)*(1-ss(PULL+10,PULL+36,f)); b.set(spine03=R_(b,'spine03')@eul(-3*h,0,-5*h)); b.arm('R',rest*(1-g)+T_*g+up_,pole=(-.4,.5,-1.),hand=((.15,-.25,-1.),(-.95,-.15,-.12))); c=.55*h; b.curl('R',(16+30*c,18+40*c,22+30*c,26+20*c),spread=5,thumb=(6+20*c,-10,8+20*c)); b.fk()
     KP.elder=elder
     # ---- light: one low slit, raking the floor, and the cold of a tower
-    K.area('slit',(-2.6,.55,.42),(.3,FY+.02,.0),.16,74,(.55,.72,1.),.5); K.area('key',(-2.9,-1.5,3.0),(.0,.7,1.45),.45,120,(.55,.72,1.),1.2); K.area('cool',(3.1,-2.6,2.6),(0,.5,1.3),1.2,64,(.46,.64,1.)); bk=K.area('bellk',(-1.4,-3.6,2.9),(0,0,2.2),1.2,120,(1.,.62,.28)); bk2=K.area('bellk2',(2.6,-1.6,1.2),(0,0,2.),.8,20,(1.,.58,.24)); gl=K.area('bellg',(0,.70,-1.62),(0,1.5,-1.60),.34,5.5,(1.,.58,.24),glossy=False); gl.parent=BELL; rc=bpy.data.collections.new('bellonly'); [rc.objects.link(o) for o in [BELL]+list(BELL.children_recursive) if o.type!='LIGHT' and o.name in K.COL.objects]; bk.light_linking.receiver_collection=rc; bk2.light_linking.receiver_collection=rc; K.area('front',(0,-4.2,1.2),(0,1,1.4),1.6,9,(.75,.85,1.),glossy=False)
+    K.area('slit',(-2.6,.55,.42),(.3,FY+.02,.0),.16,74,(1.,.70,.42),.5); K.area('key',(-2.9,-1.5,3.0),(.0,.7,1.45),.45,130,(1.,.76,.52),1.2); K.area('cool',(3.1,-2.6,2.6),(0,.5,1.3),1.2,64,(.46,.64,1.)); bk=K.area('bellk',(-1.4,-3.6,2.9),(0,0,2.2),1.2,120,(1.,.62,.28)); bk2=K.area('bellk2',(2.6,-1.6,1.2),(0,0,2.),.8,20,(1.,.58,.24)); gl=K.area('bellg',(0,.70,-1.62),(0,1.5,-1.60),.34,5.5,(1.,.58,.24),glossy=False); gl.parent=BELL; rc=bpy.data.collections.new('bellonly'); [rc.objects.link(o) for o in [BELL]+list(BELL.children_recursive) if o.type!='LIGHT' and o.name in K.COL.objects]; bk.light_linking.receiver_collection=rc; bk2.light_linking.receiver_collection=rc; K.area('front',(0,-4.2,1.2),(0,1,1.4),1.6,9,(.75,.85,1.),glossy=False)
     K.area('rimL',(-2.4,1.2,2.6),(0,.8,1.5),.4,50,(.62,.78,1.)); K.world(lambda t,x,y,z:((.007,.009,.014,1),(.003,.003,.004,1)))
 def R_(b,n): return b.R[BI_(n)]
 def eul_(*a):
@@ -170,17 +172,22 @@ def blow(A,f,amp=1.):
         v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); z=v[:,2]; k=(.020 if n.startswith('collar') else .004+.030*np.clip((1.02-z)/.35,0,1)+.006*np.clip((z-1.30)/.12,0,1)*(v[:,1]<FY+.12)); r_=1+.5*np.sin(z*31+f*1.7)+.4*np.sin(v[:,0]*23-f*1.3); v[:,0]+=g*k*r_; v[:,1]+=abs(g)*k*.7*np.sin(z*19+f); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
 def pose(K,f):
     s,a,b=shot(SHOTS,f); br=.006*sin(2*pi*f/75.); p=(f+T/4)%(T/2)-T/4; near=max(0,1-abs(p)/11)
-    kp=s in('lash','marks','beside','over','near','teach') or (s=='hand' and f<638); nv=s not in('lash','marks'); KP.show(kp); NV.show(nv)
+    kp=s in('front','side','swap','over','near','teach') or (s=='hand'); nv=s not in('front','side') and not (s=='swap' and f+SW<=376); KP.show(kp); NV.show(nv); g=f-SH
     if kp:
-        if s in('lash','marks'): KP.b.load(KP.home)
-        else: KP.elder(f)
-        KP.b.set(spine03=R_(KP.b,'spine03')@eul_(br*60,0,0)); KP.b.fw=dict(mouthPress=.15,eyeSquint=.10+.12*near*(s=='lash')); KP.pose(); KP._last=None; blow(KP,f,1. if s in('lash','marks') else .6)
+        if s in('front','side'): KP.b.load(KP.home)
+        elif s=='swap': KP.b.load(KP.clip.at(f+SW))
+        else: KP.elder(g)
+        KP.b.set(spine03=R_(KP.b,'spine03')@eul_(br*60,0,0)); KP.b.fw=dict(mouthPress=.15,eyeSquint=.10+.12*near*(s=='side')); KP.pose(); KP._last=None; blow(KP,f,1. if s in('front','side') else .6)
     if nv:
-        jr=NV.out(f); b_=NV.b
-        # shut tight on the first pass, less on each one after, open by the time he is alone
-        amt=float(np.interp(f,[140,234,300,420,540,640,700],[.7,.35,1.,1.,.6,.22,0.])); k=near*amt if f>PULL+4 or f<234 else 0.
-        b_.set(head=R_(b_,'head')@eul_(3*k,0,(26*sin(2*pi*(f-5)/T)*(1-sm(300,320,f)) if s in('beside','near') else 0)),spine02=R_(b_,'spine02')@eul_(-3*k,0,0),spine03=R_(b_,'spine03')@eul_(br*(80+160*amt*(f>PULL)),0,0))
-        b_.fw=dict(eyeBlink=min(1,k),eyeSquint=.55*k,eyeWide=.75*jr+.25*amt*(1-k)*(f>PULL),jawOpen=.30*jr+.05*amt*(f>PULL),browDown=.5*k,mouthPress=.5*k+.1*(f>620),browInnerUp=.55*amt*(f>PULL)); NV.pose(); NV._last=None; blow(NV,f)
+        b_=NV.b; jr=0.
+        if s=='swap': b_.load(NV.clip.at(f+SW))
+        elif s in('side2','close'): b_.load(NV.home)
+        else: jr=NV.out(g)
+        # shut tight as the bell passes, less on each one after, open by the time he is alone
+        amt=float(np.interp(f,[309,342,375,495,600,680,730],[.4,.4,1.,1.,.6,.2,0.])); k=near*amt if (f>PULL+SH+4 or f<342) else 0.; big=f>PULL+SH
+        br2=.010*sin(2*pi*(f-672)/58.)*(s=='side2')      # he lets the breath go
+        b_.set(head=R_(b_,'head')@eul_(3*k,0,(26*sin(2*pi*(g-5)/T)*(1-sm(300,320,g)) if s=='near' else 0)),spine02=R_(b_,'spine02')@eul_(-3*k,0,0),spine03=R_(b_,'spine03')@eul_((br+br2)*(80+160*amt*big),0,0))
+        b_.fw=dict(eyeBlink=min(1,max(k,max(0,1-abs(f-716)/3.))),eyeSquint=.55*k,eyeWide=.75*jr+.25*amt*(1-k)*big,jawOpen=.30*jr+.05*amt*big+.10*sm(676,690,f)*(1-sm(704,722,f)),browDown=.5*k,mouthPress=.5*k+.12*sm(722,740,f),browInnerUp=.55*amt*big); NV.pose(); NV._last=None; blow(NV,f)
 def BI_(n):
     from figure import BI
     return BI[n]
@@ -189,20 +196,22 @@ def score(q):
     """creaking oak, a bell that is heard only as air until the very end, a held breath"""
     M=q; r=np.random.default_rng(4); half=T/2
     for k in range(24):
-        f=k*half; big=1. if f in(0,37.5) else .8; pan=(1 if k%2==0 else -1); s=shot(SHOTS,f%900)[0]; near=dict(lash=1.2,marks=.6,beside=.85,over=.7,near=1.25,feet=.6,teach=.9,hand=.8,front=1.,last=1.2)[s]
+        f=k*half; big=1. if f in(0,37.5) else .8; pan=(1 if k%2==0 else -1); s=shot(SHOTS,f%900)[0]; near=dict(front=1.1,side=1.1,swap=.5,over=.7,near=1.25,teach=.9,hand=.8,side2=1.1,close=1.2)[s]
         M.whoosh(f+3,1.05,70,900,.85*near*big,0,.55); M.whoosh(f+2,.7,500,3800,.16*near,pan*.5,.5); M.put(M.boom(60,33,1.3,.42,.2),f,.42*near,0,.3)
         c=f+half/2; u=M.tt(.62); cr=M.edge(M.bp(r.normal(size=len(u)),240,1100)*(1+.95*np.sin(2*pi*np.cumsum(17+16*u*(1 if k%2 else .7))/M.SR))*np.sin(pi*u/.62)**1.5,900); M.put(cr,c-8,.17*1,-pan*.4,.45); M.put(M.knock(96+14*(k%3),.10),c+4,.17*1,-pan*.35,.4)
     # the clapper never strikes while he is watched; one stroke, when the newcomer keeps his eyes open
     for h,g in ((NT(-5),.5),(NT(7),.34),(NT(10),.22),(NT(14),.20),(NT(19),.16),(NT(26),.10)): M.put(M.fork(h,8,3.4),788,g,0,.6)
     M.put(M.bell(NT(7),6,2.4),788,.42,0,.6); M.put(M.knock(620,.05),788,.35,0,.4)
-    M.hush(268,282,.4)
-    u=M.tt(.16); M.put(M.bp(r.normal(size=len(u)),700,4200)*np.exp(-u/.05),PULL-1,.55,.2,.3); M.put(M.knock(150,.06),PULL,.5,.1,.3)
-    for f,g,h in ((PULL+8,.5,118),(PULL+14,.55,110)): M.put(M.knock(h,.05),f,g,0,.35); M.put(M.crack(.04,400,3800),f,g*.45,0,.35)
-    M.whoosh(300,1.0,90,2400,1.0,0,.6); M.put(M.boom(64,30,2.2,1.,.9),300,1.0,0,.5)
-    for k in range(9): f=312+17*k+k*k*.5; M.put(M.boom(56,40,.32,.5,.2),f,.42*(1-k/11.),0,.1); M.put(M.boom(52,38,.30,.4,.2),f+5,.28*(1-k/11.),0,.1)
-    u=M.tt(.7); M.put(M.edge(M.bp(r.normal(size=len(u)),600,3200)*np.sin(pi*u/.7)**1.2,3000),302,.13,0,.25)
-    for f,h,g in ((245,128,.22),(258,124,.26)): M.put(M.knock(h,.05),f+4,g,0,.35); M.put(M.crack(.04,400,3400),f+4,g*.4,0,.3)
-    for f in (100,560,660): u=M.tt(1.5); M.put(M.edge(M.bp(r.normal(size=len(u)),420,1900)*np.sin(pi*u/1.5)**2,3000),f,.045,0,.3)
+    M.hush(268+SH,282+SH,.4)
+    u=M.tt(.16); M.put(M.bp(r.normal(size=len(u)),700,4200)*np.exp(-u/.05),PULL+SH-1,.55,.2,.3); M.put(M.knock(150,.06),PULL+SH,.5,.1,.3)
+    for f,g,h in ((PULL+SH+8,.5,118),(PULL+SH+14,.55,110)): M.put(M.knock(h,.05),f,g,0,.35); M.put(M.crack(.04,400,3800),f,g*.45,0,.35)
+    M.whoosh(300+SH,1.0,90,2400,1.0,0,.6); M.put(M.boom(64,30,2.2,1.,.9),300+SH,1.0,0,.5)
+    for k in range(9): f=312+SH+17*k+k*k*.5; M.put(M.boom(56,40,.32,.5,.2),f,.42*(1-k/11.),0,.1); M.put(M.boom(52,38,.30,.4,.2),f+5,.28*(1-k/11.),0,.1)
+    u=M.tt(.7); M.put(M.edge(M.bp(r.normal(size=len(u)),600,3200)*np.sin(pi*u/.7)**1.2,3000),302+SH,.13,0,.25)
+    for f,h,g in ((245+SH,128,.22),(258+SH,124,.26)): M.put(M.knock(h,.05),f+4,g,0,.35); M.put(M.crack(.04,400,3400),f+4,g*.4,0,.3)
+    for f in (100,676): u=M.tt(1.5); M.put(M.edge(M.bp(r.normal(size=len(u)),420,1900)*np.sin(pi*u/1.5)**2,3000),f,.045,0,.3)
+    for f,g,h in ((326,.30,120),(340,.34,112),(350,.26,125),(362,.36,108),(398,.28,150),(411,.30,146),(427,.44,118),(440,.40,122)): M.put(M.knock(h,.045),f-SW,g,.1,.3); M.put(M.crack(.03,500,4200),f-SW,g*.42,.1,.3)
+    M.put(M.crack(.05,300,1800),628,.10,.2,.3)      # the hand coming off the cloth
     M.extra=M.drone(M.D1,[(0,.75),(112,.5),(240,.4),(299,.9),(345,.5),(515,.55),(712,.80),(788,1.),(900,.75)],[(0,.32),(200,.16),(366,.10),(440,.16),(600,.34),(788,.62),(900,.32)])+M.nz(90,420)*(.05)
     M.chord([M.NOTE(s) for s in (24,31,34)],-30,130,.34); M.chord([M.NOTE(s) for s in (20,27,34)],118,250,.28); M.chord([M.NOTE(s) for s in (22,29,36)],430,600,.34); M.chord([M.NOTE(s) for s in (20,27,32,39)],585,790,.5); M.chord([M.NOTE(s) for s in (24,31,36,40)],786,930,.8,14,70)
 NT=lambda s:36.708*2**((s+12)/12)
