@@ -19,5 +19,5 @@ Bar: 9. **Not met: 2.5 overall.** Round 2 of 3.
 | MAJOR, stair: coat balloons | **right**: same vent fix |
 | CRITICAL, rope: does not travel, coil frozen | half right: it did travel, in one flat colour. It now has woollen bands, and rope lands on the coil instead of sliding through it |
 | CRITICAL, rope: statue legs, no sink | **right**: hips now sink and swing with each haul, heels lift |
-| MAJOR, rope: left hand splays and clips the coat | **right** on the splay: the hand opens less far from the rope |
+| MAJOR, rope: left hand splays and clips the coat | **right** on the splay; **not changed yet**. Only the elbow moved, so the sleeve clears the rope |
 | MODERATE, rope: slit in the coat front | partly: the front stays closed but a thin line still shows |
