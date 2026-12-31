@@ -1,6 +1,6 @@
 # ANECHOIC flip, and the first notes list
 
-The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Nothing here is scheduled or posted.** The owner reviews the slides first.
+The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Nothing here is scheduled or posted.**
 
 ## 1. The flip (slides finished)
 
@@ -13,11 +13,13 @@ The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/
 - **Hashtags:** #NDCH #Stoicism #Solitude #SelfRespect #Discipline
 - **First comment:** Who did you finally stop explaining yourself to?
 - **Location:** Skellig Michael, Ireland. Monks built stone cells on a rock in the Atlantic and lived out of reach of everyone's opinion.
-- **Alt text:** Two images of the same bronze bell on an iron chain in a dark room lined with foam wedges, the NDCH emblem cast on its shoulder. In the first it swings hard, gold dust bursting off the rim. In the second it hangs still.
+- **Alt text:** Two images of the same bronze bell on an iron chain against black, the NDCH emblem cast on its shoulder. In the first it swings hard, gold sparks flying where the clapper strikes the rim. In the second it hangs still.
 - **AI label:** on.
-- **Astra 6.3, Dec 30, 2026:** wording 9.6 (first draft 8.2), first comment 9.6, caption 9.6, finished pair 9.3 LOCK (8.8 before the left rim was given room). Its one low mark is continuity, 8.7: the still bell is slightly narrower than the swinging one.
+- **Where:** TikTok and X only. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
+- **Wording, Astra 6.3, Dec 30, 2026:** slides 9.6 (first draft 8.2), first comment 9.6, caption 9.6. X reuses the caption and first comment word for word, with #Stoicism #Solitude.
+- **Slides:** version 1 got 9.3 from Astra and 6.5, not approved, from Gemini (`reviews/ANECHOIC_FLIP/round-1.md`). Version 2 is rebuilt from Gemini's list. **Gemini round 2 has not run yet.**
 
-Art: ChatGPT, project NDCH_SYMBOLS_REALITY, the 034 carousel's chat (https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46-ndch-symbols-reality/c/6b348790-e7c4-83ea-b44c-81828e936bda). `plates/` holds the textless stills. They are lossless full-size captures of the chat's image viewer, missing about 60 px of near-black at the top and 40 px at the bottom, which the slides fade to black anyway. Rebuild with `python3 -I art/anechoic-flip/make_flip.py`.
+Art: ChatGPT, project NDCH_SYMBOLS_REALITY, the 034 carousel's chat (https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46-ndch-symbols-reality/c/6b348790-e7c4-83ea-b44c-81828e936bda). `plates/` holds the textless stills, as lossless full-size captures of the chat's image viewer. `make_flip.py` cuts out the bell and chain, hangs both slides from one pivot and sets the type.
 
 ## 2. The notes list (copy only, slides not made)
 
@@ -30,13 +32,15 @@ Art: ChatGPT, project NDCH_SYMBOLS_REALITY, the 034 carousel's chat (https://cha
 
 ## Proposed slots (TikTok, not booked)
 
-Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes list, Jan 28 second flip, Feb 4 second notes list. Jan 14 is left alone because 034's bell carousel is pencilled there on Instagram. Check the live schedulers first. If a piece is approved, it needs a kit in `posts/artifacts/`, X included.
+Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes list, Jan 28 second flip, Feb 4 second notes list. Jan 14 is left alone because 034's bell carousel is pencilled there on Instagram. Check the live schedulers first.
 
 ## Steps
 
 - [x] Wording through Astra 6.3 (Dec 30, 2026)
-- [x] Flip slides made and graded 9.3 (Dec 30, 2026)
-- [ ] Owner approves the flip
-- [ ] Post kit written, slot checked and booked
+- [x] Flip slides made (Dec 30, 2026)
+- [x] Owner approved version 1 and the slot, on condition that Gemini approves (Dec 30, 2026)
+- [x] Version 2 built from Gemini round 1 (Dec 30, 2026)
+- [ ] Gemini round 2 passes
+- [ ] Booked: TikTok Thu Jan 7; X Thu Jan 21, the next day no series holds (032 FREE FALL has X on Jan 7)
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
