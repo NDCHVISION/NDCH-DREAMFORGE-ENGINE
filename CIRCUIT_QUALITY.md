@@ -55,6 +55,9 @@ preview, and each render's PR says how they were met.
 | M19 | **Test him against the set, not only the floor.** Run `through.py` for every shot: coat, legs, boots, hands and lantern against treads, rails, posts and ropes. 001 II, Dec 30: boots read 0.0 mm on the stair while his free hand and toes passed through the steps ahead. Boots may show contact with what they stand on; check the depth is under 2 mm. |
 | M20 | **A long coat is open below the belt.** A closed skirt turns every raised knee into a box. Cut the front, let the panels slide outside the thigh, and let cloth fall straight from the knee and lie like a tent over a lifted heel. |
 | M21 | **See his face before the first shot that shows it.** Render the head from four sides (`head.py`). 001 II's cap sat over his eyes for days because every shot was from behind. |
+| M22 | **Prove the hand can make a fist before any shot uses it.** Find the axis each finger joint really bends on, close the fingers on the real bar until skin meets it (`gripsolve.py`), and look at the hand from four sides (`handlook.py`). 001 II's fingers bent sideways for weeks: the grip point measured 1 mm and still looked wrong. |
+| M23 | **Hauling is a captured move, and the rope has length.** The hands move exactly as the rope moves; one lets go only while the other holds; the strands travel through the grip; what he takes in hangs and piles up (`ropemesh.py`). He reaches from the shoulder when the arm runs out. |
+| M24 | **Show the acting in plain light before the long render.** `mprev.py` gives every beat in about an hour; the full set takes five or more. Run the pass-through check (`rope_stair_check.py`) on it first. |
 
 ## L. Look
 

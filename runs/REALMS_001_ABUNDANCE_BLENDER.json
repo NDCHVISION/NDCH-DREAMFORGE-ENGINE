@@ -72,6 +72,10 @@
     {
       "fact": "Gemini movement review round 1: 2.8 (walk 4.5, stair 2.5, rope 2.5, hands 2.0, coat 2.5). Not a 9; no further shots",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-1.md"
+    },
+    {
+      "fact": "Movement round 2 rebuilt on captured moves: boots 0.04 mm slide or less, hands on the rope 0 mm off while gripping, rope through him 0 of the sampled frames, lantern to coat 6.4 cm or more, stair boots brush a step by 9 mm or less at lift-off",
+      "proof": "realms/tracks/001_ABUNDANCE/mv/blender/README.md; plain-light preview (15 s) sent to the owner"
     }
   ],
   "rejected": [
@@ -105,7 +109,7 @@
     }
   ],
   "next": [
-    "Owner: three Mixamo moves (rope pull, stair climb, heavy walk). Then movement round 2 from the top of movement-round-1.md",
+    "Owner looks at the round 2 plain-light preview; then Gemini round 2 of 3; then the real-set render",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)",

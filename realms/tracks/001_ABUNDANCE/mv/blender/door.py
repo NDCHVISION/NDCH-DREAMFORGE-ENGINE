@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None      # other beats set these (move.py)
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; THK=.112      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -223,6 +223,7 @@ def man(sim=True):
     print('anim',round(time.time()-t),flush=True)
     if not sim: return
     fitcap()
+    if SLEEVE: import sleeves; sleeves.slim(rig)
     # cut the skirt fuller: a greatcoat falls from the belt, it does not follow the leg
     coat=bpy.data.objects['coat']; PI=coat.vertex_groups['PIN'].index; pw_={v.index:next((g.weight for g in v.groups if g.group==PI),1.) for v in coat.data.vertices}; zt=max(v.co.z for v in coat.data.vertices if pw_[v.index]<.99); cy=np.mean([v.co.y for v in coat.data.vertices if pw_[v.index]<.99])
     for v in coat.data.vertices:
@@ -238,7 +239,9 @@ def man(sim=True):
     if co_:
         for i,v in enumerate(co_.data.vertices):
             n_=np.array([v.co.x,v.co.y-cy]); n_=n_/max(1e-6,np.linalg.norm(n_)); q=i%10
-            if q>=8: v.co.z-=(.030,.075)[q-8]; v.co.x+=n_[0]*(.006,.016)[q-8]; v.co.y+=n_[1]*(.006,.016)[q-8]
+            if SLEEVE:                                               # the collar's fall lies on the shoulders, only its stand turns with the neck
+                kk=min(1.,max(0.,(q-3)/3.)); [co_.vertex_groups[g_.group].remove([i]) for g_ in list(v.groups)]; [(co_.vertex_groups.get(P+n_n) or co_.vertex_groups.new(name=P+n_n)).add([i],w_n,'REPLACE') for n_n,w_n in(('Neck',.55*(1-kk)),('Spine2',.45+.55*kk))]
+            if q>=8: v.co.z-=(.030,.075)[q-8]; cl_=(-.014,-.020) if SLEEVE else (.006,.016); v.co.x+=n_[0]*cl_[q-8]; v.co.y+=n_[1]*cl_[q-8]
     for o_ in list(bpy.data.objects):
         for m_ in list(o_.modifiers):
             if m_.type=='COLLISION': o_.modifiers.remove(m_)
@@ -255,11 +258,12 @@ def man(sim=True):
     Ed=np.array([e.vertices[:] for e in coat.data.edges]); skirt=np.array([pw_[i]<.9 for i in range(nv)]); A0_=np.array([math.atan2(v.co.y-cy,v.co.x) for v in coat.data.vertices])[skirt]; B_=rig.pose.bones; CAPS=[]; RAW=[]
     for f in range(1,n+1):
         sc.frame_set(f); ev=coat.evaluated_get(bpy.context.evaluated_depsgraph_get()); m=ev.to_mesh(); a=np.empty(nv*3,np.float32); m.vertices.foreach_get('co',a); ev.to_mesh_clear(); caps=[]
-        for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,.088,.112 if OPENK else .112*CAPK),(k_,a_,.125*(1.02 if OPENK else CAPK),.122*CAPK),(a_,t_,.112*CAPK,.095*CAPK),(a_,hl,.112*CAPK,.085*CAPK)]
+        for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,THK-.024,THK if OPENK else .112*CAPK),(k_,a_,.125*(1.02 if OPENK else CAPK),.122*CAPK),(a_,t_,.112*CAPK,.095*CAPK),(a_,hl,.112*CAPK,.085*CAPK)]
         RAW.append(a.reshape(-1,3).copy()); CAPS.append(caps)
     for f_ in range(len(RAW)):
         if not np.isfinite(RAW[f_]).all() or np.abs(RAW[f_]).max()>4: print('SOLVER BROKE at frame',f_+1-PRE,'worst',np.nanmax(np.abs(RAW[f_])),flush=True); break
     if HEFT: RAW=HEFT(RAW,skirt,rig)
+    if SLEEVE: RAW=sleeves.crease(RAW,rig,coat)
     FR=drape(RAW,CAPS,skirt,A0_,cy); G_=FR
     if LANTK:                                                        # M14: the lantern holds the cloth off, it never enters it
         e_=bpy.data.objects['LANTERN']; LP=[]
