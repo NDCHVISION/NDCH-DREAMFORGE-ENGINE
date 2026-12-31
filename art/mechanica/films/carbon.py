@@ -10,7 +10,7 @@ SW,SH=.152,.200; NY=.012   # sheet, and where the name sits
 P=8.4   # frames a stroke
 def _ph():
     # a hand, not a machine: strokes hurry and drag, and twice it stops to look
-    r=np.random.default_rng(4); g=np.arange(-330,216,.5); w=sum(r.uniform(.05,.12)*np.sin(g*k+r.uniform(0,6)) for k in(.055,.12,.21,.33)); v=(1+w)*.60   # about two strokes a second: faster than that and the eraser crossing white paper reads as flicker
+    r=np.random.default_rng(4); g=np.arange(-330,216,.5); w=sum(r.uniform(.05,.12)*np.sin(g*k+r.uniform(0,6)) for k in(.055,.12,.21,.33)); v=(1+w)*(.58-.28*np.interp(g,[84,100,214,216],[0,1,1,0]))   # about two strokes a second: faster than that and the eraser crossing white paper reads as flicker
     for a,b in((46,59),(-96,-80),(-190,-178)): v=v*(1-np.interp(g,[a-3,a,b,b+3],[0,1,1,0]))
     p=np.cumsum(v)*.5; return g,p-np.interp(0,g,p)
 _G,_PH=_ph()

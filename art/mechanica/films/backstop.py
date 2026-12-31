@@ -1,16 +1,15 @@
-"""BACKSTOP. A loaded lift slips one tooth and a catch the size of a thumb stops it. Metres.
-Two toothed racks, one on each side. The mark is the carrier bolted under the platform: each arm holds the pin for one pawl. One pin has stood empty. A man fits the missing catch, goes back to work underneath, and the next time the lift slips there are two.
-Every pawl angle is solved each frame so its nose lies on the rack; nothing is keyed by eye."""
+"""BACKSTOP. Tons of steel fall toward a man's face and one worn catch stops them. The pin beside it is empty. He makes the second catch, fits it and goes home. The next time, his old one breaks and the new one holds, and the man underneath never knows.
+Metres. Two toothed racks. The mark is the carrier bolted under the platform: each arm holds the pin for one pawl. Pawl angles are solved each frame so the nose lies on the rack."""
 import numpy as np,os
 from math import *
 from clock import *
 PIT=.090; PX=.246; L=.128; A0=1.12; DEP=.030; RX=PX+L*cos(A0)+.0015; Z0=2.55
 OVER=L*(sin(acos((RX-DEP-PX)/L))-sin(A0))   # how far past a tooth the lift must rise before the catch can swing over it   # pitch, pin, pawl length, tooth root, tooth depth, pin height
-SHOTS=[('catch',0,92),('wide',92,196),('hold',196,300),('under',300,396),('fit',396,606),('both',606,706),('under2',706,786),('pull',786,900)]
-SL=762   # the second slip starts here; the platform lands 34 frames later
-CAPS=[(['Nothing','*happened.*'],14,88),(['Somebody','made *sure.*'],106,190,{'y':1555}),(['It has to hold','*every* time.'],206,294,{'y':1555}),(['Look after what','*catches* you.'],806,892,{'y':1555})]
-SHUT={'catch':.55,'fit':.4,'pull':.55}; BLEND=0
-PULLS=[204,250,308,350,616,658]
+SHOTS=[('face',0,74),('one',74,176),('fit',176,372),('both',372,436),('next',436,552),('shear',552,622),('fall',622,726),('holds',726,900)]
+SH=606   # the old catch breaks
+CAPS=[(['One','*held.*'],84,168,{'y':1555}),(['He fitted','*another.*'],250,346,{'y':1555}),(['The next man','never *knew.*'],642,722,{'y':300})]
+SHUT={'face':.5,'fit':.4,'shear':.5}; BLEND=0
+PULLS=[]
 UP=1+(OVER+.004)/PIT
 def rise(f):
     h=0.
@@ -20,28 +19,18 @@ def rise(f):
         h+=PIT*(1. if t>25 else (sm(0,20,t)*UP if t<=20 else UP-(UP-1)*((t-20)/5.)**2))
     return h
 def H(f):
-    """height of the platform above its first tooth"""
-    if f<0: f+=900; 
-    if f<30:   # already falling at frame one; lands on frame four
-        t=f; T_=4.0; y=.072*(1-(t/T_)**2) if t<T_ else .0045*exp(-(t-T_)/4.)*abs(sin((t-T_)*1.15)); return y
-    if SL<=f<SL+64 or f>=870:
-        t0=SL if f<870 else 870; b=rise(870); t=f-t0
-        if t>=30: t-=30; T_=4.0; return b+(.072*(1-(t/T_)**2) if t<T_ else .0045*exp(-(t-T_)/4.)*abs(sin((t-T_)*1.15)))
-        return b+(PIT*.95*sm(0,24,t) if t<=24 else PIT*.95-(PIT*.95-.072)*((t-24)/6.)**2)
-    return rise(f)
-def base(f): return PIT*round(H(f)/PIT) if not 870<=f else rise(870)
-def follow(f): 
-    """the camera's idea of where the platform is: it lags"""
-    g=min(f,869); return np.mean([rise(max(0,g-k)) for k in range(0,26,2)])
+    """height of the platform above the tooth that holds it: falling at frame one, chattering over three teeth, then stopped"""
+    if f<11: return .31*(1-(f/11.)**2)
+    y=.006*exp(-(f-11)/5.)*abs(sin((f-11)*1.05))
+    if f>=SH: y+=-.010*(1-exp(-(f-SH)/2.))+.007*exp(-(f-SH)/6.)*sin((f-SH)*1.3)
+    return y
+def tilt(f): return 0. if f<SH else radians(1.5)*(1-exp(-(f-SH)/3.))+radians(1.1)*exp(-(f-SH)/9.)*sin((f-SH)*.9)
+def base(f): return 0.
+def follow(f): return 0.
 def rack(z): u=(z/PIT)%1.; u=0. if u>.9995 or u<1e-4 else u; return RX-DEP*u   # inner face of the right rack at height z above a ledge
 def pawl(f):
     """angle below horizontal. Seated: nose on the ledge, back against the root. Climbing or slipping: nose riding the slope of the tooth it last held."""
-    y=None
-    if 0<=f<4: y=H(f)
-    elif f>=870 or SL<=f<SL+34: y=H(f)-rise(870)
-    else:
-        for p in PULLS:
-            if 0<f-p<=20: y=H(f)-rise(p)
+    y=H(f)%PIT if 0<=f<11 else None
     if y is None or y>PIT+OVER: return A0
     lo,hi=A0,1.45   # more angle = more tucked in; find where the nose just touches the slope
     g=lambda a:PX+L*cos(a)-(RX-DEP*cl((L*sin(A0)+y-L*sin(a))/PIT))
@@ -50,38 +39,42 @@ def pawl(f):
         if g(m)>0: lo=m
         else: hi=m
     return hi
-SWAP=dict(come=414,on=484,tap=508,drop=528)
+SWAP=dict(come=186,on=252,tap=276,drop=296)
 def camera(f):
-    s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.004; k=kicks(f,[(4,.020 if s=='catch' else .0)],6.)+kicks(f,[(p+25,.0016) for p in PULLS]+([(SL+34,.030)] if s=='pull' else []),5.); z=Z0+follow(f)
-    if s=='catch': e=sm(30,92,f); return C((PX+.02-.05*e+w[0]*.4+k[0],-.60-.16*e,Z0-.055+k[2]),(PX+.030-.02*e,0,Z0-.068+k[2]*.6),50,k[1]*.6,.60+.16*e,4.)
-    if s=='wide': e=sm(0,1,t); return C((.62-.1*e+w[0]*2,-5.0-.5*e,.70+w[2]*2),(-.04,.35,1.56-.06*e),28,0,5.2,5.6)
-    if s=='hold': return C((-.10+.06*t+w[0],-1.32+.10*t,z-.10+w[2]),(0,0,z+.055),50,0,1.27,4.)
-    if s=='both': return C((-.06+.12*t+w[0],-1.40-.10*t,z-.16+w[2]),(0,0,z+.0),42,0,1.44,4.)
-    if s in('under','under2'): return C((1.95-.12*t+w[0]*1.5,-.25+.05*t,.46+w[2]),(.0,.66,1.16),20.5,0,1.95,4.)
+    s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.004; z=Z0
+    if s=='face': k=kicks(f,[(11,.045)],6.); e=sm(20,74,f); return C((.33-.05*e+w[0]+k[0],.26+.05*e+k[1]*.3,.74+w[2]+k[2]),(-.09,.90,1.30+.03*e),25,k[1]*.5,.78,4.5)
+    if s=='one': e=sm(.30,.80,t); return C((PX*(1-2*e)+.02+w[0]*.4,-.78,z-.075),(PX*(1-2*e)+.012*(1-2*e),0,z-.050),46,0,.76,4.)
     if s=='fit': e=sm(0,.35,t); return C((-.40+.10*t+w[0]*.6,-.88+.10*e,z-.005+w[2]*.5),(-.205,0,z-.035),50,0,.86-.09*e,4.)
-    return C((.10-.06*t+w[0]+k[0],-1.62+.30*t,z-.26+k[2]),(0,0,z-.02+k[2]*.5),42,k[1]*.5,1.64-.30*t,4.)
-def look(f,x): return dict(ex={'wide':1.7,'under':1.7,'under2':1.7,'catch':1.15}.get(x.s,1.0),bloom=.45,thr=1.1,tint=(1.,.86,.66),ca=.0008,streak=.15,grade=(.98,1.02,.96),sharp=.2)
+    if s=='both': return C((-.06+.10*t+w[0],-1.46-.08*t,z-.20+w[2]),(0,0,z+.0),42,0,1.46,4.)
+    if s=='next': e=sm(0,1,t); return C((1.70-.10*e+w[0]*1.5,.34-.06*e,.62+w[2]),(-.30,.92,1.22+.05*e),19.5,0,1.75,4.)
+    if s=='shear': k=kicks(f,[(SH,.030)],6.); return C((PX-.07+w[0]*.4+k[0],-.74+.05*t,z-.045+k[2]),(PX+.028,0,z-.055+k[2]*.6),46-2*t,k[1]*.6,.72,4.)
+    if s=='fall': return C((.80+w[0],.13,.085),(.06,.66,.37),23,0,.40,5.6)
+    k=kicks(f,[(SH,.0)],6.); e=ss(.0,.85,t); q=ss(842,900,f); return C((-.24*(1-e)+.10*e+w[0],-.70-.90*e,z-.02-.20*e),(-.215*(1-e),0,z-.045+.02*e),46-4*e,0,.70+.92*e,4.)
+def look(f,x): return dict(ex={'face':1.75,'next':2.15,'fall':2.2,'one':1.1,'shear':1.15}.get(x.s,1.05),bloom=.42,thr=1.15,tint=(1.,.84,.62),ca=.0008,streak=.12,grade=(.95,1.,1.06),sharp=.2)
 def start(): return None
 def air(f,x):
-    x.fog(.030 if x.s=='wide' else .012,.10,0,22,.8,.8,(.04,.03),(.010,.014,.014),(.10,.085,.050),(.2,.9,.3),4)
-    if x.s in('wide','under','under2'): x.shaft((.9,1.1,4.6),(-.25,-.35,-1.),5.,.25,.9,(.10,.095,.060),.35)
-    r=np.random.default_rng(3); n=240; land=4 if f<400 else SL+34; t=f-land; zl=Z0+(0 if f<400 else rise(870)); sides=(1,) if x.s=='catch' else (1,-1)
-    if 0<=t<26 and x.s in('catch','pull'):
-        for sg in sides:
-            p0=np.array([sg*(RX-.012),-.004,zl-L*sin(A0)]); sp=r.uniform(.25,1.5,(n,1)); v=(r.normal(size=(n,3))*[.018,.012,.016]+[-.012*sg,-.010,.014])*sp; P=lambda u:p0+v*u+np.c_[0*v[:,:2],-.0032*u*u*np.ones(n)]; e=np.exp(-t/r.uniform(1.5,10,n)); x.dust(P(t),P(max(0,t-.45)),np.stack([3.*e,1.35*e,.35*e],1)*7,r.uniform(.00025,.0008,n),x.c['foc'],.004,.001,.02)
-    if 0<=t<120 and x.s in('catch','pull','under2'):   # rust shaken loose
-        m=260; q=r.uniform([-.42,-.05,zl+.06],[.46,.12,zl+.36],(m,3)); d=r.uniform(0,18,m); u=np.clip(t-d,0,None); z=q[:,2]-.0009*u*u*r.uniform(.3,1.,m)-.0015*u; Q=np.c_[q[:,0]+.0009*u*r.normal(size=m),q[:,1],z]; x.dust(Q,Q+[0,0,.004],np.tile([.42,.24,.12],(m,1))*(u>0)[:,None],r.uniform(.0004,.0014,m),x.c['foc'],.004,.001,.02)
-    m=500; p=r.uniform([-2,-4,0],[2,2,4.2],(m,3)); v=r.normal(0,.0012,(m,3)); Q=p+v*f; Q[:,2]=(Q[:,2]-.0006*f)%4.2; x.dust(Q,Q-v,np.tile([.6,.55,.40],(m,1))*r.uniform(.02,.14,(m,1)),np.full(m,.0013),x.c['foc'],.010,.02,.15)
+    x.fog(.020 if x.s in('next','face') else .010,.10,0,22,.8,.8,(.04,.03),(.009,.012,.017),(.050,.062,.080),(.2,.9,.3),4)
+    if x.s in('next','face','fall'): x.shaft((.9,1.1,4.6),(-.25,-.35,-1.),5.,.25,.9,(.055,.070,.095),.35)
+    r=np.random.default_rng(3); n=260
+    for land,sg in ((11,1),(SH,1),(SH,-1)):   # sparks off the tooth that takes it
+        t=f-land
+        if 0<=t<26 and x.s in('face','shear','holds'):
+            p0=np.array([sg*(RX-.012),-.004,Z0-L*sin(A0)]); sp=r.uniform(.25,1.5,(n,1)); v=(r.normal(size=(n,3))*[.018,.012,.016]+[-.012*sg,-.010,.014])*sp; P=lambda u:p0+v*u+np.c_[0*v[:,:2],-.0032*u*u*np.ones(n)]; e=np.exp(-t/r.uniform(1.5,10,n)); x.dust(P(t),P(max(0,t-.45)),np.stack([3.*e,1.35*e,.35*e],1)*7,r.uniform(.00025,.0008,n)*(1 if x.s!='face' else 3),x.c['foc'],.004,.001,.02)
+    if x.s=='face' and f>=9:   # rust, straight down into his eyes
+        m=900; q=r.uniform([-.55,.40,2.35],[.45,1.25,2.75],(m,3)); d=r.uniform(9,26,m); u=np.clip(f-d,0,None); z=q[:,2]-.0036*u*u*r.uniform(.55,1.,m); k=(u>0)&(z>.1); Q=np.c_[q[:,0]+.0012*u*r.normal(size=m),q[:,1]+.0012*u*r.normal(size=m),z]; x.dust(Q,Q+np.c_[0*u,0*u,np.minimum(.0072*u,.10)],np.tile([.50,.27,.13],(m,1))*k[:,None],r.uniform(.0006,.0022,m),x.c['foc'],.004,.001,.02)
+    if x.s in('shear','holds') and f>=SH:
+        m=260; q=r.uniform([-.42,-.05,Z0+.06],[.46,.12,Z0+.36],(m,3)); d=r.uniform(0,18,m); u=np.clip(f-SH-d,0,None); z=q[:,2]-.0009*u*u*r.uniform(.3,1.,m)-.0015*u; Q=np.c_[q[:,0]+.0009*u*r.normal(size=m),q[:,1],z]; x.dust(Q,Q+[0,0,.004],np.tile([.42,.24,.12],(m,1))*(u>0)[:,None],r.uniform(.0004,.0014,m),x.c['foc'],.004,.001,.02)
+    m=500; p=r.uniform([-2,-4,0],[2,2,4.2],(m,3)); v=r.normal(0,.0012,(m,3)); Q=p+v*f; Q[:,2]=(Q[:,2]-.0006*f)%4.2; x.dust(Q,Q-v,np.tile([.45,.55,.68],(m,1))*r.uniform(.02,.14,(m,1)),np.full(m,.0013),x.c['foc'],.010,.02,.15)
 def build(K):
-    global PLAT,OLD,NEW,MAN,HND,CH
+    global PLAT,OLD,NEW,MAN,HND,CH,STUMP,BIT,MAN2
     import bpy
     from cast import Actor,Clip,stand,clothmat
     import dress as D
     from figure import eul,nrm,rot,BI
     r=np.random.default_rng(7)
-    paint=K.mat('paint',lambda t:(lambda p:(lambda n,s,e:dict(col=t.mix(t.ramp(t.add(n,t.mul(s,.35)),.62,.74),t.mix(n,(.050,.085,.070),(.085,.130,.105)),(.17,.075,.035)),ro=t.add(.38,t.mul(s,.35)),met=0.,nor=t.bump(t.add(t.mul(n,.6),t.mul(s,.5)),.35,.004)))(t.noise(p,3.4,7,.62),t.noise(p,21.,5),0))(t.pos()))
+    paint=K.mat('paint',lambda t:(lambda p:(lambda n,s,e:dict(col=t.mix(t.ramp(t.add(n,t.mul(s,.35)),.62,.74),t.mix(n,(.052,.064,.076),(.090,.106,.122)),(.115,.066,.044)),ro=t.add(.38,t.mul(s,.35)),met=0.,nor=t.bump(t.add(t.mul(n,.6),t.mul(s,.5)),.35,.004)))(t.noise(p,3.4,7,.62),t.noise(p,21.,5),0))(t.pos()))
     iron=K.mat('iron',lambda t:(lambda p,n:dict(col=t.mix(t.ramp(n,.48,.72),(.052,.050,.050),(.17,.072,.032)),met=t.m('SUBTRACT',.9,t.mul(t.ramp(n,.48,.72),.7)),ro=t.add(.34,t.mul(n,.35)),nor=t.bump(t.add(t.noise(p,40.,5),t.mul(n,.5)),.4,.003)))(t.pos(),t.noise(t.pos(),5.,7,.65))); worn=K.mat('worn',lambda t:dict(col=(.40,.39,.385),met=1.,ro=t.add(.27,t.mul(t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(1.,60.,1.)}).outputs[0],9.,4),.30)),nor=t.bump(t.noise(t.pos(),120.,3),.25,.0006)))
-    fresh=K.mat('fresh',lambda t:dict(col=(.22,.36,.56),met=1.,ro=t.add(.24,t.mul(t.noise(t.pos(),60.,4),.12)),nor=t.bump(t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(1.,1.,24.)}).outputs[0],20.,3),.15,.0006))); oldm=K.mat('oldm',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),26.,6),.44,.62),(.34,.32,.30),(.15,.070,.035)),met=.85,ro=t.add(.26,t.mul(t.noise(t.pos(),44.,4),.4)),nor=t.bump(t.noise(t.pos(),70.,5),.6,.0015))); gm=K.gold('carrier',tone=(.84,.50,.17),dark=(.40,.21,.07),ro=.27,scale=4.,brush=.5,age=.12)
+    fresh=K.mat('fresh',lambda t:dict(col=(1.,.62,.22),met=1.,ro=t.add(.24,t.mul(t.noise(t.pos(),60.,4),.12)),nor=t.bump(t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(1.,1.,24.)}).outputs[0],20.,3),.15,.0006))); oldm=K.mat('oldm',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),26.,6),.44,.62),(.34,.32,.30),(.15,.070,.035)),met=.85,ro=t.add(.26,t.mul(t.noise(t.pos(),44.,4),.4)),nor=t.bump(t.noise(t.pos(),70.,5),.6,.0015))); gm=K.gold('carrier',tone=(.40,.42,.45),dark=(.12,.13,.15),ro=.34,scale=4.,brush=.5,age=.12)
     grease=K.mat('grease',lambda t:dict(col=(.030,.018,.008),ro=.10,coat=1.,cr=.05,nor=t.bump(t.noise(t.pos(),70.,5),.8,.002)))
     # ---- columns with the racks cut into them
     n=60; z0=-.9
@@ -115,7 +108,7 @@ def build(K):
         lug=K.lathe('lug',[(0,-.030),(.030,-.030),(.032,-.026),(.032,.030),(0,.030)],gm,40,0); lug.rotation_euler=(pi/2,0,0); lug.location=(sg*PX,.022,0); lug.parent=PLAT
         pin=K.lathe('pin',[(0,-.058),(.0095,-.058),(.0115,-.054),(.0115,.04),(0,.04)],worn,32,0); pin.rotation_euler=(-pi/2,0,0); pin.location=(sg*PX,.0,0); pin.parent=PLAT
         K.tube('web',[(sg*PX,.020,0),(sg*PX*.98,.018,.05)],.018,gm).parent=PLAT
-    K.mover(PLAT,lambda f:K.M((0,0,Z0+H(f))))
+    K.mover(PLAT,lambda f:K.M((0,0,Z0+H(f)),K.ax((0,1,0),tilt(f)+1e-9)))
     # ---- the pawls: profile in x-z, pin at the origin, nose along +x
     def mk(name,m,chip):
         hub=[(.027*cos(a),.027*sin(a)) for a in np.linspace(radians(70),radians(290),26)]; nose=[(.055,-.0165),(L-.018,-.0125),(L-.004,-.0105),(L+.0005,-.0060),(L,.0035),(L-.006,.0120),(.060,.0175)]
@@ -124,10 +117,24 @@ def build(K):
         for S_ in (Q,[(.0120*cos(a),.0120*sin(a)) for a in np.linspace(0,2*pi,30,endpoint=False)]): q=c.splines.new('POLY'); q.points.add(len(S_)-1); [setattr(q.points[i],'co',(x,y,0,1)) for i,(x,y) in enumerate(S_)]; q.use_cyclic_u=True
         c.materials.append(m); o=bpy.data.objects.new(name+'_c',c); K.COL.objects.link(o); o.rotation_euler=(pi/2,0,0); em=bpy.data.objects.new(name,None); K.COL.objects.link(em); o.parent=em; k=K.tube(name+'tab',[(-.014,-.004,.016),(-.030,-.012,.038)],.0065,m); k.parent=em; return em
     OLD=mk('old',oldm,True); NEW=mk('new',fresh,False)
+    def bit(name,Q,hole):
+        c=bpy.data.curves.new(name,'CURVE'); c.dimensions='2D'; c.fill_mode='BOTH'; c.extrude=.0125; c.bevel_depth=.0014; c.bevel_resolution=2
+        for S_ in [Q]+([[(.0120*cos(a),.0120*sin(a)) for a in np.linspace(0,2*pi,30,endpoint=False)]] if hole else []): q=c.splines.new('POLY'); q.points.add(len(S_)-1); [setattr(q.points[i],'co',(x,y,0,1)) for i,(x,y) in enumerate(S_)]; q.use_cyclic_u=True
+        c.materials.append(oldm); o=bpy.data.objects.new(name+'_c',c); K.COL.objects.link(o); o.rotation_euler=(pi/2,0,0); em=bpy.data.objects.new(name,None); K.COL.objects.link(em); o.parent=em; return em
+    jag=[(.064,-.0160),(.070,-.0095),(.062,-.0040),(.071,.0030),(.065,.0095),(.069,.0172)]
+    STUMP=bit('stump',[(.027*cos(a),.027*sin(a)) for a in np.linspace(radians(70),radians(290),26)]+jag,True); BIT=bit('bit',[(L-.028,-.0125),(L-.019,-.0060),(L-.009,-.0085),(L-.001,-.0045),(L-.0015,.0020),(L-.010,.0095)]+[(x+.002,y) for x,y in jag[::-1]],False)
+    FL=np.array([.515,.300,.0125])   # where the broken nose ends up: beside his knee
+    def bitp(f):
+        t=f-SH; A=np.array([PX,-.018,Z0]); 
+        if t<=0: return K.M(tuple(A),K.ax((0,1,0),A0))
+        T_=sqrt(2*(Z0-FL[2])/.0109); 
+        if t<T_: q=t/T_; p=A*(1-q)+np.array([FL[0]+.16,FL[1]-.10,0])*q; p[2]=Z0-.5*.0109*t*t; return K.M(tuple(p),K.ax((.35,1,.2),A0+.62*t))
+        u=t-T_; h=.055*abs(sin(u*.30))*exp(-u/7.); g=1-exp(-u/7.); p=np.array([FL[0]+.16*(1-g),FL[1]-.10*(1-g),FL[2]+h]); return K.M(tuple(p),K.ax((1,0,0),pi/2)@K.ax((0,0,1),.6+2.2*g))
+    K.mover(BIT,bitp); K.mover(STUMP,lambda f:(lambda t:K.M((PX,-.018,Z0+H(f)),K.ax((0,1,0),A0+(1.95-A0)*(1-exp(-t/5.)*cos(t*.55)) if t>0 else A0)))(f-SH))
     def oldp(f): return K.M((PX,-.018,Z0+H(f)),K.ax((0,1,0),pawl(f)))
     def newp(f):
         a=pawl(f) if f>=SWAP['drop']+4 else .30; z=Z0+H(f)
-        if f<396: return K.M((0,3,-3))
+        if f<176: return K.M((0,3,-3))
         q=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); 
         if SWAP['drop']<=f<SWAP['drop']+4: a=.30+(A0-.30)*((f-SWAP['drop'])/4)**2
         elif f<SWAP['drop']: a=.30
@@ -136,7 +143,7 @@ def build(K):
     K.mover(OLD,oldp); K.mover(NEW,newp)
     # after the swap the left pawl carries the lift, and the loop's first frame hands over to the right one off camera
     # ---- pit
-    conc=K.stone('conc',(.050,.050,.048),(.15,.145,.135),.86,.5,.45,world=True,dist=.02); K.box('floor',(9,9,.2),conc,0,org=(0,0,-.1)); 
+    conc=K.stone('conc',(.046,.050,.056),(.13,.142,.155),.86,.5,.45,world=True,dist=.02); K.box('floor',(9,9,.2),conc,0,org=(0,0,-.1)); 
     for i in range(6): K.box('bw',(6,.3,1.1),conc,.02,2,org=(0,.15,.55)).location=(0,2.75,1.12*i)
     for sg in(-1,1): K.box('sw',(.3,9,7),conc,.02,2).location=(sg*2.5,0,3.4)
     for zz in (.9,1.05): K.tube('pipe',[(-2.3,2.55,zz),(2.3,2.55,zz)],.035,iron)
@@ -146,13 +153,14 @@ def build(K):
     for sx in(-.19,.19): K.tube('rail',[tuple(la+[sx,0,0]),tuple(lb+[sx,0,0])],.024,lad)
     for q in np.arange(.09,.98,.092): c_=la+(lb-la)*q; K.tube('rung',[tuple(c_+[-.20,0,0]),tuple(c_+[.20,0,0])],.015,lad)
     # ---- the man underneath
-    ov=clothmat(K,'overall',(.030,.045,.070),(.060,.085,.125),.9,.2); sh=clothmat(K,'under',(.30,.27,.22),(.42,.38,.31),.95,.15); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.030,.017,.010),(.085,.048,.028)),ro=.5)); hr=K.mat('hair',lambda t:dict(col=(.020,.011,.006),ro=.55,nor=t.bump(t.noise(t.pos(),220.,3),.8,.003))); helm=K.mat('helm',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),9.,5),.5,.75),(.62,.36,.045),(.30,.16,.03)),ro=.35,coat=.3))
+    ov=clothmat(K,'overall',(.030,.045,.070),(.060,.085,.125),.9,.2); sh=clothmat(K,'under',(.30,.27,.22),(.42,.38,.31),.95,.15); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,4),(.030,.017,.010),(.085,.048,.028)),ro=.5)); hr=K.mat('hair',lambda t:dict(col=(.020,.011,.006),ro=.55,nor=t.bump(t.noise(t.pos(),220.,3),.8,.003))); helm=K.mat('helm',lambda t:dict(col=t.mix(t.ramp(t.noise(t.pos(),9.,5),.5,.75),(.42,.44,.46),(.22,.21,.20)),ro=.35,coat=.3))
     wr=np.array([.02+.071,.34,.392])
     def kneel(b):
         b.reset((-.04,1.02,0),rot((0,0,1),0)); b.loc=np.array([-.10,.98,0.]); b.fk(); hip=b.j('pelvis.L')[2]; b.loc[2]=.50-hip; b.set(root=(10,0,0),spine05=(14,0,0),spine04=(10,0,0),spine03=(12,0,4),spine02=(10,0,4),neck01=(8,0,0),neck02=(6,0,-4),head=(10,0,-6)); b.fk(); an=b.h[BI['foot.L']][2]+D.SOLE*b.H/1.7
         b.leg('L',[.10,.60,an],pole=(.25,-1,.8),foot=eul(0,0,10)); b.leg('R',[-.20,1.32,.10],pole=(-.15,-1,-.35),foot=eul(62,0,0))
         b.arm('R',wr+np.array([-.20,.10,.075]),pole=(-.9,.5,-.4),hand=((.25,-.35,-.9),(.88,-.45,-.08))); b.curl('R',(62,64,66,68),thumb=(30,-10,30)); b.arm('L',[.18,.40,.36],pole=(.9,.5,-.5),hand=((-.3,0,-.95),(-.35,-.9,-.1))); b.curl('L',(20,22,26,30),spread=6,thumb=(6,-10,8)); return b
     MAN=Actor(K,'worker',1.80,'fair',kneel); MAN.garment('shirt',sh,ease=.024,smooth=34,hem=.05,sleeve=.45,stiff=2.5,mass=.25,cuffs=False); MAN.collar(sh,h=.03,flare=.1,fall=.3); MAN.garment('pants',ov,ease=.030,leg=.95,top=.17); MAN.belt(ov,h=.05); MAN.boots(lea,shaft=.7); MAN.hair(hr,vol=.012,noise=.003,line=-.01)
+    MAN2=Actor(K,'novice',1.76,'deep',kneel); ov2=clothmat(K,'overall2',(.050,.052,.056),(.095,.098,.105),.9,.2); MAN2.garment('shirt',ov2,ease=.024,smooth=34,hem=.05,sleeve=.80,stiff=2.5,mass=.25,cuffs=False); MAN2.collar(ov2,h=.03,flare=.1,fall=.3); MAN2.garment('pants',ov2,ease=.030,leg=.95,top=.17); MAN2.belt(lea,h=.04); MAN2.boots(lea,shaft=.7); MAN2.body(); MAN2.coils(K.mat('hair2',col=(.010,.008,.007),ro=.55),N=24000,L=.010,r=.0014,line=-.016,wire=.00015,seed=5); MAN2.home=MAN2.b.snap(); MAN2.wr=wr; MAN2.sg=-1
     b=MAN.b; u=b.H/1.7; hc=b.h[BI['head']]; top=b.v0[:,2].max(); c=np.array([0,hc[1]-.003,top-.085*u]); V=[];n1,n2=48,14
     for i in range(n2+1):
         p=pi/2*i/n2
@@ -161,28 +169,31 @@ def build(K):
     MAN.S=K.tube('spanner',[(0,0,0),(-.24,.10,.012)],.0095,worn); hd=K.lathe('sph',[(0,-.012),(.021,-.012),(.021,.010),(0,.010)],worn,24,0); hd.parent=MAN.S; hd.location=(0,0,0); MAN.S.location=tuple(wr+np.array([0,0,.004])); MAN.wr=wr
     # ---- his arms at the carrier, seen from the front
     def fitp(b):
-        b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=np.array([-.50,-.46,Z0+rise(396)-.20])-b.j('upperarm01.L'); b.fk(); b.arm('R',b.j('upperarm01.R')+np.array([.05,-.12,-.46])); g=np.array([-PX+.010,-.040,Z0+rise(396)+.036]); b.pinch('L',g,nrm((.30,.55,-.72)),nrm((.62,.72,.18)),pole=(-.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); return b
+        b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=np.array([-.50,-.46,Z0+0.-.20])-b.j('upperarm01.L'); b.fk(); b.arm('R',b.j('upperarm01.R')+np.array([.05,-.12,-.46])); g=np.array([-PX+.010,-.040,Z0+0.+.036]); b.pinch('L',g,nrm((.30,.55,-.72)),nrm((.62,.72,.18)),pole=(-.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); return b
     HND=Actor(K,'mason',1.78,'fair',lambda b:(b.slimhands(1.13),fitp(b))[1]); b=HND.b
-    HND.skin=K.mat('glove',lambda t:(lambda q:dict(col=t.mix(t.ramp(t.noise(q,26.,5),.38,.66),(.150,.088,.046),(.245,.150,.080)),ro=t.add(.55,t.mul(t.noise(q,60.,3),.3)),spec=.35,sh=.1,nor=t.bump(t.add(t.add(t.mul(t.noise(q,55.,4),1.),t.mul(t.a('TexVoronoi',{'Vector':q,'Scale':520.}).outputs[0],.35)),t.mul(t.noise(t.mul3(q,(1.,1.,4.)) if hasattr(t,'mul3') else q,24.,3),1.2)),.55,.0028)))(t.a('Attribute',attribute_name='rest').outputs['Vector'])); print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+rise(396)+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.020,sleeve=.90,smooth=22,stiff=3.,frames=26,arms=True,cuffs=False); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap(); b.curl('L',((12,16,10),(18,22,14),(24,28,18),(30,32,20)),spread=5); b.curl_thumb('L',8,-20,6); HND.O=b.snap(); b.load(HND.K)
-    b.fk(); b.loc=b.loc+np.array([.46,-.50,Z0+rise(396)-.24])-b.j('upperarm01.R'); b.fk(); b.arm('L',b.j('upperarm01.L')+np.array([-.05,-.12,-.46])); gr=np.array([PX-.010,-.040,Z0+rise(396)+.036]); b.pinch('R',gr,nrm((-.30,.55,-.72)),nrm((-.62,.72,.18)),pole=(.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); print('take grip miss mm',round(b.miss*1000,2)); HND.R=b.snap(); HND.offR=(b.j('wrist.R')-gr,b.G[BI['wrist.R']].copy()); b.load(HND.K)
+    HND.skin=K.mat('glove',lambda t:(lambda q:dict(col=t.mix(t.ramp(t.noise(q,26.,5),.38,.66),(.150,.088,.046),(.245,.150,.080)),ro=t.add(.55,t.mul(t.noise(q,60.,3),.3)),spec=.35,sh=.1,nor=t.bump(t.add(t.add(t.mul(t.noise(q,55.,4),1.),t.mul(t.a('TexVoronoi',{'Vector':q,'Scale':520.}).outputs[0],.35)),t.mul(t.noise(t.mul3(q,(1.,1.,4.)) if hasattr(t,'mul3') else q,24.,3),1.2)),.55,.0028)))(t.a('Attribute',attribute_name='rest').outputs['Vector'])); print('fit grip miss mm',round(b.miss*1000,2)); HND.off=(b.j('wrist.L')-np.array([-PX+.010,-.040,Z0+0.+.036]),b.G[BI['wrist.L']].copy()); HND.garment('coat',sh,ease=.020,sleeve=.90,smooth=22,stiff=3.,frames=26,arms=True,cuffs=False); HND.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); HND.K=b.snap(); b.curl('L',((12,16,10),(18,22,14),(24,28,18),(30,32,20)),spread=5); b.curl_thumb('L',8,-20,6); HND.O=b.snap(); b.load(HND.K)
+    b.fk(); b.loc=b.loc+np.array([.46,-.50,Z0+0.-.24])-b.j('upperarm01.R'); b.fk(); b.arm('L',b.j('upperarm01.L')+np.array([-.05,-.12,-.46])); gr=np.array([PX-.010,-.040,Z0+0.+.036]); b.pinch('R',gr,nrm((-.30,.55,-.72)),nrm((-.62,.72,.18)),pole=(.7,-.2,-1.),curl=((38,40,14),(42,44,16),(50,50,22),(56,54,28)),gap=.013); print('take grip miss mm',round(b.miss*1000,2)); HND.R=b.snap(); HND.offR=(b.j('wrist.R')-gr,b.G[BI['wrist.R']].copy()); b.load(HND.K)
     # ---- light: a caged lamp above, spill from the shaft, the lamp he works by
-    K.area('shaft',(1.0,1.6,5.4),(0,.2,1.5),.9,520,(.80,.95,.90)); K.area('keyc',(-1.5,-1.7,Z0+.95),(0,0,Z0+.2),.45,40,(1.,.84,.60),.9); K.area('kick',(1.6,-.9,Z0-.7),(.1,0,Z0),.5,26,(.50,.80,.86)); K.area('kick2',(-.2,-1.3,Z0+.75),(0,0,Z0+.3),.8,12,(1.,.80,.55)); lp=(.62,-.16,.42); K.point('work',lp,34,(1.,.70,.38),.05,True); bl=K.lathe('bulb',[(0,-.04),(.028,-.02),(.030,.02),(.012,.05),(0,.055)],K.emit('bulb',(1.,.72,.40),14.),20,0); bl.location=lp; bl.visible_shadow=False
+    K.area('shaft',(1.0,1.6,5.4),(0,.2,1.5),.9,560,(.66,.82,1.)); K.area('keyc',(-1.5,-1.7,Z0+.95),(0,0,Z0+.2),.45,34,(.74,.86,1.),.9); K.area('kick',(1.6,-.9,Z0-.7),(.1,0,Z0),.5,22,(.55,.74,1.)); K.area('kick2',(-.2,-1.3,Z0+.75),(-PX,0,Z0),.5,9,(1.,.72,.42)); K.area('facel',(.5,.05,1.75),(-.08,.85,1.2),.35,7,(.66,.82,1.)); lp=(.62,-.16,.42); K.point('work',lp,34,(1.,.70,.38),.05,True); bl=K.lathe('bulb',[(0,-.04),(.028,-.02),(.030,.02),(.012,.05),(0,.055)],K.emit('bulb',(1.,.72,.40),14.),20,0); bl.location=lp; bl.visible_shadow=False
     for q in range(6): a=q*pi/3; K.tube('cage',[(lp[0]+.012*cos(a),lp[1]+.012*sin(a),lp[2]+.07),(lp[0]+.045*cos(a),lp[1]+.045*sin(a),lp[2]+.02),(lp[0]+.045*cos(a),lp[1]+.045*sin(a),lp[2]-.03),(lp[0]+.01*cos(a),lp[1]+.01*sin(a),lp[2]-.07)],.0022,iron)
     K.tube('lstand',[(lp[0],lp[1],lp[2]-.07),(lp[0],lp[1],.02)],.008,iron); K.lathe('lbase',[(0,.02),(.09,.018),(.095,0)],iron,32,0).location=(lp[0],lp[1],0); K.area('front',(-1.2,-3.6,1.4),(0,.6,.9),1.4,20,(.62,.80,.82),glossy=False)
     K.world(lambda t,x,y,z:((.010,.014,.014,1),(.003,.004,.004,1)))
 def pose(K,f):
     from figure import eul,rot
-    s,a,b=shot(SHOTS,f); m=s in('wide','under','under2'); MAN.show(m)
-    if m:
-        # he works; he does not look up
-        q=MAN.b.load(MAN.home); th=.20*sin(f*.105)+.06*sin(f*.21); c=MAN.wr; w0=np.array([-.20,.10,.075]); R=rot((0,0,1),th); q.arm('R',c+R@w0,pole=(-.9,.5,-.4),hand=R@q.handrot('R',np.array([.25,-.35,-.9]),np.array([.88,-.45,-.08]))); q.set(spine02=q.R[BI_('spine02')]@eul(1.6*sin(f*.105),0,1.5*sin(f*.105))); q.fw=dict(eyeSquint=.3,browDown=.35); MAN.pose(); MAN.S.rotation_euler=(0,0,th)
+    s,a,b=shot(SHOTS,f); m1=s=='face'; m2=s in('next','fall'); MAN.show(m1); MAN2.show(m2); MAN.S.hide_render=not(m1 or m2)
+    for o in MAN.S.children: o.hide_render=MAN.S.hide_render
+    def vis(e,on):
+        for o in e.children_recursive: o.hide_render=not on
+    vis(OLD,f<SH); vis(STUMP,f>=SH); vis(BIT,f>=SH); vis(NEW,f>=176)
+    if m1:   # it stops. He has already thrown his arm up; then he finds out he is alive
+        q=MAN.b.load(MAN.home); u=ss(-7,6,f); d=sm(34,66,f); q.set(spine05=q.R[BI_('spine05')]@eul(-16*u,0,0),spine03=q.R[BI_('spine03')]@eul(-16*u,0,0),spine02=q.R[BI_('spine02')]@eul(-10*u,0,0),neck01=q.R[BI_('neck01')]@eul(-16*u,0,0),neck02=q.R[BI_('neck02')]@eul(-12*u,0,3),head=q.R[BI_('head')]@eul(-14*u-3*sin(f*1.1)*exp(-max(0,f-11)/8.)*(f>11),0,4)); q.fk()
+        sh=q.j('upperarm01.R'); up=sh+np.array([-.20,-.22,.44]); lo=sh+np.array([-.10,-.36,.02]); r0=q.j('wrist.R').copy(); g=r0*(1-u)+(up*(1-d)+lo*d)*u; q.arm('R',g,pole=(-.9,.2,-.6),hand=q.handrot('R',np.array([.05,-.35,.95]),np.array([.35,-.70,.55]))); q.arm('L',np.array([.18,.40,.36])*(1-u)+np.array([.26,.80,.52])*u,pole=(.9,.5,-.3),hand=q.handrot('L',np.array([-.3,0,-.95]),np.array([-.2,-.9,-.3]))); q.curl('R',(14,16,18,22),spread=9,thumb=(4,-14,6))
+        bl=max(0,1-abs(f-13)/4.)+.9*max(0,1-abs(f-27)/3.)+max(0,1-abs(f-44)/3.); q.fw=dict(eyeWide=.95*u*(1-.5*d),browInnerUp=.7*u,jawOpen=.42*u*(1-.6*d)+.08*d,eyeBlink=min(1.,bl),mouthPress=.0); MAN.pose()
+    if m2:
+        q=MAN2.b.load(MAN2.home); th=.20*sin(f*.105)+.06*sin(f*.21); c=MAN2.wr; w0=np.array([-.20,.10,.075]); R=rot((0,0,1),th); q.arm('R',c+R@w0,pole=(-.9,.5,-.4),hand=R@q.handrot('R',np.array([.25,-.35,-.9]),np.array([.88,-.45,-.08]))); q.set(spine02=q.R[BI_('spine02')]@eul(1.6*sin(f*.105),0,1.5*sin(f*.105)),head=q.R[BI_('head')]@eul(3*sin(f*.21),0,2*sin(f*.105))); q.fw=dict(eyeSquint=.3,browDown=.2,mouthPress=.2); MAN2.pose(); MAN.S.rotation_euler=(0,0,th)
     h=s=='fit'; HND.show(h)
     if h:
-        q=HND.b; z=Z0+H(f)
-        if s=='fit':
-            e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-7,SWAP['drop'],f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([-.012,-.040,.012])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1])
-            if rel: q.set(**{'finger2-1_L':q.R[BI_('finger2-1.L')]@rot(axf(q,'L'),-.25*rel)}) if 0 else None
-        HND.pose()
+        q=HND.b; z=Z0+H(f); e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-7,SWAP['drop'],f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([-.012,-.040,.012])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1]); HND.pose()
 def letgo(q,k):
     # the fingers open first, and only then does the pawl fall
     if k<=0: return
@@ -195,26 +206,23 @@ def BI_(n):
     return BI[n]
 def score(M):
     q=np.random.default_rng(3); fr=M.F_
-    # the slip and the catch
-    M.put(M.boom(150,34,3.0,.85,1.),SL+34,1.05,0,.4); [ (M.put(M.knock(310+40*i,.09),SL+34+i*.4,.85,pn,.45),M.put(M.knock(2150+350*i,.035),SL+34+i*.4,.6,pn,.5)) for i,pn in enumerate((-.4,.4))]; M.put(M.bell(172,4.5,1.1),SL+34,.42,0,.6)
-    M.put(M.boom(150,34,3.4,.85,1.),4,1.15,0,.4); M.put(M.knock(310,.09),4,1.,.2,.45); M.put(M.knock(2150,.035),4,.7,.25,.5); M.put(M.bell(172,4.5,1.1),4,.42,0,.6); M.put(M.crack(.07,300,7000),4,.6,0,.5)
-    for k in range(14): M.put(M.knock(1300+900*q.random(),.012),9+k*2.6+3*q.random(),.10*(1-k/16),q.uniform(-.6,.6),.5)
-    u=M.tt(2.4); M.put(M.edge(M.bp(q.normal(size=len(u)),70,520)*(1+.9*np.sin(2*pi*np.cumsum(11-3*u/2.4)/M.SR))*np.exp(-u/.9),900),8,.34,0,.5)
-    # the click: small, dry, closer than anything else in the film
+    def slam(f,g=1.): M.put(M.boom(150,34,3.4,.85,1.),f,1.15*g,0,.4); M.put(M.knock(310,.09),f,1.*g,.2,.45); M.put(M.knock(2150,.035),f,.7*g,.25,.5); M.put(M.bell(172,4.5,1.1),f,.42*g,0,.6); M.put(M.crack(.07,300,7000),f,.6*g,0,.5)
+    for i,f in enumerate((1,4.3,7.4)): M.put(M.knock(900-90*i,.03),f,.55,.2,.35); M.put(M.crack(.02,900,8000),f,.4,.2,.3)
+    slam(11); slam(SH,1.05); M.put(M.crack(.10,1200,12000),SH-2,.9,.2,.35); M.put(M.knock(3400,.05),SH-2,.5,.2,.4)
+    for k in range(16): M.put(M.knock(1300+900*q.random(),.012),16+k*2.6+3*q.random(),.10*(1-k/18),q.uniform(-.6,.6),.5); M.put(M.knock(1300+900*q.random(),.012),SH+6+k*2.8+3*q.random(),.10*(1-k/18),q.uniform(-.6,.6),.5)
+    for b_ in(8,SH+4): u=M.tt(2.4); M.put(M.edge(M.bp(q.normal(size=len(u)),70,520)*(1+.9*np.sin(2*pi*np.cumsum(11-3*u/2.4)/M.SR))*np.exp(-u/.9),900),b_,.34,0,.5)
+    for f,g in((24,.22),(52,.18)): u=M.tt(.8); M.put(M.bp(q.normal(size=len(u)),500,2600)*np.sin(pi*u/.8)**1.6,f,g,0,.25)
     def click(f,g=1.): M.put(M.knock(2700,.011),f,.95*g,.12,.22); M.put(M.knock(980,.028),f+.35,.55*g,.12,.25); M.put(M.crack(.006,3000,14000),f,.40*g,.12,.2); M.put(M.boom(92,46,.9,.16,.3),f+.4,.42*g,0,.25); M.put(M.bell(1180,1.6,.30),f,.10*g,.12,.5)
-    mot=np.zeros(M.NS)
-    for p in PULLS+[SL,870]: mot=np.maximum(mot,np.clip((fr-p)/3,0,1)*np.clip((p+21-fr)/3,0,1)); (p<SL) and click(p+25,1.)
-    ph=2*pi*np.cumsum(47+9*mot)/M.SR; hum=(np.sin(ph)+.5*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.18*np.sin(5*ph))*(.012+.055*mot); rat=M.nz(300,2400)*(mot*(.5+.5*np.abs(np.sin(2*pi*13*M.t))))[:,None]*.075
     for f,g in ((SWAP['on'],.5),(SWAP['tap']-9,.6),(SWAP['tap'],.8)): M.put(M.knock(1450,.022),f,g*.6,-.25,.3); M.put(M.knock(520,.03),f,g*.4,-.25,.3); M.put(M.crack(.005,3500,12000),f,g*.35,-.25,.15); M.put(M.knock(3100,.009),f+.8,g*.30,-.2,.15)
     click(SWAP['drop']+4,1.25)
-    for k in range(9): f=120+k*28.; (f<196 or 300<f<396 or 706<f<786) and M.put(M.knock(640+70*(k%3),.018),f,.13,.1,.5)
-    M.hush(868+22,899.6,.5); M.hush(SL+24,SL+33.6,.5)
-    for f,s,g in ((4,0,.30),(566,12,.16),(566,19,.12),(566,24,.09),(812,12,.26),(850,19,.22)): M.put(M.fork(NT(s+12),8,3.),f,g,0,.6)
-    M.extra=np.stack([hum,np.roll(hum,90)],1)+rat+M.drone(M.D1*.944,[(0,.8),(100,.42),(232,.34),(470,.28),(532,.50),(790,.60),(890,.75),(900,.8)],[(0,.55),(104,.20),(470,.12),(532,.35),(890,.4),(900,.55)])+M.nz(60,300)*.05
-    M.chord([NT(s) for s in (12,19,22)],92,240,.36); M.chord([NT(s) for s in (8,15,20)],290,430,.34); M.chord([NT(s) for s in (12,15,22,27)],560,740,.42,30,20); M.chord([NT(s) for s in (10,17,24,29)],800,896,.55,20,14)
+    for k in range(11): f=440+28.*k; (f<552 or 660<f<726) and M.put(M.knock(640+70*(k%3),.018),f,.16,.1,.5)
+    # the piece comes down beside him: two bounces and a spin
+    for f,g in((627.5,.75),(638,.40),(648,.24),(655,.13)): M.put(M.knock(2300,.03),f,g,.3,.55); M.put(M.bell(2650,.7,.4),f,g*.30,.3,.6)
+    for k in range(5): u=M.tt(.42); f=556+8*k; M.put(M.edge(M.bp(q.normal(size=len(u)),190,980)*(1+.95*np.sin(2*pi*np.cumsum(20+9*u)/M.SR))*np.sin(pi*u/.42),1500),f,.10+.05*k,.2,.4)
+    M.hush(SH-12,SH-2.5,.5); M.hush(884,899.6,.55)
+    for f,s,g in ((11,0,.30),(300,12,.20),(304,19,.14),(308,24,.10),(SH+4,12,.24),(700,19,.16),(760,24,.22),(800,31,.16)): M.put(M.fork(NT(s+12),8,3.),f,g,0,.6)
+    ph=2*pi*np.cumsum(47+0*M.t)/M.SR; hum=(np.sin(ph)+.5*np.sin(2*ph+.4)+.35*np.sin(3*ph))*.012; M.extra=np.stack([hum,np.roll(hum,90)],1)+M.drone(M.D1*.944,[(0,.9),(100,.45),(290,.40),(300,.55),(540,.6),(598,1.),(700,.55),(890,.8),(900,.8)],[(0,.6),(104,.22),(470,.14),(598,.6),(890,.4),(900,.55)])+M.nz(60,300)*.05
+    M.chord([NT(s) for s in (12,19,22)],74,180,.34); M.chord([NT(s) for s in (8,15,20)],176,298,.34); M.chord([NT(s) for s in (12,15,22,27)],300,540,.42,20,20); M.chord([NT(s) for s in (8,15,19,24)],618,728,.42,20,20); M.chord([NT(s) for s in (12,19,24,28,31)],726,896,.60,24,14)
 NT=lambda s:34.65*2**(s/12)
 ROOM=(2.4,.55)
 
-if __name__=='__main__':   # proof, not faith: nose height against the ledge at every rest, and never inside the rack
-    print('overtravel %.1f mm'%(1000*OVER))
-    for f in (4,30,120,232,250,257,300,380,600,860,869,880,894,899.9): a=pawl(f); h=H(f); z=L*sin(A0)+h-L*sin(a); x=PX+L*cos(a); print(f,'h %.4f angle %.1f nose x %.4f z above its ledge %.4f'%(h,degrees(a),x,z%PIT if z%PIT<PIT-1e-6 else 0))
