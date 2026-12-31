@@ -58,6 +58,8 @@ preview, and each render's PR says how they were met.
 | M22 | **Prove the hand can make a fist before any shot uses it.** Find the axis each finger joint really bends on, close the fingers on the real bar until skin meets it (`gripsolve.py`), and look at the hand from four sides (`handlook.py`). 001 II's fingers bent sideways for weeks: the grip point measured 1 mm and still looked wrong. |
 | M23 | **Hauling is a captured move, and the rope has length.** The hands move exactly as the rope moves; one lets go only while the other holds; the strands travel through the grip; what he takes in hangs and piles up (`ropemesh.py`). He reaches from the shoulder when the arm runs out. |
 | M24 | **Show the acting in plain light before the long render.** `mprev.py` gives every beat in about an hour; the full set takes five or more. Run the pass-through check (`rope_stair_check.py`) on it first. |
+| M25 | **A movement preview needs a still camera and marked ground.** If the camera travels with him over a blank floor, true steps read as a treadmill and a moving rope reads as a pole. Stones, posts, bands on the rope; let him cross the frame. Cost 001 II a review round. |
+| M26 | **A long coat needs a back vent.** Without one the trailing shin lifts the whole back like a cape. The leg goes out through the vent and the wool hangs. |
 
 ## L. Look
 

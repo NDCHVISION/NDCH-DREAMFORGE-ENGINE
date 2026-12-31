@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; THK=.112      # other beats set these (move.py)
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; VENT=False; OPCAP=1.05; THK=.112      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -162,6 +162,7 @@ def FOLD(a,u):
     s=np.clip(u,0,1)**.8; f=.55*np.sin(a*11+.8*np.sin(a*3+1.))+.35*np.sin(a*19+1.7+np.sin(a*5))+.25*np.sin(a*7+4.); return .009*s+.017*s*(f+.35*np.maximum(f,0)**2)
 def tblur(A,n):
     k=np.exp(-(np.arange(-2*n,2*n+1)/n)**2); k/=k.sum(); P_=np.concatenate([A[:1]]*(2*n)+[A]+[A[-1:]]*(2*n)); return sum(P_[o:o+len(A)]*w for o,w in enumerate(k))
+TRUE=[]
 def drape(RAW,CAPS,skirt,A0,cy):
     """the skirt over moving legs. Each strip keeps its own bearing from the body axis (it can never cross over); the legs' outline is
     widened in time as well as space, so the cloth starts to move just before the knee arrives and settles after it"""
@@ -175,11 +176,21 @@ def drape(RAW,CAPS,skirt,A0,cy):
                 for w_ in np.linspace(0,1,5):
                     p=np.array(kn)*(1-w_)+np.array(an)*w_; fw=-(p[1]-cy); lt=sg*p[0]
                     if fw>.06: m=max(m,(math.atan2(lt+.125,fw))*S01((fw-.10)/.16))
-                op[f,q]=min(m,1.05)
+                op[f,q]=min(m,OPCAP)
         P2=np.concatenate([op[:1]]*3+[op]+[op[-1:]]*3); op=tblur(np.max([P2[o:o+F] for o in range(1,6)],0),3)
+        ob=np.zeros((F,2)); ba=((A0-math.pi/2+math.pi)%(2*math.pi))-math.pi     # the back vent: bearing from behind, + to his right
+        if VENT:
+            for f in range(F):
+                for q,(kn,an) in enumerate(((CAPS[f][0][1],TRUE[f][0]),(CAPS[f][4][1],TRUE[f][1]))):
+                    sg=1 if q==0 else -1; m=0.
+                    for w_ in np.linspace(0,1,7):
+                        p=np.array(kn)*(1-w_)+np.array(an)*w_; bw=p[1]-cy; lt=sg*p[0]
+                        if bw>.04: m=max(m,math.atan2(lt+.135,bw)*S01((bw-.05)/.14))
+                    ob[f,q]=min(m,1.0)
+            P2=np.concatenate([ob[:1]]*3+[ob]+[ob[-1:]]*3); ob=tblur(np.max([P2[o:o+F] for o in range(1,6)],0),3)
     for f in range(F):
         if OPENK:
-            u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
+            u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; an_=an_+(np.where(ba>=0,ob[f,1],ob[f,0])*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/1.9,0,1)*1.25-(.09*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/.6,0,1)*(1-np.clip(ob[f].max()/.25,0,1)) if VENT else 0))*hs; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
         else: ox,oy=dx,dy
         T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*ox+y*oy; tg=.07*np.tanh((-T_[:,0]*oy+y*ox)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
         k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014+(FOLD(A0,u_) if OPENK else 0.); w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,0]+=0; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
@@ -234,6 +245,8 @@ def man(sim=True):
         for q in bm.faces:
             c_=q.calc_center_median(); a=[((math.atan2(v.co.y-cy,v.co.x)+math.pi/2+math.pi)%(2*math.pi))-math.pi for v in q.verts]
             if c_.z<zt-.03 and min(a)<0<=max(a) and max(a)-min(a)<1.5 and all(pw_[v.index]<.999 for v in q.verts): kill.append(q)
+            b=[((x+2*math.pi)%(2*math.pi))-math.pi for x in a]
+            if VENT and c_.z<zt-.16 and min(b)<0<=max(b) and max(b)-min(b)<1.5: kill.append(q)
         print('front opened, faces',len(kill)); bmesh.ops.delete(bm,geom=kill,context='FACES_ONLY'); bm.to_mesh(coat.data); bm.free()
     co_=bpy.data.objects.get('collar')
     if co_:
@@ -255,10 +268,13 @@ def man(sim=True):
     for m in coat.modifiers:
         if m.type in('SOLIDIFY','SUBSURF'): m.show_viewport=False
     nv=len(coat.data.vertices); n=PRE+NF+3; out=open(R+'/'+COATF,'wb'); out.write(struct.pack('<12siiffi',b'POINTCACHE2\0',1,nv,1.,1.,n))
-    Ed=np.array([e.vertices[:] for e in coat.data.edges]); skirt=np.array([pw_[i]<.9 for i in range(nv)]); A0_=np.array([math.atan2(v.co.y-cy,v.co.x) for v in coat.data.vertices])[skirt]; B_=rig.pose.bones; CAPS=[]; RAW=[]
+    Ed=np.array([e.vertices[:] for e in coat.data.edges]); skirt=np.array([pw_[i]<.9 for i in range(nv)]); A0_=np.array([math.atan2(v.co.y-cy,v.co.x) for v in coat.data.vertices])[skirt]; B_=rig.pose.bones; CAPS=[]; RAW=[]; TRUE.clear()
     for f in range(1,n+1):
         sc.frame_set(f); ev=coat.evaluated_get(bpy.context.evaluated_depsgraph_get()); m=ev.to_mesh(); a=np.empty(nv*3,np.float32); m.vertices.foreach_get('co',a); ev.to_mesh_clear(); caps=[]
         for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,THK-.024,THK if OPENK else .112*CAPK),(k_,a_,.125*(1.02 if OPENK else CAPK),.122*CAPK),(a_,t_,.112*CAPK,.095*CAPK),(a_,hl,.112*CAPK,.085*CAPK)]
+        TRUE.append((np.array(B_[P+'LeftFoot'].head),np.array(B_[P+'RightFoot'].head)))
+        if VENT:
+            lim=lambda p:(lambda q:(q.__setitem__(1,cy+.09+.22*(q[1]-cy-.09)) if q[1]>cy+.09 else None,q)[1])(np.array(p,float)); caps=[(lim(a_),lim(b_),ra,rb) if i%4 else (a_,lim(b_),ra,rb) for i,(a_,b_,ra,rb) in enumerate(caps)]
         RAW.append(a.reshape(-1,3).copy()); CAPS.append(caps)
     for f_ in range(len(RAW)):
         if not np.isfinite(RAW[f_]).all() or np.abs(RAW[f_]).max()>4: print('SOLVER BROKE at frame',f_+1-PRE,'worst',np.nanmax(np.abs(RAW[f_])),flush=True); break
