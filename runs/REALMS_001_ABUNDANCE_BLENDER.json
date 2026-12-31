@@ -80,6 +80,10 @@
     {
       "fact": "Gemini movement review round 2: 2.5. Several criticals came from our preview (camera moved with him); coat, stiff legs and claw hand were real. Addressed in the round 3 preview, except the left hand's open release on the rope and a thin line in the coat front",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-2.md"
+    },
+    {
+      "fact": "Gemini movement review round 3: 4.5. The lantern touches the stair treads (15 of 60 sampled frames), missed by our checks",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-3.md"
     }
   ],
   "rejected": [
@@ -113,7 +117,7 @@
     }
   ],
   "next": [
-    "Owner runs the round 3 preview through Gemini (last of three rounds), then decides with the scores in front of him",
+    "Owner decides after three rounds: one more fix pass, or render as is (the lantern must be fixed either way)",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)",
