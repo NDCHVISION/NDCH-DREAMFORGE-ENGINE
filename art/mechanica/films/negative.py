@@ -9,9 +9,9 @@ EX=(EYE['L'][0]+EYE['R'][0])/2; EY=EYE['L'][1]; EZ=3.25
 MW,MH=5.2,6.5; PW,PH=.44,.55; WT=.34; ROOM_=2.15; YB=WT+.05+ROOM_   # mural, print, wall thickness, back wall
 CP=np.array([0,-6.2,EZ]); L0=62.; L1=L0*(MW/PW)*((YB-.035+6.2)/6.2)   # the lens that puts one pair of eyes on the other
 HR=.69; HIT=6
-SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,636),('eyes',636,900)]
+SHOTS=[('hit',0,128),('wide',128,232),('through',232,480),('hang',480,636),('eyes',636,752),('take',752,900)]
 LOOPX=14
-CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1400}),(['Go get it','off the *wall.*'],700,850,{'y':1555})]
+CAPS=[(['The whole street','knew her *face.*'],20,122),(['Nobody asked','who *she was.*'],140,226,{'y':1555}),(['Somebody hung it','*level.*'],492,596,{'y':1400}),(['Go get it','off the *wall.*'],690,786,{'y':1555})]
 SHUT={'hit':.55,'hang':.4}; BLEND=0
 CYC=dict(bounces=5,diffuse=3)
 SD=np.array([-.055,1.,-.012]); SD/=np.linalg.norm(SD)   # low sun, nearly square to the wall
@@ -36,6 +36,7 @@ def camera(f):
         if s=='through': l=L0*(L1/L0)**ss(262,472,f)
         if s=='eyes': l=L1*(.90+.10*sm(640,880,f))
         k=kicks(f,[(HIT,.030)],4.5) if s=='hit' else np.zeros(3); return C(CP,(k[0],0,EZ+k[2]-.0),l,k[1]*.25,None,8.)
+    if s=='take': return C(CP+[w[0],0,w[2]],(HX0-.012+w[0],0,EZ+.058+.014*t),266*(1-.04*sm(.0,1,t)),0,None,8.)
     if s=='wide': e=sm(0,1,t); return C((.75-.25*e+w[0],-12.6+.7*e,2.3+w[2]),(.22,0,4.72),32+1.5*e,0,None,8.)   # square to the hole: the photograph has to be seen from the street
     e=t; return C((-.24+.10*e+w[0]*.5,YB-.60-.03*e,EZ+.33-.03*e+w[2]*.5),(-.005,YB-.03,EZ+.425-.04*e),42,0,.80,5.6)
 def sway0(f):
@@ -48,7 +49,13 @@ def sway0(f):
 def sway(f):
     """plus the blow itself: it kicks the picture off level and it takes ten seconds to hang straight again"""
     t=f-3; return sway0(f)+(radians(13.)*exp(-t/95.)*sin(2*pi*t/46.)*sm(440,300,f) if t>0 and f<440 else 0.)
-def look(f,x): return dict(ex={'hit':.66,'wide':.72,'through':lerp([.66],[1.0],sm(262,420,f))[0],'eyes':1.0,'hang':.95}[x.s],bloom=.40,thr=1.2,tint=(1.,.88,.70),ca=.0006,streak=.04,grade=(1.03,1.,.93),sharp=.22)
+TK=(804,822,862)   # lifted off the hook, drawn away from the wall, gone from the frame
+def taken(f):
+    """how far the photograph has been carried from where it hung"""
+    if f<752: return np.zeros(3)
+    a=sm(TK[0]-8,TK[1],f); b=ss(TK[1]-6,TK[2]+4,f)**1.5; j=.0025*sin((f-790)*1.1)*sm(786,792,f)*sm(806,800,f); return np.array([-.62*b+j,-.055*a-.42*b,.040*a-.24*b])
+def tilt(f): return 0. if f<752 else radians(3.)*sm(TK[0]-6,TK[1],f)+radians(15.)*ss(TK[1],TK[2],f)
+def look(f,x): return dict(ex={'hit':.66,'wide':.72,'through':lerp([.66],[.86],sm(262,420,f))[0],'eyes':.86,'take':.86,'hang':.90}[x.s],bloom=.40,thr=1.2,tint=(1.,.88,.70),ca=.0006,streak=.04,grade=(1.03,1.,.93),sharp=.22)
 _pf=None
 def puffs(x,P,R,A,col):
     """billows: soft lumps of cloud laid into the picture at their own depth, far ones first"""
@@ -73,12 +80,13 @@ def air(f,x):
         puffs(x,P,R,A,(c*sh[:,None]).astype('f4'))
         m=2600; p=np.c_[r.uniform(-HR,HR,m),r.uniform(-.3,.1,m),EZ+r.uniform(-HR,HR,m)]; v=r.normal(size=(m,3))*[.040,.040,.034]+[0,-.050,.012]; u=np.full(m,float(t)); D=lambda u:p+v*8*(1-np.exp(-u/8.))[:,None]+np.c_[0*u,0*u,-.5*.0109*u*u*r2]; r2=np.random.default_rng(8).uniform(.25,1.,m); x.dust(D(u),D(np.maximum(u-1,0)),np.tile([.80,.60,.42],(m,1))*.30*(D(u)[:,2]>0)[:,None],np.random.default_rng(7).uniform(.0010,.0032,m),None,0,.01,.1)
     if s=='wide': x.fog(.006,.10,0,60,.8,.5,(.05,.02),(.09,.075,.060),(.30,.22,.14),tuple(-SD),3)
-    if s in('hang','through','eyes'):   # the beam in the room, and what floats through it
+    if s in('hang','through','eyes','take'):   # the beam in the room, and what floats through it
         g=1. if s!='through' else sm(250,330,f); dk=1-shade(f)
         if s=='hang': x.shaft((-SD[0]*-3.0,YB-3.0*SD[1],EZ+.18),tuple(SD),3.6,.62,.60,(.060,.047,.032),.35)
         m=900; p=r.uniform([-.8,WT+.1,EZ-.7],[.8,YB-.02,EZ+.75],(m,3)); v=np.c_[r.normal(.0002,.0005,m),r.normal(0,.0004,m),r.normal(-.0007,.0004,m)]; q=p+v*f; q[:,2]=EZ-.7+(q[:,2]-EZ+.7)%1.45; k=.30 if s!='hang' else 1.; x.dust(q,q-v,np.tile([1.,.84,.62],(m,1))*r.uniform(.05,.5,(m,1))*k*dk*g,np.full(m,.0007 if s=='hang' else .0005),x.c['foc'],.006,.02,.12)
     if s=='hang':   # grit walking off the top rail when it moves
         m=260; d=r.uniform(502,560,m); u=np.clip(f-d,0,None); X=np.c_[r.uniform(-PW/2-.03,PW/2+.03,m),np.full(m,YB-.052)-.0004*u*r.uniform(0,2,m),TOP+.002-.5*.0109*u*u*.7]; x.dust(X,X+np.c_[0*u,0*u,np.minimum(.0076*u,.05)],np.tile([.95,.85,.70],(m,1))*(u>0)[:,None]*.6,r.uniform(.0003,.0010,m),x.c['foc'],.004,.001,.02)
+HX0=-(EX-.5)*PW
 PC=np.array([-(EX-.5)*PW,YB-.035,EZ-(EY-.5)*PH]); FB=.052; TOP=PC[2]+PH/2+FB; SAD=TOP+.150   # print centre, frame moulding, top of frame, centre of the hook's arch
 def shade(f):
     # how much of the sun the hanging ball takes from her face
@@ -108,6 +116,8 @@ def build(K):
                 for w_ in range(3) if abs(x)<1.5 and abs(z-EZ)<1.6 else (0,):   # three leaves deep where it will be opened
                     y=w_*.113; B=q*[L-g,.104,bh-g]; B[:,0]+=x+r.normal()*.0012; B[:,1]+=y+r.normal()*.0022*(w_==0); B[:,2]+=z+r.normal()*.0010; B+=r.normal(size=B.shape)*.0011; h=float(hole(x+r.normal()*.02,z+r.normal()*.02))-.035*w_*-1
                     if h>0: deb.append((B,np.array([x,y+.05,z]),r.uniform())); continue
+                    if abs(x)<1.3 and h>-.13 and r.uniform()<.85:   # sheared across
+                        sg_=-np.sign(x) if abs(x)>.12 else r.choice([-1,1]); cut_=r.uniform(.02,.135); m_=np.sign(B[:,0]-x)==sg_; B[m_,0]-=sg_*np.clip(cut_+r.uniform(-.022,.022,m_.sum()),0,.15)
                     k=len(V); V+=list(B); Fc+=[tuple(k+i for i in F) for F in FQ]; HM+=list(B); ID+=[r.uniform()]*8
             x+=L
     def bk(name,V,F_,HM,ID): o=K.mesh(name,V,F_,bm); a=o.data.attributes.new('home','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',np.array(HM,'f4').ravel()); a=o.data.attributes.new('bid','FLOAT','POINT'); a.data.foreach_set('value',np.array(ID,'f4')); return o
@@ -151,13 +161,16 @@ def build(K):
     rx=lambda x,z:hole(x*.88,EZ+(z-EZ)*.88)+.05*np.sin(17*x+3)*np.sin(13*z)+.03*np.sin(31*x+z*23); n=170; ax2=np.linspace(-1.5,1.5,n); gx,gz=np.meshgrid(ax2,EZ+ax2); kp=rx(gx,gz)<0; me=[(i*n+j,i*n+j+1,(i+1)*n+j+1,(i+1)*n+j) for i in range(n-1) for j in range(n-1) if kp[i,j] and kp[i+1,j] and kp[i,j+1] and kp[i+1,j+1]]; o=K.mesh('plas',np.c_[gx.ravel(),np.full(n*n,WT+.012),gz.ravel()],me,pls); sd=o.modifiers.new('s','SOLIDIFY'); sd.thickness=.022
     # ---- the room behind: paper, dado rail, boards, a bed-shaped clean patch where furniture stood
     def paper(t):
-        p=t.pos(True); x,y,z=t.xyz(p); n=t.noise(p,1.7,7,.64); m=t.noise(p,11.,5); st=t.ramp(t.m('SINE',t.mul(x,2*pi/.115)),.80,.93); cx=t.m('SUBTRACT',t.m('FRACT',t.mul(x,1/.115)),.75); cz=t.m('SUBTRACT',t.m('FRACT',t.mul(z,1/.16)),.5); rr=t.m('SQRT',t.add(t.mul(cx,cx),t.mul(t.mul(cz,cz),1.9))); an=t.m('ARCTAN2',cz,cx); fl=t.ramp(rr,t.add(.17,t.mul(t.m('SINE',t.mul(an,5.)),.05)) if 0 else .205,.185); pet=t.mul(fl,t.ramp(t.m('SINE',t.add(t.mul(an,5.),t.mul(rr,9.))),-.7,.1)); c=t.mix(n,(.255,.235,.165),(.175,.165,.120)); c=t.mix(t.mul(st,.5),c,(.31,.235,.15)); c=t.mix(t.mul(pet,.75),c,(.36,.150,.095)); c=t.mix(t.mul(t.ramp(n,.52,.80),.6),c,(.115,.082,.050)); soot=t.ramp(z,EZ+.45,EZ+1.25); return dict(col=t.mix(t.mul(soot,.6),c,(.06,.050,.040)),ro=.88,nor=t.bump(t.add(t.mul(m,.6),t.mul(pet,.25)),.35,.003))
+        p=t.pos(True); x,y,z=t.xyz(p); n=t.noise(p,1.7,7,.64); m=t.noise(p,11.,5); st=t.ramp(t.m('SINE',t.mul(x,2*pi/.115)),.80,.93); cx=t.m('SUBTRACT',t.m('FRACT',t.mul(x,1/.115)),.75); cz=t.m('SUBTRACT',t.m('FRACT',t.mul(z,1/.16)),.5); rr=t.m('SQRT',t.add(t.mul(cx,cx),t.mul(t.mul(cz,cz),1.9))); an=t.m('ARCTAN2',cz,cx); fl=t.ramp(rr,t.add(.17,t.mul(t.m('SINE',t.mul(an,5.)),.05)) if 0 else .205,.185); pet=t.mul(fl,t.ramp(t.m('SINE',t.add(t.mul(an,5.),t.mul(rr,9.))),-.7,.1)); c=t.mix(n,(.255,.235,.165),(.175,.165,.120)); c=t.mix(t.mul(st,.5),c,(.31,.235,.15)); c=t.mix(t.mul(pet,.75),c,(.36,.150,.095)); c=t.mix(t.mul(t.ramp(n,.52,.80),.6),c,(.115,.082,.050)); soot=t.ramp(z,EZ+.45,EZ+1.25); px=t.m('ABSOLUTE',t.add(x,-PC[0])); pz=t.m('ABSOLUTE',t.add(z,-PC[2])); pat=t.mul(t.ramp(px,PW/2+FB-.004,PW/2+FB-.012),t.ramp(pz,PH/2+FB-.004,PH/2+FB-.012)); fresh=t.mix(t.mul(pet,.85),t.mix(t.mul(st,.6),(.42,.39,.27),(.52,.37,.21)),(.56,.17,.10)); c=t.mix(t.mul(pat,.88),c,fresh); return dict(col=t.mix(t.mul(soot,.6),c,(.06,.050,.040)),ro=.88,nor=t.bump(t.add(t.mul(m,.6),t.mul(pet,.25)),.35,.003))
     wl=K.box('back',(7,.1,2.9),K.mat('paper',paper),0); wl.location=(0,YB+.05,3.05); K.box('flo',(7,ROOM_+.1,.1),wood('flo',(.10,.060,.034),(.24,.15,.085),(8.,1.,1.)),0).location=(0,WT+.05+ROOM_/2,1.55); K.box('cei',(7,ROOM_+.1,.1),pls,0).location=(0,WT+.05+ROOM_/2,4.55)
     for sg in(-1,1): K.box('sw',(.1,ROOM_,2.9),pls,0).location=(sg*2.4,WT+.05+ROOM_/2,3.05)
     rail=wood('rail',(.075,.044,.026),(.17,.105,.062),(1.,9.,9.),.45); K.box('dado',(4.8,.045,.07),rail,.012,3).location=(0,YB-.02,EZ-.78); K.box('skirt',(4.8,.03,.18),rail,.008,2).location=(0,YB-.015,1.69)
     # ---- the photograph, its frame, its wire, and the hook that carries them
-    FR=bpy.data.objects.new('fr',None); K.COL.objects.link(FR); ph=K.mat('photo',lambda t:(lambda o:(lambda c,n:dict(col=c,ro=.62,spec=.25,nor=t.bump(n,.10,.0006)))(t.a('TexImage',{'Vector':t.a('Mapping',{'Vector':o,'Location':(.5,.5,0.),'Scale':(1/PW,1/PH,1.)}).outputs[0]},image=pi_,extension='EXTEND').outputs[0],t.noise(o,60.,4)))(t.pos()))
+    FR=bpy.data.objects.new('fr',None); K.COL.objects.link(FR); ph=K.mat('photo',lambda t:(lambda o:(lambda c,n:dict(col=t.mix(t.mul(t.ramp(t.noise(o,9.,6,.7),.56,.74),.42),t.mix(t.mul(t.ramp(t.noise(o,900.,2),.35,.75),.30),t.mix(.24,c,(.30,.21,.12)),(.055,.040,.026)),(.30,.175,.085)),ro=.62,spec=.25,nor=t.bump(n,.10,.0006)))(t.a('TexImage',{'Vector':t.a('Mapping',{'Vector':o,'Location':(.5,.5,0.),'Scale':(1/PW,1/PH,1.)}).outputs[0]},image=pi_,extension='EXTEND').outputs[0],t.noise(o,60.,4)))(t.pos()))
     o=K.mesh('print',[(-PW/2,-PH/2,0),(PW/2,-PH/2,0),(PW/2,PH/2,0),(-PW/2,PH/2,0)],[(0,1,2,3)],ph); o.rotation_euler=(pi/2,0,0); o.location=PC-[0,0,SAD]; o.parent=FR; K.setv
+    def glass(t):
+        o=t.pos(); x,y,z=t.xyz(o); d=t.ramp(t.noise(o,14.,7,.72),.46,.80); g=t.add(t.add(x,t.mul(y,.55)),t.mul(K.val(t,'gl',9.),-1.)); st=t.add(t.m('EXPONENT',t.mul(t.mul(g,g),-1/(.020**2))),t.mul(t.m('EXPONENT',t.mul(t.mul(t.add(g,.062),t.add(g,.062)),-1/(.007**2))),.6)); return dict(col=(.62,.55,.44),ro=.9,em=(1.,.86,.64),es=t.mul(st,.62),al=t.add(t.mul(d,.12),t.mul(st,.26)))
+    o=K.mesh('glass',[(-PW/2,-PH/2,0),(PW/2,-PH/2,0),(PW/2,PH/2,0),(-PW/2,PH/2,0)],[(0,1,2,3)],K.mat('glass',glass)); o.rotation_euler=(pi/2,0,0); o.location=PC-[0,.006,SAD]; o.parent=FR; o.visible_shadow=False
     gilt=K.mat('gilt',lambda t:(lambda n,g:dict(col=t.mix(t.ramp(n,.50,.70),(.46,.27,.10),(.10,.050,.026)),met=t.m('SUBTRACT',.85,t.mul(t.ramp(n,.50,.70),.8)),ro=t.add(.34,t.mul(g,.25)),nor=t.bump(g,.35,.002)))(t.noise(t.pos(),9.,6),t.noise(t.pos(),50.,4)))
     w_,h_=PW/2,PH/2; prof=[(0,0),(0,.014),(.008,.020),(.016,.019),(.024,.028),(.038,.034),(FB-.004,.026),(FB,.018),(FB,-.012),(0,-.012)]; V=[];m_=len(prof)
     for sx,sz in((-1,-1),(1,-1),(1,1),(-1,1)): V+=[(sx*(w_+a),-b,sz*(h_+a)) for a,b in prof]
@@ -167,8 +180,19 @@ def build(K):
     R=4.33*s8+.0014; ex_=w_+.012; ez_=TOP-SAD-.004; dd=hypot(ex_,ez_); a0=atan2(ez_,ex_)+acos(R/dd); a1=pi-a0; P=[(ex_,-.026,ez_)]+[(R*cos(a),-.018,R*sin(a)) for a in np.linspace(a0,a1,40)]+[(-ex_,-.026,ez_)]; wr=K.mat('wire',lambda t:dict(col=(.34,.27,.18),met=1.,ro=.35,nor=t.bump(t.m('SINE',t.mul(t.add(t.xyz(t.pos())[0],t.mul(t.xyz(t.pos())[2],1.)),2600.)),.10,.0004))); o=K.tube('wire',P,.0011,wr); o.location=(0,YB,0); o.parent=FR
     for sg in(-1,1): o=K.ring('eye',.0060,[(.0014*cos(a),.0014*sin(a)) for a in np.linspace(0,2*pi,8,endpoint=False)],brass,20); o.rotation_euler=(0,pi/2,0); o.location=(sg*ex_,YB-.026,ez_-.004); o.parent=FR
     for z in(-3.3*s8,): b=K.lathe('scr',[(0,.0035),(.0040,.0030),(.0052,.0010),(.0052,0)],brass,24,0); b.rotation_euler=(pi/2,0,0); b.location=(HX,YB-.030,SAD-(3.67-4)*s8+z)
-    K.mover(FR,lambda f:K.M((HX,0,SAD),K.ax((0,1,0),sway(f))))
-    for o in FR.children: o.location[0]-=HX if o.name.startswith(('print','frame')) else 0
+    K.mover(FR,lambda f:K.M(tuple(np.array([HX,0,SAD])+taken(f)),K.ax((0,1,0),sway(f)*(1-sm(780,800,f))+tilt(f))))
+    for o in FR.children: o.location[0]-=HX if o.name.startswith(('print','frame','glass')) else 0
+    # ---- whoever came back for it
+    global AH
+    from cast import Actor,clothmat; from figure import nrm,rot
+    wool=clothmat(K,'wool',(.055,.075,.120),(.095,.125,.190),weave=2600.)
+    G1=PC+np.array([-PW/2-FB+.008,-.022,-.040]); G2=PC+np.array([-.030,-.022,-PH/2-FB+.008])
+    def su(b):
+        b.slimhands(.86); b.reset((0,0,0),rot((0,0,1),pi-radians(30))); b.fk(); b.loc=b.loc+np.array([-.50,YB-.47,EZ-.06])-(b.j('upperarm01.L')+b.j('upperarm01.R'))/2; b.fk()
+        b.pinch('L',G1,nrm((.95,.10,.05)),nrm((.16,.80,.56)),pole=(-.7,-.4,-.9),curl=((26,30,12),(30,34,14),(34,38,18),(40,42,22)),gap=.030); b.arms_L=b.j('wrist.L')-G1
+        b.pinch('R',G2,nrm((-.05,.12,.95)),nrm((.62,.74,.10)),pole=(.2,-.5,-1.),curl=((24,28,12),(28,32,14),(32,36,18),(38,40,22)),gap=.030); b.arms_R=b.j('wrist.R')-G2
+    from figure import BI
+    AH=Actor(K,'elder',1.70,'deep',su,close=True); b=AH.b; AH.h={k:b.G[BI['wrist.'+k]].copy() for k in 'LR'}; AH.g=dict(L=G1,R=G2); AH.b0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); print('grip miss mm',round(b.miss*1000,1)); AH.garment('coat',wool,ease=.018,sleeve=.95,smooth=20,stiff=5.,frames=26,arms=True); AH.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2)
     # ---- the ball
     st=K.mat('ball',lambda t:(lambda p,n:dict(col=t.mix(t.ramp(n,.44,.66),(.085,.080,.078),(.19,.080,.036)),met=t.m('SUBTRACT',.85,t.mul(t.ramp(n,.44,.66),.7)),ro=t.add(.42,t.mul(n,.3)),nor=t.bump(t.add(t.noise(p,3.,6),t.mul(t.noise(p,16.,5),.5)),.8,.03)))(t.pos(),t.noise(t.pos(),4.,7,.65))); BALL=bpy.data.objects.new('ballr',None); K.COL.objects.link(BALL)
     n=48; V=[];rr=.42
@@ -191,8 +215,15 @@ def Kq(K,c,f):
 def pose(K,f):
     s,a,b=shot(SHOTS,f); g=f>=HIT
     PLUG.hide_render=g
+    K.setv('gl',{'through':-.55+.75*(f-330)/150.,'eyes':-.42+.62*(f-636)/116.,'take':-.5+.9*(f-752)/60.}.get(s,9.))
+    AH.show(s=='take' and f>764)
+    if s=='take' and f>764:
+        b_=AH.b; b_.R[:]=AH.b0[0]; b_.Rw=AH.b0[2]; T=taken(f); hk=np.array([PC[0],0,SAD]); q=tilt(f); c_,s_=cos(q),sin(q); b_.loc=AH.b0[1]+T*.72
+        for k_,t0,off in(('L',768,np.array([-.20,-.20,-.14])),('R',774,np.array([-.16,-.20,-.24]))):
+            g_=AH.g[k_]-hk; g_=np.array([g_[0]*c_+g_[2]*s_,g_[1],-g_[0]*s_+g_[2]*c_])+hk+T; ap=1-sm(t0,t0+24,f); w_=getattr(b_,'arms_'+k_); b_.arm(k_,g_+w_+off*ap,pole=(-.7,-.4,-.9) if k_=='L' else (.2,-.5,-1.),hand=AH.h[k_])
+        AH.pose()
     for o in DEB: o.hide_render=False
-    for o in BALL.children: o.hide_render=False; o.visible_camera=not(s in('eyes','through','hang'))
+    for o in BALL.children: o.hide_render=False; o.visible_camera=not(s in('eyes','through','hang','take'))
 def score(M):
     q=np.random.default_rng(10); fr=M.F_
     M.whoosh(HIT-1,.7,120,1500,.55,.5,.8); M.put(M.boom(96,30,3.6,1.0,.95),HIT,1.35,0,.5); M.put(M.crack(.05,180,7000),HIT,1.0,0,.45); M.put(M.knock(170,.12),HIT,1.0,.1,.4); M.put(M.crack(.09,300,5200),HIT+2,.55,-.2,.5)
@@ -204,6 +235,8 @@ def score(M):
     for k in range(9): f=500+12.5*k; M.put(M.knock(1500+60*(k%2),.010),f+2,.16*exp(-k/3.6),(-1)**k*.25,.35); M.put(M.knock(520,.02),f+2,.12*exp(-k/3.6),(-1)**k*.25,.35)   # wood touching paper, each side of the swing
     for s,f,g in ((24,246,.13),(31,300,.13),(36,352,.13),(39,410,.12),(43,470,.12)): M.put(M.fork(NT(s),9,3.8),f,g,q.uniform(-.4,.4),.7)
     M.chord([NT(s) for s in(12,19,27)],236,470,.42,30,30); M.chord([NT(s) for s in(8,15,24,31)],470,604,.40,20,30); M.chord([NT(s) for s in(12,19,24,27,34)],604,800,.62,30,40); M.chord([NT(s) for s in(1,8,13)],770,899,.55,40,6)
+    for f_,g_ in((790,.22),(797,.18)): M.put(M.knock(620,.03),f_,g_,.2,.3); M.put(M.knock(1900,.010),f_+1,g_*.5,.2,.3)
+    u=M.tt(.5); M.put(M.bp(q.normal(size=len(u)),1400,6000)*np.sin(np.pi*u/.5)**2,800,.12,.1,.3); M.put(M.fork(NT(31),7,3.0),816,.20,0,.6); M.put(M.knock(2600,.02),815,.16,0,.4); u=M.tt(.8); M.put(M.bp(q.normal(size=len(u)),500,2600)*np.sin(np.pi*u/.8)**2,834,.13,.3,.3)
     M.extra=(M.drone(M.D1,[(0,.9),(60,.5),(128,.35),(232,.45),(480,.5),(604,.6),(780,.8),(899,1.1)],[(0,.7),(100,.25),(470,.5),(604,.4),(899,.95)])+M.nz(220,1300)*(.012+.05*np.interp(fr,[0,20,110,232,700,900],[.3,1,.3,.12,.2,.9]))[:,None])
     M.whoosh(896,1.0,90,1100,.45,.4,.8); M.hush(HIT-5,HIT-.4,.45)
 NT=lambda s:36.7*2**(s/12)

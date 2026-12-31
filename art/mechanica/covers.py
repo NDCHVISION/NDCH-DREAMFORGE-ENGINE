@@ -30,7 +30,7 @@ def lights(K,keep=()):
     for o in K.S.objects:
         if o.type=='LIGHT' and o.name not in keep: o.data.energy=0; o.data.keyframe_delete if 0 else None
 def night_shift(K,F,v=0):
-    from clock import C; f=286; F.LIT.data.color=(1.,.50,.13); X,Y=F.LP[0],0.; cams=[((X-1.18,.34,3.42),(X+.02,-.30,4.16),27,-.16),((X-1.30,.10,3.30),(X+.02,-.30,4.12),26,-.14),((X-1.25,.52,3.10),(X+.0,-.28,4.05),25,-.16)]
+    from clock import C; f=286; F.LIT.data.color=(1.,.50,.13); X,Y=F.LP[0],0.; cams=[((X-1.18,.34,3.42),(X+.02,-.30,4.16),27,-.16),((X-1.30,.10,3.30),(X+.02,-.30,4.12),26,-.14),((X-1.22,.50,3.16),(X+.0,-.28,4.09),26.5,-.16)]
     F.camera=lambda q:C(cams[v][0],cams[v][1],cams[v][2],cams[v][3]); li=F.lit; F.lit=lambda q:1.; F.CAPS[:]=[]; K.setframe(F,f); F.WO.b.fw=dict(eyeSquint=.35,browInnerUp=.35); F.LIT.data.energy=300; F.SKY.data.energy=70; [setattr(l.data,'energy',0) for l in F.PL]; F.CITY[0].hide_render=True
     for c in list(F.BAG.children)+[F.XST]: c.hide_render=True
     return f
@@ -41,12 +41,12 @@ def blue(F):
             for i in(6,7):
                 if tuple(round(q,3) for q in n.inputs[i].default_value[:3])==(.006,.016,.22): n.inputs[i].default_value=(.010,.045,.62,1)
 def carbon(K,F,v=0):
-    from clock import C; f=150; ex,ey=.044,F.NY+.002; st=F.stroke; F.stroke=lambda q:(np.array([ex,ey]) if q==f else st(q)); F.epos=lambda q:np.array([ex,ey,.0062])
+    from clock import C; f=150; ex,ey=.034,F.NY+.002; st=F.stroke; F.stroke=lambda q:(np.array([ex,ey]) if q==f else st(q)); F.epos=lambda q:np.array([ex,ey,.0062])
     r=np.random.default_rng(3); wv=lambda t,k:sum(a*np.sin(t*w+p) for a,w,p in zip((1,.6,.45,.3),(95,170,310,520),r.uniform(0,6,4)))*k
     def tear(gx,gy,q):   # worn right through where the name was; it hangs on at the last letters
         u=np.clip((gx+.071)/.012,0,1)*np.clip((ex-.004-gx)/.010,0,1); up=.0165+wv(gx,.0011); dn=.0195+wv(gx+9,.0013); d=np.where(gy>F.NY,(up-(gy-F.NY)),(dn-(F.NY-gy))); d=np.minimum(d,np.minimum((gx+.073+wv(gy,.0016)),(ex-.001-gx+wv(gy+3,.0012)))); return np.maximum(np.where(d>0,1.9+d*900,np.clip(1.9+d*330,0,None)),.75*(gy<-.022))*14.
     F.ERC=tear; ap=(-.02,.0)
-    cams=[((-.050,-.128,.166),(-.004,-.010,.002),38,-.17),((-.070,-.095,.125),(-.012,-.002,.002),35,-.22),((-.030,-.110,.160),(-.013,-.006,.002),38,-.12)]; c=cams[v]; d=float(np.linalg.norm(np.array(c[0])-np.array([-.012,F.NY-.004,.004])))
+    cams=[((-.066,-.116,.150),(-.0135,-.007,.002),38,-.15),((-.070,-.095,.125),(-.012,-.002,.002),35,-.22),((-.030,-.110,.160),(-.013,-.006,.002),38,-.12)]; c=cams[v]; d=float(np.linalg.norm(np.array(c[0])-np.array([-.012,F.NY-.004,.004])))
     F.camera=lambda q:C(c[0],c[1],c[2],c[3],d,11.); K.setframe(F,f); F.CAR[0].hide_render=True
     o,gx,gy=F.TOP; V=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',V); V=V.reshape(-1,3); e=tear(gx,gy,0).ravel()/14.; lip=np.exp(-((e-1.75)/.75)**2); V[:,2]+=.0016+.0042*lip*np.where(gy.ravel()<F.NY,.45,1.)*(1+.5*np.sin(gx.ravel()*210+1)*np.sin(gx.ravel()*77)); g_=gy.ravel(); V[:,2]=np.where(g_<-.019,.0068,V[:,2]); o.data.vertices.foreach_set('co',V.ravel()); o.data.update()
     for o,m in((F.CRB['o'],24),(F.FIB['o'],8)):   # nothing floats over the hole
