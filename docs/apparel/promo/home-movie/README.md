@@ -1,6 +1,6 @@
 # SONNARA '91: You filmed it (8 s, non-promotional)
 
-Status: v5 (new second line), Dec 30, 2026. Owner approved the release Dec 30, 2026. Not posted or scheduled yet. File: `../SONNARA91_You_Filmed_It_Home_Movie_v5.mp4`.
+Status: v5 (new second line), Dec 30, 2026. Owner approved the release Dec 30, 2026. **Scheduled** on TikTok @psychtrendz for Saturday, Jan 2, 2027, 7 PM CT (seen on the Posts page Dec 30, 2026). File: `../SONNARA91_You_Filmed_It_Home_Movie_v5.mp4`.
 
 Real footage, no shirt, no product link, no pitch, no generated image. It replaces the "owner films photo prints" step in `../MEMORIES_THE_LAST_PHOTO.md`.
 
@@ -35,7 +35,7 @@ Rebuild: put the mpeg (as `saga.mpeg`) and music take (as `t2.wav`) beside the s
 
 ## Version B: the Los Angeles family (v3, Dec 30, 2026)
 
-Status: owner approved the release Dec 30, 2026. Not posted. Hold lifted: after reading the rights point below, the owner chose on Dec 30, 2026 to run it. Planned for Tuesday, Jan 5, 2027, 7 PM CT. Take it down if the family or the archive objects. The MP4 stays out of this public repo.
+Status: owner approved the release Dec 30, 2026. **Scheduled** on TikTok @psychtrendz for Tuesday, Jan 5, 2027, 7 PM CT (seen on the Posts page Dec 30, 2026). Hold lifted: after reading the rights point below, the owner chose on Dec 30, 2026 to run it. Take it down if the family or the archive objects. The MP4 stays out of this public repo.
 
 - **Footage:** Home Movie 003791, Los Angeles, 1958 to 1960, Prelinger Archives: https://archive.org/details/201047_Home_Movie_003791
 - **Rights:** the page lists no license. The Internet Archive says Prelinger films are reusable under the license shown on each film's page, "if any" (https://help.archive.org/help/prelinger-archive/). Prelinger's own 2002 FAQ says no permission or payment is needed to reuse what is on the Internet Archive (https://www.panix.com/~footage/lcfaq.html), but it predates this 2024 upload and does not address commercial use. This is not confirmed as cleared. Version A's film is marked public domain.
@@ -62,3 +62,14 @@ The owner read "Then you hoped it came out" and asked: hoped what came out? Astr
 - **Period check:** both archive pages list Kodachrome movie film, which had to be developed at a lab before it could be projected.
 - **Do not say "weeks".** Astra found a 1959 newspaper ad offering 24-hour Kodachrome movie processing and no reliable average wait. "Waited" or "yet" is safe.
 - **Lesson:** a line that depends on an old saying needs a cold read by someone who never lived it, before the render.
+
+## Covers (Dec 30, 2026)
+
+One template for both, built by `covers.py`: SONNARA charcoal, film sprocket holes on the left, one still from the video, "YOU FILMED IT." in Anton, the SONNARA '91 wordmark. 1080x1920, with the photo, title and logo inside TikTok's 3:4 profile crop. Reuse this layout for later home movie posts.
+
+- Version A: `../SONNARA91_You_Filmed_It_Cover_A.png`. Version B's cover stays out of this public repo, like its video.
+- The default cover on A was a washed-out flare frame. Always set one.
+
+TikTok's music and content checks: no issues on either. No product link on either. Dec 17 video set to Only me on Dec 30, 2026.
+
+Still to do: first comment on each when it goes live; compare results on Jan 8, 2027.
