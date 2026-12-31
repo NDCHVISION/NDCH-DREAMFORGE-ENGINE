@@ -31,6 +31,7 @@ The page looked disorganized once five series shared it. These rules fix that wi
    | FREQ | Black marble, gold veins, emblem ring | `FREQ_002_MASTER_MY_FOCUS_vertical.jpg`. The heavy white and yellow lettering of 005 is for YouTube's horizontal thumbnails only |
    | REALMS | Emblem, `NDCH REALMS · NNN`, title, over a frame from that realm's own film, dark enough to sit with the rest | `REALMS_002_II_SOVEREIGN_lamp_vertical.jpg` |
    | MOTICLIPS | Full-bleed art, header with the number, gold title, one line, emblem at the foot | `MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg` |
+   | MECHANICA | Steel nameplate `NDCH MECHANICA` over a brass gear rack, the film's own frame, gold title, one line. No number: the order can move. Made by `art/mechanica/cover.py`, then `series_cover.py` | `HAUL_THE_SUN_cover_vertical.jpg` |
    | THE RECALL | Its own system | `assets/covers/the-recall/README.md` |
 
    A second cut or a new edition never reuses the first one's cover.
