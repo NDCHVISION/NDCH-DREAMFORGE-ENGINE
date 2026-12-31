@@ -9,7 +9,7 @@ RP=.82; SX=.58; STG=.40; DY_=9.6; DX=0.; SEAT=.45; DH=.80   # rows, places, stag
 SHOTS=[('rise',0,100),('side',100,196),('hang',196,268),('pov',268,440),('her',440,530),('tap',530,640),('two',640,800),('last',800,900)]
 X2_=.52      # the seat next to hers
 LOOPX=6
-CAPS=[(['She stood *up.*'],6,46,{'y':470}),(['So did','*everybody.*'],54,98,{'y':470}),(['There was room','for *two.*'],712,794,{'y':1430})]
+CAPS=[(['She stood up','to *see.*'],6,48,{'y':470}),(['So did','*everybody.*'],54,98,{'y':470}),(['There was room','for *two.*'],712,794,{'y':1430})]
 BLEND=0; CYC=dict(bounces=2,diffuse=1)
 HITS=[14+60*i+g for i in range(15) for g in(0,20,30,40)]      # it never stops, so the end runs straight into the beginning
 LAST=900
@@ -180,7 +180,7 @@ def build(K):
     for j,(k,i,x) in enumerate(POS):
         n=(i*2+k*3+(j%7==3))%5; o=bpy.data.objects.new('p',PPL[n]['r0']); W.objects.link(o); o.location=(x,k*RP+.26+r.normal()*.012,0); o.rotation_euler=(0,0,r.normal()*.05); CRW.append((o,n,k,r.uniform(),r.uniform(0,6)))
     # ---- her
-    yel=kn('yel',(.90,.93,1.),s=1.9,t=.95); wh=kn('wh',(.62,.72,.88),s=2.2,t=.9); G=Actor(K,'girl',1.14,'brown',lambda b:stand(b,0,0,0,0,w=.12)); G.skin=skin('gsk',(.98,.68,.40),.62); G.garment('coat',yel,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G.collar(wh,h=.026,flare=.35,fall=.5); G.col=[o for o in bpy.data.objects if o not in n0_]; G.garment('pants',wh,ease=.014,leg=.90,top=-.02); G.boots(lea,shaft=.35); G.hair(hr,vol=.030,noise=.006,scale=46,line=-.052); G.body(sub=1)
+    yel=kn('yel',(.98,.74,.20),s=1.9,t=.95); wh=kn('wh',(.62,.72,.88),s=2.2,t=.9); G=Actor(K,'girl',1.14,'brown',lambda b:stand(b,0,0,0,0,w=.12)); G.skin=skin('gsk',(.98,.68,.40),.62); G.garment('coat',yel,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G.collar(wh,h=.026,flare=.35,fall=.5); G.col=[o for o in bpy.data.objects if o not in n0_]; G.garment('pants',wh,ease=.012,leg=.90,top=-.075); G.boots(lea,shaft=.35); G.hair(hr,vol=.030,noise=.006,scale=46,line=-.052); G.body(sub=1,hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','upperarm'))
     b=G.b; u=b.H/1.7; hc=b.h[BI['head']]; top=b.v0[:,2].max(); PF=[]
     for sg in(-1,1):
         n=22; V=[]; c=np.array([sg*.098,hc[1]+.055,top-.050*u])
@@ -189,7 +189,7 @@ def build(K):
         o=K.mesh('puff',V,[(i*n+j,(i+1)*n+j,(i+1)*n+(j+1)%n,i*n+(j+1)%n) for i in range(n//2) for j in range(n)],hr,180); PF.append((o,np.array(V)))
     G.puffs=PF
     for q in list(G.b.__dict__): pass
-    global G2; cb=kn('cb',(.30,.52,.86),s=1.9,t=.92); pb=kn('pb',(.30,.36,.46),s=2.2,t=.8); G2=Actor(K,'girl',1.14,'olive',lambda b:stand(b,0,0,0,0,w=.12)); G2.skin=skin('gsk2',(.98,.76,.52),.66); G2.garment('coat',cb,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G2.collar(pb,h=.026,flare=.35,fall=.5); G2.col=[o for o in bpy.data.objects if o not in n0_]; G2.garment('pants',pb,ease=.018,leg=.90,top=-.02); G2.boots(lea,shaft=.35); G2.hair(hr,vol=.016,noise=.005,scale=46,line=-.052); G2.body(sub=1); G2.puffs=[]
+    global G2; cb=kn('cb',(.30,.52,.86),s=1.9,t=.92); pb=kn('pb',(.30,.36,.46),s=2.2,t=.8); G2=Actor(K,'girl',1.14,'olive',lambda b:stand(b,0,0,0,0,w=.12)); G2.skin=skin('gsk2',(.98,.76,.52),.66); G2.garment('coat',cb,ease=.022,skirt=.20,flare=.35,sleeve=.80,smooth=26,stiff=3.); n0_=set(bpy.data.objects); G2.collar(pb,h=.026,flare=.35,fall=.5); G2.col=[o for o in bpy.data.objects if o not in n0_]; G2.garment('pants',pb,ease=.018,leg=.90,top=-.02); G2.boots(lea,shaft=.35); G2.hair(hr,vol=.016,noise=.005,scale=46,line=-.052); G2.body(sub=1,hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','upperarm')); G2.puffs=[]
     # ink for her eyes and brows: the graver leaves the whites bright
     for sl in list(G.bo.material_slots)+list(G2.bo.material_slots):
         if sl.material.name.startswith('eye_'):
@@ -254,7 +254,7 @@ def pose(K,f):
     elif s in('side','hang','pov','her'): g2_sit(c_,f,slump=.75); c_.fw=dict(browInnerUp=.5,mouthFrown=.4)
     elif s=='tap': lk=ss(576,596,f); g2_sit(c_,f,slump=.75-.45*lk,turn=lk,down=.9*lk); c_.fw=dict(browInnerUp=.6-.3*lk,eyeWide=.35*lk,mouthSmile=.35*sm(604,630,f),mouthFrown=.4*(1-lk))
     elif s=='two':
-        ar=(1-ss(640,664,f))-.05*sin(cl((f-664)/14.)*pi); g_hang(c_,arr=ar,inn='R',kick=.5+.5*sin((f-655)*2*pi/30),look=6*(1-sm(690,700,f))-20*sm(738,756,f)); c_.fw=dict(eyeWide=.45*sm(664,680,f)*(1-sm(706,730,f)),browInnerUp=.6*(1-sm(704,730,f))+.1,jawOpen=.13*sm(672,686,f)*(1-sm(704,724,f)),mouthSmile=.9*sm(702,732,f),eyeSquint=.2*sm(712,736,f),eyeBlink=max(max(0,1-abs(f-670)/3.),max(0,1-abs(f-734)/3.)))
+        ar=(1-ss(650,678,f))-.05*sin(cl((f-678)/14.)*pi); g_hang(c_,arr=ar,inn='R',kick=.5+.5*sin((f-655)*2*pi/30),look=6*(1-sm(690,700,f))-20*sm(738,756,f)); c_.fw=dict(eyeWide=.45*sm(664,680,f)*(1-sm(706,730,f)),browInnerUp=.6*(1-sm(704,730,f))+.1,jawOpen=.13*sm(672,686,f)*(1-sm(704,724,f)),mouthSmile=.9*sm(702,732,f),eyeSquint=.2*sm(712,736,f),eyeBlink=max(max(0,1-abs(f-670)/3.),max(0,1-abs(f-734)/3.)))
     else: g_hang(c_,inn='R',kick=.5+.5*sin((f-815)*2*pi/30))
     shift(c_,X2_); G2.show(s!='pov'); [setattr(o,'hide_render',s in('pov','her','two')) for o in G2.col]; G2.pose()
     vis=s!='pov'; G.show(vis); [setattr(o,'hide_render',not vis or s in('her','two')) for o in G.col]; [setattr(o,'hide_render',not vis) for o,_ in G.puffs]; G.pose()
