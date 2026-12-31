@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; VENT=False; OPCAP=1.05; THK=.112      # other beats set these (move.py)
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; VENT=False; CUT=True; SQ=False; OPCAP=1.05; THK=.112      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -150,8 +150,8 @@ def envelope(caps,cy,z0,z1,oh=(0.,0.)):
             if not m.any(): continue
             sh=((z1-zz)/(z1-z0))[:,None]*np.array(oh)[None]; q=np.array([c[0],c[1]-cy])[None]-sh; al=q@dr.T; pe2=(q*q).sum(1)[:,None]-al**2; e=h2[:,None]-pe2; R=np.maximum(R,np.where((e>0)&m[:,None],al+np.sqrt(np.maximum(e,0)),0))
     k=np.exp(-(np.arange(-7,8)/3.2)**2); k/=k.sum()                      # cloth bridges between the knees: widen by direction, ease up the skirt
-    B=sum(np.roll(R,o,1)*w for o,w in zip(range(-7,8),k)); R=np.maximum(R,B)
-    for i in range(NZ_-2,-1,-1): R[i]=np.maximum(R[i],R[i+1]-(.0035 if OPENK else .020))      # going down it may fall in only slowly
+    B=sum(np.roll(R,o,1)*w for o,w in zip(range(-7,8),k)); R=np.maximum(R,B*(.93 if SQ else 1.))
+    for i in range(NZ_-2,-1,-1): R[i]=np.maximum(R[i],R[i+1]-(.0015 if SQ else .0035 if OPENK else .020))      # going down it may fall in only slowly
     if OPENK:                                                        # cloth lies over a lifted heel like a tent, not like a ball
         for i in range(1,NZ_): R[i]=np.maximum(R[i],R[i-1]-.0085)
         k=np.exp(-(np.arange(-9,10)/4.5)**2); k/=k.sum(); R=np.maximum(R*.97,sum(np.roll(R,o,1)*w for o,w in zip(range(-9,10),k)))
@@ -193,7 +193,7 @@ def drape(RAW,CAPS,skirt,A0,cy):
             u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; an_=an_+(np.where(ba>=0,ob[f,1],ob[f,0])*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/1.9,0,1)*1.25-(.09*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/.6,0,1)*(1-np.clip(ob[f].max()/.25,0,1)) if VENT else 0))*hs; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
         else: ox,oy=dx,dy
         T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*ox+y*oy; tg=.07*np.tanh((-T_[:,0]*oy+y*ox)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
-        k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014+(FOLD(A0,u_) if OPENK else 0.); w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,0]+=0; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
+        k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014+(FOLD(A0,u_)*(1.7 if SQ else 1.) if OPENK else 0.); w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,0]+=0; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
     return np.array(out,np.float32)
 def fitcap():
     """the turned-up cuff sits on the skull: every point is cast onto cap and head, so no gap shows at any angle"""
@@ -244,7 +244,7 @@ def man(sim=True):
         import bmesh; bm=bmesh.new(); bm.from_mesh(coat.data); kill=[]
         for q in bm.faces:
             c_=q.calc_center_median(); a=[((math.atan2(v.co.y-cy,v.co.x)+math.pi/2+math.pi)%(2*math.pi))-math.pi for v in q.verts]
-            if c_.z<zt-.03 and min(a)<0<=max(a) and max(a)-min(a)<1.5 and all(pw_[v.index]<.999 for v in q.verts): kill.append(q)
+            if c_.z<zt-.03 and min(a)<0<=max(a) and max(a)-min(a)<1.5 and all(pw_[v.index]<.999 for v in q.verts) and CUT: kill.append(q)
             b=[((x+2*math.pi)%(2*math.pi))-math.pi for x in a]
             if VENT and c_.z<zt-.16 and min(b)<0<=max(b) and max(b)-min(b)<1.5: kill.append(q)
         print('front opened, faces',len(kill)); bmesh.ops.delete(bm,geom=kill,context='FACES_ONLY'); bm.to_mesh(coat.data); bm.free()

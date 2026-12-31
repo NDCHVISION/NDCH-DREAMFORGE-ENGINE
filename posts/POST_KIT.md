@@ -175,6 +175,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | X | REALMS 003 · INFINITE MIND | draft |
 | Thu, Jan 14, 11:00 AM CT | YouTube | 024 · FRAMES | scheduled |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Thu, Jan 14, 11:00 AM CT | X | 033 · HEARTWOOD | scheduled |

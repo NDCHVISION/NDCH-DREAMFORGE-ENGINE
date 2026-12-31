@@ -231,6 +231,7 @@ def pose_at(rig,n,t,scale=None,inplace=True):
         else:
             prest=p.bone.matrix_local.to_quaternion(); basis=restl.inverted()@prest@W[p.name.replace(P,'')].inverted()@W[m]
         b.rotation_mode='QUATERNION'; b.rotation_quaternion=basis
+        b.scale=(1,1,1)      # never let a bone keep a stretch from the frame before
         if m=='Hips': b.location=restl.inverted()@Vector(off)
     return off
 _AX={}
