@@ -29,6 +29,24 @@
         { "reviewer": "GPT-6.3 Astra", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 8.3, "secondScore": 7.9, "note": "sampled 1 fps with 2 to 10 fps checks, sound processed, 2m 32s" },
         { "reviewer": "GPT-6.3 Astra", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.2, "secondScore": 7.9, "note": "sampled 1 fps with 8 fps checks, sound processed, 2m 44s" }
       ]
+    },
+    {
+      "id": "2026-12-30 FRAMES cut 11 (early build) against cut 10, Gemini 4 Neon",
+      "wording": "COMPARE_PROMPT in lib/review-compare.ts",
+      "verdict": "tie",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.5, "secondScore": 8.0, "note": "sampled 2 fps, sound processed" },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 7.3, "secondScore": 7.9, "note": "sampled 2 fps, sound processed" }
+      ]
+    },
+    {
+      "id": "2026-12-30 FRAMES cut 11 against cut 10, Gemini 4 Neon",
+      "wording": "COMPARE_PROMPT in lib/review-compare.ts",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.3, "secondScore": 7.8, "note": "sampled 2 fps, sound processed" },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 8.0, "secondScore": 7.0, "note": "sampled 2 fps, sound processed" }
+      ]
     }
   ]
 }
