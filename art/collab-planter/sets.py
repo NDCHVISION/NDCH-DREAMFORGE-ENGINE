@@ -293,8 +293,43 @@ def grime(k,sc,amt):
     """rain streaks and soot: noise stretched down the wall, multiplied into the paint"""
     tc=k.a('ShaderNodeTexCoord'); mp=k.a('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(sc[1],sc[1],sc[0]*.25); g=k.a('ShaderNodeNewGeometry'); k.c(g.outputs['Position'],mp.inputs[0]); z=k.a('ShaderNodeTexNoise'); z.inputs['Scale'].default_value=1.; z.inputs['Detail'].default_value=9; z.inputs['Roughness'].default_value=.68; k.c(mp.outputs[0],z.inputs[0])
     z2=k.a('ShaderNodeTexNoise'); z2.inputs['Scale'].default_value=sc[0]*1.3; z2.inputs['Detail'].default_value=6; k.c(g.outputs['Position'],z2.inputs[0]); f=k.math('MULTIPLY',k.rng(z.outputs[0],.47,.66),k.rng(z2.outputs[0],.38,.60)); l=k.b.inputs['Base Color'].links[0].from_socket; k.c(k.mix(k.math('MULTIPLY',f,amt),l,(.13,.095,.065,1)),k.b.inputs['Base Color'])
+def stonework(k):
+    """cut blocks: joints around the drum (angle) and up the wall, each block its own shade"""
+    g=k.a('ShaderNodeNewGeometry'); sx=k.a('ShaderNodeSeparateXYZ'); k.c(g.outputs['Position'],sx.inputs[0]); an=k.math('MULTIPLY',k.math('ARCTAN2',sx.outputs[1],sx.outputs[0]),17.5); cb=k.a('ShaderNodeCombineXYZ'); k.c(an,cb.inputs[0]); k.c(sx.outputs[2],cb.inputs[1])
+    br=k.a('ShaderNodeTexBrick'); br.inputs['Scale'].default_value=1.; br.inputs['Brick Width'].default_value=1.7; br.inputs['Row Height'].default_value=.82; br.inputs['Mortar Size'].default_value=.035; br.inputs['Mortar Smooth'].default_value=.3; br.inputs['Color1'].default_value=(1,1,1,1); br.inputs['Color2'].default_value=(.82,.80,.77,1); br.inputs['Mortar'].default_value=(.34,.30,.26,1); k.c(cb.outputs[0],br.inputs['Vector'])
+    l=k.b.inputs['Base Color'].links[0].from_socket; k.c(k.mix(.85,l,br.outputs['Color'],'MULTIPLY'),k.b.inputs['Base Color']); n0=k.b.inputs['Normal'].links; bm=k.a('ShaderNodeBump'); bm.inputs['Strength'].default_value=.8; bm.inputs['Distance'].default_value=.06; bm.invert=True; k.c(br.outputs['Fac'],bm.inputs['Height'])
+    if n0: k.c(n0[0].from_socket,bm.inputs['Normal'])
+    k.c(bm.outputs[0],k.b.inputs['Normal'])
+def capitol_detail(c,w,d):
+    """what the eye looks for on the dome: hooded windows with glazing bars, dentils under every cornice, balustrades, capitals and bases, stepped panels between the ribs"""
+    from math import cos,sin
+    def ring(n,r,z,sz,off=0.,m=w,bev=.02,nm='rg'):
+        for i in range(n): a=2*pi*(i+off)/n; box(nm,sz,(r*cos(a),r*sin(a),z),m,c,(0,0,a),bev=bev)
+    ring(120,20.95,17.15,(.55,.42,.42)); ring(108,17.55,25.75,(.45,.40,.38)); ring(120,24.05,6.75,(.5,.55,.45))          # dentils
+    for r,z,n in((20.6,19.6,144),(17.35,27.2,120)):                                                                        # balustrades
+        ring(n,r,z+.55,(.20,.20,1.0),bev=.05); lathe('brl',[(r-.22,z+1.05),(r+.22,z+1.05),(r+.22,z+1.28),(r-.22,z+1.28)],144,w,c); ring(18,r,z+.7,(.55,.55,1.5),bev=.04)
+    ring(36,19.8,9.35,(1.5,1.5,.30),.5); ring(36,19.8,17.35,(1.45,1.45,.34),.5); ring(36,19.8,16.85,(1.15,1.15,.50),.5,bev=.12)  # bases and capitals
+    for i in range(36):
+        a=2*pi*(i+.5)/36; e=(cos(a),sin(a)); T_=lambda dr,dt,z:((17.25+dr)*e[0]-dt*e[1],(17.25+dr)*e[1]+dt*e[0],z)
+        for dt in(-.82,.82): box('jm',(.45,.22,4.9),T_(.08,dt,13.2),w,c,(0,0,a),bev=.03)
+        box('sl',(.7,2.1,.24),T_(.15,0,10.75),w,c,(0,0,a),bev=.03); box('hd',(.75,2.2,.28),T_(.15,0,15.75),w,c,(0,0,a),bev=.03)
+        for s_ in(-1,1): box('pd',(.5,1.25,.20),T_(.18,s_*.55,16.12),w,c,(-s_*.42 if 0 else 0,0,a),bev=.03)
+        for z in(11.9,13.2,14.5): box('mz',(.14,1.4,.10),T_(.20,0,z),w,c,(0,0,a),bev=0)
+        box('mv',(.14,.10,4.6),T_(.20,0,13.2),w,c,(0,0,a),bev=0)
+        a=2*pi*i/36; e=(cos(a),sin(a)); T2=lambda dr,dt,z:((16.95+dr)*e[0]-dt*e[1],(16.95+dr)*e[1]+dt*e[0],z)
+        for dt in(-.76,.76): box('j2',(.4,.18,3.7),T2(.08,dt,22.6),w,c,(0,0,a),bev=.02)
+        box('h2',(.6,1.9,.24),T2(.12,0,24.55),w,c,(0,0,a),bev=.02); box('s2',(.6,1.9,.20),T2(.12,0,20.75),w,c,(0,0,a),bev=.02)
+        for z in(21.7,22.6,23.5): box('m2',(.14,1.3,.09),T2(.20,0,z),w,c,(0,0,a),bev=0)
+    R=lambda q:(16.2*cos(q*pi/2*.86)**.92, 27.2+16.8*sin(q*pi/2*.86))
+    for q in np.linspace(.07,.88,9):                                                                                       # stepped courses on the shell
+        r_,z=R(q); lathe('crs',[(r_-.05,z-.11),(r_+.17,z-.11),(r_+.17,z+.08),(r_-.05,z+.13)],144,w,c)
+    for q0,q1 in((.10,.27),(.32,.50),(.55,.71)):                                                                           # sunk panels between the ribs, read as frames
+        for i in range(36):
+            a0=2*pi*(i+.5)/36
+            for f in(.24,.76):
+                a=a0+2*pi/36*f; tube('pn',[((R(q)[0]+.06)*cos(a),(R(q)[0]+.06)*sin(a),R(q)[1]) for q in np.linspace(q0,q1,5)],.09,w,c,res=1)
 def capitol(c):
-    w=tex('cw','painted_plaster_wall',4.,tint=(1,.96,.88,1),sat=.25,val=1.12,big=.05,nstr=1.8); grime(w,(.20,.9),.80); d=flat('cd',(.010,.012,.016),.35); G=[]
+    w=tex('cw','painted_plaster_wall',4.,tint=(1,.97,.92,1),sat=.15,val=1.45,big=.05,nstr=1.8); stonework(w); grime(w,(.20,.9),.58); d=flat('cd',(.010,.012,.016),.35); G=[]
     def L(pr,seg=144): o=lathe('cap',pr,seg,w,c,ang=25); return o
     L([(24,0),(24,2),(23,2.2),(23,7.),(24,7.4),(24,8.4),(20.6,8.4),(20.6,9.2)]); L([(17.2,9.2),(17.2,17.6),(20.9,17.6),(21.3,18.2),(21.3,19.2),(20.9,19.6),(18.0,19.6)])
     for i in range(36):
@@ -314,6 +349,7 @@ def capitol(c):
     for i in range(12): a=2*pi*i/12; k=lathe('tcol',[(.24,0),(.20,.2),(.18,4.2),(.26,4.5),(0,4.5)],14,w,c); k.location=(2.6*math.cos(a),2.6*math.sin(a),z1+1.2)
     L([(1.7,z1+1.2),(1.7,z1+5.7),(3.0,z1+5.7),(3.1,z1+6.3),(2.3,z1+6.7),(1.6,z1+8.2),(.9,z1+9.2),(.75,z1+10.),(1.0,z1+10.2),(1.0,z1+10.5),(.0,z1+10.5)],96)
     st=flat('stt',(.05,.055,.05),.5); lathe('fig',[(.62,0),(.55,.4),(.62,1.6),(.70,2.6),(.62,3.3),(.30,3.7),(.26,3.9),(.34,4.15),(.30,4.5),(.12,4.8),(.0,5.0)],28,st,c).location=(0,0,z1+10.5)
+    capitol_detail(c,w,d)
     # the wings
     for s in(1,-1):
         box('wg',(60,26,15),(s*50,2,-2),w,c,bev=.1); box('wc',(61,27,1.2),(s*50,2,5.8),w,c,bev=.1); box('wb',(60,26,1.2),(s*50,2,7.),w,c,bev=.1)

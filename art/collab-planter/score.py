@@ -111,13 +111,19 @@ bed=dry+mus+rv*.42
 # loop: the tail rolls into the first second
 n1=int(END*SR); tail=bed[n1:N].copy(); bed=bed[:n1]; m=len(tail); bed[:m]+=tail*np.linspace(1,0,m)[:,None]**1.2*.8
 def load(p): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',p,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).astype(float)
-V=np.zeros(n1); 
+V=np.zeros(n1); FV=np.zeros((n1,2))
 for n,l in S.items():
-    a=load(f"vo/{l['take']}.wav")[int(l['a']*SR):int(l['b']*SR)]; a=a/np.sqrt((a[abs(a)>.02*abs(a).max()]**2).mean())*.115; fa,fb=int(.012*SR),int(.09*SR); a[:fa]*=np.linspace(0,1,fa); a[-fb:]*=np.linspace(1,0,fb); i=int(l['t0']*SR); V[i:i+len(a)]+=a
+    a=load(f"vo/{l['take']}.wav")[int(l['a']*SR):int(l['b']*SR)]; a=a/np.sqrt((a[abs(a)>.02*abs(a).max()]**2).mean())*.115; fa,fb=int(.012*SR),int(.09*SR); a[:fa]*=np.linspace(0,1,fa); a[-fb:]*=np.linspace(1,0,fb); i=int(l['t0']*SR)
+    if n=='09b':      # the fort calls back: another man, lower, hailing across dark water from the wall, with the brick and the harbor answering
+        k=.915; b=np.interp(np.arange(0,len(a)-1,k),np.arange(len(a)),a); b=np.tanh(bp(b,260,3300)*13)/13*1.25+.30*bp(b,900,2600); b=np.pad(b,(0,int(1.6*SR)))
+        wide_=np.stack([fftconvolve(b,ir[:,c])[:len(b)] for c in(0,1)],1); wide_/=np.sqrt((wide_**2).max()); pk_=abs(b).max(); e=b[:,None]*np.array([.80,1.0])+wide_*pk_*.50
+        for d_,g_,p_ in((.115,.40,(1.,.45)),(.31,.24,(.4,1.)),(.62,.12,(1.,.7))): q_=int(d_*SR); e[q_:]+=bp(b,260,2000)[:len(b)-q_,None]*g_*np.array(p_)
+        m_=min(len(e),n1-i); FV[i:i+m_]+=e[:m_]; continue
+    V[i:i+len(a)]+=a
 V=bp(V,70); V=V+.35*(bp(V,70,150)); V=V+.30*bp(V,2600,5200); 
 g=np.sqrt(np.convolve(V**2,np.ones(1200)/1200,'same')); V*=np.where(g>.08,(np.maximum(g,1e-6)/.08)**-.38,1.); vr=np.stack([fftconvolve(V,ir[:,c])[:n1] for c in(0,1)],1)*.035
-act=np.convolve((abs(V)>.01).astype(float),np.ones(9600)/9600,'same')>.02; dk=np.convolve(np.where(act,.46,1.),np.ones(7200)/7200,'same')
-wavfile.write('raw_mix.wav',SR,(np.clip((bed*dk[:,None]*.95+V[:,None]*1.55+vr)*.7,-1,1)*2**31*.999).astype(np.int32) if False else ((bed*dk[:,None]*.95+V[:,None]*1.55+vr)*.6).astype(np.float32)); wavfile.write('raw_novoice.wav',SR,(bed*.6).astype(np.float32)); wavfile.write('raw_voice.wav',SR,((V[:,None]*1.55+vr)*.6).astype(np.float32))
+FG=2.0; act=np.convolve(((abs(V)+abs(FV).max(1)*1.3)>.01).astype(float),np.ones(9600)/9600,'same')>.02; dk=np.convolve(np.where(act,.46,1.),np.ones(7200)/7200,'same')
+wavfile.write('raw_mix.wav',SR,(np.clip((bed*dk[:,None]*.95+V[:,None]*1.55+vr+FV*FG)*.7,-1,1)*2**31*.999).astype(np.int32) if False else ((bed*dk[:,None]*.95+V[:,None]*1.55+vr+FV*FG)*.6).astype(np.float32)); wavfile.write('raw_novoice.wav',SR,(bed*.6).astype(np.float32)); wavfile.write('raw_voice.wav',SR,((V[:,None]*1.55+vr+FV*FG)*.6).astype(np.float32))
 def master(i,o,I=-14.):
     G=0
     for _ in range(4):
