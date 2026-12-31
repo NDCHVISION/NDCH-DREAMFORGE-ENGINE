@@ -41,6 +41,8 @@ Learned on it:
 - Stair: lantern in the inside hand, outside hand on the rail. Rope: he faces so that it runs up to the dome.
 - Still to do: `mstage.py` must take the new rope (`ropemesh.build`) and a camera in front of him, then the real-set render.
 
+**Movement round 4 (Dec 31, after the owner's note):** rail hand reaches ahead so the arm opens; lantern held at shoulder height; hip bounce on the walk cut by 45%; the rope leaves the fist in a curve; stance steps once towards the bell; the coat is closed on the rope beat. `armcheck.py`: 0 frames on all three beats. Known: a boot brushes a step by 1 cm or less, the trailing boot still lifts, the coat is still broad over the thighs on the rope.
+
 Hard rules for the film module:
 - Feet use `gh.walk(x,y)`, which knows the paving and every step. Never `gh.ground()`, or he wades through the stairs.
 - The lantern hangs from the fist. To clear the coat, swing the arm (`look.swing`), never shift the lantern.

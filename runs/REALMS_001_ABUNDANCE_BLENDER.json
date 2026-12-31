@@ -84,6 +84,10 @@
     {
       "fact": "Gemini movement review round 3: 4.5. The lantern touches the stair treads (15 of 60 sampled frames), missed by our checks",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-3.md"
+    },
+    {
+      "fact": "Movement fix pass 4 (owner approved Dec 30, 11:01 PM CT): arms in body 0 frames, lantern on steps 0, rope on coat 0, grips within 0.7 mm on the saved poses",
+      "proof": "armcheck.py; preview REALMS_001_II_ABUNDANCE_movement_round_4_preview.mp4 sent to the owner"
     }
   ],
   "rejected": [
@@ -117,7 +121,7 @@
     }
   ],
   "next": [
-    "Owner decides after three rounds: one more fix pass, or render as is (the lantern must be fixed either way)",
+    "Owner judges the round 4 preview, Gemini as a second opinion in a fresh chat; then the real-set render",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)",
