@@ -4,42 +4,44 @@ import numpy as np,os
 from math import *
 from clock import *
 RI=1.56; RO=2.10; SPR=2.45; DY=.62; NV=13; LAG=.045   # intrados, extrados, springing height, half depth, stones, boards
-SHOTS=[('post',0,98),('stone',98,170),('gap',170,262),('strike',262,352),('open',352,430),('last',430,500),('alone',500,696),('under',696,768),('wedge',768,900)]
-OUT=500   # the cut after which the timber is on its cart and on its way out
-CAPS=[(['It looked like','the *end.*'],6,92),(['The last stone','was already *in.*'],106,196,{'y':1555}),(['The wood could','come *down.*'],290,440,{'y':330}),(['You hold *yourself*','up now.'],626,850,{'y':1555})]
-SHUT={'post':.45,'strike':.5,'last':.5,'wedge':.45}; BLEND=0; ZSOFT={}
-HITS=[302,340,380,420,460]; SPLIT=6; LAND=868
+SHOTS=[('post',0,84),('stone',84,160),('swing',160,286),('open',286,352),('strike',352,398),('last',398,470),('palm',470,606),('alone',606,900)]
+OUT=470   # the cut after which the timber is on its cart and on its way out
+CAPS=[(['The wood was','giving *way.*'],14,82),(['The last stone','was *in.*'],96,158,{'y':1555}),(['It could stand','*alone.*'],694,800,{'y':330})]
+SHUT={'post':.45,'swing':.5,'strike':.5,'last':.5}; BLEND=0; ZSOFT={}
+HITS=[206,248,304,372,414]; SPLIT=6; LAND=2000
 def drop(f):
     """how far the timber has come down"""
     if f<0: f=0
-    d=.030*(1-exp(-max(0,f-SPLIT)/7.))*(1+.25*exp(-max(0,f-SPLIT)/6.)*sin(max(0,f-SPLIT)*1.1)); d+=.115*sm(182,280,f)
+    d=.030*(1-exp(-max(0,f-SPLIT)/7.))*(1+.25*exp(-max(0,f-SPLIT)/6.)*sin(max(0,f-SPLIT)*1.1)); d+=.115*sm(170,250,f)
     for h in HITS: t=f-h; d+=.068*(1-exp(-max(0,t)/2.6)*cos(max(0,t)*.9)) if t>0 else 0
     return d
 def tip(f): return max(0.,(f-HITS[-1]-7)/33.)**2.1
-def settle(f): return -.004*sm(180,216,f)
+def settle(f): return -.004*sm(286,330,f)
 def opened(f): return .010+.004*f/6. if f<=SPLIT else .014+.090*(1-exp(-(f-SPLIT)/5.))
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.006; k=kicks(f,[(SPLIT,.030)]+[(h,.014) for h in HITS]+[(LAND,.010)],5.)
-    if s=='post': return C((-.78+.12*t+w[0]+k[0],-1.55+.10*t,.30+.05*t+w[2]+k[2]),(.0,-.05,1.02+.06*t),24,k[1]*.5,1.75,3.6)
+    if s=='post': return C((-.40+.08*t+w[0]+k[0],-1.16+.08*t,.74+w[2]+k[2]),(.05,-.08,.86),30,k[1]*.5,1.22,3.6)
     if s=='stone': e=ss(0,1,t); p=np.array([-.62+.42*e+w[0]*.4,-DY-2.30+1.45*e,SPR+RI-.62+.46*e+w[2]*.4]); q=np.array([.012,-DY,SPR+RI+.055]); return C(tuple(p),tuple(q),40+8*e,0,float(np.linalg.norm(q-p)),5.6)
-    if s=='gap': return C((-.46+.20*t+w[0]*.5,-2.05+.15*t,SPR+RI-.075-.045*t+w[2]*.3),(.02,.30,SPR+RI-.035-.02*t),33,0,1.6,5.6)
-    if s=='strike': return C((-.10-.10*t+w[0]*.5+k[0],-1.95+.08*t,.34+w[2]*.4+k[2]),(-1.44,-.62,.36),36,k[1]*.4,1.85,4.)
+    if s=='swing': return C((1.05-.25*t+w[0]+k[0],-3.75+.2*t,.62+w[2]+k[2]),(-1.12,-1.02,1.02),30,k[1]*.4,3.5,4.5)
     if s=='open': return C((.42-.20*t+w[0]*.5,-2.35+.10*t,2.95-.05*t+w[2]*.3+k[2]*.5),(-.02,.15,SPR+RI-.20-.10*t),25,0,2.4,5.6)
-    if s=='last': return C((-.02+w[0]*.5+k[0],-1.50+.06*t,.24+w[2]*.4+k[2]),(-1.42,-.56,.40),36,k[1]*.5,1.75,4.)
-    if s=='alone': return C((.35-.25*t+w[0],-6.6+.9*sm(0,1,t),1.05+w[2]),(0,0,2.20),26,0,6.2,5.6)
-    if s=='under': return C((.16-.08*t+w[0]*.4,-1.10+.10*t,3.12+.30*t+w[2]*.4),(.016,-DY-.01,SPR+RI+.012),44+8*t,0,1.02-.29*t,4.5)
-    q=sm(LAND-26,LAND-4,f); return C((-1.18+w[0]*.5+k[0],-3.0,.42+w[2]*.5+k[2]*.6),(-1.72,-.62,lerp([1.55],[.55],q)[0]),32,0,2.4,4.)
-def look(f,x): return dict(ex={'post':.95,'stone':.9,'gap':.8,'wedge':.62,'strike':.95,'last':.95,'open':.70,'alone':.55,'under':.62}.get(x.s,.8),bloom=.42,thr=1.25,tint=(1.,.92,.78),ca=.0008,streak=.05,grade=(1.03,1.,.94),sharp=.2)
+    if s=='strike': return C((-.10-.10*t+w[0]*.5+k[0],-1.95+.08*t,.34+w[2]*.4+k[2]),(-1.44,-.62,.36),36,k[1]*.4,1.85,4.)
+    if s=='last': return C((.55+w[0]*.5+k[0],-3.05+.06*t,.40+w[2]*.4+k[2]),(-1.20,-.66,.98),31,k[1]*.5,2.9,4.)
+    if s=='palm': tr=shake(f); return C((.86+.06*t+w[0]*.5+tr*.6,-1.42,1.50+w[2]*.4+tr),(1.86,-.88,1.49),42,0,1.05,3.2)
+    e=sm(0,1,t); return C((.30-.30*e+w[0],-7.1+.8*e,1.02+w[2]),(0,0,2.12),26,0,6.2,5.6)
+def shake(f):
+    """the arch taking its own weight: a tremble that dies away"""
+    t=f-452; return 0. if t<0 else .0032*exp(-t/34.)*sin(t*2.3)
+def look(f,x): return dict(ex={'post':1.25,'stone':1.15,'swing':1.15,'strike':1.15,'last':1.05,'open':.72,'alone':.60,'palm':1.05}.get(x.s,.8),bloom=.42,thr=1.25,tint=(1.,.92,.78),ca=.0008,streak=.05,grade=(.95,1.,1.07),sharp=.2)
 def start(): return None
 def air(f,x):
-    s=x.s; g=drop(f); day=.35+.65*sm(180,470,f) if s not in('post','stone') else .3
-    x.fog(.020 if s in('post','gap') else .014,.06,0,26,.9,.8,(.05,.02),(.016,.015,.014),(.34*day,.27*day,.18*day),(.05,1.,.28),6)
+    s=x.s; g=drop(f); day=.35+.65*sm(286,470,f) if s not in('post','stone') else .3
+    x.fog(.020 if s in('post','gap') else .014,.06,0,26,.9,.8,(.05,.02),(.016,.015,.014),(.22*day,.25*day,.30*day),(.05,1.,.28),6)
     r=np.random.default_rng(6)
-    if s in('open','alone','under','gap'): x.shaft((.6,3.6,5.6),(-.18,-1.,-.95),8.,.7,1.3,(.13*day,.105*day,.070*day),.45)
+    if s in('open','alone','palm'): x.shaft((.6,3.6,5.6),(-.18,-1.,-.95),8.,.7,1.3,(.085*day,.100*day,.125*day),.45)
     n=1100; p=r.uniform([-2.4,-3.2,0],[2.4,1.6,4.6],(n,3)); v=np.c_[r.normal(.0006,.0014,n),r.normal(-.0006,.0012,n),r.normal(-.0009,.0007,n)]; Q=p+v*f; Q[:,2]%=4.6; x.dust(Q,Q-v,np.tile([1.,.86,.62],(n,1))*r.uniform(.02,.22,(n,1))*(1 if s!='post' else .6),np.full(n,.0016),x.c['foc'],.010,.02,.12)
     # grit out of the joints when the stones take their own weight, and out of the ceiling when the post goes
     m=900
-    for t0,z0,sp in ((SPLIT,SPR+RI-.05,1.),(184,SPR+RI,.7)):
+    for t0,z0,sp in ((SPLIT,SPR+RI-.05,1.),(288,SPR+RI,.7),(452,SPR+RI,.8)):
         t=f-t0
         if not 0<t<110: continue
         a=r.uniform(.05,pi-.05,m); d=r.uniform(0,46,m)*(1 if t0>100 else .6); u=np.clip(t-d,0,None); X=np.c_[(RI-.05)*np.cos(a),r.uniform(-DY,DY,m),SPR+(RI-.03)*np.sin(a)]; X=X+np.c_[u*r.normal(0,.0009,m),u*r.normal(0,.0009,m),-.5*.0109*u*u*r.uniform(.5,1,m)*.62]; X[:,2]=np.maximum(X[:,2],.004); x.dust(X,X+np.c_[0*u,0*u,np.minimum(.0065*u,.12)],np.tile([.95,.82,.62],(m,1))*(u>0)[:,None]*.55*sp,r.uniform(.0008,.0030,m),x.c['foc'],.006,.004,.05)
@@ -50,7 +52,7 @@ def air(f,x):
     if 0<t<32 and s=='wedge': m=900; v=r.normal(size=(m,3))*[.022,.018,.0045]+[0,-.004,.0055]; P=lambda u:np.array([WX,-.86,.02])+v*u*exp(-u/14.); x.dust(P(t),P(max(0,t-1)),np.tile([.62,.50,.36],(m,1))*exp(-t/11.)*r.uniform(.05,.45,(m,1)),r.uniform(.0006,.0018,m),x.c['foc'],.010,.004,.10)
     for h in HITS:   # lime and splinter dust knocked out of the stack
         t=f-h
-        if 0<=t<26 and s in('strike','last'): m=700; q_=np.random.default_rng(h); v=q_.normal(size=(m,3))*[.016,.012,.007]+[0,.010,.010]; P=lambda u:np.array([-RI+.15,-DY+.10,.10])+q_.normal(size=1)*0+v*u*np.exp(-u/12.)*1.6+np.c_[0*v[:,:2],-.0016*u*u*np.ones(m)]; x.dust(P(t),P(max(0,t-1)),np.tile([.95,.74,.48],(m,1))*exp(-t/9.)*q_.uniform(.05,.6,(m,1)),q_.uniform(.0005,.0020,m),x.c['foc'],.008,.003,.08)
+        if 0<=t<26 and s in('strike','last','swing'): m=700; q_=np.random.default_rng(h); v=q_.normal(size=(m,3))*[.016,.012,.007]+[0,.010,.010]; P=lambda u:np.array([-RI+.15,-DY+.10,.10])+q_.normal(size=1)*0+v*u*np.exp(-u/12.)*1.6+np.c_[0*v[:,:2],-.0016*u*u*np.ones(m)]; x.dust(P(t),P(max(0,t-1)),np.tile([.95,.74,.48],(m,1))*exp(-t/9.)*q_.uniform(.05,.6,(m,1)),q_.uniform(.0005,.0020,m),x.c['foc'],.008,.003,.08)
 WX=-1.80
 def build(K):
     global LANT,CEN,POST,SPL,PROPS,WED,M1,M2,LW,SL,ARC
@@ -59,15 +61,15 @@ def build(K):
     import dress as D
     from figure import eul,nrm,rot,BI
     r=np.random.default_rng(12)
-    lime=lambda nm,tn=1.:K.mat(nm,lambda t:(lambda p,o:(lambda n,q,g,to:dict(col=t.mix(t.mul(t.ramp(n,.45,.7),.5),t.mix(q[2],(.23*tn,.195*tn,.15*tn),(.41*tn,.355*tn,.275*tn)),(.13,.105,.078)),ro=.92,nor=t.bump(t.add(t.add(t.mul(n,.8),t.mul(g,.35)),t.mul(t.mul(to,n),.10)),.55,.012)))(t.noise(p,3.2,7,.6),t.tex(p,.9),t.noise(p,46.,4),t.m('SINE',t.mul(t.add(t.xyz(p)[0],t.mul(t.xyz(p)[2],.55)),150.))))(t.pos(True),0))
-    stone_=lime('lime'); dirt=K.mat('ground',lambda t:(lambda p:dict(col=t.mix(t.noise(p,2.3,7),(.13,.105,.080),(.30,.25,.19)),ro=.97,nor=t.bump(t.add(t.noise(p,5.,7),t.mul(t.noise(p,40.,4),.4)),.8,.03)))(t.pos(True)))
+    lime=lambda nm,tn=1.:K.mat(nm,lambda t:(lambda p,o:(lambda n,q,g,to:dict(col=t.mix(t.mul(t.ramp(n,.45,.7),.5),t.mix(q[2],(.185*tn,.198*tn,.215*tn),(.33*tn,.35*tn,.375*tn)),(.095,.102,.112)),ro=.92,nor=t.bump(t.add(t.add(t.mul(n,.8),t.mul(g,.35)),t.mul(t.mul(to,n),.10)),.55,.012)))(t.noise(p,3.2,7,.6),t.tex(p,.9),t.noise(p,46.,4),t.m('SINE',t.mul(t.add(t.xyz(p)[0],t.mul(t.xyz(p)[2],.55)),150.))))(t.pos(True),0))
+    stone_=lime('lime'); dirt=K.mat('ground',lambda t:(lambda p:dict(col=t.mix(t.noise(p,2.3,7),(.095,.100,.108),(.22,.23,.245)),ro=.97,nor=t.bump(t.add(t.noise(p,5.,7),t.mul(t.noise(p,40.,4),.4)),.8,.03)))(t.pos(True)))
     def timb(nm,a,b): return K.mat(nm,lambda t:(lambda p,o:(lambda n,k:dict(col=t.mix(t.mul(k,.6),t.mix(n,a,b),tuple(c*.35 for c in a)),ro=.82,nor=t.bump(t.add(n,t.mul(k,.4)),.55,.004)))(t.noise(t.a('Mapping',{'Vector':p,'Scale':(16.,16.,1.1)}).outputs[0],2.1,7,.66,1.2),t.ramp(t.noise(t.a('Mapping',{'Vector':p,'Scale':(5.,5.,1.6)}).outputs[0],2.,3),.62,.72)))(t.pos(),0))
-    oak=timb('oak',(.12,.066,.032),(.27,.16,.082)); pale=timb('pale',(.50,.33,.18),(.70,.50,.30)); brd=timb('brd',(.075,.046,.027),(.17,.11,.066)); iron=K.mat('iron',lambda t:dict(col=(.05,.048,.047),met=.8,ro=.42,nor=t.bump(t.noise(t.pos(),40.,4),.4,.003)))
+    oak=timb('oak',(.22,.115,.045),(.50,.29,.120)); pale=timb('pale',(.50,.33,.18),(.70,.50,.30)); brd=timb('brd',(.14,.078,.034),(.31,.185,.085)); iron=K.mat('iron',lambda t:dict(col=(.05,.048,.047),met=.8,ro=.42,nor=t.bump(t.noise(t.pos(),40.,4),.4,.003)))
     # ---- voussoirs, keystone in place. A thumb pressed in lime dust sits on its front lower edge, so it reads from the face and from underneath.
     ARC=[]; TH=np.array([.020,-DY-.035,SPR+RI+.012])
     def key(t):
         p=t.pos(True); n=t.noise(p,3.2,7,.6); q=t.tex(p,.9); d=t.a('VectorMath',{0:p,1:tuple(TH)},operation='SUBTRACT').outputs[0]; x,y,z=t.xyz(d); zz=t.add(z,t.mul(y,-1.)); xx=x   # carries over the edge: on the underside, depth reads as height
-        wx=t.add(xx,t.mul(t.m('SUBTRACT',t.noise(p,38.,2),.5),.006)); rr=t.m('SQRT',t.add(t.mul(t.mul(wx,wx),1.9),t.mul(zz,zz))); rd=t.m('SINE',t.mul(t.add(rr,t.mul(xx,.18)),1250.)); body=t.ramp(rr,.040,.031); pr=t.mul(body,t.add(.30,t.mul(t.ramp(rd,-.35,.35),.70))); halo=t.mul(t.ramp(rr,.075,.03),.35); c=t.mix(t.mul(t.ramp(n,.45,.7),.5),t.mix(q[2],(.17,.145,.11),(.29,.25,.195)),(.11,.09,.065)); c=t.mix(halo,c,(.10,.082,.060)); c=t.mix(pr,c,(.93,.89,.80)); return dict(col=c,ro=.95,nor=t.bump(t.add(t.add(t.mul(n,.8),t.mul(t.noise(p,46.,4),.35)),t.mul(pr,.5)),.5,.010))
+        wx=t.add(xx,t.mul(t.m('SUBTRACT',t.noise(p,38.,2),.5),.006)); rr=t.m('SQRT',t.add(t.mul(t.mul(wx,wx),1.9),t.mul(zz,zz))); rd=t.m('SINE',t.mul(t.add(rr,t.mul(xx,.18)),1250.)); body=t.ramp(rr,.040,.031); pr=t.mul(body,t.add(.30,t.mul(t.ramp(rd,-.35,.35),.70))); halo=t.mul(t.ramp(rr,.075,.03),.35); c=t.mix(t.mul(t.ramp(n,.45,.7),.5),t.mix(q[2],(.135,.145,.158),(.235,.25,.27)),(.080,.086,.095)); c=t.mix(halo,c,(.10,.082,.060)); c=t.mix(pr,c,(.93,.89,.80)); return dict(col=c,ro=.95,nor=t.bump(t.add(t.add(t.mul(n,.8),t.mul(t.noise(p,46.,4),.35)),t.mul(pr,.5)),.5,.010))
     keym=K.mat('keym',key); da=pi/NV
     for i in range(NV):
         a0,a1=i*da+.0045,(i+1)*da-.0045; k=(i==NV//2); ro=RO+(.16 if k else 0)+(0 if k else r.uniform(-.02,.02)); y0,y1=-DY-(.035 if k else r.uniform(-.008,.008)),DY+r.uniform(-.01,.01); n=5; V=[]
@@ -75,7 +77,7 @@ def build(K):
             for q in range(n+1): a=a0+(a1-a0)*q/n; V.append((RI*cos(a),y,SPR+RI*sin(a)))
             for q in range(n+1): a=a1+(a0-a1)*q/n; V.append((ro*cos(a),y,SPR+ro*sin(a)))
         N=2*(n+1); Fc=[tuple(range(N)),tuple(range(2*N-1,N-1,-1))]+[(q,N+q,N+(q+1)%N,(q+1)%N) for q in range(N)]; o=K.mesh('vous',V,Fc,keym if k else stone_,30); bv=o.modifiers.new('b','BEVEL'); bv.width=.011; bv.segments=2; bv.limit_method='ANGLE'; bv.angle_limit=.6; ARC.append(o)
-    mo=[];mr=K.mat('mortar',lambda t:dict(col=t.mix(t.noise(t.pos(True),9.,5),(.15,.13,.10),(.27,.235,.185)),ro=.97)); m_=60   # lime mortar in the joints: no daylight through a standing arch
+    mo=[];mr=K.mat('mortar',lambda t:dict(col=t.mix(t.noise(t.pos(True),9.,5),(.12,.128,.138),(.22,.232,.25)),ro=.97)); m_=60   # lime mortar in the joints: no daylight through a standing arch
     for y in(-DY+.02,DY-.02):
         for rr_ in(RI+.012,RO-.03): mo+=[(rr_*cos(pi*k/m_),y,SPR+rr_*sin(pi*k/m_)) for k in range(m_+1)]
     n_=m_+1; Fm=[]
@@ -100,7 +102,7 @@ def build(K):
         X=np.linspace(-40,40,240); z=h*(.55+.25*np.sin(X*.13+k*2)+.14*np.sin(X*.31+1.3*k)+.05*np.sin(X*.9)+.02*np.sin(X*2.7)); K.mesh('hill',[(x,yy,-1) for x in X]+[(x,yy+.5,q) for x,q in zip(X,z)],[(i,i+1,241+i,240+i) for i in range(239)],K.mat('hill%d'%k,col=(0,0,0),em=c,es=1.0,ro=1.))
     # ---- the centering: two marks, boards bent over them, bolted ties
     CEN=bpy.data.objects.new('cen',None); K.COL.objects.link(CEN); s8=(RI-LAG)/4.33; EH=8*s8; ez=SPR-(3.67-4)*s8
-    ribm=K.mat('rib',lambda t:(lambda p,n:dict(col=t.mix(n,(.17,.088,.034),(.36,.20,.085)),ro=.62,coat=.12,cr=.4,nor=t.bump(n,.4,.004)))(t.pos(),t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(9.,9.,9.)}).outputs[0],1.1,7,.62,2.2)))
+    ribm=K.mat('rib',lambda t:(lambda p,n:dict(col=t.mix(n,(.20,.105,.038),(.46,.26,.10)),ro=.62,coat=.12,cr=.4,nor=t.bump(n,.4,.004)))(t.pos(),t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(9.,9.,9.)}).outputs[0],1.1,7,.62,2.2)))
     for y in(-DY+.10,DY-.10): e=K.emblem('mark',EH,ribm,.07,ridge=False); e.location=(0,y,ez); e.parent=CEN
     nb=34
     for i in range(nb):
@@ -134,7 +136,7 @@ def build(K):
     # ---- side props on folding wedges
     PROPS=[];WED=[]
     for sg in(-1,1):
-        p=K.box('prop',(.15,.15,SPR-.11-.17),oak,.008,2,org=(0,0,(SPR-.11-.17)/2)); K.mover(p,lambda f,sg=sg:K.M((sg*(RI-.15),-DY+.12-(.10*tip(f) if sg<0 else 0),max(.02 if f>HITS[-1]+8 and sg<0 else 0,.17-drop(f)*.42)),K.ax((0,1,0),-.006*sg*sm(300,480,f))@K.ax((1,0,0),1.15*tip(f) if sg<0 else 0.)) if f<OUT else K.M((2.05+.24*sg,-DY-.55-.22*sg,.045),K.ax((0,0,1),.10*sg)@K.ax((0,1,0),pi/2))); PROPS.append(p)
+        p=K.box('prop',(.15,.15,SPR-.11-.17),oak,.008,2,org=(0,0,(SPR-.11-.17)/2)); K.mover(p,lambda f,sg=sg:K.M((sg*(RI-.15),-DY+.12-(.10*tip(f) if sg<0 else 0),max(.02 if f>HITS[-1]+8 and sg<0 else 0,.17-drop(f)*.42)),K.ax((0,1,0),-.006*sg*sm(300,480,f))@K.ax((1,0,0),1.15*tip(f) if sg<0 else 0.)) if f<OUT else K.M((2.05+.24*sg,-DY-.55-.22*sg,.045 if sg>0 else -9.),K.ax((0,0,1),.10*sg)@K.ax((0,1,0),pi/2))); PROPS.append(p)
         for k in(0,1):
             V=[(-.17,-.07,0),(.17,-.07,0),(.17,.07,0),(-.17,.07,0),(-.17,-.07,.085),(.17,-.07,.018),(.17,.07,.018),(-.17,.07,.085)]; o=K.mesh('wdg',V,[(3,2,1,0),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],pale,30); o.modifiers.new('b','BEVEL').width=.004
             def wm(f,sg=sg,k=k): sl=min(.30,1.05*max(0,drop(f)-.14)); return K.M((sg*(RI-.15),-DY+.12+(-1 if k else 1)*(.02+sl*.5),0 if k==0 else max(.103,.150-.28*sl)),K.ax((0,0,1),-pi/2)@((K.ax((0,0,1),pi)@K.ax((0,1,0),pi)) if k else K.ax((0,0,1),0.))) if f<OUT else K.M((sg*(RI-.35)+.26*k*sg,-DY-.10-.30*k*(1.2+sg),-.035),K.ax((0,0,1),.7*sg+1.9*k))
@@ -171,13 +173,37 @@ def build(K):
         for k,sg in(('L',-1),('R',1)): c=np.array([.0+.15*sg+.0,-DY+.022,1.62]); b.arm(k,c+np.array([sg*.02,-.045,-.105]),pole=(sg*.8,-.3,-.7),hand=((0,1,.12),(-.10*sg,-.10,1.))); b.curl(k,(6,8,10,14),spread=6,thumb=(2,-16,6))
         return b
     M2=Actor(K,'woman',1.70,'deep',lambda b:steady2(b,.0)); M2.garment('shirt',red,ease=.020,smooth=34,hem=.095,sleeve=.42,stiff=2.5,mass=.25,cuffs=False); M2.collar(red,h=.03,flare=.12,fall=.3); M2.garment('pants',tr2,ease=.040,leg=.95,top=.16); M2.belt(lea); M2.boots(lea,shaft=.7); M2.hair(blk,vol=.018,noise=.004,scale=60); M2.body(); M2.st=steady2
+    global HN,TIM
+    M2.palm=lambda b,tr=0.:(stand(b,1.66,-DY-.62,0,176,w=.13,step=.16,crouch=.02,lean=6,toe=9,look=(26,-7)),b.fk(),b.arm('R',np.array([1.92,-DY-.055+0*tr,1.43])+np.array([.0,-.012,-.085]),pole=(.7,-.4,-.8),hand=((0,1,.0),(-.10,-.05,1.))),b.curl('R',(5,6,8,11),spread=8,thumb=(2,-22,4)),b.fk(),b)[-1]
+    HN=Actor(K,'worker',1.80,'deep',lambda b:holdpost(b,0.),close=True); HN.garment('coat',lin,ease=.020,sleeve=.80,smooth=22,stiff=3.,frames=26,arms=True); HN.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck'),sub=1,eyes=False,more=lambda b:b.v0[:,0]>-.02)
+    TIM=K.box('carry',(.15,.15,SPR-.28),oak,.008,2)
     # thumb for the stone shot
     def thumbp(b): b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=np.array([.26,-DY-.50,SPR+RI-.20])-b.j('upperarm01.R'); return b
     K.box('roof',(14,9.4,.3),brd,0).location=(0,-DY-4.7,5.9); [K.box('side',(.3,9.6,7),stone_,0).__setattr__('location',(q*5.2,-DY-4.7,3)) for q in(-1,1)]; K.box('backw',(12,.3,7),stone_,0).location=(0,-9.9,3)
     # ---- day behind, dusk under the timber
-    K.area('sun',(1.8,8.5,6.0),(0,0,1.6),.9,4200,(1.,.84,.60)); K.area('skyb',(0,6.5,3.0),(0,0,2.2),4,420,(.80,.89,1.)); LANT=K.area('lant',(-2.7,-2.7,1.25) if 0 else (-.9,-3.1,.75),(-.2,-.1,1.35),.30,120,(1.,.62,.30)); K.area('rimw',(1.6,-2.4,3.3),(0,-.3,2.6),.5,40,(.62,.76,1.)); K.area('face',(-1.3,-2.2,SPR+RI-.55),(0,-DY,SPR+RI+.1),.22,16,(1.,.78,.50)); K.area('fr',(-1.5,-8.5,3.4),(0,0,1.6),2.,150,(.55,.68,.95),glossy=False)
+    K.area('sun',(1.8,8.5,6.0),(0,0,1.6),.9,4000,(.90,.95,1.)); K.area('skyb',(0,6.5,3.0),(0,0,2.2),4,420,(.70,.84,1.)); LANT=K.area('lant',(-2.7,-2.7,1.25) if 0 else (-.9,-3.1,.75),(-.2,-.1,1.35),.30,120,(1.,.62,.30)); K.area('rimw',(1.6,-2.4,3.3),(0,-.3,2.6),.5,40,(.62,.76,1.)); K.area('face',(-1.3,-2.2,SPR+RI-.55),(0,-DY,SPR+RI+.1),.22,16,(1.,.78,.50)); K.area('fr',(-1.5,-8.5,3.4),(0,0,1.6),2.,150,(.55,.68,.95),glossy=False)
     global LEN; LEN=LANT.data.energy
-    K.bakeworld(lambda az,el:np.stack([np.where((np.abs(az)<1.5),1.,0.)*c*(np.where(el>0,1.6+2.2*np.exp(-np.abs(el)*3.),.25)) for c in (1.,.95,.86)],-1)*.9+.004)
+    K.bakeworld(lambda az,el:np.stack([np.where((np.abs(az)<1.5),1.,0.)*c*(np.where(el>0,1.6+2.2*np.exp(-np.abs(el)*3.),.25)) for c in (.84,.93,1.)],-1)*.9+.004)
+def holdpost(b,k):
+    """right palm flat against the post. k: 0 holding, 1 snatched away"""
+    from figure import rot,nrm
+    b.reset((0,0,0),rot((0,0,1),pi-radians(30))); b.fk(); b.loc=np.array([.43,-.50,.99])-b.j('upperarm01.R'); b.fk()
+    T_=np.array([.030,-.104,.80])*(1-k)+np.array([.26,-.38,.92])*k+np.array([0,0,.05])*sin(pi*k); b.arm('R',T_+np.array([.035,-.012,-.082])*(1-k)+np.array([.03,0,-.05])*k,pole=(.8,-.4,-.9),hand=((-.05-.5*k,1.-.7*k,.05+.3*k),(-.42+.2*k,-.02-.2*k,.9))); c=k; b.curl('R',(8+44*c,10+50*c,12+52*c,16+50*c),spread=9*(1-c),thumb=(2+20*c,-20+12*c,4+20*c)); b.fk(); return b
+def walk(b,x,y,face=180,carry=False):
+    """a man going away from us with his feet planted: the body passes over each one"""
+    from cast import stand
+    from figure import rot,eul,BI
+    import dress as D
+    u=b.H/1.7; R=rot((0,0,1),radians(face)); fw=R@np.array([0,-1.,0]); sd=R@np.array([1.,0,0]); s_=.70*u; ph=y/(2*s_)
+    stand(b,x,y,0,face,w=.09,crouch=.028+.014*cos(4*pi*ph),lean=5 if carry else 3,toe=6,look=(0,-4)); an=b.h[BI['foot.L']][2]+D.SOLE*u; b.set(root=(0,2.2*sin(2*pi*ph),5*sin(2*pi*ph)),spine03=(3,0,-6*sin(2*pi*ph))); b.fk()
+    for k,sg,o in(('L',1,0.),('R',-1,.5)):
+        q=ph+o; n=floor(q); r=q-n; sw=cl((r-.58)/.42); e=sw*sw*(3-2*sw); fy=(n-o+e)*2*s_+s_*.58; up=.10*sin(pi*sw)**.9; tp=(26*sin(pi*min(1,sw*1.6))*(sw<.62)-14*sin(pi*cl((sw-.55)/.45))) if sw>0 else 18*sm(.40,.58,r)
+        b.leg(k,np.array([x,fy,an+up+.05*max(0,sin(radians(tp)))])+sd*sg*.085*u,pole=fw+sd*sg*.10,foot=R@eul(tp,0,0))
+    sh=b.j('upperarm01.L')+b.j('upperarm01.R'); a=sin(2*pi*ph)
+    b.arm('L',b.j('upperarm01.L')+np.array([0,0,-.53*u])+fw*(.05-.20*a)+sd*.05,pole=-fw*.6+sd*.4-np.array([0,0,.2]),hand=(-sd,np.array([0,0,-1.])+fw*.2)); b.curl('L',(26,30,34,38),thumb=(10,0,16))
+    if carry: g=b.j('upperarm01.R')+fw*.30+np.array([0,0,.150]); b.arm('R',g+np.array([0,0,-.02])-sd*.09,pole=-sd*.7-np.array([0,0,1.]),hand=(sd,fw*.3+np.array([0,0,1.]))); b.curl('R',(48,52,54,56),thumb=(20,-10,20))
+    else: b.arm('R',b.j('upperarm01.R')+np.array([0,0,-.53*u])+fw*(.05+.20*a)-sd*.05,pole=-fw*.6-sd*.4-np.array([0,0,.2]),hand=(sd,np.array([0,0,-1.])+fw*.2)); b.curl('R',(26,30,34,38),thumb=(10,0,16))
+    b.fk(); return b
 def setmesh(o,V): o.data.vertices.foreach_set('co',V.astype('f4').ravel()); o.data.update()
 def pose(K,f):
     s,a,b=shot(SHOTS,f); o_=opened(f); d=drop(f); r=np.random.default_rng(1)
@@ -188,27 +214,38 @@ def pose(K,f):
             bow=sin(pi*t)**.8*(.62+.38*sin(pi*(t*1.3+.1))); jag=.018*sin(t*41+sg)+.014*sin(t*97+2*sg)+.009*sin(t*211); g=o_*bow*(1.25 if sg>0 else .85)+fail*.12*t*(1-t)*4; x=ring[:,0]*sg+sg*g; inner=(ring[:,0]<1e-6); x=x+np.where(inner,jag*(1 if o_>0 else 0)*min(1,o_/.02),0); mush=1+.05*(1-exp(-max(0,f-2)/8.))*exp(-((t-.97)/.035)**2); V[i]=np.stack([x*mush+.02*fail*t*sg,ring[:,1]*mush,np.full(m,.015+t*(top-.015))],-1)
         V=V if sg>0 else V[:,::1]; setmesh(o,V.reshape(-1,3))
     S=SPL; k=sm(.006,.05,o_); t=S['z']/POST[0][3]; g=o_*np.sin(pi*t)**.8*np.where(S['sg']>0,1.25,.85); x0=S['sg']*g; L=S['L']*k; out=-S['sg']*(.03+.16*S['h']**2)*k; tip=np.stack([x0+out*L*1.0,S['y']-.10*k*S['h']*S['L'],S['z']+S['up']*L],-1); base=np.stack([x0,S['y'],S['z']],-1); w=S['w']*(k>0); V=np.stack([base+np.c_[0*w,w,0*w],base-np.c_[0*w,w,0*w],base+np.c_[S['sg']*w,0*w,0*w],tip],1); setmesh(S['o'],V.reshape(-1,3)); S['o'].hide_render=f>=OUT
-    st=s in('strike','last'); M1.show(s=='alone'); M2.show(s=='alone'); [setattr(c,'hide_render',not(st or s=='alone')) for c in SL.children]
-    for o in ARC: o.location[2]=settle(f)
-    if st or s=='alone':
-        if st:
-            # swing: a slow lift, a fast fall, on the wedge exactly at each hit
-            u=0
-            for h in HITS:
-                t=f-h
-                if -9<t<=0: u=max(u,1-((t+9)/9.)**2.2)
-                elif -30<t<=-9: u=max(u,sm(-30,-11,t))
-                elif 0<t<6: u=max(u,.03*sin(pi*t/6))
-            if f<HITS[0]-30: u=0
-            # only the hammer: hands stay out of frame, up and to the left
-            sl=min(.30,1.05*max(0,d-.14)); y1=-DY+.12+.02+sl*.5-.17-.10; piv=np.array([-hxx(),y1-.60,.80]); th=atan2(.60,.80-.055); a_=th-u*1.75; L_=hypot(.60,.80-.055)
-            from mathutils import Vector
-            v=Vector((0,sin(a_),-cos(a_))); butt=piv-np.array(v)*(.92-L_); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','Y'); SL.location=tuple(butt)
-        else:
-            from cast import stand
-            from mathutils import Euler
-            SL.rotation_mode='XYZ'; SL.rotation_euler=(pi/2,0,radians(38)); SL.location=(-1.42,-DY-1.95,.03)   # put down where he stopped
-            up_=sm(560,640,f); stand(M1.b,-.95,-DY-1.45,0,190,w=.13,step=.05,look=(4,-6-20*up_)); M1.pose(); stand(M2.b,-.28,-DY-1.10,0,176,w=.12,step=.06,look=(-6,-4-18*up_)); M2.pose()
+    for o in ARC: o.location[2]=settle(f)+(shake(f)*.5 if s=='palm' else 0)
+    from mathutils import Vector
+    u=0.
+    for h in HITS:
+        t=f-h
+        if -9<t<=0: u=max(u,1-((t+9)/9.)**2.2)
+        elif -30<t<=-9: u=max(u,sm(-30,-11,t))
+        elif 0<t<6: u=max(u,.03*sin(pi*t/6))
+    sw=s in('swing','last'); al=s=='alone'; M1.show(sw or al); M2.show(s=='palm' or al); HN.show(s=='post'); [setattr(c,'hide_render',not(sw or s=='strike')) for c in SL.children]; TIM.hide_render=not al
+    if s=='post': k=ss(9,17,f); holdpost(HN.b,k); HN.b.fk(); HN.pose()
+    if s=='post':   # only the right arm is in this shot
+        from figure import BN
+        L_=[i for i,n in enumerate(BN) if n.endswith('.L')]
+        for o_c,_,bi,bw in HN.P:
+            m_=(bw*np.isin(bi,L_)).sum(1)>.3
+            if m_.any(): v_=np.empty(len(o_c.data.vertices)*3,'f4'); o_c.data.vertices.foreach_get('co',v_); v_=v_.reshape(-1,3); v_[m_]=(0,60,0); o_c.data.vertices.foreach_set('co',v_.ravel()); o_c.data.update()
+    if sw:
+        if s=='last': u=u if f<=HITS[-1]+6 else .22*sm(HITS[-1]+8,HITS[-1]+34,f)
+        b_=M1.ham(M1.b,u); M1.b.fw=dict(browDown=.6*(1-u)+.2,eyeSquint=.4,mouthPress=.5*(1-u)); M1.pose(); q0,q1=[np.array(z) for z in b_.handle]; v=Vector(tuple(q1-q0)); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','X'); SL.location=tuple(q0)
+    if s=='strike':
+        sl=min(.30,1.05*max(0,d-.14)); y1=-DY+.12+.02+sl*.5-.17-.10; piv=np.array([-hxx(),y1-.60,.80]); th=atan2(.60,.80-.055); a_=th-u*1.75; L_=hypot(.60,.80-.055); v=Vector((0,sin(a_),-cos(a_))); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','Y'); SL.location=tuple(piv-np.array(v)*(.92-L_))
+    if s=='palm':
+        tr=shake(f); b_=M2.palm(M2.b,tr); b_.loc=b_.loc+np.array([tr*.6,0,tr*.5]); q=sm(520,552,f); b_.set(spine03=b_.R[bi_('spine03')]@eul_(-2.5*sin(pi*cl((f-520)/60.)),0,0),head=b_.R[bi_('head')]@eul_(-9*sm(556,590,f),0,-6*sm(556,590,f))); b_.fw=dict(browInnerUp=.5*(1-q),mouthPress=.5*(1-q),eyeBlink=max(max(0,1-abs(f-496)/3.5),sm(516,526,f)*(1-sm(544,552,f))),browDown=.2*(1-q),mouthSmile=.25*sm(548,580,f)); M2.pose()
+    if al:
+        y=-3.3+.0372*(f-606); walk(M1.b,.52,y,180,True); M1.pose(); j=M1.b.j('upperarm01.R'); c=j+np.array([-.02,.12,.125]); TIM.rotation_mode='QUATERNION'; v=Vector((0.03,1.,.10)); TIM.rotation_quaternion=v.to_track_quat('Z','X'); TIM.location=tuple(c)
+        y2=-4.55+.0372*(f-606); walk(M2.b,-.38,min(y2,99),180,False); M2.b.set(head=M2.b.R[bi_('head')]@eul_(-26*sm(716,742,f)*(1-sm(786,812,f)),0,0)); M2.pose()
+def bi_(n):
+    from figure import BI
+    return BI[n]
+def eul_(*a):
+    from figure import eul
+    return eul(*a)
 def hxx(): return RI-.15
 def score(M):
     q=np.random.default_rng(8); fr=M.F_
@@ -217,18 +254,22 @@ def score(M):
     for f,g in ((3,.5),(8,.7),(SPLIT,1.2),(17,.6),(24,.35),(37,.3),(52,.2)): M.put(M.crack(.045 if f==SPLIT else .018,260,9000),f,g*.75,q.uniform(-.4,.4),.45); M.put(M.knock(300+300*q.random(),.05),f,g*.6,0,.4)
     M.put(M.boom(120,34,3.2,.8,.9),SPLIT,1.1,0,.4); groan(24,1.8,60,300,.55,6)
     for k in range(90): f=SPLIT+4+90*q.random()**1.4; M.put(M.knock(900+2600*q.random(),.006),f,.05*q.random(),q.uniform(-.8,.8),.4)
-    M.put(M.knock(420,.05),150,.18,0,.4)
-    groan(180,2.6,60,380,.55,5); 
-    for k in range(120): f=184+100*q.random()**1.3; M.put(M.knock(1200+3200*q.random(),.005),f,.055*q.random(),q.uniform(-.8,.8),.45)
+    u=M.tt(.2); M.put(M.bp(q.normal(size=len(u)),700,3600)*np.exp(-u/.05),10,.3,.1,.25); M.put(M.knock(420,.05),140,.18,0,.4)
+    groan(286,2.0,60,380,.55,5); 
+    for k in range(120): f=288+150*q.random()**1.3; M.put(M.knock(1200+3200*q.random(),.005),f,.055*q.random(),q.uniform(-.8,.8),.45)
     for i,h in enumerate(HITS): M.put(M.knock(205-9*i,.085),h,1.05,-.35,.4); M.put(M.knock(430,.03),h,.35,-.35,.35); M.put(M.boom(105,40,1.5,.28,.6),h+1,.75,0,.35); M.whoosh(h-1,.42,300,2600,.22,-.4,.85); groan(h+3,.55,80,420,.35,11)
-    groan(500,2.6,70,500,.40,7); M.put(M.boom(78,34,2.4,.5,.7),802,.50,-.5,.7); M.put(M.knock(150,.12),802,.30,-.5,.7)
-    M.whoosh(LAND-4,.5,300,2200,.10,-.3,.9); M.put(M.knock(330,.05),LAND,1.1,-.25,.5); M.put(M.knock(760,.022),LAND,.6,-.25,.5); M.put(M.knock(390,.035),LAND+9,.45,-.2,.5); M.put(M.knock(450,.025),LAND+15,.22,-.2,.5)
+    M.put(M.knock(260,.10),446,.95,-.3,.5); M.put(M.boom(96,38,1.6,.5,.7),446,.9,-.2,.5); M.put(M.knock(520,.05),453,.4,-.3,.5)
+    M.put(M.boom(44,30,2.6,1.,.6),454,1.0,0,.6); u=M.tt(3.2); M.put(M.edge(M.bp(q.normal(size=len(u)),34,150)*np.exp(-u/1.0)*(1+.6*np.sin(2*pi*11*u)),200),452,.75,0,.4)
+    for f_,g_ in((520,.12),(548,.10)): u=M.tt(1.1); M.put(M.bp(q.normal(size=len(u)),420,1900)*np.sin(pi*u/1.1)**2,f_,g_,.1,.25)
+    for v_,y0,pn in((0,-3.3,.12),(1,-4.55,-.15)):
+        S_=.70*(1.82 if v_==0 else 1.70)/1.7; P_=[(y0+.0372*k)/(2*S_) for k in range(294)]
+        for k in range(1,294):
+            for o in(0.,.5):
+                if floor(P_[k]+o)>floor(P_[k-1]+o): g=.30 if v_==0 else .20; M.put(M.knock(130,.05),606+k,g,pn,.6); M.put(M.crack(.05,400,3200),606+k,g*.4,pn,.6)
     # light has a sound here: it starts as one note at the crack and becomes a chord when the stones stand alone
-    for f,s,g in ((188,24,.16),(216,31,.15),(250,36,.13),(500,12,.34),(500,19,.26),(502,24,.24),(506,28,.22),(510,31,.18),(640,24,.2),(660,31,.18),(690,36,.16)): M.put(M.fork(NT(s),9,3.4),f,g,q.uniform(-.4,.4),.65)
-    end=np.interp(fr,[0,LAND-2,LAND,900],[1,1,.0,.0]); M.extra=(M.drone(M.D1*1.06,[(0,.95),(80,.60),(170,.40),(300,.55),(500,.95),(760,.62),(LAND-2,.5),(LAND,.0),(894,0),(900,.8)],[(0,.62),(106,.25),(300,.35),(500,.90),(770,.45),(900,.5)])+M.nz(200,1400)*(.02+.03*np.interp(fr,[0,170,500,770,900],[0,.1,1,1,.4]))[:,None])*np.maximum(end,np.interp(fr,[0,888,900],[0,0,.7]))[:,None]
-    M.chord([NT(s) for s in (12,15,19)],0,176,.34); M.chord([NT(s) for s in (8,15,20,24)],176,310,.42); M.chord([NT(s) for s in (10,17,22)],300,502,.45); M.chord([NT(s) for s in (12,19,24,28,31,36)],498,712,1.05,20,60); M.chord([NT(s) for s in (12,19,28,31)],680,LAND-1,.60,40,10)
+    for f,s,g in ((288,24,.16),(302,31,.15),(330,36,.13),(470,12,.30),(524,19,.22),(552,24,.20),(606,12,.30),(608,19,.24),(700,28,.20),(724,31,.20),(748,36,.18),(800,40,.10)): M.put(M.fork(NT(s),9,3.4),f,g,q.uniform(-.4,.4),.65)
+    M.extra=(M.drone(M.D1*1.06,[(0,.95),(84,.60),(170,.55),(300,.6),(446,.95),(530,.35),(606,.85),(800,.8),(899,.95)],[(0,.62),(106,.25),(300,.35),(446,.6),(530,.12),(700,.7),(899,.62)])+M.nz(200,1400)*(.02+.03*np.interp(fr,[0,286,470,770,900],[0,.1,1,1,.4]))[:,None])
+    M.chord([NT(s) for s in (12,15,19)],0,166,.34); M.chord([NT(s) for s in (8,15,20,24)],160,290,.38); M.chord([NT(s) for s in (10,17,22)],288,446,.45); M.chord([NT(s) for s in (12,19,27)],520,612,.34,40,20); M.chord([NT(s) for s in (12,19,24,28,31,36)],604,894,1.0,24,14)
     M.hush(SPLIT-7,SPLIT-.4,.5)
 NT=lambda s:38.9*2**(s/12)
 ROOM=(2.8,.62)
-if __name__=='__main__':
-    h=RO/RI; print('thrust line check: ring/radius ratio %.3f (a semicircular arch stands alone from about 0.107)'%((RO-RI)/((RO+RI)/2)))
