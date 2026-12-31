@@ -8,7 +8,7 @@ Owner, Dec 29, 2026: every older reel is redone in the newer editing style befor
 
 | Reel | Views | Average watch | State |
 | --- | --- | --- | --- |
-| 024 FRAMES | 198 Meta | 1 s | Now 024 II, cut 11, built Dec 30; beats cut 10 in both orders (Gemini Neon); waiting on the owner's yes and dates |
+| 024 FRAMES | 198 Meta | 1 s | Now 024 II, cut 11, built Dec 30; beats cut 10 in both orders (Gemini Neon and Astra); booked YouTube and X Jan 14, Facebook Jan 23; Instagram and TikTok not booked |
 | Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | Next. Most followers of any post; find the source files first |
 | 023 AXIOM | 2,682 TikTok, 12 new followers; 245 Meta | 2 to 3 s | Second version live Dec 29. Read it Jan 5 before touching it again |
 | 028 RUN | 211 Meta | 9 s | |

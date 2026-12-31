@@ -250,3 +250,14 @@ test('from 034 a symbol is a five-slide carousel, never a single still (Instagra
   assert.equal(still(validatePost(as('034', p.symbol!.carousel))), false);
   assert.equal(still(validatePost(as('033'))), false);
 });
+
+test('a repost carries its Roman numeral in YouTube, TikTok and Facebook titles', () => {
+  const p = structuredClone(loadPosts().find((x) => x.edition === 'II')!);
+  assert.deepEqual(validatePost(p), []);
+  p.platforms.youtube.title = p.platforms.youtube.title!.replace(' II |', ' |');
+  p.platforms.tiktok.caption = p.platforms.tiktok.caption!.replace(' II|', '|');
+  p.platforms.facebook.title = p.platforms.facebook.title!.replace(/ II$/, '');
+  const errs = validatePost(p);
+  for (const k of ['youtube.title', 'tiktok.caption', 'facebook.title']) assert.ok(errs.some((e) => e.includes(k)), k);
+  assert.ok(validatePost({ ...p, edition: '2' }).some((e) => e.includes('Roman numeral')));
+});
