@@ -17,9 +17,9 @@ The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/
 - **AI label:** on.
 - **Where:** TikTok and X only. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
 - **Wording, Astra 6.3, Dec 30, 2026:** slides 9.6 (first draft 8.2), first comment 9.6, caption 9.6. X reuses the caption and first comment word for word, with #Stoicism #Solitude.
-- **Slides:** version 1 got 9.3 from Astra and 6.5, not approved, from Gemini (`reviews/ANECHOIC_FLIP/round-1.md`). Versions 2 and 3 were rebuilt from its lists and got 6.8 and 6.5, not approved (`round-2.md`, `round-3.md`). The files here are version 3. **Review cap reached: waiting on the owner. Not booked.** Route to a 9: one Blender bell in both poses, with sharp spark streaks.
+- **Slides:** versions 1 to 3 (ChatGPT stills) got 6.5, 6.8 and 6.5 from Gemini, not approved. Versions 4 and 5 are one Blender bell in two poses: version 4 got 6.5, not approved, and version 5, the files here, fixes its one major finding. **Gemini errored twice on version 5, so it has no verdict yet. Not booked.** Reports: `reviews/ANECHOIC_FLIP/`.
 
-Art: ChatGPT, project NDCH_SYMBOLS_REALITY, the 034 carousel's chat (https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46-ndch-symbols-reality/c/6b348790-e7c4-83ea-b44c-81828e936bda). `plates/` holds the textless stills, as lossless full-size captures of the chat's image viewer. `make_flip.py` cuts out the bell and chain, hangs both slides from one pivot and sets the type.
+Art: `blender/bell.py` builds the bell, chain, clapper, sparks and light from code (Blender 5.3 as the `bpy` package, free, about 4 minutes a pose on 2 cores). The emblem is cut from the official flat mark in `assets/brand/flat/`. `make_flip.py` sets the type.
 
 ## 2. The notes list (copy only, slides not made)
 
@@ -41,7 +41,9 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] Owner approved version 1 and the slot, on condition that Gemini approves (Dec 30, 2026)
 - [x] Version 2 built from Gemini round 1 (Dec 30, 2026)
 - [x] Gemini rounds 2 and 3 run: 6.8 and 6.5, not approved (Dec 30, 2026)
-- [ ] Owner decides: rebuild in Blender, post version 3 as is, or drop it
+- [x] Owner chose the Blender rebuild and OK'd both dates: TikTok Jan 7, X Jan 21 (Dec 31, 2026)
+- [x] Rebuilt in Blender, versions 4 and 5 (Dec 31, 2026)
+- [ ] Gemini verdict on version 5 (owner runs it: Gemini errored twice for the agent)
 - [ ] Booked: TikTok Thu Jan 7; X Thu Jan 21, the next day no series holds (032 FREE FALL has X on Jan 7)
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
