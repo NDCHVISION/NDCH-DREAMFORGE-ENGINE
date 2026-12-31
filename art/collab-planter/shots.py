@@ -109,11 +109,37 @@ class Wharf(Sea):
             x+=w+r.uniform(-1,3)
         for sx,H in((34,52),(-58,40)): E.lathe('sp',[(3.2,0),(3.2,H*.45),(2.5,H*.46),(2.5,H*.62),(1.9,H*.63),(1.9,H*.74),(.05,H),(.0,H)],8,d,s.c,False).location=(sx,100,0)
     def cam(s,cam,t,u,x,y): put(cam,(9.-1.*u,-20.5,2.3+.03*math.sin(t)),(3.5+x*.35+3,0,5.0),25)
-@shot('below',ex=2.6)
+@shot('below',ex=1.7,spp=1.4)
 class Below:
-    """the families, under the deck: lantern light through the planks, broken by people moving"""
-    def build(s): s.c=W(); s.S=T.hold_deck(s.c); lamp('SUN',(-3,4,4),(0,0,0),.10,(.60,.78,1.),.02); lamp('AREA',(-3,5,4),(0,1,0),16,(.5,.7,1.),2.)
-    def fr(s,cam,t,u): T.hold_at(s.S,t); put(cam,lp((-.55,-2.15,.62),(.12,-1.25,1.05),sm(u)),lp((.0,1.0,.02),(.05,1.15,.0),sm(u)),26,1.5*math.sin(t*.8)); dof(cam,(cam.location-Vector((0,.9,.1))).length,4.)
+    """under the deck: the families, dark against one lantern, close together"""
+    def build(s):
+        s.c=c=W(); w=E.tex('hw','dark_wooden_planks',1.5,tint=(.80,.62,.48,1),nstr=1.4); f=E.tex('hf','weathered_planks',1.9,tint=(.52,.42,.35,1),nstr=1.3); b=E.tex('hb','dark_wooden_planks',.8,tint=(.50,.38,.30,1)); r=random.Random(3)
+        T.box('fl',(9,9,.1),(0,1,-.05),f,c)
+        for i in range(12): T.box('bk',(9,.08,.235),(0,3.9+r.uniform(-.012,.012),.12+.245*i),w,c,bev=.008)
+        for x in(-3.0,-1.55,0.,1.55,3.0): T.box('rb',(.17,.20,2.6),(x,3.78,1.2),b,c,bev=.02)
+        for y in(-1.,.35,1.7,3.05): T.box('dbm',(9,.19,.24),(0,y,2.36),b,c,bev=.02)
+        for sx in(-1,1): T.box('dk',(4.,9,.08),(sx*2.55,1,2.52),f,c); T.box('sd',(.1,9,3),(sx*2.9,1,1.2),w,c)
+        T.box('dk',(1.2,4.6,.08),(0,-1.2,2.52),f,c); T.box('dk',(1.2,2.6,.08),(0,4.0,2.52),f,c)
+        for x in(-2.35,2.4): 
+            for k,(dy,z) in enumerate(((0,0),(.1,.62))): o=E.lathe('kg',[(0,0),(.21,0),(.255,.18),(.27,.31),(.255,.44),(.21,.62),(0,.62)],40,b,c); o.location=(x+.05*k,3.1+dy,z)
+        s.top,s.l=T.hang_lantern(c,(.16,2.75,2.24),95,'HL',1.5,.34)
+        lamp('AREA',(-2.6,3.2,1.6),(0,1.6,1.2),3,(1.,.50,.20),.5); lamp('AREA',(0,-2.4,1.9),(0,1.2,1.2),.12,(.45,.62,1.),1.6)
+        s.P=[]; L=[('A',.95,1.,True,True,(-.46,1.62),16),('B',.60,1.24,False,True,(-.10,1.46),-6),('C',1.0,1.,False,False,(-1.02,2.02),28),('D',.93,1.,True,True,(.74,1.66),-20),('E',.70,1.18,True,True,(.38,1.48),-8),('F',1.01,1.,False,False,(1.26,2.05),-34),('G',.52,1.30,False,True,(-.80,1.36),12)]
+        for n,sc,hd,wr,dr,(x,y),a in L:
+            p=T.person(E.coll('Q'+n),n,sc,hd,wr,dr,not dr); g=p['rig']; g.location=(x,y,0); g.rotation_euler=(0,0,math.pi+math.radians(a)); p['n']=n; s.P.append(p)
+        by={p['n']:p for p in s.P}
+        for p in s.P: T.down(p,'Left'); T.down(p,'Right')
+        y,z=by['A']['y'],by['A']['z']; T.arm(by['A'],'Right',(-.34,y-.10,z-.36),(-.40,y+.14,z-.34),(-.75,-.25,-.45),.35)
+        y,z=by['D']['y'],by['D']['z']; T.arm(by['D'],'Left',(.34,y-.10,z-.30),(.40,y+.14,z-.30),(.75,-.25,-.45),.35)
+        k=E.N('haze'); k.n.remove(k.b); v=k.a('ShaderNodeVolumeScatter'); v.inputs['Density'].default_value=.036; v.inputs['Anisotropy'].default_value=.45; k.c(v.outputs[0],k.o.inputs['Volume']); T.box('hz',(5.6,8,2.4),(0,.9,1.25),k,c,bev=0)
+    def fr(s,cam,t,u):
+        from mathutils import Quaternion as Q
+        s.top.rotation_euler=(.03*math.sin(t*2.),.12*math.sin(t*1.8+.4),0); T.flicker(s.l,95,t)
+        for i,p in enumerate(s.P):
+            B=p['rig'].pose.bones; q=1+.018*math.sin(t*1.9+i); B[p['P']+'Spine2'].scale=(q,1,q); w_=t*(1.05+.13*i)+1.7*i
+            for n_,k_ in(('Spine1',.026),('Spine2',.020)): e_=B[p['P']+n_]; e_.rotation_mode='QUATERNION'; e_.rotation_quaternion=Q((0,0,1),k_*math.sin(w_))@Q((1,0,0),.016*math.sin(w_*.8+1))
+            h=B[p['P']+'Head']; h.rotation_mode='QUATERNION'; k=sm((t-.25-.09*i)/.9); h.rotation_quaternion=Q((0,1,0),(-.15,.1,-.3,.25,.2,.35,-.1)[i]*k)@Q((1,0,0),(-.16,-.34,-.10,-.14,-.26,-.10,-.36)[i]*k+.02*math.sin(w_)); p['settle']()
+        put(cam,lp((.14,-1.55,1.16),(.08,-1.05,1.24),sm(u)),lp((.10,2.,1.30),(.12,2.,1.40),sm(u)),27,.5*math.sin(t*.9)); dof(cam,3.2,4.)
 @shot('fort',ex=2.3,fog=(.0030,(.013,.021,.036)))
 class Fort(Sea):
     """the wall goes by overhead, the ship small under it"""
@@ -243,15 +269,17 @@ class Kin(Sea):
     """the families at the rail: a woman, a child under her hand, others beside them, the city going away"""
     az,el=100,13; v=3.2; Hs=.26; lpk=10.
     def extra(s):
-        dz=1.36; s.P=[]; L=[('A',.94,1.,True,True,(13.2,1.05),-8),('B',.60,1.24,False,True,(13.62,1.18),6),('C',1.0,1.,False,False,(12.45,1.30),14),('E',.52,1.30,True,True,(14.55,1.42),-20),('F',.92,1.,True,True,(14.95,1.36),-6)]
+        dz=1.36; s.P=[]; L=[('A',.94,1.,True,True,(13.2,1.05),-8),('B',.60,1.24,False,True,(13.62,1.18),6),('C',1.0,1.,False,False,(12.45,1.30),14),('E',.52,1.30,True,True,(14.22,1.42),-14),('F',.92,1.,True,True,(14.62,1.36),-6)]
         for n,sc,hd,wr,dr,(x,y),r in L:
-            p=T.person(E.coll('K'+n),n,sc,hd,wr,dr); g=p['rig']; g.parent=s.S; g.location=(x,y,dz+.02); g.rotation_euler=(0,0,math.pi+math.radians(r)); p['n']=n; s.P.append(p)
+            p=T.person(E.coll('K'+n),n,sc,hd,wr,dr,not dr); g=p['rig']; g.parent=s.S; g.location=(x,y,dz+.02); g.rotation_euler=(0,0,math.pi+math.radians(r)); p['n']=n; s.P.append(p)
         by={p['n']:p for p in s.P}
         for p in s.P: T.down(p,'Left'); T.down(p,'Right')
         y,z=by['A']['y'],by['A']['z']; T.arm(by['A'],'Left',(-.36,y-.16,z-.40),(-.50,y+.10,z-.42),(-.8,-.2,-.5),.4) if False else None
         # facing away: her right is camera right. the hand rests on the child's far shoulder
         T.arm(by['A'],'Right',(-.36,y-.10,z-.36),(-.40,y+.14,z-.34),(-.75,-.25,-.45),.35); y,z=by['F']['y'],by['F']['z']; T.arm(by['F'],'Left',(.34,y-.10,z-.40),(.40,y+.14,z-.36),(.75,-.25,-.45),.35)
-        l=lamp('AREA',(12.,-2.6,4.2),(13.6,1.2,2.4),7,(1.,.56,.24),.5,'WK'); l.parent=s.S; Wharf.extra(s); E.box('fillb',(26,2,13.2),(38,112,6.6),E.flat('city2',(.010,.012,.016),.9),s.c,bev=0)
+        l=lamp('AREA',(11.2,.2,3.9),(13.6,1.2,2.6),8,(1.,.56,.24),.35,'WK'); l.parent=s.S; l=lamp('AREA',(16.2,4.6,5.2),(13.6,1.2,2.6),190,(.58,.76,1.),1.2,'RK'); l.parent=s.S; Wharf.extra(s)
+        for o in [o for o in bpy.data.objects if o.name.split('.')[0] in('b','rf','lw','sp')]: o.scale.z*=.42; o.location.z*=.42
+        for o in [o for o in bpy.data.objects if o.name.startswith('cannon_01_') and o.parent and o.parent.name.startswith('GUN') and o.parent.name in('GUN0','GUN1','GUN2')]: bpy.data.objects.remove(o)   # they stood where the families stand
         for o in [o for o in bpy.data.objects if o.name.startswith(('pl','rp'))]: bpy.data.objects.remove(o)
     def ship(s,t): return (-8+s.v*t,0)
     def cam(s,cam,t,u,x,y):
@@ -263,7 +291,7 @@ class Kin(Sea):
                 o=next((o for o in bpy.data.objects if o.name.startswith(p['n']+'_skirt')),None); p['sk']=(o,np.array([v.co for v in o.data.vertices])) if o else None
             if p['sk']:
                 o,v0=p['sk']; q_=np.clip((.98-v0[:,2])/.95,0,1)[:,None]**1.5; an=np.arctan2(v0[:,1],v0[:,0]); d_=np.stack([.050*np.sin(t*2.3+i+an*1.)+.018*np.sin(t*4.7+an*3),.030*np.sin(t*2.0+an*2+i),0*an],1); o.data.vertices.foreach_set('co',(v0+q_*(d_+np.array([-.045,0,0]))).astype(np.float32).ravel()); o.data.update()
-        M=Matrix.Translation(s.S.location)@s.S.rotation_euler.to_matrix().to_4x4(); put(cam,M@Vector((13.3+.35*u,-3.4,2.75)),M@Vector((13.65+.12*u,1.4,2.55)),34)
+        M=Matrix.Translation(s.S.location)@s.S.rotation_euler.to_matrix().to_4x4(); put(cam,M@Vector((13.15+.35*u,-2.9,2.05)),M@Vector((13.40+.12*u,1.4,2.62)),31)
 @shot('dome',ex=-.18,fog=(.0022,(.36,.22,.13)))
 class Dome:
     """Washington: the dome, low sun, he goes there five times"""

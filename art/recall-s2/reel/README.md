@@ -37,3 +37,8 @@ Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v3.mp4` (
 
 v3 left part of the glowing rim on the clean plate (the clip ellipse was upright and missed the pot's tilt), so a faint second rim trailed the swing. `potrig.py` now clips with an ellipse fitted to each pot's own tilt (fitted to the core on IV and VII, where bark sticks to the pot), trims the pot's outline by 3 px so the baked bark shadow stays behind, and inpaints a wider hole. The sprite is resampled bicubic. FALL's bark chips are warm and motion-streaked instead of hard black ovals.
 Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v4.mp4` (64.05 s, CRF 18, 99.4 MB, -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255). v3 replaced.
+
+## v6 (Dec 30): real motion on five slides
+
+Five free Wan 2.2 clips (prompts in `CLIP_PROMPTS.md`, takes on release `free-recall-s2-motion`) play inside the plates through `clipplate.py`: the take is laid over the full-resolution plate only where it moves. Used: IV take 1, V take 1 (frames 6 to 12 only, run down, up and down again on "He fell. He climbed. He fell again."; later frames lose the pot), VII take 1, VIII take 2 (frames 26 to 38 bridged: a stray flame), IX take 1 (first 44 frames, slowed: later it reads as a campfire). Name cards moved below the line, off the pot. Audio is v5's, untouched. Put the takes in `clips_in/`.
+Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v6.mp4` (60.27 s, 93 MB, -14.4 LUFS, -2.9 dBTP, loop seam 1.4/255). Not yet scored by Gemini.

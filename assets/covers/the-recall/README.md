@@ -29,6 +29,12 @@ Raw: `RECALL_S1_cover_chatgpt_v5_raw.png` (941x1672). Final: `assets/covers/RECA
 
 Dec 8 fix: the V5 cover gave Anansi a lidded pot for a head. The lid and knob were removed in code (the eyed head, all eight legs, the thread and the calabash below are the original pixels; the gap is filled from the surrounding dark background). Final updated in place; the raw V5 is kept as it was.
 
+## Season 2
+
+Metaphor: "What are you still holding alone?" Anansi cages the cracking pot of wisdom with his legs while its light escapes.
+Grades: V1 8.8 (six eyes), V2 9.5 (eight legs, eight eyes, counted at full size).
+Raw: `RECALL_S2_cover_chatgpt_v2_raw.png` (940x1673). Final: `assets/covers/RECALL_S2_cover_vertical.jpg` (1080x1920, official emblem composited at 132 px, centred at y 1645).
+
 ## Season 3
 
 Metaphor: "Who caught you when you fell?" Anansi falls from a snapped gold thread toward a woven gold net held by his six sons (three per side, each with his own abdomen from the S3 sons lock, the blade-legged son bottom left), a low warm moon behind the net. References attached: the S1 Anansi lock, the S3 sons lock and the S1 cover.

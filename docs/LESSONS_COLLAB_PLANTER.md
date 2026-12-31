@@ -8,3 +8,7 @@
 6. **Fading captions in early overlaps the one before.** Leave a full frame between them.
 7. **Check the reviewer.** Gemini counted 13 coins; there are 16.
 8. **Do not chase a single score.** Three visible fixes went in and the solo score fell from 8.2 to 7.8; side by side it was a tie. Compare cuts both ways round (rule 45), then look at the frames.
+9. **List what overlaps the people, do not just look.** A woman and child stood inside a cannon for four rounds and no reviewer saw it, because the shot was dark. Print the bounding boxes round every figure before a render.
+10. **A dark shot is not a mysterious one.** Put the light behind people and let them read as silhouettes; dark on dark is mud.
+11. **When a reviewer picks the second clip both times, it has told you nothing.** Ask the other reviewer.
+12. **Distance is roll-off and echo, not distortion.** The first fort voice sounded like a radio.

@@ -1,7 +1,7 @@
 {
   "reelId": "NDCH_036_THE_MAN_WHO_STOLE_HIMSELF",
   "video": "/home/claude/pl/final.mp4",
-  "sha256": "d54988bcd8059814fde0dadd68ed48c41c171982a3f810f127c81640cc511791",
+  "sha256": "8d36431e3f36657ee527b7eee4339e57abb0813e74a640c862425fbdcbd871f6",
   "status": "pass",
   "results": [
     {
@@ -34,7 +34,7 @@
     {
       "check": "hold",
       "ok": true,
-      "detail": "59 compositions, longest 3.58 s before the last line (max 4.00 s)",
+      "detail": "58 compositions, longest 3.58 s before the last line (max 4.00 s)",
       "problems": []
     },
     {
@@ -44,5 +44,5 @@
       "problems": []
     }
   ],
-  "checkedAt": "2026-12-31T03:05:52.459Z"
+  "checkedAt": "2026-12-31T05:36:18.345Z"
 }

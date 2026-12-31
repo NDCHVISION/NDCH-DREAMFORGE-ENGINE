@@ -115,9 +115,9 @@ V=np.zeros(n1); FV=np.zeros((n1,2))
 for n,l in S.items():
     a=load(f"vo/{l['take']}.wav")[int(l['a']*SR):int(l['b']*SR)]; a=a/np.sqrt((a[abs(a)>.02*abs(a).max()]**2).mean())*.115; fa,fb=int(.012*SR),int(.09*SR); a[:fa]*=np.linspace(0,1,fa); a[-fb:]*=np.linspace(1,0,fb); i=int(l['t0']*SR)
     if n=='09b':      # the fort calls back: another man, lower, hailing across dark water from the wall, with the brick and the harbor answering
-        k=.915; b=np.interp(np.arange(0,len(a)-1,k),np.arange(len(a)),a); b=np.tanh(bp(b,260,3300)*13)/13*1.25+.30*bp(b,900,2600); b=np.pad(b,(0,int(1.6*SR)))
-        wide_=np.stack([fftconvolve(b,ir[:,c])[:len(b)] for c in(0,1)],1); wide_/=np.sqrt((wide_**2).max()); pk_=abs(b).max(); e=b[:,None]*np.array([.80,1.0])+wide_*pk_*.50
-        for d_,g_,p_ in((.115,.40,(1.,.45)),(.31,.24,(.4,1.)),(.62,.12,(1.,.7))): q_=int(d_*SR); e[q_:]+=bp(b,260,2000)[:len(b)-q_,None]*g_*np.array(p_)
+        k=.945; b=np.interp(np.arange(0,len(a)-1,k),np.arange(len(a)),a); b=.92*bp(b,140,4600)+.22*bp(b,700,2400); b=np.tanh(b*2.2)/2.2; b=np.pad(b,(0,int(1.6*SR)))
+        wide_=np.stack([fftconvolve(b,ir[:,c])[:len(b)] for c in(0,1)],1); wide_/=np.sqrt((wide_**2).max()); pk_=abs(b).max(); e=b[:,None]*np.array([.80,1.0])+wide_*pk_*.42
+        for d_,g_,p_ in((.115,.22,(1.,.45)),(.31,.15,(.4,1.)),(.62,.08,(1.,.7))): q_=int(d_*SR); e[q_:]+=bp(b,260,2000)[:len(b)-q_,None]*g_*np.array(p_)
         m_=min(len(e),n1-i); FV[i:i+m_]+=e[:m_]; continue
     V[i:i+len(a)]+=a
 V=bp(V,70); V=V+.35*(bp(V,70,150)); V=V+.30*bp(V,2600,5200); 
