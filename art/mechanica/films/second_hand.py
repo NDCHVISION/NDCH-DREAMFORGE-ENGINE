@@ -152,17 +152,31 @@ def build(K):
             b.curl(k,c,spread=sp); b.fk(); T=[b.tip(k,j) for j in(2,3,4,5)]; e=sum(abs(np.linalg.norm(T[j+1]-T[j])-b._fr()*2.02*gap) for j in range(3))
             if e<best[0]: best=(e,sp)
         b.curl(k,c,spread=best[1]); b.fk(); return best
+    def adduct(b,k,F,rr=1.):
+        """close the gaps: each finger swings in until it lies against the next one, and stays on the clay"""
+        n,_=b.palm(k); fr=b._fr()
+        def pts(j):
+            B=[BI[f'finger{j}-{q}.{k}'] for q in(1,2,3)]; e_=b.h[B[2]]+(b.h[B[2]]-b.h[B[1]])*.9; P=[b.j(f'finger{j}-2.{k}'),b.j(f'finger{j}-3.{k}'),b.pt(f'finger{j}-3.{k}',e_)]; return np.array([P[0]*(1-t)+P[1]*t for t in(.5,1.)]+[P[1]*(1-t)+P[2]*t for t in(.5,1.)])
+        def sd(A,B): return min(np.linalg.norm(a-(B[i]*(1-t)+B[i+1]*t)) for a in A[-2:] for i in range(3) for t in(0,.25,.5,.75,1.))
+        for j,o in((2,3),(4,3),(5,4)):
+            q=[BI[f'finger{j}-{u}.{k}'] for u in(1,2,3)]; R0=[b.R[i].copy() for i in q]; O=pts(o); ax=np.cross(b.h[q[1]]-b.h[q[0]],n); best=(9,None)
+            for a_ in range(-24,25,3):
+                for c_ in range(-24,25,4):
+                    for c2 in(-14,0,14):
+                        b.R[q[0]]=rot(n,radians(a_))@rot(ax,radians(c_))@R0[0]; b.R[q[1]]=rot(ax,radians(c2))@R0[1]; b.fk(); P=pts(j); r_=fr*(.86 if j==5 else 1); D_=[F(x_)-r_ for x_ in P[1:]]; e_=abs(sd(P,O)-fr*1.9)*1.0+sum(max(0,-x_)*2.5+max(0,x_-.001)*.8 for x_ in D_)+.00003*(abs(a_)+abs(c_)+abs(c2))
+                        if e_<best[0]: best=(e_,b.R[q[0]].copy(),b.R[q[1]].copy(),[round(x_*1000,1) for x_ in D_],round(sd(P,O)*1000,1))
+            b.R[q[0]],b.R[q[1]]=best[1],best[2]; b.fk(); print('finger',k,j,'off clay mm',best[3],'to next',best[4],'wants',round(fr*1900,1))
     def outer(b,k,x0,ang,hc,down,pole,fw=1.,yk='her',wr=.02,lift=.029):
         """the heel of the hand and four closed fingers along the outside of the wall"""
         a=radians(ang); n=np.array([cos(a),sin(a),0]); tg=np.array([-sin(a),cos(a),0])*fw; fg=nrm(tg-n*wr+np.array([0,0,-down])); R=float(Rz(hc)); hand=b.handrot(k,nrm(-n+np.array([0,0,-.06])),fg); F=sdf(x0); best=(9,None)
         for lf_ in np.arange(lift-.004,lift+.026,.003):
             w=np.array([x0,0,ZW+hc])+n*(R+lf_)-fg*.076; bs=spread0(b,k,((-8,-2,0),)*4); b.arm(k,w,pole,hand); b.grasp(k,F,pad=.0008,mx=(66,56,30),thumb=False,start=-26.); D_=[F(b.pt(f'finger{q}-3.{k}',b.h[BI[f'finger{q}-3.{k}']]*(1-z)+(b.h[BI[f'finger{q}-3.{k}']]*1.92-b.h[BI[f'finger{q}-2.{k}']]*.92)*z))-b._fr()*(.86 if q==5 else 1) for q in(2,3,4,5) for z in(0,.5,.9)]; e_=sum(max(0,-x-.001)*3+max(0,x-.003) for x in D_)
             if e_<best[0]: best=(e_,lf_,b.snap(),w)
-        b.load(best[2]); w=best[3]; print('grip error mm',round(best[0]*1000,1),'lift',round(best[1],3)); T=[b.tip(k,j) for j in(2,3,4,5)]; bt=(9e9,None); S_=b.snap()
+        b.load(best[2]); w=best[3]; adduct(b,k,F); print('grip error mm',round(best[0]*1000,1),'lift',round(best[1],3)); T=[b.tip(k,j) for j in(2,3,4,5)]; bt=(9e9,None); S_=b.snap()
         for x in range(-50,71,10):
             for y in range(-70,71,10):
                 for z in(-6,8,22,36):
-                    b.load(S_); b.curl_thumb(k,x,y,z); b.fk(); J_=[b.j(f'finger1-{q}.{k}') for q in(1,2,3)]; J_.append(b.pt(f'finger1-3.{k}',b.h[BI[f'finger1-3.{k}']]+(b.h[BI[f'finger1-3.{k}']]-b.h[BI[f'finger1-2.{k}']])*.9)); D_=[F(J_[u]*(1-v)+J_[u+1]*v)-b._fr()*1.12 for u in(1,2) for v in(.4,1.)]; t_=J_[3]; e_=sum((max(0,-q)*6+max(0,q-.002)) for q in D_)+.10*np.linalg.norm(t_-b.tip(k,2)-np.array([0,0,.030]))+.02*(abs(x)+abs(y)+abs(z))/1000
+                    b.load(S_); b.curl_thumb(k,x,y,z); b.fk(); J_=[b.j(f'finger1-{q}.{k}') for q in(1,2,3)]; J_.append(b.pt(f'finger1-3.{k}',b.h[BI[f'finger1-3.{k}']]+(b.h[BI[f'finger1-3.{k}']]-b.h[BI[f'finger1-2.{k}']])*.9)); D_=[F(J_[u]*(1-v)+J_[u+1]*v)-b._fr()*1.12 for u in(1,2) for v in(.4,1.)]; t_=J_[3]; e_=sum((max(0,-q)*6+max(0,q-.0005)*2) for q in D_)+.10*np.linalg.norm(t_-b.tip(k,2)-np.array([0,0,.030]))+.02*(abs(x)+abs(y)+abs(z))/1000
                     if e_<bt[0]: bt=(e_,(x,y,z),[round(q*1000,1) for q in D_])
         b.load(S_); b.curl_thumb(k,*bt[1]); b.fk(); print('thumb',k,bt)
         print('outer',k,'gaps mm',[round(1000*np.linalg.norm(T[j+1]-T[j]),1) for j in range(3)],'tip off wall mm',[round(1000*(sdf(x0)(t)),1) for t in T],'spread',bs[1]); return dict(k=k,w=w,hand=b.G[BI['wrist.'+k]].copy(),n=n,yk=yk,pole=pole)
@@ -170,7 +184,7 @@ def build(K):
         """finger pads against the inside, across from the hand outside"""
         a=radians(ang); n=np.array([cos(a),sin(a),0]); tgt=np.array([x0,0,ZW+h])+n*(float(Rz(h))-TW_-b._fr()*.95); f_=nrm(fdir); f_=nrm(f_-n*(f_@n)*.55); hand=b.handrot(k,nrm(n+np.array([0,0,.10])),f_); spread0(b,k,((14,22,10),(16,24,10),(22,34,16),(30,42,20))); w=tgt-f_*.15
         for _ in range(7): b.arm(k,w,pole,hand); w=w+tgt-(b.tip(k,2)+b.tip(k,3))/2
-        b.curl_thumb(k,-14,-14,30); b.fk(); print('inner',k,'miss mm',round(1000*np.linalg.norm((b.tip(k,2)+b.tip(k,3))/2-tgt),2),'reach left',round(np.linalg.norm(b.j('wrist.'+k)-w)*1000,1)); return dict(k=k,w=w,hand=b.G[BI['wrist.'+k]].copy(),n=n,yk=yk,pole=pole)
+        Fi=lambda p_:(lambda q_,h_:float(Rz(np.clip(h_,0,HP)))-TW_-hypot(q_[0],q_[1]))(np.array(p_)-[x0,0,ZW],p_[2]-ZW); adduct(b,k,Fi); b.curl_thumb(k,-14,-14,30); b.fk(); print('inner',k,'miss mm',round(1000*np.linalg.norm((b.tip(k,2)+b.tip(k,3))/2-tgt),2),'reach left',round(np.linalg.norm(b.j('wrist.'+k)-w)*1000,1)); return dict(k=k,w=w,hand=b.G[BI['wrist.'+k]].copy(),n=n,yk=yk,pole=pole)
     def lean_off(b,o,sg):
         """turn and tip his head until there is clear air between the two of them"""
         hs=[(q,b.R[BI[q]].copy()) for q in('neck01','neck02','head')]; O=[o.j(q) for q in('head','neck02','upperarm01.R' if sg>0 else 'upperarm01.L','neck01')]; best=(-9,None)
@@ -191,7 +205,7 @@ def build(K):
     A1=Actor(K,'woman',1.66,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.skin=wetskin('sk1','brown',abs(A1.b.h[BI['wrist.L']][0])); b=A1.b
     def her(b,lean=30): return seat(b,0,.575,0,lean,feet=fL)
     A1.garment('shirt',rust,ease=.026,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A1.collar(rust,h=.030,flare=.12,fall=.3); A1.garment('pants',den,ease=.030,leg=.94,top=.10); A1.belt(lea); A1.boots(lea,shaft=.5); A1.b.browlen=.7; A1.b.browfine=1; A1.body(sub=1); A1.coils(cb,N=24000,L=.030,r=.0022,line=-.022,wire=.00016,seed=2)
-    her(b,37); g1=outer(b,'R',0,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',0,AO+9,.112,(-.50,-.10,-.86),(.9,.4,.1)); PH_['two']=(b.snap(),[g1,g2])
+    her(b,37); g1=outer(b,'R',0,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',0,AO+9,.112,(-.66,-.30,-.70),(.9,.2,-.7)); PH_['two']=(b.snap(),[g1,g2])
     # the lip between a wet thumb and one finger, the other hand steadying the wall outside
     her(b,40); g2=cup(b,'L',0,radians(-4),.082,.10,(.9,.5,.1),fw=-1.); La=radians(196); Rl=float(Rz(HP))-TW_/2; LIPP=np.array([Rl*cos(La),Rl*sin(La),ZW+HP-.010]); b.pinch('R',LIPP,nrm((.80,.10,-.58)),nrm((.34,-.62,-.72)),pole=(-.9,.6,.1),curl=((44,40,16),(56,52,26),(62,58,34),(66,62,36)),gap=TW_+.0165); print('lip pinch miss mm',round(b.miss*1000,2)); PH_['lip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),n=np.array([cos(La),sin(La),0]),ang=La,h=HP*.97,pole=(-.9,.6,.1),R=b.R.copy()),g2])
     her(b,38); g2=cup(b,'L',0,radians(8),.070,.18,(.9,.5,.1),fw=-1.); b.pinch('R',np.array([-.285,.028,ZW+.016]),nrm((.55,-.10,-.80)),nrm((.10,-.42,-.90)),pole=(-.9,.6,.2),curl=((30,30,12),(50,48,24),(60,56,30),(64,60,34)),gap=.030); PH_['dip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),pole=(-.9,.6,.2),R=b.R.copy()),g2])
@@ -206,7 +220,7 @@ def build(K):
     pass
     # and the next one, who is having the same day she was
     A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
-    f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.112,(-.50,-.10,-.86),(.9,.4,.1)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b; him(b,X2+.60,-74,38); g=outer(b,'L',X2,180-AT,HT_,.02,(.5,-.8,.2),fw=-1.,yk='his'); A3.b.load(PH_['two2'][0]); gL=onwrist(b,'R',A3.b,'L',(.3,.9,.4)); lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,gL]); b=A3.b
+    f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.112,(-.66,-.30,-.70),(.9,.2,-.7)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b; him(b,X2+.60,-74,38); g=outer(b,'L',X2,180-AT,HT_,.02,(.5,-.8,.2),fw=-1.,yk='his'); A3.b.load(PH_['two2'][0]); gL=onwrist(b,'R',A3.b,'L',(.3,.9,.4)); lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,gL]); b=A3.b
     # ---- north light through a high window, a work lamp low on the right
     K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.95,.75,1.15),(.05,.05,.60),.20,34,(1.,.66,.36)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
 def ride(b,g,f,x0=0.,amp=1.,out=0.,up=0.):
@@ -231,11 +245,11 @@ def pose(K,f):
             w=q['w']+q['n']*(.085+.0015*sin(f*2.1)*(1-sh)); hd=u.G[Fg.BI['wrist.R']].copy(); u.arm('R',w0*(1-e)+w*e,q['pole'],hd); c=.15+.85*sh; u.curl('R',tuple((18+58*c,20+66*c,12+34*c) for _ in range(4)),thumb=(8+24*c,-8,8+26*c)); u.fk()
     elif f<184:   # both of them; then only her, with a pot that is still going
         S,g=PH_['two']; h.load(S); ride(h,g,f); h.fw=dict(browDown=.3,browInnerUp=.2)
-        S,g=PH_['old']; T,_=PH_['off']; e=ss(116,156,f); u=A2.b; lf=sm(104,117,f); u.load(S); ride(u,g,f)
+        S,g=PH_['old']; T,_=PH_['off']; e=ss(116,156,f); u=A2.b; lf=sm(103,121,f); u.load(S); ride(u,g,f)
         if lf>0:
             blendto(u,S,T,e); c=ss(106,124,f)
             for q in g:
-                k_=q['k']; w0=q['w']+q['n']*(his_y(f) if q['yk']=='his' else her_y(f))*(1-lf)+(q['n']*.034*lf if k_=='R' else np.array([-.012,.0,.052])*lf); w1=u.j('wrist.'+k_).copy(); hd=slerpm(q['hand'],u.G[Fg.BI['wrist.'+k_]].copy(),e); u.arm(k_,w0*(1-e)+w1*e+np.array([0,0,.06*sin(pi*e)]),q['pole'],hd)
+                k_=q['k']; w0=q['w']+q['n']*(his_y(f) if q['yk']=='his' else her_y(f))*(1-lf)+((q['n']*.046+np.array([-.066,-.012,.026]))*lf if k_=='R' else np.array([-.030,.0,.088])*lf); w1=u.j('wrist.'+k_).copy(); hd=slerpm(q['hand'],u.G[Fg.BI['wrist.'+k_]].copy(),e); u.arm(k_,w0*(1-e)+w1*e+np.array([0,0,.06*sin(pi*e)]),q['pole'],hd)
     elif s=='foot': S,g=PH_['two']; h.load(S); brake(h,f); ride(h,g,f)
     elif s=='wet':
         S,g=PH_['dip']; h.load(S); brake(h,f); d=sm(324,344,f)*(1-sm(355,374,f)); q=dict(g[0]); lift=np.array([.035*(1-d),-.01*(1-d),.085*(1-d)]); h.arm('R',q['w']+lift,q['pole'],q['hand']); ride(h,g[1:],f,amp=.9,out=.004); global TH_; TH_=h.tip('R',1).copy()-np.array([0,0,.006])
