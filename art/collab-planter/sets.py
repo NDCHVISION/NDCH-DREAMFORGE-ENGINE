@@ -253,7 +253,7 @@ def sentry(c,loc,face,light=60):
         hd=b[P+'RightHandMiddle1']; p=rig.matrix_world@((hd.head+hd.tail)/2); lt.scale=(1.25,)*3; sw=.32*math.sin(up*pi*1.0)+.10*math.sin(t*4.2)*(.4+up); R=Matrix.Rotation(.10*math.sin(t*2.6)+sw*.5,4,'X')@Matrix.Rotation(sw,4,'Y')@Matrix.Rotation(.05*math.sin(t*2.1),4,'Y'); lt.matrix_world=Matrix.Translation(p+Vector((0,0,-.012)))@R@Matrix.Translation((0,0,-.287*1.25))@Matrix.Scale(1.25,4); l.data.energy=light*(1+.07*math.sin(t*9.1)+.05*math.sin(t*15.7))
     return f
 # ---------------------------------------------------------------- more people, always as shapes against the light
-def person(c,tag,scale=.95,head=1.,wrap=True,dress=True):
+def person(c,tag,scale=.95,head=1.,wrap=True,dress=True,cap=False):
     """a standing figure from the same base body: long skirt and headwrap, or a coat and bare head. Returns (rig, pose fn helpers)"""
     import keeper as KP
     before=set(bpy.data.objects); r=KP.make(c); rig=r['rig']; P=KP.P; new=[o for o in bpy.data.objects if o not in before]
@@ -280,6 +280,8 @@ def person(c,tag,scale=.95,head=1.,wrap=True,dress=True):
         a=E.lathe(tag+'w1',[(.092,-.062),(.108,-.03),(.116,.015),(.110,.060),(.080,.098),(.035,.112),(.0,.114)],48,w,c); a.scale=(.86,1.08,1); a.parent=e
         for k_,(x,y,z,s) in enumerate(((0,.112,.0,.036),(.030,.120,-.028,.026),(-.030,.122,-.034,.026))): bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=s,location=(x,y,z)); q=bpy.context.object; q.data.materials.append(w.m); q.parent=e; q.scale=(1,.8,1.25)
         ex.append((e,H.bone.matrix_local.inverted()@Matrix.Translation((0,cy,top-.092))))
+    if cap:      # a sailor's soft wool cap
+        w=tex(tag+'cp','rough_linen',.18,tint=(.10,.11,.14,1),val=.5,nstr=1.8); e=empty(tag+'CP',c); a=E.lathe(tag+'c1',[(.094,-.020),(.104,-.012),(.107,.012),(.103,.022),(.112,.050),(.104,.088),(.068,.116),(.0,.124)],48,w,c); a.scale=(.90,1.10,1); a.parent=e; ex.append((e,H.bone.matrix_local.inverted()@Matrix.Translation((0,cy,top-.088))@Matrix.Rotation(-.16,4,'X')))
     rig.scale=(scale,)*3; b=rig.pose.bones[P+'Head']; b.scale=(head,)*3
     def settle():
         vl.update()

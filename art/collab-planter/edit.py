@@ -164,6 +164,8 @@ def frame(f,capt=True):
     x=vhs(x,d,f).astype(np.float32); boxed=SL+.05<t<AR
     # loop: the hat in the sun gives way to the hat in the dark
     e=NF-f
+    if e<=22:      # the light leaves the wall and stays on the hat, so the loop closes dark on dark
+        a=SM((22-e)/15); yy,xx=np.ogrid[0:H,0:W]; m=np.clip((1.42-np.sqrt(((xx-540)/330.)**2+((yy-915)/318.)**2))/.42,0,1)[...,None].astype(np.float32); m=m*m*(3-2*m); x=x*(1-a*(1-m)*np.array([.90,.87,.80],np.float32))*(1-.16*a*m)
     if e<=6: q=zoom(PT.get('h1',-e),Z0,.62).astype(np.float32); a=SM(1-e/7); x=x*(1-a)+q*a
     if t<at('h2')-.02 or e<=6:
         a=1. if e>6 else SM(1-e/7); a*=1 if e<=6 else SM((at('h2')-.02-t)/.18); comp(x,*LN,0,a); comp(x,*LH,0,a)
