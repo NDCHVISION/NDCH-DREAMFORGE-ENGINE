@@ -35,10 +35,10 @@ Rebuild: put the mpeg (as `saga.mpeg`) and music take (as `t2.wav`) beside the s
 
 ## Version B: the Los Angeles family (v3, Dec 30, 2026)
 
-Status: owner approved the release Dec 30, 2026. Not posted. **Hold until the owner decides on the rights point below.** The MP4 is kept out of this public repo for the same reason.
+Status: owner approved the release Dec 30, 2026. Not posted. Hold lifted: after reading the rights point below, the owner chose on Dec 30, 2026 to run it. Planned for Tuesday, Jan 5, 2027, 7 PM CT. Take it down if the family or the archive objects. The MP4 stays out of this public repo.
 
 - **Footage:** Home Movie 003791, Los Angeles, 1958 to 1960, Prelinger Archives: https://archive.org/details/201047_Home_Movie_003791
-- **Rights:** the page lists no license. The Internet Archive says Prelinger films are reusable under the license shown on each film's page, "if any" (https://help.archive.org/help/prelinger-archive/). This is not confirmed as cleared. Version A's film is marked public domain.
+- **Rights:** the page lists no license. The Internet Archive says Prelinger films are reusable under the license shown on each film's page, "if any" (https://help.archive.org/help/prelinger-archive/). Prelinger's own 2002 FAQ says no permission or payment is needed to reuse what is on the Internet Archive (https://www.panix.com/~footage/lcfaq.html), but it predates this 2024 upload and does not address commercial use. This is not confirmed as cleared. Version A's film is marked public domain.
 - **People:** a private family. A boy's face is clear in the opening and closing shots, and two more children are seen from behind.
 - **Words:** identical to version A, so the Astra 6.3 approval of those lines carries over. Astra has not seen this cut.
 - **v3:** v2 with the new second line. Picture edit and sound unchanged. Not re-scored by Gemini.
