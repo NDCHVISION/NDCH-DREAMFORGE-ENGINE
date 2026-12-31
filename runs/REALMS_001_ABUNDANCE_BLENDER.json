@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2026-12-30T05:40:00.000Z",
+  "updated": "2026-12-31T06:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -84,6 +84,14 @@
     {
       "fact": "Gemini movement review round 3: 4.5. The lantern touches the stair treads (15 of 60 sampled frames), missed by our checks",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-3.md"
+    },
+    {
+      "fact": "Movement fix pass 4 (owner approved Dec 30, 11:01 PM CT): arms in body 0 frames, lantern on steps 0, rope on coat 0, grips within 0.7 mm on the saved poses",
+      "proof": "armcheck.py; preview REALMS_001_II_ABUNDANCE_movement_round_4_preview.mp4 sent to the owner"
+    },
+    {
+      "fact": "Owner watched the round 4 movement preview and said \"better\" (Dec 31, 12:08 AM CT). Not yet a go to render in the real set",
+      "proof": "chat with the owner, Dec 31, 2026"
     }
   ],
   "rejected": [
@@ -117,14 +125,15 @@
     }
   ],
   "next": [
-    "Owner decides after three rounds: one more fix pass, or render as is (the lantern must be fixed either way)",
+    "Owner judges the round 4 preview, Gemini as a second opinion in a fresh chat; then the real-set render",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)",
     "Gemini on the door shot is still owed"
   ],
   "unverified": [
-    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
+    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)",
+    "Gemini has not scored movement round 4: the app errored twice in fresh chats on Dec 31, so the owner has the file and the prompt"
   ],
   "actions": []
 }

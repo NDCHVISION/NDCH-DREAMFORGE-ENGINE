@@ -60,6 +60,8 @@ preview, and each render's PR says how they were met.
 | M24 | **Show the acting in plain light before the long render.** `mprev.py` gives every beat in about an hour; the full set takes five or more. Run the pass-through check (`rope_stair_check.py`) on it first. |
 | M25 | **A movement preview needs a still camera and marked ground.** If the camera travels with him over a blank floor, true steps read as a treadmill and a moving rope reads as a pole. Stones, posts, bands on the rope; let him cross the frame. Cost 001 II a review round. |
 | M26 | **A long coat needs a back vent.** Without one the trailing shin lifts the whole back like a cape. The leg goes out through the vent and the wool hangs. |
+| M27 | **Test his arms against his own body, and what he carries against the set.** Run `armcheck.py BEAT` on every beat; it must print 0 frames. The owner saw the arm fold into the ribs on the stair; the test then found it on the rope in 38 of 52 frames, and the lantern in the steps. When a prop changes hands, every check runs again. |
+| M28 | **Measure the grip on the saved poses, never on the solver's own word.** Arm bones kept a small stretch from frame to frame, so the saved hand was up to 6 cm off the rope while the solver reported 0. Bone scale is reset on every frame and `armcheck.py` reads the saved file. |
 
 ## L. Look
 
