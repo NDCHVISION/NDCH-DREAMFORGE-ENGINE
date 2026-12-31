@@ -1,11 +1,10 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "024-frames-hands",
+  "note": "FRAMES (024 II) cut 11, last line. Owner said yes Dec 30, 2026. Wording: Astra 6.3, Dec 30, 9.5. Style matches the original read.",
+  "style": 0.05,
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    { "name": "a_cant_copy_your_hands", "text": "They can't copy your hands." },
+    { "name": "b_take_them_off_hands", "text": "Take them off. They can't copy your hands." },
+    { "name": "c_take_them_off_hands_firm", "text": "Take them off. They can't copy... your hands." }
   ]
 }
