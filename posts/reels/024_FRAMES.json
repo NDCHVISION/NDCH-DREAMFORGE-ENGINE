@@ -1,42 +1,51 @@
 {
-  "posting": "024",
-  "title": "FRAMES",
-  "engine_id": "NDCH_030_FRAMES",
-  "emoji": "👓",
-  "status": "posted",
-  "schedule": {
-    "youtube": "2026-10-30T11:00:00-05:00"
+ "posting": "024",
+ "edition": "II",
+ "title": "FRAMES",
+ "engine_id": "NDCH_030_FRAMES",
+ "emoji": "👓",
+ "status": "scheduled",
+ "schedule": {
+  "youtube": "2027-01-14T11:00:00-06:00",
+  "instagram": "2027-01-14T13:00:00-06:00",
+  "x": "2027-01-14T13:00:00-06:00",
+  "tiktok": "2027-01-14T15:30:00-06:00",
+  "facebook": "2027-01-23T11:00:00-06:00"
+ },
+ "cover": {
+  "vertical": "assets/covers/re-release/024_II_FRAMES_vertical_R.png"
+ },
+ "location": {
+  "name": "Sagrada Família",
+  "why": "Copied, photographed and imitated for over a century, and still being built. The builder keeps building."
+ },
+ "platforms": {
+  "youtube": {
+   "title": "024 II | FRAMES 👓 #philosophy #motivation",
+   "description": "They can copy the frames. They can't copy your hands.\n\nThe color. The weight. The exact angle.\n\nAnd you start watching them do it. Long enough to forget what you were looking at.\n\nTake them off.\n\nFRAMES · 024 II · NDCH Dreamforge\n\n#NDCH #NVSSeries #Originality #SelfMastery #Discipline #Craft",
+   "pinned_comment": "What can you do today that took years to learn?"
   },
-  "cover": {
-    "vertical": "assets/covers/024_FRAMES_vertical.png",
-    "horizontal": "assets/covers/024_FRAMES_horizontal.png"
+  "instagram": {
+   "caption": "They can copy the frames.\n\nThe color. The weight. The exact angle.\n\nAnd you start watching them do it. Long enough to forget what you were looking at.\n\nTake them off.\n\nThey can't copy your hands. 💪\n\nFRAMES · 024 II · NDCH Dreamforge\n\n#NDCH #Originality #SelfMastery #Discipline #Craft",
+   "first_comment": "What can you do today that took years to learn?"
   },
-  "location": {
-    "name": "Sagrada Família",
-    "why": "Copied, photographed and imitated for over a century, and still being built. The builder keeps building."
+  "tiktok": {
+   "caption": "024 II| FRAMES\n\nThey can copy the frames. They can't copy your hands. 💪\n\n#NDCH #Originality #SelfMastery #Discipline #Craft",
+   "first_comment": "What can you do today that took years to learn?"
   },
-  "platforms": {
-    "youtube": {
-      "title": "024 | FRAMES 👓 #philosophy #motivation",
-      "description": "If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.\n\nThey can copy the frames.\n\nThe color. The weight. The exact angle.\n\nWatch them long enough and you forget what you were looking at.\n\nThe lenses were always clear.\n\n—\nFRAMES · 024 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Attention #Originality #SelfMastery #Frames",
-      "pinned_comment": "What's the lens in your work that no one can copy?"
-    },
-    "instagram": {
-      "caption": "If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.\n\nThey can copy the frames.\n\nThe color. The weight. The exact angle.\n\nWatch them long enough and you forget what you were looking at.\n\nThe lenses were always clear.\n\n—\nFRAMES · 024 · NDCH Dreamforge\n\n#NDCH #Attention #Originality #SelfMastery #Frames",
-      "first_comment": "What's the lens in your work that no one can copy?"
-    },
-    "tiktok": {
-      "caption": "024| FRAMES\n\nIf they're copying your blueprint, you're watching the wrong thing.",
-      "first_comment": "What's the lens in your work that no one can copy?"
-    },
-    "facebook": {
-      "title": "FRAMES · NDCH 024",
-      "description": "If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.\n\nThey can copy the frames. The color. The weight. The exact angle.\n\nWatch them long enough and you forget what you were looking at.\n\nThe lenses were always clear.\n\n#NDCH #Originality #Attention",
-      "first_comment": "What's the lens in your work that no one can copy?"
-    },
-    "linkedin": {
-      "title": "024 | FRAMES",
-      "post": "024 | FRAMES\n\nIf they're copying your blueprint, you're watching the wrong thing.\n\nThey can copy the frames, the color, the exact angle. Watch them long enough and you forget what you were building. Take your eyes off the copies and keep going.\n\n#NDCH #Originality #Entrepreneurship"
-    }
+  "facebook": {
+   "title": "FRAMES · NDCH 024 II",
+   "description": "They can copy the frames.\n\nThe color. The weight. The exact angle.\n\nAnd you start watching them do it. Long enough to forget what you were looking at.\n\nTake them off.\n\nThey can't copy your hands. 💪\n\n#NDCH #Originality #Discipline",
+   "first_comment": "What can you do today that took years to learn?"
+  },
+  "linkedin": {
+   "title": "024 | FRAMES",
+   "post": "024 | FRAMES\n\nIf they're copying your blueprint, you're watching the wrong thing.\n\nThey can copy the frames, the color, the exact angle. Watch them long enough and you forget what you were building. Take your eyes off the copies and keep going.\n\n#NDCH #Originality #Entrepreneurship"
+  },
+  "x": {
+   "text": "They can copy the frames. The color. The weight. The exact angle.\n\nThey can't copy your hands. 💪\n\n#Originality #Discipline",
+   "first_reply": "What can you do today that took years to learn?"
   }
+ },
+ "note": "BOOKED Dec 30, 2026 (owner's yes, 9:38 PM CT): YouTube Thu Jan 14, 11:00 AM CT https://youtube.com/shorts/mszVuZTAYlA ; X @ndch_vision Thu Jan 14, 1:00 PM CT; Facebook Sat Jan 23, 11:00 AM CT, seen in the page's scheduled list. Instagram Thu Jan 14, 1:00 PM CT, seen in the scheduled list, with the grid-safe cover assets/covers/re-release/024_II_FRAMES_vertical_R_grid.png. NOT BOOKED: TikTok (Chrome is signed in to another account); its date below is the approved slot, not a booking. 024 II, the re-release. POST THIS FILE: art/frames/third-version/render/024_II_FRAMES_ndch_reel_v11.mp4. Owner's yes on the video, cover and these dates: Dec 30, 2026, 9:38 PM CT. The first cut went live on YouTube Oct 30, 2026 and stays up; its copy is in git history before this change. LinkedIn is not part of this release. Astra 6.3, Dec 30, 2026: YouTube description 9.3, Instagram 9.5, TikTok 9.3, Facebook 9.4, X 9.4, first comment 9.5 (its replacement; ours scored 8.1). It marked the title down for the glasses emoji; kept, because every NDCH title carries one. X shows no number: its first FRAMES post, but the video's own title reads 024 II."
 }

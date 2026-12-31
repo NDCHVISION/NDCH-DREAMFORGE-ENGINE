@@ -176,8 +176,12 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
 | Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
+| Thu, Jan 14, 11:00 AM CT | YouTube | 024 · FRAMES | scheduled |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
 | Thu, Jan 14, 11:00 AM CT | X | 033 · HEARTWOOD | scheduled |
+| Thu, Jan 14, 1:00 PM CT | Instagram | 024 · FRAMES | scheduled |
+| Thu, Jan 14, 1:00 PM CT | X | 024 · FRAMES | scheduled |
+| Thu, Jan 14, 3:30 PM CT | TikTok | 024 · FRAMES | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
@@ -206,6 +210,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 22, 11:00 AM CT | TikTok | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Jan 22, 11:00 AM CT | Facebook | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Jan 22, 11:00 AM CT | X | ARTIFACT 019 · FIRST ONE | draft |
+| Sat, Jan 23, 11:00 AM CT | Facebook | 024 · FRAMES | scheduled |
 | Mon, Jan 25, 7:00 AM CT | YouTube | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | Instagram | ARTIFACT 025 · HAUL THE SUN | draft |
 | Mon, Jan 25, 7:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
@@ -309,7 +314,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 021 | [FAITH](#021--faith) | posted |  | Eiffel Tower |
 | 022 | [THE STATUE](#022--the-statue) | posted |  | Galleria dell'Accademia, Florence |
 | 023 | [AXIOM](#023--axiom) | posted | Tue, Oct 27, 11:00 AM CT | Leaning Tower of Pisa |
-| 024 | [FRAMES](#024--frames) | posted | Fri, Oct 30, 11:00 AM CT | Sagrada Família |
+| 024 | [FRAMES](#024--frames) | scheduled | Thu, Jan 14, 11:00 AM CT | Sagrada Família |
 | 025 | [PARALLAX](#025--parallax) | posted | Tue, Nov 3, 11:00 AM CT | Petra |
 | 026 | [INVENTORY](#026--inventory) | posted | Fri, Nov 6, 11:00 AM CT | Pantheon, Rome |
 | 027 | [BEARING](#027--bearing) | scheduled | Tue, Nov 10, 11:00 AM CT | Royal Observatory Greenwich |
@@ -730,11 +735,13 @@ A vast dark circular hall with curved stone galleries. A plumb bob hangs on a ta
 
 ## 024 · FRAMES
 
-Status: posted · Engine: NDCH_030_FRAMES · YouTube: Fri, Oct 30, 11:00 AM CT
+Status: scheduled · Engine: NDCH_030_FRAMES · YouTube: Thu, Jan 14, 11:00 AM CT · Instagram: Thu, Jan 14, 1:00 PM CT · X: Thu, Jan 14, 1:00 PM CT · TikTok: Thu, Jan 14, 3:30 PM CT · Facebook: Sat, Jan 23, 11:00 AM CT
+
+Note: BOOKED Dec 30, 2026 (owner's yes, 9:38 PM CT): YouTube Thu Jan 14, 11:00 AM CT https://youtube.com/shorts/mszVuZTAYlA ; X @ndch_vision Thu Jan 14, 1:00 PM CT; Facebook Sat Jan 23, 11:00 AM CT, seen in the page's scheduled list. Instagram Thu Jan 14, 1:00 PM CT, seen in the scheduled list, with the grid-safe cover assets/covers/re-release/024_II_FRAMES_vertical_R_grid.png. NOT BOOKED: TikTok (Chrome is signed in to another account); its date below is the approved slot, not a booking. 024 II, the re-release. POST THIS FILE: art/frames/third-version/render/024_II_FRAMES_ndch_reel_v11.mp4. Owner's yes on the video, cover and these dates: Dec 30, 2026, 9:38 PM CT. The first cut went live on YouTube Oct 30, 2026 and stays up; its copy is in git history before this change. LinkedIn is not part of this release. Astra 6.3, Dec 30, 2026: YouTube description 9.3, Instagram 9.5, TikTok 9.3, Facebook 9.4, X 9.4, first comment 9.5 (its replacement; ours scored 8.1). It marked the title down for the glasses emoji; kept, because every NDCH title carries one. X shows no number: its first FRAMES post, but the video's own title reads 024 II.
 
 On Instagram: reel 2026-10-30 (https://www.instagram.com/ndchvision/reel/DfI40ilt6Io/) · symbol 2026-10-29 (https://www.instagram.com/ndchvision/p/DfGbE71lCTz/)
 
-Covers: `assets/covers/024_FRAMES_vertical.png`, `assets/covers/024_FRAMES_horizontal.png`
+Covers: `assets/covers/re-release/024_II_FRAMES_vertical_R.png`
 
 Location tag: `Sagrada Família` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -745,32 +752,29 @@ Why: Copied, photographed and imitated for over a century, and still being built
 **Title**
 
 ```text
-024 | FRAMES 👓 #philosophy #motivation
+024 II | FRAMES 👓 #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
-
-They can copy the frames.
+They can copy the frames. They can't copy your hands.
 
 The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-—
-FRAMES · 024 · NDCH Dreamforge
+FRAMES · 024 II · NDCH Dreamforge
 
-#NDCH #NVSSeries #Attention #Originality #SelfMastery #Frames
+#NDCH #NVSSeries #Originality #SelfMastery #Discipline #Craft
 ```
 
 **Pinned comment**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### Instagram
@@ -778,26 +782,25 @@ What's the lens in your work that no one can copy?
 **Caption**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
-
 They can copy the frames.
 
 The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-—
-FRAMES · 024 · NDCH Dreamforge
+They can't copy your hands. 💪
 
-#NDCH #Attention #Originality #SelfMastery #Frames
+FRAMES · 024 II · NDCH Dreamforge
+
+#NDCH #Originality #SelfMastery #Discipline #Craft
 ```
 
 **First comment (pin it)**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### TikTok
@@ -805,15 +808,17 @@ What's the lens in your work that no one can copy?
 **Caption**
 
 ```text
-024| FRAMES
+024 II| FRAMES
 
-If they're copying your blueprint, you're watching the wrong thing.
+They can copy the frames. They can't copy your hands. 💪
+
+#NDCH #Originality #SelfMastery #Discipline #Craft
 ```
 
 **First comment (pin it)**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### Facebook
@@ -821,27 +826,29 @@ What's the lens in your work that no one can copy?
 **Title**
 
 ```text
-FRAMES · NDCH 024
+FRAMES · NDCH 024 II
 ```
 
 **Description**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
+They can copy the frames.
 
-They can copy the frames. The color. The weight. The exact angle.
+The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-#NDCH #Originality #Attention
+They can't copy your hands. 💪
+
+#NDCH #Originality #Discipline
 ```
 
 **First comment**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### LinkedIn
@@ -862,6 +869,24 @@ If they're copying your blueprint, you're watching the wrong thing.
 They can copy the frames, the color, the exact angle. Watch them long enough and you forget what you were building. Take your eyes off the copies and keep going.
 
 #NDCH #Originality #Entrepreneurship
+```
+
+### X
+
+**Post text**
+
+```text
+They can copy the frames. The color. The weight. The exact angle.
+
+They can't copy your hands. 💪
+
+#Originality #Discipline
+```
+
+**First reply**
+
+```text
+What can you do today that took years to learn?
 ```
 
 ## 025 · PARALLAX
