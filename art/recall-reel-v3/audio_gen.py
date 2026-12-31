@@ -115,6 +115,8 @@ for i in range(1, len(S)):
     if kind in ('whip_down', 'drop'): place(fx, whoosh(0.7, False), S[i] - 0.40, 0.10)
     if kind == 'flash': place(fx, noise_band(1.2, 400, 9000, 0.35, 0.25), S[i] - 0.45, 0.07)
     if kind == 'ripple': place(fx, noise_band(1.0, 150, 1500, 0.3, 0.3), S[i] - 0.4, 0.09)
+    if kind == 'wing': place(fx, noise_band(0.5, 120, 1800, 0.12, 0.13), S[i] - 0.30, 0.2); place(fx, thump(45, 0.6), S[i], 0.4)
+    if kind == 'dawn': place(fx, noise_band(1.2, 200, 2600, 0.5, 0.35), S[i] - 0.5, 0.05)
     if kind == 'iris': place(fx, noise_band(0.25, 2000, 9000, 0.002, 0.05), S[i] - 0.05, 0.12)
 place(fx, thump(40, 1.2), tl['end_card'], 0.55)
 place(fx, noise_band(2.5, 200, 6000, 0.6, 0.9), tl['end_card'] - 0.3, 0.05)
@@ -141,8 +143,8 @@ CAMS_ = ([cfg['cold'].get('cam', {})] if OFF else []) + cfg['cams']      # a cut
 if any('moves' in c for c in CAMS_): tl['subcuts'] = [S[i] + mv[0] for i, c in enumerate(CAMS_) for mv in c.get('moves', []) if mv[0] > 0 and mv[2] != ([m for m in c['moves'] if m[0] < mv[0]] or [[0, 0, 0, 0]])[-1][3]]
 for c in tl.get('subcuts', []):
     place(fx, thump(52, 0.45), c, 0.34)
-for sl, a_, b_, db in cfg.get('swell', []):                               # [slide, from s, to s, dB]: the bed's own shape, eased 0.6 s at each edge
-    x0, x1 = S[sl + OFF] + a_, S[sl + OFF] + b_; w_ = np.clip(np.minimum((tt - x0) / 0.6, (x1 - tt) / 0.6), 0, 1)
+for sl, a_, b_, db, *ed in cfg.get('swell', []):                               # [slide, from s, to s, dB]: the bed's own shape, eased 0.6 s at each edge
+    x0, x1 = S[sl + OFF] + a_, S[sl + OFF] + b_; e0, e1 = ed or (0.6, 0.6); w_ = np.clip(np.minimum((tt - x0) / e0, (x1 - tt) / e1), 0, 1)
     bed *= (10 ** (db * w_ / 20))[:, None].astype(np.float32)
 # v3: a darker bed (the flute's top end rolled off), and silence under the closing question
 from scipy.signal import butter, sosfilt
@@ -175,7 +177,9 @@ def bubbles(dur=2.0):
         f0 = rng.uniform(500, 1400); b = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 3 * tt_ / 0.07)) / SR) * np.exp(-tt_ / 0.02)
         p = int(rng.uniform(0, dur - 0.08) * SR); out[p:p + len(b)] += b * rng.uniform(0.3, 1)
     return np.stack([out, np.roll(out, 61)], 1)
-FOLEY = {'crunch': (crunch, 0.16), 'splash': (splash, 0.2), 'bubbles': (bubbles, 0.08), 'wind': (lambda: noise_band(2.5, 120, 1500, 0.5, 1.2), 0.1), 'leap': (lambda: whoosh(0.6, True), 0.16), 'land': (lambda: thump(60, 0.5), 0.5), 'hit': (lambda: thump(38, 1.2), 0.62), 'plunge': (splash, 0.5)}
+FOLEY = {'crunch': (crunch, 0.16), 'splash': (splash, 0.2), 'bubbles': (bubbles, 0.08), 'wind': (lambda: noise_band(2.5, 120, 1500, 0.5, 1.2), 0.1), 'leap': (lambda: whoosh(0.6, True), 0.16), 'land': (lambda: thump(60, 0.5), 0.5), 'hit': (lambda: thump(38, 1.2), 0.62), 'plunge': (splash, 0.62),
+         'boom': (lambda: thump(33, 1.7), 0.95), 'snap': (lambda: noise_band(0.16, 900, 7000, 0.001, 0.03) + 0.8 * noise_band(0.16, 180, 900, 0.001, 0.05), 0.5),
+         'rustle': (lambda: noise_band(0.95, 1800, 9000, 0.05, 0.4), 0.13), 'wing': (lambda: noise_band(0.5, 120, 1800, 0.12, 0.13), 0.22), 'gulp': (lambda: thump(95, 0.13), 0.22)}
 for sl, off_, kind in cfg.get('foley', []):
     fn, g = FOLEY[kind]; place(fx, fn(), S[sl + OFF] + off_, g)
 mix = bed + vo + fx

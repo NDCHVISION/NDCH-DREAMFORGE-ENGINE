@@ -1,6 +1,6 @@
 # Gemini review: THE RECALL S7 MOTION (artifact 031)
 
-Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round. It saw 540p review copies with sound (browser uploads are capped at 3.8 MB) and was told not to judge compression. No API cost. Final file: `Who_Is_Still_Waiting_On_A_Promise_You_Made_NDCH_The_Recall_S7_9x16_v12.mp4`, sha256 `31a4abb57542`. Release gate and loop check: PASS.
+Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round. It saw 540p review copies with sound (browser uploads are capped at 3.8 MB) and was told not to judge compression. No API cost. Rounds 5 and 6 (Dec 31) ran the same prompt through ChatGPT Astra 6.3 as well.
 
 | Round | Cut | Score | Hook | Verdict |
 |---|---|---|---|---|
@@ -8,8 +8,36 @@ Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round.
 | 2 | v10 | 7.5 | stops the scroll | NEEDS WORK (bar 9.0) |
 | 3 | v11 | 8.2 | stops the scroll | NEEDS WORK (bar 9.0) |
 | 4 (Dec 30) | v12 | 8.2 | stops the scroll | NEEDS WORK (bar 9.0) |
+| 5 (Dec 31) | v13 | 7.8 (Astra 6.3: 8.1) | stops the scroll (both) | NEEDS WORK (bar 9.0) |
+| 6 (Dec 31) | v14 | 7.5 (Astra 6.3: 7.8) | soft (Astra: stops the scroll) | NEEDS WORK (bar 9.0) |
 
-**Stands at 8.2, under the 9.0 bar.** Three rounds is the cap; the owner asked for a fourth (Dec 30, 2026: "run it") and ran it himself in his Gemini. v13 (`..._9x16_v13.mp4`, sha256 `d8ed419ff368`) does everything on round 4's route to a 9, passes the release gate and the loop check, and has not been scored. Scores from separate chats are not a trend (rule 45).
+**v14 is the newest cut (Dec 31, 2026): `..._9x16_v14.mp4`, sha256 `7c9cec240cca`, release gate and loop check PASS. It is under the 9.0 bar.** The owner asked for rounds 4 to 6 ("run it"; "open gemini, run it with astra too"). Each score came from a fresh chat, so 8.2, 7.8 and 7.5 are not a trend (rule 45), and v13 and v14 have not been compared head to head in both orders. What can be said: the soup, the escape and the closing question were faults in round 5 and are named as strengths by Astra in round 6. The total did not rise.
+
+## Round 6 on v14: route to a 9
+
+Agreed by both reviewers, or repeated from an earlier round, first.
+
+| Change | Who | Points given | How | Status |
+|---|---|---|---|---|
+| 0:32.5 to 0:37 one continuous fall into one visible water contact; tighter, different jaws angle than the hook; music drops out, then the hit | both (Gemini also in r5) | Astra 0.3, Gemini 0.3 (sound) | code | open. v14 did add the drop-out, boom and jaw snaps |
+| Dissolves that double the spider: 0:05, 0:17.5, 0:36.6, 0:42, 0:56 become cuts or a match on his face | both | Gemini 0.5, Astra in 0.2 | code | open |
+| 0:18 make the first betrayal physical: a crow reaches for a fig, his leg comes down across it, the crow recoils | Astra | 0.35 | code | open |
+| Body captions about 25% larger and heavier; name-card subtitles about 35%; the river line in two phrases | Astra | 0.25 | code | open |
+| 0:50 raise one front leg as he swears the second promise | Astra | in 0.2 | code | open |
+| 0:00 jaws snap inside the first 1.5 s | Gemini (Astra calls the hook a strength) | 0.4 | code | open, reviewers disagree |
+| 0:43.5 his head dips behind the rim | Astra | 0.1 | code | open |
+| 1:12 hook line pops on at the restart | Gemini (Astra calls the loop convincing) | 0.3 | none | rejected: the line is held off until frame one on purpose, after round 4 flagged it ghosting |
+
+## Route to a 9 (round 5 on v13), done in v14
+
+| Change | Who | Done in v14 |
+|---|---|---|
+| 0:31 to 0:36 flat audio at the river fall | Gemini 0.5 | yes: drop-out, boom, jaw snaps, +5 dB |
+| 0:42.8 the soup pours openly and gives the trick away | Astra 0.4 | yes: he drinks at the rim, the crocodile narrows his eye, then the hole |
+| 1:08 closing question small and late | Gemini 0.4, Astra 0.2 | yes: its own caption, larger and heavier |
+| 0:59.9 no landing or run | Astra 0.3 | yes: close shot on the bank, he lands and sprints through the reeds |
+| 1:12 opening shot ghosts in the loop | Gemini 0.3 | yes: the outgoing shot clears faster |
+| 0:11.8 and 0:41.8 stock smears | Gemini | yes: a crow's wing crosses the lens; a push |
 
 ## Route to a 9 (round 4, rule 44)
 

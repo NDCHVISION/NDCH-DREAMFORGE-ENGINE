@@ -23,6 +23,7 @@ _L = json.load(open('lines.json'))
 if OFF:
     _L = {str(int(k) + 1): v for k, v in _L.items()}; _L['1'] = cfg['cold']['lines']
 RT.setup(_L, tl, cfg['season'], cfg['nfirst'], nc, OFF)
+RT.QUESTION = cfg.get('question')
 CAMS = ([dict(cfg['cams'][cfg['cold']['slide']], **cfg['cold'].get('cam', {}))] if OFF else []) + cfg['cams']
 JOINS = ([cfg['cold']['join']] if OFF else []) + cfg['joins']
 U = np.arange(W, dtype=np.float32)[None, :].repeat(H, 0); V = np.arange(H, dtype=np.float32)[:, None].repeat(W, 1)
@@ -182,6 +183,21 @@ def join(i, t):
             return dirblur(img, e * 120, False).astype(np.float32), i - 1
         e = (1 - ease((u - 0.5) * 2)); img = frame_of(i, t, 0, e * 170)
         return dirblur(img, e * 110, False).astype(np.float32), i
+    if kind == 'wing':          # a crow crosses the lens: its wing carries the next scene in behind it
+        e = 0.5 * u + 0.5 * ease(u); X = -900 + e * 2900; q = U * 0.94 + V * 0.34 - 330       # the wing leans as it beats
+        w = V * 0.94 - U * 0.34; back = np.clip((X - q) / 760, 0, 1.3); fl = (w + 210 * back ** 2) / 150 + 0.4 * u; fr = fl % 1      # each feather sweeps back from the leading edge
+        fe = 150 * (np.abs(fr - 0.5) * 2) ** 2.2 + 26 * np.sin(np.floor(fl) * 2.4)                                         # rounded tips, no two the same length
+        lead = np.clip((X - q + 24 * np.sin(V / 160 + 2)) / 26, 0, 1); trail = np.clip((X - 860 + fe - q) / 14, 0, 1)
+        A = frame_of(i - 1, t).astype(np.float32) if lead.min() < 1 else 0; B = frame_of(i, t, zmul=1.06 - 0.06 * ease(u)).astype(np.float32)
+        body = 5 + 11 * fr ** 2 + 3.5 * np.sin(fr * 40 + back * 30) * (0.3 + fr); quill = np.exp(-((fr - 0.42) / 0.022) ** 2) * 13; edge = np.exp(-(fr / 0.05) ** 2) * 20 * np.clip(back * 1.6, 0, 1)
+        C = cv2.GaussianBlur((body + quill).astype(np.float32), (0, 0), 2.0)[..., None] * np.array([0.72, 0.92, 1.12], np.float32) + cv2.GaussianBlur(edge.astype(np.float32), (0, 0), 1.6)[..., None] * np.array([0.5, 1.3, 2.4], np.float32)
+        img = A * (1 - lead[..., None]) + C * lead[..., None]; img = img * (1 - trail[..., None]) + B * trail[..., None]
+        return img, i if u >= 0.55 else i - 1
+    if kind == 'dawn':          # out of the den: first light opens from its mouth
+        R = ease(u) ** 1.3 * 1500; r = np.hypot((U - W * 0.62) * 1.15, V - H * 0.36); m = np.clip((R - r) / (60 + 240 * u), 0, 1)[..., None]
+        A = frame_of(i - 1, t, zmul=1 + 0.10 * ease(u)).astype(np.float32) * (1 - 0.45 * ease(u)); B = frame_of(i, t, zmul=1.08 - 0.08 * ease(u)).astype(np.float32)
+        rim = np.exp(-((r - R) / (50 + 110 * u)) ** 2)[..., None] * math.sin(math.pi * u) * np.array([26, 66, 105], np.float32)
+        return np.clip(A * (1 - m) + B * m + rim, 0, 255), i if u >= 0.5 else i - 1
     if kind == 'iris':
         r = np.hypot(U - W / 2, V - H * 0.42)
         if u < 0.5:
@@ -211,7 +227,7 @@ def render_t(t):
     """the last LOOP seconds dissolve into the seconds before frame one, so the last frame is the first frame"""
     img = render_core(t)
     if t > TOTAL - LOOP:
-        a = ease((t - (TOTAL - LOOP)) / (LOOP - 0.13)); img = img * (1 - a) + render_core(t - TOTAL, 0.0) * a      # the opening line stays off until frame one
+        a = ease((t - (TOTAL - LOOP)) / (LOOP - 0.13)); img = img * (1 - a) ** 1.7 + render_core(t - TOTAL, 0.0) * a      # the opening line stays off until frame one
     return np.clip(img, 0, 255).astype(np.uint8)
 
 
@@ -228,7 +244,7 @@ def render_core(t, type_a=1.0):
     if i + 1 < NS:
         kind, dur = JOINS[i]
         fade = (1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2))
-    elif LOOP: fade = 1 - ease((t - (TOTAL - LOOP - 0.55)) / 0.35)      # the closing line clears before the opening line arrives
+    elif LOOP: type_a = type_a * (1 - min(max((t - (TOTAL - LOOP - 0.30)) / 0.30, 0), 1))      # the closing line clears evenly before the dissolve; the header and the dark stay
     img = RT.type_layer(img, i, t, fade, line=type_a)
     # grain and vignette, the house finish
     vg = cfg.get('vignette', 0.22)

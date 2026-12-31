@@ -8585,7 +8585,7 @@ Slide 1: A famine came. Only the crows had food: figs from one tree in the middl
 
 Status: draft · YouTube: Sun, Mar 14, 11:00 AM CT · Instagram: Sun, Mar 14, 11:00 AM CT · Facebook: Sun, Mar 14, 11:00 AM CT · TikTok: Sun, Mar 14, 11:00 AM CT · X: Sun, Mar 14, 11:00 AM CT
 
-Note: DRAFT (Dec 30, 2026): waits on the owner (Gemini rounds 5.5, 7.5, 8.2, 8.2, bar 9.0; v13 does round 4's whole route to a 9 and is not scored; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v13 (72.6 s, 12.0 Mbps, -14.4 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
+Note: DRAFT (Dec 31, 2026): waits on the owner (v14: Gemini 7.5, Astra 6.3 7.8, bar 9.0; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v14 (72.6 s, 11.9 Mbps, -14.5 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
 
 Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
 
