@@ -4,9 +4,9 @@ import bpy,math,numpy as np
 from mathutils import Vector,Matrix,Quaternion
 import keeper as K
 # stance windows in clip seconds (touch-down, lift-off); lift-off may run into the next cycle
-STANCE={'walk':{'Left':(.24,.985),'Right':(.844,1.589)},'climb':{'Left':(.24,1.10),'Right':(.90,1.3333+.36)}}
-MID={'walk':{'Left':.62,'Right':1.224},'climb':{'Left':.64,'Right':1.307}}
-V={'walk':1.205}                                   # m/s of the planted foot in the clip at its own tempo
+STANCE={'walk':{'Left':(.24,.985),'Right':(.844,1.589)},'climb':{'Left':(.24,1.10),'Right':(.90,1.3333+.36)},'heavy':{'Left':(.40,1.17),'Right':(1.04,1.85)},'upstairs':{'Left':(-.45,.38),'Right':(.30,1.24)}}
+MID={'walk':{'Left':.62,'Right':1.224},'climb':{'Left':.64,'Right':1.307},'heavy':{'Left':.80,'Right':1.45},'upstairs':{'Left':.02,'Right':.79}}
+V={'walk':1.205,'heavy':1.18}                                   # m/s of the planted foot in the clip at its own tempo
 S01=lambda x:(lambda c:c*c*c*(c*(6*c-15)+10))(min(1.,max(0.,x)))
 def foot(rig,s):
     """(ball point, sole points, foot yaw) in armature space, from the pose"""
@@ -18,7 +18,7 @@ def reach(rig,s,A,Rz):
     pb=rig.pose.bones; vl=bpy.context.view_layer; U,L,Fo=[pb[K.P+s+n] for n in('UpLeg','Leg','Foot')]; H=U.head.copy(); k=L.head.copy(); a=Fo.head.copy(); FM=Fo.matrix.copy()
     l1=(k-H).length; l2=(a-k).length; d=A-H; D=d.length; short=0.
     if D>.998*(l1+l2): short=D-.998*(l1+l2); d=d*(.998*(l1+l2)/D); D=d.length; A=H+d
-    n=d.normalized(); pole=(k-H)-n*(k-H).dot(n);
+    n=d.normalized(); pole=(k-H)-n*(k-H).dot(n); 
     if pole.length<.02: pole=pole+Vector((0,-.05,0)); pole=pole-n*pole.dot(n)
     pole.normalize(); x=(l1*l1-l2*l2+D*D)/(2*D); y=math.sqrt(max(0.,l1*l1-x*x)); k2=H+n*x+pole*y
     q=(k-H).rotation_difference(k2-H).to_matrix().to_4x4(); U.matrix=Matrix.Translation(H)@q@Matrix.Translation(-H)@U.matrix; vl.update()

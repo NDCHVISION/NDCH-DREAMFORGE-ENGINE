@@ -35,6 +35,12 @@ Learned on it:
 - **The pond** (owner, Dec 30) lies beside the west track on his lantern side. Film it from the south-west water's edge, low, so the glasshouse fills the reflection: black and rain-pocked at the start, lit gold at the end.
 - Known brushes left in the test, all on the side away from camera: coat against the lifted boot on 4 of 60 stair frames and 1 of 66 walk frames.
 
+**Movement round 2 (Dec 30 to 31):** clips `heavy` (from the yt-freq set), `haul` and `upstairs` (Mixamo "Pulling A Rope", "Walking Up The Stairs"), kept outside the repo in `r3/`. Order: `gripsolve.py`, `handlook.py`, `move.py man BEAT`, `gap.py`, `rope_stair_check.py`, `mprev.py BEAT 0:200`.
+- Hands: `keeper.fingers` used to turn joints on the bone's X axis, which is sideways on this rig. `keeper.hinge` finds the real one. **The finished door shot was made before this fix.**
+- `sleeves.py`: sleeves cut about 20% slimmer, then creased by how far the elbow bends.
+- Stair: lantern in the inside hand, outside hand on the rail. Rope: he faces so that it runs up to the dome.
+- Still to do: `mstage.py` must take the new rope (`ropemesh.build`) and a camera in front of him, then the real-set render.
+
 Hard rules for the film module:
 - Feet use `gh.walk(x,y)`, which knows the paving and every step. Never `gh.ground()`, or he wades through the stairs.
 - The lantern hangs from the fist. To clear the coat, swing the arm (`look.swing`), never shift the lantern.
