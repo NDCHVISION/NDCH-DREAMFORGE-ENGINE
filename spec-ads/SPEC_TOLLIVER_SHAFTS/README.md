@@ -12,3 +12,11 @@ Portfolio sample. Stills prompts approved by the owner 2026-12-31 (4 stills, abo
 | 13-16 | End card: TOLLIVER SHAFTS. Run out of excuses. | Ray, quietly: He knew what he was doing. |
 
 Stills plan: `reels/express/stills/SPEC_TOLLIVER_SHAFTS.json`
+
+## Stills status (2026-12-31)
+
+- Runway gen4_image set (32 credits) rejected: camera outside the car, an iron instead of a driver, no belt, no mirror.
+- Picks came from the free lane (`image-zimage`, releases `free-tolliver-stills` and `free-tolliver-stills-2`): denise seed 27, duck seed 5, driver seed 88, mirror seed 42. 0 credits.
+- Edited by hand: seat belt moved in front of the shaft, crops tightened, stray teal sky warmed.
+- Final stills are in `stills/`. Awaiting owner approval; no video made.
+- Lesson: say where the camera sits first ("taken from the back seat, looking forward"). Naming the wrong thing to avoid was not needed.
