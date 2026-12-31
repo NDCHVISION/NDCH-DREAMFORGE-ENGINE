@@ -37,7 +37,7 @@ def text(lines,y,size):
         x=(W-60-fs.getlength(ln))/2;d.text((x,y),ln,font=fs,fill=CR+(255,));s.text((x,y),ln,font=fs,fill=255,stroke_width=10);y+=138
     a=np.asarray(im).astype(np.float32)/255;sh=np.asarray(sh).astype(np.float32)/255
     sh=np.clip(cv2.GaussianBlur(sh,(0,0),16)+cv2.GaussianBlur(sh,(0,0),4)*.45,0,.8);return a[...,2::-1],a[...,3:],sh[...,None]
-T=[(0,1.6,text(['YOU FILMED IT.'],560,150)),(4.03,5.98,text(['THEN YOU HOPED','IT CAME OUT.'],470,112))]
+T=[(0,1.6,text(['YOU FILMED IT.'],560,150)),(4.03,5.98,text(["YOU COULDN'T",'WATCH IT YET.'],470,112))]
 fr=[]
 for n,ff,od,cx,cy,z0,z1 in S:
     N=round(od*FPS)
@@ -45,7 +45,7 @@ for n,ff,od,cx,cy,z0,z1 in S:
         u=i/N;k=int(u*len(ff));x=cx[k] if len(cx)==len(ff) else float(np.interp(u,np.linspace(0,1,len(cx)),cx))
         fr.append((C[n][min(ff[k],len(C[n])-1)],x,cy,z0+(z1-z0)*u))
 N=len(fr);print(N/FPS)
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','vB2.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','vB3.mp4'],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
 for n,(f,x,cy,z) in enumerate(fr):
     g=look(f,x+1.5*np.sin(n*.9),cy+2*np.sin(n*1.3),z);fl=0
     if fl: g=g+np.float32([.22,.52,.95])*np.clip(1.35-xx/W*.8,0,1.2)[...,None]*fl

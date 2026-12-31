@@ -2,7 +2,7 @@
   "slug": "024_FRAMES",
   "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
   "phase": "review",
-  "updated": "2026-12-31T02:40:00.000Z",
+  "updated": "2026-12-31T04:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -40,6 +40,14 @@
     {
       "fact": "Gemini Neon picks cut 11 over cut 10 in both orders, Dec 30, 2026",
       "proof": "reviews/order-test/log.json"
+    },
+    {
+      "fact": "Astra 6.3 picks cut 11 over cut 10 in both orders, Dec 30, 2026",
+      "proof": "reviews/order-test/log.json"
+    },
+    {
+      "fact": "Owner's yes on video, cover and dates; booked on YouTube, X, Instagram and Facebook",
+      "proof": "posts/reels/024_FRAMES.json note, https://youtube.com/shorts/mszVuZTAYlA"
     }
   ],
   "rejected": [
@@ -64,13 +72,11 @@
       "why": "Gemini and Astra both called it generic; the owner said yes to the new line Dec 30"
     }
   ],
-  "unverified": [
-    "Astra has not compared cut 11 with cut 10"
-  ],
+  "unverified": [],
   "next": [
-    "Owner's yes on cut 11, the cover and the dates",
-    "Copy through Astra, then into the kit",
-    "Schedule every platform, then the group posts"
+    "TikTok once Chrome is on @ndchvision",
+    "First comments Jan 14 and Jan 23",
+    "Group posts, on the owner's yes"
   ],
   "actions": []
 }
