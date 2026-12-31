@@ -42,3 +42,9 @@ Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v4.mp4` (
 
 Five free Wan 2.2 clips (prompts in `CLIP_PROMPTS.md`, takes on release `free-recall-s2-motion`) play inside the plates through `clipplate.py`: the take is laid over the full-resolution plate only where it moves. Used: IV take 1, V take 1 (frames 6 to 12 only, run down, up and down again on "He fell. He climbed. He fell again."; later frames lose the pot), VII take 1, VIII take 2 (frames 26 to 38 bridged: a stray flame), IX take 1 (first 44 frames, slowed: later it reads as a campfire). Name cards moved below the line, off the pot. Audio is v5's, untouched. Put the takes in `clips_in/`.
 Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v6.mp4` (60.27 s, 93 MB, -14.4 LUFS, -2.9 dBTP, loop seam 1.4/255). Not yet scored by Gemini.
+
+## v7 (Dec 31): answers Gemini's 6.8 on v6
+
+Fixed: frame one is a fast push already in motion; each fall drops the frame and jolts on the spoken "fell"; chapter numerals gone and the header sits on a darker band over bright shots; caption words arrive at full brightness; the name card waits 0.9 s so it does not crowd the hook. Foley (`foley.py`, synthesised, over the unchanged v5 mix): thread creaks, bark scrapes, two landings, a clay crack, night wind.
+Checked and not true of the file: v6 already had a shatter and sub hit on the break, and whip joins.
+Open: a new IV image with the pot tied in front of him, so a cold viewer sees why it blocks the climb. Voice untouched.

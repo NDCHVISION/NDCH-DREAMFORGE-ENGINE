@@ -90,6 +90,7 @@ npm run lint
 npm run copy:lint      # wording rules on post copy
 npm run posts -- 031   # pull up one reel's copy on every platform
 npm run release:gate   # final-file checks before a reel is released (--verify <report.json>: is this the file that passed?)
+npm run flash:check -- film.mp4   # no more than three flashes in a second (rule 46)
 npm run record -- show 038_TITLE   # where a piece stands, what was rejected, what went out
 npm run review:plan   # Gemini reviews the plan before anything is made (rule 42)
 npm run review:gemini  # Gemini watches and grades a render (rule 36)
