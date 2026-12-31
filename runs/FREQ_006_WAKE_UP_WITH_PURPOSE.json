@@ -56,6 +56,14 @@
     {
       "fact": "The Short (52.0 s), hook (24.0 s) and 3-minute cut (177.3 s) are built and pass every freq:qc check with the cut-base fix. At most one flash in any second",
       "proof": "QC run Dec 29; PR #710 carries the checker fix"
+    },
+    {
+      "fact": "The Short was recut to 36 s after three Gemini rounds (6.5, 6.8, 7.4). The final file has the round 3 fixes and passes every freq:qc check; it has not been scored",
+      "proof": "reviews/FREQ_006/rounds.md; freq:qc Dec 31"
+    },
+    {
+      "fact": "The PC render stopped again at 11:46 PM on Dec 29. The same scene files rendered in the cloud (bpy 5.3.1) match the PC's frames at 51 dB, so the last shots were split between the two",
+      "proof": "SSIM 0.997 on f_03889 and f_03892"
     }
   ],
   "rejected": [
@@ -74,7 +82,8 @@
   ],
   "next": [
     "Last wide shots, then the full widescreen YouTube version",
-    "freq:qc with --full, then the Gemini review of the Short and the full version",
+    "freq:qc with --full, then the Gemini review of the full version",
+    "Owner's yes on the Short at its review score",
     "Upload and schedule for Fri Jan 1, 2027"
   ],
   "unverified": [

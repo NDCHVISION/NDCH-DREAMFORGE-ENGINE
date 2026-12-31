@@ -4,7 +4,7 @@ import cv2,sys,os,glob,re,subprocess,ctypes,argparse,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from kaleido import kaleido
 A=argparse.ArgumentParser(); [A.add_argument(x) for x in('shots','shape','audio','out')]
-A.add_argument('--start',type=int,default=0); A.add_argument('--frames',type=int); A.add_argument('--loop',type=int,default=0); A.add_argument('--still'); A.add_argument('--font',default='/home/claude/ndch-dreamforge-engine/assets/fonts/NDCHFreqSerif-Regular.ttf'); a=A.parse_args()
+A.add_argument('--start',type=int,default=0); A.add_argument('--frames',type=int); A.add_argument('--loop',type=int,default=0); A.add_argument('--still'); A.add_argument('--open',type=int); A.add_argument('--openn',type=int,default=21); A.add_argument('--swap',default=''); A.add_argument('--font',default='/home/claude/ndch-dreamforge-engine/assets/fonts/NDCHFreqSerif-Regular.ttf'); a=A.parse_args()
 FPS=24; W,H=(1080,1920) if a.shape=='vertical' else (1920,1080); TOTAL=4666; m=1080
 HERE=os.path.dirname(os.path.abspath(__file__)); so=ctypes.CDLL(HERE+'/fast.so'); NOISE=np.clip(np.random.default_rng(6).normal(0,3,4194304),-12,12).astype(np.int8)
 CUT=[0,3,5.6,8,10,14,18,22,26,30,34,42,48]+list(range(50,66,2))+[66,70,74,78,82,86,90,94,98,106,114,130,134,138,142]+list(range(146,162,2))+[162,166,172,178,188]
@@ -39,17 +39,18 @@ def layer(key,rows,shown):
         y+=int(m*.082)
     q=np.array(im); al=q[...,3]; sh=cv2.GaussianBlur(al,(0,0),17).astype(np.float32)/255*.8; box=cv2.boundingRect((sh>.01).astype(np.uint8)); X,Y,ww,hh=box
     s_=slice(Y,Y+hh),slice(X,X+ww); al=al[s_].astype(np.float32)[...,None]/255; sh=sh[s_][...,None]; layers[key]=(s_,al,(1-al)*(1-sh),q[s_][...,2::-1].astype(np.float32)); return layers[key]
+FIRST=0   # a cut opens with the whole first row on screen, and it stays
 def text(x,t,force=False):
     for i,(s,e,rows,b) in enumerate(CUES):
         if s<=t<e or (force and i==force-1):
-            sh=max(len(rows[0]) if force and i==force-1 else 1,sum(t>=b+w[1]-.04 for r in rows for w in r)); s_,al,k,c=layer((i if 0 else str(rows),sh),rows,sh); x[s_]=(x[s_]*k+c*al+.5).astype(np.uint8); return x
+            sh=max(len(rows[0]) if FIRST and i==FIRST-1 else 1,sum(t>=b+w[1]-.04 for r in rows for w in r)); s_,al,k,c=layer((i if 0 else str(rows),sh),rows,sh); x[s_]=(x[s_]*k+c*al+.5).astype(np.uint8); return x
     return x
 im=Image.new('RGBA',(W,H),(0,0,0,0)); d=ImageDraw.Draw(im); f=fp(int(m*.036)); s='NDCH  ·  FREQ 006'; d.text(((W-d.textlength(s,font=f))/2,175 if H>W else 58),s,font=f,fill=(224,186,112,255),stroke_width=2,stroke_fill=(8,6,8,200)); q=np.array(im); HB=slice(150 if H>W else 40,240 if H>W else 120),slice(W//2-320,W//2+320); HA=q[HB][...,3:].astype(np.float32)/255; HC=q[HB][...,2::-1].astype(np.float32)
 files={}
 for p in glob.glob(f'{a.shots}/{a.shape}_*.mp4'): files[int(re.search(r'_(\d{5})_',p).group(1))]=p
 cap=[None,-1,-1]; missing=set()
 def shot(k):
-    st=max([s for s in [int(round(c*24)) for c in CUT] if s<=k]); 
+    st=max([s for s in [int(np.ceil(c*24-1e-6)) for c in CUT] if s<=k]); 
     if st not in files: missing.add(st); return np.full((H,W,3),24,np.uint8)
     if cap[1]!=st or cap[2]>k-st: cap[0]=cv2.VideoCapture(files[st]); cap[1]=st; cap[2]=0; cap.append(None)
     while cap[2]<=k-st:
@@ -68,8 +69,10 @@ def pic(k):
         Q=[(.27,.42,8,1.0),(.36,.30,12,1.1),(.30,.62,6,.8),(.22,.5,12,.75)]; s=(t-114)/4; i=min(3,int(s)); e=max(0,(s-i-.75)/.25); e=e*e*(3-2*e); p,r=Q[i],Q[min(3,i+1)]
         g=lambda p:kaleido(over,W,H,t-114,p[2],p[0]+.03*np.sin(t*.7),p[1]+.03*np.cos(t*.5),p[3]); x=g(p)
         if e>0: x=cv2.addWeighted(x,1-e,g(r),e,0)
+        if t>=129.5: u=(t-129.5)/.5; x=zoom(x,1+.6*u*u)   # push through the pattern into the run
     else: x=shot(k).copy()
     if 42<=t<48: u=(t-42)/6; x=zoom(x,1+.22*u*u*(3-2*u))   # slow push-in: the wide stadium view never sits still
+    if 172<=t<178: u=(t-172)/6; x=zoom(x,1+.16*u*u*(3-2*u))   # the last stand under the lights keeps moving in
     x=grade(x,k,'night' if NIGHT(t) else 'day'); bar=int(t//2)*2
     if bar in HARD: p=np.exp(-(t%2)*5.5); x=zoom(x,1+.045*p,.5*p*(1 if bar%4 else -1))
     elif 18<=t<48: x=zoom(x,1+.015*np.exp(-(t%1)*6))
@@ -80,8 +83,8 @@ def pic(k):
     if 48.4<=t<50: x=cv2.convertScaleAbs(x,alpha=1-.55*min(1,(t-48.4)/.3))
     return x
 BAND=(1-.62*np.exp(-((np.arange(H)-(1440 if H>W else 885))/(150 if H>W else 120))**2.0/1.0))[:,None,None].astype(np.float32)
-def dress(x,t,force=False):
-    if 114<=t<130.1: x=(x*BAND).astype(np.uint8)   # captions stay readable over the gold
+def dress(x,t,force=False,band=None):
+    if band if band is not None else 114<=t<130.1: x=(x*BAND).astype(np.uint8)   # captions stay readable over the gold
     x=text(x,t,force); x[HB]=(x[HB]*(1-HA)+HC*HA+.5).astype(np.uint8); return x
 if a.still=='ass':   # caption files for the record and for freq:qc; the picture's captions are drawn from the same cues
     ts=lambda t:f'{int(t//3600)}:{int(t//60%60):02d}:{t%60:05.2f}'; S=a.start/24; E=S+(a.frames or TOTAL-a.start)/24; y=1455 if H>W else 890
@@ -91,14 +94,20 @@ if a.still=='ass':   # caption files for the record and for freq:qc; the picture
 if a.still:
     for t in map(float,a.still.split(',')): cv2.imwrite(f'{a.out}_{t:07.3f}.jpg',dress(pic(round(t*24)),t))
     print('missing',sorted(missing)); sys.exit()
-N=a.frames or TOTAL-a.start; S=a.start
+N=a.frames or TOTAL-a.start; S=a.start; SW=[tuple(map(int,(q+':100:50').split(':')[:5])) for q in a.swap.split(',') if q]   # song frame : film frame : length; keep both on the same place in the bar
+assert all((x-y)%48==0 for x,y,*_ in SW)
+def src(k): return next((y+k-x for x,y,n,*_ in SW if x<=k<x+n),k)
+def punch(x,k):   # 4th and 5th numbers of a swap: size in percent and the height kept in the middle
+    z,c=next(((z/100,c/100) for b,_,n,z,c in SW if b<=k<b+n),(1,.5)); return x if z==1 else cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*(.5-z*c)]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-ss',f'{S/24:.6f}','-t',f'{N/24:.6f}','-i',a.audio,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','medium','-crf','16','-maxrate','15M','-bufsize','30M','-c:a','aac','-b:a','320k','-ar','48000','-movflags','+faststart',a.out],stdin=subprocess.PIPE)
-first=next((i+1 for i,c in enumerate(CUES) if c[1]>S/24),0); LEAD={}
+CUES[:]=[c for c in CUES if not(S and c[0]<S/24 and c[1]<S/24+.12)]   # the tail of the line before the cut never shows on frame one
+first=next((i+1 for i,c in enumerate(CUES) if c[1]>S/24),0); LEAD={}; FIRST=first if S else 0
 if a.loop:
-    for j in range(a.loop): LEAD[j]=pic(S-a.loop+j)
+    for j in range(a.loop): LEAD[j]=pic((a.open or S)-a.loop+j)
 for n in range(N):
-    k=S+n; x=pic(k)
+    k=S+n; op=a.open is not None and n<a.openn; q=a.open+n if op else src(k); x=punch(pic(q),k)   # --open: the first beat shows another moment of the film
+    if a.open is not None and a.loop and 0<=n-a.openn<8: w=.6*(1-(n-a.openn)/8)**2; x=cv2.add(x,(60*w,150*w,255*w,0))
     if a.loop and n>=N-a.loop: j=n-(N-a.loop); w=(j+1)/(a.loop+1); x=cv2.addWeighted(x,1-w,LEAD[j],w,0)
-    p.stdin.write(dress(x,k/24,first if S and k/24<CUES[first-1][0] else False).tobytes())
+    p.stdin.write(dress(x,k/24,first if S and k/24<CUES[first-1][0] else False,2736<=q<3120).tobytes())
     if n%240==0: print(n,N,flush=True)
 p.stdin.close(); p.wait(); print('done, missing shots at',sorted(missing))
