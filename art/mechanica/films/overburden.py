@@ -129,7 +129,7 @@ def build(K):
     for y in(-.62,.95): o=K.tube('axle',[(-.92,y,cz*.50-.03),(.92,y,cz*.50-.03)],.035,iron); o.parent=CART; o=K.box('bol',(1.3,.12,max(.05,cz*.50-.16)),oak,.006,2); o.location=(0,y,cz*.75-.10); o.parent=CART
     for x in(-.5,.5): o=K.tube('rope',[(x,1.4,cz-.10),(x*.6,4.,cz*.62),(x*.2,9.,.55),(0,16.,.75)],.014,lim_ if 0 else pale); o.parent=CART
     way=lambda f:(.55,8.2,0) if f>=OUT else (0,0,0)   # already out and parked; nothing here moves by itself
-    K.mover(CEN,lambda f:K.M((way(f)[0],way(f)[1],-drop(min(f,OUT))) if f<696 else (0,60,0))); K.mover(CART,lambda f:K.M(way(f) if OUT<=f<696 else (0,60,0)))
+    K.mover(CEN,lambda f:K.M((way(f)[0],way(f)[1],-drop(min(f,OUT))) if f<724 else (0,60,0))); K.mover(CART,lambda f:K.M(way(f) if OUT<=f<724 else (0,60,0)))
     # ---- the post that goes: two halves of one stick, bowing apart along the grain
     PH=foot-.14; nz_,nx_=64,8; POST=[]
     for sg in(-1,1):
