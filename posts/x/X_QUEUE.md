@@ -22,7 +22,7 @@ How the upload was done (Chrome's file tool caps a single upload at 3.8 MB): spl
 | --- | --- | --- | --- | --- |
 | 1 | Thu Dec 24, 11:00 AM | 031 SAME IRON | Short 4N5sl5R8450 | ☑ |
 | 2 | Fri Dec 25, 11:00 AM | MOTICLIPS 001 THE ASCENT | Short Xy1pCdieS-c | ☑ |
-| 3 | Thu Jan 14, 11:00 AM (open slot; old video deleted from the queue Dec 29) | 033 HEARTWOOD | new cut, once the owner approves it | ☐ |
+| 3 | Thu Jan 14, 11:00 AM (old video deleted from the queue Dec 29) | 033 HEARTWOOD | re-cut v5, `reels/express/recuts/033_HEARTWOOD` | ☑ |
 | 4 | Mon Dec 28, 11:00 AM | FREQ 004 hook | Short f7iZmlYZV5Y | ☑ |
 | 5 | Tue Dec 29, 11:00 AM | 032 FREE FALL | Short aNS46V_NukM | ☑ |
 | 6 | Wed Dec 30, 11:00 AM | REALMS 001 hook | Short ulrJTTb-b-Q, or hub release `realms-001` (`..._hook.mp4`, 21 MB) | ☑ |
@@ -79,10 +79,10 @@ A tree doesn't argue with a fence. It grows around it.
 
 First reply:
 ```
-What have you heard about yourself so often it started to sound true?
-
-Watch on YouTube: https://youtube.com/shorts/TIHIw1Fmm90
+What have you heard about yourself so often it started to sound true? 💪
 ```
+
+No YouTube link here: TIHIw1Fmm90 is the old cut, not v5.
 
 ### 4 · FREQ 004 I TAKE CARE OF MYSELF · Roman Baths, Bath
 
