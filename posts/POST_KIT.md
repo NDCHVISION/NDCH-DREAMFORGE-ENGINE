@@ -22,7 +22,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] FREQ 011 · ALWAYS IN CONTROL (draft): needs X copy and a date
 - [ ] REALMS 001 · ABUNDANCE (draft): needs X copy and a date
 - [ ] REALMS 002B · SOVEREIGN (draft): needs X copy and a date
-- [ ] REALMS 003 · INFINITE MIND (draft): needs X copy and a date
 - [ ] ARTIFACT 003 · RESONANCE (draft): needs X copy and a date
 - [ ] ARTIFACT 005 · ASCENT MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
@@ -4947,7 +4946,7 @@ A stone lighthouse on a dark headland at night over a moving violet sea. The lam
 
 ## REALMS 003 · INFINITE MIND
 
-Status: draft · YouTube: Wed, Jan 13, 7:00 AM CT · Instagram: Wed, Jan 13, 7:00 AM CT · TikTok: Wed, Jan 13, 7:00 AM CT · Facebook: Wed, Jan 13, 7:00 AM CT
+Status: draft · YouTube: Wed, Jan 13, 7:00 AM CT · Instagram: Wed, Jan 13, 7:00 AM CT · TikTok: Wed, Jan 13, 7:00 AM CT · Facebook: Wed, Jan 13, 7:00 AM CT · X: Wed, Jan 13, 7:00 AM CT
 
 Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded. Rescheduled (2026-12-29): 002 SOVEREIGN took Wed Dec 30 and 002 II took Wed Jan 6, so the full video is scheduled on YouTube for Wed Jan 13, 7:00 AM CT (https://youtu.be/5Wvuuww1GL8); Short Jan 13 12 PM, cut3m Jan 20, hook Jan 27.
 
@@ -4977,7 +4976,13 @@ REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #Infinit
 Infinite mind, infinite mind,
 every answer opens a sky.
 
-A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+A round library at night. One question in his pocket. Two pieces of brass that refuse to fit.
+
+He keeps turning them. Then they lock.
+
+One turn of the crank and the dome opens to the stars.
+
+Nobody handed him the answer. He stayed with the question.
 
 REALMS · 003. A song for each realm of a life.
 
@@ -4992,7 +4997,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **Pinned comment**
 
 ```text
-What question are you chasing right now? Put it here. 💪
+What question keeps coming back to you lately? 💪
 ```
 
 ### Instagram
@@ -5005,9 +5010,12 @@ What question are you chasing right now? Put it here. 💪
 Infinite mind, infinite mind,
 every answer opens a sky.
 
-Nobody hands you the map. Ask, test it, say it out loud, make it yours. 💪
+The pieces didn't fit.
+He kept turning them.
 
-Full song on YouTube: REALMS 003 | INFINITE MIND.
+Stay with the question. 💪
+
+Full song on YouTube: REALMS 003 | INFINITE MIND https://youtu.be/5Wvuuww1GL8
 
 REALMS · 003. A song for each realm of a life.
 
@@ -5020,7 +5028,7 @@ Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · bes
 **First comment (pin it)**
 
 ```text
-What question are you chasing right now? Say it here. 💪
+What question keeps coming back to you lately? 💪
 ```
 
 ### TikTok
@@ -5038,7 +5046,7 @@ Every answer opens a sky 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question are you chasing right now? 💪
+Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question keeps coming back to you lately? 💪
 ```
 
 ### Facebook
@@ -5046,7 +5054,7 @@ Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat
 **Title**
 
 ```text
-EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
+EVERY ANSWER OPENS A SKY · REALMS 003 · INFINITE MIND
 ```
 
 **Description**
@@ -5056,9 +5064,15 @@ EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
 
 Infinite mind, infinite mind, every answer opens a sky.
 
-A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+A round library at night. One question in his pocket. Two pieces of brass that refuse to fit.
 
-Full song on YouTube: REALMS 003 | INFINITE MIND.
+He keeps turning them. Then they lock.
+
+One turn of the crank and the dome opens to the stars.
+
+Nobody handed him the answer. He stayed with the question.
+
+Full song on YouTube: REALMS 003 | INFINITE MIND https://youtu.be/5Wvuuww1GL8
 
 Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
 
@@ -5070,7 +5084,38 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **First comment**
 
 ```text
-What question are you chasing right now? Say it here. 💪
+What question keeps coming back to you lately? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+REALMS 003 | INFINITE MIND 🎧
+
+The pieces didn't fit.
+He kept turning them.
+
+Most people want an answer. Few will sit with a question long enough to find one.
+
+https://youtu.be/5Wvuuww1GL8
+
+#NDCHRealms #InfiniteMind
+```
+
+**Video**
+
+```text
+cut3m (2:30)
+```
+
+**First reply**
+
+```text
+What question keeps coming back to you lately? 💪
+
+Watch on YouTube: https://youtu.be/5Wvuuww1GL8
 ```
 
 ### Alt text
