@@ -28,7 +28,7 @@ def camera(f):
     if s in('fight','last'):
         q=1. if s=='fight' else ss(0,.92,t); p0=np.array([.10-.05*(t if s=='fight' else 0.)+w[0],-.50+.03*(t if s=='fight' else 0.),ZW+.225+w[2]]); g0=np.array([-.010,0,ZW+.082]); p1=np.array([.20+w[0],-.74,ZW+.20+w[2]]); g1=np.array([0,0,ZW+.075]); p_=p1*(1-q)+p0*q; g_=g1*(1-q)+g0*q; return C(p_,g_,40,0,float(np.linalg.norm(p_-g_)),4.5)
     if s=='leave': return C((.24-.06*t+w[0],-.90,ZW+.36+w[2]),(-.09,.05,ZW+.12),36,0,.960,4.)
-    if s=='fold': e=sm(0,1,t); return C((.13-.05*e+w[0]+k[0],-.50+.03*e,ZW+.315+w[2]+k[2]),(-.035,.0,ZW+.115),40,0,.560,4.5)
+    if s=='fold': e=sm(0,1,t); return C((.06-.05*e+w[0]+k[0],-.60+.03*e,ZW+.330+w[2]+k[2]),(-.092,.0,ZW+.120),38,0,.655,4.5)
     if s=='foot': return C((.36-.10*t+w[0],-.92,.86-.05*t+w[2]),(-.02,.06,.13),33,0,1.20,5.)
     if s=='true': e=sm(.05,.95,t); return C((-.10+.16*e+w[0],-.42-.05*e,ZW+.215-.045*e+w[2]),(-.040-.006*e,-.005,ZW+.118-.026*e),44-5*e,0,lerp([.395],[.440],e)[0],4.5)
     e=sm(0,1,t); return C((.36-.16*e+w[0]*1.4,-1.42+.10*e,ZW+.40+w[2]*1.4),(-.20+.05*e,.16,ZW+.27),34+3*e,0,1.62-.10*e,4.)
@@ -173,9 +173,9 @@ def pose(K,f):
         if s!='fold' and e<=0: u.load(S); ride(u,g,f,amp=.95)
         elif s!='fold': blendto(u,S,T,e)
         else:   # his hand starts back for it, stops an inch away, shuts
-            N_,g=PH_['near']; e=ss(230,239,f)*(1-ss(276,304,f)); blendto(u,T,N_,e); q=g[0]; w0=u.j('wrist.R').copy(); sh=ss(250,262,f)
+            N_,g=PH_['near']; e=ss(230,239,f)*(1-ss(290,312,f)); blendto(u,T,N_,e); q=g[0]; w0=u.j('wrist.R').copy(); sh=ss(250,262,f)
             if e>.02:
-                w=q['w']+q['n']*(.062+.0015*sin(f*2.1)*(1-sh)); u.load(N_); wt=u.j('wrist.R'); blendto(u,T,N_,e); hd=u.G[Fg.BI['wrist.R']].copy(); u.arm('R',w0*(1-e)+w*e,q['pole'],hd); c=.15+.85*sh; u.curl('R',tuple((18+58*c,20+66*c,12+34*c) for _ in range(4)),thumb=(8+24*c,-8,8+26*c)); u.fk()
+                w=q['w']+q['n']*(.085+.0015*sin(f*2.1)*(1-sh)); u.load(N_); wt=u.j('wrist.R'); blendto(u,T,N_,e); hd=u.G[Fg.BI['wrist.R']].copy(); u.arm('R',w0*(1-e)+w*e,q['pole'],hd); c=.15+.85*sh; u.curl('R',tuple((18+58*c,20+66*c,12+34*c) for _ in range(4)),thumb=(8+24*c,-8,8+26*c)); u.fk()
     elif s=='foot': S,g=PH_['two']; h.load(S); brake(h,f); ride(h,g,f,amp=.6,out=.016)
     elif s=='true':
         S,g=PH_['lip']; h.load(S); out=.030*(1-sm(382,406,f)); up=.05*(1-sm(382,404,f)); q=g[0]; done=sm(574,597,f); d=q['n']*(runout(f,q['ang'],q['h'])*.92-.011)+np.array([0,0,.005]); h.arm('R',q['w']+d+np.array([0,0,up+lipz(f,q['ang'])*.9+.030*done])+q['n']*.010*done,q['pole'],q['hand']); ride(h,g[1:],f,amp=.92,out=.018*done)
