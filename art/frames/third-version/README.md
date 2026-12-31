@@ -33,6 +33,6 @@ Replaces cut 10. It is a repost, so it is **024 II** on the cover, in the video 
 **Lessons:** a title card in a silence reads as the end. A payoff object (here the chisel) has to be seen early. Hands on glasses bend them in most takes: start with the hand already gripping, and cut from the grip to the bare face.
 
 **Cover:** `assets/covers/024_II_FRAMES_vertical.png`, with the R in `assets/covers/re-release/` (`cover_ii.py`).
-**Booked (Dec 30):** YouTube and X Jan 14, Facebook Jan 23. Instagram and TikTok are not booked; see the note in `posts/reels/024_FRAMES.json`, which holds the Astra-checked copy.
+**Booked (Dec 30):** YouTube, X and Instagram Jan 14, Facebook Jan 23. TikTok is not booked; see the note in `posts/reels/024_FRAMES.json`, which holds the Astra-checked copy.
 
 **Rebuild:** `focus.py` loads the shared helpers from `render.py`. Paths point at the machine it ran on.
