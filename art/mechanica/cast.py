@@ -6,11 +6,45 @@ from figure import Body,BI,FACES,eul,nrm,rot,mixpose
 from clock import *
 def skinmat(K,name,a,b,ro=.42,ss=.05): return K.mat(name,lambda t:(lambda p,n:dict(col=t.mix(t.ramp(n,.35,.7),a,b),ro=t.add(ro-.08,t.mul(t.noise(p,40.,3),.18)),ss=ss,coat=.06,cr=.3,nor=t.bump(t.add(t.noise(p,380.,2),t.mul(t.noise(p,90.,3),.6)),.20,.0012)))(t.a('Attribute',attribute_name='rest').outputs['Vector'],t.noise(t.a('Attribute',attribute_name='rest').outputs['Vector'],13.,4)))
 SKIN=dict(deep=((.105,.048,.028),(.175,.085,.050)),brown=((.20,.10,.060),(.32,.17,.105)),olive=((.33,.19,.12),(.46,.28,.19)),fair=((.48,.29,.21),(.60,.38,.29)))
+NAIL=dict(deep=(.34,.19,.145),brown=(.42,.25,.19),olive=(.56,.36,.28),fair=(.70,.45,.37))
+def handmaps(b):
+    """per vertex, in the rest hand: where it lies on its nail (along, across, outward) and how far from the nearest finger joint (metres along the finger, how much it faces outward, finger or not)"""
+    V=b.v0; n_=len(V); N=np.zeros((n_,3)); C=np.zeros((n_,3)); N[:,2]=-1; C[:,0]=.05
+    for k in 'LR':
+        n,f=b.palm(k)[:2]; side=nrm(np.cross(f,n))*(1 if k=='R' else -1)
+        for i in range(1,6):
+            B=[BI[f'finger{i}-{q}.{k}'] for q in(1,2,3)]; J=[b.h[x] for x in B]; J.append(J[2]+(J[2]-J[1])*.95); w=(b.bw*np.isin(b.bi,B)).sum(1); on=np.where(w>.5)[0]; P=V[on]; d=nrm(J[3]-J[2]); u=n
+            if i==1: a2=nrm(np.cross(d,-side*1.+n*.4)); up=nrm(np.cross(d,a2))
+            else: up=nrm(-n+d*(n@d))
+            c=nrm(np.cross(d,up)); L=np.linalg.norm(J[3]-J[2]); q=P-J[2]; al=q@d; ac=q@c; ou=q@up; m=al>-.002; N[on[m]]=np.c_[al/L,ac/.0056,ou/.006][m]
+            best=np.full(len(on),1e9); S=np.zeros(len(on)); D_=np.zeros(len(on))
+            for j in((1,2) if i>1 else (1,2)):
+                e=nrm(J[j+1]-J[j-1]); s_=(P-J[j])@e; r=(P-J[j])-s_[:,None]*e; r/=np.linalg.norm(r,axis=1)[:,None]+1e-9; b_=np.abs(s_)<best; best[b_]=np.abs(s_)[b_]; S[b_]=s_[b_]; D_[b_]=(r@up)[b_]
+            C[on]=np.c_[S,D_,np.clip((w[on]-.5)*4,0,1)]
+    return N,C
+def handskin(K,name,skin,wear=0.):
+    """skin for a hand that fills the frame: pores, lines that cross the joints, warmer knuckles, real nails with a pale moon and an edge"""
+    a,b=SKIN[skin]; nl=NAIL[skin]; hot=tuple(min(1.,x*k) for x,k in zip(b,(1.12,.80,.76))) if skin in('fair','olive') else tuple(x*k for x,k in zip(a,(.62,.58,.60)))
+    def fn(t):
+        at=lambda n_:t.xyz(t.a('Attribute',attribute_name=n_).outputs['Vector']); p=t.a('Attribute',attribute_name='rest').outputs['Vector']; M=t.mul; A=t.add; ab=lambda x:t.m('ABSOLUTE',x)
+        u,v,w=at('nl'); s_,dr,fg=at('kn')
+        wob_=M(t.m('SUBTRACT',t.noise(p,160.,2),.5),.0022); s1=A(s_,wob_)
+        near=M(fg,t.m('EXPONENT',M(M(s1,s1),-1/(.0052**2)))); back=t.ramp(dr,.05,.55); front=t.ramp(dr,-.05,-.45)
+        ln=t.m('POWER',t.m('MAXIMUM',t.m('SINE',M(s1,2*pi/.0021)),0.),3.); fold=t.m('EXPONENT',M(M(s1,s1),-1/(.0006**2)))
+        crease=A(M(M(ln,near),back),M(M(fold,fg),front))
+        vor=t.a('TexVoronoi',{'Vector':p,'Scale':2300.},feature='DISTANCE_TO_EDGE').outputs['Distance']; pore=t.ramp(vor,.0,.10); fine=t.noise(p,1500.,3,.6); mott=t.noise(p,60.,4,.6); big=t.noise(p,13.,4)
+        # nail: a rounded plate seen in the finger's own coordinates
+        cu=A(u,M(M(v,v),.16)); nm=M(M(t.ramp(cu,.44,.49),t.ramp(u,1.10,1.04)),M(t.ramp(ab(v),1.02,.90),t.ramp(w,.10,.35))); moon=M(nm,t.ramp(cu,.62,.54)); tipw=M(nm,t.ramp(u,.96,1.0)); rim=M(M(t.ramp(cu,.36,.46),t.ramp(ab(v),1.28,1.02)),M(t.inv(nm),t.ramp(w,.05,.3)))
+        c=t.mix(t.ramp(big,.35,.7),a,b); c=t.mix(M(t.ramp(mott,.45,.75),.30),c,hot); c=t.mix(M(M(near,back),.55),c,hot); c=t.mix(M(crease,.42),c,tuple(x*.42 for x in a)); c=t.mix(M(t.inv(pore),.05),c,tuple(x*.55 for x in a)); c=t.mix(M(rim,.35),c,hot)
+        c=t.mix(nm,c,nl); c=t.mix(M(moon,.45),c,tuple(min(1.,x*1.45) for x in nl)); c=t.mix(M(tipw,.6),c,(.74,.68,.60))
+        h=A(A(M(pore,.13),M(fine,.20)),A(M(crease,-1.5),M(nm,.55))); h=t.mix(nm,h,M(t.m('SINE',M(v,38.)),.03)) if 0 else h
+        return dict(col=c,ro=t.a('Mix',{0:nm,2:A(.44,M(fine,.20)),3:.27}).outputs[0],ss=.09,coat=.03,cr=.35,nor=t.bump(h,.55,.00045))
+    return K.mat(name,fn)
 def clothmat(K,name,a,b,ro=.9,sh=.3,weave=1500.,st=(.7,.75,.9),bump=.35): return K.mat(name,lambda t:(lambda q:dict(col=t.mix(t.noise(q,11.,5),a,b),ro=ro,sh=sh,sr=.45,st=st,nor=t.bump(t.add(t.noise(q,70.,4),t.mul(t.m('SINE',t.mul(t.add(t.xyz(q)[0],t.xyz(q)[2]),weave)),.12)),bump,.003)))(t.a('Attribute',attribute_name='rest').outputs['Vector']))
 from mathutils import Matrix
 class Actor:
-    def __init__(s,K,name,height,skin='brown',pose=None,look=(0,0),iris=(.09,.045,.02),brow=(.012,.008,.006)):
-        s.K=K; s.b=Body(name,height); s.P=[]; s.look=look; s.iris=iris; s.browc=brow; s.off=np.zeros(3); s.skin=skinmat(K,'skin_'+name+skin,*SKIN[skin]); s.hid=np.zeros(len(s.b.v0),bool); s._last=None
+    def __init__(s,K,name,height,skin='brown',pose=None,look=(0,0),iris=(.09,.045,.02),brow=(.012,.008,.006),close=False):
+        s.K=K; s.b=Body(name,height); s.P=[]; s.look=look; s.iris=iris; s.browc=brow; s.off=np.zeros(3); s.close=close; s.skin=(handskin(K,'hand_'+name+skin,skin) if close else skinmat(K,'skin_'+name+skin,*SKIN[skin])); s.hid=np.zeros(len(s.b.v0),bool); s._last=None
         if pose: pose(s.b)
         s.b.fk()
     def _add(s,o,W,bi,bw,rest=None): s.P.append([o,W if rest is not None else s.b.unskin(np.array(W,float),bi,bw),bi,bw]) if rest is None else s.P.append([o,rest,bi,bw]); return o
@@ -45,6 +79,8 @@ class Actor:
         o=D.coils(s.K,s.b,m,rest=True,**k); s.heads=getattr(s,'heads',[])+[o]; s._last=None; return o
     def body(s,hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast'),sub=1,eyes=True,more=None):
         K=s.K; b=s.b; o=K.mesh('body_'+b.name,b.verts(),FACES,s.skin,180); a=o.data.attributes.new('rest','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',b.v0.astype('f4').ravel())
+        if s.close:
+            for n_,Q in zip(('nl','kn'),handmaps(b)): a=o.data.attributes.new(n_,'FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',Q.astype('f4').ravel())
         if sub: sd=o.modifiers.new('d','SUBSURF'); sd.levels=sd.render_levels=sub
         if eyes:
             n0=set(bpy.data.objects); D.eyes(K,b,o,look=s.look,iris=s.iris,brow=s.browc); bo=[x for x in bpy.data.objects if x not in n0 and x.name.startswith('brows')][0]; W=s._coords(bo); bi,bw=s._near(W); s._add(bo,W,bi,bw); s.brows=bo

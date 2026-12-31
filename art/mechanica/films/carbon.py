@@ -4,24 +4,35 @@ import numpy as np,os
 from math import *
 from clock import *
 SHOTS=[('rub',0,112),('fibre',112,214),('slip',214,352),('name',352,486),('take',486,640),('keep',640,900)]
-CAPS=[(['They rubbed out','*her* name.'],0,92),(['Down to the','*threads.*'],122,206),(['It had already','gone *through.*'],366,484,{'y':1555}),(['Somebody','*kept* it.'],668,846,{'y':330})]
-SHUT={'rub':.12,'fibre':.12,'keep':.45}; BLEND=0
+CAPS=[(['They rubbed out','*her* name.'],0,92,{'y':1300}),(['Down to the','*threads.*'],122,206),(['It had already','gone *through.*'],366,484,{'y':1555}),(['Somebody','*kept* it.'],668,834,{'y':330})]
+SHUT={'rub':.12,'fibre':.12,'keep':.25}; BLEND=0
 SW,SH=.152,.200; NY=.012   # sheet, and where the name sits
 P=8.4   # frames a stroke
+def _ph():
+    # a hand, not a machine: strokes hurry and drag, and twice it stops to look
+    r=np.random.default_rng(4); g=np.arange(-330,216,.5); w=sum(r.uniform(.05,.12)*np.sin(g*k+r.uniform(0,6)) for k in(.055,.12,.21,.33)); v=1+w
+    for a,b in((46,59),(-96,-80),(-190,-178)): v=v*(1-np.interp(g,[a-3,a,b,b+3],[0,1,1,0]))
+    p=np.cumsum(v)*.5; return g,p-np.interp(0,g,p)
+_G,_PH=_ph()
+def ph(f): return float(np.interp(f,_G,_PH))
 def stroke(f):
     """eraser contact point on the sheet"""
     if f>=214 and f<640: f=213.9
     g=f if f<640 else f-900+0   # the hand is back at it, out of focus, by the last shot
-    e=.036+.008*sin(g*.21); return np.array([-.004+.030*sin(g*.027+.6)+e*sin(2*pi*g/P),NY+.004+.010*sin(g*.061+1)+.0035*sin(2*pi*g/P*.5+1)])
+    h=ph(g); e=.032+.012*sin(g*.17+1)*sin(g*.047); return np.array([-.004+.030*sin(g*.027+.6)+e*sin(2*pi*h/P),NY+.004+.010*sin(g*.061+1)+.0035*sin(2*pi*h/P*.5+1)])
 def camera(f):
-    s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.0011; j=.0016*np.array([sin(2*pi*f/P+.5),cos(2*pi*f/P*2),sin(2*pi*f/P*2+1)])
+    s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.0011; h_=ph(f if f<640 else f-900); j=.0016*np.array([sin(2*pi*h_/P+.5),cos(2*pi*h_/P*2),sin(2*pi*h_/P*2+1)])
     if s=='rub': return C((-.035+.02*t+w[0]+j[0],-.205+.02*t,.205-.02*t+w[2]+j[2]*.4),(.006,.018,.004),44,.02,.262,5.6)
     if s=='fibre': return C((-.075+.018*t+w[0]+j[0]*.6,-.070,.030+.006*t+w[2]*.5+j[2]*.3),(.004,.016,.004),46,0,.118,7.)
     if s=='slip': return C((-.01+w[0],-.245-.03*t,.300+.02*t+w[2]),(.012,.004,0),36,0,.385,5.6)
-    if s=='name': return C((-.040+.045*sm(0,1,t)+w[0],-.190+.022*t,.172-.020*t+w[2]),(-.002,.000,0),36,0,.250,5.6)
+    if s=='name':   # read it the way a finger would: letter by letter, then stand back
+        u=ss(.02,.80,t); o=sm(.78,1.,t); x=-.050+.092*u; return C((lerp([x-.016],[-.012],o)[0]+w[0],-.062-.120*o,.052+.110*o+w[2]*.6),(lerp([x],[.002],o)[0],.013-.008*o,.003),42,.02*(1-o),.0925+.153*o,9.)
     if s=='take': return C((-.03+w[0],-.255,.235+w[2]),(-.012-.03*sm(.4,1,t),-.018,.012),38,0,.340,5.6)
-    r=sm(838,882,f); return C((-.020+w[0]*1.4,-.640+.02*t,.350+w[2]*1.4),(-.006,-.15,.060),41,0,.370*(1-r)+.70*r,2.2)
-def look(f,x): return dict(ex={'keep':.95,'name':.40,'take':.42,'slip':.42+.20*(1-sm(214,262,f)),'fibre':.70}.get(x.s,.62),bloom=.28,thr=1.15,tint=(.92,.95,1.),ca=.0008,streak=.06,grade=(.96,1.,1.10) if x.s=='keep' else (.99,1.,1.03),sharp=.2)
+    r=ss(834,899.6,f); e=camera(0) if f>830 else None; p0=np.array([-.020+w[0]*1.4,-.660+.075*t,.350+w[2]*1.4]); q0=np.array([-.006,-.15,.060])
+    if r<=0: return C(p0,q0,41,0,.390-.075*t,2.2)
+    m=np.array([0,0,.050*sin(pi*r)]); return C(p0*(1-r)+(e['p'])*r+m,q0*(1-r)+e['t']*r,41+3*r,.02*r,(.320*(1-sm(832,850,f))+.56*sm(832,850,f))*(1-r)+.262*r,2.2+3.4*r)   # and back down to the hand that is still rubbing
+def look(f,x):
+    r=sm(840,899,f) if x.s=='keep' else 0; g=lambda a,b:tuple(p*(1-r)+q*r for p,q in zip(a,b)); return dict(ex={'keep':.95*(1-r)+.62*r,'name':.40,'take':.42,'slip':.42+.20*(1-sm(214,262,f)),'fibre':.70}.get(x.s,.62),bloom=.28,thr=1.15,tint=(.92,.95,1.),ca=.0008,streak=.06,grade=g((.96,1.,1.10),(.99,1.,1.03)) if x.s=='keep' else (.99,1.,1.03),sharp=.2)
 def start(): return None
 def air(f,x):
     r=np.random.default_rng(9); n=260; p=r.uniform([-.22,-.22,.0],[.22,.16,.20],(n,3)); v=r.normal(0,.00007,(n,3)); q=p+v*f; q[:,2]+=.004*np.sin(f*.03+p[:,0]*40); x.dust(q,q-v,np.tile([.7,.82,1.],(n,1))*r.uniform(.02,.12,(n,1)),np.full(n,.00012),x.c['foc'],.0008,.0005,.006)
@@ -34,19 +45,19 @@ def ERC(gx,gy,f):
     return o
 def textures():
     from PIL import Image,ImageDraw,ImageFont,ImageFilter
-    H=os.path.dirname(os.path.abspath(__file__)); fn=lambda s:ImageFont.truetype(H+'/../fonts/hand.ttf',s); S=2400; W=int(S*SW/SH); px=S/SH
+    H=os.path.dirname(os.path.abspath(__file__)); fn=lambda s:ImageFont.truetype(H+'/../fonts/hand.ttf',s); S=4000; W=int(S*SW/SH); px=S/SH
     for nm in ('ink','press'):
         im=Image.new('L',(W,S),0); d=ImageDraw.Draw(im); 
         if nm=='ink':
-            for i in range(9): y=int(S*(.16+.088*i)); d.line([(W*.09,y),(W*.91,y)],fill=70,width=3)
+            for i in range(9): y=int(S*(.16+.088*i)); d.line([(W*.09,y),(W*.91,y)],fill=70,width=5)
             d.rectangle([W*.09,S*.055,W*.55,S*.058],fill=150)
             for i in range(5): d.rectangle([W*.09,S*(.075+.013*i),W*(.40-.05*(i%2)),S*(.079+.013*i)],fill=70)
-        f1=fn(248); t='Ruth Okafor'; w=d.textlength(t,font=f1); 
+        f1=fn(413); t='Ruth Okafor'; w=d.textlength(t,font=f1); 
         while w>W*.80: f1=fn(int(f1.size*.95)); w=d.textlength(t,font=f1)
-        y=S*(.5-NY/SH); d.text(((W-w)/2,y),t,fill=255,font=f1,anchor='lm',stroke_width=3 if nm=='ink' else 4)
-        f2=fn(74)
-        for i,l in enumerate(('received in full','14 March')): d.text((W*.11,S*(.72+.085*i)),l,fill=210,font=f2,anchor='lm',stroke_width=1)
-        if nm=='press': im=im.filter(ImageFilter.GaussianBlur(2.2))
+        y=S*(.5-NY/SH); d.text(((W-w)/2,y),t,fill=255,font=f1,anchor='lm',stroke_width=5 if nm=='ink' else 6)
+        f2=fn(123)
+        for i,l in enumerate(('received in full','14 March')): d.text((W*.11,S*(.72+.085*i)),l,fill=210,font=f2,anchor='lm',stroke_width=2)
+        if nm=='press': im=im.filter(ImageFilter.GaussianBlur(3.))
         im.save(f'carbon_{nm}.png')
 def build(K):
     global TOP,CAR,COP,FIB,CRB,ERS,A1,A2,G,CLIP
@@ -64,7 +75,7 @@ def build(K):
         hole=t.ramp(t.add(er,t.mul(t.m('SUBTRACT',t.noise(uv,52.,6,.72),.5),3.4)),2.35,2.50); return dict(col=c,ro=.94,al=t.inv(hole),nor=t.bump(t.add(t.mul(f,.35),t.mul(t.mul(n,t.ramp(er,.1,1.2)),2.4)),.6,.0004))
     topm=K.mat('top',top); 
     cam=K.mat('carbon',lambda t:dict(col=t.mix(t.mul(tx(t,press),.8),t.mix(t.noise(t.a('UVMap').outputs[0],14.,4),(.006,.009,.040),(.014,.022,.085)),(.045,.055,.11)),ro=t.add(.22,t.mul(t.noise(t.a('UVMap').outputs[0],30.,4),.25)),coat=.35,cr=.18,nor=t.bump(t.add(fib(t),t.mul(tx(t,press),1.6)),.18,.0003)))
-    copm=K.mat('copy',lambda t:(lambda i,f:dict(col=t.mix(t.mul(t.ramp(t.add(i,t.mul(t.m('SUBTRACT',t.noise(t.a('UVMap').outputs[0],150.,5,.75),.5),.75)),.28,.75),.96),t.mix(t.mul(t.ramp(t.noise(t.a('UVMap').outputs[0],9.,5),.5,.8),.22),t.mix(f,(.72,.68,.59),(.84,.80,.71)),(.30,.36,.62)),(.006,.016,.22)),ro=.92,nor=t.bump(f,.3,.0003),ss=.0))(tx(t,press),fib(t)))
+    copm=K.mat('copy',lambda t:(lambda i,f:dict(col=t.mix(t.mul(t.mul(t.ramp(t.add(i,t.mul(t.m('SUBTRACT',t.noise(t.a('UVMap').outputs[0],330.,4,.7),.5),1.1)),.42,.60),t.ramp(t.noise(t.a('UVMap').outputs[0],520.,3,.75),.30,.52)),.96),t.mix(t.mul(t.ramp(t.noise(t.a('UVMap').outputs[0],9.,5),.5,.8),.22),t.mix(f,(.72,.68,.59),(.84,.80,.71)),(.30,.36,.62)),(.006,.016,.22)),ro=.92,nor=t.bump(f,.3,.0003),ss=.0))(tx(t,press),fib(t)))
     def sheet(name,m,nx=230,ny=300):
         X=np.linspace(-SW/2,SW/2,nx); Y=np.linspace(-SH/2,SH/2,ny); gx,gy=np.meshgrid(X,Y); o=K.mesh(name,np.c_[gx.ravel(),gy.ravel(),0*gx.ravel()],[(i*nx+j,i*nx+j+1,(i+1)*nx+j+1,(i+1)*nx+j) for i in range(ny-1) for j in range(nx-1)],m,180); l=o.data.uv_layers.new(name='UVMap'); vi=np.empty(len(o.data.loops),int); o.data.loops.foreach_get('vertex_index',vi); U=np.c_[gx.ravel()/SW+.5,gy.ravel()/SH+.5]; l.data.foreach_set('uv',U[vi].astype('f4').ravel()); o['n']=1; return o,gx,gy
     TOP=sheet('topsheet',topm); TOP[0].data.attributes.new('er','FLOAT','POINT'); CAR=sheet('carbon',cam,90,120); COP=sheet('copy',copm,90,120)
@@ -103,12 +114,12 @@ def build(K):
         b.R[:]=E0[0]; b.loc=E0[1].copy(); b.Rw=E0[2]; c=np.array([p[0],p[1],.0066+lift]); b.arm('R',c+EW,pole=(.55,-.55,.9),hand=EH_,tw=.5); return c
     def setup(b):
         b.reset((.23,-.66,-.93)); b.set(spine03=(18,0,0),spine02=(12,0,0)); b.Rw=rot((0,0,1),pi+radians(16)); b.fk(); b.loc=b.loc+np.array([.27,-.33,.27])-b.j('upperarm01.R'); b.fk(); g=np.array([0,0,.0066]); up=ER0@np.array([0,0,1.]); hold=g+up*.034; b.pinch('R',hold,nrm((-.42,.28,-.72)),nrm((-.62,.62,-.46)),pole=(.55,-.55,.9),curl=((40,44,14),(44,46,16),(50,52,22),(56,56,28)),gap=.0240); ax_=ER0.T@(b.tip('R',1)-b.tip('R',2)); global ERZ; ERZ=rot((0,0,1),atan2(-ax_[0],ax_[1]))   # the thin way of the block lies between thumb and finger
-    A1=Actor(K,'worker',1.80,'fair',setup); b=A1.b; print('eraser grip miss mm',round(b.miss*1000,2)); EW=b.j('wrist.R')-np.array([0,0,.0066]); EH_=b.G[BI['wrist.R']].copy(); E0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); A1.garment('coat',blk,ease=.016,sleeve=.96,smooth=20,stiff=6.,frames=26,arms=True); A1.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); A1.eh=ehand
+    A1=Actor(K,'worker',1.80,'fair',lambda b:setup(b.slimhands(.90) or b),close=True); b=A1.b; print('eraser grip miss mm',round(b.miss*1000,2)); EW=b.j('wrist.R')-np.array([0,0,.0066]); EH_=b.G[BI['wrist.R']].copy(); E0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); A1.garment('coat',blk,ease=.016,sleeve=.96,smooth=20,stiff=6.,frames=26,arms=True); A1.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2); A1.eh=ehand
     ERS.rotation_mode='QUATERNION'; from mathutils import Matrix
     er_q=Matrix((ER0@ERZ).tolist()).to_quaternion(); K.mover(ERS,lambda f:K.M(tuple(epos(f)),er_q))
     # ---- the hand that keeps
     def setup2(b): b.reset((-.36,-.62,-.86)); b.Rw=rot((0,0,1),pi-radians(30)); b.set(spine03=(16,0,0),spine02=(10,0,0)); b.fk(); b.loc=b.loc+np.array([-.30,-.40,.26])-b.j('upperarm01.L'); b.fk(); b.pinch('L',np.array([-.062,-.088,.006]),nrm((.30,.30,-.90)),nrm((.42,.84,-.28)),pole=(-.6,-.5,.6),curl=((34,36,14),(38,40,16),(46,46,22),(52,50,26)),gap=.007)
-    A2=Actor(K,'woman',1.68,'deep',setup2); b=A2.b; print('taking grip miss mm',round(b.miss*1000,2)); A2.TW=b.j('wrist.L')-np.array([-.062,-.088,.006]); A2.TH=b.G[BI['wrist.L']].copy(); A2.T0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); b.reset((0,0,0)); b.Rw=rot((0,0,1),pi-radians(20)); b.fk(); b.loc=np.array([-.36,-.60,-.10])-b.j('upperarm01.L'); g=np.array([-.070,-.325,.075]); b.pinch('L',g,nrm((.30,-.86,.25)),nrm((.80,.25,.52)),pole=(-.5,-.3,-1.),curl=((30,34,14),(34,38,16),(40,42,20),(46,46,24)),gap=.008); print('keeping grip miss mm',round(b.miss*1000,2)); A2.K0=b.snap(); A2.KW=b.j('wrist.L')-g; A2.KH=b.G[BI['wrist.L']].copy(); b.R[:]=A2.T0[0]; b.loc=A2.T0[1].copy(); b.Rw=A2.T0[2]; b.fk(); A2.garment('coat',lin,ease=.016,sleeve=.96,smooth=20,stiff=4.,frames=26,arms=True); A2.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2)
+    A2=Actor(K,'woman',1.68,'deep',lambda b:setup2(b.slimhands(.84) or b),close=True); b=A2.b; print('taking grip miss mm',round(b.miss*1000,2)); A2.TW=b.j('wrist.L')-np.array([-.062,-.088,.006]); A2.TH=b.G[BI['wrist.L']].copy(); A2.T0=(b.R.copy(),b.loc.copy(),b.Rw.copy()); b.reset((0,0,0)); b.Rw=rot((0,0,1),pi-radians(20)); b.fk(); b.loc=np.array([-.36,-.60,-.10])-b.j('upperarm01.L'); g=np.array([-.070,-.325,.075]); b.pinch('L',g,nrm((.30,-.86,.25)),nrm((.80,.25,.52)),pole=(-.5,-.3,-1.),curl=((30,34,14),(34,38,16),(40,42,20),(46,46,24)),gap=.008); print('keeping grip miss mm',round(b.miss*1000,2)); A2.K0=b.snap(); A2.KW=b.j('wrist.L')-g; A2.KH=b.G[BI['wrist.L']].copy(); b.R[:]=A2.T0[0]; b.loc=A2.T0[1].copy(); b.Rw=A2.T0[2]; b.fk(); A2.garment('coat',lin,ease=.016,sleeve=.96,smooth=20,stiff=4.,frames=26,arms=True); A2.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck','upperarm'),eyes=False,sub=2)
     G=dict(k=None)
     K.area('win',(-.62,.42,.62),(0,.0,0),.42,17,(.72,.84,1.),.5); K.area('rake',(-.40,.10,.055),(0,.012,0),.06,1.5,(.80,.90,1.),.05); K.area('fill',(.45,-.5,.5),(0,0,0),.5,3.2,(1.,.82,.62)); K.area('kp',(-.30,-.62,.55),(0,-.32,.10),.22,5.0,(1.,.93,.84)); K.area('backl',(.12,.62,.42),(0,-.1,.1),.35,7.5,(.86,.93,1.))
     K.world(lambda t,x,y,z:((.020,.026,.036,1),(.008,.010,.014,1)))
@@ -122,6 +133,11 @@ def sheets(f):
     """displacements of each sheet: (dx,dy,rot,lift) for top, carbon, copy; and the copy's bend toward the hand that takes it"""
     q=sm(224,284,f); jolt=.004*exp(-max(0,f-222)/6.)*sin((f-222)*1.3)*(f>222); q2=sm(238,334,f)
     return dict(top=(.172*q,-.047*q,-.33*q,0),car=(.0045+.124*q2,-.0035-.009*q2,.030+.39*q2,0),cop=(jolt*.25,0,0,0),card=jolt)
+def curl(V,gx,gy,a,L,r):
+    """the near left corner lifts and rolls over as the sheet is dragged away: L is how far in from the corner it has come loose"""
+    if L<=1e-4: return
+    c=((gx+SW/2)*.62+(gy+SH/2)*.785); th=np.clip((L-c)/r,0,None); k=th>0; n=np.array([.62*cos(a)-.785*sin(a),.62*sin(a)+.785*cos(a)]); big=np.maximum(th-pi*.95,0); t2=np.minimum(th,pi*.95); d=(L-r*np.sin(t2)-big*r*cos(pi*.95))-c; z=r*(1-np.cos(t2))+big*r*sin(pi*.95)
+    V[...,0]+=np.where(k,d*n[0],0); V[...,1]+=np.where(k,d*n[1],0); V[...,2]+=np.where(k,z,0)
 def take(f): return sm(556,632,f)
 def setmesh(K,o,V): o.data.vertices.foreach_set('co',V.astype('f4').ravel()); o.data.update()
 def pose(K,f):
@@ -130,15 +146,15 @@ def pose(K,f):
         c,sn=cos(m[2]),sin(m[2]); py=SH/2; return np.stack([gx*c-(gy-py)*sn+m[0],gx*sn+(gy-py)*c+py+m[1],np.zeros_like(gx)+z],-1)
     # top sheet: dented under the rubber, crease humped ahead of it when it catches
     o,gx,gy=TOP; er=ERC(gx,gy,g)/14.; o.data.attributes['er'].data.foreach_set('value',er.astype('f4').ravel()); p=stroke(f); V=rt(gx,gy,M['top'],.0052)
-    live=(f<240 or keep); st=2*pi*g/P; dirn=cos(st)
+    live=(f<240 or keep); st=2*pi*ph(g)/P; dirn=cos(st)
     if live: d2=((gx-p[0])/.016)**2+((gy-p[1])/.013)**2; V[...,2]+=-.0007*np.exp(-d2)+.0011*np.exp(-(((gx-p[0]-.021*np.sign(dirn))/.0075)**2+((gy-p[1])/.022)**2))*abs(dirn)
     catch=exp(-((g-196)/9.)**2) if g<=214 else exp(-max(0,g-214)/12.); V[...,2]+=.0085*catch*np.exp(-(((gx-p[0]-.030)/.0085)**2+((gy-p[1])/.040)**2)); er2=np.clip(er/2.5,0,1); V[...,2]+=.0007*er2*np.sin(gx*900+gy*400)*np.sin(gy*1100-gx*300)
-    q=sm(224,284,f) if not keep else 0; V[...,2]+=.020*q*np.exp(-((gx+.06)/.05)**2)*(1+.4*np.sin(gy*30))+.0015*q; clipz=np.exp(-((gy-SH/2)/.012)**2); setmesh(K,o,V.reshape(-1,3)); o.hide_render=False
-    o,gx,gy=CAR; m=M['car']; V=rt(gx,gy,m,.0040); q=sm(238,334,f) if not keep else 0; V[...,2]+=q*(.0022+.011*np.exp(-((gx-.076)/.03)**2)*(.5+.5*np.sin(gy*22+1))); setmesh(K,o,V.reshape(-1,3))
+    q=sm(224,284,f) if not keep else 0; V[...,2]+=.020*q*np.exp(-((gx+.06)/.05)**2)*(1+.4*np.sin(gy*30))+.0015*q; curl(V,gx,gy,M['top'][2],.105*sin(pi*min(1,q*1.0))**.6*(q>0)*(1-.55*q),.017); setmesh(K,o,V.reshape(-1,3)); o.hide_render=False
+    o,gx,gy=CAR; m=M['car']; V=rt(gx,gy,m,.0040); q=sm(238,334,f) if not keep else 0; V[...,2]+=q*(.0022+.011*np.exp(-((gx-.076)/.03)**2)*(.5+.5*np.sin(gy*22+1))); curl(V,gx,gy,m[2],.120*sin(pi*min(1,q))**.6*(q>0)*(1-.5*q),.019); setmesh(K,o,V.reshape(-1,3))
     # the copy
     o,gx,gy=COP; m=M['cop']
     if keep:
-        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); C0=np.array([-.006,-.350,.004]); zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
+        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,858,f)**1.6; C0=np.array([-.006-.05*dr,-.350,.004-.42*dr]); ang-=.5*dr; zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
     else:
         tk=take(f); V=rt(gx,gy,m,.0030); pull=sm(585,640,f); c=np.array([-.068,-.092]); d=np.hypot(gx-c[0],gy-c[1]); lift=tk*.055*np.exp(-(d/.085)**2)+tk*.010*np.exp(-(d/.16)**2); V[...,2]+=lift; V[...,0]+=-.200*pull*pull; V[...,1]+=-.110*pull*pull; V[...,2]+=.05*pull*pull
     setmesh(K,o,V.reshape(-1,3)); cop=V
@@ -161,7 +177,7 @@ def pose(K,f):
     # hands
     A1.show(f<300 or keep)
     if f<300 or keep: c=epos(f); A1.eh(A1.b,(c[0],c[1]),c[2]-.0066); A1.pose()
-    on=486<=f<640 or keep; A2.show(on); bpyh=ERS; ERS.hide_render=not(f<300 or keep); [setattr(ch,'hide_render',ERS.hide_render) for ch in ERS.children]
+    on=486<=f<640 or(keep and f<860); A2.show(on); COP[0].hide_render=keep and f>=864; bpyh=ERS; ERS.hide_render=not(f<300 or keep); [setattr(ch,'hide_render',ERS.hide_render) for ch in ERS.children]
     if on:
         b=A2.b; b.R[:]=A2.T0[0]; b.loc=A2.T0[1].copy(); b.Rw=A2.T0[2]
         if keep:
@@ -175,18 +191,19 @@ def score(M):
     q=np.random.default_rng(12); n=M.nz
     for f_,g_ in ((221,.40),(301,.30),(560,.34),(628,.28)): M.put(M.knock(2300,.010),f_,g_,-.05,.25); M.put(M.knock(760,.022),f_+.4,g_*.6,-.05,.3)   # the spring clip
     rub=np.zeros((M.NS,2)); src=M.nz(900,7800); lo=M.nz(140,700)
-    fr=M.F_; g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); v=np.abs(np.cos(2*pi*g/P))**.8*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.35,np.where(fr>=640,np.interp(fr,[640,838,882,900],[.16,.16,.9,1.]),0))); M.extra=(src*(.20*v**1.6)[:,None]+lo*(.30*v)[:,None])*lvl[:,None]
+    fr=M.F_; g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/P))**.8)*dv*(1+.35*np.sin(g*.37)*np.sin(g*.11+1))*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.35,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.16,.16,.8,1.]),0))); M.extra=(src*(.20*v**1.6)[:,None]+lo*(.30*v)[:,None])*lvl[:,None]
     k=0
-    while k*P/2<214:
-        f=k*P/2+P/4; M.put(M.knock(88+10*(k%2),.030),f,.30*(1.3 if f>112 else 1),(-.2,.2)[k%2],.15); k+=1
+    while k*P/2+P/4<_PH[-1]:
+        f=float(np.interp(k*P/2+P/4,_PH,_G)); M.put(M.knock(88+10*(k%2),.030),f,.30*(1.3 if f>112 else 1),(-.2,.2)[k%2],.15); k+=1
     for f,a in ((186,.5),(196,.95),(205,.6)): M.put(M.crack(.018,1200,9000),f,a*.55,0,.25); M.put(M.knock(230,.03),f,a*.5,0,.2)
     u=M.tt(.55); tear=M.edge(M.bp(q.normal(size=len(u)),1500,12000)*(q.random(len(u))>.55)*np.interp(u,[0,.05,.4,.55],[0,1,.7,0]),200); M.put(tear,218,.75,.2,.25)
     M.put(M.boom(110,42,1.6,.32,.7),222,.95,0,.3); M.put(M.knock(140,.09),222,.7,0,.35); M.hush(216,221.5,.6)
-    for f,d,g_ in ((232,1.0,.30),(276,1.7,.18),(588,1.1,.26)): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),2200,9500)*np.sin(pi*u/d)**1.3,900),f,g_,.3 if f<500 else -.4,.35)
+    for f,d,g_ in ((232,1.0,.30),(276,1.7,.18),(588,1.1,.26),(826,.7,.22)): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),2200,9500)*np.sin(pi*u/d)**1.3,900),f,g_,.3 if f<500 else -.4,.35)
     M.put(M.knock(1500,.012),556,.20,-.3,.4); M.put(M.crack(.012,2500,10000),556,.16,-.3,.3)
     for f in (300,640): M.put(M.fork(NT(12 if f==300 else 7),9,3.4),f,.40,0,.65)
     for f,s,g_ in ((352,19,.22),(366,24,.20),(382,27,.16),(640,19,.2),(660,24,.2),(684,31,.18),(712,36,.14)): M.put(M.pluck(NT(s),1.8,.80),f,g_,(-.3,.3)[int(s)%2],.6)
     M.extra=M.extra+M.drone(M.D1*1.122,[(0,.42),(200,.62),(222,.10),(300,.22),(486,.30),(640,.55),(840,.55),(900,.42)],[(0,.40),(214,.55),(230,.05),(360,.20),(640,.45),(900,.35)])+n(200,900)*.010
+    M.whoosh(866,1.5,160,1100,.22,0,.5)
     M.chord([NT(s) for s in (12,19,27)],300,500,.34); M.chord([NT(s) for s in (8,15,24,27)],480,660,.36); M.chord([NT(s) for s in (12,19,24,28,31)],636,880,.74,30,60)
 NT=lambda s:41.2*2**(s/12)
 ROOM=(1.6,.38)
