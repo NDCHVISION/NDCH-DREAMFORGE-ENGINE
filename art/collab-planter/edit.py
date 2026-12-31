@@ -23,7 +23,7 @@ class Parts:
         if not fr: return np.full((H,W,3),40,np.uint8)
         return fr[min(fr,key=lambda q:abs(q-f))]
 PT=Parts()
-FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'don':.50,'kin':.57,'below':.52,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
+FOC={'h1':.50,'h2':.60,'coins':.50,'tray':.47,'shadow':.53,'hat':.42,'whistle':.52,'wharf':.55,'don':.50,'kin':.57,'below':.56,'bow':.52,'fort':.62,'gun':.50,'low':.53,'hold':.58}
 PULL=46; LAND=15          # frames of pull-back; the wide frame it lands on
 HATW=(0.,0.,1.)
 def pic(f):
@@ -136,7 +136,7 @@ def clock(t):
 T_END=S['12b']['t1']+.55
 W0=lambda n,k=0:S[n]['words'][k][1]-.06
 PUNCH={'coins':[(W0('02a',5),1.38,.50,.30),(W0('02b'),1.55,.50,.80)],'tray':[(W0('03b'),1.62,.60,.62),(W0('03c'),1.70,.24,.34)],
- 'wharf':[(W0('05b'),2.2,.10,.80),(W0('05b',3),2.05,.02,.47)],'dawn':[(W0('10a',2),1.62,.46,.66),(W0('10a',5),1.0,.5,.5),(W0('10a',8),2.0,.22,.40)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.85,.78,.50)],'low':[(W0('08b',2),1.42,.50,.46)],'bow':[(W0('06c',4),2.3,.30,.36)],'below':[(W0('06b',1),1.75,.50,.40)],'kin':[(0,1.34,.30,.50)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
+ 'wharf':[(W0('05b'),2.2,.10,.80),(W0('05b',3),2.05,.02,.47)],'dawn':[(W0('10a',2),1.62,.46,.66),(W0('10a',5),1.0,.5,.5),(W0('10a',8),2.0,.22,.40)],'house':[(W0('11a',5),1.55,.50,.52)],'wide':[(W0('10b',2),1.85,.78,.50)],'low':[(W0('08b',2),1.42,.50,.46)],'bow':[(W0('06c',4),2.3,.30,.36)],'below':[(W0('06b',1),1.16,.50,.62)],'kin':[(0,1.06,.42,.46)],'gun':[(W0('07b',4),1.50,.36,.56)],'hold':[(S['09a']['t0']-.10,1.40,.86,.42)],
  'whistle':[(W0('04d',3),1.35,.55,.30)],'free':[(W0('12b',3),1.28,.46,.42)]}
 MATCH=(1.10,-27.,-22.); SPILL=.30; SWAY={'free':0,'h1':0}
 def punch(x,c,t):
@@ -165,7 +165,7 @@ def frame(f,capt=True):
     # loop: the hat in the sun gives way to the hat in the dark
     e=NF-f
     if e<=22:      # the light leaves the wall and stays on the hat, so the loop closes dark on dark
-        a=SM((22-e)/15); yy,xx=np.ogrid[0:H,0:W]; m=np.clip((1.42-np.sqrt(((xx-540)/330.)**2+((yy-915)/318.)**2))/.42,0,1)[...,None].astype(np.float32); m=m*m*(3-2*m); x=x*(1-a*(1-m)*np.array([.90,.87,.80],np.float32))*(1-.16*a*m)
+        a=SM((22-e)/15); yy,xx=np.ogrid[0:H,0:W]; rs=1+max(0,e-10)*.014; m=np.clip((1.0-np.sqrt(((xx-550)/(293.*rs))**2+((yy-927)/(308.*rs))**2))/.10,0,1)[...,None].astype(np.float32); m=m*m*(3-2*m); x=x*(1-a*(1-m)*np.array([.90,.87,.80],np.float32))*(1-.16*a*m)
     if e<=6: q=zoom(PT.get('h1',-e),Z0,.62).astype(np.float32); a=SM(1-e/7); x=x*(1-a)+q*a
     if t<at('h2')-.02 or e<=6:
         a=1. if e>6 else SM(1-e/7); a*=1 if e<=6 else SM((at('h2')-.02-t)/.18); comp(x,*LN,0,a); comp(x,*LH,0,a)

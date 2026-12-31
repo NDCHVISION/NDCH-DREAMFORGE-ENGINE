@@ -2,7 +2,7 @@
   "slug": "ARTIFACT_036_THE_MAN_WHO_STOLE_HIMSELF",
   "goal": "Finish the NDCH x @truecrimesbyamma collab film, ready for the owner's yes",
   "phase": "review",
-  "updated": "2026-12-31T03:17:49.000Z",
+  "updated": "2026-12-31T05:44:21.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "fact": "Final cut 84.2 s passes the release gate (one waiver: the whistle pause), -14.0 LUFS, -1.8 dBTP, 14 Mbps",
-      "proof": "art/collab-planter/gate_report.json, sha256 d54988bcd8059814"
+      "proof": "art/collab-planter/gate_report.json, sha256 8d36431e3f36657e"
     },
     {
       "fact": "Gemini reviewed four rounds: 7.7, 8.1, 8.2, 7.8 (separate chats, not comparable); round 3 vs round 4 side by side was a tie, round 4 kept on the frames",
@@ -28,6 +28,10 @@
     {
       "fact": "Rewritten lines cleared by Astra 6.3 (9.5 on the sunrise and owner lines)",
       "proof": "Astra 6.3, Dec 30 2026"
+    },
+    {
+      "fact": "Round 6 is the current cut: new boarding shots, dark loop, brighter captain, cleaner \"All right\"",
+      "proof": "Astra 6.3 picked it both ways round (reviews/THE_MAN_WHO_STOLE_HIMSELF/rounds.md)"
     }
   ],
   "rejected": [
@@ -46,10 +50,14 @@
     {
       "idea": "Gemini round 3: 13 coins on the table",
       "why": "the frame at 6.6 s shows 16"
+    },
+    {
+      "idea": "Smalls pushed deeper into shadow",
+      "why": "Astra, both ways round: the folded arms stop reading"
     }
   ],
   "next": [
-    "Owner watches the round 4 cut and decides: ship it, or another pass (boarding shot, silhouette, loop)",
+    "Owner watches the round 6 cut and decides: ship it, or animate the families and record a second voice",
     "Owner's yes, then the message to @truecrimesbyamma",
     "Upload the film to a release only after the owner approves it: this repo is public"
   ],
