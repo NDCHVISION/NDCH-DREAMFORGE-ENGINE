@@ -7,3 +7,4 @@
 5. **Punch-in clocks start at the cut.** A punch with time 0 kept zooming from the start of the film. Look at a contact sheet of the finished file, not only at test frames.
 6. **Fading captions in early overlaps the one before.** Leave a full frame between them.
 7. **Check the reviewer.** Gemini counted 13 coins; there are 16.
+8. **Do not chase a single score.** Three visible fixes went in and the solo score fell from 8.2 to 7.8; side by side it was a tie. Compare cuts both ways round (rule 45), then look at the frames.

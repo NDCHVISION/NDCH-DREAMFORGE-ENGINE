@@ -58,6 +58,55 @@ def buttons(coat):
         h=bv.ray_cast(Vector((q.x,-1,q.z)),Vector((0,1,0)))
         if h[0]: o.data.transform(Matrix.Translation((0,h[0].y-.017-q.y,0))); n+=1
     print('buttons',n,len(B))
+def tailor(coat,rig,c):
+    """bake the posed coat and cut real cloth into it: folds that gather at the elbows, drag from the armpits and buttons, a set-in shoulder seam, turned cuffs"""
+    from mathutils import noise as NZ
+    vl=bpy.context.view_layer
+    for m in coat.modifiers:
+        if m.type=='SUBSURF': m.levels=m.render_levels=3
+        m.show_viewport=True
+    vl.update(); dg=bpy.context.evaluated_depsgraph_get(); ev=coat.evaluated_get(dg); me=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=dg)
+    gn={g.index:g.name.replace(P,'') for g in coat.vertex_groups}; pb=rig.pose.bones; J={S:[pb[P+S+n].head.copy() for n in('Arm','ForeArm','Hand')] for S in('Left','Right')}
+    no=np.array([v.normal for v in me.vertices]); co=np.array([v.co for v in me.vertices]); D=np.zeros(len(co)); wear=np.zeros(len(co)); gs=lambda x,s:math.exp(-(x/s)**2); fold=lambda p:abs(math.sin(math.pi*p))**.8-.62
+    for i,v in enumerate(me.vertices):
+        w={}
+        for g in v.groups: w[gn.get(g.group,'')]=w.get(gn.get(g.group,''),0)+g.weight
+        p=v.co; n1=NZ.noise(p*7.); n2=NZ.noise(p*3.1+Vector((4,1,7))); h=0.
+        for S in('Left','Right'):
+            a=w.get(S+'Arm',0)+w.get(S+'ForeArm',0)+w.get(S+'Hand',0)
+            if a<.05: continue
+            A,El,W=J[S]; up=w.get(S+'Arm',0)>=w.get(S+'ForeArm',0)+w.get(S+'Hand',0); b0,b1=(A,El) if up else(El,W); ax=(b1-b0); L=ax.length; ax.normalize(); q=(p-b0).dot(ax); se=(q-L) if up else q; r=p-b0-ax*q
+            u_=ax.orthogonal().normalized(); v_=ax.cross(u_); ph=math.atan2(r.dot(v_),r.dot(u_)); inn=.55+.45*math.cos(ph-math.atan2(((W if up else A)-b0).dot(v_),((W if up else A)-b0).dot(u_)))
+            k=min(1,a*1.2); n3=NZ.noise(p*13.+Vector((9,3,2))); ps=se/(.040+.016*n2)+1.1*math.sin(ph+(.8 if S=='Left' else 2.1))+2.6*n1+.5*n3; br=min(1,max(.08,.62+1.9*NZ.noise(p*8.5+Vector((2,8,5)))))
+            h+=k*br*(.0105*gs(se,.070)*(.40+.60*inn)+.0030*(.5+n2))*fold(ps)
+            if up: h-=k*.0045*gs(q-.030,.0045); h+=k*.0030*gs(q-.045,.014)                      # set-in sleeve seam, a little roll below it
+            else:
+                d=L-q; h+=k*(.0042*min(1,max(0,(.066-d)/.004))-.0040*gs(d-.068,.0030)); wear[i]=max(wear[i],k*gs(d-.004,.010))
+            wear[i]=max(wear[i],.6*k*gs(se,.05)*max(0,1-inn))
+        t=max(0,1-sum(b for a_,b in w.items() if 'Arm' in a_ or 'Hand' in a_)*1.6)
+        if t>0 and p.y<.06:
+            zA=J['Left'][0].z
+            for sx in(1,-1):
+                x0,z0=sx*.185,zA-.085; dx,dz=p.x-x0,p.z-z0; R=math.hypot(dx,dz); an=math.atan2(dz,-sx*dx)
+                h+=t*.0080*gs(R-.075,.080)*fold(an*2.6+1.1*n1+R*5)*min(1,max(0,(.9-abs(an+.35))/.4))        # drag lines fanning out of the armpit
+            zb=zA-.265; h+=t*.0060*gs(p.z-zb,.050)*fold((p.z-zb)/.034+.8*math.sin(p.x*9)+1.3*n1)               # cloth stacking on the folded arms
+            h+=t*.0030*n2
+        D[i]=h
+    # settle the relief so it reads as cloth, not carving
+    E_=np.array([e.vertices[:] for e in me.edges]); dg_=np.bincount(E_.ravel(),minlength=len(D)).astype(float)
+    for _ in range(3): s_=np.bincount(E_[:,0],D[E_[:,1]],len(D))+np.bincount(E_[:,1],D[E_[:,0]],len(D)); D=.5*D+.5*s_/np.maximum(dg_,1)
+    me.vertices.foreach_set('co',(co+no*D[:,None]).astype(np.float32).ravel()); a=me.attributes.new('wear','FLOAT','POINT'); a.data.foreach_set('value',wear.astype(np.float32)); a=me.attributes.new('crease','FLOAT','POINT'); a.data.foreach_set('value',np.clip(-D/.005,0,1).astype(np.float32)); me.shade_smooth(); me.update()
+    o=bpy.data.objects.new('coat_cut',me); c.objects.link(o); o.parent=coat.parent; o.matrix_parent_inverse=coat.matrix_parent_inverse.copy(); o.matrix_basis=coat.matrix_basis.copy(); coat.hide_render=coat.hide_viewport=True
+    print('coat',len(D),'relief mm',round(D.min()*1e3,1),round(D.max()*1e3,1)); return o
+def wool():
+    """heavy navy wool you can count the threads of: twill ribs, nap, dust in the creases, pale wear on the edges"""
+    k=E.N('wool2'); tc=k.a('ShaderNodeTexCoord'); sx=k.a('ShaderNodeSeparateXYZ'); k.c(tc.outputs['Object'],sx.inputs[0]); X,Y,Z=sx.outputs
+    nz=k.a('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=55; nz.inputs['Detail'].default_value=5; k.c(tc.outputs['Object'],nz.inputs[0]); nb=k.a('ShaderNodeTexNoise'); nb.inputs['Scale'].default_value=7; nb.inputs['Detail'].default_value=6; k.c(tc.outputs['Object'],nb.inputs[0])
+    d=k.math('ADD',k.math('ADD',X,k.math('MULTIPLY',Y,.8)),k.math('MULTIPLY',Z,1.0)); tw=k.math('SINE',k.math('ADD',k.math('MULTIPLY',d,1180.),k.math('MULTIPLY',nz.outputs[0],2.2))); rib=k.math('ADD',k.math('MULTIPLY',tw,.5),.5)
+    at_=lambda n:(lambda q:(setattr(q,'attribute_name',n),q.outputs['Fac'])[1])(k.a('ShaderNodeAttribute')); w,cr=at_('wear'),at_('crease')
+    b=k.mix(k.rng(nb.outputs[0],.35,.68),(.013,.018,.032,1),(.027,.033,.052,1)); b=k.mix(k.math('MULTIPLY',rib,.26),b,(.050,.058,.082,1)); b=k.mix(k.math('MULTIPLY',cr,.55),b,(.005,.006,.010,1)); b=k.mix(k.math('MULTIPLY',w,.38),b,(.13,.12,.11,1)); k.c(b,k.b.inputs['Base Color'])
+    h=k.math('ADD',k.math('MULTIPLY',rib,.7),k.math('MULTIPLY',nz.outputs[0],.9)); bm=k.a('ShaderNodeBump'); bm.inputs['Strength'].default_value=.50; bm.inputs['Distance'].default_value=.0016; k.c(h,bm.inputs['Height']); k.c(bm.outputs[0],k.b.inputs['Normal'])
+    k.b.inputs['Roughness'].default_value=.93; k.b.inputs['Specular IOR Level'].default_value=.18; k.b.inputs['Sheen Weight'].default_value=.26; k.b.inputs['Sheen Roughness'].default_value=.40; return k.m
 def build(c,arms='folded'):
     r=K.make(c); rig=r['rig']
     for n in('cap','cuff','scarf','boots'):
@@ -80,6 +129,10 @@ def build(c,arms='folded'):
     else:
         for s,k in(('Left',1),('Right',-1)): ik(rig,s,(k*.27,y-.03,z-.56),(k*.40,y+.2,z-.3))
     K.fingers(rig,'Right',.42); K.fingers(rig,'Left',.30)
+    if arms=='folded':
+        vl.update(); t=tailor(r['coat'],rig,c); wm=wool()
+        for o in(t,bpy.data.objects.get('collar'),*[q for q in bpy.data.objects if q.name.startswith(('lapel','edge'))]):
+            if o: o.data.materials.clear(); o.data.materials.append(wm)
     h=HT.make(c); vl.update(); H=pb[P+'Head']; body=r['body']; g=[v.co for v in body.data.vertices]; top=max(v.z for v in g); hv=[v for v in g if v.z>top-.12]; cy=(min(v.y for v in hv)+max(v.y for v in hv))/2
     e=bpy.data.objects.new('HAT',None); E.link(e,c); h.parent=e; h.scale=(1.0,1.0,1.0)
     M=Matrix.Translation((0,cy-.004,top-.092))@Matrix.Rotation(math.radians(9),4,'X')

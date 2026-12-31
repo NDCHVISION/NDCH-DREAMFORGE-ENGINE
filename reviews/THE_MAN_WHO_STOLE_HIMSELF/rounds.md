@@ -1,4 +1,4 @@
-# THE MAN WHO STOLE HIMSELF: Gemini review, three rounds
+# THE MAN WHO STOLE HIMSELF: Gemini review, four rounds
 
 Gemini 4 Neon in the app (Roman Banks), Dec 30, 2026, on a 576 px copy of each cut. Rounds 2 and 3 were fresh chats, so it judged each cut cold. Machine gates passed on the final file (sha256 `0a1c6f19537e7835…`, `art/collab-planter/gate_report.json`).
 
@@ -42,3 +42,24 @@ Hook verdict every round: stops the scroll. Status: **round cap reached below 9*
 2. "All right" treated as the fort's voice.
 3. Finer detail on the Capitol dome.
 4. More life in the deck figures.
+
+## Round 4 (owner approved a fourth, Dec 30, 2026)
+
+Changed: tailored navy wool coat with folds, "All right" as the fort's voice, stonework on the Capitol dome. File sha256 `d54988bcd8059814…`. Release gate passed.
+
+Alone in a fresh chat it scored **7.8**: hook 8.5, clarity 8.0, picture 7.0, captions 8.5, voice 8.0, music and sound 8.5, pacing 8.0, ending 7.0. Scores from separate chats can't be compared (rule 45), so neither this drop nor the earlier climb from 7.7 to 8.2 proves anything.
+
+Side by side with round 3, both ways round: old 7.5 / new 7.8, then new 7.8 / old 7.8. **A tie.** In the second run it called the files identical; they are not. Chosen on the frames: the coat and the dome are better in the new cut and nothing is worse, so **round 4 is the current cut**.
+
+| Finding | Result |
+| --- | --- |
+| Coat and hand still read as clay (0:00, 0:48) | Open. Better, not solved |
+| Boarding shot muddy and stiff, hatch grate unclear (0:35) | Open |
+| Loop breaks on brightness (last 0.5 s) | Open |
+| "All right" sounds like a voice filter (0:58) | Open. The side-by-side run preferred it to the old one |
+| Doorway glows like a portal (1:09) | Open |
+| Coins read as sand dollars; $100 tray too quick | Open |
+| "The ship's owner" may read as Smalls' enslaver | Open. New wording needs Astra first |
+| Dome lacks the Statue of Freedom | **Rejected.** It is in the frame |
+
+What makes it a 9, most valuable first: rebuild the boarding shot so the hidden families read at a glance; push Smalls further into silhouette; darken the wall over the last half second so the loop closes.

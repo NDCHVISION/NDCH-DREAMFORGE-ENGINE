@@ -31,6 +31,15 @@
       ]
     },
     {
+      "id": "2026-12-30 THE MAN WHO STOLE HIMSELF, round 3 vs round 4, Gemini 4 Neon, standard wording",
+      "wording": "COMPARE_PROMPT in lib/review-compare.ts",
+      "verdict": "tie",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "old", "second": "new", "firstScore": 7.5, "secondScore": 7.8, "note": "sampled 1 fps, sound processed; named the voice at 0:58 and the dome" },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-30", "first": "new", "second": "old", "firstScore": 7.8, "secondScore": 7.8, "note": "sampled 1 fps, sound processed; called the files identical, which they are not" }
+      ]
+    },
+    {
       "id": "2026-12-30 FRAMES cut 11 (early build) against cut 10, Gemini 4 Neon",
       "wording": "COMPARE_PROMPT in lib/review-compare.ts",
       "verdict": "tie",

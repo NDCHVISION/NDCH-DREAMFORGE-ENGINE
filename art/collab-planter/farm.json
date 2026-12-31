@@ -1,1 +1,1 @@
-{"w": 900, "spp": 18, "chunk": 8, "full": ["h1", "h2", "hold", "dawn", "wide", "house", "dome", "gold", "free"], "shots": {"h1": [-14, 78], "low": [0, 138], "kin": [0, 73]}}
+{"w": 900, "spp": 26, "chunk": 6, "full": ["h1", "h2", "hold", "dawn", "wide", "house", "dome", "gold", "free", "low"], "shots": {"h1": [-14, 78], "low": [0, 138], "dome": [0, 71]}}

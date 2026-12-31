@@ -32,7 +32,7 @@ class Sea:
 class H1:
     """the hook: silhouette, arms folded, brim comes up a little as we pull in"""
     def build(s):
-        s.c=W(); K.sky('night',98,9); s.o=K.build_sea(s.c); s.P=T.pilothouse(s.c); s.o.location=(0,0,-6.4); lamp('AREA',(-2.6,-1.4,3.4),(0,.2,1.5),26,(.55,.72,1.),1.2); lamp('AREA',(.55,1.9,2.2),(.1,.3,1.6),26,(1.,.52,.2),.35,'RIM'); lamp('AREA',(0,-2.6,.4),(0,.3,1.5),2.2,(.6,.75,1.),1.5); lamp('AREA',(-1.15,-.55,1.22),(.0,.10,1.06),1.5,(1.,.62,.30),.22); lamp('AREA',(1.3,.9,2.0),(.25,.3,1.35),12,(1.,.56,.24),.25)
+        s.c=W(); K.sky('night',98,9); s.o=K.build_sea(s.c); s.P=T.pilothouse(s.c); s.o.location=(0,0,-6.4); lamp('AREA',(-2.6,-1.4,3.4),(0,.2,1.5),26,(.55,.72,1.),1.2); lamp('AREA',(.55,1.9,2.2),(.1,.3,1.6),34,(1.,.52,.2),.35,'RIM'); lamp('AREA',(0,-2.6,.4),(0,.3,1.5),2.2,(.6,.75,1.),1.5); lamp('AREA',(-1.15,-.55,1.22),(.0,.10,1.06),1.5,(1.,.62,.30),.22); lamp('AREA',(1.3,.9,2.0),(.25,.3,1.35),20,(1.,.56,.24),.18); lamp('AREA',(-1.25,.75,1.75),(-.15,.2,1.2),9,(.50,.68,1.),.18); lamp('AREA',(-1.5,.10,2.1),(0,.1,1.2),1.6,(.60,.76,1.),.14)
     d0=(.30,-1.72,1.33); d1=(.06,-1.12,1.47)
     def fr(s,cam,t,u):
         k=eo(u,1.8); p=lp(s.d0,s.d1,k); put(cam,(p[0],p[1],p[2]+.006*math.sin(t*1.7)),(.07,.3,1.53),36,.5*math.sin(t*1.1)); dof(cam,(Vector(p)-Vector((.08,.2,1.6))).length,2.8)
@@ -264,7 +264,7 @@ class Kin(Sea):
             if p['sk']:
                 o,v0=p['sk']; q_=np.clip((.98-v0[:,2])/.95,0,1)[:,None]**1.5; an=np.arctan2(v0[:,1],v0[:,0]); d_=np.stack([.050*np.sin(t*2.3+i+an*1.)+.018*np.sin(t*4.7+an*3),.030*np.sin(t*2.0+an*2+i),0*an],1); o.data.vertices.foreach_set('co',(v0+q_*(d_+np.array([-.045,0,0]))).astype(np.float32).ravel()); o.data.update()
         M=Matrix.Translation(s.S.location)@s.S.rotation_euler.to_matrix().to_4x4(); put(cam,M@Vector((13.3+.35*u,-3.4,2.75)),M@Vector((13.65+.12*u,1.4,2.55)),34)
-@shot('dome',ex=-.45,fog=(.0022,(.36,.22,.13)))
+@shot('dome',ex=-.18,fog=(.0022,(.36,.22,.13)))
 class Dome:
     """Washington: the dome, low sun, he goes there five times"""
     def build(s): s.c=W(); K.sky('dawn',-152,10); T.capitol(s.c)
