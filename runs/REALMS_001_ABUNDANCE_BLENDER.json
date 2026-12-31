@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2026-12-30T05:40:00.000Z",
+  "updated": "2026-12-31T06:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -88,6 +88,10 @@
     {
       "fact": "Movement fix pass 4 (owner approved Dec 30, 11:01 PM CT): arms in body 0 frames, lantern on steps 0, rope on coat 0, grips within 0.7 mm on the saved poses",
       "proof": "armcheck.py; preview REALMS_001_II_ABUNDANCE_movement_round_4_preview.mp4 sent to the owner"
+    },
+    {
+      "fact": "Owner watched the round 4 movement preview and said \"better\" (Dec 31, 12:08 AM CT). Not yet a go to render in the real set",
+      "proof": "chat with the owner, Dec 31, 2026"
     }
   ],
   "rejected": [
@@ -128,7 +132,8 @@
     "Gemini on the door shot is still owed"
   ],
   "unverified": [
-    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)"
+    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)",
+    "Gemini has not scored movement round 4: the app errored twice in fresh chats on Dec 31, so the owner has the file and the prompt"
   ],
   "actions": []
 }
