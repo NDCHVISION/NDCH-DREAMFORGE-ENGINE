@@ -183,6 +183,8 @@ Two short photo-post shapes, beside our 5 to 10-slide art carousels. An option, 
 - Slide 2 must add a cost or a decision, never describe the picture. "Then you stopped." only says what the bell did (8.2). "Then you let them be wrong about you." says what it cost (9.6).
 - Cover slide 2 with your hand. If slide 1 already gives the turn away, rewrite it.
 - 8 words or fewer a slide. The emblem is part of the object.
+- If the object swings, falls or pulls, whatever holds it must move with it: a swinging bell needs a leaning chain. Sparks and dust start at the point of impact.
+- Both Astra and Gemini see the finished pair. Astra passed the first flip at 9.3 with a dead-straight chain; Gemini caught it.
 
 **B. Notes list.** Slide 1 is a plain one-line confession. Then one topic per slide, 5 to 6 short items, set like a phone note. It earns saves, so every item must be something a person could tick off or recognise from their own week.
 
