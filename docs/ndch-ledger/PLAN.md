@@ -25,6 +25,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - `facebook_cover.py`: builds the 1640 x 624 Facebook cover.
 - File names: `ndch_ledger_v2_entry_<NNN>_<slug>_<NN>.png`.
 - Wording review (ENTRY 021 on): after the ChatGPT sharpen, send all slides, captions and first comments to Gemini for line-level fixes only, then confirm each proposed change with Astra 6.3 (Astra decides ties) before rendering.
+- First comments never ask the audience what to make next. ENTRY 015's was changed for this on Dec 31 (Astra 6.3: 9.6).
 - Uploading in Business Suite: attach in two batches (01 to 05, then 06 to 10) and check order before scheduling.
 
 ## Status
