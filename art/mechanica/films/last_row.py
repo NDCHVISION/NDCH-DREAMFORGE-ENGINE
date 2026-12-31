@@ -25,7 +25,7 @@ def camera(f):
     if s=='hang': return C((-2.15+.20*t+w[0],-1.10+.08*t,.92-.06*t+w[2]),(.10,.12,.62),34)
     if s=='her': return C((.12-.08*t+w[0]*.4,.90-.06*t,.235+w[2]*.3),(.0,.22,.315),34)
     if s=='tap': e=sm(0,1,t); return C((.40-.05*e+w[0],1.34-.05*e,.50+w[2]),(.25,.12,.47),25)
-    if s=='two': e=sm(0,1,t); return C((.26+w[0],1.24-.09*e,.285+w[2]),(.26,.18,.245),26)
+    if s=='two': e=sm(0,1,t); return C((.26+w[0],1.24-.09*e,.285+w[2]),(.26,.18,.225),25)
     e=sm(0,1,t); return C((.30+.16*e+w[0],-2.05-.10*e,1.12+.30*e+w[2]),(.18-.10*e,3.0+2.*e,.98+.30*e),31+2*e)
 ST=dict(ground=(.008,.012,.021),S=8.6,ex=1.9,gam=.72,c1=.74,x0=.50,fill=.06,bloom=.5,bt=.45,wav=.004)
 def start(): return None
@@ -56,16 +56,17 @@ def EYES(f):
 # ---------------------------------------------------------------- the girl
 def g_up(b,q,look=(0,0),reach=0.):
     from cast import stand
-    stand(b,0,.02,SEAT+.012,180,w=.10,crouch=.26*(1-q),lean=16*(1-q)+3,toe=8,look=look)
+    stand(b,0,-.035,SEAT+.012,180,w=.10,crouch=.26*(1-q),lean=16*(1-q)+3,toe=8,look=look)
     from figure import nrm
     for k,sg in(('L',-1),('R',1)): b.arm(k,b.j('upperarm01.'+k)+np.array([sg*.10,.16+.05*q,-.24-.02*q]),pole=(sg*.6,-.6,-.6),hand=((-sg*.4,.2,-.8),(-sg*.3,.95,-.1)))
     b.fk(); return b
+HZ,HT,HC=.050,.05,4
 def g_sit(b,bow=0.,sw=0.):
     from cast import stand
     from figure import eul,rot
-    b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.06,SEAT+.075])-hip
+    b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.06,SEAT+.090])-hip
     b.set(spine05=(6+16*bow,0,0),spine04=(4+14*bow,0,0),spine03=(4+14*bow,0,0),spine02=(3+10*bow,0,0),neck01=(4+8*bow,0,0),neck02=(4+6*bow,0,0),head=(6+12*bow,0,0)); b.fk()
-    for k,sg in(('L',-1),('R',1)): b.leg(k,np.array([sg*.075,.27+.05*sin(sw+(k=='L')*2.4),.17]),pole=(sg*.05,1,.5),foot=rot((0,0,1),pi)@eul(-8,0,0)); b.arm(k,np.array([sg*.17,.08,SEAT+.06]),pole=(sg*.8,-.5,.1),hand=((0,0,-1),(sg*.1,1,-.25))); b.curl(k,(18,22,26,30),thumb=(8,0,14))
+    for k,sg in(('L',-1),('R',1)): b.leg(k,np.array([sg*.075,.27+.05*sin(sw+(k=='L')*2.4),.17]),pole=(sg*.05,1,.5),foot=rot((0,0,1),pi)@eul(-8,0,0)); b.arm(k,np.array([sg*.165,-.03,SEAT+HZ]),pole=(sg*.8,-.5,.1),hand=((0,0,-1),(sg*.1,1,HT))); b.curl(k,(HC,HC,HC,HC),thumb=(-6,10,0))
     b.fk(); return b
 def g_down(b,t):
     """0 standing on the seat, 1 sitting on it: hips go back and down, the feet step off the front edge"""
@@ -77,16 +78,17 @@ def g_down(b,t):
     # the hips land on the seat while both boots are still on it; only then do the feet go off the front edge, one after the other
     d=sm(0,.50,t); g=sm(.42,1,t); b.load(mixpose(A,B,d)); b.loc=np.array(A[1])*(1-d)+np.array(B[1])*d+np.array([0,-.035*sin(pi*d),0]); b.set(spine05=b.R[BI_('spine05')]@eul(20*sin(pi*d)+10*sin(pi*g),0,0)); b.fk(); an=b.h[BI_('foot.L')][2]+.02
     for k,sg,dl in(('L',-1,.42),('R',1,.56)):
-        v=cl((t-dl)/.44); y0=lerp([.02],[.135],sm(.05,.42,t))[0]; yy=lerp([y0],[.29],sm(0,.55,v))[0]; zz=lerp([SEAT+.012+an+.035*sin(pi*min(1,v/.55))],[.17],sm(.45,1,v))[0]; b.leg(k,np.array([sg*.085,yy,zz]),pole=(sg*.22,.55,1.),foot=rot((0,0,1),pi)@eul(-8*v,0,0))
-        q=sm(.12,.50,t); b.arm(k,b.j('wrist.'+k)*(1-q)+np.array([sg*.185,.02,SEAT+.055])*q,pole=(sg*.8,-.5,.1))
+        v=cl((t-dl)/.44); y0=lerp([-.035],[.075],sm(.05,.42,t))[0]; yy=lerp([y0],[.29],sm(0,.55,v))[0]; zz=lerp([SEAT+.012+an+.035*sin(pi*min(1,v/.55))],[.17],sm(.45,1,v))[0]; b.leg(k,np.array([sg*.085,yy,zz]),pole=(sg*.22,.55,1.),foot=rot((0,0,1),pi)@eul(-8*v,0,0))
+        q=sm(.12,.50,t); b.arm(k,b.j('wrist.'+k)*(1-q)+np.array([sg*.185,-.03,SEAT+.088])*q,pole=(sg*.8,-.5,.1))
     b.fk(); return b
 def BI_(n):
     from figure import BI
     return BI[n]
+HIPY,HIPZ=-.090,.113
 def g_hang(b,kick=0.,look=0.,arr=0.,inn=''):
     """on her back across the seat, knees over the back rest, head off the front edge: the room is the right way up again"""
     from figure import eul,rot
-    b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,-.150+.03*arr,SEAT+.085+.012*arr])-hip   # arr=1: legs still in the air, chin still tucked
+    b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,HIPY+.03*arr,SEAT+HIPZ+.012*arr])-hip   # arr=1: legs still in the air, chin still tucked
     b.set(spine05=(-2+10*arr,0,0),spine03=(-6+18*arr,0,0),spine02=(-10+18*arr,0,0),spine01=(-12+16*arr,0,0),neck01=(-26+34*arr,0,0),neck02=(-20+26*arr,0,2),head=(-30+34*arr,0,3+look)); b.fk()
     for k,sg in(('L',1),('R',-1)):
         t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*(.175 if k==inn else .27),.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
@@ -136,9 +138,9 @@ def build(K):
     def chair():
         o=[]
         def pn(sz,loc,rx=0): q=K.box('p',sz,pan,.012,3); q.location=loc; q.rotation_euler=(rx,0,0); o.append(q)
-        pn((.41,.40,.022),(0,0,SEAT)); pn((.40,.020,.15),(0,-.232,.665),-.12)
+        pn((.41,.325,.022),(0,-.0375,SEAT)); pn((.40,.020,.125),(0,-.240,.650),-.12)      # a shallow seat: whoever lies back over it has both shoulders past the front edge
         for sg in(-1,1):
-            x=sg*.215; o.append(K.tube('l1',[(x,-.250,.755),(x,-.222,.62),(x,-.02,.44),(x,.235,.012)],.0105,iron)); o.append(K.tube('l2',[(x*.93,.17,.435),(x*.93,.0,.27),(x*.93,-.255,.012)],.0105,iron)); [o.append(K.lathe('ft',[(0,0),(.016,0),(.016,.03),(0,.03)],iron,12,0)) or setattr(o[-1],'location',(xx,yy,0)) for xx,yy in((x,.238),(x*.93,-.258))]
+            x=sg*.215; o.append(K.tube('l1',[(x,-.250,.755),(x,-.222,.62),(x,-.02,.44),(x,.235,.012)],.0105,iron)); o.append(K.tube('l2',[(x*.93,.085,.432),(x*.93,-.06,.27),(x*.93,-.255,.012)],.0105,iron)); [o.append(K.lathe('ft',[(0,0),(.016,0),(.016,.03),(0,.03)],iron,12,0)) or setattr(o[-1],'location',(xx,yy,0)) for xx,yy in((x,.238),(x*.93,-.258))]
         o.append(K.tube('c1',[(-.20,-.105,.150),(.20,-.105,.150)],.0095,iron)); o.append(K.tube('c2',[(-.215,.175,.09),(.215,.175,.09)],.0085,iron))
         s=(SEAT-.011-.158)/8; e=K.emblem('mark',8*s,mk,.022,ridge=False); e.location=(0,-.07,.158+4*s); e.rotation_euler=(.0,0,pi); o+=[e]+list(e.children); return o
     C0=bpy.data.collections.new('chair'); K.COL=C0; chair(); K.COL=W
