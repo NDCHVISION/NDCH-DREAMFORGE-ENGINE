@@ -97,6 +97,8 @@ def shot_frame(i, t, dx, dy, zmul):
     c = CAMS[i]
     if 'moves' in c:
         z, cx, cy = move_window(c['moves'], t - S[i]); z *= zmul
+        for p0, amt in c.get('punch', []):               # a hit you can see: in over four frames, settling after
+            z *= 1 + amt * ease((t - S[i] - p0) / 0.13) * (1 - ease((t - S[i] - p0 - 0.13) / 0.6))
         hw, hh = W / 2 / z, H / 2 / z
         cx = min(max(cx, hw), W - hw); cy = min(max(cy, hh), H - hh)
         M = np.float32([[z, 0, W / 2 - z * (cx + dx / 1.2)], [0, z, H / 2 - z * (cy + dy / 1.2)]])
@@ -209,7 +211,7 @@ def render_t(t):
     """the last LOOP seconds dissolve into the seconds before frame one, so the last frame is the first frame"""
     img = render_core(t)
     if t > TOTAL - LOOP:
-        a = ease((t - (TOTAL - LOOP)) / (LOOP - 0.13)); img = img * (1 - a) + render_core(t - TOTAL, ease((t - (TOTAL - 0.2)) / 0.14)) * a
+        a = ease((t - (TOTAL - LOOP)) / (LOOP - 0.13)); img = img * (1 - a) + render_core(t - TOTAL, 0.0) * a      # the opening line stays off until frame one
     return np.clip(img, 0, 255).astype(np.uint8)
 
 
@@ -222,12 +224,12 @@ def render_core(t, type_a=1.0):
         i = slide_at(t); img = frame_of(i, t).astype(np.float32); out = (img, i)
     img, i = out
     # type: the outgoing slide's line fades as its join begins
-    fade = type_a
+    fade = 1.0
     if i + 1 < NS:
         kind, dur = JOINS[i]
-        fade = type_a * (1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2))
+        fade = (1 - ease((t - (S[i + 1] - dur / 2 - 0.15)) / 0.2))
     elif LOOP: fade = 1 - ease((t - (TOTAL - LOOP - 0.55)) / 0.35)      # the closing line clears before the opening line arrives
-    img = RT.type_layer(img, i, t, fade)
+    img = RT.type_layer(img, i, t, fade, line=type_a)
     # grain and vignette, the house finish
     vg = cfg.get('vignette', 0.22)
     r = ((U - W / 2) / (W / 2)) ** 2 + ((V - H / 2) / (H / 2)) ** 2
