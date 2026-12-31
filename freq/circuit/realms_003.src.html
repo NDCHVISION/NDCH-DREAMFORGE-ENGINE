@@ -224,7 +224,7 @@ if (PHOTO) { terrainMat.roughness = 0.95; terrainMat.envMapIntensity = 0.6; }
 const terrain = new THREE.Mesh(terrainGeo, terrainMat); scene.add(terrain);
 // ---------------- materials ----------------
 const iron = pbr(0x22201e, 0.48, 0.55, PHOTO ? { roughnessMap: IRON_ROUGH } : {});   // painted wrought iron, the paint worn to metal in places
-const stone = pbr(0x8a7b66, 0.9), wood = pbr(0xffffff, 0.72, 0, PHOTO ? { map: WOOD_DARK } : {}), soil = pbr(0x3a2618, 1.0), paper = pbr(0xe9dcbc, 0.85), tile = pbr(0x9c8a70, 0.9);
+const stone = pbr(0x8a7b66, 0.9), wood = pbr(0xffffff, 0.72, 0, PHOTO ? { map: WOOD_DARK } : {}), soil = pbr(0x3a2618, 1.0), paper = pbr(0xe9dcbc, 0.85), ledgerPaper = pbr(0xae9a72, 0.85), tile = pbr(0x9c8a70, 0.9);
 const brass = pbr(0x9a6a2c, 0.32, 1.0);   // cast bell bronze
 if (!PHOTO) { wood.map = null; wood.color.set(0x5a3a22); brass.color.set(0xb08a3c); }
 if (PHOTO) { stone.color.set(0xffffff); stone.onBeforeCompile = (sh) => {   // dressed ashlar (look pass Dec 9): flat beige read as untextured blocks
@@ -445,7 +445,7 @@ const BENCH = V3(-12.4, 0, -2.6);
   for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.05 + hash(i) * 0.05, 0.3), pbr(BOOK_COLS[i * 3 % 12], 0.7)); b.position.set(BENCH.x - 0.95, 0.97 + i * 0.07, BENCH.z - 0.2); b.rotation.y = (hash(i * 5) - 0.5) * 0.5; library.add(b); }
   for (let i = 0; i < 5; i++) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.004, 0.29), paper); e.position.set(BENCH.x - 0.4 + i * 0.12, 0.965, BENCH.z - 0.28 + (i % 2) * 0.06); e.rotation.y = (hash(i) - 0.5) * 0.6; library.add(e); } }
 const ledger = new THREE.Group(); ledger.position.set(BENCH.x + 0.4, 0.97, BENCH.z + 0.05); library.add(ledger);
-const ledgerPage = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.46), paper); ledgerPage.position.x = 0.17; ledger.add(ledgerPage);
+const ledgerPage = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.03, 0.46), ledgerPaper); ledgerPage.position.x = 0.17; ledger.add(ledgerPage);
 const LEDGER_CV = document.createElement('canvas'); LEDGER_CV.width = 256; LEDGER_CV.height = 340; const LEDGER_TEX = new THREE.CanvasTexture(LEDGER_CV); LEDGER_TEX.colorSpace = THREE.SRGBColorSpace;
 let ledgerInk = -1; function inkLedger(k) { k = Math.round(k * 40) / 40; if (k === ledgerInk) return; ledgerInk = k; const x = LEDGER_CV.getContext('2d'); x.clearRect(0, 0, 256, 340);
   x.strokeStyle = 'rgba(60,40,30,0.35)'; for (let y = 24; y < 340; y += 18) { x.beginPath(); x.moveTo(10, y); x.lineTo(246, y); x.stroke(); }
@@ -456,7 +456,7 @@ let ledgerInk = -1; function inkLedger(k) { k = Math.round(k * 40) / 40; if (k =
 inkLedger(0.3);
 const ledgerLines = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshBasicMaterial({ transparent: true, userData: NO_LINE, map: LEDGER_TEX })); ledgerLines.rotation.x = -Math.PI / 2; ledgerLines.position.set(0.17, 0.017, 0); ledger.add(ledgerLines);
 const ledgerCover = new THREE.Group(); ledger.add(ledgerCover); ledgerCover.position.y = 0.016; { const c = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.012, 0.47), toon(0x4a1e16)); c.position.set(0.175, 0.007, 0); ledgerCover.add(c); }
-{ const lp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.026, 0.46), paper); lp.position.set(-0.17, -0.002, 0); ledger.add(lp); }
+{ const lp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.026, 0.46), ledgerPaper); lp.position.set(-0.17, -0.002, 0); ledger.add(lp); }
 // the loose page that turns in the draught at the very end
 const lastPage = new THREE.Group(); lastPage.position.set(BENCH.x + 0.4, 0.99, BENCH.z + 0.05); library.add(lastPage);
 { const pg = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.45), new THREE.MeshStandardMaterial({ color: 0xe9dcbc, roughness: 0.85, side: THREE.DoubleSide })); pg.rotation.x = -Math.PI / 2; pg.position.x = 0.17; lastPage.add(pg); }
@@ -710,6 +710,25 @@ function palmDown(F, fwd, across, k) {
   const tq = dq.multiply(F.h.getWorldQuaternion(new THREE.Quaternion()));
   const lq = F.h.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(tq);
   F.h.quaternion.slerp(lq, k); hero.updateMatrixWorld(true); }
+// a closed fist round the lens handle (owner, Dec 30: the handle stood outside his open hand): fingers back to rest, then each joint
+// flexed about the across-palm axis; the thumb wraps over. GRIP_SIGN picks the palm side (checked on stills at 163-168 s)
+const GRIP_SIGN = +(P.get('grip') || 1), GRIP_ANG = { 1: 1.25, 2: 1.45, 3: 1.05 };
+function gripFist(F, k) {
+  if (!F || !F.h || !F.mid || !F.idx || !F.pky || k <= 0) return;
+  for (const [b, q0] of F.fingers) b.quaternion.slerp(q0, k);
+  hero.updateMatrixWorld(true);
+  const H = F.h.getWorldPosition(V3()), a1 = F.mid.getWorldPosition(V3()).sub(H).normalize(), b1 = F.idx.getWorldPosition(V3()).sub(F.pky.getWorldPosition(V3()));
+  b1.addScaledVector(a1, -b1.dot(a1)).normalize(); const ax = b1.clone().multiplyScalar(GRIP_SIGN), axT = a1.clone().multiplyScalar(-GRIP_SIGN);
+  for (const [b] of F.fingers) { const m = /(Thumb|Index|Middle|Ring|Pinky)([123])$/.exec(b.name); if (!m) continue;
+    const ang = (m[1] === 'Thumb' ? 0.55 : GRIP_ANG[m[2]]) * k, axis = m[1] === 'Thumb' ? axT : ax;
+    const tq = new THREE.Quaternion().setFromAxisAngle(axis, ang).multiply(b.getWorldQuaternion(new THREE.Quaternion()));
+    b.quaternion.copy(b.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(tq)); b.updateMatrixWorld(true); }
+  hero.updateMatrixWorld(true); }
+// where the fist closes: the handle passes across the palm, lens above the index side
+function fistFrame(F) { if (!F || !F.h || !F.mid || !F.idx || !F.pky) return null; hero.updateMatrixWorld(true);
+  const H = F.h.getWorldPosition(V3()), M1 = F.mid.getWorldPosition(V3()), M2 = F.mid.children[0] ? F.mid.children[0].getWorldPosition(V3()) : M1.clone();
+  const up = F.idx.getWorldPosition(V3()).sub(F.pky.getWorldPosition(V3())).normalize();
+  return { c: H.clone().add(M1).add(M2).multiplyScalar(1 / 3), up }; }
 const HIPS = (() => { let h = null; hero.traverse((o) => { if (!h && o.isBone && /Hips$/.test(o.name)) h = o; }); return h; })();
 const handLantern = new THREE.Group(); scene.add(handLantern);
 { const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.2, 8, 1, true), new THREE.MeshToonMaterial({ color: 0x0a0a0a, wireframe: true, userData: NO_LINE })); handLantern.add(cage);
@@ -835,7 +854,8 @@ function heroDay(t) {
       if (W.mode === 'crank') { crank.updateMatrixWorld(true); const a = crankAngleAt(t);   // the pen hand grips the knob and turns with it; the other hand braces on the gear box
         tgt = sd > 0 ? crank.localToWorld(V3(0.3 * Math.cos(a), 0.3 * Math.sin(a), 0.16)) : crank.localToWorld(V3(0, 0.17, -0.12)).add(r.clone().multiplyScalar(hs * 0.14)); }
       if (tgt) legIK(A, now.lerp(tgt, k));
-      if (W.mode === 'table') palmDown(FLAT[sd > 0 ? 0 : 1], f.clone().add(V3(0, -0.12, 0)), r.clone().multiplyScalar(-hs), k); } }
+      if (W.mode === 'table') palmDown(FLAT[sd > 0 ? 0 : 1], f.clone().add(V3(0, -0.12, 0)), r.clone().multiplyScalar(-hs), k);
+      if (W.mode === 'lens' && sd > 0) gripFist(FLAT[0], k); } }
   if (carrying && carryK > 0 && ARMS.length === 2) { hero.updateMatrixWorld(true); const c = carryCenter(), r = heroRight();
     for (const A of ARMS) { const edge = c.clone().add(r.clone().multiplyScalar(A.side * PANE_HALF_W)).add(V3(0, 0.04, 0));
       const now = A.foot.getWorldPosition(V3()); legIK(A, now.lerp(edge, carryK)); } } }
@@ -1039,8 +1059,10 @@ function world(t) {
     pieceB.position.copy(PIECES_AT).add(V3(0.09 * (1 - jn), 0.012 * jn, 0.02 * (1 - jn))); pieceB.rotation.set(0, 0.6, 0); pieceA.visible = pieceB.visible = true;
     if (ph === 'pieces' && t > 43.95 && t < 45.3) { const mid = PIECES_AT.clone().add(V3(0, 0.04, 0)); spark.position.copy(mid); sparkLight.position.copy(mid); }
     if (ph === 'pieces') pieceA.visible = pieceB.visible = true; }
-  lensProp.visible = holdingLens; if (holdingLens) { const palm = handMid ? hand.clone().lerp(handMid.getWorldPosition(V3()), 0.75) : hand.clone().add(V3(0, 0.08, 0));   // the handle sits in his closed fist
-    lensProp.position.copy(palm).add(V3(0, 0.15, 0)); lensProp.lookAt(heroHead()); }
+  lensProp.visible = holdingLens; if (holdingLens) { const fr = fistFrame(FLAT[0]);   // the handle runs through his closed fist, the lens rising above the index finger
+    if (fr) { const up = fr.up, toHead = heroHead().sub(fr.c); toHead.addScaledVector(up, -toHead.dot(up)).normalize(); const xx = up.clone().cross(toHead);
+      lensProp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xx, up, toHead)); lensProp.position.copy(fr.c).addScaledVector(up, 0.13); }
+    else { lensProp.position.copy(hand).add(V3(0, 0.15, 0)); lensProp.lookAt(heroHead()); } }
   else lensProp.position.set(BENCH.x - 0.2, 0.975, BENCH.z + 0.25), lensProp.rotation.set(-Math.PI / 2, 0, 0.4), lensProp.visible = t > 160;
   chalkStick.visible = chalking; if (chalking) { chalkStick.position.copy(hand); chalkStick.rotation.set(0.6, 0, 0.3); }
   // grade
@@ -1206,8 +1228,8 @@ function qcSolidsList() { if (qcSolids) return qcSolids; qcSolids = []; const sk
   return qcSolids; }
 { const qrc = new THREE.Raycaster(); const qvis = (o) => { while (o) { if (!o.visible) return false; o = o.parent; } return true; };
   window.QC = {
-    hero, cam: () => cam, start: 0, end: SONG_END, height: [1.6, 2.0],
-    pose: (t) => { heroDay(t); world(t); },
+    hero, scene, THREE, cam: () => cam, start: 0, end: SONG_END, height: [1.6, 2.0],   // scene and THREE for the lens (Q11) and pass-through (Q12) checks
+    pose: (t) => { heroDay(t); world(t); }, world: (t) => world(t),
     phase: (t) => phaseAt(t)[1], pose0: (t) => { onStair = false; heroDay0(t); }, cut: (t) => heroCut(t),
     ground: (x, z, y) => surfaceAt(x, z, y) + ANKLE,
     reveals: {
