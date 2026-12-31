@@ -1,4 +1,4 @@
-# THE MAN WHO STOLE HIMSELF: Gemini review, four rounds
+# THE MAN WHO STOLE HIMSELF: review, six rounds
 
 Gemini 4 Neon in the app (Roman Banks), Dec 30, 2026, on a 576 px copy of each cut. Rounds 2 and 3 were fresh chats, so it judged each cut cold. Machine gates passed on the final file (sha256 `0a1c6f19537e7835…`, `art/collab-planter/gate_report.json`).
 
@@ -49,7 +49,7 @@ Changed: tailored navy wool coat with folds, "All right" as the fort's voice, st
 
 Alone in a fresh chat it scored **7.8**: hook 8.5, clarity 8.0, picture 7.0, captions 8.5, voice 8.0, music and sound 8.5, pacing 8.0, ending 7.0. Scores from separate chats can't be compared (rule 45), so neither this drop nor the earlier climb from 7.7 to 8.2 proves anything.
 
-Side by side with round 3, both ways round: old 7.5 / new 7.8, then new 7.8 / old 7.8. **A tie.** In the second run it called the files identical; they are not. Chosen on the frames: the coat and the dome are better in the new cut and nothing is worse, so **round 4 is the current cut**.
+Side by side with round 3, both ways round: old 7.5 / new 7.8, then new 7.8 / old 7.8. **A tie.** In the second run it called the files identical; they are not. Chosen on the frames: the coat and the dome are better in the new cut and nothing is worse, so round 4 was kept.
 
 | Finding | Result |
 | --- | --- |
@@ -63,3 +63,21 @@ Side by side with round 3, both ways round: old 7.5 / new 7.8, then new 7.8 / ol
 | Dome lacks the Statue of Freedom | **Rejected.** It is in the frame |
 
 What makes it a 9, most valuable first: rebuild the boarding shot so the hidden families read at a glance; push Smalls further into silhouette; darken the wall over the last half second so the loop closes.
+
+## Rounds 5 and 6 (owner approved the last pass, Dec 30, 2026)
+
+**Round 5:** the boarding rebuilt as two shots (families at the rail in moonlight, then together below deck round one lantern), Smalls darker, and the light leaving the wall over the last second while the hat stays lit.
+
+**Round 6, the current cut:** round 5 with the round 4 captain lighting back and far less processing on "All right". File sha256 `8d36431e3f36657e…`. Release gate passed, one waiver (the whistle pause).
+
+| Compared side by side | Old first | New first | Result |
+| --- | --- | --- | --- |
+| Round 4 vs 5, Gemini 4 Neon | 6.8 / **7.3** | 7.1 / **7.6** | Tie: it picked the second clip both times |
+| Round 4 vs 5, Astra 6.3 | 8.3 / **8.6** | **8.7** / 8.4 | Round 5, by 0.3 both ways |
+| Round 5 vs 6, Astra 6.3 | 8.3 / **8.5** | **8.6** / 8.4 | Round 6 both ways, but 0.2 is under the 0.3 bar, so a tie on paper |
+
+Closed: boarding shot, hatch grate, loop brightness, "All right" processing (better, not perfect).
+
+**Error found while rebuilding:** at the rail, the woman and child stood inside a deck gun in rounds 1 to 4. The dark hid it from every review. The guns are out of that shot now.
+
+What makes it a 9, from Astra both ways: one small human movement among the families (a child gripping a parent), a real second voice for "All right", more body movement in the captain, and fewer transition whooshes.
