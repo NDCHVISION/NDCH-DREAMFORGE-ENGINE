@@ -1,6 +1,6 @@
 # SONNARA '91: You filmed it (8 s, non-promotional)
 
-Status: v4, Dec 30, 2026. Not posted: waiting on the owner's yes. File: `../SONNARA91_You_Filmed_It_Home_Movie_v4.mp4`.
+Status: v4, Dec 30, 2026. Owner approved the release Dec 30, 2026. Not posted or scheduled yet. File: `../SONNARA91_You_Filmed_It_Home_Movie_v4.mp4`.
 
 Real footage, no shirt, no product link, no pitch, no generated image. It replaces the "owner films photo prints" step in `../MEMORIES_THE_LAST_PHOTO.md`.
 
@@ -32,3 +32,24 @@ Rejected: "Who remembers waiting a week to see a picture?" / "Some memories were
 `ffmpeg -ss` on this MPEG-PS file repeats a frozen first frame for up to 0.7 s. v1 and v2 both had it at the start of every shot. Seek 3 s early and `trim`, then check that no two frames in a shot are identical (`cut.py` prints the longest hold).
 
 Rebuild: put the mpeg (as `saga.mpeg`) and music take (as `t2.wav`) beside the scripts, run `cut.py`, then `mix.py`, then level to -14 LUFS.
+
+## Version B: the Los Angeles family (v2, Dec 30, 2026)
+
+Status: owner approved the release Dec 30, 2026. Not posted. **Hold until the owner decides on the rights point below.** The MP4 is kept out of this public repo for the same reason.
+
+- **Footage:** Home Movie 003791, Los Angeles, 1958 to 1960, Prelinger Archives: https://archive.org/details/201047_Home_Movie_003791
+- **Rights:** the page lists no license. The Internet Archive says Prelinger films are reusable under the license shown on each film's page, "if any" (https://help.archive.org/help/prelinger-archive/). This is not confirmed as cleared. Version A's film is marked public domain.
+- **People:** a private family. A boy's face is clear in the opening and closing shots, and two more children are seen from behind.
+- **Words:** identical to version A, so the Astra 6.3 approval of those lines carries over. Astra has not seen this cut.
+- **Master:** 1080x1920, 30 fps, 8.0 s, -13.9 LUFS, peak -1.6 dBFS.
+
+| Cut | Gemini 4 Neon | Main faults |
+|---|---|---|
+| v1 | 7.8, "post it" | Car shot stalls on the white trunk, loop jump-cuts, throw too short, second line on the plate |
+| v2 | 9.0, "post it as is" | Two minor: the first frames of the car shot still show the trunk; the ball crosses the top of the first line |
+
+v2 path to a 9, asked and applied: car shot cut to 2.0 s, throw lengthened to 1.6 s, second line moved to the rear glass. For the loop, Gemini asked for a stronger flare; the better fix was to split one continuous take across the seam, so the last frame runs into the first with no cut.
+
+**Lesson:** when a take is long enough, open the video in the middle of it and end on its beginning. The loop then has no cut to hide.
+
+Rebuild: extract the film frames into `hb/`, run `cut_b.py`, `mix_b.py`, then `fin_b.sh`.

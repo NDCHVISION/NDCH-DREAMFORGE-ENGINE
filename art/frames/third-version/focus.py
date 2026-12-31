@@ -1,5 +1,5 @@
 import sys;_a=sys.argv;sys.argv=['x','none']
-src_=open('render.py').read().split("if __name__=='__main__':")[0].replace("in(1,3,4)}","in(1,2,3,4)}").replace("T=14.5","T=13.2").replace("NDCH  ·  024","NDCH  ·  024 II")
+src_=open('render.py').read().split("if __name__=='__main__':")[0].replace("in(1,3,4)}","in(1,2,3,4)}").replace("T=14.5","T=13.0834").replace("NDCH  ·  024","NDCH  ·  024 II")
 exec(src_);sys.argv=_a
 _src=src
 def ld(f,a,b):
@@ -9,7 +9,7 @@ def ld(f,a,b):
         if not ok:break
         F.append(x if a<=len(F)<b else None)
     return F
-G1=ld('src/shot1_glasses_off.mp4',8,72);G2=ld('src/shot2.mp4',18,100)
+G1=ld('src/shot1_glasses_off.mp4',8,72);G2=ld('src/shot2.mp4',8,84)
 def gs(F,t):
     return F[int(round(t*24))]
 PT=np.zeros((241,2));PT[137]=(230,400)
@@ -206,9 +206,22 @@ def clip2(t):
     return (np.clip(im,0,1)*255).astype(np.uint8)
 c2=lambda t,z,cx=540,cy=800,rot=0,g=.92:cam(clip2(t),z,cx,cy,rot,g=g)
 DD=.67
+# the stone breaks where the chisel meets it: lift the burst off the cap and put it at the tip
+def _soft(p,s):
+    m=np.zeros((1280,720),np.uint8);cv2.fillPoly(m,[np.int32(p)],255);return cv2.GaussianBlur(m,(0,0),s).astype(np.float32)/255
+_PL=G2[44].astype(np.float32);_RG=_soft([(0,120),(300,120),(300,470),(440,500),(455,690),(330,700),(0,600)],10)*(1-_soft([(318,515),(308,452),(424,250),(720,250),(720,520),(352,520),(330,540),(300,540)],4))
+_DG=_soft([(0,120),(300,120),(300,505),(215,530),(185,575),(0,590)],8)[...,None]
+def tip(f):
+    f=f.astype(np.float32);d=f-_PL;l=d.max(2);a_=np.abs(d).max(2);b=cv2.dilate((a_>7).astype(np.uint8),np.ones((13,13))).astype(np.float32);b=(cv2.GaussianBlur(b,(0,0),3)*_RG)[...,None]*.62
+    dust=np.repeat(np.clip(d-3,0,None).mean(2,keepdims=True),3,2)*b*_DG;o=f*(1-b)+_PL*b
+    M=np.float32([[1.05,0,205-327*1.05],[0,.92,888-520*.92]]);q=cv2.warpAffine(dust,M,(720,1280))
+    q=q*(1-_soft([(196,820),(262,700),(420,760),(470,900),(260,860),(214,905)],5)[...,None]*.40)      # behind the steel and the hand
+    return np.clip(255-(255-o)*(1-np.clip(q*1.5,0,225)/255.),0,255).astype(np.uint8)
+G2=[tip(x) if x is not None and i>=54 else x for i,x in enumerate(G2)]
+_S=12.4167                                  # steel meets steel two frames before the loop
 def shot(t):
-    if t<.31:
-        d=hit(t,-.02,8);f=cam(gs(G2,54/24+t*.95),1.62-.10*t+.10*d,470+10*d*math.cos(t*80),900+22*d*math.cos(t*62),g=.86);return f*np.float32([.90,.98,1.06])
+    if t<.31:                                     # the same hit, still landing
+        d=hit(t,-.02,8);f=cam(gs(G2,55/24+t),1.62-.10*t+.10*d,470+10*d*math.cos(t*80),900+22*d*math.cos(t*62),g=.86);return f*np.float32([.90,.98,1.06])
     if t<1.80:
         r=three(1,sm((t-1.12)/.1),2.1,800,1240,t) if t>.60 else None
         return macro(t,2.10+.30*(t-.31)+1.05*sm((t-.95)/1.0),r,sm((t-.62)/.14),240+620*(t-.2))
@@ -229,13 +242,13 @@ def shot(t):
         if into>0:b=cam(c,1.25+1.35*sm((u-1.0)/1.2),600,940);bl=26*sm((u-1.55)/.6);b=cv2.GaussianBlur(b,(0,0),bl) if bl>.4 else b;a=a*(1-into)+b*into
         return a*1.
     if t<11.0:                                    # they come off. his eye never leaves
-        u=t-9.24
-        if t<9.98:return cam(gs(G1,.34+u),1.30+.07*u,560+30*u,800-10*u,g=.92)      # he grips them
-        u=t-9.98;return cam(gs(G1,1.625+u),1.62+.16*sm(u/1.1),700,690+6*u,g=.92)      # on "off" they are gone: his eye, bare
-    u=t-11.0;d=hit(t,12.30,7);f=cam(gs(G2,.95+u),1.04+.10*sm(u/1.3)+.05*d,500+6*d*math.cos((t-12.3)*70),860+16*d*math.cos((t-12.3)*55),g=.90)
-    f=f*np.float32([.90,.98,1.06]);f=f*(1-.30*sm((t-12.75)/.35)*np.exp(-((yy-150)/240.)**4)[...,None].astype(np.float32))
-    return f
-TL3=cv2.warpAffine(np.roll(TL,-330,0),np.float32([[.62,0,540*.38],[0,.62,-330]]),(W,H),flags=cv2.INTER_AREA);TS3=np.maximum(shade(TL3,1.9,.8),np.clip(cv2.GaussianBlur(cv2.dilate(TL3[...,3],np.ones((9,9))),(0,0),4)*1.1,0,.88))
+        k=int(round((t-9.24)*24));a=[8+k] if k<17 else [25+(k-17)*2] if k<25 else [41+k-25]     # one take, quicker past the brow
+        f=G1[a[0]] if len(a)<2 else cv2.addWeighted(G1[a[0]],.5,G1[a[1]],.5,0);q=sm((t-9.80)/.75);u=t-9.24
+        return cam(f,1.30+.05*u+.34*q,560+30*min(u,.7)+118*q,800-10*min(u,.7)-104*q,g=.92)
+    fi=54-round((_S-t)*24);p=min(1,max(0,(t-11.80)/.70))**3
+    f=cam(G2[max(8,min(83,fi))],1.04+.06*sm((t-11)/1.2)+.30*p+.06*hit(t,_S,7),500-20*p+7*hit(t,_S,7)*math.cos((t-_S)*70),860+20*p+18*hit(t,_S,7)*math.cos((t-_S)*55),g=.90)
+    return f*np.float32([.90,.98,1.06])
+TL3=cv2.warpAffine(np.roll(TL,-330,0),np.float32([[.50,0,20],[0,.50,-215]]),(W,H),flags=cv2.INTER_AREA);TS3=np.maximum(shade(TL3,1.9,.8),np.clip(cv2.GaussianBlur(cv2.dilate(TL3[...,3],np.ones((9,9))),(0,0),4)*1.1,0,.88))
 CUTS=[.95,1.8,2.9,3.95,4.62,5.25]
 def frame(t):
     f=shot(t);q=min(abs(t-c) for c in(7.12,))
@@ -245,13 +258,14 @@ def frame(t):
     return f
 CUES=[(0,1.70,[["They","can","copy"],["the","frames."]],["frames."]),(1.80,2.80,[["The","color."]],[]),(2.90,3.80,[["The","weight."]],[]),(3.90,5.15,[["The","exact","angle."]],[]),
 (5.30,5.87,[["And","you","start"]],[]),(5.87,7.00,[["watching"],["them","do","it."]],[]),(7.20,8.25,[["Long","enough"],["to","forget"]],["forget"]),(8.25,9.24,[["what","you","were"],["looking","at."]],[]),
-(9.50,10.92,[["Take","them","off."]],["off."]),(11.02,13.2,[["Finish","what"],["you","started."]],["started."])]
-LAY=[(a,b,L,shade(L)) for a,b,l,acc in CUES for L in[np.roll(layer(l,acc,104,102),72,0)]]
+(9.50,10.80,[["Take","them","off."]],["off."]),(10.86,13.2,[["They","can't","copy"],["your","hands."]],["hands."])]
+def plate(L):return np.maximum(shade(L,2.2,.80),np.clip(cv2.GaussianBlur(cv2.dilate(L[...,3],np.ones((11,11))),(0,0),5)*1.1,0,.88))
+LAY=[(a,b,L,plate(L) if a in(0,10.86) else shade(L)) for a,b,l,acc in CUES for L in[np.roll(layer(l,acc,*((114,110) if a in(0,10.86) else (104,102))),72,0)]]
 def out(i):
     t=i/FPS;im=frame(t)*VIG
     for a,b,L,sh in LAY:
         if a<=t<b:im=put(im,L,sh,1 if a==0 else 1)
-    im=put(im,TL3,TS3,(1. if t>=12.72 else 0.)*min(1,max(0,t-12.68)/.10));im=im+G[i%6][...,None]*.010
+    im=put(im,TL3,TS3,(1. if t>=11.62 else 0.)*min(1,max(0,t-11.62)/.18));im=im+G[i%6][...,None]*.010
     return (np.clip(im,0,1)*255+.5).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='still':

@@ -2,11 +2,11 @@
   "slug": "024_FRAMES",
   "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
   "phase": "review",
-  "updated": "2026-12-30T07:30:00.000Z",
+  "updated": "2026-12-31T02:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
-      "fact": "Third version, cut 10 (13.2 s, marked 024 II) passes the release gate, -14.1 LUFS, -1.9 dBTP",
+      "fact": "Third version, cut 11 (13.1 s, marked 024 II) passes the release gate",
       "proof": "art/frames/third-version/render/release_gate.json"
     },
     {
@@ -36,6 +36,10 @@
     {
       "fact": "Gemini Neon: cut 8 7.2, cut 9 7.0",
       "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon picks cut 11 over cut 10 in both orders, Dec 30, 2026",
+      "proof": "reviews/order-test/log.json"
     }
   ],
   "rejected": [
@@ -54,16 +58,19 @@
     {
       "idea": "Ending on 'The lenses were always clear' over the glasses",
       "why": "Owner: so what? No cost to the viewer, and the picture makes the glasses the prize"
+    },
+    {
+      "idea": "Ending on 'Finish what you started.'",
+      "why": "Gemini and Astra both called it generic; the owner said yes to the new line Dec 30"
     }
   ],
   "unverified": [
-    "Cut 10 has no Gemini score",
-    "Cut 5's 8.0 came from a model that was not confirmed as Neon"
+    "Astra has not compared cut 11 with cut 10"
   ],
   "next": [
-    "Owner picks the last line: keep 'Finish what you started.' or voice 'They can't copy your hands.'",
-    "One Gemini review of that cut",
-    "Owner's yes on the video and cover, then the kit and every platform, then the group posts"
+    "Owner's yes on cut 11, the cover and the dates",
+    "Copy through Astra, then into the kit",
+    "Schedule every platform, then the group posts"
   ],
   "actions": []
 }

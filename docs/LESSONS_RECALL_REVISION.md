@@ -53,3 +53,10 @@ All three: H.264 1080x1920, 11.5 to 12.9 Mbps, -14.1 to -14.4 LUFS, true peak -1
 - **The loop:** the closing line clears first, then the picture dissolves into the opening shot and finishes a few frames early. The bed under it is the music that leads into frame one in the take.
 - **Long lines shrink.** `recall_type.py` sets a line smaller when it is too wide; break it into three lines instead.
 - **Clock changes:** Mar 14, 2027 is the day clocks change, so an 11:00 AM Central slot that day is -05:00.
+
+## S7 v13, Dec 30, 2026 (Gemini round 4 on v12: 8.2)
+- **Read every verb in the script against the picture.** Three times on S7 the voice named an action nobody did: the feather carried away, "he jumped off and ran", "Anansi jumped anyway". Before a review, list each verb and the second it happens on screen. No second, no line.
+- **Show the thing the line names, alone.** "Had a hole in it" needs the hole, close, not a wide pour beside it.
+- **A jump sells on what reacts:** the body sinks first, the branch bends and whips back, the feet trail. The plate was enough; no new clip was needed.
+- **Water is not sparks.** Fine grey streaks with a few glints read as spray; round gold dots read as fire.
+- **Loop:** hide only the opening line in the dissolve. Keep the header and the dark under it, or frame one jumps in brightness.

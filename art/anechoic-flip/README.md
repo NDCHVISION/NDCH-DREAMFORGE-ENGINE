@@ -17,7 +17,7 @@ The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/
 - **AI label:** on.
 - **Where:** TikTok and X only. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
 - **Wording, Astra 6.3, Dec 30, 2026:** slides 9.6 (first draft 8.2), first comment 9.6, caption 9.6. X reuses the caption and first comment word for word, with #Stoicism #Solitude.
-- **Slides:** version 1 got 9.3 from Astra and 6.5, not approved, from Gemini (`reviews/ANECHOIC_FLIP/round-1.md`). Version 2 is rebuilt from Gemini's list. **Gemini round 2 has not run yet.**
+- **Slides:** version 1 got 9.3 from Astra and 6.5, not approved, from Gemini (`reviews/ANECHOIC_FLIP/round-1.md`). Versions 2 and 3 were rebuilt from its lists and got 6.8 and 6.5, not approved (`round-2.md`, `round-3.md`). The files here are version 3. **Review cap reached: waiting on the owner. Not booked.** Route to a 9: one Blender bell in both poses, with sharp spark streaks.
 
 Art: ChatGPT, project NDCH_SYMBOLS_REALITY, the 034 carousel's chat (https://chatgpt.com/g/g-p-6aa477142b6081918265aeab4c596c46-ndch-symbols-reality/c/6b348790-e7c4-83ea-b44c-81828e936bda). `plates/` holds the textless stills, as lossless full-size captures of the chat's image viewer. `make_flip.py` cuts out the bell and chain, hangs both slides from one pivot and sets the type.
 
@@ -40,7 +40,8 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] Flip slides made (Dec 30, 2026)
 - [x] Owner approved version 1 and the slot, on condition that Gemini approves (Dec 30, 2026)
 - [x] Version 2 built from Gemini round 1 (Dec 30, 2026)
-- [ ] Gemini round 2 passes
+- [x] Gemini rounds 2 and 3 run: 6.8 and 6.5, not approved (Dec 30, 2026)
+- [ ] Owner decides: rebuild in Blender, post version 3 as is, or drop it
 - [ ] Booked: TikTok Thu Jan 7; X Thu Jan 21, the next day no series holds (032 FREE FALL has X on Jan 7)
 - [ ] Notes list slides made
 - [ ] First reading at 7 days

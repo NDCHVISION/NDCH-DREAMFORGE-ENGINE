@@ -175,7 +175,7 @@ def bubbles(dur=2.0):
         f0 = rng.uniform(500, 1400); b = np.sin(2 * np.pi * np.cumsum(f0 * (1 + 3 * tt_ / 0.07)) / SR) * np.exp(-tt_ / 0.02)
         p = int(rng.uniform(0, dur - 0.08) * SR); out[p:p + len(b)] += b * rng.uniform(0.3, 1)
     return np.stack([out, np.roll(out, 61)], 1)
-FOLEY = {'crunch': (crunch, 0.16), 'splash': (splash, 0.2), 'bubbles': (bubbles, 0.08), 'wind': (lambda: noise_band(2.5, 120, 1500, 0.5, 1.2), 0.1), 'leap': (lambda: whoosh(0.6, True), 0.16), 'land': (lambda: thump(60, 0.5), 0.5), 'hit': (lambda: thump(38, 1.2), 0.62)}
+FOLEY = {'crunch': (crunch, 0.16), 'splash': (splash, 0.2), 'bubbles': (bubbles, 0.08), 'wind': (lambda: noise_band(2.5, 120, 1500, 0.5, 1.2), 0.1), 'leap': (lambda: whoosh(0.6, True), 0.16), 'land': (lambda: thump(60, 0.5), 0.5), 'hit': (lambda: thump(38, 1.2), 0.62), 'plunge': (splash, 0.5)}
 for sl, off_, kind in cfg.get('foley', []):
     fn, g = FOLEY[kind]; place(fx, fn(), S[sl + OFF] + off_, g)
 mix = bed + vo + fx

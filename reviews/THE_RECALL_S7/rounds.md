@@ -7,8 +7,17 @@ Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round.
 | 1 | v9 | 5.5 | soft on payoff | NEEDS WORK (bar 9.0) |
 | 2 | v10 | 7.5 | stops the scroll | NEEDS WORK (bar 9.0) |
 | 3 | v11 | 8.2 | stops the scroll | NEEDS WORK (bar 9.0) |
+| 4 (Dec 30) | v12 | 8.2 | stops the scroll | NEEDS WORK (bar 9.0) |
 
-**Stands at 8.2, under the 9.0 bar.** Three rounds is the cap. v12 fixes what round 3 found and has not been scored. The owner decides whether it goes out as is or gets another round.
+**Stands at 8.2, under the 9.0 bar.** Three rounds is the cap; the owner asked for a fourth (Dec 30, 2026: "run it") and ran it himself in his Gemini. v13 (`..._9x16_v13.mp4`, sha256 `d8ed419ff368`) does everything on round 4's route to a 9, passes the release gate and the loop check, and has not been scored. Scores from separate chats are not a trend (rule 45).
+
+## Route to a 9 (round 4, rule 44)
+
+| Gemini's change | Points it gave | How | Done in v13 |
+|---|---|---|---|
+| 0:30 show him jumping on "Anansi jumped anyway" | 0.4 | it said a new shot | yes, in code from the plate: he loads, the branch bends, he launches on the word |
+| 0:32 impact, splash and a four-frame punch as he reaches the crocodiles | 0.2 | code | yes, on the frame his feet hit the water (0:34) |
+| Dark behind the header; opening line off until frame one | 0.2 | code | yes, a soft patch behind the letters only, so his face stays bright |
 
 ## Triage
 
@@ -32,5 +41,10 @@ Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round.
 | 3 | 0:56 six eyes instead of eight (minor) | fixed | Eight were there, but the zoom smeared a soft clip; the close shot is rebuilt from the sharp plate |
 | 3 | 1:01 flat under "Two promises, broken" (major) | fixed | Bed drops 10 dB, sub hit on "broken" |
 | 3 | 1:12 dissolve unfinished on the last frame (minor) | fixed | Done 0.13 s before the end |
+| 4 | 0:30 "Anansi jumped anyway" and he sits still (major) | fixed | Code pickup, see the route above |
+| 4 | 0:43 the big pour hides the hole (major) | fixed | The last line now shows the hole itself, close, from the sharp plate, soup running out of it |
+| 4 | 0:32 no impact (minor) | fixed | Splash, sub hit, punch |
+| 4 | 0:15 header lost over bright subjects (minor) | fixed | Soft dark patch behind it |
+| 4 | 1:12 opening line ghosts into the loop (minor) | fixed | It stays off until frame one |
 
 Found while fixing, not by Gemini: captions on IV and VII were set smaller because their lines were too long. Now three lines at full size.
