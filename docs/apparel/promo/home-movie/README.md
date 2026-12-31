@@ -1,6 +1,6 @@
 # SONNARA '91: You filmed it (8 s, non-promotional)
 
-Status: v4, Dec 30, 2026. Owner approved the release Dec 30, 2026. Not posted or scheduled yet. File: `../SONNARA91_You_Filmed_It_Home_Movie_v4.mp4`.
+Status: v5 (new second line), Dec 30, 2026. Owner approved the release Dec 30, 2026. Not posted or scheduled yet. File: `../SONNARA91_You_Filmed_It_Home_Movie_v5.mp4`.
 
 Real footage, no shirt, no product link, no pitch, no generated image. It replaces the "owner films photo prints" step in `../MEMORIES_THE_LAST_PHOTO.md`.
 
@@ -12,7 +12,7 @@ Real footage, no shirt, no product link, no pitch, no generated image. It replac
 
 | Where | Line | Score |
 |---|---|---|
-| On screen | You filmed it. / Then you hoped it came out. | 9.3 |
+| On screen | You filmed it. / You couldn't watch it yet. | 9.6 |
 | Caption | We used to live whole lives offline. #SONNARA91 #Nostalgia #HomeMovies #1950s #BeforeTheInternet | approved |
 | First comment | Who was always behind the camera in your family? | 9.5 |
 
@@ -33,7 +33,7 @@ Rejected: "Who remembers waiting a week to see a picture?" / "Some memories were
 
 Rebuild: put the mpeg (as `saga.mpeg`) and music take (as `t2.wav`) beside the scripts, run `cut.py`, then `mix.py`, then level to -14 LUFS.
 
-## Version B: the Los Angeles family (v2, Dec 30, 2026)
+## Version B: the Los Angeles family (v3, Dec 30, 2026)
 
 Status: owner approved the release Dec 30, 2026. Not posted. **Hold until the owner decides on the rights point below.** The MP4 is kept out of this public repo for the same reason.
 
@@ -41,6 +41,7 @@ Status: owner approved the release Dec 30, 2026. Not posted. **Hold until the ow
 - **Rights:** the page lists no license. The Internet Archive says Prelinger films are reusable under the license shown on each film's page, "if any" (https://help.archive.org/help/prelinger-archive/). This is not confirmed as cleared. Version A's film is marked public domain.
 - **People:** a private family. A boy's face is clear in the opening and closing shots, and two more children are seen from behind.
 - **Words:** identical to version A, so the Astra 6.3 approval of those lines carries over. Astra has not seen this cut.
+- **v3:** v2 with the new second line. Picture edit and sound unchanged. Not re-scored by Gemini.
 - **Master:** 1080x1920, 30 fps, 8.0 s, -13.9 LUFS, peak -1.6 dBFS.
 
 | Cut | Gemini 4 Neon | Main faults |
@@ -53,3 +54,11 @@ v2 path to a 9, asked and applied: car shot cut to 2.0 s, throw lengthened to 1.
 **Lesson:** when a take is long enough, open the video in the middle of it and end on its beginning. The loop then has no cut to hide.
 
 Rebuild: extract the film frames into `hb/`, run `cut_b.py`, `mix_b.py`, then `fin_b.sh`.
+
+## Wording change, both versions (Dec 30, 2026)
+
+The owner read "Then you hoped it came out" and asked: hoped what came out? Astra 6.3 re-scored that line 6.5 for clarity and picked "You couldn't watch it yet" (9.6). Neither new export (A v5, B v3) has been re-scored by Gemini.
+
+- **Period check:** both archive pages list Kodachrome movie film, which had to be developed at a lab before it could be projected.
+- **Do not say "weeks".** Astra found a 1959 newspaper ad offering 24-hour Kodachrome movie processing and no reliable average wait. "Waited" or "yet" is safe.
+- **Lesson:** a line that depends on an old saying needs a cold read by someone who never lived it, before the render.

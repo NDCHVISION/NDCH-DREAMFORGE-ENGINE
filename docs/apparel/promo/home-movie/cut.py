@@ -32,7 +32,7 @@ def text(lines,y=1200):
     a=np.asarray(im).astype(np.float32)/255;sh=np.asarray(sh).astype(np.float32)/255
     sh=np.clip(cv2.GaussianBlur(sh,(0,0),16)*1.0+cv2.GaussianBlur(sh,(0,0),4)*.45,0,.80)
     return a[...,2::-1],a[...,3:],sh[...,None]
-T=[(0,1.6,text([[('YOU FILMED IT.',CR)]],1190)),(4.45,6.76,text([[('THEN YOU HOPED',CR)],[('IT CAME OUT.',CR)]],330))]
+T=[(0,1.6,text([[('YOU FILMED IT.',CR)]],1190)),(4.45,6.76,text([[("YOU COULDN'T",CR)],[('WATCH IT YET.',CR)]],330))]
 frames=[]
 for k,(t,sd,od,x0,x1,cy,z0,z1) in enumerate(S):
     c=clip(t,sd+.2);n=round(od*FPS)
@@ -40,7 +40,7 @@ for k,(t,sd,od,x0,x1,cy,z0,z1) in enumerate(S):
     for i in range(n):
         u=i/n;frames.append((c[min(len(c)-1,int(u*sd*FPS))],x0+(x1-x0)*u,z0+(z1-z0)*u,cy))
 N=len(frames);print(N/FPS)
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','v4.mp4'],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','v5.mp4'],stdin=subprocess.PIPE)
 for n,(f,x,z,cy) in enumerate(frames):
     g=look(f,x,z,cy)
     fl=0
