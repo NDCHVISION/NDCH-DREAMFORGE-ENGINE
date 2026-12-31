@@ -1,6 +1,6 @@
 """v3 mix: the room empties, so does the sound. The groove stops dead when he reads the clock."""
 exec(open('aud1.py').read().split("for n,(v,st)")[0]); import json
-C=dict(slump=0,tab=2.5,sip=4.0,load=6.5,slam=13.0,end=14.5); END=19.25; N=int(END*SR); t=np.arange(N)/SR; rng=np.random.default_rng(5); dry=np.zeros((N,2)); wet=np.zeros(N); A=json.load(open('vo/v3.json'))
+C=dict(slump=0,tab=2.5,sip=3.75,load=6.0,slam=12.5,end=14.0); END=18.75; N=int(END*SR); t=np.arange(N)/SR; rng=np.random.default_rng(5); dry=np.zeros((N,2)); wet=np.zeros(N); A=json.load(open('vo/v3.json'))
 def fl(x,f,k,o=3): return ss.sosfilt(ss.butter(o,f,k,fs=SR,output='sos'),x)
 def fx(n,a=0,b=None,st=0):
     x=load(f'el1/sfx_{n}.mp3'); x=x/np.abs(x).max(); x=x[int(a*SR):int(b*SR) if b else None]; x=deep(x,st) if st else x; m=min(400,len(x)//4); x=x.copy(); x[:m]*=np.linspace(0,1,m); k=min(2400,len(x)//3); x[-k:]*=np.linspace(1,0,k); return x
@@ -14,18 +14,18 @@ def metal(f,d,k=6,sd=1): q=T_(d); r=np.random.default_rng(sd); return sum(np.sin
 nz=lambda d,a,b:fl(rng.standard_normal(int(d*SR)),[a,b],'band'); env=lambda d,a,k:np.minimum(1,T_(d)/a)*np.exp(-T_(d)*k)
 S,T,P,L,D,F=[C[k] for k in('slump','tab','sip','load','slam','end')]; n=lambda k:L+k/12
 idle=load('el1/sfx_idle.mp3'); idle/=np.abs(idle).max(); idle=idle[int(.3*SR):int(9.3*SR)]; X=SR; loop=np.concatenate([idle[X:-X],idle[-X:]*np.linspace(1,0,X)+idle[:X]*np.linspace(0,1,X)]); R=np.tile(loop,4)[:N]
-rm=np.interp(t,[0,P,P+1.0,P+1.2,P+1.60,P+1.64,L,n(56),n(58),n(70),n(72),D+.4,D+.6,D+.75,D+1.1,D+1.9,F+.2,END+1],[.17,.17,.12,.006,.006,.14,.18,.18,.05,.05,.18,.20,.07,.12,.16,.02,0,0]); put(fl(R,45,'high')*rm*1.2,0,1,0,.1)
+rm=np.interp(t,[0,P,P+.8,P+.95,P+1.35,P+1.39,L,n(56),n(58),n(70),n(72),D+.4,D+.6,D+.75,D+1.1,D+1.9,F+.2,END+1],[.17,.17,.12,.006,.006,.14,.18,.18,.05,.05,.18,.20,.07,.12,.16,.02,0,0]); put(fl(R,45,'high')*rm*1.2,0,1,0,.1)
 bz=(np.tanh(3*np.sin(2*np.pi*120*t))*.5+np.sin(2*np.pi*240*t)*.3)*np.interp(t,[0,F-.4,F+.1,END-1.4,END-1.2,END],[.0,.0,.012,.012,.006,.006]); put(bz,0,1,.1,.1)
 # slumped: three finger steps, a grab, a drag
 put(fx('crate',0,.20),.08,1.15,0,.12); put(fl(fx('crate',0,.3,st=8),100,'low'),.10,1.1); pass
 for q in range(3): put(fl(fx('candown',0,.14,st=4),2400,'low'),.80+.24*q,.42,.3)
 put(fx('candown',0,.2),1.48,.35,.3)
 # the can, the pull
-put(fx('crack'),T+.335-.56,3.2,.05,.2); put(fx('crack',.85,1.35),T+.62,1.5,.05); sw=fx('swallow',0,.6); put(sw,P+.36,2.0,.05,.06)
+T-=.25; put(fx('crack'),T+.335-.56,3.2,.05,.2); put(fx('crack',.85,1.35),T+.62,1.5,.05); sw=fx('swallow',0,.6); put(sw,P+.24,2.0,.05,.06)
 # switched on
-H=P+1.62; put(metal(1500,.7,7,3),H,.45,0,.5); put(fl(fx('crate',st=8),110,'low'),H,.55); 
-for q,(a,g) in enumerate(((1.84,.55),(2.12,.62))): j=nz(.55,1800,9000)*env(.55,.012,5.5); put(j/np.abs(j).max(),P+a,g,[-.35,.35][q],.25)
-w=T_(.75); wh=np.sin(2*np.pi*np.cumsum(1150+900*w/.75)/SR)*np.hanning(len(w))*.5; put(wh,P+1.80,.16,0,.4)
+H=P+1.37; put(metal(1500,.7,7,3),H,.45,0,.5); put(fl(fx('crate',st=8),110,'low'),H,.55); 
+for q,(a,g) in enumerate(((1.59,.55),(1.87,.62))): j=nz(.55,1800,9000)*env(.55,.012,5.5); put(j/np.abs(j).max(),P+a,g,[-.35,.35][q],.25)
+w=T_(.75); wh=np.sin(2*np.pi*np.cumsum(1150+900*w/.75)/SR)*np.hanning(len(w))*.5; put(wh,P+1.55,.16,0,.4)
 # the shift: groove runs until he looks at the clock
 bpm=.25; st=fl(fx('crate',0,.30,st=3),1500,'low'); hat=nz(.05,5000,12000)*env(.05,.001,70); hat/=np.abs(hat).max()
 def note(f,d=.24): q=T_(d); return (np.sin(2*np.pi*f*q)+.6*np.sin(4*np.pi*f*q)+.35*np.sin(6*np.pi*f*q+.4))*np.exp(-q*7)*np.minimum(1,q/.005)*.45
@@ -59,7 +59,7 @@ for q in range(74,78): step(n(q))
 put(fx('door',0,.75),D+.10,.62,0,.4); put(fx('crate',st=4),D+.54,1.0,0,.7); put(fl(fx('crate',st=9),90,'low'),D+.55,1.0)
 rv=np.interp(np.cumsum(np.interp(T_(1.5),[0,.5,1.5],[1.1,1.7,1.45])),np.arange(len(loop)),loop); put(fl(rv,900,'low')*np.interp(T_(1.5),[0,.35,.7,1.5],[0,.8,.6,0]),D+.75,.60,-.1,.3); put(fx('brake',0,.5),D+.72,.18,-.2,.4)
 for q in (14.4,16,18,20): c=nz(.07,700,5200)*env(.07,.001,60); put(c/np.abs(c).max(),D+q/12+.0,.55,0,.25)
-CARD=17.65; put(bell(1175*2**(7/12),1.2),CARD,.42,0,.6); put(note(41.2,1.1)*1.0,CARD,.75,0,.05); put(st,CARD,.45,0,.3)
+CARD=17.15; put(bell(1175*2**(7/12),1.2),CARD,.42,0,.6); put(note(41.2,1.1)*1.0,CARD,.75,0,.05); put(st,CARD,.45,0,.3)
 V=np.zeros(N)
 for k,s in A['at'].items():
     x,_=sf.read(f'vo/V3_{k}.wav'); p=fl(x,2600,'high',2); x=fl(x,70,'high')+p*.55; x=x/np.sqrt((x[np.abs(x)>.02]**2).mean())*.17; i=int(s*SR); V[i:i+len(x)]+=x[:N-i]

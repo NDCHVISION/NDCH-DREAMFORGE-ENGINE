@@ -48,7 +48,7 @@ jobs:
       - working-directory: spec-ads/BOONE
         env: { BOONE_ALT: '${{ matrix.alt }}' }
         run: |
-          if grep -q '"film":2' farm.json; then python3 film2.py ren2v ${{ matrix.w }} ${{ matrix.spp }} "${{ matrix.l }}"; else python3 film.py ren${{ matrix.alt }} ${{ matrix.w }} ${{ matrix.spp }} 0 0 1 "${{ matrix.l }}"; fi | grep -E "FRAME|rror"
+          if grep -q '"film":3' farm.json; then python3 film3.py ren3v ${{ matrix.w }} ${{ matrix.spp }} "${{ matrix.l }}"; elif grep -q '"film":2' farm.json; then python3 film2.py ren2v ${{ matrix.w }} ${{ matrix.spp }} "${{ matrix.l }}"; else python3 film.py ren${{ matrix.alt }} ${{ matrix.w }} ${{ matrix.spp }} 0 0 1 "${{ matrix.l }}"; fi | grep -E "FRAME|rror"
       - uses: actions/upload-artifact@v4
         with:
           name: boone-${{ matrix.w }}-${{ matrix.k }}

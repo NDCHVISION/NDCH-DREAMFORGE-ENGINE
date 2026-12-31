@@ -1,6 +1,6 @@
 """cut2.py SRC_DIR OUT.mp4 AUDIO.wav [--clean] [--fm 9x16|4x5] [--crf 17] : grade, vapour, titles, end card"""
-import cv2,numpy as np,sys,subprocess,os,json,argparse; import comp as C; CUT=dict(slump=0,tab=2.5,sip=4.0,load=6.5,slam=13.0,end=14.5); END=19.25; CARD=17.65
-a=argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('out'); a.add_argument('wav'); a.add_argument('--clean',action='store_true'); a.add_argument('--fm',default='9x16'); a.add_argument('--crf',default='17'); a.add_argument('--segs',default='0-230'); a.add_argument('--w',type=int,default=1080); a=a.parse_args()
+import cv2,numpy as np,sys,subprocess,os,json,argparse; import comp as C; CUT=dict(slump=0,tab=2.5,sip=3.75,load=6.0,slam=12.5,end=14.0); END=18.75; CARD=17.15
+a=argparse.ArgumentParser(); a.add_argument('src'); a.add_argument('out'); a.add_argument('wav'); a.add_argument('--clean',action='store_true'); a.add_argument('--fm',default='9x16'); a.add_argument('--crf',default='17'); a.add_argument('--segs',default='0-224'); a.add_argument('--w',type=int,default=1080); a=a.parse_args()
 VP=json.load(open('vap3.json')); A=json.load(open('vo/v3.json')); TX=dict(b1="One box.",b2="Two minutes.",z1="Is it five yet?")
 PR=dict(jet=(150,.55,.22,.50,.34,.95),nose=(70,.20,.40,.72,.20,.72),can=(60,.13,.45,1.0,.13,.62),dust=(26,.05,.25,.60,.15,.42),slam=(30,.05,.3,.6,.12,.30))
 def vapour(im,p):
@@ -25,7 +25,7 @@ def vapour(im,p):
     return im*(1-M)+np.array([196,208,222] if k in('nose','can','jet') else [120,150,176],np.float32)*M
 H={'9x16':1920,'4x5':1350}[a.fm]; LY=C.titles(H); W=1080
 CY={'9x16':dict(b1=1715,b2=1715,z1=1640),'4x5':dict(b1=1190,b2=1190,z1=1190)}[a.fm]
-OY=lambda p:0 if H==1920 else (300 if p<30 else 330 if p<48 else 200 if p<78 else 420 if p<166 else 230)
+OY=lambda p:0 if H==1920 else (300 if p<30 else 330 if p<45 else 200 if p<72 else 420 if p<160 else 230)
 P=[i for q in a.segs.split(',') for i in range(int(q.split('-')[0]),int(q.split('-')[1])+1)]
 cap={k:LY['cap'](TX[k],CY[k]) for k in TX}; b=A['at']['b1']; E=dict(b1=(b,b+1.02),b2=(b+1.04,2.5),z1=(A['at']['z1'],CARD))
 def tag(d):
@@ -37,12 +37,12 @@ os.makedirs(os.path.dirname(a.out) or '.',exist_ok=True); pr=subprocess.Popen(['
 for p in P:
     im=cv2.imread(f'{a.src}/f{p:04d}.png'); 
     if im.shape[1]!=1080: im=cv2.resize(im,(1080,1920),interpolation=cv2.INTER_CUBIC)
-    im=im.astype(np.float32)*(1.22 if p>=78 or p<30 else 1.08); im=C.grade(np.clip(vapour(im,p),0,255),p+9000,0); im=np.clip(im,0,255)[OY(p):OY(p)+H]
+    im=im.astype(np.float32)*(1.22 if p>=72 or p<30 else 1.08); im=C.grade(np.clip(vapour(im,p),0,255),p+9000,0); im=np.clip(im,0,255)[OY(p):OY(p)+H]
     for k in(0,1):
         t=p/12+k/24; y=im
         if not a.clean:
             if t>=card: o=min(1,(t-card)/.14); y=y*(1-.90*o*LY['top']); y=C.put(y,LY['card'],o)
-            if CUT['tab']+.5<=t<CUT['sip']: y=C.put(y,steep,min(1,(t-CUT['tab']-.5)/.12))
+            if CUT['tab']+.2<=t<CUT['sip']: y=C.put(y,steep,min(1,(t-CUT['tab']-.2)/.12))
             for q,(s,e) in E.items():
                 if s<=t<e: y=C.put(y,cap[q])
             y=y*(1-LY['strip']); y=C.put(y,LY['lab'])

@@ -1,7 +1,7 @@
 import json; exec(open('voice2.py').read().split("S={}")[0])
 S={}; x=load('el4/b1_3.mp3'); S['b1']=tempo(np.concatenate([fade(x[int(.14*SR):int(1.26*SR)],.01,.03),np.zeros(int(.14*SR)),x[int(1.93*SR):]]),1.12)
 x=load('el4/z1_1.mp3'); S['z1']=x[:int(1.52*SR)]
-A=dict(at=dict(b1=.22,z1=16.10),lips={}); h=SR//12
+A=dict(at=dict(b1=.22,z1=15.60),lips={}); h=SR//12
 for k,x in S.items():
     y=deep(x,2); y=fade(y/np.abs(y).max()*.89); sf.write(f'vo/V3_{k}.wav',y,SR); E=[];W=[]
     for j in range(0,len(y),h):

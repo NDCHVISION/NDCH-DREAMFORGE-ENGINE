@@ -52,3 +52,9 @@ Rejected: overstuffed trailer; wrong direction (inbound load).
 # Round 8: v3 rough 1, 4.5/10 visual only (it heard no audio; the custom FPS setting seems to drop the sound)
 Keep: counter and stripping gag ("A+ visual gag"), nostril steam, tagline, clay design, 12 fps.
 Real: static opening with a shut mouth; can jumps from drum to box between shots; condensation reads as white bumps; angry instead of thrilled; scissor cart reads as a chair; ring-shaped empty fists while dusting; clock beat has no reaction; tired ending makes the coffee look weak; stall and jump cut before the last line.
+
+# Round 9: v3 rough 2, Gemini app (Neon, heard the sound): 6.5/10. Story 8, humor 8, sound 7.5, light 7, performance and pacing 6.5, voice 6, camera 5.5, hook 5, product desire 4.5
+Fixed: opening 0.5 s tighter; smaller jaw on the last line; clock hand moved under the rim; can label clear of his fingers. Our own finds: box passed through the lamp (it now knocks it), drum ran off frame.
+Checked, not real: the tab does lift; the rim is in his mouth.
+Left alone: the clock beat and last line (the owner laughed cold, Dec 30). Its "keep the clock at 4:58" would kill the joke.
+Do not touch (its words): the 11/12 to 15/12 ladder, the look at the empty circle, the clay design, the tagline.
