@@ -6,7 +6,7 @@
 plates/ are the textless ChatGPT stills. This cuts the bell and chain out of
 each, sets them on clean black and hangs both from the same pivot, so on slide 1
 the chain leans with the swing and the sparks stay at the strike point
-(Gemini review round 1, Dec 30, 2026).
+(Gemini reviews, reviews/ANECHOIC_FLIP/).
 """
 from pathlib import Path
 import cv2
@@ -16,10 +16,11 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = Path(__file__).resolve().parent
 FONT = HERE.parents[1] / "assets/fonts/CormorantGaramond-Bold.ttf"
 W, H = 1080, 1920
-PIVOT, REACH = np.array([362.0, 330.0]), 560.0   # chain pivot, and pivot to crown, in slide pixels
+PIVOT, REACH = np.array([350.0, 330.0]), 560.0   # chain pivot, and pivot to crown, in slide pixels
 CROWN = np.array([262.0, 690.0])                 # where the chain meets the crown, in both plates
 SWING, TURN = 15.0, 5.0                          # slide 1: chain lean, extra turn of the bell (degrees)
-SIZE, LEAD, TX, TY = 108, 112, 478, 262
+STILL = 1.175                                    # slide 2 scale: its rim is as wide as slide 1's
+SIZE, LEAD, TX, TY = 100, 106, 468, 262
 IVORY = (242, 232, 212)
 
 BELL1 = [(213,745),(212,715),(222,695),(240,682),(262,677),(290,680),(310,695),(328,714),(360,715),(400,722),(440,745),(465,775),(485,815),(510,860),(540,895),(580,925),(620,949),(650,970),(671,993),(683,1015),(687,1035),(680,1065),(650,1095),(600,1125),(540,1155),(470,1185),(400,1205),(330,1216),(260,1218),(200,1210),(160,1195),(138,1170),(130,1140),(135,1100),(150,1065),(165,1020),(175,970),(175,920),(168,880),(164,850),(170,820),(185,795),(213,765)]
@@ -94,12 +95,14 @@ def slide(swinging):
     if swinging:
         a = smooth_lip(im, a)
     out = np.zeros((H, W, 3), np.float32)
-    lean, turn, scale = (SWING, TURN, 1.03) if swinging else (0.0, 0.0, 1.12)
+    lean, turn, scale = (SWING, TURN, 1.03) if swinging else (0.0, 0.0, STILL)
     crown = PIVOT + REACH * np.array([np.sin(np.deg2rad(lean)), np.cos(np.deg2rad(lean))])
     if swinging:
         yy, xx = np.mgrid[: im.shape[0], : im.shape[1]].astype(np.float32)
-        near = np.exp(-((np.hypot(xx - 140, yy - 1175) / 150) ** 2))      # 1 at the strike
-        dust = np.clip(im - 26, 0, 255) * near[..., None] * (yy > 1000)[..., None]
+        dist = np.hypot(xx - 143, yy - 1172)
+        near = np.exp(-((dist / 70) ** 2))                                # 1 at the strike
+        few = np.exp(-((dist / 115) ** 2)) * .8
+        dust = im * (np.clip((im.max(2) - 70) / 110, 0, 1) * few)[..., None] * (yy > 1000)[..., None]
         # Away from the strike the rim is plain lit bronze, not a glowing line.
         lum = im.max(2)
         band = cv2.GaussianBlur((cv2.erode((a > .5).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=11) == 0).astype(np.float32), (0, 0), 3)
@@ -107,9 +110,18 @@ def slide(swinging):
         cap = 92 + 170 * near
         gain = np.where(lum > cap, (cap + (lum - cap) * .12) / np.maximum(lum, 1), 1)
         im = im * (1 - band[..., None] * (1 - gain[..., None]))
+        # Loose dust printed on the dark inside of the bell goes; the metal's own texture stays.
+        inside = np.clip((yy - (1165 - 0.30 * (xx - 150))) / 30, 0, 1) * np.clip((xx - 290) / 40, 0, 1)
+        calm = cv2.medianBlur(np.clip(im, 0, 255).astype(np.uint8), 7).astype(np.float32)
+        im = im * (1 - inside[..., None]) + np.minimum(im, calm + 14) * inside[..., None]
+        # The flash lights the metal around it: clapper, lip and the near inner wall.
+        bounce = np.exp(-((dist / 170) ** 2))[..., None] * np.array([.60, .72, .80], np.float32)
+        im = im * (1 + bounce)
+        im = im * np.minimum(1, 252 / np.maximum(im.max(2), 1))[..., None]    # keep the hue where it peaks
     bell, alpha = place(im * a[..., None], CROWN, crown, turn, scale), place(a, CROWN, crown, turn, scale)
-    chain = place(chain_layer(load("02_still")), CROWN, crown, lean, 1.12)
-    fade = np.clip((np.arange(H) - 250) / 330, 0, 1)[:, None, None]
+    chain = place(chain_layer(load("02_still")), CROWN, crown, lean, STILL)
+    f = np.clip((np.arange(H) - 165) / 560, 0, 1)
+    fade = (f * f * (3 - 2 * f))[:, None, None]
     out = np.maximum(out, chain * fade)
     out = bell + out * (1 - alpha[..., None])
     # The last link shows in front of the crown loop, so lay it back over the bell there.
