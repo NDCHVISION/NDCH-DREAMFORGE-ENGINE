@@ -21,7 +21,7 @@ The STRUCK recipe (`art/resonance-blender/`), taken wider: one physical machine 
 - `fx2.c` fog, glow, light shafts, grains, grade. `render.py` Cycles to EXR. `comp.py` EXR to finished frames.
 - `snd.py`, `master.sh`: the score, built on `assets/sound/tuning_fork_A440_cc0.ogg`, mastered to -14 LUFS.
 - `voice/`: the narration. `lines.json` holds every line with its real word times, `takes/` the chosen takes, `mix.py` lays them on the captions over the score. To re-voice, swap a take and its times. It also does the three drawings in `art/living-line/`.
-- `cover.py`: a cover from a clean frame. `series_cover.py`: the series nameplate over it, same place on every film.
+- `cover.py`: a cover from a clean frame.
 - `farm.json`, `farm.py`, `.github/workflows/mechanica-farm.yml`: renders on free runners when `farm.json` changes on a `claude/mechanica-*` branch. No secrets; nothing is published.
 
 ## Run one
