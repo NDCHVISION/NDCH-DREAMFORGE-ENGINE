@@ -20,3 +20,5 @@ Stills plan: `reels/express/stills/SPEC_TOLLIVER_SHAFTS.json`
 - Edited by hand: seat belt moved in front of the shaft, crops tightened, stray teal sky warmed.
 - Final stills are in `stills/`. Awaiting owner approval; no video made.
 - Lesson: say where the camera sits first ("taken from the back seat, looking forward"). Naming the wrong thing to avoid was not needed.
+- Denise recast at about 50 (owner read the first pair as father and daughter). New pick: release `free-tolliver-denise`, denise A, seed 51. 0 credits.
+- Lesson: check that two people on screen read as the relationship in the script before showing them; ages do most of that.
