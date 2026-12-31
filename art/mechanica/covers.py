@@ -88,11 +88,46 @@ def margin(K,F,v=0):
     def eng(q,path,W_,H_,cap,ca):
         o=ll.load(path); st=dict(ground=(.020,.018,.022),S=7.4,ex=1.55,gam=.80,c1=.74,x0=.55,fill=.10,bloom=.32,bt=.62,wav=.003,vig=.34,ol=.9,olg=1.5); rgb,_,_=ll.draw(o,W_,H_,st); return ll.finish(rgb,W_,H_,q,None,0,st)
     F.engrave=eng; return f
+def second_hand(K,F,v=0):
+    """the rim going over, and his open hand on its way to it"""
+    from clock import C; f=246; F.CAPS[:]=[]
+    cams=[((.17,-.42,F.ZW+.335),(-.050,.0,F.ZW+.128),44,.13),((-.24,-.40,F.ZW+.33),(-.030,.0,F.ZW+.120),44,-.14),((.10,-.44,F.ZW+.17),(-.035,.0,F.ZW+.130),44,.12)]; c=cams[v]
+    F.camera=lambda q:C(c[0],c[1],c[2],c[3],float(np.linalg.norm(np.array(c[0])-np.array(c[1])))-.05,5.6); K.setframe(F,f)
+    for o in K.S.objects:
+        if o.type=='LIGHT': o.data.energy*={'win':.30,'win2':0,'bk':.05,'floorb':.20}.get(o.name.split('.')[0],1.)
+    K.spot('ck',(-.75,.55,F.ZW+.95),(-.02,0,F.ZW+.12),30,(1.,.90,.80),17,.03,.4); return f
+def last_row(K,F,v=0):
+    """her, the wrong way up, seeing it"""
+    from clock import C; f=(500,500,735)[v]; F.CAPS[:]=[]
+    cams=[((.16,.78,.20),(.01,.22,.345),40,.16),((-.18,.74,.30),(.0,.22,.36),38,-.17),((.30,1.02,.22),(.24,.20,.36),33,.13)]; c=cams[v]
+    F.camera=lambda q:C(*c); K.setframe(F,f); return f
+def grab(K,F,f,dolly=1.,roll=0.,right=0.,up=0.,tr=0.,tu=0.,lens=1.):
+    """the film's own camera at frame f, walked in, tipped over and re-aimed. right/up move the camera, tr/tu the aim (shares of its distance)"""
+    F.CAPS[:]=[]; c=dict(F.camera(f)); p,t=np.array(c['p'],float),np.array(c['t'],float); D=np.linalg.norm(t-p); d=(t-p)/D; r=np.cross(d,[0,0,1.]); r/=np.linalg.norm(r); u=np.cross(r,d)
+    p1=t-d*D*dolly+(r*right+u*up)*D; t1=t+(r*tr+u*tu)*D; c['p'],c['t']=p1,t1; c['roll']=c.get('roll',0)+roll; c['lens']*=lens
+    for k in('focus','fd','foc'):
+        if c.get(k): c[k]=max(.01,c[k]-D+np.linalg.norm(t1-p1))
+    F.camera=(lambda q,c=c:c); old=F.__dict__.setdefault('_cam0',None); K.setframe(F,f); return f
+def shots(**k):
+    for n,v_ in k.items():
+        def fn(K,F,v=0,v_=v_):
+            F.camera=F.__dict__.setdefault('_film',F.camera); q=dict(v_[v]); return grab(K,F,q.pop('f'),**q)
+        globals()[n]=fn
+shots(clearance=[dict(f=752,dolly=.80,roll=.16,tr=-.035,tu=-.035)],
+ negative=[dict(f=812,dolly=.80,lens=1.28,roll=.14,tr=-.012,tu=-.020)],
+ fitting=[dict(f=500,dolly=.56,roll=-.12,tr=-.075,tu=-.09)],
+ overburden=[dict(f=60,dolly=.80,roll=-.18,tu=-.05)],
+ backstop=[dict(f=730,dolly=.62,roll=-.22,tr=-.12,tu=-.04)],
+ night_press=[dict(f=216,dolly=.66,roll=-.14,tr=.075,tu=-.21)])
 FLIP=('night_shift',)   # the mark is the same both ways round; turned so the corner is clear
 if __name__=='__main__':
     if sys.argv[1]=='title': title(*sys.argv[2:5],*[int(q) for q in sys.argv[5:6]],right='right' in sys.argv); sys.exit()
-    film,HH,spp,out=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]; v=int(sys.argv[6]) if len(sys.argv)>6 else 0
+    film,HH,spp,out=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
     sys.path[:0]=[HERE,HERE+'/films']; os.environ['NOCAP']='1'; import importlib,kit as K,bpy,cv2
     F=importlib.import_module(film); K.cycles(**getattr(F,'CYC',{})); F.build(K); import comp
-    r=K.S.render; r.resolution_x,r.resolution_y,r.resolution_percentage=HH*9//16,HH,100; K.S.cycles.samples=spp; f=globals()[film](K,F,v); os.makedirs('ren_cov',exist_ok=True); p=f'ren_cov/{f+100:04d}.exr'; r.filepath=os.path.abspath(p); r.use_motion_blur=False; bpy.ops.render.render(write_still=True)
-    comp.W,comp.H=HH*9//16,HH; o=comp.frame(F,f,'ren_cov',None); o=o[:,::-1] if film in FLIP else o; cv2.imwrite(out,o[...,::-1]); print('shot',out)
+    r=K.S.render; r.resolution_x,r.resolution_y,r.resolution_percentage=HH*9//16,HH,100; K.S.cycles.samples=spp; comp.W,comp.H=HH*9//16,HH; os.makedirs('ren_cov',exist_ok=True)
+    many=sys.argv[6].split(',') if len(sys.argv)>6 else ['0']      # "0,1,2": several from one build, out.png becomes out_0.png and so on (only for shots that don't change their own lights)
+    for q in many:
+        f=globals()[film](K,F,int(q)); p=f'ren_cov/{f+100:04d}.exr'; r.filepath=os.path.abspath(p); r.use_motion_blur=False; bpy.ops.render.render(write_still=True); o=comp.frame(F,f,'ren_cov',None); o=o[:,::-1] if film in FLIP else o
+        if hasattr(F,'_film'): y,x=np.mgrid[0:HH,0:HH*9//16]/float(HH); q2=np.hypot((x-.281)*1.3,y-.44); o=(o*(1-.62*np.clip((q2-.20)/.42,0,1)**1.3)[...,None]).astype(o.dtype)      # the corners go to near black
+        w=out if len(many)==1 else out.replace('.png','_%s.png'%q); cv2.imwrite(w,o[...,::-1]); print('shot',w)
