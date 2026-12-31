@@ -24,7 +24,7 @@ def vapour(im,p):
     z=np.random.default_rng(p).standard_normal((48,27)).astype(np.float32); z=cv2.resize(cv2.GaussianBlur(z,(0,0),.8),(270,480),interpolation=cv2.INTER_CUBIC); M=1-np.exp(-D*np.clip(1+.9*z,.15,2.4)); M=np.clip(cv2.resize(cv2.GaussianBlur(M,(0,0),.8),(1080,1920),interpolation=cv2.INTER_CUBIC)[...,None]*al,0,1)
     return im*(1-M)+np.array([196,208,222] if k in('nose','can','jet') else [120,150,176],np.float32)*M
 H={'9x16':1920,'4x5':1350}[a.fm]; LY=C.titles(H); W=1080
-CY={'9x16':dict(b1=1715,b2=1715,z1=1640),'4x5':dict(b1=1190,b2=1190,z1=1190)}[a.fm]
+CY={'9x16':dict(b1=1748,b2=1748,z1=1640),'4x5':dict(b1=455,b2=455,z1=1190)}[a.fm]
 OY=lambda p:0 if H==1920 else (300 if p<30 else 330 if p<45 else 200 if p<72 else 420 if p<160 else 230)
 P=[i for q in a.segs.split(',') for i in range(int(q.split('-')[0]),int(q.split('-')[1])+1)]
 cap={k:LY['cap'](TX[k],CY[k]) for k in TX}; b=A['at']['b1']; E=dict(b1=(b,b+1.02),b2=(b+1.04,2.5),z1=(A['at']['z1'],CARD))

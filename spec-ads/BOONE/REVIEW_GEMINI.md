@@ -58,3 +58,8 @@ Fixed: opening 0.5 s tighter; smaller jaw on the last line; clock hand moved und
 Checked, not real: the tab does lift; the rim is in his mouth.
 Left alone: the clock beat and last line (the owner laughed cold, Dec 30). Its "keep the clock at 4:58" would kill the joke.
 Do not touch (its words): the 11/12 to 15/12 ladder, the look at the empty circle, the clay design, the tagline.
+
+# Round 10: v3 finished film, Neon with sound: 6.5/10. Story 8, humor 7.5, pacing 7.5, light 7.5, performance 6.5, camera 6.5, sound 6, voice 5, hook 5, product desire 4.5
+Real, fixed: fist sat under the clock instead of gripping it; the can popped into his hand at the end (now drawn from behind his back).
+Not real: "barrel warps" (rigid object, only tilts); can in lip (checked at full size).
+Taste, open: voice reads flat, no hero shot of the can, opening slow.
