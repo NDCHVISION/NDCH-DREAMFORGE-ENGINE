@@ -30,8 +30,8 @@ def lights(K,keep=()):
     for o in K.S.objects:
         if o.type=='LIGHT' and o.name not in keep: o.data.energy=0; o.data.keyframe_delete if 0 else None
 def night_shift(K,F,v=0):
-    from clock import C; f=286; F.LIT.data.color=(1.,.50,.13); X,Y=F.LP[0],0.; cams=[((X-1.18,.34,3.42),(X+.02,-.30,4.16),27,-.16),((X-1.30,.10,3.30),(X+.02,-.30,4.12),26,-.14),((X-1.22,.50,3.16),(X+.0,-.28,4.09),26.5,-.16)]
-    F.camera=lambda q:C(cams[v][0],cams[v][1],cams[v][2],cams[v][3]); li=F.lit; F.lit=lambda q:1.; F.CAPS[:]=[]; K.setframe(F,f); F.WO.b.fw=dict(eyeSquint=.35,browInnerUp=.35); F.LIT.data.energy=300; F.SKY.data.energy=70; [setattr(l.data,'energy',0) for l in F.PL]; F.CITY[0].hide_render=True
+    from clock import C; f=286; F.LIT.data.color=(1.,.50,.13); X,Y=F.LP[0],0.; cams=[((X-1.72,-.34,3.62),(X-.02,-.22,4.17),25,-.10),((X-1.66,-.02,3.40),(X-.02,-.24,4.12),25,-.13),((X-1.60,-.50,3.62),(X-.02,-.20,4.13),27.5,-.09)]
+    F.camera=lambda q:C(cams[v][0],cams[v][1],cams[v][2],cams[v][3]); li=F.lit; F.lit=lambda q:1.; F.CAPS[:]=[]; K.setframe(F,f); F.WO.b.fw=dict(eyeSquint=.35,browInnerUp=.35); F.LIT.data.energy=185; F.SKY.data.energy=70; [setattr(l.data,'energy',0) for l in F.PL]; F.CITY[0].hide_render=True
     for c in list(F.BAG.children)+[F.XST]: c.hide_render=True
     return f
 def blue(F):

@@ -10,7 +10,7 @@ SW,SH=.152,.200; NY=.012   # sheet, and where the name sits
 P=8.4   # frames a stroke
 def _ph():
     # a hand, not a machine: strokes hurry and drag, and twice it stops to look
-    r=np.random.default_rng(4); g=np.arange(-330,216,.5); w=sum(r.uniform(.05,.12)*np.sin(g*k+r.uniform(0,6)) for k in(.055,.12,.21,.33)); v=1+w
+    r=np.random.default_rng(4); g=np.arange(-330,216,.5); w=sum(r.uniform(.05,.12)*np.sin(g*k+r.uniform(0,6)) for k in(.055,.12,.21,.33)); v=(1+w)*.60   # about two strokes a second: faster than that and the eraser crossing white paper reads as flicker
     for a,b in((46,59),(-96,-80),(-190,-178)): v=v*(1-np.interp(g,[a-3,a,b,b+3],[0,1,1,0]))
     p=np.cumsum(v)*.5; return g,p-np.interp(0,g,p)
 _G,_PH=_ph()
@@ -19,7 +19,7 @@ def stroke(f):
     """eraser contact point on the sheet"""
     if f>=214 and f<640: f=213.9
     g=f if f<640 else f-900+0   # the hand is back at it, out of focus, by the last shot
-    h=ph(g); e=.032+.012*sin(g*.17+1)*sin(g*.047); return np.array([-.004+.030*sin(g*.027+.6)+e*sin(2*pi*h/P),NY+.004+.010*sin(g*.061+1)+.0035*sin(2*pi*h/P*.5+1)])
+    h=ph(g); e=(.032+.012*sin(g*.17+1)*sin(g*.047))*(1-.42*sm(98,112,g)); return np.array([-.004+.030*sin(g*.027+.6)+e*sin(2*pi*h/P),NY+.004+.010*sin(g*.061+1)+.0035*sin(2*pi*h/P*.5+1)])
 def camera(f):
     s,a,b=shot(SHOTS,f); t=(f-a)/(b-a); w=wob(f)*.0011; h_=ph(f if f<640 else f-900); j=.0016*np.array([sin(2*pi*h_/P+.5),cos(2*pi*h_/P*2),sin(2*pi*h_/P*2+1)])
     if s=='rub': return C((-.035+.02*t+w[0]+j[0],-.205+.02*t,.205-.02*t+w[2]+j[2]*.4),(.006,.018,.004),44,.02,.262,5.6)

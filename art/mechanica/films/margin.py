@@ -201,7 +201,7 @@ def pose(K,f):
         hz=zt(P_[0]-BX if abs(P_[0]-BX)>.12 else .12,P_[1]); up=np.array([0,-.9*(sm(.92,1.10,P_[1])-sm(1.25,1.36,P_[1])) if f<773 else 0,1.]); up=np.array([0,.9*sm(.98,1.14,P_[1]),1.]) if f<773 else up
         SP.pose((P_[0],P_[1],hz+.010+(.115+.012*sin(2*ph_)*mv)*fl),Fw,up/np.linalg.norm(up),T,flat=fl,lift=.46); SP.show(f>=714)
     for k,q in enumerate(LV):
-        t=sm(642+7*k,676+8*k,f) if s=='open' else 1.; hide(q.o,s!='open' or t>=1); 
+        t=sm(642+13*k,688+13*k,f) if s=='open' else 1.; hide(q.o,s!='open' or t>=1); 
         if t>=1: continue
         A=BOOK(1,.26); an=pi*t; x=np.linspace(0,1.46,29); lag=.9*sin(pi*t)*(x/1.46); ph=np.clip(an-lag*.7,0.02,pi-.02); dx=np.cos(ph); dz=np.sin(ph); X=np.r_[0,np.cumsum((dx[1:]+dx[:-1])/2*np.diff(x))]; Zz=np.r_[0,np.cumsum((dz[1:]+dz[:-1])/2*np.diff(x))]; base=np.interp(np.abs(X),A[:,0],A[:,1]); Zz=np.maximum(Zz+.02,base+.008+.002*k)+LZ+.03; V=np.array([(BX+X[j],yy,Zz[j]) for yy in(-PH/2,0,PH/2) for j in range(29)]); q.o.data.vertices.foreach_set('co',V.astype('f4').ravel()); q.o.data.update(); q.o.data.attributes['uvp'].data.foreach_set('vector',np.array([(xx,yy+PH/2,0) for yy in(-PH/2,0,PH/2) for xx in x],'f4').ravel())
 def score(M):
@@ -233,7 +233,7 @@ def score(M):
         for j in range(4): M.put(M.knock(1200+300*q.random(),.007),t0+9*j,.10,0,.3); pl(mel[(2*k+j)%12]-(12 if j%2 else 0),t0+9*j,.22)
         rasp(t0+8,.45,1800,7000,.20,-.3); rasp(t0+20,.45,1800,7000,.20,.3); M.put(M.knock(330,.03),t0+30,.30,0,.3)
     u=M.tt(1.9); M.put(M.edge(M.bp(q.normal(size=len(u)),120,700)*(1+.9*np.sin(2*pi*np.cumsum(10+16*u/1.9)/M.SR))*(u/1.9)**1.2,1200),540,.75,0,.4); M.put(M.boom(110,48,1.6,.35,.5),594,.8,0,.4); M.put(M.knock(260,.06),594,.7,0,.4); [pl(s,594+2*i,.36) for i,s in enumerate((12,19,24,31,36))]
-    for k in range(7): M.whoosh(652+7.5*k,.32,500,3600,.13,.3-.1*k,.5); M.put(M.knock(300,.03),672+7.5*k,.13,-.3,.3)
+    for k in range(7): M.whoosh(652+13*k,.32,500,3600,.13,.3-.1*k,.5); M.put(M.knock(300,.03),686+13*k,.13,-.3,.3)
     steps(lambda f:1.206*(.5*sm(714,742,f)+.5*sm(744,772,f)),714,772,.30,.09); steps(lambda f:1.656*(.52*sm(790,820,f)+.48*sm(819,846,f)),790,846,.30,.12); [tick(k,.10) for k in(778,781,786,788,849,852,855,857)]; [tick(k,.08) for k in(876,879,882,885)]
     for k,s in enumerate((24,31,36,34,31,27,24)): pl(s,700+12*k,.24)
     M.chord([NT(s) for s in(12,19,24,27,31)],594,800,.55,8,40); M.chord([NT(s) for s in(12,15,22)],100,318,.30,20,30); M.chord([NT(s) for s in(8,15,20,24)],318,460,.30,20,20); M.chord([NT(s) for s in(10,17,22,26)],460,594,.36,20,6); M.chord([NT(s) for s in(12,13,19)],812,899,.42,30,3)

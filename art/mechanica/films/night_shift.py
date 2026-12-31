@@ -241,8 +241,8 @@ def score(M):
     for i in range(26): M.put(M.fork(NT((24,27,31,34,36,39,43)[i%7]),7,2.6),352+4.4*i+q.normal()*.5,.11,q.uniform(-.8,.8),.7)   # one small note for every lamp behind her
     # night air, cloth and the glass turning in its socket
     gu=.6+.4*np.sin(M.t*.9)*np.sin(M.t*.37+1); M.extra0=M.nz(170,620)*(.030*np.interp(fr,[0,300,420,508,600,620,900],[1,1,1.5,1.2,1.,.25,.2])*gu)[:,None]
-    for f in list(range(108,216,12))+[212,236,250,262]: u=M.tt(.28); M.put(M.bp(q.normal(size=len(u)),900,4200)*np.sin(np.pi*u/.28)**2,f+q.normal()*1.5,.075,.1*(-1)**f,.3)
-    for f in(219,226,272,283): u=M.tt(.16); M.put(np.sin(2*np.pi*(1750+500*u/.16)*u)*np.sin(np.pi*u/.16)**2*.5+np.sin(2*np.pi*(2630+700*u/.16)*u)*np.sin(np.pi*u/.16)**2*.25,f,.050,.1,.45)
+    for f,g_,d_ in((111,.050,.34),(137,.028,.22),(149,.044,.40),(176,.020,.20),(191,.052,.30),(214,.040,.45),(238,.048,.36),(262,.034,.28)): u=M.tt(d_); M.put(M.bp(q.normal(size=len(u)),600+900*q.random(),2600+1500*q.random())*np.sin(np.pi*(u/d_)**(.6+.7*q.random()))**2,f,g_,q.uniform(-.3,.2),.3)   # cloth, when the body actually shifts, never on the beat of the rungs
+    for f in(219,226,272,283): u=M.tt(.16); M.put(np.sin(2*np.pi*(1750+500*u/.16)*u)*np.sin(np.pi*u/.16)**2*.5+np.sin(2*np.pi*(2630+700*u/.16)*u)*np.sin(np.pi*u/.16)**2*.25,f,.018,.1,.45)
     # the bus: a low four-stroke that idles down when it stops
     ff=M.t*30; sp=np.interp(ff,[0,500,520,612,790,STOPF,900],[0,0,34,34,34,19,19]); g=np.interp(ff,[0,498,530,612,622,790,STOPF,900],[0,0,.55,.7,1.,1.,.55,.45]); ph=2*pi*np.cumsum(sp)/SR; eng=(np.sin(ph)+.6*np.sin(2*ph+.4)+.35*np.sin(3*ph)+.22*np.sin(5*ph+1))*g*.10; eng=eng*(1+.25*np.sin(ph/4)); M.extra=eng[:,None]*np.array([[1.,.94]])+M.nz(90,420)*(.05*g)[:,None]+M.nz(28,95)*(.16*np.interp(ff,[0,604,620,790,STOPF,900],[0,0,1,1,.15,.1])*(1+.35*np.sin(2*pi*ff/30*1.7)*np.sin(2*pi*ff/30*.43)))[:,None]
     u=M.tt(1.5); M.put(M.bp(q.normal(size=len(u)),350,1500)*np.sin(np.pi*np.clip(u/1.5,0,1))**1.5,827,.34,.05,.25)   # she breathes out
