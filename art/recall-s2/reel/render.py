@@ -24,6 +24,7 @@ usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of j
 import json, math, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+import clipplate
 
 W, H, FPS = 1080, 1920, 30
 PW, PH, AL, AT, AS = 1242, 2208, 81, 294, 1080 / 1024     # plate size; the art's place and scale in it
@@ -131,6 +132,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     if i == 4:                                                     # FALL: the frame shakes as he drops
         sh = 16 * (1 - 0.6 * tau)
         cx += sh * smooth_noise(1, t, 3.1); cy += sh * smooth_noise(2, t, 2.7)
+    if i == 4: cy -= 110 * clipplate.fall_amount(t - S[4])         # he drops through the frame, and hauls back up
     if i == 8:                                                     # BREAK: the impact shakes, then settles
         sh = 44 * math.exp(-tau * D[8] / 0.9)
         cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
@@ -145,7 +147,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
         zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
         fx, fy = A(*FOCUS[i])
         z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
-    if k and i == 4:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
+    if k and i == 4 and 4 not in clipplate.CLIPS:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
         last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t); p_ = ease((t - last) / 0.9)
         cy += 120 * (p_ if k % 2 else 1 - p_)
     if k and i == 3:                                         # each re-frame lands with a jolt: up on the climb, down on the fall
@@ -161,7 +163,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
 SUBCUTS = tl.get('subcuts', [])
 SHOTS = [(1.40, 0.95), (1.12, 0.25)]            # v2.1: distinct hard cuts: tight on the subject, then wide
 # the subject of each slide in art px (what the tight shot frames)
-FOCUS = [(512, 748), (512, 735), (512, 330), (512, 600), (640, 720), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
+FOCUS = [(512, 748), (512, 735), (512, 330), (525, 670), (640, 760), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
 
 
 RIGGED = {4: 'CLIMB', 5: 'FALL', 7: 'WORDS'}
@@ -195,6 +197,8 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
     sx = XX / cam.z + cam.ox; sy = YY / cam.z + cam.oy
     d = P[i]
     bx, by = sx, sy
+    clip = i in clipplate.CLIPS
+    if clip: amp = 0                                # real motion: the take moves, the camera only frames it
     if amp:
         ph = (e - 0.5) * 2
         Dv = cv2.remap(d.get('Dc', d['D']), bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -208,7 +212,8 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
         rig = (FALL_PIVOT, 7.0 * math.sin(2 * math.pi * t / (BEAT * 1.5) + 0.7))
     if i == 6:
         rig = (WORDS_PIVOT, 2.4 * math.sin(2 * math.pi * t / (BEAT * 2.5)))
-    src = d['E']
+    if clip: rig = None
+    src = clipplate.plate_at(i, tau * D[i], D[i]) if clip else d['E']
     if i == 5:                                     # WITNESS: focus from the father (far) to the son (near)
         line_a = tl['vo_at'][5] + tl['speech'][5][0]
         k = ease((t - line_a - 0.3) / 1.4)
@@ -546,7 +551,7 @@ def _namecard(i):
         big, small = NAMECARDS[i]
         im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
         f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 32)
-        y1 = 1080
+        y1 = 1410
         ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
         for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
         tw2 = dr.textlength(small, font=f2); dr.text(((W - tw2) / 2, y1 + 64), small, font=f2, fill=255)
@@ -619,6 +624,7 @@ def slide_frame(P, i, tau, extra=(0.0, 0.0, 1.0), with_type=True):
     img, cam = view(P, i, tau, extra)
     img = effects(img, cam, i, tau)
     t = S[i] + tau * D[i]
+    if i == 0: img = img * (1 - np.clip((YY[:, :1] - 1540) / 70, 0, 1))[..., None]     # a stray reflection at the plate's edge
     img = motes(img, t, 0.6 if i in (5, 6) else 1.0)
     return img
 
