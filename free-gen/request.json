@@ -1,90 +1,62 @@
 {
-  "id": "tolliver-stills-2",
-  "note": "Tolliver sample ad, second free round: duck outside the glass, belted club with one head, parked-lot mirror.",
+  "id": "tolliver-denise",
+  "note": "Tolliver sample ad: Denise recast at about 50 so she reads as Ray's golf buddy.",
   "jobs": [
     {
-      "name": "duck_s5",
+      "name": "deniseA_s7",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 5,
-      "prompt": "Photograph taken from the back seat of a parked car, looking forward between the front seats through the windshield. A mallard duck with a green head stands outside on the painted metal car hood, on the far side of the windshield glass, behind the wiper blades, its feet on the shiny hood, facing the camera straight on and staring into the car. The dashboard top is empty. Inside the car on the left, seen from behind and out of focus, a Korean man in his fifties with short black and gray hair under a faded green baseball cap and a cream polo shirt. Inside the car on the right, seen from behind and out of focus, a Black woman with deep brown skin, very short black natural hair, a white golf visor and a navy blue polo shirt with sleeves. Outside, an empty parking lot, grass, orange dusk sky. The duck is large, sharp and centered. Realistic deadpan comedy film still, 35mm."
+      "seed": 7,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "duck_s27",
+      "name": "deniseA_s27",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
       "seed": 27,
-      "prompt": "Photograph taken from the back seat of a parked car, looking forward between the front seats through the windshield. A mallard duck with a green head stands outside on the painted metal car hood, on the far side of the windshield glass, behind the wiper blades, its feet on the shiny hood, facing the camera straight on and staring into the car. The dashboard top is empty. Inside the car on the left, seen from behind and out of focus, a Korean man in his fifties with short black and gray hair under a faded green baseball cap and a cream polo shirt. Inside the car on the right, seen from behind and out of focus, a Black woman with deep brown skin, very short black natural hair, a white golf visor and a navy blue polo shirt with sleeves. Outside, an empty parking lot, grass, orange dusk sky. The duck is large, sharp and centered. Realistic deadpan comedy film still, 35mm."
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "duck_s42",
+      "name": "deniseA_s51",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 42,
-      "prompt": "Photograph taken from the back seat of a parked car, looking forward between the front seats through the windshield. A mallard duck with a green head stands outside on the painted metal car hood, on the far side of the windshield glass, behind the wiper blades, its feet on the shiny hood, facing the camera straight on and staring into the car. The dashboard top is empty. Inside the car on the left, seen from behind and out of focus, a Korean man in his fifties with short black and gray hair under a faded green baseball cap and a cream polo shirt. Inside the car on the right, seen from behind and out of focus, a Black woman with deep brown skin, very short black natural hair, a white golf visor and a navy blue polo shirt with sleeves. Outside, an empty parking lot, grass, orange dusk sky. The duck is large, sharp and centered. Realistic deadpan comedy film still, 35mm."
+      "seed": 51,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "duck_s88",
+      "name": "deniseA_s90",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 88,
-      "prompt": "Photograph taken from the back seat of a parked car, looking forward between the front seats through the windshield. A mallard duck with a green head stands outside on the painted metal car hood, on the far side of the windshield glass, behind the wiper blades, its feet on the shiny hood, facing the camera straight on and staring into the car. The dashboard top is empty. Inside the car on the left, seen from behind and out of focus, a Korean man in his fifties with short black and gray hair under a faded green baseball cap and a cream polo shirt. Inside the car on the right, seen from behind and out of focus, a Black woman with deep brown skin, very short black natural hair, a white golf visor and a navy blue polo shirt with sleeves. Outside, an empty parking lot, grass, orange dusk sky. The duck is large, sharp and centered. Realistic deadpan comedy film still, 35mm."
+      "seed": 90,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "driver_s5",
+      "name": "deniseB_s7",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 5,
-      "prompt": "Photograph taken inside a parked car, looking straight back at the rear bench seat with tan cloth upholstery. A golf driver is seated in the middle of the rear seat like a passenger, wearing the seat belt. A wide black seat belt runs diagonally across the front of the club from the upper right to the lower left and clicks into the buckle, strapping the club to the seat back. The club has one big round black driver head at the top, next to the headrest. The bottom end of the club is a plain black rubber handle grip standing on the seat cushion, a simple straight tapered rubber handle. Rear window glowing orange with dusk light. Symmetrical, centered, dignified passenger portrait. Realistic film still, 35mm, sharp focus."
+      "seed": 7,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "driver_s27",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 27,
-      "prompt": "Photograph taken inside a parked car, looking straight back at the rear bench seat with tan cloth upholstery. A golf driver is seated in the middle of the rear seat like a passenger, wearing the seat belt. A wide black seat belt runs diagonally across the front of the club from the upper right to the lower left and clicks into the buckle, strapping the club to the seat back. The club has one big round black driver head at the top, next to the headrest. The bottom end of the club is a plain black rubber handle grip standing on the seat cushion, a simple straight tapered rubber handle. Rear window glowing orange with dusk light. Symmetrical, centered, dignified passenger portrait. Realistic film still, 35mm, sharp focus."
-    },
-    {
-      "name": "driver_s42",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 42,
-      "prompt": "Photograph taken inside a parked car, looking straight back at the rear bench seat with tan cloth upholstery. A golf driver is seated in the middle of the rear seat like a passenger, wearing the seat belt. A wide black seat belt runs diagonally across the front of the club from the upper right to the lower left and clicks into the buckle, strapping the club to the seat back. The club has one big round black driver head at the top, next to the headrest. The bottom end of the club is a plain black rubber handle grip standing on the seat cushion, a simple straight tapered rubber handle. Rear window glowing orange with dusk light. Symmetrical, centered, dignified passenger portrait. Realistic film still, 35mm, sharp focus."
-    },
-    {
-      "name": "driver_s88",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 88,
-      "prompt": "Photograph taken inside a parked car, looking straight back at the rear bench seat with tan cloth upholstery. A golf driver is seated in the middle of the rear seat like a passenger, wearing the seat belt. A wide black seat belt runs diagonally across the front of the club from the upper right to the lower left and clicks into the buckle, strapping the club to the seat back. The club has one big round black driver head at the top, next to the headrest. The bottom end of the club is a plain black rubber handle grip standing on the seat cushion, a simple straight tapered rubber handle. Rear window glowing orange with dusk light. Symmetrical, centered, dignified passenger portrait. Realistic film still, 35mm, sharp focus."
-    },
-    {
-      "name": "mirror_s5",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 5,
-      "prompt": "Extreme close-up photograph inside a parked car at dusk of the interior rearview mirror hanging from the windshield, filling the middle of the vertical frame. In the mirror, the eyes, graying eyebrows and nose bridge of a Korean man in his fifties under the brim of a faded plain green baseball cap, looking directly back through the mirror with a hurt, serious expression. Behind the mirror through the windshield, a very blurred empty parking lot with grass and trees and an orange dusk sky. Blurred dark dashboard at the bottom. Realistic film still, 35mm, sharp focus on the reflected eyes."
-    },
-    {
-      "name": "mirror_s27",
+      "name": "deniseB_s27",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
       "seed": 27,
-      "prompt": "Extreme close-up photograph inside a parked car at dusk of the interior rearview mirror hanging from the windshield, filling the middle of the vertical frame. In the mirror, the eyes, graying eyebrows and nose bridge of a Korean man in his fifties under the brim of a faded plain green baseball cap, looking directly back through the mirror with a hurt, serious expression. Behind the mirror through the windshield, a very blurred empty parking lot with grass and trees and an orange dusk sky. Blurred dark dashboard at the bottom. Realistic film still, 35mm, sharp focus on the reflected eyes."
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "mirror_s42",
+      "name": "deniseB_s51",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 42,
-      "prompt": "Extreme close-up photograph inside a parked car at dusk of the interior rearview mirror hanging from the windshield, filling the middle of the vertical frame. In the mirror, the eyes, graying eyebrows and nose bridge of a Korean man in his fifties under the brim of a faded plain green baseball cap, looking directly back through the mirror with a hurt, serious expression. Behind the mirror through the windshield, a very blurred empty parking lot with grass and trees and an orange dusk sky. Blurred dark dashboard at the bottom. Realistic film still, 35mm, sharp focus on the reflected eyes."
+      "seed": 51,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     },
     {
-      "name": "mirror_s88",
+      "name": "deniseB_s90",
       "engine": "image-zimage",
       "resolution": "864x1536 ( 9:16 )",
-      "seed": 88,
-      "prompt": "Extreme close-up photograph inside a parked car at dusk of the interior rearview mirror hanging from the windshield, filling the middle of the vertical frame. In the mirror, the eyes, graying eyebrows and nose bridge of a Korean man in his fifties under the brim of a faded plain green baseball cap, looking directly back through the mirror with a hurt, serious expression. Behind the mirror through the windshield, a very blurred empty parking lot with grass and trees and an orange dusk sky. Blurred dark dashboard at the bottom. Realistic film still, 35mm, sharp focus on the reflected eyes."
+      "seed": 90,
+      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
     }
   ]
 }
