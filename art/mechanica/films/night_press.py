@@ -15,20 +15,20 @@ SEED=2029
 MO=np.array([120.,0.,0.]); WO=np.array([0.,-160.,0.])      # where the two small sets stand
 TOUCH,LIFT,SNAP=548,596,628                                  # the thumb lands, starts to leave, the last thread of ink parts
 ZT=17.4                                                      # top edge of the strip
-SX,SZ,SR=-3.30,12.3,.80                                      # the star he made, once it is back in the sky: place and half height
+SX,SZ,SR=-4.35,15.8,1.25                                      # the star he made, once it is back in the sky: place and half height
 def tl(f): return f-900. if f>=676 else f
 def zc(f):
     """height of the roller's axle"""
     t=tl(f)
-    if t<=120: return 10.3-.0262*t if t<0 else 10.3-.0262*t
+    if t<=120: return 10.3-.0262*t+.05*max(0.,-82.-t)*sm(-82,-120,t)
     return 7.75-1.15*sm(120,372,t)
 def hang(f):
     """how much sheet hangs off the front in the first shot"""
     return max(.05,ZT-zc(f)-pi*RR)
 # ---- the haul: where the bar is, where the feet are
-def pull(f): return .89-.32*sm(136,172,f)-.42*sm(180,210,f)-.30*sm(222,248,f)-.30*sm(304,330,f)-.29*sm(334,358,f)
+def pull(f): return .82-.22*sm(142,170,f)-.22*sm(172,192,f)-.21*sm(196,216,f)-.21*sm(220,240,f)-.19*sm(312,338,f)-.20*sm(338,362,f)
 def slip(f): return .20*ss(252,268,f)*(1-ss(284,304,f))
-STEPS=dict(L=[(0,.02),(150,.02),(170,-.62),(222,-.62),(242,-1.22),(330,-1.22),(350,-1.80)],R=[(0,.42),(176,.42),(200,-.42),(300,-.42),(322,-1.02),(400,-1.02)])
+STEPS=dict(L=[(0,.02),(150,.02),(168,-.42),(196,-.42),(214,-.84),(318,-.84),(337,-1.24)],R=[(0,.24),(173,.24),(190,-.20),(221,-.20),(238,-.62),(341,-.62),(360,-1.03)])
 def foot(k,f):
     P=STEPS[k]; y=P[-1][1]; z=0.
     for (a,A),(b,B) in zip(P,P[1:]):
@@ -42,14 +42,15 @@ def camera(f):
     if s in('drop','again','star'):
         T=tl(f); e=sm(-160,128,T); p=np.array([-.55+.35*e,-1.6-3.4*e,1.05]); g=np.array([-.42+.40*e,5.6,10.4-4.2*e]); l=24.
         if s!='star': return C(p+w*.012,g+w*.02,l)
-        q=1-ss(676+10,752+34,f); q=q**1.0; pc=np.array([SX,SK-3.05,SZ-.42]); tc=np.array([SX,SK,SZ])   # off his print, back over the whole sky
+        q=1-ss(676+10,752+34,f); q=q**1.0; pc=np.array([SX,SK-4.5,SZ-.62]); tc=np.array([SX,SK,SZ])   # off his print, back over the whole sky
         return C(p*(1-q)+pc*q+w*.012,g*(1-q)+tc*q,l*(1-q)+50*q)
-    if s=='haul': e=sm(120,372,f); k=kicks(f,[(262,.03)],8); return C(np.array([-2.75+.55*e,-7.1+.2*e,.62+.10*e])+w*.018+k,np.array([.25,3.2,3.62-.25*e])+w*.02,24.5)
-    if s=='boot': k=kicks(f,[(267,.010)],6); return C(np.array([-.92+.10*t,-1.18,.115])+w*.004+k,(.02,-.27+.06*t,.105),38,0,1.28,3.2)
+    if s=='haul' and f>=300: e=sm(300,372,f); return C(np.array([-1.55+.25*e,-3.95-.10*e,.80+.10*e])+w*.016,np.array([.02,.4,2.02-.12*e])+w*.016,27)
+    if s=='haul': e=sm(120,372,f); k=kicks(f,[(262,.03)],8); return C(np.array([-2.45+.50*e,-5.7+.2*e,.60+.08*e])+w*.018+k,np.array([.22,3.2,3.75-.25*e])+w*.02,24.5)
+    if s=='boot': k=kicks(f,[(267,.010)],6); return C(np.array([-.92+.10*t,-1.18,.115])+w*.004+k,(.10,-.30+.06*t,.095),44,0,1.28,3.2)
     if s=='page': 
         P=[(-.128,-.022),(-.088,.034),(-.040,.008),(-.004,.001),(0,0),(0,0)]; q=cr(P,ss(-.10,1.05,t)); q=np.array([q[0],q[1],0]); d=.150-.012*sm(.6,1,t); return C(MO+q+np.array([.030,-d*.82,d*.52])+w*.0004,MO+q+[0,.004,0],62,.05*(1-t),float(hypot(d*.98,.03)),7.)
     if s=='press':
-        e=sm(486,560,f); u=ss(612,672,f); a0=np.array([.052-.006*e,-.098,.040]); a1=np.array([.0,-.0135,.1115]); tg=np.array([-.002,.006,.010*(1-u)-.0*u]); tg=tg*(1-u)+np.array([0,0,0])*u; p=a0*(1-u)+a1*u; p[2]+=.030*sin(pi*u); return C(MO+p+w*.0003*(1-u),MO+tg,58-8*u,0,float(np.linalg.norm(p-tg)),8.-2*u)
+        e=sm(486,560,f); u=ss(612,672,f); a0=np.array([-.104+.012*e,.030-.010*e,.036]); a1=np.array([.0,-.0135,.1115]); tg=np.array([.002,-.004,.009+.010*sm(LIFT,SNAP,f)]); tg=tg*(1-u)+np.array([0,0,0])*u; p=a0*(1-u)+a1*u; p[2]+=.030*sin(pi*u); return C(MO+p+w*.0003*(1-u),MO+tg,58-8*u,0,float(np.linalg.norm(p-tg)),8.-2*u)
     return C(WO+np.array([.10-.05*t,-3.3+.18*t,-.06])+w*.006,WO+np.array([0,0,.015]),46,0,3.42,3.5)
 def look(f,x):
     s=x.s; return dict(ex={'page':1.12,'press':1.12,'window':1.05,'boot':1.45}.get(s,1.32),thr=1.15,bloom=.34,tint=(1.,.84,.62),ca=.0006,streak=.05,sharp=.2,lift=(.004,.005,.009))
@@ -69,7 +70,7 @@ def path(f):
         q=np.linspace(-.30,pi,90); h=hang(f); a=np.c_[RY+(RR+.012)*np.cos(q),z+(RR+.012)*np.sin(q)]; u=np.linspace(0,1,120)[1:]; T=tl(f); sw=.10*np.sin(T*.05-u*2.2)*u*min(1,h/3); b=np.c_[a[-1,0]-sw-.16*u*u*min(1,h/4),z-u*h]; n0=90
     else:
         am=radians(140); q=np.linspace(-.30,am,90); a=np.c_[RY+(RR+.012)*np.cos(q),z+(RR+.012)*np.sin(q)]; p0=a[-1]; d0=np.array([-sin(am),cos(am)]); H=bar(f); p1=np.array([H[1],H[2]]); L=np.linalg.norm(p1-p0); t=np.linspace(0,1,120)[1:,None]
-        tn=nrm_(p1-p0); sg=.55+.45*(1-sm(150,170,f)*.6)-.25*sm(306,340,f); d1=nrm_(tn+np.array([-.55,.42])*sg*.6); b=p0*(2*t**3-3*t**2+1)+d0*L*.9*(t**3-2*t**2+t)+p1*(-2*t**3+3*t**2)+d1*L*.8*(t**3-t**2)
+        tn=nrm_(p1-p0); sg=.75-.25*sm(306,340,f); d1=nrm_(tn+np.array([-.55,.42])*sg*.6); b=p0*(2*t**3-3*t**2+1)+d0*L*.9*(t**3-2*t**2+t)+p1*(-2*t**3+3*t**2)+d1*L*.8*(t**3-t**2)
     P=np.vstack([a,b]); S=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; return P,S-np.interp(0.,np.linspace(-.30,1e-9,int(90*.30/(.30+(pi if s not in('haul','boot') else radians(140))))+1),S[:int(90*.30/(.30+(pi if s not in('haul','boot') else radians(140))))+1])
 def nrm_(v): v=np.asarray(v,float); return v/np.linalg.norm(v)
 def page(P,S,u,s,h=0.,f=0.):
@@ -84,7 +85,7 @@ def prints(n=1024):
     w=G(r.normal(size=(n,n)),70); w/=w.std(); w2=G(r.normal(size=(n,n)),24); w2/=w2.std(); cx,cy=X+.5,Y-1.4
     d=np.hypot(cx*1.18,np.where(cy>0,cy*.92,cy*(.66+.012*np.abs(cx)))); a=np.arctan2(cy,cx); ph=d*2*pi/.56+a*1.0+w*1.5+w2*.35+.10*np.maximum(0,-cy-4)**1.6
     v=np.sin(ph); pore=G((r.random((n,n))>.9992).astype(float),2.6)*40; rid=np.clip(v*1.6+.35,0,1)*(1-.8*np.clip(pore,0,1))
-    e=1-np.hypot(X/8.4,(Y+.2)/11.8)+.035*w+.020*w2; m=np.clip(e*9,0,1); pr=G(r.normal(size=(n,n)),9); pr/=pr.std(); return (rid*m*np.clip(.93+.12*pr+.05*w,0,1)).astype('f4')
+    e=1-np.hypot(X/8.4,(Y+.2)/11.8)+.016*w+.012*w2; m=np.clip(e*9,0,1); pr=G(r.normal(size=(n,n)),9); pr/=pr.std(); return (rid*m*np.clip(.93+.12*pr+.05*w,0,1)).astype('f4')
 
 def build(K):
     global G_,PAGE,PST,CST,GH,LN,ROT,CAR,AM,AW,AH,BAR,FIL,PAD,CUR,SLATE,HB
@@ -137,7 +138,7 @@ def build(K):
     # the page itself. Its pattern is measured from the bar, so it travels when he pulls
     nu,ns=64,300; W_=np.linspace(-1,1,nu); ed=np.cumsum(rng.normal(size=(2,ns)),1); ed=ed-np.linspace(0,1,ns)*ed[:,-1:]; ed=.018*ed/ed.std(); 
     def pap(t):
-        uv=t.a('UVMap').outputs[0]; x,v,_=t.xyz(uv); n=t.noise(uv,3.,5); f=t.noise(uv,46.,5,.7); dr=t.noise(t.a('Mapping',{'Vector':uv,'Scale':(1.,.16,1.)}).outputs[0],2.6,6,.6,.6); m=t.mul(t.m('LESS_THAN',t.m('ABSOLUTE',x),t.add(HW,t.mul(t.m('SUBTRACT',t.noise(uv,24.,3),.5),.03))),t.m('GREATER_THAN',v,t.add(.34,t.mul(t.m('SUBTRACT',t.noise(uv,20.,3),.5),.05)))); return dict(col=t.mix(m,t.mix(f,(.40,.39,.37),(.54,.53,.50)),t.mix(t.ramp(dr,.35,.7),(.0045,.0085,.028),(.012,.022,.064))),ro=t.a('Mix',{0:m,2:.93,3:.20}).outputs[0],coat=t.mul(m,.85),cr=.10,nor=t.bump(t.add(t.mul(f,.8),t.mul(n,.5)),.35,.006))
+        uv=t.a('UVMap').outputs[0]; x,v,_=t.xyz(uv); n=t.noise(uv,3.,5); f=t.noise(uv,46.,5,.7); dr=t.noise(t.a('Mapping',{'Vector':uv,'Scale':(1.,.16,1.)}).outputs[0],2.6,6,.6,.6); m=t.mul(t.m('LESS_THAN',t.m('ABSOLUTE',x),t.add(HW,t.mul(t.m('SUBTRACT',t.noise(uv,24.,3),.5),.03))),t.m('GREATER_THAN',v,t.add(.34,t.mul(t.m('SUBTRACT',t.noise(uv,20.,3),.5),.05)))); return dict(col=t.mix(m,t.mix(f,(.40,.39,.37),(.54,.53,.50)),t.mix(t.ramp(dr,.35,.7),(.0045,.0085,.028),(.012,.022,.064))),ro=t.a('Mix',{0:m,2:.93,3:.30}).outputs[0],coat=t.mul(m,.35),cr=.10,nor=t.bump(t.add(t.mul(f,.8),t.mul(n,.5)),.35,.006))
     PAGE=K.mesh('page',np.zeros((nu*ns,3)),[(i*nu+j,i*nu+j+1,(i+1)*nu+j+1,(i+1)*nu+j) for i in range(ns-1) for j in range(nu-1)],K.mat('paper',pap),180); PAGE.data.uv_layers.new(name='UVMap'); vi=np.empty(len(PAGE.data.loops),int); PAGE.data.loops.foreach_get('vertex_index',vi); PAGE['q']=0; G_['vi']=vi; G_['ed']=ed; G_['nu']=(nu,ns,W_); md=PAGE.modifiers.new('s','SOLIDIFY'); md.thickness=.016; md.offset=0.
     wood=K.mat('bar',lambda t:(lambda n:dict(col=t.mix(n,(.16,.085,.040),(.34,.20,.10)),ro=.5,nor=t.bump(n,.4,.003)))(t.noise(t.a('Mapping',{'Vector':t.pos(),'Scale':(1.,14.,14.)}).outputs[0],4.,6))); brass=K.gold('brass',tone=(.93,.63,.27),dark=(.50,.30,.11),ro=.34,scale=.35,brush=.15,age=.10)
     BAR=bpy.data.objects.new('BAR',None); K.COL.objects.link(BAR); o=K.lathe('bar',[(0,-2.16),(.021,-2.15),(.023,-2.12),(.023,2.12),(.021,2.15),(0,2.16)],wood,32,.0); o.rotation_euler=(0,pi/2,0); o.parent=BAR
@@ -192,16 +193,16 @@ def build(K):
     K.mover(SLATE,sl)
     # ---- his star, back up in the sky
     I=prints(); im=bpy.data.images.new('thumb',1024,1024,float_buffer=False,is_data=True); q=np.ones((1024*1024,4),'f4'); q[:,:3]=I.reshape(-1,1); im.pixels.foreach_set(q.ravel()); im.pack()
-    def hist(t): v=t.a('TexImage',{'Vector':t.a('UVMap').outputs[0]},image=im,extension='CLIP').outputs[0]; v=t.xyz(v)[0]; a=ink(t); a.update(col=t.mix(v,a['col'],(1.,.72,.36)),em=t.mix(v,(0,0,0),(1.,.52,.14)),es=1.9,coat=t.m('SUBTRACT',1.,v)); return a
+    def hist(t): v=t.a('TexImage',{'Vector':t.a('UVMap').outputs[0]},image=im,extension='CLIP').outputs[0]; v=t.xyz(v)[0]; a=ink(t); a.update(col=t.mix(v,a['col'],(1.,.72,.36)),em=t.mix(v,(0,0,0),(1.,.52,.14)),es=1.5,coat=t.m('SUBTRACT',1.,v)); return a
     h=SR*15/11.8; o=K.mesh('his',[(-h,0,-h),(h,0,-h),(h,0,h),(-h,0,h)],[(0,1,2,3)],K.mat('his',hist)); o.location=(SX,SK-.075,SZ); l=o.data.uv_layers.new(name='UVMap'); l.data.foreach_set('uv',np.array([(0,0),(1,0),(1,1),(0,1)],'f4').ravel()); G_['his']=[o]; K.point('hisl',(SX,SK-1.0,SZ),70,(1.,.62,.24),.5)
     # ---- the man
-    shirt=clothmat(K,'shirt',(.40,.37,.31),(.56,.52,.44)); trous=clothmat(K,'trous',(.035,.033,.034),(.075,.070,.068)); brace=clothmat(K,'brace',(.06,.035,.02),(.10,.06,.035)); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,5),(.030,.015,.008),(.085,.045,.024)),ro=t.add(.26,t.mul(t.noise(t.pos(),40.,4),.25)),coat=.35,cr=.2,nor=t.bump(t.noise(t.pos(),60.,5),.35,.002)))
+    shirt=clothmat(K,'shirt',(.40,.37,.31),(.56,.52,.44)); trous=clothmat(K,'trous',(.035,.033,.034),(.075,.070,.068)); brace=clothmat(K,'brace',(.06,.035,.02),(.10,.06,.035)); lea=K.mat('lea',lambda t:dict(col=t.mix(t.noise(t.pos(),18.,5),(.016,.010,.007),(.045,.027,.017)),ro=t.add(.26,t.mul(t.noise(t.pos(),40.,4),.25)),coat=.35,cr=.2,nor=t.bump(t.noise(t.pos(),60.,5),.35,.002)))
     AM=Actor(K,'printer',1.80,'brown',lambda b:stand(b,0,0,0,180,w=.13)); b=AM.b
     AM.garment('shirt',shirt,ease=.026,smooth=34,hem=.05,sleeve=.90,stiff=2.5,mass=.25,cuffs=False); AM.collar(shirt,h=.024,flare=.05,fall=.35); AM.garment('pants',trous,ease=.030,leg=.95,top=.16); AM.belt(lea); AM.boots(lea,shaft=.6); hr=K.mat('hair',col=(.010,.008,.007),ro=.6,sh=.1); AM.b.browlen=.7; AM.b.browfine=1; AM.body(sub=1); AM.coils(hr,N=26000,L=.008,r=.0012,line=-.016,wire=.0001,seed=7)
     HB=dict(an=b.h[BI['foot.L']][2]+.0+D_SOLE()*b.H/1.7,Rf=rot((0,0,1),pi)); haulpose(b,150,first=True); print('bar grip',round(b.miss*1000,1))
     # ---- light on the roofs: one work lamp, the lamps under the press, very little sky
-    LK=[K.spot('work',(-5.6,-3.4,3.2),(.3,3.4,5.0),1700,(1.,.72,.45),70,.12,.8),K.area('pagel',(-5.5,-6.5,9.5),(0,1.5,4.2),2.6,210,(.70,.82,1.),glossy=False),K.area('moon',(9,-9,17),(0,5,8),4,1900,(.50,.64,1.),glossy=False),K.area('skyl',(-16,-3,18),(-3,8,9),6,1500,(.46,.62,1.),glossy=False),K.spot('man',(-5.2,-3.9,3.0),(0,-.9,1.1),420,(1.,.76,.50),70,.12,.6),K.spot('bootl',(-1.9,.9,.75),(.12,-.3,.05),70,(1.,.70,.42),40,.10,.6),K.area('rim',(3.6,3.2,2.6),(0,-.6,1.1),.8,110,(.55,.70,1.),glossy=False)]
-    UL=K.area('up',(0,.35,-2.6),(0,0,0),2.2,300,(1.,.66,.36),glossy=False); UL.parent=CAR
+    LK=[K.spot('work',(-5.6,-3.4,3.2),(.3,3.4,5.0),1700,(1.,.72,.45),70,.12,.8),K.area('pagel',(-5.5,-6.5,9.5),(0,1.5,4.2),2.6,210,(.70,.82,1.),glossy=False),K.area('moon',(9,-9,17),(0,5,8),4,1900,(.50,.64,1.),glossy=False),K.area('skyl',(-16,-3,18),(-3,8,9),6,1500,(.46,.62,1.),glossy=False),K.spot('man',(-5.2,-3.9,3.0),(0,-.9,1.1),420,(1.,.76,.50),70,.12,.6),K.spot('bootl',(-1.9,.9,.75),(.12,-.3,.05),70,(1.,.80,.60),40,.10,.6),K.area('rim',(3.6,3.2,2.6),(0,-.6,1.1),.8,110,(.55,.70,1.),glossy=False)]
+    UL=K.area('up',(0,.35,-2.6),(0,0,0),2.2,190,(1.,.66,.36),glossy=False); UL.parent=CAR
     tag('main')
     # ================= MAC: a hand's width of wet page
     def wetpage(t):
@@ -227,25 +228,29 @@ def build(K):
     AH=Actor(K,'mason',1.80,'brown',thumbset,close=True); b=AH.b; AH.garment('coat',shirt,ease=.020,sleeve=.86,smooth=20,stiff=4.,frames=24,arms=True); AH.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck'),sub=1,eyes=False,more=lambda b:b.v0[:,0]*AHS()<.02); print('thumb miss mm',round(TM['miss']*1000,2))
     # what he carries away with him: ink on the pad
     from cast import handmaps
-    nl=handmaps(b)[0]; keep=(nl[:,2]<-.10)&(nl[:,0]>.05)&(nl[:,0]<1.25)&(np.abs(nl[:,2])<4)&((b.v0[:,0]*AHS())>0)&(np.linalg.norm(b.v0-b.h[BI['finger1-3.'+KH]],axis=1)<.045); mp=np.cumsum(keep)-1; fc=[tuple(int(mp[i]) for i in q) for q in F.FACES if all(keep[i] for i in q)]; V=b.verts()
+    nl=handmaps(b)[0]; keep=(nl[:,2]<.55)&(nl[:,0]>-.25)&(nl[:,0]<1.6)&(np.abs(nl[:,2])<4)&((b.v0[:,0]*AHS())>0)&(np.linalg.norm(b.v0-b.h[BI['finger1-3.'+KH]],axis=1)<.045); mp=np.cumsum(keep)-1; fc=[tuple(int(mp[i]) for i in q) for q in F.FACES if all(keep[i] for i in q)]; V=b.verts()
     import bmesh
-    PAD=K.mesh('pad',V[keep],fc,K.mat('padink',lambda t:dict(col=t.mix(t.noise(t.pos(),900.,3),(.004,.007,.024),(.014,.022,.060)),ro=.10,coat=1.,cr=.04)),180); AH._add(PAD,V[keep],b.bi[keep],b.bw[keep]); m_=PAD.modifiers.new('d','SUBSURF'); m_.levels=m_.render_levels=1; m_=PAD.modifiers.new('o','DISPLACE'); m_.strength=.00022; m_.mid_level=0.
+    PAD=K.mesh('pad',V[keep],fc,K.mat('padink',lambda t:dict(col=t.mix(t.noise(t.pos(),900.,3),(.004,.007,.024),(.014,.022,.060)),ro=.10,coat=1.,cr=.04)),180); AH._add(PAD,V[keep],b.bi[keep],b.bw[keep]); m_=PAD.modifiers.new('d','SUBSURF'); m_.levels=m_.render_levels=4
+    # the edge of the ink: the shell dives under the skin where the page never touched it
+    q=np.clip(.5+1.5*np.minimum(-.16-nl[keep,2],np.minimum(nl[keep,0]-.12,1.32-nl[keep,0])*1.4),0,1); vg=PAD.vertex_groups.new(name='w'); [vg.add([i],float(x),'REPLACE') for i,x in enumerate(q)]
+    m_=PAD.modifiers.new('o','DISPLACE'); m_.strength=-.0006; m_.mid_level=0.; m_=PAD.modifiers.new('p','DISPLACE'); m_.strength=.00092; m_.mid_level=0.; m_.vertex_group='w'
+    tx=bpy.data.textures.new('ragged','CLOUDS'); tx.noise_scale=.0022; m_=PAD.modifiers.new('r','DISPLACE'); m_.texture=tx; m_.strength=.00025; m_.mid_level=.5
     FIL=[]; fm=K.mat('fil',col=(.006,.010,.034),ro=.06,coat=1.,cr=.02)
     for i in range(5): nn=26; FIL.append(K.mesh('fil',np.zeros((nn*8,3)),[(a*8+q,a*8+(q+1)%8,a*8+8+(q+1)%8,a*8+8+q) for a in range(nn-1) for q in range(8)],fm,180))
-    K.area('mk',tuple(MO+[-.10,.42,.20]),tuple(MO),.16,1.05,(.55,.72,1.)); K.area('mw',tuple(MO+[-.34,-.02,.12]),tuple(MO+[0,0,.012]),.08,.42,(1.,.74,.46)); K.area('mf',tuple(MO+[.25,-.40,.35]),tuple(MO),.30,.40,(.55,.70,1.),glossy=False)
+    K.area('mk',tuple(MO+[-.12,.50,.16]),tuple(MO),.34,.17,(.42,.60,1.)); K.area('mw',tuple(MO+[-.34,-.02,.12]),tuple(MO+[0,0,.012]),.08,.42,(1.,.74,.46)); K.area('mf',tuple(MO+[.25,-.40,.35]),tuple(MO),.30,.40,(.55,.70,1.),glossy=False)
     tag('mac')
     # ================= WIN: somebody about to shut the curtains
     G_['x']=1
     pl=K.mat('render',lambda t:dict(col=t.mix(t.noise(t.pos(True),6.,6),(.045,.048,.060),(.10,.10,.115)),ro=.95,nor=t.bump(t.add(t.noise(t.pos(True),30.,5),t.mul(t.noise(t.pos(True),5.,4),1.2)),.6,.006))); wd=K.mat('sash',lambda t:dict(col=t.mix(t.noise(t.pos(),20.,5),(.13,.13,.14),(.22,.215,.21)),ro=.55,nor=t.bump(t.noise(t.pos(),40.,4),.3,.002)))
     put=lambda o,p:setattr(o,'location',tuple(WO+np.array(p,float)))
-    for sx in(-1,1): put(K.box('wl',(1.6,.24,4.),pl,.0),(sx*(.62+.8),.12,0)); put(K.box('jm',(.07,.12,1.62),wd,.008,2),(sx*.60,.02,0))
+    for sx in(-1,1): put(K.box('wl',(1.6,.24,4.),pl,.0),(sx*(.62+.8),.12,0)); put(K.box('jm',(.07,.12,1.53),wd,.008,2),(sx*.60,.02,0))
     for sz in(-1,1): put(K.box('wl',(1.24,.24,1.4),pl,.0),(0,.12,sz*(.82+.7))); put(K.box('jm',(1.27,.12,.07),wd,.008,2),(0,.02,sz*.80))
     put(K.box('mid',(1.2,.05,.045),wd,.006,2),(0,.05,.28)); put(K.box('cill',(1.44,.22,.07),pl,.01,2),(0,-.06,-.87))
     wp=K.mat('rwall',lambda t:dict(col=t.mix(t.noise(t.pos(True),3.,5),(.30,.20,.11),(.42,.29,.17)),ro=.95)); put(K.box('bk',(3.,.05,3.),wp,0),(0,2.1,0))
     cm=K.mat('curtain',lambda t:dict(col=t.mix(t.noise(t.pos(),7.,5),(.13,.040,.030),(.22,.075,.050)),ro=.9,sh=.4,ss=.12,nor=t.bump(t.noise(t.pos(),320.,3),.3,.002))); nn,nz=90,26; CUR=[K.mesh('cur',np.zeros((nn*nz,3)),[(i*nn+j,i*nn+j+1,(i+1)*nn+j+1,(i+1)*nn+j) for i in range(nz-1) for j in range(nn-1)],cm,180) for _ in(0,1)]
     for o in CUR: m_=o.modifiers.new('s','SOLIDIFY'); m_.thickness=.003
     cardi=clothmat(K,'cardi',(.12,.13,.15),(.21,.22,.24),weave=700.,bump=.6)
-    AW=Actor(K,'woman',1.64,'deep',lambda b:stand(b,WO[0],WO[1]+.52,WO[2]-1.47,0,w=.10),iris=(.05,.026,.012)); b=AW.b; AW.garment('shirt',cardi,ease=.024,smooth=30,hem=.05,sleeve=.92,stiff=3.,mass=.3,cuffs=False); AW.collar(cardi,h=.026,flare=.06,fall=.3); AW.b.browfine=1; AW.body(sub=1); AW.coils(K.mat('hairw',col=(.045,.042,.040),ro=.6,sh=.1),N=26000,L=.012,r=.0012,line=-.010,wire=.0001,seed=3)
+    AW=Actor(K,'woman',1.64,'deep',lambda b:stand(b,WO[0],WO[1]+.52,WO[2]-1.47,0,w=.10),iris=(.05,.026,.012)); b=AW.b; AW.garment('shirt',cardi,ease=.024,smooth=30,hem=.05,sleeve=.92,stiff=3.,mass=.3,cuffs=False); AW.collar(cardi,h=.026,flare=.06,fall=.3); AW.garment('pants',trous,ease=.030,leg=.95,top=.12); AW.b.browfine=1; AW.body(sub=1); AW.coils(K.mat('hairw',col=(.045,.042,.040),ro=.6,sh=.1),N=26000,L=.012,r=.0012,line=-.010,wire=.0001,seed=3)
     K.area('lampw',tuple(WO+[-.9,1.7,.7]),tuple(WO+[0,.5,0]),.5,16,(1.,.62,.30),glossy=False); K.point('lampb',tuple(WO+[.75,1.6,.1]),9,(1.,.58,.26),.12); G_['wl']=K.area('starl',tuple(WO+[-1.5,-3.2,2.6]),tuple(WO+[0,.45,.05]),.5,1.,(1.,.66,.30)); K.area('wmoon',tuple(WO+[2.6,-3.,2.4]),tuple(WO),1.2,26,(.45,.62,1.),glossy=False)
     tag('win')
     K.world(lambda t,x,y,z:((.010,.013,.022,1),(.004,.005,.010,1)))
@@ -259,24 +264,25 @@ def thumbset(b):
     from figure import BI,nrm,rot,frm
     b.slimhands(.90); b.reset((0,0,0),rot((0,0,1),pi)); b.fk(); b.loc=b.loc+MO+np.array([.10,-.44,.30])-b.j('upperarm01.'+KH); b.fk(); k=KH
     b.curl(k,((62,78,40),(70,84,44),(76,88,46),(80,90,46))); b.curl_thumb(k,-8,4,4); b.fk(); i3,i2=BI['finger1-3.'+k],BI['finger1-2.'+k]; h3=b.h[i3]; dr=b.h[i3]-b.h[i2]; n,f=b.palm(k); side=nrm(np.cross(f,n))*(1 if k=='R' else -1); d=nrm(dr); a2=nrm(np.cross(d,-side*1.+n*.4)); up=nrm(np.cross(d,a2)); L=np.linalg.norm(dr)*.95
-    TM.update(d=d,up=up,h3=h3,L=L,i3=i3); TM['w']=MO+np.array([.02,-.10,.05]); thumbat(b,0.,0.,it=14); TM['miss']=np.linalg.norm(padpt(b)-MO)
+    TM.update(d=d,up=up,h3=h3,L=L,i3=i3,Rl=b.G[BI['wrist.'+k]].T@b.G[i3]); TM['w']=MO+np.array([.02,-.10,.05]); thumbat(b,0.,0.,it=14); TM['miss']=np.linalg.norm(padpt(b)-MO)
 def padpt(b): return b.P[TM['i3']]+b.G[TM['i3']]@(TM['d']*TM['L']*.52-TM['up']*.0088)
 def thumbat(b,h,roll,off=(0,0),it=5,tilt=0.):
     from figure import nrm,rot,frm,BI
     k=KH; W=BI['wrist.'+k]; dw=nrm(np.array([-.10,1.,-.30-tilt])); uw=np.array([.0,.30+tilt,1.]); uw=nrm(uw-dw*(uw@dw)); uw=rot(dw,roll)@uw; tgt=MO+np.array([off[0],off[1],h])
+    TM['w']=MO+np.array([.008,-.132,.032])+[off[0],off[1],h]
     for _ in range(it):
-        b.fk(); Rl=b.G[W].T@b.G[TM['i3']]; Gt=frm(dw,uw)@frm(TM['d'],TM['up']).T; hand=Gt@Rl.T; b.arm(k,TM['w'],pole=(.8,-.5,-.35),hand=hand); b.fk(); TM['w']=TM['w']+(tgt-padpt(b))
+        Rl=TM['Rl']; Gt=frm(dw,uw)@frm(TM['d'],TM['up']).T; hand=Gt@Rl.T; b.arm(k,TM['w'],pole=(.8,-.5,-.35),hand=hand); b.fk(); TM['w']=TM['w']+(tgt-padpt(b))
     b.fk()
 _hp={}
 def haulpose(b,f,first=False):
     """he faces the roller and goes backwards: weight behind his heels, arms long, both hands shut round the bar"""
     from figure import BI,rot,eul,nrm
-    y=pull(f); H=bar(f); u=b.H/1.7; hv=sm(132,160,f)*(1-sm(168,184,f)*.6)+sm(186,214,f)*(1-sm(226,238,f)*.4)+sm(306,336,f); hv=min(1.,hv); sl=slip(f)/.20
+    y=pull(f); H=bar(f); u=b.H/1.7; hv=.35+.65*sm(134,150,f)*(1-.5*sm(160,170,f))+.4*sm(180,196,f)*(1-sm(206,216,f))+.5*sm(306,322,f); hv=min(1.,hv); sl=slip(f)/.20
     fng=_hp.get('fg'); b.reset((0,0,0),HB['Rf'])
     if fng is not None:
         for i,R in fng: b.R[i]=R
     ln=-13-9*hv-6*sl; b.set(root=(ln,0,1.5*sin(f*.05)),spine05=(-4-2*hv,0,2),spine04=(-1,0,2),spine03=(4,0,1),spine02=(6+3*hv,0,0),neck01=(5+3*hv,0,-2),neck02=(3,0,-2),head=(2-5*hv+4*sl,0,-4)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2
-    fy={k:foot(k,f) for k in 'LR'}; my=(fy['L'][0]+fy['R'][0])/2; hz=.845*u/1.059-.045*hv-.075*sl; hy=H[1]-.47-.035*hv+.05*sl; Lr=np.linalg.norm(b.h[BI['lowerleg01.L']]-b.h[BI['upperleg01.L']])+np.linalg.norm(b.h[BI['foot.L']]-b.h[BI['lowerleg01.L']])
+    fy={k:foot(k,f) for k in 'LR'}; my=(fy['L'][0]+fy['R'][0])/2; hz=.845*u/1.059-.045*hv-.075*sl; hy=H[1]-.44-.035*hv+.05*sl; Lr=np.linalg.norm(b.h[BI['lowerleg01.L']]-b.h[BI['upperleg01.L']])+np.linalg.norm(b.h[BI['foot.L']]-b.h[BI['lowerleg01.L']])
     for k in 'LR': hz=min(hz,HB['an']+fy[k][1]+sqrt(max(.05,(.975*Lr)**2-(fy[k][0]-hy)**2-.004)))
     b.loc=np.array([.01*sin(f*.07),hy,hz])-hip; b.fk()
     for k,x in(('L',-.15),('R',.15)):
@@ -326,7 +332,7 @@ def pose(K,f):
                 an=np.linspace(0,2*pi,8,endpoint=False); setco(o,(c[:,None]+np.stack([rad[:,None]*np.cos(an),rad[:,None]*np.sin(an),0*rad[:,None]*an],-1)))
     if s=='window':
         from figure import nrm
-        g=ss(772,800,f); G_['wl'].data.energy=4+150*g; c=curt(f)
+        g=ss(772,800,f); G_['wl'].data.energy=3+64*g; c=curt(f)
         for sg,o in zip((-1,1),CUR):
             nn,nz=90,26; j=np.linspace(0,1,nn); z=np.linspace(.86,-.90,nz); X=np.zeros((nz,nn,3))
             for i,zz in enumerate(z):
@@ -345,8 +351,8 @@ def score(M):
     creak(4,3.2,110,520,.34,9); creak(828,2.3,110,520,.30,9)
     def peel(f,d,g,lo=700,hi=5200): u=M.tt(d); n=M.bp(q.normal(size=len(u)),lo,hi); c=(q.random(len(u))>.9985)*q.random(len(u)); c=np.convolve(c,np.exp(-np.arange(400)/70.),'same'); M.put(n*(.25+2.2*c)*np.minimum(1,np.minimum(u/.25,(d-u)/.25)),f,g,0,.4)
     peel(0,4.0,.16); peel(824,2.5,.15); M.put(M.boom(70,30,2.6,1.,.9),1,.75,0,.5); M.whoosh(118,.9,120,1500,.5,.4,.6)
-    for f,g in((134,.7),(188,.8),(308,.95)): creak(f,1.4,150,760,.34*g,13); M.whoosh(f+10,1.0,90,700,.30*g,.5,.5); M.put(M.boom(60,34,1.2,.8,.5),f+16,.45*g,0,.4)
-    for f,g in((170,.6),(200,.62),(242,.6),(322,.7),(350,.66)): M.put(M.knock(150,.06),f,g*.8,q.uniform(-.2,.2),.35); M.put(M.crack(.03,300,3000),f,g*.16,0,.3)
+    for f,g in((138,.8),(182,.8),(306,.95)): creak(f,1.4,150,760,.34*g,13); M.whoosh(f+10,1.0,90,700,.30*g,.5,.5); M.put(M.boom(60,34,1.2,.8,.5),f+16,.45*g,0,.4)
+    for f,g in((168,.6),(190,.62),(214,.6),(238,.62),(337,.7),(360,.66)): M.put(M.knock(150,.06),f,g*.8,q.uniform(-.2,.2),.35); M.put(M.crack(.03,300,3000),f,g*.16,0,.3)
     u=M.tt(.55); M.put(M.bp(q.normal(size=len(u)),900,4800)*np.sin(np.pi*u/.55)**.7,252,.42,-.1,.3); M.put(M.knock(210,.06),267,.8,0,.35)
     for i,(f,g) in enumerate(((264,.55),(270,.40),(275,.28),(281,.22),(287,.14))): M.put(M.knock(1500+260*i,.03),f,g*.6,-.2-.1*i,.5); M.put(M.crack(.02,1800,7000),f,g*.3,-.2-.1*i,.5)
     # the page: nearly nothing. Then ink.

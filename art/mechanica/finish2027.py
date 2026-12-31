@@ -2,7 +2,7 @@
 Joins the clean pieces, lays the captions over them (so wording can change without a render), adds the score, then writes captions, transcript, stems, contact sheet, a small review copy and manifest.json, and stops if the count, length, size or loudness is wrong."""
 import sys,glob,subprocess as sp,os,json,re,importlib,hashlib,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[H,H+'/films',H+'/../resonance-blender']
-NAMES=dict(clearance='CLEARANCE',carbon='CARBON',last_row='THE_LAST_ROW',backstop='BACKSTOP',second_hand='SECOND_HAND',margin='THE_MARGIN',overburden='OVERBURDEN',the_take='THE_TAKE',night_shift='NIGHT_SHIFT',negative='THE_NEGATIVE')
+NAMES=dict(night_press='THE_NIGHT_PRESS',fitting='THE_FITTING',clearance='CLEARANCE',carbon='CARBON',last_row='THE_LAST_ROW',backstop='BACKSTOP',second_hand='SECOND_HAND',margin='THE_MARGIN',overburden='OVERBURDEN',the_take='THE_TAKE',night_shift='NIGHT_SHIFT',negative='THE_NEGATIVE')
 f,d,O=sys.argv[1:4]; T=NAMES[f]; o=f'{O}/{T}'; os.makedirs(o,exist_ok=True); W,HH=1080,1920
 run=lambda *c:sp.run(c,capture_output=True,text=True)
 def probe(p): return json.loads(run('ffprobe','-v','error','-count_frames','-show_entries','stream=codec_name,width,height,r_frame_rate,nb_read_frames,bit_rate,pix_fmt,sample_rate,duration','-show_entries','format=duration,size','-of','json',p).stdout)
