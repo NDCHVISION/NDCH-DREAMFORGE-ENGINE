@@ -2376,7 +2376,7 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 Status: scheduled · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 3:00 PM CT
 
-Note: SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). LinkedIn and Facebook are NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: Dec 30, 2026: all wording checked in ChatGPT Astra 6.3 (Dec 30, 2026): YouTube description 9.4, X 9.5, TikTok 9.2, LinkedIn 9.4, first comment 9.5. Instagram and Facebook: the 8.7 caption lost its weakest line; what is left is the X text (9.5) plus the send line. YouTube description updated and saved in Studio, still scheduled. LinkedIn queued for Tue Jan 19, 8:00 AM CT with the v4 re-cut, seen in the page's scheduled list (the booked post has the same words as the kit, broken into three short paragraphs). The caption queued on Instagram is still the OLD one: the Instagram queue could not be opened on Dec 30, so check there before Dec 31, 1:00 PM CT. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). Facebook is NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2399,9 +2399,9 @@ Why: Ireland's Teardrop: one granite tower on a lone rock off the south-west coa
 ```text
 The whole room turned. You didn't.
 
-Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.
+Ten voices became a hundred, each one leaning on the next. That's borrowed certainty.
 
-A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.
+A wave hits rock, turns back and breaks the wave behind it.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
@@ -2413,7 +2413,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-Who turned on you, then needed your help?
+When did you stand alone in a room full of people?
 ```
 
 ### Instagram
@@ -2427,8 +2427,6 @@ The whole room turned. You didn't.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-Push hard against what holds, and the force comes home.
-
 Send this to the one person in the room who didn't move. 💪
 
 BACKWASH · 035 · NDCH Dreamforge
@@ -2439,7 +2437,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-Who turned on you, then needed your help?
+When did you stand alone in a room full of people?
 ```
 
 ### TikTok
@@ -2457,7 +2455,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First comment (pin it)**
 
 ```text
-Who turned on you, then needed your help?
+When did you stand alone in a room full of people?
 ```
 
 ### Facebook
@@ -2475,15 +2473,13 @@ The whole room turned. You didn't.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-Push hard against what holds, and the force comes home.
-
 #NDCH #Integrity #Courage
 ```
 
 **First comment**
 
 ```text
-Who turned on you, then needed your help?
+When did you stand alone in a room full of people?
 ```
 
 ### LinkedIn
@@ -2501,7 +2497,7 @@ Who turned on you, then needed your help?
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-The person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.
+Everyone at the table agrees. One person refuses to sign off. Then someone asks a question the room should have asked an hour ago. What are we actually agreeing to?
 
 #NDCH #Leadership #Integrity
 ```
@@ -2523,7 +2519,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First reply**
 
 ```text
-Who turned on you, then needed your help?
+When did you stand alone in a room full of people?
 ```
 
 ### Alt text
