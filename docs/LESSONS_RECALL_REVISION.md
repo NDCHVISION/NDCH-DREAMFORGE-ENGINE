@@ -60,3 +60,10 @@ All three: H.264 1080x1920, 11.5 to 12.9 Mbps, -14.1 to -14.4 LUFS, true peak -1
 - **A jump sells on what reacts:** the body sinks first, the branch bends and whips back, the feet trail. The plate was enough; no new clip was needed.
 - **Water is not sparks.** Fine grey streaks with a few glints read as spray; round gold dots read as fire.
 - **Loop:** hide only the opening line in the dissolve. Keep the header and the dark under it, or frame one jumps in brightness.
+
+## S7 v14, Dec 31, 2026 (rounds 5 and 6: Gemini and Astra 6.3)
+- **Do not show the trick before the line that reveals it.** The leaking pot was on screen while he was still proving himself. Hide the leak, let him drink, show who is judging him, then the hole.
+- **A reaction shot is the best cut there is.** The crocodile's eye fixed a 4.47 s hold and carried the suspicion the voice never says.
+- **Transitions can come from the story:** a crow's wing across the lens in the chapter where the crows lend feathers.
+- **A dissolve between two shots of the same character doubles him.** Cut, or line the faces up first. Both reviewers saw two spiders.
+- **More rounds did not raise the score.** Six rounds: 5.5, 7.5, 8.2, 8.2, 7.8, 7.5, each a fresh chat with new notes. Past round 3, act only on what both reviewers name or what comes back twice, and settle "is it better" with `review:compare` (rule 45).

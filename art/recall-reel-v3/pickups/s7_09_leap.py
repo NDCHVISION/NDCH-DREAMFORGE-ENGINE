@@ -36,6 +36,44 @@ old=cv2.VideoCapture(R+'old/t09_v9.mp4') if os.path.exists(R+'old/t09_v9.mp4') e
 if old is None: shutil.copy(R+'shots/t09.mp4',R+'old/t09_v9.mp4');old=cv2.VideoCapture(R+'old/t09_v9.mp4')
 p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','12','-preset','fast','-pix_fmt','yuv420p',R+'shots/t09.mp4'],stdin=subprocess.PIPE)
 wm=np.clip((yy-960)/60,0,1)+.45*np.clip((yy-590)/30,0,1)*np.clip((775-yy)/20,0,1)
+# the bank, close: he lands, digs in, and sprints out through the reeds
+BK=C+CR+AIR-.08;ZB=3.0;rb=np.random.default_rng(11)
+blades=[(x,rb.uniform(260,620),rb.uniform(-90,90),rb.uniform(7,13),rb.uniform(0,6.28),rb.random()) for x in np.r_[rb.uniform(-60,1300,13),rb.uniform(900,1500,12)]]
+kick=[(rb.uniform(0,1),rb.normal(-260,170),-rb.gamma(3,110),rb.uniform(1.5,5)) for _ in range(150)]
+def spos(b):                                                       # b = seconds in the shot -> screen x, height, squash, run amount
+    if b<.08: v=b/.08;return 250+90*v,-330*(1-v)**1.4,1.05,0
+    if b<.24: e=np.sin(np.pi*(b-.08)/.16);return 340+30*(b-.08)/.16,0,1-.17*e,0
+    r=(b-.24);return 370+560*r+1250*r*r,-16*abs(np.sin(r*2*np.pi*5.2)),1.0,min(r/.08,1)
+def bank(b,t):
+    x0,_,_,_=spos(b);cxs=900+min(max((x0-370)*.12,0),150)+10*np.sin(b*30)*np.exp(-max(b-.08,0)*9)*(b>.08);cy=556+3*np.sin(b*34)*np.exp(-max(b-.08,0)*8)*(b>.08)
+    U,V=np.meshgrid(np.arange(1080,dtype=np.float32),np.arange(1920,dtype=np.float32));mx=((U-540)/ZB+cxs).astype(np.float32);my=((V-960)/ZB+cy).astype(np.float32)
+    sway=np.clip((562-my)/120,0,1)**1.5*(5*np.sin(t*1.7+mx/35)+14*np.exp(-((U-x0+60)/260)**2)*(b>.2))
+    w=cv2.remap(wm,mx,my,cv2.INTER_LINEAR);f=cv2.remap(clean,(mx-sway+np.sin(my/5+t*3)*1.6*w).astype(np.float32),my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    acc=0;N=7
+    for k in range(N):
+        bb=max(b+(k-3)*.0032,0);x,y,sq,run=spos(bb);r=max(bb-.24,0);ph=r*2*np.pi*5.2
+        g=ph+(sl.astype(np.int32)%2)*np.pi+sl*.35                    # neighbours alternate, as a spider runs
+        ddx=(64*np.cos(g)*run)*sw;ddy=-(52*np.maximum(np.sin(g),0)*run)*sw
+        if bb<.08: ddy=ddy+34*sw*(1-bb/.08)
+        s_=cv2.remap(spr,(sx-ddx).astype(np.float32),(sy-ddy).astype(np.float32),cv2.INTER_LINEAR,borderValue=0)
+        a=np.radians(7*run-9*max(0,1-bb/.08));K=1.5;A=np.array([[K*np.cos(a),-K*sq*np.sin(a)],[K*np.sin(a),K*sq*np.cos(a)]]);o=np.array([x,1030+y])
+        acc=acc+cv2.warpAffine(s_,np.float32(np.c_[A,o-A@np.array([FX,FY])]),(1080,1920),flags=cv2.INTER_CUBIC,borderValue=0)
+    q=np.clip(acc/N*np.array([1.0,1.2,1.36,1.]),0,255);x,y,_,run=spos(b);h=np.clip(1+y/330,0,1)
+    sh=np.exp(-((U-x-10)/270)**2-((V-1018)/26)**2)*.8*h;f=f*(1-sh)[...,None]
+    qa=np.clip(q[...,3:],0,1);f=f*(1-qa)+np.minimum(q[...,:3],255*qa)
+    for s0,vx,vy,rr in kick:                                        # wet earth off his feet
+        a=b-(.08+s0*.62)
+        if 0<a<.5:
+            X,Y=spos(.08+s0*.62)[0]+rr*30-70+vx*a,1010+vy*a+900*a*a
+            if Y<1040: cv2.circle(f,(int(X*8),int(Y*8)),int(rr*8),(26,52,88) if rr<3.4 else (40,86,140),-1,cv2.LINE_AA,3)
+    lay=np.zeros((1920,1080,4),np.float32)
+    for bx,hh,le,wd,p0,c in blades:                                 # reeds in front, bending as he goes by
+        X=bx-(cxs-900)*ZB*1.5;push=170*np.exp(-((X-x+40)/170)**2)*h;pts=[]
+        for j in range(15):
+            v=j/14;pts.append((X+(le+push+26*np.sin(t*1.9+p0))*v*v,1190-hh*v+.0008*(push**2)*v))
+        pts=np.array(pts);nn=np.gradient(pts,axis=0);nn=np.c_[-nn[:,1],nn[:,0]]/np.maximum(np.hypot(*nn.T),1e-3)[:,None];ww=(wd*(1-np.linspace(0,1,15)**1.6)+.8)[:,None]
+        cv2.fillPoly(lay,[np.int32(np.r_[pts+nn*ww,(pts-nn*ww)[::-1]]*8)],(4,8,14,1),cv2.LINE_AA,3);cv2.polylines(lay,[np.int32((pts+nn*ww*.8)*8)],False,(22+30*c,62+60*c,112+90*c,1),2,cv2.LINE_AA,3)
+    lay=cv2.GaussianBlur(lay,(0,0),2.6);lay*=np.clip((1185-V)/170,0,1)[...,None];return f*(1-lay[...,3:])+lay[...,:3]
 for n in range(262):
     t=n/30-.5
     if t<C-1e-6:
@@ -56,6 +94,8 @@ for n in range(262):
             for a,b,r_,vx,vy in mot: cv2.circle(f,(int((a+vx*t)%1080*8),int((b+vy*t)%1920*8)),int(r_*8),(190,205,215),-1,cv2.LINE_AA,3)
             p.stdin.write(np.clip(f,0,255).astype(np.uint8).tobytes());continue
         p.stdin.write(last.tobytes());continue
+    if BK<=t<CUT:
+        p.stdin.write(np.clip(bank(t-BK,t),0,255).astype(np.uint8).tobytes());continue
     u=t-C
     if t<CUT:
         e=ez((u-.05)/1.1);cam=(560+180*e,820-90*e,1.0+.10*e)      # follow him to the bank
