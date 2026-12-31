@@ -1,22 +1,46 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recall-s2-motion",
+  "note": "THE RECALL S2: five action beats (owner saw these exact prompts and said yes, Dec 30, 2026). Wan 2.2 I2V, free lane.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "recall_s2_04",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "art/recall-s2/reel/clip_src/s2_04.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The gold spider hauls itself up the dark bark one leg at a time, straining, as the heavy clay pot hanging from its body swings and drags it back. Sparks at its feet. Keep eight legs and eight eyes. No camera movement."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "recall_s2_05",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "art/recall-s2/reel/clip_src/s2_05.jpg",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Static locked camera. The gold spider drops down the trunk, legs scrabbling for the bark, the clay pot swinging hard on its cords, bark chips falling with it, then it catches and hangs. Keep eight legs and eight eyes. No camera movement."
+    },
+    {
+      "name": "recall_s2_07",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-s2/reel/clip_src/s2_07.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The small gold spider below holds its raised leg steady. The large spider above slowly turns its head down toward him and goes still, the pot swaying. Keep eight legs on each. No camera movement."
+    },
+    {
+      "name": "recall_s2_08",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-s2/reel/clip_src/s2_08.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The gold spider on the high branch, pot on its back, slowly lowers its head and settles its weight. The clouds drift and the low sun glows. Keep eight legs and eight eyes. No camera movement."
+    },
+    {
+      "name": "recall_s2_09",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "art/recall-s2/reel/clip_src/s2_09.jpg",
+      "seconds": 5.0,
+      "prompt": "Static locked camera. The shattered pot's pieces spin outward in slow motion as white-gold light bursts from the center and rolls across the forest floor, embers drifting up. No camera movement."
     }
   ]
 }
