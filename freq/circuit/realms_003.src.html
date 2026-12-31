@@ -758,7 +758,7 @@ const TOP = [Math.sin(TOP_A) * 0.95, Math.cos(TOP_A) * 0.95, STAIR_Y1 + 0.03];
 const GALARC = (a0, a1, r = GAL_R0 + 0.12) => { let d = ((a1 - a0) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI; const n = Math.max(2, Math.ceil(Math.abs(d) / 0.2)); const o = []; for (let i = 0; i <= n; i++) o.push(GAL(a0 + d * i / n, r)); return o; };
 const DECK = (r) => { const a = TOP_A - 0.36 / r; return [Math.sin(a) * r, Math.cos(a) * r, STAIR_Y1 + 0.03]; };   // the deck's free side
 const OFFDECK = () => [stairPos(STAIR_N - 1), TOP, DECK(2.0), DECK(GAL_R0 - 0.2), GAL(TOP_A - 0.36 / (GAL_R0 + 0.12))];
-let STAIR_PHASE = { climb: 0.8, descend: 0 }, STAIR_DY = { climb: 0.15, descend: -0.05 };
+let STAIR_PHASE = { climb: 0.8, descend: 0.25 }, STAIR_DY = { climb: 0.15, descend: -0.05 };   // descend refit Dec 31 against Q3, Q7 and Q12 over all three descents (he stood on air, then toes cut the tread noses)
 function stairs(t, t0, t1, k0, k1, mv) { onStair = true; const kk = lerp(k0, k1, seg(t, t0, t1)); const [x, z, y] = stairPos(kk); const a = stairA(kk);
   place(x, y + (STAIR_DY[mv] || 0), z, a + (k1 > k0 ? Math.PI / 2 : -Math.PI / 2)); const c = ACTIONS[mv] ? ACTIONS[mv].getClip().duration : 1; act(t, mv, (Math.abs(kk - k0) + (STAIR_PHASE[mv] || 0)) * c / 2); }
 const climb = (t, t0, t1, k0 = -1) => stairs(t, t0, t1, k0, STAIR_N - 1, 'climb');
@@ -799,8 +799,9 @@ function surfaceAt(x, z, yRef) { const r = Math.hypot(x, z); let best = -9;
   const inside = insideAt(x, z);
   if (r < 1.3 && yRef > 0.12) { const a = Math.atan2(x, z), ky = (yRef / STAIR_Y1) * STAIR_N - 1;   // a tread under him: right angle, right turn of the spiral
     for (let k = Math.max(0, Math.floor(ky) - 3); k <= Math.min(STAIR_N - 1, Math.ceil(ky) + 2); k++) { const d = Math.atan2(Math.sin(stairA(k) - a), Math.cos(stairA(k) - a)); const top = stairY(k) + 0.03;
-      if (Math.abs(d) < 0.3 && r > 0.12 && top <= yRef + 0.3) best = Math.max(best, top); } if (best > -9) return best; }
+      if (Math.abs(d) * r < 0.2 && r > 0.12 && top <= yRef + 0.3)   /* the tread is 0.42 deep: an angle test let a toe past its nose count as on it (Dec 31) */ best = Math.max(best, top); } if (best > -9) return best; }
   if (yRef > STAIR_Y1 - 0.4 && r < GAL_R1 + 0.1) return STAIR_Y1 + 0.03;   // gallery deck and landing
+  if (Math.abs(x + HALL_X + 0.9) < 0.62 && Math.abs(z) < 1.02) return Math.max(0.06, inside ? 0.02 : landH(x, z));   // the doorstep slab outside the west door (Q7: toes in it)
   if (inside) return 0.02;
   return landH(x, z); }
 const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
@@ -814,11 +815,23 @@ function legIK(L, target) { const H = L.up.getWorldPosition(V3()), K = L.knee.ge
   const F3 = L.foot.getWorldPosition(V3()); rotateBoneWorld(L.up, new THREE.Quaternion().setFromUnitVectors(F3.sub(H).normalize(), target.clone().sub(H).normalize())); }
 let onStair = false;
 function groundFeet() { if (!LEGS.length) return; hero.updateMatrixWorld(true);
+  if (onStair) {   // on the stair both feet can ride a riser high once a stride (the clip's step and the tread spacing drift): settle him onto the planted foot (Dec 31, Q12)
+    let low = 9; for (const L of LEGS) { const f = L.foot.getWorldPosition(V3()); low = Math.min(low, f.y - (surfaceAt(f.x, f.z, f.y) + ANKLE));
+      if (L.toe) { const tp = L.toe.getWorldPosition(V3()); low = Math.min(low, tp.y - (surfaceAt(tp.x, tp.z, tp.y) + 0.02)); } }
+    if (low > 0.03 && low < 0.32) { hero.position.y -= low - 0.015; hero.updateMatrixWorld(true); } }
   const st = LEGS.map((L) => { const f = L.foot.getWorldPosition(V3()); const s = surfaceAt(f.x, f.z, f.y); return { L, f, s, gap: f.y - (s + ANKLE) }; });
   const low = st.reduce((m, x) => (x.gap < m.gap ? x : m), st[0]);
   for (const x of st) { let dy = 0; if (x.gap < -0.004) dy = -x.gap;
     if (x.L.toe) { const tp = x.L.toe.getWorldPosition(V3()), ts = surfaceAt(tp.x, tp.z, tp.y) + 0.02; if (tp.y < ts) dy = Math.max(dy, ts - tp.y); } else if (onStair && x === low && x.gap > 0.01 && x.gap < 0.22) dy = -x.gap;
-    if (dy) legIK(x.L, x.f.clone().add(V3(0, dy, 0))); } }
+    let back = null;
+    if (onStair && x.L.toe) {   // a toe past the tread's nose (heel on the tread, toe over the riser): draw the foot back by the overhang, fading with the heel's lift so nothing pops (Dec 31, Q12/Q4)
+      const tp = x.L.toe.getWorldPosition(V3()), sa = surfaceAt(x.f.x, x.f.z, x.f.y), hg = x.f.y - (sa + ANKLE), k = Math.round((sa - 0.03) * STAIR_N / STAIR_Y1) - 1;
+      if (k >= 0 && k < STAIR_N && hg < 0.12) { const rt = Math.hypot(tp.x, tp.z), at = Math.atan2(tp.x, tp.z), tz = rt * Math.sin(at - stairA(k)), over = Math.min(Math.abs(tz) - 0.18, 0.15);
+        if (over > 0) { const dir = x.f.clone().sub(tp).setY(0); const L0 = dir.length(); const w = THREE.MathUtils.clamp((0.12 - hg) / 0.06, 0, 1);
+          if (L0 > 1e-3) { back = dir.multiplyScalar(over * w / L0); dy = Math.max(dy, (sa + 0.03 - tp.y) * w); } } } }
+    if (dy || back) legIK(x.L, x.f.clone().add(V3(0, dy, 0)).add(back || V3())); }
+  for (const L of LEGS) if (L.toe) {   // the IK aims the ankle; a pitched foot can leave the toe a little short, so finish the lift once more (stair and doorstep)
+    const tp = L.toe.getWorldPosition(V3()), ts = surfaceAt(tp.x, tp.z, tp.y) + 0.03; if (tp.y < ts && ts - tp.y < 0.12) legIK(L, L.foot.getWorldPosition(V3()).add(V3(0, ts - tp.y, 0))); } }
 // pose smoothing: the clips pop at their changeovers and loop wraps (fingers and toes jump 0.4-1 m in one frame).
 // Average each bone's local rotation (and the hips' offset) over +-3/32 s (triangular weights), then plant the feet again. Stateless, so any frame renders alone.
 const SM_OFF = [-3, -2, -1, 1, 2, 3].map((k) => k / 32), SM_W = [1, 2, 3, 3, 2, 1], SM_W0 = 4; let SM_B = null;
@@ -830,7 +843,9 @@ function heroDay(t) {
   onStair = false; heroDay0(t); add(SM_W0);
   // at a phase handover (one clip straight into the next) the window widens to +-0.3 s: a crossfade, not a snap
   const nearPh = DAY.some((d) => Math.abs(d[0] - t) < 0.35), sc = nearPh ? 0.1 * 32 : 1;
-  SM_OFF.forEach((o, k) => { onStair = false; heroDay0(Math.max(0, t + o * sc)); add(SM_W[k]); });
+  // never average across a camera cut: the pose on the far side belongs to another shot (a seated writer blended into a man on the stair, Dec 31, Q3)
+  const crossCut = (a, b) => SHOTS.some((sh) => sh.into !== 'cont' && sh.t0 > Math.min(a, b) && sh.t0 <= Math.max(a, b));
+  SM_OFF.forEach((o, k) => { const ts = Math.max(0, t + o * sc); onStair = false; heroDay0(crossCut(t, ts) ? t : ts); add(SM_W[k]); });
   // facing: a heading flip between frames whips his hands and feet ~0.4 m round his axis. Unwrapped mean over +-1/2 s, triangular.
   // unwrap the headings in time order so a 180-degree reversal becomes a turn, then take the weighted mean
   let u = 0, prevY = null, hsum = 0, wsum = 0; for (let k = -12; k <= 12; k++) { const w = 13 - Math.abs(k); onStair = false; heroDay0(Math.max(0, t + k / 24)); const y = hero.rotation.y;
@@ -853,9 +868,14 @@ function heroDay(t) {
       if (W.mode === 'lens') { if (sd < 0) continue; const h = heroHead(); tgt = h.clone().add(f.clone().multiplyScalar(0.4)).add(r.clone().multiplyScalar(hs * 0.1)).add(V3(0, -0.06 + 0.03 * Math.sin(t * 0.7), 0)); }
       if (W.mode === 'crank') { crank.updateMatrixWorld(true); const a = crankAngleAt(t);   // the pen hand grips the knob and turns with it; the other hand braces on the gear box
         tgt = sd > 0 ? crank.localToWorld(V3(0.3 * Math.cos(a), 0.3 * Math.sin(a), 0.16)) : crank.localToWorld(V3(0, 0.17, -0.12)).add(r.clone().multiplyScalar(hs * 0.14)); }
-      if (tgt) legIK(A, now.lerp(tgt, k));
+      if (tgt) { const p = now.lerp(tgt, k);   // easing in or out over the bench, the hand comes over its top, never through it (Q7, Dec 31)
+        if ((W.mode === 'table' || W.mode === 'write') && Math.abs(p.x - BENCH.x) < 1.25 && Math.abs(p.z - BENCH.z) < 0.55) p.y = Math.max(p.y, 0.96 + 0.04);
+        legIK(A, p); }
       if (W.mode === 'table') palmDown(FLAT[sd > 0 ? 0 : 1], f.clone().add(V3(0, -0.12, 0)), r.clone().multiplyScalar(-hs), k);
       if (W.mode === 'lens' && sd > 0) gripFist(FLAT[0], k); } }
+  if (ARMS.length === 2) { hero.updateMatrixWorld(true);   // any hand at the bench's edge or over it rides its top, never through it (Q7 at 30 s, Dec 31)
+    for (const A of ARMS) { const h = A.foot.getWorldPosition(V3());
+      if (Math.abs(h.x - BENCH.x) < 1.24 && Math.abs(h.z - BENCH.z) < 0.54 && h.y > 0.86 && h.y < 1.0) legIK(A, h.setY(1.0)); } }
   if (carrying && carryK > 0 && ARMS.length === 2) { hero.updateMatrixWorld(true); const c = carryCenter(), r = heroRight();
     for (const A of ARMS) { const edge = c.clone().add(r.clone().multiplyScalar(A.side * PANE_HALF_W)).add(V3(0, 0.04, 0));
       const now = A.foot.getWorldPosition(V3()); legIK(A, now.lerp(edge, carryK)); } } }
@@ -1077,6 +1097,8 @@ function world(t) {
 
 // ---------------- the cut (plan: realms/tracks/003_INFINITE_MIND/mv/SHOTS.md) ----------------
 const S = (name, t0, t1, into, cam, blend = 0) => ({ name, t0, t1, into, cam, blend });
+// a long lens for the page inserts: the same framing from f times further back (the set may not fill the frame within a metre, Q11, Dec 31)
+const tele = (v, f) => ({ ...v, p: v.l.clone().add(v.p.clone().sub(v.l).multiplyScalar(f)), fov: 2 * Math.atan(Math.tan(v.fov * Math.PI / 360) / f) * 180 / Math.PI });
 const keepOff = (p, d) => { const h = hero.position.clone().setY(hero.position.y + 1.0), v = p.clone().sub(h); const L = v.length();
   if (L >= d) return p; if (L < 1e-3) v.set(1, 0, 0); const q = h.add(v.normalize().multiplyScalar(d)); q.y = Math.max(q.y, 0.5); return q; };
 const K = (t, t0, t1) => ease(seg(t, t0, t1));
@@ -1093,17 +1115,18 @@ const SHOTS = [
   S('stacks', 17.6, 26.5, 'cont', (t) => { const k = K(t, 17.6, 26.5); return { p: V3(lerp(-13.6, -13.0, k), lerp(1.55, 1.75, k), lerp(-2.5, -3.2, k)), l: heroHead().add(V3(-0.2, -0.15, -0.3)), fov: 50 }; }, 2),
   S('margin', 26.5, 30.2, 'flash', (t) => { const k = K(t, 26.5, 30.2); return { p: V3(lerp(-16.8, -15.4, k), 1.25, -4.85), l: V3(lerp(-12.2, -11.0, k), 1.35, -5.5), fov: 40 }; }),   // along the spines, a lamp beyond
   S('table', 30.2, 37.5, 'cont', (t) => { const k = K(t, 30.2, 37.5); return { p: V3(BENCH.x + lerp(2.9, 2.4, k), lerp(1.9, 1.75, k), BENCH.z + lerp(2.7, 2.3, k)), l: V3(BENCH.x + 0.1, 1.15, BENCH.z + 0.6), fov: 46 }; }, 2),
-  S('ledger', 37.5, 41.6, 'flash', (t) => { const k = K(t, 37.5, 41.6); return { p: V3(BENCH.x + 0.58, lerp(1.75, 1.55, k), BENCH.z + 0.1), l: V3(BENCH.x + 0.57, 0.95, BENCH.z + 0.04), fov: 40 }; }),
+  S('ledger', 37.5, 41.6, 'flash', (t) => { const k = K(t, 37.5, 41.6); return tele({ p: V3(BENCH.x + 0.58, lerp(1.75, 1.55, k), BENCH.z + 0.1), l: V3(BENCH.x + 0.57, 0.95, BENCH.z + 0.04), fov: 40 }, 2.0); }),
   // "Two ideas touch, and a spark runs through"
   S('pieces', 41.6, 48.8, 'dip', (t) => { const k = K(t, 41.6, 48.8); return { p: V3(BENCH.x + lerp(0.05, 0.35, k), 1.45, BENCH.z - lerp(1.15, 1.0, k)), l: V3(BENCH.x + 0.25, 1.05, BENCH.z + 0.25).lerp(heroHead(), 0.45), fov: 46 }; }),   // across the table, his face over the work
   // chorus: down the nave into the rotunda, up the stair, the shutter, the sky
-  S('nave_run', 48.8, 55.2, 'wipe', (t) => ({ p: V3(Math.max(hero.position.x + 4.6, -4.4), 1.55, 1.3), l: heroHead().add(V3(0, -0.15, 0)), fov: 48 })),
+  // on the north side the whole run: from the south the pier, the treads and the handrail hid him as he reached the stair (Q11, Dec 31)
+  S('nave_run', 48.8, 55.2, 'wipe', (t) => ({ p: V3(Math.min(Math.max(hero.position.x + 4.6, -4.4), 1.6), 1.55, -3.0), l: heroHead().add(V3(0, -0.15, 0)), fov: 48 })),
   S('stair', 55.2, 64.4, 'cont', (t) => { const k = seg(t, 55.2, 64.4) * (STAIR_N - 1); const a = stairA(k) - 0.85; return { p: V3(Math.sin(a) * 3.9, stairY(k) + 1.25, Math.cos(a) * 3.9), l: heroHead(), fov: 54 }; }, 2),
   S('crank', 64.4, 67.4, 'dip', (t) => ({ p: inRot(CRANK_A + 0.62, 3.2, STAIR_Y1 + 1.55), l: heroHead().add(V3(0, -0.2, 0)).lerp(crank.position, 0.3), fov: 50 })),
   // "Every answer opens a sky": the leaves part over him and the dawn comes down the slit
   S('sky_opens', 67.4, 73.0, 'flare', (t) => { const k = K(t, 67.4, 73.0); const sdv = slitDir(t); return { p: inRot(CRANK_A + 0.5, 1.9, STAIR_Y1 + lerp(1.1, 0.9, k)), l: V3(0, DOME_W + 3.5, 0).add(sdv.multiplyScalar(lerp(2.5, 4.5, k))).lerp(heroHead(), lerp(0.25, 0.4, k)), fov: 62 }; }),
-  S('gallery_look', 73.0, 81.7, 'cont', (t) => { const k = K(t, 73.0, 81.7); const h = heroHead(); const a = G1 + lerp(0.32, 0.24, k);
-    return { p: galCam(a, GAL_R1 - 0.35, lerp(1.75, 1.95, k)), l: h.clone().lerp(V3(0, PIER_TOP + 1.2, 0), 0.12), fov: 56 }; }, 1.5),   // from behind him at the rail: him, the telescope, the slit
+  S('gallery_look', 73.0, 81.7, 'dip',   /* a dip, not a 1.5 s glide: the glide flew the camera through the telescope (Q11, Dec 31) */ (t) => { const k = K(t, 73.0, 81.7); const h = heroHead(); const a = G1 + lerp(0.32, 0.24, k);
+    return { p: galCam(a, GAL_R1 - 0.35, lerp(1.75, 1.95, k)), l: h.clone().lerp(V3(0, PIER_TOP + 1.2, 0), 0.12), fov: 56 }; }),   // from behind him at the rail: him, the telescope, the slit
   // break: the dome from outside in the morning, the slit open, birds out of the trees
   S('dome_exterior', 81.7, 83.6, 'wipe', (t) => { const k = K(t, 81.7, 83.6); return { p: V3(lerp(30, 32, k), lerp(7, 10, k), lerp(-18, -22, k)), l: V3(0, lerp(9, 10, k), 0), fov: 46 }; }),
   S('descend', 83.6, 88.6, 'dip', (t) => { const a = Math.atan2(hero.position.x, hero.position.z) + 1.4; return { p: V3(Math.sin(a) * 3.6, Math.max(1.4, hero.position.y + 0.9), Math.cos(a) * 3.6), l: heroHead(), fov: 54 }; }),
@@ -1116,7 +1139,7 @@ const SHOTS = [
   S('spark2', 109.0, 113.6, 'flash', (t) => ({ p: V3(ORR.x - 1.0, ORR_TOP + 0.55, ORR.z + 0.9), l: V3(ORR.x - 0.2, ORR_TOP + 0.3, ORR.z - 0.2).lerp(heroHead(), 0.2), fov: 44 })),
   S('around', 113.6, 121.3, 'cont', (t) => { const k = K(t, 113.6, 121.3); const a = lerp(-0.6, 1.4, k); return { p: V3(ORR.x + Math.sin(a) * 2.3, lerp(1.6, 1.3, k), ORR.z + Math.cos(a) * 2.3), l: V3(ORR.x, ORR_TOP + 0.35, ORR.z).lerp(heroHead(), 0.6), fov: 48 }; }, 1.5),
   // chorus 2: the orrery turning, him behind it
-  S('orrery_hero', 121.3, 124.4, 'flare', (t) => { const k = K(t, 121.3, 124.4); return { p: V3(ORR.x - lerp(1.25, 1.05, k), ORR_TOP + 0.32, ORR.z + lerp(0.35, 0.25, k)), l: V3(ORR.x + 0.4, ORR_TOP + 0.5, ORR.z - 0.15).lerp(heroHead(), 0.45), fov: 52 }; }),
+  S('orrery_hero', 121.3, 124.4, 'flare', (t) => { const k = K(t, 121.3, 124.4); return { p: V3(ORR.x - lerp(1.25, 1.05, k), ORR_TOP + 0.6, ORR.z + lerp(0.35, 0.25, k)), l: V3(ORR.x + 0.4, ORR_TOP + 0.5, ORR.z - 0.15).lerp(heroHead(), 0.55), fov: 52 }; }),   // high enough that his face clears the sun (Q11, Dec 31)
   S('to_stair2', 124.4, 129.6, 'wipe', (t) => ({ p: keepOff(V3(Math.max(hero.position.x - 3.6, -3.2), 1.7, -1.9), 3.0), l: heroHead(), fov: 50 })),
   S('climb2', 129.6, 133.6, 'cont', (t) => { const k = seg(t, 129.6, 137.6) * (STAIR_N - 1); const a = stairA(k) + 2.0; return { p: V3(Math.sin(a) * 4.2, Math.min(stairY(k) + 1.6, STAIR_Y1 - 0.3), Math.cos(a) * 4.2), l: heroHead(), fov: 54 }; }, 1.5),
   S('dome_turn', 133.6, 137.6, 'wipe', (t) => { const k = K(t, 133.6, 137.6); return { p: galCam(TOP_A + 3.4, GAL_R0 + 0.2, 1.2), l: V3(0, DOME_W + 4.0, 0).add(slitDir(t).multiplyScalar(3)).lerp(heroHead(), lerp(0.2, 0.45, k)), fov: 60 }; }),
@@ -1133,9 +1156,9 @@ const SHOTS = [
   S('days_o', 181.47, 182.73, 'flash', (t) => ({ p: V3(ORR.x + 0.6, 1.5, ORR.z + 1.8), l: V3(ORR.x, ORR_TOP + 0.3, ORR.z).lerp(heroHead(), 0.5), fov: 48 })),
   S('days_t', 182.73, 184.0, 'flash', (t) => ({ p: V3(BENCH.x + 2.3, 1.7, BENCH.z + 2.2), l: V3(BENCH.x + 0.2, 1.1, BENCH.z + 0.5), fov: 46 })),
   S('night_table', 184.0, 186.4, 'cont', (t) => ({ p: V3(BENCH.x - 1.6, 1.8, BENCH.z + 2.4), l: heroHead().add(V3(0, -0.3, 0)), fov: 46 }), 1),
-  S('to_stair3', 186.4, 191.2, 'wipe', (t) => ({ p: V3(Math.max(hero.position.x + 4.4, -4.2), 1.5, -1.2), l: heroHead(), fov: 48 })),
+  S('to_stair3', 186.4, 191.2, 'wipe', (t) => ({ p: V3(Math.min(Math.max(hero.position.x + 4.4, -4.2), 1.6), 1.5, -3.0), l: heroHead(), fov: 48 })),   // north, as nave_run
   // build: "One more question, one more door": up into the dark dome
-  S('climb3', 191.2, 199.6, 'cont', (t) => { const k = seg(t, 191.2, 199.6) * (STAIR_N - 1); const a = stairA(k) + 0.9; return { p: V3(Math.sin(a) * 3.6, stairY(k) + 0.4 + 0.08 * k, Math.cos(a) * 3.6), l: heroHead().add(V3(0, 0.35, 0)), fov: 58 }; }, 1.5),
+  S('climb3', 191.2, 199.6, 'dip',   /* a dip: the glide in from the north side turned to an empty dark frame (Dec 31) */ (t) => { const k = seg(t, 191.2, 199.6) * (STAIR_N - 1); const a = Math.atan2(hero.position.x, hero.position.z) + 0.9;   /* from where he is, not where the tread count says (the pier hid him at 191.5, Q11) */ return { p: V3(Math.sin(a) * 3.6, stairY(k) + 0.4 + 0.08 * k, Math.cos(a) * 3.6), l: heroHead().add(V3(0, 0.35, 0)), fov: 58 }; }),
   S('crank2', 199.6, 204.5, 'dip', (t) => ({ p: inRot(CRANK_A - 0.6, 3.3, STAIR_Y1 + 1.5), l: heroHead().add(V3(0, -0.15, 0)).lerp(crank.position, 0.3), fov: 50 })),
   // final chorus: the sky full of stars down the slit
   S('stars', 204.5, 210.0, 'flare', (t) => { const k = K(t, 204.5, 210.0); const sd = slitDir(t); return { p: V3(-sd.x * 2.2, STAIR_Y1 + 1.4, -sd.z * 2.2).add(V3(sd.z * 0.6, 0, -sd.x * 0.6)), l: V3(sd.x * lerp(3.5, 2.5, k), DOME_W + lerp(5.0, 6.5, k), sd.z * lerp(3.5, 2.5, k)), fov: 66 }; }),   // up the open slit as the stars begin to join   // from him up the slit to the stars as they join
@@ -1150,7 +1173,7 @@ const SHOTS = [
   // "Then go use it": he steps out into the morning
   S('door_out', 250.0, 256.0, 'wipe', (t) => { const k = K(t, 250.0, 256.0); return { p: aboveLand(at(hero.position, lerp(3.6, 3.0, k), lerp(1.3, 0.9, k), lerp(1.2, 1.5, k)), 0.9), l: heroHead().lerp(V3(-6, 8, 0), lerp(0.22, 0.3, k)), fov: 50 }; }),   // ahead of him as he comes away: him, and the observatory and its dome behind him in the dawn
   S('walk_away', 256.0, 262.4, 'cont', (t) => ({ p: aboveLand(at(hero.position, -4.2, 1.0, 1.8), 1.0), l: heroHead().add(V3(0, -0.2, 0)), fov: 50 }), 2),
-  S('page', 262.4, 266.0, 'dip', (t) => ({ p: V3(BENCH.x + 0.95, 1.4, BENCH.z + 0.75), l: V3(BENCH.x + 0.5, 0.98, BENCH.z + 0.05), fov: 42 })),
+  S('page', 262.4, 266.0, 'dip', (t) => tele({ p: V3(BENCH.x + 0.95, 1.4, BENCH.z + 0.75), l: V3(BENCH.x + 0.5, 0.98, BENCH.z + 0.05), fov: 42 }, 1.7)),
   S('end_wide', 266.0, SONG_END + 1, 'dip', (t) => { const k = K(t, 266.0, SONG_END); return { p: V3(lerp(-58, -76, k), lerp(8, 24, k), lerp(-34, -48, k)), l: V3(lerp(-30, -14, k), lerp(4, 7, k), lerp(-10, -2, k)), fov: 46 }; }),
 ];
 function transitionAt(t) {
@@ -1211,14 +1234,14 @@ window.CLIP3 = (t0 = 0, t1 = SONG_END, dt = 1 / 12) => {
 // fit the clip phase on the stair: planted feet on the treads, none sunk, none floating
 window.STAIRFIT = (mv, ta, tb) => { let treads = null; scene.traverse((o) => { if (o.isInstancedMesh && o.count === STAIR_N) treads = o; });
   const feet = []; hero.traverse((o) => { if (o.isBone && /(LeftFoot|RightFoot|LeftToeBase|RightToeBase)$/.test(o.name)) feet.push(o); });
-  const rc = new THREE.Raycaster(); const res = [];
+  const rc = new THREE.Raycaster(); const res = []; const keepP = STAIR_PHASE[mv], keepY = STAIR_DY[mv];
   for (let o = 0; o < 1; o += 0.1) for (let dy = -0.25; dy <= 0.25; dy += 0.025) { STAIR_PHASE[mv] = o; STAIR_DY[mv] = dy; let sunk = 0, hover = 0, n = 0;
     for (let t = ta; t < tb; t += 0.07) { heroDay(t); hero.updateMatrixWorld(true); let lowest = 9;
       for (const f of feet) { const p = f.getWorldPosition(V3()); rc.set(p.clone().add(V3(0, 0.5, 0)), V3(0, -1, 0)); rc.far = 1.2; const h = rc.intersectObject(treads, false)[0];
         const sy = Math.max(h ? h.point.y : 0.0, p.y < 0.4 ? 0.0 : -9); if (sy > -5) { sunk += Math.max(0, sy - p.y); lowest = Math.min(lowest, p.y - sy); } }
       if (lowest < 9) hover += Math.max(0, lowest - 0.05); n++; }
     res.push([+o.toFixed(1), +dy.toFixed(3), +(sunk / n).toFixed(3), +(hover / n).toFixed(3)]); }
-  STAIR_PHASE[mv] = 0.8; STAIR_DY[mv] = 0.15; return res.sort((a, b) => (a[2] + a[3]) - (b[2] + b[3])).slice(0, 6); };
+  STAIR_PHASE[mv] = keepP; STAIR_DY[mv] = keepY; return res.sort((a, b) => (a[2] + a[3]) - (b[2] + b[3])).slice(0, 6); };
 // ---------------- pre-render gate (qc_circuit.mjs, CIRCUIT_QUALITY.md) ----------------
 let qcSolids = null;
 function qcSolidsList() { if (qcSolids) return qcSolids; qcSolids = []; const skip = new Set([sky, terrain, carried, trees]);
@@ -1230,6 +1253,11 @@ function qcSolidsList() { if (qcSolids) return qcSolids; qcSolids = []; const sk
   window.QC = {
     hero, scene, THREE, cam: () => cam, start: 0, end: SONG_END, height: [1.6, 2.0],   // scene and THREE for the lens (Q11) and pass-through (Q12) checks
     pose: (t) => { heroDay(t); world(t); }, world: (t) => world(t),
+    // what he may pass through (Q12): light shafts, chalk marks and what he carries are not solid. Glass and every solid stay solid
+    passable: (o) => { for (let h = o; h; h = h.parent) if (h === handLantern || h === lensProp || h === carried) return true;
+      if (o === chalk || o === chalkStick || o === slitShaft || winShafts.some((w) => w.m === o)) return true;
+      const m = [].concat(o.material)[0]; return !!(m && m !== glassMat && o !== terrain && o !== sky && (m.isPointsMaterial || m.isSpriteMaterial || m.transparent)); },
+    stairSet: (mv, o, dy) => { STAIR_PHASE[mv] = o; STAIR_DY[mv] = dy; },   // for fitting the stair clips from a probe
     phase: (t) => phaseAt(t)[1], pose0: (t) => { onStair = false; heroDay0(t); }, cut: (t) => heroCut(t),
     ground: (x, z, y) => surfaceAt(x, z, y) + ANKLE,
     reveals: {
