@@ -1,9 +1,9 @@
 ---
 name: hook-lab
-description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), turning comments and critiques into reel ideas, running the optional mirror check on a caption or opening line, or running the send test on a caption before it is scheduled.
+description: Write, test and diagnose the first 3 seconds of NDCH reels, REALMS/FREQ cuts and MOTICLIPS. Use when planning a reel's opening, writing hook options or a Trial Reels A/B pair, checking a render's opening before posting, asking why a reel lost viewers early, tearing down a peer reel during research, picking which peer videos are worth studying (outlier scan), turning comments and critiques into reel ideas, running the optional mirror check on a caption or opening line, running the send test on a caption before it is scheduled, or planning a TikTok photo post (two-slide flip, notes list).
 license: MIT
 metadata:
-  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; sections 8 (outlier scan) and 9 (mirror check) are hub-written. See SOURCE.md.
+  origin: Adapted from Ootto-AI/claude-content-skills (MIT) virality, viral-hook-writer, ab-hook-tester, reel-analyzer, comment-mining and hook-mining; sections 8 (outlier scan), 9 (mirror check) and 13 (TikTok photo formats) are hub-written. See SOURCE.md.
 ---
 
 # Hook lab
@@ -172,3 +172,28 @@ If the picture already says it, the voice doesn't. From DIRECTION.md rule 39, po
 4. Read what is left to someone who has never seen the series. If they can't follow it, put back the plainest line. Rule 38 (cold viewer) wins over a clever gap.
 
 e.g. over a man laying planks across a chasm: "He builds the bridge one plank at a time" repeats the shot. "Nobody is waiting on the other side" doesn't.
+
+## 13. TikTok photo formats (on trial from Dec 30, 2026)
+
+Two short photo-post shapes, beside our 5 to 10-slide art carousels. An option, not a gate. First pieces: `art/anechoic-flip/README.md`.
+
+**A. Two-slide flip.** Slide 1 is a complete, ordinary line. Slide 2 is the same frame with one thing changed, and it turns the line over. Stop there.
+
+- One object, one camera, one change. Make slide 2 by editing slide 1, then give both the identical scale, crop and text position, so the swipe reads as one shot.
+- Slide 2 must add a cost or a decision, never describe the picture. "Then you stopped." only says what the bell did (8.2). "Then you let them be wrong about you." says what it cost (9.6).
+- Cover slide 2 with your hand. If slide 1 already gives the turn away, rewrite it.
+- 8 words or fewer a slide. The emblem is part of the object.
+- If the object swings, falls or pulls, whatever holds it must move with it: a swinging bell needs a leaning chain. Sparks and dust start at the point of impact.
+- For an object that must match across slides, model it once in Blender and pose it twice (`art/anechoic-flip/blender/bell.py`). Two generated stills never matched closely enough.
+- Both Astra and Gemini see the finished pair. Astra passed the first flip at 9.3 with a dead-straight chain; Gemini caught it.
+
+**B. Notes list.** Slide 1 is a plain one-line confession. Then one topic per slide, 5 to 6 short items, set like a phone note. It earns saves, so every item must be something a person could tick off or recognise from their own week.
+
+- Read slide 1 as a stranger in a bad week. Anything that could pass for a goodbye is out: "I need to disappear for a while." was replaced for that reason.
+- It is our own plain list design. Don't copy a phone maker's app screen, and don't present it as a real person's private note.
+
+**Both.** 1080x1920. Keep text and object clear of the top bar, the right-hand buttons and the caption. Captions follow the artifact format in `posts/README.md`; wording goes through Astra 6.3; AI label on.
+
+**Not for NDCH:** made-up text chats, screenshots or numbers shown as proof, AI people in a before and after shown as real, and dares aimed at a partner.
+
+**Reading the trial.** Two of each is a first reading only. Compare shares and saves per view at 7 days with our earlier photo posts. Keep or drop a format only at the bar in `docs/CADENCE_AND_TREND_RULES.md` rule 5 (10 posts or 3 weeks of data). Photo posts use open slots; they never push a reel, and rule 4 (one upload per account per day) holds.

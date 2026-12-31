@@ -75,7 +75,7 @@ Public view counts only. Chrome was signed in to another account, so average wat
 
 Read: the three disclosed SONNARA posts got no distribution, and the openings are still untested. Disclosure by itself does not block reach: the Seeds tee post has the same label, plus the AI label, and got 84 views in a day. More likely causes, not proven: a new account with 2 followers, the same caption used twice per shirt, and four near-identical looks in four days. Disclosure stays on.
 
-Next opening: one new video, not a repost. Person or shirt on screen from frame one, one plain line readable at thumbnail size, a caption not used before. The worn cut (`SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_Worn_v3`) is the closest, but it has not passed its Gemini review.
+Cause found Dec 29, 2026: the Dec 18, 19 and 20 posts were each flagged by TikTok Shop as still frame content, and its rules name animated content in that category. This is a stronger explanation for the low reach than the ones above, though not proven. Do not post another fully animated or AI-model SONNARA video on TikTok, with or without the product link. Next video: real footage of the real shirt with animation layered on top, `promo/MEMORIES_THE_LAST_PHOTO.md`.
 
 ## Next
 - [x] Schedule the other three SONNARA videos (same caption per shirt, product tag, commercial content disclosure on). Done Dec 17, 2026. Disclosure on the Thu Dec 17 post could not be confirmed (scheduled posts cannot be opened for editing)
@@ -89,4 +89,4 @@ Next opening: one new video, not a repost. Person or shirt on screen from frame 
 Voiceovers (Dec 20, 2026): ElevenLabs credits were out, so the lines were made free with Chatterbox (Resemble AI, MIT licence, commercial use allowed), cloning the owner's NDCH Legacy voice from his existing narration clips (kept privately in the B line). Checks: Whisper transcript matches every word; voice match 0.86 to 0.90 against the real clips (real vs real 0.95 to 0.98); each sentence placed on its beat; voice about 10 dB over the bed; -14 LUFS, true peak -1.5. Scripts written with ChatGPT 6.3 Astra. Legacy: "That name carries weight. Every letter holds a story. Every generation gets to decide what comes next." Seeds: "Some never saw the harvest. They planted anyway. You carry their memory close to your heart." Scripts in `remotion/scripts/heritage-vo-chatterbox.py` and `heritage-vo-mix.py`.
 - [x] First read of results (Dec 20, 2026; table above)
 - [x] Re-read Memories A, Leaving B and Memories B (Dec 23, 2026: 8, 9 and 1 views; table above)
-- [ ] Test a new SONNARA opening with its own caption: person or shirt in frame one
+- [ ] Film and post THE LAST PHOTO (Memories, real shirt and person from frame one, own caption): `promo/MEMORIES_THE_LAST_PHOTO.md`. Needs one Printful sample first, on hold until February 2027 (owner)

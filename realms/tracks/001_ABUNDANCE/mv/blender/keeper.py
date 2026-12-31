@@ -192,17 +192,20 @@ def make(c):
     for o in lt.values():
         o.visible_shadow=False
     return dict(rig=rig,body=body,coat=coat,lantern=emp)
-_C={}
+_C={}; SRC=dict(heavy='/home/claude/r3/david_walk_brutal.glb',haul='/home/claude/r3/haul.fbx',upstairs='/home/claude/r3/upstairs.fbx')      # clips that do not come from the first set
 def clip(n):
     if n in _C: return _C[n]
-    before=set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=f'/home/claude/r2/keeper_{n}.glb'); new=[o for o in bpy.data.objects if o not in before]; ar=[o for o in new if o.type=='ARMATURE'][0]
-    act=ar.animation_data.action; f0,f1=act.frame_range; s=bpy.context.scene; bn=[b.name for b in ar.data.bones]; rest={b.name:(ar.matrix_world@b.matrix_local) for b in ar.data.bones}; fr=np.arange(f0,f1+1e-3,1.); out=[]
+    before=set(bpy.data.objects); f_=SRC.get(n,f'/home/claude/r2/keeper_{n}.glb'); (bpy.ops.import_scene.fbx if f_.endswith('.fbx') else bpy.ops.import_scene.gltf)(filepath=f_); new=[o for o in bpy.data.objects if o not in before]; ar=[o for o in new if o.type=='ARMATURE'][0]
+    act=ar.animation_data.action; f0,f1=act.frame_range; s=bpy.context.scene; pre=next(b.name for b in ar.data.bones if b.name.split('.')[0].endswith('Hips')).split('.')[0][:-4]
+    for b in ar.data.bones:
+        if pre!='mixamorig' and b.name.startswith(pre): b.name='mixamorig'+b.name[len(pre):]      # other characters number their rig (mixamorig10Hips)
+    bn=[b.name for b in ar.data.bones]; rest={b.name:(ar.matrix_world@b.matrix_local) for b in ar.data.bones}; fr=np.arange(f0,f1+1e-3,1.); out=[]
     for f in fr:
         s.frame_set(int(f),subframe=float(f-int(f))); out.append({b:(ar.matrix_world@ar.pose.bones[b].matrix).copy() for b in bn})
     tails={b.name:(ar.matrix_world@b.tail_local) for b in ar.data.bones}
     ch={}
     for b in ar.data.bones:
-        ch[b.name]=(rest[b.children[0].name].translation-rest[b.name].translation).normalized() if b.children else None
+        kd=[k for k in b.children if '.' not in k.name] or list(b.children); ch[b.name]=(rest[kd[0].name].translation-rest[b.name].translation).normalized() if kd else None      # skip the .001 twins some characters carry
     for o in new: bpy.data.objects.remove(o,do_unlink=True)
     _C[n]=(fr/24.,out,rest,ch); return _C[n]
 MAIN=['Hips','Spine','Spine1','Spine2','Neck','Head']+[s+b for s in('Left','Right') for b in('Shoulder','Arm','ForeArm','Hand','UpLeg','Leg','Foot','ToeBase')]
@@ -228,16 +231,23 @@ def pose_at(rig,n,t,scale=None,inplace=True):
         else:
             prest=p.bone.matrix_local.to_quaternion(); basis=restl.inverted()@prest@W[p.name.replace(P,'')].inverted()@W[m]
         b.rotation_mode='QUATERNION'; b.rotation_quaternion=basis
+        b.scale=(1,1,1)      # never let a bone keep a stretch from the frame before
         if m=='Hips': b.location=restl.inverted()@Vector(off)
     return off
+_AX={}
+def hinge(rig,side,f,i):
+    """the axis a finger joint really bends on: across the finger, towards the palm. (Until Dec 30 the joints turned on the bone's X axis, which on this rig is sideways: no hand ever made a fist)"""
+    k=(side,f,i)
+    if k not in _AX:
+        B=rig.data.bones; h=lambda n,t=0:Vector(B[f'{P}{side}Hand{n}'].tail_local if t else B[f'{P}{side}Hand{n}'].head_local); y=(h('Middle1')-Vector(B[f'{P}{side}Hand'].head_local)).normalized(); ax=(h('Index1')-h('Pinky1')).normalized(); n=y.cross(ax); n=n if side=='Left' else -n; b=B[f'{P}{side}Hand{f}{i}']; d=(Vector(b.tail_local)-Vector(b.head_local)).normalized(); _AX[k]=(b.matrix_local.to_3x3().inverted()@d.cross(n).normalized()).normalized()
+    return _AX[k]
+def bend(rig,side,f,i,a):
+    b=rig.pose.bones.get(f'{P}{side}Hand{f}{i}')
+    if b: b.rotation_mode='XYZ'; b.rotation_euler=Matrix.Rotation(a,3,hinge(rig,side,f,i)).to_euler('XYZ')
 def fingers(rig,side,curl):
     for f in('Index','Middle','Ring','Pinky'):
-        for i in(1,2,3):
-            b=rig.pose.bones.get(f'{P}{side}Hand{f}{i}')
-            if b: b.rotation_mode='XYZ'; b.rotation_euler=(curl*(1.0 if i>1 else .8),0,0)
-    for i in(1,2,3):
-        b=rig.pose.bones.get(f'{P}{side}HandThumb{i}')
-        if b: b.rotation_mode='XYZ'; b.rotation_euler=(curl*.35,0,0)
+        for i in(1,2,3): bend(rig,side,f,i,curl*(1.0 if i>1 else .8))
+    for i in(1,2,3): bend(rig,side,'Thumb',i,curl*.25)
 if __name__=='__main__':
     E.reset(); s=bpy.context.scene; c=E.coll('KEEPER'); K=make(c); bpy.ops.mesh.primitive_plane_add(size=20); bpy.context.object.data.materials.append(tex('gg','rock_path',2.).m)
     s.view_settings.look='AgX - Medium High Contrast'; w=bpy.data.worlds.new('w'); s.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.10,.14,.22,1); w.node_tree.nodes['Background'].inputs[1].default_value=.8

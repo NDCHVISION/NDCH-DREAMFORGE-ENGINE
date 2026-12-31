@@ -23,6 +23,8 @@ export interface Review {
   findings: Finding[];
   strengths: string[];
   previous: Followup[];
+  /** What would bring the score to 9, most important first (DIRECTION.md rule 44). Empty when it is already there, or was not answered. */
+  toNine: string[];
 }
 export interface Usage { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number }
 export interface TechCheck { name: string; ok: boolean; detail: string }
@@ -88,6 +90,7 @@ Rules for your notes:
 - Do not suggest dancing, cheerful or bright tone, emoji, posting-schedule promises, or em dashes; they break the brand. Do not ask for a different concept: judge the execution of this one.
 - Do not invent problems to fill a list. If a part works, say so in strengths. If you cannot judge something (for example a frame too fast to see), say so in the summary instead of guessing.
 - Score 0-10 against what top creators in this niche post today. 9+ means it would hold its own next to them as is. Be strict; a generous score costs the brand.
+- WHAT MAKES IT A 9: if the score is below 9, fill "to_nine" with the shortest list of changes that would bring it to 9, most important first. For each, give the timestamp, exactly what to change, the points it adds, and whether it can be done in code with this footage or needs a new shot. If a 9 is out of reach with this footage, say so and name the one new shot that gets it there. At 9 or above, leave it empty.
 
 Return JSON only, in the schema given.`;
 }
@@ -114,8 +117,9 @@ export const RESPONSE_SCHEMA = {
     },
     strengths: { type: 'ARRAY', items: { type: 'STRING' } },
     previous: { type: 'ARRAY', items: { type: 'OBJECT', properties: { issue: { type: 'STRING' }, resolved: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['issue', 'resolved', 'note'] } },
+    to_nine: { type: 'ARRAY', items: { type: 'STRING' } },
   },
-  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous'],
+  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous', 'to_nine'],
 } as const;
 
 const SEV: Severity[] = ['blocker', 'major', 'minor'];
@@ -148,6 +152,7 @@ export function parseReview(raw: string): Review {
     previous: Array.isArray(j.previous)
       ? (j.previous as Record<string, unknown>[]).map((p) => ({ issue: str(p.issue), resolved: p.resolved === true, note: str(p.note) })).filter((p) => p.issue)
       : [],
+    toNine: Array.isArray(j.to_nine) ? (j.to_nine as unknown[]).map(str).filter(Boolean) : [],
   };
 }
 
@@ -194,6 +199,7 @@ export function renderMarkdown(o: { title: string; file: string; sha256: string;
     '## Findings',
     ...(r.findings.length ? r.findings.map((f) => `- **${f.severity}** \`${f.start}–${f.end}\` ${f.area}: ${f.issue}\n  - Fix: ${f.fix}`) : ['- none']),
   ];
+  if (r.score < 9) lines.push('', '## What makes it a 9', ...(r.toNine.length ? r.toNine.map((s, i) => `${i + 1}. ${s}`) : ['- **Not answered.** Ask again before fixing anything (DIRECTION.md rule 44).']));
   if (r.previous.length) lines.push('', '## Previous round', ...r.previous.map((p) => `- ${p.resolved ? '✓ fixed' : '✗ still there'}: ${p.issue}${p.note ? ` (${p.note})` : ''}`));
   if (r.strengths.length) lines.push('', '## Working', ...r.strengths.map((s) => `- ${s}`));
   lines.push('', '## Triage (fill in before the next round)', '', '| Finding | Fixed / rejected | Why |', '|---|---|---|', ...r.findings.map((f) => `| ${f.start} ${f.area} | | |`));

@@ -4,6 +4,11 @@ Status: the standard for every apparel and product promo, set Dec 2026 after the
 (`docs/apparel/promo/`). Any chatbot or tool making a product video for these shops starts here.
 This method can change, but only on purpose: write the change and the reason here first.
 
+**TikTok Shop exception (changed Dec 29, 2026).** Videos promoting a TikTok Shop product cannot be fully animated: TikTok Shop
+lists animated content as still frame content, and three SONNARA posts were flagged for it. For those, film the real shirt on a real person
+from frame one and use the animation as a short layer (about 2 s) over moving footage, never as the whole video. Model:
+`promo/MEMORIES_THE_LAST_PHOTO.md`. The animated method below still applies to Etsy listing videos and Pinterest pins.
+
 Reference renders (the bar to meet or beat):
 - TikTok, 9:16, 12 s, with sound: `promo/SONNARA91_The_Art_of_Leaving_Early_Tee_TikTok_A.mp4` (and B),
   `promo/SONNARA91_Memories_Never_Uploaded_Tee_TikTok_A.mp4` (and B)

@@ -45,6 +45,16 @@
    "fact": "Wording for 030 and 031 confirmed with Astra 6.3 (8.7 to 9.8; four lines and both first comments replaced).",
    "proof": "posts/artifacts/030 and 031 notes",
    "date": "2026-12-28"
+  },
+  {
+   "fact": "S7 v13: he jumps on the word, splash on the river, the hole shown close, header patch, clean loop. 72.6 s, 12.0 Mbps, -14.4 LUFS, sha256 d8ed419ff368. Gemini round 4 on v12: 8.2; v13 not scored.",
+   "proof": "reviews/THE_RECALL_S7/rounds.md; release gate and loop check PASS",
+   "date": "2026-12-30"
+  },
+  {
+   "fact": "S7 v14: he drinks at the rim and the crocodile watches, sprint on the bank, wing transition, closing question larger, sound peak at the river. 72.6 s, 11.9 Mbps, -14.5 LUFS, sha256 7c9cec240cca. Round 5 on v13: Gemini 7.8, Astra 8.1. Round 6 on v14: Gemini 7.5, Astra 7.8.",
+   "proof": "reviews/THE_RECALL_S7/rounds.md; release gate and loop check PASS",
+   "date": "2026-12-31"
   }
  ],
  "rejected": [
@@ -74,7 +84,7 @@
   }
  ],
  "next": [
-  "Owner: S7 reel (031) as is at 8.2, or one more Gemini round on v12",
+  "Owner: S7 reel (031) v14 as is, or v15 with the open items in reviews/THE_RECALL_S7/rounds.md, then v14 against v15 in both orders",
   "031: YouTube cover with the NDCH logo (cover chat in assets/covers/the-recall/README.md), then upload the reel (109 MB, too big for the browser upload tool)",
   "030 carousel: Instagram and Facebook on Feb 6, TikTok on Feb 25, first comments Mar 7 (reminders set)",
   "S4 slide IX cloak fix (ChatGPT re-make)",
@@ -82,7 +92,7 @@
  ],
  "unverified": [
   "Narration naturalness by ear (only speech-to-text checked)",
-  "Gemini score of S7 v12, S4 v4, S5 and S6"
+  "S7 v13 against v14 in both orders; Gemini score of S4 v4, S5 and S6"
  ],
  "actions": [
   {

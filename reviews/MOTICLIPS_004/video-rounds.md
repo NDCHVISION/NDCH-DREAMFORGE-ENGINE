@@ -23,3 +23,18 @@ Gemini 4 Neon in the Gemini app, Dec 28, 2026 (chat gemini.google.com/app/dd06fe
 - **hold** (8.42 s from 7.13): the detector misses the real cuts at 10.0, 11.5 and 12.9 between dark blue shots. Longest real hold is 3.0 s.
 
 A score moves by about one point between rounds, so read 9.3 as "no open fault", not as a rank.
+
+## Rebuild after the owner's note (Dec 28 to 29)
+
+The 9.3 for v2 was too generous: that chat knew the idea. Since then each round is a fresh chat with no background, asked what happened before it scores. On that prompt the approved 003 v7 gets about 6.5 to 7.5, so that is the mark to beat.
+
+| File | Cold score | What it found |
+|---|---|---|
+| v3 | 5 | The two strikes looked alike, lesson generic |
+| v4 | 5 | Idea understood, payoff never seen |
+| v5 | 5.5 FIX | Ending understood; a raven frozen in mid-air for 3 s gave away a still; burial dragged; loop abrupt (chat 819b626cf45f9172) |
+| **v6** | **7.8 SHIP** | Raven and still breath removed, tongue, tail and raven heads move, a snow gust replaces the dissolve, burial 0.8 s shorter, slower loop. Only minor notes left (chat c1da0daede789905) |
+
+v5 machine checks: 1080x1920, 11.9 Mbps, 19.1 s, -14.1 LUFS, -1.5 dBTP. Gate (report-only): hook, copy and stall pass. voice-gap 2.90 s (the burial) and 2.85 s (the strike and black) are on purpose. hold 5.57 s from 0.00 is a detector miss: frames show cuts at 1.5 and 3.5.
+
+v6 machine checks: 1080x1920, 11.6 Mbps, 18.7 s, -14.1 LUFS, -1.6 dBTP, no brightness jump between frames, loop seam 0.5 of 255. Gate report: release-gate.json. voice-gap 2.10 s (burial) and 2.85 s (strike and black) are on purpose; hold is the same detector miss.

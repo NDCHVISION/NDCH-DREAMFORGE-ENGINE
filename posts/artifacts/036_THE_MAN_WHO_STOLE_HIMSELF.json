@@ -1,0 +1,44 @@
+{
+  "posting": "036",
+  "title": "THE MAN WHO STOLE HIMSELF",
+  "series": "artifact",
+  "status": "draft",
+  "cover": {
+    "vertical": "art/collab-planter/cover_vertical.jpg"
+  },
+  "note": "NOT SCHEDULED: waits on the owner's yes and on @truecrimesbyamma's answer. Credit her only once she agrees; if she says no, drop the 'With' line and use art/collab-planter/cover_vertical_solo.jpg. AI label on where the platform offers it. Wording: Astra 6.3, Dec 30 2026. Facts: art/collab-planter/SOURCES.md.",
+  "alt_text": "Robert Smalls, a young Black pilot in 1862, hidden under the captain's straw hat at a ship's wheel by moonlight. Coins, a tagged wage and a price for his family. He puts on the hat, picks up the families at a dark wharf, and folds his arms as the ship passes Fort Sumter's guns. The fort signals back. At sunrise they raise a white bedsheet to a Union ship. Years later the hat hangs in the sunlit hall of the house he bought.",
+  "location": {
+    "name": "Fort Sumter",
+    "why": "The last fort Smalls had to pass before dawn on May 13, 1862.",
+    "search": [
+      "Fort Sumter",
+      "Fort Sumter National Monument",
+      "Charleston Harbor"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The Man Who Stole Himself | Robert Smalls, 1862",
+      "description": "Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.\n\nWith @truecrimesbyamma\n\n#NDCH #RobertSmalls #BlackHistory #TrueCrime #History #CivilWar",
+      "pinned_comment": "Which part of Robert Smalls' story stayed with you? 💪"
+    },
+    "instagram": {
+      "caption": "Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.\n\nWith @truecrimesbyamma\n\n#NDCH #BlackHistory #TrueCrime #RobertSmalls #History",
+      "first_comment": "Which part of Robert Smalls' story stayed with you? 💪"
+    },
+    "tiktok": {
+      "caption": "Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.\n\nWith @truecrimesbyamma\n\n#NDCH #BlackHistory #TrueCrime #RobertSmalls #History",
+      "first_comment": "Which part of Robert Smalls' story stayed with you? 💪"
+    },
+    "facebook": {
+      "title": "The Man Who Stole Himself",
+      "description": "Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.\n\nWith @truecrimesbyamma\n\n#NDCH #BlackHistory #RobertSmalls",
+      "first_comment": "Which part of Robert Smalls' story stayed with you? 💪"
+    },
+    "x": {
+      "text": "Robert Smalls puts on the captain's hat and steers a stolen Confederate ship past five forts. Under the laws of slavery, he stole himself too.\n\n#RobertSmalls #BlackHistory",
+      "first_reply": "Which part of Robert Smalls' story stayed with you? 💪"
+    }
+  }
+}

@@ -8,7 +8,7 @@ ASSETS = '/home/claude/ndch-dreamforge-engine/assets'
 SERIF = f'{ASSETS}/fonts/CormorantGaramond-Regular.ttf'
 SERIF_B = f'{ASSETS}/fonts/CormorantGaramond-Bold.ttf'
 EMB = cv2.imread(f'{ASSETS}/brand/ndch_emblem_gold_rgba.png', cv2.IMREAD_UNCHANGED)
-YY = np.mgrid[0:H, 0:W][0].astype(np.float32)
+YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 LINES = {}; tl = {}; S = []; SEASON = '1'; NFIRST = 0; NAMECARDS = {}; OFF = 0
 
@@ -65,7 +65,7 @@ def _word_masks(i):
     return _tcache[i]
 
 
-def type_layer(img, i, t, fade=1.0):
+def type_layer(img, i, t, fade=1.0, line=1.0):
     words, hm, mk, em, sh, _ = _word_masks(i)
     a0, a1 = tl['speech'][i]; at = tl['vo_at'][i]
     s0, s1 = at + a0, at + a1
@@ -76,12 +76,18 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - g[..., None])
     hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
     img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])      # v2.2: the header always sits on dark
+    img = img * (1 - 0.6 * hk * np.exp(-((XX - W / 2) / 330) ** 4 - ((YY - 292) / 62) ** 4)[..., None])      # and a soft patch right behind the letters
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
+    Q = QUESTION if i == len(S) - 1 else None              # the closing question stands alone: larger, heavier, all there as it is asked
+    n1 = len(LINES[str(i + 1)][0].split(' ')) if Q else 10 ** 6; tq = S[i] + Q['at'] if Q else 0
     for k, m in enumerate(words):
-        wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
-        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
+        if k >= n1: break
+        wt = s0 + (((tq - 0.95 - s0) * lens[k - 1] / lens[n1 - 1]) if Q and k else (s1 - s0) * (lens[k - 1] if k else 0.0)) - 0.06
+        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade * line * (1 - ease((t - (tq - 0.3)) / 0.22) if Q else 1.0)      # the hook's first sentence is there on frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
+    if Q and t > tq - 0.1:
+        a = ease((t - (tq - 0.1)) / 0.22) * fade * line; q = _question(Q); vis = np.maximum(vis, q[0] * a); sh = np.maximum(sh, q[1])
     shk = sh * max(vis.max(), hk * 0.5)
     img = img * (1 - 0.95 * np.clip(shk * 1.4, 0, 1)[..., None])
     img = img * (1 - vis[..., None]) + vis[..., None] * np.array([214, 230, 238], np.float32)
@@ -92,12 +98,24 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - ea) + em[..., :3] * ea
     if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
         nm, k1 = _namecard(i)
-        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 2.2) / 0.35)) * fade
+        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - (NAMECARDS[i][3] if len(NAMECARDS[i]) > 3 else 2.2)) / 0.35)) * fade
         if a > 0:
             img = img * (1 - (0.74 * _scrim(i) * a)[..., None])          # the card sits on its own dark, whatever art is behind it
             img = img * (1 - 0.6 * np.clip(k1, 0, 1)[..., None] * a)
             img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
     return img
+
+
+_qc = []
+QUESTION = None                                                   # {'at', 'px', 'y', 'lines'}, set by render_gen
+
+
+def _question(Q):
+    if not _qc:
+        im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im); f = ImageFont.truetype(SERIF_B, Q.get('px', 82))
+        for n, ln in enumerate(Q['lines']): dr.text((LEFT, Q.get('y', 1236) + n * int(Q.get('px', 82) * 1.14)), ln, font=f, fill=255)
+        m = np.array(im, np.float32) / 255; _qc.append((m, cv2.GaussianBlur(m, (0, 0), 7)))
+    return _qc[0]
 
 
 _nc = {}

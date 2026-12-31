@@ -1,0 +1,3 @@
+#!/bin/bash
+# pull.sh <run> <shots regex>: finished parts from a farm run
+cd /home/claude/pl; R=$1; for p in 1 2 3; do gh api "repos/NDCHVISION/NDCH-DREAMFORGE-ENGINE/actions/runs/$R/artifacts?per_page=100&page=$p" --jq '.artifacts[]|[.id,.name]|@tsv'; done | while read id n; do s=$(echo $n | sed -E 's/^part-([a-z0-9]+)-.*/\1/'); [[ $s =~ ^($2)$ ]] || continue; [ -f zips/$R-$n.zip ] && continue; gh api "repos/NDCHVISION/NDCH-DREAMFORGE-ENGINE/actions/artifacts/$id/zip" > zips/$R-$n.zip 2>/dev/null && unzip -oq zips/$R-$n.zip -d parts || rm -f zips/$R-$n.zip; done; ls parts | sed -E 's/part_([a-z0-9]+)_.*/\1/' | sort | uniq -c | tr '\n' ' '

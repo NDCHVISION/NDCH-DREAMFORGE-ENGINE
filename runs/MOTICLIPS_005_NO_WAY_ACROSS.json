@@ -1,0 +1,54 @@
+{
+  "slug": "MOTICLIPS_005_NO_WAY_ACROSS",
+  "goal": "Finish and release MOTICLIPS 005 NO WAY ACROSS: reel Sat Jan 16 2027 11:00 AM CT, carousel Tue Jan 26 7:00 AM CT",
+  "phase": "plan",
+  "updated": "2026-12-30T03:57:20.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Five slides, cover, voice, sound, hammer shot in code, carousel and kits 034 and 035 are made",
+      "proof": "art/no-other-side/, assets/artifacts/005_NO_OTHER_SIDE_*, assets/covers/MOTICLIPS_005_NO_OTHER_SIDE_cover_vertical.jpg, posts/artifacts/"
+    },
+    {
+      "fact": "All wording passed ChatGPT Astra 6.3",
+      "proof": "chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b, 2026-12-28"
+    },
+    {
+      "fact": "Gemini story check before any clip, Dec 28: planned story 4.5/10, nothing goes wrong. Rebuilt with THE DROP: No way across. / So you make one. / Then the wind comes. / The board breaks. The rope holds. / You nail down another board. / You built every step you took. (Astra 6.3, 9.8)",
+      "proof": "gemini.google.com/app/dd06fe2e97eb21cf, /2cb077b56981b8e2, /6d519c1abb90df47; Astra chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b"
+    },
+    {
+      "fact": "v2 (17.27 s, One board breaks. The bridge doesn't.) meets the render spec",
+      "proof": "reviews/MOTICLIPS_005/video-rounds.md"
+    },
+    {
+      "fact": "Carousel, cover and kits match the rebuilt story",
+      "proof": "assets/artifacts/, assets/covers/, posts/artifacts/"
+    },
+    {
+      "fact": "v6 is the final cut: cold Gemini review 8.0 SHIP, 003 v7 gets about 6.5 to 7.5 on the same prompt",
+      "proof": "gemini.google.com/app/b0c457fa198b9f48; art/no-other-side/reel/No_Way_Across_NDCH_Moticlips_005_9x16_v6.mp4"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Slide 01 V1 to V3",
+      "why": "arm grew from the trouser leg, then his legs read as a second person"
+    },
+    {
+      "idea": "Cover V1",
+      "why": "his shadow fell toward the camera, against the sun"
+    },
+    {
+      "idea": "A white end card",
+      "why": "a flash in 004's first round"
+    }
+  ],
+  "next": [
+    "Owner's OK on the reel, then schedule YouTube, Instagram, Facebook and X, and TikTok once its 10-day window opens. Nothing is scheduled yet."
+  ],
+  "unverified": [
+    "Final edit and Gemini video review: not started, waits on the clips"
+  ],
+  "actions": []
+}

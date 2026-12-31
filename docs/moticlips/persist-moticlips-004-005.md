@@ -1,4 +1,4 @@
-# Job: MOTICLIPS 004 HUNGER WAITS and 005 NO OTHER SIDE
+# Job: MOTICLIPS 004 HUNGER WAITS and 005 NO WAY ACROSS (was NO OTHER SIDE)
 
 ## Request (Dec 26, 2026, 10:12 PM CT, word for word)
 "/persist I believe we finished this one , added a few tools start incorporated blender   see where we are in the overall preocess and finish up the next 2 needed."
@@ -19,16 +19,16 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 6. [ ] Post kit in posts/artifacts (X, location tag, first comment, hashtags), all in the hub through a PR
 7. [ ] Owner approval, then scheduling (YouTube, Instagram, Facebook, X; TikTok when its window opens)
 
-## Status (Dec 28, 2026, evening)
-| Check | 004 HUNGER WAITS | 005 NO OTHER SIDE |
+## Status (Dec 29, 2026)
+| Check | 004 HUNGER WAITS | 005 NO WAY ACROSS |
 | --- | --- | --- |
-| 1 Brief + Gemini concept | done, 8.5 BUILD IT | done, 8.5 BUILD IT |
-| 2 Slides + carousel | done: six slides, 4:5 and 9:16 | done: five slides (Astra 9.27 to 9.42, held under 9.5 because the anatomy is right and more tries risk it), 4:5 and 9:16 |
-| 3 Reel | done: v2, 17.5 s, spec met | sound and hammer shot done; four clips wait on the owner's "go" |
-| 4 Gemini video review | done: 7.8, then 9.3 SHIP | open |
-| 5 Cover | done | done |
-| 6 Kit + PR | done: kits 032, 033 | kits 034, 035 drafted |
-| 7 Approval + schedule | reel sent to the owner Dec 28 | open |
+| 1 Brief + concept | done, story rebuilt Dec 28 | done, story rebuilt Dec 28 |
+| 2 Slides + carousel | done, seven slides, new story | done, seven slides, new story |
+| 3 Reel | done: v6, spec met | done: v6, spec met |
+| 4 Gemini + Astra | done: script 9.8, cold review 7.8 SHIP | done: script 9.7, cold review 8.0 SHIP |
+| 5 Cover | done | done, new line |
+| 6 Kits + PR | kits done, PR open | same |
+| 7 Approval + schedule | sent Dec 29, waits on his OK | sent Dec 29, waits on his OK |
 
 ## Log
 - Dec 27: Blender bridge (art/no-other-side/blender/bridge_blender.py): shots wide5, void1, side2, sway4; BRIDGE_ONLY=1 renders a transparent bridge with haze, 3 s a frame at 360x640.
@@ -45,5 +45,4 @@ Answers (Dec 27): finish line "Yes, start"; scheduling "Yes, schedule after my O
 - Gemini round 3 message was lost on a reload; round 2's BUILD IT with both blockers fixed stands (changed_since recorded).
 
 ## Next step
-- 004: owner's yes, then schedule YouTube, Instagram, Facebook, X (Sat Jan 9, 11:00 AM CT) and TikTok once its 10-day window opens (Dec 30).
-- 005: owner's "go" on the four prompts in art/no-other-side/ai/clips.json, then generate, edit on the cuts in art/no-other-side/BRIEF.md, gate, Gemini review, send.
+- Owner's OK on both reels, then schedule. The owner merges the PR.

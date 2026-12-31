@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { FREQ_DIR, findPost, label, loadPosts } from '../lib/post-kit.ts';
-import { checkCaptions, checkCovers, checkPost, checkSafeZone, checkVideo, renderReport, type Check } from '../lib/freq-qc.ts';
+import { checkCaptions, checkCovers, checkPost, checkSafeZone, checkVideo, mixBaseHz, renderReport, type Check } from '../lib/freq-qc.ts';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -25,7 +25,7 @@ const dir = join('freq', 'tracks', name);
 const checks: Check[] = [...checkPost(post), ...checkCovers(post)];
 // The full mix's locked base (its binaural report), for cuts too short to call the key on their own.
 const binReport = join('renders', 'freq', `FREQ_${name}_binaural.report.json`);
-const mixedBaseHz = existsSync(binReport) ? Number(/\(([\d.]+) Hz\)/.exec(JSON.parse(readFileSync(binReport, 'utf8')).key?.locked_to ?? '')?.[1]) || undefined : undefined;
+const mixedBaseHz = existsSync(binReport) ? mixBaseHz(JSON.parse(readFileSync(binReport, 'utf8'))) : undefined;
 for (const role of ['full', 'short'] as const) {
   const v = opt(`--${role}`);
   if (v) checks.push(...checkVideo(resolve(v), role, post, mixedBaseHz));

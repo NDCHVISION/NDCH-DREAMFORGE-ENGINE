@@ -240,3 +240,24 @@ test('series blurbs in posts/series.json follow the copy rules', () => {
     assert.deepEqual(lintCopy(s.facebook_blurb).errors, [], `${id} blurb`);
   }
 });
+
+test('from 034 a symbol is a five-slide carousel, never a single still (Instagram page rules)', () => {
+  const p = structuredClone(loadPosts().find((x) => x.posting === '031')!);
+  const still = (errs: string[]) => errs.some((e) => e.includes('five-slide carousel'));
+  const as = (posting: string, carousel?: string[]) => ({ ...p, posting, symbol: { ...p.symbol!, caption: p.symbol!.caption.replace('031', posting), carousel } });
+  assert.equal(still(validatePost(as('034'))), true);
+  assert.equal(still(validatePost(as('034', p.symbol!.carousel!.slice(0, 3)))), true);
+  assert.equal(still(validatePost(as('034', p.symbol!.carousel))), false);
+  assert.equal(still(validatePost(as('033'))), false);
+});
+
+test('a repost carries its Roman numeral in YouTube, TikTok and Facebook titles', () => {
+  const p = structuredClone(loadPosts().find((x) => x.edition === 'II')!);
+  assert.deepEqual(validatePost(p), []);
+  p.platforms.youtube.title = p.platforms.youtube.title!.replace(' II |', ' |');
+  p.platforms.tiktok.caption = p.platforms.tiktok.caption!.replace(' II|', '|');
+  p.platforms.facebook.title = p.platforms.facebook.title!.replace(/ II$/, '');
+  const errs = validatePost(p);
+  for (const k of ['youtube.title', 'tiktok.caption', 'facebook.title']) assert.ok(errs.some((e) => e.includes(k)), k);
+  assert.ok(validatePost({ ...p, edition: '2' }).some((e) => e.includes('Roman numeral')));
+});

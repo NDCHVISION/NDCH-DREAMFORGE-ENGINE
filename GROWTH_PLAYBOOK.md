@@ -64,15 +64,15 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 - **Explain, don't only quote.** The fastest-growing peers explain an idea; pure quote-card accounts are flat or shrinking. Any quote names its source (book and passage), because misattributed stoic quotes are the genre's most common complaint.
 
 ### One idea, one post
-- Each idea goes out once per platform, as a reel. Drop the same-day symbol photo and second versions. A symbol still can return weeks later as a carousel slide inside a later post.
+- Each idea goes out once per platform, as a reel. Drop the same-day symbol photo and second versions. The reel's five-slide carousel follows about 10 days later (`INSTAGRAM_PLAYBOOK.md`, Page rules 3 to 5).
 - Share each reel to Stories with a poll or question sticker (already in the Instagram playbook).
 - Post 3 to 5 reels a week across NVS films, FREQ and REALMS, and never leave a week empty. Buffer's 2.1M-post study found about 12% more reach per post at 3 to 5 a week than at 1 to 2. This is an internal target only: never promise a schedule in public copy.
 
 ### Profile
 - **Instagram Name field:** brand plus searchable words, e.g. `NDCH · Stoic Films & Affirmations` (64 characters max; the name can change only twice in 14 days).
 - **First link:** the newest film or FREQ track on ndchvision.com, not another platform.
-- **Pins:** the reel with the best average watch time, the newest FREQ, and the newest film.
-- **START HERE highlight:** three best reels and one line on what a follower gets.
+- **Pins:** on Instagram, one per lane (`INSTAGRAM_PLAYBOOK.md`, Page rule 7). Elsewhere, the reel with the best average watch time, the newest FREQ, and the newest film.
+- **Highlights:** START HERE (three best reels and one line on what a follower gets), FILMS, FREQ, REALMS.
 - **Facebook page:** change the name to "NDCH" (checked Dec 23, 2026: not done yet, the page still shows the old LLC name; Meta locks a name for 60 days). Current plan: `docs/FACEBOOK_SPRINT_2026-12-24.md`.
 - **No "LLC" anywhere public.** The Washington LLC was dissolved in Nov 2026, so NDCH currently has no registered entity. Use "NDCH" on every platform, post, cover and caption, and never "The Nkrumah Doctrine Cultural Holdings LLC", until a new entity is formed.
 
@@ -87,6 +87,9 @@ What isn't the problem: reach to strangers. 71 to 97% of views already come from
 ### Collabs
 - Each month, invite 1 or 2 small adjacent creators (philosophy explainers, ambient or affirmation music, under about 50K followers) as Collab on a reel. Emplifi's H1 2026 data: accepted collabs earned about 5x the interactions of normal posts for brands under 10K followers.
 - **Their yes first:** every invite, DM and follow.
+
+### Comments on other accounts
+- About 10 minutes a day of real comments on the accounts in `docs/COMMENT_ROUTINE.md`. No bots. The owner approves every line.
 
 ### Facebook
 - Post reels natively in Business Suite. Check that each cross-post plays as a video on the page.
@@ -137,7 +140,7 @@ Ranked by usefulness; none installed yet:
 2. **ffmpeg checks before posting:** `select='gt(scene,0.3)'` for time to first cut and `silencedetect` for dead air at the start. PySceneDetect (BSD-3) if more is needed.
 3. **Postiz** (gitroomhq/postiz-app, AGPL-3.0): open-source scheduler on the official APIs. Worth it only once posting is automated; setup is heavy (Docker, Postgres, Redis, Temporal).
 
-**Avoid** scrapers and private-API tools (instaloader, instagrapi, instagram_monitor). They break Instagram's terms and put the brand account at risk of a ban.
+**Avoid** scrapers and private-API tools (instaloader, instagrapi, instagram_monitor). They break Instagram's terms and put the brand account at risk of a ban. The same goes for engagement bots (InstaAddict, GramAddict and the like): see `docs/COMMENT_ROUTINE.md`.
 
 ## Sources (checked Nov 29 to 30, 2026)
 

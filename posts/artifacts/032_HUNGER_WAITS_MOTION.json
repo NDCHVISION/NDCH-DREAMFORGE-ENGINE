@@ -13,8 +13,8 @@
   "cover": {
     "vertical": "assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg"
   },
-  "note": "NOT SCHEDULED: waits on the owner. File: art/hunger-waits/reel/Hunger_Knows_How_to_Wait_NDCH_Moticlips_004_9x16_v2.mp4 (17.5 s; Gemini round 2: 9.3, SHIP). YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact source: Voyageurs wolf-beaver ambush study (University of Minnesota, 748 unsuccessful ambush sites) and CBC Quirks and Quarks (waits of up to 30 hours).",
-  "alt_text": "A wolf bursts out of deep snow at night; before that, a mound under a pine with only a nose showing, one ear and one amber eye under the snow, the wolf crouched to spring; then an empty torn hollow with tracks and a skid; the wolf lies back down in the drift. Lines: They see the strike. Not the hours under snow. Not frozen. Aiming. He missed. Hunger knows how to wait.",
+  "note": "NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact: wolves fail most of their hunts (nps.gov, Yellowstone; no universal number is claimed).",
+  "alt_text": "A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.",
   "location": {
     "name": "Voyageurs National Park",
     "why": "The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.",
@@ -26,26 +26,26 @@
   },
   "platforms": {
     "youtube": {
-      "title": "Hunger Knows How to Wait 🐺 #philosophy #motivation",
-      "description": "Hunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\nResearchers in Minnesota recorded wolves waiting up to 30 hours to ambush a beaver. They documented 748 failed ambushes.\n\nNDCH MOTICLIPS 004 | HUNGER WAITS\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
-      "pinned_comment": "What have you kept doing without seeing results yet? 💪"
+      "title": "Most Hunts Fail 🐺 #philosophy #motivation",
+      "description": "A wolf can lose most of his hunts and still eat.\n\nSound on. He misses more often than he eats.\n\nNDCH MOTICLIPS 004 | HUNGER WAITS\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
+      "pinned_comment": "What took you several tries to get right? 💪"
     },
     "instagram": {
-      "caption": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nHunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
-      "first_comment": "What have you kept doing without seeing results yet? 💪"
+      "caption": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nMost Hunts Fail.\n\nSound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What took you several tries to get right? 💪"
     },
     "tiktok": {
-      "caption": "Hunger Knows How to Wait. Sound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
-      "first_comment": "What have you kept doing without seeing results yet? 💪"
+      "caption": "Most Hunts Fail. Sound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What took you several tries to get right? 💪"
     },
     "facebook": {
-      "title": "HUNGER WAITS",
-      "description": "Hunger Knows How to Wait.\n\nSound on. The strike takes a second. The wait takes all night.\n\n#NDCH #Stoicism #Discipline",
-      "first_comment": "What have you kept doing without seeing results yet? 💪"
+      "title": "Most Hunts Fail",
+      "description": "Most Hunts Fail.\n\nSound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What took you several tries to get right? 💪"
     },
     "x": {
-      "text": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nThey see the strike. Not the hours under snow. He misses. The wait begins again.\n\n#Stoicism #Discipline",
-      "first_reply": "What have you kept doing without seeing results yet? 💪"
+      "text": "A wolf can lose most of his hunts and still eat.\n\nMOTICLIPS 004 | HUNGER WAITS 🐺\n\n#Stoicism #Discipline",
+      "first_reply": "What took you several tries to get right? 💪"
     }
   }
 }

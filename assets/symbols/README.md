@@ -1,6 +1,6 @@
 # NDCH symbols
 
-The symbol (preview poster) that sits beside each reel on the Instagram grid.
+The symbol (preview poster) that sits beside each reel on the Instagram grid. From 034 it is always a five-slide carousel, never a single still (`INSTAGRAM_PLAYBOOK.md`, Page rules).
 `<posting>_<TITLE>_symbol.png` is the one in use; `_alt` is an earlier version kept for the record.
 How they are made: `docs/symbols/SYMBOL_PROMPT.md`. New symbols are 1:1 square (Dec 2026 rule); older ones are kept at their original size.
 
