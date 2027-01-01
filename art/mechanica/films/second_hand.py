@@ -169,10 +169,11 @@ def build(K):
     def outer(b,k,x0,ang,hc,down,pole,fw=1.,yk='her',wr=.02,lift=.029):
         """the heel of the hand and four closed fingers along the outside of the wall"""
         a=radians(ang); n=np.array([cos(a),sin(a),0]); tg=np.array([-sin(a),cos(a),0])*fw; fg=nrm(tg-n*wr+np.array([0,0,-down])); R=float(Rz(hc)); hand=b.handrot(k,nrm(-n+np.array([0,0,-.06])),fg); F=sdf(x0); best=(9,None)
-        for lf_ in np.arange(lift-.004,lift+.026,.003):
-            w=np.array([x0,0,ZW+hc])+n*(R+lf_)-fg*.076; bs=spread0(b,k,((-8,-2,0),)*4); b.arm(k,w,pole,hand); b.grasp(k,F,pad=.0008,mx=(66,56,30),thumb=False,start=-26.); D_=[F(b.pt(f'finger{q}-3.{k}',b.h[BI[f'finger{q}-3.{k}']]*(1-z)+(b.h[BI[f'finger{q}-3.{k}']]*1.92-b.h[BI[f'finger{q}-2.{k}']]*.92)*z))-b._fr()*(.86 if q==5 else 1) for q in(2,3,4,5) for z in(0,.5,.9)]; e_=sum(max(0,-x-.001)*3+max(0,x-.003) for x in D_)
-            if e_<best[0]: best=(e_,lf_,b.snap(),w)
-        b.load(best[2]); w=best[3]; adduct(b,k,F); print('grip error mm',round(best[0]*1000,1),'lift',round(best[1],3)); T=[b.tip(k,j) for j in(2,3,4,5)]; bt=(9e9,None); S_=b.snap()
+        for wr_,lf_ in [(x,y) for x in((.02,.14,.26,.38,.50) if yk=='her' else (wr,)) for y in np.arange(lift-.004,lift+.026,.003)]:
+            fg=nrm(tg-n*wr_+np.array([0,0,-down])); hand=b.handrot(k,nrm(-n-tg*wr_*.9+np.array([0,0,-.06])),fg)
+            w=np.array([x0,0,ZW+hc])+n*(R+lf_)-fg*.076; bs=spread0(b,k,((-8,-2,0),)*4); b.arm(k,w,pole,hand); b.grasp(k,F,pad=.0008,mx=(66,56,30),thumb=False,start=-26.); D_=[F(b.pt(f'finger{q}-3.{k}',b.h[BI[f'finger{q}-3.{k}']]*(1-z)+(b.h[BI[f'finger{q}-3.{k}']]*1.92-b.h[BI[f'finger{q}-2.{k}']]*.92)*z))-b._fr()*(.86 if q==5 else 1) for q in(2,3,4,5) for z in(0,.5,.9)]; KN=[F(b.j(f'finger{q}-{u}.{k}'))-b._fr()*1.25 for q in(2,3,4,5) for u in(1,2)]; e_=sum(max(0,-x-.001)*3+max(0,x-.003) for x in D_)+(sum(max(0,-x)*3+max(0,x-.004)*.8 for x in KN) if yk=='her' else 0)
+            if e_<best[0]: best=(e_,(wr_,lf_),b.snap(),w)
+        b.load(best[2]); w=best[3]; adduct(b,k,F); print('grip error mm',round(best[0]*1000,1),'lean, lift',best[1]); T=[b.tip(k,j) for j in(2,3,4,5)]; bt=(9e9,None); S_=b.snap()
         for x in range(-50,71,10):
             for y in range(-70,71,10):
                 for z in(-6,8,22,36):
@@ -206,10 +207,14 @@ def build(K):
                     b.set(**{q:R0@eul(x*c_,y*c_,z*c_) for (q,R0),c_ in zip(hs,(.5,.5,.6))}); b.fk(); h=b.G[BI['head']]@np.array([0,-.02,.09])+b.j('head'); d=min(np.linalg.norm(h-q-np.array([0,0,.09 if i==0 else 0])) for i,q in enumerate(O)); v=d-.0022*(abs(x)+abs(y)+abs(z))/3
                     if v>best[0]: best=(v,(x,y,z),d)
         x,y,z=best[1]; b.set(**{q:R0@eul(x*c_,y*c_,z*c_) for (q,R0),c_ in zip(hs,(.5,.5,.6))}); b.fk(); print('head clear by m',round(best[2],3),best[1])
-    def onwrist(b,k,o,ok,pole,yk='her',at=.30):
-        """his other hand, laid over the pupil's wrist and holding it down"""
-        A,E=o.j('wrist.'+ok).copy(),o.j('lowerarm01.'+ok).copy(); ax=nrm(E-A); m=A+(E-A)*at; up=nrm(np.array([0,0,1.])-ax*ax[2]); sd=nrm(np.cross(ax,up)); sd=sd if sd[0]*(1 if k=='L' else -1)>0 else -sd; f_=nrm(sd*.93-up*.20); pn_=nrm(-up*.96-sd*.16); hand=b.handrot(k,pn_,f_); w=m+up*.049-f_*.074; cap=lambda p:(lambda t:np.linalg.norm(p-(A+(E-A)*t))-.029)(float(np.clip((np.array(p)-A)@(E-A)/((E-A)@(E-A)),0,1)))
-        spread0(b,k,((10,10,5),(10,10,5),(11,11,5),(12,12,6)),gap=1.22); b.arm(k,w,pole,hand); b.grasp(k,cap,pad=.001,mx=(74,78,50),thumb=False); b.curl_thumb(k,6,-44,10); b.fk(); print('onwrist',k,'reach left mm',round(1000*np.linalg.norm(b.j('wrist.'+k)-w),1)); return dict(k=k,w=w,hand=b.G[BI['wrist.'+k]].copy(),n=np.array([cos(radians(AO)),sin(radians(AO)),0]),yk=yk,pole=pole)
+    def onwrist(b,k,o,ok,pole,yk='her',at=.62,cr=.30):
+        """his other hand, laid along the back of the pupil's forearm with the fingers toward the pupil's hand, so it reads as a hand from any side"""
+        A,E=o.j('wrist.'+ok).copy(),o.j('lowerarm01.'+ok).copy(); ax=nrm(E-A); up=nrm(np.array([0,-.25,1.])-ax*(ax@np.array([0,-.25,1.]))); sd=nrm(np.cross(ax,up)); sd=sd if sd[0]*(1 if k=='L' else -1)>0 else -sd
+        m=A+(E-A)*at; f_=nrm(-ax+sd*cr-up*.06); pn_=nrm(-up); hand=b.handrot(k,pn_,f_); cap=lambda p:(lambda t:np.linalg.norm(p-(A+(E-A)*t))-.029)(float(np.clip((np.array(p)-A)@(E-A)/((E-A)@(E-A)),0,1))); best=(9,None)
+        for lf in np.arange(.040,.062,.003):
+            w=m+up*lf-sd*cr*.07; spread0(b,k,((8,10,5),(8,10,5),(9,11,5),(10,12,6)),gap=1.12); b.arm(k,w,pole,hand); b.grasp(k,cap,pad=.001,mx=(40,44,30),thumb=False,start=-14.); D_=[cap(b.tip(k,q))-b._fr() for q in(2,3,4,5)]; e_=sum(max(0,-x-.001)*3+max(0,x-.002) for x in D_)
+            if e_<best[0]: best=(e_,b.snap(),w,[round(x*1000,1) for x in D_])
+        b.load(best[1]); w=best[2]; b.curl_thumb(k,14,-30,16); b.fk(); print('onwrist',k,'tips off arm mm',best[3],'reach left mm',round(1000*np.linalg.norm(b.j('wrist.'+k)-w),1)); return dict(k=k,w=w,hand=b.G[BI['wrist.'+k]].copy(),n=np.array([cos(radians(AO)),sin(radians(AO)),0]),yk=yk,pole=pole)
     hidehead=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast')
     # her
     fL={'R':(np.array([-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([.405,.44,None]),eul(0,0,6))}      # one boot over the wheel, the other planted outside it
