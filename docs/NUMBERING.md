@@ -91,6 +91,9 @@ edge on its cover, so viewers see at a glance that it is new. It goes on the sam
   and would cut the corner off. The letter itself is `velvet_R.png`.
 - **Instagram always takes `_R_grid`** (owner, Dec 31, 2026, after seeing the corner R cut off on the profile grid with
   023 AXIOM). Never upload the plain `_R` file there, and hand him only the `_R_grid` file for Instagram.
+- **Below the reel icon** (owner, Dec 31, 2026): Instagram lays its white reel icon over the top right of the grid crop, and it
+  hid the first `_R_grid` letter on 023 AXIOM. So the `_R_grid` letter sits lower: centre y 500 on 1080x1920, at the right
+  edge. If that lands on a title or the logo, go lower still (REALMS 002 II uses 780). Check it with the icon drawn on.
 - **New cover:** add a line to `assets/covers/re-release/all.py` (cover, and the grid version's centre x, centre y, height) and run it.
 - **Only the new cut gets it.** The original post keeps its original cover.
 - It is drawn as an object on the cover, never as an R in a circle (that reads as a trademark sign).

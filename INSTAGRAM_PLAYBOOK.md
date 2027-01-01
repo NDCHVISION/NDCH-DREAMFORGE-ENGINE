@@ -15,7 +15,7 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 
 - Every numbered reel from 034 gets a five-slide companion carousel, not a single still (Page rules 3 and 4): the same number, the same landmark location, and a short caption (`NNN | TITLE`, two lines, `#NDCH` plus up to 2 tags). The post kit enforces this format.
 - Covers are framed cards on deep black velvet with a faint gold sheen (all series, since Dec 1, 2026; earlier covers used blue for NVS, red for AXIOM, gold for FREQ).
-- Re-release covers: always the `_R_grid` file from `assets/covers/re-release/` (owner, Dec 31, 2026). The profile grid cuts the corner R off the plain `_R` file. Details: `docs/NUMBERING.md`, The velvet R.
+- Re-release covers: always the `_R_grid` file from `assets/covers/re-release/` (owner, Dec 31, 2026). The profile grid cuts the corner R off the plain `_R` file. Since Dec 31 the `_R_grid` letter also clears Instagram's reel icon. Details: `docs/NUMBERING.md`, The velvet R.
 - The location tag is always the reel's landmark.
 - Keep the "AI content" label on.
 
