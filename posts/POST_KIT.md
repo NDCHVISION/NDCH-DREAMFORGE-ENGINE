@@ -27,7 +27,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
 - [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
 - [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
-- [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
 - [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 013 · ASCENT SECOND VERSION (draft): needs X copy and a date
@@ -124,6 +123,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Facebook | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Sun, Jan 3, 11:00 AM CT | X | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
@@ -6077,9 +6077,9 @@ Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: 
 
 ## ARTIFACT 010 · THE RECALL S2 MOTION
 
-Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT
+Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT · X: Sun, Jan 3, 11:00 AM CT
 
-Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v7.mp4 (60.27 s, 9:16, H.264 12 Mbps, 1080p). Too big to commit (93 MB): sent to the owner in chat Dec 31, 2026. NOT scheduled: v6 scored 6.8 with Gemini on Dec 31; v7 answers those notes and waits on Gemini and the owner's approval. Cover: assets/covers/RECALL_S2_cover_vertical.jpg (ChatGPT 9.5, official emblem set in code). The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v9.mp4 (60.27 s, 9:16, H.264 13 Mbps, 1080p). Too big to commit (100 MB): sent to the owner in chat Dec 31, 2026. NOT scheduled: v6 scored 6.8 with Gemini on Dec 31; v9 rebuilds the climb and both falls in code and waits on the owner's approval. Cover: assets/covers/RECALL_S2_cover_vertical.jpg (ChatGPT 9.5, official emblem set in code). The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
 
 Covers: `assets/covers/RECALL_S2_cover_vertical.jpg`
 
@@ -6170,6 +6170,20 @@ He climbed the tallest tree to keep every answer to himself. A child had the one
 ```
 
 **First comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He climbed the tallest tree to keep every answer to himself. A child had the one he was missing. #NDCH #Anansi #Stoicism
+```
+
+**First reply**
 
 ```text
 What are you still holding alone? 💪

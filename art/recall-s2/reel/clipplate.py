@@ -1,6 +1,7 @@
 """Generated motion on the S2 plates: the take is laid over the full-resolution plate only where it moves.
 CLIPS[slide index] = (file, clock, sky) : clock(seconds into slide, slide length) -> take frame (float)."""
 import cv2, numpy as np
+import tree
 PW, PH = 1242, 2208
 def lin(pts):
     xs, ys = zip(*pts); return lambda s, d: float(np.interp(s, xs, ys))
@@ -12,8 +13,8 @@ def drop(s): return float(np.interp(s, *zip(*DROP)))
 def words(s, d): return min(80.0, 80.0 * s / d)
 # FALL: only frames 6..17 of the take are sound (the pot comes loose after that). Down, back up, down again: the line itself.
 CLIPS = {
- 3: ('recall_s2_04_take1.mp4', lambda s, d: 24 + 56 * s / d, None),
- 4: ('recall_s2_05_take1.mp4', lin(FALL), None),
+ 3: ('recall_s2_04_take1.mp4', None, None),           # IV is no longer a take: see tree.py
+ 4: ('recall_s2_05_take1.mp4', None, None),           # nor is V: see tree.py
  6: ('recall_s2_07_take1.mp4', words, None),
  7: ('recall_s2_08_take2.mp4', words, 'rim'),
  8: ('recall_s2_09_take1.mp4', lin([(0, 0), (1.2, 17), (6.6, 44)]), None)}
@@ -28,7 +29,7 @@ def _load(i):
         if i == 7:                                 # SUMMIT: frames 26..38 grow a stray flame on the rim; bridge them from the clean ends
             g = {}; two = [fr[25], fr[39]]
             for k in range(26, 39): fr[k] = np.clip(_inter(two, (k - 25) / 14, g), 0, 255).astype(np.uint8)
-        plate = cv2.imread(f'plates/plate{i + 1:02d}.png').astype(np.float32)
+        plate = cv2.imread('plates/plate04_pot.png' if i == 3 else f'plates/plate{i + 1:02d}.png').astype(np.float32)   # IV: the pot is tied in front of him
         f0 = fr[0].astype(np.float32)
         tone = cv2.GaussianBlur(cv2.resize(plate, (480, 832), interpolation=cv2.INTER_AREA) - f0, (0, 0), 25)
         _c[i] = (fr, plate, f0, tone, {})
@@ -45,6 +46,7 @@ def _inter(fr, x, flows):
     B = cv2.remap(fr[b], X - r[..., 0] * (1 - w), Y - r[..., 1] * (1 - w), cv2.INTER_CUBIC, borderMode=1)
     return A.astype(np.float32) * (1 - w) + B.astype(np.float32) * w
 def plate_at(i, s, d):
+    if i in (3, 4): return tree.scene(s + (tree.V0 if i == 4 else 0))      # IV and V are one scene in code
     fr, plate, f0, tone, flows = _load(i)
     x = min(max(CLIPS[i][1](max(s, 0), d), 0), len(fr) - 1)
     u = _inter(fr, x, flows)
