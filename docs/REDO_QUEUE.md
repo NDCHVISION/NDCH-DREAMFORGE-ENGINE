@@ -9,7 +9,7 @@ Owner, Dec 29, 2026: every older reel is redone in the newer editing style befor
 | Reel | Views | Average watch | State |
 | --- | --- | --- | --- |
 | 024 FRAMES | 198 Meta | 1 s | Now 024 II, cut 11, built Dec 30; beats cut 10 in both orders (Gemini Neon and Astra); booked YouTube, X and Instagram Jan 14, Facebook Jan 23; TikTok not booked |
-| Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | Original found and read, Dec 30. Plan at Gemini 8.8 (`reviews/FORGED_IN_THE_DARK/`); waiting on the owner's yes to the prompts |
+| Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | Original found and read, Dec 30. Stills and moving board done, Dec 31: Astra 8.6, Gemini 7.0 on board 2 (`reviews/FORGED_IN_THE_DARK/`); waiting on the owner's yes to four clips |
 | 023 AXIOM | 2,682 TikTok, 12 new followers; 245 Meta | 2 to 3 s | Second version live Dec 29. Read it Jan 5 before touching it again |
 | 028 RUN | 211 Meta | 9 s | |
 | 027 BEARING | 121 Meta | 10 s | |
