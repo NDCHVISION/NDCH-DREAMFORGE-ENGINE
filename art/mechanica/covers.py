@@ -121,6 +121,9 @@ shots(clearance=[dict(f=752,dolly=.80,roll=.16,tr=-.035,tu=-.035)],
  overburden_b=[dict(f=11,dolly=.78,roll=-.14,tu=-.05),dict(f=14,dolly=.62,roll=.10,tu=.02)],
  backstop_b=[dict(f=36,dolly=.80,roll=-.10,tu=-.10),dict(f=42,dolly=.62,roll=.10,tu=-.06)],
  second_hand_b=[dict(f=224,dolly=.86,roll=-.12,tu=-.09),dict(f=238,dolly=.78,roll=-.12,tu=-.08)],
+ night_press_bb=[dict(f=625,dolly=.70,roll=.12,up=.52,tr=-.02,tu=-.155)],
+ backstop_bb=[dict(f=47,dolly=.66,roll=-.14,tr=-.045,tu=-.05)],
+ second_hand_bb=[dict(f=253,dolly=.70,roll=-.15,tr=.05,tu=-.085)],
  negative_b=[dict(f=7,dolly=.72,roll=-.12,tr=.0,tu=-.015),dict(f=8,dolly=.72,roll=-.12,tr=.0,tu=-.015)],
  second_hand_grab=[dict(f=14,dolly=.78,roll=-.16,tu=-.07),dict(f=70,dolly=.62,roll=.14,tu=-.07)],
  backstop=[dict(f=730,dolly=.62,roll=-.22,tr=-.12,tu=-.04),dict(f=612,dolly=.80,roll=-.18,tr=-.03,tu=-.03),dict(f=616,dolly=.70,roll=.16,tr=-.04,tu=-.05)],
@@ -130,7 +133,7 @@ if __name__=='__main__':
     if sys.argv[1]=='title': title(*sys.argv[2:5],*[int(q) for q in sys.argv[5:6]],right='right' in sys.argv); sys.exit()
     film,HH,spp,out=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
     sys.path[:0]=[HERE,HERE+'/films']; os.environ['NOCAP']='1'; import importlib,kit as K,bpy,cv2
-    F=importlib.import_module(film.replace('_grab','').replace('_b','')); K.cycles(**getattr(F,'CYC',{})); F.build(K); import comp
+    F=importlib.import_module(film.replace('_grab','').replace('_bb','').replace('_b','')); K.cycles(**getattr(F,'CYC',{})); F.build(K); import comp
     r=K.S.render; r.resolution_x,r.resolution_y,r.resolution_percentage=HH*9//16,HH,100; K.S.cycles.samples=spp; comp.W,comp.H=HH*9//16,HH; os.makedirs('ren_cov',exist_ok=True)
     many=sys.argv[6].split(',') if len(sys.argv)>6 else ['0']      # "0,1,2": several from one build, out.png becomes out_0.png and so on (only for shots that don't change their own lights)
     for q in many:
