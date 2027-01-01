@@ -26,7 +26,7 @@ def note(inst,name,pat='',n=0,d=None,att=0.,rel=.3,bend=0.):
     """the nearest recorded note, moved by as little as possible"""
     t=midi(name) if isinstance(name,str) else name; c=[]
     for q in files(inst):
-        b=os.path.basename(q); m=re.search(r'_([A-G]#?-?\d)(?=[_.])',b)
+        b=os.path.basename(q); m=re.search(r'(?:^|_)([A-G]#?-?\d)(?=[_.])',b)
         if m and re.search(pat,b): c.append((abs(midi(m[1])-t),b,q,midi(m[1])))
     c.sort(); best=[z for z in c if z[0]==c[0][0]]; _,_,q,m=best[n%len(best)]; x=shift(load(q),t-m+bend).copy()
     if d: x=x[:int(d*M.SR)]

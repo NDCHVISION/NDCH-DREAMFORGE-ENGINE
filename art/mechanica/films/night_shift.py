@@ -224,35 +224,37 @@ def pose(K,f):
             L=np.array([IX+7.0,10.5+e*1.0,3.9]); T=(b_.j('spine02')+b_.j('spine03'))/2+np.array([-.055,.13,.150]); q=.72; G0=np.array([IX+7.0,10.5,3.9]); gp=G0+(T-G0)*q+[0,e,0]; SWP.location=tuple(L); SWP.data.energy=14500*(1-.6*cl(e/9.)); d=Vector(tuple(T-G0)); GOB.location=tuple(gp); GOB.rotation_euler=(0,0,atan2(d.y,d.x)-pi/2)
     WO.pose(); import dress as D; from figure import BI; BUN.hide_render=s=='bus'; BUN.data.vertices.foreach_set('co',D.s_carry(b_,BI['head'],BUNV).astype('f4').ravel()); BUN.data.update()
 def score(M):
-    """The lamp is the lowest reed of a harmonica, cut off in the first half second. Her ladder is cowbells held in the hand, her tools are a hi-hat foot, the bus is palms on a low conga, faster as it pulls away and slower as it stops. When the lamp comes back on it is that same reed, and then the harmonica has the rest of the tune for the ride home."""
+    """The lamp is the lowest reed of a harmonica: it dies in the first half second and comes back when she has fixed it, and that is all the harmonica ever plays. Every lamp she has mended is one string plucked on a dan tranh, unevenly, the way lights come into view. The bus is a player's breath in a didgeridoo, idling. Her ladder is boots and iron, no two steps the same. Nobody is told to feel anything."""
     import real as R
     q=np.random.default_rng(12); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); HM='Harmonica-Hohner-Special20-F'; CO='Conga'
-    hm=lambda f,n_,d,g,kind='_Normal_',pan=0.,w=.35,hi=None:P((lambda x:M.bp(x,90,hi or 4200))(R.play(HM,n_,'_HandVib_' if d>.9 else '_Soft_|_Vib_|_Normal_',d=d*1.10,att=.07,rel=.24,scoop=62,drift=7,swell=.55,breath=.035,seed=int(f))),f+q.uniform(-1.6,1.6),g,pan,w)
+    hm=lambda f,n_,d,g,kind='_Normal_',pan=0.,w=.35,hi=None:P((lambda x:M.bp(x,90,hi or 4200))(R.play(HM,n_,'_Normal_' if d>.9 else '_Soft_|_Vib_|_Normal_',d=d*1.10,att=.07,rel=.24,scoop=18,drift=4,swell=.25,breath=.02,seed=int(f))),f+q.uniform(-1.6,1.6),g,pan,w)
     hm(0,'F3',.45,.60,pan=.2,hi=1500); P(R.hit('Hi-Hat Cymbal','HitC_v3',-2,0,.10,900,8000,.06),4,.35,.2,.4); P(R.hit('Hi-Hat Cymbal','HitC_v2',2,1,.08,900,8000,.05),9,.28,.2,.4); P(R.hit('Cowbells','Cowbell2_Muted_v2',-3,0,.25),OUT_,.50,.2,.45)
     for k in range(3): P(R.hit(CO,'Tumba_HitFM_v3',-6,k%2,.3,None,900),max(0,-4+10*k),.50*(1-.15*k),-.15,.3)      # her boots
     last=-1
     for f in range(104,220):
         n=int(hf(f)/.29)
-        if n!=last: last=n; P(R.hit('Cowbells','Cowbell1_Muted_v2',-9+2*(n%2),0,.16,None,2600,.1),f,.44,.1*(-1)**n,.35); P(R.hit(CO,'Tumba_HitFM_v2',-3,n%2,.15,None,800),f+.6,.34,0,.3)
+        if n!=last:
+            last=n; w=q.uniform(.75,1.25); P(R.hit('Brake Drum','Drum1_YarnM',-9+q.uniform(-2.5,2.5),n,.42,120,1500,.3),f+q.uniform(-.8,.8),.34*w,.1*(-1)**n,.35); P(R.hit('Cajon','hit1_mp|hit2_mp',-9+q.uniform(-2,2),n,.22,None,850,.15),f+q.uniform(-.3,.6),.52*w,.05*(-1)**n,.25); P(R.hit('Cabasa','Hit',-7+4*q.random(),n,.10,700,4200,.07),f+2+3*q.random(),.13*w,-.1,.2)
+            if n%3==1: P(R.hit('Guiro','Slow',-15+q.uniform(-2,2),n%2,.35,160,1300,.2),f+1,.16,.15,.3)
     for f in(111,137,149,176,191,214,238,262): P(R.hit('Cabasa','Hit',-8+4*q.random(),int(f)%3,.22,500,3400,.15),f,.12,q.uniform(-.3,.2),.25)      # her coat
     for f in(227,230,233,271,275,279,283,287): P(R.hit('Hi-Hat Cymbal','HitC_v1',7,int(f)%2,.04,2500,None,.03),f,.24,.1,.35)      # threads of the bulb
     P(R.hit(CO,'Conga_HitFM_v1',-5,0,.2,None,1100),248,.45,-.1,.3); P(R.hit('Cowbells','Cowbell2_Muted_v2',4,0,.12),268,.26,.2,.35)
     M.hush(288,FIX-.5,.25)
     # on
-    P(R.hit('Hi-Hat Cymbal','HitC_v2',0,0,.08,900,None,.05),FIX,.45,.1,.4); hm(FIX+1,'F3',1.9,.55,hi=1700); hm(FIX+14,'C4',1.5,.42); hm(FIX+28,'F4',1.9,.44,'_Vib_')
-    # the tune: every lamp she ever fixed
-    for f,n_,d,g in((356,'A4',.55,.44),(372,'C5',.55,.46),(388,'A4',.50,.42),(403,'F4',1.0,.44),(436,'G4',.50,.42),(451,'A4',.50,.44),(466,'C4',1.3,.46)): hm(f,n_,d,g,'_Vib_' if d>.9 else '_Normal_',0,.65)
-    for i in range(22): P(R.hit('Cowbells','Cowbell2_Normal_v2',(0,3,7,10,12)[i%5]+2,0,.14,700,5000,.11),350+6.2*i,.10,q.uniform(-.8,.8),.6)      # one for each lamp
+    P(R.hit('Hi-Hat Cymbal','HitC_v2',0,0,.08,900,None,.05),FIX,.45,.1,.4); hm(FIX+1,'F3',2.6,.62,hi=1500)
+    # one string for every lamp behind her, as it comes into view
+    DT='Dan Tranh'; pl=lambda f,n_,g,pan=0,w=.6,lv='vib_mf':P(R.note(DT,n_,lv,d=4.,rel=1.8),f,g,pan,w)
+    for f,n_,g in((318,'F2',.40),(338,'C3',.34),(352,'F3',.40),(361,'A3',.34),(373,'C4',.40),(379,'G3',.28),(392,'A3',.36),(401,'F4',.40),(408,'C4',.28),(419,'D4',.36),(431,'C4',.32),(436,'A3',.26),(447,'G3',.34),(460,'A3',.38),(466,'C4',.26),(479,'F3',.40),(480.5,'F2',.34),(494,'C3',.26)): pl(f+q.uniform(-.8,.8),n_,g,q.uniform(-.6,.6))
     # the bus
-    f=500.; i=0
-    while f<899:
-        sp=float(np.interp(f,[500,540,790,STOPF,900],[4.2,2.15,2.15,5.2,5.2])); g=float(np.interp(f,[500,530,612,622,790,STOPF,900],[.05,.19,.21,.22,.20,.13,.12]))
-        P(R.hit(CO,('Tumba_HitFM_v2','Tumba_HitN_v1','Conga_HitFM_v1')[(0,1,0,2)[i%4]],-7+(i%4==3)*2,i,.16,None,900,.1),f,g*(1.,.62,.8,.55)[i%4],(-.1,.12)[i%2],.25); f+=sp; i+=1
+    sr=M.SR; ff=M.t*30; x=R.load([p for p in R.files('Didgeridoo') if 'Sus' in p][1]); x=x[int(.6*sr):]; L=len(x); fa=int(.5*sr); x=x.copy(); x[:fa]=x[:fa]*np.linspace(0,1,fa)+x[-fa:]*np.linspace(1,0,fa); x=x[:-fa]
+    sp=np.interp(ff,[0,498,540,612,790,STOPF,900],[-9,-9,-4.5,-4,-4.5,-10,-10.3])+.35*np.sin(ff*.11)+.2*np.sin(ff*.37+1); y=np.interp(np.cumsum(2**(sp/12))%(len(x)-2),np.arange(len(x)),x); g=np.interp(ff,[0,496,535,612,622,790,STOPF,900],[0,0,.32,.38,.42,.40,.24,.20]); M.extra0=(M.bp(y,45,900)*g)[:,None]
+    
     for f in(552,690,741): P(R.hit(CO,'Tumba_HitN_v3',-12,int(f)%2,.35,None,500),f,.45,0,.3); P(R.hit('Shaker, Large','',-8,0,.15,300,3000,.1),f+2,.20,.3,.3)      # the road
-    for f,n_,d,g in((628,'F4',.55,.34),(645,'A4',.50,.34),(660,'C5',1.0,.36),(696,'A4',.50,.33),(711,'G4',.50,.33),(726,'F4',1.4,.36)): hm(f,n_,d,g,'_Vib_' if d>.9 else '_Normal_',-.1,.65,3200)
+    for f,n_,g in((640,'F2',.34),(652,'C3',.28),(668,'A3',.30),(704,'G3',.28),(719,'F3',.30),(752,'C3',.26)): pl(f+q.uniform(-1,1),n_,g,q.uniform(-.3,.3),.45)
     u=M.tt(1.5); P(M.bp(q.normal(size=len(u)),350,1500)*np.sin(np.pi*np.clip(u/1.5,0,1))**1.5,827,.16,.05,.2)      # she breathes out
-    P(R.hit('Hi-Hat Cymbal','HitO',-9,0,.9,1500,None,.7),STOPF-2,.32,.3,.35)      # the doors
-    for f,n_,d,g in((786,'A4',.5,.32),(802,'G4',.5,.32),(818,'C4',.9,.34),(856,'F4',1.3,.36)): hm(f,n_,d,g,'_Vib_' if d>.8 else '_Normal_',0,.65)
-    M.extra=M.nz(170,620)*(.010*np.interp(M.F_,[0,300,420,508,620,900],[1,1,1.6,1.1,.3,.3]))[:,None]
+    P(R.hit('Hi-Hat Cymbal','HitO',-14,0,.7,900,5000,.6),STOPF-2,.14,.3,.35)      # the doors
+    hm(STOPF+6,'F3',1.5,.34,hi=1300)      # the lamp finds her: the same reed
+    for f,n_,g in((792,'A3',.28),(806,'C4',.30),(STOPF+8,'F3',.36),(STOPF+9.5,'F2',.34),(STOPF+20,'A3',.30),(STOPF+33,'C4',.30)): pl(f,n_,g,q.uniform(-.3,.3),.55)
+    M.extra=M.extra0+M.nz(170,620)*(.010*np.interp(M.F_,[0,300,420,508,620,900],[1,1,1.6,1.1,.3,.3]))[:,None]
 NT=lambda s:41.2*2**(s/12)
 ROOM=(3.0,.70)
