@@ -1,11 +1,11 @@
 """Hook Reels for NDCH LEDGER carousels: hook push-in, three hard-cut text beats, end card, back to frame one (loop).
 
 Usage: python3 hook_reels.py ANTON.ttf OUT_DIR SLIDES_DIR [SLIDES_DIR ...]   (makes every entry in reel_beats.json it finds a hook slide for)
-Beats live in reel_beats.json; *stars* mark the gold words, | breaks a line. Run new beats through ChatGPT Astra before rendering.
+Beats live in reel_beats.json; *stars* mark the gold words, | breaks a line, LABEL# adds a small label on top. Run new beats through ChatGPT Astra before rendering.
 The slide's "SWIPE" cue is removed (nobody can swipe a Reel) and text stays clear of Instagram's right-hand buttons.
 Video only, silent AAC track: add the sound in the Instagram app before posting.
 Beats replaced one long card on Dec 31, 2026 after Gemini scored that version 5.5 to 8.
-Every beat holds 2 s or more, and the end card 2.4 s: Gemini called 1.5 s beats too fast. Each beat has to pay off the title.
+Every beat holds 2.4 s or more (words / 3.5 + 1 s), and the end card 2.4 s: Gemini called 1.5 s beats, then 2 s beats, too fast. Each beat has to pay off the title.
 """
 import glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -32,7 +32,7 @@ def hook_frame(path):
     keep &= tag | ((abs(yy - ly) < 4) | (yy > ly + 55))[:, None]
     g = np.asarray(Image.fromarray((keep * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.8))).astype(float) / 255
     edge = np.clip(np.arange(n) / 90, 0, 1) * np.clip(np.arange(n)[::-1] / 30, 0, 1)
-    z *= (1 - .6 * m * (1 - g) * edge[:, None])[..., None]
+    z *= (1 - .85 * m * (1 - g) * edge[:, None])[..., None]
     logo = Image.open(os.path.join(HERE, 'reel_logo.png')).convert('RGB'); lw = 112
     lg = np.asarray(logo.resize((lw, round(lw * logo.height / logo.width)), Image.LANCZOS)).astype(float)
     al = np.clip((lg.max(2) - 14) / 40, 0, 1)[..., None]; y0, x0 = ly - lg.shape[0] // 2, CX - lw // 2
@@ -48,13 +48,17 @@ def hook_frame(path):
     return im
 
 def beat_frame(text, ttf):
-    """| breaks a line, *stars* make words gold."""
+    """| breaks a line, *stars* make words gold, LABEL# in front puts a small gold label on top."""
+    label, text = text.split('#') if '#' in text else ('', text)
     L = [[(seg, i % 2 == 1) for i, seg in enumerate(l.split('*')) if seg] for l in text.split('|')]
     plain = [''.join(s for s, _ in l) for l in L]; size = 190
     while max(ImageFont.truetype(ttf, size).getlength(p) for p in plain) > SAFE: size -= 2
     f = ImageFont.truetype(ttf, size); lh = size * 1.18; y = 800 - lh * len(L) / 2
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
     d.rectangle((CX - 40, y - 46, CX + 40, y - 41), fill=GOLD)
+    if label:
+        ls = min(64, int(64 * SAFE / ImageFont.truetype(ttf, 64).getlength(label)))
+        d.text((CX, y - 80), label, font=ImageFont.truetype(ttf, ls), fill=GOLD, anchor='mb')
     for l, p in zip(L, plain):
         x = CX - f.getlength(p) / 2
         for seg, g in l:
@@ -71,8 +75,8 @@ def end_frame(ttf):
     return im
 
 def build(name, hook, beats, ttf, out):
-    shots = [(hook_frame(hook), 2.8, .07)]
-    shots += [(beat_frame(b, ttf), max(2.0, len(re.split(r'[ |]', b)) / 4 + .6), .035) for b in beats]
+    shots = [(hook_frame(hook), 3.0, .07)]
+    shots += [(beat_frame(b, ttf), max(2.4, len(re.split(r'[ |]', b.split('#')[-1])) / 3.5 + 1), .035) for b in beats]
     shots += [(end_frame(ttf), 2.4, .02), (shots[0][0], .4, 0)]
     with tempfile.TemporaryDirectory() as d:
         ins, fc = [], []

@@ -26,12 +26,22 @@ Its own series, not MOTICLIPS (owner, Dec 30, 2026). MOTICLIPS moves a finished 
 | Mar 19 | EIGHT PEDALS | 028 |
 | Mar 26 | DEAD ENDS | 027 |
 | Apr 2 | FIRST ONE | 019 |
+| Apr 9 | NIGHT SHIFT | 039 |
+| Apr 16 | CARBON | 040 |
+| Apr 23 | THE NEGATIVE | 041 |
+| Apr 30 | THE NIGHT PRESS | 042 |
+| May 7 | THE LAST ROW | 043 |
+| May 14 | BACKSTOP | 044 |
+| May 21 | OVERBURDEN | 045 |
+| May 28 | CLEARANCE | 046 |
+| Jun 4 | SECOND HAND | 047, held until it passes |
+| Jun 11 | THE FITTING | 048 |
 
 Jan 8 and Jan 15 stay empty: every channel already has a post on those Fridays (rule 4, `docs/CADENCE_AND_TREND_RULES.md`). FIRST ONE goes last because it scored lowest of the ten when they were reviewed again and is being rebuilt.
 
 **HAUL THE SUN** is still booked on YouTube for Mon Jan 25, 7:00 AM CT with the old cut (id Sa0W8HwsNHo). Whoever replaces it with cut II books the new file for Fri Jan 29, 11:00 AM CT.
 
-From Apr 9, in the order they pass: NIGHT SHIFT, CARBON, THE NEGATIVE, THE NIGHT PRESS, THE LAST ROW, BACKSTOP, OVERBURDEN, CLEARANCE, SECOND HAND, THE TAKE, THE FITTING. They have no kit here until they pass.
+**Kits 039 to 048 are held** (owner, Jan 1, 2027): the stories carried no meaning. Their dates are kept for the rebuilt films. Scores and verdicts: `docs/MECHANICA_STORIES.md`. Nothing from Jan 22 on is queued in a scheduler yet.
 
 ## The cover
 
@@ -42,7 +52,7 @@ The owner turned down the first set, and Astra 6.3 scored it 4.2 out of 10: the 
 3. **Close and off balance.** The subject takes 75 to 95% of the width, seen at an angle, and something runs out of the frame. The action sits between y 430 and 1310.
 4. **One colour per film,** and the rest near black (`#08090B`). CARBON is indigo ink, NIGHT SHIFT is amber lamplight, THE MARGIN is red thread.
 5. **The title:** Barlow Condensed Black, capitals, bone `#F2EFE7`, left edge x 72, baseline y 1570, about 214 px so every cover has the same cap height, 936 px wide at most. No shadow, outline, bevel or gradient.
-6. **The emblem:** flat antique gold `#C6A365`, 96 px wide, x 76, y 300, on every cover. It signs the picture. It is never the subject.
+6. **The emblem:** flat antique gold `#C6A365`, 96 px wide, x 76, y 300, on every cover (THE LAST ROW carries it at the right edge, where her sleeve leaves it dark ground). It signs the picture. It is never the subject.
 7. **Nothing else.** No series name, tagline, number or border.
 8. **The test:** crop to the Instagram grid, shrink to 120 by 160 px, look for one second. What is it? What does the title say? Is something happening? One no sends it back.
 

@@ -282,6 +282,51 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Apr 2, 11:00 AM CT | TikTok | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Apr 2, 11:00 AM CT | Facebook | ARTIFACT 019 · FIRST ONE | draft |
 | Fri, Apr 2, 11:00 AM CT | X | ARTIFACT 019 · FIRST ONE | draft |
+| Fri, Apr 9, 11:00 AM CT | YouTube | ARTIFACT 039 · NIGHT SHIFT | draft |
+| Fri, Apr 9, 11:00 AM CT | Instagram | ARTIFACT 039 · NIGHT SHIFT | draft |
+| Fri, Apr 9, 11:00 AM CT | TikTok | ARTIFACT 039 · NIGHT SHIFT | draft |
+| Fri, Apr 9, 11:00 AM CT | Facebook | ARTIFACT 039 · NIGHT SHIFT | draft |
+| Fri, Apr 9, 11:00 AM CT | X | ARTIFACT 039 · NIGHT SHIFT | draft |
+| Fri, Apr 16, 11:00 AM CT | YouTube | ARTIFACT 040 · CARBON | draft |
+| Fri, Apr 16, 11:00 AM CT | Instagram | ARTIFACT 040 · CARBON | draft |
+| Fri, Apr 16, 11:00 AM CT | TikTok | ARTIFACT 040 · CARBON | draft |
+| Fri, Apr 16, 11:00 AM CT | Facebook | ARTIFACT 040 · CARBON | draft |
+| Fri, Apr 16, 11:00 AM CT | X | ARTIFACT 040 · CARBON | draft |
+| Fri, Apr 23, 11:00 AM CT | YouTube | ARTIFACT 041 · THE NEGATIVE | draft |
+| Fri, Apr 23, 11:00 AM CT | Instagram | ARTIFACT 041 · THE NEGATIVE | draft |
+| Fri, Apr 23, 11:00 AM CT | TikTok | ARTIFACT 041 · THE NEGATIVE | draft |
+| Fri, Apr 23, 11:00 AM CT | Facebook | ARTIFACT 041 · THE NEGATIVE | draft |
+| Fri, Apr 23, 11:00 AM CT | X | ARTIFACT 041 · THE NEGATIVE | draft |
+| Fri, Apr 30, 11:00 AM CT | YouTube | ARTIFACT 042 · THE NIGHT PRESS | draft |
+| Fri, Apr 30, 11:00 AM CT | Instagram | ARTIFACT 042 · THE NIGHT PRESS | draft |
+| Fri, Apr 30, 11:00 AM CT | TikTok | ARTIFACT 042 · THE NIGHT PRESS | draft |
+| Fri, Apr 30, 11:00 AM CT | Facebook | ARTIFACT 042 · THE NIGHT PRESS | draft |
+| Fri, Apr 30, 11:00 AM CT | X | ARTIFACT 042 · THE NIGHT PRESS | draft |
+| Fri, May 7, 11:00 AM CT | YouTube | ARTIFACT 043 · THE LAST ROW | draft |
+| Fri, May 7, 11:00 AM CT | Instagram | ARTIFACT 043 · THE LAST ROW | draft |
+| Fri, May 7, 11:00 AM CT | TikTok | ARTIFACT 043 · THE LAST ROW | draft |
+| Fri, May 7, 11:00 AM CT | Facebook | ARTIFACT 043 · THE LAST ROW | draft |
+| Fri, May 7, 11:00 AM CT | X | ARTIFACT 043 · THE LAST ROW | draft |
+| Fri, May 14, 11:00 AM CT | YouTube | ARTIFACT 044 · BACKSTOP | draft |
+| Fri, May 14, 11:00 AM CT | Instagram | ARTIFACT 044 · BACKSTOP | draft |
+| Fri, May 14, 11:00 AM CT | TikTok | ARTIFACT 044 · BACKSTOP | draft |
+| Fri, May 14, 11:00 AM CT | Facebook | ARTIFACT 044 · BACKSTOP | draft |
+| Fri, May 14, 11:00 AM CT | X | ARTIFACT 044 · BACKSTOP | draft |
+| Fri, May 21, 11:00 AM CT | YouTube | ARTIFACT 045 · OVERBURDEN | draft |
+| Fri, May 21, 11:00 AM CT | Instagram | ARTIFACT 045 · OVERBURDEN | draft |
+| Fri, May 21, 11:00 AM CT | TikTok | ARTIFACT 045 · OVERBURDEN | draft |
+| Fri, May 21, 11:00 AM CT | Facebook | ARTIFACT 045 · OVERBURDEN | draft |
+| Fri, May 21, 11:00 AM CT | X | ARTIFACT 045 · OVERBURDEN | draft |
+| Fri, May 28, 11:00 AM CT | YouTube | ARTIFACT 046 · CLEARANCE | draft |
+| Fri, May 28, 11:00 AM CT | Instagram | ARTIFACT 046 · CLEARANCE | draft |
+| Fri, May 28, 11:00 AM CT | TikTok | ARTIFACT 046 · CLEARANCE | draft |
+| Fri, May 28, 11:00 AM CT | Facebook | ARTIFACT 046 · CLEARANCE | draft |
+| Fri, May 28, 11:00 AM CT | X | ARTIFACT 046 · CLEARANCE | draft |
+| Fri, Jun 11, 11:00 AM CT | YouTube | ARTIFACT 048 · THE FITTING | draft |
+| Fri, Jun 11, 11:00 AM CT | Instagram | ARTIFACT 048 · THE FITTING | draft |
+| Fri, Jun 11, 11:00 AM CT | TikTok | ARTIFACT 048 · THE FITTING | draft |
+| Fri, Jun 11, 11:00 AM CT | Facebook | ARTIFACT 048 · THE FITTING | draft |
+| Fri, Jun 11, 11:00 AM CT | X | ARTIFACT 048 · THE FITTING | draft |
 
 ### Series copy
 
@@ -2275,7 +2320,7 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn is queued for Tue Jan 12, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). Facebook is NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn is queued for Tue Jan 12, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook booked Jan 1, 2027 for Thu Jan 21, 11:00 AM CT (v4, its cover, Meteora Monasteries; seen in Meta's scheduled list). SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). Facebook was not queued at that point. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -3698,7 +3743,7 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
 
-Note: COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: use the black marble pair listed above, not the yellow *_affirmations_* files. First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
+Note: COVERS UPDATED Jan 1, 2027 (owner: covers must say affirmations at a glance): same marble pair with AFFIRMATIONS larger. MISSED the Jan 1, 7:00 AM slot; new date not confirmed yet, Mon Jan 4 proposed. YouTube full song uploaded as a private draft Jan 1: https://youtu.be/InJL72wIU_A (do not upload it again). COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: use the black marble pair listed above, not the yellow *_affirmations_* files. First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
@@ -5342,6 +5387,15 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 036 | [THE MAN WHO STOLE HIMSELF](#artifact-036--the-man-who-stole-himself) | draft |  | Fort Sumter |
 | ARTIFACT 037 | [THE MARGIN](#artifact-037--the-margin) | draft | Fri, Jan 22, 11:00 AM CT | Plantin-Moretus Museum |
 | ARTIFACT 038 | [TOLL](#artifact-038--toll) | scheduled | Wed, Jan 20, 7:00 AM CT | Skellig Michael |
+| ARTIFACT 039 | [NIGHT SHIFT](#artifact-039--night-shift) | draft | Fri, Apr 9, 11:00 AM CT | St. Mark's Church, Zagreb |
+| ARTIFACT 040 | [CARBON](#artifact-040--carbon) | draft | Fri, Apr 16, 11:00 AM CT | Mortuary Temple of Hatshepsut |
+| ARTIFACT 041 | [THE NEGATIVE](#artifact-041--the-negative) | draft | Fri, Apr 23, 11:00 AM CT | Pompeii |
+| ARTIFACT 042 | [THE NIGHT PRESS](#artifact-042--the-night-press) | draft | Fri, Apr 30, 11:00 AM CT | Mogao Caves |
+| ARTIFACT 043 | [THE LAST ROW](#artifact-043--the-last-row) | draft | Fri, May 7, 11:00 AM CT | Salar de Uyuni |
+| ARTIFACT 044 | [BACKSTOP](#artifact-044--backstop) | draft | Fri, May 14, 11:00 AM CT | Hagia Sophia |
+| ARTIFACT 045 | [OVERBURDEN](#artifact-045--overburden) | draft | Fri, May 21, 11:00 AM CT | Pont du Gard |
+| ARTIFACT 046 | [CLEARANCE](#artifact-046--clearance) | draft | Fri, May 28, 11:00 AM CT | Mingun Bell |
+| ARTIFACT 048 | [THE FITTING](#artifact-048--the-fitting) | draft | Fri, Jun 11, 11:00 AM CT | Great Pyramid of Giza |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -9487,7 +9541,7 @@ Black ink on cream paper. A knife cuts a gold spider from the printed page's edg
 
 Status: scheduled · TikTok: Thu, Jan 7, 7:00 AM CT · Instagram: Wed, Jan 20, 7:00 AM CT · Facebook: Wed, Jan 20, 7:00 AM CT · X: Wed, Jan 20, 7:00 AM CT
 
-Note: Booked Dec 31, 2026: TikTok Jan 7, 7:00 AM CT (seen in TikTok Studio's list); Instagram and Facebook Jan 20, 7:00 AM CT (seen in Meta's scheduled list, Facebook tagged Skellig Michael, Cahersiveen). X IS NOT BOOKED YET for the video: the browser was signed out. On X the two slides are still booked for Jan 21, 7:00 AM CT; the plan is video Jan 20 and slides moved to Feb 4. Meta's composer has no AI label switch and no Instagram location: add both in Instagram's Edit once live. First comments within a minute of going live. 6.2 s, built in Blender, art/anechoic-flip/. Gemini 8.5 approved (reviews/ANECHOIC_FLIP/toll-rounds.md). Wording Astra 6.3, Dec 31, 2026. Upload file: TOLL_ndch_artifact_short.mp4. No YouTube slot chosen.
+Note: Booked Dec 31, 2026: TikTok Jan 7, 7:00 AM CT (seen in TikTok Studio's list); Instagram and Facebook Jan 20, 7:00 AM CT (seen in Meta's scheduled list, Facebook tagged Skellig Michael, Cahersiveen). X (@ndch_vision) video booked Jan 1, 2027 for Jan 20, 7:00 AM CT, Made with AI on (seen in X's scheduled list; X turns location off on scheduled posts). The two slides moved on X from Jan 21 to Feb 4, 7:00 AM CT. Meta's composer has no AI label switch and no Instagram location: add both in Instagram's Edit once live. First comments within a minute of going live. 6.2 s, built in Blender, art/anechoic-flip/. Gemini 8.5 approved (reviews/ANECHOIC_FLIP/toll-rounds.md). Wording Astra 6.3, Dec 31, 2026. Upload file: TOLL_ndch_artifact_short.mp4. No YouTube slot chosen.
 
 Covers: `assets/covers/TOLL_cover_vertical.jpg`
 
@@ -9571,4 +9625,1048 @@ Who did you finally stop explaining yourself to?
 
 ```text
 An aged bronze bell with the NDCH emblem swings on an iron chain in the dark and tolls three times, throwing sparks. It stops dead and the sound cuts out. Lines: You kept explaining yourself. Then you let them be wrong about you.
+```
+
+## ARTIFACT 039 · NIGHT SHIFT
+
+Status: draft · YouTube: Fri, Apr 9, 11:00 AM CT · Instagram: Fri, Apr 9, 11:00 AM CT · TikTok: Fri, Apr 9, 11:00 AM CT · Facebook: Fri, Apr 9, 11:00 AM CT · X: Fri, Apr 9, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.7; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.5 to 6.3, Astra 8.7 to 8.2. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Night_Shift_NDCH_9x16.mp4
+
+Covers: `assets/covers/NIGHT_SHIFT_cover_vertical.jpg`
+
+Location tag: `St. Mark's Church, Zagreb` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Crkva sv. Marka` → `Zagreb, Croatia`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Gas lamps still stand around it in the Upper Town, and lamplighters still light them by hand.
+
+### YouTube
+
+**Title**
+
+```text
+She Lit the Way Home 🚌 #art #motivation
+```
+
+**Description**
+
+```text
+Her shift was over. The lamp went out anyway.
+
+She climbed back up.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who helped you get home without taking credit? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Her shift was over. The lamp went out anyway.
+
+She climbed back up.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who helped you get home without taking credit? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Her shift was over. The lamp went out anyway. She climbed back up.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who helped you get home without taking credit? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+NIGHT SHIFT
+```
+
+**Description**
+
+```text
+Her shift was over. The lamp went out anyway.
+
+She climbed back up.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who helped you get home without taking credit? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Her shift was over. The lamp went out anyway. She climbed back up. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who helped you get home without taking credit? 💪
+```
+
+### Alt text
+
+```text
+A dark city street in warm amber light. A lamp goes out as a woman reaches it at the end of her shift. She climbs the post and mends it. From above, all the lamps she has mended make one lit road. A bus follows it with her asleep in the back. An original vignette.
+```
+
+## ARTIFACT 040 · CARBON
+
+Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.8; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.8 to 6.9, Astra 8.4 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Carbon_NDCH_9x16.mp4
+
+Covers: `assets/covers/CARBON_cover_vertical.jpg`
+
+Location tag: `Mortuary Temple of Hatshepsut` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Deir el-Bahari` → `Luxor, Egypt`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: After she died, her name was cut off the walls. Enough was left to read it.
+
+### YouTube
+
+**Title**
+
+```text
+They Erased Her Name ✍️ #art #motivation
+```
+
+**Description**
+
+```text
+They rubbed out her name until the paper gave.
+
+It had already gone through.
+
+#NDCH #Resilience #Legacy #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who kept a part of your story alive? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They rubbed out her name until the paper gave.
+
+It had already gone through.
+
+#NDCH #Resilience #Legacy #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who kept a part of your story alive? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They rubbed out her name until the paper gave. It had already gone through.
+
+#NDCH #Resilience #Legacy #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who kept a part of your story alive? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+CARBON
+```
+
+**Description**
+
+```text
+They rubbed out her name until the paper gave.
+
+It had already gone through.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who kept a part of your story alive? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+They rubbed out her name until the paper gave. It had already gone through. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who kept a part of your story alive? 💪
+```
+
+### Alt text
+
+```text
+A close-up of a name written in indigo ink. A hand rubs it out until the paper wears through, then tears the sheet off. On the copy underneath, the name is still there in blue. Someone tears that copy free and keeps it while the rubbing goes on behind them. An original vignette.
+```
+
+## ARTIFACT 041 · THE NEGATIVE
+
+Status: draft · YouTube: Fri, Apr 23, 11:00 AM CT · Instagram: Fri, Apr 23, 11:00 AM CT · TikTok: Fri, Apr 23, 11:00 AM CT · Facebook: Fri, Apr 23, 11:00 AM CT · X: Fri, Apr 23, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.5.; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.8 to 6.1, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Negative_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_NEGATIVE_cover_vertical.jpg`
+
+Location tag: `Pompeii` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Pompei` → `Pompeii Archaeological Park`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Faces are still painted on its walls. Most of their names are gone.
+
+### YouTube
+
+**Title**
+
+```text
+Nobody Asked Who She Was 📷 #art #motivation
+```
+
+**Description**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Legacy #Family #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Whose photo are you glad somebody kept? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Legacy #Family #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Whose photo are you glad somebody kept? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The whole street knew her face. Nobody asked who she was.
+
+#NDCH #Legacy #Family #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Whose photo are you glad somebody kept? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE NEGATIVE
+```
+
+**Description**
+
+```text
+The whole street knew her face.
+
+Nobody asked who she was.
+
+#NDCH #Legacy #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Whose photo are you glad somebody kept? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The whole street knew her face. Nobody asked who she was. #NDCH #Legacy #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Whose photo are you glad somebody kept? 💪
+```
+
+### Alt text
+
+```text
+A family painted across the end wall of a house. The wall comes down. Behind it a small framed photograph still hangs level on its hook, and the painted child is in it, looking out. An original vignette.
+```
+
+## ARTIFACT 042 · THE NIGHT PRESS
+
+Status: draft · YouTube: Fri, Apr 30, 11:00 AM CT · Instagram: Fri, Apr 30, 11:00 AM CT · TikTok: Fri, Apr 30, 11:00 AM CT · Facebook: Fri, Apr 30, 11:00 AM CT · X: Fri, Apr 30, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.2.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.9 (a tie by rule 45), Astra 8.5 to 8.1. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Night_Press_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_NIGHT_PRESS_cover_vertical.jpg`
+
+Location tag: `Mogao Caves` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Mogao Caves` → `Dunhuang, China`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A book printed in the year 868 was sealed in a cave here. So was an old map of the stars.
+
+### YouTube
+
+**Title**
+
+```text
+Somebody Has to Pull the Night 🌌 #art #motivation
+```
+
+**Description**
+
+```text
+Somebody has to pull the night.
+
+One star is his.
+
+#NDCH #Craft #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did you make that nobody knows is yours? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Somebody has to pull the night.
+
+One star is his.
+
+#NDCH #Craft #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make that nobody knows is yours? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Somebody has to pull the night. One star is his.
+
+#NDCH #Craft #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make that nobody knows is yours? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE NIGHT PRESS
+```
+
+**Description**
+
+```text
+Somebody has to pull the night.
+
+One star is his.
+
+#NDCH #Craft #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you make that nobody knows is yours? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Somebody has to pull the night. One star is his. #NDCH #Craft #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you make that nobody knows is yours? 💪
+```
+
+### Alt text
+
+```text
+A roller moves down the sky above dark rooftops, peeling away a printed strip of night. A printer pulls the strip free. One star is missing. He presses his inked thumb into the gap, leaving a gold star. A child at a window finds that star. An original vignette.
+```
+
+## ARTIFACT 043 · THE LAST ROW
+
+Status: draft · YouTube: Fri, May 7, 11:00 AM CT · Instagram: Fri, May 7, 11:00 AM CT · TikTok: Fri, May 7, 11:00 AM CT · Facebook: Fri, May 7, 11:00 AM CT · X: Fri, May 7, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.1.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.9 (a tie), Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Last_Row_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_LAST_ROW_cover_vertical.jpg`
+
+Location tag: `Salar de Uyuni` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Salar de Uyuni` → `Bolivia`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: When it rains, the salt flat holds the whole sky.
+
+### YouTube
+
+**Title**
+
+```text
+Two Kids Couldn't See the Show 🥁 #art #motivation
+```
+
+**Description**
+
+```text
+She stood up to see. So did everybody.
+
+So she looked where nobody else did.
+
+#NDCH #Perspective #Kindness #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who did you make room for? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+She stood up to see. So did everybody.
+
+So she looked where nobody else did.
+
+#NDCH #Perspective #Kindness #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who did you make room for? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+She stood up to see. So did everybody. So she looked where nobody else did.
+
+#NDCH #Perspective #Kindness #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who did you make room for? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE LAST ROW
+```
+
+**Description**
+
+```text
+She stood up to see. So did everybody.
+
+So she looked where nobody else did.
+
+#NDCH #Perspective #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who did you make room for? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+She stood up to see. So did everybody. So she looked where nobody else did. #NDCH #Perspective #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who did you make room for? 💪
+```
+
+### Alt text
+
+```text
+Fine white and blue lines on black. A small girl in the back row stands on her chair and the whole crowd stands up in front of her. She hangs backward over her chair. In the polished floor, the drummer's reflection appears upright. She taps the child beside her. Now both children are upside down. An original vignette.
+```
+
+## ARTIFACT 044 · BACKSTOP
+
+Status: draft · YouTube: Fri, May 14, 11:00 AM CT · Instagram: Fri, May 14, 11:00 AM CT · TikTok: Fri, May 14, 11:00 AM CT · Facebook: Fri, May 14, 11:00 AM CT · X: Fri, May 14, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.4.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 6.4 to 5.8 (a tie by rule 45), Astra 8.5 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Backstop_NDCH_9x16.mp4
+
+Covers: `assets/covers/BACKSTOP_cover_vertical.jpg`
+
+Location tag: `Hagia Sophia` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Hagia Sophia` → `Istanbul, Turkey`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Sinan built new supports against its walls about a thousand years after it opened. It still stands.
+
+### YouTube
+
+**Title**
+
+```text
+The Next Man Never Knew ⚙️ #art #motivation
+```
+
+**Description**
+
+```text
+One worn catch held.
+
+He fitted another before he went home.
+
+#NDCH #Discipline #Character #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did you fix that nobody ever noticed? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+One worn catch held.
+
+He fitted another before he went home.
+
+#NDCH #Discipline #Character #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you fix that nobody ever noticed? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+One worn catch held. He fitted another before he went home.
+
+#NDCH #Discipline #Character #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you fix that nobody ever noticed? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+BACKSTOP
+```
+
+**Description**
+
+```text
+One worn catch held.
+
+He fitted another before he went home.
+
+#NDCH #Discipline #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you fix that nobody ever noticed? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+One worn catch held. He fitted another before he went home. #NDCH #Discipline #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you fix that nobody ever noticed? 💪
+```
+
+### Alt text
+
+```text
+A heavy steel platform drops toward a man and one worn catch stops it. He sees that the second catch is missing, makes one and fits it. Later the old catch breaks, the platform drops, and the new one takes the weight. The man below keeps working. An original vignette.
+```
+
+## ARTIFACT 045 · OVERBURDEN
+
+Status: draft · YouTube: Fri, May 21, 11:00 AM CT · Instagram: Fri, May 21, 11:00 AM CT · TikTok: Fri, May 21, 11:00 AM CT · Facebook: Fri, May 21, 11:00 AM CT · X: Fri, May 21, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.6; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.0 to 6.0, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Overburden_NDCH_9x16.mp4
+
+Covers: `assets/covers/OVERBURDEN_cover_vertical.jpg`
+
+Location tag: `Pont du Gard` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Pont du Gard` → `Vers-Pont-du-Gard, France`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Much of it was laid without mortar. The stones have held each other up since Rome.
+
+### YouTube
+
+**Title**
+
+```text
+The Post Gave Way 🧱 #art #motivation
+```
+
+**Description**
+
+```text
+The wood was giving way.
+
+The last stone was already in place.
+
+#NDCH #Resilience #Strength #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What held you up until you could stand? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The wood was giving way.
+
+The last stone was already in place.
+
+#NDCH #Resilience #Strength #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What held you up until you could stand? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The wood was giving way. The last stone was already in place.
+
+#NDCH #Resilience #Strength #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What held you up until you could stand? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+OVERBURDEN
+```
+
+**Description**
+
+```text
+The wood was giving way.
+
+The last stone was already in place.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What held you up until you could stand? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The wood was giving way. The last stone was already in place. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What held you up until you could stand? 💪
+```
+
+### Alt text
+
+```text
+A timber post splits under a stone arch. The last stone is already set. A young man swings at the post and grit falls from the joints, so the older man stops him with a hand on his shoulder. When the grit stops falling, the young man knocks the post out. The arch stands, and the two of them look out through it. An original vignette.
+```
+
+## ARTIFACT 046 · CLEARANCE
+
+Status: draft · YouTube: Fri, May 28, 11:00 AM CT · Instagram: Fri, May 28, 11:00 AM CT · TikTok: Fri, May 28, 11:00 AM CT · Facebook: Fri, May 28, 11:00 AM CT · X: Fri, May 28, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.5; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.3, Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Clearance_NDCH_9x16.mp4
+
+Covers: `assets/covers/CLEARANCE_cover_vertical.jpg`
+
+Location tag: `Mingun Bell` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Mingun Bell` → `Sagaing Region, Myanmar`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: About ninety tons of bronze. People still duck under the rim and stand inside it.
+
+### YouTube
+
+**Title**
+
+```text
+He Knew Where to Stand 🔔 #art #motivation
+```
+
+**Description**
+
+```text
+The bell had never struck him.
+
+Someone had taught him how close was safe.
+
+#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+Who showed you where to stand? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+The bell had never struck him.
+
+Someone had taught him how close was safe.
+
+#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who showed you where to stand? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+The bell had never struck him. Someone had taught him how close was safe.
+
+#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+Who showed you where to stand? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+CLEARANCE
+```
+
+**Description**
+
+```text
+The bell had never struck him.
+
+Someone had taught him how close was safe.
+
+#NDCH #Mentorship #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+Who showed you where to stand? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The bell had never struck him. Someone had taught him how close was safe. #NDCH #Mentorship #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+Who showed you where to stand? 💪
+```
+
+### Alt text
+
+```text
+A huge bell swings a hand's width from the face of a man standing perfectly still. Two worn footprints in the stone show where to stand. He steps out of them and puts a younger man in his place, one hand on him until the bell has passed. Later that man does the same for someone else. An original vignette.
+```
+
+## ARTIFACT 048 · THE FITTING
+
+Status: draft · YouTube: Fri, Jun 11, 11:00 AM CT · Instagram: Fri, Jun 11, 11:00 AM CT · TikTok: Fri, Jun 11, 11:00 AM CT · Facebook: Fri, Jun 11, 11:00 AM CT · X: Fri, Jun 11, 11:00 AM CT
+
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.0.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.1, Astra 8.6 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Fitting_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_FITTING_cover_vertical.jpg`
+
+Location tag: `Great Pyramid of Giza` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Great Pyramid of Giza` → `Giza, Egypt`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The old story says Thales measured it by its shadow.
+
+### YouTube
+
+**Title**
+
+```text
+Three Inches Tall 🪡 #art #motivation
+```
+
+**Description**
+
+```text
+He measured his shadow.
+
+Then he made it bigger.
+
+#NDCH #Growth #SelfBelief #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did you grow into? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+He measured his shadow.
+
+Then he made it bigger.
+
+#NDCH #Growth #SelfBelief #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you grow into? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+He measured his shadow. Then he made it bigger.
+
+#NDCH #Growth #SelfBelief #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you grow into? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE FITTING
+```
+
+**Description**
+
+```text
+He measured his shadow.
+
+Then he made it bigger.
+
+#NDCH #Growth #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you grow into? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He measured his shadow. Then he made it bigger. #NDCH #Growth #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you grow into? 💪
+```
+
+### Alt text
+
+```text
+A wooden tailor three inches tall stands in front of a lamp. He measures his own shadow on the wall and sews it a suit. Then he ties his thread to the lamp and hauls it back toward him, and his shadow grows taller than the suit. An original vignette.
 ```

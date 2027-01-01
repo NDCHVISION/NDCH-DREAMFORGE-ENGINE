@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2027-01-01T11:20:00.000Z",
+  "updated": "2027-01-01T23:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -96,6 +96,10 @@
     {
       "fact": "Owner said go on the glasshouse render (Dec 31, 7:55 PM CT). Walk, stair and rope pull rendered in the real set: 408 frames, 17 s, 1080x1920, no frozen frames or jumps. Arm in body 0, arm through the rail 0, hip height over the ground within 1 cm on the walk, grip within 4 mm",
       "proof": "armcheck.py, stepcheck.py, mfin.py; REALMS_001_II_ABUNDANCE_keeper_three_shots_glasshouse.mp4 sent to the owner Jan 1, 2027"
+    },
+    {
+      "fact": "Movement round 5 preview: lean 21 to 8 degrees, step 83 to 63 cm, rope body travel 37 to 13 cm, hem 32 to 10 cm. ChatGPT Astra 8.3 on frames, Gemini 7.0 on the first pass. Waiting on the owner's eye",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-5.md"
     }
   ],
   "rejected": [
@@ -130,6 +134,10 @@
     {
       "idea": "First full render of the walk",
       "why": "The height table stopped halfway up the path and he sank 25 cm into the hill by the end. Fixed, frames 48 to 131 rendered again, rule M33"
+    },
+    {
+      "idea": "Glasshouse render of the walk and the rope pull",
+      "why": "Owner, Jan 1, 2027: too much forward motion on the walk, clothing swings too far on the bell pull. Measured and calmed in movement round 5, rule M34"
     }
   ],
   "next": [

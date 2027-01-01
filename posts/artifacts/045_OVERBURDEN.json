@@ -1,0 +1,50 @@
+{
+  "posting": "045",
+  "title": "OVERBURDEN",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-05-21T11:00:00-05:00",
+    "instagram": "2027-05-21T11:00:00-05:00",
+    "tiktok": "2027-05-21T11:00:00-05:00",
+    "facebook": "2027-05-21T11:00:00-05:00",
+    "x": "2027-05-21T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/OVERBURDEN_cover_vertical.jpg"
+  },
+  "note": "HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.6; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.0 to 6.0, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Overburden_NDCH_9x16.mp4",
+  "alt_text": "A timber post splits under a stone arch. The last stone is already set. A young man swings at the post and grit falls from the joints, so the older man stops him with a hand on his shoulder. When the grit stops falling, the young man knocks the post out. The arch stands, and the two of them look out through it. An original vignette.",
+  "location": {
+    "name": "Pont du Gard",
+    "why": "Much of it was laid without mortar. The stones have held each other up since Rome.",
+    "search": [
+      "Pont du Gard",
+      "Vers-Pont-du-Gard, France"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The Post Gave Way 🧱 #art #motivation",
+      "description": "The wood was giving way.\n\nThe last stone was already in place.\n\n#NDCH #Resilience #Strength #VisualPhilosophy #Motivation",
+      "pinned_comment": "What held you up until you could stand? 💪"
+    },
+    "instagram": {
+      "caption": "The wood was giving way.\n\nThe last stone was already in place.\n\n#NDCH #Resilience #Strength #VisualPhilosophy #Motivation",
+      "first_comment": "What held you up until you could stand? 💪"
+    },
+    "tiktok": {
+      "caption": "The wood was giving way. The last stone was already in place.\n\n#NDCH #Resilience #Strength #VisualPhilosophy #Motivation",
+      "first_comment": "What held you up until you could stand? 💪"
+    },
+    "facebook": {
+      "title": "OVERBURDEN",
+      "description": "The wood was giving way.\n\nThe last stone was already in place.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "What held you up until you could stand? 💪"
+    },
+    "x": {
+      "text": "The wood was giving way. The last stone was already in place. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "What held you up until you could stand? 💪"
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "slug": "MECHANICA",
   "goal": "NDCH MECHANICA as its own weekly series: STRUCK Jan 1, then Fridays from Jan 22, 2027 (docs/MECHANICA_SERIES.md)",
   "phase": "review",
-  "updated": "2027-01-01T12:00:00.000Z",
+  "updated": "2027-01-01T21:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -30,8 +30,16 @@
       "proof": "docs/LESSONS_MECHANICA.md; Gemini on four films side by side, sound only: no shared melody, lead or pad"
     },
     {
-      "fact": "OVERBURDEN, CLEARANCE and THE FITTING beat their old cuts with Gemini and Astra, both orders",
+      "fact": "Nine films passed rule 45 against their old cuts. Both judges: NIGHT SHIFT, CARBON, THE NEGATIVE, OVERBURDEN, CLEARANCE, THE FITTING. Astra yes and Gemini a tie: THE NIGHT PRESS, THE LAST ROW, BACKSTOP",
       "proof": "reviews/order-test/log.json"
+    },
+    {
+      "fact": "Nine kits and covers filed as drafts, Fridays Apr 9 to Jun 11",
+      "proof": "posts/artifacts/039 to 046 and 048"
+    },
+    {
+      "fact": "Covers by Astra 6.3, Jan 1, 2027: CARBON 9.3, THE FITTING 9.3, THE LAST ROW 9.3, NIGHT SHIFT 9.2, CLEARANCE 9.2, THE NEGATIVE 9.1, SECOND HAND 8.8, BACKSTOP 8.6, THE NIGHT PRESS 8.4, OVERBURDEN 8.3 to 8.5",
+      "proof": "assets/covers/<TITLE>_cover_vertical.jpg; asked as a strict thumb-stop score on a small phone"
     }
   ],
   "rejected": [
@@ -58,19 +66,23 @@
     {
       "idea": "THE TAKE in the series",
       "why": "Gemini and Astra both said to drop it: real bowing cannot be faked in code. Recommended to the owner to shelve it; his call"
+    },
+    {
+      "idea": "The ten 2027 stories as first built",
+      "why": "Owner, Jan 1, 2027: no objective, no meaning. Blind test agreed on all ten (docs/MECHANICA_STORIES.md)"
     }
   ],
   "next": [
     "Schedule THE MARGIN for Fri Jan 22 on all five",
     "HAUL THE SUN II: replace the old cut on YouTube and move it to Fri Jan 29",
-    "Run the missing review orders on CARBON, THE NIGHT PRESS, THE NEGATIVE, NIGHT SHIFT, BACKSTOP, SECOND HAND and THE LAST ROW (final cuts), log them here",
-    "Astra on the five new covers and the changed alt texts, then kits and covers for every film that passed",
-    "New covers for the ten earlier films"
+    "NIGHT SHIFT: rebuild on the new story as the pilot, faces first",
+    "Then SECOND HAND, BACKSTOP, OVERBURDEN, THE LAST ROW, THE NEGATIVE",
+    "New covers for the ten earlier films",
+    "Kits 039 to 048 stay held until the new films pass the blind test"
   ],
   "unverified": [
     "Gemini has not seen the last fixes on WHERE IT LANDED (sand) and EIGHT PEDALS (voice start), because three rounds were used",
-    "CARBON, THE NIGHT PRESS, THE NEGATIVE and NIGHT SHIFT won every order run so far, but not every order has been run with both judges",
-    "No 2027 film has reached a 9 overall: Gemini 7.1 to 7.7, Astra 8.2 to 8.7"
+    "No 2027 film has reached a 9 overall: best is Gemini 7.8, Astra 8.7"
   ],
   "actions": []
 }
