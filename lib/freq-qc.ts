@@ -19,6 +19,8 @@ export const QC = {
   minAudioKbps: 256,
   youtubeThumbMaxBytes: 2 * 1024 * 1024, youtubeThumbMinW: 1280,
   verticalCoverMinW: 1080,
+  coverLookFrom: 6, coverLookMin: 0.9, coverLineMin: 0.8, // (the FREQ line is thin and its number changes: same design scores 0.85 up, others under 0.25)
+  // from FREQ 006 on, every cover must match the approved look (FREQ_COVERS.md)
   // Vertical text safe area (1080×1920): clear of the top bar and of the caption/username block and
   // side buttons that Reels and TikTok draw over the bottom and right of the frame.
   safe: { top: 160, bottom: 1600, left: 60, right: 960 },
@@ -165,6 +167,40 @@ function imageSize(path: string): { w: number; h: number } {
   return { w, h };
 }
 
+/** The approved pair every later cover is held to, and the parts that never change, as fractions of the frame (x, y, w, h). */
+export const COVER_LOOK = {
+  horizontal: { ref: 'assets/covers/templates/freq_look_horizontal.png', w: 480, h: 270, parts: { emblem: [0.06, 0.27, 0.26, 0.43], 'word FREQ': [0.41, 0.06, 0.22, 0.12], AFFIRMATIONS: [0.3, 0.7, 0.67, 0.18] } },
+  vertical: { ref: 'assets/covers/templates/freq_look_vertical.png', w: 270, h: 480, parts: { emblem: [0.33, 0.19, 0.34, 0.2], 'NDCH FREQ line': [0.1, 0.13, 0.53, 0.035], AFFIRMATIONS: [0.06, 0.65, 0.88, 0.1] } },
+} as const;
+
+const gray = (path: string, w: number, h: number): Buffer =>
+  execFileSync('ffmpeg', ['-v', 'error', '-i', path, '-frames:v', '1', '-vf', `scale=${w}:${h}:flags=area,format=gray`, '-f', 'rawvideo', '-'], { maxBuffer: 1 << 24 });
+
+/** How closely each fixed part of a cover matches the approved one: 1 is identical, near 0 is a different design. */
+export function coverLook(path: string, kind: keyof typeof COVER_LOOK): Record<string, number> {
+  const { ref, w, h, parts } = COVER_LOOK[kind];
+  const a = gray(path, w, h), b = gray(ref, w, h);
+  return Object.fromEntries(Object.entries(parts).map(([name, [fx, fy, fw, fh]]) => {
+    // the FREQ line is centered with its number, so it slides a few pixels from one episode to the next
+    const at = (dx: number) => {
+      let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+      for (let y = Math.round(fy * h); y < Math.round((fy + fh) * h); y++) for (let x = Math.round(fx * w); x < Math.round((fx + fw) * w); x++) {
+        const p = a[y * w + x + dx], q = b[y * w + x];
+        n++; sa += p; sb += q; saa += p * p; sbb += q * q; sab += p * q;
+      }
+      const d = Math.sqrt((n * saa - sa * sa) * (n * sbb - sb * sb));
+      return d ? (n * sab - sa * sb) / d : 0;
+    };
+    return [name, Math.max(...(name.includes('FREQ') ? [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5] : [0]).map(at))];
+  }));
+}
+
+export function checkCoverLook(path: string, kind: keyof typeof COVER_LOOK): Check {
+  const off = Object.entries(coverLook(path, kind)).filter(([n, s]) => s < (n.includes('FREQ') ? QC.coverLineMin : QC.coverLookMin)).map(([n, s]) => `${n} (${s.toFixed(2)})`);
+  return off.length ? c('covers', `${kind} cover look`, 'fail', `off the approved FREQ look: ${off.join(', ')}. See FREQ_COVERS.md`)
+    : c('covers', `${kind} cover look`, 'ok', 'emblem, FREQ line and AFFIRMATIONS match the approved look');
+}
+
 export function checkCovers(post: ReelPost): Check[] {
   const out: Check[] = [];
   const h = post.cover?.horizontal, v = post.cover?.vertical;
@@ -178,6 +214,10 @@ export function checkCovers(post: ReelPost): Check[] {
     const { w, h: ht } = imageSize(v);
     out.push(Math.abs(w / ht - 9 / 16) > 0.02 ? c('covers', 'vertical cover', 'fail', `${w}×${ht}: need 9:16`)
       : w >= QC.verticalCoverMinW ? c('covers', 'vertical cover', 'ok', `${w}×${ht}`) : c('covers', 'vertical cover', 'warn', `${w}×${ht}: below 1080×1920, will look soft on large phones`));
+  }
+  if (post.series === 'freq' && Number.parseInt(post.posting ?? '', 10) >= QC.coverLookFrom) {
+    if (h) out.push(checkCoverLook(h, 'horizontal'));
+    if (v) out.push(checkCoverLook(v, 'vertical'));
   }
   return out;
 }
