@@ -45,6 +45,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [x] ENTRY 016 to 020, THE FINE PRINT series (credit score, tax refund, inflation vs savings, pay in 4, sinking funds), researched (IRS, Fed G.19, BLS CPI, FDIC, LendingTree, myFICO), sharpened in ChatGPT (all 9.2 to 9.7), rendered, scheduled in Business Suite (Dec 28): Instagram only, location tags set. No collaborator field in the composer. First-comment reminders set (manual: the Supermetrics trial ends Dec 31). Hook Reels (8 s, silent) in `reels/`, not scheduled: they need audio added in the Instagram app first.
 - [x] ENTRY 016 to 020 Gemini wording review (Dec 28): Gemini proposed 9 line fixes, Astra 6.3 kept 6, kept the original on 3 and reworded 1. Slides re-rendered and swapped in the scheduled posts: 016 slide 7, 017 slide 8, 018 slide 5, 020 slides 7 and 8. 019 caption now opens "Splitting a bill doesn't shrink it." Times and locations unchanged.
 - [x] Hook Reels for 011 to 015 made and 016 to 020 remade (Dec 31). The first version (one long card, "SWIPE" left in) was rejected: Gemini scored it 5.5 to 8. The new beats use only facts from the carousels (Astra 6.3: 9.4 to 9.8). Each goes up the day after its carousel, once the owner has added audio.
+- [x] ENTRY 012 slide 4 dated (Dec 31): 0.39% was the FDIC average for November 2026, and ENTRY 018 uses December's 0.43%. Astra 6.3: 9.5. Swapped in the scheduled post; same time, caption and location.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
 ## Schedule (Instagram only, CT)
