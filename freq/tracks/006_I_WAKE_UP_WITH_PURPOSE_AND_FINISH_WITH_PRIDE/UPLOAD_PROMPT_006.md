@@ -18,8 +18,8 @@ FILES (keep these exact names, never an id or "final_v2"):
 
 THE SHORT
 - It opens on the sung line from frame one: voice, picture and caption all there, no fade-in, no title card, no quiet intro. The caption code in edit.py can leave the very first frame blank, so force the first caption on.
-- The last frame runs into the first, so it loops.
-- Cut (Dec 28, see TIMING.md): start at 2:01.125 (frame 2907), 1248 frames, 52.0 s, ending at 2:53.125. It opens inside the gold kaleidoscope on a clearly sung line, then the night sprint and the finish line. The 1:55 start was dropped because that line is quiet. Check it by ear.
+- The last frame hard-cuts into the first on the bar, so it loops.
+- Cut (Dec 31, see TIMING.md): 36.0 s, song time 2:09.1 to 2:45.1, picture recut to the whole day. It hard-cuts back to the street on the bar. It replaces the 52 s cut of Dec 28.
 - freq:qc does not test the Short's opening or loop. Check both yourself: pull the first and last frames, look at them, and listen to the join.
 - 1080x1920, H.264, 10 Mbps or more, -14 LUFS (within 1), true peak -1 dBTP or lower.
 
