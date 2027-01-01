@@ -1,62 +1,42 @@
 {
-  "id": "tolliver-denise",
-  "note": "Tolliver sample ad: Denise recast at about 50 so she reads as Ray's golf buddy.",
+  "id": "tolliver-clips",
+  "note": "Tolliver sample ad: four approved motion prompts, free lane.",
   "jobs": [
     {
-      "name": "deniseA_s7",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 7,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
+      "name": "t2_duck",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/2_duck.jpg",
+      "seconds": 5.0,
+      "prompt": "The duck stands still on the hood and stares straight into the car, then tilts its head very slightly. Slow dolly push-in toward the duck. The dusk light stays steady. Ends on the duck still staring. Its beak stays closed, its feet stay planted, its wings stay folded. The two people in the front seats stay still, seen from behind. No new animals, no new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, open beak, flapping wings, walking, flying, head turning people"
     },
     {
-      "name": "deniseA_s27",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 27,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
+      "name": "t1_denise",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/1_denise.jpg",
+      "seconds": 5.0,
+      "prompt": "She stares straight ahead and does not react, breathing slowly. Slow dolly push-in toward her face, already moving on the first frame. The dusk light dims very slightly. Ends close on her deadpan expression. Her mouth stays closed. Hands stay out of frame. No new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality"
     },
     {
-      "name": "deniseA_s51",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 51,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
+      "name": "t3_glance",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/1_denise.jpg",
+      "seconds": 5.0,
+      "prompt": "She slowly turns her head about 30 degrees toward the back seat, her eyes leading the turn, and holds there. Locked camera. The dusk light stays steady. Ends in three-quarter view, never full profile. Her mouth stays closed, her expression does not change. Hands stay out of frame. No new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom"
     },
     {
-      "name": "deniseA_s90",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 90,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Completely deadpan, exhausted patience, flat eyes staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
-    },
-    {
-      "name": "deniseB_s7",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 7,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
-    },
-    {
-      "name": "deniseB_s27",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 27,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
-    },
-    {
-      "name": "deniseB_s51",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 51,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
-    },
-    {
-      "name": "deniseB_s90",
-      "engine": "image-zimage",
-      "resolution": "864x1536 ( 9:16 )",
-      "seed": 90,
-      "prompt": "Photograph taken inside a parked car from a camera mounted on the dashboard, looking back at the front passenger seat. A Black woman aged fifty-two with deep brown skin sits facing the camera. She clearly looks in her early fifties: soft lines around her eyes and mouth, slight bags under the eyes, very short natural curly black hair with gray at the temples. Bored, unimpressed, heavy eyelids, one eyebrow very slightly raised, staring straight ahead just past the camera. She wears a plain white golf visor, small pearl earrings and a plain solid navy blue polo shirt with thin white collar trim, a black seat belt crossing her chest diagonally from the car door side. Mouth closed. Tan cloth seat and headrest behind her, rear window behind her showing a very blurred empty parking lot with trees at dusk. Tight chest-up portrait filling the vertical frame, dark car ceiling at the top, no steering wheel. Warm orange dusk light on one side of her face, cool blue shade on the other. Realistic film still, natural unretouched skin, 35mm, shallow depth of field."
+      "name": "t4_mirror",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/4_mirror.jpg",
+      "seconds": 5.0,
+      "prompt": "One slow, natural blink. The eyes keep looking back through the mirror before and after it. Static camera. The rest of the face is completely still, no head movement. The dusk light stays steady. No new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom, driving, moving road"
     }
   ]
 }
