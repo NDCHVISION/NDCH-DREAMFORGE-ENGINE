@@ -1,0 +1,50 @@
+{
+  "posting": "046",
+  "title": "CLEARANCE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-05-28T11:00:00-05:00",
+    "instagram": "2027-05-28T11:00:00-05:00",
+    "tiktok": "2027-05-28T11:00:00-05:00",
+    "facebook": "2027-05-28T11:00:00-05:00",
+    "x": "2027-05-28T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/CLEARANCE_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.5; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.3, Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Clearance_NDCH_9x16.mp4",
+  "alt_text": "A huge bell swings a hand's width from the face of a man standing perfectly still. Two worn footprints in the stone show where to stand. He steps out of them and puts a younger man in his place, one hand on him until the bell has passed. Later that man does the same for someone else. An original vignette.",
+  "location": {
+    "name": "Mingun Bell",
+    "why": "About ninety tons of bronze. People still duck under the rim and stand inside it.",
+    "search": [
+      "Mingun Bell",
+      "Sagaing Region, Myanmar"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "He Knew Where to Stand 🔔 #art #motivation",
+      "description": "The bell had never struck him.\n\nSomeone had taught him how close was safe.\n\n#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who showed you where to stand? 💪"
+    },
+    "instagram": {
+      "caption": "The bell had never struck him.\n\nSomeone had taught him how close was safe.\n\n#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who showed you where to stand? 💪"
+    },
+    "tiktok": {
+      "caption": "The bell had never struck him. Someone had taught him how close was safe.\n\n#NDCH #Mentorship #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who showed you where to stand? 💪"
+    },
+    "facebook": {
+      "title": "CLEARANCE",
+      "description": "The bell had never struck him.\n\nSomeone had taught him how close was safe.\n\n#NDCH #Mentorship #VisualPhilosophy",
+      "first_comment": "Who showed you where to stand? 💪"
+    },
+    "x": {
+      "text": "The bell had never struck him. Someone had taught him how close was safe. #NDCH #Mentorship #VisualPhilosophy",
+      "first_reply": "Who showed you where to stand? 💪"
+    }
+  }
+}
