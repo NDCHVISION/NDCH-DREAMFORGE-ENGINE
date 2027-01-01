@@ -225,20 +225,31 @@ def pose(K,f):
     for o in DEB: o.hide_render=False
     for o in BALL.children: o.hide_render=False; o.visible_camera=not(s in('eyes','through','hang','take'))
 def score(M):
-    q=np.random.default_rng(10); fr=M.F_
-    M.whoosh(HIT-1,.7,120,1500,.55,.5,.8); M.put(M.boom(96,30,3.6,1.0,.95),HIT,1.35,0,.5); M.put(M.crack(.05,180,7000),HIT,1.0,0,.45); M.put(M.knock(170,.12),HIT,1.0,.1,.4); M.put(M.crack(.09,300,5200),HIT+2,.55,-.2,.5)
-    for k in range(170): f=HIT+2+95*q.random()**1.8; M.put(M.knock(240+1500*q.random()**2,.014+.03*q.random()),f,.34*q.random()**2*exp(-(f-HIT)/55.),q.uniform(-.8,.8),.5)
-    for k in range(200): f=HIT+10+180*q.random()**1.2; M.put(M.knock(1400+3800*q.random(),.004),f,.045*q.random(),q.uniform(-.9,.9),.4)
-    def creak(f,d,lo,hi,g,sp): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),lo,hi)*(1+.95*np.sin(2*pi*np.cumsum(sp+sp*.7*np.sin(pi*u/d))/M.SR))*np.sin(pi*u/d)**.8,1500),f,g,q.uniform(-.3,.3),.5)
-    creak(34,1.9,190,900,.34,17); creak(140,2.4,170,760,.22,13); creak(716,2.6,170,820,.40,12); creak(806,2.6,150,900,.55,18)
-    M.put(M.knock(260,.05),493,.42,.3,.55); M.put(M.knock(420,.04),497,.25,.3,.55)
-    for k in range(9): f=500+12.5*k; M.put(M.knock(1500+60*(k%2),.010),f+2,.16*exp(-k/3.6),(-1)**k*.25,.35); M.put(M.knock(520,.02),f+2,.12*exp(-k/3.6),(-1)**k*.25,.35)   # wood touching paper, each side of the swing
-    for s,f,g in ((24,246,.13),(31,300,.13),(36,352,.13),(39,410,.12),(43,470,.12)): M.put(M.fork(NT(s),9,3.8),f,g,q.uniform(-.4,.4),.7)
-    M.chord([NT(s) for s in(12,19,27)],236,470,.42,30,30); M.chord([NT(s) for s in(8,15,24,31)],470,604,.40,20,30); M.chord([NT(s) for s in(12,19,24,27,34)],604,800,.62,30,40); M.chord([NT(s) for s in(1,8,13)],770,899,.55,40,6)
-    for f_,g_ in((790,.22),(797,.18)): M.put(M.knock(620,.03),f_,g_,.2,.3); M.put(M.knock(1900,.010),f_+1,g_*.5,.2,.3)
-    u=M.tt(.5); M.put(M.bp(q.normal(size=len(u)),1400,6000)*np.sin(np.pi*u/.5)**2,800,.12,.1,.3); M.put(M.fork(NT(31),7,3.0),816,.20,0,.6); M.put(M.knock(2600,.02),815,.16,0,.4); u=M.tt(.8); M.put(M.bp(q.normal(size=len(u)),500,2600)*np.sin(np.pi*u/.8)**2,834,.13,.3,.3)
-    M.extra=(M.drone(M.D1,[(0,.9),(60,.5),(128,.35),(232,.45),(480,.5),(604,.6),(780,.8),(899,1.1)],[(0,.7),(100,.25),(470,.5),(604,.4),(899,.95)])+M.nz(220,1300)*(.012+.05*np.interp(fr,[0,20,110,232,700,900],[.3,1,.3,.12,.2,.9]))[:,None])
-    M.whoosh(896,1.0,90,1100,.45,.4,.8); M.hush(HIT-5,HIT-.4,.45)
+    """A wall comes down in concert drums and loose wood. The cable is a gourd scraped slowly. The photograph is two small things: its frame ticking on the paper, a muted triangle, and a child's clay ocarina, which is her. The ocarina says three notes when the frame hangs level, and only finishes the tune once somebody has taken her off the wall."""
+    import real as R
+    q=np.random.default_rng(10); P=lambda x,f,g,pan=0,w=.35:M.put(x,f,g,pan,w); OC='Ocarina, Small'
+    P(R.hit('Bass Drum 1','_v7_rr1',-9,0,2.0),HIT,1.35,0,.45); P(R.hit('Cajon','hit1_fff',-12,0,.9),HIT,1.1,.1,.35); P(R.hit('Slit Drum','',-16,1,.9,None,1400),HIT+1.3,.9,-.2,.35); P(R.hit('Cajon','hit2_f',-9,1,.6),HIT+4.5,.6,.25,.4)
+    for k in range(64): f=HIT+3+100*q.random()**1.8; P(R.hit(('Cajon','Woodblock','Claves','Slit Drum')[k%4],'',-14+12*q.random(),k,.05+.10*q.random(),260,5200,.04),f,.95*q.random()**1.2*exp(-(f-HIT)/70.),q.uniform(-.8,.8),.5)      # bricks
+    for k in range(46): f=HIT+12+170*q.random()**1.2; P(R.hit('Shaker, Small','',-4+10*q.random(),k,.05,1500,9000,.03),f,.26*q.random(),q.uniform(-.9,.9),.4)      # plaster
+    def cable(f,d,s_,g,pan=0.): x=R.hit('Guiro','Slow',s_,int(f)%2,d,110,1500,d*.45); a=int(.25*len(x)); x[:a]*=np.linspace(0,1,a); P(x,f,g,pan,.5)
+    cable(34,1.7,-20,1.20,.25); cable(140,2.0,-22,1.05,-.3); cable(604,1.6,-21,.80,.2); cable(716,1.9,-22,.95,-.2); cable(806,2.4,-19,1.0,.1)
+    for f,s_,g in((196,-15,.62),(232,-17,.70),(279,-13,.55),(331,-16,.66),(392,-18,.72),(421,-14,.50),(462,-17,.66)):      # the rest of the house, settling, further off each time the lens closes
+        P(R.hit('Slit Drum','',s_,int(f)%3,.8,None,900),f,g,q.uniform(-.5,.5),.65)
+        for k in range(7): P(R.hit(('Claves','Woodblock')[k%2],'',-10+10*q.random(),k,.07,260,3600,.05),f+3+16*q.random(),.30*g*q.random(),q.uniform(-.7,.7),.6)
+    cable(258,1.9,-23,.85,.3); cable(366,1.9,-24,.80,-.3)
+    # it hangs on. Wood on paper, slower every time
+    for k in range(9): f=500+12.5*k; P(R.hit('Claves','',-12+2*(k%2),k,.05,None,2600,.03),f+2,.42*exp(-k/3.4),(-1)**k*.25,.3)
+    for f,g in((246,.20),(312,.22),(378,.24),(444,.26)): P(R.hit('Triangles','Triangle6_HitM_v1',-5,int(f)%2,.35,None,5200,.3),f,g,.15,.6)      # the nearer we get, the more we hear the glass over her
+    P(R.hit('Triangles','Triangle6_HitM_v2',-9,0,.5,None,4200,.4),493,.26,.3,.5)
+    sing=lambda f,n_,d,g,kind='sustain':P(R.note(OC,n_,kind,d=d,att=.05 if kind=='sustain' else 0,rel=.35),f,g*.62,-.05,.7)
+    for f,n_,d,g in((528,'D5',.9,.30),(556,'F5',.7,.28),(578,'E5',1.5,.30)): sing(f,n_,d,g)
+    for f,n_,d,g in((652,'D5',.8,.34),(676,'F5',.6,.32),(694,'A5',1.7,.36)): sing(f,n_,d,g)      # her eyes
+    M.hush(764,784,.55)
+    for f,g in((790,.60),(797,.48)): P(R.hit('Cajon','hit2_mp',-6,int(f)%2,.25,None,1500),f,g,.2,.25)      # boots
+    P(R.hit('Cabasa','Hit',-3,0,.25,900,6000),802,.30,.1,.25); P(R.hit('Claves','',-7,1,.08,None,3600,.05),815,.55,0,.3); P(R.hit('Triangles','Triangle6_HitM_v1',-2,0,.3,None,6000,.25),816,.22,0,.5)      # wire off the hook
+    for f,n_,d,g in((820,'D5',.45,.42),(833,'F5',.40,.40),(845,'A5',.45,.42),(858,'G5',.40,.40),(870,'F5',1.1,.42)): sing(f,n_,d,g)
+    P(R.hit('Vibraslap','rr1',-17,0,1.1,80,1800,.7),880,.42,0,.5)      # and here it comes again
+    M.hush(HIT-5,HIT-.4,.45); M.extra=M.nz(260,1400)*((.010)+.030*np.interp(M.F_,[0,20,110,232,700,900],[.3,1,.3,.10,.15,.8]))[:,None]
 NT=lambda s:36.7*2**(s/12)
 ROOM=(2.2,.55)
 if __name__=='__main__': print('eye x offsets from centre, pixels at 1920 tall: painted %s, photographed %s'%tuple([[round(q,2) for q in z] for z in start_checks()]),'lens %.0f to %.0f mm'%(L0,L1))

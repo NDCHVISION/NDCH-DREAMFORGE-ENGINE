@@ -273,32 +273,43 @@ def pose(K,f):
     if not TH.hide_render:
         J=tailor(f); A=J['wr']+np.array([0,.0,.0]); B=np.array([1.38,-4.35,.30]); u=np.linspace(0,1,60)[:,None]; P=A*(1-u)+B*u; P[:,2]-=(.26*4*(u*(1-u))[:,0]); P[:,2]=np.maximum(P[:,2],.006); an=np.arange(6)*pi/3; W=P[:,None]+.0024*np.stack([0*an,np.cos(an),np.sin(an)],-1)[None]; TH.data.vertices.foreach_set('co',W.astype('f4').ravel()); TH.data.update()
 def score(M):
-    q=np.random.default_rng(8); fr=M.F_
-    def tick(f,g=.2,p=0.,lo=1500): M.put(M.knock(lo+500*q.random(),.012),f,g,p,.4); M.put(M.knock(lo*.42,.02),f,g*.6,p,.4)
-    def scrape(f,d,g,sp=26): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),240,2600)*(1+.9*np.sin(2*pi*np.cumsum(sp+sp*.5*np.sin(pi*u/d))/M.SR))*np.sin(pi*u/d)**.6,1400),f,g,0,.45)
-    # wooden feet: they get the room of something ten times his size
-    X=[walkx(f)for f in range(0,104)]; ph=[(x+3.)/(.42*H) for x in X]
-    for f in range(1,104):
-        for o in(0.,.5):
-            if floor(ph[f]+o)>floor(ph[f-1]+o): tick(f,.30,-.4+.4*f/100,1250); M.put(M.boom(74,38,.9,.8,.4),f,.30,-.3+.3*f/100,.6)
-    M.put(M.boom(64,30,3.2,1.,.9),58,.55,0,.6); M.whoosh(60,1.8,70,700,.40,.5,.5)
-    for k in range(14): f=126+6.4*k+q.uniform(-1,1); u=M.tt(.18); M.put(M.bp(q.normal(size=len(u)),1500,5200)*np.sin(pi*u/.18)**.6,f,.17,(-1)**k*.45,.35)
-    for k in range(34): f=236+3.4*k; M.put(M.knock(3000+300*(k%3),.006),f,.11,.2,.35); u=M.tt(.09); M.put(M.bp(q.normal(size=len(u)),2400,7000)*np.sin(pi*u/.09),f+1.4,.05,.2,.3)
-    for g in('tr','bd','sl','sr','lp'): a,b=ROLL[g]; u=M.tt((b-a)/30.); M.put(M.bp(q.normal(size=len(u)),260,2200)*np.sin(pi*u/u[-1])**.8,a,.30,{'sl':-.4,'sr':.4}.get(g,0),.45)
-    for i in range(3): tick(340+5*i,.24,0,2100)
-    M.hush(384,393.4,.4); M.put(M.boom(60,26,3.4,1.2,.9),394,1.25,0,.55); M.put(M.crack(.08,120,3000),394,.55,0,.5)
-    for k in range(26): M.put(M.knock(2600+2600*q.random(),.006),396+34*q.random()**1.6,.12*q.random(),q.uniform(-.8,.8),.5)
-    scrape(396,1.7,.40,20)
-    for a,d,g in((491,.8,.42),(527,.8,.46),(567,.8,.42),(609,.8,.42),(647,.8,.42),(782,.75,.60)): scrape(a,d,g,30); M.put(M.boom(66,36,1.,.8,.5),a,.35,0,.4)
-    for f in(489,493,525,529,533,565,569,607,645,787,790): u=M.tt(.12); M.put(M.bp(q.normal(size=len(u)),800,3800)*np.exp(-u/.05),f,.24,-.1,.3)
-    for f in(672,679,687,754,762,812,820): tick(f,.20,0,1250)
-    M.put(M.boom(62,30,3.,1.,.9),690,.8,0,.6); M.put(M.boom(54,28,3.6,1.1,1.),800,1.25,0,.6); M.whoosh(800,1.5,60,900,.6,.5,.7)
-    for s,f,g in((24,92,.10),(27,150,.10),(31,206,.12),(36,352,.14),(31,440,.11),(24,470,.10),(36,692,.18),(39,716,.14),(43,804,.20),(48,822,.16)): M.put(M.fork(NT(s),8,3.4),f,g,q.uniform(-.4,.4),.7)
-    X=[walkx(f)for f in range(846,900)]
-    for i in range(1,len(X)):
-        for o in(0.,.5):
-            if floor((X[i]+3)/(.42*H)+o)>floor((X[i-1]+3)/(.42*H)+o): tick(846+i,.28,.4*i/54,1250)
-    M.chord([NT(s) for s in(0,12,15)],20,230,.30,30,30); M.chord([NT(s) for s in(12,19,24)],230,386,.36,30,6); M.chord([NT(s) for s in(12,13,20)],400,500,.24,20,30); M.chord([NT(s) for s in(8,15,20,24)],500,690,.36,40,14); M.chord([NT(s) for s in(12,19,24,27)],690,796,.52,14,8); M.chord([NT(s) for s in(0,12,19,24,31,36)],798,899,.62,8,16)
-    M.extra=(M.drone(M.D1,[(0,.7),(118,.6),(230,.55),(384,.6),(396,1.),(470,.6),(600,.8),(690,.7),(800,1.2),(899,.7)],[(0,.5),(230,.3),(394,.7),(600,.5),(800,.9),(899,.5)])+M.nz(200,900)*(.010+.015*np.interp(fr,[0,60,394,410,900],[1.,.6,.6,1.,1.]))[:,None])
+    """Everything is the size of the man who makes it: claves for his feet, a tiny shaker for his chalk, sleigh bells held in the fist for pins. His tune is a three-string strumstick, a folk thing a small man could play. The lamp is the only big sound here, a real snare drum dragged on its side, and it gets heavier every time he pulls."""
+    import real as R
+    q=np.random.default_rng(8); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); SK='Strumstick'; RS='Snare Drum, Rope Tension'
+    st=lambda n_,f,g,d=1.6,vl='vl2',pan=-.1:P(R.note(SK,n_,vl,d=d,rel=.5),f,g,pan,.45)
+    foot=lambda f,g,pan=0.:P(R.hit('Claves','',(-5,-8)[int(f*2)%2],int(f),.07,None,4200,.04),f,g,pan,.4)
+    def steps(a,b,g):
+        X=[walkx(f)for f in range(a,b)]; ph=[(x+3.)/(.42*H) for x in X]; n=0
+        for i in range(1,len(ph)):
+            for o in(0.,.5):
+                if floor(ph[i]+o)>floor(ph[i-1]+o): foot(a+i,g,-.4+.8*i/len(ph)); n+=1
+    steps(0,104,.50); steps(846,900,.48)
+    # he looks up at himself
+    for f,n_,g in((56,'D2',.50),(62,'A2',.40),(68,'D3',.44),(86,'F#3',.30),(96,'E3',.30)): st(n_,f,g,2.2)
+    for k in range(14): f=126+6.4*k+q.uniform(-1,1); P(R.hit('Shaker, Small','',2+5*q.random(),k,.14,1200,8000,.08),f,.34,(-1)**k*.45,.3)      # chalk
+    for k in range(5): P(R.hit('Woodblock','',9+2*(k%2),k,.05,None,5000,.03),138+17*k,.18,.3,.35)      # knots in the tape
+    TUNE=['D3','F#3','A3','F#3','E3','D3','B2','A2','D3','F#3','A3','B3','A3','F#3','E3','D3']
+    for i,n_ in enumerate(TUNE): st(n_,238+8.4*i,.34+.08*(i%4==0),.8)
+    for k in range(34): f=236+3.4*k; P(R.hit('Sleigh Bells','Sleighbells_Hit',6+3*(k%3),k,.035,2500,None,.025),f,.10,.2,.3)      # the needle
+    for g in('tr','bd','sl','sr','lp'): a,b=ROLL[g]; d=(b-a)/30.; x=R.hit('Cabasa','',-6,len(g),min(d,.5),300,3200,.2); P(x,a,.22,{'sl':-.4,'sr':.4}.get(g,0),.4)
+    for i in range(3): P(R.hit('Woodblock','',3,i,.08,None,4500),340+5*i,.34,0,.35)
+    # the lamp goes
+    M.hush(382,393.4,.25)
+    def drag(f,d,g,s_=-10): 
+        x=R.hit('Guiro','Slow',s_-6,int(f)%2,d,120,2000,.25); P(x,f,g,0,.4); P(R.hit(RS,'low_sn.*vl1',s_,int(f)%3,d,70,1500,.35),f,g*1.1,0,.4)
+    P(R.hit(RS,'low_ns.*vl3',-10,0,1.1,None,1600),394,1.15,0,.45); P(R.hit('Sleigh Bells','sleighbell2_hit_loud',-3,0,.5,900,None),395,.5,.2,.45); drag(396,1.5,.75,-9)
+    for k in range(14): P(R.hit('Sleigh Bells','Sleighbells_Hit',8*q.random(),k,.04,2000,None,.03),398+34*q.random()**1.6,.20*q.random(),q.uniform(-.8,.8),.5)
+    # so he pulls. Five times, and the strings climb with him
+    for i,(a,n1,n2) in enumerate(((491,'D2','A2'),(527,'E2','B2'),(567,'F#2','C#3'),(609,'G2','D3'),(647,'A2','E3'))):
+        drag(a,.75,.52+.05*i,-9+i); st(n1,a-2,.52,1.5,'vl3'); st(n2,a+1,.44,1.5,'vl3')
+    for f in(672,679,687): foot(f,.40)
+    for i,(n_,g) in enumerate((('D2',.66),('A2',.52),('D3',.52),('F#3',.56),('A3',.60))): st(n_,690+2.2*i,g,2.6,'vl3')      # it fits
+    for f,n_ in((720,'B3'),(729,'A3'),(738,'F#3')): st(n_,f,.34,1.2)
+    for f in(754,762): foot(f,.40)
+    M.hush(768,780,.35); drag(782,.7,.85,-5); P(R.hit(RS,'low_ns.*vl3',-12,1,1.2,None,1500),800,1.1,0,.5)      # and then a little more than fits
+    for i,(n_,g) in enumerate((('D2',.74),('A2',.60),('D3',.60),('F#3',.60),('A3',.62),('D4',.62))): st(n_,800+1.7*i,g,3.,'vl3')
+    for f in(812,820): foot(f,.38)
+    for i,n_ in enumerate(('D3','F#3','A3','B3','A3','F#3','D3')): st(n_,842+8.2*i,.44-.02*i,.8)
+    M.extra=M.nz(200,900)*.006
 NT=lambda s:36.7*2**(s/12)
 ROOM=(2.0,.5)
