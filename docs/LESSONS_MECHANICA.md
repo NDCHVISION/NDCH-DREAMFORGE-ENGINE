@@ -32,3 +32,6 @@ The owner heard the same sounds in every film, and he was right: thirteen scores
 15. **Judges watch the current cut before anything is rebuilt.** Old notes describe old faults.
 16. **Both orders, every time** (rule 45). On THE LAST ROW, Gemini picked whichever cut it saw second.
 17. **Check the last second for flashes.** The loop is where a hand crosses white paper while the camera moves in.
+18. **Show the old thing break before the rescue.** A BACKSTOP cut went to the hand while the old catch failed off screen, and the rescue made no sense. Sounds stop when their cause stops, too.
+19. **Long held high notes read as haunting,** whatever instrument plays them. THE NEGATIVE lost its bowed lead for low strings, a real nail and falling brick.
+20. **Zoom in wherever skin meets something that moves,** every dozen frames. In SECOND HAND a thumb came through the wall of the wobbling pot; at full size it looked fine.

@@ -1,0 +1,50 @@
+{
+  "posting": "044",
+  "title": "BACKSTOP",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-05-14T11:00:00-05:00",
+    "instagram": "2027-05-14T11:00:00-05:00",
+    "tiktok": "2027-05-14T11:00:00-05:00",
+    "facebook": "2027-05-14T11:00:00-05:00",
+    "x": "2027-05-14T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/BACKSTOP_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.4.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 6.4 to 5.8 (a tie by rule 45), Astra 8.5 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Backstop_NDCH_9x16.mp4",
+  "alt_text": "A heavy steel platform drops toward a man and one worn catch stops it. He sees that the second catch is missing, makes one and fits it. Later the old catch breaks, the platform drops, and the new one takes the weight. The man below keeps working. An original vignette.",
+  "location": {
+    "name": "Hagia Sophia",
+    "why": "Sinan built new supports against its walls about a thousand years after it opened. It still stands.",
+    "search": [
+      "Hagia Sophia",
+      "Istanbul, Turkey"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "The Next Man Never Knew ⚙️ #art #motivation",
+      "description": "One worn catch held.\n\nHe fitted another before he went home.\n\n#NDCH #Discipline #Character #VisualPhilosophy #Motivation",
+      "pinned_comment": "What did you fix that nobody ever noticed? 💪"
+    },
+    "instagram": {
+      "caption": "One worn catch held.\n\nHe fitted another before he went home.\n\n#NDCH #Discipline #Character #VisualPhilosophy #Motivation",
+      "first_comment": "What did you fix that nobody ever noticed? 💪"
+    },
+    "tiktok": {
+      "caption": "One worn catch held. He fitted another before he went home.\n\n#NDCH #Discipline #Character #VisualPhilosophy #Motivation",
+      "first_comment": "What did you fix that nobody ever noticed? 💪"
+    },
+    "facebook": {
+      "title": "BACKSTOP",
+      "description": "One worn catch held.\n\nHe fitted another before he went home.\n\n#NDCH #Discipline #VisualPhilosophy",
+      "first_comment": "What did you fix that nobody ever noticed? 💪"
+    },
+    "x": {
+      "text": "One worn catch held. He fitted another before he went home. #NDCH #Discipline #VisualPhilosophy",
+      "first_reply": "What did you fix that nobody ever noticed? 💪"
+    }
+  }
+}

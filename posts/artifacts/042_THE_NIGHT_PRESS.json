@@ -1,0 +1,50 @@
+{
+  "posting": "042",
+  "title": "THE NIGHT PRESS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-30T11:00:00-05:00",
+    "instagram": "2027-04-30T11:00:00-05:00",
+    "tiktok": "2027-04-30T11:00:00-05:00",
+    "facebook": "2027-04-30T11:00:00-05:00",
+    "x": "2027-04-30T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/THE_NIGHT_PRESS_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.2.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.9 (a tie by rule 45), Astra 8.5 to 8.1. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Night_Press_NDCH_9x16.mp4",
+  "alt_text": "A roller moves down the sky above dark rooftops, peeling away a printed strip of night. A printer pulls the strip free. One star is missing. He presses his inked thumb into the gap, leaving a gold star. A child at a window finds that star. An original vignette.",
+  "location": {
+    "name": "Mogao Caves",
+    "why": "A book printed in the year 868 was sealed in a cave here. So was an old map of the stars.",
+    "search": [
+      "Mogao Caves",
+      "Dunhuang, China"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Somebody Has to Pull the Night 🌌 #art #motivation",
+      "description": "Somebody has to pull the night.\n\nOne star is his.\n\n#NDCH #Craft #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "What did you make that nobody knows is yours? 💪"
+    },
+    "instagram": {
+      "caption": "Somebody has to pull the night.\n\nOne star is his.\n\n#NDCH #Craft #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you make that nobody knows is yours? 💪"
+    },
+    "tiktok": {
+      "caption": "Somebody has to pull the night. One star is his.\n\n#NDCH #Craft #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What did you make that nobody knows is yours? 💪"
+    },
+    "facebook": {
+      "title": "THE NIGHT PRESS",
+      "description": "Somebody has to pull the night.\n\nOne star is his.\n\n#NDCH #Craft #VisualPhilosophy",
+      "first_comment": "What did you make that nobody knows is yours? 💪"
+    },
+    "x": {
+      "text": "Somebody has to pull the night. One star is his. #NDCH #Craft #VisualPhilosophy",
+      "first_reply": "What did you make that nobody knows is yours? 💪"
+    }
+  }
+}

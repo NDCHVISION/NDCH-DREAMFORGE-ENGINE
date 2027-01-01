@@ -1,0 +1,50 @@
+{
+  "posting": "041",
+  "title": "THE NEGATIVE",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-23T11:00:00-05:00",
+    "instagram": "2027-04-23T11:00:00-05:00",
+    "tiktok": "2027-04-23T11:00:00-05:00",
+    "facebook": "2027-04-23T11:00:00-05:00",
+    "x": "2027-04-23T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/THE_NEGATIVE_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.5.; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.8 to 6.1, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Negative_NDCH_9x16.mp4",
+  "alt_text": "A family painted across the end wall of a house. The wall comes down. Behind it a small framed photograph still hangs level on its hook, and the painted child is in it, looking out. An original vignette.",
+  "location": {
+    "name": "Pompeii",
+    "why": "Faces are still painted on its walls. Most of their names are gone.",
+    "search": [
+      "Pompei",
+      "Pompeii Archaeological Park"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Nobody Asked Who She Was 📷 #art #motivation",
+      "description": "The whole street knew her face.\n\nNobody asked who she was.\n\n#NDCH #Legacy #Family #VisualPhilosophy #Motivation",
+      "pinned_comment": "Whose photo are you glad somebody kept? 💪"
+    },
+    "instagram": {
+      "caption": "The whole street knew her face.\n\nNobody asked who she was.\n\n#NDCH #Legacy #Family #VisualPhilosophy #Motivation",
+      "first_comment": "Whose photo are you glad somebody kept? 💪"
+    },
+    "tiktok": {
+      "caption": "The whole street knew her face. Nobody asked who she was.\n\n#NDCH #Legacy #Family #VisualPhilosophy #Motivation",
+      "first_comment": "Whose photo are you glad somebody kept? 💪"
+    },
+    "facebook": {
+      "title": "THE NEGATIVE",
+      "description": "The whole street knew her face.\n\nNobody asked who she was.\n\n#NDCH #Legacy #VisualPhilosophy",
+      "first_comment": "Whose photo are you glad somebody kept? 💪"
+    },
+    "x": {
+      "text": "The whole street knew her face. Nobody asked who she was. #NDCH #Legacy #VisualPhilosophy",
+      "first_reply": "Whose photo are you glad somebody kept? 💪"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "posting": "039",
+  "title": "NIGHT SHIFT",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-04-09T11:00:00-05:00",
+    "instagram": "2027-04-09T11:00:00-05:00",
+    "tiktok": "2027-04-09T11:00:00-05:00",
+    "facebook": "2027-04-09T11:00:00-05:00",
+    "x": "2027-04-09T11:00:00-05:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/NIGHT_SHIFT_cover_vertical.jpg"
+  },
+  "note": "DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.7; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.5 to 6.3, Astra 8.7 to 8.2. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Night_Shift_NDCH_9x16.mp4",
+  "alt_text": "A dark city street in warm amber light. A lamp goes out as a woman reaches it at the end of her shift. She climbs the post and mends it. From above, all the lamps she has mended make one lit road. A bus follows it with her asleep in the back. An original vignette.",
+  "location": {
+    "name": "St. Mark's Church, Zagreb",
+    "why": "Gas lamps still stand around it in the Upper Town, and lamplighters still light them by hand.",
+    "search": [
+      "Crkva sv. Marka",
+      "Zagreb, Croatia"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "She Lit the Way Home 🚌 #art #motivation",
+      "description": "Her shift was over. The lamp went out anyway.\n\nShe climbed back up.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "pinned_comment": "Who helped you get home without taking credit? 💪"
+    },
+    "instagram": {
+      "caption": "Her shift was over. The lamp went out anyway.\n\nShe climbed back up.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who helped you get home without taking credit? 💪"
+    },
+    "tiktok": {
+      "caption": "Her shift was over. The lamp went out anyway. She climbed back up.\n\n#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "Who helped you get home without taking credit? 💪"
+    },
+    "facebook": {
+      "title": "NIGHT SHIFT",
+      "description": "Her shift was over. The lamp went out anyway.\n\nShe climbed back up.\n\n#NDCH #Resilience #VisualPhilosophy",
+      "first_comment": "Who helped you get home without taking credit? 💪"
+    },
+    "x": {
+      "text": "Her shift was over. The lamp went out anyway. She climbed back up. #NDCH #Resilience #VisualPhilosophy",
+      "first_reply": "Who helped you get home without taking credit? 💪"
+    }
+  }
+}
