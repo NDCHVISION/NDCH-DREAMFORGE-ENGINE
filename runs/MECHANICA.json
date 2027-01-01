@@ -2,7 +2,7 @@
   "slug": "MECHANICA",
   "goal": "NDCH MECHANICA as its own weekly series: STRUCK Jan 1, then Fridays from Jan 22, 2027 (docs/MECHANICA_SERIES.md)",
   "phase": "review",
-  "updated": "2026-12-31T05:30:00.000Z",
+  "updated": "2027-01-01T12:00:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -24,6 +24,14 @@
     {
       "fact": "Owner, Dec 30, 2026: MECHANICA is its own series, one film a week on every channel, one cover look; THE MARGIN approved",
       "proof": "docs/MECHANICA_SERIES.md, posts/artifacts/037"
+    },
+    {
+      "fact": "Owner, Dec 31, 2026: the scores sounded like each other. Every 2027 film except THE TAKE now has its own ensemble of recorded instruments",
+      "proof": "docs/LESSONS_MECHANICA.md; Gemini on four films side by side, sound only: no shared melody, lead or pad"
+    },
+    {
+      "fact": "OVERBURDEN, CLEARANCE and THE FITTING beat their old cuts with Gemini and Astra, both orders",
+      "proof": "reviews/order-test/log.json"
     }
   ],
   "rejected": [
@@ -42,16 +50,27 @@
     {
       "idea": "Single stills in the series (THE FITTING, HIGH WATER, THE NIGHT PRESS)",
       "why": "Owner, Dec 30, 2026: they should have been films. HIGH WATER dropped; the other two get rebuilt as films"
+    },
+    {
+      "idea": "A sad tune to carry the feeling (CARBON on piano, twice; BACKSTOP on saxophone; NIGHT SHIFT on harmonica)",
+      "why": "Both judges marked them below the old drones. Weight and rhythm first, a few notes at the turn"
+    },
+    {
+      "idea": "THE TAKE in the series",
+      "why": "Gemini and Astra both said to drop it: real bowing cannot be faked in code. Recommended to the owner to shelve it; his call"
     }
   ],
   "next": [
     "Schedule THE MARGIN for Fri Jan 22 on all five",
     "HAUL THE SUN II: replace the old cut on YouTube and move it to Fri Jan 29",
-    "Rebuild the nine 2027 films from their ask-for-a-9 lists (branch claude/mechanica-art-2027); a film gets a kit and a date here only once it passes",
-    "THE NIGHT PRESS and THE FITTING: concept to Gemini and Astra, then build"
+    "Run the missing review orders on CARBON, THE NIGHT PRESS, THE NEGATIVE, NIGHT SHIFT, BACKSTOP, SECOND HAND and THE LAST ROW (final cuts), log them here",
+    "Astra on the five new covers and the changed alt texts, then kits and covers for every film that passed",
+    "New covers for the ten earlier films"
   ],
   "unverified": [
-    "Gemini has not seen the last fixes on WHERE IT LANDED (sand) and EIGHT PEDALS (voice start), because three rounds were used"
+    "Gemini has not seen the last fixes on WHERE IT LANDED (sand) and EIGHT PEDALS (voice start), because three rounds were used",
+    "CARBON, THE NIGHT PRESS, THE NEGATIVE and NIGHT SHIFT won every order run so far, but not every order has been run with both judges",
+    "No 2027 film has reached a 9 overall: Gemini 7.1 to 7.7, Astra 8.2 to 8.7"
   ],
   "actions": []
 }

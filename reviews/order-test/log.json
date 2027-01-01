@@ -98,8 +98,8 @@
       "wording": "COMPARE_PROMPT in lib/review-compare.ts, with the film's own parts named",
       "verdict": "new",
       "runs": [
-        {"reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 7.8, "secondScore": 8.5, "note": "same account as earlier reviews of this film, so it may remember them"},
-        {"reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.5, "secondScore": 7.9, "note": "same winner both ways"}
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 7.8, "secondScore": 8.5, "note": "same account as earlier reviews of this film, so it may remember them" },
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.5, "secondScore": 7.9, "note": "same winner both ways" }
       ]
     },
     {
@@ -107,8 +107,8 @@
       "wording": "COMPARE_PROMPT in lib/review-compare.ts, with the film's own parts named",
       "verdict": "new",
       "runs": [
-        {"reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 6, "secondScore": 8},
-        {"reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.1, "secondScore": 6.9, "note": "same winner both ways"}
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 6, "secondScore": 8 },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.1, "secondScore": 6.9, "note": "same winner both ways" }
       ]
     },
     {
@@ -118,6 +118,78 @@
       "runs": [
         { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 6.5, "secondScore": 6.8, "note": "fall and soup cut better in the new one; oath stiff, jaw wipe a gimmick" },
         { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 7.0, "secondScore": 7.5, "note": "fall, figs, soup cut and oath better in the new one; oath slightly stiff, second jaw wipe overused. First try errored, retried once" }
+      ]
+    },
+    {
+      "id": "2026-12-31 THE LAST ROW, v5 vs v4 (the row behind stands because she did), Gemini 4 Neon",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "tie",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 7.0, "secondScore": 7.5 },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 7.4, "secondScore": 7.9 }
+      ]
+    },
+    {
+      "id": "2026-12-31 THE LAST ROW, v5 vs v4 (the row behind stands because she did), ChatGPT Astra 6.3 (Medium)",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.5, "secondScore": 8.2 },
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 8.3, "secondScore": 8.7 }
+      ]
+    },
+    {
+      "id": "2026-12-31 OVERBURDEN, v8 vs v7 (the older man stops him until the grit stops), Gemini 4 Neon",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 7.0, "secondScore": 6.0 },
+        { "reviewer": "Gemini 4 Neon", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 6.0, "secondScore": 7.0 }
+      ]
+    },
+    {
+      "id": "2026-12-31 OVERBURDEN, v8 vs v7 (the older man stops him until the grit stops), ChatGPT Astra 6.3 (Medium)",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "new", "second": "old", "firstScore": 8.5, "secondScore": 8.0 },
+        { "reviewer": "GPT-6.3 Astra", "date": "2026-12-31", "first": "old", "second": "new", "firstScore": 7.6, "secondScore": 8.3 }
+      ]
+    },
+    {
+      "id": "2027-01-01 CLEARANCE, v6 vs the Dec 31 cut (new picture and recorded sound), Gemini 4 Neon",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 7.1, "secondScore": 6.6 },
+        { "reviewer": "Gemini 4 Neon", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 5.9, "secondScore": 7.1 }
+      ]
+    },
+    {
+      "id": "2027-01-01 CLEARANCE, v6 vs the Dec 31 cut (new picture and recorded sound), ChatGPT Astra 6.3 (Medium)",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 8.4, "secondScore": 7.9 },
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 7.9, "secondScore": 8.6 }
+      ]
+    },
+    {
+      "id": "2027-01-01 THE FITTING, v2 vs v1 (he hauls the lamp in on his own thread), Gemini 4 Neon",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "Gemini 4 Neon", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 7.4, "secondScore": 6.4 },
+        { "reviewer": "Gemini 4 Neon", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 5.7, "secondScore": 7.1 }
+      ]
+    },
+    {
+      "id": "2027-01-01 THE FITTING, v2 vs v1 (he hauls the lamp in on his own thread), ChatGPT Astra 6.3 (Medium)",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "new",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 8.7, "secondScore": 8.1 },
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 7.5, "secondScore": 8.4 }
       ]
     }
   ]
