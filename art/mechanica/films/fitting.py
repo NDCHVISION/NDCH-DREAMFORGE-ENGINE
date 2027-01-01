@@ -7,7 +7,7 @@ from math import *
 from clock import *
 SHOTS=[('rise',0,118),('chalk',118,226),('sew',226,372),('slide',372,470),('pull',470,520),('feet',520,558),('fit',558,742),('more',742,842),('walk',842,900)]
 LOOPX=8
-CAPS=[(['Three inches','*tall.*'],26,106,{'y':470}),(['He measured','his *shadow.*'],136,220,{'y':470}),(['He made it','*bigger.*'],798,841,{'y':470})]
+CAPS=[(['Three inches','*tall.*'],26,106,{'y':470}),(['He measured','his *shadow.*'],136,220,{'y':470}),(['He made it *bigger.*'],822,866,{'y':1535})]
 SHUT={'rise':.45}; BLEND=0
 CYC=dict(bounces=4,diffuse=3,trans=2,clamp=10.)
 H=.76; YM=-5.0; LZ=.185; S0=8.0; D0=5.0/(S0-1)          # him, where he stands, height of the flame, the size the suit is cut to, how near the lamp is then
