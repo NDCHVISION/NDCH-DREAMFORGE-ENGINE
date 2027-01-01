@@ -7,6 +7,7 @@ Its own series, not MOTICLIPS (owner, Dec 30, 2026). MOTICLIPS moves a finished 
 - **Cover:** the decisive moment. See below.
 - **No stills.** A MECHANICA idea is a film or it is not made (owner, Dec 30, 2026).
 - **Quality:** Gemini and Astra both watch it, their marks are written side by side and never swapped (Astra marks higher), and both are asked what would make it a 9. A new cut replaces the old one only under rule 45.
+- **Sound:** every film has its own small ensemble of recorded instruments, and no two share a lead voice (owner, Dec 31, 2026). `docs/LESSONS_MECHANICA.md` has this and the other lessons. Read it before building or re-cutting a film.
 - **A film takes a date only when it has passed.** If one is late, the next finished film moves up.
 
 ## Order
