@@ -11,7 +11,19 @@ Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round.
 | 5 (Dec 31) | v13 | 7.8 (Astra 6.3: 8.1) | stops the scroll (both) | NEEDS WORK (bar 9.0) |
 | 6 (Dec 31) | v14 | 7.5 (Astra 6.3: 7.8) | soft (Astra: stops the scroll) | NEEDS WORK (bar 9.0) |
 
-**v15 is the newest cut (Dec 31, 2026): `..._9x16_v15.mp4`, sha256 `4a6a810e7ee3`, release gate and loop check PASS.** The owner asked for it ("do everything else") and heard that "broken" in "Two promises, broken" was not clear. It does every open item in the round 6 table except the two named there as rejected or not asked for.
+**v16 is the newest cut (Dec 31, 2026): `..._9x16_v16.mp4`, sha256 `638562d3ce66`, release gate, loop check and flash check PASS. Not scored.**
+
+v14 against v15, Gemini, both orders: **a tie** (rule 45). It gave v15 6.5 to 6.8 when v15 came first and 7.5 to 7.0 when it came second, so the second slot won both times. Averages: v15 7.0, v14 6.9. Astra was not run (ChatGPT was signed out in the connected Chrome). Its notes agree in both orders, and v16 acts on those only:
+
+| Said in both orders | v16 |
+|---|---|
+| The raised leg at 0:53 is stiff | It bends at the joint and the foot follows the knee; his whole face stays in frame; the foot clears the header |
+| The jaw wipe is a gimmick, overused the second time | Only the one at 0:05 stays. At 0:36.6 it cuts on the snap |
+| The fall (0:32) and the cut into the soup (0:42) are better than v14 | kept |
+
+Said once: the crow crosses the fruit. It is smaller and lands clear of it.
+
+**v15 (Dec 31, 2026): `..._9x16_v15.mp4`, sha256 `4a6a810e7ee3`, release gate and loop check PASS.** The owner asked for it ("do everything else") and heard that "broken" in "Two promises, broken" was not clear. It does every open item in the round 6 table except the two named there as rejected or not asked for.
 
 | Change in v15 | How |
 |---|---|

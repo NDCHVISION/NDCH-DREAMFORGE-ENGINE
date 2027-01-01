@@ -4,7 +4,7 @@ R='/home/claude/work/recall7/';H,W=1920,1280
 cl=cv2.imread('clean3.png').astype(np.float32);load=lambda n:(lambda a:np.dstack([a[...,:3]*(a[...,3:]/255.),a[...,3]/255.]).astype(np.float32))(cv2.imread(n,-1).astype(np.float32))
 CR,LG=load('crow.png'),load('figleg.png');ez=lambda x:(lambda x:x*x*(3-2*x))(min(max(x,0),1))
 U,V=np.meshgrid(np.arange(1080,dtype=np.float32),np.arange(1920,dtype=np.float32));yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
-KN=np.array([846.,862.]);CF=np.array([204.,358.]);SC=.80
+KN=np.array([846.,862.]);CF=np.array([204.,358.]);SC=.68
 T0,CUT,SLAM,HIT=2.6,5.2,3.86,4.02
 rng=np.random.default_rng(6);mot=np.c_[rng.uniform(0,1080,40),rng.uniform(0,1920,40),rng.uniform(1.,2.2,40),rng.uniform(-10,10,40),rng.uniform(-22,-6,40)]
 fea=[(rng.uniform(-30,60),rng.uniform(-90,-20),rng.uniform(-170,40),rng.uniform(-260,-60),rng.uniform(0,6.28),rng.uniform(-6,6),rng.uniform(16,30)) for _ in range(7)]
@@ -15,8 +15,8 @@ def leg(t):                                                            # degrees
     if t<HIT: return -15+60*((t-SLAM)/(HIT-SLAM))**1.6
     return 45+2.6*np.exp(-(t-HIT)*9)*np.sin((t-HIT)*46)
 def crow(t):                                                           # foot x, foot y, lean (deg)
-    e=ez((t-2.80)/.36);h=np.sin(np.pi*min(max((t-2.80)/.36,0),1));x=398+192*e;y=964+130*e-46*h;lean=24*ez((t-3.34)/.32)+2.5*np.sin(t*7)*(t<3.3)-8*h
-    if t>HIT-.03: u=t-HIT+.03;e=ez(u/.34);h=np.sin(np.pi*min(u/.34,1));x+=-192*e;y+=-130*e-52*h;lean=lean*(1-ez(u/.1))-20*h+12*ez((u-.8)/.5)+1.2*np.sin(t*5)
+    e=ez((t-2.80)/.36);h=np.sin(np.pi*min(max((t-2.80)/.36,0),1));x=404+214*e;y=964+128*e-46*h;lean=24*ez((t-3.34)/.32)+2.5*np.sin(t*7)*(t<3.3)-8*h
+    if t>HIT-.03: u=t-HIT+.03;e=ez(u/.34);h=np.sin(np.pi*min(u/.34,1));x+=-214*e;y+=-128*e-52*h;lean=lean*(1-ez(u/.1))-20*h+12*ez((u-.8)/.5)+1.2*np.sin(t*5)
     return x,y,lean
 def warp(spr,piv,at,ang,sc,cam):
     cx,cy,z=cam;a=np.radians(ang);K=sc*z;A=K*np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]]);o=np.array([(at[0]-cx)*z+540,(at[1]-cy)*z+960])

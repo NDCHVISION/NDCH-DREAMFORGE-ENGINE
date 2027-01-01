@@ -60,6 +60,11 @@
    "fact": "S7 v15: clear 'broken', crow refused at the figs, one continuous fall, raised oath, jaws and horizon transitions, captions 74 px. 72.6 s, 11.9 Mbps, -14.5 LUFS, sha256 4a6a810e7ee3.",
    "proof": "reviews/THE_RECALL_S7/rounds.md; release gate and loop check PASS",
    "date": "2026-12-31"
+  },
+  {
+   "fact": "S7 v14 against v15, Gemini, both orders: tie (v15 7.0, v14 6.9 on average). S7 v16 fixes the two faults named in both orders: bent, natural oath and one jaw wipe. 72.6 s, 11.9 Mbps, -14.4 LUFS, sha256 638562d3ce66. Not scored.",
+   "proof": "reviews/order-test/log.json; reviews/THE_RECALL_S7/rounds.md; release gate, loop and flash check PASS",
+   "date": "2026-12-31"
   }
  ],
  "rejected": [
@@ -89,7 +94,7 @@
   }
  ],
  "next": [
-  "S7 v14 against v15 in both orders (Gemini and Astra), then the owner decides on 031",
+  "Owner: approve S7 v16 for 031, or not",
   "031: YouTube cover with the NDCH logo (cover chat in assets/covers/the-recall/README.md), then upload the reel (109 MB, too big for the browser upload tool)",
   "030 carousel: Instagram and Facebook on Feb 6, TikTok on Feb 25, first comments Mar 7 (reminders set)",
   "S4 slide IX cloak fix (ChatGPT re-make)",
@@ -97,7 +102,7 @@
  ],
  "unverified": [
   "Narration naturalness by ear (only speech-to-text checked)",
-  "S7 v14 against v15 in both orders; Gemini score of S4 v4, S5 and S6"
+  "S7 v16 unscored; Astra on S7 v15 and v16; Gemini score of S4 v4, S5 and S6"
  ],
  "actions": [
   {
