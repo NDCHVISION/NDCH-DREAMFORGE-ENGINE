@@ -7,7 +7,7 @@ Get NDCH FREQ 006, I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, ready for Fri J
 
 STOP and tell me if any of these is missing. Never use the rough preview.
 - The four files below, cut from the final render over the 16 Hz binaural mix, with a passing FREQ QC and Gemini review.
-- The large-text covers, vertical and horizontal, with the NDCH logo. The hub only has the older marble ones.
+- The black marble covers, vertical and horizontal, from `assets/covers/` (the files the post kit lists). Not the yellow large-text ones (owner, Dec 31, 2026).
 - A clear slot: ARTIFACT 014 STRUCK is set for Jan 1, 11:00 AM on every account and stays there. If anything else is set within two hours of a FREQ 006 post, ask me before you schedule.
 
 FILES (keep these exact names, never an id or "final_v2"):

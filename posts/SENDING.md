@@ -24,7 +24,7 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 **The note:** `<number> | <TITLE>.`, the reel's own line, one question a person can answer in one line, 💪. It must not repeat the first comment. Astra 6.3 checks it. Notes live in `posts/sends.json`.
 
 **Who gets it**
-- **TikTok @ndchvision:** everyone in "Send to friends", minus the skip list.
+- **TikTok @ndchvision:** the fixed list of 82 friends, never everyone shown. On Dec 31, 2026 the "Send to friends" box grew from 93 to 334 names, because it now lists accounts we follow.
 - **Instagram @ndchvision:** the small list of people and creator pages who already have a chat with us. Not everyone.
 - **Skip list, both platforms:** our own accounts, brands, media, celebrities, business pages that never wrote back, and anyone the owner put on hold.
 - **Anyone who asks to stop, or objects, comes off for good.** Tell the owner.
@@ -39,6 +39,8 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 
 **An entry marked `skipped` in `posts/sends.json` is never sent.**
 
+**A send over the weekly limit** needs the owner's own request, recorded as `owner_override` in `posts/sends.json`. If a platform shows a warning, a limit or a "confirm it's you" screen, stop the DMs there and ask him.
+
 **If a click or a page fails, look before trying again.** Never press Send twice on a guess.
 
 **A reel with no note in `posts/sends.json`:** write one with Astra, show the owner, and send after his yes.
@@ -49,6 +51,6 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 | --- | --- | --- | --- |
 | 034 ANECHOIC | Dec 28, 2026 | 28 of 28 | 79 of 82 |
 | AXIOM, second version (owner asked) | Dec 29, 2026 | 28 of 28 | 80 of 80 |
-| 035 BACKWASH | skipped, weekly limit reached | none | none |
+| 035 BACKWASH (owner asked, over the weekly limit) | Dec 31, 2026 | 26 of 28 | 82 of 82 |
 
 Sends before this page: 029 PRESENCE, 030 RECEPTION, 031 SAME IRON and FREQ 002.
