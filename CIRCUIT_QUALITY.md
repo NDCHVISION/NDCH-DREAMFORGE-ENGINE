@@ -67,6 +67,7 @@ preview, and each render's PR says how they were met.
 | M31 | **Look at full-size stills in the real set before the long render.** Plain-light previews hid ragged cuffs, a hose-smooth rope and the arm in the rail. `still.sh BEAT 8,45,100 out.jpg` takes two minutes. |
 | M32 | **Measure the trailing boot, don't eyeball it.** `stepcheck.py man` prints how far the shin kicks back and how deep a boot enters a step. On 001 II it went from 101 to 70 degrees and from 9 to 5 mm. Knees track over the toes: splayed knees are what puffs a long coat out like a bell. |
 | M33 | **Check his height over the ground for the whole shot, not the part the preview showed.** The height table for the 001 II walk stopped halfway along the path, so the hill rose and he did not: 25 cm too low by the last second, feet still clean. `armcheck.py walk` now prints hip height over the ground from first stride to last and fails past 5 cm. Previews run the full length of the shot. |
+| M34 | **Measure how much he moves, not only what he touches.** Every contact check passed on 001 II while he lunged 21 degrees forward with 83 cm steps and rocked 37 cm on the bell rope, dragging the coat 32 cm. Weight is a steady trunk with the arms and legs at work. `motion.py walk` and `motion.py rope` print lean, step, body and hem travel and fail past the limits. Run them before any long render, and get an outside review of the preview first. When the Gemini app errors on a clip, give it time-stamped frame sheets. |
 
 ## L. Look
 
