@@ -58,6 +58,7 @@ def fistrot(rig,s,ax,y):
 def bump(x,c,w): return math.exp(-((x-c)/w)**2)
 def cyc(x,T): return (x+T/2)%T-T/2
 # ------------------------------------------------------------------ walk, uphill in the mud
+WK=[float(x) for x in os.environ.get('WK','.60,4.5,.35,-.012').split(',')]      # walk: stride against the capture, forward lean in degrees, how much of its swing stays, hip height
 class Walk:
     clip='heavy'; X0=-35.2; TEMPO=.93; LEAN=-.03; HEAD=-.12
     def __init__(s,rig):
@@ -73,6 +74,11 @@ class Walk:
         if not hasattr(s,'B0'):
             q=[]
             for x in np.linspace(0,Tc,33)[:-1]: K.pose_at(rig,'heavy',x); vl.update(); v=pb[P+'Neck'].head-pb[P+'Hips'].head; q.append((pb[P+'Hips'].head.z,math.atan2(-v.y,v.z)))
+            s.LQ={}
+            for n_ in('Arm','ForeArm'):
+                m_=np.zeros(4); r_=None
+                for x in np.linspace(0,Tc,17)[:-1]: K.pose_at(rig,'heavy',x); v=np.array(pb[P+'Left'+n_].rotation_quaternion); r_=v if r_ is None else r_; m_+=v*(1 if v@r_>=0 else -1)
+                s.LQ[n_]=Quaternion(m_/np.linalg.norm(m_))
             s.B=np.array(q); s.B0=s.B.mean(0); K.pose_at(rig,'heavy',c%Tc)
         vl.update(); f=lambda k:float(np.interp(c%Tc,np.linspace(0,Tc,33),np.r_[s.B[:,k],s.B[0,k]]))-s.B0[k]
         q=pb[P+'Hips']; q.location=q.location+q.bone.matrix_local.to_quaternion().inverted()@Vector((0,0,-.45*f(0)-.012)); vl.update(); g=-.62*f(1); AL.rot(rig,'Spine','X',g*.5); AL.rot(rig,'Spine1','X',g*.5)
@@ -80,8 +86,8 @@ class Walk:
     def surf(s,x,y): return float(G.ground(x,y))
     def cl(s,t): return s.c0+(t+PRE/FPS)*s.TEMPO+.045*math.sin(t*1.9)+.02*math.sin(t*4.3+1)      # no metronome
     def frame(s,t):
-        x=s.X0+GT.V['heavy']*s.cl(t); y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
-    def at_c(s,c): x=s.X0+GT.V['heavy']*c; y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
+        x=s.X0+WK[0]*GT.V['heavy']*s.cl(t); y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
+    def at_c(s,c): x=s.X0+WK[0]*GT.V['heavy']*c; y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
     def target(s,sd,n):
         if (sd,n) not in s.tg:
             c=GT.MID['heavy'][sd]+n*s.Tc; K.pose_at(s.rig,'heavy',c%s.Tc); bpy.context.view_layer.update(); b,_,yw=GT.foot(s.rig,sd); x,y,hd=s.at_c(c); r=np.random.default_rng(n*2+(sd=='Left')+40).normal(0,1,2)*[.012,.010]; f=-b.y+r[0]; w=b.x*1.12+r[1]; p=(x+math.cos(hd)*f-math.sin(hd)*w,y+math.sin(hd)*f+math.cos(hd)*w); g=(s.surf(p[0]+.12*math.cos(hd),p[1]+.12*math.sin(hd))-s.surf(p[0]-.12*math.cos(hd),p[1]-.12*math.sin(hd)))/.24; s.tg[sd,n]=(p[0],p[1],s.surf(*p),hd,math.atan(g))
@@ -101,9 +107,13 @@ class Walk:
         AL.rot(rig,'Spine','X',s.LEAN); AL.rot(rig,'Spine1','X',s.LEAN+.03*load); AL.rot(rig,'Spine1','Z',-.22*yawS); AL.rot(rig,'Spine2','Z',-.30*yawS); AL.rot(rig,'Spine2','Y',.050*Lw)
         for q in('Left','Right'): AL.rot(rig,q+'Shoulder','Y',(.045 if q=='Right' else -.045)*bump(cyc(c-lc[q=='Right']-.23,Tc),0,.14)*-1)
         AL.rot(rig,'Neck','X',-.02); AL.rot(rig,'Head','X',s.HEAD-.030*load); AL.rot(rig,'Head','Z',-.25*yawS+.05*math.sin(t*.9)); AL.rot(rig,'Head','Y',-.040*Lw)
+
+        vl.update(); v_=pb[P+'Neck'].head-pb[P+'Hips'].head; now=math.atan2(-v_.y,v_.z); dl=D(WK[1])+WK[2]*(now-D(20.8))-now; AL.rot(rig,'Hips','X',dl*.40); vl.update(); AL.rot(rig,'Spine','X',dl*.30); AL.rot(rig,'Spine1','X',dl*.30); AL.rot(rig,'Head','X',-dl*.55); vl.update()      # he leans into the hill, he does not fall into it
+        for n_ in('Arm','ForeArm'): b_=pb[P+'Left'+n_]; b_.rotation_quaternion=slerp(s.LQ[n_],b_.rotation_quaternion,.62)      # the free arm swings easy from a soft elbow
+        vl.update(); AL.rot(rig,'LeftForeArm','X',-D(16)); AL.rot(rig,'LeftArm','X',D(7))
         AL.rot(rig,'RightShoulder','Y',.07); L.swing(rig,D(9)); AL.rot(rig,'LeftArm','Y',D(-2))
         x,y,hd=s.frame(t); z=float(np.interp(x,s.xs,s.zs)); fw=.018*math.sin(4*math.pi*(c-.30)/Tc)
-        MW=Matrix.Translation(Vector((x+math.cos(hd)*(fw+.03)-math.sin(hd)*lat,y+math.sin(hd)*(fw+.03)+math.cos(hd)*lat,z-.040-.026*load)))@Matrix.Rotation(hd+math.pi/2,4,'Z')
+        MW=Matrix.Translation(Vector((x+math.cos(hd)*(fw+.03)-math.sin(hd)*lat,y+math.sin(hd)*(fw+.03)+math.cos(hd)*lat,z+WK[3]-.018*load)))@Matrix.Rotation(hd+math.pi/2,4,'Z')
         rig.matrix_world=MW; vl.update()
         for sd,(n,a,b,A,B) in T0.items():
             if c<=b: w,g,sh=setfoot(rig,MW,sd,A,A[3]-hd,-A[4],s.surf,True); log.append((t,sd,n,'st',w.copy(),g,sh))
@@ -153,8 +163,9 @@ class Stair:
         da=(RA[0]+.060*math.sin(4*math.pi*(c-.02)/Tc))/1.08; ah=a+da; j=(ah-G.SA(0))/math.radians(G.ANG); ta=Vector((-math.sin(ah),math.cos(ah),0)); sl=G.RISE/(math.radians(G.ANG)*1.08); ax=(ta+Vector((0,0,sl))).normalized(); o_=Vector((math.cos(ah),math.sin(ah),0)); C=Vector((G.ST[0]+1.08*math.cos(ah),G.ST[1]+1.08*math.sin(ah),G.RISE*(j+1)+.95)); s.rail=C
         Rw,fc=fistrot(rig,'Right',ax,o_*1.+Vector((0,0,-.30))); g,o=armik(rig,'Right',C-Rw@fc,Rw,1.,pole=Vector(RA[1:4])); log.append((t,'ARM',0,'arm',Vector(),g,o)); return MW
 HUP=float(os.environ.get('HUP','.03')); RA=[float(x) for x in os.environ.get('RA','.54,-1.,.3,-.2').split(',')]      # rail hand: how far ahead, and where the elbow points
-STW=float(os.environ.get('STW','.60'))      # how wide he stands on the rope
+STW=float(os.environ.get('STW','.50'))      # how wide he stands on the rope
 # ------------------------------------------------------------------ the bell rope: he hangs his weight on it
+PO=float(os.environ.get('PO','.45')); HT=float(os.environ.get('HT','.86')); YK=float(os.environ.get('YK','.60')); SINK=float(os.environ.get('SINK','.06')); RB=[float(x) for x in os.environ.get('RB','.36,-9.,.35,.35,.62').split(',')]      # rope: how much body travel stays, sideways lean in degrees, how much of its swing stays, how far the weight shift goes
 class Rope:
     """the bell rope comes down to him over a block on the ring; he hauls it hand over hand (captured move). A hand on the rope moves exactly as the rope moves"""
     clip='haul'; HZ=G.GZ; r=6.02; az=D(20.); LS=None; TH=D(31); RR=.0150; G=[]; C0=62/24.; TILT=D(0); LIFT=float(os.environ.get('LIFT','.21')); Y0=float(os.environ.get('Y0','-.398'))
@@ -162,7 +173,7 @@ class Rope:
         L.clipc('haul'); s.rig=rig; s.p=Vector((s.r*math.cos(s.az),s.r*math.sin(s.az),G.GZ)); s.hd=s.az+math.pi*.5; s.f=Vector((math.cos(s.hd),math.sin(s.hd),0)); s.l=Vector((-s.f.y,s.f.x,0)); s.feet=None; s.steps={}
         s.yaw=s.hd+math.pi/2+s.YAW; s.M0=Matrix.Translation(s.p)@Matrix.Rotation(s.yaw,4,'Z'); vl=bpy.context.view_layer; pb=rig.pose.bones; Tc=K._C['haul'][0][-1]; ts=np.arange(0,Tc-1e-3,1/24.); q=[]
         for t in ts: K.pose_at(rig,'haul',t); vl.update(); q.append([-pb[P+k+'Hand'].head.x/math.cos(s.TH) for k in('Left','Right')])
-        s.ts=ts; q=np.array(q); q=.22+(q-.22)*np.array([.95,.46])+np.array([0,.03]); k=np.hanning(5); k/=k.sum(); q=np.stack([np.convolve(np.pad(q[:,i],2,'edge'),k,'valid') for i in(0,1)],1)
+        s.ts=ts; q=np.array(q); q=.22+(q-.22)*np.array([.95,.46])*HT+np.array([0,.03]); k=np.hanning(5); k/=k.sum(); q=np.stack([np.convolve(np.pad(q[:,i],2,'edge'),k,'valid') for i in(0,1)],1)
         v=np.gradient(q,axis=0)*24
         s.q=q; s.v=v; s.build()
     YAW=math.pi; CYC=[]
@@ -199,15 +210,21 @@ class Rope:
     def surf(s,x,y): return G.GZ
     def line(s): return Vector((0.,s.Y0,s.HP+s.LIFT)),Vector((-math.cos(s.TH),0,math.sin(s.TH)))
     HP=.90
+    def mean(s,rig,ct):
+        """where his hips sit on average over the shot"""
+        if not hasattr(s,'hm'):
+            q=[]
+            for x in np.linspace(s.C0,s.C0+6.5*s.TEMPO,40): K.pose_at(rig,'haul',x,inplace=False); bpy.context.view_layer.update(); B_=rig.pose.bones; u_=B_[P+'LeftArm'].head-B_[P+'RightArm'].head; q.append((*B_[P+'Hips'].head[:2],math.atan2(u_.y,u_.x)))
+            q=np.array(q); q[:,2]=np.unwrap(q[:,2]); s.hm=q.mean(0); print('shoulder turn deg',np.degrees(q[:,2].min()-s.hm[2]).round(),np.degrees(q[:,2].max()-s.hm[2]).round()); K.pose_at(rig,'haul',ct,inplace=False); bpy.context.view_layer.update()
     def pose(s,t,log):
-        rig=s.rig; pb=rig.pose.bones; vl=bpy.context.view_layer; ct=s.C0+t*s.TEMPO; K.pose_at(rig,'haul',ct,inplace=False); ld=s.load(t); q_=pb[P+'Hips']; q_.location=q_.location+q_.bone.matrix_local.to_quaternion().inverted()@Vector((.105*ld-.045*(1-ld)-.045*s.steps_(t)[2],.02*ld+.112*s.passing(t),-.045*ld-.006+HUP)); vl.update(); MW=s.M0.copy(); rig.matrix_world=MW; vl.update()
+        rig=s.rig; pb=rig.pose.bones; vl=bpy.context.view_layer; ct=s.C0+t*s.TEMPO; K.pose_at(rig,'haul',ct,inplace=False); ld=s.load(t); q_=pb[P+'Hips']; vl.update(); h_=q_.head.copy(); s.mean(rig,ct); u_=pb[P+'LeftArm'].head-pb[P+'RightArm'].head; yd=cyc(math.atan2(u_.y,u_.x)-s.hm[2],2*math.pi); q_.location=q_.location+q_.bone.matrix_local.to_quaternion().inverted()@Vector(((s.hm[0]-h_.x)*(1-RB[0]),(s.hm[1]-h_.y)*(1-RB[0]),0)); q_.location=q_.location+q_.bone.matrix_local.to_quaternion().inverted()@Vector(((.105*ld-.045*(1-ld))*RB[3]-.030-.045*s.steps_(t)[2]*RB[3],.02*ld+.112*s.passing(t)*RB[4],-SINK*ld-.006+HUP)); vl.update(); MW=s.M0.copy(); rig.matrix_world=MW; vl.update()
         br=math.sin(2*math.pi*t/2.4); AL.rot(rig,'Spine2','X',-.012*br); AL.rot(rig,'Spine1','Z',-.12); AL.rot(rig,'Spine2','Z',-.16); AL.rot(rig,'Neck','Z',-.18); AL.rot(rig,'Head','Z',-.34); AL.rot(rig,'Head','X',-.06)
         if s.feet is None:
             sv={b.name:(b.rotation_quaternion.copy(),b.location.copy()) for b in pb if b.rotation_mode=='QUATERNION'}; K.pose_at(rig,'haul',90/24.,inplace=False); vl.update(); s.feet={}
             for q in('Left','Right'): b_,_,y_=GT.foot(rig,q); s.feet[q]=(MW@b_,y_)
             for q,(r_,l_) in sv.items(): pb[q].rotation_quaternion=r_; pb[q].location=l_
             vl.update()
-        AL.rot(rig,'Spine','Y',-.15*ld); AL.rot(rig,'Spine1','Y',-.09*ld)
+        AL.rot(rig,'Spine','Y',-.15*ld); AL.rot(rig,'Spine1','Y',-.09*ld); vl.update(); v_=pb[P+'Neck'].head-pb[P+'Hips'].head; now=math.atan2(v_.x,v_.z); dl=D(RB[1])+RB[2]*(now-D(-14.3))-now; AL.rot(rig,'Hips','Y',dl*.2); vl.update(); AL.rot(rig,'Spine','Y',dl*.4); AL.rot(rig,'Spine1','Y',dl*.4); AL.rot(rig,'Head','Y',-dl*.5); vl.update(); AL.rot(rig,'Spine1','Z',-yd*(1-YK)*.5); AL.rot(rig,'Spine2','Z',-yd*(1-YK)*.5); AL.rot(rig,'Head','Z',yd*(1-YK)*.6); vl.update()      # the arms and legs do the hauling, the trunk holds
         kR,kL,_=s.steps_(t); cx=(s.feet['Left'][0]+s.feet['Right'][0])/2; ux=(s.feet['Right'][0]-s.feet['Left'][0]).normalized()
         for q,(W,yaw) in s.feet.items():                                       # a shorter stance; on the reach he re-plants, front boot first, then the back one
             k=kR if q=='Right' else kL; W2=cx+(W-cx)*STW+ux*(.12*S01(k)); up=math.sin(math.pi*k) if 0<k<1 else 0.; yw=yaw-GT.foot(rig,q)[2]
@@ -220,7 +237,7 @@ class Rope:
                 S=pb[P+q+'Arm'].head; ln=(pb[P+q+'ForeArm'].head-S).length+(pb[P+q+'Hand'].head-pb[P+q+'ForeArm'].head).length; need=(c-S).length-(ln+.036)
                 if need<=0: break
                 h_=sh.head.copy(); u1=(S-h_).normalized(); u2=(S+(c-S).normalized()*min(.03,need+.004)-h_).normalized(); qr=u1.rotation_difference(u2).to_matrix().to_4x4(); sh.matrix=Matrix.Translation(h_)@qr@Matrix.Translation(-h_)@sh.matrix; vl.update()
-            S=pb[P+q+'Arm'].head; ac=Vector((0,-1.,0)); y=(ac*math.cos(s.TILT)*.9+d_*0+(c-S).normalized()*.5+Vector((0,0,.15))); ax=(d_*math.cos(s.TILT)-ac*math.sin(s.TILT)).normalized(); Rw,fc=fistrot(rig,q,R3@ax,R3@y); g,o=armik(rig,q,MW@c-Rw@fc,Rw,1.,pole=Vector((1.15,.32,-.45) if sg>0 else (-1.15-.15*s.passing(t),-.05-.55*s.passing(t),-.75+.40*s.passing(t)))); log.append((t,'ARM',0,'arm',Vector(),g*(1-min(1,of[h]*3)),o)); s.G.append((round(t,2),q,round(g),round(float(of[h]),2))); s.hands.append((MW@c,float(of[h]))); s.open[q]=float(of[h])
+            S=pb[P+q+'Arm'].head; ac=Vector((0,-1.,0)); y=(ac*math.cos(s.TILT)*.9+d_*0+(c-S).normalized()*.5+Vector((0,0,.15))); ax=(d_*math.cos(s.TILT)-ac*math.sin(s.TILT)).normalized(); Rw,fc=fistrot(rig,q,R3@ax,R3@y); g,o=armik(rig,q,MW@c-Rw@fc,Rw,1.,pole=Vector((1.15,.32,-.45) if sg>0 else (-1.15-PO*s.passing(t),-.05-.55*s.passing(t),-.75+.40*s.passing(t)))); log.append((t,'ARM',0,'arm',Vector(),g*(1-min(1,of[h]*3)),o)); s.G.append((round(t,2),q,round(g),round(float(of[h]),2))); s.hands.append((MW@c,float(of[h]))); s.open[q]=float(of[h])
         s.pull=float(s.at(s.S,t)); return MW
     LOOK=0.
     def steps_(s,t):
@@ -292,13 +309,14 @@ def animate(beat):
         if beat=='stair': print('  hip above tread',b.dbg)
         if beat=='rope': print('  hand off the rope mm (gripping)',[x for x in Rope.G if x[0]>=0 and x[2]>3 and x[3]<.1][::6])
     return go
+HF=[float(x) for x in os.environ.get('HF','.40,.60').split(',')]      # coat: how far the hem answers his movement, how soon it settles
 def heft(RAW,skirt,rig):
     """heavy wool: the skirt hangs from the belt like a damped pendulum, so the hem answers the hips late and settles after they stop"""
     sc=bpy.context.scene; F=len(RAW); W=[]; pb=rig.pose.bones
     for f in range(1,F+1): sc.frame_set(f); M=rig.matrix_world.copy(); a=M@pb[P+'LeftUpLeg'].head; c=M@pb[P+'RightUpLeg'].head; W.append((*(M@pb[P+'Hips'].head),math.atan2((a-c).y,(a-c).x),M.to_euler().z))
-    W=np.array(W); W[:,3]=np.unwrap(W[:,3]); W[:,4]=np.unwrap(W[:,4]); v=np.gradient(W[:,:2],axis=0)*FPS; ac=np.gradient(v,axis=0)*FPS; ac=np.clip(ac,-6,6); om=4.4; ze=.30; o=np.zeros(2); ov=np.zeros(2); y=W[0,3]; yv=0.; O=[]
+    W=np.array(W); W[:,3]=np.unwrap(W[:,3]); W[:,4]=np.unwrap(W[:,4]); v=np.gradient(W[:,:2],axis=0)*FPS; ac=np.gradient(v,axis=0)*FPS; ac=np.clip(ac,-6,6); om=4.4; ze=HF[1]; o=np.zeros(2); ov=np.zeros(2); y=W[0,3]; yv=0.; O=[]
     for f in range(F):
-        for _ in range(8): h=1/FPS/8; ov+=(-om*om*o-2*ze*om*ov-ac[f]*.62*(f>20))*h; o+=ov*h; yv+=((W[f,3]-y)*46-yv*5.6)*h; y+=yv*h
+        for _ in range(8): h=1/FPS/8; ov+=(-om*om*o-2*ze*om*ov-ac[f]*HF[0]*(f>20))*h; o+=ov*h; yv+=((W[f,3]-y)*46-yv*5.6)*h; y+=yv*h
         O.append((*np.clip(o,-.13,.13),np.clip(y-W[f,3],-.22,.22)))
     O=np.array(O); print('hem lag cm',np.abs(O[PRE:,:2]).max(0).round(3)*100,'twist deg',round(math.degrees(np.abs(O[PRE:,2]).max()),1)); out=[]
     for f in range(F):
@@ -321,8 +339,8 @@ def rod(FR,skirt,rig):
     print('rope pressed the coat by up to cm',round(mx*100,1)); return FR
 ARMW=None
 def man(beat):
-    GT.KNEE=float(os.environ.get('KN','.8')) if beat=='rope' else 0.
-    d.NF=int(LEN[beat]*FPS); d.animate=animate(beat); d.COATF=f'mv_{beat}.pc2'; d.MANF=f'mv_{beat}_man.blend'; d.HEFT=heft; d.SLEEVE=True; d.VENT=beat!='rope'; d.CUT=beat!='rope'; d.SQ=beat=='rope'; d.OPCAP=.0 if beat=='rope' else 1.05; d.CAPK=1.13; d.OPENK=1.35 if beat=='stair' else 1.; d.LANTK=beat!='rope'; d.SHN=float(os.environ.get('SHN','.045')) if beat=='rope' else (.02 if beat=='stair' else 0.); d.THK=float(os.environ.get('THK','.104')) if beat=='rope' else .118; d.POST=dict(stair=steps,rope=rod).get(beat); d.WINDK=((1,8.),(PRE,14. if beat=='walk' else 2.),(PRE+60,18. if beat=='walk' else 2.)); d.man()
+    GT.KNEE=float(os.environ.get('KN','.9')) if beat=='rope' else 0.
+    d.NF=int(LEN[beat]*FPS); d.animate=animate(beat); d.COATF=f'mv_{beat}.pc2'; d.MANF=f'mv_{beat}_man.blend'; d.HEFT=heft; d.SLEEVE=True; d.VENT=beat!='rope'; d.CUT=beat!='rope'; d.SQ=beat=='rope'; d.OPCAP=.0 if beat=='rope' else 1.05; d.CAPK=1.13; d.OPENK=1.35 if beat=='stair' else 1.; d.LANTK=beat!='rope'; d.SHN=float(os.environ.get('SHN','.025')) if beat=='rope' else (.02 if beat=='stair' else 0.); d.THK=float(os.environ.get('THK','.096')) if beat=='rope' else .118; d.POST=dict(stair=steps,rope=rod).get(beat); d.WINDK=((1,8.),(PRE,14. if beat=='walk' else 2.),(PRE+60,18. if beat=='walk' else 2.)); d.man()
 def prev(beat,frames,cams,src='g',W=int(os.environ.get('PW','200'))):
     """fast look: him alone on a plain floor, several cameras"""
     import cv2; d.NF=int(LEN[beat]*FPS); bpy.ops.wm.open_mainfile(filepath=f'{R}/mv_{beat}_{src}.blend'); sc=bpy.context.scene; rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=3; sc.cycles.use_denoising=True; r.resolution_x=W; r.resolution_y=int(W*1.6); r.resolution_percentage=100; sc.cycles.max_bounces=1; r.use_motion_blur=False
