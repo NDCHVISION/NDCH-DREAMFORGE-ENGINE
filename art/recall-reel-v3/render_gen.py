@@ -24,6 +24,7 @@ if OFF:
     _L = {str(int(k) + 1): v for k, v in _L.items()}; _L['1'] = cfg['cold']['lines']
 RT.setup(_L, tl, cfg['season'], cfg['nfirst'], nc, OFF)
 RT.QUESTION = cfg.get('question')
+if 'type' in cfg: RT.LINE_PX, RT.WEIGHT, RT.LINE_Y = cfg['type']['px'], cfg['type'].get('weight', 0), cfg['type'].get('y', RT.LINE_Y)
 CAMS = ([dict(cfg['cams'][cfg['cold']['slide']], **cfg['cold'].get('cam', {}))] if OFF else []) + cfg['cams']
 JOINS = ([cfg['cold']['join']] if OFF else []) + cfg['joins']
 U = np.arange(W, dtype=np.float32)[None, :].repeat(H, 0); V = np.arange(H, dtype=np.float32)[:, None].repeat(W, 1)
@@ -198,6 +199,30 @@ def join(i, t):
         A = frame_of(i - 1, t, zmul=1 + 0.10 * ease(u)).astype(np.float32) * (1 - 0.45 * ease(u)); B = frame_of(i, t, zmul=1.08 - 0.08 * ease(u)).astype(np.float32)
         rim = np.exp(-((r - R) / (50 + 110 * u)) ** 2)[..., None] * math.sin(math.pi * u) * np.array([26, 66, 105], np.float32)
         return np.clip(A * (1 - m) + B * m + rim, 0, 255), i if u >= 0.5 else i - 1
+    if kind == 'jaws':          # the crocodile's own cut: teeth close over the lens, and open on the next scene
+        shut = 0.46; k = ease(u / shut) ** 1.7 if u < shut else (1 if u < shut + 0.1 else 1 - ease((u - shut - 0.1) / (0.9 - shut)) ** 0.8)
+        A = (frame_of(i - 1, t, zmul=1 + 0.10 * k) if u < shut + 0.05 else frame_of(i, t, zmul=1 + 0.10 * k)).astype(np.float32); lay = np.zeros((H, W), np.float32); tone = np.zeros((H, W, 3), np.float32)
+        for up in (1, 0):
+            w = 168; off = 0 if up else w / 2; reach = (H * 0.5 + 40) * k - 260 * (1 - k); gumline = reach + 34 * np.sin(U / 190 + up * 2) + 14 * np.sin(U / 61)
+            d = V if up else H - 1 - V; x = U + 22 * np.sin(up + 1) - off; c = np.floor(x / w)
+            for dc in (-1, 0, 1):                                    # curved fangs, each its own length and lean, the big ones paired as a crocodile's are
+                cc = c + dc; ln = 150 + 120 * (np.sin(cc * 2.1 + up * 1.7) > 0.25) + 46 * np.sin(cc * 5.1); q = np.clip((d - gumline + 26) / ln, 0, 1.2); lean = 26 * np.sin(cc * 3.3 + up) * q ** 2
+                e = (x - (cc + 0.5) * w - lean) / (54 * np.clip(1 - q, 0, 1) ** 0.62 + 1e-3); m = np.clip((1 - np.abs(e)) * 54 * np.clip(1 - q, 0.02, 1) ** 0.62 / 2.2, 0, 1) * (q < 1)
+                body = np.clip(1 - e * e, 0, 1) ** 0.5; spec = np.exp(-((e + 0.32) / 0.16) ** 2) * (0.35 + 0.65 * q); col = np.array([26, 66, 104], np.float32) * (body * (0.25 + 0.75 * q))[..., None] + np.array([70, 128, 168], np.float32) * (spec * 0.75)[..., None]
+                tone = tone * (1 - m[..., None]) + col * m[..., None]; lay = np.maximum(lay, m)
+            gum = np.clip((gumline - d) / 5, 0, 1); wet = np.exp(-((gumline - d - 16) / 11) ** 2) * (0.5 + 0.5 * np.sin(U / 37 + up)) ** 3
+            tone = tone * (1 - gum[..., None]) + (np.array([4, 6, 9], np.float32) + np.array([20, 40, 62], np.float32) * wet[..., None]) * gum[..., None]; lay = np.maximum(lay, gum)
+        tone = tone * (1 - 0.95 * k ** 8); bl = int(46 * np.sin(np.pi * min(u / shut, 1)) if u < shut else 0) | 1
+        if bl > 3: tone = cv2.blur(tone, (1, bl)); lay = cv2.blur(lay, (1, bl))
+        return A * (1 - lay[..., None]) + tone, i if u >= shut + 0.05 else i - 1
+    if kind == 'cut':           # a hard cut on the beat, for an eyeline or a match of the same face
+        return (frame_of(i - 1, t) if u < 0.5 else frame_of(i, t, zmul=1 + 0.05 * (1 - ease((u - 0.5) * 2)))).astype(np.float32), i if u >= 0.5 else i - 1
+    if kind == 'horizon':       # the den goes dark, then first light runs along the horizon and opens
+        y0 = cfg.get('horizon_y', 690)
+        if u < 0.42: return frame_of(i - 1, t, zmul=1 + 0.04 * u).astype(np.float32) * (1 - ease(u / 0.42)), i - 1
+        v = (u - 0.42) / 0.58; wd = 40 + 1300 * ease(v * 2.2); slit = 6 + 1500 * ease((v - 0.12) / 0.88) ** 1.6; m = np.clip((wd - np.abs(U - W / 2)) / 160, 0, 1) * np.clip((slit - np.abs(V - y0)) / (20 + 260 * v), 0, 1)
+        glow = np.exp(-((V - y0) / (5 + 26 * v)) ** 2) * np.clip((wd - np.abs(U - W / 2)) / 200, 0, 1) * (1 - ease(v)) ** 1.2
+        return np.clip(frame_of(i, t).astype(np.float32) * m[..., None] + glow[..., None] * np.array([40, 110, 175], np.float32), 0, 255), i if v > 0.25 else i - 1
     if kind == 'iris':
         r = np.hypot(U - W / 2, V - H * 0.42)
         if u < 0.5:

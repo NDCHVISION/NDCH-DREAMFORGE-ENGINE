@@ -117,6 +117,8 @@ for i in range(1, len(S)):
     if kind == 'ripple': place(fx, noise_band(1.0, 150, 1500, 0.3, 0.3), S[i] - 0.4, 0.09)
     if kind == 'wing': place(fx, noise_band(0.5, 120, 1800, 0.12, 0.13), S[i] - 0.30, 0.2); place(fx, thump(45, 0.6), S[i], 0.4)
     if kind == 'dawn': place(fx, noise_band(1.2, 200, 2600, 0.5, 0.35), S[i] - 0.5, 0.05)
+    if kind == 'jaws': J_ = S[i] - JOINS[i - 1][1] * 0.04; place(fx, noise_band(0.16, 900, 7000, 0.001, 0.03) + 0.9 * noise_band(0.16, 150, 900, 0.001, 0.06), J_, 0.62); place(fx, thump(42, 0.9), J_, 0.6)
+    if kind == 'horizon': place(fx, noise_band(1.3, 200, 2400, 0.6, 0.35), S[i] - 0.35, 0.05)
     if kind == 'iris': place(fx, noise_band(0.25, 2000, 9000, 0.002, 0.05), S[i] - 0.05, 0.12)
 place(fx, thump(40, 1.2), tl['end_card'], 0.55)
 place(fx, noise_band(2.5, 200, 6000, 0.6, 0.9), tl['end_card'] - 0.3, 0.05)
