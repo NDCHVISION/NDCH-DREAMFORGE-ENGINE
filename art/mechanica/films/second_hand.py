@@ -359,23 +359,39 @@ def slerpm(A,B,t):
     from mathutils import Matrix
     q0,q1=Matrix(A.tolist()).to_quaternion(),Matrix(B.tolist()).to_quaternion(); return np.array(q0.slerp(q1,t).to_matrix())
 def score(M):
-    q=np.random.default_rng(4); fr=M.F_; SR=M.SR
-    ff=M.t*30; w=np.array([om(x) for x in range(901)]); sp=np.interp(ff,np.arange(901),w)*30; ph=np.cumsum(sp)/SR; wb=np.interp(ff,np.arange(901),[off(x)+buck(x)+.02*fold(x) if x<NX else .0012 if x<796 else .03 for x in range(901)])/.040
-    n=M.bp(q.normal(size=len(ff)),180,1050); slap=np.clip(np.cos(ph),0,1)**3+.5*np.clip(np.cos(ph+2.2),0,1)**4; wet=np.interp(ff,[0,100,150,186,240,284,330,380,402,520,545,700,796,900],[1,1,.55,.8,1.,.3,.10,.1,.8,.8,.1,.05,.5,.95]); hiss=n*(.10+.9*slap*wb+.10*(1-wb))*wet*.30
-    rum=M.bp(q.normal(size=len(ff)),45,170)*(.25+.2*np.cos(ph/1.))*sp/12.*.32; M.extra=np.stack([hiss+rum,hiss*.92+rum],1)
-    for f in range(4,284,1):
-        if q.random()<.10: M.put(M.knock(180+240*q.random(),.03),f,.22*q.random()*wbat(f),q.uniform(-.4,.4),.25)
-    M.whoosh(140,.8,200,1200,.10,-.4,.5); M.put(M.knock(170,.05),152,.22,-.5,.35); M.whoosh(212,.35,300,2200,.30,-.3,.5); M.hush(221,228,.5); M.put(M.boom(56,34,1.6,.8,.6),218,.55,0,.4)
-    u=M.tt(1.9); M.put(M.bp(q.normal(size=len(u)),120,900)*np.sin(pi*u/1.9)**1.4*(1+.6*np.sin(2*pi*5.7*u)),186,.42,0,.3)
-    for k in range(4): f=232+12*k; M.put(M.boom(54,40,.30,.5,.2),f,.34,0,.1); M.put(M.boom(50,38,.28,.4,.2),f+5,.22,0,.1)
-    u=M.tt(2.5); M.put(M.edge(M.bp(q.normal(size=len(u)),90,520)*np.sin(pi*u/2.5)**.6*(1+.7*np.sin(2*pi*np.cumsum(14*(1-u/2.6))/SR)),1200),290,.55,0,.3)
-    # water: her fingers go in, come out, and the drops fall back
-    for f,L,g in((335,.34,.30),(358,.40,.26)): v=M.tt(L); M.put(M.bp(q.normal(size=len(v)),350,2600)*np.sin(pi*np.clip(v/L,0,1))**1.2*np.exp(-v*5),f,g,-.2,.25)
-    for f,h0,g in((338, 430, 0.16), (365, 620, 0.24), (372, 760, 0.22)): v=M.tt(.16); M.put(np.sin(2*pi*np.cumsum(h0*(1+.7*v/.16*np.exp(-v*4)))/SR)*np.exp(-v*48)*np.clip(v/.003,0,1)+.5*M.bp(q.normal(size=len(v)),900,3800)*np.exp(-v*60),f-1,g*.38,-.2,.35)
-    for i,(s,f) in enumerate(((12,398),(19,418),(24,438),(28,458),(31,478),(36,500),(40,522))): M.put(M.fork(NT(s),8,3.6),f,.17,q.uniform(-.4,.4),.65)
-    M.chord([NT(s) for s in(12,13,19)],-10,140,.34,10,30); M.chord([NT(s) for s in(8,13,20)],140,284,.36,30,8); M.chord([NT(s) for s in(8,15,20)],290,390,.30,20,20); M.chord([NT(s) for s in(12,19,24,28)],380,560,.52,50,30); M.chord([NT(s) for s in(17,21,24,31)],540,730,.44,30,40); M.chord([NT(s) for s in(12,16,19,27)],730,899,.36,40,5)
-    for f,g in((556,.20),(596,.30),(740,.16),(788,.28)): M.put(M.knock(150+60*q.random(),.05),f,g,-.35,.35)
-    M.extra=M.extra+M.drone(M.D1,[(0,.5),(160,.2),(400,.35),(540,.4),(900,.5)],[(0,.4),(160,.1),(560,.5),(900,.3)])*.4+M.nz(300,1500)*.007
+    """Two wet glass rims are the wheel. While the clay is off centre they are out of tune and beat against each other; as it comes true they slide into one note. Fingertips on a darbuka are the clay going past the hands. An mbira, one tine at a time, and only once she has it. No pad, no drone, no chime."""
+    import real as R
+    q=np.random.default_rng(4); SR=M.SR; ff=M.t*30; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); lin=lambda X,Y:np.interp(ff,X,Y)
+    w=np.array([om(x) for x in range(901)]); ph=np.cumsum(np.interp(ff,np.arange(901),w)*30)/SR; wob=np.interp(ff,np.arange(901),[off(x)+buck(x) if x<NX else .001 if x<700 else .03*sm(700,790,x) for x in range(901)])/.040
+    def rim(name,semi,pan):      # a long bowed glass, read at a speed that follows the wheel
+        x=R.load([p for p in R.files('Wine Glasses') if name in p and 'Slow' in p and 'Main' in p][0]); x=x[int(1.5*SR):int(21*SR)]; n_=len(x); fa=int(1.5*SR); x=x.copy(); x[:fa]=x[:fa]*np.linspace(0,1,fa)+x[-fa:]*np.linspace(1,0,fa); x=x[:-fa]
+        pos=np.cumsum(2**(np.asarray(semi)/12.)*np.ones(len(ff)))%(len(x)-2); y=np.interp(pos,np.arange(len(x)),x); return np.stack([y*(1-pan),y*(1+pan)],1)
+    beat=np.clip(wob,0,1.3); det=-1.15*beat*(1+.35*np.cos(ph)); lv=lin([0,100,150,186,284,300,330,392,410,520,560,640,720,796,880,900],[.8,.8,.5,.62,.62,.22,.05,.04,.4,.8,.62,.25,.30,.6,.8,.8])
+    a=rim('D#4',-12+0*ff[0],-.25); b=rim('D#4',-12+det,.25); c=rim('A#4',-12-.6*beat,.1); shimmer=1-.55*beat*(.5+.5*np.cos(ph*1.))
+    M.extra=(a*.85+b*.85*shimmer[:,None]+c*(.16+.55*np.clip(1-beat,0,1))[:,None]*(lin([0,400,520,700,780,900],[.3,.3,1.,.8,.3,.3]))[:,None])*lv[:,None]*.34
+    # the wall going past: every high side of the clay knocks a fingertip
+    for k in range(int(ph[-1]/(2*pi))+1):
+        for off_,tk,g0 in((0,'_1_hit_vl1',.9),(2.2,'_3_hit_vl1',.55),(4.1,'_4_hit_vl1',.35)):
+            i=int(np.searchsorted(ph,2*pi*k+off_)); 
+            if i>=len(ph): continue
+            f=i/SR*30; z=wob[i]
+            if f<284 or f>780: f<900 and P(R.hit('Darbuka',tk,-9+3*q.random(),k%2,.20,None,1900),f+q.normal()*.35*z,g0*(.22+.5*min(1,z))*(.75+.5*q.random()),.3*np.sin(k*1.7),.18)
+            elif 396<f<530 and off_==0: P(R.hit('Darbuka',tk,-10,k%2,.16,None,1100),f,.34*min(1,z+.12),-.15,.15)
+    P(R.hit('Darbuka','_2_hit_vl2',-10,0,.5),111,.95,-.4,.35); P(R.hit('Ocean Drum','Sus_2',-3,0,1.1,500,5200,.8)*np.linspace(0,1,int(1.1*SR))[:None] if 0 else R.hit('Darbuka','_5_hit_vl1',-6,1),118,.30,-.45,.35)      # two hands come off
+    P(R.hit('Darbuka','_2_hit_vl2',-15,1,.9,None,900),218,1.1,0,.35)      # the wall folds
+    # his hand nearly helps: nothing but the glass holding its breath
+    M.hush(228,244,.75)
+    # her boot on the rim: iron under leather, slowing
+    for i,f in enumerate((296,300.5,305.5,311.5,318.5,327)): P(R.hit('Brake Drum','Drum1_YarnM_v1',-8-i,0,.5,None,1300),f,.24-.025*i,.1,.3)
+    # water
+    for f,g,s_ in((334,.85,0),(357,.65,3)): P(R.hit('Ocean Drum','Sus_1',s_+4,0,.7,700,6000,.5),f,g,-.25,.2)
+    for f,s_,g in((366,7,.22),(371,12,.16),(379,9,.12)): P(R.hit('Darbuka','_5_hit_vl1',s_+4,0,.08),f,g,-.2,.3)
+    # she has it. One tine for each thing she gets right, slowly, unevenly, a person playing
+    for f,nt,g in((402,'D#2',.55),(428,'A#1',.50),(451,'D#3',.50),(470,'F3',.42),(488,'G#3',.46),(507,'A#2',.46),(524,'D#4',.55),(527,'D#2',.60)): P(R.note('Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',nt,'',0),f,g,q.uniform(-.25,.25),.35)
+    for f,nt,g in((566,'F4',.42),(578,'D#4',.38),(592,'A#3',.44),(594,'D#2',.40),(622,'G#3',.34)): P(R.note('Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',nt,'',0),f,g,.1,.4)
+    # she looks up. The tune goes on without its last note, because he has gone
+    for f,nt,g in((656,'F3',.34),(686,'D#3',.30),(716,'G#2',.36)): P(R.note('Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',nt,'',0),f,g,.3,.45)
+    for f,g in((752,.30),(778,.45),(789,.40)): P(R.hit('Darbuka','_2_hit_vl1',-9,0,.4,None,1500),f,g,.3,.25)
 def wbat(f): return (off(f)+buck(f))/.04
 NT=lambda s:46.25*2**(s/12)
 ROOM=(1.3,.28)

@@ -314,26 +314,44 @@ def eul_(*a):
 NEAR='R'
 def hxx(): return RI-.15
 def score(M):
-    q=np.random.default_rng(8); fr=M.F_
-    def groan(f,d,lo,hi,g,sp=9): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),lo,hi)*(1+.95*np.sin(2*pi*np.cumsum(sp+sp*1.4*u/d)/M.SR))*np.sin(pi*u/d)**.8,1200),f,g,q.uniform(-.2,.2),.4)
-    groan(-14,1.0,90,620,.9,13); 
-    for f,g in ((3,.5),(8,.7),(SPLIT,1.2),(17,.6),(24,.35),(37,.3),(52,.2)): M.put(M.crack(.045 if f==SPLIT else .018,260,9000),f,g*.75,q.uniform(-.4,.4),.45); M.put(M.knock(300+300*q.random(),.05),f,g*.6,0,.4)
-    M.put(M.boom(120,34,3.2,.8,.9),SPLIT,1.1,0,.4); groan(24,1.8,60,300,.55,6)
-    for k in range(90): f=SPLIT+4+90*q.random()**1.4; M.put(M.knock(900+2600*q.random(),.006),f,.05*q.random(),q.uniform(-.8,.8),.4)
-    u=M.tt(.2); M.put(M.bp(q.normal(size=len(u)),700,3600)*np.exp(-u/.05),10,.3,.1,.25); M.put(M.knock(420,.05),140,.18,0,.4)
-    groan(80,1.9,60,340,.5,6); M.put(M.knock(130,.06),110,.28,.3,.4); M.put(M.knock(122,.06),126,.30,.3,.4); M.whoosh(238,.5,200,1700,.22,-.3,.6); M.put(M.knock(210,.05),247,.7,-.2,.35); M.put(M.crack(.03,300,2600),247,.25,-.2,.3); groan(250,1.0,60,260,.28,4)
-    for k in range(260): f_=222+72*q.random()**.8; M.put(M.crack(.0035+.004*q.random(),700+900*q.random(),3800+2500*q.random()),f_,.075*q.random()*(1. if f_>266 else .5),q.uniform(-.3,.3),.35)
-    M.hush(296,306,.6); M.put(M.crack(.03,300,2200),308,.16,-.2,.3); M.put(M.knock(190,.06),752,.20,-.1,.3); groan(426,1.2,50,260,.5,5)
-    for k in range(120): f=426+60*q.random()**1.3; M.put(M.knock(1200+3200*q.random(),.005),f,.055*q.random(),q.uniform(-.8,.8),.45)
-    for i,h in enumerate(HITS): M.put(M.knock(205-9*i,.085),h,1.05,-.35,.4); M.put(M.knock(430,.03),h,.35,-.35,.35); M.put(M.boom(105,40,1.5,.28,.6),h+1,.75,0,.35); M.whoosh(h-1,.42,300,2600,.22,-.4,.85); groan(h+3,.55,80,420,.35,11)
-    M.whoosh(498,.5,200,1800,.2,-.3,.6); M.put(M.knock(260,.10),519,.95,-.3,.5); M.put(M.boom(96,38,1.6,.5,.7),519,.9,-.2,.5); M.put(M.knock(520,.05),525,.4,-.3,.5); M.put(M.knock(700,.02),491,.5,-.3,.4)
-    groan(524,.45,80,420,.6,9); M.put(M.knock(118,.12),542,1.1,0,.5); M.put(M.boom(70,32,2.0,.7,.8),542,1.,0,.5); u=M.tt(1.4); M.put(M.edge(M.bp(q.normal(size=len(u)),34,150)*np.exp(-u/.6),200),600,.5,0,.4)
-    for f_,g_ in((626,.16),(684,.12)): u=M.tt(1.1); M.put(M.bp(q.normal(size=len(u)),420,1900)*np.sin(pi*u/1.1)**2,f_,g_,.1,.25)
-    groan(834,2.1,70,420,.55,8); [M.put(M.crack(.012,400,7000),f_,g_,q.uniform(-.3,.3),.4) for f_,g_ in((846,.10),(861,.14),(874,.2),(884,.3),(892,.4))]
-    # light has a sound here: it starts as one note at the crack and becomes a chord when the stones stand alone
-    for f,s,g in ((156,24,.14),(262,19,.10),(604,12,.24),(664,12,.30),(666,19,.24),(716,28,.20),(752,31,.20),(790,36,.16)): M.put(M.fork(NT(s),9,3.4),f,g,q.uniform(-.4,.4),.65)
-    M.extra=(M.drone(M.D1*1.06,[(0,.95),(75,.70),(205,.62),(250,.45),(330,.62),(424,.80),(484,.95),(530,.30),(600,.16),(664,.85),(800,.75),(840,.8),(899,.95)],[(0,.62),(106,.35),(300,.35),(424,.5),(484,.6),(530,.06),(640,.12),(740,.7),(899,.62)])+M.nz(200,1400)*(.02+.03*np.interp(fr,[0,480,530,600,664,800,840,900],[0,.1,.2,.5,1,1,.1,0]))[:,None])
-    M.chord([NT(s) for s in (12,15,19)],0,140,.34); M.chord([NT(s) for s in (8,15,20)],140,236,.32); M.chord([NT(s) for s in (10,17,22)],320,484,.40); M.chord([NT(s) for s in (12,19,24,28,31,36)],660,826,1.0,20,30)
-    M.hush(SPLIT-7,SPLIT-.4,.5)
+    """The ensemble is what is on the site: slit drums and woodblock for timber, a guiro slowed down until it groans for the load, a cabasa for grit, a hand on a skin for hands and feet. One breath instrument, and it waits until the arch is alone. No pad, no drone, no boom."""
+    import real as R
+    q=np.random.default_rng(8); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); G=lambda f,semi,g,pat='Slow|guiro_long',n=0,d=None,hi=1500,pan=0:P(R.hit('Guiro',pat,semi,n,d,None,hi),f,g,pan,.35)
+    # the post: fibres first, then the crack, then it goes on complaining
+    def split(f0,k=1.):
+        P(R.hit('Woodblock','_ff',-15),f0+SPLIT,.95*k,.1,.3); P(R.hit('Slit Drum','Lo.*v3',-9),f0+SPLIT,1.1*k,0,.35); P(R.hit('Woodblock','_f_rr1',-9),f0+SPLIT+1.3,.6*k,-.2,.3); G(f0+SPLIT-5,-17,.9*k,d=1.5); G(f0+22,-22,.55*k,n=1,d=2.)
+        for i,(f,g) in enumerate(((2,.35),(4.2,.5),(12,.5),(17,.42),(26,.3),(39,.24),(54,.16))): P(R.hit('Woodblock','click3|_mp',-6-3*(i%3)),f0+f,g*k,(-.35,.3,.05)[i%3],.3)
+    split(0)
+    G(834,-21,.34,d=2.2); G(868,-19,.42,n=1,d=1.5); [P(R.hit('Woodblock','_pp|click3_vl1',-7-2*i),f,.12+.05*i,(-.2,.25)[i%2],.3) for i,f in enumerate((846,861,874,884,892))]
+    # the count: two low logs carry the load between them, closer and closer, until a hand stops it
+    f=78.; gap=21.; i=0
+    while f<243:
+        hi_=i%3==2; P(R.hit('Slit Drum',('Hi' if hi_ else 'Lo')+'.*v'+('1' if i<5 else '2'),-7 if hi_ else -5),f,(.50 if hi_ else .72)*(.75+.5*(f-78)/165),.28 if hi_ else -.25,.35); f+=gap*(1. if not hi_ else .62); gap*=.955; i+=1
+    for f,g in((110,.55),(126,.6),(214,.5)): P(R.hit('Frame Drum','HitMuted_v2',-7,int(f)%2),f,g,.25,.3)      # feet on packed earth
+    G(150,-24,.45,d=2.2,hi=900)
+    for f,sm_ in((154,0),(170,-2)): P(R.note('Balafon',55+sm_,'vl2'),f,.34,.1,.45)
+    # "wait": everything stops but the grit
+    P(R.hit('Frame Drum','HitMuted_v3',-4),247,.95,-.15,.25); P(R.hit('Slit Drum','Lo.*v2',-5,d=.12),246.5,.5,0,.1)
+    f=249.
+    while f<291: z=(291-f)/42.; P(R.hit('Cabasa','Rub_v1',7-9*q.random(),q.integers(2),.10+.16*q.random(),1400,9000,.06),f,(.85 if f>266 else .40)*(.35+.65*z)*(.6+.6*q.random()),.35*(1 if q.random()>.5 else -1),.2); f+=2.1+2.6*q.random()+5.*(1-z)**2
+    for f,g in((292.5,.30),(296.2,.22)): P(R.hit('Cabasa','Hit',5,0,.08,1800),f,g,.3,.2)      # the last two grains
+    P(R.hit('Frame Drum','HitMuted_v2',0,1,.14),308,.28,-.15,.15)
+    # three blows, and the wood rings higher each time it is driven
+    for i,h in enumerate(HITS):
+        P(R.hit('Woodblock','_ff',-19+2.5*i,0,.16,None,1500),h,1.7,-.3,.22); P(R.hit('Cajon','hit1_fff',-9+2*i,i%2,.5,None,2600),h,1.15,-.3,.35); P(R.hit('Slit Drum','Hi.*v3',-8+2.5*i),h,1.15,-.3,.35); P(R.hit('Bass Drum 2','hit_f.wav',0,0,.55),h+.3,.75,0,.25); G(h+4,-16+2*i,.34,'Med|Slow',i,.9,pan=-.25)
+        if i<2: P(R.hit('Frame Drum','HitMuted_v2',-5,i),h-16,.30,-.35,.2)
+    G(426,-25,.62,d=1.9,hi=800)
+    for i,f in enumerate((430,437,443,452,459,466,471)): P(R.hit('Woodblock','_pp|_mp',-2-i%4),f,.14+.02*i,q.uniform(-.5,.5),.3)
+    P(R.hit('Woodblock','click2|_f_rr2',-4),491,.55,-.35,.3); P(R.hit('Woodblock','_mp',-7),498,.3,-.5,.35)
+    # the prop goes over, and the timber follows it down
+    P(R.hit('Slit Drum','Lo.*v3',-12),519,1.05,-.25,.4); P(R.hit('Woodblock','_f_rr2',-17),519,.7,-.25,.3); P(R.hit('Slit Drum','Hi.*v1',-10),526,.35,-.3,.3)
+    G(528,-13,.5,'Fast|short',0,.5); P(R.hit('Bass Drum 2','hit_ff',-3,0,1.6),542,1.05,0,.45); P(R.hit('Slit Drum','Lo.*v3',-15),542,.85,.1,.4)
+    # fingertips on the stone: it is still trembling, then it is not
+    for k in range(26): f=603+1.25*k*(1+.035*k); g=.55*exp(-k/8.); g>.012 and P(R.hit('Frame Drum','HitMuted_v2',-14,k%2,.35,None,420),f,g,.15*sin(k),.3)
+    # alone. One player, one breath at a time
+    for f,nt,g,d in((662,'D3',.62,2.1),(716,'A3',.66,1.5),(754,'G3',.55,1.0),(781,'D4',.60,2.2)): P(R.note('Baroque Bass Recorder',nt,'SusVib',d=d,att=.05,rel=.55),f,g*.42,-.08,1.)
+    for f,nt,g in((664,'D3',.36),(718,'D3',.28),(754,'B2',.24),(783,'D3',.34)): P(R.note('Balafon',nt,'vl1'),f,g*.9,.2,.6)
+    P(R.hit('Frame Drum','Hand',-3),752,.30,-.12,.25)      # the same hand, resting
+    air=M.nz(250,2600); M.extra=air*(.005+.030*np.interp(M.F_,[0,540,604,664,800,836,900],[.2,.2,.7,1.,1.,.25,.2]))[:,None]*(1+.5*np.sin(2*pi*M.t/7.5))[:,None]
 NT=lambda s:38.9*2**(s/12)
 ROOM=(2.8,.62)

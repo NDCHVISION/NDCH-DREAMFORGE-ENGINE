@@ -283,26 +283,28 @@ def pose(K,f):
     st=drummer(DR.b,beat(f,0),beat(f,1)); DR.pose()
     for o,(p,q) in zip(STK,st): v=Vector(tuple(q-p)).normalized(); o.rotation_mode='QUATERNION'; o.rotation_quaternion=v.to_track_quat('Z','X'); o.location=tuple(np.array(p)+np.array(v)*.06)
 def score(M):
-    q=np.random.default_rng(3); fr=M.F_
-    # heard from the back row: open while she stands, wool and backs when they rise, clear again once she finds the floor
-    op=lambda f:np.interp(f,[0,26,60,268,320,400,530,640,690,800,900],[1.,.9,.22,.20,.5,1.,.75,.7,1.,.9,1.])
+    """One real concert drum, and where you hear it from. Clear while she stands, a thump in the chest once everybody is up, clear again the moment she finds the floor. A small kalimba is hers; when he joins her there are two. Claps are people. No pad, no drone, no chime."""
+    import real as R
+    q=np.random.default_rng(3); SR=M.SR; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); op=lambda f:float(np.interp(f,[0,26,60,268,320,400,530,640,690,800,900],[1.,.9,.16,.12,.45,1.,.80,.75,1.,.9,1.])); K='Kalimba, Kenya'
     for i,h in enumerate(HITS):
-        g=op(h); acc=1. if i%4==0 else .72; M.put(M.boom(118+10*(i%2),58,1.5,.30,.6),h,.95*acc*(.45+.55*g),-.1 if i%2 else .1,.5); M.put(M.knock(210+20*(i%2),.06),h,.55*acc*g,.1 if i%2 else -.1,.5); M.put(M.knock(1250,.012),h,.30*g*acc,0,.45)
-    for k in range(60): f=22+44*q.random(); M.put(M.knock(150+240*q.random(),.03),f,.16*q.random(),q.uniform(-.8,.8),.35)   # seats and heels
-    for k in range(26): f=22+44*q.random(); M.whoosh(f,.25+.3*q.random(),300,1800,.035,q.uniform(-.7,.7),.5)
-    for f,g in ((139,.42),(147,.36),(152,.30),(186,.30),(197,.34),(233,.50),(242,.22),(561,.55),(573,.60),(604,.18),(642,.34),(674,.52),(684,.24)): M.put(M.knock(260,.05),f,g,0,.3)
-    for f,d,g in ((124,.7,.10),(176,.6,.12),(202,1.0,.15),(238,.5,.08),(536,.6,.08),(646,1.0,.15),(680,.5,.08)): M.whoosh(f,d,500,3200,g,.15,.35)   # wool
-    for f0_,f1_,g in ((126,150,.16),(203,230,.26),(645,672,.26)):   # the old seat takes the weight: a run of small stick and slip, slowing down
-        n_=15
-        for i in range(n_): x=i/(n_-1.); M.put(M.knock(520-170*x+60*q.random(),.016),f0_+(f1_-f0_)*x**1.35,g*(.5+.5*sin(pi*x))*(.7+.5*q.random()),.1,.3)
-    for f in (560,571): M.put(M.crack(.010,700,3800),f,.20,.15,.25)
-    for h_ in range(700,796,15): M.put(M.knock(340,.03),h_,.16,.2,.35); M.put(M.crack(.008,900,4200),h_+7,.07,-.1,.35)   # four heels on the back rests, keeping time with the drum
-    for f in (312,): M.whoosh(f+30,1.8,140,900,.16,-.3,.5)
-    for i,h in enumerate(HITS):   # the hall claps along, a hand here and there late
-        if h>796 and i%4 in(0,2):
-            for _ in range(26): M.put(M.crack(.008,900,5200),h+q.normal()*.7,.035*(.3+q.random()),q.uniform(-.95,.95),.4)
-    for s,f,g in ((12,384,.17),(19,388,.15),(24,394,.15),(28,402,.13),(31,440,.12),(24,664,.14),(31,670,.13),(36,700,.13)): M.put(M.fork(NT(s),8,3.6),f,g,q.uniform(-.4,.4),.65)
-    M.chord([NT(s) for s in(12,19,24)],0,60,.5,1,16); M.chord([NT(s) for s in(9,16,21)],70,300,.24,20,40); M.chord([NT(s) for s in(12,19,24,28,31)],360,540,.54,24,30); M.chord([NT(s) for s in(9,16,24)],520,660,.34,24,20); M.chord([NT(s) for s in(12,19,24,28,31,36)],650,899,.62,24,16)
-    M.extra=M.drone(M.D1,[(0,.5),(60,.3),(268,.3),(390,.5),(640,.4),(900,.5)],[(0,.5),(60,.12),(268,.1),(390,.7),(640,.4),(900,.5)])*.7+M.nz(250,1500)*(.010+.02*np.interp(fr,[0,22,66,90,800,900],[.2,1,1,.15,.15,.2]))[:,None]
+        g=op(h); a=i%4==0; cut=170*(6500/170.)**g; P(R.hit('Bass Drum 1','_v7' if a else '_v5',(-2,3)[i%2] if not a else -2,i%2,1.1,None,cut),h,(1.15 if a else .72)*(.62+.38*g),(-.12,.12)[i%2],.25+.35*g)
+        if g>.5: P(R.hit('Cajon','hit3_f',(0,2)[i%2],i%2,.10,300,7500),h,.30*g*(1.2 if a else .8),(-.12,.12)[i%2],.4)      # the stick
+    # a hall getting up: benches, heels
+    for k in range(46): f=22+40*q.random(); P(R.hit('Cajon','hit[12]_(pp|mp)',-9+9*q.random(),q.integers(4),.22,None,1500),f,.22*q.random()+.05,q.uniform(-.8,.8),.3)
+    creak=lambda f,s_,g,d=.9:P(R.hit('Guiro','Slow',s_,0,d,120,1100,.3),f,g,.1,.25); thud=lambda f,g,s_=-4,pan=.1:P(R.hit('Cajon','hit2_(mp|pp)',s_,int(f)%2,.3,None,1200),f,g,pan,.25)
+    creak(124,-9,.26); thud(139,.40); thud(147,.34); thud(152,.26); thud(186,.22,0); creak(203,-12,.34,1.1); thud(232,.48,-7); thud(241,.2); 
+    thud(560.5,.34,6); thud(572.5,.38,6); thud(642,.30); creak(645,-11,.34,1.1); thud(674,.50,-7); thud(684,.2)
+    # hers: it starts when the picture comes the right way up
+    A=[(384,'B3',.40),(399,'D#4',.34),(414,'F#4',.38),(444,'C#4',.30),(459,'B3',.34),(474,'F#4',.34),(489,'B4',.44)]+[(504,'G#3',.26),(534,'D#4',.28),(549,'C#4',.24),(594,'F#3',.28)]
+    for f,n_,g in A: P(R.note(K,n_,d=2.2),f+q.normal()*.5,g,.22,.45)
+    # his: three notes behind her, then together
+    for f,n_,g in((654,'B3',.30),(669,'D#4',.32),(684,'F#4',.34),(714,'B3',.34),(729,'C#4',.28),(744,'D#4',.36),(759,'F#4',.34),(774,'B4',.42),(804,'F#4',.30),(834,'D#4',.28),(864,'B3',.30)): P(R.note(K,n_,d=2.2),f+q.normal()*.5,g,-.25,.45)
+    for f,n_,g in((714,'D#3',.30),(744,'F#3',.32),(774,'D#4',.34),(804,'B3',.28),(834,'F#3',.28),(864,'F#3',.28)): P(R.note(K,n_,d=2.2),f+1+q.normal()*.6,g,.28,.45)
+    for h_ in range(700,796,15): P(R.hit('Cajon','hit3_p',-5+2*((h_//15)%2),0,.10,None,1800),h_,.15,.2*(-1)**(h_//15),.3)      # four heels on the back rests
+    # the hall claps along, and not all of it on time
+    for i,h in enumerate(HITS):
+        if (h>796 or 0<=h<20) and i%4 in(0,2):
+            for z in range(7): P(R.hit('Claps','SoloClap|Clap_rr',-3+6*q.random(),q.integers(10),.35),h+q.normal()*.9,(.07+.10*q.random())*(1 if h>796 else .5),q.uniform(-.95,.95),.5)
+    M.extra=M.nz(200,1300)*(.004+.012*np.interp(M.F_,[0,22,66,90,800,900],[.3,1,1,.25,.3,.3]))[:,None]
 NT=lambda s:43.65*2**(s/12)
 ROOM=(2.4,.55)

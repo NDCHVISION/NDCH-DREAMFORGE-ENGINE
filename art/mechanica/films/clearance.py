@@ -210,29 +210,24 @@ def BI_(n):
     from figure import BI
     return BI[n]
 
-def score(q):
-    """creaking oak, a bell that is heard only as air until the very end, a held breath"""
-    M=q; r=np.random.default_rng(4); half=T/2
+def score(M):
+    """What goes past his face is a breath: a player's air through a long wooden pipe, slowed until it is the size of a bell. The oak complains through a bowed iron drum. The bell itself is struck once in the whole film, when he reaches out his hand. No pad, no drone, no boom, no whoosh."""
+    import real as R
+    q=np.random.default_rng(4); SR=M.SR; half=T/2; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); G_=PULL+SH
+    src=[R.hit('Didgeridoo',p,-9,0,None) for p in('Sus2','Sus3','Sus8')]
     for k in range(24):
-        f=k*half; big=1. if f in(0,37.5) else .8; pan=(1 if k%2==0 else -1); s=shot(SHOTS,f%900)[0]; near=dict(front=1.1,side=1.1,swap=.5,over=.7,near=1.25,grab=1.25,teach=.9,hand=.8,side2=1.1,close=1.2,give=1.25)[s]
-        M.whoosh(f+3,1.05,70,900,.85*near*big,0,.55); M.whoosh(f+2,.7,500,3800,.16*near,pan*.5,.5); M.put(M.boom(60,33,1.3,.42,.2),f,.42*near,0,.3)
-        c=f+half/2; u=M.tt(.62); cr=M.edge(M.bp(r.normal(size=len(u)),240,1100)*(1+.95*np.sin(2*pi*np.cumsum(17+16*u*(1 if k%2 else .7))/M.SR))*np.sin(pi*u/.62)**1.5,900); M.put(cr,c-8,.17*1,-pan*.4,.45); M.put(M.knock(96+14*(k%3),.10),c+4,.17*1,-pan*.35,.4)
-    # the clapper never strikes while he is watched; one stroke, when the newcomer keeps his eyes open
-    for h,g in ((NT(-5),.5),(NT(7),.34),(NT(10),.22),(NT(14),.20),(NT(19),.16),(NT(26),.10)): M.put(M.fork(h,8,3.4),PULL+SH+GV,g,0,.6)
-    M.put(M.bell(NT(7),6,2.4),PULL+SH+GV,.46,0,.6); M.put(M.knock(620,.05),PULL+SH+GV,.35,0,.4)
-    M.hush(268+SH,282+SH,.4); M.hush(268+SH+GV,282+SH+GV,.4)
-    u=M.tt(.16); M.put(M.bp(r.normal(size=len(u)),700,4200)*np.exp(-u/.05),PULL+SH+GV-1,.55,.2,.3); M.put(M.knock(150,.06),PULL+SH+GV,.5,.1,.3)
-    for f,g,h in ((734,.18,120),(749,.24,114),(765,.30,122),(781,.36,112),(790,.34,118),(840,.20,128)): M.put(M.knock(h,.045),f,g,-.4+.02*(f-734)/4,.3); M.put(M.crack(.03,500,4200),f,g*.42,-.3,.3)      # someone else is coming up
-    for f,d,g in ((382,.5,.11),(430,1.3,.07),(478,1.4,.05),(588,1.6,.085)): u=M.tt(d); M.put(M.edge(M.bp(r.normal(size=len(u)),520,2400)*np.sin(pi*u/d)**(.7 if d<1 else 1.6),1200),f,g,.05,.15)      # his breath: caught, then slower, then let go
-    u=M.tt(.16); M.put(M.bp(r.normal(size=len(u)),700,4200)*np.exp(-u/.05),PULL+SH-1,.55,.2,.3); M.put(M.knock(150,.06),PULL+SH,.5,.1,.3)
-    for f,g,h in ((PULL+SH+8,.5,118),(PULL+SH+14,.55,110)): M.put(M.knock(h,.05),f,g,0,.35); M.put(M.crack(.04,400,3800),f,g*.45,0,.35)
-    M.whoosh(300+SH,1.0,90,2400,1.0,0,.6); M.put(M.boom(64,30,2.2,1.,.9),300+SH,.55,0,.5); u=M.tt(.34); M.put(M.bp(r.normal(size=len(u)),900,3600)*np.sin(pi*u/.34)**.7*(1+.6*np.sin(2*pi*31*u)),PULL+SH+3,.30,.1,.25)
-    for k in range(9): f=312+SH+17*k+k*k*.5; M.put(M.boom(56,40,.32,.5,.2),f,.42*(1-k/11.),0,.1); M.put(M.boom(52,38,.30,.4,.2),f+5,.28*(1-k/11.),0,.1)
-    u=M.tt(.7); M.put(M.edge(M.bp(r.normal(size=len(u)),600,3200)*np.sin(pi*u/.7)**1.2,3000),302+SH,.13,0,.25)
-    for f,h,g in ((245+SH,128,.22),(258+SH,124,.26)): M.put(M.knock(h,.05),f+4,g,0,.35); M.put(M.crack(.04,400,3400),f+4,g*.4,0,.3)
-    for f in (100,): u=M.tt(1.5); M.put(M.edge(M.bp(r.normal(size=len(u)),420,1900)*np.sin(pi*u/1.5)**2,3000),f,.045,0,.3)
-    for f,g,h in ((326,.30,120),(340,.34,112),(350,.26,125),(362,.36,108),(398,.28,150),(411,.30,146),(427,.44,118),(440,.40,122)): M.put(M.knock(h,.045),f-SW,g,.1,.3); M.put(M.crack(.03,500,4200),f-SW,g*.42,.1,.3)
-    M.put(M.crack(.05,300,1800),549,.10,.2,.3)      # the hand coming off the cloth
-    M.extra=M.drone(M.D1,[(0,.75),(112,.5),(240,.4),(299,.9),(345,.5),(515,.55),(712,.80),(788,1.),(900,.75)],[(0,.32),(200,.16),(366,.10),(440,.16),(560,.12),(640,.34),(800,.5),(886,.7),(900,.32)])+M.nz(90,420)*(.05)
-    M.chord([M.NOTE(s) for s in (24,31,34)],-30,130,.34); M.chord([M.NOTE(s) for s in (20,27,34)],118,250,.28); M.chord([M.NOTE(s) for s in (22,29,36)],430,600,.34); M.chord([M.NOTE(s) for s in (20,27,32,39)],585,790,.5); M.chord([M.NOTE(s) for s in (24,31,36,40)],786,930,.8,14,70)
+        f=k*half; s=shot(SHOTS,f%900)[0]; near=dict(front=.9,side=1.1,swap=.20,over=.35,near=1.1,grab=1.35,teach=.42,hand=.26,side2=.75,close=.38,give=1.0)[s]; x=src[k%3]; L=int(1.15*SR); a=int((.6+.31*(k%4))*SR)%max(1,len(x)-L-1); y=x[a:a+L]; u=np.linspace(0,1,len(y)); e=np.where(u<.5,(u/.5)**2.6,((1-u)/.5)**1.7)
+        P(M.bp(y,None,260+900*near)*e,f-.5*1.15*30+1,1.25*near,.0,.3); P(M.bp(y,900,4200)*e**2.2,f-.5*1.15*30+1,.9*near,(.5,-.5)[k%2],.35)
+        c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.30,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.22,(-.35,.35)[k%2],.35)
+    boot=lambda f,g,s_=-9,pan=.1:(P(R.hit('Cajon','hit1_mp',s_,int(f)%2,.28,None,900),f,g,pan,.3),P(R.hit('Cabasa','Hit',-5,0,.06,1200,6000),f,g*.16,pan,.25))
+    for f,g in((170,.42),(184,.46),(194,.36),(206,.5),(242,.38),(255,.42),(271,.6),(284,.55),(245+SH,.34),(258+SH,.38),(G_+8,.75),(G_+14,.7)): boot(f,g)
+    for i,f in enumerate((734,749,765,781,790,840)): boot(f,.16+.045*i,-7,-.5+.09*i)      # someone else is coming up
+    for d in(0,GV):      # cloth taken in a fist, and the air stops first
+        M.hush(G_-18+d,G_-2+d,.55); P(R.hit('Claps','SoloClap_vl4',-16,0,.22,None,1500),G_+d,1.0,.2,.3); P(R.hit('Cajon','hit2_f',-8,0,.35,None,800),G_+d,.8,.1,.3)
+    for f,d,g,lo in((G_+20,.5,.20,620),(430,1.2,.12,520),(478,1.3,.09,480),(588,1.7,.15,420)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),lo,2300)*np.sin(pi*u/d)**(.7 if d<1 else 1.6),1200),f,g,.05,.12)      # his own breath: caught, slower, let go
+    for k in range(8): f=G_+26+18*k+k*k*.7; P(R.hit('Cajon','hit1_mp',-17,0,.18,None,160),f,.60*(1-k/10.),0,.05); P(R.hit('Cajon','hit1_mp',-19,1,.16,None,140),f+5.5,.42*(1-k/10.),0,.05)      # and his heart
+    # the worn stone answers a boot with one low iron note, the same note each time somebody stands there
+    for f,g in((40,.24),(206,.34),(284,.38),(600,.30),(700,.30)): P(R.hit('Brake Drum','Drum2_Susp_v1',-15,0,2.6,None,1500,1.2),f,g,0,.6)
+    P(R.hit('Hand Bells, Nepalese','HB_1',-17,0,7.5,None,None,3.),G_+GV,1.25,0,.6)
+    M.extra=M.nz(90,520)*.006
 NT=lambda s:36.708*2**((s+12)/12)

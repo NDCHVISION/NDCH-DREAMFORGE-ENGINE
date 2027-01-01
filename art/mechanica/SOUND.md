@@ -1,0 +1,29 @@
+# MECHANICA sound: every film is its own small ensemble
+
+Owner, Dec 31 2026: "the sounds you use are very stereotypical ... lean from that, so our videos are unique, I notice the same sounds."
+He was right. All 13 scores had the same low drone and the same swelling pads. 12 of 13 had the same glass chime and the same trailer boom.
+
+## The rule
+1. **No drone, no swelling pad, no glass chime, no trailer boom, no whoosh as a default.** `M.drone`, `M.chord`, `M.fork`, `M.boom` and `M.whoosh` stay out of new scores.
+2. **Recorded, not synthesised.** Strikes, friction and notes come from `real.py` (Versilian Community Sample Library, CC0).
+3. **The ensemble comes from the materials on screen.** Three to six voices at most.
+4. **No lead voice is used by two films.** Take one from the table and mark it.
+5. **Silence is a part.** Each score has at least one real gap, where the picture holds its breath.
+6. **One melodic voice, and it waits** until the film has earned it.
+
+## Who has what
+| Film | Body (things being hit, rubbed, pulled) | Lead voice, used only here |
+| --- | --- | --- |
+| OVERBURDEN | slit drums, woodblock, slowed guiro, cabasa, hand on a frame drum | baroque bass recorder (done) |
+| THE LAST ROW | a real concert bass drum and its sticks, crowd claps, cajon | kalimba, Kenya |
+| CLEARANCE | brake drum, chains, bell tree scraped, didgeridoo breath as the moving air | Nepalese hand bell, struck once |
+| SECOND HAND | wet wine glass rims for the wheel, shaker, darbuka fingertips | mbira dzaVadzimu, Zimbabwe |
+| CARBON | harpsichord action and strings damped by hand, guiro as eraser | upright piano, one worn note at a time |
+| BACKSTOP | anvil, ratchet, tambourine shell, brake drum | tenor saxophone |
+| THE NIGHT PRESS | rope-tension snare rim, sail-like ocean drum, cabasa | bowed psaltery |
+| THE NEGATIVE | triangles muted, small shaker, vibraslap | small ocarina |
+| THE FITTING | claves as scissors, sleigh bells muted as pins, brushes on a snare | strumstick |
+| NIGHT SHIFT | cowbells, hi-hat pedal, conga palms | harmonica |
+| THE TAKE | flexatone, slapstick | dan tranh |
+
+THE MARGIN and STRUCK are approved and booked. Their sound stays as it is unless the owner asks.
