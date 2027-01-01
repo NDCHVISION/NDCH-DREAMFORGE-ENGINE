@@ -138,6 +138,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Wed, Jan 6, 7:15 AM CT | Facebook | REALMS 002 · SOVEREIGN | scheduled |
 | Wed, Jan 6, 7:15 AM CT | TikTok | REALMS 002 · SOVEREIGN | scheduled |
 | Wed, Jan 6, 7:15 AM CT | X | REALMS 002 · SOVEREIGN | scheduled |
+| Thu, Jan 7, 7:00 AM CT | TikTok | ARTIFACT 038 · TOLL | scheduled |
 | Thu, Jan 7, 7:15 AM CT | Instagram | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | X | 032 · FREE FALL | scheduled |
@@ -203,6 +204,9 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 19, 7:00 AM CT | TikTok | ARTIFACT 033 · HUNGER WAITS | draft |
 | Tue, Jan 19, 7:00 AM CT | X | ARTIFACT 033 · HUNGER WAITS | draft |
 | Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | scheduled |
+| Wed, Jan 20, 7:00 AM CT | Instagram | ARTIFACT 038 · TOLL | scheduled |
+| Wed, Jan 20, 7:00 AM CT | Facebook | ARTIFACT 038 · TOLL | scheduled |
+| Wed, Jan 20, 7:00 AM CT | X | ARTIFACT 038 · TOLL | scheduled |
 | Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | scheduled |
 | Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 037 · THE MARGIN | draft |
 | Fri, Jan 22, 11:00 AM CT | Instagram | ARTIFACT 037 · THE MARGIN | draft |
@@ -5337,6 +5341,7 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 035 | [NO WAY ACROSS](#artifact-035--no-way-across) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
 | ARTIFACT 036 | [THE MAN WHO STOLE HIMSELF](#artifact-036--the-man-who-stole-himself) | draft |  | Fort Sumter |
 | ARTIFACT 037 | [THE MARGIN](#artifact-037--the-margin) | draft | Fri, Jan 22, 11:00 AM CT | Plantin-Moretus Museum |
+| ARTIFACT 038 | [TOLL](#artifact-038--toll) | scheduled | Wed, Jan 20, 7:00 AM CT | Skellig Michael |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -9476,4 +9481,94 @@ What did you make from something thrown away? 💪
 
 ```text
 Black ink on cream paper. A knife cuts a gold spider from the printed page's edge. The spider keeps the fallen strips and sews them into a book's spine. The book opens. He stands in the fold. He walks to the edge. The knife returns. An original vignette.
+```
+
+## ARTIFACT 038 · TOLL
+
+Status: scheduled · TikTok: Thu, Jan 7, 7:00 AM CT · Instagram: Wed, Jan 20, 7:00 AM CT · Facebook: Wed, Jan 20, 7:00 AM CT · X: Wed, Jan 20, 7:00 AM CT
+
+Note: Booked Dec 31, 2026: TikTok Jan 7, 7:00 AM CT (seen in TikTok Studio's list); Instagram and Facebook Jan 20, 7:00 AM CT (seen in Meta's scheduled list, Facebook tagged Skellig Michael, Cahersiveen). X IS NOT BOOKED YET for the video: the browser was signed out. On X the two slides are still booked for Jan 21, 7:00 AM CT; the plan is video Jan 20 and slides moved to Feb 4. Meta's composer has no AI label switch and no Instagram location: add both in Instagram's Edit once live. First comments within a minute of going live. 6.2 s, built in Blender, art/anechoic-flip/. Gemini 8.5 approved (reviews/ANECHOIC_FLIP/toll-rounds.md). Wording Astra 6.3, Dec 31, 2026. Upload file: TOLL_ndch_artifact_short.mp4. No YouTube slot chosen.
+
+Covers: `assets/covers/TOLL_cover_vertical.jpg`
+
+Location tag: `Skellig Michael` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Skellig Michael` → `Skellig Islands` → `County Kerry, Ireland`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: Monks climbed this rock in the Atlantic to live with silence and no one to explain themselves to. A bell was all that called them.
+
+### Instagram
+
+**Caption**
+
+```text
+You can live with being misunderstood.
+
+#NDCH #Stoicism #Solitude #SelfRespect #Discipline
+```
+
+**First comment (pin it)**
+
+```text
+Who did you finally stop explaining yourself to?
+```
+
+### TikTok
+
+**Caption**
+
+```text
+You can live with being misunderstood.
+
+#NDCH #Stoicism #Solitude #SelfRespect #Discipline
+```
+
+**First comment (pin it)**
+
+```text
+Who did you finally stop explaining yourself to?
+```
+
+### Facebook
+
+**Title**
+
+```text
+TOLL
+```
+
+**Description**
+
+```text
+You can live with being misunderstood.
+
+#NDCH #Stoicism #Solitude
+```
+
+**First comment**
+
+```text
+Who did you finally stop explaining yourself to?
+```
+
+### X
+
+**Post text**
+
+```text
+You can live with being misunderstood.
+
+#Stoicism #Solitude
+```
+
+**First reply**
+
+```text
+Who did you finally stop explaining yourself to?
+```
+
+### Alt text
+
+```text
+An aged bronze bell with the NDCH emblem swings on an iron chain in the dark and tolls three times, throwing sparks. It stops dead and the sound cuts out. Lines: You kept explaining yourself. Then you let them be wrong about you.
 ```
