@@ -72,6 +72,10 @@
     {
       "fact": "Two faults in the full version were found and fixed before delivery: one gray frame at 0:05.6 (shot starts are now rounded up, as the render does) and his head out of frame for two seconds at 3:08 (the last shot now starts later)",
       "proof": "edit_final.py; frames looked at"
+    },
+    {
+      "fact": "All four files pass flash:check (rule 46) after the vertical side view of the stairs was taken out of the Short and the cut3m; freq:qc still READY",
+      "proof": "flash:check Dec 31: 2.5, 1.5, 1.5, 1.5"
     }
   ],
   "rejected": [
@@ -86,6 +90,10 @@
     {
       "idea": "The first grade, with heavy contrast",
       "why": "It turned him into a black silhouette and hid the skin and knit. The shadows are now lifted (LIFT 1.25 in edit_final.py)"
+    },
+    {
+      "idea": "The vertical side view of the stairs (E2) in any cut",
+      "why": "4.5 flashes a second, over the limit of 3"
     }
   ],
   "next": [
