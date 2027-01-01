@@ -4,7 +4,7 @@ Its own series, not MOTICLIPS (owner, Dec 30, 2026). MOTICLIPS moves a finished 
 
 - **Slot:** Fridays 11:00 AM CT, one film a week, the same day on YouTube, Instagram, TikTok, Facebook and X.
 - **Playlist:** "NDCH MECHANICA" on YouTube.
-- **Cover:** `art/mechanica/cover.py`, then `art/mechanica/series_cover.py`. The nameplate never moves. If it covers the emblem, slide the picture down with `drop`. KEEL and any film like it: `drop` 165.
+- **Cover:** the decisive moment. See below.
 - **No stills.** A MECHANICA idea is a film or it is not made (owner, Dec 30, 2026).
 - **Quality:** Gemini and Astra both watch it, their marks are written side by side and never swapped (Astra marks higher), and both are asked what would make it a 9. A new cut replaces the old one only under rule 45.
 - **A film takes a date only when it has passed.** If one is late, the next finished film moves up.
@@ -31,3 +31,18 @@ Jan 8 and Jan 15 stay empty: every channel already has a post on those Fridays (
 **HAUL THE SUN** is still booked on YouTube for Mon Jan 25, 7:00 AM CT with the old cut (id Sa0W8HwsNHo). Whoever replaces it with cut II books the new file for Fri Jan 29, 11:00 AM CT.
 
 From Apr 9, in the order they pass: NIGHT SHIFT, CARBON, THE NEGATIVE, THE NIGHT PRESS, THE LAST ROW, BACKSTOP, OVERBURDEN, CLEARANCE, SECOND HAND, THE TAKE, THE FITTING. They have no kit here until they pass.
+
+## The cover
+
+The owner turned down the first set, and Astra 6.3 scored it 4.2 out of 10: the emblem had become the main character, everything was gold, and nothing was happening. This is the direction that replaced it (Dec 31, 2026).
+
+1. **One physical act, caught as it happens.** Something tears, reaches, pulls or gives way. A cover that only shows an object, however handsome, goes back.
+2. **Shot for the cover,** from the film's own 3D scene, in the film's own style. Not a frame lifted from the film.
+3. **Close and off balance.** The subject takes 75 to 95% of the width, seen at an angle, and something runs out of the frame. The action sits between y 430 and 1310.
+4. **One colour per film,** and the rest near black (`#08090B`). CARBON is indigo ink, NIGHT SHIFT is amber lamplight, THE MARGIN is red thread.
+5. **The title:** Barlow Condensed Black, capitals, bone `#F2EFE7`, left edge x 72, baseline y 1570, about 214 px so every cover has the same cap height, 936 px wide at most. No shadow, outline, bevel or gradient.
+6. **The emblem:** flat antique gold `#C6A365`, 96 px wide, x 76, y 300, on every cover. It signs the picture. It is never the subject.
+7. **Nothing else.** No series name, tagline, number or border.
+8. **The test:** crop to the Instagram grid, shrink to 120 by 160 px, look for one second. What is it? What does the title say? Is something happening? One no sends it back.
+
+The ten earlier films (019 to 028) still carry their old covers and need new ones to this rule before they are scheduled.
