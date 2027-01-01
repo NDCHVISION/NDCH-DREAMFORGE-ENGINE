@@ -46,7 +46,7 @@ def carbon(K,F,v=0):
     def tear(gx,gy,q):   # worn right through where the name was; it hangs on at the last letters
         u=np.clip((gx+.071)/.012,0,1)*np.clip((ex-.004-gx)/.010,0,1); up=.0165+wv(gx,.0011); dn=.0195+wv(gx+9,.0013); d=np.where(gy>F.NY,(up-(gy-F.NY)),(dn-(F.NY-gy))); d=np.minimum(d,np.minimum((gx+.073+wv(gy,.0016)),(ex-.001-gx+wv(gy+3,.0012)))); return np.maximum(np.where(d>0,1.9+d*900,np.clip(1.9+d*330,0,None)),.75*(gy<-.022))*14.
     F.ERC=tear; ap=(-.02,.0)
-    cams=[((-.066,-.116,.150),(-.0135,-.007,.002),38,-.15),((-.070,-.095,.125),(-.012,-.002,.002),35,-.22),((-.030,-.110,.160),(-.013,-.006,.002),38,-.12)]; c=cams[v]; d=float(np.linalg.norm(np.array(c[0])-np.array([-.012,F.NY-.004,.004])))
+    cams=[((-.066,-.116,.150),(-.0135,-.007,.002),38,-.15),((-.070,-.095,.125),(-.012,-.002,.002),35,-.22),((-.030,-.110,.160),(-.013,-.006,.002),38,-.12),((-.068,-.118,.170),(-.0285,-.014,.002),48,-.15)]; c=cams[v]; d=float(np.linalg.norm(np.array(c[0])-np.array([-.012,F.NY-.004,.004])))
     F.camera=lambda q:C(c[0],c[1],c[2],c[3],d,11.); K.setframe(F,f); F.CAR[0].hide_render=True
     o,gx,gy=F.TOP; V=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',V); V=V.reshape(-1,3); e=tear(gx,gy,0).ravel()/14.; lip=np.exp(-((e-1.75)/.75)**2); V[:,2]+=.0016+.0042*lip*np.where(gy.ravel()<F.NY,.45,1.)*(1+.5*np.sin(gx.ravel()*210+1)*np.sin(gx.ravel()*77)); g_=gy.ravel(); V[:,2]=np.where(g_<-.019,.0068,V[:,2]); o.data.vertices.foreach_set('co',V.ravel()); o.data.update()
     for o,m in((F.CRB['o'],24),(F.FIB['o'],8)):   # nothing floats over the hole
@@ -117,6 +117,11 @@ shots(clearance=[dict(f=752,dolly=.80,roll=.16,tr=-.035,tu=-.035)],
  negative=[dict(f=812,dolly=.80,lens=1.28,roll=.14,tr=-.012,tu=-.020),dict(f=4,dolly=.62,roll=-.12,tr=.05,tu=.02),dict(f=3,dolly=.70,roll=-.12,tr=.0,tu=-.015)],
  fitting=[dict(f=500,dolly=.56,roll=-.12,tr=-.075,tu=-.09),dict(f=846,dolly=.82,roll=-.10,tr=-.02,tu=.0),dict(f=846,dolly=.98,roll=-.07,tr=.02,tu=-.11)],
  overburden=[dict(f=60,dolly=.80,roll=-.18,tu=-.05),dict(f=510,dolly=.72,roll=-.14,tr=.02,tu=-.06),dict(f=334,dolly=.70,roll=.14,tu=.0)],
+ night_press_b=[dict(f=619,dolly=1.12,roll=-.10,tu=-.13),dict(f=623,dolly=1.30,roll=-.10,tu=-.12)],
+ overburden_b=[dict(f=11,dolly=.78,roll=-.14,tu=-.05),dict(f=14,dolly=.62,roll=.10,tu=.02)],
+ backstop_b=[dict(f=36,dolly=.80,roll=-.10,tu=-.10),dict(f=42,dolly=.62,roll=.10,tu=-.06)],
+ second_hand_b=[dict(f=224,dolly=.86,roll=-.12,tu=-.09),dict(f=238,dolly=.78,roll=-.12,tu=-.08)],
+ negative_b=[dict(f=7,dolly=.72,roll=-.12,tr=.0,tu=-.015),dict(f=8,dolly=.72,roll=-.12,tr=.0,tu=-.015)],
  second_hand_grab=[dict(f=14,dolly=.78,roll=-.16,tu=-.07),dict(f=70,dolly=.62,roll=.14,tu=-.07)],
  backstop=[dict(f=730,dolly=.62,roll=-.22,tr=-.12,tu=-.04),dict(f=612,dolly=.80,roll=-.18,tr=-.03,tu=-.03),dict(f=616,dolly=.70,roll=.16,tr=-.04,tu=-.05)],
  night_press=[dict(f=216,dolly=.66,roll=-.14,tr=.075,tu=-.21),dict(f=604,dolly=.95,roll=-.14,tu=-.16),dict(f=622,dolly=1.15,roll=-.14,tu=-.20)])
@@ -125,7 +130,7 @@ if __name__=='__main__':
     if sys.argv[1]=='title': title(*sys.argv[2:5],*[int(q) for q in sys.argv[5:6]],right='right' in sys.argv); sys.exit()
     film,HH,spp,out=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]),sys.argv[5]
     sys.path[:0]=[HERE,HERE+'/films']; os.environ['NOCAP']='1'; import importlib,kit as K,bpy,cv2
-    F=importlib.import_module(film.replace('_grab','')); K.cycles(**getattr(F,'CYC',{})); F.build(K); import comp
+    F=importlib.import_module(film.replace('_grab','').replace('_b','')); K.cycles(**getattr(F,'CYC',{})); F.build(K); import comp
     r=K.S.render; r.resolution_x,r.resolution_y,r.resolution_percentage=HH*9//16,HH,100; K.S.cycles.samples=spp; comp.W,comp.H=HH*9//16,HH; os.makedirs('ren_cov',exist_ok=True)
     many=sys.argv[6].split(',') if len(sys.argv)>6 else ['0']      # "0,1,2": several from one build, out.png becomes out_0.png and so on (only for shots that don't change their own lights)
     for q in many:

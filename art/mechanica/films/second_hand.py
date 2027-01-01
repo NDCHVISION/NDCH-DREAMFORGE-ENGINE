@@ -63,9 +63,10 @@ def yld(f,ang,h,amp=.42):
     return float(np.clip(runout(f-1.6,radians(ang),h)*amp,-.0085,.0085))
 def her_y(f): t=f-111; return yld(f,AO,HO,.42+.22*sm(108,122,f))+(.0075*exp(-t/8.)*cos(t*.62) if t>0 else 0.)      # the push she gets when he lets go
 def his_y(f): return yld(f,AT,HT_)
+def far_y(f): return yld(f,FARA,FARH)
 def press(f,who=None,mir=False):
     """(middle, height, half width, half height, strength, push) of each hand on the outside of the wall"""
-    a=who if who is not None else 1-sm(100,111,f); return [(radians(AO+40),HO-.012,1.34,.080,1-sm(284,300,f),her_y(f)),(radians((180-AT-22) if mir else AT+22),HT_-.004,.98,.050,a,his_y(f))]
+    a=who if who is not None else 1-sm(100,111,f); return [(radians(AO+40),HO-.012,1.34,.080,1-sm(284,300,f),her_y(f)),(radians((180-AT-22) if mir else AT+22),HT_-.004,.98,.050,a,his_y(f))]+([(radians(FARA+16),FARH-.004,1.05,.062,a,far_y(f))] if mir else [])
 LA=radians(196)
 def pin(f): return float(np.clip(runout(f-1.2,LA,HP*.97)*.45,-.011,.011))*(1-.0*f)
 def pinchp(f):
@@ -244,7 +245,7 @@ def build(K):
     # and the next one, who is having the same day she was
     A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
     f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.080,(-.42,-.36,-.80),(.75,.15,.95)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b
-    him(b,X2+.61,-60,41,.24); g=outer(b,'L',X2,180-AT,HT_,.02,(.3,-.5,-.9),fw=-1.,yk='his'); g3=outer(b,'R',X2,FARA,FARH,.02,FARP,fw=1.,yk='his'); PH_['knee']=knee; lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,g3]); print('FAR clear mm',round(1000*clear(b,'R',A3.b,'L')),'reach',round(1000*np.linalg.norm(b.j('wrist.R')-g3['w']))); b=A3.b   # one hand on the clay this time; the other stays on his own knee (Astra, Jan 1: behind her arm it looked like hers)
+    him(b,X2+.61,-60,41,.24); g=outer(b,'L',X2,180-AT,HT_,.02,(.3,-.5,-.9),fw=-1.,yk='his'); g3=outer(b,'R',X2,FARA,FARH,.02,FARP,fw=1.,yk='his'); g3['yk']='far'; PH_['knee']=knee; lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,g3]); print('FAR clear mm',round(1000*clear(b,'R',A3.b,'L')),'reach',round(1000*np.linalg.norm(b.j('wrist.R')-g3['w']))); b=A3.b   # one hand on the clay this time; the other stays on his own knee (Astra, Jan 1: behind her arm it looked like hers)
     # ---- north light through a high window, a work lamp low on the right
     K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.95,.75,1.15),(.05,.05,.60),.20,34,(1.,.66,.36)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
 def segd(a,b,c,d):
@@ -263,7 +264,7 @@ def bestpole(b,S,q,o,ok,w=None,hd=None):
 def ride(b,g,f,x0=0.,amp=1.,out=0.,up=0.):
     """each hand is pushed about by whatever part of the pot is under it"""
     for q in g:
-        d=q['n']*(her_y(f) if q['yk']=='her' else his_y(f))+q['n']*out if 'yk' in q else np.zeros(3) if 'n' not in q else q['n']*(runout(f,q['ang'],q['h'])*amp+out); b.arm(q['k'],q['w']+d+np.array([0,0,up]),q['pole'],q['hand'])
+        d=q['n']*(her_y(f) if q['yk']=='her' else far_y(f) if q['yk']=='far' else his_y(f))+q['n']*out if 'yk' in q else np.zeros(3) if 'n' not in q else q['n']*(runout(f,q['ang'],q['h'])*amp+out); b.arm(q['k'],q['w']+d+np.array([0,0,up]),q['pole'],q['hand'])
 def brake(h,f):
     """her boot comes off the floor side, over the iron rim, and leans on it until the wheel gives"""
     a=1.; p=sm(284,298,f); buzz=.0012*sin(f*2.3)*(1-sm(302,330,f))*p; t=np.array([-.215,.275,FZ+.137])*(1-a)+np.array([-.255,.425,FZ+.034+.105])*a+np.array([0,0,.045*(1-p)*a+buzz]); from figure import eul
@@ -325,7 +326,7 @@ def sitpose(u,e):
     S0,S1=PH_['sat'][0],PH_['old2'][0]; u.load(S0); R0,l0=u.R.copy(),u.loc.copy(); u.load(S1); R1,l1=u.R.copy(),u.loc.copy(); u.R=np.array([slerpm(R0[i],R1[i],e) for i in range(len(R0))]); u.loc=l0*(1-e)+l1*e; u.fk()
 def farw(u,f,q):
     """where the far wrist is: off his own knee, up over her elbow, down on to her forearm"""
-    er=sm(734,790,f); T_=q['w']+q['n']*her_y(f-900); kn_=u.j('lowerleg01.R'); fw=u.Rw@np.array([0,-1.,0]); W0=kn_-fw*.085+np.array([0,0,.128]); v1=np.array([W0[0]*.6+T_[0]*.4,W0[1]*.5+T_[1]*.5+.02,T_[2]+PLAN.get('up',.26)]); t=er
+    er=sm(734,790,f); T_=q['w']+q['n']*far_y(f-900); kn_=u.j('lowerleg01.R'); fw=u.Rw@np.array([0,-1.,0]); W0=kn_-fw*.085+np.array([0,0,.128]); v1=np.array([W0[0]*.6+T_[0]*.4,W0[1]*.5+T_[1]*.5+.02,T_[2]+PLAN.get('up',.26)]); t=er
     w_=W0*(1-t)**3+3*(W0+np.array([0,0,.24]))*t*(1-t)**2+3*v1*t*t*(1-t)+T_*t**3; H0=u.handrot('R',np.array([0,0,-1.]),nrm_(fw+np.array([0,0,-.2]))); return er,w_,slerpm(H0,q['hand'],er)
 def farhand(u,f,e,q):
     if 'f' not in PLAN:

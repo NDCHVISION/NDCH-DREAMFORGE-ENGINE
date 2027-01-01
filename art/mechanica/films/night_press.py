@@ -391,8 +391,8 @@ def score(M):
     # his thumb
     M.hush(520,TOUCH-1,.4); P(R.hit('Bass Drum 1','_v7',-12,0,2.2,None,150,1.4),TOUCH,1.25,0,.35); P(R.hit(RS,'low_ns.*vl1',-17,0,.9,None,420),TOUCH+.5,.8,0,.3)
     sheet(LIFT,1.1,.40,0,2,3600); P(R.hit('Claves','',-15,1,.10,None,2200,.07),SNAP,.55,0,.5)
-    ring=lambda f,n_,g,pan=0,dn=-12:P(R.shift(R.note(PS,n_,'Pluck',d=3.4,rel=1.6),dn),f,g,pan,.7)
-    for f,n_,d,g in((SNAP+4,'D3',3.2,.32),(SNAP+16,'A3',3.0,.26),(SNAP+34,'F#4',2.6,.18),(678,'D3',2.2,.30),(786,'A3',1.8,.30),(788,'D3',2.0,.30)): P(M.bp(R.play(PS,n_,'LongBow',d=d,att=.7,rel=1.3,scoop=12,drift=8,swell=.7,seed=int(f)),90,2000),f,g,q.uniform(-.3,.3),.6)      # the same strings, bowed this time, because it worked
+    ring=lambda f,n_,g,pan=0,dn=-12:P(M.bp(R.shift(R.note(PS,n_,"Pluck",d=3.4,rel=1.6),dn),50,2600),f,g,pan,.7)
+    for f,n_,d,g in((SNAP+4,'D3',3.2,.32),(SNAP+16,'A3',3.0,.26),(SNAP+34,'F#4',2.6,.18),(678,'D3',2.2,.30),(786,'A3',1.8,.30),(788,'D3',2.0,.30)): P(M.bp(R.play(PS,n_,'LongBow',d=d,att=.7,rel=1.3,scoop=12,drift=8,swell=.7,seed=int(f)),80,1050),f,g*1.1,q.uniform(-.3,.3),.6)      # the same strings, bowed this time, because it worked
     ring(SNAP+6,'D4',.95); ring(678,'D4',.80,-.1); ring(678.6,'A4',.34,.1)
     u=M.tt(.8); P(M.bp(q.normal(size=len(u)),420,2000)*np.sin(pi*u/.8)**2,752,.07,.1,.1)
     ring(785,'D4',.85,.1); P(R.hit('Claves','',-9,0,.05,None,2600,.03),784.6,.24,.1,.25); ring(812,'A4',.40,.15)

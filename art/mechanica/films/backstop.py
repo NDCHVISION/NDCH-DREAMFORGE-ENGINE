@@ -216,10 +216,10 @@ def score(M):
     import real as R
     q=np.random.default_rng(3); SR=M.SR; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); SX='Tenor Saxophone'
     def slam(f,g=1.): P(R.hit('Anvil','Hit1_v3',-19,0,3.2,None,None,1.5),f,1.15*g,0,.45); P(R.hit('Brake Drum','Drum2_Hammer1_v2',-14,0,1.6),f,.85*g,.15,.4); P(R.hit('Bass Drum 1','_v7_rr1',-7,0,1.4),f,1.0*g,0,.4)
-    for i,f in enumerate((1,4.3,7.4)): P(R.hit('Anvil','Hit3_v3',-7-2*i,0,.16),f,.80,.2,.3); P(R.hit('Ratchet','Ratchet2_Fast',-10,0,.12),f,.5,.2,.3)
-    slam(11,1.15); slam(LAND,1.35); P(R.hit('Bass Drum 1','_v7_rr2|_v7',-14,0,2.6,None,140,1.5),11,1.25,0,.4); P(R.hit('Bass Drum 1','_v7',-14,0,2.6,None,140,1.5),LAND+.2,1.4,0,.4); P(R.hit('Anvil','Hit2_v3',-3,0,.5),BK,1.05,.2,.35); P(R.hit('Slapstick','',-9,0,.3),BK-.2,.95,.2,.3) if R.glob.glob(R.ROOT+'/**/Slapstick/*.wav',recursive=True) else None
+    for i,f in enumerate((1,4.3,7.4)): P(R.hit('Anvil','Hit3_v3',-15-2*i,0,.20,None,1800,.12),f,1.0,.2,.3); P(R.hit('Ratchet','Ratchet2_Fast',-10,0,.12),f,.5,.2,.3)
+    slam(11,1.15); slam(LAND,1.35); P(R.hit('Bass Drum 1','_v7_rr2|_v7',-14,0,2.6,None,140,1.5),11,1.25,0,.4); P(R.hit('Bass Drum 1','_v7',-14,0,2.6,None,140,1.5),LAND+.2,1.4,0,.4); P(R.hit('Anvil','Hit2_v3',-12,0,.7,None,2200,.5),BK,1.25,.2,.35); P(R.hit('Cajon','hit1_fff',4,0,.3,None,5200,.2),BK-.1,1.35,.1,.3); P(R.hit('Bass Drum 1','_v7_rr1',-15,1,1.9,None,130,1.2),BK,1.35,0,.4); P(R.hit('Brake Drum','Bowed',-27,1,.62,34,600,.3),BK+4,1.0,0,.4); P(R.hit('Slapstick','',-9,0,.3),BK-.2,.95,.2,.3) if R.glob.glob(R.ROOT+'/**/Slapstick/*.wav',recursive=True) else None
     for b in(0,LAND-5):
-        for k in range(13): f=b+17+k*3.1+4*q.random(); P(R.hit('Tambourine 1','Hit_v1',-5+10*q.random(),0,.10,1500),f,.20*(1-k/15),q.uniform(-.6,.6),.5)      # rust and small parts
+        for k in range(13): f=b+17+k*3.1+4*q.random(); P(R.hit('Shaker, Small','',-12+8*q.random(),k,.09,500,3200,.06),f,.30*(1-k/15),q.uniform(-.6,.6),.5)      # rust and small parts
     strain=lambda f,s_,g,d=1.9:P(R.hit('Brake Drum','Drum1_Bowed',s_,0,d,60,1400,.7),f,g,0,.45); strain(18,-17,.62); strain(556,-19,.38,1.6); strain(LAND+8,-15,.60)
     for f,g in((24,.16),(52,.12)): u=M.tt(.8); P(M.bp(q.normal(size=len(u)),420,2200)*np.sin(pi*u/.8)**1.6,f,g,0,.15)      # he breathes
     # the shaft: something hollow and heavy a long way up, knocking as it swings. It closes in as the old catch tires, and stops dead when it goes
@@ -229,17 +229,17 @@ def score(M):
         gap=float(np.interp(f,[34,250,440,BK-60,BK],[31,29,26,16,8])); g=float(np.interp(f,[34,110,180,300,440,BK-60,BK],[.62,.50,.42,.42,.55,.85,1.0]))
         knock(f,g*(1 if k%2==0 else .68),(0,3)[k%2],(-.25,.25)[k%2]); f+=gap+q.normal()*.7; k+=1
     for f,s_,g,d in((60,-24,.55,2.2),(150,-26,.42,2.4),(430,-25,.50,2.2),(500,-23,.62,2.2),(545,-19,.80,1.9),(575,-15,.95,1.1)): P(R.hit('Brake Drum','Bowed',s_,int(f)%2,d,34,800,.5),f,g,q.uniform(-.3,.3),.45)      # steel under load, climbing
-    for f in(584,591,596.5,600.5,603): P(R.hit('Anvil','Hit3_v1',5-int(f)%3,0,.06,900,None,.04),f,.34,.2,.3)      # it starts to tick
+    for f in(BK-22,BK-15,BK-9.5,BK-5.5,BK-3): P(R.hit('Claves','',-10-int(f)%3,0,.05,300,2600,.03),f,.50,.2,.3)      # it starts to tick
     # one held
-    for f,s_,g in((120,-9,.22),(148,-10,.16)): P(R.hit('Anvil','Hit1_v1',s_,0,1.2),f,g,.2,.5)
+    for f,s_,g in((120,-19,.34),(148,-21,.26)): P(R.hit('Anvil','Hit1_v1',s_,0,1.6,None,900),f,g,.2,.5)
     # he brings the second one, seats it, and lets it fall home
-    for f,g in((SWAP['on'],.45),(SWAP['tap']-9,.50),(SWAP['tap'],.72)): P(R.hit('Anvil','Hit3_v2',0,0,.35),f,g,-.25,.3); P(R.hit('Brake Drum','Drum1_YarnM_v2',-4,0,.3,None,1600),f,g*.7,-.25,.3)
-    f=SWAP['drop']+4; P(R.hit('Anvil','Hit2_v3',-5,0,2.2),f,1.0,-.2,.4); P(R.hit('Brake Drum','Drum2_Hammer3_v2',-9,0,.9),f,.7,-.2,.35)
+    for f,g in((SWAP['on'],.45),(SWAP['tap']-9,.50),(SWAP['tap'],.72)): P(R.hit('Anvil','Hit3_v2',-12,0,.25,None,1900,.18),f,g,-.25,.3); P(R.hit('Brake Drum','Drum1_YarnM_v2',-4,0,.3,None,1600),f,g*.7,-.25,.3)
+    f=SWAP['drop']+4; P(R.hit('Anvil','Hit2_v3',-15,0,1.5,None,1500,1.),f,1.15,-.2,.4); P(R.hit('Bass Drum 1','_v7_rr1',-10,0,1.,None,220,.7),f,.8,0,.35); P(R.hit('Brake Drum','Drum2_Hammer3_v2',-9,0,.9),f,.7,-.2,.35)
     # the next man: a spanner, that is all he knows about
-    turn=lambda f,g:P(R.hit('Ratchet','Ratchet1_Crank',-3,int(f)%2,.42),f,g,.15,.35)
+    turn=lambda f,g:P(R.hit('Ratchet','Ratchet1_Crank',-9,int(f)%2,.42,None,2400),f,g,.15,.35)
     for f in(440,468,496,524,662,688,712): turn(f,.34)
     P(R.hit('Brake Drum','Drum2_Susp_v1',-7,0,.5),628,.0) ; 
-    for f,g in((641.5,.75),(652,.42),(662,.25),(669,.14)): P(R.hit('Anvil','Hit3_v2',4,0,.5),f,g,.3,.5)
+    for f,g in((641.5,.75),(652,.42),(662,.25),(669,.14)): P(R.hit('Anvil','Hit3_v2',-9,0,.3,None,2000,.2),f,g,.3,.5)
     M.hush(BK-10,BK-.6,.6); M.hush(BK+7,LAND-.3,.9)
     for f,s_,g in((742,-20,.26),(766,-21,.20)): strain(f,s_,g,1.4)
     for k,f in enumerate((700,742,785,829,874)): knock(f,.44-.04*k+(.18 if f>796 else 0),-2+2*(k%2),(-.2,.2)[k%2])
