@@ -59,7 +59,7 @@ def link_to(l,objs,mode):
     for q in c.collection_objects: q.light_linking.link_state=mode
 def lantern(en,coat=.16,size=.05):
     """his lantern: held clear of the coat; full strength on the world, a fraction on cloth inches from the flame, as a camera's exposure would hold it"""
-    e=bpy.data.objects['LANTERN']; k=bpy.data.objects['KLIGHT']; hd=e.rotation_euler.z; k.data.energy=en; k.data.shadow_soft_size=size; w=[o for o in MAN() if o.name.split('.')[0] in('coat','belt','collar','scarf')]; link_to(k,w,'EXCLUDE')
+    e=bpy.data.objects['LANTERN']; k=bpy.data.objects['KLIGHT']; hd=e.rotation_euler.z; k.data.energy=en; k.data.shadow_soft_size=size; w=[o for o in MAN() if o.name.split('.')[0] in('coat','belt','collar','scarf','Human')]; link_to(k,w,'EXCLUDE')
     q=bpy.data.lights.new('KL2','POINT'); q.energy=en*coat; q.color=k.data.color; q.shadow_soft_size=.12; o=bpy.data.objects.new('KL2',q); o.parent=e; o.location=k.location; bpy.context.scene.collection.objects.link(o); link_to(o,w,'INCLUDE')
 def s_track():
     show(); green(0,1.); G.world('rain',0,1.0,1.0); G.lamps(lambda k:0.); x=-38.; y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.5)-G.track_y(x-.5)),1.); keeper((x,y),hd,'walk',1.35); lantern(27,.22); f=Vector((math.cos(hd),math.sin(hd),0)); r=Vector((f.y,-f.x,0)); p=Vector((x,y,float(G.ground(x,y)))); c=p-f*3.7+r*.35; c.z=float(G.ground(c.x,c.y))+.55; wetcoat(); RT[0]=p+Vector((0,0,1.3)); rim(p+f*2.6+r*2.2+Vector((0,0,3.4)),15,1.2,(.62,.78,1.)); rim(p+f*2.6-r*2.4+Vector((0,0,3.2)),11,1.2,(.62,.78,1.)); return dict(toe=.004,cam=(c,p+f*3+r*.15+Vector((0,.0,2.15)),25),ex=3.3,rain=1.,haze=120,sky='rain',rot=0)
@@ -70,7 +70,7 @@ def s_gallery():
 def s_doors():
     show('T_BLOOM','B_BLOOM','T_GREEN'); G.face(180); green(1.,.25); G.world('sunrise',SUNR,.42,.9); G.sun(0.,D(8.),11.,(1,.62,.32)); G.lamps(lambda k:.5); door('DE',1.62); keeper((19.75,-.05),0.,'walk',1.05); lantern(14,.25); return dict(cam=((14.75,-.34,2.25),(26,.06,.62),25),ex=.50,haze=900,sky='sunrise',rot=SUNR,rays=.8,inside=1,sun=(1,0,math.tan(D(3.5))))
 def s_dusk():
-    show('T_BLOOM','B_BLOOM','T_GREEN'); green(1.,.2); G.world('dusk',D(142.),.13,.36); G.lamps(lambda k:4.); 
+    show('T_BLOOM','B_BLOOM','T_GREEN'); green(1.,.2); G.world('dusk',D(142.),.13,.36); G.lamps(lambda k:4.);
     for x in(-15,-11,-7,7,11,15): fill((x,0,4.2),2600,.6,(1,.40,.11))
     fill((0,0,4.2),3600,.8,(1,.40,.11)); fill((0,0,8.6),4600,.8,(1,.40,.11)); fill((16.5,0,2.4),700,.4,(1,.45,.15))
     door('DE',1.6); keeper((33.2,.0),math.pi,'walk',1.05); lantern(42,.35); RT[0]=(33.2,0,-1.8); [link_to(rim((29.5,s*1.8,2.0),380,1.5,(1,.55,.22)),MAN(),'INCLUDE') for s in(1,-1)]; area((18.6,0,4.2),(40,0,-3.),1700,7.,(1,.52,.20)); return dict(toe=.006,cam=((44.9,-.42,.15),(10.,.10,1.75),36),ex=1.15,haze=900,sky='dusk',rot=D(142))

@@ -13,13 +13,15 @@ def foot(rig,s):
     pb=rig.pose.bones; b=pb[K.P+s+'Foot']; tb=pb[K.P+s+'ToeBase']; M=b.matrix@b.bone.matrix_local.inverted(); T=tb.matrix@tb.bone.matrix_local.inverted(); h=b.bone.head_local
     heel=M@Vector((h.x,h.y+.07,0)); ball=M@Vector((h.x,h.y-.15,0)); toe=T@Vector((h.x,h.y-.25,0)); d=ball-heel
     return ball,(heel,ball,toe),math.atan2(d.x,-d.y)
+KNEE=0.
 def reach(rig,s,A,Rz):
     """two-bone solve: ankle to A (armature space), foot turned by Rz about the vertical"""
     pb=rig.pose.bones; vl=bpy.context.view_layer; U,L,Fo=[pb[K.P+s+n] for n in('UpLeg','Leg','Foot')]; H=U.head.copy(); k=L.head.copy(); a=Fo.head.copy(); FM=Fo.matrix.copy()
     l1=(k-H).length; l2=(a-k).length; d=A-H; D=d.length; short=0.
     if D>.998*(l1+l2): short=D-.998*(l1+l2); d=d*(.998*(l1+l2)/D); D=d.length; A=H+d
-    n=d.normalized(); pole=(k-H)-n*(k-H).dot(n); 
+    n=d.normalized(); pole=(k-H)-n*(k-H).dot(n);
     if pole.length<.02: pole=pole+Vector((0,-.05,0)); pole=pole-n*pole.dot(n)
+    if KNEE: f_=Vector((0,-1.,0)); f_=f_-n*f_.dot(n); pole=pole.normalized()*(1-KNEE)+f_.normalized()*KNEE      # knees track over the toes, not out to the sides
     pole.normalize(); x=(l1*l1-l2*l2+D*D)/(2*D); y=math.sqrt(max(0.,l1*l1-x*x)); k2=H+n*x+pole*y
     q=(k-H).rotation_difference(k2-H).to_matrix().to_4x4(); U.matrix=Matrix.Translation(H)@q@Matrix.Translation(-H)@U.matrix; vl.update()
     a1=Fo.head.copy(); k1=L.head.copy(); q=(a1-k1).rotation_difference(A-k1).to_matrix().to_4x4(); L.matrix=Matrix.Translation(k1)@q@Matrix.Translation(-k1)@L.matrix; vl.update()

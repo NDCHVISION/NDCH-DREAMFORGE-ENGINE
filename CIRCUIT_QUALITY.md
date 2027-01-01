@@ -62,6 +62,10 @@ preview, and each render's PR says how they were met.
 | M26 | **A long coat needs a back vent.** Without one the trailing shin lifts the whole back like a cape. The leg goes out through the vent and the wool hangs. |
 | M27 | **Test his arms against his own body, and what he carries against the set.** Run `armcheck.py BEAT` on every beat; it must print 0 frames. The owner saw the arm fold into the ribs on the stair; the test then found it on the rope in 38 of 52 frames, and the lantern in the steps. When a prop changes hands, every check runs again. |
 | M28 | **Measure the grip on the saved poses, never on the solver's own word.** Arm bones kept a small stretch from frame to frame, so the saved hand was up to 6 cm off the rope while the solver reported 0. Bone scale is reset on every frame and `armcheck.py` reads the saved file. |
+| M29 | **Test the arm that holds the rail against the rail itself.** `armcheck.py` tested arms against his body and the lantern against the steps, and the forearm still cut through the handrail in every frame. The elbow goes out over the top of the rail; `armcheck.py stair` now prints `rail arm through the rail` if it ever comes back. |
+| M30 | **Edge lights travel with a moving figure, and skin gets the lantern at the same strength as the coat.** A fixed light bleached his brown face to peach as he climbed past it. Compare face and hands at full size on the first, middle and last frame before the long render. |
+| M31 | **Look at full-size stills in the real set before the long render.** Plain-light previews hid ragged cuffs, a hose-smooth rope and the arm in the rail. `still.sh BEAT 8,45,100 out.jpg` takes two minutes. |
+| M32 | **Measure the trailing boot, don't eyeball it.** `stepcheck.py man` prints how far the shin kicks back and how deep a boot enters a step. On 001 II it went from 101 to 70 degrees and from 9 to 5 mm. Knees track over the toes: splayed knees are what puffs a long coat out like a bell. |
 
 ## L. Look
 
