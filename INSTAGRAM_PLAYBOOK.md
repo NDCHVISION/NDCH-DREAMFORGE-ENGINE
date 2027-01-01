@@ -13,10 +13,49 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 
 ## House style (keep)
 
-- Every reel has a matching symbol still on the grid: the same number, the same landmark location, and a short caption (`NNN | TITLE`, two lines, `#NDCH` plus up to 2 tags). The post kit enforces this format.
+- Every numbered reel from 034 gets a five-slide companion carousel, not a single still (Page rules 3 and 4): the same number, the same landmark location, and a short caption (`NNN | TITLE`, two lines, `#NDCH` plus up to 2 tags). The post kit enforces this format.
 - Covers are framed cards on deep black velvet with a faint gold sheen (all series, since Dec 1, 2026; earlier covers used blue for NVS, red for AXIOM, gold for FREQ).
+- Re-release covers: always the `_R_grid` file from `assets/covers/re-release/` (owner, Dec 31, 2026). The profile grid cuts the corner R off the plain `_R` file. Details: `docs/NUMBERING.md`, The velvet R.
 - The location tag is always the reel's landmark.
 - Keep the "AI content" label on.
+
+## Page rules (owner approved, Dec 29, 2026)
+
+The page looked disorganized once five series shared it. These rules fix that without splitting the audience.
+
+1. **One NDCH page.** No separate REALMS or FREQ account yet. Look at it again at about 1,000 followers, FREQ first if it still pulls. The 1,000 is a judgment call, not a platform rule. NDCH LEDGER stays its own page.
+2. **One fixed cover look per series.** New covers follow the series template. Change a look only by changing the template, for every later episode.
+
+   | Series | Vertical cover template | Reference |
+   | --- | --- | --- |
+   | Numbered reels | Gold plaque on black velvet | `docs/covers/COVER_ARCHITECTURE_V2.md` |
+   | FREQ | Black marble, gold veins, emblem ring | `FREQ_002_MASTER_MY_FOCUS_vertical.jpg`. The heavy white and yellow lettering of 005 is for YouTube's horizontal thumbnails only |
+   | REALMS | Emblem, `NDCH REALMS · NNN`, title, over a frame from that realm's own film, dark enough to sit with the rest | `REALMS_002_II_SOVEREIGN_lamp_vertical.jpg` |
+   | MOTICLIPS | Full-bleed art, header with the number, gold title, one line, emblem at the foot | `MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg` |
+   | MECHANICA | The decisive moment: one physical act caught as it happens, one colour that belongs to that film, one enormous title, the small gold emblem top left. No series name, tagline, number or border. Full rule: `docs/MECHANICA_SERIES.md` | `THE_MARGIN_cover_vertical.jpg` |
+   | THE RECALL | Its own system | `assets/covers/the-recall/README.md` |
+
+   A second cut or a new edition never reuses the first one's cover.
+3. **No new single stills.** The ones already up stay up.
+4. **The companion carousel.** Every numbered reel from 034 gets one, built like 031 SAME IRON: five square (1:1) slides, one object, one story told in order, the emblem set into the object, no text on the images. Pick an object no recent post has used. 032 and 033 are not backfilled.
+5. **About 10 days after the reel,** in a slot with no other post on the account that day. A carousel gives a visitor something to stay for; it does not bring reach. Make 034, 035 and 036, read each at 7 days against SAME IRON's 13 views, then the owner decides whether to go on.
+6. **Highlights are the "pages".** START HERE, FILMS, FREQ, REALMS, in that order.
+7. **Pins: one per lane.** Now THE ASCENT, FREQ 003 and 027 BEARING. Swap a pin when a newer post in the same lane beats it at 7 days. Pinning works in the phone app only: the website's post menu has no pin option (checked Dec 29).
+
+### The numbers behind them (30 days to Dec 29, 2026)
+
+1,125 views, 82.5% from non-followers. 67 followers, 14 profile visits.
+
+| Type | Views per post |
+| --- | --- |
+| MOTICLIPS and motion reels | THE ASCENT 143, GOLD IN THE CRACKS 111, RESONANCE 88, second ASCENT cut 21 |
+| FREQ | 003: 106, 005: 54, 002: 25, 004: 7 |
+| Numbered reels | 12 to 33 |
+| REALMS | 19 (only 001 is up), with the most interactions of any post (8) |
+| Carousels | SAME IRON 13, the rest 3 to 10 |
+| Single still | 8 |
+
+Views inside the 30-day window, not 7-day views, so newer posts had less time.
 
 ## Rules (do every time)
 
@@ -25,7 +64,7 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 3. **Share every reel to your Story** with a poll or question sticker. Stories are 11% of views and almost no interactions, which is the cheapest thing to fix.
 4. **Post reels as reels.** A cover posted as a photo (as happened with 028) gets photo reach, which is about 6% of views.
 5. **Captions open with the hook, then a searchable phrase.** Instagram search reads captions, so the first line should be words people search for, e.g. "stoic motivation" or "self-mastery".
-6. **Pin three posts:** the two breakouts (FRAMES, BEARING) and FREQ 001. New visitors judge the account by those.
+6. **Pin three posts:** see Page rule 7. New visitors judge the account by those.
 7. **Test with Trial Reels.** Use them to try a new hook or cover on non-followers before it reaches your followers.
 
 ## Profile (convert viewers)
@@ -35,7 +74,7 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
   `Short stoic films`
   `FREQ: affirmations set to sound 🎧`
   `↓ start here`
-- **Highlights:** keep ARTIFACTS and ORIGINS. Add **FREQ** and **START HERE** (three best reels, plus one line on what NDCH is).
+- **Highlights:** START HERE, FILMS, FREQ and REALMS (Page rule 6).
 - **Link:** go straight to the newest film or FREQ track, not only the shop.
 
 ## Measure every reel

@@ -1,0 +1,41 @@
+{
+  "note": "MOTICLIPS 005 NO OTHER SIDE: image-to-video prompts, shown to the owner before anything is generated. Free lane Wan 2.2, 2 takes each. Slide 03 (the nail) gets no clip: the hammer is animated in code. Dec 28, evening: story rebuilt after the owner's note; shot 4 THE DROP added. Final wording from the Gemini plan check, Dec 28 (one movement per clip); owner said yes.",
+  "negative": "camera movement, zoom, pan, warping, morphing, extra arms, extra hands, extra fingers, extra legs, face change, broken rope, falling, floating objects, text, watermark, blurry, low quality",
+  "clips": [
+    {
+      "name": "nos_01_reach",
+      "image": "art/no-other-side/ai/nos_01_reach_916.png",
+      "takes": 2,
+      "used_in": "shot 1",
+      "prompt": "A kneeling worker in a dark coat and gloves slowly shoving a wooden plank a few inches further across a misty chasm, shoulders tensing as both hands grip the timber while the safety line sways gently in the fog. Real speed, photoreal, locked camera."
+    },
+    {
+      "name": "nos_02_plank",
+      "image": "art/no-other-side/ai/nos_02_plank_916.png",
+      "takes": 2,
+      "used_in": "shot 2",
+      "prompt": "A kneeling worker pressing both gloved hands flat onto a wooden plank to seat it against twin suspension ropes, the ropes dipping slightly under the load as light rain falls through the mist. Real speed, photoreal, locked camera."
+    },
+    {
+      "name": "nos_04_wind",
+      "image": "art/no-other-side/ai/nos_04_wind_916.png",
+      "takes": 2,
+      "used_in": "shot 4",
+      "prompt": "A crouched worker bracing against a fierce crosswind in driving rain and mist, one gloved hand locked onto the upper rope and the other gripping the plank edge as his coat and the loose rope whip to the right. Real speed, photoreal, locked camera."
+    },
+    {
+      "name": "nos_03b_drop",
+      "image": "art/no-other-side/ai/nos_03b_drop_916.png",
+      "takes": 2,
+      "used_in": "shot 4, the low point",
+      "prompt": "A worker suspended beneath a rope bridge on a taut safety line, swinging slightly and kicking once as two broken board fragments tumble downward into the mist, while one gloved hand holds the rope and the other hooks the deck edge. Rain, real speed, photoreal, locked camera."
+    },
+    {
+      "name": "nos_05_far",
+      "image": "art/no-other-side/ai/nos_05_far_916.png",
+      "takes": 2,
+      "used_in": "shot 5",
+      "prompt": "A worker stepping off the final bridge plank onto solid granite rock, shifting his weight onto the front boot as the back heel lifts and the bridge sways gently behind him, one hand sliding along the rope and the other holding a hammer low. Real speed, photoreal, locked camera."
+    }
+  ]
+}

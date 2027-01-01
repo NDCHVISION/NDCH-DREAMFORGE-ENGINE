@@ -47,9 +47,12 @@ Paga Crocodile Pond, Paga, Ghana (Upper East Region), where crocodiles and peopl
 
 ## Production status
 
-- **Dec 23, 2026:** ten textless masters `art/01..10_*.png` (grades and fixes in `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/019_THE_RECALL_S7_slide_NN_*.png` and `_tiktok_916.jpg`; VO request staged in `reel/vo_request.json` (ElevenLabs, waits on the owner's yes).
+- **Dec 23, 2026:** ten textless masters `art/01..10_*.png` (grades and fixes in `art/grades.json`); type and emblem in code (`layout.py`, `lines.json`); outputs `assets/artifacts/030_THE_RECALL_S7_slide_NN_*.png` and `_tiktok_916.jpg`; VO request staged in `reel/vo_request.json` (ElevenLabs, waits on the owner's yes).
 - Next: owner confirms this tale over the bible's; cover; VO; reel.
 
 ### Reel (Dec 23, 2026)
 - **Done:** narration on the free Chatterbox clone of the S1 narrator (ElevenLabs credits spent), checked line by line by speech-to-text: `reel/vo/` (`00_hook.wav` is the cold-open hook in `reel/hook_s7.json`). Reel built on the v3 template `art/recall-reel-v3/` from `reel/reel_cfg.json` and `reel/timeline.json`. Render kept off the repo (over 30 MB).
 - **Open:** Gemini review to 7+ before release; nothing posted.
+
+### One thread: broken promises (Dec 24, 2026)
+- Owner: the tale had two morals (betray the crows and fall; lie to the crocodiles and escape). Chose one thread: every promise he broke is still waiting for him. Lines II, VI, VIII, IX, X and the cold-open hook rewritten (slides unchanged), narration re-made on the free clone and checked by speech-to-text, carousel slides II, VI, VIII, IX, X re-set to match.

@@ -3,16 +3,16 @@
   "title": "BACKWASH",
   "engine_id": "NDCH_041_BACKWASH",
   "emoji": "🌊",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2026-12-31T11:00:00-06:00",
     "instagram": "2026-12-31T13:00:00-06:00",
     "tiktok": "2026-12-31T15:30:00-06:00",
     "linkedin": "2027-01-19T08:00:00-06:00",
     "facebook": "2027-01-28T11:00:00-06:00",
-    "x": "2026-12-31T13:00:00-06:00"
+    "x": "2026-12-31T15:00:00-06:00"
   },
-  "note": "USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
+  "note": "BOOKED Dec 30, 2026: Facebook (NDCH page) for Thu Jan 28, 2027, 11:00 AM CT with the v4 re-cut, cover and Fastnet Lighthouse location, seen in the scheduled list. Do not schedule it again. INSTAGRAM: @ndchvision was unreachable and unlinked from the Facebook page on Dec 30, about 9:57 PM CT; the owner had it back by 10:46 PM. Checked after: profile live, linked again, queue intact. The BACKWASH reel is still queued for Thu Dec 31, 1:00 PM CT, now with the Astra-checked caption, seen in the scheduled list. Dec 30, 2026: all wording checked in ChatGPT Astra 6.3 (Dec 30, 2026): YouTube description 9.4, X 9.5, TikTok 9.2, LinkedIn 9.4, first comment 9.5. Instagram and Facebook: the 8.7 caption lost its weakest line; what is left is the X text (9.5) plus the send line. YouTube description updated and saved in Studio, still scheduled. LinkedIn queued for Tue Jan 19, 8:00 AM CT with the v4 re-cut, seen in the page's scheduled list (the booked post has the same words as the kit, broken into three short paragraphs). SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.",
   "alt_text": "A man in his forties with warm brown skin and a grey-flecked beard faces us, steady, as a dark wave rises behind him. Then he is small at the end of a stone breakwater in a wide sea at sunset, and foam breaks around him. Under storm clouds the water draws back from a jetty, hits it in a tall burst lit gold by the low sun, falls, and runs back out. He stands in profile against a gold sky. One wave closes around the pier. The title BACKWASH appears over a long pier where he stands with his back to us, and the camera closes in on him until his face returns.",
   "location": {
     "name": "Fastnet Rock Lighthouse",
@@ -27,29 +27,29 @@
   "platforms": {
     "youtube": {
       "title": "035 | BACKWASH 🌊 #philosophy #motivation",
-      "description": "The whole room turned. You didn't.\n\nTen voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.\n\nA wave that hits what holds doesn't win. It turns around and breaks the wave behind it.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nBACKWASH · 035 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy",
-      "pinned_comment": "When did you last hold a position the whole room was against?"
+      "description": "The whole room turned. You didn't.\n\nTen voices became a hundred, each one leaning on the next. That's borrowed certainty.\n\nA wave hits rock, turns back and breaks the wave behind it.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nBACKWASH · 035 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Integrity #Courage #Philosophy",
+      "pinned_comment": "When did you stand alone in a room full of people?"
     },
     "instagram": {
-      "caption": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.\n\nSend this to the one person in the room who didn't move. 💪\n\nBACKWASH · 035 · NDCH Dreamforge\n\n#NDCH #Stoicism #Integrity #Courage #Philosophy",
-      "first_comment": "When did you last hold a position the whole room was against?"
+      "caption": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nSend this to the one person in the room who didn't move. 💪\n\nBACKWASH · 035 · NDCH Dreamforge\n\n#NDCH #Stoicism #Integrity #Courage #Philosophy",
+      "first_comment": "When did you stand alone in a room full of people?"
     },
     "tiktok": {
       "caption": "035| BACKWASH\n\nA crowd needs agreement to feel real. Truth needs no one.\n\n#NDCH #Stoicism #Integrity #Courage #Philosophy",
-      "first_comment": "When did you last hold a position the whole room was against?"
+      "first_comment": "When did you stand alone in a room full of people?"
     },
     "facebook": {
       "title": "BACKWASH · NDCH 035",
-      "description": "The whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nPush hard against what holds, and the force comes home.\n\n#NDCH #Integrity #Courage",
-      "first_comment": "When did you last hold a position the whole room was against?"
+      "description": "The whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\n#NDCH #Integrity #Courage",
+      "first_comment": "When did you stand alone in a room full of people?"
     },
     "linkedin": {
       "title": "035 | BACKWASH",
-      "post": "035 | BACKWASH\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nThe person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.\n\n#NDCH #Leadership #Integrity"
+      "post": "035 | BACKWASH\n\nA crowd needs agreement to feel real. Truth needs no one.\n\nEveryone at the table agrees. One person refuses to sign off. Then someone asks a question the room should have asked an hour ago. What are we actually agreeing to?\n\n#NDCH #Leadership #Integrity"
     },
     "x": {
       "text": "035 | BACKWASH\n\nThe whole room turned. You didn't.\n\nA crowd needs agreement to feel real. Truth needs no one.\n\n#Stoicism #Integrity",
-      "first_reply": "When did you last hold a position the whole room was against?"
+      "first_reply": "When did you stand alone in a room full of people?"
     }
   },
   "cover": {

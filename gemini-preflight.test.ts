@@ -65,3 +65,20 @@ test('rule 42: the feeling, the want and the stake are written first and reach t
   for (const v of Object.values(viewer)) assert.ok(p.includes(v));
   assert.match(p, /GUESS TEST/);
 });
+
+test('rule 42: changing the obstacle, the turn or the danger seen first after a pass needs a new review', () => {
+  const plan = {
+    obstacle: 'the wind takes every plank he lays',
+    turn_moment: { segment: 'pivot', moment: 'he stops looking back' },
+    viewer_knows_first: { danger: 'the rope frays', shown_in: 'build', lands_in: 'resolution' },
+  };
+  const pass = { ...ok, plan_sha256: planSha256(seed(plan)) };
+  const problems = (extra: object) => preflightProblems(seed({ ...plan, ...extra, gemini_preflight: { concept: pass, board: pass } }), yes);
+  assert.deepEqual(problems({}), []);
+  for (const change of [
+    { obstacle: 'nobody is coming' },
+    { turn_moment: { segment: 'resolution', moment: 'he stops looking back' } },
+    { viewer_knows_first: { ...plan.viewer_knows_first, danger: 'the storm turns' } },
+    { viewer_knows_first: undefined },
+  ]) assert.match(problems(change).join(' '), /passed a different version/);
+});

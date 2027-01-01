@@ -1,0 +1,45 @@
+{
+  "reelId": "MOTICLIPS_003",
+  "video": "art/pulled-back/reel/It_Only_Looked_Like_Retreat_NDCH_Moticlips_003_9x16_v8.mp4",
+  "sha256": "b616540eaff7490a8078ddaab5359bc6c501d34952816a79df90757d12cd1b17",
+  "status": "pass",
+  "results": [
+    {
+      "check": "hook-text",
+      "ok": true,
+      "detail": "first caption at 0.00 s (max 0.10 s)",
+      "problems": []
+    },
+    {
+      "check": "voice-gap",
+      "ok": true,
+      "detail": "longest gap 0.22 s (max 1.50 s)",
+      "problems": []
+    },
+    {
+      "check": "caption-copy",
+      "ok": true,
+      "detail": "captions follow the copy rules",
+      "problems": []
+    },
+    {
+      "check": "caption-sync",
+      "ok": true,
+      "detail": "skipped (no word timings given)",
+      "problems": []
+    },
+    {
+      "check": "hold",
+      "ok": true,
+      "detail": "24 compositions, longest 3.17 s before the last line (max 4.00 s)",
+      "problems": []
+    },
+    {
+      "check": "stall",
+      "ok": true,
+      "detail": "quietest second 1.5 (stall = under 1 for 2+ s)",
+      "problems": []
+    }
+  ],
+  "checkedAt": "2026-12-29T05:34:37.276Z"
+}

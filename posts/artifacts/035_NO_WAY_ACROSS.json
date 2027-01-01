@@ -1,0 +1,75 @@
+{
+  "posting": "035",
+  "title": "NO WAY ACROSS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-26T07:00:00-06:00",
+    "facebook": "2027-01-26T07:00:00-06:00",
+    "tiktok": "2027-01-26T07:00:00-06:00",
+    "x": "2027-01-26T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_4x5.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_tiktok_916.jpg",
+      "assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "NO WAY ACROSS (the reel's own sound)",
+    "from_post": "034 NO WAY ACROSS MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 5 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.",
+  "location": {
+    "name": "Q'eswachaka Rope Bridge",
+    "why": "The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.",
+    "search": [
+      "Q'eswachaka",
+      "Queshuachaca",
+      "Puente Q'eswachaka, Cusco"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "One board broke. He didn't have to start from the beginning.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What setback made you think you had to start over? 💪"
+    },
+    "facebook": {
+      "title": "NO WAY ACROSS",
+      "description": "One board broke. He didn't have to start from the beginning.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What setback made you think you had to start over? 💪"
+    },
+    "tiktok": {
+      "caption": "One board broke. He didn't have to start from the beginning. Watch it move on YouTube: search NDCH MOTICLIPS 005\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What setback made you think you had to start over? 💪"
+    },
+    "x": {
+      "text": "One board broke. He didn't have to start from the beginning.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 005\n\n#Stoicism #Discipline",
+      "first_reply": "What setback made you think you had to start over? 💪"
+    }
+  }
+}

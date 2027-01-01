@@ -177,6 +177,13 @@ overrides it), re-renders and re-reviews. The loop stops at PASS or after 3 roun
 render with any open findings. Commit `reviews/<SLUG>/round-<N>.json` and `.md` with the render's PR.
 Gemini never overrides a hub rule, the concept or the owner's approval.
 
+**If Gemini fails for the agent, the owner runs it** (owner, Dec 29, 2026: "if gemini fails with you let me run it, cause
+usually it works"). Two failed tries (an error, a hang over 5 minutes, or an empty reply; the second in a fresh chat) and
+the agent stops trying and hands it over the same day. Never keep retrying for days, skip the review, or call it passed.
+The handoff has everything in one message: the exact file and where it is, the finished prompt in a copy box, and where
+to paste Gemini's answer. A low score or a refusal is an answer, not a failure. The same goes for plan
+reviews (rule 42). Steps: `.claude/skills/gemini-review/SKILL.md`, "When Gemini fails".
+
 ## Rule 37: the release gate (what the Gemini trial found, made permanent)
 
 Owner asked 2026-12-13, after the Gemini review trial (docs/GEMINI_REVIEW_TRIAL_2026-12-13.md) flagged the
@@ -318,3 +325,54 @@ strategy is intelligent ... diversity in that relevant strategy is, I think, the
 3. **It lands on named words, one to three times.** `echo_light` may land more often: there the light is the camera.
 4. **Run the darkness check on the clips first.** Three of 036's five clips were too dark to see on a phone, and nobody had caught it.
 5. **Open the original takes before calling footage weak** or paying for more.
+
+## Rule 44: always ask what makes it a 9
+
+Owner asked 2026-12-29, after 024 FRAMES came back at 7.3 and 7.4 with a list of faults and no route up: "always ask
+how to bring it to a 9." A list of faults is not a plan for a 9. Binding on every review by Gemini, ChatGPT Astra or
+the owner's GPTs: plans, finished videos, covers, symbols, copy.
+
+1. **Ask it every round,** in these words: "What makes it a 9? Give the shortest list of changes, most important
+   first, with the points each adds, and say if it can be done with what we have or needs something new."
+2. **No answer, not a finished review.** Below 9 with nothing on that list: ask again before fixing anything.
+   `npm run review:gemini` asks it by itself (`to_nine`) and says so in the report when the answer is missing.
+3. **Fix from the top of that list,** then the smaller findings. Hub rules and the owner's idea still win.
+4. **Tell the owner the route.** Anything shown to him below 9 carries its score, what would make it a 9, and
+   whether that needs his yes (a paid shot) or is already being done.
+5. **The caps stay.** Three rounds, then he decides, with the route to a 9 in front of him. Never report a 9 nobody gave.
+
+## Rule 45: a comparison counts only when it is run both ways round
+
+Owner asked 2026-12-30: "make that a rule thats in github so we understand that indefinitely and we will test to see if
+it stabilizes." Two cuts of one film were shown side by side, in fresh chats with neutral names. Gemini 4 Neon, asked
+loosely, changed its winner when the same two files were swapped, and one unchanged file scored from 6.5 to 8.3 in one
+evening. Asked with the standard wording, Gemini and ChatGPT Astra 6.3 both named the same winner every time, both ways
+round. Binding on every reviewer and everything compared: cuts, covers, hooks, titles, copy.
+
+1. **Use the standard wording:** `npm run review:compare -- --prompt`. It makes the reviewer say whether it heard the
+   sound and how many frames it sampled, lets it call a tie, and never says which cut is newer. If the first line does
+   not confirm the sound and the frames, throw the answer away.
+2. **Run it twice, order swapped,** each time in a fresh chat with neutral file names.
+3. **A win is every run naming the same cut, both ways round, with an average lead of 0.3 or more.** Anything else is
+   a tie. `npm run review:compare` works it out.
+4. **On a tie, choose on facts:** the frames, the sound meter, the gates, then the owner's eye. Tell him it was a tie.
+5. **Two scores from two separate chats can't be compared.** Never report "it went from 7 to 8" that way. Put the old
+   and the new side by side.
+6. **Notes over numbers.** Check each note against the file, fix the true ones, log the false ones.
+7. **For a choice that matters, ask both Gemini and Astra.** Agreement between them is the strongest answer we have.
+8. **Log it** in `reviews/order-test/log.json`, and test the reviewers again when either changes version and at least
+   once a quarter. After three tests in a row where the order changed nothing, the owner can drop the swap for that
+   reviewer. Results so far: `docs/REVIEWER_STABILITY.md`.
+
+## Rule 46: no film flashes more than three times in a second
+
+The owner's standing rule is no flashing that could set off a seizure. On 2026-12-31 it became a measurement, because
+three reviews and the owner's own eye had passed two films that broke it: a deck of pages turning (4.5 a second) and an
+eraser going back and forth over white paper (7 a second). Neither looks like a strobe. Both count as flashing.
+
+1. **Run `npm run flash:check -- <film.mp4>` on the finished file** before it is shown, reviewed or scheduled. The limit
+   is WCAG 2.3.1: three flashes in any one second. It prints the seconds to fix.
+2. **Slow the thing down or make it smaller in the frame.** Don't hide it with a darker grade.
+3. **Watch for:** cuts traded back and forth between light and dark, pages, blades, wheels and spokes crossing a bright
+   ground, a hand working fast over paper, lightning, lamps that fail.
+4. **Saturated red still needs an eye.** The check leaves out the separate red-flash rule, so flashing red is out, full stop.

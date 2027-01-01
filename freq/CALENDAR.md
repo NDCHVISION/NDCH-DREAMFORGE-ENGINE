@@ -6,7 +6,7 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 
 **Trade-off of the faster pace:** FREQ was planned through Jan 11 instead of Feb 8, so the themed dates of the old weekly plan are gone (008 MY VOICE MATTERS is no longer on Martin Luther King Jr. Day, and 010 I LOVE THE SKIN I'M IN no longer opens Black History Month). The copy never named those dates, so nothing posted changes.
 
-**Moved Dec 22, 2026 (owner's yes):** 005 went out Tue Dec 22, and 006 and 007 missed their dates, so 006 to 011 each move back in order: Dec 28, Jan 4, 8, 11, 15 and 18. New Year's Day stays empty. An episode that isn't ready takes the next open slot rather than going out unpolished.
+**Moved Dec 22, 2026 (owner's yes):** 005 went out Tue Dec 22, and 006 and 007 missed their dates, so 006 to 011 each move back in order: Dec 28, Jan 4, 8, 11, 15 and 18. New Year's Day stays empty (changed Dec 27, 2026, owner's yes: 006 takes Fri Jan 1, 7:00 AM CT; ARTIFACT 014 STRUCK stays at 11:00 AM that day, a one-time exception to the one-upload-a-day rule in `docs/CADENCE_AND_TREND_RULES.md`, rule 4. If the owner would rather keep the rule, STRUCK moves to Wed Jan 20, 11:00 AM CT, the next day no post kit uses). An episode that isn't ready takes the next open slot rather than going out unpolished.
 
 **Every cut goes to YouTube (owner rule, Dec 8, 2026):** the full 16:9 with the horizontal cover, and every vertical cut (Short, cut3m, hook) as its own Short with the vertical cover, each in a slot no other YouTube post uses.
 
@@ -19,7 +19,7 @@ Draft. Nothing here is scheduled or posted until you say yes for each date.
 | 003 | Mon Dec 7, 2026 | [I TRUST MY JUDGMENT AND MY INSTINCTS](../posts/freq/003_I_TRUST_MY_JUDGMENT_AND_MY_INSTINCTS.json) | I Trust My Judgment and My Instincts (`914ea1c7`) | 3:21 | DreamForge · 9 Hz | Walden Pond State Reservation |
 | 004 | Fri Dec 11, 2026 | [I TAKE CARE OF MYSELF](../posts/freq/004_I_TAKE_CARE_OF_MYSELF.json) | I Take Care of Myself (`ce3b7230`) | 3:45 | Core Reboot · 7.83 Hz | Roman Baths, Bath |
 | 005 | Released Tue Dec 22, 2026 (missed Mon Dec 14); YouTube hook Tue Dec 29 and cut3m Tue Jan 5, 12:00 PM, scheduled | [I PRIORITIZE MYSELF](../posts/freq/005_I_PRIORITIZE_MYSELF.json) | I Prioritize Myself (`ed6bb245`) | 3:13 | DreamForge · 9 Hz | Machu Picchu |
-| 006 | Mon Dec 28, 2026 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
+| 006 | Fri Jan 1, 2027 (moved from Mon Dec 28: render not finished) | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](../posts/freq/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE.json) | I Wake Up with Purpose and Finish with Pride (`75396ca6`) | 3:14 | NeuroBlade · 16 Hz | Panathenaic Stadium |
 | 007 | Mon Jan 4, 2027 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](../posts/freq/007_I_FOLLOW_THROUGH_ON_WHAT_I_COMMIT_TO.json) | I Follow Through on What I Commit To (`13eb52cb`) | 3:30 | Lucid Commander · 14.5 Hz | Brooklyn Bridge |
 | 008 | Fri Jan 8, 2027 | [MY VOICE MATTERS](../posts/freq/008_MY_VOICE_MATTERS.json) | My Voice Matters, and I Use It with Confidence (`f5c14352`) | 3:32 | NeuroBlade · 16 Hz | Lincoln Memorial |
 | 009 | Mon Jan 11, 2027 | [CONNECT WITH EASE](../posts/freq/009_CONNECT_WITH_EASE.json) | Connect with Ease (`4fe4e2af`) | 3:34 | DreamForge · 9 Hz | Golden Gate Bridge |
@@ -36,7 +36,7 @@ Each post kit has the copy for every platform, the location tag with search fall
 - **003 I TRUST MY JUDGMENT AND MY INSTINCTS:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I TRUST MY|JUDGMENT`.
 - **004 I TAKE CARE OF MYSELF:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I TAKE CARE|OF MYSELF`.
 - **005 I PRIORITIZE MYSELF:** 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Cover lines `I PRIORITIZE|MYSELF`.
-- **006 I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE:** 3:14: a 14 s trim gives one cut for every platform. Cover lines `I WAKE UP|WITH PURPOSE`.
+- **006 I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE:** Instagram, TikTok and X get the Short (60 s or less, opens on the sung hook, loops); YouTube gets the full song and its Short; Facebook gets the cut3m. Prompt: `freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md`. Cover lines `I WAKE UP|WITH PURPOSE`.
 - **007 I FOLLOW THROUGH ON WHAT I COMMIT TO:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `I FOLLOW|THROUGH`.
 - **008 MY VOICE MATTERS:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `MY VOICE|MATTERS`.
 - **009 CONNECT WITH EASE:** Over 3:00: the vertical cut needs --cut3m-start. Cover lines `CONNECT|WITH EASE`.

@@ -60,6 +60,8 @@ export const POST_STATUSES = ['draft', 'scheduled', 'posted'] as const;
 
 export interface ReelPost {
   posting: string;
+  /** Roman numeral for a repost where an earlier cut is live ("II"): YouTube, TikTok and Facebook must then show "024 II" (docs/NUMBERING.md). */
+  edition?: string;
   title: string;
   engine_id?: string;
   emoji?: string;
@@ -244,7 +246,7 @@ function validateRealms(p: ReelPost, where: string): string[] {
       if (HEART_EMOJI.test(v)) errs.push(`${where}: ${plat}.${k} has a heart emoji ("${HEART_EMOJI.exec(v)![0]}"); use 💪`);
       if (CADENCE_PROMISE.test(v)) errs.push(`${where}: ${plat}.${k} promises a posting cadence ("${CADENCE_PROMISE.exec(v)![0]}")`);
     }
-    const body = copy?.caption ?? copy?.description ?? copy?.post ?? '';
+    const body = copy?.caption ?? copy?.description ?? copy?.post ?? copy?.text ?? '';
     if (!hashtags(body).length) errs.push(`${where}: ${plat} has no hashtags (REALMS uses them on every platform)`);
   }
   errs.push(...validateHookReel(p, where, b));
@@ -286,6 +288,9 @@ function validateHookReel(p: ReelPost, where: string, b?: ReturnType<typeof reso
   return errs;
 }
 
+/** From this posting on, a reel's symbol is a five-slide carousel, never a single still (INSTAGRAM_PLAYBOOK.md, Page rules 3 and 4). */
+const CAROUSEL_FROM = 34;
+
 /** Symbol stills keep the short grid format the account already uses (see 027 BEARING's symbol). */
 function validateSymbol(p: ReelPost, where: string): string[] {
   const errs: string[] = [];
@@ -297,6 +302,8 @@ function validateSymbol(p: ReelPost, where: string): string[] {
   if (lines.length - 3 > 3) errs.push(`${where}: symbol caption keeps to two or three short lines`);
   const c = p.symbol!.carousel;
   if (c && (c[0] !== p.symbol!.image || c.length < 2 || c.length > 20)) errs.push(`${where}: symbol carousel lists 2-20 slides and starts with symbol.image`);
+  if (Number.parseInt(p.posting, 10) >= CAROUSEL_FROM && c?.length !== 5)
+    errs.push(`${where}: from 034 a symbol is a five-slide carousel, not a single still (has ${c?.length ?? 0} slides)`);
   return errs;
 }
 
@@ -388,9 +395,12 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
   if (p.series === 'realms') errs.push(...validateRealms(p, where));
   if (p.symbol) errs.push(...validateSymbol(p, where), ...validateNotRepeated(p, where, loadPostedIG()));
   if (p.carousel) errs.push(...validateCarousel(p, where));
+  if (p.edition !== undefined && !/^(II|III|IV|V|VI)$/.test(p.edition)) errs.push(`${where}: edition must be a Roman numeral from II`);
   const n = label(p);
-  if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${n} | ${p.title}`))
-    errs.push(`${where}: youtube.title should start with "${n} | ${p.title}"`);
+  const nr = p.edition ? `${n} ${p.edition}` : n;
+  if (p.edition && p.platforms?.facebook?.title && !p.platforms.facebook.title.endsWith(` ${nr}`)) errs.push(`${where}: facebook.title should end with "${nr}"`);
+  if (p.series !== 'artifact' && p.platforms?.youtube?.title && !p.platforms.youtube.title.startsWith(`${nr} | ${p.title}`))
+    errs.push(`${where}: youtube.title should start with "${nr} | ${p.title}"`);
   const tt = p.platforms?.tiktok?.caption;
   // Artifacts carry no public number or title line: the caption is the blurb alone.
   if (tt && p.series !== 'artifact') {
@@ -400,8 +410,8 @@ export function validatePost(p: ReelPost, fileName?: string): string[] {
     const [head, blank, line, ...rest] = all;
     // FREQ (from 002) may add its signature close as a second line under the affirmation.
     const signed = p.series === 'freq' && rest.length === 1 && rest[0].includes(FREQ_SIGNATURE.close);
-    if (head !== `${n}| ${p.title}` || blank !== '' || !line?.trim() || (rest.length && !signed))
-      errs.push(`${where}: tiktok.caption must be "${n}| ${p.title}", a blank line, then one line from the reel (a hashtag line may close it after a blank line)${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
+    if (head !== `${nr}| ${p.title}` || blank !== '' || !line?.trim() || (rest.length && !signed))
+      errs.push(`${where}: tiktok.caption must be "${nr}| ${p.title}", a blank line, then one line from the reel (a hashtag line may close it after a blank line)${p.series === 'freq' ? ' (FREQ may add the signature close as a second line)' : ''}`);
   }
   const li = p.platforms?.linkedin;
   if (li) {

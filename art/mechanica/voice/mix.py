@@ -7,9 +7,10 @@ V=os.path.dirname(os.path.abspath(__file__))+'/'; A=V+'../../'; sys.path[:0]=[A+
 if LL: s=open(A+f'living-line/{n}.js').read(); m=re.search(r"CAPS=(\[\[\[.*?\]\]);",s).group(1); at=lambda x:x/28; C=[(c[0],c[1]*28,c[2]*28) for c in eval(m)]
 else: C=[(c[0],max(c[1],0)/30,c[2]/30) for c in importlib.import_module(n).CAPS]
 k=lambda s:re.sub(r"[^a-z ]",'',s.lower().replace("'",'')).split(); LN=json.load(open(V+'lines.json')); TX={q:v['text'] for q,v in LN.items() if q.startswith(n+'_')}
-x,_=sf.read(f'{n}.wav'); x=x[:T*SR].copy(); CUE={'out_of_step':[(15.6,'hit'),(25.733,'hit')],'first_one':[(29.72,'tap')]}.get(n,[]);
+x,_=sf.read(f'{n}.wav'); x=x[:T*SR].copy(); CUE={'out_of_step':[(15.6,'hit'),(25.733,'hit')],'first_one':[(29.72,'tap')],'keel':[(10.18,'hit'),(10.14,'wash'),(15.55,'hit')]}.get(n,[]);
 for c_,k_ in CUE:
     c_=json.loads(os.environ.get('CUES','{}')).get(str(c_),c_); r_=np.random.default_rng(5); tt=np.arange(int(1.6*SR))/SR; y=(np.sin(2*np.pi*(46*tt+22*.05*(1-np.exp(-tt/.05))))*np.exp(-tt/.34)*.20+np.convolve(r_.normal(size=len(tt)),np.hanning(60)/30,'same')*np.exp(-tt/.02)*.05) if k_=='hit' else (np.sin(2*np.pi*1450*tt)*np.exp(-tt/.012)*.10+np.sin(2*np.pi*620*tt)*np.exp(-tt/.03)*.12)
+    if k_=='wash': tt=np.arange(int(2.2*SR))/SR; n_=np.random.default_rng(9).normal(size=len(tt)); y=(np.convolve(n_,np.hanning(26)/13,'same')-np.convolve(n_,np.hanning(240)/120,'same'))*np.minimum(1,tt/.05)*np.exp(-tt/.62)*(1+.35*np.sin(2*np.pi*5.3*tt+np.sin(9*tt)))*.075
     p_=int(c_*SR); e_=min(len(x),p_+len(y)); x[p_:e_]+=(y*np.minimum(1,tt/.002))[:e_-p_,None]
 N_=int(2.4*SR); i2=np.random.default_rng(2).normal(size=(N_,2))*np.exp(-np.arange(N_)/SR/.38)[:,None]*np.minimum(1,np.arange(N_)/(.02*SR))[:,None]; i2/=np.sqrt((i2**2).sum(0)); q_=x[-int(1.6*SR):-int(.12*SR)]; wet=np.stack([fftconvolve(q_[:,c],i2[:,c]) for c in(0,1)],1); w0=int(1.6*SR); tl=wet[:w0]*(np.linspace(0,1,w0)**3)[:,None]; hd=wet[w0:w0+int(1.5*SR)]*(np.linspace(1,0,int(1.5*SR))**1.5)[:,None]; x[-w0:]+=.75*tl; x[:len(hd)]+=.75*hd   # the last sound rings on into the first frame, so the loop has no hole
 vo=np.zeros((T*SR+SR*3,2)); act=np.zeros(T*SR+SR*3); rng=np.random.default_rng(1); ir=np.stack([rng.normal(size=int(.9*SR))*np.exp(-np.arange(int(.9*SR))/SR/.09) for _ in(0,1)],1); ir/=np.sqrt((ir**2).sum(0)); rows=[]

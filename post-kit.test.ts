@@ -1,4 +1,5 @@
 import { missingX } from './lib/post-kit.ts';
+import { lintCopy } from './lib/copy-lint.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -231,4 +232,32 @@ test('a dated post without X copy or an X date is on the reminder list (owner ru
   assert.equal(missingX([base]).length, 1);
   assert.equal(missingX([{ ...base, schedule: { ...base.schedule, x: '2027-01-02T11:00:00-06:00' } }]).length, 0);
   assert.equal(missingX([{ ...base, status: 'posted' }]).length, 0);
+});
+
+test('series blurbs in posts/series.json follow the copy rules', () => {
+  const series = JSON.parse(readFileSync('posts/series.json', 'utf8')) as Record<string, { facebook_blurb: string }>;
+  for (const [id, s] of Object.entries(series)) {
+    assert.deepEqual(lintCopy(s.facebook_blurb).errors, [], `${id} blurb`);
+  }
+});
+
+test('from 034 a symbol is a five-slide carousel, never a single still (Instagram page rules)', () => {
+  const p = structuredClone(loadPosts().find((x) => x.posting === '031')!);
+  const still = (errs: string[]) => errs.some((e) => e.includes('five-slide carousel'));
+  const as = (posting: string, carousel?: string[]) => ({ ...p, posting, symbol: { ...p.symbol!, caption: p.symbol!.caption.replace('031', posting), carousel } });
+  assert.equal(still(validatePost(as('034'))), true);
+  assert.equal(still(validatePost(as('034', p.symbol!.carousel!.slice(0, 3)))), true);
+  assert.equal(still(validatePost(as('034', p.symbol!.carousel))), false);
+  assert.equal(still(validatePost(as('033'))), false);
+});
+
+test('a repost carries its Roman numeral in YouTube, TikTok and Facebook titles', () => {
+  const p = structuredClone(loadPosts().find((x) => x.edition === 'II')!);
+  assert.deepEqual(validatePost(p), []);
+  p.platforms.youtube.title = p.platforms.youtube.title!.replace(' II |', ' |');
+  p.platforms.tiktok.caption = p.platforms.tiktok.caption!.replace(' II|', '|');
+  p.platforms.facebook.title = p.platforms.facebook.title!.replace(/ II$/, '');
+  const errs = validatePost(p);
+  for (const k of ['youtube.title', 'tiktok.caption', 'facebook.title']) assert.ok(errs.some((e) => e.includes(k)), k);
+  assert.ok(validatePost({ ...p, edition: '2' }).some((e) => e.includes('Roman numeral')));
 });

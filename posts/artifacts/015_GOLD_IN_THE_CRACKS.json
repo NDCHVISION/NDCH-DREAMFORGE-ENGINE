@@ -4,7 +4,7 @@
   "series": "artifact",
   "status": "draft",
   "schedule": {
-    "instagram": "2027-01-05T07:00:00-06:00",
+    "instagram": "2027-01-06T07:00:00-06:00",
     "facebook": "2027-01-05T07:00:00-06:00",
     "tiktok": "2027-01-05T07:00:00-06:00"
   },
@@ -37,7 +37,7 @@
       "facebook": "None: Facebook albums carry no sound."
     }
   },
-  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.",
+  "note": "Dec 29, 2026: SCHEDULED on all three: Facebook and TikTok (@ndchvision, AI label on, Kinkaku-ji tagged) Tue Jan 5, 7:00 AM CT; Instagram Wed Jan 6, 7:00 AM CT. All seen in the platforms' own lists. Do not schedule again. Update Dec 28, 2026 (owner, trend check): Instagram moved to Wed Jan 6, 7:00 AM CT in the Meta planner (rule 4: Jan 5 also has the 036 SOUNDING reel on Instagram); Facebook stays Tue Jan 5, 7:00 AM. PARTLY SCHEDULED Dec 28, 2026: Instagram (@ndchvision) and Facebook, Tue Jan 5, 7:00 AM CT, five 4:5 slides, Kinkaku-ji tagged, both seen in Meta's scheduled list. TikTok was booked later the same evening. Caption and first comment: Astra 6.3, Dec 28, 2026, comment 9.6. Meta's composer has no AI switch: set the AI label in the Instagram app once live. Add the reel link in the Facebook first comment: https://youtube.com/shorts/0CBy4Sz5v2M. Older record: Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.",
   "alt_text": "A black war mask shatters on wet stone; weathered hands gather the pieces on linen; gold dust is tapped along a lacquered crack; the mended mask stands with gold seams; a man walks out at dawn wearing it. Lines: Everything breaks. Keep every piece. Even the sharp ones. Don't hide the crack. Fill it. Stronger at the seams now. Where you broke is where the gold goes.",
   "location": {
     "name": "Kinkaku-ji",
@@ -50,17 +50,17 @@
   },
   "platforms": {
     "instagram": {
-      "caption": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
-      "first_comment": "Which frame are you in right now? 💪"
+      "caption": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. One fracture.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you have to rebuild from scratch? 💪"
     },
     "facebook": {
       "title": "GOLD IN THE CRACKS",
-      "description": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. Read them in order.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline",
-      "first_comment": "Which frame are you in right now? 💪"
+      "description": "The mask was one piece before it fell. It was never this strong.\n\nFive frames. One fracture.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you have to rebuild from scratch? 💪"
     },
     "tiktok": {
       "caption": "The mask was one piece before it fell. It was never this strong. Watch it move on YouTube: search NDCH MOTICLIPS 002\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
-      "first_comment": "Which frame are you in right now? 💪"
+      "first_comment": "What did you have to rebuild from scratch? 💪"
     }
   }
 }

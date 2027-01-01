@@ -15,7 +15,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] 033 · HEARTWOOD (scheduled): needs X copy and a date
 - [ ] FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS (draft): needs X copy and a date
 - [ ] FREQ 004 · I TAKE CARE OF MYSELF (draft): needs X copy and a date
-- [ ] FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE (draft): needs X copy and a date
 - [ ] FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO (draft): needs X copy and a date
 - [ ] FREQ 008 · MY VOICE MATTERS (draft): needs X copy and a date
 - [ ] FREQ 009 · CONNECT WITH EASE (draft): needs X copy and a date
@@ -23,13 +22,11 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] FREQ 011 · ALWAYS IN CONTROL (draft): needs X copy and a date
 - [ ] REALMS 001 · ABUNDANCE (draft): needs X copy and a date
 - [ ] REALMS 002B · SOVEREIGN (draft): needs X copy and a date
-- [ ] REALMS 003 · INFINITE MIND (draft): needs X copy and a date
 - [ ] ARTIFACT 003 · RESONANCE (draft): needs X copy and a date
 - [ ] ARTIFACT 005 · ASCENT MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
 - [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
 - [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
-- [ ] ARTIFACT 009 · THE RECALL S2 (scheduled): needs X copy and a date
 - [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
 - [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
@@ -95,28 +92,25 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
-| Sat, Dec 26, 11:00 AM CT | Instagram | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | TikTok | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | Facebook | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Sat, Dec 26, 11:00 AM CT | X | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | Facebook | ARTIFACT 009 · THE RECALL S2 | scheduled |
 | Sun, Dec 27, 7:00 AM CT | TikTok | ARTIFACT 009 · THE RECALL S2 | scheduled |
-| Sun, Dec 27, 11:00 AM CT | YouTube | ARTIFACT 018 · GOLD IN THE CRACKS MOTION | scheduled |
-| Mon, Dec 28, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:00 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:00 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 7:00 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 1:00 PM CT | X | 034 · ANECHOIC | draft |
-| Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | draft |
-| Tue, Dec 29, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Sun, Dec 27, 7:00 AM CT | X | ARTIFACT 009 · THE RECALL S2 | scheduled |
+| Mon, Dec 28, 11:00 AM CT | YouTube | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 1:00 PM CT | Instagram | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
+| Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | scheduled |
+| Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
-| Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | draft |
-| Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | draft |
-| Thu, Dec 31, 1:00 PM CT | X | 035 · BACKWASH | draft |
-| Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | draft |
+| Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
+| Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | scheduled |
+| Fri, Jan 1, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
@@ -134,19 +128,20 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
-| Tue, Jan 5, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | Facebook | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | TikTok | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
-| Tue, Jan 5, 8:00 AM CT | LinkedIn | 033 · HEARTWOOD | scheduled |
-| Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | draft |
-| Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | draft |
-| Tue, Jan 5, 1:00 PM CT | X | 036 · SOUNDING | draft |
-| Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | draft |
-| Wed, Jan 6, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
-| Wed, Jan 6, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
+| Tue, Jan 5, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
+| Tue, Jan 5, 11:00 AM CT | YouTube | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 1:00 PM CT | Instagram | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 3:00 PM CT | X | 036 · SOUNDING | scheduled |
+| Tue, Jan 5, 3:30 PM CT | TikTok | 036 · SOUNDING | scheduled |
+| Wed, Jan 6, 7:00 AM CT | Instagram | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
+| Wed, Jan 6, 7:15 AM CT | Facebook | REALMS 002 · SOVEREIGN | scheduled |
+| Wed, Jan 6, 7:15 AM CT | TikTok | REALMS 002 · SOVEREIGN | scheduled |
+| Wed, Jan 6, 7:15 AM CT | X | REALMS 002 · SOVEREIGN | scheduled |
+| Thu, Jan 7, 7:15 AM CT | Instagram | REALMS 002 · SOVEREIGN | scheduled |
 | Thu, Jan 7, 11:00 AM CT | Facebook | 032 · FREE FALL | scheduled |
+| Thu, Jan 7, 11:00 AM CT | X | 032 · FREE FALL | scheduled |
 | Thu, Jan 7, 11:00 AM CT | YouTube | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Fri, Jan 8, 7:00 AM CT | YouTube | FREQ 008 · MY VOICE MATTERS | draft |
 | Fri, Jan 8, 7:00 AM CT | Instagram | FREQ 008 · MY VOICE MATTERS | draft |
@@ -156,6 +151,11 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 8, 1:00 PM CT | Instagram | 037 · MAYBE | draft |
 | Fri, Jan 8, 1:00 PM CT | X | 037 · MAYBE | draft |
 | Fri, Jan 8, 3:30 PM CT | TikTok | 037 · MAYBE | draft |
+| Sat, Jan 9, 11:00 AM CT | YouTube | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | Instagram | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | TikTok | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | Facebook | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
+| Sat, Jan 9, 11:00 AM CT | X | ARTIFACT 032 · HUNGER WAITS MOTION | draft |
 | Sun, Jan 10, 7:00 AM CT | Instagram | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | Facebook | ARTIFACT 011 · THE RECALL S3 | draft |
 | Sun, Jan 10, 7:00 AM CT | TikTok | ARTIFACT 011 · THE RECALL S3 | draft |
@@ -166,16 +166,31 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Tue, Jan 12, 7:00 AM CT | Instagram | ARTIFACT 017 · PULLED BACK | draft |
 | Tue, Jan 12, 7:00 AM CT | Facebook | ARTIFACT 017 · PULLED BACK | draft |
 | Tue, Jan 12, 7:00 AM CT | TikTok | ARTIFACT 017 · PULLED BACK | draft |
-| Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | draft |
+| Tue, Jan 12, 8:00 AM CT | LinkedIn | 034 · ANECHOIC | scheduled |
 | Wed, Jan 13, 7:00 AM CT | YouTube | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 002B · SOVEREIGN | draft |
 | Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 002B · SOVEREIGN | draft |
+| Wed, Jan 13, 7:00 AM CT | YouTube | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | Instagram | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | TikTok | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | Facebook | REALMS 003 · INFINITE MIND | draft |
+| Wed, Jan 13, 7:00 AM CT | X | REALMS 003 · INFINITE MIND | draft |
+| Thu, Jan 14, 11:00 AM CT | YouTube | 024 · FRAMES | scheduled |
 | Thu, Jan 14, 11:00 AM CT | Facebook | 033 · HEARTWOOD | scheduled |
+| Thu, Jan 14, 11:00 AM CT | X | 033 · HEARTWOOD | scheduled |
+| Thu, Jan 14, 1:00 PM CT | Instagram | 024 · FRAMES | scheduled |
+| Thu, Jan 14, 1:00 PM CT | X | 024 · FRAMES | scheduled |
+| Thu, Jan 14, 3:30 PM CT | TikTok | 024 · FRAMES | scheduled |
 | Fri, Jan 15, 7:00 AM CT | YouTube | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Instagram | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | TikTok | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
 | Fri, Jan 15, 7:00 AM CT | Facebook | FREQ 010 · I LOVE THE SKIN I'M IN | draft |
+| Sat, Jan 16, 11:00 AM CT | YouTube | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Instagram | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | TikTok | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | Facebook | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
+| Sat, Jan 16, 11:00 AM CT | X | ARTIFACT 034 · NO WAY ACROSS MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | YouTube | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | Instagram | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
 | Sun, Jan 17, 11:00 AM CT | TikTok | ARTIFACT 012 · THE RECALL S3 MOTION | draft |
@@ -184,63 +199,86 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Jan 18, 7:00 AM CT | Instagram | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | TikTok | FREQ 011 · ALWAYS IN CONTROL | draft |
 | Mon, Jan 18, 7:00 AM CT | Facebook | FREQ 011 · ALWAYS IN CONTROL | draft |
-| Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | draft |
-| Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | draft |
-| Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 019 · FIRST ONE | draft |
-| Fri, Jan 22, 11:00 AM CT | Instagram | ARTIFACT 019 · FIRST ONE | draft |
-| Fri, Jan 22, 11:00 AM CT | TikTok | ARTIFACT 019 · FIRST ONE | draft |
-| Fri, Jan 22, 11:00 AM CT | Facebook | ARTIFACT 019 · FIRST ONE | draft |
-| Fri, Jan 22, 11:00 AM CT | X | ARTIFACT 019 · FIRST ONE | draft |
-| Mon, Jan 25, 7:00 AM CT | YouTube | ARTIFACT 025 · HAUL THE SUN | draft |
-| Mon, Jan 25, 7:00 AM CT | Instagram | ARTIFACT 025 · HAUL THE SUN | draft |
-| Mon, Jan 25, 7:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
-| Mon, Jan 25, 7:00 AM CT | Facebook | ARTIFACT 025 · HAUL THE SUN | draft |
-| Mon, Jan 25, 7:00 AM CT | X | ARTIFACT 025 · HAUL THE SUN | draft |
-| Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | draft |
-| Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | draft |
-| Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 021 · OUT OF STEP | draft |
-| Fri, Jan 29, 11:00 AM CT | Instagram | ARTIFACT 021 · OUT OF STEP | draft |
-| Fri, Jan 29, 11:00 AM CT | TikTok | ARTIFACT 021 · OUT OF STEP | draft |
-| Fri, Jan 29, 11:00 AM CT | Facebook | ARTIFACT 021 · OUT OF STEP | draft |
-| Fri, Jan 29, 11:00 AM CT | X | ARTIFACT 021 · OUT OF STEP | draft |
-| Mon, Feb 1, 7:00 AM CT | YouTube | ARTIFACT 028 · EIGHT PEDALS | draft |
-| Mon, Feb 1, 7:00 AM CT | Instagram | ARTIFACT 028 · EIGHT PEDALS | draft |
-| Mon, Feb 1, 7:00 AM CT | TikTok | ARTIFACT 028 · EIGHT PEDALS | draft |
-| Mon, Feb 1, 7:00 AM CT | Facebook | ARTIFACT 028 · EIGHT PEDALS | draft |
-| Mon, Feb 1, 7:00 AM CT | X | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Tue, Jan 19, 7:00 AM CT | Instagram | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | Facebook | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | TikTok | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 7:00 AM CT | X | ARTIFACT 033 · HUNGER WAITS | draft |
+| Tue, Jan 19, 8:00 AM CT | LinkedIn | 035 · BACKWASH | scheduled |
+| Thu, Jan 21, 11:00 AM CT | Facebook | 034 · ANECHOIC | scheduled |
+| Fri, Jan 22, 11:00 AM CT | YouTube | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Jan 22, 11:00 AM CT | Instagram | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Jan 22, 11:00 AM CT | TikTok | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Jan 22, 11:00 AM CT | Facebook | ARTIFACT 037 · THE MARGIN | draft |
+| Fri, Jan 22, 11:00 AM CT | X | ARTIFACT 037 · THE MARGIN | draft |
+| Sat, Jan 23, 11:00 AM CT | Facebook | 024 · FRAMES | scheduled |
+| Tue, Jan 26, 7:00 AM CT | Instagram | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | Facebook | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | TikTok | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 7:00 AM CT | X | ARTIFACT 035 · NO WAY ACROSS | draft |
+| Tue, Jan 26, 8:00 AM CT | LinkedIn | 036 · SOUNDING | scheduled |
+| Thu, Jan 28, 11:00 AM CT | Facebook | 035 · BACKWASH | scheduled |
+| Fri, Jan 29, 11:00 AM CT | YouTube | ARTIFACT 025 · HAUL THE SUN | draft |
+| Fri, Jan 29, 11:00 AM CT | Instagram | ARTIFACT 025 · HAUL THE SUN | draft |
+| Fri, Jan 29, 11:00 AM CT | TikTok | ARTIFACT 025 · HAUL THE SUN | draft |
+| Fri, Jan 29, 11:00 AM CT | Facebook | ARTIFACT 025 · HAUL THE SUN | draft |
+| Fri, Jan 29, 11:00 AM CT | X | ARTIFACT 025 · HAUL THE SUN | draft |
 | Tue, Feb 2, 8:00 AM CT | LinkedIn | 037 · MAYBE | draft |
-| Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | draft |
-| Fri, Feb 5, 11:00 AM CT | YouTube | ARTIFACT 027 · DEAD ENDS | draft |
-| Fri, Feb 5, 11:00 AM CT | Instagram | ARTIFACT 027 · DEAD ENDS | draft |
-| Fri, Feb 5, 11:00 AM CT | TikTok | ARTIFACT 027 · DEAD ENDS | draft |
-| Fri, Feb 5, 11:00 AM CT | Facebook | ARTIFACT 027 · DEAD ENDS | draft |
-| Fri, Feb 5, 11:00 AM CT | X | ARTIFACT 027 · DEAD ENDS | draft |
-| Mon, Feb 8, 7:00 AM CT | YouTube | ARTIFACT 022 · KEEL | draft |
-| Mon, Feb 8, 7:00 AM CT | Instagram | ARTIFACT 022 · KEEL | draft |
-| Mon, Feb 8, 7:00 AM CT | TikTok | ARTIFACT 022 · KEEL | draft |
-| Mon, Feb 8, 7:00 AM CT | Facebook | ARTIFACT 022 · KEEL | draft |
-| Mon, Feb 8, 7:00 AM CT | X | ARTIFACT 022 · KEEL | draft |
+| Thu, Feb 4, 11:00 AM CT | Facebook | 036 · SOUNDING | scheduled |
+| Fri, Feb 5, 11:00 AM CT | YouTube | ARTIFACT 020 · CUT TO FIT | draft |
+| Fri, Feb 5, 11:00 AM CT | Instagram | ARTIFACT 020 · CUT TO FIT | draft |
+| Fri, Feb 5, 11:00 AM CT | TikTok | ARTIFACT 020 · CUT TO FIT | draft |
+| Fri, Feb 5, 11:00 AM CT | Facebook | ARTIFACT 020 · CUT TO FIT | draft |
+| Fri, Feb 5, 11:00 AM CT | X | ARTIFACT 020 · CUT TO FIT | draft |
 | Thu, Feb 11, 11:00 AM CT | Facebook | 037 · MAYBE | draft |
-| Fri, Feb 12, 11:00 AM CT | YouTube | ARTIFACT 020 · CUT TO FIT | draft |
-| Fri, Feb 12, 11:00 AM CT | Instagram | ARTIFACT 020 · CUT TO FIT | draft |
-| Fri, Feb 12, 11:00 AM CT | TikTok | ARTIFACT 020 · CUT TO FIT | draft |
-| Fri, Feb 12, 11:00 AM CT | Facebook | ARTIFACT 020 · CUT TO FIT | draft |
-| Fri, Feb 12, 11:00 AM CT | X | ARTIFACT 020 · CUT TO FIT | draft |
+| Fri, Feb 12, 11:00 AM CT | YouTube | ARTIFACT 022 · KEEL | draft |
+| Fri, Feb 12, 11:00 AM CT | Instagram | ARTIFACT 022 · KEEL | draft |
+| Fri, Feb 12, 11:00 AM CT | TikTok | ARTIFACT 022 · KEEL | draft |
+| Fri, Feb 12, 11:00 AM CT | Facebook | ARTIFACT 022 · KEEL | draft |
+| Fri, Feb 12, 11:00 AM CT | X | ARTIFACT 022 · KEEL | draft |
 | Fri, Feb 19, 11:00 AM CT | YouTube | ARTIFACT 023 · BY MORNING | draft |
 | Fri, Feb 19, 11:00 AM CT | Instagram | ARTIFACT 023 · BY MORNING | draft |
 | Fri, Feb 19, 11:00 AM CT | TikTok | ARTIFACT 023 · BY MORNING | draft |
 | Fri, Feb 19, 11:00 AM CT | Facebook | ARTIFACT 023 · BY MORNING | draft |
 | Fri, Feb 19, 11:00 AM CT | X | ARTIFACT 023 · BY MORNING | draft |
-| Fri, Feb 26, 11:00 AM CT | YouTube | ARTIFACT 026 · HOLD THE CENTER | draft |
-| Fri, Feb 26, 11:00 AM CT | Instagram | ARTIFACT 026 · HOLD THE CENTER | draft |
-| Fri, Feb 26, 11:00 AM CT | TikTok | ARTIFACT 026 · HOLD THE CENTER | draft |
-| Fri, Feb 26, 11:00 AM CT | Facebook | ARTIFACT 026 · HOLD THE CENTER | draft |
-| Fri, Feb 26, 11:00 AM CT | X | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Fri, Feb 26, 11:00 AM CT | YouTube | ARTIFACT 021 · OUT OF STEP | draft |
+| Fri, Feb 26, 11:00 AM CT | Instagram | ARTIFACT 021 · OUT OF STEP | draft |
+| Fri, Feb 26, 11:00 AM CT | TikTok | ARTIFACT 021 · OUT OF STEP | draft |
+| Fri, Feb 26, 11:00 AM CT | Facebook | ARTIFACT 021 · OUT OF STEP | draft |
+| Fri, Feb 26, 11:00 AM CT | X | ARTIFACT 021 · OUT OF STEP | draft |
 | Fri, Mar 5, 11:00 AM CT | YouTube | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Instagram | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | TikTok | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | Facebook | ARTIFACT 024 · WHERE IT LANDED | draft |
 | Fri, Mar 5, 11:00 AM CT | X | ARTIFACT 024 · WHERE IT LANDED | draft |
+| Sun, Mar 7, 7:00 AM CT | Instagram | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | Facebook | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | TikTok | ARTIFACT 030 · THE RECALL S7 | draft |
+| Sun, Mar 7, 7:00 AM CT | X | ARTIFACT 030 · THE RECALL S7 | draft |
+| Fri, Mar 12, 11:00 AM CT | YouTube | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Fri, Mar 12, 11:00 AM CT | Instagram | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Fri, Mar 12, 11:00 AM CT | TikTok | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Fri, Mar 12, 11:00 AM CT | Facebook | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Fri, Mar 12, 11:00 AM CT | X | ARTIFACT 026 · HOLD THE CENTER | draft |
+| Sun, Mar 14, 11:00 AM CT | YouTube | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Instagram | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | Facebook | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | TikTok | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Sun, Mar 14, 11:00 AM CT | X | ARTIFACT 031 · THE RECALL S7 MOTION | draft |
+| Fri, Mar 19, 11:00 AM CT | YouTube | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Fri, Mar 19, 11:00 AM CT | Instagram | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Fri, Mar 19, 11:00 AM CT | TikTok | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Fri, Mar 19, 11:00 AM CT | Facebook | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Fri, Mar 19, 11:00 AM CT | X | ARTIFACT 028 · EIGHT PEDALS | draft |
+| Fri, Mar 26, 11:00 AM CT | YouTube | ARTIFACT 027 · DEAD ENDS | draft |
+| Fri, Mar 26, 11:00 AM CT | Instagram | ARTIFACT 027 · DEAD ENDS | draft |
+| Fri, Mar 26, 11:00 AM CT | TikTok | ARTIFACT 027 · DEAD ENDS | draft |
+| Fri, Mar 26, 11:00 AM CT | Facebook | ARTIFACT 027 · DEAD ENDS | draft |
+| Fri, Mar 26, 11:00 AM CT | X | ARTIFACT 027 · DEAD ENDS | draft |
+| Fri, Apr 2, 11:00 AM CT | YouTube | ARTIFACT 019 · FIRST ONE | draft |
+| Fri, Apr 2, 11:00 AM CT | Instagram | ARTIFACT 019 · FIRST ONE | draft |
+| Fri, Apr 2, 11:00 AM CT | TikTok | ARTIFACT 019 · FIRST ONE | draft |
+| Fri, Apr 2, 11:00 AM CT | Facebook | ARTIFACT 019 · FIRST ONE | draft |
+| Fri, Apr 2, 11:00 AM CT | X | ARTIFACT 019 · FIRST ONE | draft |
 
 ### Series copy
 
@@ -253,11 +291,11 @@ The NVS Series: Cinematic Stoicism & Visual Philosophy
 **Facebook blurb**
 
 ```text
-Short films about the stories we inherit, the frames we copy, and the line that stays true when the room tilts.
+Short films for the nights you cut the engine and just sit there.
 
-Each film is one idea, set at one landmark, told in light and silence. No lecture, no noise. Watch it once, then ask what it was asking you.
+Each film takes a Stoic look at the things you keep turning over in your head.
 
-From NDCH.
+How much of today are you taking inside?
 ```
 
 **Cover image prompt**
@@ -281,7 +319,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 021 | [FAITH](#021--faith) | posted |  | Eiffel Tower |
 | 022 | [THE STATUE](#022--the-statue) | posted |  | Galleria dell'Accademia, Florence |
 | 023 | [AXIOM](#023--axiom) | posted | Tue, Oct 27, 11:00 AM CT | Leaning Tower of Pisa |
-| 024 | [FRAMES](#024--frames) | posted | Fri, Oct 30, 11:00 AM CT | Sagrada Família |
+| 024 | [FRAMES](#024--frames) | scheduled | Thu, Jan 14, 11:00 AM CT | Sagrada Família |
 | 025 | [PARALLAX](#025--parallax) | posted | Tue, Nov 3, 11:00 AM CT | Petra |
 | 026 | [INVENTORY](#026--inventory) | posted | Fri, Nov 6, 11:00 AM CT | Pantheon, Rome |
 | 027 | [BEARING](#027--bearing) | scheduled | Tue, Nov 10, 11:00 AM CT | Royal Observatory Greenwich |
@@ -291,9 +329,9 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
-| 034 | [ANECHOIC](#034--anechoic) | draft | Mon, Dec 28, 11:00 AM CT | Meteora |
-| 035 | [BACKWASH](#035--backwash) | draft | Thu, Dec 31, 11:00 AM CT | Fastnet Rock Lighthouse |
-| 036 | [SOUNDING](#036--sounding) | draft | Tue, Jan 5, 11:00 AM CT | Hang Son Doong |
+| 034 | [ANECHOIC](#034--anechoic) | scheduled | Mon, Dec 28, 11:00 AM CT | Meteora |
+| 035 | [BACKWASH](#035--backwash) | scheduled | Thu, Dec 31, 11:00 AM CT | Fastnet Rock Lighthouse |
+| 036 | [SOUNDING](#036--sounding) | scheduled | Tue, Jan 5, 11:00 AM CT | Hang Son Doong |
 | 037 | [MAYBE](#037--maybe) | draft | Fri, Jan 8, 11:00 AM CT | Vasa Museum |
 
 ## 021 · FAITH
@@ -702,11 +740,13 @@ A vast dark circular hall with curved stone galleries. A plumb bob hangs on a ta
 
 ## 024 · FRAMES
 
-Status: posted · Engine: NDCH_030_FRAMES · YouTube: Fri, Oct 30, 11:00 AM CT
+Status: scheduled · Engine: NDCH_030_FRAMES · YouTube: Thu, Jan 14, 11:00 AM CT · Instagram: Thu, Jan 14, 1:00 PM CT · X: Thu, Jan 14, 1:00 PM CT · TikTok: Thu, Jan 14, 3:30 PM CT · Facebook: Sat, Jan 23, 11:00 AM CT
+
+Note: BOOKED Dec 30, 2026 (owner's yes, 9:38 PM CT): YouTube Thu Jan 14, 11:00 AM CT https://youtube.com/shorts/mszVuZTAYlA ; X @ndch_vision Thu Jan 14, 1:00 PM CT; Facebook Sat Jan 23, 11:00 AM CT, seen in the page's scheduled list. Instagram Thu Jan 14, 1:00 PM CT, seen in the scheduled list, with the grid-safe cover assets/covers/re-release/024_II_FRAMES_vertical_R_grid.png. NOT BOOKED: TikTok (Chrome is signed in to another account); its date below is the approved slot, not a booking. 024 II, the re-release. POST THIS FILE: art/frames/third-version/render/024_II_FRAMES_ndch_reel_v11.mp4. Owner's yes on the video, cover and these dates: Dec 30, 2026, 9:38 PM CT. The first cut went live on YouTube Oct 30, 2026 and stays up; its copy is in git history before this change. LinkedIn is not part of this release. Astra 6.3, Dec 30, 2026: YouTube description 9.3, Instagram 9.5, TikTok 9.3, Facebook 9.4, X 9.4, first comment 9.5 (its replacement; ours scored 8.1). It marked the title down for the glasses emoji; kept, because every NDCH title carries one. X shows no number: its first FRAMES post, but the video's own title reads 024 II.
 
 On Instagram: reel 2026-10-30 (https://www.instagram.com/ndchvision/reel/DfI40ilt6Io/) · symbol 2026-10-29 (https://www.instagram.com/ndchvision/p/DfGbE71lCTz/)
 
-Covers: `assets/covers/024_FRAMES_vertical.png`, `assets/covers/024_FRAMES_horizontal.png`
+Covers: `assets/covers/re-release/024_II_FRAMES_vertical_R.png`
 
 Location tag: `Sagrada Família` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -717,32 +757,29 @@ Why: Copied, photographed and imitated for over a century, and still being built
 **Title**
 
 ```text
-024 | FRAMES 👓 #philosophy #motivation
+024 II | FRAMES 👓 #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
-
-They can copy the frames.
+They can copy the frames. They can't copy your hands.
 
 The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-—
-FRAMES · 024 · NDCH Dreamforge
+FRAMES · 024 II · NDCH Dreamforge
 
-#NDCH #NVSSeries #Attention #Originality #SelfMastery #Frames
+#NDCH #NVSSeries #Originality #SelfMastery #Discipline #Craft
 ```
 
 **Pinned comment**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### Instagram
@@ -750,26 +787,25 @@ What's the lens in your work that no one can copy?
 **Caption**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
-
 They can copy the frames.
 
 The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-—
-FRAMES · 024 · NDCH Dreamforge
+They can't copy your hands. 💪
 
-#NDCH #Attention #Originality #SelfMastery #Frames
+FRAMES · 024 II · NDCH Dreamforge
+
+#NDCH #Originality #SelfMastery #Discipline #Craft
 ```
 
 **First comment (pin it)**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### TikTok
@@ -777,15 +813,17 @@ What's the lens in your work that no one can copy?
 **Caption**
 
 ```text
-024| FRAMES
+024 II| FRAMES
 
-If they're copying your blueprint, you're watching the wrong thing.
+They can copy the frames. They can't copy your hands. 💪
+
+#NDCH #Originality #SelfMastery #Discipline #Craft
 ```
 
 **First comment (pin it)**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### Facebook
@@ -793,27 +831,29 @@ What's the lens in your work that no one can copy?
 **Title**
 
 ```text
-FRAMES · NDCH 024
+FRAMES · NDCH 024 II
 ```
 
 **Description**
 
 ```text
-If they're copying your blueprint, you're watching the wrong thing. Take your eyes off the copies and keep building.
+They can copy the frames.
 
-They can copy the frames. The color. The weight. The exact angle.
+The color. The weight. The exact angle.
 
-Watch them long enough and you forget what you were looking at.
+And you start watching them do it. Long enough to forget what you were looking at.
 
-The lenses were always clear.
+Take them off.
 
-#NDCH #Originality #Attention
+They can't copy your hands. 💪
+
+#NDCH #Originality #Discipline
 ```
 
 **First comment**
 
 ```text
-What's the lens in your work that no one can copy?
+What can you do today that took years to learn?
 ```
 
 ### LinkedIn
@@ -834,6 +874,24 @@ If they're copying your blueprint, you're watching the wrong thing.
 They can copy the frames, the color, the exact angle. Watch them long enough and you forget what you were building. Take your eyes off the copies and keep going.
 
 #NDCH #Originality #Entrepreneurship
+```
+
+### X
+
+**Post text**
+
+```text
+They can copy the frames. The color. The weight. The exact angle.
+
+They can't copy your hands. 💪
+
+#Originality #Discipline
+```
+
+**First reply**
+
+```text
+What can you do today that took years to learn?
 ```
 
 ## 025 · PARALLAX
@@ -1746,7 +1804,7 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
 
-Note: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
+Note: UPDATE Dec 29, 2026: re-cut 031 II, file v6, is ready (34.9 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from every platform (too many AI glitches; confirmed by the owner Dec 29). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT, then that draft was permanently deleted the same night on the owner's yes. Don't repost the old cut anywhere. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
 
 Covers: `assets/covers/031_SAME_IRON_vertical.png`
 
@@ -1912,9 +1970,9 @@ Molten iron pours into a sand mold with two channels, a shackle and a key, and f
 
 ## 032 · FREE FALL
 
-Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Dec 29, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT
+Status: scheduled · Engine: NDCH_038_FREE_FALL · YouTube: Tue, Dec 8, 11:00 AM CT · Instagram: Tue, Dec 8, 1:00 PM CT · TikTok: Tue, Dec 8, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 7, 11:00 AM CT · X: Thu, Jan 7, 11:00 AM CT
 
-Note: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
+Note: Dec 30, 2026: LinkedIn booked on the NDCH page for Tue Jan 5, 8:00 AM CT with re-cut v2 (38.6 s) and the velvet R cover, seen in the page's scheduled list. LinkedIn post text: Astra 6.3, Dec 30, 2026, 9.4 (old text 8.3). LinkedIn first comment, still to post when it goes live: 'What were you more prepared for than you realized?' (Astra 6.3, Dec 30, 2026, 9.3). Dec 29, 2026: velvet R cover ready (assets/covers/re-release/032_FREE_FALL_vertical_R.png); the Facebook Jan 7 booking still has the plain cover. UPDATE Dec 24, 2026: re-cut v2 (38.6 s, owner approved, scripts in reels/express/recuts/032_FREE_FALL) replaces the old cut for what is still to come: Facebook Thu Jan 7, 11:00 AM CT and X (@ndch_vision) Thu Jan 7, 11:00 AM CT, both queued. LinkedIn had been skipped; the owner changed that on Dec 30 (see the top of this note). Older record: Final cut: 032 FREE FALL - Trust Your Parachute - NDCH.mp4 (47 s, express-NDCH_038_FREE_FALL FINAL from PR #366: clip 1 wind take, new clip 3, original canopy clip 5, end card IT WAS ENOUGH). Mon Dec 7 slots missed; moved to Tue Dec 8. Live Dec 8: YouTube https://www.youtube.com/shorts/aNS46V_NukM (11:00 AM CT), Instagram https://www.instagram.com/ndchvision/reel/DgstLbszlAM/ (1:01 PM CT), TikTok https://www.tiktok.com/@ndchvision/video/7716802033382214942 (Angel Falls location). Scheduled by the owner: LinkedIn Tue Dec 29, 8:00 AM CT; Facebook Thu Jan 7, 11:00 AM CT. First comment changed Dec 8 to 'What did you jump into that still feels like falling?' (old: 'What are you in free fall over right now?'); posted Dec 8 on YouTube (pinned), Instagram (via Business Suite, not pinned: browser signed in as @ndchtech) and TikTok (not pinned: web has no pin). LinkedIn first comment (no kit field): same line. Still to do: LinkedIn and Facebook first comments within a minute of going live; pin on Instagram and TikTok from the app; Instagram location (Angel Falls) in the app; the 1:1 symbol. Cover assets/covers/032_FREE_FALL_vertical.png (ChatGPT 9.45, geometry PASS).
 
 Covers: `assets/covers/032_FREE_FALL_vertical.png`
 
@@ -2039,7 +2097,7 @@ What did you jump into that still feels like falling?
 
 You packed it in the dark. Now pull.
 
-Month one of anything new feels like falling. The preparation is already on your back; the last discipline is trusting it.
+The first month in a new role can feel like falling. You're still carrying every year that prepared you for it.
 
 #NDCH #Leadership #Discipline
 ```
@@ -2052,9 +2110,9 @@ A man with deep brown skin falls through a dusk sky, wind tearing at his face. T
 
 ## 033 · HEARTWOOD
 
-Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · LinkedIn: Tue, Jan 5, 8:00 AM CT · Facebook: Thu, Jan 14, 11:00 AM CT
+Status: scheduled · Engine: NDCH_039_HEARTWOOD · YouTube: Thu, Dec 10, 11:00 AM CT · Instagram: Thu, Dec 10, 1:00 PM CT · TikTok: Thu, Dec 10, 3:30 PM CT · Facebook: Thu, Jan 14, 11:00 AM CT · X: Thu, Jan 14, 11:00 AM CT
 
-Note: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
+Note: BOOKED Dec 30, 2026: v5 is scheduled on X (@ndch_vision) and Facebook (NDCH page) for Thu Jan 14, 2027, 11:00 AM CT, both seen in the platforms' own scheduled lists. Do not schedule them again. X: Made with AI label on. Facebook: velvet R cover, General Sherman Tree tagged, story sharing on (page default); Meta's composer had no title field and no AI switch, so check the AI label on the live reel. Astra 6.3, Dec 30: Facebook caption 9.3, X post 9.2, first comment 9.7. Dec 30, 2026: the LinkedIn Jan 5 slot went to 032 FREE FALL; 033 takes the next open LinkedIn Tuesday. UPDATE Dec 29, 2026, 11:16 PM CT: owner approved v5 for Facebook and X, Thu Jan 14, 11:00 AM CT, with the velvet R cover (assets/covers/re-release/033_HEARTWOOD_vertical_R.png). UPDATE Dec 29, 2026: re-cut v5 built (34.5 s, reels/express/recuts/033_HEARTWOOD), approved and booked, see above. X: the OLD video queued for Thu Jan 14, 11:00 AM CT was permanently deleted on Dec 29, 2026 on the owner's yes, and the queue was checked after. Don't queue the old cut. UPDATE Dec 24, 2026: X moved from Dec 27 to Thu Jan 14, 11:00 AM CT, with the OLD video (deleted Dec 29, see above). Older record: Final cut: 033 HEARTWOOD - It Grows Around It - NDCH.mp4 (44.3 s, NDCH_039_HEARTWOOD_FINAL on release express-NDCH_039_HEARTWOOD, after PRs #393, #394 and #398: tighter pacing and the free Wan walking shot in clip 4). Cover assets/covers/033_HEARTWOOD_vertical.png (ChatGPT 9.48, geometry PASS). Slots set Dec 7 to the soonest opening per platform cadence: YouTube/Instagram/TikTok Thu Dec 10 (reels twice a week, after 032 on Mon Dec 7; RECALL S1 carousel takes 7:00 that day), LinkedIn next Tuesday after 032 (Jan 5), Facebook next Thursday after 032 (Jan 14). Status stays draft until each slot is set on the platform. Still to make: the 1:1 symbol. First comment on every platform within a minute of going live; Instagram location (General Sherman Tree) set in the app once live.
 
 Covers: `assets/covers/033_HEARTWOOD_vertical.png`
 
@@ -2192,9 +2250,9 @@ Rain falls past the face of a young man with warm brown skin and a trimmed beard
 
 ## 034 · ANECHOIC
 
-Status: draft · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 1:00 PM CT
+Status: scheduled · Engine: NDCH_040_ANECHOIC · YouTube: Mon, Dec 28, 11:00 AM CT · Instagram: Mon, Dec 28, 1:00 PM CT · TikTok: Mon, Dec 28, 3:30 PM CT · LinkedIn: Tue, Jan 12, 8:00 AM CT · Facebook: Thu, Jan 21, 11:00 AM CT · X: Mon, Dec 28, 3:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
+Note: LIVE Dec 28, 2026 on YouTube, Instagram, X and TikTok, each with its first comment (pinned on YouTube, seen on all four). TikTok has no location. LinkedIn is queued for Tue Jan 12, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook still to queue. SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/GMl8f8gam4U (11:00 AM CT), Instagram 1:00 PM (Meteora Monasteries), X 3:00 PM (FREQ 004 holds 11:00), TikTok @ndchvision 3:30 PM (no location: TikTok's search was down and scheduled posts cannot be edited). Facebook is NOT queued yet. Older record: USE THE RE-CUT (2026-12-23): 034_ANECHOIC_ndch_reel_v4.mp4 (43.8 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_040_ANECHOIC_FINAL.mp4 on release express-NDCH_040_ANECHOIC; upload it as 034_ANECHOIC_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_040_ANECHOIC.json, adapted from concept reel_034. symbol carousel 1:1 (the wedge mandala from above suits it). Set the alt text against the final cut.
 
 Covers: `assets/covers/034_ANECHOIC_vertical.png`
 
@@ -2229,7 +2287,7 @@ ANECHOIC · 034 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Instagram
@@ -2253,7 +2311,7 @@ ANECHOIC · 034 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### TikTok
@@ -2271,7 +2329,7 @@ Isolation isn't the absence of people. It's the presence of you.
 **First comment (pin it)**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Facebook
@@ -2295,7 +2353,7 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 **First comment**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### LinkedIn
@@ -2335,7 +2393,7 @@ Isolation isn't the absence of people. It's the presence of you. Unedited. Unapp
 **First reply**
 
 ```text
-What did the silence tell you that nobody else would?
+What keeps you up when your phone goes quiet?
 ```
 
 ### Alt text
@@ -2346,9 +2404,9 @@ A man's face is lit from below by a phone screen as the light dies out. He walks
 
 ## 035 · BACKWASH
 
-Status: draft · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 1:00 PM CT
+Status: scheduled · Engine: NDCH_041_BACKWASH · YouTube: Thu, Dec 31, 11:00 AM CT · Instagram: Thu, Dec 31, 1:00 PM CT · TikTok: Thu, Dec 31, 3:30 PM CT · LinkedIn: Tue, Jan 19, 8:00 AM CT · Facebook: Thu, Jan 28, 11:00 AM CT · X: Thu, Dec 31, 3:00 PM CT
 
-Note: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
+Note: BOOKED Dec 30, 2026: Facebook (NDCH page) for Thu Jan 28, 2027, 11:00 AM CT with the v4 re-cut, cover and Fastnet Lighthouse location, seen in the scheduled list. Do not schedule it again. INSTAGRAM: @ndchvision was unreachable and unlinked from the Facebook page on Dec 30, about 9:57 PM CT; the owner had it back by 10:46 PM. Checked after: profile live, linked again, queue intact. The BACKWASH reel is still queued for Thu Dec 31, 1:00 PM CT, now with the Astra-checked caption, seen in the scheduled list. Dec 30, 2026: all wording checked in ChatGPT Astra 6.3 (Dec 30, 2026): YouTube description 9.4, X 9.5, TikTok 9.2, LinkedIn 9.4, first comment 9.5. Instagram and Facebook: the 8.7 caption lost its weakest line; what is left is the X text (9.5) plus the send line. YouTube description updated and saved in Studio, still scheduled. LinkedIn queued for Tue Jan 19, 8:00 AM CT with the v4 re-cut, seen in the page's scheduled list (the booked post has the same words as the kit, broken into three short paragraphs). SCHEDULED Dec 24, 2026 with the v4 re-cut, all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/fHje9SeMj08 (11:00 AM CT), Instagram 1:00 PM (Fastnet Rock), X 3:00 PM (030 RECEPTION holds 11:00), TikTok @ndchvision 3:30 PM (Mizen Head: Fastnet is not in TikTok's list). Older record: USE THE RE-CUT (2026-12-23): 035_BACKWASH_ndch_reel_v4.mp4 (45.6 s, replaces v3), sent to the owner; the file on the release is the old cut (reels/express/recuts/README.md). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order), not queued in any scheduler yet. Final: NDCH_041_BACKWASH_FINAL.mp4 on release express-NDCH_041_BACKWASH; upload it as 035_BACKWASH_ndch_reel.mp4. Cover done. Draft copy for the seed in reels/express/drafts/NDCH_041_BACKWASH.json, from the owner's group-against-one brief and the generator's reel_002 JSON for it. symbol carousel 1:1. Set the alt text against the final cut.
 
 Covers: `assets/covers/035_BACKWASH_vertical.png`
 
@@ -2371,9 +2429,9 @@ Why: Ireland's Teardrop: one granite tower on a lone rock off the south-west coa
 ```text
 The whole room turned. You didn't.
 
-Ten voices became a hundred, each one leaning on the next. That isn't certainty. It's borrowed.
+Ten voices became a hundred, each one leaning on the next. That's borrowed certainty.
 
-A wave that hits what holds doesn't win. It turns around and breaks the wave behind it.
+A wave hits rock, turns back and breaks the wave behind it.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
@@ -2385,7 +2443,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-When did you last hold a position the whole room was against?
+When did you stand alone in a room full of people?
 ```
 
 ### Instagram
@@ -2399,8 +2457,6 @@ The whole room turned. You didn't.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-Push hard against what holds, and the force comes home.
-
 Send this to the one person in the room who didn't move. 💪
 
 BACKWASH · 035 · NDCH Dreamforge
@@ -2411,7 +2467,7 @@ BACKWASH · 035 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-When did you last hold a position the whole room was against?
+When did you stand alone in a room full of people?
 ```
 
 ### TikTok
@@ -2429,7 +2485,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First comment (pin it)**
 
 ```text
-When did you last hold a position the whole room was against?
+When did you stand alone in a room full of people?
 ```
 
 ### Facebook
@@ -2447,15 +2503,13 @@ The whole room turned. You didn't.
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-Push hard against what holds, and the force comes home.
-
 #NDCH #Integrity #Courage
 ```
 
 **First comment**
 
 ```text
-When did you last hold a position the whole room was against?
+When did you stand alone in a room full of people?
 ```
 
 ### LinkedIn
@@ -2473,7 +2527,7 @@ When did you last hold a position the whole room was against?
 
 A crowd needs agreement to feel real. Truth needs no one.
 
-The person who won't sign off on the wrong call often stands alone in that meeting. Pressure that meets something that won't move doesn't stay pressure for long. It comes back on the room that applied it.
+Everyone at the table agrees. One person refuses to sign off. Then someone asks a question the room should have asked an hour ago. What are we actually agreeing to?
 
 #NDCH #Leadership #Integrity
 ```
@@ -2495,7 +2549,7 @@ A crowd needs agreement to feel real. Truth needs no one.
 **First reply**
 
 ```text
-When did you last hold a position the whole room was against?
+When did you stand alone in a room full of people?
 ```
 
 ### Alt text
@@ -2506,9 +2560,9 @@ A man in his forties with warm brown skin and a grey-flecked beard faces us, ste
 
 ## 036 · SOUNDING
 
-Status: draft · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 1:00 PM CT
+Status: scheduled · Engine: NDCH_042_SOUNDING · YouTube: Tue, Jan 5, 11:00 AM CT · Instagram: Tue, Jan 5, 1:00 PM CT · TikTok: Tue, Jan 5, 3:30 PM CT · LinkedIn: Tue, Jan 26, 8:00 AM CT · Facebook: Thu, Feb 4, 11:00 AM CT · X: Tue, Jan 5, 3:00 PM CT
 
-Note: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
+Note: SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn is queued for Tue Jan 26, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook is NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.
 
 Covers: `assets/covers/036_SOUNDING_vertical.png`
 
@@ -2545,7 +2599,7 @@ SOUNDING · 036 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Instagram
@@ -2571,7 +2625,7 @@ SOUNDING · 036 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### TikTok
@@ -2589,7 +2643,7 @@ The map draws itself behind the one who moves.
 **First comment (pin it)**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Facebook
@@ -2615,7 +2669,7 @@ The map draws itself behind the one who moves.
 **First comment**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### LinkedIn
@@ -2655,7 +2709,7 @@ The map draws itself behind the one who moves.
 **First reply**
 
 ```text
-What are you still waiting to be sure about before you move?
+What are you still too scared to start?
 ```
 
 ### Alt text
@@ -2668,7 +2722,7 @@ A boot strikes shallow water in the dark and a ring of gold light runs out from 
 
 Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
-Note: PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Final render on release express-NDCH_043_MAYBE (render 16, 2026-12-22). Upload it to YouTube as 037_MAYBE_ndch_reel.mp4.
+Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Astra 6.3, 2026-12-29: YouTube title 9.2, TikTok 9.3, first comment 9.8 (kept); Facebook 9.6; YouTube description 9.5, Instagram 9.4, X 9.5, LinkedIn 9.5 (its revised lines, used here).
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 
@@ -2691,11 +2745,11 @@ Why: The warship Vasa went down minutes into her first voyage in 1628, and Stock
 ```text
 Don't name it yet. The story isn't done.
 
-A farmer's only horse bolted. The village said bad luck. He said maybe.
+A farmer's only horse bolted. The village called it bad luck. He said maybe.
 
-Then the horse came back with a stallion. Then the stallion broke his son's leg. Then war came for every son who could walk.
+The horse came back with a stallion. The stallion broke his son's leg. Then war came for every son who could walk.
 
-You keep passing sentence in the middle of the trial.
+You keep calling it bad luck before the story ends.
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2705,7 +2759,7 @@ MAYBE · 037 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Instagram
@@ -2717,11 +2771,11 @@ What did you call bad luck before you saw the rest of it?
 
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
-Send this to someone standing in the middle of a loss. 💪
+Send this to someone going through a loss. 💪
 
 MAYBE · 037 · NDCH Dreamforge
 
@@ -2731,7 +2785,7 @@ MAYBE · 037 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### TikTok
@@ -2749,7 +2803,7 @@ Don't name it yet. The story isn't done.
 **First comment (pin it)**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Facebook
@@ -2765,7 +2819,7 @@ MAYBE · NDCH 037
 ```text
 Don't name it yet. The story isn't done.
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
@@ -2775,7 +2829,7 @@ Then war came for every son who could walk.
 **First comment**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### LinkedIn
@@ -2793,7 +2847,7 @@ What did you call bad luck before you saw the rest of it?
 
 Don't name it yet. The story isn't done.
 
-The lost client, the failed launch, the role that went to someone else. Each one gets a verdict the same afternoon, and the next ten decisions get made from that verdict. Record what happened. Hold the label until you have seen what it leads to.
+The lost client, the failed launch, the role that went to someone else. You call it a failure that same afternoon. Then you make your next decisions as if that verdict were final. Record what happened. Wait to see where it leads before you decide what it meant.
 
 #NDCH #Leadership #DecisionMaking
 ```
@@ -2805,7 +2859,7 @@ The lost client, the failed launch, the role that went to someone else. Each one
 ```text
 037 | MAYBE
 
-His horse ran. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
+His horse ran off. Bad luck. It came back with a stallion. Good luck. The stallion broke his son's leg. Bad luck.
 
 Then war came for every son who could walk.
 
@@ -2815,7 +2869,7 @@ Then war came for every son who could walk.
 **First reply**
 
 ```text
-What did you call bad luck before you saw the rest of it?
+What bad luck saved you?
 ```
 
 ### Alt text
@@ -2871,7 +2925,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
 | FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | posted | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
-| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Mon, Dec 28, 7:00 AM CT | Panathenaic Stadium |
+| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Jan 1, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Jan 4, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Fri, Jan 8, 7:00 AM CT | Lincoln Memorial |
 | FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 11, 7:00 AM CT | Golden Gate Bridge |
@@ -3464,7 +3518,7 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · X: Tue, Dec 22, 7:15 AM CT
 
-Note: Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
+Note: Update Dec 28, 2026 (owner, trend check): YouTube hook Short moved to Wed Dec 30, 12:00 PM CT (Dec 29 also had 029 AXIOM); cut3m moved to Sat Jan 9, 12:00 PM CT (Jan 5 also had 036 SOUNDING). Both 7+ days apart (rule 2), Related video unchanged. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
@@ -3617,19 +3671,19 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Status: draft · YouTube: Mon, Dec 28, 7:00 AM CT · Instagram: Mon, Dec 28, 7:00 AM CT · TikTok: Mon, Dec 28, 7:00 AM CT · Facebook: Mon, Dec 28, 7:00 AM CT
+Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
 
-Note: Not released. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. 3:14: a 14 s trim gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I WAKE UP|WITH PURPOSE. Calendar: freq/CALENDAR.md.
+Note: MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the large-text affirmations ones (Astra 6.3, Dec 28, 9.5 each). First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
-Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_horizontal.jpg`
+Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_horizontal.jpg`
 
 Location tag: `Panathenaic Stadium` (Instagram, TikTok, Facebook, YouTube (Video location))
 
 If it isn't listed, search: `Kallimarmaro` → `Panathenaic Stadium, Athens` → `Athens, Greece`. If none of these show, leave it blank; never tag a look-alike.
 
-Why: The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. First Monday of the year.
+Why: The finish line of the Athens Marathon, the race named for a run that began with a purpose and ended in pride. Last Monday of the year.
 
 ### YouTube
 
@@ -3659,7 +3713,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **Pinned comment**
 
 ```text
-Headphones on. What will you finish this week that you'll be proud of? 🌅
+Headphones on. What would you be proud to finish this year? 🌅
 ```
 
 ### Instagram
@@ -3673,6 +3727,8 @@ Start the day on purpose. End it proud of what you did.
 
 🎧 Headphones on. Say it back.
 
+This is the short cut. The full track is on YouTube: search NDCH FREQ 006.
+
 NDCH FREQ · 006
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 
@@ -3682,7 +3738,7 @@ Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 **First comment (pin it)**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What would you be proud to finish this year? 🌅
 ```
 
 ### TikTok
@@ -3692,7 +3748,7 @@ What will you finish this week that you'll be proud of? Say it here. 🌅
 ```text
 FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Today's frequency: I wake up with purpose and finish with pride.
+Today's frequency: I wake up with purpose and finish with pride. Full track on YouTube: search NDCH FREQ 006.
 Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations
@@ -3701,7 +3757,7 @@ Headphones on. Say it back. 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on for this one. What will you finish this week that you'll be proud of? 🌅
+Headphones on. What would you be proud to finish this year? 🌅
 ```
 
 ### Facebook
@@ -3721,6 +3777,8 @@ Start the day on purpose. End it proud of what you did.
 
 🎧 Headphones on. Say it back.
 
+This is most of the track. Finish it on YouTube: search NDCH FREQ 006.
+
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. FREQ is music, not medical treatment.
@@ -3731,13 +3789,39 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **First comment**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What would you be proud to finish this year? 🌅
+```
+
+### X
+
+**Post text**
+
+```text
+I wake up with purpose and finish with pride. 🌅
+
+Start the day on purpose. End it proud of what you did.
+
+NDCH FREQ 006. Headphones on: 16 Hz binaural. Full track on YouTube: search NDCH FREQ 006.
+
+#NDCH #NDCHFREQ #affirmations
+```
+
+**Video**
+
+```text
+short (60 s or less; X allows up to 2:20 without Premium)
+```
+
+**First reply**
+
+```text
+What would you be proud to finish this year? 🌅
 ```
 
 ### Alt text
 
 ```text
-A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone veined with gold, under the title I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, NDCH FREQ 006. The picture pushes in slowly and the gold breathes brighter while one line repeats: I wake up with purpose and finish with pride.
+An animated runner, drawn as a black silhouette edged in gold, wakes before dawn, runs the streets of Athens under the lit Acropolis and trains through the day in the marble Panathenaic Stadium. The stadium folds into a gold kaleidoscope, then he sprints across the finish line at night. The caption repeats: I wake up with purpose and finish with pride.
 ```
 
 ## FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO
@@ -4373,8 +4457,8 @@ A 13-song series, one realm per track, from `posts/realms/*.json`. Each track na
 | --- | --- | --- | --- | --- |
 | REALMS 001 | [ABUNDANCE](#realms-001--abundance) | draft | Wed, Dec 9, 7:00 AM CT | Temperate House, Kew |
 | REALMS 002B | [SOVEREIGN](#realms-002b--sovereign) | draft | Wed, Jan 13, 7:00 AM CT | Fastnet Lighthouse |
-| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | draft |  | Tower of Hercules |
-| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Jan 6, 7:00 AM CT | Radcliffe Camera, Oxford |
+| REALMS 002 | [SOVEREIGN](#realms-002--sovereign) | scheduled | Wed, Dec 30, 7:00 AM CT | Tower of Hercules |
+| REALMS 003 | [INFINITE MIND](#realms-003--infinite-mind) | draft | Wed, Jan 13, 7:00 AM CT | Radcliffe Camera, Oxford |
 | REALMS 004 | [GENESIS](#realms-004--genesis) | draft |  | Newgrange |
 
 ## REALMS 001 · ABUNDANCE
@@ -4681,9 +4765,9 @@ Inside a lighthouse lamp room at night, a dark silhouetted figure stands at the 
 
 ## REALMS 002 · SOVEREIGN
 
-Status: draft
+Status: scheduled · YouTube: Wed, Dec 30, 7:00 AM CT · Facebook: Wed, Jan 6, 7:15 AM CT · TikTok: Wed, Jan 6, 7:15 AM CT · X: Wed, Jan 6, 7:15 AM CT · Instagram: Thu, Jan 7, 7:15 AM CT
 
-Note: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
+Note: Dec 29, 2026, 12:15 AM CT: the new film's Short (56 s, lamp vertical cover) is SCHEDULED on Facebook, TikTok (@ndchvision) and X (@ndch_vision) for Wed Jan 6, 7:15 AM CT, and on Instagram (@ndchvision) for Thu Jan 7, 7:15 AM CT (GOLD IN THE CRACKS holds Jan 6 there, rule 4). All four seen in each platform's scheduled list or confirmation. Do not schedule them again. It is the only 002 cut on those platforms, so it reads plain 002 there. AI label on for TikTok and X; Meta's composer had no AI switch. Tower of Hercules tagged except on X (not available). TikTok's caption as booked also carries the line 'The full song is on YouTube: REALMS 002 | SOVEREIGN.' before the hashtags. First comments with the YouTube link go up by hand at go-live. Dec 28, 2026, 11:26 PM CT, owner: "we release them all, the old one first". Older render goes out Wed Dec 30, 7:00 AM CT as REALMS 002; the new Blender film follows as REALMS 002 II (docs/NUMBERING.md): full Wed Jan 6, 7:00 AM, Short 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23. Titles, descriptions and covers changed to match on YouTube. The platforms copy below is the plain 002 copy; anywhere the new film is the second cut on that platform, it reads 002 II. Dec 28, 2026, 10:45 PM CT: the four new files are on YouTube with this copy, playlist, location and AI label, and are scheduled (dates in youtube_uploads). Still to do: lamp covers on all four, then Related video and the pinned comment once the full film is public. Dec 28, 2026, evening: owner said yes to releasing the new Blender film and also posting the older render ('we will post both'). New film: planned Wed Jan 6, 7:00 AM CT (his date in the trend check), its Short the same day 12:00 PM, cut3m Sat Jan 16, hook Sat Jan 23, all with the lamp covers. Older render: scheduled as 002 II, Sat Jan 30, 7:00 AM CT, full video only; its three cuts stay private. Gemini on the new film, first four of eight clips: 6.8, 6.4, 5.8, 6.4, not a pass; no flashing risk. Dec 28, 2026, 7:26 PM CT: owner's yes to swap in the new Blender film with a better cover. New covers: REALMS_002_SOVEREIGN_lamp_horizontal and _vertical (Astra 6.3: 9.6 and 9.4). Still needed before it is scheduled: the Dec 28 film on his PC and Gemini's review of it. Dec 28, 2026: all four YouTube uploads (N0PiXpFIbBQ, YuZ4owoFwTo, o_2ruJJzOQ0, ptJj_JGrrYQ) set to Private, seen on each video's page; nothing of 002 is scheduled. They were the Dec 23 render that Gemini did not pass. The Dec 28 Blender film still needs Gemini and the owner's date. Older record: Corrected render of Dec 23 2026 is on YouTube, scheduled: full song and Short Wed Dec 30, cut3m Sat Jan 9, hook Sat Jan 16 (owner's yes, Dec 23). Gemini round 2 must pass first; if it has not by Dec 29, the uploads go back to private. Related video and the pinned comment are set after the full song is public. Instagram, TikTok and Facebook are not scheduled. realms/tracks/002_SOVEREIGN/mv/SHOTS.md (Dec 23).
 
 Binaural bed: protocol Core Reboot · base 250 Hz moved to the song's key, right = base + 7.83 Hz · 7.83 Hz beat · 18 LU under the song (`npm run freq:binaural -- 002 <song>`, then `npm run freq:qc -- 002 --full … --short …`)
 
@@ -4737,6 +4821,8 @@ I decide where my light will turn.
 
 The sea moves. The tower stays. 💪
 
+The full song is on YouTube: REALMS 002 | SOVEREIGN.
+
 NDCH REALMS · 002 · SOVEREIGN
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
@@ -4782,6 +4868,8 @@ I am sovereign, I am steady. I decide where my light will turn.
 
 A stone lighthouse at night: the sea keeps moving and the tower stays. A song about holding your ground without a fight, then choosing what you do next.
 
+Full song: REALMS 002 | SOVEREIGN https://youtu.be/kJSm0MFbpO4
+
 Core Reboot binaural · 7.83 Hz theta · best with headphones.
 
 Mixed with a binaural beat; best with headphones at a comfortable volume. Not for use while driving. If you have epilepsy or a seizure disorder, check with your doctor before listening. REALMS is music, not medical treatment.
@@ -4793,6 +4881,37 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 
 ```text
 Where are you placing your mind today? Say it here. 💪
+```
+
+### X
+
+**Post text**
+
+```text
+REALMS 002 | SOVEREIGN 🎧
+
+I am sovereign, I am steady.
+I decide where my light will turn.
+
+The sea moves. The tower stays.
+
+The full song is on YouTube: REALMS 002 | SOVEREIGN.
+
+#NDCHRealms #IAmSovereign
+```
+
+**Video**
+
+```text
+short (0:56)
+```
+
+**First reply**
+
+```text
+Where are you placing your mind today? 💪
+
+Watch on YouTube: https://youtu.be/kJSm0MFbpO4
 ```
 
 ### Hook reel (Instagram, TikTok, Facebook)
@@ -4828,9 +4947,9 @@ A stone lighthouse on a dark headland at night over a moving violet sea. The lam
 
 ## REALMS 003 · INFINITE MIND
 
-Status: draft · YouTube: Wed, Jan 6, 7:00 AM CT · Instagram: Wed, Jan 6, 7:00 AM CT · TikTok: Wed, Jan 6, 7:00 AM CT · Facebook: Wed, Jan 6, 7:00 AM CT
+Status: draft · YouTube: Wed, Jan 13, 7:00 AM CT · Instagram: Wed, Jan 13, 7:00 AM CT · TikTok: Wed, Jan 13, 7:00 AM CT · Facebook: Wed, Jan 13, 7:00 AM CT · X: Wed, Jan 13, 7:00 AM CT
 
-Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded.
+Note: Photoreal THE CIRCUIT render (release QC 2026-12-12: 1080x1920 24 fps, -14.0 LUFS, -1.5 dBTP). Upload copy _vertical_youtube.mp4 (413 MB, 12.5 Mbps, every frame kept). Cuts re-normalised to -14.0 LUFS, -1.0 dBTP or lower (the key-lift chorus ran hot). No on-screen lyrics. No em dashes in any copy. Instagram, TikTok and Facebook post the _cut3m. Release order (owner, 2026-12-19): 003 goes before 002B because it is finished and 002B is not; 003 keeps Wed Dec 30. Moved to Wed Jan 6 (owner, 2026-12-23): 002 takes Dec 30. Check the scene for the see-through wall fault 002 had before it is uploaded. Rescheduled (2026-12-29): 002 SOVEREIGN took Wed Dec 30 and 002 II took Wed Jan 6, so the full video is scheduled on YouTube for Wed Jan 13, 7:00 AM CT (https://youtu.be/5Wvuuww1GL8); Short Jan 13 12 PM, cut3m Jan 20, hook Jan 27.
 
 Binaural bed: protocol Lucid Commander · base 340 Hz moved to the song's key, right = base + 14.5 Hz · 14.5 Hz beat · 18 LU under the song (`npm run freq:binaural -- 003 <song>`, then `npm run freq:qc -- 003 --full … --short …`)
 
@@ -4858,7 +4977,13 @@ REALMS 003 | INFINITE MIND · Every Answer Opens a Sky 🎧 #NDCHRealms #Infinit
 Infinite mind, infinite mind,
 every answer opens a sky.
 
-A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+A round library at night. One question in his pocket. Two pieces of brass that refuse to fit.
+
+He keeps turning them. Then they lock.
+
+One turn of the crank and the dome opens to the stars.
+
+Nobody handed him the answer. He stayed with the question.
 
 REALMS · 003. A song for each realm of a life.
 
@@ -4873,7 +4998,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **Pinned comment**
 
 ```text
-What question are you chasing right now? Put it here. 💪
+What question keeps coming back to you lately? 💪
 ```
 
 ### Instagram
@@ -4886,9 +5011,12 @@ What question are you chasing right now? Put it here. 💪
 Infinite mind, infinite mind,
 every answer opens a sky.
 
-Nobody hands you the map. Ask, test it, say it out loud, make it yours. 💪
+The pieces didn't fit.
+He kept turning them.
 
-Full song on YouTube: REALMS 003 | INFINITE MIND.
+Stay with the question. 💪
+
+Full song on YouTube: REALMS 003 | INFINITE MIND https://youtu.be/5Wvuuww1GL8
 
 REALMS · 003. A song for each realm of a life.
 
@@ -4901,7 +5029,7 @@ Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · bes
 **First comment (pin it)**
 
 ```text
-What question are you chasing right now? Say it here. 💪
+What question keeps coming back to you lately? 💪
 ```
 
 ### TikTok
@@ -4919,7 +5047,7 @@ Every answer opens a sky 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question are you chasing right now? 💪
+Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta). Full song on YouTube: REALMS 003 | INFINITE MIND. What question keeps coming back to you lately? 💪
 ```
 
 ### Facebook
@@ -4927,7 +5055,7 @@ Headphones on. Lucid Commander binaural · L 340 Hz / R 354.5 Hz · 14.5 Hz beat
 **Title**
 
 ```text
-EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
+EVERY ANSWER OPENS A SKY · REALMS 003 · INFINITE MIND
 ```
 
 **Description**
@@ -4937,9 +5065,15 @@ EVERY ANSWER OPENS A SKY · NDCH REALMS 003 · INFINITE MIND
 
 Infinite mind, infinite mind, every answer opens a sky.
 
-A round library at night. One question in his pocket, two brass pieces that refuse to fit until they do, a crank that cracks the dome open, and a sky that answers back. Nobody hands you the map. You ask, you test it, you say it out loud, and you make it yours.
+A round library at night. One question in his pocket. Two pieces of brass that refuse to fit.
 
-Full song on YouTube: REALMS 003 | INFINITE MIND.
+He keeps turning them. Then they lock.
+
+One turn of the crank and the dome opens to the stars.
+
+Nobody handed him the answer. He stayed with the question.
+
+Full song on YouTube: REALMS 003 | INFINITE MIND https://youtu.be/5Wvuuww1GL8
 
 Binaural: Lucid Commander · L 340 Hz / R 354.5 Hz · 14.5 Hz beat (beta) · best with headphones.
 
@@ -4951,7 +5085,38 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **First comment**
 
 ```text
-What question are you chasing right now? Say it here. 💪
+What question keeps coming back to you lately? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+REALMS 003 | INFINITE MIND 🎧
+
+The pieces didn't fit.
+He kept turning them.
+
+Most people want an answer. Few will sit with a question long enough to find one.
+
+https://youtu.be/5Wvuuww1GL8
+
+#NDCHRealms #InfiniteMind
+```
+
+**Video**
+
+```text
+cut3m (2:30)
+```
+
+**First reply**
+
+```text
+What question keeps coming back to you lately? 💪
+
+Watch on YouTube: https://youtu.be/5Wvuuww1GL8
 ```
 
 ### Alt text
@@ -5126,20 +5291,29 @@ Still images for the Instagram grid (single or carousel), from `posts/artifacts/
 | ARTIFACT 012 | [THE RECALL S3 MOTION](#artifact-012--the-recall-s3-motion) | draft | Sun, Jan 17, 11:00 AM CT | Lake Bosomtwe |
 | ARTIFACT 013 | [ASCENT SECOND VERSION](#artifact-013--ascent-second-version) | draft | Thu, Dec 24, 11:00 AM CT | Sri Pada (Adam's Peak) |
 | ARTIFACT 014 | [STRUCK](#artifact-014--struck) | scheduled | Fri, Jan 1, 11:00 AM CT | Gol Gumbaz |
-| ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Tue, Jan 5, 7:00 AM CT | Kinkaku-ji |
+| ARTIFACT 015 | [GOLD IN THE CRACKS](#artifact-015--gold-in-the-cracks) | draft | Wed, Jan 6, 7:00 AM CT | Kinkaku-ji |
 | ARTIFACT 016 | [PULLED BACK MOTION](#artifact-016--pulled-back-motion) | scheduled | Sat, Jan 2, 11:00 AM CT | Battle Abbey |
 | ARTIFACT 017 | [PULLED BACK](#artifact-017--pulled-back) | draft | Tue, Jan 12, 7:00 AM CT | Battle Abbey |
-| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | scheduled | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
-| ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Fri, Jan 22, 11:00 AM CT | Giant's Causeway |
-| ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Fri, Feb 12, 11:00 AM CT | Sacsayhuamán |
-| ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Jan 29, 11:00 AM CT | Griffith Observatory |
-| ARTIFACT 022 | [KEEL](#artifact-022--keel) | draft | Mon, Feb 8, 7:00 AM CT | Cape Horn |
+| ARTIFACT 018 | [GOLD IN THE CRACKS MOTION](#artifact-018--gold-in-the-cracks-motion) | posted | Sat, Dec 26, 11:00 AM CT | Kinkaku-ji |
+| ARTIFACT 019 | [FIRST ONE](#artifact-019--first-one) | draft | Fri, Apr 2, 11:00 AM CT | Giant's Causeway |
+| ARTIFACT 020 | [CUT TO FIT](#artifact-020--cut-to-fit) | draft | Fri, Feb 5, 11:00 AM CT | Sacsayhuamán |
+| ARTIFACT 021 | [OUT OF STEP](#artifact-021--out-of-step) | draft | Fri, Feb 26, 11:00 AM CT | Griffith Observatory |
+| ARTIFACT 022 | [KEEL](#artifact-022--keel) | draft | Fri, Feb 12, 11:00 AM CT | Cape Horn |
 | ARTIFACT 023 | [BY MORNING](#artifact-023--by-morning) | draft | Fri, Feb 19, 11:00 AM CT | Ise Grand Shrine |
 | ARTIFACT 024 | [WHERE IT LANDED](#artifact-024--where-it-landed) | draft | Fri, Mar 5, 11:00 AM CT | Great Mosque of Djenné |
-| ARTIFACT 025 | [HAUL THE SUN](#artifact-025--haul-the-sun) | draft | Mon, Jan 25, 7:00 AM CT | Konark Sun Temple |
-| ARTIFACT 026 | [HOLD THE CENTER](#artifact-026--hold-the-center) | draft | Fri, Feb 26, 11:00 AM CT | Jantar Mantar, Jaipur |
-| ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Feb 5, 11:00 AM CT | Nazca Lines |
-| ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Mon, Feb 1, 7:00 AM CT | Jamestown Lighthouse, Accra |
+| ARTIFACT 025 | [HAUL THE SUN](#artifact-025--haul-the-sun) | draft | Fri, Jan 29, 11:00 AM CT | Konark Sun Temple |
+| ARTIFACT 026 | [HOLD THE CENTER](#artifact-026--hold-the-center) | draft | Fri, Mar 12, 11:00 AM CT | Jantar Mantar, Jaipur |
+| ARTIFACT 027 | [DEAD ENDS](#artifact-027--dead-ends) | draft | Fri, Mar 26, 11:00 AM CT | Nazca Lines |
+| ARTIFACT 028 | [EIGHT PEDALS](#artifact-028--eight-pedals) | draft | Fri, Mar 19, 11:00 AM CT | Jamestown Lighthouse, Accra |
+| ARTIFACT 029 | [AXIOM SECOND VERSION](#artifact-029--axiom-second-version) | posted | Tue, Dec 29, 11:00 AM CT | Leaning Tower of Pisa |
+| ARTIFACT 030 | [THE RECALL S7](#artifact-030--the-recall-s7) | draft | Sun, Mar 7, 7:00 AM CT | Paga Crocodile Pond |
+| ARTIFACT 031 | [THE RECALL S7 MOTION](#artifact-031--the-recall-s7-motion) | draft | Sun, Mar 14, 11:00 AM CT | Paga Crocodile Pond |
+| ARTIFACT 032 | [HUNGER WAITS MOTION](#artifact-032--hunger-waits-motion) | draft | Sat, Jan 9, 11:00 AM CT | Voyageurs National Park |
+| ARTIFACT 033 | [HUNGER WAITS](#artifact-033--hunger-waits) | draft | Tue, Jan 19, 7:00 AM CT | Voyageurs National Park |
+| ARTIFACT 034 | [NO WAY ACROSS MOTION](#artifact-034--no-way-across-motion) | draft | Sat, Jan 16, 11:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 035 | [NO WAY ACROSS](#artifact-035--no-way-across) | draft | Tue, Jan 26, 7:00 AM CT | Q'eswachaka Rope Bridge |
+| ARTIFACT 036 | [THE MAN WHO STOLE HIMSELF](#artifact-036--the-man-who-stole-himself) | draft |  | Fort Sumter |
+| ARTIFACT 037 | [THE MARGIN](#artifact-037--the-margin) | draft | Fri, Jan 22, 11:00 AM CT | Plantin-Moretus Museum |
 
 ## ARTIFACT 003 · RESONANCE
 
@@ -5767,9 +5941,9 @@ A gold spider, Kwaku Anansi, climbs, pays, carries and holds through ten scenes 
 
 ## ARTIFACT 009 · THE RECALL S2
 
-Status: scheduled · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT
+Status: scheduled · Instagram: Sun, Dec 27, 7:00 AM CT · Facebook: Sun, Dec 27, 7:00 AM CT · TikTok: Sun, Dec 27, 7:00 AM CT · X: Sun, Dec 27, 7:00 AM CT
 
-Note: SCHEDULED for Sun Dec 27, 2026, 7:00 AM CT on Instagram, Facebook and TikTok (seen in each scheduler's list Dec 23). TikTok photo post: ten slides in order, AI label on, tagged Cape Coast, Ghana (TikTok has no Kakum National Park), no sound, because the Season 1 sound carries the narrator. THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order.
+Note: Live Dec 27, 2026: seen on Instagram, Facebook and X, each with its first comment. Still open: check TikTok and add its first comment (needs @ndchvision signed in). SCHEDULED for Sun Dec 27, 2026, 7:00 AM CT on Instagram, Facebook and TikTok (seen in each scheduler's list Dec 23). TikTok photo post: ten slides in order, AI label on, tagged Cape Coast, Ghana (TikTok has no Kakum National Park), no sound, because the Season 1 sound carries the narrator. THE RECALL, Season 2 (THE POT): the Akan tale of how wisdom reached everyone. Ten-slide Instagram carousel (1080x1350, 4:5), Facebook album, and TikTok photo post (1080x1920, full bleed: the art at the top, the lines below every subject, clear of TikTok's buttons and caption). Artwork made textless in the ChatGPT project NDCH _IMAGE_AESTHETIC from a Season 2 character lock (Anansi with a true spider head and eight eyes, Ntikuma, the pot; 9.7), each slide graded by ChatGPT (I 9.5, II 9.65, III 9.5, IV 9.4, V 9.4, VI 9.3, VII 9.3, VIII 9.4, IX 9.5, X 9.3; average 9.43) with legs and eyes counted by hand at full size; surplus eyes (IV, V, VII, VIII) and one extra leg (VII) removed in code. Header, lines and the official NDCH emblem set in code (art/recall-s2/layout.py), so the type is identical on every slide. Story and lines: art/recall-s2/STORY.md. Slot: Sun Dec 27, 7:00 AM CT, one week after the S1 motion reel; RECALL's carousel-first order, pending the Dec 22 read of S1's carousel against its reel. Instagram: AI label on. First comment within a minute of going live, all three platforms. Upload the files in the listed order. X: scheduled Dec 26 for Sun Dec 27, 7:00 AM CT (four slides: 01 the gathering, 04 the climb, 09 the break, 10 the question; 2 hashtags), seen in X's Scheduled list.
 
 Covers: `assets/artifacts/009_THE_RECALL_S2_slide_01_the_gathering.png`
 
@@ -5841,6 +6015,24 @@ Ten chapters. Read them in order.
 What are you still holding alone? 💪
 ```
 
+### X
+
+**Post text**
+
+```text
+He gathered every answer the world had and climbed the tallest tree to keep them. A child had the one he was missing.
+
+THE RECALL · Season 2
+
+#Stoicism #Humility
+```
+
+**First reply**
+
+```text
+What are you still holding alone? 💪
+```
+
 ### Carousel (in order)
 
 Instagram carousel and Facebook album (4:5):
@@ -5887,9 +6079,9 @@ Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: 
 
 Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT
 
-Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v4.mp4 (64.05 s, 9:16, H.264 CRF 18, -14.5 LUFS, -2.9 dBTP, loop seam 1.66/255). Too big to commit (100 MB): it is in the chat and goes on a GitHub release (tag recall-s2-reel-v4) once one can be created. Cover: still to make in the ChatGPT RECALL cover chat, with the official NDCH emblem. The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v7.mp4 (60.27 s, 9:16, H.264 12 Mbps, 1080p). Too big to commit (93 MB): sent to the owner in chat Dec 31, 2026. NOT scheduled: v6 scored 6.8 with Gemini on Dec 31; v7 answers those notes and waits on Gemini and the owner's approval. Cover: assets/covers/RECALL_S2_cover_vertical.jpg (ChatGPT 9.5, official emblem set in code). The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
 
-Covers: `assets/covers/RECALL_S2_cover_vertical.jpg (to make)`
+Covers: `assets/covers/RECALL_S2_cover_vertical.jpg`
 
 Location tag: `Kakum National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -6213,7 +6405,7 @@ Sculpted gold spiders in a jungle of black obsidian and gold, in motion: Anansi'
 
 Status: draft · Instagram: Thu, Dec 24, 11:00 AM CT
 
-Note: NOT SCHEDULED YET: the Instagram post waits on the owner's approval; the time shown is the planned slot. 15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.
+Note: Live on Instagram Dec 24, 2026: https://www.instagram.com/reel/DhVtoXchHAJ/ . First comment posted Dec 27. Still open: the Sri Pada location tag, added in the Instagram app. Older record: NOT SCHEDULED YET: the Instagram post waits on the owner's approval; the time shown is the planned slot. 15 s second version of THE ASCENT (rule 9: v9 did 142 Instagram views, 8.9x the median). First line on screen from frame one, PRESSURE out, CROWN rebuilt so his face reads (owner, Dec 21), title clears before the loop. Upload files in art/ascent/render/: Make_The_Weight_Part_Of_Your_Strength_NDCH_Ascent_second_version_9x16.mp4 (about 20 Mbps) and The_Ascent_Second_Version_NDCH_10mbps.mp4 (under 20 MB, used by the Instagram scheduler). Instagram only: that is where v9 worked. Caption and first comment are the ones already published with v9. Build: art/ascent/v2cut/recut.py.
 
 Covers: `assets/covers/ASCENT_MOTION_cover_vertical.jpg`
 
@@ -6284,7 +6476,7 @@ Hold your note.
 **Pinned comment**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Instagram
@@ -6304,7 +6496,7 @@ Sound on. The ring is a real fork.
 **First comment (pin it)**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### TikTok
@@ -6320,7 +6512,7 @@ You were never silent. You were waiting to be struck. Sound on, the ring is a re
 **First comment (pin it)**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Facebook
@@ -6346,7 +6538,7 @@ Sound on.
 **First comment**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### X
@@ -6364,7 +6556,7 @@ Sound on. The ring is a real tuning fork.
 **First reply**
 
 ```text
-What did the last strike leave in you? 💪
+What hit you so hard it woke you up? 💪
 ```
 
 ### Alt text
@@ -6375,9 +6567,9 @@ A bronze tuning fork stands on polished black marble inside rings of crimson vel
 
 ## ARTIFACT 015 · GOLD IN THE CRACKS
 
-Status: draft · Instagram: Tue, Jan 5, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
+Status: draft · Instagram: Wed, Jan 6, 7:00 AM CT · Facebook: Tue, Jan 5, 7:00 AM CT · TikTok: Tue, Jan 5, 7:00 AM CT
 
-Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
+Note: Dec 29, 2026: SCHEDULED on all three: Facebook and TikTok (@ndchvision, AI label on, Kinkaku-ji tagged) Tue Jan 5, 7:00 AM CT; Instagram Wed Jan 6, 7:00 AM CT. All seen in the platforms' own lists. Do not schedule again. Update Dec 28, 2026 (owner, trend check): Instagram moved to Wed Jan 6, 7:00 AM CT in the Meta planner (rule 4: Jan 5 also has the 036 SOUNDING reel on Instagram); Facebook stays Tue Jan 5, 7:00 AM. PARTLY SCHEDULED Dec 28, 2026: Instagram (@ndchvision) and Facebook, Tue Jan 5, 7:00 AM CT, five 4:5 slides, Kinkaku-ji tagged, both seen in Meta's scheduled list. TikTok was booked later the same evening. Caption and first comment: Astra 6.3, Dec 28, 2026, comment 9.6. Meta's composer has no AI switch: set the AI label in the Instagram app once live. Add the reel link in the Facebook first comment: https://youtube.com/shorts/0CBy4Sz5v2M. Older record: Still carousel, 10 days after its reel (018). The narrator lines are set in code; slide 01 carries the NDCH mark. Once the YouTube reel is live, add its exact link to the first comment. AI label on.
 
 Covers: `assets/artifacts/002_GOLD_IN_THE_CRACKS_slide_01_the_break_4x5.jpg`
 
@@ -6394,7 +6586,7 @@ Why: The Golden Pavilion in Kyoto was burned to the ground in 1950 and rebuilt i
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6404,7 +6596,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### TikTok
@@ -6420,7 +6612,7 @@ The mask was one piece before it fell. It was never this strong. Watch it move o
 **First comment (pin it)**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Facebook
@@ -6436,7 +6628,7 @@ GOLD IN THE CRACKS
 ```text
 The mask was one piece before it fell. It was never this strong.
 
-Five frames. Read them in order.
+Five frames. One fracture.
 
 Watch it move on YouTube: search NDCH MOTICLIPS 002
 
@@ -6446,7 +6638,7 @@ Watch it move on YouTube: search NDCH MOTICLIPS 002
 **First comment**
 
 ```text
-Which frame are you in right now? 💪
+What did you have to rebuild from scratch? 💪
 ```
 
 ### Carousel (in order)
@@ -6520,7 +6712,7 @@ NDCH MOTICLIPS 003 | PULLED BACK
 **Pinned comment**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Instagram
@@ -6540,7 +6732,7 @@ Sound on. No arrow ever flew without going backward first.
 **First comment (pin it)**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### TikTok
@@ -6556,7 +6748,7 @@ It Only Looked Like Retreat. Sound on. No arrow ever flew without going backward
 **First comment (pin it)**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Facebook
@@ -6580,7 +6772,7 @@ Sound on. No arrow ever flew without going backward first.
 **First comment**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### X
@@ -6600,7 +6792,7 @@ Sound on. No arrow ever flew without going backward first.
 **First reply**
 
 ```text
-What pulled you back before it sent you forward? 💪
+When was walking away your smartest move? 💪
 ```
 
 ### Alt text
@@ -6719,9 +6911,9 @@ An archer on a storm ridge draws a black horn bow; the string rests against his 
 
 ## ARTIFACT 018 · GOLD IN THE CRACKS MOTION
 
-Status: scheduled · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
+Status: posted · YouTube: Sun, Dec 27, 11:00 AM CT · Instagram: Sat, Dec 26, 11:00 AM CT · TikTok: Sat, Dec 26, 11:00 AM CT · Facebook: Sat, Dec 26, 11:00 AM CT · X: Sat, Dec 26, 11:00 AM CT
 
-Note: Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
+Note: Live on every platform as of Dec 27, 2026. First comment posted on Instagram, Facebook and X (Dec 26) and pinned on YouTube (Dec 27). TikTok first comment posted and seen Dec 28, so every platform is done. First comment changed Dec 26 (owner: old line was weak; Astra 6.3 scored the new one 9.6). Posted Dec 26 on Instagram, Facebook and X. Scheduled Dec 23, 2026 (v4, 19.6 s, art/gold-in-the-cracks/): Instagram, Facebook, TikTok (@ndchvision) and X Sat Dec 26, 11:00 AM CT; YouTube Sun Dec 27, 11:00 AM CT, https://youtube.com/shorts/0CBy4Sz5v2M (playlist NDCH MOTICLIPS). YouTube is a day later because REALMS 001 cut3m is booked there on Dec 26. AI label on for YouTube, X and TikTok; Meta's reel composer has no AI switch, so set it in the Instagram app once live, and check the location there too. X had no location field available. TikTok's cover is the owner's Canva version.
 
 Covers: `assets/covers/MOTICLIPS_002_GOLD_IN_THE_CRACKS_cover_vertical.jpg`
 
@@ -6756,7 +6948,7 @@ NDCH MOTICLIPS 002 | GOLD IN THE CRACKS
 **Pinned comment**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Instagram
@@ -6776,7 +6968,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First comment (pin it)**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### TikTok
@@ -6792,7 +6984,7 @@ Where You Broke Is Where the Gold Goes. Sound on. The break is not the part you 
 **First comment (pin it)**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Facebook
@@ -6816,7 +7008,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First comment**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### X
@@ -6836,7 +7028,7 @@ Sound on. The break is not the part you cover. It is the part that holds.
 **First reply**
 
 ```text
-What did you keep that cut you to carry? 💪
+What broke you that you'd never undo? 💪
 ```
 
 ### Alt text
@@ -6847,9 +7039,9 @@ A black war mask shatters on wet stone; weathered hands gather the pieces on lin
 
 ## ARTIFACT 019 · FIRST ONE
 
-Status: draft · YouTube: Fri, Jan 22, 11:00 AM CT · Instagram: Fri, Jan 22, 11:00 AM CT · TikTok: Fri, Jan 22, 11:00 AM CT · Facebook: Fri, Jan 22, 11:00 AM CT · X: Fri, Jan 22, 11:00 AM CT
+Status: draft · YouTube: Fri, Apr 2, 11:00 AM CT · Instagram: Fri, Apr 2, 11:00 AM CT · TikTok: Fri, Apr 2, 11:00 AM CT · Facebook: Fri, Apr 2, 11:00 AM CT · X: Fri, Apr 2, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.2 after round 3, under the 9.0 bar, owner decides (reviews/FIRST_ONE/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: First_One_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.2 after round 3, under the 9.0 bar, owner decides (reviews/FIRST_ONE/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: First_One_NDCH_9x16.mp4
 
 Covers: `assets/covers/FIRST_ONE_cover_vertical.jpg`
 
@@ -6975,9 +7167,9 @@ A domino smaller than a thumb tips on dark wet rock and knocks over one half aga
 
 ## ARTIFACT 020 · CUT TO FIT
 
-Status: draft · YouTube: Fri, Feb 12, 11:00 AM CT · Instagram: Fri, Feb 12, 11:00 AM CT · TikTok: Fri, Feb 12, 11:00 AM CT · Facebook: Fri, Feb 12, 11:00 AM CT · X: Fri, Feb 12, 11:00 AM CT
+Status: draft · YouTube: Fri, Feb 5, 11:00 AM CT · Instagram: Fri, Feb 5, 11:00 AM CT · TikTok: Fri, Feb 5, 11:00 AM CT · Facebook: Fri, Feb 5, 11:00 AM CT · X: Fri, Feb 5, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.0 after round 2, PASS (reviews/CUT_TO_FIT/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Cut_To_Fit_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.0 after round 2, PASS (reviews/CUT_TO_FIT/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Cut_To_Fit_NDCH_9x16.mp4
 
 Covers: `assets/covers/CUT_TO_FIT_cover_vertical.jpg`
 
@@ -7103,9 +7295,9 @@ A grinding wheel throws sparks as it cuts teeth into a brass key. Inside a lock,
 
 ## ARTIFACT 021 · OUT OF STEP
 
-Status: draft · YouTube: Fri, Jan 29, 11:00 AM CT · Instagram: Fri, Jan 29, 11:00 AM CT · TikTok: Fri, Jan 29, 11:00 AM CT · Facebook: Fri, Jan 29, 11:00 AM CT · X: Fri, Jan 29, 11:00 AM CT
+Status: draft · YouTube: Fri, Feb 26, 11:00 AM CT · Instagram: Fri, Feb 26, 11:00 AM CT · TikTok: Fri, Feb 26, 11:00 AM CT · Facebook: Fri, Feb 26, 11:00 AM CT · X: Fri, Feb 26, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/OUT_OF_STEP/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Out_Of_Step_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/OUT_OF_STEP/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Out_Of_Step_NDCH_9x16.mp4
 
 Covers: `assets/covers/OUT_OF_STEP_cover_vertical.jpg`
 
@@ -7231,9 +7423,9 @@ A long row of gold balls hangs on cables over black water inside a tunnel of glo
 
 ## ARTIFACT 022 · KEEL
 
-Status: draft · YouTube: Mon, Feb 8, 7:00 AM CT · Instagram: Mon, Feb 8, 7:00 AM CT · TikTok: Mon, Feb 8, 7:00 AM CT · Facebook: Mon, Feb 8, 7:00 AM CT · X: Mon, Feb 8, 7:00 AM CT
+Status: draft · YouTube: Fri, Feb 12, 11:00 AM CT · Instagram: Fri, Feb 12, 11:00 AM CT · TikTok: Fri, Feb 12, 11:00 AM CT · Facebook: Fri, Feb 12, 11:00 AM CT · X: Fri, Feb 12, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.8 after round 3, under the 9.0 bar, owner decides (reviews/KEEL/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Keel_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.8 after round 3 for the cut before last; the flip was redrawn on the owner's note and not scored again (reviews/KEEL/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Keel_NDCH_9x16.mp4
 
 Covers: `assets/covers/KEEL_cover_vertical.jpg`
 
@@ -7361,7 +7553,7 @@ An engraved gold and black drawing. A tall ship with the NDCH mark on its sail c
 
 Status: draft · YouTube: Fri, Feb 19, 11:00 AM CT · Instagram: Fri, Feb 19, 11:00 AM CT · TikTok: Fri, Feb 19, 11:00 AM CT · Facebook: Fri, Feb 19, 11:00 AM CT · X: Fri, Feb 19, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 2, under the 9.0 bar, owner decides (reviews/BY_MORNING/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: By_Morning_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 2, under the 9.0 bar, owner decides (reviews/BY_MORNING/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: By_Morning_NDCH_9x16.mp4
 
 Covers: `assets/covers/BY_MORNING_cover_vertical.jpg`
 
@@ -7489,7 +7681,7 @@ A gold spider rides out a storm that tears its web off a ruined stone arch. It w
 
 Status: draft · YouTube: Fri, Mar 5, 11:00 AM CT · Instagram: Fri, Mar 5, 11:00 AM CT · TikTok: Fri, Mar 5, 11:00 AM CT · Facebook: Fri, Mar 5, 11:00 AM CT · X: Fri, Mar 5, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/WHERE_IT_LANDED/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Where_It_Landed_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/WHERE_IT_LANDED/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Where_It_Landed_NDCH_9x16.mp4
 
 Covers: `assets/covers/WHERE_IT_LANDED_cover_vertical.jpg`
 
@@ -7615,9 +7807,9 @@ Sand pours through the neck of a giant hourglass in a hall of crimson velvet. Th
 
 ## ARTIFACT 025 · HAUL THE SUN
 
-Status: draft · YouTube: Mon, Jan 25, 7:00 AM CT · Instagram: Mon, Jan 25, 7:00 AM CT · TikTok: Mon, Jan 25, 7:00 AM CT · Facebook: Mon, Jan 25, 7:00 AM CT · X: Mon, Jan 25, 7:00 AM CT
+Status: draft · YouTube: Fri, Jan 29, 11:00 AM CT · Instagram: Fri, Jan 29, 11:00 AM CT · TikTok: Fri, Jan 29, 11:00 AM CT · Facebook: Fri, Jan 29, 11:00 AM CT · X: Fri, Jan 29, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.2 after round 2, PASS (reviews/HAUL_THE_SUN/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Haul_The_Sun_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 9.2 after round 2, PASS (reviews/HAUL_THE_SUN/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Haul_The_Sun_NDCH_9x16.mp4
 
 Covers: `assets/covers/HAUL_THE_SUN_cover_vertical.jpg`
 
@@ -7737,9 +7929,9 @@ An engraved drawing in ink and gold. A huge sun lies buried in a dark valley. An
 
 ## ARTIFACT 026 · HOLD THE CENTER
 
-Status: draft · YouTube: Fri, Feb 26, 11:00 AM CT · Instagram: Fri, Feb 26, 11:00 AM CT · TikTok: Fri, Feb 26, 11:00 AM CT · Facebook: Fri, Feb 26, 11:00 AM CT · X: Fri, Feb 26, 11:00 AM CT
+Status: draft · YouTube: Fri, Mar 12, 11:00 AM CT · Instagram: Fri, Mar 12, 11:00 AM CT · TikTok: Fri, Mar 12, 11:00 AM CT · Facebook: Fri, Mar 12, 11:00 AM CT · X: Fri, Mar 12, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/HOLD_THE_CENTER/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Hold_The_Center_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/HOLD_THE_CENTER/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Hold_The_Center_NDCH_9x16.mp4
 
 Covers: `assets/covers/HOLD_THE_CENTER_cover_vertical.jpg`
 
@@ -7865,9 +8057,9 @@ Five gold rings spin on each other in a storm of flying rock while the NDCH mark
 
 ## ARTIFACT 027 · DEAD ENDS
 
-Status: draft · YouTube: Fri, Feb 5, 11:00 AM CT · Instagram: Fri, Feb 5, 11:00 AM CT · TikTok: Fri, Feb 5, 11:00 AM CT · Facebook: Fri, Feb 5, 11:00 AM CT · X: Fri, Feb 5, 11:00 AM CT
+Status: draft · YouTube: Fri, Mar 26, 11:00 AM CT · Instagram: Fri, Mar 26, 11:00 AM CT · TikTok: Fri, Mar 26, 11:00 AM CT · Facebook: Fri, Mar 26, 11:00 AM CT · X: Fri, Mar 26, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.3 after round 2, under the 9.0 bar, owner decides (reviews/DEAD_ENDS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Dead_Ends_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 30 s Blender film built in code, art/mechanica/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.3 after round 2, under the 9.0 bar, owner decides (reviews/DEAD_ENDS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Dead_Ends_NDCH_9x16.mp4
 
 Covers: `assets/covers/DEAD_ENDS_cover_vertical.jpg`
 
@@ -7993,9 +8185,9 @@ A run through a dark stone maze, hitting wall after wall, past a wall of tally m
 
 ## ARTIFACT 028 · EIGHT PEDALS
 
-Status: draft · YouTube: Mon, Feb 1, 7:00 AM CT · Instagram: Mon, Feb 1, 7:00 AM CT · TikTok: Mon, Feb 1, 7:00 AM CT · Facebook: Mon, Feb 1, 7:00 AM CT · X: Mon, Feb 1, 7:00 AM CT
+Status: draft · YouTube: Fri, Mar 19, 11:00 AM CT · Instagram: Fri, Mar 19, 11:00 AM CT · TikTok: Fri, Mar 19, 11:00 AM CT · Facebook: Fri, Mar 19, 11:00 AM CT · X: Fri, Mar 19, 11:00 AM CT
 
-Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/EIGHT_PEDALS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH ART FILMS. Upload file: Eight_Pedals_NDCH_9x16.mp4
+Note: PLANNED SLOT, not queued in any scheduler: waits for the owner to hear the voice. 28 s film drawn entirely in code (canvas, no 3D package), art/living-line/. Narrated in the house voice (free route, vo/ on branch vo/mechanica). Gemini review: 8.5 after round 3, under the 9.0 bar, owner decides (reviews/EIGHT_PEDALS/rounds.md). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Eight_Pedals_NDCH_9x16.mp4
 
 Covers: `assets/covers/EIGHT_PEDALS_cover_vertical.jpg`
 
@@ -8123,4 +8315,1128 @@ Where have you been folding your legs? 💪
 
 ```text
 An engraved gold and black drawing. Anansi the spider rides a two-pedal bicycle with six legs folded away, and falls. Hanging on his own thread he spins a new machine with webs for wheels and a pedal for every leg, then rides it flat out, leaps, and crosses a rising moon that carries the NDCH mark. Lines: They built it for two legs. So he folded six away. And he fell. Every time. Then he built his own. Eight legs. Eight pedals. Nothing folded. Stop shrinking to fit.
+```
+
+## ARTIFACT 029 · AXIOM SECOND VERSION
+
+Status: posted · YouTube: Tue, Dec 29, 11:00 AM CT · Instagram: Tue, Dec 29, 11:00 AM CT · TikTok: Tue, Dec 29, 11:00 AM CT · Facebook: Tue, Dec 29, 11:00 AM CT · X: Tue, Dec 29, 11:00 AM CT
+
+Note: Dec 29, 2026: velvet R cover ready (assets/covers/re-release/); the owner swaps it on the live posts. SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. All five platforms live, each with its first comment, seen Dec 29, 7:25 PM CT (pinned on YouTube). Instagram AI label and Leaning Tower of Pisa location added on instagram.com after posting. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.
+
+Covers: `assets/covers/023_AXIOM_SECOND_VERSION_vertical.png`
+
+Location tag: `Leaning Tower of Pisa` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Leaning Tower of Pisa` → `Torre di Pisa` → `Pisa, Italy`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The tower leans; a plumb line dropped beside it still hangs true.
+
+### YouTube
+
+**Title**
+
+```text
+When the Whole Room Leans, Straight Looks Wrong ⚖️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. Disagreement does not make it false. The line never moved.
+
+The full film, AXIOM, is on this channel.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What lie did you refuse to go along with? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. The line never moved.
+
+Send this to the one who held it alone.
+
+Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What lie did you refuse to go along with? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+When the whole room leans, standing straight looks wrong. Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What lie did you refuse to go along with? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+AXIOM
+```
+
+**Description**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+Agreement does not determine what is true. The line never moved.
+
+Send this to the one who held it alone.
+
+Full film on YouTube: search NDCH AXIOM.
+
+#NDCH #Stoicism #Conviction
+```
+
+**First comment**
+
+```text
+What lie did you refuse to go along with? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+When the whole room leans, standing straight looks wrong.
+
+The line never moved.
+
+#Stoicism #Conviction
+```
+
+**First reply**
+
+```text
+What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH AXIOM.
+```
+
+### Alt text
+
+```text
+A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.
+```
+
+## ARTIFACT 030 · THE RECALL S7
+
+Status: draft · Instagram: Sun, Mar 7, 7:00 AM CT · Facebook: Sun, Mar 7, 7:00 AM CT · TikTok: Sun, Mar 7, 7:00 AM CT · X: Sun, Mar 7, 7:00 AM CT
+
+Note: X SCHEDULED for Sun Mar 7, 2027, 7:00 AM CT (seen in X's scheduled list Dec 28, 2026; slides 02, 03, 08, 10; Made with AI on). Instagram and Facebook go in on Feb 6 and TikTok on Feb 25, when their windows open. Wording: Astra 6.3, Dec 28, 2026, 9.5 to 9.8 (first comment 8.7, now Astra's line). THE RECALL, Season 7 (THE FEATHERS, rewritten around broken promises, PR #658): ten slides 1080x1350 plus TikTok 1080x1920. Slides renamed from 019_ to 030_ (019 is FIRST ONE).
+
+Covers: `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### Instagram
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Swipe slow.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+THE RECALL · Season 7
+
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Ten chapters. Read them in order.
+
+#NDCH #TheRecallNDCH #Anansi
+```
+
+**First comment**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+THE RECALL · Season 7
+
+#Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+What's one promise you still need to keep? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine.png`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers.png`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree.png`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark.png`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall.png`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie.png`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup.png`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den.png`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride.png`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait.png`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/030_THE_RECALL_S7_slide_01_the_famine_tiktok_916.jpg`
+2. `assets/artifacts/030_THE_RECALL_S7_slide_02_the_feathers_tiktok_916.jpg`
+3. `assets/artifacts/030_THE_RECALL_S7_slide_03_the_tree_tiktok_916.jpg`
+4. `assets/artifacts/030_THE_RECALL_S7_slide_04_the_dark_tiktok_916.jpg`
+5. `assets/artifacts/030_THE_RECALL_S7_slide_05_the_fall_tiktok_916.jpg`
+6. `assets/artifacts/030_THE_RECALL_S7_slide_06_the_lie_tiktok_916.jpg`
+7. `assets/artifacts/030_THE_RECALL_S7_slide_07_the_soup_tiktok_916.jpg`
+8. `assets/artifacts/030_THE_RECALL_S7_slide_08_the_den_tiktok_916.jpg`
+9. `assets/artifacts/030_THE_RECALL_S7_slide_09_the_ride_tiktok_916.jpg`
+10. `assets/artifacts/030_THE_RECALL_S7_slide_10_the_wait_tiktok_916.jpg`
+
+### Sound: Anansesem (The Recall)
+
+From: undefined · undefined
+
+- **TikTok:** Photo mode, no sound (the series sound carries the narrator), as S2.
+- **Instagram:** Optional: YNDCH's original audio from the RECALL S1 reel from the start, else none. Never a library track.
+- **Facebook:** None.
+
+### Alt text
+
+```text
+Slide 1: A famine came. Only the crows had food: figs from one tree in the middle of a wide river.,Slide 2: Anansi swore to share the figs. Each crow lent him a feather.,Slide 3: At the tree, Anansi claimed every fig for himself. The crows ate nothing.,Slide 4: At dark, the crows took back their feathers and flew home. Anansi jumped anyway.,Slide 5: Anansi fell into the river, right among the crocodiles.,Slide 6: To save his life, Anansi swore he was the crocodiles' long-lost relative.,Slide 7: The oldest crocodile made him drink mud soup to prove it. Anansi's pot had a hole in it.,Slide 8: They gave him shelter in their den. He swore to tell them his life story at dawn.,Slide 9: Before dawn, he begged a ride across. He jumped off and ran. Two promises, broken.,Slide 10: Every promise he broke is still waiting at the river. Who is still waiting on a promise you made?
+```
+
+## ARTIFACT 031 · THE RECALL S7 MOTION
+
+Status: draft · YouTube: Sun, Mar 14, 11:00 AM CT · Instagram: Sun, Mar 14, 11:00 AM CT · Facebook: Sun, Mar 14, 11:00 AM CT · TikTok: Sun, Mar 14, 11:00 AM CT · X: Sun, Mar 14, 11:00 AM CT
+
+Note: DRAFT (Dec 31, 2026): waits on the owner (v15 is not scored; v14: Gemini 7.5, Astra 6.3 7.8, bar 9.0; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v15 (72.6 s, 11.9 Mbps, -14.5 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
+
+Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+Why: Ghana's sacred crocodile pond, the river crocodiles of the tale. TikTok: tag Paga, Ghana if the pond is not offered.
+
+### YouTube
+
+**Title**
+
+```text
+He Broke Every Promise He Made 🕸️ #philosophy #motivation
+```
+
+**Description**
+
+```text
+Sound on.
+
+The crows lent him their feathers. The crocodiles gave him shelter. He broke his word to both.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7
+
+#NDCH #Stoicism #Integrity #Anansi #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Sound on.
+
+THE RECALL · Season 7
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Sound on. He broke his word to the crows. Then he broke it to the crocodiles.
+
+#NDCH #TheRecallNDCH #Anansi #Stoicism #Integrity
+```
+
+**First comment (pin it)**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE RECALL · Season 7
+```
+
+**Description**
+
+```text
+Sound on.
+
+He gave the crows his word. He gave the crocodiles his word. He kept neither promise.
+
+Every promise he broke is still waiting at the river.
+
+#NDCH #Anansi #Stoicism
+```
+
+**First comment**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He broke his word to the crows. Then he broke it to the crocodiles.
+
+Every promise he broke is still waiting at the river.
+
+THE RECALL · Season 7 #Stoicism #Integrity
+```
+
+**First reply**
+
+```text
+When did you stop taking someone at their word? 💪
+```
+
+### Alt text
+
+```text
+An animated fable: Anansi the spider borrows the crows' feathers, steals their figs, falls among crocodiles, lies to them, then leaps off a crocodile's back and runs. A crocodile's eye waits at the river.
+```
+
+## ARTIFACT 032 · HUNGER WAITS MOTION
+
+Status: draft · YouTube: Sat, Jan 9, 11:00 AM CT · Instagram: Sat, Jan 9, 11:00 AM CT · TikTok: Sat, Jan 9, 11:00 AM CT · Facebook: Sat, Jan 9, 11:00 AM CT · X: Sat, Jan 9, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact: wolves fail most of their hunts (nps.gov, Yellowstone; no universal number is claimed).
+
+Covers: `assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg`
+
+Location tag: `Voyageurs National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Voyageurs National Park` → `International Falls, Minnesota` → `Rainy Lake`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.
+
+### YouTube
+
+**Title**
+
+```text
+Most Hunts Fail 🐺 #philosophy #motivation
+```
+
+**Description**
+
+```text
+A wolf can lose most of his hunts and still eat.
+
+Sound on. He misses more often than he eats.
+
+NDCH MOTICLIPS 004 | HUNGER WAITS
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What took you several tries to get right? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 004 | HUNGER WAITS 🐺
+
+Most Hunts Fail.
+
+Sound on. He misses more often than he eats.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What took you several tries to get right? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Most Hunts Fail. Sound on. He misses more often than he eats.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What took you several tries to get right? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+Most Hunts Fail
+```
+
+**Description**
+
+```text
+Most Hunts Fail.
+
+Sound on. He misses more often than he eats.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What took you several tries to get right? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+A wolf can lose most of his hunts and still eat.
+
+MOTICLIPS 004 | HUNGER WAITS 🐺
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What took you several tries to get right? 💪
+```
+
+### Alt text
+
+```text
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
+```
+
+## ARTIFACT 033 · HUNGER WAITS
+
+Status: draft · Instagram: Tue, Jan 19, 7:00 AM CT · Facebook: Tue, Jan 19, 7:00 AM CT · TikTok: Tue, Jan 19, 7:00 AM CT · X: Tue, Jan 19, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 6 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg`
+
+Location tag: `Voyageurs National Park` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Voyageurs National Park` → `International Falls, Minnesota` → `Rainy Lake`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.
+
+### Instagram
+
+**Caption**
+
+```text
+He misses most of the time. The few he catches keep him alive.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+He misses most of the time. The few he catches keep him alive. Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+HUNGER WAITS
+```
+
+**Description**
+
+```text
+He misses most of the time. The few he catches keep him alive.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He misses most of the time. The few he catches keep him alive.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 004
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What did you go back to after failing at it? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_most_4x5.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_4x5.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_4x5.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_4x5.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_4x5.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/004_HUNGER_WAITS_slide_01_miss_tiktok_916.jpg`
+2. `assets/artifacts/004_HUNGER_WAITS_slide_02_most_tiktok_916.jpg`
+3. `assets/artifacts/004_HUNGER_WAITS_slide_03_stays_tiktok_916.jpg`
+4. `assets/artifacts/004_HUNGER_WAITS_slide_04_listens_tiktok_916.jpg`
+5. `assets/artifacts/004_HUNGER_WAITS_slide_05_waits_tiktok_916.jpg`
+6. `assets/artifacts/004_HUNGER_WAITS_slide_06_strike_tiktok_916.jpg`
+7. `assets/artifacts/004_HUNGER_WAITS_slide_07_one_tiktok_916.jpg`
+
+### Sound: HUNGER WAITS (the reel's own sound)
+
+From: 032 HUNGER WAITS MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.
+```
+
+## ARTIFACT 034 · NO WAY ACROSS MOTION
+
+Status: draft · YouTube: Sat, Jan 16, 11:00 AM CT · Instagram: Sat, Jan 16, 11:00 AM CT · TikTok: Sat, Jan 16, 11:00 AM CT · Facebook: Sat, Jan 16, 11:00 AM CT · X: Sat, Jan 16, 11:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/covers/MOTICLIPS_005_NO_WAY_ACROSS_cover_vertical.jpg`
+
+Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Q'eswachaka` → `Queshuachaca` → `Puente Q'eswachaka, Cusco`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.
+
+### YouTube
+
+**Title**
+
+```text
+No Way Across 🪵 #philosophy #motivation
+```
+
+**Description**
+
+```text
+A board breaks beneath him. His safety line catches him. Above him, every other board is still in place.
+
+Sound on. Listen to what happens after the board breaks.
+
+NDCH MOTICLIPS 005 | NO WAY ACROSS
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset
+```
+
+**Pinned comment**
+
+```text
+What did you still have after your biggest setback? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+MOTICLIPS 005 | NO WAY ACROSS 🪵
+
+No Way Across.
+
+Sound on. Listen to what happens after the board breaks.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you still have after your biggest setback? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+No Way Across. Sound on. Listen to what happens after the board breaks.
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you still have after your biggest setback? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+No Way Across
+```
+
+**Description**
+
+```text
+No Way Across.
+
+Sound on. Listen to what happens after the board breaks.
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What did you still have after your biggest setback? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+One board broke under him. The rest of the bridge was still there. He replaced what broke.
+
+MOTICLIPS 005 | NO WAY ACROSS 🪵
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What did you still have after your biggest setback? 💪
+```
+
+### Alt text
+
+```text
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
+```
+
+## ARTIFACT 035 · NO WAY ACROSS
+
+Status: draft · Instagram: Tue, Jan 26, 7:00 AM CT · Facebook: Tue, Jan 26, 7:00 AM CT · TikTok: Tue, Jan 26, 7:00 AM CT · X: Tue, Jan 26, 7:00 AM CT
+
+Note: NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (034). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 3, 5 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.
+
+Covers: `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
+
+Location tag: `Q'eswachaka Rope Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Q'eswachaka` → `Queshuachaca` → `Puente Q'eswachaka, Cusco`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The grass rope bridge over the Apurimac gorge in Peru that its communities rebuild by hand each year.
+
+### Instagram
+
+**Caption**
+
+```text
+One board broke. He didn't have to start from the beginning.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What setback made you think you had to start over? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+One board broke. He didn't have to start from the beginning. Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset
+```
+
+**First comment (pin it)**
+
+```text
+What setback made you think you had to start over? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+NO WAY ACROSS
+```
+
+**Description**
+
+```text
+One board broke. He didn't have to start from the beginning.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#NDCH #Stoicism #Discipline
+```
+
+**First comment**
+
+```text
+What setback made you think you had to start over? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+One board broke. He didn't have to start from the beginning.
+
+Watch it move on YouTube: search NDCH MOTICLIPS 005
+
+#Stoicism #Discipline
+```
+
+**First reply**
+
+```text
+What setback made you think you had to start over? 💪
+```
+
+### Carousel (in order)
+
+Instagram carousel and Facebook album (4:5):
+
+1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_4x5.jpg`
+2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_4x5.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_4x5.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_4x5.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_4x5.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_4x5.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_4x5.jpg`
+
+TikTok photo mode (9:16, same order):
+
+1. `assets/artifacts/005_NO_WAY_ACROSS_slide_01_reach_tiktok_916.jpg`
+2. `assets/artifacts/005_NO_WAY_ACROSS_slide_02_plank_tiktok_916.jpg`
+3. `assets/artifacts/005_NO_WAY_ACROSS_slide_03_snap_tiktok_916.jpg`
+4. `assets/artifacts/005_NO_WAY_ACROSS_slide_04_bridge_tiktok_916.jpg`
+5. `assets/artifacts/005_NO_WAY_ACROSS_slide_05_climb_tiktok_916.jpg`
+6. `assets/artifacts/005_NO_WAY_ACROSS_slide_06_nail_tiktok_916.jpg`
+7. `assets/artifacts/005_NO_WAY_ACROSS_slide_07_step_tiktok_916.jpg`
+
+### Sound: NO WAY ACROSS (the reel's own sound)
+
+From: 034 NO WAY ACROSS MOTION · The house narrator reads the slides' lines in the same order.
+
+- **TikTok:** Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.
+- **Instagram:** Optional: the reel's original audio if the picker offers it, otherwise none.
+- **Facebook:** None: Facebook albums carry no sound.
+
+### Alt text
+
+```text
+A man in a wool cap lays boards on two ropes over a misty gorge. Wind and rain hit; a board snaps under his boot; he drops and hangs from his safety line while the rest of the bridge stands above him; he hauls himself back up through the gap; he hammers down a new board; he steps onto rock with the whole bridge behind him. Lines: No way across. So you make one. One board breaks. The bridge doesn't. You didn't have to start over.
+```
+
+## ARTIFACT 036 · THE MAN WHO STOLE HIMSELF
+
+Status: draft
+
+Note: NOT SCHEDULED: waits on the owner's yes and on @truecrimesbyamma's answer. Credit her only once she agrees; if she says no, drop the 'With' line and use art/collab-planter/cover_vertical_solo.jpg. AI label on where the platform offers it. Wording: Astra 6.3, Dec 30 2026. Facts: art/collab-planter/SOURCES.md.
+
+Covers: `art/collab-planter/cover_vertical.jpg`
+
+Location tag: `Fort Sumter` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Fort Sumter` → `Fort Sumter National Monument` → `Charleston Harbor`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: The last fort Smalls had to pass before dawn on May 13, 1862.
+
+### YouTube
+
+**Title**
+
+```text
+The Man Who Stole Himself | Robert Smalls, 1862
+```
+
+**Description**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #RobertSmalls #BlackHistory #TrueCrime #History #CivilWar
+```
+
+**Pinned comment**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #TrueCrime #RobertSmalls #History
+```
+
+**First comment (pin it)**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #TrueCrime #RobertSmalls #History
+```
+
+**First comment (pin it)**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+The Man Who Stole Himself
+```
+
+**Description**
+
+```text
+Robert Smalls stole a Confederate ship and steered it past five forts. By law, he stole himself too.
+
+With @truecrimesbyamma
+
+#NDCH #BlackHistory #RobertSmalls
+```
+
+**First comment**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+Robert Smalls puts on the captain's hat and steers a stolen Confederate ship past five forts. Under the laws of slavery, he stole himself too.
+
+#RobertSmalls #BlackHistory
+```
+
+**First reply**
+
+```text
+Which part of Robert Smalls' story stayed with you? 💪
+```
+
+### Alt text
+
+```text
+Robert Smalls, a young Black pilot in 1862, hidden under the captain's straw hat at a ship's wheel by moonlight. Coins, a tagged wage and a price for his family. He puts on the hat, picks up the families at a dark wharf, and folds his arms as the ship passes Fort Sumter's guns. The fort signals back. At sunrise they raise a white bedsheet to a Union ship. Years later the hat hangs in the sunlit hall of the house he bought.
+```
+
+## ARTIFACT 037 · THE MARGIN
+
+Status: draft · YouTube: Fri, Jan 22, 11:00 AM CT · Instagram: Fri, Jan 22, 11:00 AM CT · TikTok: Fri, Jan 22, 11:00 AM CT · Facebook: Fri, Jan 22, 11:00 AM CT · X: Fri, Jan 22, 11:00 AM CT
+
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Astra 6.3, 2026-12-28: title 9.6, post 9.7, question 9.1, alt text source line 9.0 then its smoother version used. The shorter X and TikTok line uses the same words. Gemini Neon, 2026-12-28 and 29, overall 7.5 on Dec 30, beside the earlier cut at 6.5, both orders (house target 9). Owner approved it Dec 30, 2026 (his words: yes I actually like it). LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Margin_NDCH_9x16.mp4
+
+Covers: `assets/covers/THE_MARGIN_cover_vertical.jpg`
+
+Location tag: `Plantin-Moretus Museum` (Instagram, TikTok, Facebook, YouTube (Video location))
+
+If it isn't listed, search: `Museum Plantin-Moretus` → `Antwerp, Belgium`. If none of these show, leave it blank; never tag a look-alike.
+
+Why: A printing house in Antwerp that still has its presses. Old binders lined their books with whatever had been cut away.
+
+### YouTube
+
+**Title**
+
+```text
+They Cut Him Off the Page 🕷️ #art #motivation
+```
+
+**Description**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**Pinned comment**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Instagram
+
+**Caption**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### TikTok
+
+**Caption**
+
+```text
+They cut him off the edge of the page. He kept the pieces.
+
+#NDCH #Resilience #Discipline #VisualPhilosophy #Motivation
+```
+
+**First comment (pin it)**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Facebook
+
+**Title**
+
+```text
+THE MARGIN
+```
+
+**Description**
+
+```text
+They cut him off the edge of the page.
+
+He kept the pieces.
+
+#NDCH #Resilience #VisualPhilosophy
+```
+
+**First comment**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+They cut him off the edge of the page. He kept the pieces. #NDCH #Resilience #VisualPhilosophy
+```
+
+**First reply**
+
+```text
+What did you make from something thrown away? 💪
+```
+
+### Alt text
+
+```text
+Black ink on cream paper. A knife cuts a gold spider from the printed page's edge. The spider keeps the fallen strips and sews them into a book's spine. The book opens. He stands in the fold. He walks to the edge. The knife returns. An original vignette.
 ```

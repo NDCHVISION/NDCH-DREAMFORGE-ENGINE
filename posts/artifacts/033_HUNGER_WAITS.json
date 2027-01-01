@@ -1,0 +1,75 @@
+{
+  "posting": "033",
+  "title": "HUNGER WAITS",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "instagram": "2027-01-19T07:00:00-06:00",
+    "facebook": "2027-01-19T07:00:00-06:00",
+    "tiktok": "2027-01-19T07:00:00-06:00",
+    "x": "2027-01-19T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg"
+  },
+  "carousel": {
+    "slides": [
+      "assets/artifacts/004_HUNGER_WAITS_slide_01_miss_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_02_most_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_03_stays_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_04_listens_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_05_waits_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_06_strike_4x5.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_07_one_4x5.jpg"
+    ],
+    "tiktok": [
+      "assets/artifacts/004_HUNGER_WAITS_slide_01_miss_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_02_most_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_03_stays_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_04_listens_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_05_waits_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_06_strike_tiktok_916.jpg",
+      "assets/artifacts/004_HUNGER_WAITS_slide_07_one_tiktok_916.jpg"
+    ]
+  },
+  "sound": {
+    "title": "HUNGER WAITS (the reel's own sound)",
+    "from_post": "032 HUNGER WAITS MOTION",
+    "why": "The house narrator reads the slides' lines in the same order.",
+    "how": {
+      "tiktok": "Photo mode, using the reel's original sound from @ndchvision, start at 0:00. If the reel isn't live yet, hold this post.",
+      "instagram": "Optional: the reel's original audio if the picker offers it, otherwise none.",
+      "facebook": "None: Facebook albums carry no sound."
+    }
+  },
+  "note": "NOT SCHEDULED: waits on the owner. Still carousel, 10 days after its reel (032). Lines set in code (art/hunger-waits/reel/carousel_slides.py); slide 01 carries the NDCH mark. X takes four images: use slides 1, 2, 6 and 7. Once the YouTube reel is live, add its exact link to the first comment. AI label on. Wording: Astra 6.3, Dec 28 2026.",
+  "alt_text": "A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.",
+  "location": {
+    "name": "Voyageurs National Park",
+    "why": "The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.",
+    "search": [
+      "Voyageurs National Park",
+      "International Falls, Minnesota",
+      "Rainy Lake"
+    ]
+  },
+  "platforms": {
+    "instagram": {
+      "caption": "He misses most of the time. The few he catches keep him alive.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "facebook": {
+      "title": "HUNGER WAITS",
+      "description": "He misses most of the time. The few he catches keep him alive.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "tiktok": {
+      "caption": "He misses most of the time. The few he catches keep him alive. Watch it move on YouTube: search NDCH MOTICLIPS 004\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Mindset",
+      "first_comment": "What did you go back to after failing at it? 💪"
+    },
+    "x": {
+      "text": "He misses most of the time. The few he catches keep him alive.\n\nWatch it move on YouTube: search NDCH MOTICLIPS 004\n\n#Stoicism #Discipline",
+      "first_reply": "What did you go back to after failing at it? 💪"
+    }
+  }
+}

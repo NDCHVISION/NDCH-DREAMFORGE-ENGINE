@@ -52,8 +52,8 @@ const canonical = (v: unknown): unknown => Array.isArray(v) ? v.map(canonical)
 
 /** Fingerprint of what the reviewer judges, so a pass belongs to one version of the plan. Key order and render settings don't count. */
 export function planSha256(seed: PlanSeed): string {
-  const { concept, theme, character, story_shape, segments, section_boundaries, clip_transitions, directing, viewer } = seed;
-  return createHash('sha256').update(JSON.stringify(canonical({ concept, theme, character, story_shape, segments, section_boundaries, clip_transitions, directing, viewer }))).digest('hex');
+  const { concept, theme, character, story_shape, segments, section_boundaries, clip_transitions, directing, viewer, obstacle, turn_moment, viewer_knows_first } = seed;
+  return createHash('sha256').update(JSON.stringify(canonical({ concept, theme, character, story_shape, segments, section_boundaries, clip_transitions, directing, viewer, obstacle, turn_moment, viewer_knows_first }))).digest('hex');
 }
 
 const VIEWER_ASK = {

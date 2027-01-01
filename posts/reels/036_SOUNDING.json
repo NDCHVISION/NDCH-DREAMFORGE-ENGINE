@@ -3,16 +3,16 @@
   "title": "SOUNDING",
   "engine_id": "NDCH_042_SOUNDING",
   "emoji": "🦇",
-  "status": "draft",
+  "status": "scheduled",
   "schedule": {
     "youtube": "2027-01-05T11:00:00-06:00",
     "instagram": "2027-01-05T13:00:00-06:00",
     "tiktok": "2027-01-05T15:30:00-06:00",
     "linkedin": "2027-01-26T08:00:00-06:00",
     "facebook": "2027-02-04T11:00:00-06:00",
-    "x": "2027-01-05T13:00:00-06:00"
+    "x": "2027-01-05T15:00:00-06:00"
   },
-  "note": "SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.",
+  "note": "SCHEDULED Dec 24, 2026 with cut 6 (31.4 s), all queued and seen in each platform's confirmation or list: YouTube https://youtube.com/shorts/Ru9nOR5PuOc (11:00 AM CT), Instagram 1:00 PM (Son Doong cave), X 3:00 PM (RESONANCE holds 11:00), TikTok @ndchvision 3:30 PM (Son Doong Cave). LinkedIn is queued for Tue Jan 26, 8:00 AM CT (seen in the page's scheduled list Dec 29). Facebook is NOT queued yet. Older record: SLOTS HELD (owner, 2026-12-22: the reels go out in number order). Full 30 s cut built 2026-12-23 (reels/express/recuts/036_SOUNDING/full_cut/): voice, score, captions; release gate and loop check pass. Cut 6 (31.4 s) is the current file. Gemini reviewed cuts 3 to 5 (7.2, 7.2, 7.4) and cut 6 answers its last notes. Owner approved the cut on 2026-12-23. Cover done (sounding lead, ChatGPT 9.44, official mark cast in). Upload the file as 036_SOUNDING_ndch_reel.mp4. Optional: symbol carousel 1:1. If it is not finished by Jan 4, 036 and 037 both move back; 037 does not go ahead of it. Parked as 036 (engine 042): 034 is ANECHOIC.",
   "alt_text": "A boot strikes shallow water in the dark and a ring of gold light runs out from it. Seen from above, a woman with close-cropped hair and a dark field jacket walks across a black cave floor; each footstep sends a ring of gold light over the cracked stone. Close on her face and then her eyes, a warm light rises and dies. She stands small in a vast dark cavern, then her boot strikes shallow water and gold light races over columns, stalactites and the vault. She walks through shallow water between rock walls, rings spreading from her boots. From above again, glowing bootprints mark the path behind her. One more step, and the camera rises as the whole cavern lights gold, and she walks toward a bright opening until the light takes the frame. It ends on the title SOUNDING.",
   "cover": {
     "vertical": "assets/covers/036_SOUNDING_vertical.png"
@@ -31,20 +31,20 @@
     "youtube": {
       "title": "036 | SOUNDING 🦇 #philosophy #motivation",
       "description": "Clarity doesn't come first. Movement does.\n\nYou've been standing in the dark, waiting for a light to come on. It doesn't come that way.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\nSOUNDING · 036 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Courage #Action #Philosophy",
-      "pinned_comment": "What are you still waiting to be sure about before you move?"
+      "pinned_comment": "What are you still too scared to start?"
     },
     "instagram": {
       "caption": "036 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\nSend this to the one still waiting to be sure. 💪\n\nSOUNDING · 036 · NDCH Dreamforge\n\n#NDCH #Stoicism #Courage #Action #Philosophy",
-      "first_comment": "What are you still waiting to be sure about before you move?"
+      "first_comment": "What are you still too scared to start?"
     },
     "tiktok": {
       "caption": "036| SOUNDING\n\nThe map draws itself behind the one who moves.\n\n#NDCH #Stoicism #Courage #Action #Philosophy",
-      "first_comment": "What are you still waiting to be sure about before you move?"
+      "first_comment": "What are you still too scared to start?"
     },
     "facebook": {
       "title": "SOUNDING · NDCH 036",
       "description": "Clarity doesn't come first. Movement does.\n\nSome people cross caves with no light at all. They make a sound, and the walls answer.\n\nThe map draws itself behind the one who moves.\n\n#NDCH #Courage #Action",
-      "first_comment": "What are you still waiting to be sure about before you move?"
+      "first_comment": "What are you still too scared to start?"
     },
     "linkedin": {
       "title": "036 | SOUNDING",
@@ -52,7 +52,7 @@
     },
     "x": {
       "text": "036 | SOUNDING\n\nClarity doesn't come first. Movement does.\n\nThe map draws itself behind the one who moves.\n\n#Stoicism #Courage",
-      "first_reply": "What are you still waiting to be sure about before you move?"
+      "first_reply": "What are you still too scared to start?"
     }
   }
 }

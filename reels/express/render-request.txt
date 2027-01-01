@@ -4,4 +4,4 @@ auto
 
 1
 
-render note: 037 MAYBE render 20 (2026-12-23): free pickups from Gemini r19: whip ramp over the horse melting into the gate (0:01.2 to 0:02.5), hard cut instead of the 0:23 dissolve, slow push-in on the seated pair from 0:37; voice_only=1, no Runway
+render note: 037 MAYBE render 23 (2026-12-25): render 22 plus a fix for a 0.33 s flash of the seated pair at 28.6 s (shot 4 piece now starts after the source cut); voice_only=1, no Runway

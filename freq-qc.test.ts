@@ -1,6 +1,12 @@
+import { execFileSync, spawnSync } from 'node:child_process';
+import { join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { captionWords, checkSafeZone, diffWords, words } from './lib/freq-qc.ts';
+import { resolveBinaural } from './lib/binaural.ts';
+import type { detectKey } from './lib/audio/key.ts';
+import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones } from './lib/freq-qc.ts';
 
 const ass = `[V4+ Styles]
 Style: Aff,NDCH Freq Serif,112,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
@@ -25,4 +31,39 @@ test('captions: diff names missing and extra words', () => {
 test('safe zone: cues at y 1440 pass; a two-line cue at y 1620 is flagged', () => {
   assert.equal(checkSafeZone(ass, 'x')[0].level, 'ok');
   assert.equal(checkSafeZone(ass.replace('540,1440)}I love the', '540,1620)}I love the'), 'x')[0].level, 'warn');
+});
+
+test('the mix report gives the base every cut is held to: the locked note, or the protocol base the mixer kept', () => {
+  assert.equal(mixBaseHz({ key: { locked_to: 'D4 (293.665 Hz)', protocol_base_hz: 300 } }), 293.665);
+  assert.equal(mixBaseHz({ key: { protocol_base_hz: 360, kept_protocol_base_reason: 'key unclear (G minor vs D# major)' } }), 360);
+  assert.equal(mixBaseHz({ key: { protocol_base_hz: 360 } }), undefined);
+  assert.equal(mixBaseHz({}), undefined);
+});
+
+test('a cut is held to the base of its mix even when it sounds clearly in another key; the full version checks its own key', () => {
+  const spec = resolveBinaural({ protocol: 'NeuroBlade' } as Parameters<typeof resolveBinaural>[0]);
+  const aSharp = { tonic: 10, mode: 'major', name: 'A# major', score: 0.9, runner_up: 'D# major', margin: 0.5 } as ReturnType<typeof detectKey>;
+  const unclear = { ...aSharp, margin: 0 };
+  assert.equal(expectedTones(spec, 'short', 360, () => aSharp).spec.left_hz, 360);
+  assert.equal(expectedTones(spec, 'short', 360, () => aSharp).spec.right_hz, 376);
+  assert.notEqual(expectedTones(spec, 'short', undefined, () => aSharp).spec.left_hz, 360);
+  assert.notEqual(expectedTones(spec, 'full', 360, () => aSharp).spec.left_hz, 360);
+  assert.equal(expectedTones(spec, 'full', 293.665, () => unclear).spec.left_hz, 293.665);
+  assert.equal(expectedTones(spec, 'full', undefined, () => unclear).how, 'protocol base');
+});
+
+const hasFfmpeg = spawnSync('ffmpeg', ['-version']).status === 0;
+test('a cut is judged on the base it was mixed at: the right tones pass, tones mixed at another base still fail', { skip: hasFfmpeg ? false : 'needs ffmpeg' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'freq-cut-'));
+  try {
+    const file = join(dir, 'cut.mp4');
+    // An A# major chord in both ears under a 360 / 376 Hz pair: on its own the clip reads as A# major, not the mix's base.
+    const chord = [116.541, 233.082, 293.665, 349.228, 466.164].map((f) => `0.05*sin(2*PI*${f}*t)`).join('+');
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=black:s=108x192:r=24:d=24', '-f', 'lavfi',
+      '-i', `aevalsrc='${chord}+0.04*sin(2*PI*360*t)|${chord}+0.04*sin(2*PI*376*t)':s=48000:d=24`, '-shortest', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '320k', file]);
+    const post = { binaural: { protocol: 'NeuroBlade' } } as unknown as Parameters<typeof checkVideo>[2];
+    const tones = (base?: number) => checkVideo(file, 'short', post, base).find((x) => x.name === 'binaural tones')?.level;
+    assert.equal(tones(360), 'ok');
+    assert.equal(tones(349.228), 'fail');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

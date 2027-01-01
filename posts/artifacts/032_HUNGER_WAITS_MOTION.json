@@ -1,0 +1,51 @@
+{
+  "posting": "032",
+  "title": "HUNGER WAITS MOTION",
+  "series": "artifact",
+  "status": "draft",
+  "schedule": {
+    "youtube": "2027-01-09T11:00:00-06:00",
+    "instagram": "2027-01-09T11:00:00-06:00",
+    "tiktok": "2027-01-09T11:00:00-06:00",
+    "facebook": "2027-01-09T11:00:00-06:00",
+    "x": "2027-01-09T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg"
+  },
+  "note": "NOT SCHEDULED: waits on the owner. YouTube playlist NDCH MOTICLIPS. AI label on where the platform offers it. Wording: Astra 6.3, Dec 28 2026. Fact: wolves fail most of their hunts (nps.gov, Yellowstone; no universal number is claimed).",
+  "alt_text": "A wolf snaps at a white hare that gets away by inches; an empty torn drift with tracks; the wolf lies back down under a pine; it is buried again with only its nose showing; one ear and one amber eye under the snow; it crouches; it leaps straight at the camera and the picture goes black; at first light it stands fed, ravens waiting around it. Lines: This one misses. Most do. He doesn't leave. He watches. He listens. Hunger knows how to wait. He only needs one.",
+  "location": {
+    "name": "Voyageurs National Park",
+    "why": "The Minnesota park where researchers recorded wolves lying in wait for hours to ambush beavers, and missing far more often than not.",
+    "search": [
+      "Voyageurs National Park",
+      "International Falls, Minnesota",
+      "Rainy Lake"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "Most Hunts Fail 🐺 #philosophy #motivation",
+      "description": "A wolf can lose most of his hunts and still eat.\n\nSound on. He misses more often than he eats.\n\nNDCH MOTICLIPS 004 | HUNGER WAITS\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation #Mindset",
+      "pinned_comment": "What took you several tries to get right? 💪"
+    },
+    "instagram": {
+      "caption": "MOTICLIPS 004 | HUNGER WAITS 🐺\n\nMost Hunts Fail.\n\nSound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What took you several tries to get right? 💪"
+    },
+    "tiktok": {
+      "caption": "Most Hunts Fail. Sound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline #VisualPhilosophy #Motivation",
+      "first_comment": "What took you several tries to get right? 💪"
+    },
+    "facebook": {
+      "title": "Most Hunts Fail",
+      "description": "Most Hunts Fail.\n\nSound on. He misses more often than he eats.\n\n#NDCH #Stoicism #Discipline",
+      "first_comment": "What took you several tries to get right? 💪"
+    },
+    "x": {
+      "text": "A wolf can lose most of his hunts and still eat.\n\nMOTICLIPS 004 | HUNGER WAITS 🐺\n\n#Stoicism #Discipline",
+      "first_reply": "What took you several tries to get right? 💪"
+    }
+  }
+}

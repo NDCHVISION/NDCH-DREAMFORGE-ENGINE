@@ -23,6 +23,8 @@ export interface Review {
   findings: Finding[];
   strengths: string[];
   previous: Followup[];
+  /** What would bring the score to 9, most important first (DIRECTION.md rule 44). Empty when it is already there, or was not answered. */
+  toNine: string[];
 }
 export interface Usage { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number }
 export interface TechCheck { name: string; ok: boolean; detail: string }
@@ -49,7 +51,7 @@ const RUBRIC: { area: Area; kinds: Kind[] | 'all'; text: string }[] = [
   { area: 'captions', kinds: 'all', text: 'On-screen text is readable on a phone at a glance: strong contrast against what is behind it, a consistent size, clear of the top bar and the bottom caption/button zone, on screen long enough to read, and timed to the words. Flag spelling errors, cut-off words, and any em dash in on-screen text.' },
   { area: 'framing', kinds: 'all', text: 'Nothing that carries the piece leaves the frame by accident: heads, hands doing the action, the key object. Flag awkward crops and subjects drifting out of shot.' },
   { area: 'presence', kinds: 'all', text: 'NDCH is grounded, strong and masculine. Figures move with purpose (walking, running, training, working). Flag any dancing, swaying, soft or posed movement, and any figure that just stands still while the piece needs energy.' },
-  { area: 'artifacts', kinds: 'all', text: 'Generation and render artifacts: morphing faces or hands, extra or melting fingers, objects that change shape between frames, limbs clipping through bodies or walls, pose pops, flicker, banding, compression blocks, frozen frames, black frames.' },
+  { area: 'artifacts', kinds: 'all', text: 'Generation and render artifacts: morphing faces or hands, extra or melting fingers, a wrong number of ears, eyes, legs or tails on an animal (count them again after every head turn), objects that change shape between frames, limbs clipping through bodies or walls, pose pops, flicker, banding, compression blocks, frozen frames, black frames.' },
   { area: 'audio', kinds: 'all', text: 'Audio: clipping or distortion, dead air, music that drowns the voice or lyrics, flat dynamics where a peak should hit, sound hits that miss the cut they belong to, an abrupt cut-off at the end.' },
   { area: 'ending', kinds: 'all', text: 'It ends shortly after the last spoken or sung line, with no long hold. Where there is an end title (number, TITLE, closing line), it is clearly readable and fades cleanly at the very end.' },
   { area: 'loop', kinds: ['reel', 'short'], text: 'The last frame flows into the first so the loop restarts cleanly, with no visible jump in picture or sound.' },
@@ -88,6 +90,7 @@ Rules for your notes:
 - Do not suggest dancing, cheerful or bright tone, emoji, posting-schedule promises, or em dashes; they break the brand. Do not ask for a different concept: judge the execution of this one.
 - Do not invent problems to fill a list. If a part works, say so in strengths. If you cannot judge something (for example a frame too fast to see), say so in the summary instead of guessing.
 - Score 0-10 against what top creators in this niche post today. 9+ means it would hold its own next to them as is. Be strict; a generous score costs the brand.
+- WHAT MAKES IT A 9: if the score is below 9, fill "to_nine" with the shortest list of changes that would bring it to 9, most important first. For each, give the timestamp, exactly what to change, the points it adds, and whether it can be done in code with this footage or needs a new shot. If a 9 is out of reach with this footage, say so and name the one new shot that gets it there. At 9 or above, leave it empty.
 
 Return JSON only, in the schema given.`;
 }
@@ -114,8 +117,9 @@ export const RESPONSE_SCHEMA = {
     },
     strengths: { type: 'ARRAY', items: { type: 'STRING' } },
     previous: { type: 'ARRAY', items: { type: 'OBJECT', properties: { issue: { type: 'STRING' }, resolved: { type: 'BOOLEAN' }, note: { type: 'STRING' } }, required: ['issue', 'resolved', 'note'] } },
+    to_nine: { type: 'ARRAY', items: { type: 'STRING' } },
   },
-  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous'],
+  required: ['score', 'summary', 'hook', 'findings', 'strengths', 'previous', 'to_nine'],
 } as const;
 
 const SEV: Severity[] = ['blocker', 'major', 'minor'];
@@ -148,6 +152,7 @@ export function parseReview(raw: string): Review {
     previous: Array.isArray(j.previous)
       ? (j.previous as Record<string, unknown>[]).map((p) => ({ issue: str(p.issue), resolved: p.resolved === true, note: str(p.note) })).filter((p) => p.issue)
       : [],
+    toNine: Array.isArray(j.to_nine) ? (j.to_nine as unknown[]).map(str).filter(Boolean) : [],
   };
 }
 
@@ -194,6 +199,7 @@ export function renderMarkdown(o: { title: string; file: string; sha256: string;
     '## Findings',
     ...(r.findings.length ? r.findings.map((f) => `- **${f.severity}** \`${f.start}–${f.end}\` ${f.area}: ${f.issue}\n  - Fix: ${f.fix}`) : ['- none']),
   ];
+  if (r.score < 9) lines.push('', '## What makes it a 9', ...(r.toNine.length ? r.toNine.map((s, i) => `${i + 1}. ${s}`) : ['- **Not answered.** Ask again before fixing anything (DIRECTION.md rule 44).']));
   if (r.previous.length) lines.push('', '## Previous round', ...r.previous.map((p) => `- ${p.resolved ? '✓ fixed' : '✗ still there'}: ${p.issue}${p.note ? ` (${p.note})` : ''}`));
   if (r.strengths.length) lines.push('', '## Working', ...r.strengths.map((s) => `- ${s}`));
   lines.push('', '## Triage (fill in before the next round)', '', '| Finding | Fixed / rejected | Why |', '|---|---|---|', ...r.findings.map((f) => `| ${f.start} ${f.area} | | |`));

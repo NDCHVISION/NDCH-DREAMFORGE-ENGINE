@@ -1,0 +1,139 @@
+{
+  "slug": "REALMS_001_ABUNDANCE_BLENDER",
+  "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
+  "phase": "clips",
+  "updated": "2026-12-31T06:40:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Owner asked for it Dec 27: \"we should redo abundance as it would be phenomenal as well\"",
+      "proof": "chat, Dec 27, 9:02 PM CT"
+    },
+    {
+      "fact": "Gemini plan review (rule 42): round 1 6.5, round 2 8, round 3 8.8 (greenlight with trims); round 3 notes applied",
+      "proof": "reviews/REALMS_001_BLENDER/plan-concept-round-1.md to -3.md; realms/tracks/001_ABUNDANCE/mv/blender/PLAN.md"
+    },
+    {
+      "fact": "Cloud workspace has Blender 5.3.1 (pip bpy) and MPFB 2.0.18 with the mixamo rig; a keeper body (human.blend) builds; the 14 keeper_*.glb moves were staged from the PC",
+      "proof": "session of Dec 27"
+    },
+    {
+      "fact": "Owner said go on the build: \"Yes, go ahead.\"",
+      "proof": "chat, Dec 28, 1:39 AM CT"
+    },
+    {
+      "fact": "World, keeper and five look stills built. Lantern handle sits 0.0 m from his fist in the four frames where he holds it",
+      "proof": "realms/tracks/001_ABUNDANCE/mv/blender/ (chk.py) and look/"
+    },
+    {
+      "fact": "Gemini look rounds: 6.8, 5.8, 6.5. The 9 bar was not met; the round 3 blockers were worked on afterwards and not re-scored",
+      "proof": "reviews/REALMS_001_BLENDER/look-rounds-1-to-3.md"
+    },
+    {
+      "fact": "Owner approved the look and the door shot, and set the bar: better than 002, highest fidelity and detail",
+      "proof": "chat, Dec 28, 7:32 PM CT"
+    },
+    {
+      "fact": "Door shot (3:35.6 to 3:44.0) animated: planted boots slide 0.0 mm, soles within 0.1 mm of the stone, palm on the door plate 0.0 mm until it lets go, doors never closer than 47 cm to him, 0 coat and boot contacts in 101 frames checked",
+      "proof": "door.py man, Dec 28"
+    },
+    {
+      "fact": "Open the door shot rendered: 202 frames, all rendered, 1080x1920, 24 fps, H.264 about 43 Mbps, -14.0 LUFS, peak -2.5 dBFS; no frozen frames, odd/even shimmer 1.005, largest brightness step 5.4 of 255",
+      "proof": "finish.py on the finished file, Dec 29; frames in blender/look/"
+    },
+    {
+      "fact": "Lantern clear of coat, trousers and boots on all 202 frames (closest 0.7 cm). The first file sent had it brushing the coat at frames 78 to 81; frames 66 to 96 re-rendered",
+      "proof": "gap.py, Dec 29"
+    },
+    {
+      "fact": "Standing balance fixed: hips stay between the boots. Before, the idle clip carried them past the right boot and a dark patch showed on the coat from about frame 180; frames 148 to 201 re-rendered, last frame viewed at full size",
+      "proof": "balance.py and frames, Dec 29"
+    },
+    {
+      "fact": "Final file remade after both fixes: 1080x1920, 202 frames, about 43 Mbps, -14.0 LUFS, peak -2.4 dBFS, no frozen frames",
+      "proof": "finish.py, Dec 29, 4:35 PM CT"
+    },
+    {
+      "fact": "Owner said go on this order: the keeper's walk, hands and coat reach a 9 before more shots are rendered",
+      "proof": "chat, Dec 29, 11:32 PM CT"
+    },
+    {
+      "fact": "Owner said go and asked for a small pond: \"add a small pond in your remake but that being said go\"",
+      "proof": "chat, Dec 30, 12:21 AM CT"
+    },
+    {
+      "fact": "Movement test rendered: walk 132, stair 120, rope 156 frames, 1080x1920, 24 fps, H.264 27 Mbps, none frozen. Boots slide 0.1 mm or less; hands within 1.2 mm of the grip; lantern clear of the coat by 4.2 cm or more on the stair and 7 cm on the walk; nothing but standing boots touches the stair",
+      "proof": "move.py, gap.py, through.py, mfin.py, Dec 30; look/REALMS_001_II_ABUNDANCE_movement_test_frames.jpg"
+    },
+    {
+      "fact": "Pond built by the west track, two look stills (rain, dusk)",
+      "proof": "pond.py, pondlook.py; look/REALMS_001_II_ABUNDANCE_pond_look_stills.jpg"
+    },
+    {
+      "fact": "Gemini movement review round 1: 2.8 (walk 4.5, stair 2.5, rope 2.5, hands 2.0, coat 2.5). Not a 9; no further shots",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-1.md"
+    },
+    {
+      "fact": "Movement round 2 rebuilt on captured moves: boots 0.04 mm slide or less, hands on the rope 0 mm off while gripping, rope through him 0 of the sampled frames, lantern to coat 6.4 cm or more, stair boots brush a step by 9 mm or less at lift-off",
+      "proof": "realms/tracks/001_ABUNDANCE/mv/blender/README.md; plain-light preview (15 s) sent to the owner"
+    },
+    {
+      "fact": "Gemini movement review round 2: 2.5. Several criticals came from our preview (camera moved with him); coat, stiff legs and claw hand were real. Addressed in the round 3 preview, except the left hand's open release on the rope and a thin line in the coat front",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-2.md"
+    },
+    {
+      "fact": "Gemini movement review round 3: 4.5. The lantern touches the stair treads (15 of 60 sampled frames), missed by our checks",
+      "proof": "reviews/REALMS_001_BLENDER/movement-round-3.md"
+    },
+    {
+      "fact": "Movement fix pass 4 (owner approved Dec 30, 11:01 PM CT): arms in body 0 frames, lantern on steps 0, rope on coat 0, grips within 0.7 mm on the saved poses",
+      "proof": "armcheck.py; preview REALMS_001_II_ABUNDANCE_movement_round_4_preview.mp4 sent to the owner"
+    },
+    {
+      "fact": "Owner watched the round 4 movement preview and said \"better\" (Dec 31, 12:08 AM CT). Not yet a go to render in the real set",
+      "proof": "chat with the owner, Dec 31, 2026"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "A whole valley turning to sunflowers overnight, the hall blooming on cue, ribs and seedlings rising on the beat",
+      "why": "Gemini rounds 1 to 3: beat magic undercuts \"by his own hands\"; he plants and builds everything on screen"
+    },
+    {
+      "idea": "Sending Gemini long prompts or follow-ups in the same chat",
+      "why": "Dec 27: replies hung for 10+ minutes; a fresh chat with a single prompt under about 4.6k characters answered in about a minute"
+    },
+    {
+      "idea": "Moving the lantern away from his coat by offsetting the lantern",
+      "why": "It left his fist. Swing the arm out instead (look.py swing) and check with chk.py"
+    },
+    {
+      "idea": "Letting the cloth solver collide the coat with his legs",
+      "why": "It popped up to 36 cm in a frame. Simulate weight and wind only, then drape() keeps the skirt outside the legs"
+    },
+    {
+      "idea": "Cloth patterns in object space on a moving man",
+      "why": "They swim across him. Pin them to the rest shape (up.coat)"
+    },
+    {
+      "idea": "Posing him inside the full set",
+      "why": "Over 9 minutes against 100 s alone; door.py man, then stage"
+    },
+    {
+      "idea": "Building the rope pull and stair climb by hand from an idle clip and one climb clip",
+      "why": "Every contact measured clean and Gemini still scored them 2.5: no weight. Start from captured moves"
+    }
+  ],
+  "next": [
+    "Owner judges the round 4 preview, Gemini as a second opinion in a fresh chat; then the real-set render",
+    "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
+    "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
+    "Then the other shots on the same tools (up.py, door.py)",
+    "Gemini on the door shot is still owed"
+  ],
+  "unverified": [
+    "Render time on two cloud cores for a 5 minute film with glass and 7,000 sunflowers (002 took about 3 days)",
+    "Gemini has not scored movement round 4: the app errored twice in fresh chats on Dec 31, so the owner has the file and the prompt"
+  ],
+  "actions": []
+}

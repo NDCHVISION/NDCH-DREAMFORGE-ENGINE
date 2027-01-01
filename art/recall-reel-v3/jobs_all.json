@@ -1,0 +1,1067 @@
+[
+ {
+  "season": 4,
+  "ti": 0,
+  "slide": 10,
+  "clip": true,
+  "frames": 172,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.14,
+   0.8333
+  ],
+  "cam1": [
+   0.0,
+   0.04,
+   0.9615
+  ],
+  "fx": [
+   "bubbles_up"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t00.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 1,
+  "slide": 1,
+  "clip": true,
+  "frames": 225,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_01_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_01_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.06,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.02,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t01.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 2,
+  "slide": 2,
+  "clip": false,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_02_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_02_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.02,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "embers",
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t02.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 3,
+  "slide": 3,
+  "clip": false,
+  "frames": 206,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_03_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_03_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.06,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t03.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 4,
+  "slide": 4,
+  "clip": true,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_04_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_04_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.06,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   -0.04,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t04.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 5,
+  "slide": 5,
+  "clip": true,
+  "frames": 206,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_05_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_05_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.0,
+   0.9434
+  ],
+  "cam1": [
+   0.0,
+   0.0,
+   0.8475
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t05.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 6,
+  "slide": 6,
+  "clip": false,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_06_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_06_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.02,
+   0.0,
+   0.8929
+  ],
+  "cam1": [
+   -0.02,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "embers"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t06.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 7,
+  "slide": 7,
+  "clip": false,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_07_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_07_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.08,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.02,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "bubbles"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t07.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 8,
+  "slide": 8,
+  "clip": true,
+  "frames": 225,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_08_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_08_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.06,
+   0.9259
+  ],
+  "cam1": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "fx": [
+   "bubbles"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t08.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 9,
+  "slide": 9,
+  "clip": false,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_09_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_09_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.04,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.04,
+   0.0,
+   0.9434
+  ],
+  "fx": [
+   "bubbles"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t09.mp4"
+ },
+ {
+  "season": 4,
+  "ti": 10,
+  "slide": 10,
+  "clip": true,
+  "frames": 215,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s4_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "cam1": [
+   0.03,
+   0.06,
+   1.0
+  ],
+  "fx": [
+   "bubbles_up"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s4_t10.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 0,
+  "slide": 10,
+  "clip": true,
+  "frames": 211,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8696
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   0.9615
+  ],
+  "fx": [
+   "motes",
+   "haze"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t00.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 1,
+  "slide": 1,
+  "clip": false,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_01_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_01_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes",
+   "haze"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t01.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 2,
+  "slide": 2,
+  "clip": false,
+  "frames": 225,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_02_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_02_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t02.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 3,
+  "slide": 3,
+  "clip": true,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_03_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_03_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t03.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 4,
+  "slide": 4,
+  "clip": false,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_04_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_04_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t04.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 5,
+  "slide": 5,
+  "clip": true,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_05_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_05_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.06,
+   0.9259
+  ],
+  "cam1": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t05.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 6,
+  "slide": 6,
+  "clip": false,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_06_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_06_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "cam1": [
+   0.0,
+   0.06,
+   0.9615
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t06.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 7,
+  "slide": 7,
+  "clip": true,
+  "frames": 323,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_07_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_07_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "rain"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t07.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 8,
+  "slide": 8,
+  "clip": true,
+  "frames": 303,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_08_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_08_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t08.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 9,
+  "slide": 9,
+  "clip": false,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_09_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_09_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "cam1": [
+   0.0,
+   0.06,
+   0.9615
+  ],
+  "fx": [
+   "motes",
+   "haze"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t09.mp4"
+ },
+ {
+  "season": 5,
+  "ti": 10,
+  "slide": 10,
+  "clip": true,
+  "frames": 254,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s5_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes",
+   "haze"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s5_t10.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 0,
+  "slide": 8,
+  "clip": false,
+  "frames": 192,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_08_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_08_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   0.8929
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9804
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t00.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 1,
+  "slide": 1,
+  "clip": true,
+  "frames": 225,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_01_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_01_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "smoke",
+   "embers"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t01.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 2,
+  "slide": 2,
+  "clip": false,
+  "frames": 206,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_02_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_02_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t02.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 3,
+  "slide": 3,
+  "clip": false,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_03_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_03_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t03.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 4,
+  "slide": 4,
+  "clip": false,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_04_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_04_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t04.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 5,
+  "slide": 5,
+  "clip": true,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_05_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_05_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "embers",
+   "smoke"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t05.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 6,
+  "slide": 6,
+  "clip": true,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_06_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_06_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "embers",
+   "smoke"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t06.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 7,
+  "slide": 7,
+  "clip": true,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_07_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_07_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes",
+   "haze"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t07.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 8,
+  "slide": 8,
+  "clip": false,
+  "frames": 206,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_08_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_08_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t08.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 9,
+  "slide": 9,
+  "clip": true,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_09_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_09_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "embers"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t09.mp4"
+ },
+ {
+  "season": 6,
+  "ti": 10,
+  "slide": 10,
+  "clip": false,
+  "frames": 254,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s6_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s6_t10.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 0,
+  "slide": 5,
+  "clip": true,
+  "frames": 172,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_05_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_05_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.06,
+   0.8621
+  ],
+  "cam1": [
+   0.0,
+   -0.06,
+   0.9524
+  ],
+  "fx": [
+   "bubbles"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t00.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 1,
+  "slide": 1,
+  "clip": true,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_01_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_01_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t01.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 2,
+  "slide": 2,
+  "clip": false,
+  "frames": 206,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_02_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_02_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t02.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 3,
+  "slide": 3,
+  "clip": false,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_03_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_03_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t03.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 4,
+  "slide": 4,
+  "clip": true,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_04_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_04_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t04.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 5,
+  "slide": 5,
+  "clip": true,
+  "frames": 167,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_05_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_05_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.0,
+   0.06,
+   0.9259
+  ],
+  "cam1": [
+   0.0,
+   -0.06,
+   0.8929
+  ],
+  "fx": [
+   "bubbles"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t05.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 6,
+  "slide": 6,
+  "clip": false,
+  "frames": 186,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_06_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_06_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.05,
+   0.0,
+   1.0
+  ],
+  "cam1": [
+   0.03,
+   0.0,
+   0.9091
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t06.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 7,
+  "slide": 7,
+  "clip": true,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_07_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_07_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t07.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 8,
+  "slide": 8,
+  "clip": false,
+  "frames": 225,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_08_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_08_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t08.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 9,
+  "slide": 9,
+  "clip": true,
+  "frames": 245,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_09_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_09_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   -0.08,
+   0.0,
+   0.9615
+  ],
+  "cam1": [
+   0.07,
+   0.0,
+   0.9259
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t09.mp4"
+ },
+ {
+  "season": 7,
+  "ti": 10,
+  "slide": 10,
+  "clip": false,
+  "frames": 254,
+  "plate": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_10_plate.jpg",
+  "depth": "C:\\Users\\nkrum\\Downloads\\recall_blender\\s7_10_depth.png",
+  "disp": 0.22,
+  "cam0": [
+   0.04,
+   0.0,
+   0.8772
+  ],
+  "cam1": [
+   -0.03,
+   0.0,
+   1.0
+  ],
+  "fx": [
+   "motes"
+  ],
+  "out": "C:\\Users\\nkrum\\Downloads\\recall_blender\\shots\\s7_t10.mp4"
+ }
+]

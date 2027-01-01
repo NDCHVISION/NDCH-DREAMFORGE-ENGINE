@@ -1,0 +1,62 @@
+{
+  "slug": "MOTICLIPS_004_HUNGER_WAITS",
+  "goal": "Finish and release MOTICLIPS 004 HUNGER WAITS: reel Sat Jan 9 2027 11:00 AM CT, carousel Tue Jan 19 7:00 AM CT",
+  "phase": "plan",
+  "updated": "2026-12-30T03:57:20.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "v2 (17.5 s) meets the render spec: 1080x1920, H.264 20.5 Mbps, -14.6 LUFS, -1.6 dBTP",
+      "proof": "art/hunger-waits/reel/Hunger_Knows_How_to_Wait_NDCH_Moticlips_004_9x16_v2.mp4; reviews/MOTICLIPS_004/video-rounds.md"
+    },
+    {
+      "fact": "Gemini video review: round 1 7.8 FIX FIRST, round 2 9.3 SHIP with no findings",
+      "proof": "gemini.google.com/app/dd06fe2e97eb21cf, 2026-12-28"
+    },
+    {
+      "fact": "All wording passed ChatGPT Astra 6.3",
+      "proof": "chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b, 2026-12-28"
+    },
+    {
+      "fact": "Cover, six carousel slides and kits 032 (reel) and 033 (carousel) are in the hub",
+      "proof": "assets/covers/MOTICLIPS_004_HUNGER_WAITS_cover_vertical.jpg, assets/artifacts/004_HUNGER_WAITS_*, posts/artifacts/"
+    },
+    {
+      "fact": "Owner on v2, Dec 28: 'He missed' was not voiced and 'what's the point if he misses'; Gemini agreed (defeat, no payoff). v3 opened on the miss but a cold Gemini viewer gave it 5/10: the two strikes looked alike and the lesson was generic. v4: hare escapes on strike one, strike two comes at the lens; lines This one misses. / Most do. / He doesn't leave. / He goes back under. / He watches. He listens. / Hunger knows how to wait. / He only needs one. (Astra 6.3, 9.3)",
+      "proof": "gemini.google.com/app/dd06fe2e97eb21cf, /2cb077b56981b8e2, /6d519c1abb90df47; Astra chat c/6b33128a-7bd0-83e9-afad-130ddcd60c4b"
+    },
+    {
+      "fact": "v5 (19.1 s, first-light ending) meets the render spec",
+      "proof": "reviews/MOTICLIPS_004/video-rounds.md"
+    },
+    {
+      "fact": "Carousel, cover and kits match the rebuilt story",
+      "proof": "assets/artifacts/, assets/covers/, posts/artifacts/"
+    },
+    {
+      "fact": "v6 is the final cut: cold Gemini review 7.8 SHIP, 003 v7 gets about 6.5 to 7.5 on the same prompt",
+      "proof": "gemini.google.com/app/c1da0daede789905; art/hunger-waits/reel/Most_Hunts_Fail_Hunger_Waits_NDCH_Moticlips_004_9x16_v6.mp4"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Near-white end card as the opening powder (loop)",
+      "why": "reads as a flash after a night film (Gemini round 1); dark navy instead"
+    },
+    {
+      "idea": "Burst take 2 for the opening shot",
+      "why": "the wolf's eyes are closed; take 1 opens, take 2 is the second strike"
+    },
+    {
+      "idea": "Ear take 2 and load take 2",
+      "why": "snow explosion, and the head turns to camera"
+    }
+  ],
+  "next": [
+    "Owner's OK on the reel, then schedule YouTube, Instagram, Facebook and X, and TikTok once its 10-day window opens. Nothing is scheduled yet."
+  ],
+  "unverified": [
+    "Release gate voice-gap and hold report misses (report-only for this reel); reasons in reviews/MOTICLIPS_004/video-rounds.md"
+  ],
+  "actions": []
+}

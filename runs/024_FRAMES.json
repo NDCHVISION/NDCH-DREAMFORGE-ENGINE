@@ -1,0 +1,82 @@
+{
+  "slug": "024_FRAMES",
+  "goal": "Best iteration of FRAMES in the newer editing style, with a new cover, then every platform and the two group posts",
+  "phase": "review",
+  "updated": "2026-12-31T04:00:00.000Z",
+  "by": "Claude",
+  "confirmed": [
+    {
+      "fact": "Third version, cut 11 (13.1 s, marked 024 II) passes the release gate",
+      "proof": "art/frames/third-version/render/release_gate.json"
+    },
+    {
+      "fact": "Gemini Neon scored the second version 6.2 on Dec 29, 2026",
+      "proof": "Notes answered in art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon: cut 3 scored 7.3, cut 4 scored 7.4. Three rounds is the cap; cut 5 answers the last notes",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "New vertical cover, geometry PASS",
+      "proof": "assets/covers/024_FRAMES_vertical.png"
+    },
+    {
+      "fact": "Gemini Neon scored cut 6 7.4 on Dec 29, 2026 and listed what makes it a 9",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon scored cut 7 6.2 (ending 3) on Dec 29, 2026",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Owner approved the new ending, one voice line and two video shots on Dec 30, 2026; all made",
+      "proof": "art/frames/third-version/clips/"
+    },
+    {
+      "fact": "Gemini Neon: cut 8 7.2, cut 9 7.0",
+      "proof": "art/frames/third-version/README.md"
+    },
+    {
+      "fact": "Gemini Neon picks cut 11 over cut 10 in both orders, Dec 30, 2026",
+      "proof": "reviews/order-test/log.json"
+    },
+    {
+      "fact": "Astra 6.3 picks cut 11 over cut 10 in both orders, Dec 30, 2026",
+      "proof": "reviews/order-test/log.json"
+    },
+    {
+      "fact": "Owner's yes on video, cover and dates; booked on YouTube, X, Instagram and Facebook",
+      "proof": "posts/reels/024_FRAMES.json note, https://youtube.com/shorts/mszVuZTAYlA"
+    }
+  ],
+  "rejected": [
+    {
+      "idea": "Second version: one shot multiplied in a shrinking grid",
+      "why": "Gemini blocker: 8 seconds of one composition; not the newer style"
+    },
+    {
+      "idea": "The full glasses-off take",
+      "why": "The frames bend into a hoop after 4.4 s of clip 4"
+    },
+    {
+      "idea": "Title card in the silence before 'Take them off'",
+      "why": "Reads as the end of the video; splits the setup from the turn"
+    },
+    {
+      "idea": "Ending on 'The lenses were always clear' over the glasses",
+      "why": "Owner: so what? No cost to the viewer, and the picture makes the glasses the prize"
+    },
+    {
+      "idea": "Ending on 'Finish what you started.'",
+      "why": "Gemini and Astra both called it generic; the owner said yes to the new line Dec 30"
+    }
+  ],
+  "unverified": [],
+  "next": [
+    "TikTok once Chrome is on @ndchvision",
+    "First comments Jan 14 and Jan 23",
+    "Group posts, on the owner's yes"
+  ],
+  "actions": []
+}

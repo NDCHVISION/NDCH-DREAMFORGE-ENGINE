@@ -154,7 +154,17 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - [x] Shot 3 into shot 4: the 0.6 s dissolve is now a hard cut on the hoof impact (`clip_transitions` after clip 3). Length is unchanged: blends borrow from both sides of the boundary.
 - [x] Clip 5: slow push-in on the seated pair, 1.00 to 1.10 eased over clip frames 80 to 166, easing back to 1.00 through the dissolve into the opening shot so the loop frame is untouched.
 - Left as is: the road shot over "bad luck" and "The farmer said: maybe." (0:03 to 0:07.5). The gate passes it and the camera move carries it; a farmer insert would need footage that is not in clip 1.
-- [ ] Render 20 (voice_only, presets only), release gate, then Gemini again.
+- [x] Render 20 (2026-12-23): express run 51448565874 on main after #643. Release gate PASS on all six checks (hold: 28 compositions, longest 3.71 s; caption-sync PASS), loop seam PASS (SSIM 0.87), master 1080p 11.7 Mbps. Frames checked: the whip over the gate at 0:01 (no morph readable), the hard cut at 0:23, the push-in from 0:37.
+- [x] Gemini r20 (Neon, Roman account, chat "Reel Review Report", 2026-12-24 UTC; two earlier attempts errored): **8/10** (r19 was 7). The gate morph and the 0:23 dissolve are no longer flagged; hook rated strong. Triage against frames:
+  - 0:02 to 0:07.5, major, rhythm: **partly real, same as r19.** One road shot over two lines; the gate passes it. A punch-in split at about 0:04.5 is a free option for render 21.
+  - 0:23.0, minor, captions: **real, small.** "and broke his leg." stays up about 0.25 s past the hard cut into the night march.
+  - 0:30 to 0:33, minor, framing: **rejected.** Frames show the son framed bottom left with the column behind; no stray sliver of the farmer.
+  - 0:37 to 0:40.8, major, rhythm: **already addressed.** The push-in it asks for is in render 20 (1.00 to 1.10); Gemini did not register it, so a stronger push (to 1.15) is the free option if wanted.
+  - 0:40.7, minor, captions: **partly real.** "What are you" shows about 0.4 s before "still calling a loss..."; caption-sync passes because it follows the words.
+  - 0:41.2, minor, framing: **rejected.** That is the opening composition coming back for the loop; the farmer's face is fully in frame.
+  - 0:46.8, major, loop: **rejected.** The last frame and frame 0 show the same horse pose (checked side by side); the seam check passed.
+  - 0:46.8, minor, audio: **rejected.** The seamless loop mode has no fade-out by design; the seam check measured the bed level across the join.
+- Verdict: releasable at 8/10. Optional render 21 (free): punch-in split on the road shot, stronger close push-in, trim the 0:23 caption tail.
 
 ## Cover and post kit (2026-12-22)
 
@@ -162,3 +172,47 @@ Gemini (Roman account) scored render 10 at 6.2/10. Each finding was checked agai
 - The assembler flags a 4.8% stretch. That is a correction, not a distortion: ChatGPT returned the 9:16 cover at 916x1717, too narrow, and the template restores it.
 - [x] Post kit `posts/reels/037_MAYBE.json`, all five platforms. Location: Vasa Museum, the ship that survives because she sank.
 - [ ] Schedule after 036 SOUNDING. Slots held 2026-12-22: YouTube, Instagram and TikTok Fri Jan 8, LinkedIn Feb 2, Facebook Feb 11.
+
+## Render 21 (2026-12-24): push for a 9
+
+The owner asked for it as good as it can be, so render 21 takes the free fixes from Gemini r20.
+
+- [x] Clip 1: hard punch-in to 1.25 on the horse at 0:05.2, the moment "The farmer said:" starts, drifting to 1.32 into the dissolve. That splits the 0:02 to 0:07.5 road shot on a line change. Gate composition measure on the new clip: longest 2.21 s.
+- [x] Clip 5: the close push-in is stronger (1.00 to 1.15, was 1.10), so the move reads; it still eases back to 1.00 before the loop frame.
+- Kept: "and broke his leg." finishing about 0.3 s over the hard cut into the march. The cut lands on the hoof impact and the word finishes over it (a J-cut); moving the cut past the word would need clip 3 to run longer than its 5.375 s preset, and the caption follows the voice by rule.
+- Kept: "What are you" at about 0.35 s. It is the voice's own phrasing and caption-sync passes; merging the cues would break the word timing law.
+- [x] Render 21 (2026-12-25): express run 51702041673. Release gate PASS on all six checks (longest hold 3.71 s, caption-sync PASS), loop seam PASS (SSIM 0.91, best yet). Frames confirm the punch-in at 0:05.2 and the 1.15 push-in from 0:37.
+- [x] Gemini r21 (Neon, Roman account, chat "Reel Review Error", run twice in one chat): **7.8 and 7.6** (r20: 8). Within Gemini's run-to-run spread; two of its three majors are wrong on the frames:
+  - 0:02 to 0:07.5 "no cut or framing change": **rejected.** The 1.25 punch-in at 0:05.2 is on the frames; Gemini samples about 1 frame a second and missed it.
+  - 0:46.9 loop "brightness pop": **rejected.** The end card darkens before the last frame; the last frame is the bright opening shot (checked side by side) and the seam check passed at 0.91.
+  - 0:17 "maybe." missing: **rejected.** The caption is on screen from 0:17.46.
+  - 0:23 the war march arrives before "But war came" (0:25.7): **real, new.** Fixing it means moving the shot 3/4 boundary to about 25.6 s, which needs clip 3 slowed to about 0.7x and re-anchored narration; a structural change, not a pickup.
+  - Caption tails over cuts and the low-mid music under the voice at 0:24 to 0:35: minor, noted.
+- Verdict: render 21 is the best cut so far on the measurable checks. Releasable; the war-beat move is the one change left that could lift it.
+
+## Render 22 (2026-12-25): the war arrives on its line
+
+The owner's goal is the best version, so render 22 takes the one real structural note from Gemini r21: the torch march came in at 23 s, about 2.7 s before "But war came", giving the next beat away.
+
+- [x] Shot 3/4 boundary moved from 23 to 26 s (boundaries are whole seconds), so the march cuts in as the resolution line starts; the narration is anchored, so "But war came" now begins on the cut.
+- [x] Shot 3 (the stallion's fall) is used whole and slowed to fill its 8 s slot (`clip_source_seconds` 3: [0, 5.375], about 1.49x slow motion, under the 2.5x limit). "Bad luck. Maybe." now plays over the fall, not the army. Composition measure on the slowed clip: longest 2.2 s.
+- [x] Shot 4 re-cut from its own footage to fit the shorter 8 s slot and follow the lines: the torch column wide (2.6 s) under "But war came", the son watching the march go (3.5 s) under "sent to fight, and nine in ten never came back", then the farmer and son on the step under "The farmer's son, with his broken leg". Composition measure: longest 3.17 s.
+- [x] The march and torch sound beds start at 26 s, shortened by 3 s so they still end where they did.
+- [x] Render 22 (2026-12-25): express run 51719044536. Release gate PASS (longest hold 3.42 s, voice-gap 1.46 s, caption-sync PASS), loop seam SSIM 0.91. Frames confirm the war march now cuts in on "But war came" (26.2 s) and "Bad luck. Maybe." plays over the slow-motion fall. Found on frames before Gemini: a 0.33 s flash of the seated pair at about 28.6 s, because shot 4's second piece started at 7.0 s, just before the source's own cut at 7.375 s.
+
+## Render 23 (2026-12-25): remove the flash frame
+
+- [x] Shot 4's son-and-march piece now starts at 7.42 s in the source, after its cut, so the flash of the pair is gone. Composition measure: 2.63, 3.5 and 2.5 s.
+- [x] Render 23 (2026-12-26): express run 51880111848. Release gate PASS (longest hold 3.50 s, voice-gap 1.46 s, caption-sync PASS), loop seam SSIM 0.91. Frames confirm the flash at 28.6 s is gone. Superseded by version 24 (ear fix on these frames).
+
+## Version 24 (2026-12-27): the stallion has two ears
+
+- [x] Third ear on the rearing stallion, 0:19.7 to 0:22.3, removed in code on the finished frames (`reels/express/recuts/037_MAYBE/`). Release gate PASS.
+- [x] Own frame check of version 24 at 6 fps (2026-12-28): two ears, four legs, end card reads 037; release gate PASS on a rebuild from the scripts.
+- [x] Gemini on version 24 (2026-12-29 UTC, Neon, Roman account, chat "Reel Review Error"; first reply errored, the retry in the same chat answered). Rebuilt here from render 23 with `ear_fix.py` and `splice.py`, 720p review copy. **8/10.** The war-beat note from r21 is gone and no artifact (ear, limbs, clipping) is flagged. Triage against frames:
+  - 0:02 to 0:07.5 road shot "no pattern break": **rejected**, the punch-in at 0:05.2 is on the frames (Gemini has missed it three times).
+  - 0:08 the cut to the returning horses lands while "maybe." is still on screen: **real, minor.** The boundary sits at 8 s and "maybe." ends at about 8.3 s.
+  - 0:24 "Bad luck." missing: **rejected**, cue on screen 23.56 to 24.44 s.
+  - 0:41 farmer cropped at the left: **rejected**, the opening composition returning for the loop.
+  - 0:46.5 end-card scrim brightness pop: **rejected**, the last frame is the bright opening shot and the seam check passes at 0.91.
+- Verdict: version 24 is the cut to post (best fixes, no flagged artifacts, 8/10).

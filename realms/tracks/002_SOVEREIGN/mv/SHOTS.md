@@ -146,3 +146,9 @@ Rejected: "no captions" (this film has none by design); the cottage cropped at t
 - [x] uploaded and scheduled on YouTube, Dec 23: full `N0PiXpFIbBQ` Dec 30 7:00 AM, Short `YuZ4owoFwTo` Dec 30 12:00 PM, cut3m `o_2ruJJzOQ0` Jan 9, hook `ptJj_JGrrYQ` Jan 16
 - [ ] Gemini round 2 (three tries on Dec 23 got an error or no answer). Not passed by Dec 29: back to private
 - YouTube, Dec 23: all four uploads from the earlier render are private (`xKn9mAs9j_Q`, `f7cdYb5gbj8`, `WUe9UfNgGZA`, `fX_UuhqZ9xk`). All four were deleted that evening, once their replacements were scheduled.
+
+## Dec 25: rebuilt in Blender
+
+- [x] Gemini round 2 on the render above (Dec 23, evening): **not passed**, average 5.3.
+- [x] The whole film rebuilt in Blender, 53 shots: `blender/README.md`. Self-checked, not yet reviewed by Gemini, not released.
+- [ ] The owner watches it, then Gemini. The four scheduled uploads are still the version that did not pass: replace them or set them private by Dec 29.

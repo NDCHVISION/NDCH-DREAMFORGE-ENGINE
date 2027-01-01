@@ -6,6 +6,7 @@ The published copy for every reel lives here: titles, descriptions, captions, ha
 - `freq/<posting>_<TITLE>.json`: NDCH FREQ, the affirmation tracks (`"series": "freq"`, own numbering from 001). Titles read `FREQ 001 | I LOVE MYSELF …`. YouTube and Instagram are required; the other platforms are added when FREQ starts posting there.
 - `POST_KIT.md`: every reel in one readable page, generated from the JSON. Don't edit it by hand.
 - `instagram/`: what is live on Instagram (`INSTAGRAM_LOG.md`), the baseline, and `REEL_STATS.md`, where each reel's 24h and 72h numbers and peer critiques are logged. The rules they feed are in `INSTAGRAM_PLAYBOOK.md` at the repo root, under the priorities in `GROWTH_PLAYBOOK.md`.
+- `SENDING.md`: the Instagram profile note and how new reels are sent to friends. Its data is `instagram/notes.json` and `sends.json`.
 - `linkedin/LINKEDIN_LOG.md`: what is live on the LinkedIn page, what is left, and the upload prompt.
 
 ## Pull up copy
@@ -36,8 +37,8 @@ Native windows (the scheduler's own date picker is the final word; check it, and
 | --- | --- | --- |
 | YouTube Studio | no practical limit | upload as Private with a publish time |
 | Meta Business Suite (Instagram, Facebook) | about 29 days for reels; Instagram's own app allows longer (sources disagree: 30 to 75 days) | |
-| X (x.com composer, calendar icon) | took a date 10 days out on Dec 22, 2026; limit not checked | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
-| TikTok Studio (desktop web) | 10 days (seen on our account Dec 23, 2026: Jan 2 was the last open day). Check the avatar first: it can be signed in as NDCH Golden Studios | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
+| X (x.com composer, calendar icon) | took a date 69 days out on Dec 28, 2026; limit not reached | attach the video natively; turn on Content disclosure > Made with AI; check the button reads Schedule, not Post. Tag location was greyed out on the account |
+| TikTok Studio (desktop web) | 30 days (seen on our account Dec 28, 2026: Jan 27 was the last open day; it was 10 days on Dec 23). Check the avatar first: it can be signed in as NDCH Golden Studios | scheduled posts cannot be edited, only deleted and re-uploaded, so check the caption and hashtags before scheduling |
 
 ## House format
 
@@ -50,6 +51,7 @@ Native windows (the scheduler's own date picker is the final word; check it, and
 - **LinkedIn:** four blocks separated by blank lines: `<posting> | <TITLE>` (e.g. `020 | SECOND MOVE`), the reel's line, one short paragraph that opens the idea up, then `#NDCH` followed by two broad topic hashtags people follow on LinkedIn (e.g. `#NDCH #Leadership #CriticalThinking`); three in total, never more. The video title is `<posting> | <TITLE>`. Vertical cover as the thumbnail.
 - **Location tag (rule, every post):** `location.name` is a real, monumental landmark whose story echoes the reel's idea (023 AXIOM: Leaning Tower of Pisa). Tag it on Instagram, TikTok, Facebook and YouTube (Studio: Video location); LinkedIn has no location field. `location.why` records the link for us and is never posted. Pick a different landmark each time and spread them across the world. The tests fail if a post has no location.
 - Pinned comments ask the viewer one question in the reel's own terms.
+- **Reposts (rule, owner Dec 28, 2026):** a new cut posted where an earlier cut is already live carries a Roman numeral after the posted number (`032 II`) in every title, signature and cover number line on that platform. Details: `docs/NUMBERING.md`, "Reposts carry a Roman numeral".
 - **No cadence promises (rule, everywhere):** captions, descriptions, blurbs and bios never promise when the next post comes (no "every Monday", "weekly", "every week", "new films every …"). Release dates stay in each post's `schedule` and in `freq/CALENDAR.md`, which are never posted.
 - **Clips point to the full song (rule, owner Dec 9, 2026):** any cut that is not the whole video (REALMS and FREQ `_cut3m`, `_short`, `_hook`, and any reel clipped from a longer piece) tells viewers where the full song is: YouTube, with the exact link (e.g. `https://youtu.be/vzefLR3z2Ks` for REALMS 001). Put it in the caption where the platform allows, and post it as a comment right after the first comment on every platform (Instagram and TikTok don't make caption links clickable). If the full video isn't live yet when the clip posts, come back and add the link the moment it is.
 - **No heart emojis (rule, everywhere):** use 💪 where a heart would go, in titles, captions and comments.

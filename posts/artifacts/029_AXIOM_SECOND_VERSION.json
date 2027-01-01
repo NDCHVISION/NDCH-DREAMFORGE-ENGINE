@@ -1,0 +1,51 @@
+{
+  "posting": "029",
+  "title": "AXIOM SECOND VERSION",
+  "series": "artifact",
+  "status": "posted",
+  "schedule": {
+    "youtube": "2026-12-29T11:00:00-06:00",
+    "instagram": "2026-12-29T11:00:00-06:00",
+    "tiktok": "2026-12-29T11:00:00-06:00",
+    "facebook": "2026-12-29T11:00:00-06:00",
+    "x": "2026-12-29T11:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/023_AXIOM_SECOND_VERSION_vertical.png"
+  },
+  "note": "Dec 29, 2026: velvet R cover ready (assets/covers/re-release/); the owner swaps it on the live posts. SEEN LIVE Dec 29, 2026 on TikTok (tiktok.com/@ndchvision/video/7724560403753143583, AI label, Tower of Pisa) and Instagram (instagram.com/p/DhikKn8Tj2L), one copy each, both with the new cover made in Blender on Dec 28 (art/axiom/second-version/cover/). The older red-cover Instagram copy never published and was deleted. Facebook kept the red cover: Meta lets a scheduled reel change only its caption, so a new cover means rebuilding the post. All five platforms live, each with its first comment, seen Dec 29, 7:25 PM CT (pinned on YouTube). Instagram AI label and Leaning Tower of Pisa location added on instagram.com after posting. Update Dec 27, 2026: X no longer clashes, 032 was moved off Dec 29. SCHEDULED Dec 24, 2026 for Tue Dec 29, 2026, 11:00 AM CT on Facebook, Instagram, YouTube (https://youtube.com/shorts/TEnKxF5sJVM) and X, each confirmed by its own scheduler. The owner waived the Gemini review for this reel on Dec 24, 2026 (the app failed on every try). X also has 032 FREE FALL at the same minute; move it to the next free day if the owner agrees. The FREQ 005 Short that shared the day moved to Dec 30 (Dec 28). AI label on for YouTube and X; Meta's composer offered none. X location not set. 15 s second version of 023 AXIOM (rule 9). Upload file: art/axiom/second-version/render/023_AXIOM_The_Line_Never_Moved_NDCH_second_version.mp4. Shown publicly as AXIOM 023, never as 029. First comments go up at go-live.",
+  "alt_text": "A plumb line hangs in a vast dark stone hall and swings until it looks crooked. A man looks up. The camera rolls until the line is straight, and the hall is what leans. Lines: Even what remains true can appear wrong. Agreement does not determine what is true. And disagreement does not make it false. The line never moved.",
+  "location": {
+    "name": "Leaning Tower of Pisa",
+    "why": "The tower leans; a plumb line dropped beside it still hangs true.",
+    "search": [
+      "Leaning Tower of Pisa",
+      "Torre di Pisa",
+      "Pisa, Italy"
+    ]
+  },
+  "platforms": {
+    "youtube": {
+      "title": "When the Whole Room Leans, Straight Looks Wrong ⚖️ #philosophy #motivation",
+      "description": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. Disagreement does not make it false. The line never moved.\n\nThe full film, AXIOM, is on this channel.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "pinned_comment": "What lie did you refuse to go along with? 💪"
+    },
+    "instagram": {
+      "caption": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. The line never moved.\n\nSend this to the one who held it alone.\n\nFull film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "first_comment": "What lie did you refuse to go along with? 💪"
+    },
+    "tiktok": {
+      "caption": "When the whole room leans, standing straight looks wrong. Full film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction #VisualPhilosophy #Motivation",
+      "first_comment": "What lie did you refuse to go along with? 💪"
+    },
+    "facebook": {
+      "title": "AXIOM",
+      "description": "When the whole room leans, standing straight looks wrong.\n\nAgreement does not determine what is true. The line never moved.\n\nSend this to the one who held it alone.\n\nFull film on YouTube: search NDCH AXIOM.\n\n#NDCH #Stoicism #Conviction",
+      "first_comment": "What lie did you refuse to go along with? 💪"
+    },
+    "x": {
+      "text": "When the whole room leans, standing straight looks wrong.\n\nThe line never moved.\n\n#Stoicism #Conviction",
+      "first_reply": "What lie did you refuse to go along with? 💪 Full film on YouTube: search NDCH AXIOM."
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "reelId": "NDCH_036_THE_MAN_WHO_STOLE_HIMSELF",
+  "video": "/home/claude/pl/final.mp4",
+  "sha256": "8d36431e3f36657ee527b7eee4339e57abb0813e74a640c862425fbdcbd871f6",
+  "status": "pass",
+  "results": [
+    {
+      "check": "hook-text",
+      "ok": true,
+      "detail": "first caption at 0.06 s (max 0.10 s)",
+      "problems": []
+    },
+    {
+      "check": "voice-gap",
+      "ok": false,
+      "detail": "longest gap 2.55 s (max 1.50 s)",
+      "problems": [
+        "2.55 s of dead air from 53.29 s to 55.84 s (before \"The fort signals back.\")"
+      ],
+      "waived": "The 2.4 s without a voice is the ship's whistle blowing and the wait for Fort Sumter's answer: it is the climax of the story and the whistle fills it, so it is not dead air."
+    },
+    {
+      "check": "caption-copy",
+      "ok": true,
+      "detail": "captions follow the copy rules",
+      "problems": []
+    },
+    {
+      "check": "caption-sync",
+      "ok": true,
+      "detail": "every cue starts with its first spoken word and no word shows before a pause ends",
+      "problems": []
+    },
+    {
+      "check": "hold",
+      "ok": true,
+      "detail": "58 compositions, longest 3.58 s before the last line (max 4.00 s)",
+      "problems": []
+    },
+    {
+      "check": "stall",
+      "ok": true,
+      "detail": "quietest second 1.2 (stall = under 1 for 2+ s)",
+      "problems": []
+    }
+  ],
+  "checkedAt": "2026-12-31T05:36:18.345Z"
+}

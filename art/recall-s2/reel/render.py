@@ -24,6 +24,7 @@ usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of j
 import json, math, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
+import clipplate
 
 W, H, FPS = 1080, 1920, 30
 PW, PH, AL, AT, AS = 1242, 2208, 81, 294, 1080 / 1024     # plate size; the art's place and scale in it
@@ -131,6 +132,10 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     if i == 4:                                                     # FALL: the frame shakes as he drops
         sh = 16 * (1 - 0.6 * tau)
         cx += sh * smooth_noise(1, t, 3.1); cy += sh * smooth_noise(2, t, 2.7)
+    if i == 4: 
+        s_ = t - S[4]; cy -= 230 * clipplate.drop(s_)              # he drops through the frame, and the camera catches up
+        for h_ in (.65, 3.6):                                      # the jolt when the threads catch him
+            if s_ > h_: q_ = math.exp(-(s_ - h_) / .16); cx += 16 * q_ * math.sin(70 * (s_ - h_)); cy += 26 * q_ * math.cos(62 * (s_ - h_))
     if i == 8:                                                     # BREAK: the impact shakes, then settles
         sh = 44 * math.exp(-tau * D[8] / 0.9)
         cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
@@ -145,7 +150,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
         zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
         fx, fy = A(*FOCUS[i])
         z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
-    if k and i == 4:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
+    if k and i == 4 and 4 not in clipplate.CLIPS:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
         last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t); p_ = ease((t - last) / 0.9)
         cy += 120 * (p_ if k % 2 else 1 - p_)
     if k and i == 3:                                         # each re-frame lands with a jolt: up on the climb, down on the fall
@@ -153,6 +158,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
         cy += (-1 if i == 3 else 1) * 26 * math.exp(-(t - last) / 0.12) * math.sin(min(1.0, (t - last) / 0.05) * math.pi / 2)
     if i == 8: z *= 1 + 0.08 * math.exp(-(t - S[8]) / 0.12)        # the break: a snap from 1.08 back to the frame
     
+    if i == 0 and t < 1.0: z *= 1 + 0.30 * (1 - min(t / 0.8, 1)) ** 3       # frame one is already falling into the light
     if i != 5: z *= 1 + 0.014 * pulse(t, 0.16)                     # a small punch on every beat
     cx = min(max(cx, W / (2 * z)), PW - W / (2 * z)); cy = min(max(cy, H / (2 * z)), PH - H / (2 * z))
     return Cam(cx, cy, z), e, amp
@@ -161,7 +167,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
 SUBCUTS = tl.get('subcuts', [])
 SHOTS = [(1.40, 0.95), (1.12, 0.25)]            # v2.1: distinct hard cuts: tight on the subject, then wide
 # the subject of each slide in art px (what the tight shot frames)
-FOCUS = [(512, 748), (512, 735), (512, 330), (512, 600), (640, 720), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
+FOCUS = [(512, 748), (512, 735), (512, 330), (525, 670), (640, 760), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
 
 
 RIGGED = {4: 'CLIMB', 5: 'FALL', 7: 'WORDS'}
@@ -195,6 +201,8 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
     sx = XX / cam.z + cam.ox; sy = YY / cam.z + cam.oy
     d = P[i]
     bx, by = sx, sy
+    clip = i in clipplate.CLIPS
+    if clip: amp = 0                                # real motion: the take moves, the camera only frames it
     if amp:
         ph = (e - 0.5) * 2
         Dv = cv2.remap(d.get('Dc', d['D']), bx, by, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -208,7 +216,8 @@ def view(P, i, tau, extra=(0.0, 0.0, 1.0)):
         rig = (FALL_PIVOT, 7.0 * math.sin(2 * math.pi * t / (BEAT * 1.5) + 0.7))
     if i == 6:
         rig = (WORDS_PIVOT, 2.4 * math.sin(2 * math.pi * t / (BEAT * 2.5)))
-    src = d['E']
+    if clip: rig = None
+    src = clipplate.plate_at(i, tau * D[i], D[i]) if clip else d['E']
     if i == 5:                                     # WITNESS: focus from the father (far) to the son (near)
         line_a = tl['vo_at'][5] + tl['speech'][5][0]
         k = ease((t - line_a - 0.3) / 1.4)
@@ -484,7 +493,7 @@ def _word_masks(i):
             words.append(np.array(im, np.float32) / 255)
             x += dr0.textlength(wd + ' ', font=f_line)
         y += int(px * 1.16)
-    hdr = 'THE RECALL  ·  SEASON 2' if i == 0 else f'THE RECALL  ·  {ROMAN[i]}'
+    hdr = 'THE RECALL  ·  SEASON 2' if i == 0 else 'THE RECALL'
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_hdr) for c in hdr]; tw = sum(ws) + 9 * (len(hdr) - 1); x = (W - tw) / 2
     for c, w_ in zip(hdr, ws): dr.text((x, 250), c, font=f_hdr, fill=255); x += w_ + 9
@@ -513,11 +522,11 @@ def type_layer(img, i, t, fade=1.0):
     g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.62 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
     img = img * (1 - g[..., None])
     hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
-    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])
+    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * (0.93 if i in (2, 8) else 0.76) * fade)[..., None])
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     for k, m in enumerate(words):
         wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
-        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
+        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.12)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
     shk = sh * max(vis.max(), hk * 0.5)
@@ -530,7 +539,7 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - ea) + em[..., :3] * ea
     if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
         nm, k1 = _namecard(i)
-        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
+        a = ease((t - S[i] - (0.9 if i == 0 else 0.4)) / 0.3) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
         if a > 0:
             img = img * (1 - 0.6 * k1[..., None] * a)
             img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
@@ -546,7 +555,7 @@ def _namecard(i):
         big, small = NAMECARDS[i]
         im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
         f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 32)
-        y1 = 1080
+        y1 = 1410
         ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
         for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
         tw2 = dr.textlength(small, font=f2); dr.text(((W - tw2) / 2, y1 + 64), small, font=f2, fill=255)
@@ -619,6 +628,7 @@ def slide_frame(P, i, tau, extra=(0.0, 0.0, 1.0), with_type=True):
     img, cam = view(P, i, tau, extra)
     img = effects(img, cam, i, tau)
     t = S[i] + tau * D[i]
+    if i == 0: img = img * (1 - np.clip((YY[:, :1] - 1540) / 70, 0, 1))[..., None]     # a stray reflection at the plate's edge
     img = motes(img, t, 0.6 if i in (5, 6) else 1.0)
     return img
 

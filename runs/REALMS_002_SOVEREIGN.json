@@ -1,8 +1,8 @@
 {
   "slug": "REALMS_002_SOVEREIGN",
-  "goal": "Replace the four flawed YouTube uploads of REALMS 002 with a corrected render that passes Gemini",
-  "phase": "scheduled",
-  "updated": "2026-12-23T21:01:59.641Z",
+  "goal": "A version of REALMS 002 that passes Gemini, in place of the three.js render that did not",
+  "phase": "review",
+  "updated": "2026-12-29T05:45:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -20,6 +20,62 @@
     {
       "fact": "Render of the fixed scene finished Dec 23, 4:57 PM CT: 7752 frames, 323.04 s; stills across the film show every fix",
       "proof": "PC: REALMS_RELEASES/002_SOVEREIGN; SHOTS.md, section Dec 23"
+    },
+    {
+      "fact": "Gemini round 2 on the corrected three.js render (the one scheduled on YouTube): not passed, average 5.3 over eight clips",
+      "proof": "Gemini app, Dec 23 evening; main faults: stiff keeper, looped head turns, long holds, bar across his face near 4:02, continuity jump near 0:50"
+    },
+    {
+      "fact": "The film was rebuilt in Blender: 7752 frames, 323.0 s, 1080x1920, H.264 25 Mbps, -14.0 LUFS, peak -1.6 dBFS; no frozen frames, odd/even shimmer 1.7 % or less",
+      "proof": "realms/tracks/002_SOVEREIGN/mv/blender/README.md; qa.py on the finished file, Dec 25"
+    },
+    {
+      "fact": "Owner watched the Dec 25 Blender film on Dec 27: loved it, but the walk 'was gliding on ice' and the boots went through the stairs; leans to publishing it as it is and improving later films",
+      "proof": "Owner in chat, Dec 27, 8:51 PM CT"
+    },
+    {
+      "fact": "Gemini, Dec 25 Blender film, 1:15 to the end, six 41 s clips: 6.2, 6.8, 5.8, 5.8, 6.4, 5.8; not passed; no flashing risk",
+      "proof": "Gemini app, Dec 27 evening; repeated faults: frozen keeper, rod-like beams, ship hull under water at 2:17"
+    },
+    {
+      "fact": "33 shots rendered again and the film reassembled: boots pinned (slide 0.02 mm a frame, 1.9 in the profile shot), one boot per tread, hands closed on the rail (under 3 mm a frame), breathing and weight shifts, ship rides the drawn waves, softer beams. 7752 frames, 323.0 s, no frozen frames, odd/even within 7 %, -14.1 LUFS, peak -1.6 dBTP",
+      "proof": "gt.py, el.py, qa.py and loudnorm on the finished file, Dec 28"
+    },
+    {
+      "fact": "The four scheduled YouTube uploads were set to Private on Dec 28, before the Dec 30 release",
+      "proof": "YouTube Studio: each video's page reads Private and none is left in the scheduled Shorts list, Dec 28"
+    },
+    {
+      "fact": "Owner said yes to replacing the unreleased old version with the new Blender film, with a better cover",
+      "proof": "Owner in chat, Dec 28, 7:26 PM CT"
+    },
+    {
+      "fact": "New covers made from the film's 2:02 frame and locked: vertical 9.4, horizontal 9.6",
+      "proof": "ChatGPT Astra 6.3, Dec 28; assets/covers/REALMS_002_SOVEREIGN_lamp_*.jpg"
+    },
+    {
+      "fact": "Owner: release the new film, and post the older render too",
+      "proof": "Owner in chat, Dec 28, 7:33 PM CT"
+    },
+    {
+      "fact": "Gemini on the Dec 28 film, first four of eight 41 s clips: 6.8, 6.4, 5.8, 6.4; not passed; no flashing risk. It called the keeper frozen and the beams still; both move (el.py, qa.py)",
+      "proof": "Gemini app, Dec 28 evening"
+    },
+    {
+      "fact": "Older render scheduled as REALMS 002 II, Sat Jan 30, 7:00 AM CT, with a 002 II cover",
+      "proof": "YouTube Studio list reads Scheduled Jan 30, 2027; https://youtu.be/N0PiXpFIbBQ"
+    },
+    {
+      "fact": "New film's full, Short, cut3m and hook are on the PC",
+      "proof": "REALMS_RELEASES/002_SOVEREIGN/UPLOAD_THIS_NEW"
+    },
+    {
+      "fact": "Owner, after seeing the scores (9:49 PM CT): \"given the low scores maybe we hold, we have plenty material\". Later the same evening he uploaded the four new files himself and asked for them to be placed; they were scheduled by 10:45 PM CT",
+      "proof": "Owner in two chats, Dec 28; PR #703; reviews/REALMS_002_BLENDER/film-dec28-clips-1-to-4.md"
+    },
+    {
+      "fact": "Owner's decision: release them all, the old one first. Older render Wed Dec 30 as 002; new film as 002 II from Wed Jan 6. All five have matching titles, descriptions and covers",
+      "proof": "Owner in chat, Dec 28, 11:26 PM CT; YouTube Studio lists, Dec 28"
     }
   ],
   "rejected": [
@@ -30,15 +86,24 @@
     {
       "idea": "Sending Gemini clips of 1:48 or longer in the app",
       "why": "It accepted them and never answered; 41 s clips work"
+    },
+    {
+      "idea": "Rendering Blender on the owner's PC",
+      "why": "16 GB with a shared-memory GPU: EEVEE and Cycles both ran it out of memory"
+    },
+    {
+      "idea": "Judging a walk from stills",
+      "why": "The Dec 25 walk passed by eye and slid 23 mm a frame; measure the planted sole (CIRCUIT_QUALITY.md M9)"
     }
   ],
   "next": [
-    "Gemini round 2 on the eight 41 s clips; if not passed by Dec 29, set the uploads back to private",
-    "Dec 30 after 7:00 AM CT: pinned comment, and Related video on the Short, cut3m and hook (YouTube only offers public videos)",
-    "003: check for the see-through wall fault, then upload for Jan 6"
+    "Dec 30, 7:01 AM CT: pin the comment on the older film. Jan 6: pin it on the new film and set it as Related video on its three cuts",
+    "Jan 6, 7:16 AM CT: first comments on Facebook, TikTok and X; Jan 7, 7:16 AM CT on Instagram (copy in posts/realms/002_SOVEREIGN.json, plus the full film link)",
+    "003 cannot share Jan 6; pick its date, check it for the see-through wall fault and run Gemini first"
   ],
   "unverified": [
-    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall"
+    "001 and 003 build the shading pass the way 002 did before Dec 22; not checked for the see-through wall",
+    "The Blender film has not been watched with sound in real time by anyone; it was checked by frames, strips and measurements"
   ],
   "actions": [
     {
@@ -68,6 +133,62 @@
       "ref": "https://youtube.com/shorts/ptJj_JGrrYQ",
       "by": "Claude",
       "at": "2026-12-24T01:10:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-full",
+      "state": "confirmed",
+      "ref": "https://youtu.be/kJSm0MFbpO4",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-short",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/_A4lPZ3zC1s",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-cut3m",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/EL2PD9wqBTs",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "youtube:lighthouse-hook",
+      "state": "confirmed",
+      "ref": "https://youtube.com/shorts/6nZOjJ52-Ls",
+      "by": "Claude",
+      "at": "2026-12-29T04:45:00.000Z"
+    },
+    {
+      "key": "facebook:post",
+      "state": "confirmed",
+      "ref": "Meta scheduled list, Jan 6 2027",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "instagram:post",
+      "state": "confirmed",
+      "ref": "Meta scheduled list, Jan 7 2027",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "tiktok:post",
+      "state": "confirmed",
+      "ref": "TikTok Studio list, Jan 6 2027 7:15 AM",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
+    },
+    {
+      "key": "x:post",
+      "state": "confirmed",
+      "ref": "X scheduled post 2137791161402040320, Jan 6 2027 7:15 AM",
+      "by": "Claude",
+      "at": "2026-12-29T06:15:00.000Z"
     }
   ]
 }

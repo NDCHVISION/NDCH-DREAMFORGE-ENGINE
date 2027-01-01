@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:02,020
+Even what remains true
+
+2
+00:00:02,020 --> 00:00:03,800
+can appear wrong.
+
+3
+00:00:04,140 --> 00:00:05,360
+Agreement does not
+
+4
+00:00:05,360 --> 00:00:06,980
+determine what is true.
+
+5
+00:00:07,300 --> 00:00:08,520
+And disagreement does not
+
+6
+00:00:08,520 --> 00:00:09,900
+make it false.
+
+7
+00:00:10,620 --> 00:00:12,950
+The line never moved.
