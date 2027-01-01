@@ -102,8 +102,8 @@ def build(K):
     # the clip is a lever: it gives when a sheet is pulled hard enough, stands open while the paper goes, and shuts again
     HG=bpy.data.objects.new('hinge_',None); K.COL.objects.link(HG); hp=(0,ty+.010,.0135)
     for o in JAW: o.parent=HG; o.location=tuple(np.array(o.location)-np.array(hp))
-    gape=lambda f:max(sm(219,225,f)*sm(306,296,f),sm(556,566,f)*sm(632,622,f))
-    K.mover(HG,lambda f:K.M(hp,K.ax((1,0,0),-radians(30)*gape(f))))
+    gape=lambda f:max(ss(217,223,f)*(1-ss(300,306,f)),ss(566,576,f)*(1-ss(630,636,f)))
+    K.mover(HG,lambda f:K.M(hp,K.ax((1,0,0),-radians(46)*gape(f))))
     # the eraser
     rb=K.mat('rubber',lambda t:dict(col=t.mix(t.ramp(t.xyz(t.pos())[2],.004,-.004) if 0 else t.noise(t.pos(),50.,4),(.30,.125,.115),(.42,.20,.18)),ro=.85,nor=t.bump(t.noise(t.pos(),260.,4),.5,.0006))); ERS=K.box('eraser',(.020,.0125,.046),rb,.0030,4,org=(0,0,.0225)); wn=K.box('worn',(.0205,.0128,.007),K.mat('worn',lambda t:dict(col=t.mix(t.noise(t.pos(),240.,4),(.05,.045,.05),(.24,.13,.125)),ro=.95,nor=t.bump(t.noise(t.pos(),300.,4),.7,.0008))),.0030,4,org=(0,0,.0033)); wn.parent=ERS
     # ---- the hand that rubs
@@ -154,7 +154,7 @@ def pose(K,f):
     # the copy
     o,gx,gy=COP; m=M['cop']
     if keep:
-        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,858,f)**1.6; C0=np.array([-.006-.05*dr,-.350,.004-.42*dr]); ang-=.5*dr; zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
+        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,858,f)**1.6; C0=np.array([-.006-.05*dr,-.350,.004-.42*dr]); ang-=.5*dr; zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); far=np.clip((u+SW*.30)/SW,0,1)**1.7; cur=cur+far*(v/SH)**1.3*(.030+.005*sin(f*.052+.6)); zz=zz-far*(v/SH)**1.2*(.016+.003*sin(f*.052))-far*.006; V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
     else:
         tk=take(f); V=rt(gx,gy,m,.0030); pull=sm(585,640,f); c=np.array([-.068,-.092]); d=np.hypot(gx-c[0],gy-c[1]); lift=tk*.055*np.exp(-(d/.085)**2)+tk*.010*np.exp(-(d/.16)**2); V[...,2]+=lift; V[...,0]+=-.200*pull*pull; V[...,1]+=-.110*pull*pull; V[...,2]+=.05*pull*pull
     setmesh(K,o,V.reshape(-1,3)); cop=V
@@ -181,7 +181,7 @@ def pose(K,f):
     if on:
         b=A2.b; b.R[:]=A2.T0[0]; b.loc=A2.T0[1].copy(); b.Rw=A2.T0[2]
         if keep:
-            h=(cop[int(cop.shape[0]*.40),3]+cop[int(cop.shape[0]*.40),4])/2; b.load(A2.K0); b.arm('L',h+A2.KW,pole=(-.5,-.3,-1.),hand=A2.KH)
+            i0=int(cop.shape[0]*.38); h=(cop[i0,3]+cop[i0,4])/2; b.load(A2.K0); b.arm('L',h+A2.KW,pole=(-.5,-.3,-1.),hand=A2.KH)
         else:
             i=(3,3); corner=cop[4,4]; appr=1-sm(482,534,f); b.arm('L',corner+A2.TW+np.array([-.16,-.12,.10])*appr+np.array([0,0,.012*sin(pi*sm(482,534,f))]),pole=(-.6,-.5,.6),hand=A2.TH)
         A2.pose()
