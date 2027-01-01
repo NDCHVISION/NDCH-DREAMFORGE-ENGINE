@@ -59,6 +59,10 @@ def textures():
         for i,l in enumerate(('received in full','14 March')): d.text((W*.11,S*(.72+.085*i)),l,fill=210,font=f2,anchor='lm',stroke_width=2)
         if nm=='press': im=im.filter(ImageFilter.GaussianBlur(3.))
         im.save(f'carbon_{nm}.png')
+def torn(x,nm,top=True):
+    """where a sheet parts, just below the jaw: ragged, and different for each sheet"""
+    k={'top':1.3,'car':4.1,'cop':7.7}[nm]; return SH/2-.0150-.0016*np.sin(x*61+k)-.0009*np.sin(x*173+2*k)-.0005*np.sin(x*517+3*k)-.0003*np.sin(x*1310+k)
+def part(gx,gy,nm,on): return np.minimum(gy,torn(gx,nm)) if on else gy
 def build(K):
     global TOP,CAR,COP,FIB,CRB,ERS,A1,A2,G,CLIP
     import bpy
@@ -99,10 +103,15 @@ def build(K):
     JAW=[K.box('jaw',(.092,.011,.0035),steel,.001,3)]; JAW[0].location=(0,ty,.0072); K.box('jawb',(.092,.006,.020),steel,.001,3).location=(0,ty+.0095,.006); K.tube('hinge',[(-.044,ty+.010,.0135),(.044,ty+.010,.0135)],.0032,steel)
     for i in range(9): K.tube('coil',[(-.0165+.0041*i+.0008*sin(a),ty+.010+.0046*cos(a),.0135+.0046*sin(a)) for a in np.linspace(0,2*pi,18)],.0008,steel,True)
     CLIP=K.emblem('mark',.072,gm,.0042); CLIP.location=(0,ty+.0165,.0450); CLIP.rotation_euler=(radians(-24),0,0); JAW+=[CLIP,K.tube('foot',[(0,ty+.004,.0085),(0,ty+.009,.0125)],.0045,gm)]
-    # the clip is a lever: it gives when a sheet is pulled hard enough, stands open while the paper goes, and shuts again
+    global STUB
+    STUB=[]
+    for nm,z,m_,t0 in(('top',.0053,topm,218),('car',.0041,cam,236),('cop',.0031,copm,562)):
+        X=np.linspace(-SW/2,SW/2,420); e=torn(X,nm); V=np.r_[np.c_[X,0*X+SH/2,0*X+z],np.c_[X,e+.0012,0*X+z],np.c_[X,e,0*X+z+.0007+.0005*np.sin(X*700)]]; o=K.mesh('stub_'+nm,V,[(k*420+i,k*420+i+1,(k+1)*420+i+1,(k+1)*420+i) for k in range(2) for i in range(419)],m_,180); l=o.data.uv_layers.new(name='UVMap'); vi=np.empty(len(o.data.loops),int); o.data.loops.foreach_get('vertex_index',vi); l.data.foreach_set('uv',np.c_[V[:,0]/SW+.5,V[:,1]/SH+.5][vi].astype('f4').ravel())
+        if nm=='top': o.data.attributes.new('er','FLOAT','POINT')
+        STUB.append((o,t0))
     HG=bpy.data.objects.new('hinge_',None); K.COL.objects.link(HG); hp=(0,ty+.010,.0135)
     for o in JAW: o.parent=HG; o.location=tuple(np.array(o.location)-np.array(hp))
-    gape=lambda f:max(ss(217,223,f)*(1-ss(300,306,f)),ss(566,576,f)*(1-ss(630,636,f)))
+    gape=lambda f:0.   # it never lets go (both reviewers, Jan 1: a clip that opens by itself). The sheets tear off under it and leave their stubs
     K.mover(HG,lambda f:K.M(hp,K.ax((1,0,0),-radians(46)*gape(f))))
     # the eraser
     rb=K.mat('rubber',lambda t:dict(col=t.mix(t.ramp(t.xyz(t.pos())[2],.004,-.004) if 0 else t.noise(t.pos(),50.,4),(.30,.125,.115),(.42,.20,.18)),ro=.85,nor=t.bump(t.noise(t.pos(),260.,4),.5,.0006))); ERS=K.box('eraser',(.020,.0125,.046),rb,.0030,4,org=(0,0,.0225)); wn=K.box('worn',(.0205,.0128,.007),K.mat('worn',lambda t:dict(col=t.mix(t.noise(t.pos(),240.,4),(.05,.045,.05),(.24,.13,.125)),ro=.95,nor=t.bump(t.noise(t.pos(),300.,4),.7,.0008))),.0030,4,org=(0,0,.0033)); wn.parent=ERS
@@ -145,14 +154,15 @@ def pose(K,f):
     def rt(gx,gy,m,z):
         c,sn=cos(m[2]),sin(m[2]); py=SH/2; return np.stack([gx*c-(gy-py)*sn+m[0],gx*sn+(gy-py)*c+py+m[1],np.zeros_like(gx)+z],-1)
     # top sheet: dented under the rubber, crease humped ahead of it when it catches
-    o,gx,gy=TOP; er=ERC(gx,gy,g)/14.; o.data.attributes['er'].data.foreach_set('value',er.astype('f4').ravel()); p=stroke(f); V=rt(gx,gy,M['top'],.0052)
+    for o,t0 in STUB: o.hide_render=not(t0<=f<(641 if 0 else 640))
+    o,gx,gy=TOP; er=ERC(gx,gy,g)/14.; gy=part(gx,gy,'top',218<=f<640); o.data.attributes['er'].data.foreach_set('value',er.astype('f4').ravel()); p=stroke(f); V=rt(gx,gy,M['top'],.0052)
     live=(f<240 or keep); st=2*pi*ph(g)/P; dirn=cos(st)
     if live: d2=((gx-p[0])/.016)**2+((gy-p[1])/.013)**2; V[...,2]+=-.0007*np.exp(-d2)+.0011*np.exp(-(((gx-p[0]-.021*np.sign(dirn))/.0075)**2+((gy-p[1])/.022)**2))*abs(dirn)
     catch=exp(-((g-196)/9.)**2) if g<=214 else exp(-max(0,g-214)/12.); V[...,2]+=.0085*catch*np.exp(-(((gx-p[0]-.030)/.0085)**2+((gy-p[1])/.040)**2)); er2=np.clip(er/2.5,0,1); V[...,2]+=.0007*er2*np.sin(gx*900+gy*400)*np.sin(gy*1100-gx*300)
     q=sm(224,284,f) if not keep else 0; V[...,2]+=.020*q*np.exp(-((gx+.06)/.05)**2)*(1+.4*np.sin(gy*30))+.0015*q; curl(V,gx,gy,M['top'][2],.105*sin(pi*min(1,q*1.0))**.6*(q>0)*(1-.55*q),.017); setmesh(K,o,V.reshape(-1,3)); o.hide_render=False
-    o,gx,gy=CAR; m=M['car']; V=rt(gx,gy,m,.0040); q=sm(238,334,f) if not keep else 0; V[...,2]+=q*(.0022+.011*np.exp(-((gx-.076)/.03)**2)*(.5+.5*np.sin(gy*22+1))); curl(V,gx,gy,m[2],.120*sin(pi*min(1,q))**.6*(q>0)*(1-.5*q),.019); setmesh(K,o,V.reshape(-1,3))
+    o,gx,gy=CAR; gy=part(gx,gy,'car',236<=f<640); m=M['car']; V=rt(gx,gy,m,.0040); q=sm(238,334,f) if not keep else 0; V[...,2]+=q*(.0022+.011*np.exp(-((gx-.076)/.03)**2)*(.5+.5*np.sin(gy*22+1))); curl(V,gx,gy,m[2],.120*sin(pi*min(1,q))**.6*(q>0)*(1-.5*q),.019); setmesh(K,o,V.reshape(-1,3))
     # the copy
-    o,gx,gy=COP; m=M['cop']
+    o,gx,gy=COP; gy=part(gx,gy,'cop',f>=562); m=M['cop']
     if keep:
         u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,856,f)**1.4; C0=np.array([-.006-.40*dr,-.350-.05*dr,.004+.045*sm(0,.5,dr)]); ang+=.10*dr;   # the hand that holds it draws it out to the left, over the desk; it used to sink through the wood
         zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); far=np.clip((u+SW*.30)/SW,0,1)**1.7; cur=cur+far*(v/SH)**1.3*(.030+.005*sin(f*.052+.6)); zz=zz-far*(v/SH)**1.2*(.016+.003*sin(f*.052))-far*.006; V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
@@ -189,30 +199,40 @@ def pose(K,f):
 def rotx(a): return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
 def ERpts(p,f): return ERC(p[:,0],p[:,1],f)/14.
 def score(M):
-    """Her name is four notes on one worn upright piano: Ruth, O, ka, for. Every time the eraser goes over it a note is gone, and only the key is left, moving with no string under it. The sheet underneath has all four. Nothing else is music here. No pad, no drone, no chime."""
+    """Low and close. Her name is four notes on one worn upright piano: Ruth, O, ka, for. While she is being rubbed out nobody hears it, only the rubber, the desk, and the keys going down with no string under them. The sheet underneath has all four. Nothing else is music here. No pad, no drone, no chime."""
     import real as R
     q=np.random.default_rng(12); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); PI='Upright Piano, Knight'; HP_='Harpsichord, Italian'; fr=M.F_
-    NM=['A3','C4','E4','D4']
+    NM=['A2','C3','E3','D3']; felt=lambda x,hi=1100:M.bp(x,None,hi)
     key=lambda n_,f,g:P(R.note(PI,n_,'_rel_',d=.35,rel=.12),f,g,.12,.15)
     def say(f0,gaps,have,g,oct_=0,vl='vl1',w=.4,d=3.2,keyg=.8):
         f=f0
         for i,n_ in enumerate(NM):
-            if i in have: P(R.note(PI,R.midi(n_)+12*oct_,vl+'_',d=d,rel=.9),f,g*(1,.72,.86,.94)[i],-.10+.07*i,w)
+            if i in have: P(felt(R.note(PI,R.midi(n_)+12*oct_,vl+'_',d=d,rel=.9),1000 if f<300 else 1900),f,1.15*g*(1,.72,.86,.94)[i],-.10+.07*i,w)
             key(n_,f,keyg*(1 if i not in have else .25)); f+=gaps[i]
-    say(3,(12,7,7,0),(0,1,2,3),.95,d=1.6); say(48,(12,7,8,0),(0,2,3),.80,d=1.5); say(95,(13,8,8,0),(0,3),.66,d=1.6); say(140,(13,8,8,0),(3,),.55,d=1.9); say(184,(11,8,7,0),(),0,keyg=1.15)
+    # no tune while she is being rubbed out: only her four keys going down with nothing under them, and fewer fingers sure of it each time
+    for b,gs in((3,(12,7,7,0)),(48,(12,7,8,0)),(95,(13,8,8,0)),(140,(13,8,8,0)),(184,(11,8,7,0))):
+        f=b
+        for i_,n_ in enumerate(NM): key(n_,f,.9); f+=gs[i_]
+    # the desk takes every stroke: the lowest strings of the piano, hit and stopped with the flat of a hand. It gets closer together
+    for k,f in enumerate((0,26,52,77,101,124,145,164,181,196,208)): P(M.bp(R.note(PI,'A0' if k%2==0 else 'G#0','vl2',d=.34,rel=.20),28,260),f,.95+.05*k,0,.14); P(R.hit('Cajon','hit1_mp',-16,k%2,.20,None,300),f,.50+.05*k,0,.10)
     # rubber on paper, drawn by the hand itself
-    src=M.nz(700,5200); lo=M.nz(140,640); g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/8.4))**.8)*dv*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.3,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.07,.07,.7,1.]),0))); M.extra=(src*(.15*v**1.6)[:,None]+lo*(.24*v)[:,None])*lvl[:,None]
+    src=M.nz(700,5200); lo=M.nz(140,640); g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/8.4))**.8)*dv*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.3,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.07,.07,.7,1.]),0))); M.extra=(src*(.15*v**1.6)[:,None]+lo*(.24*v)[:,None])*lvl[:,None]*3.2
+    w_=np.cos(2*pi*np.interp(np.arange(0,214,.25),_G,_PH)/8.4); t0=np.arange(0,214,.25); cr_=[t0[k] for k in range(1,len(w_)-1) if abs(w_[k])<abs(w_[k-1]) and abs(w_[k])<=abs(w_[k+1])]
+    for k,f in enumerate(cr_): P(R.hit('Guiro','Fast',-8+2*(k%2),k%2,.11,240,3000,.07),f,.50*(1.2 if k%4==0 else .8),(-.2,.2)[k%2],.10)
     # the sheet gives
     for f,a in ((186,.4),(196,.8),(205,.5)): P(M.crack(.018,900,6500),f,a*.4,0,.2)
     u=M.tt(.55); P(M.edge(M.bp(q.normal(size=len(u)),1100,8500)*(q.random(len(u))>.55)*np.interp(u,[0,.05,.4,.55],[0,1,.7,0]),200),218,.85,.2,.2); M.hush(215,217.5,.8)
-    for f,n_,g_ in((218,'F#1',1.3),(301,'E1',.9),(567,'G#1',1.1),(631,'F#1',.9)): P(R.note(HP_,n_,'-rel_',d=.30),f,g_,-.05,.25); P(R.note(HP_,R.midi(n_)+12,'-rel_',d=.2),f+1.1,g_*.6,-.05,.25)      # a spring, a jaw
-    for f,d,g_ in((232,1.0,.22),(276,1.6,.13),(588,1.1,.20),(826,.7,.15)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),1500,6800)*np.sin(pi*u/d)**1.3*(.6+.4*np.sin(2*pi*9*u)),900),f,g_,.3 if f<500 else -.4,.25)
+    for f,d,g_ in((237,.28,.50),(563,.42,.62)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),900,6500)*(q.random(len(u))>.6)*np.interp(u,[0,.04,d*.7,d],[0,1,.8,0]),200),f,g_,(.2,-.3)[f>500],.16)      # the carbon, then hers, off at the clip
+    for f,d,g_ in((232,1.0,1.5),(276,1.6,1.1),(588,1.1,1.3),(826,.7,.8)):
+        u=M.tt(d); n_=len(u); tick=np.zeros(n_); t_=.02
+        while t_<d-.03: tick[int(t_*M.SR)]=q.uniform(.3,1)*np.sin(pi*t_/d); t_+=q.exponential(.011)+.002
+        kern=q.normal(size=120)*np.exp(-np.arange(120)/26.); x=M.bp(np.convolve(tick,kern)[:n_],500,5200)+.10*M.bp(q.normal(size=n_),300,2600)*np.sin(pi*u/d)**2; P(M.edge(x,600),f,g_,.3 if f<500 else -.4,.14)
     # underneath: the whole name, slowly, the way a finger reads it. Quieter than it was written, and all there
-    say(366,(33,26,28,0),(0,1,2,3),.62,0,'vl1',.6,4.2,.35)
+    say(366,(33,26,28,0),(0,1,2,3),.74,0,'vl1',.5,4.2,.35)
     P(R.note(PI,'A1','vl1_',d=5.,rel=2.),366,.42,-.2,.6); P(R.note(PI,'F1','vl1_',d=5.,rel=2.),453,.40,-.2,.6)
     # somebody kept it
     say(660,(27,20,22,0),(0,1,2,3),.95,0,'vl2',.6,4.5,.2)
     for f,n_,g_ in((660,'D2',.62),(660,'A2',.40),(707,'F2',.50),(729,'A#1',.60),(729,'F2',.40),(786,'C2',.50),(786,'E3',.34)): P(R.note(PI,n_,'vl1_',d=5.,rel=2.),f,g_,-.2,.6)
-    for f,n_,g_ in((786,'A4',.40),(806,'G4',.34),(820,'E4',.40)): P(R.note(PI,n_,'vl1_',d=3.,rel=1.2),f,g_,.15,.6)
+    for f,n_,g_ in((786,'A3',.40),(806,'G3',.34),(820,'E3',.40)): P(R.note(PI,n_,'vl1_',d=3.,rel=1.2),f,g_,.15,.6)
 NT=lambda s:41.2*2**(s/12)
 ROOM=(1.6,.38)

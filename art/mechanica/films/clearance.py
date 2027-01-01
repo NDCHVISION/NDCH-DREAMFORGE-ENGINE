@@ -213,6 +213,7 @@ def BI_(n):
 def score(M):
     """The weight is in the oak: a loaded yoke creaking and its iron pin settling at the end of every swing. What goes past his face is only air, short and close, a player's breath bent downward as it leaves. The bell itself is struck once in the whole film, when he reaches out his hand. No pad, no drone, no boom, no whoosh."""
     import real as R
+    import glob as GL_; CHN=bool(GL_.glob(R.ROOT+'/**/Chains/**/*.wav',recursive=True))
     q=np.random.default_rng(4); SR=M.SR; half=T/2; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); G_=PULL+SH
     src=[R.hit('Didgeridoo',p,-9,0,None) for p in('Sus2','Sus3','Sus8')]
     for k in range(24):
@@ -221,7 +222,9 @@ def score(M):
         P(w_,f-.5*d*30,1.35*near*(.25+.75*min(1,near)),(.5,-.5)[k%2]*.5,.16)
         for z,(st,g_) in enumerate(((-15,.62),(-21,.5))):      # the oak yoke, loaded at the end of every swing
             c=R.hit('Guiro','Slow',st-2*(k%2)+q.uniform(-.8,.8),(k+z)%2,.80+.12*z,160,2300,.35); ca=int(.22*len(c)); c[:ca]*=np.linspace(0,1,ca)**1.5; P(c,f+half/2-13+5*z+q.uniform(-1,1),g_*(.16+.50*near),(-.45,.45)[k%2],.4)
-        for z in range(3): P(R.hit('Anvil','Hit3_v1',-9-3*z,z,.09,300,3600,.06),f+half/2+3+2.3*z+q.random(),.07+.16*near*(1-.25*z),(-.4,.4)[k%2],.4)      # the pin in its iron
+        # the mass of it: iron groaning in its bearing as the swing turns, and the floor taking the weight as it goes by. Never twice the same
+        for z,(st,g_) in enumerate(((-26,1.0),(-31,.8))): gr=R.hit('Brake Drum','Bowed',st-1.5*(k%3)+q.uniform(-1,1),(k+z)%2,1.25,38,620,.6); ga=int(.35*len(gr)); gr[:ga]*=np.linspace(0,1,ga)**1.3; P(gr,f+half/2-20+7*z+q.uniform(-2,2),g_*(.34+.80*near),(-.35,.35)[k%2],.45)
+        P(R.hit('Bass Drum 2','',-10-2*(k%2),k%3,.9,None,110,.6),f-3,.30+.62*near,0,.25); P(R.hit('Chains','',-7,k,.5,200,2600,.3),f+half/2+2,.10+.20*near,(-.4,.4)[k%2],.4) if CHN else None
         c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.03+.13*near,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.04+.18*near,(-.35,.35)[k%2],.35)
     boot=lambda f,g,s_=-9,pan=.1:(P(R.hit('Cajon','hit1_mp',s_,int(f)%2,.28,None,900),f,g,pan,.3),P(R.hit('Cabasa','Hit',-5,0,.06,1200,6000),f,g*.16,pan,.25))
     for f,g in((170,.42),(184,.46),(194,.36),(206,.5),(242,.38),(255,.42),(271,.6),(284,.55),(245+SH,.34),(258+SH,.38),(G_+8,.75),(G_+14,.7)): boot(f,g)
