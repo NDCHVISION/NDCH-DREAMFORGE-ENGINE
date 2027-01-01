@@ -97,14 +97,16 @@ def build(K):
             d=min(1,.25+s*1.6); V.append((x+.010*sin(s*14+x*6),y+.006*sin(x*30+s*5)*d,zc+(.011*sin(x*19+s*9+1)+.006*sin(x*43-s*21))*d+.010*exp(-((x-.02)/.07)**2-((s-.20)/.06)**2)*2))
     o=K.mesh('work',V,[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(m-1) for i in range(n-1)],wool[1],180); so=o.modifiers.new('s','SOLIDIFY'); so.thickness=.007
     K.lathe('spool',[(0,0),(.016,0),(.016,.004),(.010,.006),(.010,.032),(.016,.034),(.016,.038),(0,.038)],wood,32,.0).location=(-.20,RY-.56,TZ); K.lathe('thr',[(0,.007),(.0145,.008),(.0145,.030),(0,.031)],K.mat('thr',col=(.60,.55,.46),ro=.8),32,0).location=(-.20,RY-.56,TZ)
+    global NDL,THR; st_=K.mat('steel',col=(.75,.75,.78),met=1.,ro=.16); NDL=K.tube('ndl',[(0,0,0),(0,0,.046)],.00075,st_,res=3); NDL.rotation_mode='QUATERNION'; THR=K.tube('thrd',[(0,0,k*.01) for k in range(24)],.00075,K.mat('thrm',col=(.80,.76,.66),ro=.7),res=2)
     card=pl('card',(.33,.24,.15),(.47,.35,.23),9.,.85,.2)
     for nm,sz,lc in(('b0',(.062,.002,.105),(0,-.031,.0)),('b1',(.062,.002,.105),(0,.031,.0)),('b2',(.002,.062,.105),(-.031,0,0)),('b3',(.002,.062,.105),(.031,0,0)),('b4',(.062,.040,.002),(0,-.045,.055))): q=K.box('bx'+nm,sz,card,.0005,1); q.location=lc; q.parent=globals().setdefault('BOX',__import__('bpy').data.objects.new('BOX',None)) if 'BOX' in globals() else globals().setdefault('BOX',bpy.data.objects.new('BOX',None))
+    ink=K.mat('ink',col=(.045,.035,.030),ro=.8); a_=np.linspace(-.5*pi-.45+2*pi,-.5*pi+.45,40)[::-1]; sh=[(.0175*cos(q),.012+.0175*sin(q)) for q in np.linspace(-.30*pi,1.30*pi,36)]+[(-.0075,-.016),(-.0075,-.030),(.0075,-.030),(.0075,-.016)]; [setattr(K.mesh('bxi',[(x,sy,z) for x,z in sh],[tuple(range(len(sh)))],ink),'parent',BOX) for sy in(-.0325,.0325)]
     K.COL.objects.link(BOX) if BOX.name not in K.COL.objects else None
     # sockets, flex, and one bulb in two places
-    K.tube('flex',[tuple(PEND+(0,0,.05)),tuple(PEND+(.004,0,.5)),tuple(PEND+(0,0,1.0))],.0035,iron)
-    for P in(PEND,): K.lathe('so',[(0,.062),(.010,.060),(.020,.048),(.022,.004),(.017,0),(.017,.020),(0,.020)],K.mat('bak',col=(.028,.018,.014),ro=.28,coat=.4),48,.002).location=P
+    K.tube('flex',[tuple(PEND+(0,0,.05)),tuple(PEND+(.004,0,.5)),tuple(PEND+(0,0,1.0))],.0050,K.mat('cord',col=(.50,.40,.27),ro=.9))
+    for P in(PEND,): K.lathe('so',[(0,.062),(.010,.060),(.020,.048),(.022,.004),(.017,0),(.017,.020),(0,.020)],K.mat('bak',col=(.42,.30,.15),met=.9,ro=.38),48,.002).location=P
     K.lathe('rose',[(0,0),(.050,0),(.050,.010),(.034,.022),(.028,.050),(.020,.052),(.020,.024),(0,.024)],K.mat('por',col=(.55,.52,.46),ro=.25,coat=.5),64,.003); R=bpy.data.objects['rose']; R.location=(SOCK[0],SOCK[1],SOCK[2]+.052); R.rotation_euler=(pi,0,0); K.tube('arm',[(.56,SOCK[1],SOCK[2]+.055),(SOCK[0],SOCK[1],SOCK[2]+.055)],.011,iron)
-    em=K.emit('hotR',(1.,.60,.27),30.); em2=K.emit('hotL',(1.,.60,.27),30.); dead=K.mat('dead',col=(.50,.44,.36),ro=.06,coat=1.,cr=.02); cap=K.mat('cap',col=(.55,.50,.42),met=1.,ro=.30)
+    em=K.emit('hotR',(1.,.66,.34),7.); em2=K.emit('hotL',(1.,.66,.34),7.); dead=K.mat('dead',col=(.50,.44,.36),ro=.06,coat=1.,cr=.02); cap=K.mat('cap',col=(.55,.50,.42),met=1.,ro=.30)
     def bulb(nm,m):
         e=bpy.data.objects.new(nm,None); K.COL.objects.link(e); g=K.lathe(nm+'g',[(0,-.108),(.014,-.106),(.026,-.096),(.0305,-.080),(.030,-.066),(.022,-.046),(.0145,-.030),(.0135,-.022)],m,48,.006,180); c=K.lathe(nm+'c',[(.0138,-.024),(.0138,-.018),(.0128,-.016),(.0138,-.013),(.0128,-.010),(.0138,-.007),(.0128,-.004),(.010,.002),(0,.004)],cap,40,0); g.parent=c.parent=e; g.visible_shadow=False; return e,g
     BR=bulb('bulbR',em); BL=bulb('bulbL',em2); BR+=(em,dead); BL+=(em2,dead)
@@ -112,14 +114,14 @@ def build(K):
     for l in(LR,LL): l.visible_camera=False
     K.area('moon',(-3.1,DY+1.0,ZL+3.0),(.1,RY-.4,ZL+.9),.8,70,(.42,.58,1.)); K.area('street',(0,Y0-2.9,1.7),(0,Y0,1.0),.7,12,(.45,.62,1.),sy=1.3)
     HINT=K.area('hint',(.10,Y0+1.5,1.95),(0,Y0-.6,1.08),.34,2.4,(1.,.62,.32))
-    global MK,TK,FK; TK=K.area('tk',(-1.1,RY-1.1,ZL+1.95),(.0,RY-.3,ZL+1.15),.35,0.,(.42,.58,1.)); FK=K.area('fk',(-.45,-.35,ZL+2.0),tuple(SOCK),.35,0.,(.42,.58,1.)); MK=K.area('mk',(-.75,2.35,ZL+1.75),(0,1.42,ZL+1.05),.30,0.,(.46,.60,1.))
+    global MK,TK,FK,GK; GK=K.area('gk',(.02,RY-.85,ZL+1.42),(-.36,RY-.25,ZL+1.56),.12,0.,(1.,.64,.34)); TK=K.area('tk',(-1.1,RY-1.1,ZL+1.95),(.0,RY-.3,ZL+1.15),.35,0.,(.42,.58,1.)); FK=K.area('fk',(-.45,-.35,ZL+2.0),tuple(SOCK),.35,0.,(.42,.58,1.)); MK=K.area('mk',(-.75,2.35,ZL+1.75),(0,1.42,ZL+1.05),.30,0.,(.46,.60,1.))
     K.area('spill',(0,Y0-1.0,2.9),(0,Y0-.5,.9),.5,1.4,(.40,.55,.95)); K.world(lambda t,x,y,z:((.0035,.0045,.0075,1),(.0035,.0045,.0075,1)))
     # people
     hm=K.mat('coil',col=(.016,.011,.009),ro=.40); gm=K.mat('coilg',col=(.20,.18,.16),ro=.45); wl=clothmat(K,'wl',(.17,.060,.042),(.27,.10,.068),.95,.25); hd=clothmat(K,'hd',(.13,.155,.19),(.21,.245,.29),.95,.25); sk=clothmat(K,'sk',(.045,.048,.060),(.080,.085,.10)); jn=clothmat(K,'jn',(.045,.055,.080),(.085,.10,.14)); lea=K.mat('lea',lambda t:dict(col=(.045,.030,.022),ro=.5,nor=t.bump(t.noise(t.pos(),90.,4),.3,.002)))
     still=lambda b:stand(b,0,0,0,0,w=.1)
-    MO=Actor(K,'mother',1.66,'brown',still,iris=(.07,.034,.015),brow=(.016,.011,.009)); MO.skin=faceskin(K,'mskin','brown',age=.85); MO.garment('shirt',wl,ease=.022,smooth=30,hem=.03,sleeve=.90,stiff=3.); MO.collar(wl,h=.010,flare=.0,thick=.0025); MO.garment('pants',sk,ease=.030,leg=.95,top=-.01); MO.belt(sk); MO.boots(lea,shaft=.35); MO.b.browlen=.5; MO.b.browfine=1; MO.body(sub=2,more=noeyes); prep(MO); eyeballs(MO,(.075,.036,.016))
+    MO=Actor(K,'mother',1.66,'brown',still,iris=(.07,.034,.015),brow=(.016,.011,.009)); MO.skin=faceskin(K,'mskin','brown',age=.85); MO.b.dq=True; MO.garment('shirt',wl,ease=.022,smooth=30,hem=.03,sleeve=.90,stiff=3.); MO.collar(wl,h=.010,flare=.0,thick=.0025); MO.garment('pants',sk,ease=.030,leg=.95,top=.08); MO.belt(sk); MO.boots(lea,shaft=.35); MO.b.browlen=.5; MO.b.browfine=1; MO.body(sub=2,more=noeyes); prep(MO); eyeballs(MO,(.075,.036,.016))
     b=MO.b; u=b.H/1.7; hc=b.h[BI['head']]; top=b.v0[:,2].max(); MO.coils(hm,N=36000,L=.006,r=.0010,line=-.022,wire=.00013,seed=2,puffs=[((0,hc[1]+.060*u,top+.012*u),.066*u)]); MO.coils(gm,N=1500,L=.009,r=.0010,line=-.022,wire=.00015,seed=9)
-    BO=Actor(K,'boy',1.28,'brown',still,iris=(.055,.026,.011),brow=(.012,.009,.007)); BO.skin=faceskin(K,'bskin',((.17,.082,.048),(.28,.145,.088)),age=.05); BO.garment('shirt',hd,ease=.026,smooth=30,hem=.04,sleeve=1.0,stiff=3.); BO.collar(hd,h=.026,flare=.10,fall=.3); BO.garment('pants',jn,ease=.024,leg=.95,top=-.01); BO.belt(jn); BO.boots(lea,shaft=.35); BO.b.browlen=.6; BO.b.browfine=1; BO.body(sub=2,more=noeyes); prep(BO); eyeballs(BO,(.055,.026,.011)); BO.coils(hm,N=36000,L=.011,r=.0013,line=-.030,wire=.00012,seed=5)
+    BO=Actor(K,'boy',1.28,'brown',still,iris=(.055,.026,.011),brow=(.012,.009,.007)); BO.skin=faceskin(K,'bskin',((.17,.082,.048),(.28,.145,.088)),age=.05); BO.b.dq=True; BO.garment('shirt',hd,ease=.026,smooth=30,hem=.04,sleeve=1.0,stiff=3.); BO.collar(hd,h=.026,flare=.10,fall=.3); BO.garment('pants',jn,ease=.024,leg=.95,top=.08); BO.belt(jn); BO.boots(lea,shaft=.35); BO.b.browlen=.6; BO.b.browfine=1; BO.body(sub=2,more=noeyes); prep(BO); eyeballs(BO,(.055,.026,.011)); BO.coils(hm,N=36000,L=.011,r=.0013,line=-.030,wire=.00012,seed=5)
     # a satchel strap would read as school; he has nothing but the climb
 def seat(b,x,y,z0,face,lean,hz=.47,spread=.11,fwd=.40):
     from figure import rot,eul,BI; import dress as D
@@ -132,14 +134,14 @@ def head(b,p,y,r=0.,ex=0.,ez=0.):
 def grip(b,k,c,ax,pole,side=1.,r=.032):
     """hand round a bulb whose neck is at c, fingers pointing along ax"""
     b.arm(k,c-np.array(ax)*.118-np.array(side)*.034,pole,hand=(tuple(side),tuple(ax))); b.curl(k,(38,40,42,46),spread=4,thumb=(26,-18,16)); b.fk()
-SMILE=dict(browInnerUp=.85,mouthSmile=.62,cheekSquint=.35,eyeSquint=.05,mouthDimple=.3,jawOpen=.03)
+SMILE=dict(browInnerUp=1.,browOuterUp=.15,mouthSmile=.34,cheekSquint=.28,eyeSquint=.04,jawOpen=.085,mouthStretch=.12,mouthShrugLower=.10)
 def mom(b,s,t):
     if s in('look',): from cast import stand; stand(b,-.0,.9,ZL,0); return 'hide'
     if s in('take','fit'):
         from cast import stand
         P=PEND if s=='take' else SOCK; c=P+(0,0,-.040)
         if s=='take': stand(b,PEND[0]+.02,RY+.02-.0,ZL,0,w=.10,lean=10); head(b,-16,4,0,-8,0); grip(b,'R',c,(0,-.45,.9),(-.6,.5,-.5),(.25,-.95,-.35)) if 0 else b.arm('R',c+(-.045,.085,-.055),(-.7,.5,-.5),hand=((.55,-.80,.0),(.25,.0,.97)))
-        else: stand(b,SOCK[0]-.46,SOCK[1]+.16,ZL,62,w=.10,lean=2); head(b,-20,-6,0,-8,0); b.arm('R',c+(-.085,.020,-.060),(-.5,.6,-.6),hand=((.95,-.25,.1),(.15,.10,.98)))
+        else: stand(b,SOCK[0]-.40,SOCK[1]+.13,ZL,62,w=.10,lean=3); head(b,-20,-6,0,-8,0); b.arm('R',c+(-.085,.020,-.060),(-.5,.6,-.6),hand=((.95,-.25,.1),(.15,.10,.98)))
         b.curl('R',(34,38,42,46),spread=4,thumb=(24,-20,14)); b.fw=dict(browDown=.25,eyeSquint=.30,mouthPress=.45,browInnerUp=.25); return
     seat(b,0,RY+.07,ZL,0,13)
     nd=np.array([.015,RY-.335,TZ+.062]); 
@@ -166,26 +168,34 @@ def kid(b,s,t):
         b.arm('R',b.j('upperarm01.R')+(.05,.26,-.20),(.4,-.6,-.8),hand=((-1,0,.2),(0,.7,.7))); b.arm('L',b.j('upperarm01.L')+(-.06,-.16,-.30),(-.4,-.6,-.3),hand=((1,0,0),(0,-.2,-1))); [b.curl(q,(60,70,70,70),thumb=(30,-10,30)) for q in 'LR']
         b.fw=dict(browInnerUp=.7,eyeWide=.35,jawOpen=.22,mouthSmile=.45,cheekSquint=.2); return
     if s in('find','know'):
-        stand(b,0,1.42 if s=='know' else 1.20,ZL,180,w=.085); head(b,2 if s=='know' else 0,0,0,0,-4); b.fw=dict(browInnerUp=1.,mouthFrown=.45,mouthPress=.25,mouthShrugLower=.35,eyeSquint=.05) if s=='know' else {}; return
+        stand(b,0,1.42 if s=='know' else 1.20,ZL,180,w=.085); head(b,-7 if s=='know' else 0,2,0,-12,2); b.fw=dict(browInnerUp=1.,browOuterUp=.10,mouthFrown=.60,mouthPress=.15,mouthShrugLower=.55,eyeWide=.18) if s=='know' else {}; return
     if s=='fetch':
-        stand(b,SOCK[0]-.34,SOCK[1]+.14,ZL+.44,62,w=.085,lean=2); head(b,-14,-4,0,-8,0); c=SOCK+(0,0,-.040); b.arm('R',c+(-.072,.018,-.052),(-.5,.6,-.6),hand=((.95,-.25,.1),(.15,.10,.98))); b.curl('R',(34,38,42,46),spread=4,thumb=(24,-20,14)); b.fw=dict(browInnerUp=.45,mouthPress=.45,browDown=.15); return
+        stand(b,SOCK[0]-.32,SOCK[1]+.13,ZL+.44,62,w=.085,lean=3); head(b,-14,-4,0,-8,0); c=SOCK+(0,0,-.040); b.arm('R',c+(-.072,.018,-.052),(-.5,.6,-.6),hand=((.95,-.25,.1),(.15,.10,.98))); b.curl('R',(34,38,42,46),spread=4,thumb=(24,-20,14)); b.fw=dict(browInnerUp=.45,mouthPress=.45,browDown=.15); return
     # on the chair beside the table, lighting her hands
-    stand(b,-.415,RY-.09,ZL+.44,50,w=.08,lean=7); head(b,8,-8,0,8,-6) if s=='give' else head(b,20,-14,0,10,-8); c=PEND+(0,0,-.040); b.arm('L',c+(-.050,.000,-.070),(-.2,-.3,-.9),hand=((.80,.10,.05),(.35,.05,.93))); b.curl('L',(30,34,38,42),spread=4,thumb=(24,-20,14)); b.fw=dict(browInnerUp=.55,mouthSmile=.42,cheekSquint=.40,eyeSquint=.10)
+    stand(b,-.400,RY-.10,ZL+.44,48,w=.08,lean=10); head(b,8,-8,0,8,-6) if s=='give' else head(b,20,-14,0,10,-8); c=PEND+(0,0,-.040); b.arm('L',c+(-.050,.000,-.070),(-.2,-.3,-.9),hand=((.80,.10,.05),(.35,.05,.93))); b.curl('L',(30,34,38,42),spread=4,thumb=(24,-20,14)); b.fw=dict(browInnerUp=.55,mouthSmile=.42,cheekSquint=.40,eyeSquint=.10)
 def pose(K,f):
     from facekit import drive,setballs
     s,a,b_=shot(SHOTS,f); t=(f-a)/(b_-a); r,l=lit(f)
     vm=s in('sew','hear','box','take','fit','find','give','end'); vb=s in('foot','up','look','flood','run','find','know','fetch','give','end')
     mom(MO.b,s,t); MO.pose(); drive(MO); MO.show(vm); setballs(MO,vm); kid(BO.b,s,t); BO.pose(); drive(BO); BO.show(vb); setballs(BO,vb)
-    LR.data.energy=17*r*(2.2 if s in('up','foot') else 1.); LL.data.energy=52*l*(5. if s=='flood' else 2.2 if s=='run' else .35 if s=='fetch' else .5 if s=='fit' else .30 if s=='find' else 1.2); MK.data.energy=15. if s=='know' else 0.; TK.data.energy=3. if s=='take' else 5. if s=='find' else 0.; FK.data.energy=1.6 if s in('fit','fetch') else 0.; HINT.data.energy=11. if s=='foot' else 26.*l if s=='flood' else 0.
+    who=dict(foot=BO,hear=MO,know=BO,end=MO,give=MO,sew=MO).get(s)
+    if who: K.CD.dof.focus_distance=float(np.linalg.norm((who.b.j('eye.L')+who.b.j('eye.R'))/2-camera(f)['p'])-.012*who.b.H/1.7)
+    GK.data.energy=1.5 if s=='give' else 0.
+    LR.data.energy=17*r*(2.2 if s in('up','foot') else .30 if s=='take' else .62 if s=='hear' else .8 if s=='end' else 1.); LL.data.energy=52*l*(5. if s=='flood' else 2.2 if s=='run' else .16 if s=='fetch' else .18 if s=='fit' else .30 if s=='find' else 1.2); MK.data.energy=15. if s=='know' else 0.; TK.data.energy=3. if s=='take' else 5. if s=='find' else 0.; FK.data.energy=1.6 if s in('fit','fetch') else 0.; HINT.data.energy=11. if s=='foot' else 26.*l if s=='flood' else 0.
     inroom=f<424 or f>=800; inland=474-14<=f<770
     for (e,g,hot,dd),on,vis,P in((BR,r,inroom,PEND),(BL,l,inland,SOCK)):
         e.location=P; g.data.materials[0]=hot if on else dd
         for o in e.children: o.hide_render=not vis
-    BOX.location=(.045,RY-.50,TZ+.20); BOX.rotation_euler=(radians(118),radians(8),radians(20)); [setattr(o,'hide_render',s!='box') for o in BOX.children]
+    BOX.location=(.030,RY-.52,TZ+.215); BOX.rotation_euler=(radians(150),radians(-10),radians(-14)); [setattr(o,'hide_render',s!='box') for o in BOX.children]; needle(K,s,f)
 def air(f,x):
     r_,l=lit(f); x.fog(.010,.04,0,14,.8,1.1,(.03,.02),(.004,.006,.010),(.030,.042,.065),(0,-1.,-.2),5)
-    if r_ and x.s in('up','take'): x.glow(tuple(PEND+(0,0,-.07)),.05,tuple(np.array([1.,.60,.27])*(.22 if x.s=='up' else .010)*r_),14)
+    if r_ and x.s in('up',): x.glow(tuple(PEND+(0,0,-.07)),.05,tuple(np.array([1.,.60,.27])*(.22 if x.s=='up' else .010)*r_),14)
     if l and x.s in('flood','run'): x.glow(tuple(SOCK+(0,0,-.07)),.05,tuple(np.array([1.,.60,.27])*.40*l),14)
     r=np.random.default_rng(5); n=700; a,b=((-.5,Y0-3.,0),(.5,1.2,ZL+2.4)) if x.s in('foot','up','flood','run','look','fit','fetch') else ((-1.4,1.3,ZL),(1.3,4.4,ZL+2.4)); p=r.uniform(a,b,(n,3)); v=r.normal(0,.0006,(n,3)); q=p+v*f; x.dust(q,q-v,np.tile([.95,.80,.62],(n,1))*r.uniform(.01,.10,(n,1))*(.25+.75*max(r_,l)),np.full(n,.0009),x.c['foc'],.006,.02,.12)
+def needle(K,s,f):
+    from mathutils import Vector
+    on=s in('sew','hear','find','give','end'); NDL.hide_render=THR.hide_render=not on
+    if not on: return
+    b=MO.b; p=(b.tip('R',1)+b.tip('R',2))/2; q=np.array([.015,RY-.350,TZ+.020]); d=q-p; d/=np.linalg.norm(d); NDL.location=p-d*.016; NDL.rotation_quaternion=Vector(d).to_track_quat('Z','Y'); e=p-d*.016; g=q+(-.03,.02,0.); u=np.linspace(0,1,24); P=np.outer((1-u)**2,e)+np.outer(2*u*(1-u),(e+g)/2+np.array([-.05,.01,.045]))+np.outer(u*u,g); THR.data.splines[0].points.foreach_set('co',np.c_[P,np.ones(24)].astype('f4').ravel()); THR.data.update_tag()
 def look(f,x):
-    return dict(ex=1.55,bloom=.50,thr=1.0,tint=(1.,.80,.60),ca=.0008,streak=.0,sharp=.14)
+    return dict(ex=1.55,bloom=.34,thr=1.0,tint=(1.,.80,.60),ca=.0008,streak=.0,sharp=.14)
