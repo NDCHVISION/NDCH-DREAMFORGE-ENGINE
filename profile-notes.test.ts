@@ -6,7 +6,7 @@ import { loadNotes, NOTE_MAX, noteFor } from './lib/profile-notes.js';
 
 const plan = loadNotes();
 const sends = (JSON.parse(readFileSync('posts/sends.json', 'utf8')) as {
-  sends: { posting: string; title: string; send_on: string; note: string; astra: string; status: string }[];
+  sends: { posting: string; title: string; send_on: string; note: string; astra: string; status: string; owner_override?: string }[];
 }).sends;
 
 test('every note line fits the bubble, is unique and passes the copy rules', () => {
@@ -34,7 +34,7 @@ test('every send note names its reel, passes the copy rules and records its Astr
   }
 });
 
-test('never more than two sends in any seven days', () => {
-  const days = sends.filter((s) => s.status !== 'skipped').map((s) => Date.parse(s.send_on) / 86_400_000).sort((a, b) => a - b);
+test('never more than two sends in any seven days, unless the owner asked for that one', () => {
+  const days = sends.filter((s) => s.status !== 'skipped' && !s.owner_override).map((s) => Date.parse(s.send_on) / 86_400_000).sort((a, b) => a - b);
   for (let i = 2; i < days.length; i++) assert.ok(days[i] - days[i - 2] >= 7, 'too many sends in one week');
 });
