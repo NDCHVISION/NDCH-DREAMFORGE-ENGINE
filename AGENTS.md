@@ -26,7 +26,7 @@ This repo is **the hub** (NDCH DreamForge Engine). It makes every NDCH reel, FRE
 
 | Area | File |
 | --- | --- |
-| Reel direction, numbered rules 4 to 45 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, what makes it a 9, comparisons run both ways round) | `DIRECTION.md` |
+| Reel direction, numbered rules 4 to 47 (light and movement, presence, framing, AMEA, first two seconds, Gemini review, release gate, cold viewer, story shapes, second check, pickups, plan review, directing the cut, what makes it a 9, comparisons run both ways round) | `DIRECTION.md` |
 | Laws that never change | `docs/DREAMFORGE_INVARIANTS.md` |
 | Camera, captions, transitions, loops | `CAMERA.md`, `CAPTIONS.md`, `TRANSITIONS.md`, `LOOPING.md` |
 | Planning a reel as a scene, not five clips (rule 44, on trial from 038) | `docs/FILM_COVERAGE.md` |

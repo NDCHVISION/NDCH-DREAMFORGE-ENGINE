@@ -41,7 +41,7 @@ Jan 8 and Jan 15 stay empty: every channel already has a post on those Fridays (
 
 **HAUL THE SUN** is still booked on YouTube for Mon Jan 25, 7:00 AM CT with the old cut (id Sa0W8HwsNHo). Whoever replaces it with cut II books the new file for Fri Jan 29, 11:00 AM CT.
 
-The films from Apr 9 on beat their old cuts in both orders (`reviews/order-test/log.json`), and none has reached 9. Nothing from Jan 22 on is queued in a scheduler yet. THE TAKE has no slot: both judges said to drop it, and the owner decides.
+**Kits 039 to 048 are held** (owner, Jan 1, 2027): the stories carried no meaning. Their dates are kept for the rebuilt films. Scores and verdicts: `docs/MECHANICA_STORIES.md`. Nothing from Jan 22 on is queued in a scheduler yet.
 
 ## The cover
 

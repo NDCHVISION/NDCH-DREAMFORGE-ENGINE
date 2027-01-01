@@ -9631,7 +9631,7 @@ An aged bronze bell with the NDCH emblem swings on an iron chain in the dark and
 
 Status: draft · YouTube: Fri, Apr 9, 11:00 AM CT · Instagram: Fri, Apr 9, 11:00 AM CT · TikTok: Fri, Apr 9, 11:00 AM CT · Facebook: Fri, Apr 9, 11:00 AM CT · X: Fri, Apr 9, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.7; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.5 to 6.3, Astra 8.7 to 8.2. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Night_Shift_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.7; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.5 to 6.3, Astra 8.7 to 8.2. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Night_Shift_NDCH_9x16.mp4
 
 Covers: `assets/covers/NIGHT_SHIFT_cover_vertical.jpg`
 
@@ -9747,7 +9747,7 @@ A dark city street in warm amber light. A lamp goes out as a woman reaches it at
 
 Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.8; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.8 to 6.9, Astra 8.4 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Carbon_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.8; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.8 to 6.9, Astra 8.4 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Carbon_NDCH_9x16.mp4
 
 Covers: `assets/covers/CARBON_cover_vertical.jpg`
 
@@ -9863,7 +9863,7 @@ A close-up of a name written in indigo ink. A hand rubs it out until the paper w
 
 Status: draft · YouTube: Fri, Apr 23, 11:00 AM CT · Instagram: Fri, Apr 23, 11:00 AM CT · TikTok: Fri, Apr 23, 11:00 AM CT · Facebook: Fri, Apr 23, 11:00 AM CT · X: Fri, Apr 23, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.5.; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.8 to 6.1, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Negative_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.5.; alt text checked again 2027-01-01. Against the old cut, both orders, sound only: Gemini 7.8 to 6.1, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Negative_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_NEGATIVE_cover_vertical.jpg`
 
@@ -9979,7 +9979,7 @@ A family painted across the end wall of a house. The wall comes down. Behind it 
 
 Status: draft · YouTube: Fri, Apr 30, 11:00 AM CT · Instagram: Fri, Apr 30, 11:00 AM CT · TikTok: Fri, Apr 30, 11:00 AM CT · Facebook: Fri, Apr 30, 11:00 AM CT · X: Fri, Apr 30, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.2.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.9 (a tie by rule 45), Astra 8.5 to 8.1. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Night_Press_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.2.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.9 (a tie by rule 45), Astra 8.5 to 8.1. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Night_Press_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_NIGHT_PRESS_cover_vertical.jpg`
 
@@ -10095,7 +10095,7 @@ A roller moves down the sky above dark rooftops, peeling away a printed strip of
 
 Status: draft · YouTube: Fri, May 7, 11:00 AM CT · Instagram: Fri, May 7, 11:00 AM CT · TikTok: Fri, May 7, 11:00 AM CT · Facebook: Fri, May 7, 11:00 AM CT · X: Fri, May 7, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.1.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.9 (a tie), Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Last_Row_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.1.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.9 (a tie), Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Last_Row_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_LAST_ROW_cover_vertical.jpg`
 
@@ -10211,7 +10211,7 @@ Fine white and blue lines on black. A small girl in the back row stands on her c
 
 Status: draft · YouTube: Fri, May 14, 11:00 AM CT · Instagram: Fri, May 14, 11:00 AM CT · TikTok: Fri, May 14, 11:00 AM CT · Facebook: Fri, May 14, 11:00 AM CT · X: Fri, May 14, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.4.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 6.4 to 5.8 (a tie by rule 45), Astra 8.5 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Backstop_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.4.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 6.4 to 5.8 (a tie by rule 45), Astra 8.5 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Backstop_NDCH_9x16.mp4
 
 Covers: `assets/covers/BACKSTOP_cover_vertical.jpg`
 
@@ -10327,7 +10327,7 @@ A heavy steel platform drops toward a man and one worn catch stops it. He sees t
 
 Status: draft · YouTube: Fri, May 21, 11:00 AM CT · Instagram: Fri, May 21, 11:00 AM CT · TikTok: Fri, May 21, 11:00 AM CT · Facebook: Fri, May 21, 11:00 AM CT · X: Fri, May 21, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.6; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.0 to 6.0, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Overburden_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.6; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.0 to 6.0, Astra 8.4 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Overburden_NDCH_9x16.mp4
 
 Covers: `assets/covers/OVERBURDEN_cover_vertical.jpg`
 
@@ -10443,7 +10443,7 @@ A timber post splits under a stone arch. The last stone is already set. A young 
 
 Status: draft · YouTube: Fri, May 28, 11:00 AM CT · Instagram: Fri, May 28, 11:00 AM CT · TikTok: Fri, May 28, 11:00 AM CT · Facebook: Fri, May 28, 11:00 AM CT · X: Fri, May 28, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.5; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.3, Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Clearance_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.5; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.1 to 6.3, Astra 8.5 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Clearance_NDCH_9x16.mp4
 
 Covers: `assets/covers/CLEARANCE_cover_vertical.jpg`
 
@@ -10559,7 +10559,7 @@ A huge bell swings a hand's width from the face of a man standing perfectly stil
 
 Status: draft · YouTube: Fri, Jun 11, 11:00 AM CT · Instagram: Fri, Jun 11, 11:00 AM CT · TikTok: Fri, Jun 11, 11:00 AM CT · Facebook: Fri, Jun 11, 11:00 AM CT · X: Fri, Jun 11, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.0.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.1, Astra 8.6 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Fitting_NDCH_9x16.mp4
+Note: HELD, do not schedule (owner, 2027-01-01: the story carries no meaning). It is being rewritten under DIRECTION.md rule 47. DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 9.0.; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.3 to 6.1, Astra 8.6 to 7.8. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: The_Fitting_NDCH_9x16.mp4
 
 Covers: `assets/covers/THE_FITTING_cover_vertical.jpg`
 
