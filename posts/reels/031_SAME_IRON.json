@@ -3,19 +3,19 @@
   "title": "SAME IRON",
   "engine_id": "NDCH_037_SAME_IRON",
   "emoji": "🗝️",
-  "status": "scheduled",
+  "status": "draft",
   "schedule": {
-    "youtube": "2026-12-05T11:00:00-06:00",
-    "linkedin": "2026-12-22T08:00:00-06:00",
-    "instagram": "2026-12-05T13:00:00-06:00",
-    "tiktok": "2026-12-04T15:30:00-06:00",
-    "facebook": "2026-12-31T11:00:00-06:00"
+    "youtube": "2027-01-01T09:00:00-06:00",
+    "instagram": "2027-01-01T09:00:00-06:00",
+    "tiktok": "2027-01-01T09:00:00-06:00",
+    "facebook": "2027-01-01T09:00:00-06:00",
+    "x": "2027-01-02T15:00:00-06:00"
   },
   "cover": {
-    "vertical": "assets/covers/031_SAME_IRON_vertical.png"
+    "vertical": "assets/covers/re-release/031_SAME_IRON_tiktok_R.png"
   },
-  "note": "UPDATE Dec 29, 2026: re-cut 031 II, file v6, is ready (34.9 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from every platform (too many AI glitches; confirmed by the owner Dec 29). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT, then that draft was permanently deleted the same night on the owner's yes. Don't repost the old cut anywhere. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.",
-  "alt_text": "Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.",
+  "note": "031 II, PLANNED, NOTHING UPLOADED YET (Dec 31, 2026, 9:15 PM CT). Owner asked Dec 31 to repost as soon as possible, maybe Jan 1 in the morning. Proposed: Fri Jan 1, 9:00 AM CT on YouTube, Instagram, TikTok and Facebook, between FREQ 006 (7:00, not queued on Meta, TikTok or YouTube when checked Dec 31) and STRUCK (11:00, queued). X on Sat Jan 2, 3:00 PM CT, because X takes at most two posts a day four hours apart. This is above the one-upload-a-day rule, at the owner's request. Upload file: 031_II_SAME_IRON_ndch_reel_v6.mp4 (34.85 s, 59 MB, SHA-256 bb55ca6885539c5f52055b976889b841badd0dae35f46d554a6306f3d18f6435, release gate PASS, flash check PASS at 1.5 a second, Gemini 8.5 on the build before the last trim). Covers: _R in the corner for YouTube and Facebook; 031_SAME_IRON_tiktok_R_grid.png (lower R) for Instagram and TikTok. Wording: Astra 6.3, Dec 31, 2026: Instagram 9.3, YouTube 9.4, TikTok 9.2, X 9.4, first comment 9.5. Facebook uses the Instagram lines. AI label on everywhere it exists. LinkedIn: no slot set; the text below is the old cut's and is not scored. Older record: the first cut went out Dec 4 and 5, 2026; the owner deleted it from every platform (too many AI glitches, confirmed Dec 29) and its Facebook booking for Dec 31 was removed. Never repost it.",
+  "alt_text": "Iron is smelted in a dark forge and one pour fills a mold with two shapes, a shackle and a key. A woman blacksmith with deep brown skin works at the glowing crucible. In an open palm the shackle melts and becomes a key. It ends on the title SAME IRON.",
   "location": {
     "name": "The Iron Bridge",
     "why": "The first great bridge cast from iron, in the valley that learned to pour it. The same metal that made shackles carried people across.",
@@ -28,22 +28,26 @@
   },
   "platforms": {
     "youtube": {
-      "title": "031 | SAME IRON 🗝️ #philosophy #motivation",
-      "description": "You know exactly how to hurt them. You learned it from someone who did.\n\nThe chain and the key come from the same iron. Iron has no loyalty. Neither does a voice.\n\nThe metal was never guilty. The hand that chose the mold was.\n\nYou are not the metal. You are the hand.\n\nSAME IRON · 031 · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership",
-      "pinned_comment": "What did someone use against you that you now use to build?"
+      "title": "031 II | SAME IRON 🗝️ #philosophy #motivation",
+      "description": "You know exactly how to hurt them. Someone taught you by hurting you.\n\nThe shackle and the key come from the same iron.\n\nThe voice that broke a child can be the voice that protects one.\n\nYou are not the metal. You are the hand.\n\nSAME IRON · 031 II · NDCH Dreamforge\n\n#NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership",
+      "pinned_comment": "What were you told as a kid that you'll never repeat?"
     },
     "instagram": {
-      "caption": "031 | SAME IRON\n\nYou know exactly how to hurt them. You learned it from someone who did.\n\nThe chain and the key come from the same iron. The metal was never guilty. The hand that chose the mold was.\n\nYou are not the metal. You are the hand.\n\nSend this to the one who swore they'd never talk to their kids the way they were talked to.\n\nSAME IRON · 031 · NDCH Dreamforge\n\n#NDCH #Stoicism #Responsibility #Parenting #Leadership",
-      "first_comment": "What did someone use against you that you now use to build?"
+      "caption": "031 II | SAME IRON\n\nYou know exactly how to hurt them. Someone taught you by hurting you.\n\nThe shackle and the key come from the same iron. The hand decides what it becomes.\n\nYou are not the metal. You are the hand.\n\nSend this to someone who swore they'd never speak to their kids the way they were spoken to.\n\n#NDCH #Stoicism #Responsibility #Parenting #Leadership",
+      "first_comment": "What were you told as a kid that you'll never repeat?"
     },
     "tiktok": {
-      "caption": "031| SAME IRON\n\nYou are not the metal. You are the hand.\n\n#NDCH #Stoicism #Responsibility #Parenting #Leadership",
-      "first_comment": "What did someone use against you that you now use to build?"
+      "caption": "031 II| SAME IRON\n\nYou are not the metal. You are the hand.\n\n#NDCH #Stoicism #Responsibility #Parenting #Leadership",
+      "first_comment": "What were you told as a kid that you'll never repeat?"
     },
     "facebook": {
-      "title": "SAME IRON · NDCH 031",
-      "description": "You know exactly how to hurt them. You learned it from someone who did.\n\nThe chain and the key come from the same iron. The metal was never guilty; the hand that chose the mold was.\n\nYou are not the metal. You are the hand.\n\n#NDCH #Responsibility #Parenting",
-      "first_comment": "What did someone use against you that you now use to build?"
+      "title": "SAME IRON · NDCH 031 II",
+      "description": "You know exactly how to hurt them. Someone taught you by hurting you.\n\nThe shackle and the key come from the same iron. The hand decides what it becomes.\n\nYou are not the metal. You are the hand.\n\nSend this to someone who swore they'd never speak to their kids the way they were spoken to.\n\n#NDCH #Responsibility #Parenting",
+      "first_comment": "What were you told as a kid that you'll never repeat?"
+    },
+    "x": {
+      "text": "You know exactly where to hurt them. Someone showed you where it hurts.\n\nThe shackle and the key come from the same iron.\n\nYou are not the metal. You are the hand.\n\n#NDCH #Responsibility",
+      "first_reply": "What were you told as a kid that you'll never repeat?"
     },
     "linkedin": {
       "title": "031 | SAME IRON",
@@ -62,5 +66,6 @@
     "place": "Instagram grid, beside 031 SAME IRON, as a 5-slide 1:1 carousel; owner posts it Sat Dec 5 evening (about 6:00 PM CT)",
     "caption": "031 | SAME IRON\n\nEvery shackle was poured by someone.\nSo was every key.\n#NDCH #Stoicism #Mindset",
     "alt_text": "A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off an anvil; the forge light throws its shadow on the stone wall behind, split into a shackle on one side and a key on the other. The NDCH emblem is stamped into the tongs' handle."
-  }
+  },
+  "edition": "II"
 }
