@@ -9,5 +9,5 @@ D='/home/claude/hub-frames/assets/covers/';cv2.imwrite(D+'024_II_FRAMES_vertical
 from stamp import stamp
 R=D+'re-release/'
 for f in('024_FRAMES_vertical_R.png','024_FRAMES_vertical_R_grid.png'):os.path.exists(R+f) and os.remove(R+f)
-stamp(D+'024_II_FRAMES_vertical.png',R+'024_II_FRAMES_vertical_R.png',992,96,120);stamp(D+'024_II_FRAMES_vertical.png',R+'024_II_FRAMES_vertical_R_grid.png',992,318,112)
+stamp(D+'024_II_FRAMES_vertical.png',R+'024_II_FRAMES_vertical_R.png',992,96,120);stamp(D+'024_II_FRAMES_vertical.png',R+'024_II_FRAMES_vertical_R_grid.png',992,500,112)
 v=cv2.imread(R+'024_II_FRAMES_vertical_R.png');cv2.imwrite('/home/claude/work/frames/cv.jpg',np.hstack([cv2.resize(v,(720,1280)),cv2.resize(v[1420:1640,150:930],(1280,361))[:, :720] if 0 else cv2.copyMakeBorder(cv2.resize(v[1420:1640,150:930],(1100,310)),485,485,0,0,0)]))
