@@ -2,7 +2,7 @@
   "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
   "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
   "phase": "clips",
-  "updated": "2026-12-28T02:45:00.000Z",
+  "updated": "2026-12-29T07:40:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -20,6 +20,58 @@
     {
       "fact": "All 19 shots after F4 that are not rendered yet were previewed small, three frames or more each, and look right",
       "proof": "preview pass, Dec 27"
+    },
+    {
+      "fact": "54 of 96 shots done at 8:37 AM CT on Dec 28. Every vertical shot is in except A1 and I2, which come on the second pass. The new ones, I3 to N1, were looked at and kept",
+      "proof": "FREQ_006_RENDER/render_log.txt and contact sheets checked Dec 28"
+    },
+    {
+      "fact": "The remade opening shot is right in widescreen: the shoe keeps its length through all 72 frames",
+      "proof": "wide_00000_A1.mp4, 12 frames looked at in order"
+    },
+    {
+      "fact": "The edit is built and tested on 1:06 to 2:14. Captions follow what is sung, bar by bar",
+      "proof": "blender/edit_final.py and TIMING.md on branch claude/freq-006-build"
+    },
+    {
+      "fact": "Covers are made in the FREQ 005 large-text style",
+      "proof": "assets/covers/FREQ_006_*_affirmations_vertical.jpg and _horizontal.jpg on branch claude/freq-006-build"
+    },
+    {
+      "fact": "Covers approved by ChatGPT Astra 6.3 on Dec 28: vertical 9.5, YouTube 9.5 after the man was made about 25 percent bigger",
+      "proof": "ChatGPT chat Review covers and comment, Dec 28"
+    },
+    {
+      "fact": "First comment changed to: What would you be proud to finish this year? Astra 6.3, Dec 28, 9.7; the YouTube and TikTok form with Headphones on, 9.6",
+      "proof": "same chat; posts/freq/006 kit"
+    },
+    {
+      "fact": "The render stopped at 6:21 PM on Dec 28 at 78 of 96 when the PC restarted, and was started again at 10:48 PM. The 32 finished wide shots were looked at and kept",
+      "proof": "render_log.txt; contact sheets"
+    },
+    {
+      "fact": "All 48 vertical shots are in and checked. A1's shoe keeps its length through every frame range",
+      "proof": "contact sheets, Dec 29"
+    },
+    {
+      "fact": "The Short (52.0 s), hook (24.0 s) and 3-minute cut (177.3 s) are built and pass every freq:qc check with the cut-base fix. At most one flash in any second",
+      "proof": "QC run Dec 29; PR #710 carries the checker fix"
+    },
+    {
+      "fact": "The Short was recut to 36 s after three Gemini rounds (6.5, 6.8, 7.4). The final file has the round 3 fixes and passes every freq:qc check; it has not been scored",
+      "proof": "reviews/FREQ_006/rounds.md; freq:qc Dec 31"
+    },
+    {
+      "fact": "The PC render stopped again at 11:46 PM on Dec 29. The same scene files rendered in the cloud (bpy 5.3.1) match the PC's frames at 51 dB, so the last shots were split between the two",
+      "proof": "SSIM 0.997 on f_03889 and f_03892"
+    },
+    {
+      "fact": "All 96 shots are in. The full widescreen version is built (194.4 s, 4666 frames, 15 Mbps) and freq:qc says READY with all four files",
+      "proof": "freq:qc run Dec 31, 6:31 PM"
+    },
+    {
+      "fact": "Two faults in the full version were found and fixed before delivery: one gray frame at 0:05.6 (shot starts are now rounded up, as the render does) and his head out of frame for two seconds at 3:08 (the last shot now starts later)",
+      "proof": "edit_final.py; frames looked at"
     }
   ],
   "rejected": [
@@ -30,16 +82,20 @@
     {
       "idea": "Starting a second copy of the render",
       "why": "The two would write over each other's frames"
+    },
+    {
+      "idea": "The first grade, with heavy contrast",
+      "why": "It turned him into a black silhouette and hid the skin and knit. The shadows are now lifted (LIFT 1.25 in edit_final.py)"
     }
   ],
   "next": [
-    "Let RESTART_RENDER.bat run to the end. It makes A1 again by itself on its second pass",
-    "Look at the wide shots as they land, stepping through in order",
-    "Edit, large-text covers in the FREQ 005 style, npm run freq:qc, Gemini review, then upload"
+    "Gemini review of the full version (Chrome dropped out on Dec 31; waiting on Chrome or the owner's own Gemini run)",
+    "Owner's yes on the Short at 7.4 with the round 3 fixes, unscored",
+    "Upload and schedule for Fri Jan 1, 2027; the files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
   ],
   "unverified": [
-    "The new A1 at full size",
-    "C2 holds an almost empty stadium for 6 seconds with the runner tiny; decide in the edit whether to shorten it"
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
+    "The full version has not been seen by Gemini"
   ],
   "actions": []
 }
