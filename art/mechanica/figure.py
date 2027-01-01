@@ -13,7 +13,7 @@ def frm(a,b):
 def eul(x=0,y=0,z=0): return rot((0,0,1),radians(z))@rot((0,1,0),radians(y))@rot((1,0,0),radians(x))
 class Body:
     def __init__(s,name,height=None):
-        d=np.load(D+name+'.npz'); s.name=name; s.v0=d['v'].astype(float); s.h=d['h'].astype(float); s.f=d['face']; q=(height or s.v0[:,2].max())/s.v0[:,2].max(); s.v0*=q; s.h*=q; s.f=s.f*q; s.bi=RG['bi'].astype(int); s.bw=RG['bw'].astype(float); s.reset(); s.H=s.v0[:,2].max()
+        d=np.load(D+name+'.npz'); s.name=name; s.v0=d['v'].astype(float); s.h=d['h'].astype(float); s.f=d['face']; q=(height or s.v0[:,2].max())/s.v0[:,2].max(); s.v0*=q; s.h*=q; s.f=s.f*q; s.bi=RG['bi'].astype(int); s.bw=RG['bw'].astype(float); s.fn=[str(x) for x in d['fn']] if 'fn' in d.files else FN; s.reset(); s.H=s.v0[:,2].max()
     def reset(s,loc=(0,0,0),R=None):
         s.R=np.repeat(np.eye(3)[None],NB,0); s.loc=np.array(loc,float); s.Rw=np.eye(3) if R is None else R; s.fw={}; return s
     def set(s,**k):
@@ -133,7 +133,7 @@ class Body:
         if v is None:
             v=s.v0.copy(); bi,bw=s.bi,s.bw
             for n,a in s.fw.items():
-                for q in ([n] if n in FN else [n+'Left',n+'Right']): v=v+s.f[FN.index(q)].astype(float)*a
+                for q in ([n] if n in s.fn else [n+'Left',n+'Right']): v=v+s.f[s.fn.index(q)].astype(float)*a
         o=np.zeros_like(v)
         for c in range(bi.shape[1]):
             b=bi[:,c]; o+=bw[:,c,None]*(s.P[b]+np.einsum('nij,nj->ni',s.G[b],v-s.h[b]))

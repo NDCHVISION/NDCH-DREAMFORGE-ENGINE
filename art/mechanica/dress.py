@@ -200,7 +200,7 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
     P=np.zeros((len(b.v0),3)); on=np.zeros(len(b.v0),bool); ew=(W0*np.isin(B0,[BI['eye.L']])).sum(1)>.5; ue=u   # a small child's eyes are nearly full size in a small face: measure them
     if ew.any():
         rr_=np.percentile(np.linalg.norm(b.v0[ew]-b.h[BI['eye.L']],axis=1),60)
-        if rr_>R*1.10: R=rr_; ue=R/.0152
+        if rr_>R*(1.02 if len(b.fn)>18 else 1.10): R=rr_; ue=R/.0152
     for k in 'LR':
         c=b.h[BI['eye.'+k]]; near=np.linalg.norm(b.v0-c,axis=1); q=(near<R*1.035)&((W0*np.isin(B0,[BI['eye.'+k]])).sum(1)>.5 if ((W0*np.isin(B0,[BI['eye.'+k]])).sum(1)>.5).any() else (near<R*1.01)); on|=q; T=(F.rot((0,0,1),radians(look[0]))@F.rot((1,0,0),radians(-look[1]))).T; P[q]=(b.v0[q]-c)@T.T
     at=o.data.attributes.new('eyep','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',(P/ue).astype('f4').ravel())
@@ -216,14 +216,14 @@ def eyes(K,b,o,iris=(.09,.045,.02),brow=(.012,.008,.006),look=(0,0),lash=True,br
     for s in(1,-1):
         fine=getattr(b,'browfine',0)
         for _ in range(1100 if fine else 380):
-            t=rng.random(); x=s*(.013+.040*t)*u if ue==u else s*abs(b.h[BI['eye.L']][0])*(.52+1.0*t); z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*ue+rng.normal()*(.0021 if fine else .0017)*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),(.00013 if fine else .00042)*u)
+            t=rng.random(); x=s*(.013+.040*t)*u if ue==u else s*abs(b.h[BI['eye.L']][0])*(.52+1.0*t); z=ez[2]+(.0205+.0058*sin(pi*min(1,t*.9+.05))-.004*t)*ue+float(np.clip(rng.normal(),-1.5,1.5) if len(b.fn)>18 else rng.normal())*(.0021 if fine else .0017)*u*(1.15-t*.8); p=np.array([x,ez[1]-.02*u+.012*u*t*t,z]); stick(p,nrm_(np.array([s*(.35+.6*t),0,.75*(1-t)-.12])),.0085*u*rng.uniform(.6,1.1),(.00013 if fine else .00042)*u)
         if lash:
             c=b.h[BI['eye.'+('L' if s>0 else 'R')]]
             for _ in range(44): a=rng.uniform(-1,1); p=c+np.array([a*.0135,-.018,.0056*(1-a*a*.75)])*ue; stick(p,nrm_(np.array([a*.5,-1.,.45])),.0038*u,.00013*u)
     VV=np.array(VV); base=np.zeros_like(VV); 
     dq,iq=t_.query(VV); w=b.verts(VV,b.bi[iq],b.bw[iq]); 
     if b.fw:
-        off=sum((b.f[F.FN.index(q)].astype(float)*a for n_,a in b.fw.items() for q in ([n_] if n_ in F.FN else [n_+'Left',n_+'Right'])),np.zeros_like(v)); w=w+np.einsum('ij,nj->ni',b.G[BI['head']],off[iq])
+        off=sum((b.f[b.fn.index(q)].astype(float)*a for n_,a in b.fw.items() for q in ([n_] if n_ in b.fn else [n_+'Left',n_+'Right'])),np.zeros_like(v)); w=w+np.einsum('ij,nj->ni',b.G[BI['head']],off[iq])
     out.append(K.mesh('brows',w,FF,bm)); return out
 def nrm_(v): v=np.array(v,float); return v/(np.linalg.norm(v)+1e-12)
 def collar(K,b,g,w,m,h=.045,flare=.10,fall=0.,thick=.004,gap=.0,wide=0.):
