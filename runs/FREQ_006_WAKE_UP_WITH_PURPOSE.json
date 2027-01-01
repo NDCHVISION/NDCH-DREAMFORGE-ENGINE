@@ -2,7 +2,7 @@
   "slug": "FREQ_006_WAKE_UP_WITH_PURPOSE",
   "goal": "Render, finish and post FREQ 006, I Wake Up with Purpose and Finish with Pride",
   "phase": "clips",
-  "updated": "2026-12-29T07:40:00.000Z",
+  "updated": "2027-01-01T22:57:27.543Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -111,5 +111,13 @@
   "unverified": [
     "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen"
   ],
-  "actions": []
+  "actions": [
+    {
+      "key": "youtube:full-schedule-jan4-0700",
+      "state": "confirmed",
+      "ref": "https://youtu.be/InJL72wIU_A",
+      "by": "Claude",
+      "at": "2027-01-01T22:57:27.543Z"
+    }
+  ]
 }

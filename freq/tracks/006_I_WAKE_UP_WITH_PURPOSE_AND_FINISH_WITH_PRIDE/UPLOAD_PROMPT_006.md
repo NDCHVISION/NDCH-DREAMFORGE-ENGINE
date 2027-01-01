@@ -3,11 +3,11 @@
 Written Dec 24, 2026. It replaces the Dec 23 prompt, which put the 3-minute cut on Instagram and TikTok. Paste the block into Claude desktop on the PC that holds the render, once the final render has finished.
 
 ```text
-Get NDCH FREQ 006, I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, ready for Fri Jan 1, 2027 (Central time) unless I give you a new date. This replaces the Dec 23 prompt: Instagram and TikTok get the Short, not the 3-minute cut.
+Get NDCH FREQ 006, I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE, ready for Mon Jan 4, 2027 (Central time) unless I give you a new date. This replaces the Dec 23 prompt: Instagram and TikTok get the Short, not the 3-minute cut.
 
 STOP and tell me if any of these is missing. Never use the rough preview.
 - The four files below, cut from the final render over the 16 Hz binaural mix, with a passing FREQ QC and Gemini review.
-- The black marble covers, vertical and horizontal, from `assets/covers/` (the files the post kit lists). Not the yellow large-text ones (owner, Dec 31, 2026).
+- The figure covers in ivory and gold, vertical and horizontal, from `assets/covers/` (the files the post kit lists; owner, Jan 1, 2027).
 - A clear slot: ARTIFACT 014 STRUCK is set for Jan 1, 11:00 AM on every account and stays there. If anything else is set within two hours of a FREQ 006 post, ask me before you schedule.
 
 FILES (keep these exact names, never an id or "final_v2"):
