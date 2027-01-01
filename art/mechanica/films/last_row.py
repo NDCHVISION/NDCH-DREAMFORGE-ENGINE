@@ -91,7 +91,7 @@ def g_hang(b,kick=0.,look=0.,arr=0.,inn=''):
     b.reset((0,0,0),rot((1,0,0),-pi/2)); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,HIPY+.03*arr,SEAT+HIPZ+.012*arr])-hip   # arr=1: legs still in the air, chin still tucked
     b.set(spine05=(-2+10*arr,0,0),spine03=(-6+18*arr,0,0),spine02=(-10+18*arr,0,0),spine01=(-12+16*arr,0,0),neck01=(-26+34*arr,0,0),neck02=(-20+26*arr,0,2),head=(-30+34*arr,0,3+look)); b.fk()
     for k,sg in(('L',1),('R',-1)):
-        t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*(.175 if k==inn else .27),.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
+        t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.088,-.352-.050*t,.545+.014*t]),pole=(sg*.06,-.25,1.),foot=eul(34+10*t,0,-sg*7)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*(.175 if k==inn else .27),.375+.010*(kick-.5),.170]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(24,30,36,42),spread=4,thumb=(10,-8,14))
     b.fk(); return b
 def g_turn(b,bow,t):
     """sat down, then the idea: she looks round behind her and a hand goes to the back rest"""
@@ -109,7 +109,7 @@ def g_lower(b,t,inn='',kick=.5,look=0.):
     L=lambda a,c,q:a+(c-a)*q
     b.set(spine05=(L(10,-2,e),0,0),spine04=(L(8,0,e),0,0),spine03=(L(8,-6,e)-2*st,0,0),spine02=(L(6,-10,e)-3*st,0,0),spine01=(L(4,-12,n_),0,0),neck01=(L(12,-26,n_)-5*ov,0,0),neck02=(L(10,-20,n_)-5*ov,0,2*n_),head=(L(8,-30,n_)-7*ov,0,(3+look)*n_)); b.fk()
     for k,sg,dl in(('L',1,.66),('R',-1,.74)):
-        kk=kick if k=='L' else 0; lift=.075*sin(pi*cl(t/.62)); b.leg(k,np.array([sg*.085,-.515+.05*lift/.075,.735+.06*kk+lift]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6))
+        kk=kick if k=='L' else 0; lift=.075*sin(pi*cl(t/.62)); b.leg(k,np.array([sg*.088,-.352-.050*kk-1.1*lift,.545+.014*kk+1.25*lift]),pole=(sg*.06,-.25,1.),foot=eul(34+10*kk-420*lift,0,-sg*7))
         q=ss(dl,dl+.26,t); gr=np.array([sg*.192,-.035+.05*e,SEAT+HZ]); w=gr*(1-q)+E[k]*q+np.array([sg*.09,.05,.0])*sin(pi*q); f0=np.array([sg*.25,-1.,-.05]); f1=np.array([sg*.10,.12,-1.]); m=np.array([sg*.9,.1,-.4])*sin(pi*q)
         b.arm(k,w,pole=(sg*1.,-.1,.25),hand=(np.array([0,0,-1.])*(1-q)+np.array([-sg*.55,-.75,0])*q,f0*(1-q)+f1*q+m)); b.curl(k,(L(14,16,q),L(16,20,q),L(18,26,q),L(20,32,q)),spread=5*q,thumb=(6,-6*q,10))
     b.fk(); return b
@@ -117,7 +117,7 @@ def shift(b,x): b.loc=b.loc+np.array([x,0,0]); b.fk(); return b
 def tapping(b,f):
     """upside down, one arm out to the next chair: two taps on the knee, and it stays there a moment"""
     from figure import nrm
-    g_hang(b,kick=.5,inn='L'); q=ss(536,556,f)*(1-ss(604,628,f)); up=.05*max(0,sin(pi*cl((f-560)/9.)))+.05*max(0,sin(pi*cl((f-572)/9.))); w0=b.j('wrist.L').copy(); t=np.array([X2_-.130,.235,SEAT+.084+up])
+    g_hang(b,kick=.5,inn='L'); q=ss(536,556,f)*(1-ss(604,628,f)); up=.05*max(0,sin(pi*cl((f-560)/9.)))+.05*max(0,sin(pi*cl((f-572)/9.))); w0=b.j('wrist.L').copy(); t=np.array([X2_-.130,.235,SEAT+.096+up])
     w=w0*(1-q)+t*q+np.array([0,.06,0])*sin(pi*q); b.arm('L',w,pole=(.6,.5,-.6),hand=(np.array([-.55*(1-q)+.12*q,-.75*(1-q),-1.*q]),np.array([.10*(1-q)+1.*q,.12+.05*q,-1.*(1-q)]))); b.curl('L',tuple(c*(1-q)+h*q for c,h in zip((12,14,18,22),(20,22,24,26))),spread=4+6*q,thumb=(6+10*q,-6,8)); b.fk(); return b
 def g2_sit(b,f,slump=0.,turn=0.,down=0.):
     """chin low behind all those backs; then a tap on the knee, and he looks round and down"""

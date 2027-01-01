@@ -5,7 +5,7 @@ from math import *
 from clock import *
 PIT=.090; PX=.246; L=.128; A0=1.12; DEP=.030; RX=PX+L*cos(A0)+.0015; Z0=2.55
 OVER=L*(sin(acos((RX-DEP-PX)/L))-sin(A0))   # how far past a tooth the lift must rise before the catch can swing over it   # pitch, pin, pawl length, tooth root, tooth depth, pin height
-SHOTS=[('face',0,74),('one',74,176),('fit',176,372),('both',372,436),('next',436,552),('shear',552,622),('fall',622,726),('holds',726,900)]
+SHOTS=[('face',0,74),('one',74,176),('fit',176,372),('both',372,436),('next',436,552),('shear',552,622),('fall',622,726),('holds',726,796),('above',796,900)]
 SH=606   # the old catch breaks
 CAPS=[(['One','*held.*'],84,168,{'y':1555}),(['He fitted','*another.*'],250,346,{'y':1555}),(['The next man','never *knew.*'],642,722,{'y':300})]
 SHUT={'face':.5,'fit':.4,'shear':.5}; BLEND=0
@@ -49,12 +49,13 @@ def camera(f):
     if s=='next': e=sm(0,1,t); return C((1.70-.10*e+w[0]*1.5,.34-.06*e,.62+w[2]),(-.30,.92,1.22+.05*e),19.5,0,1.75,4.)
     if s=='shear': k=kicks(f,[(SH,.030)],6.); return C((PX-.07+w[0]*.4+k[0],-.74+.05*t,z-.045+k[2]),(PX+.028,0,z-.055+k[2]*.6),46-2*t,k[1]*.6,.72,4.)
     if s=='fall': return C((.80+w[0],.13,.085),(.06,.66,.37),23,0,.40,5.6)
-    k=kicks(f,[(SH,.0)],6.); e=ss(.0,.85,t); q=ss(842,900,f); return C((-.24*(1-e)+.10*e+w[0],-.70-.90*e,z-.02-.20*e),(-.215*(1-e),0,z-.045+.02*e),46-4*e,0,.70+.92*e,4.)
-def look(f,x): return dict(ex={'face':1.75,'next':2.15,'fall':2.2,'one':1.1,'shear':1.15}.get(x.s,1.05),bloom=.42,thr=1.15,tint=(1.,.84,.62),ca=.0008,streak=.12,grade=(.95,1.,1.06),sharp=.2)
+    if s=='above': e=sm(0,1,t); return C((.55-.25*e+w[0],-3.10+.25*e,.95+.45*e+w[2]),(.02,.45,1.62+.25*e),22,0,3.4,5.6)
+    k=kicks(f,[(SH,.0)],6.); e=ss(.25,1.,t); return C((-.24*(1-e)+.10*e+w[0],-.70-.90*e,z-.02-.20*e),(-.215*(1-e),0,z-.045+.02*e),46-4*e,0,.70+.92*e,4.)
+def look(f,x): return dict(ex={'above':1.9,'face':1.75,'next':2.15,'fall':2.2,'one':1.1,'shear':1.15}.get(x.s,1.05),bloom=.42,thr=1.15,tint=(1.,.84,.62),ca=.0008,streak=.12,grade=(.95,1.,1.06),sharp=.2)
 def start(): return None
 def air(f,x):
-    x.fog(.020 if x.s in('next','face') else .010,.10,0,22,.8,.8,(.04,.03),(.009,.012,.017),(.050,.062,.080),(.2,.9,.3),4)
-    if x.s in('next','face','fall'): x.shaft((.9,1.1,4.6),(-.25,-.35,-1.),5.,.25,.9,(.055,.070,.095),.35)
+    x.fog(.020 if x.s in('next','face','above') else .010,.10,0,22,.8,.8,(.04,.03),(.009,.012,.017),(.050,.062,.080),(.2,.9,.3),4)
+    if x.s in('next','face','fall','above'): x.shaft((.9,1.1,4.6),(-.25,-.35,-1.),5.,.25,.9,(.055,.070,.095),.35)
     r=np.random.default_rng(3); n=260
     for land,sg in ((11,1),(SH,1),(SH,-1)):   # sparks off the tooth that takes it
         t=f-land
@@ -177,10 +178,11 @@ def build(K):
     K.area('shaft',(1.0,1.6,5.4),(0,.2,1.5),.9,560,(.66,.82,1.)); K.area('keyc',(-1.5,-1.7,Z0+.95),(0,0,Z0+.2),.45,34,(.74,.86,1.),.9); K.area('kick',(1.6,-.9,Z0-.7),(.1,0,Z0),.5,22,(.55,.74,1.)); K.area('kick2',(-.2,-1.3,Z0+.75),(-PX,0,Z0),.5,9,(1.,.72,.42)); K.area('facel',(.5,.05,1.75),(-.08,.85,1.2),.35,7,(.66,.82,1.)); lp=(.62,-.16,.42); K.point('work',lp,34,(1.,.70,.38),.05,True); bl=K.lathe('bulb',[(0,-.04),(.028,-.02),(.030,.02),(.012,.05),(0,.055)],K.emit('bulb',(1.,.72,.40),14.),20,0); bl.location=lp; bl.visible_shadow=False
     for q in range(6): a=q*pi/3; K.tube('cage',[(lp[0]+.012*cos(a),lp[1]+.012*sin(a),lp[2]+.07),(lp[0]+.045*cos(a),lp[1]+.045*sin(a),lp[2]+.02),(lp[0]+.045*cos(a),lp[1]+.045*sin(a),lp[2]-.03),(lp[0]+.01*cos(a),lp[1]+.01*sin(a),lp[2]-.07)],.0022,iron)
     K.tube('lstand',[(lp[0],lp[1],lp[2]-.07),(lp[0],lp[1],.02)],.008,iron); K.lathe('lbase',[(0,.02),(.09,.018),(.095,0)],iron,32,0).location=(lp[0],lp[1],0); K.area('front',(-1.2,-3.6,1.4),(0,.6,.9),1.4,20,(.62,.80,.82),glossy=False)
+    global LM; LM=K.area('manl',(-.05,-1.1,1.25),(0,.75,.55),.25,26,(1.,.76,.48))
     K.world(lambda t,x,y,z:((.010,.014,.014,1),(.003,.004,.004,1)))
 def pose(K,f):
     from figure import eul,rot
-    s,a,b=shot(SHOTS,f); m1=s=='face'; m2=s in('next','fall'); MAN.show(m1); MAN2.show(m2); MAN.S.hide_render=not(m1 or m2)
+    s,a,b=shot(SHOTS,f); m1=s=='face'; m2=s in('next','fall','above'); MAN.show(m1); MAN2.show(m2); MAN.S.hide_render=not(m1 or m2)
     for o in MAN.S.children: o.hide_render=MAN.S.hide_render
     def vis(e,on):
         for o in e.children_recursive: o.hide_render=not on
@@ -190,7 +192,8 @@ def pose(K,f):
         sh=q.j('upperarm01.R'); up=sh+np.array([-.20,-.22,.44]); lo=sh+np.array([-.10,-.36,.02]); r0=q.j('wrist.R').copy(); g=r0*(1-u)+(up*(1-d)+lo*d)*u; q.arm('R',g,pole=(-.9,.2,-.6),hand=q.handrot('R',np.array([.05,-.35,.95]),np.array([.35,-.70,.55]))); q.arm('L',np.array([.18,.40,.36])*(1-u)+np.array([.26,.80,.52])*u,pole=(.9,.5,-.3),hand=q.handrot('L',np.array([-.3,0,-.95]),np.array([-.2,-.9,-.3]))); q.curl('R',(14,16,18,22),spread=9,thumb=(4,-14,6))
         bl=max(0,1-abs(f-13)/4.)+.9*max(0,1-abs(f-27)/3.)+max(0,1-abs(f-44)/3.); q.fw=dict(eyeWide=.95*u*(1-.5*d),browInnerUp=.7*u,jawOpen=.42*u*(1-.6*d)+.08*d,eyeBlink=min(1.,bl),mouthPress=.0); MAN.pose()
     if m2:
-        q=MAN2.b.load(MAN2.home); th=.20*sin(f*.105)+.06*sin(f*.21); c=MAN2.wr; w0=np.array([-.20,.10,.075]); R=rot((0,0,1),th); q.arm('R',c+R@w0,pole=(-.9,.5,-.4),hand=R@q.handrot('R',np.array([.25,-.35,-.9]),np.array([.88,-.45,-.08]))); q.set(spine02=q.R[BI_('spine02')]@eul(1.6*sin(f*.105),0,1.5*sin(f*.105)),head=q.R[BI_('head')]@eul(3*sin(f*.21),0,2*sin(f*.105))); q.fw=dict(eyeSquint=.3,browDown=.2,mouthPress=.2); MAN2.pose(); MAN.S.rotation_euler=(0,0,th)
+        q=MAN2.b.load(MAN2.home); th=.34*sin(f*.13)+.08*sin(f*.26); c=MAN2.wr; w0=np.array([-.20,.10,.075]); R=rot((0,0,1),th); q.arm('R',c+R@w0,pole=(-.9,.5,-.4),hand=R@q.handrot('R',np.array([.25,-.35,-.9]),np.array([.88,-.45,-.08]))); q.set(spine02=q.R[BI_('spine02')]@eul(3.2*sin(f*.13),0,3.*sin(f*.13)),head=q.R[BI_('head')]@eul(4*sin(f*.26),0,3*sin(f*.13))); q.fw=dict(eyeSquint=.3,browDown=.2,mouthPress=.2); MAN2.pose(); MAN.S.rotation_euler=(0,0,th)
+    LM.data.energy=26. if s=='above' else 0.
     h=s=='fit'; HND.show(h)
     if h:
         q=HND.b; z=Z0+H(f); e=1-sm(SWAP['come'],SWAP['on'],f); tp=.010*(1-sm(SWAP['on'],SWAP['tap'],f)); go=sm(SWAP['drop']+6,SWAP['drop']+44,f); g=np.array([-PX+.010,-.040-tp,z+.036])+np.array([-.14,-.26,-.10])*e+np.array([-.10,-.24,-.12])*go; rel=sm(SWAP['drop']-7,SWAP['drop'],f); q.load(HND.K); letgo(q,rel); q.arm('L',g+HND.off[0]+np.array([-.012,-.040,.012])*rel,pole=(-.7,-.2,-1.),hand=HND.off[1]); HND.pose()
@@ -216,6 +219,8 @@ def score(M):
     for f,g in ((SWAP['on'],.5),(SWAP['tap']-9,.6),(SWAP['tap'],.8)): M.put(M.knock(1450,.022),f,g*.6,-.25,.3); M.put(M.knock(520,.03),f,g*.4,-.25,.3); M.put(M.crack(.005,3500,12000),f,g*.35,-.25,.15); M.put(M.knock(3100,.009),f+.8,g*.30,-.2,.15)
     click(SWAP['drop']+4,1.25)
     for k in range(11): f=440+28.*k; (f<552 or 660<f<726) and M.put(M.knock(640+70*(k%3),.018),f,.16,.1,.5)
+    for k in range(5): M.put(M.knock(640+70*(k%3),.018),802+24.2*k,.20,.05,.5)
+    for f,g in((742,.16),(766,.12)): M.put(M.knock(150,.10),f,g,0,.45)
     # the piece comes down beside him: two bounces and a spin
     for f,g in((627.5,.75),(638,.40),(648,.24),(655,.13)): M.put(M.knock(2300,.03),f,g,.3,.55); M.put(M.bell(2650,.7,.4),f,g*.30,.3,.6)
     for k in range(5): u=M.tt(.42); f=556+8*k; M.put(M.edge(M.bp(q.normal(size=len(u)),190,980)*(1+.95*np.sin(2*pi*np.cumsum(20+9*u)/M.SR))*np.sin(pi*u/.42),1500),f,.10+.05*k,.2,.4)
