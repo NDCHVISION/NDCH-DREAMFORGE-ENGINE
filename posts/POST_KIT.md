@@ -10,7 +10,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] 028 · RUN (scheduled): needs X copy and a date
 - [ ] 029 · PRESENCE (scheduled): needs X copy and a date
 - [ ] 030 · RECEPTION (scheduled): needs X copy and a date
-- [ ] 031 · SAME IRON (scheduled): needs X copy and a date
 - [ ] 032 · FREE FALL (scheduled): needs X copy and a date
 - [ ] 033 · HEARTWOOD (scheduled): needs X copy and a date
 - [ ] FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS (draft): needs X copy and a date
@@ -27,7 +26,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] ARTIFACT 006 · ASCENT (draft): needs X copy and a date
 - [ ] ARTIFACT 007 · THE RECALL S1 (draft): needs X copy and a date
 - [ ] ARTIFACT 008 · THE RECALL S1 MOTION (draft): needs X copy and a date
-- [ ] ARTIFACT 010 · THE RECALL S2 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 011 · THE RECALL S3 (draft): needs X copy and a date
 - [ ] ARTIFACT 012 · THE RECALL S3 MOTION (draft): needs X copy and a date
 - [ ] ARTIFACT 013 · ASCENT SECOND VERSION (draft): needs X copy and a date
@@ -47,9 +45,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 5:30 PM CT | TikTok | 030 · RECEPTION | scheduled |
-| Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
-| Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
-| Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -89,7 +84,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
-| Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
@@ -101,7 +95,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | scheduled |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | scheduled |
-| Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
@@ -111,6 +104,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 1, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 9:00 AM CT | YouTube | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | Instagram | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | TikTok | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | Facebook | 031 · SAME IRON | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
@@ -120,10 +117,12 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | X | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
+| Sat, Jan 2, 3:00 PM CT | X | 031 · SAME IRON | draft |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Facebook | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Sun, Jan 3, 11:00 AM CT | X | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
@@ -326,7 +325,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
-| 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
+| 031 | [SAME IRON](#031--same-iron) | draft | Fri, Jan 1, 9:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | scheduled | Mon, Dec 28, 11:00 AM CT | Meteora |
@@ -1802,11 +1801,11 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 ## 031 · SAME IRON
 
-Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
+Status: draft · Engine: NDCH_037_SAME_IRON · YouTube: Fri, Jan 1, 9:00 AM CT · Instagram: Fri, Jan 1, 9:00 AM CT · TikTok: Fri, Jan 1, 9:00 AM CT · Facebook: Fri, Jan 1, 9:00 AM CT · X: Sat, Jan 2, 3:00 PM CT
 
-Note: UPDATE Dec 29, 2026: re-cut 031 II, file v6, is ready (34.9 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from every platform (too many AI glitches; confirmed by the owner Dec 29). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT, then that draft was permanently deleted the same night on the owner's yes. Don't repost the old cut anywhere. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
+Note: 031 II, PLANNED, NOTHING UPLOADED YET (Dec 31, 2026, 9:15 PM CT). Owner asked Dec 31 to repost as soon as possible, maybe Jan 1 in the morning. Proposed: Fri Jan 1, 9:00 AM CT on YouTube, Instagram, TikTok and Facebook, between FREQ 006 (7:00, not queued on Meta, TikTok or YouTube when checked Dec 31) and STRUCK (11:00, queued). X on Sat Jan 2, 3:00 PM CT, because X takes at most two posts a day four hours apart. This is above the one-upload-a-day rule, at the owner's request. Upload file: 031_II_SAME_IRON_ndch_reel_v6.mp4 (34.85 s, 59 MB, SHA-256 bb55ca6885539c5f52055b976889b841badd0dae35f46d554a6306f3d18f6435, release gate PASS, flash check PASS at 1.5 a second, Gemini 8.5 on the build before the last trim). Covers: _R in the corner for YouTube and Facebook; 031_SAME_IRON_tiktok_R_grid.png (lower R) for Instagram and TikTok. Wording: Astra 6.3, Dec 31, 2026: Instagram 9.3, YouTube 9.4, TikTok 9.2, X 9.4, first comment 9.5. Facebook uses the Instagram lines. AI label on everywhere it exists. LinkedIn: no slot set; the text below is the old cut's and is not scored. Older record: the first cut went out Dec 4 and 5, 2026; the owner deleted it from every platform (too many AI glitches, confirmed Dec 29) and its Facebook booking for Dec 31 was removed. Never repost it.
 
-Covers: `assets/covers/031_SAME_IRON_vertical.png`
+Covers: `assets/covers/re-release/031_SAME_IRON_tiktok_R.png`
 
 Location tag: `The Iron Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -1819,21 +1818,21 @@ Why: The first great bridge cast from iron, in the valley that learned to pour i
 **Title**
 
 ```text
-031 | SAME IRON 🗝️ #philosophy #motivation
+031 II | SAME IRON 🗝️ #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. Iron has no loyalty. Neither does a voice.
+The shackle and the key come from the same iron.
 
-The metal was never guilty. The hand that chose the mold was.
+The voice that broke a child can be the voice that protects one.
 
 You are not the metal. You are the hand.
 
-SAME IRON · 031 · NDCH Dreamforge
+SAME IRON · 031 II · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership
 ```
@@ -1841,7 +1840,7 @@ SAME IRON · 031 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Instagram
@@ -1849,17 +1848,15 @@ What did someone use against you that you now use to build?
 **Caption**
 
 ```text
-031 | SAME IRON
+031 II | SAME IRON
 
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. The metal was never guilty. The hand that chose the mold was.
+The shackle and the key come from the same iron. The hand decides what it becomes.
 
 You are not the metal. You are the hand.
 
-Send this to the one who swore they'd never talk to their kids the way they were talked to.
-
-SAME IRON · 031 · NDCH Dreamforge
+Send this to someone who swore they'd never speak to their kids the way they were spoken to.
 
 #NDCH #Stoicism #Responsibility #Parenting #Leadership
 ```
@@ -1867,7 +1864,7 @@ SAME IRON · 031 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### TikTok
@@ -1875,7 +1872,7 @@ What did someone use against you that you now use to build?
 **Caption**
 
 ```text
-031| SAME IRON
+031 II| SAME IRON
 
 You are not the metal. You are the hand.
 
@@ -1885,7 +1882,7 @@ You are not the metal. You are the hand.
 **First comment (pin it)**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Facebook
@@ -1893,17 +1890,19 @@ What did someone use against you that you now use to build?
 **Title**
 
 ```text
-SAME IRON · NDCH 031
+SAME IRON · NDCH 031 II
 ```
 
 **Description**
 
 ```text
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. The metal was never guilty; the hand that chose the mold was.
+The shackle and the key come from the same iron. The hand decides what it becomes.
 
 You are not the metal. You are the hand.
+
+Send this to someone who swore they'd never speak to their kids the way they were spoken to.
 
 #NDCH #Responsibility #Parenting
 ```
@@ -1911,7 +1910,7 @@ You are not the metal. You are the hand.
 **First comment**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### LinkedIn
@@ -1932,6 +1931,26 @@ You are not the metal. You are the hand.
 The authority that can flatten a team can also carry it. The power is the same; what you cast with it is the choice.
 
 #NDCH #Leadership #Responsibility
+```
+
+### X
+
+**Post text**
+
+```text
+You know exactly where to hurt them. Someone showed you where it hurts.
+
+The shackle and the key come from the same iron.
+
+You are not the metal. You are the hand.
+
+#NDCH #Responsibility
+```
+
+**First reply**
+
+```text
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Symbol (Instagram grid)
@@ -1965,7 +1984,7 @@ A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off a
 ### Alt text
 
 ```text
-Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.
+Iron is smelted in a dark forge and one pour fills a mold with two shapes, a shackle and a key. A woman blacksmith with deep brown skin works at the glowing crucible. In an open palm the shackle melts and becomes a key. It ends on the title SAME IRON.
 ```
 
 ## 032 · FREE FALL
@@ -2722,7 +2741,7 @@ A boot strikes shallow water in the dark and a ring of gold light runs out from 
 
 Status: draft · Engine: NDCH_043_MAYBE · YouTube: Fri, Jan 8, 11:00 AM CT · Instagram: Fri, Jan 8, 1:00 PM CT · TikTok: Fri, Jan 8, 3:30 PM CT · LinkedIn: Tue, Feb 2, 8:00 AM CT · Facebook: Thu, Feb 11, 11:00 AM CT · X: Fri, Jan 8, 1:00 PM CT
 
-Note: POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Astra 6.3, 2026-12-29: YouTube title 9.2, TikTok 9.3, first comment 9.8 (kept); Facebook 9.6; YouTube description 9.5, Instagram 9.4, X 9.5, LinkedIn 9.5 (its revised lines, used here).
+Note: YOUTUBE SCHEDULED Dec 31, 2026 for Fri Jan 8, 11:00 AM CT: https://youtube.com/shorts/vgrvEAe1KkA (v24 file, cover, playlist The NVS Series, Vasa Museum, AI label on). Seen in YouTube's confirmation. Do not schedule it there again. INSTAGRAM SCHEDULED Dec 31, 2026 for Fri Jan 8, 1:00 PM CT on @ndchvision (v24, cover, Vasa Museum), seen in Meta's scheduled list; Meta has no AI switch, so add the AI label on the live reel (... > Edit). TIKTOK SCHEDULED Dec 31, 2026 for Fri Jan 8, 3:30 PM CT on @ndchvision (v24, cover, Vasa Museum, AI label on), seen in TikTok Studio's list. Still to book: X, LinkedIn, Facebook. POST THIS FILE: 037_MAYBE_ndch_reel_v24.mp4, in the owner's Downloads folder (Dec 27, 2026). It replaces every earlier render: render 23 and before show the stallion with three ears. Gemini 8/10 (2026-12-29); owner said go ahead with the Jan 8 slots (2026-12-28). PLANNED SLOTS (owner, 2026-12-22: the reels go out in number order, so after 036), not queued in any scheduler yet. Upload it to YouTube as 037_MAYBE_ndch_reel.mp4. Astra 6.3, 2026-12-29: YouTube title 9.2, TikTok 9.3, first comment 9.8 (kept); Facebook 9.6; YouTube description 9.5, Instagram 9.4, X 9.5, LinkedIn 9.5 (its revised lines, used here).
 
 Covers: `assets/covers/037_MAYBE_vertical.png`
 
@@ -3518,11 +3537,11 @@ A gold frequency ring glows around the NDCH arch-and-Y emblem on black stone vei
 
 Status: posted · YouTube: Tue, Dec 22, 7:00 AM CT · Instagram: Tue, Dec 22, 7:15 AM CT · TikTok: Tue, Dec 22, 7:15 AM CT · Facebook: Tue, Dec 22, 7:15 AM CT · X: Tue, Dec 22, 7:15 AM CT
 
-Note: Update Dec 28, 2026 (owner, trend check): YouTube hook Short moved to Wed Dec 30, 12:00 PM CT (Dec 29 also had 029 AXIOM); cut3m moved to Sat Jan 9, 12:00 PM CT (Jan 5 also had 036 SOUNDING). Both 7+ days apart (rule 2), Related video unchanged. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
+Note: COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. Update Dec 28, 2026 (owner, trend check): YouTube hook Short moved to Wed Dec 30, 12:00 PM CT (Dec 29 also had 029 AXIOM); cut3m moved to Sat Jan 9, 12:00 PM CT (Jan 5 also had 036 SOUNDING). Both 7+ days apart (rule 2), Related video unchanged. Released Tue Dec 22, 2026 (v2 render). YouTube full song 7:00 AM https://youtu.be/xO-ZeqXT9PA; 7:15 AM CT: Instagram https://www.instagram.com/reel/DhQI3uKhn4v/, TikTok https://www.tiktok.com/@ndchvision/video/7721977057592266014, X https://x.com/ndch_vision/status/2135363475354308898, Facebook. YouTube Short set for 12:00 PM the same day https://youtube.com/shorts/KaYnWZjqGVc (Related video: the full song). Scheduled on YouTube: hook Tue Dec 29, 12:00 PM https://youtube.com/shorts/eQf-3kE2C68; cut3m Tue Jan 5, 12:00 PM https://youtube.com/shorts/XsIfxeVBF3U (cadence rule 2; both with Related video set to the full song). The four live captions were changed to the FREQ signature the same evening. The live TikTok caption says the same thing in a longer layout than the one here: each line is its own paragraph, and it also has "Putting yourself first is how you keep showing up for everyone else." (TikTok allows one caption edit a day, until Dec 29). Lessons: Instagram dropped the location set in Meta, so check it on the live post; editing a published Facebook reel in Meta resets the cover to a video frame unless the cover is uploaded again. Song: I Prioritize Myself (3:13, hip-hop with soft house shimmer, 119 BPM), Suno take ed6bb245. 3:13: close enough that a 14 s trim of the intro or outro gives one cut for every platform. Covers: make in ChatGPT from the FREQ 001 cover, lines I PRIORITIZE|MYSELF. Calendar: freq/CALENDAR.md. Dec 21: 3D covers from the v2 render (frames 66 s and 70 s), engine-v2/freq005/covers005.py; the marble covers are kept but not used. Dec 21, later: the owner found the 3D covers unclear at small size, so the large-text covers replace them: I PRIORITIZE / MYSELF / AFFIRMATIONS, ChatGPT art graded 9.37 (source in assets/covers/sources), real mark added by engine-v2/freq005/affirm005.py.
 
 Binaural bed: protocol DreamForge · base 285 Hz moved to the song's key, right = base + 9 Hz · 9 Hz beat · 18 LU under the song (`npm run freq:binaural -- 005 <song>`, then `npm run freq:qc -- 005 --full … --short …`)
 
-Covers: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_vertical.jpg`, `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_horizontal.jpg`
+Covers: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_vertical.jpg`, `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_horizontal.jpg`
 
 Location tag: `Machu Picchu` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -3566,6 +3585,8 @@ Headphones on. What's one thing you're putting first for yourself this week? �
 **Caption**
 
 ```text
+FREQ 005 | I PRIORITIZE MYSELF 👑
+
 Today's frequency: I prioritize myself.
 
 Putting yourself first is how you keep showing up for everyone else.
@@ -3673,11 +3694,11 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
 
-Note: MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the large-text affirmations ones (Astra 6.3, Dec 28, 9.5 each). First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
+Note: COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: use the black marble pair listed above, not the yellow *_affirmations_* files. First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
-Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_horizontal.jpg`
+Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_horizontal.jpg`
 
 Location tag: `Panathenaic Stadium` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -3721,6 +3742,8 @@ Headphones on. What would you be proud to finish this year? 🌅
 **Caption**
 
 ```text
+FREQ 006 | I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE 🌅
+
 Today's frequency: I wake up with purpose and finish with pride.
 
 Start the day on purpose. End it proud of what you did.
@@ -6077,9 +6100,9 @@ Ten scenes of two sculpted gold spiders in a forest of black obsidian and gold: 
 
 ## ARTIFACT 010 · THE RECALL S2 MOTION
 
-Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT
+Status: draft · YouTube: Sun, Jan 3, 11:00 AM CT · Instagram: Sun, Jan 3, 11:00 AM CT · TikTok: Sun, Jan 3, 11:00 AM CT · Facebook: Sun, Jan 3, 11:00 AM CT · X: Sun, Jan 3, 11:00 AM CT
 
-Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v7.mp4 (60.27 s, 9:16, H.264 12 Mbps, 1080p). Too big to commit (93 MB): sent to the owner in chat Dec 31, 2026. NOT scheduled: v6 scored 6.8 with Gemini on Dec 31; v7 answers those notes and waits on Gemini and the owner's approval. Cover: assets/covers/RECALL_S2_cover_vertical.jpg (ChatGPT 9.5, official emblem set in code). The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
+Note: Upload file: What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v9.mp4 (60.27 s, 9:16, H.264 13 Mbps, 1080p). Too big to commit (100 MB): sent to the owner in chat Dec 31, 2026. NOT scheduled: v6 scored 6.8 with Gemini on Dec 31; v9 rebuilds the climb and both falls in code and waits on the owner's approval. Cover: assets/covers/RECALL_S2_cover_vertical.jpg (ChatGPT 9.5, official emblem set in code). The motion reel cut from THE RECALL Season 2's ten slides (009), carousel first and reel second, as with Season 1. Code-only pipeline (art/recall-s2/reel/README.md): outpainted 9:16 plates, depth parallax, a camera move and a tailored transition at every join, the pot cut out and swinging from his body on a pendulum over a still world, light gathering into the pot, the son pulled into focus, the pot bursting into light that runs to the villages, and the lens finish. Sound: Anansesem (The Recall), shared with Season 1 by the creator's choice, with the house narrator reading all ten lines. Slot: Sun Jan 3, 11:00 AM CT, the art-reel Sunday slot. First comment within a minute of going live.
 
 Covers: `assets/covers/RECALL_S2_cover_vertical.jpg`
 
@@ -6170,6 +6193,20 @@ He climbed the tallest tree to keep every answer to himself. A child had the one
 ```
 
 **First comment**
+
+```text
+What are you still holding alone? 💪
+```
+
+### X
+
+**Post text**
+
+```text
+He climbed the tallest tree to keep every answer to himself. A child had the one he was missing. #NDCH #Anansi #Stoicism
+```
+
+**First reply**
 
 ```text
 What are you still holding alone? 💪

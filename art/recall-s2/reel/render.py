@@ -24,7 +24,7 @@ usage: python3 render.py out.mp4 [from_s to_s]   (a range renders a preview of j
 import json, math, os, subprocess, sys
 import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
-import clipplate
+import clipplate, tree
 
 W, H, FPS = 1080, 1920, 30
 PW, PH, AL, AT, AS = 1242, 2208, 81, 294, 1080 / 1024     # plate size; the art's place and scale in it
@@ -50,8 +50,8 @@ def A(x, y):
 CAM = [((250, 200), (1.0, 1.06), 12, 0),     # GATHERING: low, pushing in on the pot
        ((170, 150), (1.02, 1.07), 8, 0),     # SEAL: close and closing in
        ((288, 210), (1.0, 1.03), 14, 0),     # TREE: tilt up the impossible trunk (he stays clear of the line)
-       ((150, 110), (1.04, 1.06), 10, 0),    # CLIMB: tight on the strain
-       ((200, 250), (1.06, 1.0), 12, 0),     # FALL: the frame drops with him
+       ((60, 30), (0.90, 0.92), 10, 0),      # CLIMB: wide enough to keep every foot, and his head clear of the header
+       ((30, 30), (0.92, 0.92), 10, 0),      # FALL: the same shot, held; tree.py drops him through it
        ((200, 200), (1.0, 1.03), 10, 0),     # WITNESS: still, ground level
        ((170, 140), (1.0, 1.035), 9, 0),     # WORDS: a slow push between them
        ((200, 150), (1.04, 1.0), 12, 0),     # SUMMIT: pull back to the world
@@ -62,7 +62,7 @@ CAM = [((250, 200), (1.0, 1.06), 12, 0),     # GATHERING: low, pushing in on the
 POT_MOUTH = (512, 748)
 SEAL = (512, 735)
 CLIMB_PIVOT, CLIMB_POT = (512, 528), (535, 880)
-CLIMB_FEET = [(268, 640), (728, 612)]
+CLIMB_FEET = [(147, 982), (871, 982)]
 FALL_PIVOT, FALL_POT = (598, 640), (735, 1000)
 SON, FATHER = (500, 1050), (600, 250)
 WORDS_FROM, WORDS_TO = (398, 744), (565, 418)
@@ -129,31 +129,30 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     y0 = y0a + (y0b - y0a) * e
     cx = PW / 2 + extra[0]; cy = y0 + H / 2 + extra[1]
     t = S[i] + tau * D[i]
-    if i == 4:                                                     # FALL: the frame shakes as he drops
-        sh = 16 * (1 - 0.6 * tau)
-        cx += sh * smooth_noise(1, t, 3.1); cy += sh * smooth_noise(2, t, 2.7)
-    if i == 4: 
-        s_ = t - S[4]; cy -= 230 * clipplate.drop(s_)              # he drops through the frame, and the camera catches up
-        for h_ in (.65, 3.6):                                      # the jolt when the threads catch him
-            if s_ > h_: q_ = math.exp(-(s_ - h_) / .16); cx += 16 * q_ * math.sin(70 * (s_ - h_)); cy += 26 * q_ * math.cos(62 * (s_ - h_))
+    if i == 4:                                                     # FALL: the camera falls back as he goes, and jolts when he catches
+        T_ = t - S[3]; z *= 1.06 - .12 * ease((T_ - tree.V0 - .1) / .9) + .07 * ease((T_ - tree.V0 - 5.0) / 3.5)
+        for a_, b_, *_ in tree.FALLS:
+            if T_ > b_: q_ = math.exp(-(T_ - b_) / .15); cx += 20 * q_ * math.sin(70 * (T_ - b_)); cy += 34 * q_ * math.cos(62 * (T_ - b_))
+            if a_ < T_ < b_: cx += 7 * smooth_noise(1, t, 5.0); cy += 7 * smooth_noise(2, t, 4.4)
     if i == 8:                                                     # BREAK: the impact shakes, then settles
         sh = 44 * math.exp(-tau * D[8] / 0.9)
         cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
     # v2 template: a new framing every three beats (wide, tight on the subject, mid), cut on the beat
     k = sum(1 for c in SUBCUTS if S[i] - 1e-6 < c <= t)
-    if k:                                                           # v2.2: each re-frame is a fast eased push (0.28 s), not a jump
+    if k and i != 4:                                                # v2.2: each re-frame is a fast eased push (0.28 s), not a jump
         last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t)
         g = ease((t - last) / 0.28)
         za_, pa_ = (1.0 + 0.10 * (k - 1), min(0.9, 0.3 * (k - 1)))   # v2.3: a step-in on each re-frame, never back out
         zb_, pb_ = (1.0 + 0.10 * k, min(0.9, 0.3 * k))
         za_, zb_ = min(za_, 1.42), min(zb_, 1.42)
+        if i == 3: za_, zb_, pa_, pb_ = 1 + (za_ - 1) * .2, 1 + (zb_ - 1) * .2, 0, 0
         zt = za_ + (zb_ - za_) * g; pull = pa_ + (pb_ - pa_) * g
         fx, fy = A(*FOCUS[i])
         z *= zt; cx += (fx - cx) * pull; cy += (fy - cy) * pull
     if k and i == 4 and 4 not in clipplate.CLIPS:                                               # v2.3 FALL: each beat-step drops him, the next climbs back (moves long enough to read)
         last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t); p_ = ease((t - last) / 0.9)
         cy += 120 * (p_ if k % 2 else 1 - p_)
-    if k and i == 3:                                         # each re-frame lands with a jolt: up on the climb, down on the fall
+    if False:                                         # each re-frame lands with a jolt: up on the climb, down on the fall
         last = max(c for c in SUBCUTS if S[i] - 1e-6 < c <= t)
         cy += (-1 if i == 3 else 1) * 26 * math.exp(-(t - last) / 0.12) * math.sin(min(1.0, (t - last) / 0.05) * math.pi / 2)
     if i == 8: z *= 1 + 0.08 * math.exp(-(t - S[8]) / 0.12)        # the break: a snap from 1.08 back to the frame
@@ -167,7 +166,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
 SUBCUTS = tl.get('subcuts', [])
 SHOTS = [(1.40, 0.95), (1.12, 0.25)]            # v2.1: distinct hard cuts: tight on the subject, then wide
 # the subject of each slide in art px (what the tight shot frames)
-FOCUS = [(512, 748), (512, 735), (512, 330), (525, 670), (640, 760), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
+FOCUS = [(512, 748), (512, 735), (512, 330), (511, 520), (640, 760), (500, 1050), (437, 662), (430, 560), (530, 720), (470, 860)]
 
 
 RIGGED = {4: 'CLIMB', 5: 'FALL', 7: 'WORDS'}
@@ -331,6 +330,19 @@ def sparks(img, cam, t, pts, seed=0, k=1.0):
     return img
 
 
+def catch(img, cam, T, at, k=1.0):
+    """claws bite the bark: sparks thrown from the feet that are really there"""
+    age = T - at
+    if not 0 <= age < .8: return img
+    r = np.random.default_rng(int(at * 100))
+    for f_ in range(8):
+        x0, y0 = cam.f(*tree.foot(at + .01, f_))
+        for _ in range(7):
+            vx, vy = r.normal(0, 300), r.uniform(-520, -60)
+            img = dot(img, x0 + vx * age, y0 + vy * age + 1000 * age * age, 2.3, WG, 150 * k * (1 - age / .8))
+    return img
+
+
 _debris = np.random.default_rng(33).uniform(0, 1, (60, 4))
 
 
@@ -453,10 +465,12 @@ def effects(img, cam, i, tau):
     elif i == 1: img = seal(img, cam, t, tau)
     elif i == 2:                                        # TREE: the shaft of light from above breathes
         x, y = cam.f(*A(512, 200)); img = glow(img, x, y + 300, 380, GOLD, 30 * (0.6 + 0.4 * pulse(t, 0.6)))
-    elif i == 3: img = sparks(img, cam, t, CLIMB_FEET, 3)
+    elif i == 3:
+        for h_ in tree.HEAVE[:5]: img = catch(img, cam, t - S[3], h_[0] + h_[1] + .1, .6)
     elif i == 4:
-        img = debris(img, t)
-        img = sparks(img, cam, t, [(330, 260), (360, 300)], 4, 0.7)
+        T_ = t - S[3]
+        if tree.falling(T_): img = debris(img, t, .8)
+        for b_ in (tree.FALLS[0][1], tree.FALLS[1][1]): img = catch(img, cam, T_, b_)
     elif i == 6: img = thread_light(img, cam, t, WORDS_FROM, WORDS_TO)
     elif i == 7: img = sun(img, cam, SUMMIT_SUN, 0.4 + 0.8 * ease(tau))
     elif i == 8:
@@ -522,7 +536,7 @@ def type_layer(img, i, t, fade=1.0):
     g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.62 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
     img = img * (1 - g[..., None])
     hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
-    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * (0.93 if i in (2, 8) else 0.76) * fade)[..., None])
+    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * (0.95 if i in (0, 1, 2, 8) else 0.80) * fade)[..., None])
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     for k, m in enumerate(words):
         wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
@@ -539,7 +553,7 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - ea) + em[..., :3] * ea
     if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
         nm, k1 = _namecard(i)
-        a = ease((t - S[i] - (0.9 if i == 0 else 0.4)) / 0.3) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
+        a = ease((t - S[i] - (0.9 if i == 0 else 0.4)) / 0.3) * (1 - ease((t - S[i] - (2.85 if i == 0 else 3.4)) / 0.4)) * fade
         if a > 0:
             img = img * (1 - 0.6 * k1[..., None] * a)
             img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)
@@ -668,7 +682,8 @@ def join(P, i, img, f, out):
         a = img if out else slide_frame(P, i, 1.0)
         b = slide_frame(P, i + 1, 0.0) if out else img
         return stack_whip(a, b, g, True)
-    if i in (3, 7):            # the slip / he lets it fall: the frame drops
+    if i in (3, 7): return img       # IV>V is one continuous shot; VIII>IX is carried by the pot's own fall (potdrop)
+    if False:
         a = img if out else slide_frame(P, i, 1.0)
         b = slide_frame(P, i + 1, 0.0) if out else img
         fr = stack_whip(a, b, g, False)
@@ -685,12 +700,19 @@ def join(P, i, img, f, out):
     return img
 
 
+DROP_S = 0.80
+
+
 def _frame_at(P, t):
     if t >= ENDC:
         return end_frame(P, t)
     i = max(k for k in range(NS) if S[k] <= t + 1e-6)
     tau = (t - S[i]) / D[i]
     img = slide_frame(P, i, tau)
+    u_ = (t - (S[8] - DROP_S)) / DROP_S
+    if i == 7 and u_ >= -1e-6:                                       # he lets it go: the pot alone, down the whole tree, into the break
+        pd = tree.potdrop(min(u_, 1)); img = cv2.resize(pd[130:130 + 2208 - 288 + 158, 36:1206], (W, H), interpolation=cv2.INTER_AREA)
+        img = debris(img, t, .8)
     into = t - S[i]; left = S[i] + D[i] - t; h = TR / 2
     jf = 1.0
     if i + 1 < NS and left < h:

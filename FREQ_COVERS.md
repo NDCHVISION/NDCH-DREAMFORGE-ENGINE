@@ -1,6 +1,11 @@
 # FREQ covers
 
-**YouTube thumbnails must read at phone size (owner, Dec 21, 2026).** The affirmation fills about two thirds of the frame in heavy condensed sans-serif capitals, and AFFIRMATIONS is a large line on its own bar, never a small subtitle. Keep the bottom right clear (duration stamp) and check the cover at 168 px wide before using it. Reference: `assets/covers/FREQ_005_I_PRIORITIZE_MYSELF_affirmations_horizontal.jpg`, built by `engine-v2/freq005/affirm005.py` from ChatGPT art graded 9.3 or higher.
+**One look for every FREQ cover (owner, Dec 31, 2026).** Black marble, gold veins, the emblem ring, the title in ivory and gold, AFFIRMATIONS under it. This replaces the Dec 21 yellow large-text style, which was used on 005 and 006 only and carried no FREQ number. No episode gets its own style.
+
+- **Vertical** (Instagram, TikTok, Facebook, X, Shorts): the template as it is.
+- **Horizontal** (YouTube): same template, with the thin header line swapped for a large "FREQ NNN" so it reads at thumbnail size. Run `python3 scripts/freq_header.py NNN IN.jpg OUT.jpg` on the finished cover.
+- Check every horizontal at 168 px wide: FREQ and the number, the title and AFFIRMATIONS must all read. Keep the bottom right clear for the duration stamp.
+- No evidence favors the yellow style: on Dec 31 the full songs had 2 views (yellow 005) against 3 to 17 (marble 001 to 004). Too few to prove anything either way.
 
 Every FREQ cover is made from the approved FREQ 001 covers (`assets/covers/templates/`).
 

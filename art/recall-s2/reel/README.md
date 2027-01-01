@@ -48,3 +48,17 @@ Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v6.mp4` (
 Fixed: frame one is a fast push already in motion; each fall drops the frame and jolts on the spoken "fell"; chapter numerals gone and the header sits on a darker band over bright shots; caption words arrive at full brightness; the name card waits 0.9 s so it does not crowd the hook. Foley (`foley.py`, synthesised, over the unchanged v5 mix): thread creaks, bark scrapes, two landings, a clay crack, night wind.
 Checked and not true of the file: v6 already had a shatter and sub hit on the break, and whip joins.
 Open: a new IV image with the pot tied in front of him, so a cold viewer sees why it blocks the climb. Voice untouched.
+
+## v8 (Dec 31): the pot is tied in front of him (not used)
+
+IV took a new picture (ChatGPT, owner approved; `plates/plate04_pot_raw.png`, extended to `plates/plate04_pot.png`): the pot is lashed to his front, between him and the trunk, so a cold viewer sees why it blocks the climb. Both free Wan takes of it were rejected (horns grow from his head after about 1 s, then he slides off the pot). Gemini (Neon): 5.5. It was right that he never fell, and the pot jumped from his front in IV to hanging behind him in V.
+
+## v9 (Dec 31): he climbs, and he falls
+
+- `tree.py`: IV and V are now one continuous scene in code. The approved picture is cut out of its plate and the trunk scrolls behind him. He climbs with an alternating gait (planted feet travel with the bark), slips, falls, catches, climbs, tumbles right over, catches low and goes at it again. The legs only bend from the hip out, so the anatomy cannot change, and the pot stays on his front throughout.
+- VIII to IX: the pot falls alone down the tree for 0.8 s, cords trailing above it, before it breaks.
+- The KWAKU ANANSI card leaves before "Then" arrives; the header sits on a darker band on I and II.
+- `foley.py`: slips, rushing air and landings follow the clocks in `tree.py`.
+
+Lessons: a figure on a still background never reads as falling, so the world has to move past him; and a prop tied in front in one shot must still be in front in the next.
+Upload file: `What_Are_You_Still_Holding_Alone_NDCH_The_Recall_S2_9x16_v9.mp4` (60.27 s, 1808 frames, 13.3 Mbps, -14.3 LUFS, peak -2.3 dBFS, loop seam 1.47/255; three single flashes, never two within a second).
