@@ -99,11 +99,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:30 PM CT | TikTok | 035 · BACKWASH | scheduled |
-| Fri, Jan 1, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Jan 1, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Jan 1, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Jan 1, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
-| Fri, Jan 1, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 9:00 AM CT | YouTube | 031 · SAME IRON | draft |
 | Fri, Jan 1, 9:00 AM CT | Instagram | 031 · SAME IRON | draft |
 | Fri, Jan 1, 9:00 AM CT | TikTok | 031 · SAME IRON | draft |
@@ -123,10 +118,15 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Facebook | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | X | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
+| Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | scheduled |
 | Mon, Jan 4, 7:00 AM CT | YouTube | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Instagram | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | TikTok | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
 | Mon, Jan 4, 7:00 AM CT | Facebook | FREQ 007 · I FOLLOW THROUGH ON WHAT I COMMIT TO | draft |
+| Mon, Jan 4, 7:15 AM CT | Instagram | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | scheduled |
+| Mon, Jan 4, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | scheduled |
+| Mon, Jan 4, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | scheduled |
+| Mon, Jan 4, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | scheduled |
 | Tue, Jan 5, 7:00 AM CT | Facebook | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 7:00 AM CT | TikTok | ARTIFACT 015 · GOLD IN THE CRACKS | draft |
 | Tue, Jan 5, 8:00 AM CT | LinkedIn | 032 · FREE FALL | scheduled |
@@ -2993,7 +2993,7 @@ Page cover: --ar 21:8 (1640×624); series/video cover: --ar 16:9. Add --style ra
 | FREQ 003 | [I TRUST MY JUDGMENT AND MY INSTINCTS](#freq-003--i-trust-my-judgment-and-my-instincts) | draft | Mon, Dec 7, 7:00 AM CT | Walden Pond State Reservation |
 | FREQ 004 | [I TAKE CARE OF MYSELF](#freq-004--i-take-care-of-myself) | draft | Fri, Dec 11, 7:00 AM CT | Roman Baths, Bath |
 | FREQ 005 | [I PRIORITIZE MYSELF](#freq-005--i-prioritize-myself) | posted | Tue, Dec 22, 7:00 AM CT | Machu Picchu |
-| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | draft | Fri, Jan 1, 7:00 AM CT | Panathenaic Stadium |
+| FREQ 006 | [I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE](#freq-006--i-wake-up-with-purpose-and-finish-with-pride) | scheduled | Mon, Jan 4, 7:00 AM CT | Panathenaic Stadium |
 | FREQ 007 | [I FOLLOW THROUGH ON WHAT I COMMIT TO](#freq-007--i-follow-through-on-what-i-commit-to) | draft | Mon, Jan 4, 7:00 AM CT | Brooklyn Bridge |
 | FREQ 008 | [MY VOICE MATTERS](#freq-008--my-voice-matters) | draft | Fri, Jan 8, 7:00 AM CT | Lincoln Memorial |
 | FREQ 009 | [CONNECT WITH EASE](#freq-009--connect-with-ease) | draft | Mon, Jan 11, 7:00 AM CT | Golden Gate Bridge |
@@ -3741,9 +3741,9 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 ## FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
+Status: scheduled · YouTube: Mon, Jan 4, 7:00 AM CT · Instagram: Mon, Jan 4, 7:15 AM CT · TikTok: Mon, Jan 4, 7:15 AM CT · Facebook: Mon, Jan 4, 7:15 AM CT · X: Mon, Jan 4, 7:15 AM CT
 
-Note: COVERS UPDATED Jan 1, 2027 (owner: covers must say affirmations at a glance): same marble pair with AFFIRMATIONS larger. MISSED the Jan 1, 7:00 AM slot; new date not confirmed yet, Mon Jan 4 proposed. YouTube full song uploaded as a private draft Jan 1: https://youtu.be/InJL72wIU_A (do not upload it again). COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: use the black marble pair listed above, not the yellow *_affirmations_* files. First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
+Note: MOVED to Mon Jan 4, 2027 (owner's yes, Jan 1). YOUTUBE full song SCHEDULED for 7:00 AM CT: https://youtu.be/InJL72wIU_A (do not upload it again). The Short on YouTube, Instagram, TikTok and X and the cut3m on Facebook are NOT scheduled until this note says so. COVERS, Jan 1 (owner): the figure pair in ivory and gold; ignore the older cover notes below. COVERS CHANGED Dec 31, 2026 (owner: FREQ covers must match and say FREQ): the black marble pair replaces the yellow large-text pair. MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: use the black marble pair listed above, not the yellow *_affirmations_* files. First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
@@ -3799,7 +3799,7 @@ Start the day on purpose. End it proud of what you did.
 
 🎧 Headphones on. Say it back.
 
-This is the short cut. The full track is on YouTube: search NDCH FREQ 006.
+This is the short cut. The full track is on YouTube: https://youtu.be/InJL72wIU_A
 
 NDCH FREQ · 006
 Best with headphones: a 16 Hz binaural beat, one tone in each ear.
@@ -3820,7 +3820,7 @@ What would you be proud to finish this year? 🌅
 ```text
 FREQ 006| I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE
 
-Today's frequency: I wake up with purpose and finish with pride. Full track on YouTube: search NDCH FREQ 006.
+Today's frequency: I wake up with purpose and finish with pride. Full track on YouTube: https://youtu.be/InJL72wIU_A
 Headphones on. Say it back. 🎧
 
 #NDCH #NDCHFREQ #affirmations #morningmotivation #dailyaffirmations
@@ -3849,7 +3849,7 @@ Start the day on purpose. End it proud of what you did.
 
 🎧 Headphones on. Say it back.
 
-This is most of the track. Finish it on YouTube: search NDCH FREQ 006.
+This is most of the track. Finish it on YouTube: https://youtu.be/InJL72wIU_A
 
 Set over a 16 Hz binaural beat. Each ear hears its own tone, so use headphones for the full effect.
 

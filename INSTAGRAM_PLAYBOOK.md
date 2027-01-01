@@ -29,7 +29,7 @@ The page looked disorganized once five series shared it. These rules fix that wi
    | Series | Vertical cover template | Reference |
    | --- | --- | --- |
    | Numbered reels | Gold plaque on black velvet | `docs/covers/COVER_ARCHITECTURE_V2.md` |
-   | FREQ | Black marble, gold veins, emblem ring | `FREQ_002_MASTER_MY_FOCUS_vertical.jpg`. The yellow lettering of 005 and 006 is retired (`FREQ_COVERS.md`) |
+   | FREQ | Figure in the landmark, ivory and gold type, AFFIRMATIONS bar | `FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_vertical.jpg` (`FREQ_COVERS.md`). 001 to 004 stay marble |
    | REALMS | Emblem, `NDCH REALMS · NNN`, title, over a frame from that realm's own film, dark enough to sit with the rest | `REALMS_002_II_SOVEREIGN_lamp_vertical.jpg` |
    | MOTICLIPS | Full-bleed art, header with the number, gold title, one line, emblem at the foot | `MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg` |
    | MECHANICA | The decisive moment: one physical act caught as it happens, one colour that belongs to that film, one enormous title, the small gold emblem top left. No series name, tagline, number or border. Full rule: `docs/MECHANICA_SERIES.md` | `THE_MARGIN_cover_vertical.jpg` |

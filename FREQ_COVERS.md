@@ -1,23 +1,19 @@
 # FREQ covers
 
-**One look for every FREQ cover (owner, Dec 31, 2026).** Black marble, gold veins, the emblem ring, the title in ivory and gold, AFFIRMATIONS under it. This replaces the Dec 21 yellow large-text style, which was used on 005 and 006 only and carried no FREQ number. No episode gets its own style.
+**One look for every FREQ cover (owner, Jan 1, 2027).** A figure from the film, the affirmation in large type, AFFIRMATIONS on a gold bar, the FREQ number, the NDCH emblem. It is the 005 idea toned down: ivory and NDCH gold instead of white and neon yellow. It replaces the black marble, which showed no person and did not say at a glance what the song is.
 
-- **Vertical** (Instagram, TikTok, Facebook, X, Shorts): the template as it is.
-- **Horizontal** (YouTube): same template, with the thin header line swapped for a large "FREQ NNN" so it reads at thumbnail size. Run `python3 scripts/freq_header.py NNN IN.jpg OUT.jpg` on the finished cover.
-- **AFFIRMATIONS, large, on both** (owner, Jan 1, 2027: covers must say at a glance that these are affirmations). Run `python3 scripts/freq_affirmations.py IN.jpg OUT.jpg` last. Same word, size and place on every cover from 006 on.
-- **New episodes (012 on):** start from the finished 006 pair and change only the number and the title.
-- **Checked by machine:** `npm test` and `npm run freq:qc` compare every cover from 006 on with the approved pair (`assets/covers/templates/freq_look_*.jpg`) and fail if the emblem, the FREQ line or AFFIRMATIONS is off. The title and the number still need a person's eye. Changing the look means replacing that pair, with the owner's yes.
-- Check every horizontal at 168 px wide: FREQ and the number, the title and AFFIRMATIONS must all read. Keep the bottom right clear for the duration stamp.
-- No evidence favors the yellow style: on Dec 31 the full songs had 2 views (yellow 005) against 3 to 17 (marble 001 to 004). Too few to prove anything either way.
+- **Make one:** `python3 scripts/freq_scene_cover.py NNN "LINE 1|LINE 2" horizontal|vertical SCENE.png OUT.jpg` (`--sun X,Y` and `--down` are explained in the script). Two lines, five words or fewer.
+- **Only the scene, the two lines and the number change.** Same boxes, same colors, same emblem spot.
+- **The scene:** one strong, grounded figure in the episode's landmark, light behind him. Try one facing the camera on 007: faces are common on covers that do well, and ours have all been from behind.
+- **Checked by machine:** `npm run freq:qc` fails a release, and `npm test` fails any scheduled or posted kit from 005 on, whose emblem, FREQ or AFFIRMATIONS is off the approved pair (`assets/covers/templates/freq_look_*.jpg`). The title, the number and the figure still need a person's eye.
+- **007 to 011:** their kits still hold the old marble covers. Each gets a new pair once its film has a scene to use; the check blocks release until then.
+- **001 to 004** stay marble, as posted, unless the owner asks.
+- Check every horizontal at 168 px wide. Keep the bottom right clear for the duration stamp.
+- **Why this style (Jan 1, 2027):** Alpha Affirmations, the closest channel (affirmations over binaural beats), uses a figure, a bold short phrase and muted color. vidIQ's look at 500 breakout videos found a face on 69% and a median of five words. That shows what they share, not what causes views.
 
-Every FREQ cover is made from the approved FREQ 001 covers (`assets/covers/templates/`).
+# Retired: the black marble covers
 
-For a new track, the OpenAI image model (the one behind ChatGPT images) redraws two areas: the header number and the title. Every other pixel is copied from the template, so these stay identical on every release:
-- the emblem
-- the black stone and gold veins
-- the wave
-- the 🎧 mark
-- "AFFIRMATIONS"
+Kept for 001 to 004 only.
 
 ## Make a track's covers
 
