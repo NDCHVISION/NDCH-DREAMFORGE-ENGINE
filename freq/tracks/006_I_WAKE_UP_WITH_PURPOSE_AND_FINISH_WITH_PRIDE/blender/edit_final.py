@@ -4,7 +4,7 @@ import cv2,sys,os,glob,re,subprocess,ctypes,argparse,numpy as np
 from PIL import Image,ImageDraw,ImageFont
 from kaleido import kaleido
 A=argparse.ArgumentParser(); [A.add_argument(x) for x in('shots','shape','audio','out')]
-A.add_argument('--start',type=int,default=0); A.add_argument('--frames',type=int); A.add_argument('--loop',type=int,default=0); A.add_argument('--still'); A.add_argument('--open',type=int); A.add_argument('--openn',type=int,default=21); A.add_argument('--swap',default=''); A.add_argument('--font',default='/home/claude/ndch-dreamforge-engine/assets/fonts/NDCHFreqSerif-Regular.ttf'); a=A.parse_args()
+A.add_argument('--start',type=int,default=0); A.add_argument('--frames',type=int); A.add_argument('--loop',type=int,default=0); A.add_argument('--still'); A.add_argument('--open',type=int); A.add_argument('--cont',action='store_true'); A.add_argument('--openn',type=int,default=21); A.add_argument('--swap',default=''); A.add_argument('--font',default='/home/claude/ndch-dreamforge-engine/assets/fonts/NDCHFreqSerif-Regular.ttf'); a=A.parse_args()
 FPS=24; W,H=(1080,1920) if a.shape=='vertical' else (1920,1080); TOTAL=4666; m=1080
 HERE=os.path.dirname(os.path.abspath(__file__)); so=ctypes.CDLL(HERE+'/fast.so'); NOISE=np.clip(np.random.default_rng(6).normal(0,3,4194304),-12,12).astype(np.int8)
 CUT=[0,3,5.6,8,10,14,18,22,26,30,34,42,48]+list(range(50,66,2))+[66,70,74,78,82,86,90,94,98,106,114,130,134,138,142]+list(range(146,162,2))+[162,166,172,178,188]
@@ -70,6 +70,7 @@ def pic(k):
         g=lambda p:kaleido(over,W,H,t-114,p[2],p[0]+.03*np.sin(t*.7),p[1]+.03*np.cos(t*.5),p[3]); x=g(p)
         if e>0: x=cv2.addWeighted(x,1-e,g(r),e,0)
         if t>=129.5: u=(t-129.5)/.5; x=zoom(x,1+.6*u*u)   # push through the pattern into the run
+    elif W>H and k>=4512: q=4576+(k-4512)*(4665-4576)/153; i=int(q); u=q-i; x=shot(i).copy(); x=cv2.addWeighted(x,1-u,shot(min(4665,i+1)),u,0) if u>.01 else x   # widescreen: skip the start of the last shot, where his head is out of frame
     else: x=shot(k).copy()
     if 42<=t<48: u=(t-42)/6; x=zoom(x,1+.22*u*u*(3-2*u))   # slow push-in: the wide stadium view never sits still
     if 172<=t<178: u=(t-172)/6; x=zoom(x,1+.16*u*u*(3-2*u))   # the last stand under the lights keeps moving in
@@ -101,7 +102,8 @@ def punch(x,k):   # 4th and 5th numbers of a swap: size in percent and the heigh
     z,c=next(((z/100,c/100) for b,_,n,z,c in SW if b<=k<b+n),(1,.5)); return x if z==1 else cv2.warpAffine(x,np.float32([[z,0,W/2*(1-z)],[0,z,H*(.5-z*c)]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
 p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','24','-i','-','-ss',f'{S/24:.6f}','-t',f'{N/24:.6f}','-i',a.audio,'-map','0:v','-map','1:a','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','medium','-crf','16','-maxrate','15M','-bufsize','30M','-c:a','aac','-b:a','320k','-ar','48000','-movflags','+faststart',a.out],stdin=subprocess.PIPE)
 CUES[:]=[c for c in CUES if not(S and c[0]<S/24 and c[1]<S/24+.12)]   # the tail of the line before the cut never shows on frame one
-first=next((i+1 for i,c in enumerate(CUES) if c[1]>S/24),0); LEAD={}; FIRST=first if S else 0
+first=next((i+1 for i,c in enumerate(CUES) if c[1]>S/24),0); LEAD={}; FIRST=first if S and not a.cont else 0   # --cont: this piece is joined to the one before it
+if a.cont: first=0
 if a.loop:
     for j in range(a.loop): LEAD[j]=pic((a.open or S)-a.loop+j)
 for n in range(N):

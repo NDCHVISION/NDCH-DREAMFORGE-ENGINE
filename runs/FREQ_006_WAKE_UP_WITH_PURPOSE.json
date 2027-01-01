@@ -64,6 +64,14 @@
     {
       "fact": "The PC render stopped again at 11:46 PM on Dec 29. The same scene files rendered in the cloud (bpy 5.3.1) match the PC's frames at 51 dB, so the last shots were split between the two",
       "proof": "SSIM 0.997 on f_03889 and f_03892"
+    },
+    {
+      "fact": "All 96 shots are in. The full widescreen version is built (194.4 s, 4666 frames, 15 Mbps) and freq:qc says READY with all four files",
+      "proof": "freq:qc run Dec 31, 6:31 PM"
+    },
+    {
+      "fact": "Two faults in the full version were found and fixed before delivery: one gray frame at 0:05.6 (shot starts are now rounded up, as the render does) and his head out of frame for two seconds at 3:08 (the last shot now starts later)",
+      "proof": "edit_final.py; frames looked at"
     }
   ],
   "rejected": [
@@ -81,14 +89,13 @@
     }
   ],
   "next": [
-    "Last wide shots, then the full widescreen YouTube version",
-    "freq:qc with --full, then the Gemini review of the full version",
-    "Owner's yes on the Short at its review score",
-    "Upload and schedule for Fri Jan 1, 2027"
+    "Gemini review of the full version (Chrome dropped out on Dec 31; waiting on Chrome or the owner's own Gemini run)",
+    "Owner's yes on the Short at 7.4 with the round 3 fixes, unscored",
+    "Upload and schedule for Fri Jan 1, 2027; the files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
   ],
   "unverified": [
-    "Wide shots after I1",
-    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen"
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
+    "The full version has not been seen by Gemini"
   ],
   "actions": []
 }
