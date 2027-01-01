@@ -235,11 +235,11 @@ def build(K):
     AH=Actor(K,'mason',1.80,'brown',thumbset,close=True); b=AH.b; AH.garment('coat',shirt,ease=.020,sleeve=.86,smooth=20,stiff=4.,frames=24,arms=True); AH.body(hide=('spine','pelvis','upperleg','lowerleg','foot','toe','clavicle','shoulder01','breast','head','neck'),sub=1,eyes=False,more=lambda b:b.v0[:,0]*AHS()<.02); print('thumb miss mm',round(TM['miss']*1000,2))
     # what he carries away with him: ink on the pad
     from cast import handmaps
-    nl=handmaps(b)[0]; keep=(nl[:,2]<.55)&(nl[:,0]>-.25)&(nl[:,0]<1.6)&(np.abs(nl[:,2])<4)&((b.v0[:,0]*AHS())>0)&(np.linalg.norm(b.v0-b.h[BI['finger1-3.'+KH]],axis=1)<.045); mp=np.cumsum(keep)-1; fc=[tuple(int(mp[i]) for i in q) for q in F.FACES if all(keep[i] for i in q)]; V=b.verts()
+    nl=handmaps(b)[0]; keep=(nl[:,2]<.55)&(nl[:,0]>-.25)&(nl[:,0]<1.15)&(np.abs(nl[:,2])<4)&((b.v0[:,0]*AHS())>0)&(np.linalg.norm(b.v0-b.h[BI['finger1-3.'+KH]],axis=1)<.045); jh=b.h[BI['finger1-3.'+KH]]; jd=jh-b.h[BI['finger1-2.'+KH]]; keep&=((b.v0-jh)@(jd/np.linalg.norm(jd)))>.004; mp=np.cumsum(keep)-1; fc=[tuple(int(mp[i]) for i in q) for q in F.FACES if all(keep[i] for i in q)]; V=b.verts()
     import bmesh
     PAD=K.mesh('pad',V[keep],fc,K.mat('padink',lambda t:dict(col=t.mix(t.noise(t.pos(),900.,3),(.004,.007,.024),(.014,.022,.060)),ro=.10,coat=1.,cr=.04)),180); AH._add(PAD,V[keep],b.bi[keep],b.bw[keep]); m_=PAD.modifiers.new('d','SUBSURF'); m_.levels=m_.render_levels=4
     # the edge of the ink: the shell dives under the skin where the page never touched it
-    q=np.clip(.5+1.5*np.minimum(-.52-nl[keep,2],np.minimum(nl[keep,0]-.12,1.32-nl[keep,0])*1.4),0,1); vg=PAD.vertex_groups.new(name='w'); [vg.add([i],float(x),'REPLACE') for i,x in enumerate(q)]
+    q=np.clip(.5+1.5*np.minimum(-.52-nl[keep,2],np.minimum(nl[keep,0]-.12,.95-nl[keep,0])*1.4),0,1); vg=PAD.vertex_groups.new(name='w'); [vg.add([i],float(x),'REPLACE') for i,x in enumerate(q)]
     m_=PAD.modifiers.new('o','DISPLACE'); m_.strength=-.0006; m_.mid_level=0.; m_=PAD.modifiers.new('p','DISPLACE'); m_.strength=.00092; m_.mid_level=0.; m_.vertex_group='w'
     tx=bpy.data.textures.new('ragged','CLOUDS'); tx.noise_scale=.0022; m_=PAD.modifiers.new('r','DISPLACE'); m_.texture=tx; m_.strength=.00025; m_.mid_level=.5
     FIL=[]; fm=K.mat('fil',col=(.006,.010,.034),ro=.06,coat=1.,cr=.02)
@@ -300,7 +300,7 @@ def haulpose(b,f,first=False):
     for k in 'LR': hz=min(hz,HB['an']+fy[k][1]+sqrt(max(.05,(.975*Lr)**2-(fy[k][0]-hy)**2-.004)))
     b.loc=np.array([.01*sin(f*.07),hy,hz])-hip; b.fk()
     for k,x in(('L',-.15),('R',.15)):
-        yy,z=fy[k]; mv=z>.002; sld=sl if k=='R' else 0; b.leg(k,[x,yy,HB['an']+z+.012*sld],pole=(x*.5,1,.35),foot=HB['Rf']@eul((-9*sin(min(1,z/.085)*pi/2) if mv else 0)-9*sld,0,8 if k=='L' else -10))
+        yy,z=fy[k]; mv=z>.002; sld=sl if k=='R' else 0; b.leg(k,[x,yy,HB['an']+z+.001*sld],pole=(x*.5,1,.35),foot=HB['Rf']@eul((-9*sin(min(1,z/.085)*pi/2) if mv else 0)-2.5*sld,0,8 if k=='L' else -10))
     for k,x in(('L',-.30),('R',.30)):
         hd=(nrm((0,.42,-.90)),nrm((-.06*np.sign(x),.80,.45))); tg=H+np.array([x,0,0]); Hn=b.handrot(k,*hd)
         if first:
@@ -337,7 +337,8 @@ def pose(K,f):
             back=sm(SNAP,664,t); thumbat(AH.b,hz,rl,off=(.035*back,-.10*back),it=5,tilt=.0+.35*sm(LIFT,SNAP,t)); AH.pose()
             for o in(AH.bo,PAD):
                 n=len(o.data.vertices); v=np.empty(n*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); lo=v[:,2]<MO[2]+.0002; sq=np.exp(-np.clip(v[:,2]-MO[2],0,1)/.0045)*sm(TOUCH,TOUCH+14,t)*(1-sm(LIFT-6,LIFT+4,t))*(np.hypot(v[:,0]-MO[0],v[:,1]-MO[1])<.022); v[:,0]+=(v[:,0]-MO[0])*.16*sq; v[:,1]+=(v[:,1]-MO[1])*.07*sq; v[lo,2]=MO[2]+.0002; setco(o,v)
-            PAD.hide_render=t<LIFT-2; pp=padpt(AH.b); r=np.random.default_rng(3)
+            PAD.hide_render=False;   # he has been hauling wet sheets all night: the thumb comes in black (Gemini, Jan 1)
+            pp=padpt(AH.b); r=np.random.default_rng(3)
             for i,o in enumerate(FIL):
                 br=(SNAP if i==0 else LIFT+[0,9,13,16,20][i]); a0=np.array([0,0,0.]) if i==0 else np.r_[r.uniform(-.005,.005,2),0]; A0=MO+a0; B0=pp+a0*.8; h=B0[2]-A0[2]; nn=26; w=np.linspace(0,1,nn); live=LIFT+1<t; 
                 if not live: setco(o,np.tile(MO-[0,0,.05],(nn*8,1))); continue
@@ -355,30 +356,38 @@ def pose(K,f):
         b.fw=dict(eyeWide=.30*g,browInnerUp=.40*g,mouthSmile=.55*sm(798,820,f),jawOpen=.08*g*(1-r_),eyeBlink=max(0,1-abs(f-757)/3.)); b.fk(); AW.pose()
 
 def score(M):
-    """The press is sticks on the rope-tensioned shell of an old drum, one click for every link of chain. The sheet is a drum full of small shot, tipped slowly, so the night comes down like surf. A bowed psaltery is the star, and is not heard until his thumb has made it. The child's finger on the glass plucks the same string."""
+    """A press the size of a street. Its roller is a concert bass drum turned under the hands, uneven, and it never stops while he is pulling. The chain is sticks on the shell of a rope drum. The sheet is a drum of fine shot, tipped. Under it all one bowed string, slowed until it is timber. The print makes one sound: a single plucked string, low, left to ring. The child's finger makes the same one."""
     import real as R
     q=np.random.default_rng(11); SR=M.SR; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); RS='Snare Drum, Rope Tension'; PS='Psaltery, Bowed and Plucked'; OC='Ocean Drum'
+    # the roller: it turns with a flat place in it
+    def roll(a,b,g0,g1,gap=10.5):
+        f=a; k=0
+        while f<b:
+            u=(f-a)/(b-a); g=g0+(g1-g0)*u; n=k%5
+            P(R.hit('Bass Drum 2','hit_',-17+(n==0)*-2,k%2,.9,None,170,.5),f,g*(1.25 if n==0 else .55+.25*q.random()),.12*np.sin(k),.35)
+            if n in(0,3): P(R.hit(RS,'low_ns',-21,k%3,.5,60,900,.3),f+1.,g*.55,-.2+.1*n,.4)
+            f+=gap*(1.18 if n==4 else .96)+q.normal()*.5; k+=1
+    roll(1,121,.95,.75); roll(122,374,.55,.85,8.6); roll(376,466,.30,.16,15); roll(678,744,.50,.42,13); roll(746,832,.16,.14,17); roll(832,899,.70,.95)
     for a,b,g in((0,120,1.),(832,898,1.)):
         k=a+2; i=0
-        while k<b: P(R.hit(RS,'sidestick|_stick_',-7+(i%3),i,.30,None,5200),k,(.62,.42,.50)[i%3]*g,(-.5,.45,-.1)[i%3],.5); k+=9.5+q.uniform(-1.3,1.3); i+=1
-    def sheet(f,d,g,s_=-8,n=0,hi=4200): x=R.hit(OC,'Sus_',s_,n,None,120,hi); a=int(q.integers(0,max(1,len(x)-int(d*SR)-10))); y=x[a:a+int(d*SR)].copy(); u=np.linspace(0,1,len(y)); P(y*np.sin(pi*u)**.9,f,g,0,.4)
-    sheet(0,4.,1.15); sheet(828,2.8,1.1,-9,1); P(R.hit(RS,'low_ns.*vl3',-13,0,.9,None,900),1,1.0,0,.4)
-    for f,g in((136,.95),(182,.95),(302,1.15)): sheet(f,1.5,g,-11,int(f)%3,2600); P(R.hit('Cajon','hit1_f',-14,int(f)%2,.6,None,700),f+14,.75,0,.35)      # he leans, it gives
-    for f,g in((168,.55),(190,.58),(214,.56),(238,.58),(337,.66),(360,.62)): P(R.hit('Cajon','hit2_mp',-8,int(f)%2,.3,None,1200),f,g,q.uniform(-.2,.2),.3)
-    P(R.hit('Guiro','Fast',-9,0,.45,200,2200),252,.55,-.1,.25); P(R.hit('Cajon','hit1_fff',-10,0,.5,None,1000),267,.85,0,.3)      # the slate goes
-    for i,(f,g) in enumerate(((264,.50),(270,.38),(275,.27),(281,.20),(287,.12))): P(R.hit(RS,'sidestick',3+2*i,i,.10,500),f,g,-.2-.1*i,.5)
-    # paper, close
-    for k in range(26): P(R.hit('Cabasa','Hit',4*q.random(),q.integers(2),.04,2500,9000),376+130*q.random()**.8,.10*q.random(),q.uniform(-.7,.7),.3)
-    M.hush(528,TOUCH-1,.5); P(R.hit(RS,'low_ns.*vl1',-17,0,1.1,None,420),TOUCH,1.15,0,.4)
-    sheet(LIFT,1.1,.34,6,2,7000); P(R.hit(RS,'sidestick.*rr1',9,0,.08,800),SNAP,.26,0,.5)
-    bow=lambda f,n_,g,d,pan=0:P(R.note(PS,n_,'LongBow',d=d,att=.10,rel=.8),f,g,pan,.75)
-    # his star
-    for f,n_,g,d in((LIFT+14,'D4',.34,2.6),(SNAP+2,'A4',.40,2.6),(676,'F#4',.46,2.0),(700,'D5',.48,2.6),(724,'A4',.34,2.4)): bow(f,n_,g,d,-.1)
-    # the window. She reaches, and there it is
-    for f,d,g in((752,.8,.07),): u=M.tt(d); P(M.bp(q.normal(size=len(u)),420,2000)*np.sin(pi*u/d)**2,f,g,.1,.1)
-    P(R.note(PS,'D5','Pluck',d=2.4),785,.62,.1,.5); P(R.hit(RS,'_stick_.*vl1',8,0,.06,900),784.6,.20,.1,.25)
-    for f,n_,g,d in((798,'A4',.36,2.0),(812,'F#4',.34,2.2),(830,'D4',.34,2.2)): bow(f,n_,g,d,.1)
-    for f,n_,g in((806,'A4',.26),(820,'D5',.28)): P(R.note(PS,n_,'Pluck',d=2.),f,g,.15,.55)
-    M.extra=M.nz(180,1000)*(.006+.016*np.interp(M.F_,[0,120,372,540,676,900],[.8,1.,.10,.05,.6,.8]))[:,None]
+        while k<b: P(R.hit(RS,'sidestick|_stick_',-11+(i%3),i,.28,None,3600),k,(.62,.38,.50)[i%3]*g,(-.5,.45,-.1)[i%3],.5); k+=9.5+q.uniform(-2.2,2.2); i+=1
+    def sheet(f,d,g,s_=-8,n=0,hi=4200): x=R.hit(OC,'Sus_',s_,n,None,90,hi); a=int(q.integers(0,max(1,len(x)-int(d*SR)-10))); y=x[a:a+int(d*SR)].copy(); u=np.linspace(0,1,len(y)); P(y*np.sin(pi*u)**.9,f,g,0,.4)
+    sheet(0,4.,1.0,-11); sheet(828,2.8,1.0,-12,1)
+    # timber: one bowed string two octaves down, only when something takes weight
+    def groan(f,n_,d,g,sc_=120): x=R.play(PS,R.midi(n_)-0,'LongBow',d=d,att=.30,rel=.6,scoop=sc_,drift=22,swell=.7,seed=int(f)); x=R.shift(x,-22); P(M.bp(x,34,620),f,g,q.uniform(-.25,.25),.4)
+    for f,n_,d,g in((2,'D4',.9,.75),(62,'C4',.8,.60),(134,'D4',.55,1.0),(178,'C4',.55,1.0),(300,'D4',.60,1.15),(834,'D4',.55,.8)): groan(f,n_,d,g)
+    for f,g in((136,.95),(182,.95),(302,1.15)): sheet(f,1.5,g,-13,int(f)%3,2400); P(R.hit('Bass Drum 1','_v7',-9,0,1.6,None,200,.9),f+12,1.0*g,0,.35)
+    for f,g in((168,.62),(190,.66),(214,.62),(238,.66),(337,.74),(360,.70)): P(R.hit('Cajon','hit2_mp',-10,int(f)%2,.3,None,1000),f,g,q.uniform(-.2,.2),.3)
+    P(R.hit('Guiro','Fast',-12,0,.5,140,1700),252,.85,-.1,.25); P(R.hit('Cajon','hit1_fff',-12,0,.6,None,800),267,1.1,0,.3)
+    for i,(f,g) in enumerate(((264,.50),(270,.38),(275,.27),(281,.20),(287,.12))): P(R.hit(RS,'sidestick',-1+2*i,i,.10,300),f,g,-.2-.1*i,.5)
+    for k in range(22): P(R.hit('Cabasa','Hit',-2+4*q.random(),q.integers(2),.04,1200,6000),384+120*q.random()**.8,.13*q.random(),q.uniform(-.7,.7),.3)
+    # his thumb
+    M.hush(520,TOUCH-1,.4); P(R.hit('Bass Drum 1','_v7',-12,0,2.2,None,150,1.4),TOUCH,1.25,0,.35); P(R.hit(RS,'low_ns.*vl1',-17,0,.9,None,420),TOUCH+.5,.8,0,.3)
+    sheet(LIFT,1.1,.40,0,2,3600); P(R.hit('Claves','',-15,1,.10,None,2200,.07),SNAP,.55,0,.5)
+    ring=lambda f,n_,g,pan=0,dn=-12:P(R.shift(R.note(PS,n_,'Pluck',d=3.4,rel=1.6),dn),f,g,pan,.7)
+    ring(SNAP+6,'D4',.95); ring(678,'D4',.80,-.1); ring(678.6,'A4',.34,.1)
+    u=M.tt(.8); P(M.bp(q.normal(size=len(u)),420,2000)*np.sin(pi*u/.8)**2,752,.07,.1,.1)
+    ring(785,'D4',.85,.1); P(R.hit('Claves','',-9,0,.05,None,2600,.03),784.6,.24,.1,.25); ring(812,'A4',.40,.15)
+    M.extra=M.nz(120,700)*(.008+.020*np.interp(M.F_,[0,120,372,540,676,900],[.8,1.,.10,.05,.6,.8]))[:,None]
 NT=lambda s:36.7*2**(s/12)
 ROOM=(2.4,.55)
