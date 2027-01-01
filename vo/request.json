@@ -1,11 +1,34 @@
 {
-  "id": "ascent",
-  "note": "THE ASCENT motion reel (art post). One line per slide, spoken just after each slide lands; the lines are the ones set in the slides.",
+  "id": "recall-s2-son",
+  "note": "THE RECALL S2 reel v10: Ntikuma, the son, speaks his own line. Samples to choose from.",
   "lines": [
-    { "name": "01_make_the_weight_part_of_your_strength", "text": "Make the weight part of your strength." },
-    { "name": "02_hold_your_form_change_your_limits", "text": "Hold your form. Change your limits." },
-    { "name": "03_choose_what_the_fire_takes", "text": "Choose what the fire takes." },
-    { "name": "04_every_step_becomes_part_of_the_mountain", "text": "Every step becomes part of the mountain." },
-    { "name": "05_stand_beneath_no_borrowed_authority", "text": "Stand beneath no borrowed authority." }
+    {
+      "name": "son_a_jessica",
+      "voice_id": "cgSgspJ2msm6clMCkdW9",
+      "text": "Carry it on your back... father.",
+      "speed": 0.88,
+      "style": 0.15
+    },
+    {
+      "name": "son_b_liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "text": "Carry it on your back... father.",
+      "speed": 0.88,
+      "style": 0.15
+    },
+    {
+      "name": "son_c_will",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "text": "Carry it on your back... father.",
+      "speed": 0.88,
+      "style": 0.15
+    },
+    {
+      "name": "son_d_laura",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "text": "Carry it on your back... father.",
+      "speed": 0.88,
+      "style": 0.15
+    }
   ]
 }
