@@ -22,3 +22,11 @@ Stills plan: `reels/express/stills/SPEC_TOLLIVER_SHAFTS.json`
 - Lesson: say where the camera sits first ("taken from the back seat, looking forward"). Naming the wrong thing to avoid was not needed.
 - Denise recast at about 50 (owner read the first pair as father and daughter). New pick: release `free-tolliver-denise`, denise A, seed 51. 0 credits.
 - Lesson: check that two people on screen read as the relationship in the script before showing them; ages do most of that.
+
+## Clips status (2026-12-31)
+
+- All four clips came from the free lane (`video-wan`), 0 Runway credits. Picks: denise take 1 (0 to 3 s), duck take 1 (0 to 3 s), mirror take 2 (0 to 2 s) from release `free-tolliver-clips`; glance seed 77 take 1 (frames 3 to 27) from `free-tolliver-clips-2`.
+- Upscaled from 480x832 with Real-ESRGAN general x4v3 blended 55/45 with bicubic (`build/upscale.py`), interpolated 16 to 24 fps, cut with `build/cut.py`.
+- Lesson: name the side of the frame for a head turn ("toward the right side of the frame, middle of the car"). "Toward the back seat" sent her to the window.
+- Lesson: this model drifts after about 3 seconds (light shifts, hands appear), so plan shots of 3 seconds or less.
+- Left to do: two voices, final sound, Gemini and Astra review of the full cut, 6 second and 4:5 versions.
