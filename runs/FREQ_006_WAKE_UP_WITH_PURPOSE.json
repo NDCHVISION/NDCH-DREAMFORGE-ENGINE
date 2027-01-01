@@ -72,6 +72,14 @@
     {
       "fact": "Two faults in the full version were found and fixed before delivery: one gray frame at 0:05.6 (shot starts are now rounded up, as the render does) and his head out of frame for two seconds at 3:08 (the last shot now starts later)",
       "proof": "edit_final.py; frames looked at"
+    },
+    {
+      "fact": "All four files pass flash:check (rule 46) after the vertical side view of the stairs was taken out of the Short and the cut3m; freq:qc still READY",
+      "proof": "flash:check Dec 31: 2.5, 1.5, 1.5, 1.5"
+    },
+    {
+      "fact": "Gemini has seen the finished files: full film 8.2 then 7.8, Short 7.5 twice, no blockers. freq:qc READY and flash:check pass on all four",
+      "proof": "reviews/FREQ_006/rounds.md, Dec 31"
     }
   ],
   "rejected": [
@@ -86,16 +94,22 @@
     {
       "idea": "The first grade, with heavy contrast",
       "why": "It turned him into a black silhouette and hid the skin and knit. The shadows are now lifted (LIFT 1.25 in edit_final.py)"
+    },
+    {
+      "idea": "The vertical side view of the stairs (E2) in any cut",
+      "why": "4.5 flashes a second, over the limit of 3"
+    },
+    {
+      "idea": "The sitting shot on the steps (J1) on the line Finish proud",
+      "why": "Owner, Dec 31: he looks sullen. Replaced with him standing over the stadium"
     }
   ],
   "next": [
-    "Gemini review of the full version (Chrome dropped out on Dec 31; waiting on Chrome or the owner's own Gemini run)",
-    "Owner's yes on the Short at 7.4 with the round 3 fixes, unscored",
-    "Upload and schedule for Fri Jan 1, 2027; the files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
+    "Owner's yes to post at these scores",
+    "Upload and schedule for Fri Jan 1, 2027; files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
   ],
   "unverified": [
-    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
-    "The full version has not been seen by Gemini"
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen"
   ],
   "actions": []
 }
