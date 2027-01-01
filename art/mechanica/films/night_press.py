@@ -367,16 +367,23 @@ def score(M):
             P(R.hit('Bass Drum 2','hit_',-17+(n==0)*-2,k%2,.9,None,170,.5),f,g*(1.25 if n==0 else .55+.25*q.random()),.12*np.sin(k),.35)
             if n in(0,3): P(R.hit(RS,'low_ns',-21,k%3,.5,60,900,.3),f+1.,g*.55,-.2+.1*n,.4)
             f+=gap*(1.18 if n==4 else .96)+q.normal()*.5; k+=1
-    roll(1,121,.95,.75); roll(122,374,.55,.85,8.6); roll(376,466,.30,.16,15); roll(678,744,.50,.42,13); roll(746,832,.16,.14,17); roll(832,899,.70,.95)
+    roll(1,121,.95,.75); roll(122,374,.80,1.0,8.6); roll(376,466,.30,.16,15); roll(678,744,.50,.42,13); roll(746,832,.16,.14,17); roll(832,899,.70,.95)
+    # the press keeps time while he pulls: a pawl, its answer, and a small iron tongue that rings on the turn
+    f=124; k=0
+    while f<370:
+        if not 236<f<300:
+            n=k%4; P(R.hit('Claves','',(-14,-9,-12,-9)[n],k%2,.09,None,2400,.06),f,(.62,.26,.44,.24)[n],(-.35,.3,-.1,.4)[n],.35)
+            if n==0: P(R.hit('Triangles','Triangle6_HitM_v1',-17,(k//4)%2,.5,300,2600,.4),f+.6,.34,.25,.5)
+        f+=7.6*(1.10 if k%4==3 else .97)+q.normal()*.25; k+=1
     for a,b,g in((0,120,1.),(832,898,1.)):
         k=a+2; i=0
         while k<b: P(R.hit(RS,'sidestick|_stick_',-11+(i%3),i,.28,None,3600),k,(.62,.38,.50)[i%3]*g,(-.5,.45,-.1)[i%3],.5); k+=9.5+q.uniform(-2.2,2.2); i+=1
     def sheet(f,d,g,s_=-8,n=0,hi=4200): x=R.hit(OC,'Sus_',s_,n,None,90,hi); a=int(q.integers(0,max(1,len(x)-int(d*SR)-10))); y=x[a:a+int(d*SR)].copy(); u=np.linspace(0,1,len(y)); P(y*np.sin(pi*u)**.9,f,g,0,.4)
     sheet(0,4.,1.0,-11); sheet(828,2.8,1.0,-12,1)
     # timber: one bowed string two octaves down, only when something takes weight
-    def groan(f,n_,d,g,sc_=120): x=R.play(PS,R.midi(n_)-0,'LongBow',d=d,att=.30,rel=.6,scoop=sc_,drift=22,swell=.7,seed=int(f)); x=R.shift(x,-22); P(M.bp(x,34,620),f,g,q.uniform(-.25,.25),.4)
+    def groan(f,n_,d,g,sc_=45): x=R.play(PS,R.midi(n_)-0,'LongBow',d=d,att=.30,rel=.6,scoop=sc_,drift=22,swell=.7,seed=int(f)); x=R.shift(x,-22); P(M.bp(x,34,330),f,g*.50,q.uniform(-.25,.25),.4)
     for f,n_,d,g in((2,'D4',.9,.75),(62,'C4',.8,.60),(134,'D4',.55,1.0),(178,'C4',.55,1.0),(300,'D4',.60,1.15),(834,'D4',.55,.8)): groan(f,n_,d,g)
-    for f,g in((136,.95),(182,.95),(302,1.15)): sheet(f,1.5,g,-13,int(f)%3,2400); P(R.hit('Bass Drum 1','_v7',-9,0,1.6,None,200,.9),f+12,1.0*g,0,.35)
+    for f,g in((136,.95),(182,.95),(302,1.15)): sheet(f,1.5,g*.55,-13,int(f)%3,1700); P(R.hit('Bass Drum 1','_v7',-9,0,1.6,None,200,.9),f+12,1.0*g,0,.35)
     for f,g in((168,.62),(190,.66),(214,.62),(238,.66),(337,.74),(360,.70)): P(R.hit('Cajon','hit2_mp',-10,int(f)%2,.3,None,1000),f,g,q.uniform(-.2,.2),.3)
     P(R.hit('Guiro','Fast',-12,0,.5,140,1700),252,.85,-.1,.25); P(R.hit('Cajon','hit1_fff',-12,0,.6,None,800),267,1.1,0,.3)
     for i,(f,g) in enumerate(((264,.50),(270,.38),(275,.27),(281,.20),(287,.12))): P(R.hit(RS,'sidestick',-1+2*i,i,.10,300),f,g,-.2-.1*i,.5)
@@ -385,6 +392,7 @@ def score(M):
     M.hush(520,TOUCH-1,.4); P(R.hit('Bass Drum 1','_v7',-12,0,2.2,None,150,1.4),TOUCH,1.25,0,.35); P(R.hit(RS,'low_ns.*vl1',-17,0,.9,None,420),TOUCH+.5,.8,0,.3)
     sheet(LIFT,1.1,.40,0,2,3600); P(R.hit('Claves','',-15,1,.10,None,2200,.07),SNAP,.55,0,.5)
     ring=lambda f,n_,g,pan=0,dn=-12:P(R.shift(R.note(PS,n_,'Pluck',d=3.4,rel=1.6),dn),f,g,pan,.7)
+    for f,n_,d,g in((SNAP+4,'D3',3.2,.32),(SNAP+16,'A3',3.0,.26),(SNAP+34,'F#4',2.6,.18),(678,'D3',2.2,.30),(786,'A3',1.8,.30),(788,'D3',2.0,.30)): P(M.bp(R.play(PS,n_,'LongBow',d=d,att=.7,rel=1.3,scoop=12,drift=8,swell=.7,seed=int(f)),90,2000),f,g,q.uniform(-.3,.3),.6)      # the same strings, bowed this time, because it worked
     ring(SNAP+6,'D4',.95); ring(678,'D4',.80,-.1); ring(678.6,'A4',.34,.1)
     u=M.tt(.8); P(M.bp(q.normal(size=len(u)),420,2000)*np.sin(pi*u/.8)**2,752,.07,.1,.1)
     ring(785,'D4',.85,.1); P(R.hit('Claves','',-9,0,.05,None,2600,.03),784.6,.24,.1,.25); ring(812,'A4',.40,.15)

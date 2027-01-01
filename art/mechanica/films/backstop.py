@@ -6,7 +6,8 @@ from clock import *
 PIT=.090; PX=.246; L=.128; A0=1.12; DEP=.030; RX=PX+L*cos(A0)+.0015; Z0=2.55
 OVER=L*(sin(acos((RX-DEP-PX)/L))-sin(A0))   # how far past a tooth the lift must rise before the catch can swing over it   # pitch, pin, pawl length, tooth root, tooth depth, pin height
 SHOTS=[('face',0,74),('one',74,176),('fit',176,372),('both',372,436),('next',436,552),('shear',552,608),('catch',608,636),('fall',636,726),('holds',726,796),('above',796,900)]
-SH=606   # the old catch breaks
+SH=606; BK=590   # the old catch breaks at BK, on screen; the cut to the new one goes back a few frames, to the start of the same fall
+S=lambda f:BK if f<608 else SH
 DR=.045; LAND=SH+4; LATE=14   # the two racks are cut half a tooth apart, as real ones are: the load falls half a tooth and lands on the new catch. The broken nose reaches the floor LATE, after we have seen that
 CAPS=[(['One','*held.*'],84,168,{'y':1555}),(['He fitted','*another.*'],250,346,{'y':1555}),(['The next man','never *knew.*'],658,724,{'y':300})]
 SHUT={'face':.5,'fit':.4,'shear':.5}; BLEND=0
@@ -23,16 +24,16 @@ def H(f):
     """height of the platform above the tooth that holds it: falling at frame one, chattering over three teeth, then stopped"""
     if f<11: return .31*(1-(f/11.)**2)
     y=.006*exp(-(f-11)/5.)*abs(sin((f-11)*1.05))
-    if f>=SH: y+=-DR*min(1.,((f-SH)/4.)**2)+(.013*exp(-(f-LAND)/4.)*abs(sin((f-LAND)*.95)) if f>LAND else 0.)
+    if f>=S(f): y+=-DR*min(1.,((f-S(f))/4.)**2)+(.013*exp(-(f-(S(f)+4))/4.)*abs(sin((f-(S(f)+4))*.95)) if f>(S(f)+4) else 0.)
     return y
-def tilt(f): return 0. if f<SH else radians(1.2)*(1-exp(-(f-SH)/3.))+(radians(1.3)*exp(-(f-LAND)/8.)*sin((f-LAND)*.9) if f>LAND else 0.)
+def tilt(f): return 0. if f<S(f) else radians(1.2)*(1-exp(-(f-S(f))/3.))+(radians(1.3)*exp(-(f-(S(f)+4))/8.)*sin((f-(S(f)+4))*.9) if f>(S(f)+4) else 0.)
 def base(f): return 0.
 def follow(f): return 0.
 def rack(z): u=(z/PIT)%1.; u=0. if u>.9995 or u<1e-4 else u; return RX-DEP*u   # inner face of the right rack at height z above a ledge
 def pawl(f,off=0.):
     """angle below horizontal. Seated: nose on the ledge, back against the root. Climbing or slipping: nose riding the slope of the tooth it last held."""
     y=(H(f)+off)%PIT if (0<=f<11 or off) else None
-    if off and f>=LAND: y=max(0.,H(f)+off)
+    if off and f>=(S(f)+4): y=max(0.,H(f)+off)
     if y is None or y>PIT+OVER: return A0
     lo,hi=A0,1.45   # more angle = more tucked in; find where the nose just touches the slope
     g=lambda a:PX+L*cos(a)-(RX-DEP*cl((L*sin(A0)+y-L*sin(a))/PIT))
@@ -49,25 +50,25 @@ def camera(f):
     if s=='fit': e=sm(0,.35,t); return C((-.40+.10*t+w[0]*.6,-.88+.10*e,z-.005+w[2]*.5),(-.205,0,z-.035),50,0,.86-.09*e,4.)
     if s=='both': return C((-.06+.10*t+w[0],-1.46-.08*t,z-.20+w[2]),(0,0,z+.0),42,0,1.46,4.)
     if s=='next': e=sm(0,1,t); return C((1.70-.10*e+w[0]*1.5,.34-.06*e,.62+w[2]),(-.30,.92,1.22+.05*e),19.5,0,1.75,4.)
-    if s=='shear': k=kicks(f,[(SH,.030)],6.); return C((PX-.07+w[0]*.4+k[0],-.74+.05*t,z-.045+k[2]),(PX+.028,0,z-.055+k[2]*.6),46-2*t,k[1]*.6,.72,4.)
-    if s=='catch': k=kicks(f,[(LAND,.050)],5.); return C((-.205+w[0]*.4+k[0],-.66,z-.055+k[2]),(-PX-.018,0,z-.075+k[2]*.5),47,k[1]*.6,.66,4.)
+    if s=='shear': k=kicks(f,[(S(f),.030)],6.); return C((PX-.07+w[0]*.4+k[0],-.74+.05*t,z-.045+k[2]),(PX+.028,0,z-.055+k[2]*.6),46-2*t,k[1]*.6,.72,4.)
+    if s=='catch': k=kicks(f,[((S(f)+4),.050)],5.); return C((-.205+w[0]*.4+k[0],-.66,z-.055+k[2]),(-PX-.018,0,z-.075+k[2]*.5),47,k[1]*.6,.66,4.)
     if s=='fall': return C((.80+w[0],.13,.085),(.06,.66,.37),23,0,.40,5.6)
     if s=='above': e=sm(0,1,t); return C((.55-.25*e+w[0],-3.10+.25*e,.95+.45*e+w[2]),(.02,.45,1.62+.25*e),22,0,3.4,5.6)
-    k=kicks(f,[(SH,.0)],6.); e=ss(.25,1.,t); return C((-.24*(1-e)+.10*e+w[0],-.70-.90*e,z-.02-.20*e),(-.215*(1-e),0,z-.045+.02*e),46-4*e,0,.70+.92*e,4.)
+    k=kicks(f,[(S(f),.0)],6.); e=ss(.25,1.,t); return C((-.24*(1-e)+.10*e+w[0],-.70-.90*e,z-.02-.20*e),(-.215*(1-e),0,z-.045+.02*e),46-4*e,0,.70+.92*e,4.)
 def look(f,x): return dict(ex={'above':1.9,'face':1.75,'next':2.15,'fall':2.2,'one':1.1,'shear':1.15}.get(x.s,1.05),bloom=.42,thr=1.15,tint=(1.,.84,.62),ca=.0008,streak=.12,grade=(.95,1.,1.06),sharp=.2)
 def start(): return None
 def air(f,x):
     x.fog(.020 if x.s in('next','face','above') else .010,.10,0,22,.8,.8,(.04,.03),(.009,.012,.017),(.050,.062,.080),(.2,.9,.3),4)
     if x.s in('next','face','fall','above'): x.shaft((.9,1.1,4.6),(-.25,-.35,-1.),5.,.25,.9,(.055,.070,.095),.35)
     r=np.random.default_rng(3); n=260
-    for land,sg in ((11,1),(SH,1),(LAND,-1)):   # sparks off the tooth that takes it
+    for land,sg in ((11,1),(S(f),1),((S(f)+4),-1)):   # sparks off the tooth that takes it
         t=f-land
         if 0<=t<26 and x.s in('face','shear','catch','holds'):
             p0=np.array([sg*(RX-.012),-.004,Z0-L*sin(A0)-DR*(sg<0)]); sp=r.uniform(.25,1.5,(n,1)); v=(r.normal(size=(n,3))*[.018,.012,.016]+[-.012*sg,-.010,.014])*sp; P=lambda u:p0+v*u+np.c_[0*v[:,:2],-.0032*u*u*np.ones(n)]; e=np.exp(-t/r.uniform(1.5,10,n)); x.dust(P(t),P(max(0,t-.45)),np.stack([3.*e,1.35*e,.35*e],1)*7,r.uniform(.00025,.0008,n)*(1 if x.s!='face' else 3),x.c['foc'],.004,.001,.02)
     if x.s=='face' and f>=9:   # rust, straight down into his eyes
         m=900; q=r.uniform([-.55,.40,2.35],[.45,1.25,2.75],(m,3)); d=r.uniform(9,26,m); u=np.clip(f-d,0,None); z=q[:,2]-.0036*u*u*r.uniform(.55,1.,m); k=(u>0)&(z>.1); Q=np.c_[q[:,0]+.0012*u*r.normal(size=m),q[:,1]+.0012*u*r.normal(size=m),z]; x.dust(Q,Q+np.c_[0*u,0*u,np.minimum(.0072*u,.10)],np.tile([.50,.27,.13],(m,1))*k[:,None],r.uniform(.0006,.0022,m),x.c['foc'],.004,.001,.02)
-    if x.s in('shear','catch','holds') and f>=SH:
-        m=260; q=r.uniform([-.42,-.05,Z0+.06],[.46,.12,Z0+.36],(m,3)); d=r.uniform(0,18,m); u=np.clip(f-SH-d,0,None); z=q[:,2]-.0009*u*u*r.uniform(.3,1.,m)-.0015*u; Q=np.c_[q[:,0]+.0009*u*r.normal(size=m),q[:,1],z]; x.dust(Q,Q+[0,0,.004],np.tile([.42,.24,.12],(m,1))*(u>0)[:,None],r.uniform(.0004,.0014,m),x.c['foc'],.004,.001,.02)
+    if x.s in('shear','catch','holds') and f>=S(f):
+        m=260; q=r.uniform([-.42,-.05,Z0+.06],[.46,.12,Z0+.36],(m,3)); d=r.uniform(0,18,m); u=np.clip(f-S(f)-d,0,None); z=q[:,2]-.0009*u*u*r.uniform(.3,1.,m)-.0015*u; Q=np.c_[q[:,0]+.0009*u*r.normal(size=m),q[:,1],z]; x.dust(Q,Q+[0,0,.004],np.tile([.42,.24,.12],(m,1))*(u>0)[:,None],r.uniform(.0004,.0014,m),x.c['foc'],.004,.001,.02)
     m=500; p=r.uniform([-2,-4,0],[2,2,4.2],(m,3)); v=r.normal(0,.0012,(m,3)); Q=p+v*f; Q[:,2]=(Q[:,2]-.0006*f)%4.2; x.dust(Q,Q-v,np.tile([.45,.55,.68],(m,1))*r.uniform(.02,.14,(m,1)),np.full(m,.0013),x.c['foc'],.010,.02,.15)
 def build(K):
     global PLAT,OLD,NEW,MAN,HND,CH,STUMP,BIT,MAN2
@@ -129,12 +130,12 @@ def build(K):
     STUMP=bit('stump',[(.027*cos(a),.027*sin(a)) for a in np.linspace(radians(70),radians(290),26)]+jag,True); BIT=bit('bit',[(L-.028,-.0125),(L-.019,-.0060),(L-.009,-.0085),(L-.001,-.0045),(L-.0015,.0020),(L-.010,.0095)]+[(x+.002,y) for x,y in jag[::-1]],False)
     FL=np.array([.515,.300,.0125])   # where the broken nose ends up: beside his knee
     def bitp(f):
-        t=f-SH-(LATE if f>=636 else 0); A=np.array([PX,-.018,Z0]); 
+        t=f-S(f)-(LATE if f>=636 else 0); A=np.array([PX,-.018,Z0]); 
         if t<=0: return K.M(tuple(A),K.ax((0,1,0),A0))
         T_=sqrt(2*(Z0-FL[2])/.0109); 
         if t<T_: q=t/T_; p=A*(1-q)+np.array([FL[0]+.16,FL[1]-.10,0])*q; p[2]=Z0-.5*.0109*t*t; return K.M(tuple(p),K.ax((.35,1,.2),A0+.62*t))
         u=t-T_; h=.055*abs(sin(u*.30))*exp(-u/7.); g=1-exp(-u/7.); p=np.array([FL[0]+.16*(1-g),FL[1]-.10*(1-g),FL[2]+h]); return K.M(tuple(p),K.ax((1,0,0),pi/2)@K.ax((0,0,1),.6+2.2*g))
-    K.mover(BIT,bitp); K.mover(STUMP,lambda f:(lambda t:K.M((PX,-.018,Z0+H(f)),K.ax((0,1,0),A0+(1.95-A0)*(1-exp(-t/5.)*cos(t*.55)) if t>0 else A0)))(f-SH))
+    K.mover(BIT,bitp); K.mover(STUMP,lambda f:(lambda t:K.M((PX,-.018,Z0+H(f)),K.ax((0,1,0),A0+(1.95-A0)*(1-exp(-t/5.)*cos(t*.55)) if t>0 else A0)))(f-S(f)))
     def oldp(f): return K.M((PX,-.018,Z0+H(f)),K.ax((0,1,0),pawl(f)))
     def newp(f):
         a=pawl(f,DR) if f>=SWAP['drop']+4 else .30; z=Z0+H(f)
@@ -189,7 +190,7 @@ def pose(K,f):
     for o in MAN.S.children: o.hide_render=MAN.S.hide_render
     def vis(e,on):
         for o in e.children_recursive: o.hide_render=not on
-    vis(OLD,f<SH); vis(STUMP,f>=SH); vis(BIT,f>=SH); vis(NEW,f>=176)
+    vis(OLD,f<S(f)); vis(STUMP,f>=S(f)); vis(BIT,f>=S(f)); vis(NEW,f>=176)
     if m1:   # it stops. He has already thrown his arm up; then he finds out he is alive
         q=MAN.b.load(MAN.home); u=ss(-7,6,f); d=sm(34,66,f); q.set(spine05=q.R[BI_('spine05')]@eul(-16*u,0,0),spine03=q.R[BI_('spine03')]@eul(-16*u,0,0),spine02=q.R[BI_('spine02')]@eul(-10*u,0,0),neck01=q.R[BI_('neck01')]@eul(-16*u,0,0),neck02=q.R[BI_('neck02')]@eul(-12*u,0,3),head=q.R[BI_('head')]@eul(-14*u-3*sin(f*1.1)*exp(-max(0,f-11)/8.)*(f>11),0,4)); q.fk()
         sh=q.j('upperarm01.R'); up=sh+np.array([-.20,-.22,.44]); lo=sh+np.array([-.10,-.36,.02]); r0=q.j('wrist.R').copy(); g=r0*(1-u)+(up*(1-d)+lo*d)*u; q.arm('R',g,pole=(-.9,.2,-.6),hand=q.handrot('R',np.array([.05,-.35,.95]),np.array([.35,-.70,.55]))); q.arm('L',np.array([.18,.40,.36])*(1-u)+np.array([.26,.80,.52])*u,pole=(.9,.5,-.3),hand=q.handrot('L',np.array([-.3,0,-.95]),np.array([-.2,-.9,-.3]))); q.curl('R',(14,16,18,22),spread=9,thumb=(4,-14,6))
@@ -216,7 +217,7 @@ def score(M):
     q=np.random.default_rng(3); SR=M.SR; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); SX='Tenor Saxophone'
     def slam(f,g=1.): P(R.hit('Anvil','Hit1_v3',-19,0,3.2,None,None,1.5),f,1.15*g,0,.45); P(R.hit('Brake Drum','Drum2_Hammer1_v2',-14,0,1.6),f,.85*g,.15,.4); P(R.hit('Bass Drum 1','_v7_rr1',-7,0,1.4),f,1.0*g,0,.4)
     for i,f in enumerate((1,4.3,7.4)): P(R.hit('Anvil','Hit3_v3',-7-2*i,0,.16),f,.80,.2,.3); P(R.hit('Ratchet','Ratchet2_Fast',-10,0,.12),f,.5,.2,.3)
-    slam(11,1.15); slam(LAND,1.35); P(R.hit('Bass Drum 1','_v7_rr2|_v7',-14,0,2.6,None,140,1.5),11,1.25,0,.4); P(R.hit('Bass Drum 1','_v7',-14,0,2.6,None,140,1.5),LAND+.2,1.4,0,.4); P(R.hit('Anvil','Hit2_v3',-3,0,.5),SH,1.05,.2,.35); P(R.hit('Slapstick','',-9,0,.3),SH-.2,.95,.2,.3) if R.glob.glob(R.ROOT+'/**/Slapstick/*.wav',recursive=True) else None
+    slam(11,1.15); slam(LAND,1.35); P(R.hit('Bass Drum 1','_v7_rr2|_v7',-14,0,2.6,None,140,1.5),11,1.25,0,.4); P(R.hit('Bass Drum 1','_v7',-14,0,2.6,None,140,1.5),LAND+.2,1.4,0,.4); P(R.hit('Anvil','Hit2_v3',-3,0,.5),BK,1.05,.2,.35); P(R.hit('Slapstick','',-9,0,.3),BK-.2,.95,.2,.3) if R.glob.glob(R.ROOT+'/**/Slapstick/*.wav',recursive=True) else None
     for b in(0,LAND-5):
         for k in range(13): f=b+17+k*3.1+4*q.random(); P(R.hit('Tambourine 1','Hit_v1',-5+10*q.random(),0,.10,1500),f,.20*(1-k/15),q.uniform(-.6,.6),.5)      # rust and small parts
     strain=lambda f,s_,g,d=1.9:P(R.hit('Brake Drum','Drum1_Bowed',s_,0,d,60,1400,.7),f,g,0,.45); strain(18,-17,.62); strain(556,-19,.38,1.6); strain(LAND+8,-15,.60)
@@ -224,8 +225,8 @@ def score(M):
     # the shaft: something hollow and heavy a long way up, knocking as it swings. It closes in as the old catch tires, and stops dead when it goes
     def knock(f,g,s_=0,pan=0): P(R.hit('Slit Drum','',-19+s_,int(f)%3,.9,None,700,.5),f,g,pan,.5); P(R.hit('Brake Drum','Drum2_YarnM|Drum1_YarnM',-22+s_,int(f)%2,1.1,None,520,.6),f+.4,g*.8,-pan,.5); P(R.hit('Bass Drum 2','hit_',-12,int(f)%2,.6,None,120,.4),f,g*.55,0,.25)
     f=34.; k=0
-    while f<SH-3:
-        gap=float(np.interp(f,[34,250,440,SH-60,SH],[31,29,26,16,8])); g=float(np.interp(f,[34,110,180,300,440,SH-60,SH],[.62,.50,.42,.42,.55,.85,1.0]))
+    while f<BK-3:
+        gap=float(np.interp(f,[34,250,440,BK-60,BK],[31,29,26,16,8])); g=float(np.interp(f,[34,110,180,300,440,BK-60,BK],[.62,.50,.42,.42,.55,.85,1.0]))
         knock(f,g*(1 if k%2==0 else .68),(0,3)[k%2],(-.25,.25)[k%2]); f+=gap+q.normal()*.7; k+=1
     for f,s_,g,d in((60,-24,.55,2.2),(150,-26,.42,2.4),(430,-25,.50,2.2),(500,-23,.62,2.2),(545,-19,.80,1.9),(575,-15,.95,1.1)): P(R.hit('Brake Drum','Bowed',s_,int(f)%2,d,34,800,.5),f,g,q.uniform(-.3,.3),.45)      # steel under load, climbing
     for f in(584,591,596.5,600.5,603): P(R.hit('Anvil','Hit3_v1',5-int(f)%3,0,.06,900,None,.04),f,.34,.2,.3)      # it starts to tick
@@ -239,7 +240,7 @@ def score(M):
     for f in(440,468,496,524,662,688,712): turn(f,.34)
     P(R.hit('Brake Drum','Drum2_Susp_v1',-7,0,.5),628,.0) ; 
     for f,g in((641.5,.75),(652,.42),(662,.25),(669,.14)): P(R.hit('Anvil','Hit3_v2',4,0,.5),f,g,.3,.5)
-    M.hush(SH-10,SH-.6,.6); M.hush(SH+1.2,LAND-.3,.85)
+    M.hush(BK-10,BK-.6,.6); M.hush(BK+7,LAND-.3,.9)
     for f,s_,g in((742,-20,.26),(766,-21,.20)): strain(f,s_,g,1.4)
     for k,f in enumerate((700,742,785,829,874)): knock(f,.44-.04*k+(.18 if f>796 else 0),-2+2*(k%2),(-.2,.2)[k%2])
     # wide: him, and what is over him

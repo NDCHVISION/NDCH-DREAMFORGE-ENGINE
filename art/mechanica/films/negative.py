@@ -225,7 +225,7 @@ def pose(K,f):
     for o in DEB: o.hide_render=False
     for o in BALL.children: o.hide_render=False; o.visible_camera=not(s in('eyes','through','hang','take'))
 def score(M):
-    """A wall comes down in concert drums and loose wood. The cable is a gourd scraped slowly. The photograph is two small things: its frame ticking on the paper, a muted triangle, and a clay ocarina blown softly by somebody who is not a musician, which is her. The ocarina says three notes when the frame hangs level, and only finishes the tune once somebody has taken her off the wall."""
+    """A wall comes down in concert drums and loose wood. The cable is a gourd scraped slowly. The photograph is two small things: its frame ticking on the paper, a muted triangle, and one metal bar stroked with a bow, which is the hook she hangs from, singing. It gives two notes when the frame hangs level, two for her eyes, and two when somebody has taken her off the wall."""
     import real as R
     q=np.random.default_rng(10); P=lambda x,f,g,pan=0,w=.35:M.put(x,f,g,pan,w); OC='Ocarina, Small'
     P(R.hit('Bass Drum 1','_v7_rr1',-9,0,2.0),HIT,1.35,0,.45); P(R.hit('Cajon','hit1_fff',-12,0,.9),HIT,1.1,.1,.35); P(R.hit('Slit Drum','',-16,1,.9,None,1400),HIT+1.3,.9,-.2,.35); P(R.hit('Cajon','hit2_f',-9,1,.6),HIT+4.5,.6,.25,.4)
@@ -244,13 +244,13 @@ def score(M):
     for k in range(9): f=500+12.5*k; P(R.hit('Claves','',-12+2*(k%2),k,.05,None,2600,.03),f+2,.42*exp(-k/3.4),(-1)**k*.25,.3)
     for f,g in((246,.20),(312,.22),(378,.24),(444,.26)): P(R.hit('Triangles','Triangle6_HitM_v1',-5,int(f)%2,.35,None,5200,.3),f,g,.15,.6)      # the nearer we get, the more we hear the glass over her
     P(R.hit('Triangles','Triangle6_HitM_v2',-9,0,.5,None,4200,.4),493,.26,.3,.5)
-    sing=lambda f,n_,d,g,kind='':P(M.bp(R.play('Ocarina, Typical',n_,'',d=d,att=.09,rel=.34,scoop=45,drift=11,swell=.5,breath=.05,seed=int(f)),None,1500),f+q.uniform(-1.2,1.2),g*.62,-.05,.68)
-    for f,n_,d,g in((528,'D5',.9,.30),(556,'F5',.7,.28),(578,'E5',1.5,.30)): sing(f,n_,d,g)
-    for f,n_,d,g in((652,'D5',.8,.34),(676,'F5',.6,.32),(694,'A5',1.7,.36)): sing(f,n_,d,g)      # her eyes
+    def sing(f,n_,d,g): P(R.hit('Triangles','Triangle6_HitM_v1',-12,int(f)%2,.25,None,2600,.2),f,.10,.1,.4); P(M.bp(R.play('Vibraphone',n_,'bowed',d=d,att=.38,rel=.95,scoop=7,drift=3,swell=.6,breath=0,seed=int(f)),90,2600),f+.5,g,-.05,.50)
+    for f,n_,d,g in((520,'D4',2.3,.40),(570,'F4',2.5,.36)): sing(f,n_,d,g)
+    for f,n_,d,g in((646,'D4',1.9,.44),(688,'A4',2.6,.46),(690,'A2',2.6,.40)): sing(f,n_,d,g)      # her eyes
     M.hush(764,784,.55)
     for f,g in((790,.60),(797,.48)): P(R.hit('Cajon','hit2_mp',-6,int(f)%2,.25,None,1500),f,g,.2,.25)      # boots
-    P(R.hit('Cabasa','Hit',-3,0,.25,900,6000),802,.30,.1,.25); P(R.hit('Claves','',-7,1,.08,None,3600,.05),815,.55,0,.3); P(R.hit('Triangles','Triangle6_HitM_v1',-2,0,.3,None,6000,.25),816,.22,0,.5)      # wire off the hook
-    for f,n_,d,g in((826,'D5',.5,.40),(842,'A5',.6,.40),(860,'F5',1.5,.44)): sing(f,n_,d,g)
+    P(R.hit('Shaker, Small','',-10,0,.12,500,3000,.08),802,.28,.1,.25); P(R.hit('Claves','',-7,1,.08,None,3600,.05),815,.55,0,.3); P(R.hit('Triangles','Triangle6_HitM_v1',-2,0,.3,None,6000,.25),816,.22,0,.5)      # wire off the hook
+    for f,n_,d,g in((819,'F4',1.5,.44),(850,'D4',1.6,.42)): sing(f,n_,d,g)
     P(R.hit('Vibraslap','rr1',-17,0,.8,80,1100,.6),886,.26,0,.5)      # and here it comes again
     M.hush(HIT-5,HIT-.4,.45); M.extra=M.nz(260,1400)*((.010)+.030*np.interp(M.F_,[0,20,110,232,700,900],[.3,1,.3,.10,.15,.8]))[:,None]
 NT=lambda s:36.7*2**(s/12)
