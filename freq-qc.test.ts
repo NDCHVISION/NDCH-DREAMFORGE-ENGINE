@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveBinaural } from './lib/binaural.ts';
 import type { detectKey } from './lib/audio/key.ts';
-import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones, checkCoverLook, coverLook, QC } from './lib/freq-qc.ts';
+import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones, checkCoverLook, QC } from './lib/freq-qc.ts';
 
 const ass = `[V4+ Styles]
 Style: Aff,NDCH Freq Serif,112,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
