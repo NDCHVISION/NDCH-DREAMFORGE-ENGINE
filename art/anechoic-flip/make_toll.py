@@ -11,6 +11,7 @@ import sys
 import wave
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -19,40 +20,39 @@ FRAMES, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 FONT = ImageFont.truetype(str(HERE.parents[1] / "assets/fonts/CormorantGaramond-Bold.ttf"), 92)
 W, H, FPS, HALF, N = 1080, 1920, 30, 33, 210
 CUT, LINE2 = 3 * HALF, 123
-TY, LEAD = 1300, 98
+TY, LEAD = 1254, 98
 SR = 48000
 
 
-# ---------- sound: a bronze bell built from its partials (hum, prime, minor third, fifth, octave and up)
-def toll(f0, sec, seed):
-    r = np.random.default_rng(seed); t = np.arange(int(SR * sec)) / SR; out = np.zeros((len(t), 2))
-    for ratio, amp, dec in ((.5, .50, 3.2), (1, .55, 2.0), (1.19, .60, 1.7), (1.5, .36, 1.3), (2.0, 1.0, 1.15), (2.51, .44, .8), (2.66, .40, .7),
-                            (3.01, .62, .6), (4.17, .48, .42), (5.43, .36, .30), (6.79, .26, .21), (8.21, .18, .15), (9.8, .12, .11)):
-        for ch in (0, 1):                                              # each partial is a slightly split pair, so it beats like cast metal
-            for d in (-.0011, .0013):
-                out[:, ch] += .5 * amp * np.exp(-t / dec) * np.sin(2 * np.pi * f0 * ratio * (1 + d * r.uniform(.6, 1.4)) * t + r.uniform(0, 2 * np.pi))
-    knock = r.normal(0, 1, len(t)); knock = np.convolve(knock, np.hanning(13) / np.hanning(13).sum(), "same")
-    knock = (knock - np.convolve(knock, np.ones(48) / 48, "same")) * np.exp(-t / .011)   # iron on bronze, 1 to 5 kHz
-    thump = np.sin(2 * np.pi * (52 * t + 1.6 * (1 - np.exp(-t / .03)))) * np.exp(-t / .16)
-    out += (5.5 * knock + 1.3 * thump)[:, None]
-    return out * np.minimum(1, t / .0006)[:, None]
+# ---------- sound: real strikes (CC0, Versilian Community Sample Library), pitched down for weight. audio/README.md
+def tape(name, rate):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(HERE / "audio" / f"{name}.flac"), "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); x = x[int(np.argmax(np.abs(x).max(1) > .12 * np.abs(x).max())):]
+    at = np.arange(0, len(x) - 1, rate); y = np.stack([np.interp(at, np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
+    return y / np.abs(y).max()
+
+
+def toll(i, sec=3.4):
+    """One blow: its own bell take, tuned to the same note, with a cast hand bell and an anvil for the iron. Only the sub is made."""
+    n = int(SR * sec); t = np.arange(n) / SR; out = np.zeros((n, 2))
+    take, rate, hand, iron = (("bell_1", .600, .250, .36), ("bell_2", .535, .262, .33), ("bell_3", .476, .243, .39))[i]
+    for name, rt, g, dec in ((take, rate, 1.0, 9), ("handbell", hand, .42, 1.1), ("anvil", iron, (.62, .44, .55)[i], .16), ("anvil", iron * 2.3, (.34, .22, .28)[i], .05)):
+        y = tape(name, rt)[:n]; out[:len(y)] += g * y * np.exp(-t[:len(y)] / dec)[:, None]
+    sub = .24 * np.sin(2 * np.pi * 96 * t + .4) * np.exp(-t / .7) + .85 * np.sin(2 * np.pi * (50 * t + 1.6 * (1 - np.exp(-t / .03)))) * np.exp(-t / .17)
+    return (out + sub[:, None]) * np.minimum(1, t / .0004)[:, None]
 
 
 def sound(path):
     n = int(SR * N / FPS); mix = np.zeros((n, 2)); cut = int(SR * CUT / FPS)
-    for i, g in enumerate((1.0, .95, 1.05)):                           # each one lands on the ring of the last
-        b = toll(172, 5, 7 + i) * g; s = int(SR * i * HALF / FPS); e = min(n, s + len(b)); mix[s:e] += b[:e - s]
+    for i, g in enumerate((1.0, .90, 1.04)):                           # each one lands on the ring of the last
+        b = toll(i) * g; s = int(SR * i * HALF / FPS); e = min(n, s + len(b)); mix[s:e] += b[:e - s]
     ir_t = np.arange(int(SR * 1.6)) / SR; r = np.random.default_rng(3); L = n + len(ir_t) - 1; nf = 1 << (L - 1).bit_length()
     for ch in (0, 1):                                                  # a stone room around the bell, until the door shuts
         ir = r.normal(0, 1, len(ir_t)) * np.exp(-ir_t / .42); ir = np.convolve(ir, np.hanning(15) / 7, "same"); ir -= np.convolve(ir, np.ones(160) / 160, "same")
         ir[:int(SR * .012)] = 0; ir /= np.sqrt((ir ** 2).sum())
         mix[:, ch] += .16 * np.fft.irfft(np.fft.rfft(mix[:, ch], nf) * np.fft.rfft(ir, nf), nf)[:n]
-    grow = np.interp(np.arange(n) / SR, [0, 1.1, 2.2, 3.3], [.86, .92, 1.0, 1.12]); mix = np.tanh(1.7 * mix * grow[:, None] / np.abs(mix).max()) * .9
-    f = int(SR * .004); mix[cut - f:cut] *= np.linspace(1, 0, f)[:, None]; mix[cut:] = 0
-    t = np.arange(n - cut) / SR                                        # the shut door: one felt thud, then a whisper of room
-    mix[cut:] += (.16 * np.sin(2 * np.pi * 44 * t) * np.exp(-t / .07))[:, None]
-    air = np.random.default_rng(5).normal(0, 1, (n, 2)); air = np.apply_along_axis(lambda c: np.convolve(c, np.hanning(400) / 200, "same"), 0, air)
-    mix[cut:] += .0011 * air[cut:] / air.std() * np.clip(t / .3, 0, 1)[:, None]
+    grow = np.interp(np.arange(n) / SR, [0, 1.1, 2.2, 3.3], [.86, .92, 1.0, 1.12]); mix = np.tanh(1.9 * mix * grow[:, None] / np.abs(mix).max()) * .9
+    f = int(SR * .014); mix[cut - f:cut] *= np.linspace(1, 0, f)[:, None]; mix[cut:] = 0                          # nothing at all: the missing toll is the argument
     with wave.open(str(path), "wb") as w:
         w.setnchannels(2); w.setsampwidth(3); w.setframerate(SR)
         v = (np.clip(mix * .7, -1, 1) * 8388607).astype("<i4"); w.writeframes(v.reshape(-1, 1).view(np.uint8).reshape(-1, 4)[:, :3].tobytes())
@@ -70,6 +70,7 @@ def text(lines):
 ONE, TWO = text(["You kept", "explaining yourself."]), text(["Then you let them", "be wrong about you."])
 IVORY = np.array([242, 232, 212], np.float32)
 y = np.clip((np.arange(H) - 40) / 460, 0, 1); FADE = (y * y * (3 - 2 * y))[:, None, None].astype(np.float32)
+v = np.clip((1272 - np.arange(H)) / 44, 0, 1); CLEAR = (v * v * (3 - 2 * v))[:, None, None].astype(np.float32)   # sparks die before they reach the words
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 
 
@@ -81,16 +82,19 @@ def plate(name):
 
 
 def frames():
-    grain = np.random.default_rng(9); still = plate("still")
+    grain = np.random.default_rng(9); big = np.asarray(Image.open(FRAMES / "still.png").convert("RGB"), np.float32); base = W / big.shape[1]
     for f in range(N):
         if f < CUT:
-            k = f if f < 87 else f - 2 * HALF; img = plate(f"{k:03d}"); line, op = ONE, 1.0
+            img = plate(f"{f:03d}") * CLEAR; line, op = ONE, 1.0
         else:
-            q = (f - CUT) / (N - CUT); q = q * q * (3 - 2 * q)          # light only: it leaves the edges and settles on the bell
-            r = np.hypot((xx - 540) / 620, (yy - 930) / 620); img = still * (1.04 - .16 * q - .22 * q * np.clip(r - .25, 0, 1)[..., None])
+            q = (f - CUT) / (N - CUT); z = base * (1 + .045 * q)        # a slow push on the larger plate: still, but never frozen
+            m = np.float32([[z, 0, W / 2 - z * big.shape[1] / 2], [0, z, 1190 - z * 1190 / base]])
+            still = cv2.warpAffine(big, m, (W, H), flags=cv2.INTER_AREA if z < .9 else cv2.INTER_CUBIC) * FADE
+            r = np.hypot((xx - 540) / 620, (yy - 900) / 620); e = q * q * (3 - 2 * q)
+            img = still * (1.05 - .10 * e - .30 * e * np.clip(r - .25, 0, 1)[..., None])   # the light closes in on the bell
             line, op = TWO, np.clip((f - LINE2 + 1) / 5, 0, 1)
         img = img * (1 - line * op) + IVORY * line * op
-        img = img + grain.normal(0, .9, (H, W, 1)).astype(np.float32) * (img.max(2, keepdims=True) > 1.5)   # stops banding, black stays black
+        img = img + grain.normal(0, 1.7, (H, W, 1)).astype(np.float32) * (img.max(2, keepdims=True) > 1.5)   # stops banding, black stays black
         yield np.clip(img + .5, 0, 255).astype(np.uint8)
 
 
@@ -102,7 +106,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 3:
         sys.exit()
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", str(wav),
-                          "-af", f"volume={gain}dB,alimiter=limit=0.80:level=false:attack=1:release=60", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-maxrate", "40M", "-bufsize", "40M",
+                          "-af", f"volume={gain}dB,alimiter=limit=0.80:level=false:attack=1:release=60", "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-maxrate", "40M", "-bufsize", "40M",
                           "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
                           "-c:a", "aac", "-b:a", "320k", "-ar", str(SR), "-movflags", "+faststart", "-t", str(N / FPS), str(OUT)], stdin=subprocess.PIPE)
     for a in frames():
