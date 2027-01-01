@@ -299,6 +299,15 @@
         { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 8.5, "secondScore": 8.2 },
         { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 7.5, "secondScore": 8.2 }
       ]
+    },
+    {
+      "id": "2027-01-01 SECOND HAND, v15, four hands again vs the first 2027 cut, ChatGPT Astra 6.3 (Medium)",
+      "wording": "The job's own wording, not COMPARE_PROMPT: mark first two seconds, story, picture, movement, sound, ending, overall; list physical errors; name the winner; then three changes that would bring it to a 9",
+      "verdict": "tie",
+      "runs": [
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "new", "second": "old", "firstScore": 7.9, "secondScore": 8.3 },
+        { "reviewer": "GPT-6.3 Astra", "date": "2027-01-01", "first": "old", "second": "new", "firstScore": 7.9, "secondScore": 8.4 }
+      ]
     }
   ]
 }
