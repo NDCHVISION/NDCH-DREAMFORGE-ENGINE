@@ -1,62 +1,12 @@
 {
-  "id": "forged-vo-1",
+  "id": "forged-vo-2",
   "jobs": [
     {
-      "name": "v_s_00",
+      "name": "v_s_12",
       "engine": "tts-chatterbox",
       "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "This steel looks cold.",
-      "takes": 3,
-      "exaggeration": 0.35,
-      "temperature": 0.65,
-      "cfg": 0.4
-    },
-    {
-      "name": "v_s_01",
-      "engine": "tts-chatterbox",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "Nothing changed but the light.",
-      "takes": 3,
-      "exaggeration": 0.35,
-      "temperature": 0.65,
-      "cfg": 0.4
-    },
-    {
-      "name": "v_s_02",
-      "engine": "tts-chatterbox",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "Job gone. Calls stopped. House dark.",
-      "takes": 3,
-      "exaggeration": 0.35,
-      "temperature": 0.65,
-      "cfg": 0.4
-    },
-    {
-      "name": "v_s_03",
-      "engine": "tts-chatterbox",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "You thought the dark broke you.",
-      "takes": 3,
-      "exaggeration": 0.35,
-      "temperature": 0.65,
-      "cfg": 0.4
-    },
-    {
-      "name": "v_s_04",
-      "engine": "tts-chatterbox",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "Look again.",
-      "takes": 3,
-      "exaggeration": 0.35,
-      "temperature": 0.65,
-      "cfg": 0.4
-    },
-    {
-      "name": "v_s_05",
-      "engine": "tts-chatterbox",
-      "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "You were already burning.",
-      "takes": 3,
+      "prompt": "Job gone. Calls stopped. Lights off.",
+      "takes": 4,
       "exaggeration": 0.35,
       "temperature": 0.65,
       "cfg": 0.4
