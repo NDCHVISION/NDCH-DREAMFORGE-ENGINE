@@ -20,12 +20,12 @@ He was right. All 13 scores had the same low drone and the same swelling pads. 1
 | THE LAST ROW | a real concert bass drum and its sticks, crowd claps, cajon | kalimba, Kenya |
 | CLEARANCE | brake drum, chains, bell tree scraped, didgeridoo breath as the moving air | Nepalese hand bell, struck once |
 | SECOND HAND | wet wine glass rims for the wheel, shaker, darbuka fingertips | mbira dzaVadzimu, Zimbabwe |
-| CARBON | harpsichord action and strings damped by hand, guiro as eraser | upright piano, one worn note at a time |
-| BACKSTOP | anvil, ratchet, slit drum and brake drum slowed into a shaft knock | tenor saxophone, one note |
-| THE NIGHT PRESS | rope-tension snare rim, sail-like ocean drum, cabasa | bowed psaltery |
-| THE NEGATIVE | triangles muted, small shaker, vibraslap | small ocarina |
+| CARBON | eraser on paper, torn sheets, the desk under his weight | small Renaissance organ: four pipes, one per syllable of her name, and each stays down (piano tried and dropped: both judges heard stock sad piano) |
+| BACKSTOP | anvil, ratchet, slit drum and brake drum slowed into a shaft knock | tenor saxophone, one low note, once (its tune was dropped) |
+| THE NIGHT PRESS | rope-tension snare rim, sail-like ocean drum, cabasa | bowed psaltery slowed until the sky groans; its plucked string is the one star |
+| THE NEGATIVE | concert drums and low rubble, triangles muted, guiro as the cable | ocarina, kept soft and far back |
 | THE FITTING | claves as scissors, sleigh bells muted as pins, brushes on a snare | strumstick |
-| NIGHT SHIFT | cowbells, hi-hat pedal, conga palms | harmonica |
-| THE TAKE | flexatone, slapstick | dan tranh |
+| NIGHT SHIFT | brake drum rungs, boots, hi-hat pedal, a didgeridoo breath as the bus | dan tranh, one string per mended lamp (the harmonica is only the lamp, one low reed) |
+| THE TAKE | not re-scored; recommended to shelve | needs its own voice, NIGHT SHIFT has the dan tranh |
 
 THE MARGIN and STRUCK are approved and booked. Their sound stays as it is unless the owner asks.

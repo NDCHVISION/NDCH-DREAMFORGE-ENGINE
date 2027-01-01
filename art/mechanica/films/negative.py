@@ -229,10 +229,13 @@ def score(M):
     import real as R
     q=np.random.default_rng(10); P=lambda x,f,g,pan=0,w=.35:M.put(x,f,g,pan,w); OC='Ocarina, Small'
     P(R.hit('Bass Drum 1','_v7_rr1',-9,0,2.0),HIT,1.35,0,.45); P(R.hit('Cajon','hit1_fff',-12,0,.9),HIT,1.1,.1,.35); P(R.hit('Slit Drum','',-16,1,.9,None,1400),HIT+1.3,.9,-.2,.35); P(R.hit('Cajon','hit2_f',-9,1,.6),HIT+4.5,.6,.25,.4)
+    for f,s_,g in((HIT+.4,-20,1.25),(HIT+9,-17,.85),(HIT+21,-22,.80),(HIT+40,-19,.55)): P(M.bp(R.hit('Bass Drum 1','_v7_rr1',s_,int(f)%2,2.2),22,170),f,g,q.uniform(-.2,.2),.35)      # the weight of it, before the bricks
+    u=M.tt(3.4); P(M.bp(q.normal(size=len(u)),38,210)*np.interp(u,[0,.06,.5,1.6,3.4],[0,1,.62,.25,0])*(1+.5*np.interp(u,np.linspace(0,3.4,50),q.normal(size=50))),HIT+.6,.95,0,.3)
+    for k in range(26): f=HIT+2+80*q.random()**1.7; P(R.hit('Cajon',('hit1_fff','hit2_f')[k%2],-15+6*q.random(),k,.28,55,900,.18),f,.85*(.4+.6*q.random())*exp(-(f-HIT)/60.),q.uniform(-.7,.7),.4)
     for k in range(64): f=HIT+3+100*q.random()**1.8; P(R.hit(('Cajon','Woodblock','Claves','Slit Drum')[k%4],'',-14+12*q.random(),k,.05+.10*q.random(),260,5200,.04),f,.95*q.random()**1.2*exp(-(f-HIT)/70.),q.uniform(-.8,.8),.5)      # bricks
     for k in range(46): f=HIT+12+170*q.random()**1.2; P(R.hit('Shaker, Small','',-4+10*q.random(),k,.05,1500,9000,.03),f,.26*q.random(),q.uniform(-.9,.9),.4)      # plaster
     def cable(f,d,s_,g,pan=0.): x=R.hit('Guiro','Slow',s_,int(f)%2,d,110,1500,d*.45); a=int(.25*len(x)); x[:a]*=np.linspace(0,1,a); P(x,f,g,pan,.5)
-    cable(34,1.7,-20,1.20,.25); cable(140,2.0,-22,1.05,-.3); cable(604,1.6,-21,.80,.2); cable(716,1.9,-22,.95,-.2); cable(806,2.4,-19,1.0,.1)
+    cable(34,1.7,-20,1.20,.25); cable(140,2.0,-22,1.05,-.3); cable(604,1.6,-21,.80,.2); cable(716,1.9,-22,.95,-.2);
     for f,s_,g in((196,-15,.62),(232,-17,.70),(279,-13,.55),(331,-16,.66),(392,-18,.72),(421,-14,.50),(462,-17,.66)):      # the rest of the house, settling, further off each time the lens closes
         P(R.hit('Slit Drum','',s_,int(f)%3,.8,None,900),f,g,q.uniform(-.5,.5),.65)
         for k in range(7): P(R.hit(('Claves','Woodblock')[k%2],'',-10+10*q.random(),k,.07,260,3600,.05),f+3+16*q.random(),.30*g*q.random(),q.uniform(-.7,.7),.6)
@@ -241,14 +244,14 @@ def score(M):
     for k in range(9): f=500+12.5*k; P(R.hit('Claves','',-12+2*(k%2),k,.05,None,2600,.03),f+2,.42*exp(-k/3.4),(-1)**k*.25,.3)
     for f,g in((246,.20),(312,.22),(378,.24),(444,.26)): P(R.hit('Triangles','Triangle6_HitM_v1',-5,int(f)%2,.35,None,5200,.3),f,g,.15,.6)      # the nearer we get, the more we hear the glass over her
     P(R.hit('Triangles','Triangle6_HitM_v2',-9,0,.5,None,4200,.4),493,.26,.3,.5)
-    sing=lambda f,n_,d,g,kind='':P(R.play('Ocarina, Typical',n_,'',d=d,att=.06,rel=.22,scoop=55,drift=13,swell=.5,breath=.055,seed=int(f)),f+q.uniform(-1.2,1.2),g*.70,-.05,.45)
+    sing=lambda f,n_,d,g,kind='':P(M.bp(R.play('Ocarina, Typical',n_,'',d=d,att=.09,rel=.34,scoop=45,drift=11,swell=.5,breath=.05,seed=int(f)),None,1500),f+q.uniform(-1.2,1.2),g*.62,-.05,.68)
     for f,n_,d,g in((528,'D5',.9,.30),(556,'F5',.7,.28),(578,'E5',1.5,.30)): sing(f,n_,d,g)
     for f,n_,d,g in((652,'D5',.8,.34),(676,'F5',.6,.32),(694,'A5',1.7,.36)): sing(f,n_,d,g)      # her eyes
     M.hush(764,784,.55)
     for f,g in((790,.60),(797,.48)): P(R.hit('Cajon','hit2_mp',-6,int(f)%2,.25,None,1500),f,g,.2,.25)      # boots
     P(R.hit('Cabasa','Hit',-3,0,.25,900,6000),802,.30,.1,.25); P(R.hit('Claves','',-7,1,.08,None,3600,.05),815,.55,0,.3); P(R.hit('Triangles','Triangle6_HitM_v1',-2,0,.3,None,6000,.25),816,.22,0,.5)      # wire off the hook
-    for f,n_,d,g in((820,'D5',.45,.42),(833,'F5',.40,.40),(845,'A5',.45,.42),(858,'G5',.40,.40),(870,'F5',1.1,.42)): sing(f,n_,d,g)
-    P(R.hit('Vibraslap','rr1',-17,0,1.1,80,1800,.7),880,.42,0,.5)      # and here it comes again
+    for f,n_,d,g in((826,'D5',.5,.40),(842,'A5',.6,.40),(860,'F5',1.5,.44)): sing(f,n_,d,g)
+    P(R.hit('Vibraslap','rr1',-17,0,.8,80,1100,.6),886,.26,0,.5)      # and here it comes again
     M.hush(HIT-5,HIT-.4,.45); M.extra=M.nz(260,1400)*((.010)+.030*np.interp(M.F_,[0,20,110,232,700,900],[.3,1,.3,.10,.15,.8]))[:,None]
 NT=lambda s:36.7*2**(s/12)
 ROOM=(2.2,.55)

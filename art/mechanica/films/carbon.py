@@ -199,7 +199,7 @@ def pose(K,f):
 def rotx(a): return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
 def ERpts(p,f): return ERC(p[:,0],p[:,1],f)/14.
 def score(M):
-    """Low and close. Her name is four notes on one worn upright piano: Ruth, O, ka, for. While she is being rubbed out nobody hears it, only the rubber, the desk, and the keys going down with no string under them. The sheet underneath has all four. Nothing else is music here. No pad, no drone, no chime."""
+    """Low and close. Her name is four pipes of a small wooden organ: Ruth, O, ka, for. While she is being rubbed out nobody hears it, only rubber, paper, the desk, and the bottom string tolled like something being decided. The sheet underneath has all four. Nothing else is music here. Each pipe stays down once it is pressed, the way the carbon keeps what is written on it."""
     import real as R
     q=np.random.default_rng(12); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); PI='Upright Piano, Knight'; HP_='Harpsichord, Italian'; fr=M.F_
     NM=['A2','C3','E3','D3']; felt=lambda x,hi=1100:M.bp(x,None,hi)
@@ -209,12 +209,8 @@ def score(M):
         for i,n_ in enumerate(NM):
             if i in have: P(felt(R.note(PI,R.midi(n_)+12*oct_,vl+'_',d=d,rel=.9),1000 if f<300 else 1900),f,1.15*g*(1,.72,.86,.94)[i],-.10+.07*i,w)
             key(n_,f,keyg*(1 if i not in have else .25)); f+=gaps[i]
-    # no tune while she is being rubbed out: only her four keys going down with nothing under them, and fewer fingers sure of it each time
-    for b,gs in((3,(12,7,7,0)),(48,(12,7,8,0)),(95,(13,8,8,0)),(140,(13,8,8,0)),(184,(11,8,7,0))):
-        f=b
-        for i_,n_ in enumerate(NM): key(n_,f,.9); f+=gs[i_]
-    # the desk takes every stroke: the lowest strings of the piano, hit and stopped with the flat of a hand. It gets closer together
-    for k,f in enumerate((0,26,52,77,101,124,145,164,181,196,208)): P(M.bp(R.note(PI,'A0' if k%2==0 else 'G#0','vl2',d=.34,rel=.20),28,260),f,.95+.05*k,0,.14); P(R.hit('Cajon','hit1_mp',-16,k%2,.20,None,300),f,.50+.05*k,0,.10)
+    for k,(f,n_,g) in enumerate(((1,'A-1',1.15),(58,'A#-1',1.0),(106,'A-1',1.1),(146,'A#-1',1.05),(176,'A-1',1.15),(198,'A#-1',1.25))): P(M.bp(R.note(PI,n_,'vl2',d=3.6 if f<170 else 1.2,rel=.9),26,240),f,g,0,.35)      # the bottom string of the piano, tolled. It comes round sooner each time
+    for k,f in enumerate((0,31,67,90,121,139,163,178,190,201,209)): P(R.hit('Cajon','hit1_mp',-17+q.uniform(-2,2),k%2,.20,None,260),f+q.uniform(-1,1),.62+.04*k,0,.10)      # the desk, under his weight
     # rubber on paper, drawn by the hand itself
     src=M.nz(700,5200); lo=M.nz(140,640); g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/8.4))**.8)*dv*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.3,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.07,.07,.7,1.]),0))); M.extra=(src*(.15*v**1.6)[:,None]+lo*(.24*v)[:,None])*lvl[:,None]*3.2
     w_=np.cos(2*pi*np.interp(np.arange(0,214,.25),_G,_PH)/8.4); t0=np.arange(0,214,.25); cr_=[t0[k] for k in range(1,len(w_)-1) if abs(w_[k])<abs(w_[k-1]) and abs(w_[k])<=abs(w_[k+1])]
@@ -222,17 +218,21 @@ def score(M):
     # the sheet gives
     for f,a in ((186,.4),(196,.8),(205,.5)): P(M.crack(.018,900,6500),f,a*.4,0,.2)
     u=M.tt(.55); P(M.edge(M.bp(q.normal(size=len(u)),1100,8500)*(q.random(len(u))>.55)*np.interp(u,[0,.05,.4,.55],[0,1,.7,0]),200),218,.85,.2,.2); M.hush(215,217.5,.8)
-    for f,d,g_ in((237,.28,.50),(563,.42,.62)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),900,6500)*(q.random(len(u))>.6)*np.interp(u,[0,.04,d*.7,d],[0,1,.8,0]),200),f,g_,(.2,-.3)[f>500],.16)      # the carbon, then hers, off at the clip
+    for f,g_ in((218,1.),(301,.7),(567,.8),(631,.7)): P(R.hit('Cajon','hit2_mp',-4,int(f)%2,.12,120,1700,.08),f,.8*g_,-.05,.16); P(R.hit('Claves','',-11,int(f)%3,.05,None,3000,.03),f+1.3,.45*g_,-.05,.16)
     for f,d,g_ in((232,1.0,1.5),(276,1.6,1.1),(588,1.1,1.3),(826,.7,.8)):
         u=M.tt(d); n_=len(u); tick=np.zeros(n_); t_=.02
         while t_<d-.03: tick[int(t_*M.SR)]=q.uniform(.3,1)*np.sin(pi*t_/d); t_+=q.exponential(.011)+.002
         kern=q.normal(size=120)*np.exp(-np.arange(120)/26.); x=M.bp(np.convolve(tick,kern)[:n_],500,5200)+.10*M.bp(q.normal(size=n_),300,2600)*np.sin(pi*u/d)**2; P(M.edge(x,600),f,g_,.3 if f<500 else -.4,.14)
-    # underneath: the whole name, slowly, the way a finger reads it. Quieter than it was written, and all there
-    say(366,(33,26,28,0),(0,1,2,3),.74,0,'vl1',.5,4.2,.35)
-    P(R.note(PI,'A1','vl1_',d=5.,rel=2.),366,.42,-.2,.6); P(R.note(PI,'F1','vl1_',d=5.,rel=2.),453,.40,-.2,.6)
-    # somebody kept it
-    say(660,(27,20,22,0),(0,1,2,3),.95,0,'vl2',.6,4.5,.2)
-    for f,n_,g_ in((660,'D2',.62),(660,'A2',.40),(707,'F2',.50),(729,'A#1',.60),(729,'F2',.40),(786,'C2',.50),(786,'E3',.34)): P(R.note(PI,n_,'vl1_',d=5.,rel=2.),f,g_,-.2,.6)
-    for f,n_,g_ in((786,'A3',.40),(806,'G3',.34),(820,'E3',.40)): P(R.note(PI,n_,'vl1_',d=3.,rel=1.2),f,g_,.15,.6)
+    # underneath: the whole name, pressed one pipe at a time. Each one stays down, the way the carbon keeps it. Small wooden organ, close enough to hear the wind
+    OR="Renaissance Organ"; PH=(1,.86,.84,.92)
+    def pipes(f0,gaps,end,g,lo=()):
+        f=f0; tot=(end-f0)/30
+        for i,n_ in enumerate(NM):
+            d=(end-f)/30; x=R.play(OR,n_,'8foot',0,d,.10,.9,22,6,.10,.05,seed=31+i); u=np.arange(len(x))/M.SR; x=x*np.interp(u,[0,.5,1.6,d],[1,1,.50,.42])
+            P(M.bp(x,70,1500+150*i),f,g*PH[i],-.16+.11*i,.34); P(R.hit('Cajon','hit1_mp',-9+i,i%2,.10,120,900,.07),f,.22*g,-.1+.06*i,.12); f+=gaps[i]
+        for f_,n_,d,g_ in lo: P(M.bp(R.play(OR,n_,'8foot',0,d,.22,.9,15,6,.15,.03,seed=int(f_)),45,420),f_,g_,-.05,.34)
+    pipes(366,(33,26,28,0),556,.44)
+    # somebody kept it: the same four, and now they have a floor under them
+    pipes(660,(27,20,22,0),888,.48,((660,"D2",2.3,.44),(729,"A#1",2.0,.48),(790,"D2",3.1,.52)))
 NT=lambda s:41.2*2**(s/12)
 ROOM=(1.6,.38)

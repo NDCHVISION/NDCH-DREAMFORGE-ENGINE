@@ -244,17 +244,17 @@ def score(M):
     P(R.hit('Hi-Hat Cymbal','HitC_v2',0,0,.08,900,None,.05),FIX,.45,.1,.4); P(R.play(HM,'F3','_Normal_',d=2.8,att=.55,rel=1.0,scoop=10,drift=4,swell=.5,breath=.0,seed=5)*1.,FIX+1,.34,.05,.5); P(M.bp(R.note(HM,'F3','_Normal_',d=1.0,att=.02,rel=.6),60,420),FIX+1,.40,.1,.3)
     # one string for every lamp behind her, as it comes into view
     DT='Dan Tranh'; pl=lambda f,n_,g,pan=0,w=.6,lv='vib_mf':P(R.note(DT,n_,lv,d=4.,rel=1.8),f,g,pan,w)
-    for f,n_,g in((318,'F2',.40),(338,'C3',.34),(352,'F3',.40),(361,'A3',.34),(373,'C4',.40),(379,'G3',.28),(392,'A3',.36),(401,'F4',.40),(408,'C4',.28),(419,'D4',.36),(431,'C4',.32),(436,'A3',.26),(447,'G3',.34),(460,'A3',.38),(466,'C4',.26),(479,'F3',.40),(480.5,'F2',.34),(494,'C3',.26)): pl(f+q.uniform(-.8,.8),n_,g,q.uniform(-.6,.6))
+    for f,n_,g in((318,'F2',.40),(338,'C3',.34),(361,'A3',.34),(373,'C4',.40),(392,'A3',.36),(401,'F4',.40),(419,'D4',.36),(431,'C4',.32),(447,'G3',.34),(460,'A3',.38),(479,'F3',.40),(480.5,'F2',.34)): pl(f+q.uniform(-.8,.8),n_,g,q.uniform(-.6,.6))
     # the bus
     sr=M.SR; ff=M.t*30; x=R.load([p for p in R.files('Didgeridoo') if 'Sus' in p][1]); x=x[int(.6*sr):]; L=len(x); fa=int(.5*sr); x=x.copy(); x[:fa]=x[:fa]*np.linspace(0,1,fa)+x[-fa:]*np.linspace(1,0,fa); x=x[:-fa]
     sp=np.interp(ff,[0,498,540,612,790,STOPF,900],[-9,-9,-4.5,-4,-4.5,-10,-10.3])+.35*np.sin(ff*.11)+.2*np.sin(ff*.37+1); y=np.interp(np.cumsum(2**(sp/12))%(len(x)-2),np.arange(len(x)),x); g=np.interp(ff,[0,496,535,612,622,790,STOPF,900],[0,0,.32,.38,.42,.40,.24,.20]); M.extra0=(M.bp(y,45,900)*g)[:,None]
     
     for f in(552,690,741): P(R.hit(CO,'Tumba_HitN_v3',-12,int(f)%2,.35,None,500),f,.45,0,.3); P(R.hit('Shaker, Large','',-8,0,.15,300,3000,.1),f+2,.20,.3,.3)      # the road
-    for f,n_,g in((640,'F2',.34),(652,'C3',.28),(668,'A3',.30),(704,'G3',.28),(719,'F3',.30),(752,'C3',.26)): pl(f+q.uniform(-1,1),n_,g,q.uniform(-.3,.3),.45)
-    u=M.tt(1.5); P(M.bp(q.normal(size=len(u)),350,1500)*np.sin(np.pi*np.clip(u/1.5,0,1))**1.5,827,.16,.05,.2)      # she breathes out
-    P(R.hit('Cajon','hit1_mp',-12,1,.3,None,600),STOPF-1,.30,.2,.3)      # the brake, and that is all
+    for f,n_,g in((640,'F2',.34),(652,'C3',.28),(704,'G3',.28),(752,'C3',.26)): pl(f+q.uniform(-1,1),n_,g,q.uniform(-.3,.3),.45)
+    u=M.tt(1.5); P(M.bp(q.normal(size=len(u)),350,1500)*np.sin(np.pi*np.clip(u/1.5,0,1))**1.5,827,.10,.05,.2)      # she breathes out
+    P(R.hit('Cajon','hit1_mp',-12,1,.3,None,600),STOPF-1,.15,.2,.3)      # the brake, and that is all
     hm(STOPF+6,'F3',1.5,.34,hi=1300)      # the lamp finds her: the same reed
-    for f,n_,g in((792,'A3',.28),(806,'C4',.30),(STOPF+8,'F3',.36),(STOPF+9.5,'F2',.34),(STOPF+20,'A3',.30),(STOPF+33,'C4',.30)): pl(f,n_,g,q.uniform(-.3,.3),.55)
+    pl(792,'A3',.24,-.1,.55); P(R.play(DT,'F3','vib_mf',d=2.6,att=.004,rel=1.3,scoop=70,drift=10,swell=.1,breath=0,seed=3),STOPF+9,.52,.1,.6); pl(STOPF+10.5,'F2',.26,-.1,.55)      # one string, bent up into place as the light crosses her
     M.extra=M.extra0+M.nz(170,620)*(.010*np.interp(M.F_,[0,300,420,508,620,900],[1,1,1.6,1.1,.3,.3]))[:,None]
 NT=lambda s:41.2*2**(s/12)
 ROOM=(3.0,.70)
