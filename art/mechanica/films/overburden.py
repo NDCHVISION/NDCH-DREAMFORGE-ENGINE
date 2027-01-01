@@ -267,8 +267,14 @@ def pose(K,f):
     def hold_(b_):
         q0,q1=[np.array(z) for z in b_.handle]; v=Vector(tuple(q1-q0)); SL.rotation_mode='QUATERNION'; SL.rotation_quaternion=v.to_track_quat('Z','X'); SL.location=tuple(q0)
     if sw:
-        if s=='last': u=u if f<=HITS[-1]+6 else 0.
-        b_=M2.ham(M2.b,u); M2.b.fw=dict(browDown=.6*(1-u)+.2,eyeSquint=.4,mouthPress=.5*(1-u)); M2.pose(); hold_(b_)
+        tq=f-HITS[-1]
+        if s=='last' and tq>0: u=.13*sin(pi*cl(tq/13.))*(tq<13)+.035*sin(pi*cl((tq-13)/9.))
+        b_=M2.ham(M2.b,u); M2.b.fw=dict(browDown=.6*(1-u)+.2,eyeSquint=.4,mouthPress=.5*(1-u))
+        if s=='last' and tq>4:      # the blow goes through him; then his head comes up after the timber
+            lk=ss(5,20,tq); gv=sin(pi*cl(tq/16.)); b_.set(spine01=b_.R[bi_('spine01')]@eul_(5*gv-7*lk,0,0),neck01=b_.R[bi_('neck01')]@eul_(-9*lk,0,-5*lk),neck02=b_.R[bi_('neck02')]@eul_(-9*lk,0,-5*lk),head=b_.R[bi_('head')]@eul_(-17*lk,0,-10*lk)); W_={k:b_.j('wrist.'+k).copy() for k in 'LR'}; G_={k:b_.G[__import__('figure').BI['wrist.'+k]].copy() for k in 'LR'}; E_={k:b_.j('lowerarm01.'+k)-b_.j('upperarm01.'+k) for k in 'LR'}; b_.fk()
+            for k in 'LR': b_.arm(k,W_[k],pole=tuple(E_[k]),hand=G_[k])
+            b_.fk(); b_.fw=dict(browDown=.2,browInnerUp=.5*lk,eyeWide=.5*lk,jawOpen=.12*lk)
+        M2.pose(); hold_(b_)
     if s=='wide':
         from cast import stand
         from figure import BI
