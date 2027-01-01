@@ -132,7 +132,10 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
     if i == 4:                                                     # FALL: the frame shakes as he drops
         sh = 16 * (1 - 0.6 * tau)
         cx += sh * smooth_noise(1, t, 3.1); cy += sh * smooth_noise(2, t, 2.7)
-    if i == 4: cy -= 110 * clipplate.fall_amount(t - S[4])         # he drops through the frame, and hauls back up
+    if i == 4: 
+        s_ = t - S[4]; cy -= 230 * clipplate.drop(s_)              # he drops through the frame, and the camera catches up
+        for h_ in (.65, 3.6):                                      # the jolt when the threads catch him
+            if s_ > h_: q_ = math.exp(-(s_ - h_) / .16); cx += 16 * q_ * math.sin(70 * (s_ - h_)); cy += 26 * q_ * math.cos(62 * (s_ - h_))
     if i == 8:                                                     # BREAK: the impact shakes, then settles
         sh = 44 * math.exp(-tau * D[8] / 0.9)
         cx += sh * smooth_noise(3, t, 4.0); cy += sh * smooth_noise(4, t, 3.6)
@@ -155,6 +158,7 @@ def cam_for(i, tau, extra=(0.0, 0.0, 1.0)):
         cy += (-1 if i == 3 else 1) * 26 * math.exp(-(t - last) / 0.12) * math.sin(min(1.0, (t - last) / 0.05) * math.pi / 2)
     if i == 8: z *= 1 + 0.08 * math.exp(-(t - S[8]) / 0.12)        # the break: a snap from 1.08 back to the frame
     
+    if i == 0 and t < 1.0: z *= 1 + 0.30 * (1 - min(t / 0.8, 1)) ** 3       # frame one is already falling into the light
     if i != 5: z *= 1 + 0.014 * pulse(t, 0.16)                     # a small punch on every beat
     cx = min(max(cx, W / (2 * z)), PW - W / (2 * z)); cy = min(max(cy, H / (2 * z)), PH - H / (2 * z))
     return Cam(cx, cy, z), e, amp
@@ -489,7 +493,7 @@ def _word_masks(i):
             words.append(np.array(im, np.float32) / 255)
             x += dr0.textlength(wd + ' ', font=f_line)
         y += int(px * 1.16)
-    hdr = 'THE RECALL  ·  SEASON 2' if i == 0 else f'THE RECALL  ·  {ROMAN[i]}'
+    hdr = 'THE RECALL  ·  SEASON 2' if i == 0 else 'THE RECALL'
     im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
     ws = [dr.textlength(c, font=f_hdr) for c in hdr]; tw = sum(ws) + 9 * (len(hdr) - 1); x = (W - tw) / 2
     for c, w_ in zip(hdr, ws): dr.text((x, 250), c, font=f_hdr, fill=255); x += w_ + 9
@@ -518,11 +522,11 @@ def type_layer(img, i, t, fade=1.0):
     g = (np.clip((YY[:, :1] - 960) / 260, 0, 1) ** 1.3 * 0.62 + np.clip((YY[:, :1] - 1560) / 200, 0, 1) * 0.3) * fade      # under the line, and the bottom edge sinks to black
     img = img * (1 - g[..., None])
     hk = (1.0 if i == 0 else ease((t - S[i] + 0.05) / 0.35)) * fade
-    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * 0.72 * fade)[..., None])
+    img = img * (1 - (np.clip((400 - YY[:, :1]) / 200, 0, 1) * (0.93 if i in (2, 8) else 0.76) * fade)[..., None])
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     for k, m in enumerate(words):
         wt = s0 + (s1 - s0) * (lens[k - 1] if k else 0.0) - 0.06
-        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
+        a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.12)) * fade      # the hook's first sentence lands in the first 5 frames      # the hook's first sentence is there on frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
     shk = sh * max(vis.max(), hk * 0.5)
@@ -535,7 +539,7 @@ def type_layer(img, i, t, fade=1.0):
     img = img * (1 - ea) + em[..., :3] * ea
     if i in NAMECARDS:                                              # who this is, for a viewer who never heard the tale
         nm, k1 = _namecard(i)
-        a = (1.0 if i == 0 else ease((t - S[i] - 0.4) / 0.3)) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
+        a = ease((t - S[i] - (0.9 if i == 0 else 0.4)) / 0.3) * (1 - ease((t - S[i] - 3.4) / 0.5)) * fade
         if a > 0:
             img = img * (1 - 0.6 * k1[..., None] * a)
             img = img * (1 - nm[..., None] * a) + nm[..., None] * a * np.array([120, 200, 238], np.float32)

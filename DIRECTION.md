@@ -363,3 +363,16 @@ round. Binding on every reviewer and everything compared: cuts, covers, hooks, t
 8. **Log it** in `reviews/order-test/log.json`, and test the reviewers again when either changes version and at least
    once a quarter. After three tests in a row where the order changed nothing, the owner can drop the swap for that
    reviewer. Results so far: `docs/REVIEWER_STABILITY.md`.
+
+## Rule 46: no film flashes more than three times in a second
+
+The owner's standing rule is no flashing that could set off a seizure. On 2026-12-31 it became a measurement, because
+three reviews and the owner's own eye had passed two films that broke it: a deck of pages turning (4.5 a second) and an
+eraser going back and forth over white paper (7 a second). Neither looks like a strobe. Both count as flashing.
+
+1. **Run `npm run flash:check -- <film.mp4>` on the finished file** before it is shown, reviewed or scheduled. The limit
+   is WCAG 2.3.1: three flashes in any one second. It prints the seconds to fix.
+2. **Slow the thing down or make it smaller in the frame.** Don't hide it with a darker grade.
+3. **Watch for:** cuts traded back and forth between light and dark, pages, blades, wheels and spokes crossing a bright
+   ground, a hand working fast over paper, lightning, lamps that fail.
+4. **Saturated red still needs an eye.** The check leaves out the separate red-flash rule, so flashing red is out, full stop.

@@ -15,6 +15,7 @@ These rules come from the account's own numbers (`posts/instagram/baseline_*.jso
 
 - Every numbered reel from 034 gets a five-slide companion carousel, not a single still (Page rules 3 and 4): the same number, the same landmark location, and a short caption (`NNN | TITLE`, two lines, `#NDCH` plus up to 2 tags). The post kit enforces this format.
 - Covers are framed cards on deep black velvet with a faint gold sheen (all series, since Dec 1, 2026; earlier covers used blue for NVS, red for AXIOM, gold for FREQ).
+- Re-release covers: always the `_R_grid` file from `assets/covers/re-release/` (owner, Dec 31, 2026). The profile grid cuts the corner R off the plain `_R` file. Details: `docs/NUMBERING.md`, The velvet R.
 - The location tag is always the reel's landmark.
 - Keep the "AI content" label on.
 
@@ -31,7 +32,7 @@ The page looked disorganized once five series shared it. These rules fix that wi
    | FREQ | Black marble, gold veins, emblem ring | `FREQ_002_MASTER_MY_FOCUS_vertical.jpg`. The heavy white and yellow lettering of 005 is for YouTube's horizontal thumbnails only |
    | REALMS | Emblem, `NDCH REALMS · NNN`, title, over a frame from that realm's own film, dark enough to sit with the rest | `REALMS_002_II_SOVEREIGN_lamp_vertical.jpg` |
    | MOTICLIPS | Full-bleed art, header with the number, gold title, one line, emblem at the foot | `MOTICLIPS_003_PULLED_BACK_cover_vertical.jpg` |
-   | MECHANICA | Steel nameplate `NDCH MECHANICA` over a brass gear rack, the film's own frame, gold title, one line. No number: the order can move. Made by `art/mechanica/cover.py`, then `series_cover.py` | `HAUL_THE_SUN_cover_vertical.jpg` |
+   | MECHANICA | The decisive moment: one physical act caught as it happens, one colour that belongs to that film, one enormous title, the small gold emblem top left. No series name, tagline, number or border. Full rule: `docs/MECHANICA_SERIES.md` | `THE_MARGIN_cover_vertical.jpg` |
    | THE RECALL | Its own system | `assets/covers/the-recall/README.md` |
 
    A second cut or a new edition never reuses the first one's cover.

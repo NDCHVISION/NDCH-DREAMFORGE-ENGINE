@@ -5,8 +5,10 @@ PW, PH = 1242, 2208
 def lin(pts):
     xs, ys = zip(*pts); return lambda s, d: float(np.interp(s, xs, ys))
 # seconds into the slide -> take frame; render.py drops the camera on the same clock, so the fall reads bigger than the take
-FALL = [(0, 6), (.12, 7), (.6, 12.4), (1.3, 12), (2.5, 7), (2.85, 7), (3.33, 12.4), (4.9, 12), (8.2, 7), (9.2, 6)]
+FALL = [(0, 6), (.3, 7), (.65, 12.4), (1.4, 12), (2.8, 7), (3.25, 7), (3.6, 12.4), (5.0, 12), (8.2, 7), (9.2, 6)]
 def fall_amount(s): return (float(np.interp(s, *zip(*FALL))) - 6) / 6.4
+DROP = [(0, 0), (.3, 0), (.65, 1), (1.4, .4), (2.8, 0), (3.25, 0), (3.6, 1), (4.6, .35), (8.2, 0)]
+def drop(s): return float(np.interp(s, *zip(*DROP)))
 def words(s, d): return min(80.0, 80.0 * s / d)
 # FALL: only frames 6..17 of the take are sound (the pot comes loose after that). Down, back up, down again: the line itself.
 CLIPS = {
