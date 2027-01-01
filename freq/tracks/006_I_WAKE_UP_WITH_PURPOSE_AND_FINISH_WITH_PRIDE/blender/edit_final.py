@@ -115,7 +115,7 @@ CUES[:]=[c for c in CUES if not(S and c[0]<S/24 and c[1]<S/24+.12)]   # the tail
 first=next((i+1 for i,c in enumerate(CUES) if c[1]>S/24),0); LEAD={}; FIRST=first if S and not a.cont else 0   # --cont: this piece is joined to the one before it
 if a.cont: first=0
 if a.loop:
-    for j in range(a.loop): LEAD[j]=pic((a.open or S)-a.loop+j)
+    for j in range(a.loop): LEAD[j]=pic(src((a.open or S)-a.loop+j))
 for n in range(N):
     k=S+n; op=a.open is not None and n<a.openn; q=a.open+n if op else src(k); x=punch(pic(q),k)
     if a.melt and 0<a.melt-k<=5: u=(6-(a.melt-k))/6; x=cv2.addWeighted(x,1-u,pic(src(a.melt)),u,0)   # a short melt into the shot that starts here   # --open: the first beat shows another moment of the film

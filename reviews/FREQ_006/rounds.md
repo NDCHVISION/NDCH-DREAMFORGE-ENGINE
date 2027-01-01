@@ -8,7 +8,7 @@ Gemini app, Roman Banks profile, Dec 31, 2026, hub rubric with "What makes it a 
 | 2 | v2, 44 s, opens on the sprint, 4 s of kaleidoscope | 6.8 | Drop the pattern, break up the long runs, end on a stride |
 | 3 | v3, 36 s, the whole day in two-second shots | 7.4 | Open on the dark street, no dissolve at the loop, clipped feet, stiff boxing stance |
 
-The owner asked for the final files to go through Gemini on Dec 31, so there are two more Short rounds and two on the full film. Those ran as the NDCH account on Neon. The posted Short: sha256 `caba2433a575fcf8ba2026067647595e68a4430244407e114f5856072cc55949`. The posted full film: sha256 `dbfad31c2421e14eae7baa00dc0677a11cb9bf90771b258869c468d1a1d3ea77`.
+The owner asked for the final files to go through Gemini on Dec 31, so there are two more Short rounds and two on the full film. Those ran as the NDCH account on Neon. The posted Short: sha256 `ba8a958636526088745860ffb6fe24ca8e4cecd2047a39591e40fca2f158ad35`. The posted full film: sha256 `e51814ad9abd1d2424eff15e7e9056c5c9e04b920f5623212042e36e6d08e894`.
 | 4 | v6, calmer stair shots, no flashing | 7.5 | Hook stops the scroll. Seven night runs in a row, clipped foot, hard cut to the pattern |
 | 5 | v7, two tighter night runs, melt into the pattern | 7.5 | Same night-run rhythm, pattern off tone, stiff arms after the line |
 
@@ -53,3 +53,5 @@ Found by `flash:check` after the rounds, and missed by all three: the side view 
 | Take the kaleidoscope out | Rejected: it is the signature of the piece and the owner likes it |
 | Top line NDCH · FREQ 006 meets his head and the lights | Open: hide it after the opening in FREQ 007 |
 | Seven two-second night runs in the Short | Open: vary the cut lengths in FREQ 007 |
+
+After the last round the owner had the sitting shot taken out ("he looks so sullen here"). Two standing shots already in the film replace it; nothing else changed. freq:qc and flash:check pass again. Gemini has not seen that swap.
