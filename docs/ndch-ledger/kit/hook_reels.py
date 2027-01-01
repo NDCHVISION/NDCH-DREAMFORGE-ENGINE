@@ -5,6 +5,7 @@ Beats live in reel_beats.json; *stars* mark the gold words, | breaks a line. Run
 The slide's "SWIPE" cue is removed (nobody can swipe a Reel) and text stays clear of Instagram's right-hand buttons.
 Video only, silent AAC track: add the sound in the Instagram app before posting.
 Beats replaced one long card on Dec 31, 2026 after Gemini scored that version 5.5 to 8.
+Every beat holds 2 s or more, and the end card 2.4 s: Gemini called 1.5 s beats too fast. Each beat has to pay off the title.
 """
 import glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -71,8 +72,8 @@ def end_frame(ttf):
 
 def build(name, hook, beats, ttf, out):
     shots = [(hook_frame(hook), 2.8, .07)]
-    shots += [(beat_frame(b, ttf), max(1.5, len(re.split(r'[ |]', b)) / 4.2 + .55), .035) for b in beats]
-    shots += [(end_frame(ttf), 1.9, .02), (shots[0][0], .4, 0)]
+    shots += [(beat_frame(b, ttf), max(2.0, len(re.split(r'[ |]', b)) / 4 + .6), .035) for b in beats]
+    shots += [(end_frame(ttf), 2.4, .02), (shots[0][0], .4, 0)]
     with tempfile.TemporaryDirectory() as d:
         ins, fc = [], []
         for i, (im, t, grow) in enumerate(shots):
