@@ -58,9 +58,9 @@ def fistrot(rig,s,ax,y):
 def bump(x,c,w): return math.exp(-((x-c)/w)**2)
 def cyc(x,T): return (x+T/2)%T-T/2
 # ------------------------------------------------------------------ walk, uphill in the mud
-WK=[float(x) for x in os.environ.get('WK','.60,4.5,.35,-.012').split(',')]      # walk: stride against the capture, forward lean in degrees, how much of its swing stays, hip height
+WK=[float(x) for x in os.environ.get('WK','.68,4.5,.45,-.014').split(',')]      # walk: stride against the capture, forward lean in degrees, how much of its swing stays, hip height
 class Walk:
-    clip='heavy'; X0=-35.2; TEMPO=.93; LEAN=-.03; HEAD=-.12
+    clip='heavy'; X0=-35.2; TEMPO=float(os.environ.get('WT','.78')); LEAN=-.03; HEAD=-.12
     def __init__(s,rig):
         L.clipc('heavy'); s.Tc=K._C['heavy'][0][-1]; s.rig=rig; s.c0=.10; s.tg={}; xs=np.arange(-52,-16,.05); z=np.array([float(G.ground(x,G.track_y(x))) for x in xs]); k=np.hanning(25); k/=k.sum(); s.xs=xs; s.zs=np.convolve(np.pad(z,12,'edge'),k,'valid')
         vl=bpy.context.view_layer; pb=rig.pose.bones; q=[]
@@ -84,7 +84,10 @@ class Walk:
         q=pb[P+'Hips']; q.location=q.location+q.bone.matrix_local.to_quaternion().inverted()@Vector((0,0,-.45*f(0)-.012)); vl.update(); g=-.62*f(1); AL.rot(rig,'Spine','X',g*.5); AL.rot(rig,'Spine1','X',g*.5)
     def nat(s,k,c): return np.interp(c%s.Tc,np.r_[s.qt,s.Tc],np.r_[s.q[:,k],s.q[0,k]])-s.m[k]
     def surf(s,x,y): return float(G.ground(x,y))
-    def cl(s,t): return s.c0+(t+PRE/FPS)*s.TEMPO+.045*math.sin(t*1.9)+.02*math.sin(t*4.3+1)      # no metronome
+    def even(s,u):
+        """the capture favours one leg: both steps get the same time"""
+        a=GT.STANCE['heavy']['Left'][0]; d_=(a+s.Tc/2)-GT.STANCE['heavy']['Right'][0]; return u-d_*(1-math.cos(2*math.pi*(u-a)/s.Tc))/2
+    def cl(s,t): return s.even(s.c0+(t+PRE/FPS)*s.TEMPO+.012*math.sin(t*1.6))      # no metronome
     def frame(s,t):
         x=s.X0+WK[0]*GT.V['heavy']*s.cl(t); y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
     def at_c(s,c): x=s.X0+WK[0]*GT.V['heavy']*c; y=float(G.track_y(x)); hd=math.atan2(float(G.track_y(x+.6)-G.track_y(x-.6)),1.2); return x,y,hd
@@ -109,7 +112,7 @@ class Walk:
         AL.rot(rig,'Neck','X',-.02); AL.rot(rig,'Head','X',s.HEAD-.030*load); AL.rot(rig,'Head','Z',-.25*yawS+.05*math.sin(t*.9)); AL.rot(rig,'Head','Y',-.040*Lw)
 
         vl.update(); v_=pb[P+'Neck'].head-pb[P+'Hips'].head; now=math.atan2(-v_.y,v_.z); dl=D(WK[1])+WK[2]*(now-D(20.8))-now; AL.rot(rig,'Hips','X',dl*.40); vl.update(); AL.rot(rig,'Spine','X',dl*.30); AL.rot(rig,'Spine1','X',dl*.30); AL.rot(rig,'Head','X',-dl*.55); vl.update()      # he leans into the hill, he does not fall into it
-        for n_ in('Arm','ForeArm'): b_=pb[P+'Left'+n_]; b_.rotation_quaternion=slerp(s.LQ[n_],b_.rotation_quaternion,.62)      # the free arm swings easy from a soft elbow
+        for n_ in('Arm','ForeArm'): b_=pb[P+'Left'+n_]; b_.rotation_quaternion=slerp(s.LQ[n_],b_.rotation_quaternion,.80)      # the free arm swings easy from a soft elbow
         vl.update(); AL.rot(rig,'LeftForeArm','X',-D(16)); AL.rot(rig,'LeftArm','X',D(7))
         AL.rot(rig,'RightShoulder','Y',.07); L.swing(rig,D(9)); AL.rot(rig,'LeftArm','Y',D(-2))
         x,y,hd=s.frame(t); z=float(np.interp(x,s.xs,s.zs)); fw=.018*math.sin(4*math.pi*(c-.30)/Tc)

@@ -10,8 +10,25 @@ p=np.frombuffer(open(f'mv_{b}.pc2','rb').read()[32:],np.float32).reshape(N+39,-1
 w=np.ptp(p[:,i],axis=1); print('HEM width cm side/front',(w.min(0)*100).round(),(w.max(0)*100).round())
 
 bad=[]
+if b=='walk':      # the real step on the ground and how often it comes: a short step at a quick rate reads as a shuffle
+    A={}
+    for sd in('Left','Right'):
+        Z=[]
+        for k in range(N): sc.frame_set(37+k); Z.append((rig.matrix_world@pb[P+sd+'Foot'].head)[:2])
+        Z=np.array(Z); v=np.r_[9,np.linalg.norm(np.diff(Z,axis=0),axis=1)*24]; on=v<.05; i=0
+        while i<N:
+            if on[i]:
+                j=i
+                while j+1<N and on[j+1]: j+=1
+                if j-i>4: A[i]=Z[(i+j)//2]
+                i=j+1
+            else: i+=1
+    ks=sorted(A); st=[float(np.linalg.norm(A[q]-A[p])) for p,q in zip(ks,ks[1:])]; iv=np.diff([q for q in ks if q>2])/24; L_=np.mean(st); C_=60/np.mean(iv); print('STEP on the ground cm',round(L_*100),'| steps a minute',round(C_),'| seconds a step',np.round(iv,2))
+    if len(iv)>2 and max(iv)/min(iv)>1.3: bad.append('uneven rhythm')
+    if L_<.50: bad.append('steps too short')
+    if C_>76: bad.append('steps too quick')
 if b=='walk' and T.mean()>12: bad.append('leans too far forward')
-if b=='walk' and np.ptp(F)*50>70: bad.append('steps too long')
+if b=='walk' and L_>.70: bad.append('steps too long')
 if b=='rope' and max(np.ptp(H[:,0]),np.ptp(H[:,1]))>.17: bad.append('body slides too far')
 if b=='rope' and np.ptp(q[:,0])>.13: bad.append('coat swings too far')
 print('MOTION',b,'FAIL: '+', '.join(bad) if bad else 'OK')

@@ -2,7 +2,7 @@
   "slug": "REALMS_001_ABUNDANCE_BLENDER",
   "goal": "REALMS 001 Abundance rebuilt as a photoreal Blender film, as 002 was, released beside the earlier versions",
   "phase": "clips",
-  "updated": "2027-01-01T23:00:00.000Z",
+  "updated": "2027-01-01T23:45:00.000Z",
   "by": "Claude",
   "confirmed": [
     {
@@ -100,6 +100,10 @@
     {
       "fact": "Movement round 5 preview: lean 21 to 8 degrees, step 83 to 63 cm, rope body travel 37 to 13 cm, hem 32 to 10 cm. ChatGPT Astra 8.3 on frames, Gemini 7.0 on the first pass. Waiting on the owner's eye",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-5.md"
+    },
+    {
+      "fact": "Movement round 6 walk: 82 to 69 steps a minute, 63 to 68 cm a step, each step 0.83 to 0.92 s, lean still 8 degrees. Waiting on the owner's eye. Gemini errored twice on it",
+      "proof": "motion.py walk; REALMS_001_II_ABUNDANCE_movement_round_6_preview.mp4"
     }
   ],
   "rejected": [
@@ -138,6 +142,10 @@
     {
       "idea": "Glasshouse render of the walk and the rope pull",
       "why": "Owner, Jan 1, 2027: too much forward motion on the walk, clothing swings too far on the bell pull. Measured and calmed in movement round 5, rule M34"
+    },
+    {
+      "idea": "Movement round 5 walk",
+      "why": "Owner, Jan 1, 2027: \"not bad\", but the steps look stilted, too quick. Steps were shortened without slowing them"
     }
   ],
   "next": [
