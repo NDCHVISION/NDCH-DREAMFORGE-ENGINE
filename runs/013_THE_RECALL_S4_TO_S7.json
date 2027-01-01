@@ -2,7 +2,7 @@
  "slug": "013_THE_RECALL_S4_TO_S7",
  "goal": "THE RECALL S4 to S7 motion reels (posted 013, 015, 017, 019): free cloned narration, v3 reel template, Gemini 7+ before release",
  "phase": "review",
- "updated": "2027-01-01T21:02:48.530Z",
+ "updated": "2027-01-01T22:53:55.847Z",
  "by": "Claude",
  "confirmed": [
   {
@@ -99,7 +99,6 @@
   }
  ],
  "next": [
-  "031 on X: owner attaches the video to the composer (@ndch_vision, signed in), then schedule for Sun Mar 14, 2027, 11:00 AM CT with Made with AI on",
   "031: Instagram, Facebook and TikTok on Feb 13, 2027 (reminder set); first comments Mar 14, 11:01 AM CT (reminder set)",
   "030 carousel: Instagram and Facebook on Feb 6, TikTok on Feb 25, first comments Mar 7 (reminders set)",
   "S4 slide IX cloak fix (ChatGPT re-make)",
@@ -123,6 +122,13 @@
    "ref": "https://youtube.com/shorts/nnNVifag7nI, NDCH channel, scheduled Sun Mar 14 2027 11:00 AM CT, read back in Studio Jan 1 2027",
    "by": "Claude",
    "at": "2027-01-01T21:02:48.530Z"
+  },
+  {
+   "key": "x:post-031",
+   "state": "confirmed",
+   "ref": "x.com scheduled list, @ndch_vision, Sun Mar 14 2027 11:00 AM CT, video attached, Made with AI on, seen Jan 1 2027",
+   "by": "Claude",
+   "at": "2027-01-01T22:53:55.847Z"
   }
  ]
 }
