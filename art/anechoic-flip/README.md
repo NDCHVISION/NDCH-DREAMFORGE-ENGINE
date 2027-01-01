@@ -1,6 +1,6 @@
 # ANECHOIC flip, and the first notes list
 
-The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Scheduled: the TOLL video on TikTok for Jan 7, 2027, on Instagram and Facebook for Jan 20, and the slides on X for Jan 21. Nothing is posted yet.**
+The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Scheduled: the TOLL video on TikTok for Jan 7, 2027, on Instagram, Facebook and X for Jan 20, and the slides on X for Feb 4. Nothing is posted yet.**
 
 ## 1. The flip (slides finished)
 
@@ -61,7 +61,7 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] Cover: TOLL, `assets/covers/TOLL_cover_vertical.jpg`, title Astra 6.3 9.4 (Dec 31, 2026). Rule: `docs/ARTIFACT_SHORTS.md`
 - [x] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT, TOLL cover, location Skellig Michael Island, AI label on (seen in TikTok Studio's list, Dec 31, 2026)
 - [x] Instagram and Facebook booked: TOLL video, Wed Jan 20, 2027, 7:00 AM CT, TOLL cover (seen in Meta's scheduled list, Dec 31, 2026). Owner said run both the video and the slides
-- [ ] X: book the video for Jan 20, 7:00 AM CT, then move the slides from Jan 21 to Feb 4 (X was signed out on Dec 31)
+- [x] X: video booked for Wed Jan 20, 2027, 7:00 AM CT, and the slides moved from Jan 21 to Thu Feb 4, 7:00 AM CT (both seen in X's scheduled list, Jan 1, 2027)
 - [ ] TikTok first comment at go-live
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
