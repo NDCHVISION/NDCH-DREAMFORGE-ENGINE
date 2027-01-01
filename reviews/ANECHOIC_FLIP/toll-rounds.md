@@ -39,4 +39,15 @@ File: `ANECHOIC_toll_ndch.mp4`, SHA-256 `78e6f7901402001781784981f5284e26223620d
 | Minor: the tolls sound alike | **Fixed.** Three recordings already; now also 1 to 2% apart in pitch, with a different hand bell and anvil balance |
 | Minor: bell lingers on the third apex | **Rejected.** All three swings have the same timing in code |
 
-Version 4: SHA-256 `c462076f0d3d3f3f0faf3720a94056c65a2b156969135dbe1d55c675f83bf6e6`, 6.2 s, -14.0 LUFS, peak -3.9 dBFS, 0 flashes. **No verdict on it yet. Not booked.**
+Version 4: SHA-256 `c462076f0d3d3f3f0faf3720a94056c65a2b156969135dbe1d55c675f83bf6e6`, 6.2 s, -14.0 LUFS, peak -3.9 dBFS, 0 flashes. Verdict in round 4.
+
+## Round 4, Dec 31, 2026
+
+**Gemini 4 Neon, run by the owner on version 4: 8.5, APPROVED.** No blocker or major. Hook, sound, motion, text, cut and hold all came back clean.
+
+| Finding | Triage |
+| --- | --- |
+| Minor: the second toll's sparks form a tighter, more even burst than the other two | **Kept.** The approved file goes out as it is |
+| Minor: the loop is a hard reset, masked by the first toll | **Kept.** The jolt out of the quiet is the point |
+
+Its route to a 9: loosen the second burst, and add a 2 to 3 frame swell or chain creak just before the loop.

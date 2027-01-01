@@ -1,6 +1,6 @@
 # ANECHOIC flip, and the first notes list
 
-The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **The flip is scheduled on X for Jan 21, 2027. Nothing is posted yet.**
+The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Scheduled: the TOLL video on TikTok for Jan 7, 2027, and the slides on X for Jan 21. Nothing is posted yet.**
 
 ## 1. The flip (slides finished)
 
@@ -57,7 +57,9 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] TikTok changed to a video; the owner left the call to the agent (Dec 31, 2026)
 - [x] Video rendered (Dec 31, 2026)
 - [x] Astra 6.3 on the video: 8.2, then 8.8 approved after the rebuild (Dec 31, 2026)
-- [ ] Gemini verdict on the finished video (5.5 on the first cut, 7.8 on the rebuild; version 4 answers the 7.8 notes and is with the owner)
-- [ ] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT
+- [x] Gemini verdict on the finished video: 8.5, approved (owner ran it on version 4, Dec 31, 2026; 5.5 and 7.8 on earlier cuts)
+- [x] Cover: TOLL, `assets/covers/TOLL_cover_vertical.jpg`, title Astra 6.3 9.4 (Dec 31, 2026). Rule: `docs/ARTIFACT_SHORTS.md`
+- [x] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT, TOLL cover, location Skellig Michael Island, AI label on (seen in TikTok Studio's list, Dec 31, 2026)
+- [ ] TikTok first comment at go-live
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
