@@ -9747,7 +9747,7 @@ A dark city street in warm amber light. A lamp goes out as a woman reaches it at
 
 Status: draft · YouTube: Fri, Apr 16, 11:00 AM CT · Instagram: Fri, Apr 16, 11:00 AM CT · TikTok: Fri, Apr 16, 11:00 AM CT · Facebook: Fri, Apr 16, 11:00 AM CT · X: Fri, Apr 16, 11:00 AM CT
 
-Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.8; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.8 to 6.9, Astra 8.5 to 8.2 (new first) and 8.2 to 7.4 (old first, earlier score). Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Carbon_NDCH_9x16.mp4
+Note: DRAFT, not queued in any scheduler. 30 s film built in code (art/mechanica/films). Wording: Astra 6.3, 2026-12-31, 8.8; alt text checked again 2027-01-01. Against the old cut, both orders: Gemini 7.8 to 6.9, Astra 8.4 to 7.9. Under the house target of 9, so the owner decides. LinkedIn left out: NDCH art posts do not go there. AI label on, X included. YouTube playlist: NDCH MECHANICA. Upload file: Carbon_NDCH_9x16.mp4
 
 Covers: `assets/covers/CARBON_cover_vertical.jpg`
 
