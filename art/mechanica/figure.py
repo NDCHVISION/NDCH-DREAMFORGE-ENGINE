@@ -137,7 +137,18 @@ class Body:
         o=np.zeros_like(v)
         for c in range(bi.shape[1]):
             b=bi[:,c]; o+=bw[:,c,None]*(s.P[b]+np.einsum('nij,nj->ni',s.G[b],v-s.h[b]))
+        if bi is s.bi and getattr(s,'dq',False): o=s._wrists(o,v,bi,bw)
         return o
+    def _wrists(s,o,v,bi,bw):
+        """a bent, turned wrist keeps its thickness: dual quaternions where the forearm becomes the hand"""
+        ids=[BI[f'{n}.{k}'] for k in 'LR' for n in('lowerarm01','lowerarm02','wrist')]; m=np.where(np.any(np.isin(bi,ids)&(bw>.02),1))[0]; B=bi[m]; W=bw[m]; Q={}
+        for i in np.unique(B):
+            G=s.G[i]; q=np.array([1+G[0,0]+G[1,1]+G[2,2],G[2,1]-G[1,2],G[0,2]-G[2,0],G[1,0]-G[0,1]])
+            if q[0]<.05:
+                w,x=np.linalg.eigh(np.array([[G[0,0]-G[1,1]-G[2,2],0,0,0],[G[1,0]+G[0,1],G[1,1]-G[0,0]-G[2,2],0,0],[G[2,0]+G[0,2],G[2,1]+G[1,2],G[2,2]-G[0,0]-G[1,1],0],[G[2,1]-G[1,2],G[0,2]-G[2,0],G[1,0]-G[0,1],np.trace(G)]])/3.); e=x[:,-1]; q=np.array([e[3],e[0],e[1],e[2]])
+            q=q/np.linalg.norm(q); t=s.P[i]-G@s.h[i]; d=.5*np.array([-t@q[1:],*(q[0]*t+np.cross(t,q[1:]))]); Q[i]=np.r_[q,d]
+        A=np.stack([Q[i] for i in B.ravel()]).reshape(*B.shape,8); hi=A[np.arange(len(m)),np.argmax(W,1)]; sg=np.sign(np.einsum('ncj,nj->nc',A[...,:4],hi[:,:4])); sg[sg==0]=1; q=np.einsum('nc,nc,ncj->nj',W,sg,A); q/=np.linalg.norm(q[:,:4],axis=1)[:,None]
+        r,d=q[:,:4],q[:,4:]; x=v[m]; u=r[:,1:]; c=2*np.cross(u,np.cross(u,x)+r[:,:1]*x)+x; t=2*(r[:,:1]*d[:,1:]-d[:,:1]*u+np.cross(u,d[:,1:])); k=np.clip((W*np.isin(B,ids)).sum(1),0,1)[:,None]; k=.62*k*k*(3-2*k); o[m]=o[m]*(1-k)+(c+t)*k; return o
     def unskin(s,w,bi,bw):
         """inverse of the skinning: posed points back to rest space"""
         s.fk(); M=np.einsum('nc,ncij->nij',bw,s.G[bi]); t=np.einsum('nc,nci->ni',bw,s.P[bi]-np.einsum('ncij,ncj->nci',s.G[bi],s.h[bi])); return np.linalg.solve(M,(w-t)[...,None])[...,0]

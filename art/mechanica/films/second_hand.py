@@ -225,17 +225,17 @@ def build(K):
     # her
     fL={'R':(np.array([-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([.405,.44,None]),eul(0,0,6))}      # one boot over the wheel, the other planted outside it
     cb=K.mat('cb',col=(.011,.008,.007),ro=.45); cg=K.mat('cg',col=(.20,.19,.185),ro=.5)
-    A1=Actor(K,'woman',1.66,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.skin=wetskin('sk1','brown',abs(A1.b.h[BI['wrist.L']][0])); b=A1.b
+    A1=Actor(K,'woman',1.66,'brown',lambda b:stand(b,0,0,0,0,w=.12)); A1.b.dq=True; A1.skin=wetskin('sk1','brown',abs(A1.b.h[BI['wrist.L']][0])); b=A1.b
     def knee(b,k): q=b.j('lowerleg01.'+k); fw=b.Rw@np.array([0,-1.,0]); b.arm(k,q-fw*.085+np.array([0,0,.128]),pole=(b.Rw@np.array([1. if k=='L' else -1.,.5,0])),hand=((0,0,-1.),fw+np.array([0,0,-.2]))); b.curl(k,(14,18,22,26),thumb=(6,-6,10))
     def her(b,lean=30): return seat(b,0,.575,0,lean,feet=fL)
     A1.garment('shirt',rust,ease=.026,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A1.collar(rust,h=.030,flare=.12,fall=.3); A1.garment('pants',den,ease=.030,leg=.94,top=.10); A1.belt(lea); A1.boots(lea,shaft=.5); A1.b.browlen=.7; A1.b.browfine=1; A1.body(sub=1); A1.coils(cb,N=24000,L=.030,r=.0022,line=-.022,wire=.00016,seed=2)
     her(b,37); g1=outer(b,'R',0,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',0,AO+9,.080,(-.42,-.36,-.80),(.75,.15,.95)); PH_['two']=(b.snap(),[g1,g2])
     # the lip between a wet thumb and one finger, the other hand steadying the wall outside
-    her(b,40); g2=cup(b,'L',0,radians(-4),.082,.10,(.9,.5,.1),fw=-1.); La=radians(196); Rl=float(Rz(HP))-TW_/2; LIPP=np.array([Rl*cos(La),Rl*sin(La),ZW+HP-.010]); b.pinch('R',LIPP,nrm((.80,.10,-.58)),nrm((.34,-.62,-.72)),pole=(-.9,.6,.1),curl=((44,40,16),(56,52,26),(62,58,34),(66,62,36)),gap=TW_+.0165); print('lip pinch miss mm',round(b.miss*1000,2)); PH_['lip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),n=np.array([cos(La),sin(La),0]),ang=La,h=HP*.97,pole=(-.9,.6,.1),R=b.R.copy()),g2])
+    her(b,40); g2=cup(b,'L',0,radians(-4),.082,.10,(.9,.5,.1),fw=-1.); La=radians(196); Rl=float(Rz(HP))-TW_/2; LIPP=np.array([Rl*cos(La),Rl*sin(La),ZW+HP-.010]); b.pinch('R',LIPP,nrm((.80,.10,-.58)),nrm((.34,-.62,-.72)),pole=(-.9,.6,.1),curl=((44,40,16),(56,52,26),(62,58,34),(66,62,36)),gap=TW_+.0165); rest_on(b,'R',La,sdf(0)); print('lip pinch miss mm',round(b.miss*1000,2)); PH_['lip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),n=np.array([cos(La),sin(La),0]),ang=La,h=HP*.97,pole=(-.9,.6,.1),R=b.R.copy()),g2])
     her(b,38); g2=cup(b,'L',0,radians(8),.070,.18,(.9,.5,.1),fw=-1.); b.pinch('R',np.array([-.285,.028,ZW+.016]),nrm((.55,-.10,-.80)),nrm((.10,-.42,-.90)),pole=(-.9,.6,.2),curl=((30,30,12),(50,48,24),(60,56,30),(64,60,34)),gap=.030); PH_['dip']=(b.snap(),[dict(k='R',w=b.j('wrist.R').copy(),hand=b.G[BI['wrist.R']].copy(),pole=(-.9,.6,.2),R=b.R.copy()),g2])
     her(b,40); knee(b,'R'); PH_['rest']=(b.snap(),[])
     # him
-    A2=Actor(K,'elder',1.74,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.skin=wetskin('sk2','deep',abs(A2.b.h[BI['wrist.L']][0])); b=A2.b; A2.garment('shirt',indi,ease=.030,smooth=30,hem=.03,sleeve=.62,stiff=3.,cuffs=True); A2.collar(indi,h=.034,flare=.12,fall=.3); A2.garment('pants',den,ease=.030,leg=.94,top=.10); A2.belt(lea); A2.boots(lea,shaft=.5); A2.b.browlen=.7; A2.b.browfine=1; A2.body(sub=1); A2.coils(cg,N=24000,L=.012,r=.0013,line=-.012,wire=.00016,seed=3)
+    A2=Actor(K,'elder',1.74,'deep',lambda b:stand(b,0,0,0,0,w=.12)); A2.b.dq=True; A2.skin=wetskin('sk2','deep',abs(A2.b.h[BI['wrist.L']][0])); b=A2.b; A2.garment('shirt',indi,ease=.030,smooth=30,hem=.03,sleeve=.62,stiff=3.,cuffs=True); A2.collar(indi,h=.034,flare=.12,fall=.3); A2.garment('pants',den,ease=.030,leg=.94,top=.10); A2.belt(lea); A2.boots(lea,shaft=.5); A2.b.browlen=.7; A2.b.browfine=1; A2.body(sub=1); A2.coils(cg,N=24000,L=.012,r=.0013,line=-.012,wire=.00016,seed=3)
     def him(b,x,face,lean=26,y=.34): return seat(b,x,y,face,lean,spread=.20,fwd=.09)
     him(b,-.60,74,38); g=outer(b,'R',0,AT,HT_,.02,(-.5,-.8,.2),yk='his'); A1.b.load(PH_['two'][0]); gL=onwrist(b,'L',A1.b,'R',(-.3,.9,.4)); lean_off(b,A1.b,1); PH_['old']=(b.snap(),[g,gL])
     him(b,-.62,78,14); knee(b,'L'); knee(b,'R'); PH_['off']=(b.snap(),[])
@@ -243,7 +243,7 @@ def build(K):
     him(b,X2+.62,-78,16); knee(b,'L'); knee(b,'R'); PH_['sat']=(b.snap(),[])
     pass
     # and the next one, who is having the same day she was
-    A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
+    A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.b.dq=True; A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
     f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.080,(-.42,-.36,-.80),(.75,.15,.95)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b
     him(b,X2+.61,-60,41,.24); g=outer(b,'L',X2,180-AT,HT_,.02,(.3,-.5,-.9),fw=-1.,yk='his'); g3=outer(b,'R',X2,FARA,FARH,.02,FARP,fw=1.,yk='his'); g3['yk']='far'; PH_['knee']=knee; lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,g3]); print('FAR clear mm',round(1000*clear(b,'R',A3.b,'L')),'reach',round(1000*np.linalg.norm(b.j('wrist.R')-g3['w']))); b=A3.b   # one hand on the clay this time; the other stays on his own knee (Astra, Jan 1: behind her arm it looked like hers)
     # ---- north light through a high window, a work lamp low on the right
@@ -261,6 +261,29 @@ def bestpole(b,S,q,o,ok,w=None,hd=None):
             p=(cos(radians(az))*cos(radians(el)),sin(radians(az))*cos(radians(el)),sin(radians(el))); b.load(S); b.arm(q['k'],q['w'] if w is None else w,p,q['hand'] if hd is None else hd); c=clear(b,q['k'],o,ok)-.25*max(0,np.linalg.norm(b.j('wrist.'+q['k'])-(q['w'] if w is None else w))-.004)*10
             if c>best[0]: best=(c,p)
     return best
+def rest_on(b,k,La,sd,pole=(-.9,.6,.1),pd=(-.0027,-.0007,.0022,.0022,.0022)):
+    """tip the hand about its thumb until the fingertips are on the wall as well, and nothing is inside it"""
+    from figure import BI,rot as rot_; ta=np.array([-sin(La),cos(La),0]); n=np.array([cos(La),sin(La),0]); h0=b.G[BI['wrist.'+k]].copy(); w0=b.j('wrist.'+k).copy(); T=b.tip(k,1).copy(); T=T+n*(pd[0]-sd(T)); best=(9,0)
+    def put(a):
+        H=rot_(ta,radians(a))@h0; w=w0
+        for _ in range(3): b.arm(k,w,pole,H); w=w+T-b.tip(k,1)
+        b.arm(k,w,pole,H)
+    for a in range(-60,61,2):
+        put(a); q=[sd(b.tip(k,i)) for i in(2,3,4,5)]; e=abs(q[0]-pd[1])+.3*abs(q[1]-pd[2])+40*sum(max(0,y-.0015-x) for x,y in zip(q,pd[1:]))+.00004*abs(a)
+        if e<best[0]: best=(e,a)
+    put(best[1])
+    for i in(2,3,4,5):     # each finger opens or shuts until its own tip is there
+        R0=[b.R[BI[f'finger{i}-{j}.{k}']].copy() for j in(1,2,3)]; bb=(9,0)
+        for c in range(-40,41,2):
+            for j,wt in((1,1.),(2,.6),(3,.3)): b.R[BI[f'finger{i}-{j}.{k}']]=bend(b,k,i,radians(c*wt))@R0[j-1]
+            b.fk(); d=sd(b.tip(k,i)); e=abs(d-pd[i-1])+(1 if d<pd[i-1]-.0012 else 0)+.00003*abs(c)
+            if e<bb[0]: bb=(e,c)
+        for j,wt in((1,1.),(2,.6),(3,.3)): b.R[BI[f'finger{i}-{j}.{k}']]=bend(b,k,i,radians(bb[1]*wt))@R0[j-1]
+        b.fk()
+    print('REST tilt',best[1],'tips off the clay mm',[round(1000*(sd(b.tip(k,i))-pd[i-1]),1) for i in(1,2,3,4,5)])
+def bend(b,k,i,a):
+    from figure import BI,rot as rot_,nrm as nrm_
+    n,f=b.palm(k); d=b.h[BI[f'finger{i}-2.{k}']]-b.h[BI[f'finger{i}-1.{k}']]; return rot_(nrm_(np.cross(d,n)),a)
 def ride(b,g,f,x0=0.,amp=1.,out=0.,up=0.):
     """each hand is pushed about by whatever part of the pot is under it"""
     for q in g:
