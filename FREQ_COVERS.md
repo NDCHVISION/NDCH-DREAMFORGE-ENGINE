@@ -6,7 +6,7 @@
 - **Horizontal** (YouTube): same template, with the thin header line swapped for a large "FREQ NNN" so it reads at thumbnail size. Run `python3 scripts/freq_header.py NNN IN.jpg OUT.jpg` on the finished cover.
 - **AFFIRMATIONS, large, on both** (owner, Jan 1, 2027: covers must say at a glance that these are affirmations). Run `python3 scripts/freq_affirmations.py IN.jpg OUT.jpg` last. Same word, size and place on every cover from 006 on.
 - **New episodes (012 on):** start from the finished 006 pair and change only the number and the title.
-- **Checked by machine:** `npm test` and `npm run freq:qc` compare every cover from 006 on with the approved pair (`assets/covers/templates/freq_look_*.png`) and fail if the emblem, the FREQ line or AFFIRMATIONS is off. The title and the number still need a person's eye. Changing the look means replacing that pair, with the owner's yes.
+- **Checked by machine:** `npm test` and `npm run freq:qc` compare every cover from 006 on with the approved pair (`assets/covers/templates/freq_look_*.jpg`) and fail if the emblem, the FREQ line or AFFIRMATIONS is off. The title and the number still need a person's eye. Changing the look means replacing that pair, with the owner's yes.
 - Check every horizontal at 168 px wide: FREQ and the number, the title and AFFIRMATIONS must all read. Keep the bottom right clear for the duration stamp.
 - No evidence favors the yellow style: on Dec 31 the full songs had 2 views (yellow 005) against 3 to 17 (marble 001 to 004). Too few to prove anything either way.
 
