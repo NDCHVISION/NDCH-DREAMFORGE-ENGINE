@@ -58,7 +58,7 @@ def g_up(b,q,look=(0,0),reach=0.):
     from cast import stand
     stand(b,0,-.035,SEAT+.012,180,w=.10,crouch=.26*(1-q),lean=16*(1-q)+3,toe=8,look=look)
     from figure import nrm
-    for k,sg in(('L',-1),('R',1)): b.arm(k,b.j('upperarm01.'+k)+np.array([sg*.10,.16+.05*q,-.24-.02*q]),pole=(sg*.6,-.6,-.6),hand=((-sg*.4,.2,-.8),(-sg*.3,.95,-.1)))
+    for k,sg in(('L',-1),('R',1)): b.arm(k,b.j('upperarm01.'+k)+np.array([sg*.10,.16+.05*q,-.24-.02*q])*(1-reach)+np.array([sg*.13,.02,-.29])*reach,pole=(sg*.6,-.6,-.6),hand=((-sg*(.4+.5*reach),.2*(1-reach),-.8*(1-reach)-.1),(-sg*.3*(1-reach),.95*(1-reach)+.15,-.1-.9*reach)))
     b.fk(); return b
 HZ,HT,HC=.050,.05,4
 def g_sit(b,bow=0.,sw=0.):
@@ -72,8 +72,8 @@ def g_down(b,t):
     """0 standing on the seat, 1 sitting on it: hips go back and down, the feet step off the front edge"""
     from cast import mixpose
     from figure import eul,rot
-    if t<=0: return g_up(b,.02,look=(0,6))
-    g_up(b,.02,look=(0,6)); A=b.snap(); g_sit(b,.10); B=b.snap()
+    if t<=0: return g_up(b,.02,look=(0,6),reach=1.)
+    g_up(b,.02,look=(0,6),reach=1.); A=b.snap(); g_sit(b,.10); B=b.snap()
     if t>=1: return b
     # the hips land on the seat while both boots are still on it; only then do the feet go off the front edge, one after the other
     d=sm(0,.50,t); g=sm(.42,1,t); b.load(mixpose(A,B,d)); b.loc=np.array(A[1])*(1-d)+np.array(B[1])*d+np.array([0,-.035*sin(pi*d),0]); b.set(spine05=b.R[BI_('spine05')]@eul(20*sin(pi*d)+10*sin(pi*g),0,0)); b.fk(); an=b.h[BI_('foot.L')][2]+.02
@@ -93,12 +93,32 @@ def g_hang(b,kick=0.,look=0.,arr=0.,inn=''):
     for k,sg in(('L',1),('R',-1)):
         t=kick if k=='L' else 0; ak=cl(arr*1.25-(.0 if k=='L' else .25)); b.leg(k,np.array([sg*.085,-.515+.47*ak,.735+.06*t+.42*ak*(1.25-.25*ak)]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6)); sh=b.j('upperarm01.'+k); b.arm(k,np.array([sg*(.175 if k==inn else .27),.33,.185]),pole=(sg*1.,-.3,.2),hand=((-sg*.55,-.75,0),(sg*.10,.12,-1.))); b.curl(k,(16,20,26,32),spread=5,thumb=(6,-6,10))
     b.fk(); return b
+def g_turn(b,bow,t):
+    """sat down, then the idea: she looks round behind her and a hand goes to the back rest"""
+    from figure import eul
+    g_sit(b,bow); T=t
+    for n,a in(('spine05',7),('spine04',7),('spine03',8),('spine02',9),('neck01',12),('neck02',14),('head',18)): b.set(**{n:b.R[BI_(n)]@eul(0,0,a*T)})
+    b.fk(); w=b.j('wrist.L').copy(); q=sm(.25,1,t); tg=np.array([-.135,-.205,.800]); b.arm('L',w*(1-q)+tg*q+np.array([-.07,0,.03])*sin(pi*q),pole=(-.9,-.2,-.3),hand=(np.array([0,-.25*q,-1.]),np.array([-.1+.3*q,1.-1.9*q,0.]))); b.curl('L',(4+30*q,)*4,thumb=(-6,10,0)); b.fk(); return b
+def g_lower(b,t,inn='',kick=.5,look=0.):
+    """t 0: the wrong way round on the seat, knees hooked over the back rest, both hands on the edge of it. t 1: hanging. The hands hold her until her back is down, then let go one at a time."""
+    from figure import eul,rot
+    if t>=1: return g_hang(b,kick=kick,look=look,inn=inn)
+    g_hang(b,kick=kick,look=look,inn=inn); E={k:b.j('wrist.'+k).copy() for k in 'LR'}
+    d=cl(t/.56); e=d*d*(3-2*d); th=14+76*e; st=sin(pi*cl((t-.50)/.16)); n_=sm(.40,.74,t); ov=sin(pi*cl((t-.70)/.22))
+    b.reset((0,0,0),rot((1,0,0),-radians(th))); b.fk(); hip=(b.j('upperleg01.L')+b.j('upperleg01.R'))/2; b.loc=np.array([0,HIPY,SEAT+.096*(1-e)+HIPZ*e-.006*st])-hip
+    L=lambda a,c,q:a+(c-a)*q
+    b.set(spine05=(L(10,-2,e),0,0),spine04=(L(8,0,e),0,0),spine03=(L(8,-6,e)-2*st,0,0),spine02=(L(6,-10,e)-3*st,0,0),spine01=(L(4,-12,n_),0,0),neck01=(L(12,-26,n_)-5*ov,0,0),neck02=(L(10,-20,n_)-5*ov,0,2*n_),head=(L(8,-30,n_)-7*ov,0,(3+look)*n_)); b.fk()
+    for k,sg,dl in(('L',1,.66),('R',-1,.74)):
+        kk=kick if k=='L' else 0; lift=.075*sin(pi*cl(t/.62)); b.leg(k,np.array([sg*.085,-.515+.05*lift/.075,.735+.06*kk+lift]),pole=(sg*.10,.35,1.),foot=rot((1,0,0),-pi/2)@eul(38,0,0)@eul(0,0,sg*6))
+        q=ss(dl,dl+.26,t); gr=np.array([sg*.192,-.035+.05*e,SEAT+HZ]); w=gr*(1-q)+E[k]*q+np.array([sg*.09,.05,.0])*sin(pi*q); f0=np.array([sg*.25,-1.,-.05]); f1=np.array([sg*.10,.12,-1.]); m=np.array([sg*.9,.1,-.4])*sin(pi*q)
+        b.arm(k,w,pole=(sg*1.,-.1,.25),hand=(np.array([0,0,-1.])*(1-q)+np.array([-sg*.55,-.75,0])*q,f0*(1-q)+f1*q+m)); b.curl(k,(L(14,16,q),L(16,20,q),L(18,26,q),L(20,32,q)),spread=5*q,thumb=(6,-6*q,10))
+    b.fk(); return b
 def shift(b,x): b.loc=b.loc+np.array([x,0,0]); b.fk(); return b
 def tapping(b,f):
     """upside down, one arm out to the next chair: two taps on the knee, and it stays there a moment"""
     from figure import nrm
-    g_hang(b,kick=.5,inn='L'); q=ss(536,556,f)*(1-ss(604,628,f)); up=.05*max(0,sin(pi*cl((f-560)/9.)))+.05*max(0,sin(pi*cl((f-572)/9.))); w0=b.j('wrist.L').copy(); t=np.array([X2_-.130,.235,SEAT+.088+up])
-    w=w0*(1-q)+t*q+np.array([0,.06,0])*sin(pi*q); b.arm('L',w,pole=(.6,.5,-.6),hand=(np.array([-.55*(1-q)+.12*q,-.75*(1-q),-1.*q]),np.array([.10*(1-q)+1.*q,.12+.05*q,-1.*(1-q)]))); b.curl('L',(12,14,18,22),spread=4,thumb=(6,-6,8)); b.fk(); return b
+    g_hang(b,kick=.5,inn='L'); q=ss(536,556,f)*(1-ss(604,628,f)); up=.05*max(0,sin(pi*cl((f-560)/9.)))+.05*max(0,sin(pi*cl((f-572)/9.))); w0=b.j('wrist.L').copy(); t=np.array([X2_-.130,.235,SEAT+.084+up])
+    w=w0*(1-q)+t*q+np.array([0,.06,0])*sin(pi*q); b.arm('L',w,pole=(.6,.5,-.6),hand=(np.array([-.55*(1-q)+.12*q,-.75*(1-q),-1.*q]),np.array([.10*(1-q)+1.*q,.12+.05*q,-1.*(1-q)]))); b.curl('L',tuple(c*(1-q)+h*q for c,h in zip((12,14,18,22),(20,22,24,26))),spread=4+6*q,thumb=(6+10*q,-6,8)); b.fk(); return b
 def g2_sit(b,f,slump=0.,turn=0.,down=0.):
     """chin low behind all those backs; then a tap on the knee, and he looks round and down"""
     from figure import eul
@@ -241,20 +261,21 @@ def pose(K,f):
         if f>76: g_up(b_,.9-.35*sm(76,108,f),look=(0,14*sm(70,100,f)))
         b_.fw=dict(eyeWide=.3,browInnerUp=.3)
     elif s=='side':
-        if f<136: g_up(b_,.55-.53*sm(114,136,f),look=(0,8))
-        elif f<180: g_down(b_,ss(136,180,f))
-        else: g_sit(b_,.10+.62*sm(181,195,f))
+        if f<122: g_up(b_,.55-.53*sm(102,122,f),look=(0,8),reach=sm(98,116,f))
+        elif f<160: g_down(b_,ss(122,160,f))
+        else: g_turn(b_,.10+.50*sm(160,172,f)-.45*sm(178,190,f),sm(177,196,f))
     elif s=='tap': tapping(b_,f); b_.fw=dict(mouthSmile=.7,browInnerUp=.3,eyeWide=.1)
     elif s=='two': g_hang(b_,inn='L',kick=.5+.5*sin((f-640)*2*pi/30),look=24*(1-sm(676,704,f))+20*sm(744,764,f)); b_.fw=dict(mouthSmile=.75+.2*sm(744,764,f),eyeSquint=.18,browInnerUp=.12,eyeBlink=max(max(0,1-abs(f-690)/3.),max(0,1-abs(f-754)/3.)))
     elif s=='last': g_hang(b_,inn='L',kick=.5+.5*sin((f-800)*2*pi/30))
     elif s=='pov': g_hang(b_)
-    elif s in('her','hang'): g_hang(b_,arr=(1-ss(196,220,f))-.05*sin(cl((f-220)/14.)*pi) if s=='hang' else 0.,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-440)*.045)+20*sm(508,526,f)*(s=='her')); bl=max(0,1-abs(f-476)/3.); b_.fw=dict(mouthSmile=.80*sm(478,508,f)+.10,eyeWide=.40*(1-sm(476,502,f))+.05,browInnerUp=.45*(1-sm(480,508,f))+.1,eyeSquint=.18*sm(486,514,f),jawOpen=.10*sm(452,462,f)*(1-sm(476,488,f)),eyeBlink=bl)
+    elif s=='hang': g_lower(b_,cl((f-200)/58.),kick=.5+.5*sin((f-560)*2*pi/20)*sm(236,262,f)); b_.fw=dict(browInnerUp=.3,eyeWide=.1,mouthSmile=.1)
+    elif s=='her': g_hang(b_,kick=.5+.5*sin((f-560)*2*pi/20),look=5*sin((f-440)*.045)+20*sm(508,526,f)); bl=max(0,1-abs(f-476)/3.); b_.fw=dict(mouthSmile=.80*sm(478,508,f)+.10,eyeWide=.40*(1-sm(476,502,f))+.05,browInnerUp=.45*(1-sm(480,508,f))+.1,eyeSquint=.18*sm(486,514,f),jawOpen=.10*sm(452,462,f)*(1-sm(476,488,f)),eyeBlink=bl)
     c_=G2.b
     if s=='rise': g2_sit(c_,f,slump=.25*sm(56,92,f),turn=-.35+.7*sm(-10,40,f)); c_.fw=dict(browInnerUp=.4)
     elif s in('side','hang','pov','her'): g2_sit(c_,f,slump=.75); c_.fw=dict(browInnerUp=.5,mouthFrown=.4)
     elif s=='tap': lk=ss(576,596,f); g2_sit(c_,f,slump=.75-.45*lk,turn=lk,down=.9*lk); c_.fw=dict(browInnerUp=.6-.3*lk,eyeWide=.35*lk,mouthSmile=.35*sm(604,630,f),mouthFrown=.4*(1-lk))
     elif s=='two':
-        ar=(1-ss(650,678,f))-.05*sin(cl((f-678)/14.)*pi); g_hang(c_,arr=ar,inn='R',kick=.5+.5*sin((f-655)*2*pi/30),look=6*(1-sm(690,700,f))-20*sm(738,756,f)); c_.fw=dict(eyeWide=.45*sm(664,680,f)*(1-sm(706,730,f)),browInnerUp=.6*(1-sm(704,730,f))+.1,jawOpen=.13*sm(672,686,f)*(1-sm(704,724,f)),mouthSmile=.9*sm(702,732,f),eyeSquint=.2*sm(712,736,f),eyeBlink=max(max(0,1-abs(f-670)/3.),max(0,1-abs(f-734)/3.)))
+        g_lower(c_,cl((f-642)/56.),inn='R',kick=.5+.5*sin((f-655)*2*pi/30)*sm(684,706,f),look=6*(1-sm(694,706,f))-20*sm(738,756,f)); c_.fw=dict(eyeWide=.45*sm(668,686,f)*(1-sm(708,730,f)),browInnerUp=.6*(1-sm(704,730,f))+.1,jawOpen=.13*sm(678,690,f)*(1-sm(704,724,f)),mouthSmile=.9*sm(702,732,f),eyeSquint=.2*sm(712,736,f),eyeBlink=max(max(0,1-abs(f-670)/3.),max(0,1-abs(f-734)/3.)))
     else: g_hang(c_,inn='R',kick=.5+.5*sin((f-815)*2*pi/30))
     shift(c_,X2_); G2.show(s!='pov'); [setattr(o,'hide_render',s in('pov','her','two')) for o in G2.col]; G2.pose()
     vis=s!='pov'; G.show(vis); [setattr(o,'hide_render',not vis or s in('her','two')) for o in G.col]; [setattr(o,'hide_render',not vis) for o,_ in G.puffs]; G.pose()
@@ -269,8 +290,13 @@ def score(M):
         g=op(h); acc=1. if i%4==0 else .72; M.put(M.boom(118+10*(i%2),58,1.5,.30,.6),h,.95*acc*(.45+.55*g),-.1 if i%2 else .1,.5); M.put(M.knock(210+20*(i%2),.06),h,.55*acc*g,.1 if i%2 else -.1,.5); M.put(M.knock(1250,.012),h,.30*g*acc,0,.45)
     for k in range(60): f=22+44*q.random(); M.put(M.knock(150+240*q.random(),.03),f,.16*q.random(),q.uniform(-.8,.8),.35)   # seats and heels
     for k in range(26): f=22+44*q.random(); M.whoosh(f,.25+.3*q.random(),300,1800,.035,q.uniform(-.7,.7),.5)
-    for f,g in ((152,.25),(170,.4),(188,.22),(561,.30),(573,.34),(644,.30)): M.put(M.knock(260,.05),f,g,0,.3)
-    M.whoosh(194,1.1,160,900,.14,.2,.5); M.put(M.knock(230,.06),204,.45,.1,.4); M.whoosh(638,.9,180,1000,.13,.3,.5)
+    for f,g in ((139,.42),(147,.36),(152,.30),(186,.30),(197,.34),(233,.50),(242,.22),(561,.55),(573,.60),(604,.18),(642,.34),(674,.52),(684,.24)): M.put(M.knock(260,.05),f,g,0,.3)
+    for f,d,g in ((124,.7,.10),(176,.6,.12),(202,1.0,.15),(238,.5,.08),(536,.6,.08),(646,1.0,.15),(680,.5,.08)): M.whoosh(f,d,500,3200,g,.15,.35)   # wool
+    for f0_,f1_,g in ((126,150,.16),(203,230,.26),(645,672,.26)):   # the old seat takes the weight: a run of small stick and slip, slowing down
+        n_=15
+        for i in range(n_): x=i/(n_-1.); M.put(M.knock(520-170*x+60*q.random(),.016),f0_+(f1_-f0_)*x**1.35,g*(.5+.5*sin(pi*x))*(.7+.5*q.random()),.1,.3)
+    for f in (560,571): M.put(M.crack(.010,700,3800),f,.20,.15,.25)
+    for h_ in range(700,796,15): M.put(M.knock(340,.03),h_,.16,.2,.35); M.put(M.crack(.008,900,4200),h_+7,.07,-.1,.35)   # four heels on the back rests, keeping time with the drum
     for f in (312,): M.whoosh(f+30,1.8,140,900,.16,-.3,.5)
     for i,h in enumerate(HITS):   # the hall claps along, a hand here and there late
         if h>796 and i%4 in(0,2):
