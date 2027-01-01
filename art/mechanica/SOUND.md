@@ -10,6 +10,8 @@ He was right. All 13 scores had the same low drone and the same swelling pads. 1
 4. **No lead voice is used by two films.** Take one from the table and mark it.
 5. **Silence is a part.** Each score has at least one real gap, where the picture holds its breath.
 6. **One melodic voice, and it waits** until the film has earned it.
+7. **Weight and rhythm carry it, not a tune.** Gemini and Astra (Jan 1 2027) marked CARBON's piano tune, BACKSTOP's saxophone and CLEARANCE's pin ping below the old drone scores: a sad melody tells people what to feel, and a light sound makes a heavy thing small. The thing on screen has to sound as heavy as it looks. The lead voice gets a few notes, or one, at the turn.
+8. **Played, not placed.** Notes use `real.play` (they start under pitch, drift, lean and breathe); nothing repeats on a fixed rate.
 
 ## Who has what
 | Film | Body (things being hit, rubbed, pulled) | Lead voice, used only here |
@@ -19,7 +21,7 @@ He was right. All 13 scores had the same low drone and the same swelling pads. 1
 | CLEARANCE | brake drum, chains, bell tree scraped, didgeridoo breath as the moving air | Nepalese hand bell, struck once |
 | SECOND HAND | wet wine glass rims for the wheel, shaker, darbuka fingertips | mbira dzaVadzimu, Zimbabwe |
 | CARBON | harpsichord action and strings damped by hand, guiro as eraser | upright piano, one worn note at a time |
-| BACKSTOP | anvil, ratchet, tambourine shell, brake drum | tenor saxophone |
+| BACKSTOP | anvil, ratchet, slit drum and brake drum slowed into a shaft knock | tenor saxophone, one note |
 | THE NIGHT PRESS | rope-tension snare rim, sail-like ocean drum, cabasa | bowed psaltery |
 | THE NEGATIVE | triangles muted, small shaker, vibraslap | small ocarina |
 | THE FITTING | claves as scissors, sleigh bells muted as pins, brushes on a snare | strumstick |
