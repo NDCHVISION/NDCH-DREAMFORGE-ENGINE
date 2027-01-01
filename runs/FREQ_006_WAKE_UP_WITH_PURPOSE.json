@@ -76,6 +76,10 @@
     {
       "fact": "All four files pass flash:check (rule 46) after the vertical side view of the stairs was taken out of the Short and the cut3m; freq:qc still READY",
       "proof": "flash:check Dec 31: 2.5, 1.5, 1.5, 1.5"
+    },
+    {
+      "fact": "Gemini has seen the finished files: full film 8.2 then 7.8, Short 7.5 twice, no blockers. freq:qc READY and flash:check pass on all four",
+      "proof": "reviews/FREQ_006/rounds.md, Dec 31"
     }
   ],
   "rejected": [
@@ -97,13 +101,11 @@
     }
   ],
   "next": [
-    "Gemini review of the full version (Chrome dropped out on Dec 31; waiting on Chrome or the owner's own Gemini run)",
-    "Owner's yes on the Short at 7.4 with the round 3 fixes, unscored",
-    "Upload and schedule for Fri Jan 1, 2027; the files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
+    "Owner's yes to post at these scores",
+    "Upload and schedule for Fri Jan 1, 2027; files are in Downloads\\FREQ_006_UPLOAD on the owner's PC"
   ],
   "unverified": [
-    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen",
-    "The full version has not been seen by Gemini"
+    "The quiet line at 2:56, captioned Finish proud / Wake, rise; the owner was asked to listen"
   ],
   "actions": []
 }
