@@ -208,26 +208,34 @@ def BI_(n):
     from figure import BI
     return BI[n]
 def score(M):
-    q=np.random.default_rng(3); fr=M.F_
-    def slam(f,g=1.): M.put(M.boom(150,34,3.4,.85,1.),f,1.15*g,0,.4); M.put(M.knock(310,.09),f,1.*g,.2,.45); M.put(M.knock(2150,.035),f,.7*g,.25,.5); M.put(M.bell(172,4.5,1.1),f,.42*g,0,.6); M.put(M.crack(.07,300,7000),f,.6*g,0,.5)
-    for i,f in enumerate((1,4.3,7.4)): M.put(M.knock(900-90*i,.03),f,.55,.2,.35); M.put(M.crack(.02,900,8000),f,.4,.2,.3)
-    slam(11); slam(SH,1.05); M.put(M.crack(.10,1200,12000),SH-2,.9,.2,.35); M.put(M.knock(3400,.05),SH-2,.5,.2,.4)
-    for k in range(16): M.put(M.knock(1300+900*q.random(),.012),16+k*2.6+3*q.random(),.10*(1-k/18),q.uniform(-.6,.6),.5); M.put(M.knock(1300+900*q.random(),.012),SH+6+k*2.8+3*q.random(),.10*(1-k/18),q.uniform(-.6,.6),.5)
-    for b_ in(8,SH+4): u=M.tt(2.4); M.put(M.edge(M.bp(q.normal(size=len(u)),70,520)*(1+.9*np.sin(2*pi*np.cumsum(11-3*u/2.4)/M.SR))*np.exp(-u/.9),900),b_,.34,0,.5)
-    for f,g in((24,.22),(52,.18)): u=M.tt(.8); M.put(M.bp(q.normal(size=len(u)),500,2600)*np.sin(pi*u/.8)**1.6,f,g,0,.25)
-    def click(f,g=1.): M.put(M.knock(2700,.011),f,.95*g,.12,.22); M.put(M.knock(980,.028),f+.35,.55*g,.12,.25); M.put(M.crack(.006,3000,14000),f,.40*g,.12,.2); M.put(M.boom(92,46,.9,.16,.3),f+.4,.42*g,0,.25); M.put(M.bell(1180,1.6,.30),f,.10*g,.12,.5)
-    for f,g in ((SWAP['on'],.5),(SWAP['tap']-9,.6),(SWAP['tap'],.8)): M.put(M.knock(1450,.022),f,g*.6,-.25,.3); M.put(M.knock(520,.03),f,g*.4,-.25,.3); M.put(M.crack(.005,3500,12000),f,g*.35,-.25,.15); M.put(M.knock(3100,.009),f+.8,g*.30,-.2,.15)
-    click(SWAP['drop']+4,1.25)
-    for k in range(11): f=440+28.*k; (f<552 or 660<f<726) and M.put(M.knock(640+70*(k%3),.018),f,.16,.1,.5)
-    for k in range(5): M.put(M.knock(640+70*(k%3),.018),802+24.2*k,.20,.05,.5)
-    for f,g in((742,.16),(766,.12)): M.put(M.knock(150,.10),f,g,0,.45)
-    # the piece comes down beside him: two bounces and a spin
-    for f,g in((627.5,.75),(638,.40),(648,.24),(655,.13)): M.put(M.knock(2300,.03),f,g,.3,.55); M.put(M.bell(2650,.7,.4),f,g*.30,.3,.6)
-    for k in range(5): u=M.tt(.42); f=556+8*k; M.put(M.edge(M.bp(q.normal(size=len(u)),190,980)*(1+.95*np.sin(2*pi*np.cumsum(20+9*u)/M.SR))*np.sin(pi*u/.42),1500),f,.10+.05*k,.2,.4)
-    M.hush(SH-12,SH-2.5,.5); M.hush(884,899.6,.55)
-    for f,s,g in ((11,0,.30),(300,12,.20),(304,19,.14),(308,24,.10),(SH+4,12,.24),(700,19,.16),(760,24,.22),(800,31,.16)): M.put(M.fork(NT(s+12),8,3.),f,g,0,.6)
-    ph=2*pi*np.cumsum(47+0*M.t)/M.SR; hum=(np.sin(ph)+.5*np.sin(2*ph+.4)+.35*np.sin(3*ph))*.012; M.extra=np.stack([hum,np.roll(hum,90)],1)+M.drone(M.D1*.944,[(0,.9),(100,.45),(290,.40),(300,.55),(540,.6),(598,1.),(700,.55),(890,.8),(900,.8)],[(0,.6),(104,.22),(470,.14),(598,.6),(890,.4),(900,.55)])+M.nz(60,300)*.05
-    M.chord([NT(s) for s in (12,19,22)],74,180,.34); M.chord([NT(s) for s in (8,15,20)],176,298,.34); M.chord([NT(s) for s in (12,15,22,27)],300,540,.42,20,20); M.chord([NT(s) for s in (8,15,19,24)],618,728,.42,20,20); M.chord([NT(s) for s in (12,19,24,28,31)],726,896,.60,24,14)
+    """A yard at night: a real anvil for the tons, a ratchet for the teeth, an iron drum bowed for the strain. One tenor saxophone, low, alone. He plays when he has made the thing and nobody is there to see it, and once more at the end over a man who will never know."""
+    import real as R
+    q=np.random.default_rng(3); SR=M.SR; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); SX='Tenor Saxophone'
+    def slam(f,g=1.): P(R.hit('Anvil','Hit1_v3',-19,0,3.2,None,None,1.5),f,1.15*g,0,.45); P(R.hit('Brake Drum','Drum2_Hammer1_v2',-14,0,1.6),f,.85*g,.15,.4); P(R.hit('Bass Drum 1','_v7_rr1',-7,0,1.4),f,1.0*g,0,.4)
+    for i,f in enumerate((1,4.3,7.4)): P(R.hit('Anvil','Hit3_v3',-7-2*i,0,.16),f,.80,.2,.3); P(R.hit('Ratchet','Ratchet2_Fast',-10,0,.12),f,.5,.2,.3)
+    slam(11); slam(SH+.2,1.05); P(R.hit('Anvil','Hit2_v3',-3,0,.5),SH-2,.9,.2,.35); P(R.hit('Slapstick','',-9,0,.3),SH-2.2,.8,.2,.3) if R.glob.glob(R.ROOT+'/**/Slapstick/*.wav',recursive=True) else None
+    for b in(0,SH-5):
+        for k in range(13): f=b+17+k*3.1+4*q.random(); P(R.hit('Tambourine 1','Hit_v1',-5+10*q.random(),0,.10,1500),f,.20*(1-k/15),q.uniform(-.6,.6),.5)      # rust and small parts
+    strain=lambda f,s_,g,d=1.9:P(R.hit('Brake Drum','Drum1_Bowed',s_,0,d,60,1400,.7),f,g,0,.45); strain(18,-17,.62); strain(556,-19,.38,1.6); strain(SH+10,-15,.60)
+    for f,g in((24,.16),(52,.12)): u=M.tt(.8); P(M.bp(q.normal(size=len(u)),420,2200)*np.sin(pi*u/.8)**1.6,f,g,0,.15)      # he breathes
+    # one held
+    P(R.note(SX,'D2','vl2',d=2.4,att=.10,rel=1.1),88,.42,-.1,.7)
+    for f,s_,g in((120,-9,.22),(148,-10,.16)): P(R.hit('Anvil','Hit1_v1',s_,0,1.2),f,g,.2,.5)
+    # he brings the second one, seats it, and lets it fall home
+    for f,g in((SWAP['on'],.45),(SWAP['tap']-9,.50),(SWAP['tap'],.72)): P(R.hit('Anvil','Hit3_v2',0,0,.35),f,g,-.25,.3); P(R.hit('Brake Drum','Drum1_YarnM_v2',-4,0,.3,None,1600),f,g*.7,-.25,.3)
+    f=SWAP['drop']+4; P(R.hit('Anvil','Hit2_v3',-5,0,2.2),f,1.0,-.2,.4); P(R.hit('Brake Drum','Drum2_Hammer3_v2',-9,0,.9),f,.7,-.2,.35)
+    for f,n_,d,g in((312,'D3',.55,.50),(329,'F3',.50,.46),(344,'A3',1.9,.56),(402,'G3',.45,.42),(416,'F3',.40,.40),(428,'D3',1.7,.50)): P(R.note(SX,n_,'vl2',d=d+.3,att=.03,rel=.35),f,g,.05,.7)
+    # the next man: a spanner, that is all he knows about
+    turn=lambda f,g:P(R.hit('Ratchet','Ratchet1_Crank',-3,int(f)%2,.42),f,g,.15,.35)
+    for f in(440,468,496,524,662,688,712): turn(f,.34)
+    P(R.hit('Brake Drum','Drum2_Susp_v1',-7,0,.5),628,.0) ; 
+    for f,g in((627.5,.75),(638,.42),(648,.25),(655,.14)): P(R.hit('Anvil','Hit3_v2',4,0,.5),f,g,.3,.5)
+    M.hush(SH-12,SH-2.6,.6)
+    for f,s_,g in((742,-20,.26),(766,-21,.20)): strain(f,s_,g,1.4)
+    # wide: him, and what is over him
+    for k in range(5): turn(802+23*k,.30)
+    for f,n_,d,g in((676,'A2',1.3,.34),(742,'D3',.55,.44),(759,'F3',.50,.42),(774,'A3',1.5,.52),(822,'C4',.5,.46),(838,'A3',.45,.44),(852,'F3',1.1,.48)): P(R.note(SX,n_,'vl2',d=d+.3,att=.03,rel=.45),f,g,.05,.75)
+    M.hush(888,899.6,.6); ph=2*pi*np.cumsum(47+0*M.t)/SR; M.extra=M.nz(60,300)*.022
 NT=lambda s:34.65*2**(s/12)
 ROOM=(2.4,.55)
 

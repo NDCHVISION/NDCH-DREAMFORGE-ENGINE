@@ -216,9 +216,9 @@ def score(M):
     q=np.random.default_rng(4); SR=M.SR; half=T/2; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); G_=PULL+SH
     src=[R.hit('Didgeridoo',p,-9,0,None) for p in('Sus2','Sus3','Sus8')]
     for k in range(24):
-        f=k*half; s=shot(SHOTS,f%900)[0]; near=dict(front=.9,side=1.1,swap=.20,over=.35,near=1.1,grab=1.35,teach=.42,hand=.26,side2=.75,close=.38,give=1.0)[s]; x=src[k%3]; L=int(1.15*SR); a=int((.6+.31*(k%4))*SR)%max(1,len(x)-L-1); y=x[a:a+L]; u=np.linspace(0,1,len(y)); e=np.where(u<.5,(u/.5)**2.6,((1-u)/.5)**1.7)
+        f=k*half; s=shot(SHOTS,f%900)[0]; near=dict(front=.8,side=1.05,swap=.10,over=.22,near=.95,grab=1.4,teach=.20,hand=.09,side2=.50,close=.16,give=1.15)[s]; x=src[k%3]; L=int(1.15*SR); a=int((.6+.31*(k%4))*SR)%max(1,len(x)-L-1); y=x[a:a+L]; u=np.linspace(0,1,len(y)); e=np.where(u<.5,(u/.5)**2.6,((1-u)/.5)**1.7)
         P(M.bp(y,None,260+900*near)*e,f-.5*1.15*30+1,1.25*near,.0,.3); P(M.bp(y,900,4200)*e**2.2,f-.5*1.15*30+1,.9*near,(.5,-.5)[k%2],.35)
-        c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.30,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.22,(-.35,.35)[k%2],.35)
+        c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.05+.26*near,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.04+.18*near,(-.35,.35)[k%2],.35)
     boot=lambda f,g,s_=-9,pan=.1:(P(R.hit('Cajon','hit1_mp',s_,int(f)%2,.28,None,900),f,g,pan,.3),P(R.hit('Cabasa','Hit',-5,0,.06,1200,6000),f,g*.16,pan,.25))
     for f,g in((170,.42),(184,.46),(194,.36),(206,.5),(242,.38),(255,.42),(271,.6),(284,.55),(245+SH,.34),(258+SH,.38),(G_+8,.75),(G_+14,.7)): boot(f,g)
     for i,f in enumerate((734,749,765,781,790,840)): boot(f,.16+.045*i,-7,-.5+.09*i)      # someone else is coming up

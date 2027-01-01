@@ -188,22 +188,30 @@ def pose(K,f):
 def rotx(a): return np.array([[1,0,0],[0,cos(a),-sin(a)],[0,sin(a),cos(a)]])
 def ERpts(p,f): return ERC(p[:,0],p[:,1],f)/14.
 def score(M):
-    q=np.random.default_rng(12); n=M.nz
-    for f_,g_ in ((221,.40),(301,.30),(560,.34),(628,.28)): M.put(M.knock(2300,.010),f_,g_,-.05,.25); M.put(M.knock(760,.022),f_+.4,g_*.6,-.05,.3)   # the spring clip
-    rub=np.zeros((M.NS,2)); src=M.nz(900,7800); lo=M.nz(140,700)
-    fr=M.F_; g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/P))**.8)*dv*(1+.35*np.sin(g*.37)*np.sin(g*.11+1))*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.35,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.16,.16,.8,1.]),0))); M.extra=(src*(.20*v**1.6)[:,None]+lo*(.30*v)[:,None])*lvl[:,None]
-    k=0
-    while k*P/2+P/4<_PH[-1]:
-        f=float(np.interp(k*P/2+P/4,_PH,_G)); M.put(M.knock(88+10*(k%2),.030),f,.30*(1.3 if f>112 else 1),(-.2,.2)[k%2],.15); k+=1
-    for f,a in ((186,.5),(196,.95),(205,.6)): M.put(M.crack(.018,1200,9000),f,a*.55,0,.25); M.put(M.knock(230,.03),f,a*.5,0,.2)
-    u=M.tt(.55); tear=M.edge(M.bp(q.normal(size=len(u)),1500,12000)*(q.random(len(u))>.55)*np.interp(u,[0,.05,.4,.55],[0,1,.7,0]),200); M.put(tear,218,.75,.2,.25)
-    M.put(M.boom(110,42,1.6,.32,.7),222,.95,0,.3); M.put(M.knock(140,.09),222,.7,0,.35); M.hush(216,221.5,.6)
-    for f,d,g_ in ((232,1.0,.30),(276,1.7,.18),(588,1.1,.26),(826,.7,.22)): u=M.tt(d); M.put(M.edge(M.bp(q.normal(size=len(u)),2200,9500)*np.sin(pi*u/d)**1.3,900),f,g_,.3 if f<500 else -.4,.35)
-    M.put(M.knock(1500,.012),556,.20,-.3,.4); M.put(M.crack(.012,2500,10000),556,.16,-.3,.3)
-    for f in (300,640): M.put(M.fork(NT(12 if f==300 else 7),9,3.4),f,.40,0,.65)
-    for f,s,g_ in ((352,19,.22),(366,24,.20),(382,27,.16),(640,19,.2),(660,24,.2),(684,31,.18),(712,36,.14)): M.put(M.pluck(NT(s),1.8,.80),f,g_,(-.3,.3)[int(s)%2],.6)
-    M.extra=M.extra+M.drone(M.D1*1.122,[(0,.42),(200,.62),(222,.10),(300,.22),(486,.30),(640,.55),(840,.55),(900,.42)],[(0,.40),(214,.55),(230,.05),(360,.20),(640,.45),(900,.35)])+n(200,900)*.010
-    M.whoosh(866,1.5,160,1100,.22,0,.5)
-    M.chord([NT(s) for s in (12,19,27)],300,500,.34); M.chord([NT(s) for s in (8,15,24,27)],480,660,.36); M.chord([NT(s) for s in (12,19,24,28,31)],636,880,.74,30,60)
+    """Her name is four notes on one worn upright piano: Ruth, O, ka, for. Every time the eraser goes over it a note is gone, and only the key is left, moving with no string under it. The sheet underneath has all four. Nothing else is music here. No pad, no drone, no chime."""
+    import real as R
+    q=np.random.default_rng(12); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); PI='Upright Piano, Knight'; HP_='Harpsichord, Italian'; fr=M.F_
+    NM=['A3','C4','E4','D4']
+    key=lambda n_,f,g:P(R.note(PI,n_,'_rel_',d=.35,rel=.12),f,g,.12,.15)
+    def say(f0,gaps,have,g,oct_=0,vl='vl1',w=.4,d=3.2,keyg=.8):
+        f=f0
+        for i,n_ in enumerate(NM):
+            if i in have: P(R.note(PI,R.midi(n_)+12*oct_,vl+'_',d=d,rel=.9),f,g*(1,.72,.86,.94)[i],-.10+.07*i,w)
+            key(n_,f,keyg*(1 if i not in have else .25)); f+=gaps[i]
+    say(3,(12,7,7,0),(0,1,2,3),.95,d=1.6); say(48,(12,7,8,0),(0,2,3),.80,d=1.5); say(95,(13,8,8,0),(0,3),.66,d=1.6); say(140,(13,8,8,0),(3,),.55,d=1.9); say(184,(11,8,7,0),(),0,keyg=1.15)
+    # rubber on paper, drawn by the hand itself
+    src=M.nz(700,5200); lo=M.nz(140,640); g=np.where(fr<214,fr,np.where(fr>=640,fr-900,-1e6)); H_=np.interp(g,_G,_PH); dv=np.clip(np.interp(g,_G,np.gradient(_PH,_G)),0,1.6); v=(np.abs(np.cos(2*pi*H_/8.4))**.8)*dv*(g>-1e5); lvl=np.where(fr<112,1.,np.where(fr<214,1.3,np.where(fr>=640,np.interp(fr,[640,834,880,900],[.07,.07,.7,1.]),0))); M.extra=(src*(.15*v**1.6)[:,None]+lo*(.24*v)[:,None])*lvl[:,None]
+    # the sheet gives
+    for f,a in ((186,.4),(196,.8),(205,.5)): P(M.crack(.018,900,6500),f,a*.4,0,.2)
+    u=M.tt(.55); P(M.edge(M.bp(q.normal(size=len(u)),1100,8500)*(q.random(len(u))>.55)*np.interp(u,[0,.05,.4,.55],[0,1,.7,0]),200),218,.85,.2,.2); M.hush(215,217.5,.8)
+    for f,n_,g_ in((218,'F#1',1.3),(301,'E1',.9),(567,'G#1',1.1),(631,'F#1',.9)): P(R.note(HP_,n_,'-rel_',d=.30),f,g_,-.05,.25); P(R.note(HP_,R.midi(n_)+12,'-rel_',d=.2),f+1.1,g_*.6,-.05,.25)      # a spring, a jaw
+    for f,d,g_ in((232,1.0,.22),(276,1.6,.13),(588,1.1,.20),(826,.7,.15)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),1500,6800)*np.sin(pi*u/d)**1.3*(.6+.4*np.sin(2*pi*9*u)),900),f,g_,.3 if f<500 else -.4,.25)
+    # underneath: the whole name, slowly, the way a finger reads it. Quieter than it was written, and all there
+    say(366,(33,26,28,0),(0,1,2,3),.62,0,'vl1',.6,4.2,.35)
+    P(R.note(PI,'A1','vl1_',d=5.,rel=2.),366,.42,-.2,.6); P(R.note(PI,'F1','vl1_',d=5.,rel=2.),453,.40,-.2,.6)
+    # somebody kept it
+    say(660,(27,20,22,0),(0,1,2,3),.95,0,'vl2',.6,4.5,.2)
+    for f,n_,g_ in((660,'D2',.62),(660,'A2',.40),(707,'F2',.50),(729,'A#1',.60),(729,'F2',.40),(786,'C2',.50),(786,'E3',.34)): P(R.note(PI,n_,'vl1_',d=5.,rel=2.),f,g_,-.2,.6)
+    for f,n_,g_ in((786,'A4',.40),(806,'G4',.34),(820,'E4',.40)): P(R.note(PI,n_,'vl1_',d=3.,rel=1.2),f,g_,.15,.6)
 NT=lambda s:41.2*2**(s/12)
 ROOM=(1.6,.38)
