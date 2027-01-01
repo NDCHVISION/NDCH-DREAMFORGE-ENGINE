@@ -1,11 +1,51 @@
 {
-  "id": "forged-vo-2",
+  "id": "forged-vo-3",
   "jobs": [
     {
-      "name": "v_s_12",
+      "name": "v_s_v4_a",
       "engine": "tts-chatterbox",
       "ref": "free-gen/ref/maybe_narrator_9s.wav",
-      "prompt": "Job gone. Calls stopped. Lights off.",
+      "prompt": "Lights off. Hot the whole time.",
+      "takes": 4,
+      "exaggeration": 0.35,
+      "temperature": 0.65,
+      "cfg": 0.4
+    },
+    {
+      "name": "v_s_v4_b",
+      "engine": "tts-chatterbox",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "prompt": "Lights off. It was hot the whole time.",
+      "takes": 4,
+      "exaggeration": 0.35,
+      "temperature": 0.65,
+      "cfg": 0.4
+    },
+    {
+      "name": "v_s_v4_c",
+      "engine": "tts-chatterbox",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "prompt": "Losing it all didn't make you strong.",
+      "takes": 4,
+      "exaggeration": 0.35,
+      "temperature": 0.65,
+      "cfg": 0.4
+    },
+    {
+      "name": "v_s_v4_d",
+      "engine": "tts-chatterbox",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "prompt": "It showed you. You already were.",
+      "takes": 4,
+      "exaggeration": 0.35,
+      "temperature": 0.65,
+      "cfg": 0.4
+    },
+    {
+      "name": "v_s_v4_e",
+      "engine": "tts-chatterbox",
+      "ref": "free-gen/ref/maybe_narrator_9s.wav",
+      "prompt": "You already were.",
       "takes": 4,
       "exaggeration": 0.35,
       "temperature": 0.65,
