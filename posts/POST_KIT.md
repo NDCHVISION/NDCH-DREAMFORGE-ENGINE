@@ -10,7 +10,6 @@ Every post also goes on X (@ndch_vision). These have dates on other platforms bu
 - [ ] 028 · RUN (scheduled): needs X copy and a date
 - [ ] 029 · PRESENCE (scheduled): needs X copy and a date
 - [ ] 030 · RECEPTION (scheduled): needs X copy and a date
-- [ ] 031 · SAME IRON (scheduled): needs X copy and a date
 - [ ] 032 · FREE FALL (scheduled): needs X copy and a date
 - [ ] 033 · HEARTWOOD (scheduled): needs X copy and a date
 - [ ] FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS (draft): needs X copy and a date
@@ -47,9 +46,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Thu, Dec 3, 11:00 AM CT | YouTube | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 1:00 PM CT | Instagram | 030 · RECEPTION | scheduled |
 | Thu, Dec 3, 5:30 PM CT | TikTok | 030 · RECEPTION | scheduled |
-| Fri, Dec 4, 3:30 PM CT | TikTok | 031 · SAME IRON | scheduled |
-| Sat, Dec 5, 11:00 AM CT | YouTube | 031 · SAME IRON | scheduled |
-| Sat, Dec 5, 1:00 PM CT | Instagram | 031 · SAME IRON | scheduled |
 | Mon, Dec 7, 7:00 AM CT | YouTube | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | Instagram | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
 | Mon, Dec 7, 7:00 AM CT | TikTok | FREQ 003 · I TRUST MY JUDGMENT AND MY INSTINCTS | draft |
@@ -89,7 +85,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sun, Dec 20, 11:00 AM CT | Instagram | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | TikTok | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
 | Sun, Dec 20, 11:00 AM CT | Facebook | ARTIFACT 008 · THE RECALL S1 MOTION | draft |
-| Tue, Dec 22, 8:00 AM CT | LinkedIn | 031 · SAME IRON | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Facebook | 030 · RECEPTION | scheduled |
 | Thu, Dec 24, 11:00 AM CT | Instagram | ARTIFACT 013 · ASCENT SECOND VERSION | draft |
 | Sun, Dec 27, 7:00 AM CT | Instagram | ARTIFACT 009 · THE RECALL S2 | scheduled |
@@ -101,7 +96,6 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Mon, Dec 28, 3:00 PM CT | X | 034 · ANECHOIC | scheduled |
 | Mon, Dec 28, 3:30 PM CT | TikTok | 034 · ANECHOIC | scheduled |
 | Wed, Dec 30, 7:00 AM CT | YouTube | REALMS 002 · SOVEREIGN | scheduled |
-| Thu, Dec 31, 11:00 AM CT | Facebook | 031 · SAME IRON | scheduled |
 | Thu, Dec 31, 11:00 AM CT | YouTube | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 1:00 PM CT | Instagram | 035 · BACKWASH | scheduled |
 | Thu, Dec 31, 3:00 PM CT | X | 035 · BACKWASH | scheduled |
@@ -111,6 +105,10 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Fri, Jan 1, 7:15 AM CT | TikTok | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 7:15 AM CT | Facebook | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
 | Fri, Jan 1, 7:15 AM CT | X | FREQ 006 · I WAKE UP WITH PURPOSE AND FINISH WITH PRIDE | draft |
+| Fri, Jan 1, 9:00 AM CT | YouTube | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | Instagram | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | TikTok | 031 · SAME IRON | draft |
+| Fri, Jan 1, 9:00 AM CT | Facebook | 031 · SAME IRON | draft |
 | Fri, Jan 1, 11:00 AM CT | YouTube | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | Instagram | ARTIFACT 014 · STRUCK | scheduled |
 | Fri, Jan 1, 11:00 AM CT | TikTok | ARTIFACT 014 · STRUCK | scheduled |
@@ -120,6 +118,7 @@ Every date in the JSON `schedule` fields of posts not yet marked `posted`, all s
 | Sat, Jan 2, 11:00 AM CT | TikTok | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | Facebook | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
 | Sat, Jan 2, 11:00 AM CT | X | ARTIFACT 016 · PULLED BACK MOTION | scheduled |
+| Sat, Jan 2, 3:00 PM CT | X | 031 · SAME IRON | draft |
 | Sun, Jan 3, 11:00 AM CT | YouTube | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | Instagram | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
 | Sun, Jan 3, 11:00 AM CT | TikTok | ARTIFACT 010 · THE RECALL S2 MOTION | draft |
@@ -326,7 +325,7 @@ Page cover: --ar 21:8 (1640×624), subject kept central because mobile crops the
 | 028 | [RUN](#028--run) | scheduled | Fri, Nov 13, 11:00 AM CT | Terracotta Army |
 | 029 | [PRESENCE](#029--presence) | scheduled | Tue, Nov 17, 11:00 AM CT | Great Sphinx of Giza |
 | 030 | [RECEPTION](#030--reception) | scheduled | Thu, Dec 3, 11:00 AM CT | Forbidden City |
-| 031 | [SAME IRON](#031--same-iron) | scheduled | Sat, Dec 5, 11:00 AM CT | The Iron Bridge |
+| 031 | [SAME IRON](#031--same-iron) | draft | Fri, Jan 1, 9:00 AM CT | The Iron Bridge |
 | 032 | [FREE FALL](#032--free-fall) | scheduled | Tue, Dec 8, 11:00 AM CT | Angel Falls |
 | 033 | [HEARTWOOD](#033--heartwood) | scheduled | Thu, Dec 10, 11:00 AM CT | General Sherman Tree |
 | 034 | [ANECHOIC](#034--anechoic) | scheduled | Mon, Dec 28, 11:00 AM CT | Meteora |
@@ -1802,11 +1801,11 @@ A young Black boy in a white shirt knocks on a closed beige door in a bright, qu
 
 ## 031 · SAME IRON
 
-Status: scheduled · Engine: NDCH_037_SAME_IRON · YouTube: Sat, Dec 5, 11:00 AM CT · LinkedIn: Tue, Dec 22, 8:00 AM CT · Instagram: Sat, Dec 5, 1:00 PM CT · TikTok: Fri, Dec 4, 3:30 PM CT · Facebook: Thu, Dec 31, 11:00 AM CT
+Status: draft · Engine: NDCH_037_SAME_IRON · YouTube: Fri, Jan 1, 9:00 AM CT · Instagram: Fri, Jan 1, 9:00 AM CT · TikTok: Fri, Jan 1, 9:00 AM CT · Facebook: Fri, Jan 1, 9:00 AM CT · X: Sat, Jan 2, 3:00 PM CT
 
-Note: UPDATE Dec 29, 2026: re-cut 031 II, file v6, is ready (34.9 s, scripts in reels/express/recuts/031_SAME_IRON, Gemini 8.5), waiting for the owner. The owner deleted the old cut from every platform (too many AI glitches; confirmed by the owner Dec 29). Facebook: the OLD file was taken off Thu Dec 31, 11:00 AM CT and moved to Drafts in Meta Business Suite on Dec 29, 2026, 10:11 PM CT, then that draft was permanently deleted the same night on the owner's yes. Don't repost the old cut anywhere. The Dec 31 time below is the slot, open for v4 once the owner approves it. Older record: Scheduled Dec 4 from the end-card cut (NDCH_037_SAME_IRON_FINAL_endcard.mp4, 50.4 s) with the TikTok grid-safe cover: YouTube https://youtube.com/shorts/4N5sI5R8450 (Sat Dec 5, 11:00 AM CT, location Ironbridge, Telford); Instagram via Business Suite (Sat Dec 5, 1:00 PM CT); LinkedIn NDCH page (Tue Dec 22, 8:00 AM CT, video title '031 | SAME IRON'); Facebook page (Thu Dec 31, 11:00 AM CT, location Iron Bridge Telford). TikTok posted by the owner Dec 4. Still to do by hand: the Instagram location (The Iron Bridge) in the app once live, and every platform's first comment within a minute of going live. The end-card cut is not yet on the express-NDCH_037_SAME_IRON release.
+Note: 031 II, PLANNED, NOTHING UPLOADED YET (Dec 31, 2026, 9:15 PM CT). Owner asked Dec 31 to repost as soon as possible, maybe Jan 1 in the morning. Proposed: Fri Jan 1, 9:00 AM CT on YouTube, Instagram, TikTok and Facebook, between FREQ 006 (7:00, not queued on Meta, TikTok or YouTube when checked Dec 31) and STRUCK (11:00, queued). X on Sat Jan 2, 3:00 PM CT, because X takes at most two posts a day four hours apart. This is above the one-upload-a-day rule, at the owner's request. Upload file: 031_II_SAME_IRON_ndch_reel_v6.mp4 (34.85 s, 59 MB, SHA-256 bb55ca6885539c5f52055b976889b841badd0dae35f46d554a6306f3d18f6435, release gate PASS, flash check PASS at 1.5 a second, Gemini 8.5 on the build before the last trim). Covers: _R in the corner for YouTube and Facebook; 031_SAME_IRON_tiktok_R_grid.png (lower R) for Instagram and TikTok. Wording: Astra 6.3, Dec 31, 2026: Instagram 9.3, YouTube 9.4, TikTok 9.2, X 9.4, first comment 9.5. Facebook uses the Instagram lines. AI label on everywhere it exists. LinkedIn: no slot set; the text below is the old cut's and is not scored. Older record: the first cut went out Dec 4 and 5, 2026; the owner deleted it from every platform (too many AI glitches, confirmed Dec 29) and its Facebook booking for Dec 31 was removed. Never repost it.
 
-Covers: `assets/covers/031_SAME_IRON_vertical.png`
+Covers: `assets/covers/re-release/031_SAME_IRON_tiktok_R.png`
 
 Location tag: `The Iron Bridge` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -1819,21 +1818,21 @@ Why: The first great bridge cast from iron, in the valley that learned to pour i
 **Title**
 
 ```text
-031 | SAME IRON 🗝️ #philosophy #motivation
+031 II | SAME IRON 🗝️ #philosophy #motivation
 ```
 
 **Description**
 
 ```text
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. Iron has no loyalty. Neither does a voice.
+The shackle and the key come from the same iron.
 
-The metal was never guilty. The hand that chose the mold was.
+The voice that broke a child can be the voice that protects one.
 
 You are not the metal. You are the hand.
 
-SAME IRON · 031 · NDCH Dreamforge
+SAME IRON · 031 II · NDCH Dreamforge
 
 #NDCH #NVSSeries #Stoicism #Responsibility #Parenting #Leadership
 ```
@@ -1841,7 +1840,7 @@ SAME IRON · 031 · NDCH Dreamforge
 **Pinned comment**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Instagram
@@ -1849,17 +1848,15 @@ What did someone use against you that you now use to build?
 **Caption**
 
 ```text
-031 | SAME IRON
+031 II | SAME IRON
 
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. The metal was never guilty. The hand that chose the mold was.
+The shackle and the key come from the same iron. The hand decides what it becomes.
 
 You are not the metal. You are the hand.
 
-Send this to the one who swore they'd never talk to their kids the way they were talked to.
-
-SAME IRON · 031 · NDCH Dreamforge
+Send this to someone who swore they'd never speak to their kids the way they were spoken to.
 
 #NDCH #Stoicism #Responsibility #Parenting #Leadership
 ```
@@ -1867,7 +1864,7 @@ SAME IRON · 031 · NDCH Dreamforge
 **First comment (pin it)**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### TikTok
@@ -1875,7 +1872,7 @@ What did someone use against you that you now use to build?
 **Caption**
 
 ```text
-031| SAME IRON
+031 II| SAME IRON
 
 You are not the metal. You are the hand.
 
@@ -1885,7 +1882,7 @@ You are not the metal. You are the hand.
 **First comment (pin it)**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Facebook
@@ -1893,17 +1890,19 @@ What did someone use against you that you now use to build?
 **Title**
 
 ```text
-SAME IRON · NDCH 031
+SAME IRON · NDCH 031 II
 ```
 
 **Description**
 
 ```text
-You know exactly how to hurt them. You learned it from someone who did.
+You know exactly how to hurt them. Someone taught you by hurting you.
 
-The chain and the key come from the same iron. The metal was never guilty; the hand that chose the mold was.
+The shackle and the key come from the same iron. The hand decides what it becomes.
 
 You are not the metal. You are the hand.
+
+Send this to someone who swore they'd never speak to their kids the way they were spoken to.
 
 #NDCH #Responsibility #Parenting
 ```
@@ -1911,7 +1910,7 @@ You are not the metal. You are the hand.
 **First comment**
 
 ```text
-What did someone use against you that you now use to build?
+What were you told as a kid that you'll never repeat?
 ```
 
 ### LinkedIn
@@ -1932,6 +1931,26 @@ You are not the metal. You are the hand.
 The authority that can flatten a team can also carry it. The power is the same; what you cast with it is the choice.
 
 #NDCH #Leadership #Responsibility
+```
+
+### X
+
+**Post text**
+
+```text
+You know exactly where to hurt them. Someone showed you where it hurts.
+
+The shackle and the key come from the same iron.
+
+You are not the metal. You are the hand.
+
+#NDCH #Responsibility
+```
+
+**First reply**
+
+```text
+What were you told as a kid that you'll never repeat?
 ```
 
 ### Symbol (Instagram grid)
@@ -1965,7 +1984,7 @@ A scarred brown hand grips blacksmith tongs and lifts a glowing iron blank off a
 ### Alt text
 
 ```text
-Molten iron pours into a sand mold with two channels, a shackle and a key, and fills both from the same stream. A woman blacksmith with deep brown skin watches, lit by the glow. The castings cool into an identical shackle and key while her hand rests on the mold. She holds a lump of raw iron in her open palm and lifts her eyes to the camera, then the furnace glows bright again. It ends on the title SAME IRON.
+Iron is smelted in a dark forge and one pour fills a mold with two shapes, a shackle and a key. A woman blacksmith with deep brown skin works at the glowing crucible. In an open palm the shackle melts and becomes a key. It ends on the title SAME IRON.
 ```
 
 ## 032 · FREE FALL
