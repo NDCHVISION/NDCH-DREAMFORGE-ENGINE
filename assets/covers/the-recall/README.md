@@ -41,3 +41,10 @@ Metaphor: "Who caught you when you fell?" Anansi falls from a snapped gold threa
 Grades: V1 8.9 (sons' legs ambiguous), V2 rejected (seven sons, a knob on Anansi's head, star webs added), V3 came out 4:5, V4 9.2 (two sons alike, crimson son missing), V5 9.4 (two abdomens still alike), V6 9.6 (locked; legs counted at full size: eight on Anansi and on every son, the blade son's front pair are his blades).
 Raw: `RECALL_S3_cover_chatgpt_v6_raw.png` (940x1673). Final: `assets/covers/RECALL_S3_cover_vertical.jpg` (1080x1920, Lanczos upscale, official emblem composited at 132 px, centred at y 1645).
 Lesson: ask every fix "from V(n), only this change", and name the count ("exactly six sons, three per side"): a loose ask regenerates the scene and adds things back.
+
+## Season 7
+
+Made in a new chat, "Create Season 7 Cover", https://chatgpt.com/c/6b370fa4-02c8-83ea-bea6-6d68900d96e8 (the owner's main account; the fixed cover chat above belongs to the other account and did not open).
+Metaphor: "Who is still waiting on a promise you made?" Anansi strides over black water as if he got away; under the waterline a huge crocodile's eye looks up at him. References attached: the S2 and S3 covers and the S7 Anansi with his crocodiles.
+Grades (Astra 6.3, Dec 31, 2026): V1 8.6 (nine legs), V2 9.1 (spider too small), V3 9.3 (pupil stared ahead), V4 9.5, "Lock it". Eight legs, eight eyes, counted at full size.
+Raw: `RECALL_S7_cover_chatgpt_v4_raw.png` (941x1671). Final: `assets/covers/RECALL_S7_cover_vertical.jpg`, built by `compose_s7.py`: the question runs to two lines, so the title block is lifted 62 px to keep the emblem clear of the lower rule.

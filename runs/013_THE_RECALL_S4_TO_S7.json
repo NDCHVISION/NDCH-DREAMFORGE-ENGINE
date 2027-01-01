@@ -65,6 +65,11 @@
    "fact": "S7 v14 against v15, Gemini, both orders: tie (v15 7.0, v14 6.9 on average). S7 v16 fixes the two faults named in both orders: bent, natural oath and one jaw wipe. 72.6 s, 11.9 Mbps, -14.4 LUFS, sha256 638562d3ce66. Not scored.",
    "proof": "reviews/order-test/log.json; reviews/THE_RECALL_S7/rounds.md; release gate, loop and flash check PASS",
    "date": "2026-12-31"
+  },
+  {
+   "fact": "Owner approved S7 v16 as the final cut for 031, knowing it is under 9. Cover done (Astra 9.5).",
+   "proof": "owner in chat, Dec 31 2026; assets/covers/RECALL_S7_cover_vertical.jpg",
+   "date": "2026-12-31"
   }
  ],
  "rejected": [
@@ -94,8 +99,8 @@
   }
  ],
  "next": [
-  "Owner: approve S7 v16 for 031, or not",
-  "031: YouTube cover with the NDCH logo (cover chat in assets/covers/the-recall/README.md), then upload the reel (109 MB, too big for the browser upload tool)",
+  "031: owner adds the video on YouTube (upload window) and X (sign in first); then fill in the copy and schedule for Sun Mar 14, 2027, 11:00 AM CT",
+  "031: Instagram, Facebook and TikTok on Feb 13, 2027 (reminder set); first comments Mar 14, 11:01 AM CT (reminder set)",
   "030 carousel: Instagram and Facebook on Feb 6, TikTok on Feb 25, first comments Mar 7 (reminders set)",
   "S4 slide IX cloak fix (ChatGPT re-make)",
   "Gemini review of S4 to S6, after giving them their own camera moves"
