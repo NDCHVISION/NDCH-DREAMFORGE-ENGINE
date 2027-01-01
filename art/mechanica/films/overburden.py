@@ -322,7 +322,7 @@ def score(M):
     for k in range(90): f=SPLIT+4+90*q.random()**1.4; M.put(M.knock(900+2600*q.random(),.006),f,.05*q.random(),q.uniform(-.8,.8),.4)
     u=M.tt(.2); M.put(M.bp(q.normal(size=len(u)),700,3600)*np.exp(-u/.05),10,.3,.1,.25); M.put(M.knock(420,.05),140,.18,0,.4)
     groan(80,1.9,60,340,.5,6); M.put(M.knock(130,.06),110,.28,.3,.4); M.put(M.knock(122,.06),126,.30,.3,.4); M.whoosh(238,.5,200,1700,.22,-.3,.6); M.put(M.knock(210,.05),247,.7,-.2,.35); M.put(M.crack(.03,300,2600),247,.25,-.2,.3); groan(250,1.0,60,260,.28,4)
-    for k in range(260): f_=222+72*q.random()**.8; M.put(M.knock(1600+3600*q.random(),.005),f_,.10*q.random()*(1. if f_>266 else .5),q.uniform(-.3,.3),.35)
+    for k in range(260): f_=222+72*q.random()**.8; M.put(M.crack(.0035+.004*q.random(),700+900*q.random(),3800+2500*q.random()),f_,.075*q.random()*(1. if f_>266 else .5),q.uniform(-.3,.3),.35)
     M.hush(296,306,.6); M.put(M.crack(.03,300,2200),308,.16,-.2,.3); M.put(M.knock(190,.06),752,.20,-.1,.3); groan(426,1.2,50,260,.5,5)
     for k in range(120): f=426+60*q.random()**1.3; M.put(M.knock(1200+3200*q.random(),.005),f,.055*q.random(),q.uniform(-.8,.8),.45)
     for i,h in enumerate(HITS): M.put(M.knock(205-9*i,.085),h,1.05,-.35,.4); M.put(M.knock(430,.03),h,.35,-.35,.35); M.put(M.boom(105,40,1.5,.28,.6),h+1,.75,0,.35); M.whoosh(h-1,.42,300,2600,.22,-.4,.85); groan(h+3,.55,80,420,.35,11)
