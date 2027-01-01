@@ -1,42 +1,26 @@
 {
-  "id": "tolliver-clips",
-  "note": "Tolliver sample ad: four approved motion prompts, free lane, run 2.",
+  "id": "tolliver-clips-2",
+  "note": "Tolliver: glance toward the back seat, turned the right way.",
   "jobs": [
     {
-      "name": "t2_duck",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/2_duck.jpg",
-      "seconds": 5.0,
-      "prompt": "The duck stands still on the hood and stares straight into the car, then tilts its head very slightly. Slow dolly push-in toward the duck. The dusk light stays steady. Ends on the duck still staring. Its beak stays closed, its feet stay planted, its wings stay folded. The two people in the front seats stay still, seen from behind. No new animals, no new people, no text.",
-      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, open beak, flapping wings, walking, flying, head turning people"
-    },
-    {
-      "name": "t1_denise",
+      "name": "t3b_glance_s11",
       "engine": "video-wan",
       "takes": 2,
       "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/1_denise.jpg",
       "seconds": 5.0,
-      "prompt": "She stares straight ahead and does not react, breathing slowly. Slow dolly push-in toward her face, already moving on the first frame. The dusk light dims very slightly. Ends close on her deadpan expression. Her mouth stays closed. Hands stay out of frame. No new people, no text.",
-      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality"
+      "prompt": "She slowly turns her head toward the right side of the frame, toward the middle of the car, and looks back over that shoulder between the front seats at something on the back seat. Her eyes lead the turn, and she holds there. About 30 degrees, three-quarter view, never full profile. Locked camera. The dusk light stays steady. Her mouth stays closed, her expression does not change. Hands stay out of frame. No new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom, looking out the side window, turning toward the left side of the frame, hands",
+      "seed": 11
     },
     {
-      "name": "t3_glance",
+      "name": "t3b_glance_s77",
       "engine": "video-wan",
       "takes": 2,
       "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/1_denise.jpg",
       "seconds": 5.0,
-      "prompt": "She slowly turns her head about 30 degrees toward the back seat, her eyes leading the turn, and holds there. Locked camera. The dusk light stays steady. Ends in three-quarter view, never full profile. Her mouth stays closed, her expression does not change. Hands stay out of frame. No new people, no text.",
-      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom"
-    },
-    {
-      "name": "t4_mirror",
-      "engine": "video-wan",
-      "takes": 2,
-      "image": "spec-ads/SPEC_TOLLIVER_SHAFTS/stills/4_mirror.jpg",
-      "seconds": 5.0,
-      "prompt": "One slow, natural blink. The eyes keep looking back through the mirror before and after it. Static camera. The rest of the face is completely still, no head movement. The dusk light stays steady. No new people, no text.",
-      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom, driving, moving road"
+      "prompt": "She slowly turns her head toward the right side of the frame, toward the middle of the car, and looks back over that shoulder between the front seats at something on the back seat. Her eyes lead the turn, and she holds there. About 30 degrees, three-quarter view, never full profile. Locked camera. The dusk light stays steady. Her mouth stays closed, her expression does not change. Hands stay out of frame. No new people, no text.",
+      "negative": "talking, speaking, open mouth, lip movement, smiling, teeth, warping, morphing, distorted face, extra limbs, extra people, text, watermark, flicker, blurry, low quality, camera movement, zoom, looking out the side window, turning toward the left side of the frame, hands",
+      "seed": 77
     }
   ]
 }
