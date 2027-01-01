@@ -1,0 +1,83 @@
+import cv2,numpy as np,subprocess,soundfile as sf
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+from scipy.signal import butter,sosfilt
+W,H,F=1080,1920,30; T=11.5; N=int(T*F)
+L=lambda n:cv2.cvtColor(cv2.imread(f'st/{n}.png'),cv2.COLOR_BGR2RGB).astype(np.float32)/255
+kit,hot,day,_,org,blu,_=[L(f'r{i}') for i in range(7)]; off=L('off2'); frg=L('frg2')
+M=np.float32([[1.0053,.002,-5.705],[-.0038,1.0016,.118]]); h,w=org.shape[:2]
+org=cv2.warpAffine(org,M,(w,h),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+org=cv2.warpAffine(L('r4'),M,(w,h),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE) if 0 else org
+yy,xx=np.mgrid[0:h,0:w].astype(np.float32); xx/=w;yy/=h
+def cam(im,z,cx,cy):
+    s=W/w*z; A=np.float32([[s,0,W/2-cx*w*s],[0,s*(H/h)/(W/w),H/2-cy*h*s*(H/h)/(W/w)]])
+    return np.clip(cv2.warpAffine(im,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,1)
+def clampc(z,c): m=.5/z; return min(max(c,m),1-m)
+def shot(im,z,cx=.5,cy=.5): return cam(im,z,clampc(z,cx),clampc(z,cy))
+offd=off*np.float32([.13,.17,.24])
+ph=np.exp(-(((xx-.47)/.30)**2+((yy-.42)/.24)**2))[...,None]
+k1=kit*(1-.62*ph); lum=kit.mean(2,keepdims=True); k2=lum*np.float32([.16,.24,.40])*(1-.3*ph)
+win=np.exp(-(((xx-.95)/.2)**2+((yy-.18)/.25)**2))[...,None]; k2=k2+kit*win*.7
+C=[(0,.5,'THIS STEEL',''),(.5,1.1,'LOOKS COLD.',''),(1.12,1.76,'LIGHTS OFF.',''),(1.78,2.28,'IT WAS HOT',''),(2.28,2.92,'THE WHOLE TIME.',''),(3.0,4.05,'JOB GONE.',''),(4.12,4.94,'CALLS STOPPED.',''),(4.98,5.7,'LIGHTS OFF.',''),(5.85,6.7,'LOSING IT ALL',''),(6.7,7.2,"DIDN'T MAKE",''),(7.2,7.83,'YOU STRONG.',''),(7.9,9.04,'IT SHOWED YOU',''),(9.05,10.5,'YOU ALREADY','WERE.')]
+ft=ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].ttf',100); ft.set_variation_by_axes([800])
+def cap(a,b,col):
+    I=Image.new('RGBA',(W,H),(0,0,0,0));S=Image.new('L',(W,H),0);d=ImageDraw.Draw(I);e=ImageDraw.Draw(S)
+    ls=[x for x in(a,b) if x]; y=int(H*(.475 if b=='WERE.' else .79 if len(ls)<2 else .835))-112*len(ls)
+    for l in ls:
+        x=(W-d.textlength(l,font=ft))/2; e.text((x,y),l,font=ft,fill=255,stroke_width=10); d.text((x,y),l,font=ft,fill=col); y+=112
+    S=np.asarray(S.filter(ImageFilter.GaussianBlur(7))).astype(np.float32)/255; A=np.asarray(I).astype(np.float32)/255
+    return np.clip(S*1.15,0,.85)[...,None],A[...,:3],A[...,3:]
+caps=[(a,b,cap(x,y,(255,176,64) if y=='WERE.' else (245,242,235))) for a,b,x,y in C]
+X0=(np.mgrid[0:H,0:W].astype(np.float32)[1]/W+.25*np.mgrid[0:H,0:W].astype(np.float32)[0]/H)[...,None]/1.25
+sm=lambda q:np.clip(q,0,1)**2*(3-2*np.clip(q,0,1))
+def sun(d,ho,q,e):   # daylight leaves from the right edge to the left as q goes 0..1; the bar's own glow never changes, the eye adapts (e)
+    D=sm((1.18-1.36*q-X0)/.16+.5) if q<1 else 0*X0
+    return d*D*(1-.25*q)+(ho**(1.5-.5*e))*(.5+.5*e)*(1-D)
+def frame0(im,z): return shot(im,z,.48,.62)
+ZB=1.63; 
+def pushto(im,q):
+    z=1.02+(1.25*ZB-1.02)*q; c1=(461/941,1328.7/1672); c0=(.5,.5); k=q
+    if q<1: c0=(clampc(1.02,.5),clampc(1.02,.5))
+    return cam(im,z,c0[0]+(c1[0]-c0[0]-.0)*k**.6,c0[1]+(c1[1]-c0[1])*k**.6)
+def pic(t):
+    if t<1.12: return frame0(day,1.25+.03*t/1.12)
+    if t<2.92:
+        u=t-1.12; z=1.28+.06*u/1.8+.02*np.exp(-u*9); e=.10+.90*sm(u/.38); return frame0(hot,z)*e*(1+.05*np.sin(t*9)*(u>.5))
+    if t<4.05: return shot(off,1.05+.04*(t-2.92)/1.13,.46,.75)
+    if t<5.7:  return shot(kit if t<4.74 else(k1 if t<4.98 else k2),1.02+.06*(t-4.05)/1.65,.46,.5)
+    if t<7.86: return shot(blu,1.0+.06*(t-5.7)/2.16,.5,.5)
+    if t<9.05:
+        q=np.clip((t-7.86)/.4,0,1); return shot(org,1.06+.04*(t-7.86)/1.19,.5,.5)*(.34+.50*sm(q))*(1+.03*np.sin(t*8))
+    u=t-9.05
+    if t<11.12: return pushto(frg,sm((u-1.42)/.62)**1.3)*(1+.08*np.exp(-u*6))
+    return frame0(day,1.25)
+rng=np.random.default_rng(3); G=[cv2.resize(rng.normal(0,1,(H//2,W//2)).astype(np.float32),(W,H))[...,None]*.016 for _ in range(6)]
+p=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p v.mp4'.split(),stdin=subprocess.PIPE)
+for i in range(N):
+    t=i/F; f=np.clip(pic(t),0,1)+G[i%6]
+    for a,b,(S,R,A) in caps:
+        if a<=t<b: f=f*(1-S); f=f*(1-A)+R*A
+    p.stdin.write((np.clip(f,0,1)*255).astype(np.uint8).tobytes())
+p.stdin.close();p.wait()
+SR=48000;n=int(T*SR);t=np.arange(n)/SR;V=np.zeros(n)
+def rd(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
+def put(f,a,b,at):
+    s=rd('vo/'+f)[int(a*SR):int(b*SR)].copy(); k=int(.02*SR); s/=np.sqrt((s**2).mean()); s[:k]*=np.linspace(0,1,k); s[-k:]*=np.linspace(1,0,k); i=int(at*SR); V[i:i+len(s)]+=s
+put('v_s_00_take3.wav',0,1.18,0); put('v_s_v4_a_take1.wav',0,.74,1.13); put('v_s_v4_b_take1.wav',2.36,3.6,1.78)
+put('v_s_12_take2.wav',0,.85,2.98); put('v_s_12_take2.wav',1.08,1.9,3.98); put('v_s_v4_a_take1.wav',0,.74,4.99)
+put('v_s_v4_c_take3.wav',0,1.95,5.85); put('v_s_v4_d_take4.wav',0,1.05,7.9); put('v_s_v4_e_take2.wav',0,.9,9.08)
+nz=rng.normal(0,1,n); bp=lambda a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),nz); hi=bp(1500,6000);mid=bp(200,900);lo=bp(40,160); X=np.zeros(n)
+def slam(at,g):
+    u=np.clip(t-at,0,None); X[:]+=(t>=at)*g*(np.sin(2*np.pi*(46*u+1.1*(1-np.exp(-u*22))))*np.exp(-u*6)*2.2+mid*np.exp(-u*45)*1.5+hi*np.exp(-u*140))
+def click(at,g):
+    u=np.clip(t-at,0,None); X[:]+=(t>=at)*g*(hi*np.exp(-u*260)*1.6+mid*np.exp(-u*110))
+def hum(a,b,f,g,fi=.05):
+    e=np.clip((t-a)/fi,0,1)*np.clip((b-t)/.03,0,1); X[:]+=e*g*(np.sin(2*np.pi*f*t)+.5*np.sin(2*np.pi*f*2.01*t)+.3*np.sin(2*np.pi*f*3.02*t)+lo*.8+bp(300,700)*.12)
+def switch(at): click(at,2.6); click(at+.035,1.6); slam(at+.01,1.5)
+X+=(t<1.12)*(hi*.05+mid*.03)
+switch(1.12); hum(1.14,2.92,55,.5,.3); X+=(t>1.3)*(t<2.92)*hi*.05
+hum(2.92,4.05,120,.15); u=np.clip(t-3.35,0,None); X+=(t>3.35)*(mid*np.exp(-u*60)*1.0+hi*np.exp(-u*120)*.8)
+hum(4.05,4.98,60,.16); click(4.74,1.0); switch(4.98); hum(5.7,7.84,41,.32,1.2)
+hum(7.86,9.0,55,.45,.5); slam(9.05,.9); hum(9.05,11.12,55,.5,.6); X+=(t>9.05)*(t<11.12)*hi*.06
+u=np.clip((t-10.35)/.75,0,1); X+=(t<11.12)*u**2*bp(150,1400)*.9; switch(11.12)
+env=np.abs(V); env=sosfilt(butter(1,6,'low',fs=SR,output='sos'),env); X*=1-.6*np.clip(env/.7,0,1)
+mix=V*.11+X*.085; z=int(.01*SR); mix[-z:]*=np.linspace(1,0,z); sf.write('mix.wav',mix/np.abs(mix).max()*.7,SR,subtype='FLOAT')

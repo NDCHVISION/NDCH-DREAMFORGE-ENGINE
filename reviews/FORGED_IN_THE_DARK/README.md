@@ -1,4 +1,18 @@
-# FORGED IN THE DARK II: board ready, clips waiting on the owner
+# FORGED IN THE DARK II: board 4, waiting on a clarity test and the owner
+
+## Dec 31, later: the owner watched board 3 and did not entirely get it
+
+Both reviewers agreed (fresh chats). Astra 7.7, 60 percent of viewers would get it. Gemini 6.5, 35 percent. Two breaks: the opening looked like steel heating up, not steel that was hot all along, and "You were already burning" left people guessing.
+
+**Board 4 script:** This steel looks cold. / Lights off. It was hot the whole time. / Job gone. Calls stopped. Lights off. / Losing it all didn't make you strong. / It showed you / you already were.
+
+"Lights off" and the same switch sound are used for the steel and for the man. The light is cut hard, not swept. 11.5 s. `board_v4_small.mp4`. Not reviewed yet: Chrome disconnected. Everything below describes board 3; the four clip prompts still stand.
+
+**Lesson: ask "what does it mean, and how many would get it on one watch" before asking for a score.** Board 2 scored 8.6 and still lost a smart viewer.
+
+---
+
+# Board 3 notes
 
 Dec 31, 2026: owner answered "ok so run it in gemini and astra". The plan was scored in fresh chats, rebuilt, and the stills were made. No video has been generated, nothing posted or scheduled. Earlier plan: `plan-v3-superseded.md`.
 
@@ -16,7 +30,7 @@ The smith's face is hidden until the end. Directing idea: lights out.
 | Plan 4, on paper | 8.3 | 7.0 |
 | Board 1 | 8.2 | 6.5 |
 | Board 2 | 8.6 (first two seconds 9.0, loop 9.2) | 7.0 |
-| Board 3 (`board_v3_small.mp4`) | not scored | not scored |
+| Board 3 | 7.7 | 6.5 |
 
 Plan 3 had reached 8.8 with Gemini inside one running chat and got 6.5 in a fresh one. **Lesson: score every round in a fresh chat.**
 
