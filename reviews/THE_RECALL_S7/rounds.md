@@ -11,7 +11,31 @@ Gemini 4 Neon in the Gemini app, 2026-12-28, hub rubric, a fresh chat per round.
 | 5 (Dec 31) | v13 | 7.8 (Astra 6.3: 8.1) | stops the scroll (both) | NEEDS WORK (bar 9.0) |
 | 6 (Dec 31) | v14 | 7.5 (Astra 6.3: 7.8) | soft (Astra: stops the scroll) | NEEDS WORK (bar 9.0) |
 
-**v14 is the newest cut (Dec 31, 2026): `..._9x16_v14.mp4`, sha256 `7c9cec240cca`, release gate and loop check PASS. It is under the 9.0 bar.** The owner asked for rounds 4 to 6 ("run it"; "open gemini, run it with astra too"). Each score came from a fresh chat, so 8.2, 7.8 and 7.5 are not a trend (rule 45), and v13 and v14 have not been compared head to head in both orders. What can be said: the soup, the escape and the closing question were faults in round 5 and are named as strengths by Astra in round 6. The total did not rise.
+**v16 is the newest cut (Dec 31, 2026): `..._9x16_v16.mp4`, sha256 `638562d3ce66`, release gate, loop check and flash check PASS. Not scored.**
+
+v14 against v15, Gemini, both orders: **a tie** (rule 45). It gave v15 6.5 to 6.8 when v15 came first and 7.5 to 7.0 when it came second, so the second slot won both times. Averages: v15 7.0, v14 6.9. Astra was not run (ChatGPT was signed out in the connected Chrome). Its notes agree in both orders, and v16 acts on those only:
+
+| Said in both orders | v16 |
+|---|---|
+| The raised leg at 0:53 is stiff | It bends at the joint and the foot follows the knee; his whole face stays in frame; the foot clears the header |
+| The jaw wipe is a gimmick, overused the second time | Only the one at 0:05 stays. At 0:36.6 it cuts on the snap |
+| The fall (0:32) and the cut into the soup (0:42) are better than v14 | kept |
+
+Said once: the crow crosses the fruit. It is smaller and lands clear of it.
+
+**v15 (Dec 31, 2026): `..._9x16_v15.mp4`, sha256 `4a6a810e7ee3`, release gate and loop check PASS.** The owner asked for it ("do everything else") and heard that "broken" in "Two promises, broken" was not clear. It does every open item in the round 6 table except the two named there as rejected or not asked for.
+
+| Change in v15 | How |
+|---|---|
+| "broken" is clear | The narrator swallowed "-ken" (about 10 dB under "bro-") and a low hit landed on the word. New take of the phrase (seed 23 of 10), a short pause before it, the hit moved to after the word, the bed held down under it |
+| The river fall is one drop and one impact | code from the plate: he falls, goes under, comes up, the crocodiles close in; then the jaws from the other side |
+| No dissolve doubles the spider | The crocodile's jaws close over the lens (0:05, 0:36.6), a cut on his face (0:17.7), an eyeline cut to the crocodile (0:42.4), first light along the horizon (0:56) |
+| The first betrayal is physical | A crow leans in for a fig, his leg comes down across its beak, it backs off |
+| Captions 60 to 74 px and heavier, name-card subtitles 40 to 54 px bold, the river line in two phrases | `type` in reel_cfg.json |
+| The oath | He raises a leg to the elder as he swears and sets it down on "dawn" |
+| Not done | 0:00 jaws earlier (the reviewers disagree); his head behind the rim at 0:43.5 (0.1, not in the list the owner approved) |
+
+**v14 is the cut before it (Dec 31, 2026): `..._9x16_v14.mp4`, sha256 `7c9cec240cca`, release gate and loop check PASS. It is under the 9.0 bar.** The owner asked for rounds 4 to 6 ("run it"; "open gemini, run it with astra too"). Each score came from a fresh chat, so 8.2, 7.8 and 7.5 are not a trend (rule 45), and v13 and v14 have not been compared head to head in both orders. What can be said: the soup, the escape and the closing question were faults in round 5 and are named as strengths by Astra in round 6. The total did not rise.
 
 ## Round 6 on v14: route to a 9
 

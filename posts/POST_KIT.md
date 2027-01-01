@@ -742,7 +742,7 @@ A vast dark circular hall with curved stone galleries. A plumb bob hangs on a ta
 
 Status: scheduled · Engine: NDCH_030_FRAMES · YouTube: Thu, Jan 14, 11:00 AM CT · Instagram: Thu, Jan 14, 1:00 PM CT · X: Thu, Jan 14, 1:00 PM CT · TikTok: Thu, Jan 14, 3:30 PM CT · Facebook: Sat, Jan 23, 11:00 AM CT
 
-Note: BOOKED Dec 30, 2026 (owner's yes, 9:38 PM CT): YouTube Thu Jan 14, 11:00 AM CT https://youtube.com/shorts/mszVuZTAYlA ; X @ndch_vision Thu Jan 14, 1:00 PM CT; Facebook Sat Jan 23, 11:00 AM CT, seen in the page's scheduled list. Instagram Thu Jan 14, 1:00 PM CT, seen in the scheduled list, with the grid-safe cover assets/covers/re-release/024_II_FRAMES_vertical_R_grid.png. NOT BOOKED: TikTok (Chrome is signed in to another account); its date below is the approved slot, not a booking. 024 II, the re-release. POST THIS FILE: art/frames/third-version/render/024_II_FRAMES_ndch_reel_v11.mp4. Owner's yes on the video, cover and these dates: Dec 30, 2026, 9:38 PM CT. The first cut went live on YouTube Oct 30, 2026 and stays up; its copy is in git history before this change. LinkedIn is not part of this release. Astra 6.3, Dec 30, 2026: YouTube description 9.3, Instagram 9.5, TikTok 9.3, Facebook 9.4, X 9.4, first comment 9.5 (its replacement; ours scored 8.1). It marked the title down for the glasses emoji; kept, because every NDCH title carries one. X shows no number: its first FRAMES post, but the video's own title reads 024 II.
+Note: BOOKED Dec 30, 2026 (owner's yes, 9:38 PM CT): YouTube Thu Jan 14, 11:00 AM CT https://youtube.com/shorts/mszVuZTAYlA ; X @ndch_vision Thu Jan 14, 1:00 PM CT; Facebook Sat Jan 23, 11:00 AM CT, seen in the page's scheduled list. Instagram Thu Jan 14, 1:00 PM CT, seen in the scheduled list, with the grid-safe cover assets/covers/re-release/024_II_FRAMES_vertical_R_grid.png. That booking carries the first R position, which Instagram's reel icon covers; the file was redone Dec 31, 2026 with the R below the icon. Swap the cover in the Instagram app once it is live (Jan 14, 1:00 PM CT). NOT BOOKED: TikTok (Chrome is signed in to another account); its date below is the approved slot, not a booking. 024 II, the re-release. POST THIS FILE: art/frames/third-version/render/024_II_FRAMES_ndch_reel_v11.mp4. Owner's yes on the video, cover and these dates: Dec 30, 2026, 9:38 PM CT. The first cut went live on YouTube Oct 30, 2026 and stays up; its copy is in git history before this change. LinkedIn is not part of this release. Astra 6.3, Dec 30, 2026: YouTube description 9.3, Instagram 9.5, TikTok 9.3, Facebook 9.4, X 9.4, first comment 9.5 (its replacement; ours scored 8.1). It marked the title down for the glasses emoji; kept, because every NDCH title carries one. X shows no number: its first FRAMES post, but the video's own title reads 024 II.
 
 On Instagram: reel 2026-10-30 (https://www.instagram.com/ndchvision/reel/DfI40ilt6Io/) · symbol 2026-10-29 (https://www.instagram.com/ndchvision/p/DfGbE71lCTz/)
 
@@ -3673,11 +3673,11 @@ An animated figure in black silhouette climbs the stone stairways and terraces o
 
 Status: draft · YouTube: Fri, Jan 1, 7:00 AM CT · Instagram: Fri, Jan 1, 7:15 AM CT · TikTok: Fri, Jan 1, 7:15 AM CT · Facebook: Fri, Jan 1, 7:15 AM CT · X: Fri, Jan 1, 7:15 AM CT
 
-Note: MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. Final render was running on the owner's PC on Dec 24; no finished file is in the hub yet. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the older marble ones; large-text covers in the FREQ 005 affirmations style are still to make. Calendar: freq/CALENDAR.md.
+Note: MOVED Dec 27, 2026 (owner's yes) from Mon Dec 28 to Fri Jan 1, 2027: the PC render stopped on Dec 25 when the PC slept, restarted Dec 27 at 5:50 PM CT and was on shot 26 of 96 at 6:34 PM. Nothing is uploaded or scheduled anywhere yet. STRUCK also posts on Jan 1 at 11:00 AM CT, so check spacing before scheduling. Not released. All four files are finished and pass freq:qc (Dec 31); review state in reviews/FREQ_006/rounds.md. The Short is now 36 s. Which file goes where (Dec 24): YouTube 7:00 AM the full song FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_youtube.mp4, then 12:00 PM the Short FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4 (Related video: the full song). Instagram, TikTok and X 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_short.mp4, 60 s or less, opens on the sung hook from frame one, last frame loops into the first. NOT the cut3m. Facebook 7:15 AM: FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_cut3m.mp4, as planned. Once the YouTube upload exists, swap "search NDCH FREQ 006" for its exact link in the captions (TikTok can't be edited once scheduled, so upload to YouTube first). Paste-ready prompt: freq/tracks/006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE/UPLOAD_PROMPT_006.md. Song in Dec 22, timing in the track folder (TIMING.md). Song: I Wake Up with Purpose and Finish with Pride (3:14, warm bass-driven hip-hop, measured 120 BPM), Suno take 75396ca6. Covers: the two listed are the large-text affirmations ones (Astra 6.3, Dec 28, 9.5 each). First comment: Astra 6.3, Dec 28, 9.7. Calendar: freq/CALENDAR.md.
 
 Binaural bed: protocol NeuroBlade · base 360 Hz moved to the song's key, right = base + 16 Hz · 16 Hz beat · 18 LU under the song (`npm run freq:binaural -- 006 <song>`, then `npm run freq:qc -- 006 --full … --short …`)
 
-Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_horizontal.jpg`
+Covers: `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_vertical.jpg`, `assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations_horizontal.jpg`
 
 Location tag: `Panathenaic Stadium` (Instagram, TikTok, Facebook, YouTube (Video location))
 
@@ -3713,7 +3713,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **Pinned comment**
 
 ```text
-Headphones on. What will you finish this week that you'll be proud of? 🌅
+Headphones on. What would you be proud to finish this year? 🌅
 ```
 
 ### Instagram
@@ -3738,7 +3738,7 @@ Best with headphones: a 16 Hz binaural beat, one tone in each ear.
 **First comment (pin it)**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What would you be proud to finish this year? 🌅
 ```
 
 ### TikTok
@@ -3757,7 +3757,7 @@ Headphones on. Say it back. 🎧
 **First comment (pin it)**
 
 ```text
-Headphones on for this one. What will you finish this week that you'll be proud of? 🌅
+Headphones on. What would you be proud to finish this year? 🌅
 ```
 
 ### Facebook
@@ -3789,7 +3789,7 @@ Mixed with a binaural beat; best with headphones at a comfortable volume. Not fo
 **First comment**
 
 ```text
-What will you finish this week that you'll be proud of? Say it here. 🌅
+What would you be proud to finish this year? 🌅
 ```
 
 ### X
@@ -3815,7 +3815,7 @@ short (60 s or less; X allows up to 2:20 without Premium)
 **First reply**
 
 ```text
-What will you finish this week that you'll be proud of? 🌅
+What would you be proud to finish this year? 🌅
 ```
 
 ### Alt text
@@ -8585,7 +8585,7 @@ Slide 1: A famine came. Only the crows had food: figs from one tree in the middl
 
 Status: draft · YouTube: Sun, Mar 14, 11:00 AM CT · Instagram: Sun, Mar 14, 11:00 AM CT · Facebook: Sun, Mar 14, 11:00 AM CT · TikTok: Sun, Mar 14, 11:00 AM CT · X: Sun, Mar 14, 11:00 AM CT
 
-Note: DRAFT (Dec 31, 2026): waits on the owner (v14: Gemini 7.5, Astra 6.3 7.8, bar 9.0; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v14 (72.6 s, 11.9 Mbps, -14.5 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
+Note: DRAFT (Dec 31, 2026): waits on the owner (v16 is not scored; v14 and v15 tied in both orders, Gemini; v14: Gemini 7.5, Astra 6.3 7.8, bar 9.0; reviews/THE_RECALL_S7/) and on the YouTube cover with the NDCH logo. Wording: Astra 6.3, Dec 28, 2026, 8.9 to 9.8, rough lines replaced with Astra's. Render: S7 v16 (72.6 s, 11.9 Mbps, -14.4 LUFS), release gate and loop check PASS. Mar 14, 2027 is the day clocks change, so 11:00 AM Central is -05:00.
 
 Location tag: `Paga Crocodile Pond` (Instagram, TikTok, Facebook, YouTube (Video location))
 
