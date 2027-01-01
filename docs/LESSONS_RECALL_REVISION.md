@@ -67,3 +67,12 @@ All three: H.264 1080x1920, 11.5 to 12.9 Mbps, -14.1 to -14.4 LUFS, true peak -1
 - **Transitions can come from the story:** a crow's wing across the lens in the chapter where the crows lend feathers.
 - **A dissolve between two shots of the same character doubles him.** Cut, or line the faces up first. Both reviewers saw two spiders.
 - **More rounds did not raise the score.** Six rounds: 5.5, 7.5, 8.2, 8.2, 7.8, 7.5, each a fresh chat with new notes. Past round 3, act only on what both reviewers name or what comes back twice, and settle "is it better" with `review:compare` (rule 45).
+
+## S7 v15, Dec 31, 2026 (owner: "the broken is not very clear")
+- **Never put a low hit on a word.** It lands after the word. Measure the last word of every line that carries the moral: if its second half is more than about 6 dB under its first, re-read it.
+- **Re-read the phrase, not the line.** A silence over 0.4 s before a phrase is a clean place to splice (`art/recall-reel-v3/retake_phrase.py`).
+- **The plate is a puppet.** One limb cut out and hinged at the joint gives a real gesture for free. Pick the limb with empty ground around it: the short front leg vanished among the others, the tall one read at once.
+- **Keep the body rigid and let the legs trail.** Warping the whole sprite stretched his abdomen into a drop.
+- **Shadows on gold need a warm bias.** A neutral shadow turns the pale highlights grey-green.
+- **Nobody stands on what he is denied.** The first crow perched on the figs it "ate nothing" of.
+- **A held gesture still needs a cut.** The raised leg failed the stall check until the camera changed side.

@@ -23,8 +23,18 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
-LINE_Y, LINE_PX, LEFT = 1270, 60, 64      # v2.1: raised out of the platforms' caption zone, larger
+LINE_Y, LINE_PX, LEFT = 1270, 60, 64      # v2.1: raised out of the platforms' caption zone; a season sets its own size and weight in reel_cfg.json ('type')
+WEIGHT = 0                                # extra stroke in px, for a heavier line without a third font file
 _tcache = {}
+
+
+def _stroke(im, at, wd, f):
+    """a word with a fractional extra weight: drawn at 4x with a stroke, brought back down"""
+    if not WEIGHT: ImageDraw.Draw(im).text(at, wd, font=f, fill=255); return
+    b = ImageDraw.Draw(im).textbbox(at, wd, font=f); x0, y0, x1, y1 = int(b[0]) - 6, int(b[1]) - 6, int(b[2]) + 8, int(b[3]) + 8
+    F = ImageFont.truetype(f.path, f.size * 4); t = Image.new('L', ((x1 - x0) * 4, (y1 - y0) * 4))
+    ImageDraw.Draw(t).text(((at[0] - x0) * 4, (at[1] - y0) * 4), wd, font=F, fill=255, stroke_width=int(round(WEIGHT * 4)), stroke_fill=255)
+    im.paste(t.resize((x1 - x0, y1 - y0), Image.LANCZOS), (x0, y0))
 
 
 def _word_masks(i):
@@ -42,7 +52,7 @@ def _word_masks(i):
         im0 = Image.new('L', (W, H)); dr0 = ImageDraw.Draw(im0)
         for wd in ln.split(' '):
             im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
-            dr.text((x, y), wd, font=f_line, fill=255)
+            _stroke(im, (x, y), wd, f_line)
             words.append(np.array(im, np.float32) / 255)
             x += dr0.textlength(wd + ' ', font=f_line)
         y += int(px * 1.16)
@@ -79,10 +89,12 @@ def type_layer(img, i, t, fade=1.0, line=1.0):
     img = img * (1 - 0.6 * hk * np.exp(-((XX - W / 2) / 330) ** 4 - ((YY - 292) / 62) ** 4)[..., None])      # and a soft patch right behind the letters
     vis = np.zeros((H, W), np.float32); shk = np.zeros((H, W), np.float32)
     Q = QUESTION if i == len(S) - 1 else None              # the closing question stands alone: larger, heavier, all there as it is asked
-    n1 = len(LINES[str(i + 1)][0].split(' ')) if Q else 10 ** 6; tq = S[i] + Q['at'] if Q else 0
+    n1 = sum(len(l.split(' ')) for l in LINES[str(i + 1)][:-len(Q['lines'])]) if Q else 10 ** 6; tq = S[i] + Q['at'] if Q else 0
     for k, m in enumerate(words):
         if k >= n1: break
-        wt = s0 + (((tq - 0.95 - s0) * lens[k - 1] / lens[n1 - 1]) if Q and k else (s1 - s0) * (lens[k - 1] if k else 0.0)) - 0.06
+        k0 = k
+        if Q: k0 = 0 if k < len(LINES[str(i + 1)][0].split(' ')) else len(LINES[str(i + 1)][0].split(' '))                # the river line lands in two whole phrases
+        wt = s0 + (((tq - 0.95 - s0) * lens[k0 - 1] * (k0 > 0) / lens[n1 - 1]) if Q else (s1 - s0) * (lens[k - 1] if k else 0.0)) - 0.06
         a = (1.0 if i == 0 and k < NFIRST else ease((t - wt) / 0.28)) * fade * line * (1 - ease((t - (tq - 0.3)) / 0.22) if Q else 1.0)      # the hook's first sentence is there on frame one
         if a <= 0: continue
         vis = np.maximum(vis, m * a)
@@ -124,9 +136,9 @@ _sc = {}
 
 def _scrim(i):
     if i not in _sc:
-        yc = (NAMECARDS[i][2] if len(NAMECARDS[i]) > 2 else 880) + 45
+        yc = (NAMECARDS[i][2] if len(NAMECARDS[i]) > 2 else 880) + 52
         y, x = np.mgrid[0:H, 0:W].astype(np.float32)
-        _sc[i] = np.clip(1.25 - ((x - W / 2) / 520) ** 4 - ((y - yc) / 125) ** 4 * 0.9, 0, 1) ** 1.2
+        _sc[i] = np.clip(1.25 - ((x - W / 2) / 520) ** 4 - ((y - yc) / 135) ** 4 * 0.9, 0, 1) ** 1.2
     return _sc[i]
 
 
@@ -134,7 +146,7 @@ def _namecard(i):
     if i not in _nc:
         big, small = NAMECARDS[i][:2]
         im = Image.new('L', (W, H)); dr = ImageDraw.Draw(im)
-        f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF, 40)
+        f1 = ImageFont.truetype(SERIF_B, 52); f2 = ImageFont.truetype(SERIF_B, 54)
         y1 = NAMECARDS[i][2] if len(NAMECARDS[i]) > 2 else 880                                                   # v3: well above the line (was 1080, collided): above the line, out of the platforms' UI zone
         ws = [dr.textlength(c, font=f1) for c in big]; tw = sum(ws) + 12 * (len(big) - 1); x = (W - tw) / 2
         for c, w_ in zip(big, ws): dr.text((x, y1), c, font=f1, fill=255); x += w_ + 12
