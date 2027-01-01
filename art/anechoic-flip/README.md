@@ -1,6 +1,6 @@
 # ANECHOIC flip, and the first notes list
 
-The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Nothing here is scheduled or posted.**
+The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **The flip is scheduled on X for Jan 21, 2027. Nothing is posted yet.**
 
 ## 1. The flip (slides finished)
 
@@ -15,11 +15,19 @@ The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/
 - **Location:** Skellig Michael, Ireland. Monks built stone cells on a rock in the Atlantic and lived out of reach of everyone's opinion.
 - **Alt text:** Two images of the same bronze bell on an iron chain against black, the NDCH emblem cast on its shoulder. In the first it swings hard, gold sparks flying where the clapper strikes the rim. In the second it hangs still.
 - **AI label:** on.
-- **Where:** TikTok and X only. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
+- **Where:** the slides go on X; TikTok gets the video cut below. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
 - **Wording, Astra 6.3, Dec 30, 2026:** slides 9.6 (first draft 8.2), first comment 9.6, caption 9.6. X reuses the caption and first comment word for word, with #Stoicism #Solitude.
-- **Slides:** versions 1 to 3 (ChatGPT stills) got 6.5, 6.8 and 6.5 from Gemini, not approved. Versions 4 and 5 are one Blender bell in two poses: version 4 got 6.5, not approved, and version 5, the files here, fixes its one major finding. **Gemini errored twice on version 5, so it has no verdict yet. Not booked.** Reports: `reviews/ANECHOIC_FLIP/`.
+- **Slides:** versions 1 to 3 (ChatGPT stills) got 6.5, 6.8 and 6.5 from Gemini, not approved. Versions 4 and 5 are one Blender bell in two poses: version 4 got 6.5, not approved, and version 5, the files here, fixes its one major finding. **Gemini gave version 5 an 8.5, approved (Dec 31, 2026).** Reports: `reviews/ANECHOIC_FLIP/`.
 
 Art: `blender/bell.py` builds the bell, chain, clapper, sparks and light from code (Blender 5.3 as the `bpy` package, free, about 4 minutes a pose on 2 cores). The emblem is cut from the official flat mark in `assets/brand/flat/`. `make_flip.py` sets the type.
+
+### The TikTok cut: `ANECHOIC_toll_ndch.mp4` (7 s)
+
+The idea turns on sound, so TikTok gets a video. The bell tolls three times under line 1. At 3.3 s, where a fourth toll should land, the sound is cut dead and the bell hangs still. Line 2 lands at 4.1 s. Same words, caption, first comment and location as above. It does not count toward the photo format trial; the notes list does.
+
+- `blender/toll.py` swings the slides' own bell (88 frames, about 45 s each on 2 cores). `make_toll.py` builds the bell sound from its partials, sets the type and encodes.
+- Measured: H.264 1080x1920, CRF 12, -14.1 LUFS, true peak -1.9 dBTP.
+- Plan review: `reviews/ANECHOIC_FLIP/toll-plan.md`.
 
 ## 2. The notes list (copy only, slides not made)
 
@@ -43,7 +51,12 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] Gemini rounds 2 and 3 run: 6.8 and 6.5, not approved (Dec 30, 2026)
 - [x] Owner chose the Blender rebuild and OK'd both dates: TikTok Jan 7, X Jan 21 (Dec 31, 2026)
 - [x] Rebuilt in Blender, versions 4 and 5 (Dec 31, 2026)
-- [ ] Gemini verdict on version 5 (owner runs it: Gemini errored twice for the agent)
-- [ ] Booked: TikTok Thu Jan 7; X Thu Jan 21, the next day no series holds (032 FREE FALL has X on Jan 7)
+- [x] Gemini verdict on version 5: 8.5, approved (owner ran it, Dec 31, 2026)
+- [x] X booked: @ndch_vision, Thu Jan 21, 2027, 7:00 AM CT, both slides, alt text and Made with AI on (seen in X's scheduled list, Dec 31, 2026). X turns location off on scheduled posts
+- [ ] X first reply at go-live
+- [x] TikTok changed to a video; the owner left the call to the agent (Dec 31, 2026)
+- [x] Video rendered (Dec 31, 2026)
+- [ ] Gemini verdict on the finished video
+- [ ] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
