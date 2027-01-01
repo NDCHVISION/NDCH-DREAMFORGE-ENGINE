@@ -1,0 +1,45 @@
+{
+  "posting": "038",
+  "title": "TOLL",
+  "series": "artifact",
+  "status": "scheduled",
+  "schedule": {
+    "tiktok": "2027-01-07T07:00:00-06:00",
+    "instagram": "2027-01-20T07:00:00-06:00",
+    "facebook": "2027-01-20T07:00:00-06:00",
+    "x": "2027-01-20T07:00:00-06:00"
+  },
+  "cover": {
+    "vertical": "assets/covers/TOLL_cover_vertical.jpg"
+  },
+  "note": "Booked Dec 31, 2026: TikTok Jan 7, 7:00 AM CT (seen in TikTok Studio's list); Instagram and Facebook Jan 20, 7:00 AM CT (seen in Meta's scheduled list, Facebook tagged Skellig Michael, Cahersiveen). X IS NOT BOOKED YET for the video: the browser was signed out. On X the two slides are still booked for Jan 21, 7:00 AM CT; the plan is video Jan 20 and slides moved to Feb 4. Meta's composer has no AI label switch and no Instagram location: add both in Instagram's Edit once live. First comments within a minute of going live. 6.2 s, built in Blender, art/anechoic-flip/. Gemini 8.5 approved (reviews/ANECHOIC_FLIP/toll-rounds.md). Wording Astra 6.3, Dec 31, 2026. Upload file: TOLL_ndch_artifact_short.mp4. No YouTube slot chosen.",
+  "alt_text": "An aged bronze bell with the NDCH emblem swings on an iron chain in the dark and tolls three times, throwing sparks. It stops dead and the sound cuts out. Lines: You kept explaining yourself. Then you let them be wrong about you.",
+  "location": {
+    "name": "Skellig Michael",
+    "why": "Monks climbed this rock in the Atlantic to live with silence and no one to explain themselves to. A bell was all that called them.",
+    "search": [
+      "Skellig Michael",
+      "Skellig Islands",
+      "County Kerry, Ireland"
+    ]
+  },
+  "platforms": {
+    "tiktok": {
+      "caption": "You can live with being misunderstood.\n\n#NDCH #Stoicism #Solitude #SelfRespect #Discipline",
+      "first_comment": "Who did you finally stop explaining yourself to?"
+    },
+    "instagram": {
+      "caption": "You can live with being misunderstood.\n\n#NDCH #Stoicism #Solitude #SelfRespect #Discipline",
+      "first_comment": "Who did you finally stop explaining yourself to?"
+    },
+    "facebook": {
+      "title": "TOLL",
+      "description": "You can live with being misunderstood.\n\n#NDCH #Stoicism #Solitude",
+      "first_comment": "Who did you finally stop explaining yourself to?"
+    },
+    "x": {
+      "text": "You can live with being misunderstood.\n\n#Stoicism #Solitude",
+      "first_reply": "Who did you finally stop explaining yourself to?"
+    }
+  }
+}

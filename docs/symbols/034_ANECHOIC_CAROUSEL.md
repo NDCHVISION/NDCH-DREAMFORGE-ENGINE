@@ -6,7 +6,7 @@ The object is a bell, because RESONANCE, STRUCK and 034's own cover already use 
 
 - **Where:** ChatGPT project NDCH_SYMBOLS_REALITY, with the official emblem file attached.
 - **Grade:** the symbol rubric in `docs/covers/CHATGPT_FLOW.md`, and what would make it a 9 (DIRECTION.md rule 44).
-- **Slot:** Instagram, Thu Jan 14, 2027 looked open in the post kits on Dec 29. Check the planner before booking.
+- **Slot:** Instagram, Thu Jan 14, 2027 looked open in the post kits on Dec 29. Check the planner before booking. TOLL, also a bell, runs on Instagram Jan 20 (`posts/artifacts/038_TOLL.json`), so leave a gap of two weeks or more.
 - **When the slides are picked:** save them as `assets/symbols/034_ANECHOIC_symbol.png` and `034_ANECHOIC_carousel_2_the_swallow.png` to `_5_the_answer.png`, then add `symbol` to `posts/reels/034_ANECHOIC.json`.
 
 ## Style block (paste with every slide)

@@ -1,6 +1,6 @@
 # ANECHOIC flip, and the first notes list
 
-The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Scheduled: the TOLL video on TikTok for Jan 7, 2027, and the slides on X for Jan 21. Nothing is posted yet.**
+The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/SKILL.md`, section 13). **Scheduled: the TOLL video on TikTok for Jan 7, 2027, on Instagram and Facebook for Jan 20, and the slides on X for Jan 21. Nothing is posted yet.**
 
 ## 1. The flip (slides finished)
 
@@ -15,7 +15,7 @@ The first two pieces of the TikTok photo format trial (`.claude/skills/hook-lab/
 - **Location:** Skellig Michael, Ireland. Monks built stone cells on a rock in the Atlantic and lived out of reach of everyone's opinion.
 - **Alt text:** Two images of the same bronze bell on an iron chain against black, the NDCH emblem cast on its shoulder. In the first it swings hard, gold sparks flying where the clapper strikes the rim. In the second it hangs still.
 - **AI label:** on.
-- **Where:** the slides go on X; TikTok gets the video cut below. Instagram gets 034's own bell carousel, so there is no kit in `posts/artifacts/` (kits need Instagram).
+- **Where:** the slides go on X; TikTok gets the video cut below. The TOLL video also goes on Instagram, Facebook and X (kit: `posts/artifacts/038_TOLL.json`), so 034's bell carousel should be kept well clear of Jan 20.
 - **Wording, Astra 6.3, Dec 30, 2026:** slides 9.6 (first draft 8.2), first comment 9.6, caption 9.6. X reuses the caption and first comment word for word, with #Stoicism #Solitude.
 - **Slides:** versions 1 to 3 (ChatGPT stills) got 6.5, 6.8 and 6.5 from Gemini, not approved. Versions 4 and 5 are one Blender bell in two poses: version 4 got 6.5, not approved, and version 5, the files here, fixes its one major finding. **Gemini gave version 5 an 8.5, approved (Dec 31, 2026).** Reports: `reviews/ANECHOIC_FLIP/`.
 
@@ -60,6 +60,8 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [x] Gemini verdict on the finished video: 8.5, approved (owner ran it on version 4, Dec 31, 2026; 5.5 and 7.8 on earlier cuts)
 - [x] Cover: TOLL, `assets/covers/TOLL_cover_vertical.jpg`, title Astra 6.3 9.4 (Dec 31, 2026). Rule: `docs/ARTIFACT_SHORTS.md`
 - [x] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT, TOLL cover, location Skellig Michael Island, AI label on (seen in TikTok Studio's list, Dec 31, 2026)
+- [x] Instagram and Facebook booked: TOLL video, Wed Jan 20, 2027, 7:00 AM CT, TOLL cover (seen in Meta's scheduled list, Dec 31, 2026). Owner said run both the video and the slides
+- [ ] X: book the video for Jan 20, 7:00 AM CT, then move the slides from Jan 21 to Feb 4 (X was signed out on Dec 31)
 - [ ] TikTok first comment at go-live
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
