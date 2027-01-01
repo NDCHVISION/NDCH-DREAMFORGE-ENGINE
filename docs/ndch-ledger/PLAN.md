@@ -47,6 +47,7 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - [x] Hook Reels for 011 to 015 made and 016 to 020 remade (Dec 31). The first version (one long card, "SWIPE" left in) was rejected: Gemini scored it 5.5 to 8. The new beats use only facts from the carousels (Astra 6.3: 9.4 to 9.8). Each goes up the day after its carousel, once the owner has added audio.
 - [x] Hook Reels round 3 (Dec 31). Gemini 4 Neon scored 011 to 015 at 7, 8, 7, 8.5 and 6.5: middle shots didn't pay off the title, and 1.5 s shots were too fast. 011 to 015 reworded (Astra 6.3: 9.5 to 9.7) with the carousels' own numbers; 011 to 020 re-timed to 2 s or more a shot and a 2.4 s end card. Gemini re-score still to come.
 - [x] ENTRY 012 slide 4 dated (Dec 31): 0.39% was the FDIC average for November 2026, and ENTRY 018 uses December's 0.43%. Astra 6.3: 9.5. Swapped in the scheduled post; same time, caption and location.
+- [x] ENTRY 011 slide 3 dated the same way (Dec 31): "Average savings account in November 2026: 0.39%." Astra 6.3: 9.4. Swapped in the scheduled post; same time, caption and location.
 - [ ] Day 30 review: sends, saves, follows per post; keep or switch niche
 
 ## Schedule (Instagram only, CT)
