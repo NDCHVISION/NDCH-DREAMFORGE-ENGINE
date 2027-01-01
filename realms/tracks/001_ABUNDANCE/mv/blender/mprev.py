@@ -20,7 +20,7 @@ if b=='walk':
         bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1,radius=rg.uniform(.03,.10),location=(x,y,float(G.ground(x,y))+.01)); bpy.context.object.data.materials.append(st)
     for x in np.arange(-41,-28,1.5): y=float(G.track_y(x))+1.5; bpy.ops.mesh.primitive_cylinder_add(radius=.05,depth=1.2,location=(x,y,float(G.ground(x,y))+.5)); bpy.context.object.data.materials.append(wd)
 os.makedirs('/tmp/mp_'+b,exist_ok=True); P=[]
-NW=dict(walk=93).get(b,d.NF)
+NW=d.NF
 for k in range(0,NW): sc.frame_set(37+k); h=rig.matrix_world@rig.pose.bones[M.P+'Hips'].head; P.append((h.x,h.y,h.z))
 P=np.array(P); mid=(P.min(0)+P.max(0))/2; q0=P[0]; q1=P[-1]
 if b=='walk': hd=math.atan2(q1[1]-q0[1],q1[0]-q0[0])-math.pi/2; cam=(mid[0]+5.6*math.cos(hd),mid[1]+5.6*math.sin(hd),float(G.ground(mid[0],mid[1]))+1.15); w_=np.hanning(47); w_/=w_.sum(); LK=np.stack([np.convolve(np.pad(P[:,i],23,'edge'),w_,'valid') for i in range(3)],1)*.62+mid*.38; lens=44

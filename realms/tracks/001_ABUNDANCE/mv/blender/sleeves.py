@@ -17,8 +17,28 @@ def slim(rig):
             d=h[2]-h[0]; L=np.linalg.norm(d); d/=L; u=(X-h[0])@d; e=(h[1]-h[0])@d; ax=np.where((u<e)[:,None],h[0]+(h[1]-h[0])*(u/e)[:,None],h[1]+(h[2]-h[1])*((u-e)/(L-e))[:,None]); r=X-ax; r-=(r@d)[:,None]*d; f=np.interp(u/L,[-.05,.10,.30,.52,.80,1.05],[1.,.93,.83,.82,.80,.80]); k=(1+(f-1)*wa)*sd+(1-sd); X=X+r*(k-1)[:,None]
         for v,c in zip(o.data.vertices,X): v.co=c
         if nm=='coat':
-            bm=bmesh.new(); bm.from_mesh(o.data); w=wts(o); q=np.maximum(w('LeftArm')+w('LeftForeArm'),w('RightArm')+w('RightForeArm')); bm.verts.ensure_lookup_table(); ed=[e for e in bm.edges if all(q[v.index]>.45 for v in e.verts)]; n0=len(bm.verts); bmesh.ops.subdivide_edges(bm,edges=ed,cuts=1,smooth=.6,use_grid_fill=True); bm.to_mesh(o.data); print('sleeves: verts',n0,'->',len(bm.verts)); bm.free(); o.data.shade_smooth()
+            hem(o,B)
+            bm=bmesh.new(); bm.from_mesh(o.data); w=wts(o); q=np.maximum(w('LeftArm')+w('LeftForeArm'),w('RightArm')+w('RightForeArm')); bm.verts.ensure_lookup_table(); ed=[e for e in bm.edges if all(q[v.index]>.45 for v in e.verts)]; n0=len(bm.verts); bmesh.ops.subdivide_edges(bm,edges=ed,cuts=1,smooth=.6,use_grid_fill=True); bm.to_mesh(o.data); print('sleeves: verts',n0,'->',len(bm.verts)); bm.free(); hem(o,B); o.data.shade_smooth()
         o.data.update()
+def hem(o,B):
+    """a cuff is cut straight: the sleeve ends in one clean ring at the wrist, and it belongs to the forearm, so a bent wrist cannot flare it"""
+    me=o.data; cnt={}
+    for p in me.polygons:
+        for k in p.edge_keys: cnt[k]=cnt.get(k,0)+1
+    bd={i for k,c in cnt.items() if c==1 for i in k}; X=np.array([v.co for v in me.vertices])
+    for s in('Left','Right'):
+        h=[np.array(B[P+s+k].head_local) for k in('ForeArm','Hand')]; d=h[1]-h[0]; L=np.linalg.norm(d); d/=L; u=(X-h[0])@d; r=X-h[0]-np.outer(u,d); R=np.linalg.norm(r,axis=1); sd=X[:,0]*(1 if s=='Left' else -1)>0
+        ring=[i for i in bd if sd[i] and u[i]>L*.7 and R[i]<.16]; near=np.where(sd&(u>L*.55)&(R<.16))[0]; e1=np.cross(d,[0,1,0]); e1/=np.linalg.norm(e1); e2=np.cross(d,e1); um=u[near].max(); u0=L*.55; ue=L*1.0; rm=np.median(R[ring]); print('cuff',s,len(ring),'points; was uneven by mm',round(float(np.ptp(u[ring]))*1000),'radius mm',round(float(R[ring].min())*1000),round(float(R[ring].max())*1000))
+        lo=np.median(u[ring])
+        for i in near:
+            t=np.clip((u[i]-u0)/(lo-u0),0,1); k=ST(.35,1.,t); un=u0+(ue-u0)*t if i not in ring else ue; X[i]=h[0]+d*un+(r[i]/max(R[i],1e-6))*(R[i]*(1-k)+rm*k)
+        fa=o.vertex_groups[P+s+'ForeArm']; hg={g.index for g in o.vertex_groups if g.name.startswith(P+s+'Hand')}
+        for i in near:
+            v=me.vertices[int(i)]; w=sum(g.weight for g in v.groups if g.group in hg)
+            if w>0:
+                f0=sum(g.weight for g in v.groups if g.group==fa.index); [o.vertex_groups[q].remove([int(i)]) for q in [g.group for g in v.groups if g.group in hg]]; fa.add([int(i)],min(1.,f0+w),'REPLACE')
+    for v,c in zip(me.vertices,X): v.co=c
+    me.update()
 def crease(RAW,rig,coat):
     """RAW frames in the rig's own space. Folds sit on the cloth (same place every frame) and deepen as the joint closes"""
     sc=bpy.context.scene; w=wts(coat); B=rig.data.bones; pb=rig.pose.bones; X0=np.array([v.co for v in coat.data.vertices]); E=np.array([e.vertices[:] for e in coat.data.edges]); T=[]; coat.data.calc_loop_triangles(); T=np.array([t.vertices[:] for t in coat.data.loop_triangles]); pre=[]

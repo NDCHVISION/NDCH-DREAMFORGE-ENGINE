@@ -43,6 +43,8 @@ Learned on it:
 
 **Movement round 4 (Dec 31, after the owner's note):** rail hand reaches ahead so the arm opens; lantern held at shoulder height; hip bounce on the walk cut by 45%; the rope leaves the fist in a curve; stance steps once towards the bell; the coat is closed on the rope beat. `armcheck.py`: 0 frames on all three beats. Known: a boot brushes a step by 1 cm or less, the trailing boot still lifts, the coat is still broad over the thighs on the rope.
 
+**Glasshouse pass (Dec 31, owner's go):** back foot lowered (`SP`), stance narrowed and knees over the toes on the rope (`STW`, `GT.KNEE`), elbow out over the rail (`RA`), cuffs cut straight (`sleeves.hem`), rope strands seen as tone (`ropemesh.groove`), edge lights follow him, cameras in front of him on the stair and the rope (`CS`, `CA`). Order: `move.py man BEAT`, `armcheck.py`, `stepcheck.py man`, `mstage.py stage BEAT`, `still.sh`, `render_move.sh`, `mfin.py`. About 35 s a frame on the rope, 30 on the stair, 70 to 105 on the walk, 6 samples, two cloud cores.
+
 Hard rules for the film module:
 - Feet use `gh.walk(x,y)`, which knows the paving and every step. Never `gh.ground()`, or he wades through the stairs.
 - The lantern hangs from the fist. To clear the coat, swing the arm (`look.swing`), never shift the lantern.
