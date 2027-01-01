@@ -9,9 +9,9 @@ Owner, Dec 29, 2026: every older reel is redone in the newer editing style befor
 | Reel | Views | Average watch | State |
 | --- | --- | --- | --- |
 | 024 FRAMES | 198 Meta | 1 s | Now 024 II, cut 11, built Dec 30; beats cut 10 in both orders (Gemini Neon and Astra); booked YouTube, X and Instagram Jan 14, Facebook Jan 23; TikTok not booked |
-| Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | Original found and read, Dec 30. Stills and moving board done, Dec 31: Astra 8.6, Gemini 7.0 on board 2 (`reviews/FORGED_IN_THE_DARK/`); waiting on the owner's yes to four clips |
+| Forged in the Dark | 8,400 TikTok, 13 new followers | 1.7 s | PARKED by the owner, Jan 1: too close to 031 SAME IRON and 004 ANVIL, and the man does nothing. Board 4 and how to fix it in `reviews/FORGED_IN_THE_DARK/` |
 | 023 AXIOM | 2,682 TikTok, 12 new followers; 245 Meta | 2 to 3 s | Second version live Dec 29. Read it Jan 5 before touching it again |
-| 028 RUN | 211 Meta | 9 s | |
+| 028 RUN | 211 Meta | 9 s | Next, Jan 1. New story, not a recut (the old one repeats 024 FRAMES): Astra 8.5, Gemini 7.5 on plan 3 (`reviews/028_RUN_II/`); waiting on the owner |
 | 027 BEARING | 121 Meta | 10 s | |
 | 026 INVENTORY | 23 Meta | 7 s | |
 | 029 PRESENCE | 19 Meta | 16 s | |
