@@ -242,11 +242,7 @@ def build(K):
     pass
     # and the next one, who is having the same day she was
     A3=Actor(K,'novice',1.72,'olive',lambda b:stand(b,0,0,0,0,w=.12)); A3.skin=wetskin('sk3','olive',abs(A3.b.h[BI['wrist.L']][0])); b=A3.b; A3.garment('shirt',ochr,ease=.028,smooth=30,hem=.03,sleeve=.46,stiff=3.,cuffs=False); A3.collar(ochr,h=.030,flare=.12,fall=.3); A3.garment('pants',den,ease=.030,leg=.94,top=.10); A3.belt(lea); A3.boots(lea,shaft=.5); A3.b.browlen=.7; A3.b.browfine=1; A3.body(sub=1); A3.coils(cb,N=24000,L=.016,r=.0015,line=-.020,wire=.00016,seed=4)
-    f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.080,(-.42,-.36,-.80),(.75,.15,.95)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b; him(b,X2+.60,-74,38); g=outer(b,'L',X2,180-AT,HT_,.02,(.5,-.8,.2),fw=-1.,yk='his'); A3.b.load(PH_['two2'][0]); S_=b.snap(); tr=[]
-    for at_ in(.30,.45,.62,.80):
-        for p0 in((.3,.9,.4),(.2,.1,1.),(.6,-.3,.9)):
-            b.load(S_); q_=onwrist(b,'R',A3.b,'L',p0,at=at_); SS=b.snap(); c_,p_=bestpole(b,SS,q_,A3.b,'L'); tr.append((c_,at_,p_,q_,SS))
-    c_,at_,p_,gL,SS=max(tr,key=lambda t:t[0]); b.load(SS); gL['pole']=p_; b.arm('R',gL['w'],p_,gL['hand']); print('OLD2 clearance mm',round(1000*c_),'at',at_,'pole',np.round(p_,2)); lean_off(b,A3.b,-1); PH_['old2']=(b.snap(),[g,gL]); b=A3.b
+    f3={'R':(np.array([X2-.255,.425,FZ+.034+.105]),eul(4,0,-10)),'L':(np.array([X2+.405,.44,None]),eul(0,0,6))}; seat(b,X2,.575,0,37,feet=f3); g1=outer(b,'R',X2,AO,HO,.10,(-.9,.5,.0)); g2=inner(b,'L',X2,AO+9,.080,(-.42,-.36,-.80),(.75,.15,.95)); PH_['two2']=(b.snap(),[g1,g2]); b=A2.b; him(b,X2+.60,-74,38); g=outer(b,'L',X2,180-AT,HT_,.02,(.5,-.8,.2),fw=-1.,yk='his'); knee(b,'R'); PH_['knee']=knee; lean_off(b,A3.b,-1); knee(b,'R'); PH_['old2']=(b.snap(),[g]); b=A3.b   # one hand on the clay this time; the other stays on his own knee (Astra, Jan 1: behind her arm it looked like hers)
     # ---- north light through a high window, a work lamp low on the right
     K.area('win',(-2.7,-.7,2.5),(-.3,.1,.6),1.1,120,(.84,.92,1.),sy=1.7); K.area('win2',(-.9,-1.6,2.7),(-1.3,.3,.5),1.0,20,(.88,.94,1.)); K.area('bulb',(.95,.75,1.15),(.05,.05,.60),.20,34,(1.,.66,.36)); K.area('floorb',(.30,-.9,1.1),(0,.05,.12),.5,12,(.9,.94,1.)); K.area('bk',(-.9,.6,2.8),(-.9,1.9,1.2),1.4,17,(.9,.94,1.)); K.world(lambda t,x,y,z:((.022,.025,.030,1),(.022,.025,.03,1)))
 def segd(a,b,c,d):
@@ -307,11 +303,10 @@ def pose(K,f):
     if n:
         S,g=PH_['two2']; A3.b.load(S); ride(A3.b,g,f-900); u=A2.b; S0,_=PH_['sat']; S1,g=PH_['old2']; e=sm(722,788,f)
         if f>=796:
-            if 'f' not in PLAN: farhand(u,760,sm(722,788,760),g[1])
-            g=[g[0],dict(g[1],pole=polend(g[1]))]; u.load(S1); ride(u,g,f-900)
+            u.load(S1); ride(u,g,f-900)
         else: u.load(S0); R0,l0=u.R.copy(),u.loc.copy(); u.load(S1); R1,l1=u.R.copy(),u.loc.copy(); u.R=np.array([slerpm(R0[i],R1[i],e) for i in range(len(R0))]); u.loc=l0*(1-e)+l1*e; u.fk()
-        if f<796: farhand(u,f,e,g[1])
-        if f>=715: CLR[f]=clear(u,'R',A3.b,'L'); print('CLR',f,round(1000*CLR[f]))
+        PH_['knee'](u,'R'); u.fk()
+        if f>=715: CLR[f]=clear(u,'R',A3.b,'L')
         A3.pose()
 
     if s!='close': A1.pose()
