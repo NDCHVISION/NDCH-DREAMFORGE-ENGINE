@@ -76,3 +76,6 @@ All three: H.264 1080x1920, 11.5 to 12.9 Mbps, -14.1 to -14.4 LUFS, true peak -1
 - **Shadows on gold need a warm bias.** A neutral shadow turns the pale highlights grey-green.
 - **Nobody stands on what he is denied.** The first crow perched on the figs it "ate nothing" of.
 - **A held gesture still needs a cut.** The raised leg failed the stall check until the camera changed side.
+- **A raised limb needs a bend and a lag** (v16). The joint leads, the tip follows a beat later, and it never locks straight.
+- **A close shot keeps the face.** The v15 close-up followed the leg and cut off his eyes.
+- **A showpiece wipe is used once per reel.**

@@ -5,7 +5,7 @@ cl=cv2.imread('clean8.png').astype(np.float32);LG=load('denleg.png');yy,xx=np.mg
 A0,K2=np.array([469.,611.]),np.array([414.,675.]);FT=np.array([380.,776.])        # knee, ankle, foot
 s3=np.clip((xx-K2[0])*(-.35)+(yy-K2[1])*.94+.5,0,1).astype(np.float32);mk=lambda s:LG*cv2.GaussianBlur(s,(3,3),0)[...,None]
 SEG=[mk(1-s3),mk(s3)]
-T0,UP,TOP,DN,SET=3.25,3.62,4.12,5.42,5.72
+T0,UP,TOP,DN,SET=3.25,3.58,4.16,5.38,5.76
 rng=np.random.default_rng(8);mot=np.c_[rng.uniform(0,1080,40),rng.uniform(0,1920,40),rng.uniform(1.,2.2,40),rng.uniform(-10,10,40),rng.uniform(-22,-6,40)]
 w=np.clip(1.5-np.hypot((xx-618)/1.0,(yy-690)/1.05)/120,0,1);w=w*w*(3-2*w)
 def raise_(t):
@@ -14,9 +14,9 @@ def raise_(t):
 def rot(a): a=np.radians(a);return np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])
 C1,C2=4.48,5.36
 def cam(t):
-    if t<C1: v=(t-T0)/(C1-T0);z,cx,cy=1.86+.12*ez(v),510+8*v,800-10*v
-    elif t<C2: v=(t-C1)/(C2-C1);z,cx,cy=2.75+.26*v,436+30*v,655+10*v     # the raised foot, the elder's snout, his eyes
-    else: v=(t-C2)/1.3;z,cx,cy=1.7+.14*v,500+6*v,815-4*v
+    if t<C1: v=(t-T0)/(C1-T0);z,cx,cy=1.80+.12*ez(v),520+8*v,742-8*v
+    elif t<C2: v=(t-C1)/(C2-C1);z,cx,cy=2.5+.22*v,548+6*v,672+4*v     # the raised foot, the elder's snout, his eyes
+    else: v=(t-C2)/1.3;z,cx,cy=1.66+.14*v,505+6*v,770-4*v
     u=t-SET;cy+=7*np.exp(-u*9)*np.sin(u*60) if 0<u<.5 else 0;return cx,cy,z
 def frame(t):
     cx,cy,z=cam(t);mx=((U-540)/z+cx).astype(np.float32);my=((V-960)/z+cy).astype(np.float32);e=raise_(t);b=cv2.remap(w,mx,my,1)
@@ -25,7 +25,7 @@ def frame(t):
     fx,fy=(FT[0]-cx)*z+540,(FT[1]-cy)*z+960;f=shade(f,.5*(1-e)*np.exp(-((U-fx-16)/60)**2-((V-fy-4)/14)**2))
     n=15 if UP<t<TOP or DN<t<SET+.03 else 1;acc=0
     for k in range(n):
-        q=raise_(t+(k-(n-1)/2)*.0016);tr=(2.6*np.sin(t*9)+1.2*np.sin(t*23))*q;a1,a2=104*q+tr,139*q+tr*1.5;g=1+.16*q;kx,ky=int(A0[0]),int(A0[1])
+        q=raise_(t+(k-(n-1)/2)*.0016);tr=(2.6*np.sin(t*9)+1.2*np.sin(t*23))*q;q2=raise_(t-.07);a1,a2=72*q+tr,172*q2+tr*2.2;g=1+.10*q;kx,ky=int(A0[0]),int(A0[1])
         S=A0+[-13*e*w[ky,kx],5*e*w[ky,kx]];p2=S+rot(a1)@(K2-A0)*g;lay=0
         for sp,piv,at,an in ((SEG[1],K2,p2,a2),(SEG[0],A0,S,a1)):
             K=g*z;M=K*rot(an);o=np.array([(at[0]-cx)*z+540,(at[1]-cy)*z+960]);s=cv2.warpAffine(sp,np.float32(np.c_[M,o-M@piv]),(1080,1920),flags=cv2.INTER_CUBIC,borderValue=0)
