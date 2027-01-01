@@ -23,11 +23,11 @@ Art: `blender/bell.py` builds the bell, chain, clapper, sparks and light from co
 
 ### The TikTok cut: `ANECHOIC_toll_ndch.mp4` (7 s)
 
-The idea turns on sound, so TikTok gets a video. The bell tolls three times under line 1. At 3.3 s, where a fourth toll should land, the sound is cut dead and the bell hangs still. Line 2 lands at 4.1 s. Same words, caption, first comment and location as above. It does not count toward the photo format trial; the notes list does.
+The idea turns on sound, so TikTok gets a video. The bell tolls three times under line 1. At 3.3 s, where a fourth toll should land, the sound is cut dead and the picture cuts to a tighter shot of the bell hanging still. Line 2 lands at 4.1 s. Same words, caption, first comment and location as above. It does not count toward the photo format trial; the notes list does.
 
-- `blender/toll.py` swings the slides' own bell (88 frames, about 45 s each on 2 cores). `make_toll.py` builds the bell sound from its partials, sets the type and encodes.
-- Measured: H.264 1080x1920, CRF 12, -14.1 LUFS, true peak -1.9 dBTP.
-- Plan review: `reviews/ANECHOIC_FLIP/toll-plan.md`.
+- `blender/toll.py` swings the slides' own bell (100 frames, about 40 s each on 2 cores). `make_toll.py` mixes the sound from real CC0 bell recordings (`audio/`), sets the type and encodes.
+- Measured: H.264 1080x1920, CRF 16, -14.0 LUFS, peak -4.0 dBFS, 0 flashes.
+- Plan review: `reviews/ANECHOIC_FLIP/toll-plan.md`. Video reviews: `toll-rounds.md` beside it.
 
 ## 2. The notes list (copy only, slides not made)
 
@@ -56,7 +56,8 @@ Thursdays with no TikTok post in the kits as of Dec 30: Jan 7 flip, Jan 21 notes
 - [ ] X first reply at go-live
 - [x] TikTok changed to a video; the owner left the call to the agent (Dec 31, 2026)
 - [x] Video rendered (Dec 31, 2026)
-- [ ] Gemini verdict on the finished video
+- [x] Astra 6.3 on the video: 8.2, then 8.8 approved after the rebuild (Dec 31, 2026)
+- [ ] Gemini verdict on the finished video (5.5 on the first cut; refused twice on the rebuild, so the owner runs it)
 - [ ] TikTok booked: @ndchvision, Thu Jan 7, 2027, 7:00 AM CT
 - [ ] Notes list slides made
 - [ ] First reading at 7 days
