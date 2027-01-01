@@ -376,3 +376,23 @@ eraser going back and forth over white paper (7 a second). Neither looks like a 
 3. **Watch for:** cuts traded back and forth between light and dark, pages, blades, wheels and spokes crossing a bright
    ground, a hand working fast over paper, lightning, lamps that fail.
 4. **Saturated red still needs an eye.** The check leaves out the separate red-flash rule, so flashing red is out, full stop.
+
+## Rule 47: the story passes on paper before anything is built, in every series
+
+Owner asked 2027-01-01, about NIGHT SHIFT and THE NEGATIVE: "they are beautiful ... but the stories have no objective
+convey no meaning", and "run your ideas there before creating from now on." Rule 42 already asked for this on reels.
+MECHANICA was built without it. Shown untitled, its ten films scored 2.0 to 4.5 for story with Gemini and 3.2 to 7.5
+with Astra, after days of passing "is this cut better than the last one?" Binding on every film, reel and cover idea
+from 2027-01-01: MECHANICA, MOTICLIPS, FREQ, REALMS, B line videos. Record: `docs/MECHANICA_STORIES.md`.
+
+1. **Five answers in plain words first.** Who is it? What do they want? What is in the way? What does it cost them?
+   What changes, and what does it mean in one sentence? A blank answer means there is no story yet.
+2. **Gemini and Astra both judge the written idea,** scoring story, meaning and emotion. Build only when the average of
+   both is 8.5 or better and neither says to drop it. Otherwise rewrite, or bring it to the owner with both scores.
+3. **Ask each judge for its own version.** Take the better beat, whoever wrote it.
+4. **A person, not a mechanism.** If the hands, the paper or the machine is the main character, start again.
+5. **The one who is helped sees it and gives something back.** It is the strongest pattern the ten rewrites turned up.
+   Use it where it fits, not every time.
+6. **Blind test the finished film.** Untitled, no explanation: "What happened? Who wants what? What does it cost? What
+   does it mean?" If the stranger has to invent it, it is not there. This comes before any comparison (rule 45).
+7. **Faces carry the turn.** At least one close shot where the feeling changes on a readable face.
