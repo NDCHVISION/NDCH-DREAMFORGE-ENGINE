@@ -61,7 +61,7 @@ def cyc(x,T): return (x+T/2)%T-T/2
 class Walk:
     clip='heavy'; X0=-35.2; TEMPO=.93; LEAN=-.03; HEAD=-.12
     def __init__(s,rig):
-        L.clipc('heavy'); s.Tc=K._C['heavy'][0][-1]; s.rig=rig; s.c0=.10; s.tg={}; xs=np.arange(-52,-30,.05); z=np.array([float(G.ground(x,G.track_y(x))) for x in xs]); k=np.hanning(25); k/=k.sum(); s.xs=xs; s.zs=np.convolve(np.pad(z,12,'edge'),k,'valid')
+        L.clipc('heavy'); s.Tc=K._C['heavy'][0][-1]; s.rig=rig; s.c0=.10; s.tg={}; xs=np.arange(-52,-16,.05); z=np.array([float(G.ground(x,G.track_y(x))) for x in xs]); k=np.hanning(25); k/=k.sum(); s.xs=xs; s.zs=np.convolve(np.pad(z,12,'edge'),k,'valid')
         vl=bpy.context.view_layer; pb=rig.pose.bones; q=[]
         for c in np.linspace(0,s.Tc,49)[:-1]:
             K.pose_at(rig,'heavy',c); vl.update(); h=lambda n:np.array(pb[P+n].head); y=lambda a,b:math.atan2((h(a)-h(b))[1],(h(a)-h(b))[0]); q.append((h('Hips')[0],y('LeftArm','RightArm'),y('LeftUpLeg','RightUpLeg')))

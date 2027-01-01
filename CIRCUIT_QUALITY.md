@@ -66,6 +66,7 @@ preview, and each render's PR says how they were met.
 | M30 | **Edge lights travel with a moving figure, and skin gets the lantern at the same strength as the coat.** A fixed light bleached his brown face to peach as he climbed past it. Compare face and hands at full size on the first, middle and last frame before the long render. |
 | M31 | **Look at full-size stills in the real set before the long render.** Plain-light previews hid ragged cuffs, a hose-smooth rope and the arm in the rail. `still.sh BEAT 8,45,100 out.jpg` takes two minutes. |
 | M32 | **Measure the trailing boot, don't eyeball it.** `stepcheck.py man` prints how far the shin kicks back and how deep a boot enters a step. On 001 II it went from 101 to 70 degrees and from 9 to 5 mm. Knees track over the toes: splayed knees are what puffs a long coat out like a bell. |
+| M33 | **Check his height over the ground for the whole shot, not the part the preview showed.** The height table for the 001 II walk stopped halfway along the path, so the hill rose and he did not: 25 cm too low by the last second, feet still clean. `armcheck.py walk` now prints hip height over the ground from first stride to last and fails past 5 cm. Previews run the full length of the shot. |
 
 ## L. Look
 
