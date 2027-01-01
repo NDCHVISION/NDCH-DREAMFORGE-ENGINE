@@ -22,6 +22,21 @@ Same file to both. **Gemini 4 Neon 5.5. Astra 6.3 Medium 8.2.** They agreed on t
 - sparks crossed the words: they now fade out above them
 - faint room tone in the hold: removed
 
-**Gemini: no verdict.** It refused twice ("I'm having a hard time fulfilling your request"), once per file, with two wordings. Other reviews in the same account were refused that evening too. Under rule 36 the owner has the file and the prompt.
+**Gemini on the work account: no verdict.** It refused twice ("I'm having a hard time fulfilling your request"), once per file, with two wordings. Other reviews in the same account were refused that evening too. Under rule 36 the owner has the file and the prompt.
 
-Final file: `ANECHOIC_toll_ndch.mp4`, SHA-256 `78e6f7901402001781784981f5284e26223620d4638fbe968e5e10a966fc120c`, 1080x1920 H.264 CRF 16, -14.0 LUFS, peak -4.0 dBFS, 0 flashes (rule 46). Not booked.
+File: `ANECHOIC_toll_ndch.mp4`, SHA-256 `78e6f7901402001781784981f5284e26223620d4638fbe968e5e10a966fc120c`, 1080x1920 H.264 CRF 16, -14.0 LUFS, peak -4.0 dBFS, 0 flashes (rule 46). Not booked.
+
+## Round 3, Dec 31, 2026
+
+**Gemini 4 Neon, run by the owner on the round 2 file (with Astra's two notes applied): 7.8, NOT APPROVED.** No blockers.
+
+| Finding | Triage |
+| --- | --- |
+| Major: sparks are stiff spikes, with none visible on the third toll | **Fixed.** They arc, cool from white to red and fall, on all three tolls (84, 64, 54) |
+| Major: the hold looks frozen and runs too long | **Fixed.** 6.2 s instead of 7.0 s, and the push goes from 4.5% to 7.5% |
+| Minor: dead zero after the cut reads as a dropout | **Fixed.** Dark room tone at about -47 dBFS and an 18 ms fade. Astra wanted absolute zero; Gemini heard the file and Astra could not, so Gemini wins here |
+| Minor: line 2 fades in softly | **Fixed.** Hard cut at 4.0 s |
+| Minor: the tolls sound alike | **Fixed.** Three recordings already; now also 1 to 2% apart in pitch, with a different hand bell and anvil balance |
+| Minor: bell lingers on the third apex | **Rejected.** All three swings have the same timing in code |
+
+Version 4: SHA-256 `c462076f0d3d3f3f0faf3720a94056c65a2b156969135dbe1d55c675f83bf6e6`, 6.2 s, -14.0 LUFS, peak -3.9 dBFS, 0 flashes. **No verdict on it yet. Not booked.**

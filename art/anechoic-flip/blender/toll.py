@@ -73,17 +73,17 @@ def place(sw, ex, rel, bow=0.0):
 
 # sparks: thrown once per hit, then only gravity, drag and cooling
 def burst(side, n, seed):
-    r = np.random.default_rng(seed); d = Vector((-.62 * side, -.30, -.62)).normalized(); out = []
+    r = np.random.default_rng(seed); d = Vector((-.84 * side, -.34, -.12)).normalized(); out = []
     while len(out) < n:
         u = (d + Vector(r.normal(0, .58, 3))).normalized()
         if u.dot(d) > .35:
-            out.append((u * float(.5 + 4.6 * r.random() ** 1.7), float(r.uniform(.11, .36)), float(r.uniform(.0010, .0021))))
+            out.append((u * float(.6 + 5.4 * r.random() ** 1.5), float(r.uniform(.16, .46)), float(r.uniform(.0010, .0024))))
     place(*pose({34: 0, 35: HALF, 36: 2 * HALF}[seed]))
     return bell.matrix_world @ Vector((-.945 * side, -.05, TOP - H - .022)), out      # where the ball meets the lip
 
 
-HITS = [(0, 1, *burst(1, 62, 34)), (HALF, .5, *burst(-1, 26, 35)), (2 * HALF, .5, *burst(1, 26, 36))]
-MATS = [g["glow"](f"c{i}", c, s) for i, (c, s) in enumerate([((1, .60, .24), 7), ((1, .44, .12), 4.5), ((1, .30, .05), 2.2), ((.9, .16, .02), .9)])]
+HITS = [(0, 1, *burst(1, 84, 34)), (HALF, .85, *burst(-1, 64, 35)), (2 * HALF, .75, *burst(1, 54, 36))]
+MATS = [g["glow"](f"c{i}", c, s) for i, (c, s) in enumerate([((1, .66, .30), 14), ((1, .46, .13), 8), ((1, .30, .05), 3.6), ((.9, .15, .02), 1.3)])]
 LAMPS = []
 for nm, off, en, sz in (("flash", (.03, -.16, -.07), 20, .03), ("spray", (-.26, -.42, .06), 48, .14), ("mouth", (.04, -.30, -.20), 22, .10)):
     d = bpy.data.lights.new(nm, "POINT"); d.color, d.shadow_soft_size = (1, .50, .16), sz
@@ -98,19 +98,19 @@ def sparks(f):
     for o, _, _ in LAMPS:
         o.data.energy = 0
     for start, power, origin, parts in HITS:
-        first = .085 if start == 0 else .055                           # frame 0 already shows the burst open
+        first = .085 if start == 0 else .085                           # frame 0 already shows the burst open
         age = (f - start) / FPS + first
         if f < start or age > .75:
             continue
         side = 1 if start != HALF else -1
         for o, off, en in LAMPS:                                       # a short glow that dies smoothly, never a strobe
             o.data.energy = en * power * exp(-(age - first) / .11); o.location = origin + Vector((off[0] * side, off[1], off[2]))
-        at = lambda v, t: origin + v * ((1 - exp(-2.2 * t)) / 2.2) + Vector((0, 0, -4.9 * t * t))
+        at = lambda v, t: origin + v * ((1 - exp(-4.0 * t)) / 4.0) + Vector((0, 0, -5.6 * t * t))
         for v, life, r in parts:
             if age > life:
                 continue
-            q = age / life; tail = min(.048 * (1 - .4 * q), .96 * age); pts = [at(v, max(0, age - tail * (1 - k / 5))) for k in range(6)]
-            rad = [r * (1 - .6 * q) * (.12 + .88 * (k / 5) ** .7) * (1 if k < 5 else .35) for k in range(6)]
+            q = age / life; tail = min(.050 + .030 * q, .96 * age); pts = [at(v, max(0, age - tail * (1 - k / 9))) for k in range(10)]   # long enough to show the fall
+            rad = [r * (1 - .6 * q) * (.10 + .90 * (k / 9) ** .8) * (1 if k < 9 else .35) for k in range(10)]
             vs, fs = g["tube"](pts, rad, 6, False)
             live.append(g["obj"]("spark", vs, fs, MATS[min(3, int(q * 4))]))
 
