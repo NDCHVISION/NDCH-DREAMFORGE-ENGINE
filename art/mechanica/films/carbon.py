@@ -154,7 +154,8 @@ def pose(K,f):
     # the copy
     o,gx,gy=COP; m=M['cop']
     if keep:
-        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,858,f)**1.6; C0=np.array([-.006-.05*dr,-.350,.004-.42*dr]); ang-=.5*dr; zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); far=np.clip((u+SW*.30)/SW,0,1)**1.7; cur=cur+far*(v/SH)**1.3*(.030+.005*sin(f*.052+.6)); zz=zz-far*(v/SH)**1.2*(.016+.003*sin(f*.052))-far*.006; V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
+        u=gx; v=gy+SH/2; t=(f-640)/260; sw=.05*sin(f*.045); bend=.35+.06*sin(f*.06); ang=radians(68)+.03*sin(f*.05); dr=ss(826,856,f)**1.4; C0=np.array([-.006-.40*dr,-.350-.05*dr,.004+.045*sm(0,.5,dr)]); ang+=.10*dr;   # the hand that holds it draws it out to the left, over the desk; it used to sink through the wood
+        zz=v*sin(ang); yy=v*cos(ang)+.020*np.sin(v/SH*pi*.9); cur=(u/SW)**2*.030*bend*4+.004*np.sin(u*30+v*20+f*.05); far=np.clip((u+SW*.30)/SW,0,1)**1.7; cur=cur+far*(v/SH)**1.3*(.030+.005*sin(f*.052+.6)); zz=zz-far*(v/SH)**1.2*(.016+.003*sin(f*.052))-far*.006; V=np.stack([C0[0]+u,C0[1]+yy-cur+sw*.0,C0[2]+zz],-1)
     else:
         tk=take(f); V=rt(gx,gy,m,.0030); pull=sm(585,640,f); c=np.array([-.068,-.092]); d=np.hypot(gx-c[0],gy-c[1]); lift=tk*.055*np.exp(-(d/.085)**2)+tk*.010*np.exp(-(d/.16)**2); V[...,2]+=lift; V[...,0]+=-.200*pull*pull; V[...,1]+=-.110*pull*pull; V[...,2]+=.05*pull*pull
     setmesh(K,o,V.reshape(-1,3)); cop=V

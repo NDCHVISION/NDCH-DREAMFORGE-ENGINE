@@ -6,7 +6,7 @@ import numpy as np
 from math import *
 from clock import *
 SHOTS=[('rise',0,118),('chalk',118,226),('sew',226,372),('slide',372,470),('pull',470,520),('feet',520,558),('fit',558,742),('more',742,842),('walk',842,900)]
-LOOPX=0
+LOOPX=8
 CAPS=[(['Three inches','*tall.*'],26,106,{'y':470}),(['He measured','his *shadow.*'],136,220,{'y':470}),(['He made it','*bigger.*'],798,841,{'y':470})]
 SHUT={'rise':.45}; BLEND=0
 CYC=dict(bounces=4,diffuse=3,trans=2,clamp=10.)
@@ -21,7 +21,21 @@ def gap(f):
     if f>=470: d=D0+3.15-sum(a*sm(t0+6,t0+24,f) for t0,a in HEAVE)
     if f>=742: d=D0-.21*sm(782,804,f)
     return d
-def lamp(f): return np.array([0.,YM-gap(f),0.])
+def lampx(f):
+    """the spool hits it from the right, so it goes a little to the left as well; every pull brings it back in line"""
+    if f<394: return 0.
+    return -.55*(1-exp(-(f-394)/14.))*(1-sum(a*sm(t0+6,t0+24,f) for t0,a in HEAVE)/sum(a for _,a in HEAVE))
+def lamp(f): return np.array([lampx(f),YM-gap(f),0.])
+# the spool. He pulls the last stitch tight, the thread tips it over, it rolls into the lamp.
+SP0=np.array([1.12,-4.30,0.]); SPM=np.array([-.80,-.60,0.]); SPA=np.array([.60,-.80,0.]); SPT,SPH=366,394   # where it stands, which way it rolls, which way it falls
+def spool(f):
+    """centre of its base, its axis, how far it has rolled"""
+    th=pi/2*cap((f-SPT)/11.,0,1)**2 if f>SPT else -.24*sin(pi*cap((f-353)/13.,0,1))      # it rocks after the thread, then goes over the other way
+    if f>SPT+11: th=pi/2-.05*abs(sin((f-SPT-11)*.9))*exp(-(f-SPT-11)/3.)
+    run=float(np.linalg.norm((np.array([0.,YM-D0,0.])-SP0-SPA*.28)[:2]))-.44; d=run*cap((f-SPT-8)/(SPH-SPT-8.),0,1)**1.5
+    if f>SPH: d=run-.62*(1-exp(-(f-SPH)/16.))
+    ax=np.array([0,0,cos(th)])+SPA*sin(th); base=SP0+SPA*.20*(1-cos(th))*(1 if th>0 else -1)+np.array([0,0,.20*abs(sin(th))])+SPM*d
+    return base,ax,d/.20
 def flame(f): return lamp(f)+[0,0,LZ]
 def onwall(p,f):
     L=flame(f); p=np.asarray(p,float); return L+(p-L)*(L[1]/(L[1]-p[1]))
@@ -43,7 +57,7 @@ STAND=dict(hz=.494,lean=0.,hl=0.,hr=0.,fl=(-.105,0,0),fr=(.105,0,0),al=(-.345,.0
 PULL=dict(yaw=pi,abs=1.,hz=.40,lean=-26.,hl=-8.,fl=(-.12,.24,0),fr=(.12,.06,0))
 key(0,**STAND); key(118,**STAND)
 key(119,hz=.33,lean=22.,hl=6.); key(140,hz=.33,lean=20.); key(186,hz=.494,lean=0.); key(216,hz=.494,lean=-3.,hl=-16.); key(226,**STAND)
-key(364,**STAND); key(392,hl=-14.); key(398,hz=.46,lean=6.,hl=4.); key(410,hz=.492,lean=0.,hl=0.); key(428,yaw=pi*.55,hl=0.); key(452,yaw=pi*.12,hl=-24.); key(469,yaw=pi*.05,hl=-28.)
+key(350,**STAND); key(357,lean=-9.,hz=.47); key(366,**STAND); key(392,hl=-14.); key(398,hz=.46,lean=6.,hl=4.); key(410,hz=.492,lean=0.,hl=0.); key(428,yaw=pi*.55,hl=0.); key(452,yaw=pi*.12,hl=-24.); key(469,yaw=pi*.05,hl=-28.)
 key(470,**{**PULL,'hz':.44,'lean':-8.})
 for t0,_ in HEAVE: key(t0,lean=-10.,hz=.435); key(t0+16,lean=-33.,hz=.375); key(t0+24,lean=-30.,hz=.38); key(t0+33,lean=-11.,hz=.43)
 key(690,**{**STAND,'yaw':2*pi,'hl':-6.}); key(706,hl=-24.); key(741,hl=-24.)
@@ -61,7 +75,7 @@ def walkx(f):
 def heave(f): return sum(sm(t0+2,t0+20,f)*(1-sm(t0+24,t0+36,f)) for t0 in [h[0] for h in HEAVE]+[781])
 def slipy(f):
     """his feet go before the lamp does"""
-    return sum(a*sm(t0+3,t0+10,f)*(1-sm(t0+17,t0+32,f)) for t0,a in((486,.07),(522,.12),(562,.08),(604,.07),(642,.06),(784,.09)))
+    return .35*sum(a*sm(t0+3,t0+10,f)*(1-sm(t0+17,t0+32,f)) for t0,a in((486,.07),(522,.12),(562,.08),(604,.07),(642,.06),(784,.09)))
 HEAD_=[]
 _c={}
 def tailor(f):
@@ -146,7 +160,7 @@ def air(f,x):
     if 372<=f<470 and f>394:   # plaster shaken loose
         n=260; t=f-394-r.uniform(0,16,n); u=np.clip(t,0,None); P=np.c_[r.uniform(-4,4,n),r.uniform(-.6,-.05,n),r.uniform(3.,7.5,n)-.5*.036*u*u*.5]; k=(t>0)&(P[:,2]>0); x.dust(P,P+np.c_[0*u,0*u,np.minimum(.018*u,.3)],np.tile([.9,.66,.42],(n,1))*k[:,None]*.5,r.uniform(.004,.013,n),x.c['foc'],2.8)
 def build(K):
-    global PC,LMP,LIGHT,FLM,CHK,ST,SUIT,NDL,TH,CHT,ROPE
+    global THW,COIL,PC,LMP,LIGHT,FLM,CHK,ST,SUIT,NDL,TH,CHT,ROPE
     import bpy
     rng=np.random.default_rng(2027)
     plaster=K.mat('plaster',lambda t:(lambda p:(lambda q,q2,q3,big,crk:dict(col=t.mix(t.mul(t.mul(t.ramp(crk,.007,.0),.7),t.ramp(t.noise(p,.21,2),.5,.62)),(.20,.13,.085),t.mix(t.ramp(big,.35,.68),t.mix(t.ramp(q[2],.3,.7),(.62,.46,.31),(.74,.58,.41)),(.50,.355,.23))),ro=.93,nor=t.bump(t.add(t.add(t.mul(q[2],.7),t.mul(q2[2],.35)),t.add(t.mul(q3[2],.18),t.mul(t.ramp(crk,.0,.007),.18))),.55,.05)))(t.tex(p,.045),t.tex(p,.19,(.3,.6,.1)),t.tex(p,.9,(.7,.1,.3)),t.noise(p,.33,3),t.a('TexVoronoi',{'Vector':t.a('Mapping',{'Vector':t.a('VectorMath',{0:p,1:t.a('TexNoise',{'Vector':p,'Scale':1.1,'Detail':5.}).outputs[1]},operation='ADD').outputs[0]}).outputs[0],'Scale':.23},feature='DISTANCE_TO_EDGE').outputs[0]))(t.pos()))
@@ -196,6 +210,8 @@ def build(K):
         V=K.box('shoe',(.062*u,.135*u,.034*u),dk,.013*u,4); fix(V,'a'+k,'R',(0,.030,-.026)); fix(K.box('heel',(.050*u,.040*u,.014*u),dk,.003*u,2),'a'+k,'R',(0,-.020,-.0385))
         sg=-1 if k=='l' else 1
         def hand(f,k=k): J=tailor(f); d=J['w'+k]-J['e'+k]; return K.M(J['w'+k]+nrm(d)*.026*u,Vector(tuple(d)).to_track_quat('Z','Y'))
+        if k=='l': COIL=[]
+        for z_ in(-.006,.008): o_=K.tube('coil',[(.0205*u*cos(a_),.0175*u*sin(a_),z_*u+.003*u*sin(a_)) for a_ in np.linspace(0,2*pi,26)],.0065,silk); COIL.append(o_); pc(o_,hand)      # the cord is wrapped once round each fist
         pc(K.lathe('palm',[(0,-.030*u),(.012*u,-.024*u),(.0175*u,-.004*u),(.016*u,.014*u),(.009*u,.030*u),(0,.033*u)],box,24,0),hand)
         def thumb(f,k=k): J=tailor(f); d=nrm(J['w'+k]-J['e'+k]); s=nrm(np.cross(d,[0,1,.2])); return K.M(J['w'+k]+(d*.024+s*.014)*u,Vector(tuple(d+s*.5)).to_track_quat('Z','Y'))
         pc(K.lathe('thumb',[(0,-.010*u),(.0065*u,-.004*u),(.0060*u,.014*u),(0,.020*u)],box,16,0),thumb)
@@ -238,7 +254,11 @@ def build(K):
     for i,z in enumerate((z0+.72,z0+.28,z0-.16)): o=K.lathe('btn',[(0,.03),(.055,.028),(.072,.014),(.070,0),(0,0)],goldm,32,0); o.rotation_euler=(pi/2,0,0); o.location=(.004*m,-.36,z); ST.append((o,340+i*5))
     # thread, from the eye of the needle to the spool
     TH=K.mesh('thr',np.zeros((60*6,3)),[(i*6+j,i*6+(j+1)%6,i*6+6+(j+1)%6,i*6+6+j) for i in range(59) for j in range(6)],silk,180)
-    o=K.lathe('spool',[(0,0),(.20,0),(.20,.05),(.11,.09),(.11,.47),(.20,.51),(.20,.56),(0,.56)],wood,48,.01); o.location=(1.55,-4.35,0); o=K.lathe('wind',[(.11,.095),(.17,.12),(.175,.28),(.17,.44),(.11,.465)],reel,48,0); o.location=(1.55,-4.35,0)
+    from mathutils import Quaternion
+    def spm(f):
+        b,a,ro=spool(f); v=Vector(tuple(a)); return K.M(b,Quaternion(v,-ro)@Vector((0,0,1)).rotation_difference(v))
+    for o in(K.lathe('spool',[(0,0),(.20,0),(.20,.05),(.11,.09),(.11,.47),(.20,.51),(.20,.56),(0,.56)],wood,48,.01),K.lathe('wind',[(.11,.095),(.17,.12),(.175,.28),(.17,.44),(.11,.465)],reel,48,0)): K.mover(o,spm)
+    THW=K.mesh('thw',np.zeros((60*6,3)),[(i*6+j,i*6+(j+1)%6,i*6+6+(j+1)%6,i*6+6+j) for i in range(59) for j in range(6)],silk,180)
     ROPE=K.mesh('rope',np.zeros((70*6,3)),[(i*6+j,i*6+(j+1)%6,i*6+6+(j+1)%6,i*6+6+j) for i in range(69) for j in range(6)],silk,180)
     # pins and snips on the boards: they jump when the table does
     for i in range(16):
@@ -255,7 +275,7 @@ def pose(K,f):
     for o,k in zip(FLM,(1.,.8)): o.scale=(1+.05*sin(f*1.1),1+.05*cos(f*1.4),(.96+.10*sin(f*.83)+.06*sin(f*1.9))*(1-.35*exp(-max(0,f-394)/5.)*(f>=394)))
     ch=119<=f<222
     for o in CHT: o.hide_render=not ch
-    NDL.hide_render=not(228<=f<360); TH.hide_render=NDL.hide_render
+    NDL.hide_render=not(228<=f<360); TH.hide_render=NDL.hide_render; THW.hide_render=not(236<=f<360)
     t=ss(CH0-14,CH1+6,f); t=cap((t-.02)/.96,0,1)
     for o,q in CHK: o.hide_render=not bool(f>=118 and (q<=t or f>=222))
     for o,q in ST: o.hide_render=bool(f<q)
@@ -266,12 +286,14 @@ def pose(K,f):
             if r<1: d=np.maximum(0,r-T); W[...,1]-=(.20*np.exp(-(d/.035)**2)*np.minimum(1,(1-r)*8))[:,None]
             o.data.vertices.foreach_set('co',W.astype('f4').ravel()); o.data.update()
     near=1-sm(8,44,f)*(1-sm(852,892,f)); K.setv('flame',24.-16*near); K.setv('fcore',52.-38*near)
-    ROPE.hide_render=not(372<=f<836)
+    ROPE.hide_render=not(226<=f<836)
+    for o in COIL: o.hide_render=ROPE.hide_render or float(plain(f)['abs'])<.6
     if not ROPE.hide_render:   # tied to the grip of the lamp; the loose end lies by his feet until he picks it up
-        A=lamp(f)+np.array([0,.150,.262]); u=np.linspace(0,1,70)[:,None]; J=tailor(f); a=float(plain(f)['abs']); G0=np.array([.22,YM-.10,.008]); B=G0*(1-a)+(J['wl']*.5+J['wr']*.5)*a; hv=heave(f); L=np.linalg.norm(B-A); sag=(1-.94*hv)*(.10 if a>.5 else .6); P=A*(1-u)+B*u; P[:,2]-=sag*4*(u*(1-u))[:,0]*min(1,L); n=18; k=np.linspace(0,1,n)[:,None]; tail=B*(1-k)+(np.array([.26,YM+.34,.006]))*k; tail[:,2]-=.10*4*(k*(1-k))[:,0]*a; tail[:,0]+=.06*np.sin(k[:,0]*9); P[-n:]=tail; P[:-n]=np.stack([np.interp(np.linspace(0,1,70-n),u[:,0],(A*(1-u)+B*u-np.array([0,0,1.])*sag*4*(u*(1-u))*min(1,L))[:,c]) for c in range(3)],-1); P[:,2]=np.maximum(P[:,2],.007); d=np.gradient(P,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]+1e-9; s1=np.cross(d,[0,0,1.]); s1/=np.linalg.norm(s1,axis=1)[:,None]+1e-9; s2=np.cross(s1,d); an=np.arange(6)*pi/3
+        A=lamp(f)+np.array([0,.150,.262]); u=np.linspace(0,1,70)[:,None]; J=tailor(f); a=float(plain(f)['abs']); G0=np.array([.22,YM-.10,.008]); B=G0*(1-a)+(J['wl']*.5+J['wr']*.5)*a; hv=heave(f); L=np.linalg.norm(B-A); sag=max(0.,1-1.02*hv)*(.07 if a>.5 else .6); P=A*(1-u)+B*u; P[:,2]-=sag*4*(u*(1-u))[:,0]*min(1,L); n=18; k=np.linspace(0,1,n)[:,None]; tail=B*(1-k)+(np.array([.26,YM+.34,.006]))*k; tail[:,2]-=.10*4*(k*(1-k))[:,0]*a; tail[:,0]+=.06*np.sin(k[:,0]*9); P[-n:]=tail; P[:-n]=np.stack([np.interp(np.linspace(0,1,70-n),u[:,0],(A*(1-u)+B*u-np.array([0,0,1.])*sag*4*(u*(1-u))*min(1,L))[:,c]) for c in range(3)],-1); P[:,2]=np.maximum(P[:,2],.007); d=np.gradient(P,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]+1e-9; s1=np.cross(d,[0,0,1.]); s1/=np.linalg.norm(s1,axis=1)[:,None]+1e-9; s2=np.cross(s1,d); an=np.arange(6)*pi/3
         W=P[:,None]+.0065*(s1[:,None]*np.cos(an)[None,:,None]+s2[:,None]*np.sin(an)[None,:,None]); ROPE.data.vertices.foreach_set('co',W.astype('f4').ravel()); ROPE.data.update()
     if not TH.hide_render:
-        J=tailor(f); A=J['wr']+np.array([0,.0,.0]); B=np.array([1.38,-4.35,.30]); u=np.linspace(0,1,60)[:,None]; P=A*(1-u)+B*u; P[:,2]-=(.26*4*(u*(1-u))[:,0]); P[:,2]=np.maximum(P[:,2],.006); an=np.arange(6)*pi/3; W=P[:,None]+.0024*np.stack([0*an,np.cos(an),np.sin(an)],-1)[None]; TH.data.vertices.foreach_set('co',W.astype('f4').ravel()); TH.data.update()
+        J=tailor(f); A=J['wr']+np.array([0,.0,.0]); B=SP0+np.array([-.15,-.09,.30]); u=np.linspace(0,1,60)[:,None]; P=A*(1-u)+B*u; P[:,2]-=(.22*(1-sm(350,358,f))*4*(u*(1-u))[:,0]); P[:,2]=np.maximum(P[:,2],.006); an=np.arange(6)*pi/3; W=P[:,None]+.0024*np.stack([0*an,np.cos(an),np.sin(an)],-1)[None]; TH.data.vertices.foreach_set('co',W.astype('f4').ravel()); TH.data.update()
+        w=needlehead(f)+np.array([0,-.06,0]); P=A*(1-u)+w*u; P[:,2]-=.16*(1-sm(350,358,f))*4*(u*(1-u))[:,0]; W=P[:,None]+(.0024+.006*u)[:,None]*np.stack([np.cos(an),0*an,np.sin(an)],-1); THW.data.vertices.foreach_set('co',W.astype('f4').ravel()); THW.data.update()
 def score(M):
     """Everything is the size of the man who makes it: claves for his feet, a tiny shaker for his chalk, sleigh bells held in the fist for pins. His tune is a three-string strumstick, a folk thing a small man could play. The lamp is the only big sound here, a real snare drum dragged on its side, and it gets heavier every time he pulls."""
     import real as R
@@ -293,8 +315,11 @@ def score(M):
     for k in range(34): f=236+3.4*k; P(R.hit('Sleigh Bells','Sleighbells_Hit',6+3*(k%3),k,.035,2500,None,.025),f,.10,.2,.3)      # the needle
     for g in('tr','bd','sl','sr','lp'): a,b=ROLL[g]; d=(b-a)/30.; x=R.hit('Cabasa','',-6,len(g),min(d,.5),300,3200,.2); P(x,a,.22,{'sl':-.4,'sr':.4}.get(g,0),.4)
     for i in range(3): P(R.hit('Woodblock','',3,i,.08,None,4500),340+5*i,.34,0,.35)
+    # he pulls it tight, and his own thread does it
+    P(R.note(SK,'A3','vl3',d=.5,rel=.2),355,.42,.1,.3); P(R.hit('Cajon','hit1_f',-3,0,.30,None,2200),377,.70,.35,.35); P(R.hit('Claves','',-14,1,.14,None,2400,.1),377.5,.55,.35,.35)
+    for k in range(9): f=379+1.75*k-.05*k*k; P(R.hit('Cajon','hit2_mp',-2+2*(k%2),k,.10,None,1800,.07),f,.22+.05*k,.35-.03*k,.3)
     # the lamp goes
-    M.hush(382,393.4,.25)
+    M.hush(391.6,393.4,.4)
     def drag(f,d,g,s_=-10): 
         x=R.hit('Guiro','Slow',s_-6,int(f)%2,d,120,2000,.25); P(x,f,g,0,.4); P(R.hit(RS,'low_sn.*vl1',s_,int(f)%3,d,70,1500,.35),f,g*1.1,0,.4)
     P(R.hit(RS,'low_ns.*vl3',-10,0,1.1,None,1600),394,1.15,0,.45); P(R.hit('Sleigh Bells','sleighbell2_hit_loud',-3,0,.5,900,None),395,.5,.2,.45); drag(396,1.5,.75,-9)

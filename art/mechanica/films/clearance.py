@@ -211,14 +211,18 @@ def BI_(n):
     return BI[n]
 
 def score(M):
-    """What goes past his face is a breath: a player's air through a long wooden pipe, slowed until it is the size of a bell. The oak complains through a bowed iron drum. The bell itself is struck once in the whole film, when he reaches out his hand. No pad, no drone, no boom, no whoosh."""
+    """The weight is in the oak: a loaded yoke creaking and its iron pin settling at the end of every swing. What goes past his face is only air, short and close, a player's breath bent downward as it leaves. The bell itself is struck once in the whole film, when he reaches out his hand. No pad, no drone, no boom, no whoosh."""
     import real as R
     q=np.random.default_rng(4); SR=M.SR; half=T/2; P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); G_=PULL+SH
     src=[R.hit('Didgeridoo',p,-9,0,None) for p in('Sus2','Sus3','Sus8')]
     for k in range(24):
-        f=k*half; s=shot(SHOTS,f%900)[0]; near=dict(front=.8,side=1.05,swap=.10,over=.22,near=.95,grab=1.4,teach=.20,hand=.09,side2=.50,close=.16,give=1.15)[s]; x=src[k%3]; L=int(1.15*SR); a=int((.6+.31*(k%4))*SR)%max(1,len(x)-L-1); y=x[a:a+L]; u=np.linspace(0,1,len(y)); e=np.where(u<.5,(u/.5)**2.6,((1-u)/.5)**1.7)
-        P(M.bp(y,None,260+900*near)*e,f-.5*1.15*30+1,1.25*near,.0,.3); P(M.bp(y,900,4200)*e**2.2,f-.5*1.15*30+1,.9*near,(.5,-.5)[k%2],.35)
-        c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.05+.26*near,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.04+.18*near,(-.35,.35)[k%2],.35)
+        f=k*half; s=shot(SHOTS,f%900)[0]; near=dict(front=.8,side=1.05,swap=.10,over=.22,near=.95,grab=1.4,teach=.20,hand=.09,side2=.50,close=.16,give=1.15)[s]; x=src[k%3]; d=.62; L=int(d*SR); a=int((.6+.31*(k%4))*SR)%max(1,len(x)-2*L-1); tt_=np.linspace(-1,1,L); rate=2**((1.6-3.2/(1+np.exp(-tt_*7)))/12*2.2); y=np.interp(a+np.cumsum(rate),np.arange(len(x)),x); e=np.exp(-(tt_/.34)**2)*(1+.35*np.interp(tt_,np.linspace(-1,1,14),q.normal(size=14)))
+        air=M.bp(y,240,700+1500*near)*.8+M.bp(y,1100,5200)*1.1+M.bp(q.normal(size=L),300,1500+900*near)*.16*np.exp(-(tt_/.28)**2); pan_=np.clip(tt_*1.3,-.9,.9)*(1,-1)[k%2]; w_=air*e
+        P(w_,f-.5*d*30,1.35*near*(.25+.75*min(1,near)),(.5,-.5)[k%2]*.5,.16)
+        for z,(st,g_) in enumerate(((-15,.62),(-21,.5))):      # the oak yoke, loaded at the end of every swing
+            c=R.hit('Guiro','Slow',st-2*(k%2)+q.uniform(-.8,.8),(k+z)%2,.80+.12*z,160,2300,.35); ca=int(.22*len(c)); c[:ca]*=np.linspace(0,1,ca)**1.5; P(c,f+half/2-13+5*z+q.uniform(-1,1),g_*(.16+.50*near),(-.45,.45)[k%2],.4)
+        for z in range(3): P(R.hit('Anvil','Hit3_v1',-9-3*z,z,.09,300,3600,.06),f+half/2+3+2.3*z+q.random(),.07+.16*near*(1-.25*z),(-.4,.4)[k%2],.4)      # the pin in its iron
+        c=f+half/2; P(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4)*np.sin(np.linspace(0,pi,int(.9*SR))[:len(R.hit('Brake Drum','Bowed',-19-3*(k%2),k%2,.9,None,900,.4))])**1.3,c-10,.03+.13*near,(-.4,.4)[k%2],.4); P(R.hit('Brake Drum','YarnM_v1',-14,0,.35,None,700),c+4,.04+.18*near,(-.35,.35)[k%2],.35)
     boot=lambda f,g,s_=-9,pan=.1:(P(R.hit('Cajon','hit1_mp',s_,int(f)%2,.28,None,900),f,g,pan,.3),P(R.hit('Cabasa','Hit',-5,0,.06,1200,6000),f,g*.16,pan,.25))
     for f,g in((170,.42),(184,.46),(194,.36),(206,.5),(242,.38),(255,.42),(271,.6),(284,.55),(245+SH,.34),(258+SH,.38),(G_+8,.75),(G_+14,.7)): boot(f,g)
     for i,f in enumerate((734,749,765,781,790,840)): boot(f,.16+.045*i,-7,-.5+.09*i)      # someone else is coming up
@@ -226,8 +230,8 @@ def score(M):
         M.hush(G_-18+d,G_-2+d,.55); P(R.hit('Claps','SoloClap_vl4',-16,0,.22,None,1500),G_+d,1.0,.2,.3); P(R.hit('Cajon','hit2_f',-8,0,.35,None,800),G_+d,.8,.1,.3)
     for f,d,g,lo in((G_+20,.5,.20,620),(430,1.2,.12,520),(478,1.3,.09,480),(588,1.7,.15,420)): u=M.tt(d); P(M.edge(M.bp(q.normal(size=len(u)),lo,2300)*np.sin(pi*u/d)**(.7 if d<1 else 1.6),1200),f,g,.05,.12)      # his own breath: caught, slower, let go
     for k in range(8): f=G_+26+18*k+k*k*.7; P(R.hit('Cajon','hit1_mp',-17,0,.18,None,160),f,.60*(1-k/10.),0,.05); P(R.hit('Cajon','hit1_mp',-19,1,.16,None,140),f+5.5,.42*(1-k/10.),0,.05)      # and his heart
-    # the worn stone answers a boot with one low iron note, the same note each time somebody stands there
-    for f,g in((40,.24),(206,.34),(284,.38),(600,.30),(700,.30)): P(R.hit('Brake Drum','Drum2_Susp_v1',-15,0,2.6,None,1500,1.2),f,g,0,.6)
+    # boots on worn stone, close and dry
+    for f,g in((206,.30),(284,.34),(600,.24),(700,.24)): P(R.hit('Claves','',-19,int(f)%3,.10,None,1500,.07),f,g,0,.25)
     P(R.hit('Hand Bells, Nepalese','HB_1',-17,0,7.5,None,None,3.),G_+GV,1.25,0,.6)
-    M.extra=M.nz(90,520)*.006
+    M.extra=M.nz(260,900)*.004
 NT=lambda s:36.708*2**((s+12)/12)

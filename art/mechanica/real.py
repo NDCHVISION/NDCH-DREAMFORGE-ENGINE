@@ -32,3 +32,11 @@ def note(inst,name,pat='',n=0,d=None,att=0.,rel=.3,bend=0.):
     if d: x=x[:int(d*M.SR)]
     if att: a=int(att*M.SR); x[:a]*=np.linspace(0,1,a)**2
     a=min(len(x)//2,int(rel*M.SR)); x[-a:]*=np.linspace(1,0,a)**1.5; return x
+def play(inst,name,pat='',n=0,d=1.,att=.04,rel=.25,scoop=35.,drift=9.,swell=.25,breath=.0,seed=0):
+    """a note the way a person plays it: it starts a little under pitch and is pushed up into place, wanders by a few cents, leans into the middle, and the breath can be heard. scoop and drift in cents"""
+    r=np.random.default_rng(seed+int(d*997)+(midi(name) if isinstance(name,str) else int(name))); x=note(inst,name,pat,n,d=d*1.06+.05,att=0,rel=.01); L=min(int(d*M.SR),len(x)-400); t=np.arange(L)/M.SR
+    k=max(4,int(d*5)+2); w=np.interp(t,np.linspace(0,d,k),r.normal(0,drift,k)); c=w-scoop*np.exp(-t/.055)-.35*scoop*np.exp(-np.maximum(0,d-t)/.07); y=np.interp(np.clip(np.cumsum(2**(c/1200)),0,len(x)-2),np.arange(len(x)),x)
+    e=np.interp(t,[0,att,d*.45,d-rel,d],[0,1-swell*.5,1.+swell*.4,1-swell*.3,0]) if d>att+rel+.05 else np.sin(np.pi*t/d)**.6
+    e=e*(1+np.interp(t,np.linspace(0,d,k*2),r.normal(0,.05,k*2))); y=y*e
+    if breath: b=M.bp(r.normal(size=L),900,6500); y=y+b*breath*(.25+1.1*np.exp(-t/.05))*np.minimum(1,t/.012)*np.interp(t,[0,d*.8,d],[1,.8,0])
+    return y

@@ -227,7 +227,7 @@ def score(M):
     """The lamp is the lowest reed of a harmonica, cut off in the first half second. Her ladder is cowbells held in the hand, her tools are a hi-hat foot, the bus is palms on a low conga, faster as it pulls away and slower as it stops. When the lamp comes back on it is that same reed, and then the harmonica has the rest of the tune for the ride home."""
     import real as R
     q=np.random.default_rng(12); P=lambda x,f,g,pan=0,w=.3:M.put(x,f,g,pan,w); HM='Harmonica-Hohner-Special20-F'; CO='Conga'
-    hm=lambda f,n_,d,g,kind='_Normal_',pan=0.,w=.5,hi=None:P((lambda x:M.bp(x,90,hi) if hi else x)(R.note(HM,n_,kind,d=d,att=.05,rel=.30)),f,g,pan,w)
+    hm=lambda f,n_,d,g,kind='_Normal_',pan=0.,w=.35,hi=None:P((lambda x:M.bp(x,90,hi or 4200))(R.play(HM,n_,'_HandVib_' if d>.9 else '_Soft_|_Vib_|_Normal_',d=d*1.10,att=.07,rel=.24,scoop=62,drift=7,swell=.55,breath=.035,seed=int(f))),f+q.uniform(-1.6,1.6),g,pan,w)
     hm(0,'F3',.45,.60,pan=.2,hi=1500); P(R.hit('Hi-Hat Cymbal','HitC_v3',-2,0,.10,900,8000,.06),4,.35,.2,.4); P(R.hit('Hi-Hat Cymbal','HitC_v2',2,1,.08,900,8000,.05),9,.28,.2,.4); P(R.hit('Cowbells','Cowbell2_Muted_v2',-3,0,.25),OUT_,.50,.2,.45)
     for k in range(3): P(R.hit(CO,'Tumba_HitFM_v3',-6,k%2,.3,None,900),max(0,-4+10*k),.50*(1-.15*k),-.15,.3)      # her boots
     last=-1

@@ -365,18 +365,20 @@ def score(M):
     w=np.array([om(x) for x in range(901)]); ph=np.cumsum(np.interp(ff,np.arange(901),w)*30)/SR; wob=np.interp(ff,np.arange(901),[off(x)+buck(x) if x<NX else .001 if x<700 else .03*sm(700,790,x) for x in range(901)])/.040
     def rim(name,semi,pan):      # a long bowed glass, read at a speed that follows the wheel
         x=R.load([p for p in R.files('Wine Glasses') if name in p and 'Slow' in p and 'Main' in p][0]); x=x[int(1.5*SR):int(21*SR)]; n_=len(x); fa=int(1.5*SR); x=x.copy(); x[:fa]=x[:fa]*np.linspace(0,1,fa)+x[-fa:]*np.linspace(1,0,fa); x=x[:-fa]
-        pos=np.cumsum(2**(np.asarray(semi)/12.)*np.ones(len(ff)))%(len(x)-2); y=np.interp(pos,np.arange(len(x)),x); return np.stack([y*(1-pan),y*(1+pan)],1)
+        pos=np.cumsum(2**(semi/12.)*np.ones(len(ff)))%(len(x)-2); y=np.interp(pos,np.arange(len(x)),x); return np.stack([y*(1-pan),y*(1+pan)],1)
     beat=np.clip(wob,0,1.3); det=-1.15*beat*(1+.35*np.cos(ph)); lv=lin([0,100,150,186,284,300,330,392,410,520,560,640,720,796,880,900],[.8,.8,.5,.62,.62,.22,.05,.04,.4,.8,.62,.25,.30,.6,.8,.8])
     a=rim('D#4',-12+0*ff[0],-.25); b=rim('D#4',-12+det,.25); c=rim('A#4',-12-.6*beat,.1); shimmer=1-.55*beat*(.5+.5*np.cos(ph*1.))
-    M.extra=(a*.85+b*.85*shimmer[:,None]+c*(.16+.55*np.clip(1-beat,0,1))[:,None]*(lin([0,400,520,700,780,900],[.3,.3,1.,.8,.3,.3]))[:,None])*lv[:,None]*.34
+    M.extra=(a*.85+b*.85*shimmer[:,None]+c*(.16+.55*np.clip(1-beat,0,1))[:,None]*(lin([0,400,520,700,780,900],[.3,.3,1.,.8,.3,.3]))[:,None])*lv[:,None]*.25
     # the wall going past: every high side of the clay knocks a fingertip
     for k in range(int(ph[-1]/(2*pi))+1):
         for off_,tk,g0 in((0,'_1_hit_vl1',.9),(2.2,'_3_hit_vl1',.55),(4.1,'_4_hit_vl1',.35)):
             i=int(np.searchsorted(ph,2*pi*k+off_)); 
             if i>=len(ph): continue
             f=i/SR*30; z=wob[i]
-            if f<284 or f>780: f<900 and P(R.hit('Darbuka',tk,-9+3*q.random(),k%2,.20,None,1900),f+q.normal()*.35*z,g0*(.22+.5*min(1,z))*(.75+.5*q.random()),.3*np.sin(k*1.7),.18)
+            if f<284 or f>780: f<900 and P(R.hit('Darbuka',tk,-9+3*q.random(),k%2,.20,None,1900),f+q.normal()*(.55+.75*z),g0*(.22+.5*min(1,z))*(.45+.95*q.random()),.3*np.sin(k*1.7),.18)
             elif 396<f<530 and off_==0: P(R.hit('Darbuka',tk,-10,k%2,.16,None,1100),f,.34*min(1,z+.12),-.15,.15)
+    # wet hands on wet clay, pressing harder on the high side of every turn
+    o=R.hit('Ocean Drum','Sus_2',-4,0,None,420,3600); o=np.resize(o,len(ff)); gr=lin([0,106,118,212,222,284,300,395,410,530,545,780,800,900],[1.,1.,.75,1.1,.35,.5,0,0,.9,.9,0,0,1.,1.])*(.38+.62*np.clip(np.cos(ph)*.6+.4,0,1)**2)*(1+.35*np.interp(ff,np.arange(0,901,7),q.normal(size=len(np.arange(0,901,7))))); M.extra=M.extra+(o*gr*.085)[:,None]
     P(R.hit('Darbuka','_2_hit_vl2',-10,0,.5),111,.95,-.4,.35); P(R.hit('Ocean Drum','Sus_2',-3,0,1.1,500,5200,.8)*np.linspace(0,1,int(1.1*SR))[:None] if 0 else R.hit('Darbuka','_5_hit_vl1',-6,1),118,.30,-.45,.35)      # two hands come off
     P(R.hit('Darbuka','_2_hit_vl2',-15,1,.9,None,900),218,1.1,0,.35)      # the wall folds
     # his hand nearly helps: nothing but the glass holding its breath
@@ -392,7 +394,6 @@ def score(M):
     # she looks up. The tune goes on without its last note, because he has gone
     for f,nt,g in((656,'F3',.34),(686,'D#3',.30),(716,'G#2',.36)): P(R.note('Mbira dzaVadzimu Nyamaropa, Zimbabwe, Low B',nt,'',0),f,g,.3,.45)
     for f,g in((752,.30),(778,.45),(789,.40)): P(R.hit('Darbuka','_2_hit_vl1',-9,0,.4,None,1500),f,g,.3,.25)
-def wbat(f): return (off(f)+buck(f))/.04
 NT=lambda s:46.25*2**(s/12)
 ROOM=(1.3,.28)
 if __name__=='__main__':

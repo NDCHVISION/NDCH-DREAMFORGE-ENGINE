@@ -225,7 +225,7 @@ def pose(K,f):
     for o in DEB: o.hide_render=False
     for o in BALL.children: o.hide_render=False; o.visible_camera=not(s in('eyes','through','hang','take'))
 def score(M):
-    """A wall comes down in concert drums and loose wood. The cable is a gourd scraped slowly. The photograph is two small things: its frame ticking on the paper, a muted triangle, and a child's clay ocarina, which is her. The ocarina says three notes when the frame hangs level, and only finishes the tune once somebody has taken her off the wall."""
+    """A wall comes down in concert drums and loose wood. The cable is a gourd scraped slowly. The photograph is two small things: its frame ticking on the paper, a muted triangle, and a clay ocarina blown softly by somebody who is not a musician, which is her. The ocarina says three notes when the frame hangs level, and only finishes the tune once somebody has taken her off the wall."""
     import real as R
     q=np.random.default_rng(10); P=lambda x,f,g,pan=0,w=.35:M.put(x,f,g,pan,w); OC='Ocarina, Small'
     P(R.hit('Bass Drum 1','_v7_rr1',-9,0,2.0),HIT,1.35,0,.45); P(R.hit('Cajon','hit1_fff',-12,0,.9),HIT,1.1,.1,.35); P(R.hit('Slit Drum','',-16,1,.9,None,1400),HIT+1.3,.9,-.2,.35); P(R.hit('Cajon','hit2_f',-9,1,.6),HIT+4.5,.6,.25,.4)
@@ -241,7 +241,7 @@ def score(M):
     for k in range(9): f=500+12.5*k; P(R.hit('Claves','',-12+2*(k%2),k,.05,None,2600,.03),f+2,.42*exp(-k/3.4),(-1)**k*.25,.3)
     for f,g in((246,.20),(312,.22),(378,.24),(444,.26)): P(R.hit('Triangles','Triangle6_HitM_v1',-5,int(f)%2,.35,None,5200,.3),f,g,.15,.6)      # the nearer we get, the more we hear the glass over her
     P(R.hit('Triangles','Triangle6_HitM_v2',-9,0,.5,None,4200,.4),493,.26,.3,.5)
-    sing=lambda f,n_,d,g,kind='sustain':P(R.note(OC,n_,kind,d=d,att=.05 if kind=='sustain' else 0,rel=.35),f,g*.62,-.05,.7)
+    sing=lambda f,n_,d,g,kind='':P(R.play('Ocarina, Typical',n_,'',d=d,att=.06,rel=.22,scoop=55,drift=13,swell=.5,breath=.055,seed=int(f)),f+q.uniform(-1.2,1.2),g*.70,-.05,.45)
     for f,n_,d,g in((528,'D5',.9,.30),(556,'F5',.7,.28),(578,'E5',1.5,.30)): sing(f,n_,d,g)
     for f,n_,d,g in((652,'D5',.8,.34),(676,'F5',.6,.32),(694,'A5',1.7,.36)): sing(f,n_,d,g)      # her eyes
     M.hush(764,784,.55)
