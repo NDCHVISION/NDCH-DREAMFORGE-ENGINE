@@ -53,5 +53,7 @@ Dialogue: 0,0:00:20.77,0:00:22.40,Reel,,0,0,0,,{\pos(360,992)}{\blur14\bord10\1a
 Dialogue: 1,0:00:20.77,0:00:22.40,Reel,,0,0,0,,{\pos(360,992)}{\blur1.5}and still {\1c&H6AC4E9&}never see{\1c&HEBF2F5&}
 Dialogue: 0,0:00:22.41,0:00:24.13,Reel,,0,0,0,,{\pos(360,992)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}what lives behind it.
 Dialogue: 1,0:00:22.41,0:00:24.13,Reel,,0,0,0,,{\pos(360,992)}{\blur1.5}what lives {\1c&H6AC4E9&}behind it.{\1c&HEBF2F5&}
-Dialogue: 0,0:00:24.86,0:00:27.48,Reel,,0,0,0,,{\pos(360,992)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Presence is not access.
-Dialogue: 1,0:00:24.86,0:00:27.48,Reel,,0,0,0,,{\pos(360,992)}{\blur1.5}Presence is not {\1c&H6AC4E9&}access.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:24.86,0:00:26.67,Reel,,0,0,0,,{\pos(360,992)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Presence is not access.
+Dialogue: 1,0:00:24.86,0:00:26.67,Reel,,0,0,0,,{\pos(360,992)}{\blur1.5}Presence is not {\1c&H6AC4E9&}access.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:26.85,0:00:28.98,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(851,500)\blur16\bord12\1a&HFF&\3c&H000000&\3a&H58&\shad0}PRESENCE
+Dialogue: 1,0:00:26.85,0:00:28.98,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(851,500)\bord1\blur.6}PRESENCE

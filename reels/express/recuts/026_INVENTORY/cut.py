@@ -50,8 +50,11 @@ def count(t):                                    # one, two, three: the hands ag
     if t<18.42:v=t-CNT[2][0];return cam(held(.9),1.85+.10*v,455,690)
     v=t-18.42;f=cam(A3,1.03+.03*v,545,965);m=np.full((480,270),.12,np.float32)
     for _,(x,y,rx,ry) in CNT:m=np.maximum(m,1.2*pool(x,y,rx,ry,1.5))
-    return light(f,m*(1-e((t-(END-.42))/.38)))
-SH=[(0,sun),(OFF,out_),(K(7),seek),(K(13.5),coat),(K(19.7),cup),(K(26),door),(K(32),after),(K(36),wide),(K(39.6),count)]
+    return light(f,m)
+def back(t):                                     # the opening, walked backwards: the dark gives way to the light everyone wanted
+    u=t-BACK;r=END-t;q=e(u/(END-BACK-.25));f=cam(clip(C,1,1+.8*r)[:,::-1],1.95-.50*e(r/2.2),540,430+470*e(r/2.2));m=.05+.95*pool(135,188,34+300*q**2,95+420*q**2)*(.25+.75*e(u/.5))
+    return glare(light(f,np.clip(m+.0,0,1.0)),.34*q**3)
+SH=[(0,sun),(OFF,out_),(K(7),seek),(K(13.5),coat),(K(19.7),cup),(K(26),door),(K(32),after),(K(36),wide),(K(39.6),count),(BACK,back)]
 _s=np.clip((gy-285)/110,0,1);SC=np.clip(cv2.resize(np.dstack([1-.38*_s*_s*(3-2*_s)]*3).astype(np.float32),(W,H))*255,0,255).astype(np.uint8)
 def frame(t,n):
     i=max(k for k,s in enumerate(SH) if t>=s[0]-1e-6);f=SH[i][1](t);return finish(f,n,SC)

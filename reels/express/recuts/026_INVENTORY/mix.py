@@ -11,7 +11,8 @@ def lay(a,z,src,g,fi=.006,fo=.03,low=None):
 lay(0,K(4),30.28,.80,fi=.002,fo=.02)
 lay(K(13.5),K(36),.19,.95,fi=.3,fo=.1,low=900)
 lay(K(36),K(39.6),42.0,.80,fi=.25,fo=.02,low=1500)
-lay(18.42,END,42.0,.95,fi=.006,fo=1.2,low=900)             # the song comes back on the third thing counted
+lay(18.42,END,42.0,.95,fi=.006,fo=.05,low=900)             # the song comes back on the third thing counted
+lead_in(mu,M,30.28,END,BACK,.80,xf=1.0)
 mu*=(1-.5*tk)[:,None];st=lambda x:np.stack([x,x],1)
 def noise(d,f0,f1):x=bp(rng.normal(0,1,(int(d*SR),2)),f0,f1);return x/x.std()
 fx=np.zeros((N,2))
@@ -48,5 +49,5 @@ for a,c in((0,1.6),(1.9,2.9),(3,5.2),(5.7,7.8),(8,9.8),(10,12.3),(12.6,14.4),(14
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])
 R=[("Everyone wants",*A(0,0.0,.72)),("the *light* back.",*A(0,.72,1.48)),("Fair.",*A(1,2.06,2.5)),("But the dark",*A(2,3.37,3.9)),("shows you what",*A(2,3.9,4.68)),("was *given.*",*A(2,4.68,5.25)),("The chair.",*A(3,6.33,6.9)),(r"*Someone*\Nheld you up.",*A(4,7.75,8.8)),("The cup.",*A(5,9.42,9.9)),(r"*Someone*\Nkept it warm.",*A(6,10.53,11.6)),("The door.",*A(7,12.34,12.85)),(r"*Someone*\Nleft it open.",*A(8,13.59,14.6)),("None of it was owed.",*A(9,15.44,16.42)),("All of it was *given.*",*A(10,17.0,18.0)),("*Count them now.*",17.0,18.25)]
 ts=lambda t:f"0:00:{t:05.2f}"
-ass(R,'c.ass',f"Dialogue: 1,{ts(18.62)},{ts(END)},Reel,,0,0,0,,{{\\pos(373,1085)\\fs84\\fsp26\\blur.6\\1c&H6AC4E9&}}NDCH\n")
+ass(R,'c.ass',title('INVENTORY',18.72,20.72))
 if len(sys.argv)>1:master(mix,vo,'plate.mp4','c.ass',sys.argv[1],END)
