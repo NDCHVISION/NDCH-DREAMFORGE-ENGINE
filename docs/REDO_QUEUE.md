@@ -2,7 +2,7 @@
 
 Owner, Dec 29, 2026: every older reel is redone in the newer editing style before it is posted again, and only the best iteration goes to groups or platforms. 034 ANECHOIC onward and the new 032 FREE FALL already have it.
 
-**Each one gets:** Gemini's notes on the old cut, one directing idea from its script (rule 43), a rebuild from original footage, release gate, Gemini again, a new cover, the owner's yes, then every platform.
+**Each one gets:** Gemini's notes on the old cut, one directing idea from its script (rule 43), a rebuild from original footage, release gate, loop check, Gemini again, the free 10 question (`docs/FREE_TEN.md`), a new cover, the owner's yes, then every platform.
 
 **Order:** reach it already had, and how fast it lost people. Numbers are lifetime at Nov 29 and 30, 2026, and small.
 
