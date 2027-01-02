@@ -52,5 +52,6 @@ When a numbered reel goes live on Instagram and TikTok, it is sent by DM that ev
 | 034 ANECHOIC | Dec 28, 2026 | 28 of 28 | 79 of 82 |
 | AXIOM, second version (owner asked) | Dec 29, 2026 | 28 of 28 | 80 of 80 |
 | 035 BACKWASH (owner asked, over the weekly limit) | Dec 31, 2026 | 26 of 28 | 82 of 82 |
+| STRUCK, art post (owner asked, over the weekly limit) | Jan 1, 2027 | skipped, resting the account | 82 selected, note seen in 75 chats |
 
 Sends before this page: 029 PRESENCE, 030 RECEPTION, 031 SAME IRON and FREQ 002.
