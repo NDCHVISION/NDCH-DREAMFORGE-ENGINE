@@ -7,14 +7,14 @@ from mathutils import Vector
 from figure import BI,FACES
 import dress as D
 class Head:
-    def __init__(s,b,line):
+    def __init__(s,b,line,temple=.0125):
         s.b=b; s.u=b.H/1.7; v=b.v0; hd=D.wsum(['head'])>.5; s.top=v[hd][:,2].max(); s.hc=b.h[BI['head']]; s.c=np.array([0,s.hc[1],s.top-.105*s.u]); T=np.vstack([FACES[:,[0,1,2]],FACES[:,[0,2,3]]]) if FACES.shape[1]==4 else FACES
-        OFF[0]=s.hc; s.T=T[hd[T].all(1)]; s.v=v; s.n=D.norms(b); s.t=BVHTree.FromPolygons([tuple(p) for p in v],[tuple(int(i) for i in f) for f in s.T])
+        OFF[0]=s.hc; s.T=T[hd[T].all(1)]; s.v=v; s.n=D.norms(b); s.tp=temple; s.t=BVHTree.FromPolygons([tuple(p) for p in v],[tuple(int(i) for i in f) for f in s.T])
         # hairline from the face, not a guess: a set share of the way from the eyes to the crown; the nape just under the ears
         ez=(b.h[BI['eye.L']][2]+b.h[BI['eye.R']][2])/2; z=ez+(line if line else .60)*(s.top-ez); p=s.t.ray_cast(Vector((0,-1.,z)),Vector((0,1.,0)))[0]; d=(np.array(p)-s.c)/s.u; s.k=d[2]*.80+d[1]*.62; s.zn=(ez-.052*s.u-s.c[2])/s.u; s.ez=ez
     def s_(s,P):
         """how far inside the hairline, in metres of a 1.7 m person"""
-        d=(np.asarray(P)-s.c)/s.u; a=np.abs(d[...,0]); return np.minimum(d[...,2]*.80+d[...,1]*.62-s.k-.0060*np.clip(a/.040,0,1)**2*(d[...,1]<-.03)-.0125*np.exp(-((a-.046)/.017)**2)*np.clip((-.030-d[...,1])/.03,0,1)+.0022*np.sin(a*210+1.)*(d[...,1]<-.03),(d[...,2]-s.zn)*.9)
+        d=(np.asarray(P)-s.c)/s.u; a=np.abs(d[...,0]); return np.minimum(d[...,2]*.80+d[...,1]*.62-s.k-.35*s.tp*np.clip(a/.040,0,1)**2*(d[...,1]<-.03)-s.tp*np.exp(-((a-.046)/.017)**2)*np.clip((-.030-d[...,1])/.03,0,1)+.0022*np.sin(a*210+1.)*(d[...,1]<-.03),(d[...,2]-s.zn)*.9)
     def ear(s,P): d=(np.asarray(P)-s.c)/s.u; return (abs(d[...,0])>.058)&(abs(d[...,1]-.014)<.034)&(d[...,2]<.004)
     def hit(s,q):
         q=np.asarray(q)/np.linalg.norm(q); p,n,_,_=s.t.ray_cast(Vector(s.c),Vector(q)); 
@@ -29,9 +29,9 @@ def strands(name,X,rad,mat):
 def hairmat(K,name,col=(.0045,.0034,.0030),ro=.40,sheen=.0):
     """near black, with the long soft highlight that lies along a braid"""
     return K.mat(name,col=col,ro=ro,spec=.32,sh=sheen)
-def scalp(b,line,lo=-.004,hi=.006,amt=1.,parts=None):
+def scalp(b,line,lo=-.004,hi=.006,amt=1.,parts=None,temple=.0125):
     """per vertex: how dark the scalp is under the hair. The edge is a gradient, never a line"""
-    H=Head(b,line); q=np.clip((H.s_(b.v0)-lo)/(hi-lo),0,1); q=q*q*(3-2*q)*amt; hd=D.wsum(['head'])>.5; q[~hd]=0; q[H.ear(b.v0)]=0; return q
+    H=Head(b,line,temple); q=np.clip((H.s_(b.v0)-lo)/(hi-lo),0,1); q=q*q*(3-2*q)*amt; hd=D.wsum(['head'])>.5; q[~hd]=0; q[H.ear(b.v0)]=0; return q
 def grow(H,N,L,rg,keep,dirn,coil=0.,turns=0.,K_=8,lay=0.,jit=.25):
     P,Q=H.sample(N*4,rg); s=H.s_(P); on=(rg.uniform(size=len(P))<keep(P,s))&~H.ear(P); P,Q,s=P[on][:N],Q[on][:N],s[on][:N]; M=len(P); L_=(L(P,s) if callable(L) else np.full(M,L))*H.u*rg.uniform(.75,1.15,M)
     d=dirn(P,Q)*lay+Q*(1-lay)+rg.normal(size=(M,3))*jit; d/=np.linalg.norm(d,axis=1)[:,None]; t=np.linspace(0,1,K_); X=P[:,None]-Q[:,None]*.0006*H.u+d[:,None]*(L_[:,None]*t)[...,None]
@@ -52,9 +52,9 @@ def braid(C,N_,w,hgt,per,n=34,rg=None,core=.72):
         Tc=np.gradient(c,axis=0); Tc/=np.linalg.norm(Tc,axis=1)[:,None]; A=np.cross(Tc,N_); A/=np.linalg.norm(A,axis=1)[:,None]; B=np.cross(Tc,A)
         for i in range(n): u=q[i]+tw[i]*ph*.35; X.append(c+(A*np.cos(u)[:,None]+B*np.sin(u)[:,None])*(rb*r[i]*(1+.05*np.sin(ph*1.7+i)))[:,None])
     return np.array(X),cores
-def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86),bunr=.030,grey=None):
+def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86),bunr=.030,grey=None,temple=.0045):
     """rows fed back from the hairline into a bun at the crown"""
-    H=Head(act.b,line); u=H.u; rg=np.random.default_rng(seed); B=np.array(bun); B/=np.linalg.norm(B); out=[]; CO=[]; paths=[]; refs=[]; W_=[]; ks=170
+    H=Head(act.b,line,temple); u=H.u; rg=np.random.default_rng(seed); B=np.array(bun); B/=np.linalg.norm(B); out=[]; CO=[]; paths=[]; refs=[]; W_=[]; ks=170
     for i in range(rows):
         f=radians(-span+2*span*i/(rows-1)+(rg.uniform(-.45,.45) if 0<i<rows-1 else 0)); best=None; edge=None; st=rg.uniform(.0045,.0080); wv=rg.uniform(.86,1.04); W_.append(wv)
         for e in np.linspace(radians(85),radians(-40),160):
@@ -97,6 +97,7 @@ def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86)
     P,Q=H.sample(60000,rg); s=H.s_(P); on=(s>-.0055)&(s<.0045)&~H.ear(P)&(rg.uniform(size=len(P))<.30*np.exp(-((s-.0012)/.0036)**2)*np.clip(.5+1.1*np.sin(P[:,0]*410/u),0,1.4)); P,Q=P[on],Q[on]; M=len(P); d=to(P,Q); sd=np.cross(Q,d); sg=np.sign(P[:,0]+1e-6)[:,None]; t=np.linspace(0,1,12); L=rg.uniform(.003,.0095,M)*u; cv=rg.uniform(.10,.75,M)
     X=P[:,None]+d[:,None]*(L[:,None]*t)[...,None]+(sd*sg)[:,None]*(L[:,None]*cv[:,None]*(t-t*t*.6))[...,None]+Q[:,None]*(.0005*u*np.sin(pi*t))[None,:,None]; obs.append(strands('edges',X,np.linspace(1,.25,12)*.000045*u,mat))
     if grey is not None: X,_=braid(paths[0],np.array([H.hit(p-H.c)[1] for p in paths[0]]),np.full(ks,w0*u*.8),.95,.0150*u,n=3,rg=rg) ; obs.append(strands('grey',X,np.full(ks,.00006*u),grey))
+    M=420; q=rg.normal(size=(M,3)); q/=np.linalg.norm(q,axis=1)[:,None]; c0=p0+n0*.022*u; P=c0+q*[.040*u,.040*u,.030*u]; t=np.linspace(0,1,9); d=q*.5+rg.normal(size=(M,3))*.5; d/=np.linalg.norm(d,axis=1)[:,None]; L=rg.uniform(.004,.014,M)*u; X=P[:,None]+d[:,None]*(L[:,None]*t)[...,None]+rg.normal(size=(M,3))[:,None]*(.0022*u*np.sin(t*7+rg.uniform(0,6,M)[:,None])*t)[...,None]; obs.append(strands('fly',X,np.linspace(1,.3,9)*.00005*u,mat))
     act.heads=getattr(act,'heads',[])+obs; act.rows=paths; return obs
 
 def studs(K,act,mat,r=.0030):

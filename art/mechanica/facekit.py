@@ -27,9 +27,9 @@ def faceskin(K,name,skin,age=.5,lip=(.50,.30,.29),wet=0.,sheen=.20):
         line=lambda per,ph: t.m('POWER',t.m('MAXIMUM',t.m('SINE',M(A(x[2],A(wob_,ph)),6.2832/per)),0.),6.)
         fl=M(M(line(.0125,0.),fo),A(.22*age,ex[0])); cl=M(M(t.m('POWER',t.m('MAXIMUM',t.m('SINE',M(A(x[2],M(wob_,.5)),6.2832/.0052)),0.),4.),cr),A(.30*age,M(ex[1],.15+.60*age))); ll=M(t.m('POWER',t.m('MAXIMUM',t.m('SINE',M(A(x[0],M(wob_,.12)),6.2832/.0024)),0.),3.),lp)
         h=A(A(A(M(pore,.20+.14*age),M(fine,.22)),M(A(fl,cl),-1.9)),M(ll,-.30)); c=t.mix(M(A(fl,cl),.40),c,dark)
-        return dict(col=c,ro=t.a('Mix',{0:lp,2:A(.56-.12*wet,M(fine,.20)),3:.30}).outputs[0],ss=.10,coat=sheen+.35*wet,cr=.34,nor=t.bump(h,.55,.0007))
+        return dict(col=c,ro=t.a('Mix',{0:lp,2:A(.49-.12*wet,M(fine,.20)),3:.30}).outputs[0],ss=.10,coat=A(M(pore,sheen),.35*wet),cr=.36,nor=t.bump(h,.55,.0007))
     return K.mat(name,fn)
-def prep(s,line=None,lo=-.004,hi=.006,amt=1.):
+def prep(s,line=None,lo=-.004,hi=.006,amt=1.,temple=.0125):
     """after Actor.body(): hang the masks on the mesh"""
     o=s.bo; b=s.b; A,B=masks(b)
     for n,Q in(('fm1',A),('fm2',B)): a=o.data.attributes.new(n,'FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',Q[s.keep].astype('f4').ravel())
@@ -38,7 +38,7 @@ def prep(s,line=None,lo=-.004,hi=.006,amt=1.):
     red=np.zeros(len(v)); dk=np.zeros(len(v))
     for sd in(1,-1): red+=g((sd*ex_*1.25,nt[1]+.030*u,nt[2]+.004*u),(.020,.03,.016))+g((sd*.074*u,eL[1]+.05*u,ez-.02*u),(.012,.03,.03)); dk+=g((sd*ex_,eL[1]-.012*u,ez),(.019,.03,.011))+.7*g((sd*.026*u,mz[1]+.01*u,mz[2]),(.007,.02,.010))+.6*g((sd*.060*u,eL[1],ez+.035*u),(.012,.03,.03))
     red+=.9*g(nt,(.013,.016,.011)); a=o.data.attributes.new('zn','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',np.clip(np.stack([red,dk,1/(1+np.exp(-(v[:,2]-mz[2])/(.0008*u)))],1),0,1)[s.keep].astype('f4').ravel())
-    import hair; a=o.data.attributes.new('hm','FLOAT','POINT'); a.data.foreach_set('value',(hair.scalp(b,line,lo,hi,amt) if line is not None else np.zeros(len(b.v0)))[s.keep].astype('f4'))
+    import hair; a=o.data.attributes.new('hm','FLOAT','POINT'); a.data.foreach_set('value',(hair.scalp(b,line,lo,hi,amt,temple=temple) if line is not None else np.zeros(len(b.v0)))[s.keep].astype('f4'))
 def drive(s):
     """every frame: how hard the forehead and the eyes are working"""
     w=s.b.fw; g=lambda *n:max([w.get(q,0) for q in n]+[0]); e=(g('browInnerUp','browOuterUp','browOuterUpLeft','browOuterUpRight'),g('mouthSmile','eyeSquint','cheekSquint','browDown')*.8,0.); d=s.bo.data.attributes['fx'].data; d.foreach_set('vector',np.tile(np.array(e,'f4'),len(d)))
