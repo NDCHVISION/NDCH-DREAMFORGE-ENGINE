@@ -108,6 +108,10 @@
     {
       "fact": "Movement round 7 preview: thigh 66 to 44 degrees, leg snap gone, 69 even steps a minute, rope hauled 0.9 to 1.4 m in three pulls, body travel still 14 cm. Gemini 6.5 on round 6 (the clip). Waiting on the owner's eye and a Gemini score for round 7",
       "proof": "reviews/REALMS_001_BLENDER/movement-round-6.md; motion.py"
+    },
+    {
+      "fact": "Owner on movement round 7, Jan 1, 2027: \"its better\". Glasshouse render of the new walk and bell pull started the same evening, with the coat's back split lowered and closed (rule M37)",
+      "proof": "move.py VT .46,.25,.95; 0 coat and boot contacts of 66, motion.py OK on both beats"
     }
   ],
   "rejected": [
@@ -150,11 +154,15 @@
     {
       "idea": "Movement round 5 walk",
       "why": "Owner, Jan 1, 2027: \"not bad\", but the steps look stilted, too quick. Steps were shortened without slowing them"
+    },
+    {
+      "idea": "Coat split cut 16 cm below the belt, sliding clear of each leg",
+      "why": "From behind it showed the seat of his trousers, like tails. Lowered to the back of the knee, rule M37"
     }
   ],
   "next": [
-    "Owner's verdict on the three glasshouse shots, then the 40 second proof piece (shots 1 to 5 plus 11, pond in shot 2), and the door shot again with the new hands, sleeves and cuffs",
-    "Owner judges the round 4 preview, Gemini as a second opinion in a fresh chat; then the real-set render",
+    "Deliver the three glasshouse shots with the new walk and bell pull, owner's verdict, Gemini on that clip",
+    "Then the 40 second proof piece (shots 1 to 5 plus 11, pond in shot 2), and the door shot again with the new hands, sleeves, cuffs and coat split",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
     "Then the other shots on the same tools (up.py, door.py)",

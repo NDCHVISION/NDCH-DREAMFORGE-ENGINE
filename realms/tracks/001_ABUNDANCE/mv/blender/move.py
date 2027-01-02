@@ -111,7 +111,7 @@ class Walk:
         AL.rot(rig,'Spine','X',s.LEAN); AL.rot(rig,'Spine1','X',s.LEAN+.03*load); AL.rot(rig,'Spine1','Z',-.22*yawS); AL.rot(rig,'Spine2','Z',-.30*yawS); AL.rot(rig,'Spine2','Y',.050*Lw)
         for q in('Left','Right'): AL.rot(rig,q+'Shoulder','Y',(.045 if q=='Right' else -.045)*bump(cyc(c-lc[q=='Right']-.23,Tc),0,.14)*-1)
         AL.rot(rig,'Neck','X',-.02); AL.rot(rig,'Head','X',s.HEAD-.030*load); AL.rot(rig,'Head','Z',-.25*yawS+.05*math.sin(t*.9)); AL.rot(rig,'Head','Y',-.040*Lw)
-
+        
         vl.update(); v_=pb[P+'Neck'].head-pb[P+'Hips'].head; now=math.atan2(-v_.y,v_.z); dl=D(WK[1])+WK[2]*(now-D(20.8))-now; AL.rot(rig,'Hips','X',dl*.40); vl.update(); AL.rot(rig,'Spine','X',dl*.30); AL.rot(rig,'Spine1','X',dl*.30); AL.rot(rig,'Head','X',-dl*.55); vl.update()      # he leans into the hill, he does not fall into it
         for n_ in('Arm','ForeArm'): b_=pb[P+'Left'+n_]; b_.rotation_quaternion=slerp(s.LQ[n_],b_.rotation_quaternion,.80)      # the free arm swings easy from a soft elbow
         vl.update(); AL.rot(rig,'LeftForeArm','X',-D(16)); AL.rot(rig,'LeftArm','X',D(7))
@@ -144,8 +144,8 @@ class Walk:
         return s.steps[k]
     def off(s,sd,c,n,T):
         """difference between the pinned spot and where the clip has the foot at clip time c"""
-        k=(sd,round(c,4));
-        if k not in s.steps:
+        k=(sd,round(c,4)); 
+        if k not in s.steps: 
             sv={b.name:(b.rotation_quaternion.copy(),b.location.copy()) for b in s.rig.pose.bones if b.rotation_mode=='QUATERNION'}; K.pose_at(s.rig,'heavy',c%s.Tc); m=s.rig.matrix_world.copy(); bpy.context.view_layer.update(); b,_,_=GT.foot(s.rig,sd); x,y,hd=s.at_c(c); W=Matrix.Translation((x,y,0))@Matrix.Rotation(hd+math.pi/2,4,'Z')@b; s.steps[k]=Vector((T[0]-W.x,T[1]-W.y,0))
             for q,(r,l) in sv.items(): s.rig.pose.bones[q].rotation_quaternion=r; s.rig.pose.bones[q].location=l
             s.rig.matrix_world=m; bpy.context.view_layer.update()
@@ -315,7 +315,7 @@ def animate(beat):
                 else: q.keyframe_insert('rotation_euler',frame=f)
                 if q.name.replace(P,'') in K.MAIN: q.keyframe_insert('location',frame=f)
             rig.matrix_world=MW; eu=rig.rotation_euler.copy()
-            if f>1:
+            if f>1: 
                 z=eu.z
                 while z-pz>math.pi: z-=2*math.pi
                 while z-pz<-math.pi: z+=2*math.pi
@@ -371,7 +371,7 @@ def rod(FR,skirt,rig):
 ARMW=None
 def man(beat):
     GT.KNEE=float(os.environ.get('KN','.9')) if beat=='rope' else 0.
-    d.NF=int(LEN[beat]*FPS); d.animate=animate(beat); d.COATF=f'mv_{beat}.pc2'; d.MANF=f'mv_{beat}_man.blend'; d.HEFT=heft; d.SLEEVE=True; d.VENT=beat!='rope'; d.CUT=beat!='rope'; d.SQ=beat=='rope'; d.OPCAP=.0 if beat=='rope' else 1.05; d.CAPK=1.13; d.OPENK=1.35 if beat=='stair' else 1.; d.LANTK=beat!='rope'; d.SHN=float(os.environ.get('SHN','.025')) if beat=='rope' else (.02 if beat=='stair' else 0.); d.THK=float(os.environ.get('THK','.096')) if beat=='rope' else .118; d.POST=dict(stair=steps,rope=rod).get(beat); d.WINDK=((1,8.),(PRE,14. if beat=='walk' else 2.),(PRE+60,18. if beat=='walk' else 2.)); d.man()
+    d.NF=int(LEN[beat]*FPS); d.animate=animate(beat); d.COATF=f'mv_{beat}.pc2'; d.MANF=f'mv_{beat}_man.blend'; d.HEFT=heft; d.SLEEVE=True; d.VENT=beat!='rope'; d.VTOP,d.VCAP,d.VLIM=[float(x) for x in os.environ.get('VT','.46,.25,.95').split(',')] if beat=='walk' else (.16,1.,.22); d.CUT=beat!='rope'; d.SQ=beat=='rope'; d.OPCAP=.0 if beat=='rope' else 1.05; d.CAPK=1.13; d.OPENK=1.35 if beat=='stair' else 1.; d.LANTK=beat!='rope'; d.SHN=float(os.environ.get('SHN','.025')) if beat=='rope' else (.02 if beat=='stair' else 0.); d.THK=float(os.environ.get('THK','.096')) if beat=='rope' else (float(os.environ.get('THW','.102')) if beat=='walk' else .118); d.POST=dict(stair=steps,rope=rod).get(beat); d.WINDK=((1,8.),(PRE,14. if beat=='walk' else 2.),(PRE+60,18. if beat=='walk' else 2.)); d.man()
 def prev(beat,frames,cams,src='g',W=int(os.environ.get('PW','200'))):
     """fast look: him alone on a plain floor, several cameras"""
     import cv2; d.NF=int(LEN[beat]*FPS); bpy.ops.wm.open_mainfile(filepath=f'{R}/mv_{beat}_{src}.blend'); sc=bpy.context.scene; rig=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; r=sc.render; r.engine='CYCLES'; sc.cycles.samples=3; sc.cycles.use_denoising=True; r.resolution_x=W; r.resolution_y=int(W*1.6); r.resolution_percentage=100; sc.cycles.max_bounces=1; r.use_motion_blur=False

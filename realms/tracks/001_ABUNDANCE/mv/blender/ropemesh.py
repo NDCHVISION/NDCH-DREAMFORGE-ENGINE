@@ -12,13 +12,13 @@ def build(NF,PRE,FPS,mat,coll):
         vib.append(q)
     vib=np.array(vib); FAR=6.6; dl=.008; L=np.arange(0,FAR+1.2+3.6,dl); m_=FAR+Sx[PRE]-L                 # material label: falls from the bell end to the loose end
     T=R.TH; dv=np.array([-math.cos(T),0,math.sin(T)]); P0=np.array([0,R.Y0,R.HP+R.LIFT]); F0=np.array([.30,-.52,.018]); SD=18; out=[]; ang=2*math.pi*np.arange(SD)/SD
-    Mx=np.array(rpM(R));
+    Mx=np.array(rpM(R)); 
     for f in range(n):
         a=m_-Sx[f]; C=P0+a[:,None]*dv; up=a>hi[f]; x=np.clip((a-hi[f])/(FAR-hi[f]),0,1); C[:,2]-=np.where(up,(sag[f]*4*x*(1-x)*1.2),0); C[:,1]+=np.where(up,.16*vib[f]*np.sin(math.pi*x)*np.sin(math.pi*2*x+.4),0); C[:,2]+=np.where(up,.16*vib[f]*np.sin(math.pi*3*x)*np.minimum(1,x*4),0)
         e=m_-m_[-1]; pos=lambda e:np.stack([.30-.15+(.15+.035*np.sin(e/.15*.37+1)+.02*np.sin(e/.15*1.7))*np.cos(e/.15),-.68+(.15+.035*np.sin(e/.15*.37+1)+.02*np.sin(e/.15*1.7))*np.sin(e/.15),.018+.019*np.minimum(e/(2*math.pi*.15),4.)],-1)      # rope already on the floor stays where it fell; new rope lands on top
         t=low[f]-a; dn=t>0; Q=P0+low[f]*dv; ln=Q[2]*1.04; ef=float(np.interp(low[f]-ln,a[::-1],e[::-1])); F0=pos(np.array(ef))
         tt=t[dn]; H=Q[2]-F0[2]; u=np.clip(tt/ln,0,1); es=u*u*(3-2*u); w=np.exp(-tt/.07); X=np.empty((len(tt),3)); sw=.035*vib[f]*8*np.sin(math.pi*u)
-        cb=.16; run=cb*(1-np.exp(-tt/cb)); dropn=tt-run                                    # it leaves the fist along the pull and bends over a hand's length, not at a corner
+        cb=.19; run=cb*(1-np.exp(-tt/cb)); dropn=tt-run                                    # it leaves the fist along the pull and bends over a hand's length, not at a corner
         X[:,0]=Q[0]-dv[0]*run*(1-es)+(F0[0]-Q[0])*es; X[:,1]=Q[1]+(F0[1]-Q[1])*(es*.75+.25*u)-np.clip(sw,-.05,.05); zz_=Q[2]-dv[2]*run-dropn; e1=Q[2]-dv[2]*cb*(1-math.exp(-ln/cb))-(ln-cb*(1-math.exp(-ln/cb))); X[:,2]=zz_+(F0[2]-e1)*u; fl=tt>ln; X[fl]=pos(e[dn][fl]); C[dn]=X
         W=C@Mx[:3,:3].T+Mx[:3,3]; tg=np.gradient(W,axis=0); tg/=np.maximum(np.linalg.norm(tg,axis=1),1e-9)[:,None]; ref=np.array([Mx[0,1],Mx[1,1],0.]); b=np.cross(tg,ref); b/=np.maximum(np.linalg.norm(b,axis=1),1e-6)[:,None]; c_=np.cross(b,tg)
         rad=R.RR-.0034+.0042*np.abs(np.cos(1.5*(ang[None]-m_[:,None]*88.)))**.7; out.append((W[:,None]+rad[...,None]*(np.cos(ang)[None,:,None]*b[:,None]+np.sin(ang)[None,:,None]*c_[:,None])).reshape(-1,3).astype(np.float32))

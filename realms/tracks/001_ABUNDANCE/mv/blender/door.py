@@ -5,7 +5,7 @@ import numpy as np
 from mathutils import Vector,Matrix,Quaternion,noise
 import ext as E,gh as G,keeper as K,look as L,gait as GT,alive as AL,up
 D=math.radians; R=E.ROOT; FPS=24; T0=215.6; DUR=8.4; NF=int(round(DUR*FPS)); PRE=36; HL=G.HL; P=K.P
-S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; VENT=False; CUT=True; SQ=False; OPCAP=1.05; THK=.112; SHN=0.      # other beats set these (move.py)
+S01=GT.S01; COATF='coat.pc2'; MANF='door_man.blend'; WINDK=None; CAPK=1.; OPENK=0.; LANTK=False; POST=None; HEFT=None; SLEEVE=False; VENT=False; CUT=True; SQ=False; OPCAP=1.05; THK=.112; SHN=0.; VTOP=.16; VCAP=1.; VLIM=.22; ZT=None      # other beats set these (move.py)
 def ss(a,b,x): return S01((x-a)/(b-a))
 TB=1.25                                                             # the doors give, on the sung word (3:36.85)
 # ---- the leaves: strain, give, swing, overshoot, settle
@@ -27,7 +27,7 @@ def animate(rig):
     rig.location=(0,0,0); rig.rotation_euler=(0,0,0); T=GT.Track('walk',Tc); T.unit=1.; Y0=-.27
     T.body=lambda c:X0+V*(c-C0); surf=up.walk
     def place(side,n,p):
-        x=float(p[0]);
+        x=float(p[0]); 
         return np.array([x,p[1]]),surf(x,Y0+p[1])
     T.place=place; T2=.72; B1=T.body(C1); hipz=[]
     for q in np.linspace(0,Tc,25)[:-1]: K.pose_at(rig,'walk',q); vl.update(); hipz.append(pb[P+'Hips'].head.z)
@@ -90,7 +90,7 @@ def animate(rig):
                 prev[s]=(key,w2.copy())
         rig.location=pos; rig.rotation_euler=(0,0,math.pi/2); vl.update()
         # left palm on the push plate; it leaves the door as the leaf runs away from him
-        th=swing(max(0,t)); hy=1.54; pl=.045+ .0; r_=1.44; cn=math.cos(th); sn=math.sin(th); C=Vector((HL+sn*r_-cn*.036,hy-cn*r_-sn*.036*-1*0-sn*.036*0,1.235)); nr=Vector((cn,sn,0));
+        th=swing(max(0,t)); hy=1.54; pl=.045+ .0; r_=1.44; cn=math.cos(th); sn=math.sin(th); C=Vector((HL+sn*r_-cn*.036,hy-cn*r_-sn*.036*-1*0-sn*.036*0,1.235)); nr=Vector((cn,sn,0)); 
         kp=ss(-1.2,-.5,tt)*(1-ss(TB+.09,TB+.52,t))
         if kp>0:
             yv=(Vector((0,0,1))*.94+Vector((sn,-cn,0))*.20+nr*.10).normalized(); y_,n_=AL.palm(rig,'Left'); up_=(nr-yv*nr.dot(yv)).normalized(); src=Matrix((y_,n_,y_.cross(n_))).transposed(); dst=Matrix((yv,up_,yv.cross(up_))).transposed(); Rw=dst@src.inverted(); W=C-yv*.085-up_*.026
@@ -110,9 +110,9 @@ def animate(rig):
             if b.name.replace(P,'') in('Hips','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot','LeftArm','LeftForeArm','LeftHand'): b.keyframe_insert('location',frame=f)
         rig.keyframe_insert('location',frame=f); rig.keyframe_insert('rotation_euler',frame=f)
         # lantern: hangs from the closed fist as a damped pendulum
-        g=rig.matrix_world@(pb[P+'RightHand'].matrix@Vector((0,.085,0)));
+        g=rig.matrix_world@(pb[P+'RightHand'].matrix@Vector((0,.085,0))); 
         if pw is not None:
-            vw=(g0-pw)*FPS;
+            vw=(g0-pw)*FPS; 
             if pvw is not None:
                 for _ in range(8): ac=np.array([(vw-pvw).x,(vw-pvw).y])*FPS; pv+=(-30.*pend-1.9*pv-ac/.30)*(1/FPS/8)*(1. if f>12 else 0); pend+=pv/FPS/8
                 pend=np.clip(pend,-.5,.5)
@@ -186,11 +186,11 @@ def drape(RAW,CAPS,skirt,A0,cy):
                     for w_ in np.linspace(0,1,7):
                         p=np.array(kn)*(1-w_)+np.array(an)*w_; bw=p[1]-cy; lt=sg*p[0]
                         if bw>.04: m=max(m,math.atan2(lt+.135,bw)*S01((bw-.05)/.14))
-                    ob[f,q]=min(m,1.0)
+                    ob[f,q]=min(m,VCAP)
             P2=np.concatenate([ob[:1]]*3+[ob]+[ob[-1:]]*3); ob=tblur(np.max([P2[o:o+F] for o in range(1,6)],0),3)
     for f in range(F):
         if OPENK:
-            u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; an_=an_+(np.where(ba>=0,ob[f,1],ob[f,0])*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/1.9,0,1)*1.25-(.09*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/.6,0,1)*(1-np.clip(ob[f].max()/.25,0,1)) if VENT else 0))*hs; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
+            u_=np.clip((z1[f]-S[f][:,2])/(z1[f]-z0[f]),0,1); hs=1-(1-np.clip(u_*1.5,0,1))**2; sd=np.where(fa>=0,op[f,0],op[f,1])*np.sign(fa+1e-9); hb=hs if VTOP<=.16 else ss_(np.clip((ZT-VTOP-S[f][:,2])/.30,0,1)); ab=np.abs(fa); fo=np.clip(1-ab/2.3,0,1); an_=A0+(sd*fo*OPENK+np.where((fa>=0)&(op[f].max()<9),-.10*np.clip(1-ab/.6,0,1)*(1-np.clip(op[f].max()/.25,0,1)),0))*hs; an_=an_+(np.where(ba>=0,ob[f,1],ob[f,0])*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/1.9,0,1)*1.25-(.09*np.sign(ba+1e-9)*np.clip(1-np.abs(ba)/.6,0,1)*(1-np.clip(ob[f].max()/.25,0,1)) if VENT else 0))*hb; dx,dy=np.cos(an_),np.sin(an_); a=((an_+math.pi)%(2*math.pi))/(2*math.pi)*NT_; i=np.floor(a).astype(int); f_=a-i; i0=i%NT_; i1=(i+1)%NT_; ox,oy=np.cos(A0),np.sin(A0)
         else: ox,oy=dx,dy
         T_=S[f].copy(); sh=np.clip((z1[f]-T_[:,2])/(z1[f]-z0[f]),0,1.1)[:,None]*oh[f][None]; T_[:,:2]-=sh; y=T_[:,1]-cy; r=T_[:,0]*ox+y*oy; tg=.07*np.tanh((-T_[:,0]*oy+y*ox)/.07); r=.10+.03*np.log1p(np.exp(np.clip((r-.10)/.03,-30,30)))
         k=np.clip((T_[:,2]-z0[f])/(z1[f]-z0[f])*(NZ_-1),0,NZ_-1.001); j=k.astype(int); g=k-j; Q=(R[f][j,i0]*(1-f_)+R[f][j,i1]*f_)*(1-g)+(R[f][j+1,i0]*(1-f_)+R[f][j+1,i1]*f_)*g+.014+(FOLD(A0,u_)*(1.7 if SQ else 1.) if OPENK else 0.); w=.012; n=r+w*np.log1p(np.exp(np.clip((Q-r)/w,-30,30))); top=ss_(np.clip((z1[f]-T_[:,2])/.24,0,1)); n=r+(n-r)*top; o=T_.copy(); o[:,0]=n*dx-tg*dy; o[:,1]=cy+n*dy+tg*dx; o=T_+(o-T_)*np.clip(top*2,0,1)[:,None]; o[:,0]+=0; o[:,:2]+=sh; X=RAW[f].copy(); X[skirt]=o; out.append(X)
@@ -201,7 +201,7 @@ def fitcap():
     cap=bpy.data.objects['cap']; cu=bpy.data.objects['cuff']; body=max((o for o in bpy.data.objects if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('K_skin')),key=lambda o:len(o.data.vertices)); T=[BVHTree.FromPolygons([v.co[:] for v in o.data.vertices],[tuple(p.vertices) for p in o.data.polygons]) for o in(cap,body)]
     cq=np.array([v.co for v in cap.data.vertices]); zl0=np.percentile(cq[:,2],4); my=(cq[:,1].min()+cq[:,1].max())/2; LIFT=lambda y:.046*S01(((my-y)+.045)/.11)      # the front edge sits on the forehead, clear of his eyes
     for v in cap.data.vertices:
-        q=zl0+LIFT(v.co.y);
+        q=zl0+LIFT(v.co.y); 
         if v.co.z<q: v.co.z=q+(v.co.z-q)*.12
     cap.data.update(); T[0]=BVHTree.FromPolygons([v.co[:] for v in cap.data.vertices],[tuple(p.vertices) for p in cap.data.polygons]); cq=np.array([v.co for v in cap.data.vertices]); zl=zl0; c0=np.array([0,(cq[:,1].min()+cq[:,1].max())/2]); sg=len(cu.data.vertices)//5; H=[-.030,-.018,.016,.040,.043]; Q=[.001,.0075,.0085,.0070,.001]; P_=np.zeros((sg,5)); Z=np.zeros((sg,5))
     for j in range(sg):
@@ -246,7 +246,7 @@ def man(sim=True):
             c_=q.calc_center_median(); a=[((math.atan2(v.co.y-cy,v.co.x)+math.pi/2+math.pi)%(2*math.pi))-math.pi for v in q.verts]
             if c_.z<zt-.03 and min(a)<0<=max(a) and max(a)-min(a)<1.5 and all(pw_[v.index]<.999 for v in q.verts) and CUT: kill.append(q)
             b=[((x+2*math.pi)%(2*math.pi))-math.pi for x in a]
-            if VENT and c_.z<zt-.16 and min(b)<0<=max(b) and max(b)-min(b)<1.5: kill.append(q)
+            if VENT and c_.z<zt-VTOP and min(b)<0<=max(b) and max(b)-min(b)<1.5: kill.append(q)
         print('front opened, faces',len(kill)); bmesh.ops.delete(bm,geom=kill,context='FACES_ONLY'); bm.to_mesh(coat.data); bm.free()
     co_=bpy.data.objects.get('collar')
     if co_:
@@ -274,13 +274,13 @@ def man(sim=True):
         for q in('Left','Right'): h_,k_,a_,t_=[np.array(B_[P+q+z].head) for z in('UpLeg','Leg','Foot','ToeBase')]; hl=a_+(a_-t_)*.45; hl[2]=a_[2]-.02; caps+=[(h_,k_,THK-.024,THK if OPENK else .112*CAPK),(k_,a_,.125*(1.02 if OPENK else CAPK),.122*CAPK+SHN),(a_,t_,.112*CAPK,.095*CAPK),(a_,hl,.112*CAPK,.085*CAPK)]
         TRUE.append((np.array(B_[P+'LeftFoot'].head),np.array(B_[P+'RightFoot'].head)))
         if VENT:
-            lim=lambda p:(lambda q:(q.__setitem__(1,cy+.09+.22*(q[1]-cy-.09)) if q[1]>cy+.09 else None,q)[1])(np.array(p,float)); caps=[(lim(a_),lim(b_),ra,rb) if i%4 else (a_,lim(b_),ra,rb) for i,(a_,b_,ra,rb) in enumerate(caps)]
+            lim=lambda p:(lambda q:(q.__setitem__(1,cy+.09+VLIM*(q[1]-cy-.09)) if q[1]>cy+.09 else None,q)[1])(np.array(p,float)); caps=[(lim(a_),lim(b_),ra,rb) if i%4 else (a_,lim(b_),ra,rb) for i,(a_,b_,ra,rb) in enumerate(caps)]
         RAW.append(a.reshape(-1,3).copy()); CAPS.append(caps)
     for f_ in range(len(RAW)):
         if not np.isfinite(RAW[f_]).all() or np.abs(RAW[f_]).max()>4: print('SOLVER BROKE at frame',f_+1-PRE,'worst',np.nanmax(np.abs(RAW[f_])),flush=True); break
     if HEFT: RAW=HEFT(RAW,skirt,rig)
     if SLEEVE: RAW=sleeves.crease(RAW,rig,coat)
-    FR=drape(RAW,CAPS,skirt,A0_,cy); G_=FR
+    globals()['ZT']=zt; FR=drape(RAW,CAPS,skirt,A0_,cy); G_=FR
     if LANTK:                                                        # M14: the lantern holds the cloth off, it never enters it
         e_=bpy.data.objects['LANTERN']; LP=[]
         for f in range(1,n+1): sc.frame_set(f); m_=rig.matrix_world.inverted()@e_.matrix_world; LP.append((*(m_@Vector((0,0,-.03))),*(m_@Vector((0,0,.36)))))
