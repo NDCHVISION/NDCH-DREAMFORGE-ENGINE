@@ -54,9 +54,9 @@ def braid(C,N_,w,hgt,per,n=34,rg=None,core=.72):
     return np.array(X),cores
 def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86),bunr=.030,grey=None):
     """rows fed back from the hairline into a bun at the crown"""
-    H=Head(act.b,line); u=H.u; rg=np.random.default_rng(seed); B=np.array(bun); B/=np.linalg.norm(B); out=[]; CO=[]; paths=[]; refs=[]; ks=170
+    H=Head(act.b,line); u=H.u; rg=np.random.default_rng(seed); B=np.array(bun); B/=np.linalg.norm(B); out=[]; CO=[]; paths=[]; refs=[]; W_=[]; ks=170
     for i in range(rows):
-        f=radians(-span+2*span*i/(rows-1)); best=None; edge=None; st=rg.uniform(.0050,.0090)
+        f=radians(-span+2*span*i/(rows-1)+(rg.uniform(-.45,.45) if 0<i<rows-1 else 0)); best=None; edge=None; st=rg.uniform(.0045,.0080); wv=rg.uniform(.86,1.04); W_.append(wv)
         for e in np.linspace(radians(85),radians(-40),160):
             q=np.array([sin(f)*cos(e),-cos(f)*cos(e),sin(e)]); p,n=H.hit(q)
             s0=H.s_(p)
@@ -72,7 +72,7 @@ def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86)
         gap=np.full(ks,1e9)
         for j in(i-1,i+1):
             if 0<=j<len(paths): gap=np.minimum(gap,np.linalg.norm(C[:,None]-paths[j][None],axis=2).min(1))
-        tt=np.linspace(0,1,ks); w=np.minimum(w0*u,gap*.47)*(.24+.76*np.clip((tt-.01)/.17,0,1)**.9)*(1+.05*np.sin(tt*23+i*1.7)); N_=np.array([H.hit(p-H.c)[1] for p in C]); X,c=braid(C-N_*(.0016*u*np.exp(-tt/.05)+.0002*u)[:,None],N_,w,.62,.0125*u,rg=rg); out.append(X); CO+=c
+        tt=np.linspace(0,1,ks); w=np.minimum(w0*u,gap*.47)*W_[i]*(.18+.82*np.clip((tt-.01)/.18,0,1)**.85)*(1+.05*np.sin(tt*23+i*1.7)); N_=np.array([H.hit(p-H.c)[1] for p in C]); X,c=braid(C-N_*(.0016*u*np.exp(-tt/.05)+.0002*u)[:,None],N_,w,.62,.0125*u,rg=rg); out.append(X); CO+=c
     # the bun: one rope of braid wound on itself
     p0,n0=H.hit(B); n0=B; e1=np.cross(n0,[1.,0,0]); e1/=np.linalg.norm(e1); e2=np.cross(n0,e1); a=np.linspace(0,2*pi*3.3,520); R=bunr*u*np.interp(a/(2*pi),[0,1.2,2.2,3.3],[1.,.98,.66,.18]); z=.010*u+u*np.interp(a/(2*pi),[0,1.2,2.2,3.3],[0.,.013,.029,.036]); C=p0+e1[None]*(R*np.cos(a))[:,None]+e2[None]*(R*np.sin(a))[:,None]+n0[None]*z[:,None]; N_=(e1[None]*np.cos(a)[:,None]+e2[None]*np.sin(a)[:,None])*.75+n0[None]*.66; X2,c=braid(C,N_,np.full(520,.0125*u),.9,.030*u,n=120,rg=rg); CO+=c
     rad=np.linspace(1,1,ks)*.000085*u; obs=[strands('rows',np.concatenate(out),rad,mat),strands('bun',X2,np.full(520,.000095*u),mat)]
@@ -90,10 +90,11 @@ def cornrows(K,act,mat,line=.60,rows=29,span=120,seed=2,w0=.0054,bun=(0,.50,.86)
         for n_,(q,t_) in enumerate(zip(refs,rt)): m=w_==n_; tg[m]=q[np.minimum(t_.query(P[m])[1]+24,len(q)-1)] if m.any() else 0
         g=(tg-P)/(np.linalg.norm(tg-P,axis=1)[:,None]+1e-9)+(1.1+.9*near(P)[1]/.006)[:,None]*a; g-=(g*Q).sum(1)[:,None]*Q; return g/(np.linalg.norm(g,axis=1)[:,None]+1e-9)
     wob=lambda P:.0011+.0005*np.sin(P[:,1]*900/u)+.0004*np.sin(P[:,2]*1300/u)
-    kp=lambda P,s:np.clip((s+.0012+rg.normal(size=len(P))*.0022)/.0095,0,1)**1.15*(lambda g:np.clip((g-.55*wob(P))/.0008,.02,1))(near(P)[1])
+    cl=lambda P:.0009*np.sin(P[:,0]*520/u+1.3)*np.sin(P[:,0]*233/u+.4)+.0005*np.sin(P[:,2]*610/u)
+    kp=lambda P,s:np.clip((s+.0002+cl(P)+rg.normal(size=len(P))*.0022)/.0095,0,1)**1.15*(lambda g:np.clip((g-.55*wob(P))/.0008,.02,1))(near(P)[1])
     for nm,N_,mt in(('roots',300000,mat),)+((('silver',5200,grey),) if grey else ()):
         X=grow(H,N_,lambda P,s:.0062+.0045*np.clip(1-s/.02,0,1),rg,(lambda P,s:kp(P,s)*(np.exp(-((abs(P[:,0])/u-.056)/.016)**2)+.05)) if nm=='silver' else kp,gather,K_=7,lay=.955,jit=.05); obs.append(strands(nm,X,np.linspace(1,.45,7)*(.000080 if nm=='roots' else .00009)*u,mt))
-    P,Q=H.sample(60000,rg); s=H.s_(P); on=(s>-.0055)&(s<.0045)&~H.ear(P)&(rg.uniform(size=len(P))<.55*np.exp(-((s-.0008)/.0040)**2)); P,Q=P[on],Q[on]; M=len(P); d=to(P,Q); sd=np.cross(Q,d); sg=np.sign(P[:,0]+1e-6)[:,None]; t=np.linspace(0,1,12); L=rg.uniform(.003,.0095,M)*u; cv=rg.uniform(.10,.75,M)
+    P,Q=H.sample(60000,rg); s=H.s_(P); on=(s>-.0055)&(s<.0045)&~H.ear(P)&(rg.uniform(size=len(P))<.30*np.exp(-((s-.0012)/.0036)**2)*np.clip(.5+1.1*np.sin(P[:,0]*410/u),0,1.4)); P,Q=P[on],Q[on]; M=len(P); d=to(P,Q); sd=np.cross(Q,d); sg=np.sign(P[:,0]+1e-6)[:,None]; t=np.linspace(0,1,12); L=rg.uniform(.003,.0095,M)*u; cv=rg.uniform(.10,.75,M)
     X=P[:,None]+d[:,None]*(L[:,None]*t)[...,None]+(sd*sg)[:,None]*(L[:,None]*cv[:,None]*(t-t*t*.6))[...,None]+Q[:,None]*(.0005*u*np.sin(pi*t))[None,:,None]; obs.append(strands('edges',X,np.linspace(1,.25,12)*.000045*u,mat))
     if grey is not None: X,_=braid(paths[0],np.array([H.hit(p-H.c)[1] for p in paths[0]]),np.full(ks,w0*u*.8),.95,.0150*u,n=3,rg=rg) ; obs.append(strands('grey',X,np.full(ks,.00006*u),grey))
     act.heads=getattr(act,'heads',[])+obs; act.rows=paths; return obs
