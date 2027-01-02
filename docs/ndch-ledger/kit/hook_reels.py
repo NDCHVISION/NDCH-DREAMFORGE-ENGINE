@@ -5,7 +5,7 @@ Beats live in reel_beats.json; *stars* mark the gold words, | breaks a line, LAB
 The slide's "SWIPE" cue is removed (nobody can swipe a Reel) and text stays clear of Instagram's right-hand buttons.
 Video only, silent AAC track: add the sound in the Instagram app before posting.
 Beats replaced one long card on Dec 31, 2026 after Gemini scored that version 5.5 to 8.
-Every beat holds 2.4 s or more (words / 3.5 + 1 s), and the end card 2.4 s: Gemini called 1.5 s beats, then 2 s beats, too fast. Each beat has to pay off the title.
+Every beat holds 2.4 s or more (hold()), and the end card 3 s: Gemini called 1.5 s beats, then 2 s beats, too fast. Each beat has to pay off the title.
 """
 import glob, json, os, re, subprocess, sys, tempfile
 import numpy as np
@@ -51,7 +51,7 @@ def beat_frame(text, ttf):
     """| breaks a line, *stars* make words gold, LABEL# in front puts a small gold label on top."""
     label, text = text.split('#') if '#' in text else ('', text)
     L = [[(seg, i % 2 == 1) for i, seg in enumerate(l.split('*')) if seg] for l in text.split('|')]
-    plain = [''.join(s for s, _ in l) for l in L]; size = 190
+    plain = [''.join(s for s, _ in l) for l in L]; size = min(190, 2 * int(380 / len(L)))    # five lines stay clear of the top bar
     while max(ImageFont.truetype(ttf, size).getlength(p) for p in plain) > SAFE: size -= 2
     f = ImageFont.truetype(ttf, size); lh = size * 1.18; y = 800 - lh * len(L) / 2
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
@@ -66,6 +66,11 @@ def beat_frame(text, ttf):
         y += lh
     return im
 
+def hold(b):
+    """Seconds a beat stays up: 3.5 words a second plus 1 s, a dollar figure counting as two words."""
+    t = b.split('#')[-1]
+    return max(2.4, (len(re.split(r'[ |]', t)) + t.count('$')) / 3.5 + 1)
+
 def end_frame(ttf):
     im = Image.new('RGB', (W, H), BG); d = ImageDraw.Draw(im)
     logo = Image.open(os.path.join(HERE, 'reel_logo.png')); im.paste(logo, (CX - logo.width // 2, 560))
@@ -76,8 +81,8 @@ def end_frame(ttf):
 
 def build(name, hook, beats, ttf, out):
     shots = [(hook_frame(hook), 3.0, .07)]
-    shots += [(beat_frame(b, ttf), max(2.4, len(re.split(r'[ |]', b.split('#')[-1])) / 3.5 + 1), .035) for b in beats]
-    shots += [(end_frame(ttf), 2.4, .02), (shots[0][0], .4, 0)]
+    shots += [(beat_frame(b, ttf), hold(b), .035) for b in beats]
+    shots += [(end_frame(ttf), 3.0, .02), (shots[0][0], .4, 0)]
     with tempfile.TemporaryDirectory() as d:
         ins, fc = [], []
         for i, (im, t, grow) in enumerate(shots):
