@@ -37,6 +37,24 @@ Shared code: `lib.py` (picture), `snd.py` (voice, music, mastering, captions), `
 
 Covers: `assets/covers/0NN_II_*_vertical.png`, with the R in `assets/covers/re-release/` (built by `edition_ii.py`).
 
+- **Watch a walking figure's head from behind.** PRESENCE's hallway shot turned her head too far to the left against her walk, and the owner called it AI at once. It had been clipped out once and came back in a later cut. Before showing any cut, step through every shot of a person walking away: the head follows the body. Trim the bad part or drop the shot, and when a cut reuses a source clip, check its earlier trims.
+- **Real against perfect.** PRESENCE's best moment is a plain kitchen shot of her set against the polished face: the contrast carries the story.
+
+## v3, the free changes (Jan 1, late)
+
+The files listed in `README.md` are now v3. What changed and what both reviewers said: `docs/FREE_TEN.md`. All four pass the loop check; the gate result above is unchanged.
+
+## Post copy, edition II (wording by Astra 6.3, NOT scheduled)
+
+| Reel | Caption | First comment |
+| --- | --- | --- |
+| 026 II INVENTORY | Someone held you up. / Someone kept it warm. / Someone left the door open. // You know their names. | None of it was owed. |
+| 027 II BEARING | You remember every word they said. / You forget everything you did right. // They don't get credit for where you turn. | They hurt you. You found your way out. |
+| 028 II RUN | They took the shape. / They couldn't take the engine. // Let them copy. | A mold never tightened a bolt. |
+| 029 II PRESENCE | You know their voice. / Their laugh. / The way they cross a room. // You still might not know them. | You can share a roof and still be strangers. |
+
+One slash is a line break, two a blank line. Goes into the post kits, with hashtags and X, once the owner sets dates.
+
 ## What would still take each to a 9
 
 Both reviewers ask for one more human shot per reel. Not made; each would need the owner to see the prompt first.
