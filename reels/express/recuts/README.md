@@ -6,6 +6,10 @@ record: paths at the top point at the machine they ran on, so set them before a 
 
 | Reel | File | SHA-256 | What changed |
 | --- | --- | --- | --- |
+| 026 II INVENTORY | `026_II_INVENTORY_ndch_reel.mp4` (20.9 s) | `a06d6f42162ff29267b5b6c605c747602d7c6320e033bbd0971dc3f1a0b1a597` | See `EDITION_II_026_029.md` |
+| 027 II BEARING | `027_II_BEARING_ndch_reel.mp4` (23.4 s) | `aff3b61205061e810a1a50f051a66e6dfad06c33089dd28b2974ac0aa998e06b` | Same |
+| 028 II RUN | `028_II_RUN_ndch_reel.mp4` (20.0 s) | `3a325bda8ca0a103fd68d0ee6befafe0e9ce23cc93eaf11baf718a1921def7b8` | Same |
+| 029 II PRESENCE | `029_II_PRESENCE_ndch_reel.mp4` (27.6 s) | `fe144cad4bbee4c53a10a44cd525650970324a158279ce54b4943c57510b09c5` | Same |
 | 031 II SAME IRON | `031_II_SAME_IRON_ndch_reel_v6.mp4` (34.9 s) | `bb55ca6885539c5f52055b976889b841badd0dae35f46d554a6306f3d18f6435` | One locked hand holds the shackle, the key, the ore, then nothing, changing on the words; every fused-finger shot gone. Crucible scene back, key filled on the word. Gemini 5.5 to 8.5. See `031_SAME_IRON/README.md`. |
 | 034 ANECHOIC | `034_ANECHOIC_ndch_reel_v4.mp4` (43.8 s) | `caee1c0ff73a9cb7d5f37a70c18e56257a97fdf2ed34a9fd4fa52fb4901a7d8b` | On top of v3: music leaves completely on "The room went quiet" and under "people don't hear silence", with a dry heartbeat alone; the corridor camera only moves in; captions clear of faces and of the gold wedges; phone-lit insert on "the screen for permission"; his eyes on "the presence of you"; the last walk rebuilt from clean frames at half speed with the title inside it, so "when..." cuts back to line one. |
 | 035 BACKWASH | `035_BACKWASH_ndch_reel_v4.mp4` (45.6 s) | `2ab578e9ff870c3a16708aad6681556ff277de170af91fe5f3390a44df8d3262` | On top of v3: the synthetic water spout is gone (13 to 25 s is now `clip03_wan_take1` and `take2`, played back and forward: the sea draws back, hits, falls, runs out); a wave closes on him on "home"; title moved into the silence after that line; ending is one push into his back that dissolves to his face; face shine and orange spray held back; music lower under the voice. |
