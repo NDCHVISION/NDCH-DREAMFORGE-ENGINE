@@ -340,6 +340,9 @@ the owner's GPTs: plans, finished videos, covers, symbols, copy.
 4. **Tell the owner the route.** Anything shown to him below 9 carries its score, what would make it a 9, and
    whether that needs his yes (a paid shot) or is already being done.
 5. **The caps stay.** Three rounds, then he decides, with the route to a 9 in front of him. Never report a 9 nobody gave.
+6. **Every remake also gets the free 10 question** (owner, 2027-01-01): "what could we do for free to make this a 10 and
+   highly viral?" `npm run review:ten` prints it in full. Gemini and Astra, one reel per fresh chat, answers and what we did
+   about them in `docs/FREE_TEN.md`. Report the honest ceiling it gives, even when it is under a 10.
 
 ## Rule 45: a comparison counts only when it is run both ways round
 

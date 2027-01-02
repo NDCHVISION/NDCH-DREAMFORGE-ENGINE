@@ -42,3 +42,11 @@ def ass(R,fn,extra=''):
         p=s.replace('*','');f='';y=r'{\pos(360,912)}'
         o+=f"Dialogue: 0,{ts(a)},{ts(e)},Reel,,0,0,0,,{y}{{{f}\\blur14\\bord10\\1a&HFF&\\3c&H000000&\\3a&H40&\\shad0}}{p}\nDialogue: 1,{ts(a)},{ts(e)},Reel,,0,0,0,,{y}{{{f}\\blur1.5}}{c}\n"
     open(fn,'w').write(o+extra)
+
+def title(name,a,END):                              # docs/EXPRESS.md end title rule: the reel's name, 12% down, after the last word, clear before the replay
+    ts=lambda t:f"0:{int(t//60):02d}:{t%60:05.2f}";fa=min(1200,int((END-a)*400));h=f"{ts(a)},{ts(END)},Reel,,0,0,0,,{{\\an5\\pos(371,154)\\fs76\\fsp22\\fad({fa},500)"
+    return f"Dialogue: 0,{h}\\blur16\\bord12\\1a&HFF&\\3c&H000000&\\3a&H58&\\shad0}}{name}\nDialogue: 1,{h}\\bord1\\blur.6}}{name}\n"
+def lead_in(mu,M,src,END,a,g,xf=.5,low=None,keep=0.):  # the bar before the bar the reel opens on, so last sample meets first
+    N=len(mu);i=int(a*SR);n=N-i;s=int(src*SR)-n;x=M[s:s+n].copy()
+    if low:x=lp(x,low)
+    q=np.clip(np.arange(n)/SR/xf,0,1)[:,None];mu[i:]=mu[i:]*(np.cos(q*np.pi/2)+keep*q)+x*g*np.sin(q*np.pi/2)

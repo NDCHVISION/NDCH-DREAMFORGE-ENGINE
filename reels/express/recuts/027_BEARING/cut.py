@@ -43,9 +43,12 @@ def road(t):                                     # what he chose: the break is s
     u=t-K(28.6);return cam(clip(C,5,.3+1.2*u),1.26+.26*e(u/4.2),540,1150-110*e(u/4.2))
 LN=clip(C,9,.56+1.42*(K(28.6)-K(24.6)-.60),FPS);LN=cv2.resize(LN,(W,H),interpolation=cv2.INTER_LANCZOS4);LN=cv2.addWeighted(LN,1.5,cv2.GaussianBlur(LN,(0,0),2.2),-.5,0)
 def line(t):                                     # two lines leave one point: the break, and where he took it
-    u=t-K(28.6);f=cam(LN,1.42-.30*out(u/(END-K(28.6))),430+110*out(u/3.8),860+100*out(u/3.8),-3+3*out(u/3.8));x=60+120*e(u/3.4);return light(f,np.clip(.50+.75*pool2(x,150+40*u,110,190),0,1.2))
+    u=t-K(28.6);f=cam(LN,1.42-.30*out(u/(K(33.2)-K(28.6))),430+110*out(u/3.8),860+100*out(u/3.8),-3+3*out(u/3.8));x=60+120*e(u/3.4);return light(f,np.clip(.50+.75*pool2(x,150+40*u,110,190),0,1.2))
+def back(t):                                     # what broke lies there, barely stirring; it picks up speed only as the reel begins again
+    r=END-t;f=cam(clip(C,3,1.02+.34*np.tanh(.75*r/.34)),1.95-.07*r,JX,JY);k=e((t-BACK)/.4)
+    return f if k>=1 else cv2.addWeighted(line(t),1-k,f,k,0)
 pool2=lambda x,y,a,c:np.exp(-((gx-x)/a)**2-((gy-y)/c)**2)
-SH=[(0,rew(0,1.02,.60,.95,1.95,2.30)),(K(1.55),drag),(K(3.85),scratch),(K(5.85),links),(K(7),drop),(K(8.6),empty),(K(11.6),lamp),(K(13),taut),(SNAP,snap),(K(17.3),swing),(K(19),hand0),(K(20.3),hand1),(K(21.95),grip),(K(24.6),take),(K(28.6),line)]
+SH=[(0,rew(0,1.02,.60,.95,1.95,2.30)),(K(1.55),drag),(K(3.85),scratch),(K(5.85),links),(K(7),drop),(K(8.6),empty),(K(11.6),lamp),(K(13),taut),(SNAP,snap),(K(17.3),swing),(K(19),hand0),(K(20.3),hand1),(K(21.95),grip),(K(24.6),take),(K(28.6),line),(BACK,back)]
 SC=scrim(342,.26)
 lut=np.zeros((256,1,3),np.uint8);_x=np.arange(256)/255;_c=np.clip(_x+.075*np.sin(2*np.pi*(_x-.5)),0,1)
 for ch,g in enumerate((1.0,1.0,.98)):lut[:,0,ch]=np.clip(_c**g*255,0,255)

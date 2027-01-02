@@ -72,6 +72,24 @@ skip a fix.
 A run with music `none` has no bed to carry across the loop. The sound checks are
 reported but not enforced, and the picture check still is.
 
+## Recuts
+
+Owner, 2027-01-01, on the 026 to 029 recuts: he liked them shorter and more dramatic, and asked that the ending and the
+looping stay consistent with what we have always made. All four had been shown to him without this check, and all four
+failed it. So, for every recut, whatever tool made it:
+
+1. **The middle is free, the frame is fixed.** Cuts, camera and order can differ from reel to reel. The ending can't.
+2. **It closes on its own name,** by the end title rule in `docs/EXPRESS.md`: capitals, 12% down, after the last word,
+   gone before the replay. Not "NDCH"; the cover carries the logo.
+3. **About 2.5 s after the last word,** then straight back into frame one. No fade to black.
+4. **The song runs into its own opening bar:** lay the seconds of track that come just before the bar the reel opens on
+   (`lead_in` in `reels/express/recuts/snd.py`). `seam.py` there measures that the track really is continuous.
+5. **Match the speed as well as the frame.** If the opening shot is moving, arrive at it at the same speed, or the seam shows.
+6. **`npm run loop:check -- <file.mp4> --strict` passes** before the reel is shown, reviewed as final, or scheduled.
+7. **Short because nothing waits, not short for its own sake.** Cut dead air, never a line. A story that earns 44 s keeps it.
+
+Also from these four: never blend frames on a fast wheel or propeller, the spokes tear. Play real frames one for one.
+
 ## Reference: PRESENCE (029)
 
 - v1 and v2: picture loop closed (v2 plays the opening in reverse), but the bed

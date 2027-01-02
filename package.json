@@ -28,6 +28,8 @@
     "v2:qc": "python3 engine-v2/realms/realms_v2.py qc",
     "posts:page": "tsx scripts/post-kit-page.ts",
     "release:gate": "tsx scripts/release-gate.ts",
+    "review:ten": "cat docs/free_ten_prompt.txt",
+    "loop:check": "tsx scripts/loop-check.ts",
     "flash:check": "tsx scripts/flash-check.ts",
     "record": "tsx scripts/run-record.ts",
     "review:plan": "tsx scripts/gemini-preflight.ts",

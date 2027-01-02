@@ -43,4 +43,5 @@ Dialogue: 0,0:00:16.02,0:00:17.20,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a
 Dialogue: 1,0:00:16.02,0:00:17.20,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Build the next one.
 Dialogue: 0,0:00:17.82,0:00:19.02,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}And let them copy.
 Dialogue: 1,0:00:17.82,0:00:19.02,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}And let them {\1c&H6AC4E9&}copy.{\1c&HEBF2F5&}
-Dialogue: 1,0:00:19.07,0:00:20.67,Reel,,0,0,0,,{\pos(366,962)\fs84\fsp26\blur.8\bord2\1c&H6AC4E9&}NDCH
+Dialogue: 0,0:00:19.20,0:00:21.36,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(864,500)\blur16\bord12\1a&HFF&\3c&H000000&\3a&H58&\shad0}RUN
+Dialogue: 1,0:00:19.20,0:00:21.36,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(864,500)\bord1\blur.6}RUN
