@@ -2,7 +2,9 @@
 
 Owner, Jan 1: remake 030 RECEPTION. Rule 47 applies: no stills or clips until Gemini and Astra have both judged the written story and the owner has said yes.
 
-**Status:** Gemini done (three rounds, the cap). Astra 6.3 waiting: ChatGPT was out of usage until 11:15 PM CT. Nothing generated.
+**SHELVED, Jan 1:** the owner asked for a recut of the original instead, see `reels/express/recuts/030_RECEPTION/`.
+
+**Status before that:** Gemini and Astra 6.3 have both judged it. **Version 5, with the exact prompts, is in `PROMPTS.md` and replaces version 4 below.** Waiting on the owner's yes. Nothing generated.
 
 ## What is wrong with the live cut (45 s)
 
@@ -13,7 +15,7 @@ Gemini Neon: story 3, meaning 5, picture 5, finish 5.
 - 0:34 to 0:37: a stock-photo smile.
 - 0:38 to 0:44: the script promises the person. The room is empty.
 
-## Version 4, the one to build (about 28 s)
+## Version 4 (replaced by version 5 in `PROMPTS.md`)
 
 **Who:** a father. **Wants:** his teenage son to let him in. **In the way:** his own knocking. **Cost:** every knock gets him two words and less of his son. **Changes:** he stops asking and keeps showing up.
 
@@ -53,7 +55,7 @@ Heavy knock that rattles the frame. Dead silence on 5 and 6. The mug on wood, lo
 
 ## Still to do
 
-- [ ] Astra 6.3 on version 4
+- [x] Astra 6.3 on version 4: 8.3
 - [ ] Owner's yes on the story
 - [ ] Exact stills and motion prompts shown to the owner before any clip is made
 - [ ] Stills, clips on the free routes, cut, mix, `loop:check`, `flash:check`, release gate

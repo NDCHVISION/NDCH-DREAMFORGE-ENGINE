@@ -8,7 +8,7 @@ rng=np.random.default_rng(1);rd=lambda p:cv2.imread('../'+p).astype(np.float32)/
 PL=rd('024_II_FRAMES_vertical.png');CARD=(165,915,306,1614)
 # cover -> its card on the old cover (x0,x1,y0,y1), number row (centre y, half height, half width) on the new one
 # 026 II has its own new art: art/inventory-ii/cover.py
-J={'027_II_BEARING':('027_BEARING_vertical.png','027'),'028_II_RUN':('028_RUN_vertical_v2spec.png','028'),'029_II_PRESENCE':('029_PRESENCE_vertical.png','029')}
+J={'027_II_BEARING':('027_BEARING_vertical.png','027'),'028_II_RUN':('028_RUN_vertical_v2spec.png','028'),'029_II_PRESENCE':('029_PRESENCE_vertical.png','029'),'030_II_RECEPTION':('030_RECEPTION_vertical.png','030')}
 def gold(O,txt,size,track,cx,base):
     k=4;f=ImageFont.truetype('/root/.fonts/CormorantGaramond-Bold.ttf',size*k);w=sum(f.getlength(c) for c in txt)+track*k*(len(txt)-1)
     m=Image.new('L',(1080*k,160*k),0);d=ImageDraw.Draw(m);x=cx*k-w/2

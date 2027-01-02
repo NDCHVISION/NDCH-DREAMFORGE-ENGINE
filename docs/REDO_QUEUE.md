@@ -16,7 +16,7 @@ Owner, Dec 29, 2026: every older reel is redone in the newer editing style befor
 | 026 INVENTORY | 23 Meta | 7 s | **026 II recut Jan 1** with new shots and a new cover: Astra 4.9 to 8.4, Gemini 2.0 to 7.0. Waiting on the owner |
 | 029 PRESENCE | 19 Meta | 16 s | **029 II recut Jan 1** with new shots: Astra 6.2 to 8.5, Gemini 3.2 to 7.2. Waiting on the owner |
 | 025 PARALLAX | 17 Meta | 11 s | Looked at Jan 1: dark, near-identical shots, no people. Needs new footage |
-| 030 RECEPTION | not in the baseline | | **Owner asked for it Jan 1.** New story on paper, Gemini done, Astra next: `reviews/030_RECEPTION_II/STORY.md`. Nothing generated |
+| 030 RECEPTION | not in the baseline | | **030 II recut Jan 2** from its own footage: Astra 7.0 to 8.4, Gemini 4.8 to 6.9. Waiting on the owner. The new story in `reviews/030_RECEPTION_II/` is shelved |
 | 021, 022, 031 | not in the baseline | | Read their numbers first |
 
 The four recuts, their scores and the one new shot each still needs: `reels/express/recuts/EDITION_II_026_029.md`.
