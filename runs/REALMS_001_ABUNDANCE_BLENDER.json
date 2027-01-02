@@ -112,6 +112,10 @@
     {
       "fact": "Owner on movement round 7, Jan 1, 2027: \"its better\". Glasshouse render of the new walk and bell pull started the same evening, with the coat's back split lowered and closed (rule M37)",
       "proof": "move.py VT .46,.25,.95; 0 coat and boot contacts of 66, motion.py OK on both beats"
+    },
+    {
+      "fact": "Three glasshouse shots v2 finished Jan 2, 2027: new walk (132 frames) and bell pull (156) rendered, stair kept from the first render. 17 s, 1080x1920, 25.8 Mbps, no sound. Not yet scored by Gemini",
+      "proof": "REALMS_001_II_ABUNDANCE_keeper_three_shots_glasshouse_v2.mp4: 408 frames, 0 frozen, no jumps within a shot; motion.py OK on walk and rope; arms in body 0"
     }
   ],
   "rejected": [
@@ -161,7 +165,7 @@
     }
   ],
   "next": [
-    "Deliver the three glasshouse shots with the new walk and bell pull, owner's verdict, Gemini on that clip",
+    "Owner's verdict and a Gemini score on the three glasshouse shots v2",
     "Then the 40 second proof piece (shots 1 to 5 plus 11, pond in shot 2), and the door shot again with the new hands, sleeves, cuffs and coat split",
     "Owner watches the door shot. Render the film on 002's settings (about 3 to 6 days, estimated) and keep the door shot's settings for about 20 s of hero shots; 17 days was only the door settings across the whole film. PLAN.md, Cost and time. Time shots 9, 17 and 26 first",
     "Rest of the checklist 'Carried over from 002's review' in PLAN.md, then the proof piece (CIRCUIT_QUALITY P14, shots 1 to 5 plus 11) to Gemini before any full render",
