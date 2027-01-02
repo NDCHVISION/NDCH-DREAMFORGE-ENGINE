@@ -1,22 +1,38 @@
 {
-  "id": "ascent-figures",
-  "note": "THE ASCENT v5: the FIRE lever man and the SUMMIT climber move (Wan 2.2 I2V on ZeroGPU, no Runway credits). Crops of the approved slides; blended back only where the figure moves.",
+  "id": "recuts-ii",
+  "note": "One new shot each for 026 to 029 edition II. Owner's yes Jan 1, 2027. Free lane only.",
   "jobs": [
     {
-      "name": "ascent_03_lever",
+      "name": "run",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_03_lever_crop.png",
+      "image": "free-gen/ref/recuts-ii/run.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The brown-skinned forge worker grips the iron lever with both hands and hauls it down in one strong, deliberate pull: he drives through his back leg, leans his weight into it, the lever swings down and locks with a jolt, his shoulders settle a beat after (follow-through). Slow, heavy, controlled. Warm forge light flickers softly on his arms. Nothing else moves. No camera movement."
+      "prompt": "Static camera, very slow push in. The two hands pull the rim of the heavy iron flywheel down in one firm, heavy turn, then let go and leave the frame. The wheel keeps spinning smoothly on its steel axle. The bearing blocks and the bench stay still. The clay wheel in the background does not move. Hard warm light, metal dust drifting."
     },
     {
-      "name": "ascent_04_climber",
+      "name": "bear",
       "engine": "video-wan",
       "takes": 2,
-      "image": "art/ascent/ai/ascent_04_climber_crop.png",
+      "image": "free-gen/ref/recuts-ii/bear.png",
       "seconds": 5.0,
-      "prompt": "Static locked camera. The lone climber walks up the gold-veined stone terraces toward the summit with steady, deliberate steps, leaning into the slope, one step after another, never stopping. Grounded and determined. Nothing else moves. No camera movement."
+      "prompt": "Locked overhead camera. The hand grips the round gold medallion firmly and pulls it slowly up and to the right, away from the crack; the gold chain slides out of the crack link by link, taut and heavy, and is drawn across the dark stone. The crack stays open and does not change. Warm lantern light flickers softly."
+    },
+    {
+      "name": "pres",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "free-gen/ref/recuts-ii/pres.png",
+      "seconds": 5.0,
+      "prompt": "Locked camera. She holds a polite smile while watching someone leave. The warm light on the side of her face slowly fades. Then her smile fades completely, her jaw sets, and her eyes drop down. She breathes out. Small, real, quiet movement. Nothing else moves. Her mouth stays closed."
+    },
+    {
+      "name": "inv",
+      "engine": "video-wan",
+      "takes": 2,
+      "image": "free-gen/ref/recuts-ii/inv.png",
+      "seconds": 5.0,
+      "prompt": "Locked camera. The old hand finishes setting the clay cup down on the stone, opens its fingers, lets go and slowly draws back to the left into complete darkness. The cup stays exactly where it is. Steam keeps rising from the cup. Low amber light flickers softly."
     }
   ]
 }
