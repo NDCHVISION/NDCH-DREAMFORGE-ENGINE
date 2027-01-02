@@ -52,6 +52,7 @@ dk=np.interp(T,[K(24),K(24.3),K(40.7),K(40.8)],[1,.66,.66,1])[:,None];mu*=dk;fx*
 lay2=int(K(40.9)*SR);n=N-lay2;t=np.arange(n)/SR;mu[lay2:]+=lp(M[int((o+32*b)*SR):int((o+32*b)*SR)+n],180)*(1.3*np.exp(-t/.9)*np.clip((n/SR-t)/.05,0,1))[:,None]
 n=int(1.6*SR);t=np.arange(n)/SR;add(mu,st(np.sin(2*np.pi*(55*t-8*t*t))*np.exp(-t/.5)*np.clip(t/.004,0,1)),19.0,.19);add(fx,knock(),19.0,.48);add(fx,clink(.33,.06),19.0,.16);add(fx,clink(.36,.02),K(24)+.10,.16);add(fx,clink(.40,.02),K(24)+.52,.13)     # spanner on the nut
 m0=np.zeros_like(mu);lead_in(m0,M,o+(top+4)*b,END,K(42),.50,xf=.12);mu+=m0;add(fx,heave(K(46)-K(43)),K(43),.035);fx[:1]*=1
+fx*=np.interp(T,[K(10),K(10.1),K(40),K(40.5)],[1,1.4,1.4,1])[:,None]
 mix=vo+mu+fx;q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,1.8),(2,3.1),(3.8,4.6),(4.7,6.4),(6.6,8.7),(9,10.8),(11.2,13),(13.5,16.9),(17.8,19),(19.2,20.4)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])

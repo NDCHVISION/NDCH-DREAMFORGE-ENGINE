@@ -43,3 +43,6 @@ Dialogue: 0,0:00:16.96,0:00:18.47,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a
 Dialogue: 1,0:00:16.96,0:00:18.47,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Count them now.{\1c&HEBF2F5&}
 Dialogue: 0,0:00:18.72,0:00:20.72,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(800,500)\blur16\bord12\1a&HFF&\3c&H000000&\3a&H58&\shad0}INVENTORY
 Dialogue: 1,0:00:18.72,0:00:20.72,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp22\fad(800,500)\bord1\blur.6}INVENTORY
+Dialogue: 1,0:00:17.00,0:00:17.42,Reel,,0,0,0,,{\an5\pos(363,975)\fs74\fsp10\blur.5\bord1.5\1c&H6AC4E9&}01
+Dialogue: 1,0:00:17.42,0:00:17.84,Reel,,0,0,0,,{\an5\pos(363,975)\fs74\fsp10\blur.5\bord1.5\1c&H6AC4E9&}02
+Dialogue: 1,0:00:17.84,0:00:18.42,Reel,,0,0,0,,{\an5\pos(363,975)\fs74\fsp10\blur.5\bord1.5\1c&H6AC4E9&}03

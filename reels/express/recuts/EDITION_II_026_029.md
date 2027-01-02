@@ -21,7 +21,7 @@ The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not th
 
 ## Worth keeping
 
-- **Check the narration against the published file, not the file name.** INVENTORY's `_voiceover.mp3` on the release is an older draft. The published words ("The cup. Someone kept it warm.") are better.
+- **Start from the finished file, not the release's `_FINAL`** (found Jan 2, after the owner noticed missing music). See "Correction" below.
 - **Voice only inside the finished mix?** `sep.py` (Demucs) took PRESENCE and INVENTORY down to near silence between lines. Subtracting the known song failed: the mix used another take.
 - **Spend the big event once.** BEARING's first recut replayed the chain break three times and it lost its force.
 - **Work the stills.** They are 1088x1920 where the clips are 720x1280, so close-ups come from the stills and movement from the clips.
@@ -36,6 +36,43 @@ The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not th
 Shared code: `lib.py` (picture), `snd.py` (voice, music, mastering, captions), `srt.py`, `flash.py`, `sep.py`. Each reel's folder holds `tl.py` (times), `cut.py`, `mix.py`. Paths point at the machine they ran on.
 
 Covers: `assets/covers/0NN_II_*_vertical.png`, with the R in `assets/covers/re-release/` (built by `edition_ii.py`).
+
+- **Watch a walking figure's head from behind.** PRESENCE's hallway shot turned her head too far to the left against her walk, and the owner called it AI at once. It had been clipped out once and came back in a later cut. Before showing any cut, step through every shot of a person walking away: the head follows the body. Trim the bad part or drop the shot, and when a cut reuses a source clip, check its earlier trims.
+- **Real against perfect.** PRESENCE's best moment is a plain kitchen shot of her set against the polished face: the contrast carries the story.
+
+## Correction, Jan 2: two recuts started from the wrong original
+
+The owner noticed music was missing. Checking every original against its song showed:
+
+| Reel | What the recut was made from and compared with | The finished reel |
+| --- | --- | --- |
+| 026 INVENTORY | `NDCH_032_INVENTORY_FINAL.mp4` on the release, an early render from Oct 26 with almost no music | The later hand edit (36 s), with the counting song throughout **and a different script**: "The coat still on the chair. The cup still warm. The door that still opens. Easy to miss in daylight. Most of us only count them after." The post kit has the finished words |
+| 029 PRESENCE | The release's Oct 26 render, before its song was chosen | The later edit (42.5 s), with "Room Behind a Wall" throughout |
+| 028 RUN | The right reel, but the wrong song: `music/NDCH_034_RUN/chosen.mp3` (`run_bed`) is an earlier bed | "Ostinato de Bois" (`suno-archive` release) |
+| 027 BEARING | Right reel, right song | Same |
+
+So the "old" scores above for 026 and 029 belong to those early renders. An earlier line here called the recut's INVENTORY words the published ones; that was wrong.
+
+**Gemini, Jan 2, against the finished reels (old, new):** INVENTORY 4.0, **7.0**. PRESENCE 4.5, **7.0**. BEARING 5.2, **6.7**. RUN tight, both orders: 4, **7** and **7.5**, 6.5. The recuts still win; RUN is the least certain. One order only for the first three.
+
+**Music taken out on purpose:** silence when the light dies and on "Count them now" (INVENTORY), on "Dead engine" (RUN) and under the big question (BEARING); PRESENCE's piano darkened. Together that is more than the reels need: INVENTORY loses about 5 of 21 seconds. **By mistake:** RUN's song.
+
+**Rule:** before recutting, match the original's audio against the song on record, and its words against the post kit. If either misses, it is the wrong file.
+
+## v3, the free changes (Jan 1, late)
+
+The files listed in `README.md` are now v3. What changed and what both reviewers said: `docs/FREE_TEN.md`. All four pass the loop check; the gate result above is unchanged.
+
+## Post copy, edition II (wording by Astra 6.3, NOT scheduled)
+
+| Reel | Caption | First comment |
+| --- | --- | --- |
+| 026 II INVENTORY | Someone held you up. / Someone kept it warm. / Someone left the door open. // You know their names. | None of it was owed. |
+| 027 II BEARING | You remember every word they said. / You forget everything you did right. // They don't get credit for where you turn. | They hurt you. You found your way out. |
+| 028 II RUN | They took the shape. / They couldn't take the engine. // Let them copy. | A mold never tightened a bolt. |
+| 029 II PRESENCE | You know their voice. / Their laugh. / The way they cross a room. // You still might not know them. | You can share a roof and still be strangers. |
+
+One slash is a line break, two a blank line. Goes into the post kits, with hashtags and X, once the owner sets dates.
 
 ## What would still take each to a 9
 

@@ -47,6 +47,7 @@ ir=rng.normal(0,1,(int(1.3*SR),2))*np.exp(-np.arange(int(1.3*SR))/SR/.30)[:,None
 rt=bp(rng.normal(0,1,(N,2)),70,300);fx+=rt/rt.std()*.0022
 x=chain(1.4,4,26,840);add(fx,x*np.linspace(.1,1,len(x))[:,None],BACK+.05,.10)     # links stirring
 mu*=np.interp(T,[6.0,6.15,SNAP-1.85,SNAP-1.8,SNAP+2.1,SNAP+2.4],[1,.62,.62,.68,.68,1])[:,None]
+fx*=np.interp(T,[1.1,1.4,SNAP-.3,SNAP-.05,SNAP+2,SNAP+2.3,18+O,18.2+O,19.2+O,19.4+O],[1,1.7,1.5,1,1,2.3,2.3,1,1,1.6])[:,None]
 mix=vo+mu+fx;q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,1.2),(1.4,2.6),(2.8,4),(4.1,5.8),(6.1,9),(9.2,11),(11.05,11.5),(11.5,13),(13.4,15.3),(15.5,17.7),(18,19),(19.3,21.2),(21.3,22.6)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])

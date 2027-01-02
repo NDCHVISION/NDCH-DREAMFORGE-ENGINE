@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,98,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,4,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone copied
+Dialogue: 1,0:00:00.00,0:00:00.78,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Someone copied
+Dialogue: 0,0:00:00.79,0:00:01.69,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}your work.
+Dialogue: 1,0:00:00.79,0:00:01.69,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}your work.
+Dialogue: 0,0:00:01.97,0:00:03.07,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Perfect copy.
+Dialogue: 1,0:00:01.97,0:00:03.07,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Perfect copy.
+Dialogue: 0,0:00:03.39,0:00:04.38,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Dead engine.
+Dialogue: 1,0:00:03.39,0:00:04.38,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Dead{\1c&HEBF2F5&} engine.
+Dialogue: 0,0:00:04.70,0:00:05.61,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}They copied everything
+Dialogue: 1,0:00:04.70,0:00:05.61,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}They copied everything
+Dialogue: 0,0:00:05.62,0:00:06.63,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}they could see.
+Dialogue: 1,0:00:05.62,0:00:06.63,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}they could see.
+Dialogue: 0,0:00:06.64,0:00:07.81,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}A mold takes
+Dialogue: 1,0:00:06.64,0:00:07.81,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}A mold takes
+Dialogue: 0,0:00:07.82,0:00:08.65,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}the shape.
+Dialogue: 1,0:00:07.82,0:00:08.65,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}the shape.
+Dialogue: 0,0:00:08.90,0:00:09.55,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Not the work
+Dialogue: 1,0:00:08.90,0:00:09.55,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Not the work
+Dialogue: 0,0:00:09.56,0:00:10.62,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}that keeps it turning.
+Dialogue: 1,0:00:09.56,0:00:10.62,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}that keeps it {\1c&H6AC4E9&}turning.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:11.29,0:00:12.30,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Run your mind.
+Dialogue: 1,0:00:11.29,0:00:12.30,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Run your mind.
+Dialogue: 0,0:00:12.56,0:00:13.69,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Run your systems.
+Dialogue: 1,0:00:12.56,0:00:13.69,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Run your systems.
+Dialogue: 0,0:00:13.70,0:00:14.88,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Build the next one.
+Dialogue: 1,0:00:13.70,0:00:14.88,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Build the next one.
+Dialogue: 0,0:00:15.50,0:00:16.70,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}And let them copy.
+Dialogue: 1,0:00:15.50,0:00:16.70,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}And let them {\1c&H6AC4E9&}copy.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:16.73,0:00:18.34,Reel,,0,0,0,,{\an5\pos(374,190)\fs104\fsp22\fad(646,500)\blur16\bord12\1a&HFF&\3c&H000000&\3a&H58&\shad0}RUN
+Dialogue: 1,0:00:16.73,0:00:18.34,Reel,,0,0,0,,{\an5\pos(374,190)\fs104\fsp22\fad(646,500)\bord1\blur.6}RUN

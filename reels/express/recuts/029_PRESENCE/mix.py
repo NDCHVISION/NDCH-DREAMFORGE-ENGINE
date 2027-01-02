@@ -15,7 +15,8 @@ mu=lp(mu,820,1)*.66+lp(mu,240)*.50;mu*=np.interp(T,[0,K(30)-.1,K(30)+.3,K(40),K(
 dr=sum(np.sin(2*np.pi*f*T+p)*a for f,p,a in((73.4,0,1),(73.9,1,.8),(110.1,2,.5),(146.6,.5,.25)));mu+=st0(dr)*(.0155*np.interp(T,[0,3,K(53.2),K(53.9),K(58),END],[.5,1,1.5,0,0,.5]))[:,None]
 # the shell: whenever it is on screen the whole world is heard from inside it
 hol=np.zeros(N)
-for a,z in((5,10),(46,51.5)):hol+=np.interp(T,[K(a)-.01,K(a)+.02,K(z)-.02,K(z)+.01],[0,1,1,0])
+hol+=np.interp(T,[1.94,1.99,K(10)-.02,K(10)+.01],[0,.8,.8,0])
+for a,z in((46,51.5),):hol+=np.interp(T,[K(a)-.01,K(a)+.02,K(z)-.02,K(z)+.01],[0,1,1,0])
 hol=np.clip(hol,0,1)[:,None]
 def cav(x):return bp(x,330,760,1)*1.25+bp(x,1050,1500,1)*.4
 mu=mu*(1-hol)+cav(mu)*hol*1.15
@@ -30,7 +31,7 @@ def step(l):
 def breath(d,pk,f0,f1):
     n=int(d*SR);t=np.arange(n)/n;x=bp(rng.normal(0,1,(n,2)),f0,f1);x/=x.std();return x*np.where(t<pk,(t/pk)**1.6,((1-t)/(1-pk))**2)[:,None]
 dry=np.zeros((N,2))
-for k,g in((5,.05),(46,.05),(50,.06)):add(dry,tick(rng.uniform(1700,2400)),K(k),g)     # a fingernail on porcelain
+for k,g in((1.97/b,.06),(46,.05),(50,.06)):add(dry,tick(rng.uniform(1700,2400)),K(k),g)     # a fingernail on porcelain
 for i in range(4):add(dry,step(.62-.06*i),K(15)+.10+.53*i,.085-.012*i)
 for i in range(4):add(dry,step(.5),K(20)+.9+.56*i,.030-.005*i)
 n=int(.3*SR);t=np.arange(n)/SR                     # a door shuts somewhere behind her, and the smile goes
@@ -40,7 +41,7 @@ for i in range(7):add(dry,tick(rng.uniform(3200,5200),.010),K(37.9)+.02+.07*i,.0
 add(dry,breath(.95,.72,700,3600),K(54)+.02,.055)     # she breathes in, the eyes open
 n=int(1.6*SR);t=np.arange(n)/SR;subh=st(np.sin(2*np.pi*(49*t-5*t*t))*np.exp(-t/.5)*np.clip(t/.003,0,1))
 ir=rng.normal(0,1,(int(2.2*SR),2))*np.exp(-np.arange(int(2.2*SR))/SR/.42)[:,None];ir=lp(ir,4200);ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(dry[:,c],ir[:,c])[:N] for c in(0,1)],1)
-fx+=dry+wet*.6;r=bp(rng.normal(0,1,(N,2)),60,260);fx+=r/r.std()*.0016
+dry*=2.7;wet*=2.7;fx+=dry+wet*.6;r=bp(rng.normal(0,1,(N,2)),60,260);fx+=r/r.std()*.0016
 du=np.interp(T,[0,23.92,23.97,24.50,24.52,26.4,END-.5,END],[1,1,0,0,.34,.34,.95,1])[:,None]            # the inside of the shell is silent
 mix=vo2+(mu+fx)*du;add(mix,subh,24.52,.11);q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,2),(2.3,4.4),(4.7,6.6),(6.8,8.9),(9.1,11.7),(12,16.3),(16.4,18),(18.2,20.7),(21,23.9),(24.7,26.6)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
