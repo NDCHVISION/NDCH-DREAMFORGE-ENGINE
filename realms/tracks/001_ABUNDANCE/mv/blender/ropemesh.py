@@ -3,7 +3,7 @@ sags and shivers when he lets it, and what he has taken in hangs from the lower 
 import bpy,math,struct,numpy as np,ext as E,gh as G,move as M
 def build(NF,PRE,FPS,mat,coll):
     R=M.Rope; rp=R.__new__(R); d=json_load(); S=np.array(d['S']); A=np.array(d['A']); of=np.array(d['off']); n=PRE+NF+3; ts=(np.arange(n)-PRE)/FPS
-    def at(X,t): x=np.clip((R.C0+t*R.TEMPO)*24,0,len(X)-1.001); i=int(x); w=x-i; return X[i]*(1-w)+X[i+1]*w
+    def at(X,t): x=np.clip(R.ct(t)*24,0,len(X)-1.001); i=int(x); w=x-i; return X[i]*(1-w)+X[i+1]*w
     Sx=np.array([at(S,t) for t in ts]); Ax=np.array([at(A,t) for t in ts]); Ox=np.array([at(of,t) for t in ts]); k=np.hanning(9); k/=k.sum(); sm=lambda v:np.convolve(np.pad(v,4,'edge'),k,'valid')
     hold=Ox<.12; low=sm(np.array([min([a for a,h in zip(Ax[i],hold[i]) if h] or [Ax[i].min()]) for i in range(n)]))-.055; hi=sm(np.array([max([a for a,h in zip(Ax[i],hold[i]) if h] or [Ax[i].max()]) for i in range(n)]))+.06
     v=np.gradient(Sx)*FPS; load=sm(np.clip(v/.35,0,1)); sag=.045*(1-load)+.003; q=0.;qv=0.; vib=[]

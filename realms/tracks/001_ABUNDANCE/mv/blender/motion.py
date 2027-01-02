@@ -10,6 +10,13 @@ p=np.frombuffer(open(f'mv_{b}.pc2','rb').read()[32:],np.float32).reshape(N+39,-1
 w=np.ptp(p[:,i],axis=1); print('HEM width cm side/front',(w.min(0)*100).round(),(w.max(0)*100).round())
 
 bad=[]
+if b=='walk':      # the leg must swing, not snap: a boot that jumps off the ground or hangs high and stomps reads as a march
+    TH=[]
+    for k in range(N):
+        sc.frame_set(37+k); TH.append([math.degrees(math.atan2(-(pb[P+s_+'Leg'].head-pb[P+s_+'UpLeg'].head).y,-(pb[P+s_+'Leg'].head-pb[P+s_+'UpLeg'].head).z)) for s_ in('Left','Right')])
+    TH=np.array(TH); sn=np.abs(np.diff(TH,axis=0)).max(); print('THIGH highest deg',round(TH.max()),'| fastest deg a frame',round(sn,1))
+    if TH.max()>52: bad.append('knee too high')
+    if sn>15: bad.append('leg snaps')
 if b=='walk':      # the real step on the ground and how often it comes: a short step at a quick rate reads as a shuffle
     A={}
     for sd in('Left','Right'):

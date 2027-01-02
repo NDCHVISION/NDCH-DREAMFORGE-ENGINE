@@ -42,7 +42,7 @@ for k in range(0,NW):                                          # the grip, measu
     sc.frame_set(37+k); pb=rig.pose.bones
     if b=='rope':
         for h,s in enumerate(('Left','Right')):
-            x=(Rr.C0+k/24*Rr.TEMPO)*24
+            x=Rr.ct(k/24)*24
             if OF[int(x):int(x)+2,h].max()<.02: c_=np.array(pb[P+s+'Hand'].matrix@__import__('mathutils').Vector(M.GRIP[s+'_rope']['c'])); q=c_-P0; GR[s].append((float(np.linalg.norm(q-(q@dv)*dv)*1000),k))
     if b=='stair': p=rig.matrix_world@(pb[P+'RightHand'].matrix@__import__('mathutils').Vector(M.GRIP['Right_rail']['c'])); a=math.atan2(p.y-G.ST[1],p.x-G.ST[0]); A=math.radians(G.ANG); j=(a-G.SA(0))/A; j+=round((p.z/G.RISE-1-.95/G.RISE-j)*A/(2*math.pi))*2*math.pi/A; GR['Right'].append((math.hypot(math.hypot(p.x-G.ST[0],p.y-G.ST[1])-1.08,p.z-(G.RISE*(j+1)+.95))*1000,k))
 print('GRIP off by mm, worst (frame)',{s:(round(max(v)[0],1),max(v)[1]) for s,v in GR.items() if v}); print('bone scale worst',round(max(abs(x-1) for q in rig.pose.bones for x in q.scale),4))
