@@ -6,12 +6,14 @@ All four: 1080x1920, 30 fps, 13 Mbps, -14 LUFS (within 0.1), true peak under -1.
 
 | Reel | Old | Final | The one directing idea | What the new shots do | Astra 6.3, old then new | Gemini Neon, old then new |
 | --- | --- | --- | --- | --- | --- | --- |
-| 028 RUN | 35 s | 20.7 s | The real wheel runs; the copy stands dead | Iron turns to clay on "Perfect copy"; a row of clay copies; his hands on the spanner under "Not the work"; hands start the wheel on "Build the next one" | 6.4 to **8.7** | 4.5 to **7.5** |
-| 027 BEARING | 35 s | 23.9 s | The chain breaks for good on "breaks a pattern" | A hand pulls the medallion out of the crack on "You do"; ends on the chain | 7.3 to **8.5** | 5.2 to **6.5** |
-| 029 PRESENCE | 45 s | 27.3 s | Her living face against the same face as a shell | Alone in the kitchen, the smile goes; the hollow back is held for "what lives behind it" | 6.2 to **8.5** | 4.0 to **7.0** |
-| 026 INVENTORY | 30 s | 20.9 s | The light dies, then each thing is found in the dark | A hand for the chair, the cup and the door | 4.9 to **8.4** | 2.0 to **7.5** |
+| 028 RUN | 35 s | 21.4 s | The real wheel runs; the copy stands dead | Iron turns to clay on "Perfect copy"; a row of clay copies; his hands on the spanner under "Not the work"; hands start the wheel on "Build the next one" | 6.4 to **8.7** | 4.0 to **7.5** |
+| 027 BEARING | 35 s | 24.7 s | The chain breaks for good on "breaks a pattern" | A hand pulls the medallion out of the crack on "You do"; ends on the chain | 7.3 to **8.5** | 5.0 to **7.0** |
+| 029 PRESENCE | 45 s | 29.0 s | Her living face against the same face as a shell | Alone in the kitchen, the smile goes; the hollow back is held for "what lives behind it" | 6.2 to **8.5** | 3.2 to **7.2** |
+| 026 INVENTORY | 30 s | 21.5 s | The light dies, then each thing is found in the dark | A hand for the chair, the cup and the door | 4.9 to **8.4** | 2.0 to **7.0** |
 
-How to read the scores: one fresh chat each. Astra saw the old cut first, Gemini the new cut first, so the new cut won from both positions. They are the last score each reel got. After them: RUN's NDCH mark was moved 0.14 s later so it no longer crowds the caption, and INVENTORY had a small last polish. Neither was scored again. A single score moves by about half a point between runs of the same file. **None is at a 9 yet.**
+How to read the scores: one fresh chat each. Astra saw the old cut first, Gemini the new cut first, so the new cut won from both positions. Gemini's are from the looped versions; Astra's are from just before the loops were added. After Gemini's round, BEARING, RUN and PRESENCE each got a small seam fix that was not scored again. A single score moves by about half a point between runs. **None is at a 9 yet.**
+
+**Endings and loops (owner, Jan 1):** each now closes on its own name and runs back into its first frame, and all four pass the loop check (they failed before, as did the originals). INVENTORY: the light comes back. BEARING: the broken chain begins to stir. RUN: his hand is on the wheel again. PRESENCE: her eyes arrive where they started. Rule: `LOOPING.md`, "Recuts".
 
 The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not the work that keeps it turning": that is the reel's original spoken line and is meant literally, so the caption matches the voice.
 
@@ -28,7 +30,7 @@ The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not th
 - **Show the cause, not just the result.** RUN rose when the hands on the spanner moved under "Not the work": shape, then hands, then it turns.
 - **A cover is its own picture.** The owner rejected the frame lifted from the reel. Make the cover from the idea of the line, not from a shot.
 - **Hands held palm up show finger pads, not nails.** Ask for that in the prompt, and let the scene's own light fall off across the fingertips or they look like toes.
-- **The brand mark waits for the last caption to clear.** Check the final two seconds frame by frame.
+- **The end title waits for the last caption to clear.** Check the final two seconds frame by frame.
 - Save the hollow back of a mask for the line about what is behind it. Shown early, it is spent.
 
 Shared code: `lib.py` (picture), `snd.py` (voice, music, mastering, captions), `srt.py`, `flash.py`, `sep.py`. Each reel's folder holds `tl.py` (times), `cut.py`, `mix.py`. Paths point at the machine they ran on.

@@ -37,7 +37,9 @@ def orbit(t):u=t-K(46);return cam(clip(C,2,5.1+1.9*u),1.34+.05*u,560,900)
 def inside(t):
     u=(t-K(50))/(K(54)-K(50));q=u*u*(3-2*u);f=cam(HOL,ez(2.5,9.5,q),292,1378,6*q,.2);return light(f,np.clip(1.06-1.05*e((u-.5)/.45)+.0*gx,0,1.06))
 def wake(t):
-    u=(t-K(54))/(END-K(54));f=cam(clip(C,1,2.95*(1-e((u-.18)/.62))),ez(1.5,2.55,e(u)),500-50*e(u),740-50*e(u));return light(f,np.full((480,270),float(e(u/.24)),np.float32))
+    u=(t-K(54))/(END-K(54));f=cam(clip(C,1,2.95*(1-e((t-K(54)-.45)/1.75))),ez(1.5,2.55,e(u)),500-50*e(u),740-50*e(u));k=e((t-(END-.5))/.45)
+    if k>0:f=cv2.addWeighted(cam(clip(C,5,.05),ez(1.5,2.55,e(u)),500-50*e(u),740-50*e(u)),k,f,1-k,0)
+    return light(f,np.full((480,270),float(e((t-K(54))/.55)),np.float32))
 M2=np.zeros_like(SH2)
 def made(t):u=t-K(37.9);return cam(SH2,1.34+.14*u,500,800)                     # on "the same": her face, cast
 def hollow(t):                                  # the back of it: nothing there

@@ -63,5 +63,5 @@ Build the next one.
 And let them copy.
 
 17
-00:00:18,930 --> 00:00:20,670
-NDCH
+00:00:19,200 --> 00:00:21,360
+RUN
