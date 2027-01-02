@@ -55,7 +55,7 @@ So the "old" scores above for 026 and 029 belong to those early renders. An earl
 
 **Gemini, Jan 2, against the finished reels (old, new):** INVENTORY 4.0, **7.0**. PRESENCE 4.5, **7.0**. BEARING 5.2, **6.7**. RUN tight, both orders: 4, **7** and **7.5**, 6.5. The recuts still win; RUN is the least certain. One order only for the first three.
 
-**Music lost on purpose:** silence on "Dead engine" (RUN), under the big question (BEARING) and on "Count them now" (INVENTORY). **Not on purpose:** RUN's song, INVENTORY's silence from 2 to 5.5 s, and PRESENCE's piano filtered until it is hard to hear.
+**Music taken out on purpose:** silence when the light dies and on "Count them now" (INVENTORY), on "Dead engine" (RUN) and under the big question (BEARING); PRESENCE's piano darkened. Together that is more than the reels need: INVENTORY loses about 5 of 21 seconds. **By mistake:** RUN's song.
 
 **Rule:** before recutting, match the original's audio against the song on record, and its words against the post kit. If either misses, it is the wrong file.
 
