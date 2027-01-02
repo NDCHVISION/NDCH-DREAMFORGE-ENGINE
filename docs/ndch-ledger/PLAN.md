@@ -85,4 +85,4 @@ Full copy, research and post kits live in the Claude doc "Money Discipline Page:
 - Meta's composer showed no collaborator field, so the @ndchvision collab is not set. Add it from the Instagram app if wanted.
 - Slide JPEGs in `slides/` are no longer needed as public URLs once 015 is live (Jan 12).
 - [x] ENTRY 017 slide 5 and ENTRY 018 slides 4 and 8 say what each percentage is (Astra 6.3: 9.2 to 9.9, its one fix applied). Swapped into the scheduled posts Jan 1, 2027 with the owner's yes.
-- [ ] ENTRY 020 cover: the photo shows an open hood, not tires. Needs a worn-tire photo on the carousel cover and the Reel (owner said yes, Jan 1).
+- [x] ENTRY 020 cover: new worn-tire photo (the old one showed an open hood). On the Reel and swapped into the scheduled carousel Jan 1, 2027 with the owner's yes.
