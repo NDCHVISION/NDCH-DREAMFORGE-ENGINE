@@ -1,0 +1,90 @@
+"""Hair built from looking at real heads (Jan 2027): a scalp that is already dark under the hair, a hairline that thins into baby hairs,
+cornrows that start thin and fatten as hair is fed in, clean parts between them, and a boy's cut that is velvet on top and fades into skin at the sides."""
+import numpy as np,bpy
+from math import *
+from mathutils.bvhtree import BVHTree
+from mathutils import Vector
+from figure import BI,FACES
+import dress as D
+class Head:
+    def __init__(s,b,line):
+        s.b=b; s.u=b.H/1.7; v=b.v0; hd=D.wsum(['head'])>.5; s.top=v[hd][:,2].max(); s.hc=b.h[BI['head']]; s.c=np.array([0,s.hc[1],s.top-.105*s.u]); T=np.vstack([FACES[:,[0,1,2]],FACES[:,[0,2,3]]]) if FACES.shape[1]==4 else FACES
+        OFF[0]=s.hc; s.T=T[hd[T].all(1)]; s.v=v; s.n=D.norms(b); s.t=BVHTree.FromPolygons([tuple(p) for p in v],[tuple(int(i) for i in f) for f in s.T])
+        # hairline from the face, not a guess: a set share of the way from the eyes to the crown; the nape just under the ears
+        ez=(b.h[BI['eye.L']][2]+b.h[BI['eye.R']][2])/2; z=ez+(line if line else .60)*(s.top-ez); p=s.t.ray_cast(Vector((0,-1.,z)),Vector((0,1.,0)))[0]; d=(np.array(p)-s.c)/s.u; s.k=d[2]*.80+d[1]*.62; s.zn=(ez-.052*s.u-s.c[2])/s.u; s.ez=ez
+    def s_(s,P):
+        """how far inside the hairline, in metres of a 1.7 m person"""
+        d=(np.asarray(P)-s.c)/s.u; a=np.abs(d[...,0]); return np.minimum(d[...,2]*.80+d[...,1]*.62-s.k-.0125*np.exp(-((a-.046)/.017)**2)*np.clip((-.030-d[...,1])/.03,0,1)+.0022*np.sin(a*210+1.)*(d[...,1]<-.03),(d[...,2]-s.zn)*.9)
+    def ear(s,P): d=(np.asarray(P)-s.c)/s.u; return (abs(d[...,0])>.058)&(abs(d[...,1]-.012)<.026)&(d[...,2]<-.005)
+    def hit(s,q):
+        q=np.asarray(q)/np.linalg.norm(q); p,n,_,_=s.t.ray_cast(Vector(s.c),Vector(q)); 
+        if p is None: return s.c+q*.09*s.u,q
+        n=np.array(n); n=n if n@q>0 else -n; return np.array(p),n
+    def sample(s,N,rg):
+        A=s.v[s.T]; ar=np.linalg.norm(np.cross(A[:,1]-A[:,0],A[:,2]-A[:,0]),axis=1); k=rg.choice(len(s.T),N,p=ar/ar.sum()); w=rg.dirichlet((1,1,1),N); P=(A[k]*w[...,None]).sum(1); Q=(s.n[s.T[k]]*w[...,None]).sum(1); return P,Q/np.linalg.norm(Q,axis=1)[:,None]
+OFF=[np.zeros(3)]   # the head bone at rest: hair is kept relative to it and rides on the head
+def strands(name,X,rad,mat):
+    X=X-OFF[0]
+    M,K_=X.shape[:2]; cu=bpy.data.hair_curves.new(name); cu.add_curves([K_]*M); cu.points.foreach_set('position',X.astype('f4').ravel()); r=np.asarray(rad); r=np.broadcast_to(r if r.ndim==2 else r[None],(M,K_)); cu.points.foreach_set('radius',r.astype('f4').ravel()); o=bpy.data.objects.new(name,cu); cu.materials.append(mat); bpy.context.scene.collection.objects.link(o); return o
+def hairmat(K,name,col=(.0045,.0034,.0030),ro=.40,sheen=.0):
+    """near black, with the long soft highlight that lies along a braid"""
+    return K.mat(name,col=col,ro=ro,spec=.32,sh=sheen)
+def scalp(b,line,lo=-.004,hi=.006,amt=1.,parts=None):
+    """per vertex: how dark the scalp is under the hair. The edge is a gradient, never a line"""
+    H=Head(b,line); q=np.clip((H.s_(b.v0)-lo)/(hi-lo),0,1); q=q*q*(3-2*q)*amt; hd=D.wsum(['head'])>.5; q[~hd]=0; q[H.ear(b.v0)]=0; return q
+def grow(H,N,L,rg,keep,dirn,coil=0.,turns=0.,K_=8,lay=0.,jit=.25):
+    P,Q=H.sample(N*4,rg); s=H.s_(P); on=(rg.uniform(size=len(P))<keep(P,s))&~H.ear(P); P,Q,s=P[on][:N],Q[on][:N],s[on][:N]; M=len(P); L_=(L(P,s) if callable(L) else np.full(M,L))*H.u*rg.uniform(.75,1.15,M)
+    d=dirn(P,Q)*lay+Q*(1-lay)+rg.normal(size=(M,3))*jit; d/=np.linalg.norm(d,axis=1)[:,None]; t=np.linspace(0,1,K_); X=P[:,None]-Q[:,None]*.0006*H.u+d[:,None]*(L_[:,None]*t)[...,None]
+    if coil: a=np.cross(d,rg.normal(size=(M,3))); a/=np.linalg.norm(a,axis=1)[:,None]; bb=np.cross(d,a); ph=rg.uniform(0,2*pi,M)[:,None]+t[None]*2*pi*turns*rg.uniform(.8,1.2,M)[:,None]; ra=coil*H.u*np.clip(t*4,0,1)[None]; X+=a[:,None]*(ra*np.cos(ph))[...,None]+bb[:,None]*(ra*np.sin(ph))[...,None]
+    return X
+def velvet(act,mat,line=.60,N=90000,seed=5,top=.0062,side=.0016):
+    """a boy's cut: dense and even on top, shorter and shorter down the sides until it is only shadow"""
+    H=Head(act.b,line); rg=np.random.default_rng(seed); back=lambda P,Q:np.tile([0.,.3,.6],(len(P),1))
+    hgt=lambda P:np.clip(((P-H.c)[:,2]/H.u-.018)/.050,0,1); keep=lambda P,s:np.clip((s+.0015+rg.normal(size=len(P))*.0026)/.0115,0,1)**.8*(.62+.38*hgt(P))
+    X=grow(H,N,lambda P,s:side+(top-side)*hgt(P)**1.1*np.clip(.45+s/.03,0,1),rg,keep,back,coil=.0008,turns=2.2,K_=9,lay=.10,jit=.20); o=strands('velvet',X,np.linspace(1.,.55,9)*.000105*H.u,mat); act.heads=getattr(act,'heads',[])+[o]; return o
+def braid(C,N_,w,hgt,per,n=34,rg=None,core=.72):
+    """a three strand braid along C (k,3) with normals N_, half width w (k,). Returns hair curves and three core paths"""
+    k=len(C); T=np.gradient(C,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; N_=N_-(N_*T).sum(1)[:,None]*T; N_/=np.linalg.norm(N_,axis=1)[:,None]; S=np.cross(T,N_); ds=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))]; ph=2*pi*ds/per; X=[]; cores=[]
+    for j in range(3):
+        a=ph+2*pi*j/3; c=C+S*(w*.56*np.sin(a))[:,None]+N_*(w*hgt*(.55+.34*np.cos(2*a)))[:,None]; rb=w*.50; cores.append((c,rb*core)); q=rg.uniform(0,2*pi,n); r=np.sqrt(rg.uniform(.45,1.,n)); tw=rg.uniform(-.5,.5,n)
+        Tc=np.gradient(c,axis=0); Tc/=np.linalg.norm(Tc,axis=1)[:,None]; A=np.cross(Tc,N_); A/=np.linalg.norm(A,axis=1)[:,None]; B=np.cross(Tc,A)
+        for i in range(n): u=q[i]+tw[i]*ph*.35; X.append(c+(A*np.cos(u)[:,None]+B*np.sin(u)[:,None])*(rb*r[i]*(1+.05*np.sin(ph*1.7+i)))[:,None])
+    return np.array(X),cores
+def cornrows(K,act,mat,line=.60,rows=27,span=120,seed=2,w0=.0054,bun=(0,.50,.86),bunr=.030,grey=None):
+    """rows fed back from the hairline into a bun at the crown"""
+    H=Head(act.b,line); u=H.u; rg=np.random.default_rng(seed); B=np.array(bun); B/=np.linalg.norm(B); out=[]; CO=[]; paths=[]; ks=170
+    for i in range(rows):
+        f=radians(-span+2*span*i/(rows-1)); best=None
+        for e in np.linspace(radians(85),radians(-40),160):
+            q=np.array([sin(f)*cos(e),-cos(f)*cos(e),sin(e)]); p,n=H.hit(q)
+            if H.s_(p)<.0015: break
+            best=q
+        if best is None: continue
+        om=acos(np.clip(best@B,-1,1)); tt=np.linspace(0,1-.021*u/(.095*u)/om,ks); sl=(np.sin((1-tt)*om)[:,None]*best+np.sin(tt*om)[:,None]*B)/sin(om); side=np.cross(best,B); side/=np.linalg.norm(side); sl=sl+side[None]*(.10*np.sin(pi*tt)*np.sign(f)*min(1,abs(f)))[:,None]; PN=[H.hit(q) for q in sl]; C=np.array([p for p,_ in PN]); N_=np.array([n for _,n in PN])
+        for _ in range(6): C[1:-1]=(C[:-2]+2*C[1:-1]+C[2:])/4; N_[1:-1]=(N_[:-2]+2*N_[1:-1]+N_[2:])/4
+        paths.append(C)
+    for i,C in enumerate(paths):
+        gap=np.full(ks,1e9)
+        for j in(i-1,i+1):
+            if 0<=j<len(paths): gap=np.minimum(gap,np.linalg.norm(C[:,None]-paths[j][None],axis=2).min(1))
+        tt=np.linspace(0,1,ks); w=np.minimum(w0*u,gap*.47)*(.16+.84*np.clip(tt/.26,0,1)**.7); N_=np.array([H.hit(p-H.c)[1] for p in C]); X,c=braid(C-N_*(.0006*u*(1-tt)**2)[:,None],N_,w,.62,.0125*u,rg=rg); out.append(X); CO+=c
+    # the bun: one rope of braid wound on itself
+    p0,n0=H.hit(B); n0=B; e1=np.cross(n0,[1.,0,0]); e1/=np.linalg.norm(e1); e2=np.cross(n0,e1); a=np.linspace(0,2*pi*3.3,520); R=bunr*u*np.interp(a/(2*pi),[0,1.2,2.2,3.3],[1.,.98,.66,.18]); z=.010*u+u*np.interp(a/(2*pi),[0,1.2,2.2,3.3],[0.,.013,.029,.036]); C=p0+e1[None]*(R*np.cos(a))[:,None]+e2[None]*(R*np.sin(a))[:,None]+n0[None]*z[:,None]; N_=(e1[None]*np.cos(a)[:,None]+e2[None]*np.sin(a)[:,None])*.75+n0[None]*.66; X2,c=braid(C,N_,np.full(520,.0125*u),.9,.030*u,n=120,rg=rg); CO+=c
+    rad=np.linspace(1,1,ks)*.000085*u; obs=[strands('rows',np.concatenate(out),rad,mat),strands('bun',X2,np.full(520,.000095*u),mat)]
+    core=K.mat('hcore',col=(.0045,.0032,.0028),ro=.55)
+    for c,r in CO:
+        cu=bpy.data.curves.new('core','CURVE'); cu.dimensions='3D'; cu.bevel_depth=1.; cu.bevel_resolution=3; sp=cu.splines.new('POLY'); sp.points.add(len(c)-1); sp.points.foreach_set('co',np.c_[c-OFF[0],np.ones(len(c))].astype('f4').ravel()); sp.points.foreach_set('radius',np.asarray(r,'f4')*np.ones(len(c),'f4')); o=bpy.data.objects.new('core',cu); cu.materials.append(core); bpy.context.scene.collection.objects.link(o); obs.append(o)
+    # between the rows: cropped roots, thinner along the parts; then the baby hairs
+    A=np.concatenate(paths); from scipy.spatial import cKDTree; tr=cKDTree(A); aw=lambda P:tr.query(P)[0]/u
+    to=lambda P,Q:(lambda q:q/np.linalg.norm(q,axis=1)[:,None])((p0-P)-((p0-P)*Q).sum(1)[:,None]*Q)
+    X=grow(H,90000,lambda P,s:.0035+.0055*np.clip(1-s/.022,0,1),rg,lambda P,s:np.clip((s-.000)/.006,0,1)*np.maximum(np.clip(1-(aw(P)-.0050)/.0030,.03,1),np.clip(1-(s-.004)/.016,0,1)*np.clip(1.15-aw(P)/.0062,0,1)),to,K_=6,lay=.90,jit=.10); obs.append(strands('roots',X,np.linspace(1,.5,6)*.000075*u,mat))
+    P,Q=H.sample(60000,rg); s=H.s_(P); on=(s>-.0055)&(s<.0045)&~H.ear(P)&(rg.uniform(size=len(P))<.55*np.exp(-((s-.0015)/.0042)**2)); P,Q=P[on],Q[on]; M=len(P); d=to(P,Q); sd=np.cross(Q,d); sg=np.sign(P[:,0]+1e-6)[:,None]; t=np.linspace(0,1,12); L=rg.uniform(.005,.0135,M)*u; cv=rg.uniform(.10,.75,M)
+    X=P[:,None]+d[:,None]*(L[:,None]*t)[...,None]+(sd*sg)[:,None]*(L[:,None]*cv[:,None]*(t-t*t*.6))[...,None]+Q[:,None]*(.0005*u*np.sin(pi*t))[None,:,None]; obs.append(strands('edges',X,np.linspace(1,.25,12)*.000045*u,mat))
+    if grey is not None: X,_=braid(paths[0],np.array([H.hit(p-H.c)[1] for p in paths[0]]),np.full(ks,w0*u*.8),.95,.0150*u,n=3,rg=rg) ; obs.append(strands('grey',X,np.full(ks,.00006*u),grey))
+    act.heads=getattr(act,'heads',[])+obs; act.rows=paths; return obs
+
+def studs(K,act,mat,r=.0030):
+    """small gold studs in the lobes"""
+    H=Head(act.b,None); v=H.v; hd=np.unique(H.T); P=v[hd]; u=H.u
+    for sd in(1,-1):
+        q=P[(P[:,0]*sd>0)&(abs(P[:,2]-H.ez)<.07*u)&(P[:,1]>H.c[1]-.05*u)]; e=q[q[:,0]*sd>np.max(q[:,0]*sd)-.012*u]; p=e[np.argmin(e[:,2])]+[sd*.0015*u,-.002*u,.006*u]; bpy.ops.mesh.primitive_uv_sphere_add(radius=r*u,location=tuple(p-OFF[0]),segments=24,ring_count=16); o=bpy.context.object; bpy.ops.object.shade_smooth(); bpy.ops.object.transform_apply(location=True); o.data.materials.append(mat); act.heads.append(o)
