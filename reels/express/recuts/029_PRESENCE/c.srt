@@ -83,5 +83,5 @@ and still never see
 what lives behind it.
 
 22
-00:00:24,860 --> 00:00:27,840
+00:00:24,860 --> 00:00:27,480
 Presence is not access.

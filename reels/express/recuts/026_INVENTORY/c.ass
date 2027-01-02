@@ -25,20 +25,20 @@ Dialogue: 0,0:00:04.26,0:00:05.09,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a
 Dialogue: 1,0:00:04.26,0:00:05.09,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}was {\1c&H6AC4E9&}given.{\1c&HEBF2F5&}
 Dialogue: 0,0:00:05.75,0:00:06.58,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The chair.
 Dialogue: 1,0:00:05.75,0:00:06.58,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}The chair.
-Dialogue: 0,0:00:06.75,0:00:08.06,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone held you up.
-Dialogue: 1,0:00:06.75,0:00:08.06,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&} held you up.
+Dialogue: 0,0:00:06.75,0:00:08.06,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone\Nheld you up.
+Dialogue: 1,0:00:06.75,0:00:08.06,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&}\Nheld you up.
 Dialogue: 0,0:00:08.40,0:00:09.14,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The cup.
 Dialogue: 1,0:00:08.40,0:00:09.14,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}The cup.
-Dialogue: 0,0:00:09.25,0:00:10.58,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone kept it warm.
-Dialogue: 1,0:00:09.25,0:00:10.58,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&} kept it warm.
+Dialogue: 0,0:00:09.25,0:00:10.58,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone\Nkept it warm.
+Dialogue: 1,0:00:09.25,0:00:10.58,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&}\Nkept it warm.
 Dialogue: 0,0:00:11.00,0:00:11.77,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The door.
 Dialogue: 1,0:00:11.00,0:00:11.77,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}The door.
-Dialogue: 0,0:00:11.85,0:00:13.12,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone left it open.
-Dialogue: 1,0:00:11.85,0:00:13.12,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&} left it open.
+Dialogue: 0,0:00:11.85,0:00:13.12,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Someone\Nleft it open.
+Dialogue: 1,0:00:11.85,0:00:13.12,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Someone{\1c&HEBF2F5&}\Nleft it open.
 Dialogue: 0,0:00:13.55,0:00:14.79,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}None of it was owed.
 Dialogue: 1,0:00:13.55,0:00:14.79,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}None of it was owed.
 Dialogue: 0,0:00:15.08,0:00:16.34,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}All of it was given.
 Dialogue: 1,0:00:15.08,0:00:16.34,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}All of it was {\1c&H6AC4E9&}given.{\1c&HEBF2F5&}
 Dialogue: 0,0:00:16.96,0:00:18.47,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Count them now.
 Dialogue: 1,0:00:16.96,0:00:18.47,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}Count them now.{\1c&HEBF2F5&}
-Dialogue: 1,0:00:18.89,0:00:20.90,Reel,,0,0,0,,{\pos(373,912)\fs84\fsp26\blur.6\1c&H6AC4E9&}NDCH
+Dialogue: 1,0:00:18.62,0:00:20.90,Reel,,0,0,0,,{\pos(373,1085)\fs84\fsp26\blur.6\1c&H6AC4E9&}NDCH

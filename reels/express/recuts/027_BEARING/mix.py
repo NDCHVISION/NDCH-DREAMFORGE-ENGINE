@@ -13,9 +13,9 @@ lay(0,K(8.6),4.27,1.0,fo=.5)                       # bed
 lay(K(13),SNAP-.10,5.69,.9,fi=.8,fo=.03,low=500)   # a held breath before the break
 # the song's loudest hit lands on the break
 w=np.abs(M).mean(1);q=np.convolve(w,np.ones(960)/960,'same')[::480];d=np.diff(q);d[:int(40*100)]=0;d[int(118*100):]=0;hit=(np.argmax(d)*480)/SR;print('hit',hit)
-lay(SNAP-.02,END,hit-.02,.95,fi=.004,fo=.02)
+lay(SNAP-.02,END,hit-.02,.95,fi=.004,fo=1.1)
 mu*=(1-.5*tk)[:,None]
-mu*=np.interp(T,[0,17.72+b,17.90+b,19.02+b,19.25+b,END],[1,1,.16,.16,1,1])[:,None]
+mu*=np.interp(T,[0,17.72+O,17.90+O,19.02+O,19.25+O,END],[1,1,.16,.16,1,1])[:,None]
 def st(x):return np.stack([x,x],1) if x.ndim==1 else x
 def link(f,d):                                     # one heavy link striking another
     n=int(.35*SR);t=np.arange(n)/SR;ph=rng.uniform(0,6,6);p=f*np.array([1,1.47,2.09,2.56,3.39,4.1])*(1+rng.normal(0,.01,6));a=[1,.8,.6,.45,.3,.2]
@@ -40,14 +40,16 @@ add(fx,crack(),SNAP-.005,.42);add(fx,chain(1.5,42,5,1150),SNAP+.04,.13)
 for a,g in((SNAP+.95,.14),(SNAP+1.28,.09),(SNAP+1.5,.06)):add(fx,link(1500,.12),a,g)
 for a in np.arange(K(17.3),K(19),.95):             # the lantern's hook, swinging
     n=int(.5*SR);t=np.arange(n)/SR;x=np.sin(2*np.pi*np.cumsum(520+130*np.sin(np.pi*t/.5))/SR)*np.sin(np.pi*t/.5)**2;add(fx,st(x*(.6+.4*np.sign(np.sin(2*np.pi*47*t)))),a+.1,.018)
-add(fx,chain(.5,8,16,700),K(21.3),.07);add(fx,chain(1.9,10,14,640),K(24),.05);add(fx,chain(.9,16,5,820),K(25.4),.06)
-add(fx,link(360,.16),18.72+b,.12)
+add(fx,chain(.5,8,16,700),K(21.3),.07);add(fx,chain(1.9,10,14,640),K(24),.05);add(fx,link(300,.10),K(24.6)+.02,.10);add(fx,link(260,.14),K(24.6)+.58,.20);add(fx,chain(1.3,26,9,820),K(24.6)+.60,.11)
+add(fx,link(360,.16),18.72+O,.12)
 ir=rng.normal(0,1,(int(1.3*SR),2))*np.exp(-np.arange(int(1.3*SR))/SR/.30)[:,None];ir=lp(ir,3800);ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(fx[:,c],ir[:,c])[:N] for c in(0,1)],1);fx+=wet*.42     # a stone room
 rt=bp(rng.normal(0,1,(N,2)),70,300);fx+=rt/rt.std()*.0022
+n=int(1.5*SR);t=np.arange(n)/SR;add(fx,st(np.sin(2*np.pi*(58*t-9*t*t))*np.exp(-t/.42)*np.clip(t/.004,0,1)),END-1.53,.20);add(fx,link(300,.20),END-1.53,.10)     # the last mark lands
+mu*=np.interp(T,[6.0,6.15,SNAP-1.85,SNAP-1.8,SNAP+2.1,SNAP+2.4],[1,.62,.62,.68,.68,1])[:,None]
 mix=vo+mu+fx;q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,1.2),(1.4,2.6),(2.8,4),(4.1,5.8),(6.1,9),(9.2,11),(11.05,11.5),(11.5,13),(13.4,15.3),(15.5,17.7),(18,19),(19.3,21.2),(21.3,22.6)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])
-R=[("You can still repeat",*A(0,0,1.14)),("what they said.",*A(0,1.14,2.46)),("Word for word.",*A(1,2.86,4.02)),("Every name.",*A(2,5.54,6.04)),("Every date.",*A(3,6.66,7.34)),("Now name one thing",*A(4,8.06,9.1)),("you did *right* by yourself.",*A(4,9.1,10.54)),("Sometimes the person",*A(5,13.12,14.26)),("who hurt you",*A(5,14.26,14.96)),("breaks a *pattern*",*A(5,14.96,15.84)),("you hadn't.",*A(5,15.84,16.88)),("Don't mistake that",*A(6,20.02,21.24)),("for a *favor.*",*A(6,21.24,21.84)),("They don't get credit",*A(7,22.62,23.74)),("for where *you* turn.",*A(7,23.74,24.64)),("*You do.*",18.05+b,19.0+b),("Now choose",*A(9,29.0,29.96)),("your *bearing.*",*A(9,29.96,30.66))]
+R=[("You can still repeat",*A(0,0,1.14)),("what they said.",*A(0,1.14,2.46)),("Word for word.",*A(1,2.86,4.02)),("Every name.",*A(2,5.54,6.04)),("Every date.",*A(3,6.66,7.34)),("Now name one thing",*A(4,8.06,9.1)),("you did *right* by yourself.",*A(4,9.1,10.54)),("Sometimes the person",*A(5,13.12,14.26)),("who hurt you",*A(5,14.26,14.96)),("breaks a *pattern*",*A(5,14.96,15.84)),("you hadn't.",*A(5,15.84,16.88)),("Don't mistake that",*A(6,20.02,21.24)),("for a *favor.*",*A(6,21.24,21.84)),("They don't get credit",*A(7,22.62,23.74)),("for where *you* turn.",*A(7,23.74,24.64)),("*You do.*",18.05+O,19.0+O),("Now choose",*A(9,29.0,29.96)),("your *bearing.*",*A(9,29.96,30.66))]
 ts=lambda t:f"0:00:{t:05.2f}"
-ass(R,'c.ass',f"Dialogue: 1,{ts(END-1.15)},{ts(END)},Reel,,0,0,0,,{{\\pos(373,912)\\fs84\\fsp26\\blur.6\\1c&H6AC4E9&}}NDCH\n")
+ass(R,'c.ass',f"Dialogue: 1,{ts(END-1.50)},{ts(END)},Reel,,0,0,0,,{{\\pos(480,430)\\fs84\\fsp26\\blur.6\\1c&H6AC4E9&}}NDCH\n")
 if len(sys.argv)>1:master(mix,vo,'plate.mp4','c.ass',sys.argv[1],END)

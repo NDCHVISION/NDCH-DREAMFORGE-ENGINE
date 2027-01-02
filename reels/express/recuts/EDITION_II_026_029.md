@@ -1,19 +1,21 @@
-# 026 to 029, edition II: recut from their own footage (Jan 1, 2027)
+# 026 to 029, edition II: recut, then given new shots (Jan 1, 2027)
 
-Owner, Jan 1: recut the older weak reels from the footage they already have, in the newer style, rather than writing new stories. Nothing was generated and nothing was spent. **None of these is posted or scheduled; each needs the owner's yes.**
+Owner, Jan 1: recut the older weak reels in the newer style rather than writing new stories; later the same day, "yes recreate them", a new INVENTORY cover that is not a frame from the video, and both reviewers on the finals. New shots came from free routes, nothing was paid for. **None of these is posted or scheduled; each needs the owner's yes.**
 
-All four: 1080x1920, 30 fps, 13 Mbps, -14 LUFS (within 0.4), true peak under -1.5 dBTP, no more than two brightness jumps in any second.
+All four: 1080x1920, 30 fps, 13 Mbps, -14 LUFS (within 0.1), true peak under -1.5 dBTP, no more than two brightness jumps in any second.
 
-| Reel | Old | New | The one directing idea | Astra 6.3, old then new | Gemini Neon, new first |
-| --- | --- | --- | --- | --- | --- |
-| 028 RUN | 35 s | 20 s | Stop and go: the real engine runs on the song's beat; when the copy is on screen everything stops dead | 6.2 to **8.5** | 4.5 to **6.5** |
-| 027 BEARING | 35 s | 23 s | The chain puts itself back together in frame one, then breaks for good on "breaks a pattern" | 6.6 to **8.1** | 5.8 to **7.2** |
-| 029 PRESENCE | 45 s | 28 s | Her living face cut against the same face as a shell; the sound goes hollow whenever the shell is on screen | 5.8 to **8.2** | 3.0 to **7.0** |
-| 026 INVENTORY | 30 s | 21 s | The light dies first, then each thing is found in the dark with its own small sound | 5.1 to **8.0** | 1.5 to **6.5** |
+| Reel | Old | Final | The one directing idea | What the new shots do | Astra 6.3, old then new | Gemini Neon, old then new |
+| --- | --- | --- | --- | --- | --- | --- |
+| 028 RUN | 35 s | 20.7 s | The real wheel runs; the copy stands dead | Iron turns to clay on "Perfect copy"; a row of clay copies; his hands on the spanner under "Not the work"; hands start the wheel on "Build the next one" | 6.4 to **8.7** | 4.5 to **7.5** |
+| 027 BEARING | 35 s | 23.9 s | The chain breaks for good on "breaks a pattern" | A hand pulls the medallion out of the crack on "You do"; ends on the chain | 7.3 to **8.5** | 5.2 to **6.5** |
+| 029 PRESENCE | 45 s | 27.3 s | Her living face against the same face as a shell | Alone in the kitchen, the smile goes; the hollow back is held for "what lives behind it" | 6.2 to **8.5** | 4.0 to **7.0** |
+| 026 INVENTORY | 30 s | 20.9 s | The light dies, then each thing is found in the dark | A hand for the chair, the cup and the door | 4.9 to **8.4** | 2.0 to **7.5** |
 
-How to read the scores: each was a fresh chat. Astra saw the old cut first, Gemini saw the new cut first, so the new cut won from both positions. They are not one file scored twice: notes were applied between and after the two reviews, and the last small fixes were not scored again. Astra's INVENTORY score is for a first version on an older draft of the narration.
+How to read the scores: one fresh chat each. Astra saw the old cut first, Gemini the new cut first, so the new cut won from both positions. They are the last score each reel got. After them: RUN's NDCH mark was moved 0.14 s later so it no longer crowds the caption, and INVENTORY had a small last polish. Neither was scored again. A single score moves by about half a point between runs of the same file. **None is at a 9 yet.**
 
 The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not the work that keeps it turning": that is the reel's original spoken line and is meant literally, so the caption matches the voice.
+
+**INVENTORY cover:** new art (`art/inventory-ii/`), the three gifts held out in two worn hands, gold in the cracks. Astra 8.7, Gemini 7.5; the last shading pass scored 7.2 on Gemini, inside the usual wobble, and was kept because it fixes the evenly lit fingertips both had flagged.
 
 ## Worth keeping
 
@@ -23,18 +25,22 @@ The release gate passes on 026, 027 and 029. On 028 it reports one line, "Not th
 - **Work the stills.** They are 1088x1920 where the clips are 720x1280, so close-ups come from the stills and movement from the clips.
 - A glow outline reads as a filter. A plain silhouette does the same job.
 - Keep the caption shading neutral on skin: the warm scrim in `lib.py` left a grey smear on faces.
+- **Show the cause, not just the result.** RUN rose when the hands on the spanner moved under "Not the work": shape, then hands, then it turns.
+- **A cover is its own picture.** The owner rejected the frame lifted from the reel. Make the cover from the idea of the line, not from a shot.
+- **Hands held palm up show finger pads, not nails.** Ask for that in the prompt, and let the scene's own light fall off across the fingertips or they look like toes.
+- **The brand mark waits for the last caption to clear.** Check the final two seconds frame by frame.
+- Save the hollow back of a mask for the line about what is behind it. Shown early, it is spent.
 
 Shared code: `lib.py` (picture), `snd.py` (voice, music, mastering, captions), `srt.py`, `flash.py`, `sep.py`. Each reel's folder holds `tl.py` (times), `cut.py`, `mix.py`. Paths point at the machine they ran on.
 
 Covers: `assets/covers/0NN_II_*_vertical.png`, with the R in `assets/covers/re-release/` (built by `edition_ii.py`).
 
-## What takes each to a 9: one new shot
+## What would still take each to a 9
 
-Both reviewers, asked separately, want the same thing: a human hand doing something. Not generated; these wait for the owner's yes.
+Both reviewers ask for one more human shot per reel. Not made; each would need the owner to see the prompt first.
 
-1. **028 RUN**, under "Build the next one": *Extreme close-up, one continuous shot, dark workshop, single hard warm light from the left. The scarred, oil-stained hands of a dark-skinned man in his sixties press a steel crank pin into the hub of a black iron flywheel, then pull the rim down in one firm turn. The wheel spins and keeps spinning as his hands leave frame. A dull brown clay copy of the same wheel sits out of focus behind, not moving. Real skin, grease, metal dust in the light. No face, no text, no logos. Slow push in.*
-2. **027 BEARING**, under "You do": *Overhead close-up, one continuous shot, dark slate table split by a deep black crack, warm lantern light from the top of frame. A dark-skinned man's hand closes around a scratched round gold medallion on a heavy gold chain, pulls it up out of the crack and lays the chain across the stone toward the light. The hand lets go and the chain settles. The crack stays. Links keep their shape and weight. No face, no text. Camera still.*
-3. **029 PRESENCE**, under "and who they are when no one is watching": *Medium close-up, one continuous shot, a brown-skinned woman in her twenties, dark curls pinned up, charcoal sweater, alone in a dark kitchen at night lit by one harsh light overhead. She holds a polite smile toward someone leaving off screen. The light from the closing door slides off her face. The smile goes, her jaw sets, her eyes drop. Real skin texture, no make-up shine. No tears, no text. Camera still.*
-4. **026 INVENTORY**, under "Someone kept it warm": *Close-up, one continuous shot, near-black stone room, one low amber light from the right. An older dark-skinned hand sets a steaming black clay cup down beside a wooden chair and withdraws into the dark. A moment later a younger hand comes in from the other side and closes around the cup. Rising steam, real skin, dust in the light. No faces, no text. Camera still.*
+1. **028 RUN:** two identical wheels pushed by the same hands. One knocks to a stop, the other keeps turning. For "Perfect copy. Dead engine."
+2. **029 PRESENCE:** she closes her own door, the smile going as the gap narrows, and we are left outside. Also: her face in the kitchen shot does not fully match the cast face.
+3. **027 BEARING** and **026 INVENTORY:** a longer unbroken human action, so the hands are seen doing the whole thing and not only arriving.
 
 025 PARALLAX was looked at and left: five near-identical dark shots and no people. It needs new footage, not a recut.

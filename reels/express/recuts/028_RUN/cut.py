@@ -4,40 +4,41 @@ from tl import *
 P='NDCH_034_RUN_';C={i:rd(P+f'stem_clip0{i}.mp4') for i in range(1,6)}
 ST=lambda n:cv2.imread(P+f'still_{n}.png')
 S2=ST('clip02_v2');S3=ST('clip03_v2');S3b=ST('clip03_v1')
-def mend(im):
-    cx,cy,rx,ry=(568,1392,196,214);yy,xx=np.mgrid[0:im.shape[0],0:im.shape[1]].astype(np.float32);q=np.hypot((xx-cx)/rx,(yy-cy)/ry);an=np.degrees(np.arctan2(yy-cy,xx-cx))%360
-    k=((q<1.06)&(q>.70)&(an>160)&(an<232)).astype(np.float32);k=cv2.GaussianBlur(k,(0,0),5)[...,None]
-    fl=cv2.remap(im,2*cx-xx,yy,1);return (im*(1-k)+fl*.9*k).astype(np.uint8)
-S2=mend(S2);_k=np.zeros(S2.shape[:2],np.uint8);cv2.circle(_k,(462,1808),44,255,-1);S2=cv2.inpaint(S2,_k,9,cv2.INPAINT_TELEA);S5=ST('clip05_v1')
+G='/home/claude/work/re/gen/'
+C[9]=rd(G+'ndch_vid_run.mp4');CL=cv2.imread(G+'ndch_gen_run2.png');RW=cv2.imread(G+'ndch_gen_run3.png')
 pulse=lambda t,a=.02:a*np.exp(-((t/b)%1)*5)        # the engine's beat in the camera
-def hubs(s,z,t):return cam(clip(C,3,s),z+pulse(t,.03),540,960)
-def open_(t):return hubs(3.2+1.9*t,1.30-.05*t,t)
+W9=lambda t,s,z,cx,cy,r=0:cam(clip(C,9,s),z,cx,cy,r)
+def open_(t):return W9(t,.75+1.05*t,1.62+.06*t,700,620,-1)            # his hands start it
 def face(t):u=t-K(2);return cv2.convertScaleAbs(cam(clip(C,4,3.36+.10*u),1.95+.12*u,560,520),alpha=.86)
-def half(f,cx,cy,z,h):                       # one engine in a band h px high
-    kx,ky=f.shape[1]/W,f.shape[0]/H;M=np.float32([[z/kx,0,540-cx*z],[0,z/ky,h/2-cy*z]]);g=cv2.warpAffine(f,M,(W,h),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT_101)
-    return cv2.addWeighted(g,1.7,cv2.GaussianBlur(g,(0,0),2.4),-.7,0)
-F0=dec(C,5,0)
-def stack(s,z,cut,dim=1.):
-    f=np.zeros((H,W,3),np.uint8);f[:cut]=cv2.convertScaleAbs(half(clip(C,5,s),272,872-38*min(1,s),z,cut),alpha=1.25)
-    if cut<H-60:f[cut+6:]=cv2.convertScaleAbs(half(F0,838,900,z,H-cut-6),alpha=1.6*dim)
-    return f
-def pair(t):u=t-K(4);return stack(.02+.80*u,2.05+.06*u,960)
-def dead(t):
-    u=t-K(7);f=cam(S5,2.28+.05*u,815,1005);return light(sat(f,.05),.80*vig)
-def row(t):
-    u=t-K(10);k=int(u/b);v=u/b-k;return cam(clip(C,2,.3+1.9*u),1.12+.16*k+.10*out(v*2.2),430+22*k,1180-95*k,(-1)**k*.9)
-def con1(t):u=t-K(14);return cam(S2,3.05+.1*u,350+70*u,1290+120*u,-7,.12)
-def con2(t):u=t-K(15.2);return cam(S2,3.0+.1*u,640-60*u,1250+110*u,8,.12)
-def det1(t):u=t-K(16.6);return cam(S2,3.3+.12*u,520+60*u,960+50*u,4,.12)
-def det2(t):u=t-K(17.8);return cam(S2,3.5+.12*u,600,1420-60*u,-5,.12)
-# the mold: only the outline survives
-m=cv2.imread('moldmask.png',0)
-ring=np.zeros_like(m);cv2.ellipse(ring,(568,1392),(184,203),0,150,275,255,26,cv2.LINE_AA);m=np.maximum(m,ring)
-mF=cv2.GaussianBlur(m,(0,0),1.6).astype(np.float32)[...,None]/255
+# the clay twin, laid exactly over the moving wheel
+_g=lambda f:cv2.cvtColor(cv2.resize(f,(720,1280)),6)
+def lock(s):
+    o=cv2.ORB_create(3000);m=np.zeros((1280,720),np.uint8);m[640:1280,90:720]=255;a=_g(dec(C,9,0));b_=_g(dec(C,9,int(s*24)));ka,da=o.detectAndCompute(a,m);kb,db=o.detectAndCompute(b_,m)
+    mt=sorted(cv2.BFMatcher(cv2.NORM_HAMMING,True).match(da,db),key=lambda q:q.distance)[:300];M,_=cv2.estimateAffinePartial2D(np.float32([ka[q.queryIdx].pt for q in mt]),np.float32([kb[q.trainIdx].pt for q in mt]),ransacReprojThreshold=2);return M
+S0=3.7;_M=lock(S0+.9);_k=CL.shape[1]/720;CLW=cv2.warpAffine(CL,np.float32([[_M[0,0]*1.5/_k,_M[0,1]*1.5/_k,_M[0,2]*1.5],[_M[1,0]*1.5/_k,_M[1,1]*1.5/_k,_M[1,2]*1.5]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+_yy,_xx=np.mgrid[0:H,0:W].astype(np.float32);_ed=16*np.sin(_yy/70)+9*np.sin(_yy/27+2)+5*np.sin(_yy/11)
+_r=np.random.default_rng(8);SPR=np.zeros((H,W),np.float32)          # clay creeps from the front bearing outward, grain by grain
+for n_,a_ in((9,.16),(28,.09),(90,.05),(300,.035)):
+    g_=cv2.resize(_r.normal(0,1,(int(n_*1.78)+2,n_+2)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC);SPR+=a_*g_/g_.std()*.55
+SPR+=np.hypot(_xx-820,(_yy-1480)*.85)/1500.
+def pair(t):                                                            # it turns to clay as you watch, and stops
+    u=t-K(4);f=cv2.resize(clip(C,9,S0+1.0*u),(W,H),interpolation=cv2.INTER_CUBIC);f=cv2.addWeighted(f,1.4,cv2.GaussianBlur(f,(0,0),1.8),-.4,0)
+    q=e((u-.10)/.86)*1.5-.25;m=np.clip((q-SPR)/.035+.5,0,1)[...,None];cr=np.exp(-((q-SPR+.012)/.022)**2)[...,None]
+    f=f*(1-m)+CLW*m;f=f*(1-.62*cr*(1-.5*m));return cam(np.clip(f,0,255).astype(np.uint8),1.03+.03*u,540,980,0,0)
+def dead(t):u=t-K(7);return light(sat(cam(CLW,1.075+.05*u,540,980,0,0),.18),.74*vig)
+def row(t):                                                             # every beat, another one
+    u=t-K(10);k=min(3,int(u/b));v=u/b-k;Z=[3.9,2.55,1.65,1.08,1.0];C0=[(905,330),(845,470),(745,690),(560,960),(540,960)];q=out(v*2.6)*.86+.14*v;z=np.exp(np.log(Z[k])*(1-q)+np.log(Z[k+1])*q) if k<3 else 1.08-.05*v
+    a,c=C0[k],C0[min(4,k+1)];q=q if k<3 else v;return cam(RW,z,a[0]+(c[0]-a[0])*q,a[1]+(c[1]-a[1])*q)
+def con1(t):u=t-K(14);return cam(CL,2.5+.1*u,170+40*u,640+170*u,-5)
+def con2(t):u=t-K(15.2);return cam(CL,2.35+.1*u,520+110*u,560-40*u,6)
+def det1(t):u=t-K(16.6);return cam(CL,3.5+.12*u,640+40*u,1545,3)
+def det2(t):u=t-K(17.8);return cam(CL,3.1+.12*u,905,1560-70*u,-4)
+# the shape: the light goes behind it
+m=cv2.imread(G+'clay_mask.png',0);mF=cv2.GaussianBlur(m,(0,0),1.8).astype(np.float32)[...,None]/255
+_h,_w=CL.shape[:2];_y,_x=np.mgrid[0:_h,0:_w].astype(np.float32);BACK=(np.exp(-(((_x-430)/520)**2+((_y-800)/620)**2))[...,None]*np.clip((1105-_y)/150,0,1)[...,None]*np.float32([128,158,178])).astype(np.float32)
 def mold(t):
-    u=t-K(19);q=e((u-.50)/.55);bg=sat(S2,1-.9*q).astype(np.float32)*(1+.18*q)+4*q
-    f=bg*(1-mF)+sat(S2,1-.35*q).astype(np.float32)*(1-.74*q)*mF
-    return cam(np.clip(f,0,255).astype(np.uint8),1.92+.06*u,545,1400)
+    u=t-K(19);q=e((u-.50)/.55);f=(CL.astype(np.float32)*(1-.5*q)+BACK*q)*(1-mF)+sat(CL,1-.4*q).astype(np.float32)*(1-.80*q)*mF;return cam(np.clip(f,0,255).astype(np.uint8),1.06+.05*u,540,980)
+def hubs(s,z,t):return cam(clip(C,3,s),z+pulse(t,.03),540,960)
 HX,HY=530,980
 def hub(t,z=None):
     u=t-K(24);return cam(clip(C,3,.1+1.35*u),z or 1.04+.06*u+pulse(t,.025),540,960)
@@ -51,19 +52,25 @@ def dive(t):
         mk=cv2.resize(cv2.GaussianBlur(mk,(0,0),2.2),(W,H)).astype(np.float32)[...,None]/255*k;f=(f*(1-mk)+g*mk).astype(np.uint8)
     return f
 def mind(t,z2=1.):u=t-K(29);return cam(clip(C,4,5.05+.62*u),(2.30+.06*u)*z2,500,520)
-def sys1(t):u=t-K(32);return cv2.flip(cam(clip(C,3,5.2+2.6*u),2.0+.22*u+pulse(t,.05),745-30*u,520,-3),1)
-def sys2(t):u=t-K(33);return cam(clip(C,3,3.0+2.2*u),1.75+pulse(t,.05),560,990,5)
-def hands(t):u=t-K(34);return cam(clip(C,4,.06+.75*u),1.72+.07*u,560,1330,-1.5)
+def sys1(t):u=t-K(32);return W9(t,7.2+1.2*u,1.95+pulse(t,.05),560,1050,-2)
+ADX,ADY=560,800
+AD=cv2.imread(G+'ndch_gen_run4.png')
+def plunge(t):                                   # into the thing that turns; then his eyes
+    u=(t-K(25.95))/(K(29)-K(25.95));q=u*u*(3-2*u);z=1.10*np.exp(1.45*q);return W9(t,6.75+1.05*(t-K(25.95)),z,540+100*min(1,q*1.6),980-25*min(1,q*1.6))
+def match(t):u=t-K(24);return W9(t,5.6+1.0*u,1.06+.04*u+pulse(t,.02),540,980)      # the same frame, alive
+def again(t):u=t-K(38);return cam(RW,1.25-.10*u,560,880)
+def adjust(t):u=t-K(24);return cam(AD,1.10+.16*u,ADX,ADY+4*np.sin(u*5),-1+1.2*u)   # he knows where it binds
 def smile(t):u=t-K(33);return cam(clip(C,4,9.02+.45*u),1.50+.06*u,520,620)
-def solo(t):u=t-K(37);return stack(.3+.8*u,2.5+.1*u,H)
-def last(t):u=t-K(38);q=e((u-.66)/.34);return stack(.02+.80*u,2.05+.06*u+.10*q,int(960+960*q),1-.6*e(u/.9))
-def end(t):return hubs(3.2+1.9*(t-END),1.30-.05*(t-END)+.0,t)
-SH=[(0,open_),(K(2),face),(K(4),pair),(K(7),dead),(K(10),row),(K(14),con1),(K(15.2),con2),(K(16.6),det1),(K(17.8),det2),(K(19),mold),(K(24),hub),(K(27),dive),(K(29),mind),(K(32),sys1),(K(33),smile),(K(34),hands),(K(37),solo),(K(38),last),(K(40.8),end)]
+def hands(t):u=t-K(34.5);return cam(clip(C,4,.06+.75*u),1.72+.07*u,560,1330,-1.5)
+def push(t):u=t-K(36.3);return W9(t,.30+1.85*u,1.06+.05*u,540,900)
+def last(t):u=t-18.36;return W9(t,4.3+1.15*u,1.0+.07*e(u/1.3),560,900)   # it runs; the copy behind it never will
+def end(t):u=t-K(40.8);return W9(t,7.9+1.0*u,1.45+.10*u+pulse(t,.02),600,1010)
+SH=[(0,open_),(K(2),face),(K(4),pair),(K(7),dead),(K(10),row),(K(14),con1),(K(15.2),con2),(K(16.6),det1),(K(17.8),det2),(K(19),mold),(K(24),adjust),(K(25.95),plunge),(K(29),mind),(K(32),sys1),(K(34.5),hands),(K(36.3),push),(K(38),again),(18.36,last),(K(40.8),end)]
 SC=scrim(342,.5);SCn=scrim(342,0)
 lut=np.zeros((256,1,3),np.uint8);_x=np.arange(256)/255;_c=np.clip(_x+.10*np.sin(2*np.pi*(_x-.5))*.9-.0,0,1)
 for ch,(lift,gm) in enumerate([(.018,.97),(.006,1.0),(0,1.0)]):lut[:,0,ch]=np.clip((np.clip(_c,0,1)**gm*(1-lift)+lift*(1-_x))*255,0,255)
 def frame(t,n):
     i=max(k for k,s in enumerate(SH) if t>=s[0]-1e-6);f=SH[i][1](t);d=t-SH[i][0]
-    if SH[i][0]==K(24) and d<.2:f=cv2.convertScaleAbs(f,alpha=1+.5*(1-d/.2))
+    if SH[i][0]==K(24) and d<.0:f=cv2.convertScaleAbs(f,alpha=1+.5*(1-d/.2))
     return finish(cv2.LUT(sat(f,.76),lut),n,SC)
 if __name__=='__main__':run(frame,END,sys.argv[1:],'plate')

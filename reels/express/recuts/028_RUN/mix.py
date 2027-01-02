@@ -13,7 +13,7 @@ def lay(k0,k1,src,g,fi=.006,fo=.02,low=None):
 top=int(np.argmax(r[6:13])+6)*4;print('drop from beat',top)
 lay(0,7,top,.55,fi=.002,fo=.006)            # the copy: the song goes underwater, then nothing
 lay(10,14,8,.40);lay(14,19,12,.42,low=900,fo=.5)
-lay(24,43,top+(-44)%16-4 if False else top,.55,fo=.004)
+lay(24,40.35,top+(-44)%16-4 if False else top,.55,fo=.004)
 mu*=.62*(1-.60*tk)[:,None]
 def st(x):return np.stack([x,x],1) if x.ndim==1 else x
 def chuff(d=.10,g=1.):
@@ -29,22 +29,32 @@ def engine(k0,k1,g):                     # one turn a beat: push, return, pin
     while k<k1-.01:
         t=K(k);add(fx,knock(),t,.15*g);add(fx,chuff(.085),t+.01,.040*g);add(fx,chuff(.05),t+b*.5,.022*g);add(fx,clink(1+.01*rng.normal()),t+b*.25,.010*g);add(fx,clink(.83),t+b*.75,.007*g);k+=1
     i,j=int(K(k0)*SR),min(N,int(K(k1)*SR));x=bp(rng.normal(0,1,(j-i,2)),90,520);x/=x.std();tt=np.arange(j-i)/SR;fx[i:j]+=x*(.020*g*(1+.5*np.cos(2*np.pi*tt/b)))[:,None]*np.clip((j-i-np.arange(j-i))/200,0,1)[:,None]
-engine(0,7,2.5);engine(24,43,2.7)
+engine(0,7,2.5);engine(24,34.5,2.3);engine(36.3,41,2.0);engine(41,44.5,.7)
+# the iron turns to clay: the running dies under a dry crust that spreads over it
+i,j=int((K(4)+.12)*SR),int(K(7)*SR);n=j-i;u=np.linspace(0,1,n);fx[i:j]*=(1-.80*u**1.4)[:,None]
+cr=(rng.random(n)<(40+150*np.sin(np.pi*u))/SR)*rng.uniform(.2,1,n);cr=bp(np.stack([cr*(1-u),cr*u],1)*2+1e-9*rng.normal(0,1,(n,2)),500,3800);cr/=np.abs(cr).max();gr=bp(rng.normal(0,1,(n,2)),220,1100);gr/=gr.std();fx[i:j]+=cr*.16+gr*(.014*np.sin(np.pi*u)**.7)[:,None]
+def heave(d):                            # two hands start a heavy wheel
+    n=int(d*SR);t=np.linspace(0,1,n);x=bp(rng.normal(0,1,(n,2)),110,620);x/=x.std();a=np.sin(2*np.pi*np.cumsum(5+22*t**1.5)/SR);return x*((.35+.65*np.clip(a,0,1)**2)*np.sin(np.pi*t**.7)**.6)[:,None]
+add(fx,heave(K(2)),0,.030);add(fx,heave(K(38)-K(36.3)),K(36.3),.045);add(fx,knock(),K(36.3)+.03,.3);add(fx,clink(.42,.012),K(34.5),.10);add(fx,clink(.5,.03),K(38),.05)
 def stop():                              # the shaft binds: one dry scrape and a seized knock
     n=int(.22*SR);t=np.arange(n)/SR;x=bp(rng.normal(0,1,(n,2)),900,2600);x/=x.std();return x*(np.exp(-t/.05)*(.5+.5*np.sign(np.sin(2*np.pi*38*t))))[:,None]
 add(fx,stop(),K(7)-.03,.16);add(fx,knock(),K(7),.5)
 for k in range(10,14):add(fx,knock(),K(k),.42);add(fx,clink(.5,.02),K(k),.07)    # dead copies set down one after another
 for k in(14,15.2,16.6,17.8):add(fx,clink(.42,.012),K(k),.14);add(fx,knock(),K(k),.24)
+p0=int(K(14)*SR);p1=int(K(24)*SR);tt=np.arange(p1-p0)/SR;mu[p0:p1]+=st(np.sin(2*np.pi*55*tt)*(.016*(.55+.45*np.cos(2*np.pi*tt/b)))*np.clip(tt/.3,0,1)*np.clip((tt[-1]-tt)/.02,0,1))
 # mold: the body drains away as air through a small hole
 i,j=int(K(20)*SR),int(K(23.4)*SR);x=bp(rng.normal(0,1,(j-i,2)),1500,4200);x/=x.std();u=np.linspace(0,1,j-i);fx[i:j]+=x*(.010*np.sin(np.pi*u)**1.5)[:,None]
 # dive: wheel sound closes into the bore, then opens
 ir=rng.normal(0,1,(int(.5*SR),2))*np.exp(-np.arange(int(.5*SR))/SR/.09)[:,None];ir/=np.sqrt((ir**2).sum(0));wet=np.stack([fftconvolve(fx[:,c],ir[:,c])[:N] for c in(0,1)],1)
 w=np.interp(T,[K(4),K(4)+.01,K(7)-.01,K(7),K(10),K(23.9),K(24),K(27),K(28.8),K(29.2)],[.18,.3,.3,.15,.2,.2,.14,.14,.7,.14])[:,None];fx=fx+wet*w
 gate=np.interp(T,[K(7)+.28,K(7)+.45,K(10)-.02,K(10)-.005],[1,0,0,1])[:,None];fx*=gate;mu*=gate
+dk=np.interp(T,[K(24),K(24.3),K(40.7),K(40.8)],[1,.66,.66,1])[:,None];mu*=dk;fx*=dk
+lay2=int(K(40.9)*SR);n=N-lay2;t=np.arange(n)/SR;mu[lay2:]+=lp(M[int((o+32*b)*SR):int((o+32*b)*SR)+n],180)*(1.3*np.exp(-t/.9)*np.clip((n/SR-t)/.05,0,1))[:,None]
+n=int(1.6*SR);t=np.arange(n)/SR;add(mu,st(np.sin(2*np.pi*(55*t-8*t*t))*np.exp(-t/.5)*np.clip(t/.004,0,1)),19.0,.26);add(fx,knock(),19.0,.75);add(fx,clink(.33,.06),19.0,.16);add(fx,clink(.36,.02),K(24)+.10,.16);add(fx,clink(.40,.02),K(24)+.52,.13)     # spanner on the nut
 mix=vo+mu+fx;q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,1.8),(2,3.1),(3.8,4.6),(4.7,6.4),(6.6,8.7),(9,10.8),(11.2,13),(13.5,16.9),(17.8,19),(19.2,20.4)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])
-R=[("Someone copied",*A(0,0,.8)),("your work.",*A(0,.8,1.44)),("Perfect copy.",*A(1,2.16,3.0)),("*Dead* engine.",*A(2,3.72,4.45)),("They copied everything",*A(3,6.54,7.46)),("they could see.",*A(3,7.46,8.33)),("Every contour.",*A(4,8.92,9.85)),("Every detail.",*A(5,10.48,11.28)),("A mold takes",*A(6,16.5,17.68)),("the *shape.*",*A(6,17.68,18.25)),("Not the work",*A(7,18.98,19.64)),("that keeps it *turning.*",A(7,19.64,0)[0],12.72),("Run your *mind.*",*A(8,23.2,23.95)),("Run your *systems.*",*A(9,24.5,25.4)),("Build the next one.",*A(10,25.96,26.88)),("And let them *copy.*",*A(11,28.48,29.5))]
+R=[("Someone copied",*A(0,0,.8)),("your work.",*A(0,.8,1.44)),("Perfect copy.",*A(1,2.16,3.0)),("*Dead* engine.",*A(2,3.72,4.45)),("They copied everything",*A(3,6.54,7.46)),("they could see.",*A(3,7.46,8.33)),("Every contour.",*A(4,8.92,9.85)),("Every detail.",*A(5,10.48,11.28)),("A mold takes",*A(6,16.5,17.68)),("the shape.",*A(6,17.68,18.25)),("Not the work",*A(7,18.98,19.64)),("that keeps it *turning.*",A(7,19.64,0)[0],12.72),("Run your mind.",*A(8,23.2,23.95)),("Run your systems.",*A(9,24.5,25.4)),("Build the next one.",*A(10,25.96,26.88)),("And let them *copy.*",*A(11,28.48,29.42))]
 ts=lambda t:f"0:00:{t:05.2f}"
-ass(R,'c.ass',f"Dialogue: 1,{ts(K(40.8))},{ts(END)},Reel,,0,0,0,,{{\\pos(366,962)\\fs84\\fsp26\\blur.8\\bord2\\1c&H6AC4E9&}}NDCH\n")
+ass(R,'c.ass',f"Dialogue: 1,{ts(R[-1][2]+.27)},{ts(END)},Reel,,0,0,0,,{{\\pos(366,962)\\fs84\\fsp26\\blur.8\\bord2\\1c&H6AC4E9&}}NDCH\n")
 if len(sys.argv)>1:master(mix,vo,'plate.mp4','c.ass',sys.argv[1],END)

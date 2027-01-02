@@ -25,26 +25,26 @@ Dialogue: 0,0:00:06.13,0:00:07.16,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a
 Dialogue: 1,0:00:06.13,0:00:07.16,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Now name one thing
 Dialogue: 0,0:00:07.17,0:00:08.87,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}you did right by yourself.
 Dialogue: 1,0:00:07.17,0:00:08.87,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}you did {\1c&H6AC4E9&}right{\1c&HEBF2F5&} by yourself.
-Dialogue: 0,0:00:09.98,0:00:11.11,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Sometimes the person
-Dialogue: 1,0:00:09.98,0:00:11.11,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Sometimes the person
-Dialogue: 0,0:00:11.12,0:00:11.81,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}who hurt you
-Dialogue: 1,0:00:11.12,0:00:11.81,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}who hurt you
-Dialogue: 0,0:00:11.82,0:00:12.69,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}breaks a pattern
-Dialogue: 1,0:00:11.82,0:00:12.69,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}breaks a {\1c&H6AC4E9&}pattern{\1c&HEBF2F5&}
-Dialogue: 0,0:00:12.70,0:00:14.00,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}you hadn't.
-Dialogue: 1,0:00:12.70,0:00:14.00,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}you hadn't.
-Dialogue: 0,0:00:14.15,0:00:15.36,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Don't mistake that
-Dialogue: 1,0:00:14.15,0:00:15.36,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Don't mistake that
-Dialogue: 0,0:00:15.37,0:00:16.23,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}for a favor.
-Dialogue: 1,0:00:15.37,0:00:16.23,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}for a {\1c&H6AC4E9&}favor.{\1c&HEBF2F5&}
-Dialogue: 0,0:00:16.28,0:00:17.39,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}They don't get credit
-Dialogue: 1,0:00:16.28,0:00:17.39,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}They don't get credit
-Dialogue: 0,0:00:17.40,0:00:18.56,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}for where you turn.
-Dialogue: 1,0:00:17.40,0:00:18.56,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}for where {\1c&H6AC4E9&}you{\1c&HEBF2F5&} turn.
-Dialogue: 0,0:00:18.72,0:00:19.93,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You do.
-Dialogue: 1,0:00:18.72,0:00:19.93,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}You do.{\1c&HEBF2F5&}
-Dialogue: 0,0:00:20.07,0:00:21.02,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Now choose
-Dialogue: 1,0:00:20.07,0:00:21.02,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Now choose
-Dialogue: 0,0:00:21.03,0:00:21.99,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}your bearing.
-Dialogue: 1,0:00:21.03,0:00:21.99,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}your {\1c&H6AC4E9&}bearing.{\1c&HEBF2F5&}
-Dialogue: 1,0:00:22.23,0:00:23.38,Reel,,0,0,0,,{\pos(373,912)\fs84\fsp26\blur.6\1c&H6AC4E9&}NDCH
+Dialogue: 0,0:00:09.62,0:00:10.75,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Sometimes the person
+Dialogue: 1,0:00:09.62,0:00:10.75,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Sometimes the person
+Dialogue: 0,0:00:10.76,0:00:11.45,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}who hurt you
+Dialogue: 1,0:00:10.76,0:00:11.45,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}who hurt you
+Dialogue: 0,0:00:11.46,0:00:12.33,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}breaks a pattern
+Dialogue: 1,0:00:11.46,0:00:12.33,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}breaks a {\1c&H6AC4E9&}pattern{\1c&HEBF2F5&}
+Dialogue: 0,0:00:12.34,0:00:13.64,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}you hadn't.
+Dialogue: 1,0:00:12.34,0:00:13.64,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}you hadn't.
+Dialogue: 0,0:00:13.79,0:00:15.00,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Don't mistake that
+Dialogue: 1,0:00:13.79,0:00:15.00,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Don't mistake that
+Dialogue: 0,0:00:15.01,0:00:15.87,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}for a favor.
+Dialogue: 1,0:00:15.01,0:00:15.87,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}for a {\1c&H6AC4E9&}favor.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:15.92,0:00:17.03,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}They don't get credit
+Dialogue: 1,0:00:15.92,0:00:17.03,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}They don't get credit
+Dialogue: 0,0:00:17.04,0:00:18.20,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}for where you turn.
+Dialogue: 1,0:00:17.04,0:00:18.20,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}for where {\1c&H6AC4E9&}you{\1c&HEBF2F5&} turn.
+Dialogue: 0,0:00:18.36,0:00:19.57,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You do.
+Dialogue: 1,0:00:18.36,0:00:19.57,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}{\1c&H6AC4E9&}You do.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:19.71,0:00:20.66,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Now choose
+Dialogue: 1,0:00:19.71,0:00:20.66,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}Now choose
+Dialogue: 0,0:00:20.67,0:00:21.63,Reel,,0,0,0,,{\pos(360,912)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}your bearing.
+Dialogue: 1,0:00:20.67,0:00:21.63,Reel,,0,0,0,,{\pos(360,912)}{\blur1.5}your {\1c&H6AC4E9&}bearing.{\1c&HEBF2F5&}
+Dialogue: 1,0:00:22.38,0:00:23.88,Reel,,0,0,0,,{\pos(480,430)\fs84\fsp26\blur.6\1c&H6AC4E9&}NDCH

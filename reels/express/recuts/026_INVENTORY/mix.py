@@ -10,8 +10,8 @@ def lay(a,z,src,g,fi=.006,fo=.03,low=None):
     n=len(x);t=np.arange(n)/SR;mu[i:i+n]+=x*(g*np.clip(t/fi,0,1)*np.clip((n/SR-t)/fo,0,1))[:,None]
 lay(0,K(4),30.28,.80,fi=.002,fo=.02)
 lay(K(13.5),K(36),.19,.95,fi=.3,fo=.1,low=900)
-lay(K(36),K(39.6),42.0,.85,fi=.25,fo=.02)
-lay(17.84,END,42.0,.80,fi=.01,fo=.004)             # the song comes back on the third thing counted
+lay(K(36),K(39.6),42.0,.80,fi=.25,fo=.02,low=1500)
+lay(18.42,END,42.0,.95,fi=.006,fo=1.2,low=900)             # the song comes back on the third thing counted
 mu*=(1-.5*tk)[:,None];st=lambda x:np.stack([x,x],1)
 def noise(d,f0,f1):x=bp(rng.normal(0,1,(int(d*SR),2)),f0,f1);return x/x.std()
 fx=np.zeros((N,2))
@@ -37,16 +37,16 @@ add(fx,wool(1.1),K(13.5)+.1,.034);add(fx,creak(),K(13.5)+.35,.05)
 for i in range(3):add(fx,foot(.060-.016*i,.45-.1*i),6.95+.58*i,1)          # whoever it was, walking away
 add(fx,ceramic(1180),K(19.7)+.06,.10);add(fx,steam(2.2),K(19.7)+.15,.011)
 for i in range(3):add(fx,foot(.050-.014*i,.55+.1*i),9.45+.58*i,1)
-add(fx,latch(),K(26)+.10,.11);add(fx,hinge(1.5),K(26)+.80,.055)
+add(fx,hinge(.8),K(26)-.35,.05);add(fx,latch()*.0+0,0,0) if False else None;add(fx,foot(.16),K(26)+.30,1);add(fx,creak(),K(26)+.34,.09)
 add(fx,creak(),17.0,.13);add(fx,wool(.5),17.0,.05);add(fx,ceramic(1180),17.42,.16);add(fx,latch(),17.84,.18)
-for k,a in enumerate((K(44.4)+.25,K(44.4)+.85)):
-    n=int(.25*SR);t=np.arange(n)/SR;add(fx,st(np.sin(2*np.pi*(120*t-100*t*t))*np.exp(-t/.035))+noise(.25,700,3000)*.25*np.exp(-t/.012)[:,None],a,.10)
+add(fx,hinge(1.1),K(36)+.05,.060)
 ir=rng.normal(0,1,(int(2.6*SR),2))*np.exp(-np.arange(int(2.6*SR))/SR/.50)[:,None];ir=lp(ir,3600);ir/=np.sqrt((ir**2).sum(0));fx+=np.stack([fftconvolve(fx[:,c],ir[:,c])[:N] for c in(0,1)],1)*.75
 r=noise(END+.01,55,240)[:N];fx+=r*.0018
+mu*=np.interp(T,[5.6,5.8,13.35,13.5,15.02,15.06],[1,.76,.76,.10,.10,1])[:,None]
 mix=vo+mu+fx;q=lambda x,a,c:round(20*np.log10(x[int(a*SR):int(c*SR)].std()+1e-9),1)
 for a,c in((0,1.6),(1.9,2.9),(3,5.2),(5.7,7.8),(8,9.8),(10,12.3),(12.6,14.4),(14.6,16.4),(16.9,18),(18.4,20.4)):print(a,c,'vo',q(vo,a,c),'mu',q(mu,a,c),'fx',q(fx,a,c))
 A=lambda l,a,c:(L[l][0]+a-L[l][1],L[l][0]+c-L[l][1])
-R=[("Everyone wants",*A(0,0.0,.72)),("the *light* back.",*A(0,.72,1.48)),("Fair.",*A(1,2.06,2.5)),("But the dark",*A(2,3.37,3.9)),("shows you what",*A(2,3.9,4.68)),("was *given.*",*A(2,4.68,5.25)),("The chair.",*A(3,6.33,6.9)),("*Someone* held you up.",*A(4,7.75,8.8)),("The cup.",*A(5,9.42,9.9)),("*Someone* kept it warm.",*A(6,10.53,11.6)),("The door.",*A(7,12.34,12.85)),("*Someone* left it open.",*A(8,13.59,14.6)),("None of it was owed.",*A(9,15.44,16.42)),("All of it was *given.*",*A(10,17.0,18.0)),("*Count them now.*",17.0,18.25)]
+R=[("Everyone wants",*A(0,0.0,.72)),("the *light* back.",*A(0,.72,1.48)),("Fair.",*A(1,2.06,2.5)),("But the dark",*A(2,3.37,3.9)),("shows you what",*A(2,3.9,4.68)),("was *given.*",*A(2,4.68,5.25)),("The chair.",*A(3,6.33,6.9)),(r"*Someone*\Nheld you up.",*A(4,7.75,8.8)),("The cup.",*A(5,9.42,9.9)),(r"*Someone*\Nkept it warm.",*A(6,10.53,11.6)),("The door.",*A(7,12.34,12.85)),(r"*Someone*\Nleft it open.",*A(8,13.59,14.6)),("None of it was owed.",*A(9,15.44,16.42)),("All of it was *given.*",*A(10,17.0,18.0)),("*Count them now.*",17.0,18.25)]
 ts=lambda t:f"0:00:{t:05.2f}"
-ass(R,'c.ass',f"Dialogue: 1,{ts(K(45.2))},{ts(END)},Reel,,0,0,0,,{{\\pos(373,912)\\fs84\\fsp26\\blur.6\\1c&H6AC4E9&}}NDCH\n")
+ass(R,'c.ass',f"Dialogue: 1,{ts(18.62)},{ts(END)},Reel,,0,0,0,,{{\\pos(373,1085)\\fs84\\fsp26\\blur.6\\1c&H6AC4E9&}}NDCH\n")
 if len(sys.argv)>1:master(mix,vo,'plate.mp4','c.ass',sys.argv[1],END)
