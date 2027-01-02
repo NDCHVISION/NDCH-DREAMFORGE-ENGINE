@@ -1,6 +1,6 @@
 # 030 II RECEPTION: final story and exact prompts (version 5)
 
-**Waiting on the owner's yes. Nothing has been generated.** All free: stills in ChatGPT, motion on the Wan 2.2 lane, screen text and shake made in code, voice already recorded. About 30 seconds.
+**SHELVED by the owner, Jan 1: recut what we have instead (`reels/express/recuts/030_RECEPTION/`). Nothing here was generated.** All free: stills in ChatGPT, motion on the Wan 2.2 lane, screen text and shake made in code, voice already recorded. About 30 seconds.
 
 ## The story
 

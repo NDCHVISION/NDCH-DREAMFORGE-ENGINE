@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Reel,Cormorant Garamond,98,&H00EBF2F5,&H000000FF,&H30000000,&H401A1B1C,-1,0,0,0,100,100,0,0,1,2.6,2,2,48,48,358,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.47,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You asked again.
+Dialogue: 1,0:00:00.00,0:00:01.47,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}You asked {\1c&H6AC4E9&}again.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:01.75,0:00:03.03,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}They answered again.
+Dialogue: 1,0:00:01.75,0:00:03.03,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}They answered {\1c&H6AC4E9&}again.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:03.22,0:00:04.45,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Somehow you know
+Dialogue: 1,0:00:03.22,0:00:04.45,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Somehow you know
+Dialogue: 0,0:00:04.46,0:00:05.28,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}them less.
+Dialogue: 1,0:00:04.46,0:00:05.28,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}them {\1c&H6AC4E9&}less.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:05.60,0:00:06.93,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Every answer opens
+Dialogue: 1,0:00:05.60,0:00:06.93,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Every answer opens
+Dialogue: 0,0:00:06.94,0:00:07.96,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}another door.
+Dialogue: 1,0:00:06.94,0:00:07.96,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}another {\1c&H6AC4E9&}door.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:08.15,0:00:09.03,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}One chair.
+Dialogue: 1,0:00:08.15,0:00:09.03,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}One chair.
+Dialogue: 0,0:00:09.30,0:00:10.58,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}One empty cup.
+Dialogue: 1,0:00:09.30,0:00:10.58,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}One {\1c&H6AC4E9&}empty{\1c&HEBF2F5&} cup.
+Dialogue: 0,0:00:10.85,0:00:11.81,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Nothing of them.
+Dialogue: 1,0:00:10.85,0:00:11.81,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Nothing of {\1c&H6AC4E9&}them.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:12.35,0:00:13.86,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}The person you came for
+Dialogue: 1,0:00:12.35,0:00:13.86,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}The person you came for
+Dialogue: 0,0:00:13.87,0:00:16.48,Reel,,0,0,0,,{\pos(360,1010)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}is always one room away.
+Dialogue: 1,0:00:13.87,0:00:16.48,Reel,,0,0,0,,{\pos(360,1010)}{\blur1.5}is always {\1c&H6AC4E9&}one room away.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:16.49,0:00:17.66,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Pressure can get you
+Dialogue: 1,0:00:16.49,0:00:17.66,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Pressure can get you
+Dialogue: 0,0:00:17.67,0:00:18.49,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}answers.
+Dialogue: 1,0:00:17.67,0:00:18.49,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}{\1c&H6AC4E9&}answers.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:19.19,0:00:20.04,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Only trust
+Dialogue: 1,0:00:19.19,0:00:20.04,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Only {\1c&H6AC4E9&}trust{\1c&HEBF2F5&}
+Dialogue: 0,0:00:20.05,0:00:21.69,Reel,,0,0,0,,{\pos(360,1010)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}gets you the person.
+Dialogue: 1,0:00:20.05,0:00:21.69,Reel,,0,0,0,,{\pos(360,1010)}{\blur1.5}gets you the {\1c&H6AC4E9&}person.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:22.39,0:00:24.69,Reel,,0,0,0,,{\pos(360,1010)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}So you stop forcing it.
+Dialogue: 1,0:00:22.39,0:00:24.69,Reel,,0,0,0,,{\pos(360,1010)}{\blur1.5}So you stop {\1c&H6AC4E9&}forcing it.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:24.94,0:00:26.48,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}You become someone
+Dialogue: 1,0:00:24.94,0:00:26.48,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}You become someone
+Dialogue: 0,0:00:26.66,0:00:27.80,Reel,,0,0,0,,{\pos(360,1010)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}a closed door
+Dialogue: 1,0:00:26.66,0:00:27.80,Reel,,0,0,0,,{\pos(360,1010)}{\blur1.5}a closed door
+Dialogue: 0,0:00:28.02,0:00:29.02,Reel,,0,0,0,,{\pos(360,1010)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}is safe around.
+Dialogue: 1,0:00:28.02,0:00:29.02,Reel,,0,0,0,,{\pos(360,1010)}{\blur1.5}is {\1c&H6AC4E9&}safe{\1c&HEBF2F5&} around.
+Dialogue: 0,0:00:30.24,0:00:31.30,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}One day,
+Dialogue: 1,0:00:30.24,0:00:31.30,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}One day,
+Dialogue: 0,0:00:31.50,0:00:33.60,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}the door is wide open.
+Dialogue: 1,0:00:31.50,0:00:33.60,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}the door is {\1c&H6AC4E9&}wide open.{\1c&HEBF2F5&}
+Dialogue: 0,0:00:33.91,0:00:34.83,Reel,,0,0,0,,{\pos(360,925)}{\blur14\bord10\1a&HFF&\3c&H000000&\3a&H40&\shad0}Offered...
+Dialogue: 1,0:00:33.91,0:00:34.83,Reel,,0,0,0,,{\pos(360,925)}{\blur1.5}Offered...
+Dialogue: 0,0:00:34.96,0:00:37.20,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp20\t(\fsp27)\fad(896,500)\blur16\bord12\1a&HFF&\3c&H000000&\3a&H58&\shad0}RECEPTION
+Dialogue: 1,0:00:34.96,0:00:37.20,Reel,,0,0,0,,{\an5\pos(371,154)\fs76\fsp20\t(\fsp27)\fad(896,500)\bord1\blur.6}RECEPTION

@@ -2,7 +2,9 @@
 
 Owner, Jan 1: remake 030 RECEPTION. Rule 47 applies: no stills or clips until Gemini and Astra have both judged the written story and the owner has said yes.
 
-**Status:** Gemini and Astra 6.3 have both judged it. **Version 5, with the exact prompts, is in `PROMPTS.md` and replaces version 4 below.** Waiting on the owner's yes. Nothing generated.
+**SHELVED, Jan 1:** the owner asked for a recut of the original instead, see `reels/express/recuts/030_RECEPTION/`.
+
+**Status before that:** Gemini and Astra 6.3 have both judged it. **Version 5, with the exact prompts, is in `PROMPTS.md` and replaces version 4 below.** Waiting on the owner's yes. Nothing generated.
 
 ## What is wrong with the live cut (45 s)
 
