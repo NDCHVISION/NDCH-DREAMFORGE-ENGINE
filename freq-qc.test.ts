@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveBinaural } from './lib/binaural.ts';
 import type { detectKey } from './lib/audio/key.ts';
-import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones, checkCoverLook, coverLook, QC } from './lib/freq-qc.ts';
+import { captionWords, checkSafeZone, diffWords, words, mixBaseHz, checkVideo, expectedTones, checkCoverLook, QC } from './lib/freq-qc.ts';
 
 const ass = `[V4+ Styles]
 Style: Aff,NDCH Freq Serif,112,&H00EEF2F6,&H000000FF,&H40000000,&H00000000,0,0,0,0,100,100,1,0,1,4,0,5,60,60,0,1
@@ -68,19 +68,20 @@ test('a cut is judged on the base it was mixed at: the right tones pass, tones m
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('every FREQ cover from 006 on matches the approved look (FREQ_COVERS.md)', () => {
+test('every scheduled or posted FREQ cover from 005 on matches the approved look (FREQ_COVERS.md)', () => {
   const kits = readdirSync('posts/freq').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(`posts/freq/${f}`, 'utf8')))
-    .filter((k) => Number.parseInt(k.posting, 10) >= QC.coverLookFrom);
-  assert.ok(kits.length >= 6);
+    .filter((k) => Number.parseInt(k.posting, 10) >= QC.coverLookFrom && k.status !== 'draft'); // drafts still hold the old marble covers until their film exists
+  assert.ok(kits.length >= 2);
   for (const k of kits) for (const kind of ['horizontal', 'vertical'] as const) {
     const r = checkCoverLook(k.cover[kind], kind);
     assert.equal(r.level, 'ok', `FREQ ${k.posting}: ${r.detail}`);
   }
 });
 
-test('the cover check rejects another style', () => {
-  const yellow = 'assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations';
-  assert.equal(checkCoverLook(`${yellow}_horizontal.jpg`, 'horizontal').level, 'fail');
-  assert.equal(checkCoverLook(`${yellow}_vertical.jpg`, 'vertical').level, 'fail');
-  assert.ok(coverLook('assets/covers/FREQ_004_I_TAKE_CARE_OF_MYSELF_horizontal.jpg', 'horizontal').AFFIRMATIONS < QC.coverLookMin, 'the old small AFFIRMATIONS must fail');
+test('the cover check rejects the older styles', () => {
+  const at = 'assets/covers/FREQ_006_I_WAKE_UP_WITH_PURPOSE_AND_FINISH_WITH_PRIDE_affirmations';
+  for (const kind of ['horizontal', 'vertical'] as const) {
+    assert.equal(checkCoverLook(`${at}_${kind}.jpg`, kind).level, 'fail', `yellow ${kind}`);
+    assert.equal(checkCoverLook(`assets/covers/FREQ_008_MY_VOICE_MATTERS_${kind}.jpg`, kind).level, 'fail', `marble ${kind}`);
+  }
 });

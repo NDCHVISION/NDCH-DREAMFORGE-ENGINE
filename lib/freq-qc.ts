@@ -20,8 +20,8 @@ export const QC = {
   minAudioKbps: 256,
   youtubeThumbMaxBytes: 2 * 1024 * 1024, youtubeThumbMinW: 1280,
   verticalCoverMinW: 1080,
-  coverLookFrom: 6, coverLookMin: 0.9, coverLineMin: 0.8, // (the FREQ line is thin and its number changes: same design scores 0.85 up, others under 0.25)
-  // from FREQ 006 on, every cover must match the approved look (FREQ_COVERS.md)
+  coverLookFrom: 5, coverLookMin: 0.9, coverLineMin: 0.8, // (the number changes and the sky behind the emblem differs: the same design scores 0.86 up)
+  // from FREQ 005 on, every cover must match the approved look (FREQ_COVERS.md)
   // Vertical text safe area (1080×1920): clear of the top bar and of the caption/username block and
   // side buttons that Reels and TikTok draw over the bottom and right of the frame.
   safe: { top: 160, bottom: 1600, left: 60, right: 960 },
@@ -170,8 +170,8 @@ function imageSize(path: string): { w: number; h: number } {
 
 /** The approved pair every later cover is held to, and the parts that never change, as fractions of the frame (x, y, w, h). */
 export const COVER_LOOK = {
-  horizontal: { ref: 'assets/covers/templates/freq_look_horizontal.jpg', w: 480, h: 270, parts: { emblem: [0.06, 0.27, 0.26, 0.43], 'word FREQ': [0.41, 0.06, 0.22, 0.12], AFFIRMATIONS: [0.3, 0.7, 0.67, 0.18] } },
-  vertical: { ref: 'assets/covers/templates/freq_look_vertical.jpg', w: 270, h: 480, parts: { emblem: [0.33, 0.19, 0.34, 0.2], 'NDCH FREQ line': [0.1, 0.13, 0.53, 0.035], AFFIRMATIONS: [0.06, 0.65, 0.88, 0.1] } },
+  horizontal: { ref: 'assets/covers/templates/freq_look_horizontal.jpg', w: 480, h: 270, parts: { emblem: [0.9, 0.035, 0.085, 0.115], 'word FREQ': [0.03, 0.055, 0.1, 0.085], AFFIRMATIONS: [0.03, 0.77, 0.58, 0.18] } },
+  vertical: { ref: 'assets/covers/templates/freq_look_vertical.jpg', w: 270, h: 480, parts: { emblem: [0.43, 0.132, 0.14, 0.066], 'word FREQ': [0.35, 0.2, 0.15, 0.038], AFFIRMATIONS: [0.07, 0.502, 0.86, 0.08] } },
 } as const;
 
 /** A JPEG as small gray pixels, each the average of its block. Plain JavaScript, so it also runs in CI, which has no ffmpeg. */
@@ -211,9 +211,9 @@ export function coverLook(path: string, kind: keyof typeof COVER_LOOK): Record<s
 }
 
 export function checkCoverLook(path: string, kind: keyof typeof COVER_LOOK): Check {
-  const off = Object.entries(coverLook(path, kind)).filter(([n, s]) => s < (n.includes('FREQ') ? QC.coverLineMin : QC.coverLookMin)).map(([n, s]) => `${n} (${s.toFixed(2)})`);
+  const off = Object.entries(coverLook(path, kind)).filter(([n, s]) => s < (n.includes('FREQ') || n === 'emblem' ? QC.coverLineMin : QC.coverLookMin)).map(([n, s]) => `${n} (${s.toFixed(2)})`);
   return off.length ? c('covers', `${kind} cover look`, 'fail', `off the approved FREQ look: ${off.join(', ')}. See FREQ_COVERS.md`)
-    : c('covers', `${kind} cover look`, 'ok', 'emblem, FREQ line and AFFIRMATIONS match the approved look');
+    : c('covers', `${kind} cover look`, 'ok', 'emblem, FREQ and AFFIRMATIONS match the approved look');
 }
 
 export function checkCovers(post: ReelPost): Check[] {
