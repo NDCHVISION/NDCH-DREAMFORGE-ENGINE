@@ -12,7 +12,7 @@
   "body": [
    [
     "01. Move your savings.",
-    "Average savings account in November 2026: 0.39%. Top online high-yield accounts: about 4%. Same FDIC insurance."
+    "$1,000 in an average savings account earns about $4 a year in interest. In a top online savings account, that same $1,000 earns about $40 a year. Both can have the same FDIC protection. (Small print: Annual interest rates, November 2026: 0.39% vs. about 4%.)"
    ],
    [
     "02. Pay the full statement balance.",
@@ -50,7 +50,7 @@
    "DOUBLES IN",
    "185 YEARS."
   ],
-  "rehook": "At 0.39%, that's the timeline. Change the rate and you change the timeline. This is the Rule of 72.",
+  "rehook": "At 0.39% interest, it takes about 185 years to double your money. Change the rate and you change the wait. This is the Rule of 72.",
   "body": [
    [
     "72 ÷ your rate",
@@ -58,7 +58,7 @@
    ],
    [
     "0.39%",
-    "The average savings account in November 2026. About 185 years to double."
+    "The interest an average savings account paid in November 2026. About 185 years to double."
    ],
    [
     "4%",

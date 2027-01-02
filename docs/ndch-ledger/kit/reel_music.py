@@ -4,7 +4,7 @@ Instagram-only Reels have no audio step in Meta's scheduler, so the sound has to
 """
 import librosa,numpy as np,json,re,subprocess,glob,soundfile as sf
 B=json.load(open('/home/claude/ndch-dreamforge-engine/docs/ndch-ledger/kit/reel_beats.json'))
-T={'011':'gold-ledger','012':'glass-ledger','013':'midnight-glass-office','014':'gold-ledger-1','015':'laws-in-glass'}
+T={'011':'silent-protocol','012':'glass-ledger','013':'silent-protocol-1','014':'gold-ledger-1','015':'laws-in-glass'}
 out={}
 for n,t in T.items():
   v=glob.glob(f'/home/claude/out/{n}_*.mp4')[0]
